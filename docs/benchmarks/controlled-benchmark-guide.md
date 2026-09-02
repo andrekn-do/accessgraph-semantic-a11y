@@ -1,0 +1,180 @@
+# Controlled Benchmark Guide
+
+This guide describes how to add reviewed cases to the standalone AccessGraph controlled benchmark.
+
+Design the semantic case first. Implement and validate it second. A tracker case can be marked `accepted` after researcher review; it counts toward the final dataset only after its batch is accepted in the manifest.
+
+## Quick Workflow
+
+```text
+brainstorm case
+  -> researcher approves
+  -> add tracker row as planned
+  -> implement
+  -> set tracker row to implemented
+  -> capture and validate
+  -> inspect result
+  -> accept / revise / reject
+```
+
+The researcher approves every dataset case. ChatGPT and Codex may help brainstorm, inspect the repository, suggest implementation approaches, write code, author registry entries, validate, and debug, but they do not decide dataset membership.
+
+## Plan A Case
+
+Before implementation, answer:
+
+- What violation type is this?
+- What is the correct baseline?
+- What exactly changes in the seeded version?
+- Why is this case meaningfully different from existing cases?
+- Which app naturally fits it?
+- Which UI subject/state contains it?
+- What interaction path reaches it?
+- What `pattern` describes it?
+
+Use the `pattern` field to avoid artificial dataset inflation. If two cases differ only in wording/content while the semantic mechanism, UI role, interaction/state, and mutation pattern are effectively the same, treat them as near-duplicates. The researcher makes the final diversity decision.
+
+## Record The Planned Case
+
+Use `benchmarks/case-tracker.csv`. A case enters the tracker only when the researcher says to implement it.
+
+Tracker columns:
+
+| Column | Use |
+| --- | --- |
+| `case_id` | Case/seed ID, such as `co-sem-###`. |
+| `violation_type` | Supported semantic candidate type. |
+| `app` | Natural application home for the case. |
+| `short_description` | One short sentence describing the scenario. |
+| `pattern` | Reusable pattern label for duplicate review. |
+| `baseline` | Correct behavior with no seed active. |
+| `mutation` | Intended seeded semantic fault. |
+| `batch_id` | Primary acquisition batch/profile, when known. |
+| `status` | `planned`, `implemented`, `accepted`, `rejected`, or `blocked`. |
+| `notes` | Short blocker or review notes only. |
+
+Status flow is `planned -> implemented -> accepted`; side states are `blocked` and `rejected`. Candidate recovery belongs inside the move from `implemented` to `accepted` and is not a separate tracker status.
+
+Assign a case/seed ID when the tracker row first enters `planned`. Once allocated, do not renumber it. Gaps are acceptable.
+
+- Checkout: `co-sem-###`
+- Booking: `bs-sem-###`
+- Task Manager: `tm-sem-###`
+
+Tracker = planning, progress, diversity, and weekly memory. Registry = implemented evaluation ground truth. Manifest = accepted batch membership.
+
+## Implement The Case
+
+For an existing UI surface:
+
+1. identify or add the benchmark subject;
+2. add the seed ID;
+3. implement the explicit effect/mutation;
+4. add profile membership;
+5. add the registry expectation;
+6. update the runner only if a real new state must be captured.
+
+Common paths:
+
+| Area | Path |
+| --- | --- |
+| Checkout subjects | `benchmarks/local-spas/checkout-flow/src/benchmark/subjects.js` |
+| Checkout seeds | `benchmarks/local-spas/checkout-flow/src/benchmark/seeds.js` |
+| Checkout profiles | `benchmarks/local-spas/checkout-flow/src/benchmark/profiles.js` |
+| Checkout effects | `benchmarks/local-spas/checkout-flow/src/benchmark/effects/` |
+| Checkout components | `benchmarks/local-spas/checkout-flow/src/components/` |
+| Registry | `benchmarks/registry/benchmark-case-registry.json` |
+| Checkout runner | `scripts/benchmarks/checkout/runner.py` |
+
+Reuse existing subjects and test IDs when they fit the case. Do not use seed IDs, profile IDs, violation names, or ground-truth labels as DOM/test identifiers. No seed/profile metadata should leak into captured DOM or evidence.
+
+When a meaningful case needs a new surface, add normal application functionality first, make sure it is semantically correct with no seed active, then add subject identity, seed effects, focused state capture, and validation. The feature should make sense even if no benchmark seed existed. Do not add arbitrary UI solely so an AccessGraph candidate heuristic can trigger.
+
+For simple mutations, the baseline component owns the correct semantics and a page/component-scoped effect resolver supplies the explicit seeded override. For stateful or interaction-dependent cases, keep normal workflow/state in the component or `App.jsx`; benchmark code should introduce only the semantic fault. Use explicit seed branches, not a generic mutation DSL.
+
+## Capture The Required State
+
+Every accepted dataset case needs a deterministic focused acquisition path to the state containing the seeded behavior.
+
+```text
+Cart -> Address -> submit invalid form -> validation state
+```
+
+Use the runner to perform real application actions needed to reproduce that state. Do not make it search for a known violation, expected evidence, or expected candidate.
+
+| ID | Meaning |
+| --- | --- |
+| `state_0003` | Stored artifact ID generated for one run. |
+| `CO-S006` | Stable Checkout benchmark state ID. |
+
+Autonomous crawler reachability is evaluated separately. The crawler does not need to discover every dataset case for that case to be accepted. Later evaluation should distinguish state not reached, candidate not generated, and candidate generated but not judged as the intended violation.
+
+## Batches And Acceptance
+
+Profiles group compatible seeds for acquisition. One seed should have one primary acquisition batch. Temporary development profiles are fine.
+
+Before grouping cases, check obvious `subject + mutation_property` conflicts:
+
+```json
+{"subject": "checkout.address.street", "mutation_property": "autocomplete"}
+```
+
+Then manually consider shared DOM, workflow dependencies, state interactions, focus changes, and hidden or removed subjects.
+
+The dataset consists of accepted batches listed in `benchmarks/dataset-manifest.json`. Pilot profiles stay excluded unless the researcher later reviews and promotes individual cases through the dataset process.
+
+A case may be marked `accepted` after all of the following are true:
+
+- [ ] Researcher approved the design.
+- [ ] Tracker row exists.
+- [ ] Clean baseline is correct.
+- [ ] Seeded version introduces the intended fault.
+- [ ] Case is meaningfully distinct.
+- [ ] Subject/state are identified.
+- [ ] Deterministic focused path works.
+- [ ] Intended state is captured.
+- [ ] Relevant evidence/candidate exists.
+- [ ] Scorer matches the intended case.
+- [ ] Researcher inspects the final result.
+- [ ] Detector-aware adjustment, if any, remains independently defensible.
+
+Candidate recovery is technical validation, not scientific or dataset acceptance. An individually accepted case counts toward the final dataset only when its batch is also accepted in the manifest.
+
+## Validate A Batch
+
+From the repository root:
+
+```powershell
+python scripts\benchmarks\checkout\validate_batch.py --profile <profile>
+```
+
+The validator runs safeguards, focused acquisition, candidate generation, seeded scoring, and recovery summary. Passing validation does not automatically accept the case.
+
+If validation fails, diagnose in order:
+
+1. Did the mutation actually render?
+2. Was the intended state captured?
+3. Is neutral evidence present?
+4. Was the expected candidate type produced?
+5. Is registry/scorer matching correct?
+6. Is the case unsupported by the current pipeline?
+
+Do not weaken expectations or change crawler/candidate logic simply to make one case pass unless a general bug has been identified.
+
+## Current Developer Fixtures
+
+Current pilot profiles are not dataset batches:
+
+- `checkout-pilot-001`
+- `checkout-hard-pilot-001`
+
+The old landmark-structural pilot was deliberately excluded during standalone migration. `co-sem-003` is therefore intentionally absent.
+
+## Boundaries
+
+- SPA runtime applies seed effects; it does not contain evaluation expectations.
+- Runner reproduces application states; it does not search for violations.
+- Registry stores evaluation ground truth; it does not control runtime.
+- Validator checks an implemented batch; it does not approve semantic quality.
+- Do not expose seed/profile metadata in captured artifacts.
+- Do not treat autonomous crawler reachability as an acceptance requirement.

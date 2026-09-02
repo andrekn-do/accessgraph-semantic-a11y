@@ -1,0 +1,153 @@
+function subject(id, testId, description) {
+  return Object.freeze({ id, testId, description });
+}
+
+export const CHECKOUT_SUBJECTS = Object.freeze({
+  navigationProducts: subject(
+    "checkout.navigation.products",
+    "nav-products",
+    "Primary navigation link to product browsing.",
+  ),
+  navigationCart: subject(
+    "checkout.navigation.cart",
+    "nav-cart",
+    "Primary navigation link to the cart.",
+  ),
+  productsList: subject(
+    "checkout.products.list",
+    "product-list",
+    "Product browsing list region.",
+  ),
+  productsDeskLampImage: subject(
+    "checkout.products.deskLamp.image",
+    "product-image-prod-desk-lamp",
+    "Desk lamp product image in the browsing surface.",
+  ),
+  productsDeskLampAddButton: subject(
+    "checkout.products.deskLamp.addButton",
+    "product-add-prod-desk-lamp",
+    "Button that adds the desk lamp to the cart.",
+  ),
+  productsNotebookSetAddButton: subject(
+    "checkout.products.notebookSet.addButton",
+    "product-add-prod-notebook-set",
+    "Button that adds the notebook set to the cart.",
+  ),
+  productsCableOrganizerAddButton: subject(
+    "checkout.products.cableOrganizer.addButton",
+    "product-add-prod-cable-organizer",
+    "Button that adds the cable organizer to the cart.",
+  ),
+  cartItems: subject(
+    "checkout.cart.items",
+    "cart-list",
+    "Cart item list for the deterministic cart state.",
+  ),
+  cartDeskLampQuantity: subject(
+    "checkout.cart.deskLamp.quantity",
+    "cart-quantity-prod-desk-lamp",
+    "Desk lamp quantity output in the cart.",
+  ),
+  cartOrderTotals: subject(
+    "checkout.cart.orderTotals",
+    "cart-totals-region",
+    "Order totals landmark beside the cart items.",
+  ),
+  cartContinueToAddress: subject(
+    "checkout.cart.continueToAddress",
+    "continue-to-address",
+    "Button that advances from cart to address.",
+  ),
+  addressFullName: subject(
+    "checkout.address.fullName",
+    "address-full-name",
+    "Shipping recipient full-name field.",
+  ),
+  addressEmail: subject(
+    "checkout.address.email",
+    "address-email",
+    "Shipping contact email field.",
+  ),
+  addressStreet: subject(
+    "checkout.address.street",
+    "address-street",
+    "Shipping street-address field.",
+  ),
+  addressCity: subject(
+    "checkout.address.city",
+    "address-city",
+    "Shipping city field.",
+  ),
+  addressState: subject(
+    "checkout.address.state",
+    "address-state",
+    "Shipping state field.",
+  ),
+  addressPostalCode: subject(
+    "checkout.address.postalCode",
+    "address-postal-code",
+    "Shipping postal-code field.",
+  ),
+  addressContinueToPayment: subject(
+    "checkout.address.continueToPayment",
+    "continue-to-payment",
+    "Button that submits the address and advances to payment.",
+  ),
+  paymentCardholder: subject(
+    "checkout.payment.cardholder",
+    "payment-cardholder",
+    "Cardholder name field.",
+  ),
+  paymentCardNumber: subject(
+    "checkout.payment.cardNumber",
+    "payment-card-number",
+    "Payment card number field.",
+  ),
+  paymentExpiry: subject(
+    "checkout.payment.expiry",
+    "payment-expiry",
+    "Payment card expiry field.",
+  ),
+  paymentSecurityCode: subject(
+    "checkout.payment.securityCode",
+    "payment-security-code",
+    "Payment card security code field.",
+  ),
+  paymentContinueToReview: subject(
+    "checkout.payment.continueToReview",
+    "continue-to-review",
+    "Button that submits payment details and advances to review.",
+  ),
+  reviewShippingSummary: subject(
+    "checkout.review.shippingSummary",
+    "review-shipping-summary",
+    "Submitted shipping-address summary in review.",
+  ),
+  reviewPaymentSummary: subject(
+    "checkout.review.paymentSummary",
+    "review-payment-summary",
+    "Submitted payment summary in review.",
+  ),
+  reviewContent: subject(
+    "checkout.review.content",
+    "checkout-review-content",
+    "Valid review-route content wrapper.",
+  ),
+  reviewOrderSummary: subject(
+    "checkout.review.orderSummary",
+    "review-order-summary",
+    "Final order-item summary in review.",
+  ),
+});
+
+export const CHECKOUT_SUBJECT_LIST = Object.freeze(
+  Object.values(CHECKOUT_SUBJECTS),
+);
+
+export const CHECKOUT_SUBJECT_BY_ID = Object.freeze(
+  Object.fromEntries(CHECKOUT_SUBJECT_LIST.map((item) => [item.id, item])),
+);
+
+export function getCheckoutSubject(subjectId) {
+  return CHECKOUT_SUBJECT_BY_ID[subjectId] ?? null;
+}

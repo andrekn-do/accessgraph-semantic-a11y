@@ -1,0 +1,40 @@
+import { CHECKOUT_BENCHMARK_SEED_IDS } from "./seeds.js";
+
+export const CHECKOUT_PROFILE_GLOBAL = "__ACCESSGRAPH_CHECKOUT_PROFILE__";
+export const CHECKOUT_CLEAN_PROFILE = "checkout-clean-v1";
+export const CHECKOUT_PILOT_PROFILE = "checkout-pilot-001";
+export const CHECKOUT_HARD_PILOT_PROFILE = "checkout-hard-pilot-001";
+
+export const CHECKOUT_PROFILES = Object.freeze({
+  [CHECKOUT_CLEAN_PROFILE]: Object.freeze([]),
+  [CHECKOUT_PILOT_PROFILE]: Object.freeze([
+    "co-sem-001",
+    "co-sem-002",
+  ]),
+  [CHECKOUT_HARD_PILOT_PROFILE]: Object.freeze([
+    "co-sem-004",
+    "co-sem-005",
+  ]),
+});
+
+export function getActiveSeeds(profileId = getConfiguredProfileId()) {
+  const configuredSeedIds = CHECKOUT_PROFILES[profileId] ?? [];
+  return configuredSeedIds.filter((seedId) =>
+    CHECKOUT_BENCHMARK_SEED_IDS.includes(seedId),
+  );
+}
+
+export function hasActiveSeed(activeSeeds, seedId) {
+  return activeSeeds.includes(seedId);
+}
+
+function getConfiguredProfileId() {
+  if (
+    typeof window === "undefined" ||
+    typeof window[CHECKOUT_PROFILE_GLOBAL] !== "string"
+  ) {
+    return "";
+  }
+
+  return window[CHECKOUT_PROFILE_GLOBAL];
+}

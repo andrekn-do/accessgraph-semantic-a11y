@@ -1,0 +1,272 @@
+{
+    "variants":  [
+                     {
+                         "why_semantic":  "The field asks for a street address, but the machine-readable autocomplete purpose says email.",
+                         "expected_state":  {
+                                                "benchmark_state_ids":  [
+                                                                            "CO-S003"
+                                                                        ],
+                                                "routes":  [
+                                                               "/checkout/address"
+                                                           ]
+                                            },
+                         "candidate_type":  "autocomplete-purpose-mismatch",
+                         "mutation_targets":  [
+                                                  {
+                                                      "mutation_property":  "autocomplete",
+                                                      "subject":  "checkout.address.street"
+                                                  }
+                                              ],
+                         "variant_id":  "co-sem-001",
+                         "seeded_behavior":  "Keep the street address field purpose but set autocomplete to email.",
+                         "expected_candidate":  {
+                                                    "selector_hint":  "[data-testid=\"address-street\"]",
+                                                    "candidate_type":  "autocomplete-purpose-mismatch",
+                                                    "autocomplete":  "email",
+                                                    "type":  "autocomplete-purpose-mismatch",
+                                                    "selection_reason":  "control_with_autocomplete_and_purpose_context"
+                                                },
+                         "baseline_behavior":  "Street address field is visibly labeled Street address, uses name streetAddress, and has autocomplete street-address.",
+                         "risk_subjectivity":  "low",
+                         "profile":  "checkout-pilot-001",
+                         "expected_human_judgment":  "violation",
+                         "graph_context_needed":  "not_required",
+                         "expected_evidence":  {
+                                                   "selector_hint":  "[data-testid=\"address-street\"]",
+                                                   "control":  {
+                                                                   "id":  "address-streetAddress",
+                                                                   "name":  "streetAddress"
+                                                               },
+                                                   "attributes":  {
+                                                                      "autocomplete":  "email"
+                                                                  },
+                                                   "bucket":  "form_controls"
+                                               },
+                         "app":  "checkout-flow",
+                         "workflow_state":  "CO-S003 /checkout/address",
+                         "wcag_wai_basis":  [
+                                                {
+                                                    "url":  "https://www.w3.org/WAI/WCAG22/Understanding/identify-input-purpose",
+                                                    "criterion":  "1.3.5 Identify Input Purpose"
+                                                },
+                                                {
+                                                    "url":  "https://www.w3.org/WAI/WCAG22/Techniques/html/H98.html",
+                                                    "technique":  "H98"
+                                                },
+                                                {
+                                                    "failure":  "F107",
+                                                    "url":  "https://www.w3.org/WAI/WCAG22/Techniques/failures/F107"
+                                                }
+                                            ],
+                         "validation_approach":  "Run the Checkout pilot profile focused acquisition, inspect form-control autocomplete evidence, build candidates, and match the street address control candidate."
+                     },
+                     {
+                         "why_semantic":  "The visible button text offers to add a product while the accessible name communicates a remove action.",
+                         "expected_state":  {
+                                                "benchmark_state_ids":  [
+                                                                            "CO-S001"
+                                                                        ],
+                                                "routes":  [
+                                                               "/products"
+                                                           ]
+                                            },
+                         "candidate_type":  "button-label-mismatch",
+                         "mutation_targets":  [
+                                                  {
+                                                      "mutation_property":  "accessible_name",
+                                                      "subject":  "checkout.products.deskLamp.addButton"
+                                                  }
+                                              ],
+                         "variant_id":  "co-sem-002",
+                         "seeded_behavior":  "Keep the visible Add Desk lamp button but override its accessible name to Remove Desk lamp.",
+                         "expected_candidate":  {
+                                                    "candidate_type":  "button-label-mismatch",
+                                                    "selection_reason":  "visible_button_with_label_and_context_evidence",
+                                                    "selector_hint":  "[data-testid=\"product-add-prod-desk-lamp\"]",
+                                                    "type":  "button-label-mismatch",
+                                                    "visible_text":  "Add Desk lamp",
+                                                    "accessible_name":  "Remove Desk lamp"
+                                                },
+                         "baseline_behavior":  "Desk lamp product card has a visible Add Desk lamp button whose accessible name matches the visible text.",
+                         "risk_subjectivity":  "low",
+                         "profile":  "checkout-pilot-001",
+                         "expected_human_judgment":  "violation",
+                         "graph_context_needed":  "helpful_not_required",
+                         "expected_evidence":  {
+                                                   "selector_hint":  "[data-testid=\"product-add-prod-desk-lamp\"]",
+                                                   "attributes":  {
+                                                                      "accessible_name":  "Remove Desk lamp",
+                                                                      "aria_label":  "Remove Desk lamp",
+                                                                      "type":  "button",
+                                                                      "text":  "Add Desk lamp"
+                                                                  },
+                                                   "bucket":  "buttons"
+                                               },
+                         "app":  "checkout-flow",
+                         "workflow_state":  "CO-S001 /products",
+                         "wcag_wai_basis":  [
+                                                {
+                                                    "url":  "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value",
+                                                    "criterion":  "4.1.2 Name, Role, Value"
+                                                },
+                                                {
+                                                    "url":  "https://www.w3.org/WAI/WCAG22/Understanding/label-in-name",
+                                                    "criterion":  "2.5.3 Label in Name"
+                                                },
+                                                {
+                                                    "url":  "https://www.w3.org/WAI/WCAG22/Techniques/general/G208",
+                                                    "technique":  "G208"
+                                                }
+                                            ],
+                         "validation_approach":  "Run the Checkout pilot profile focused acquisition, inspect button evidence on the products route, build candidates, and match the Desk lamp add button candidate."
+                     },
+                     {
+                         "expected_evidence":  {
+                                                   "selector_hint":  "span:nth-of-type(1)",
+                                                   "attributes":  {
+                                                                      "text":  "ZIP code",
+                                                                      "has_inline_color":  "False"
+                                                                  },
+                                                   "bucket":  "visual_cues"
+                                               },
+                         "baseline_behavior":  "Invalid ZIP validation shows visible error and status text in addition to invalid field styling.",
+                         "risk_subjectivity":  "medium",
+                         "expected_human_judgment":  "violation",
+                         "graph_context_needed":  "helpful_not_required",
+                         "expected_candidate":  {
+                                                    "selector_hint":  "span:nth-of-type(1)",
+                                                    "candidate_type":  "color-only-distinction",
+                                                    "selection_reason":  "visible_state_cue_with_color_style_evidence",
+                                                    "type":  "color-only-distinction"
+                                                },
+                         "variant_id":  "co-sem-004",
+                         "why_semantic":  "The triggered missing-ZIP state communicates invalidity through red label/input styling after the non-color validation text and programmatic invalid cues are removed.",
+                         "validation_approach":  "Run the Checkout hard pilot profile focused acquisition, inspect the invalid ZIP visual cue evidence, build candidates, and match the ZIP code color-only candidate in CO-S006. This case is visually sensitive and should be reviewed with screenshot/context evidence.",
+                         "profile":  "checkout-hard-pilot-001",
+                         "expected_state":  {
+                                                "benchmark_state_ids":  [
+                                                                            "CO-S006"
+                                                                        ],
+                                                "routes":  [
+                                                               "/checkout/address"
+                                                           ]
+                                            },
+                         "mutation_targets":  [
+                                                  {
+                                                      "mutation_property":  "non_color_state_cue",
+                                                      "subject":  "checkout.address.postalCode"
+                                                  }
+                                              ],
+                         "wcag_wai_basis":  [
+                                                {
+                                                    "url":  "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+                                                    "criterion":  "1.4.1 Use of Color"
+                                                },
+                                                {
+                                                    "url":  "https://www.w3.org/WAI/WCAG22/Techniques/general/G14.html",
+                                                    "technique":  "G14"
+                                                }
+                                            ],
+                         "visually_sensitive":  true,
+                         "workflow_state":  "CO-S006 /checkout/address invalid ZIP state",
+                         "seeded_behavior":  "In the missing-ZIP validation state, keep the red ZIP label and invalid field styling but suppress the ordinary ZIP error text, form status, live status, aria-invalid, aria-describedby, and data-status invalid cue.",
+                         "candidate_type":  "color-only-distinction",
+                         "app":  "checkout-flow"
+                     },
+                     {
+                         "why_semantic":  "Keyboard traversal reaches Card number before Cardholder name even though the visible payment workflow presents Cardholder name first.",
+                         "expected_state":  {
+                                                "benchmark_state_ids":  [
+                                                                            "CO-S004"
+                                                                        ],
+                                                "routes":  [
+                                                               "/checkout/payment"
+                                                           ]
+                                            },
+                         "candidate_type":  "illogical-focus-order",
+                         "mutation_targets":  [
+                                                  {
+                                                      "mutation_property":  "focus_order",
+                                                      "subject":  "checkout.payment.cardNumber"
+                                                  }
+                                              ],
+                         "variant_id":  "co-sem-005",
+                         "seeded_behavior":  "In the payment form, render Card number before Cardholder name in DOM and keyboard traversal while preserving the visual order where Cardholder name appears before Card number. Do not use positive tabindex.",
+                         "expected_candidate":  {
+                                                    "selector_hint":  "input#payment-cardNumber",
+                                                    "candidate_type":  "illogical-focus-order",
+                                                    "selection_reason":  "observed_focus_traversal_differs_from_visual_order",
+                                                    "type":  "illogical-focus-order"
+                                                },
+                         "baseline_behavior":  "Payment fields follow the visible workflow order: Cardholder name, Card number, Expiry, Security code, then Continue to review.",
+                         "risk_subjectivity":  "low",
+                         "profile":  "checkout-hard-pilot-001",
+                         "expected_human_judgment":  "violation",
+                         "graph_context_needed":  "not_required",
+                         "expected_evidence":  {
+                                                   "selector_hint":  "input#payment-cardNumber",
+                                                   "primary_evidence_key":  "focus_traversal",
+                                                   "attributes":  {
+                                                                      "dom_order_index":  2,
+                                                                      "type":  "text",
+                                                                      "tag":  "input"
+                                                                  },
+                                                   "bucket":  "focusables"
+                                               },
+                         "app":  "checkout-flow",
+                         "workflow_state":  "CO-S004 /checkout/payment",
+                         "wcag_wai_basis":  [
+                                                {
+                                                    "url":  "https://www.w3.org/WAI/WCAG22/Understanding/focus-order",
+                                                    "criterion":  "2.4.3 Focus Order"
+                                                }
+                                            ],
+                         "validation_approach":  "Run the Checkout hard pilot profile focused acquisition, inspect focus traversal and focusable evidence on the payment route, build candidates, and match the Card number traversal candidate."
+                     }
+                 ],
+    "description":  "Developer fixture registry for the standalone Checkout benchmark foundation. These pilot fixtures are not accepted dataset cases.",
+    "schema_version":  "benchmark-case-registry-v1",
+    "benchmark_generation":  "controlled-local-spas",
+    "seeded_configurations":  [
+                                  {
+                                      "desired_activation":  "benchmark_runner_profile",
+                                      "current_activation_status":  "focused_runner_runtime_profile_injection_supported",
+                                      "description":  "Developer fixture profile containing the first two retained Checkout pilot seeds.",
+                                      "configuration_id":  "checkout-pilot-001",
+                                      "baseline_configuration":  "clean",
+                                      "individual_seed_activation_role":  "debugging_and_focused_validation",
+                                      "seed_ids":  [
+                                                       "co-sem-001",
+                                                       "co-sem-002"
+                                                   ],
+                                      "intended_use":  "developer_fixture_not_accepted_dataset",
+                                      "preserves_workflow_routes":  true,
+                                      "app":  "checkout-flow",
+                                      "status":  "implemented_pilot_fixture",
+                                      "planned_seed_count":  2
+                                  },
+                                  {
+                                      "desired_activation":  "benchmark_runner_profile",
+                                      "current_activation_status":  "focused_runner_runtime_profile_injection_supported",
+                                      "description":  "Developer fixture profile containing the retained Checkout color-only and focus-order pilot seeds.",
+                                      "configuration_id":  "checkout-hard-pilot-001",
+                                      "baseline_configuration":  "clean",
+                                      "individual_seed_activation_role":  "debugging_and_focused_validation",
+                                      "seed_ids":  [
+                                                       "co-sem-004",
+                                                       "co-sem-005"
+                                                   ],
+                                      "intended_use":  "developer_fixture_not_accepted_dataset",
+                                      "preserves_workflow_routes":  true,
+                                      "app":  "checkout-flow",
+                                      "status":  "implemented_pilot_fixture",
+                                      "planned_seed_count":  2
+                                  }
+                              ],
+    "notes":  [
+                  "Runtime profile membership is owned by the SPA benchmark layer, not this registry.",
+                  "The clean runtime profile is intentionally not listed as a scoreable seeded configuration.",
+                  "Pilot fixtures are development smoke tests only and do not count toward accepted dataset totals.",
+                  "Ground-truth fields are for scoring/evaluation only and must stay out of crawler input, runtime behavior, and model prompts."
+              ]
+}

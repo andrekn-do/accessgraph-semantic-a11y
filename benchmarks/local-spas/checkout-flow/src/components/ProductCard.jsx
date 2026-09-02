@@ -1,0 +1,53 @@
+import { MAX_QUANTITY } from "../data/fixtures.js";
+import { formatCurrency } from "../state/cartStore.js";
+
+export function ProductCard({
+  product,
+  quantity,
+  productEffects = {},
+  onAdd,
+}) {
+  const isAtMax = quantity >= MAX_QUANTITY;
+  const addButtonAccessibleName =
+    product.id === "prod-desk-lamp"
+      ? productEffects.deskLampAddButtonAccessibleName
+      : undefined;
+
+  return (
+    <li
+      className="product-card"
+      data-testid={`product-${product.id}`}
+      aria-labelledby={`product-title-${product.id}`}
+    >
+      {product.imageSrc ? (
+        <img
+          className="product-image"
+          src={product.imageSrc}
+          alt={product.imageAlt}
+          width="72"
+          height="72"
+          data-testid={`product-image-${product.id}`}
+        />
+      ) : null}
+      <div className="product-copy">
+        <p className="product-category">{product.category}</p>
+        <h2 id={`product-title-${product.id}`}>{product.name}</h2>
+        <p className="product-price">{formatCurrency(product.priceCents)}</p>
+        <p className="product-cart-state" data-testid={`product-quantity-${product.id}`}>
+          {quantity === 0
+            ? "Not in cart"
+            : `In cart: ${quantity} ${quantity === 1 ? "item" : "items"}`}
+        </p>
+      </div>
+      <button
+        type="button"
+        className="secondary-action"
+        aria-label={addButtonAccessibleName}
+        data-testid={`product-add-${product.id}`}
+        onClick={() => onAdd(product.id)}
+      >
+        {isAtMax ? `${product.name} at maximum` : `Add ${product.name}`}
+      </button>
+    </li>
+  );
+}

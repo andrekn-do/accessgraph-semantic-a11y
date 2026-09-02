@@ -1,0 +1,14 @@
+{
+    "version":  "0.0.0-step3",
+    "dataset_id":  "accessgraph-controlled-local-spa-benchmark",
+    "description":  "Dataset manifest skeleton for the standalone controlled benchmark. Step 3 migrates developer fixtures only and has no accepted batches.",
+    "accepted_batches":  [
+
+                         ],
+    "registry_path":  "benchmarks/registry/benchmark-case-registry.json",
+    "notes":  [
+                  "Dataset membership is distinct from acquisition/profile fixtures.",
+                  "Individual cases count toward the final dataset only after researcher acceptance and inclusion in an accepted manifest batch.",
+                  "Developer pilot validation runs must not be added as accepted final batches."
+              ]
+}
