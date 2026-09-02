@@ -1,0 +1,11 @@
+# AccessGraph Documentation
+
+This directory documents the standalone AccessGraph pipeline.
+
+- [Project Context](architecture/accessgraph-project-context.md)
+- [Application Configuration](architecture/app-config.md)
+- [Full Crawl Flow](architecture/full-crawl-flow.md)
+- [Run Metadata](architecture/run-metadata.md)
+- [Semantic Candidate Builder](candidates/semantic-candidate-builder.md)
+- [Model Judgment Reference](confirmation/confirmation-reference.md)
+- [Developer Report Reference](reporting/developer-report-reference.md)

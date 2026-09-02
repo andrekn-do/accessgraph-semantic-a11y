@@ -1,0 +1,130 @@
+[
+  {
+    "category": "Semantic",
+    "violation_name": "image-alt-not-descriptive",
+    "description": "Inaccurate or misleading alternative text that fails to describe the purpose of the image.",
+    "guidelines": "1.1.1",
+    "impact": "Critical",
+    "supplementary_information": "Image"
+  },
+  {
+    "category": "Semantic",
+    "violation_name": "video-captions-not-descriptive",
+    "description": "Inaccurate video captions.",
+    "guidelines": "1.2.1, 1.2.3",
+    "impact": "Critical",
+    "supplementary_information": "Video"
+  },
+  {
+    "category": "Semantic",
+    "violation_name": "lang-mismatch",
+    "description": "Page language attribute does not match the actual language of the content.",
+    "guidelines": "3.1.1",
+    "impact": "Serious",
+    "supplementary_information": ""
+  },
+  {
+    "category": "Semantic",
+    "violation_name": "missing-lang-tag",
+    "description": "Sections in different languages lack appropriate lang attributes.",
+    "guidelines": "3.1.2",
+    "impact": "Serious",
+    "supplementary_information": ""
+  },
+  {
+    "category": "Semantic",
+    "violation_name": "link-text-mismatch",
+    "description": "Links fail to convey their purpose or are ambiguous.",
+    "guidelines": "2.4.4, 2.4.9",
+    "impact": "Serious",
+    "supplementary_information": ""
+  },
+  {
+    "category": "Semantic",
+    "violation_name": "button-label-mismatch",
+    "description": "Buttons labels are unclear or fail to specify their purpose.",
+    "guidelines": "4.1.2, 2.5.3",
+    "impact": "Critical",
+    "supplementary_information": ""
+  },
+  {
+    "category": "Semantic",
+    "violation_name": "form-label-mismatch",
+    "description": "Forms elements have unclear or incorrect labels.",
+    "guidelines": "3.3.2",
+    "impact": "Critical",
+    "supplementary_information": "Form context (e.g., surrounding text, instructions)"
+  },
+  {
+    "category": "Semantic",
+    "violation_name": "ambiguous-heading",
+    "description": "Headings are vague, repetitive, or fail to describe the content.",
+    "guidelines": "2.4.6, 2.4.10",
+    "impact": "Moderate",
+    "supplementary_information": ""
+  },
+  {
+    "category": "Semantic",
+    "violation_name": "incorrect-semantic-tag",
+    "description": "A non-semantic tag (e.g., div or span) is used instead of a proper semantic element (e.g., header, nav, main).",
+    "guidelines": "1.3.1",
+    "impact": "Serious",
+    "supplementary_information": "Document structure (other headings, section context)"
+  },
+  {
+    "category": "Semantic",
+    "violation_name": "landmark-structural-violation",
+    "description": "Landmarks or ARIA roles are misused, such as having multiple main elements, nesting landmarks, or failing to label multiple nav regions properly.",
+    "guidelines": "1.3.6",
+    "impact": "Serious",
+    "supplementary_information": ""
+  },
+  {
+    "category": "Semantic",
+    "violation_name": "landmark-purpose-mismatch",
+    "description": "A landmark or ARIA role does not match its actual purpose or placement, such as labeling a <nav> in the header as \"Footer navigation.\"",
+    "guidelines": "1.3.6",
+    "impact": "Serious",
+    "supplementary_information": "Document structure and context around the landmark"
+  },
+  {
+    "category": "Semantic",
+    "violation_name": "page-title-not-descriptive",
+    "description": "Page title fails to describe the content or purpose of the page, making navigation difficult.",
+    "guidelines": "2.4.2",
+    "impact": "Serious",
+    "supplementary_information": "Page content and purpose"
+  },
+  {
+    "category": "Semantic",
+    "violation_name": "autocomplete-purpose-mismatch",
+    "description": "Input field uses an autocomplete attribute that does not accurately reflect the field's actual purpose, potentially misleading assistive technologies.",
+    "guidelines": "1.3.5",
+    "impact": "Serious",
+    "supplementary_information": "Form"
+  },
+  {
+    "category": "Semantic",
+    "violation_name": "color-only-distinction",
+    "description": "Visual information is conveyed using color alone without additional indicators like text, shape, or pattern, making it inaccessible to users with color vision deficiencies.",
+    "guidelines": "1.4.1",
+    "impact": "Serious",
+    "supplementary_information": "Visual"
+  },
+  {
+    "category": "Semantic",
+    "violation_name": "illogical-focus-order",
+    "description": "Focusable elements receive focus in an order that does not match the visual or logical reading sequence, potentially confusing keyboard users.",
+    "guidelines": "2.4.3",
+    "impact": "Serious",
+    "supplementary_information": "Navigation"
+  },
+  {
+    "category": "Semantic",
+    "violation_name": "label-name-mismatch",
+    "description": "The accessible name for control does not include the visible label text, which may confuse users relying on speech input or screen readers.",
+    "guidelines": "2.5.3",
+    "impact": "Serious",
+    "supplementary_information": "Input"
+  }
+]

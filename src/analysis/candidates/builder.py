@@ -1,0 +1,96 @@
+"""Build offline semantic candidate records from completed crawl artifacts."""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Callable
+
+from .candidate_graph_context import build_candidate_graph_context
+from .models import RunArtifacts, RunState
+from .run_reader import load_run_artifacts
+from .taxonomy import SUPPORTED_CANDIDATE_TYPES, require_supported_candidate_type
+from .writer import write_candidate_outputs
+from .rules.ambiguous_heading import build_ambiguous_heading_candidates
+from .rules.autocomplete_purpose_mismatch import build_autocomplete_purpose_candidates
+from .rules.button_label_mismatch import build_button_label_candidates
+from .rules.color_only_distinction import build_color_only_distinction_candidates
+from .rules.form_label_mismatch import build_form_label_candidates
+from .rules.illogical_focus_order import build_illogical_focus_order_candidates
+from .rules.image_alt_not_descriptive import build_image_alt_candidates
+from .rules.landmark_purpose_mismatch import build_landmark_purpose_candidates
+from .rules.lang_mismatch import build_lang_mismatch_candidates
+from .rules.link_text_mismatch import build_link_text_candidates
+from .rules.page_title_not_descriptive import build_page_title_candidates
+
+CandidateRule = Callable[[RunArtifacts, RunState, dict[str, object]], list[dict[str, object]]]
+
+_RULES: dict[str, CandidateRule] = {
+  "image-alt-not-descriptive": build_image_alt_candidates,
+  "lang-mismatch": build_lang_mismatch_candidates,
+  "button-label-mismatch": build_button_label_candidates,
+  "link-text-mismatch": build_link_text_candidates,
+  "page-title-not-descriptive": build_page_title_candidates,
+  "form-label-mismatch": build_form_label_candidates,
+  "autocomplete-purpose-mismatch": build_autocomplete_purpose_candidates,
+  "ambiguous-heading": build_ambiguous_heading_candidates,
+  "landmark-purpose-mismatch": build_landmark_purpose_candidates,
+  "color-only-distinction": build_color_only_distinction_candidates,
+  "illogical-focus-order": build_illogical_focus_order_candidates,
+}
+
+
+@dataclass(frozen=True)
+class CandidateBuildSummary:
+  run_dir: Path
+  output_dir: Path
+  manifest: dict[str, object]
+
+
+def build_semantic_candidates(
+  run_dir: Path,
+  *,
+  candidate_types: list[str] | tuple[str, ...] | None = None,
+) -> CandidateBuildSummary:
+  run = load_run_artifacts(run_dir)
+  requested_types = tuple(
+    require_supported_candidate_type(candidate_type)
+    for candidate_type in (candidate_types or SUPPORTED_CANDIDATE_TYPES)
+  )
+
+  candidates: list[dict[str, object]] = []
+  no_available_evidence = 0
+  for state in run.states:
+    graph_context = build_candidate_graph_context(run, state)
+    for candidate_type in requested_types:
+      rule = _RULES[candidate_type]
+      records = rule(run, state, graph_context)
+      if not records:
+        no_available_evidence += 1
+      candidates.extend(records)
+
+  candidates.sort(
+    key=lambda candidate: (
+      str(candidate.get("candidate_type") or ""),
+      str(candidate.get("state_id") or ""),
+      str(candidate.get("candidate_id") or ""),
+    )
+  )
+
+  skipped = {
+    "missing_accessibility_context": run.missing_accessibility_context,
+    "unsupported_schema_version": run.unsupported_schema_version,
+    "no_available_evidence": no_available_evidence,
+  }
+  manifest = write_candidate_outputs(
+    run_dir=run.run_dir,
+    candidates=candidates,
+    skipped=skipped,
+    states_seen=len(run.states) + run.missing_accessibility_context + run.unsupported_schema_version,
+    accessibility_context_seen=len(run.states),
+  )
+  return CandidateBuildSummary(
+    run_dir=run.run_dir,
+    output_dir=run.run_dir / "candidates",
+    manifest=manifest,
+  )
