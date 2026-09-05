@@ -141,6 +141,81 @@ def test_image_alt_candidate_requires_present_text_alternative(tmp_path):
   assert summary.manifest["counts"]["total_candidates"] == 0
 
 
+def test_language_of_parts_ignores_page_language_scope_samples(tmp_path):
+  payload = _semantic_payload()
+  payload["language_samples"] = [
+    {
+      **_element(
+        "e_html_lang",
+        tag="html",
+        selector="html",
+        text="Checkout page with ordinary English content",
+        raw_html='<html lang="en">Checkout page with ordinary English content</html>',
+      ),
+      "kind": "language_sample",
+      "xpath": "/html[1]",
+      "language_text": "Checkout page with ordinary English content",
+      "word_count": 6,
+      "root_lang": "en",
+      "body_lang": "",
+      "page_lang": "en",
+      "local_lang": "en",
+      "ancestor_lang": "",
+      "effective_lang": "en",
+    },
+    {
+      **_element(
+        "e_body_lang",
+        tag="body",
+        selector="body:nth-of-type(1)",
+        text="Checkout body with ordinary English content",
+        raw_html='<body lang="en">Checkout body with ordinary English content</body>',
+      ),
+      "kind": "language_sample",
+      "xpath": "/html[1]/body[1]",
+      "language_text": "Checkout body with ordinary English content",
+      "word_count": 6,
+      "root_lang": "en",
+      "body_lang": "en",
+      "page_lang": "en",
+      "local_lang": "en",
+      "ancestor_lang": "",
+      "effective_lang": "en",
+    },
+  ]
+  payload["page"]["body_lang"] = "en"
+  payload["page"]["page_lang"] = "en"
+  run_dir = _make_run(tmp_path)
+  _write_state(run_dir, "state_0000", accessibility_context=payload)
+  _write_graph(run_dir, ["state_0000"])
+
+  language_parts_summary = build_semantic_candidates(
+    run_dir,
+    candidate_types=["language-of-parts-mismatch"],
+  )
+  assert language_parts_summary.manifest["counts"]["total_candidates"] == 0
+
+  lang_summary = build_semantic_candidates(run_dir, candidate_types=["lang-mismatch"])
+  assert lang_summary.manifest["counts"]["total_candidates"] == 1
+
+
+def test_language_of_parts_requires_explicit_descendant_local_language(tmp_path):
+  payload = _semantic_payload()
+  payload["language_samples"] = [
+    _language_sample("e_plain_text", tag="p", selector="p#plain", text="sehr interessant", local_lang=""),
+    _language_sample("e_local_lang", tag="span", selector="span#local-lang", text="sehr interessant", local_lang="fr"),
+  ]
+  run_dir = _make_run(tmp_path)
+  _write_state(run_dir, "state_0000", accessibility_context=payload)
+  _write_graph(run_dir, ["state_0000"])
+
+  summary = build_semantic_candidates(run_dir, candidate_types=["language-of-parts-mismatch"])
+  records = _read_jsonl(summary.output_dir / "candidates.jsonl")
+
+  assert summary.manifest["counts"]["total_candidates"] == 1
+  assert records[0]["evidence"]["primary"]["language_sample"]["selector"] == "span#local-lang"
+
+
 def _make_run(tmp_path: Path) -> Path:
   run_dir = tmp_path / "20260429_120000"
   run_dir.mkdir()
@@ -314,6 +389,42 @@ def _element(
     "context": {"nearby_text": "Nearby context", "parent_text": "Parent context", "section_heading": "Evidence section"},
     "raw_html": raw_html or f"<{tag} id='{element_id}'>{text}</{tag}>",
   }
+
+
+def _language_sample(
+  element_id: str,
+  *,
+  tag: str,
+  selector: str,
+  text: str,
+  local_lang: str,
+) -> dict[str, object]:
+  raw_html = (
+    f'<{tag} id="{element_id}" lang="{local_lang}">{text}</{tag}>'
+    if local_lang
+    else f'<{tag} id="{element_id}">{text}</{tag}>'
+  )
+  sample = _element(
+    element_id,
+    tag=tag,
+    selector=selector,
+    text=text,
+    raw_html=raw_html,
+  )
+  sample.update(
+    {
+      "kind": "language_sample",
+      "language_text": text,
+      "word_count": len(text.split()),
+      "root_lang": "en",
+      "body_lang": "",
+      "page_lang": "en",
+      "local_lang": local_lang,
+      "ancestor_lang": "",
+      "effective_lang": local_lang or "en",
+    }
+  )
+  return sample
 
 
 def _heading() -> dict[str, object]:

@@ -268,6 +268,8 @@ def test_extract_accessibility_context_uses_refined_accessibility_context_schema
     }
     assert first["page"]["html_lang"] == "en"
     assert first["page"]["document_lang"] == "en"
+    assert first["page"]["page_lang"] == "en"
+    assert first["page"]["body_lang"] is None
     assert len(first["page"]["body_text_sample"]) <= EXTRACTION_LIMITS["max_text_length"]
     assert first["extraction_metadata"]["status"] == "success"
     assert first["extraction_metadata"]["truncated"] is False
@@ -307,6 +309,62 @@ def test_extract_accessibility_context_uses_refined_accessibility_context_schema
     assert first["focusables"]
     assert first["focus_order"][0]["order"] == 1
     assert not _contains_forbidden_key(first)
+
+  asyncio.run(_with_chromium(run))
+
+
+def test_extract_accessibility_context_separates_page_and_local_language_scopes(tmp_path):
+  async def run(browser):
+    page = await browser.new_page()
+    try:
+      await page.set_content(
+        """
+        <!doctype html>
+        <html lang="en">
+          <head><title>Language scope fixture</title></head>
+          <body lang="en">
+            <main>
+              <h1>Language evidence</h1>
+              <p id="plain">sehr interessant ohne lokale Deklaration</p>
+              <p>
+                Mixed copy
+                <span id="local-lang" lang="fr">sehr interessant</span>
+              </p>
+            </main>
+          </body>
+        </html>
+        """,
+        wait_until="domcontentloaded",
+      )
+
+      payload = await extract_accessibility_context(
+        page,
+        state_id="state_0000",
+        screenshot_path=tmp_path / "screenshot.png",
+      )
+    finally:
+      await page.close()
+
+    assert payload["page"]["html_lang"] == "en"
+    assert payload["page"]["body_lang"] == "en"
+    assert payload["page"]["page_lang"] == "en"
+
+    language_samples = payload["language_samples"]
+    assert not any(sample.get("tag") in {"html", "body"} for sample in language_samples)
+    assert any(
+      sample.get("selector") == "span#local-lang"
+      and sample.get("local_lang") == "fr"
+      and sample.get("ancestor_lang") == ""
+      and sample.get("effective_lang") == "fr"
+      for sample in language_samples
+    )
+    assert any(
+      sample.get("selector") == "p#plain"
+      and sample.get("local_lang") == ""
+      and sample.get("ancestor_lang") == ""
+      and sample.get("effective_lang") == "en"
+      for sample in language_samples
+    )
 
   asyncio.run(_with_chromium(run))
 

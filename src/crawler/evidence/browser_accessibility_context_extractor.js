@@ -784,9 +784,14 @@
   const rootLang = document.documentElement.getAttribute('lang')
     || document.documentElement.getAttribute('xml:lang')
     || '';
+  const bodyLang = document.body
+    ? (document.body.getAttribute('lang') || document.body.getAttribute('xml:lang') || '')
+    : '';
+  const pageLang = rootLang || bodyLang;
+  const isPageLanguageScopeElement = (el) => el === document.documentElement || el === document.body;
   const nearestAncestorLang = (el) => {
     let current = el.parentElement;
-    while (current && current !== document.documentElement) {
+    while (current && current !== document.documentElement && current !== document.body) {
       const value = current.getAttribute('lang') || current.getAttribute('xml:lang') || '';
       if (value) return value;
       current = current.parentElement;
@@ -800,6 +805,7 @@
     '[lang]', '[xml\\:lang]'
   ].join(',');
   const languageSamples = visibleMatches(languageSampleSelector)
+    .filter((el) => !isPageLanguageScopeElement(el))
     .map((el) => {
       const languageText = textOf(el.innerText || el.textContent || '');
       const localLang = attr(el, 'lang') || attr(el, 'xml:lang') || '';
@@ -809,9 +815,11 @@
         language_text: languageText,
         word_count: languageText ? languageText.split(/\s+/).filter(Boolean).length : 0,
         root_lang: rootLang,
+        body_lang: bodyLang,
+        page_lang: pageLang,
         local_lang: localLang,
         ancestor_lang: ancestorLang,
-        effective_lang: localLang || ancestorLang || rootLang
+        effective_lang: localLang || ancestorLang || pageLang
       };
     })
     .filter((item) => item.language_text && item.word_count >= 2);
@@ -880,8 +888,10 @@
     page: {
       url: document.location.href,
       title: document.title,
-      document_lang: document.documentElement.lang || '',
+      document_lang: document.documentElement.lang || pageLang || '',
       html_lang: document.documentElement.getAttribute('lang'),
+      body_lang: bodyLang || null,
+      page_lang: pageLang,
       body_text_sample: textOf(bodyText),
       body_text_length: bodyText.length
     },

@@ -42,8 +42,10 @@ def build_lang_mismatch_candidates(
 
   html_lang = truncate_text(page.get("html_lang"))
   document_lang = truncate_text(page.get("document_lang"))
+  body_lang = truncate_text(page.get("body_lang"))
+  page_lang = truncate_text(page.get("page_lang"))
   body_text_sample = truncate_text(page.get("body_text_sample"))
-  if not (html_lang or document_lang):
+  if not (html_lang or document_lang or body_lang or page_lang):
     return []
   if not body_text_sample:
     return []
@@ -68,6 +70,8 @@ def build_lang_mismatch_candidates(
           "language_declaration": {
             "html_lang": html_lang,
             "document_lang": document_lang,
+            "body_lang": body_lang,
+            "page_lang": page_lang,
           },
           "body_text_sample": body_text_sample,
           "body_text_length": _body_text_length(page.get("body_text_length")),
@@ -91,6 +95,8 @@ def _compact_page(page: dict[str, Any], state: RunState) -> dict[str, object]:
     "title": truncate_text(page.get("title")),
     "document_lang": truncate_text(page.get("document_lang")),
     "html_lang": truncate_text(page.get("html_lang")),
+    "body_lang": truncate_text(page.get("body_lang")),
+    "page_lang": truncate_text(page.get("page_lang")),
     "body_text_sample": truncate_text(page.get("body_text_sample")),
     "body_text_length": _body_text_length(page.get("body_text_length")),
   }
@@ -129,6 +135,8 @@ def _lang_mismatch_context(
         "html_lang": truncate_text(page.get("html_lang"), max_length=80),
         "document_lang": truncate_text(page.get("document_lang"), max_length=80),
         "xml_lang": truncate_text(page.get("xml_lang"), max_length=80),
+        "body_lang": truncate_text(page.get("body_lang"), max_length=80),
+        "page_lang": truncate_text(page.get("page_lang"), max_length=80),
         "title": truncate_text(page.get("title") or state.metadata.get("title")),
         "route": _state_route(page, state),
       }
@@ -210,6 +218,8 @@ def _representative_text_samples(samples: list[dict[str, Any]]) -> list[dict[str
       "declared_language_scope": _compact_non_empty(
         {
           "root_lang": truncate_text(sample.get("root_lang"), max_length=80),
+          "body_lang": truncate_text(sample.get("body_lang"), max_length=80),
+          "page_lang": truncate_text(sample.get("page_lang"), max_length=80),
           "local_lang": truncate_text(sample.get("local_lang"), max_length=80),
           "ancestor_lang": truncate_text(sample.get("ancestor_lang"), max_length=80),
           "effective_declared_lang": truncate_text(
@@ -309,6 +319,8 @@ def _declared_language_source(sample: dict[str, Any]) -> str:
     return "ancestor"
   if truncate_text(sample.get("root_lang"), max_length=80):
     return "root"
+  if truncate_text(sample.get("page_lang"), max_length=80):
+    return "page"
   if truncate_text(sample.get("effective_lang"), max_length=80):
     return "effective"
   return ""

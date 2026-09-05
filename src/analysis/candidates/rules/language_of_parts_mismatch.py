@@ -29,6 +29,8 @@ def build_language_of_parts_mismatch_candidates(
   for sample in evidence_items(state, "language_samples"):
     if not is_visible(sample):
       continue
+    if _is_page_language_scope_sample(sample):
+      continue
     text = first_present_text(sample, ("language_text", "text"))
     local_lang = truncate_text(sample.get("local_lang"), max_length=80)
     if not text or not local_lang:
@@ -74,8 +76,27 @@ def _compact_language_sample(sample: dict[str, Any]) -> dict[str, object]:
     "local_lang": truncate_text(sample.get("local_lang"), max_length=80),
     "ancestor_lang": truncate_text(sample.get("ancestor_lang"), max_length=80),
     "root_lang": truncate_text(sample.get("root_lang"), max_length=80),
+    "body_lang": truncate_text(sample.get("body_lang"), max_length=80),
+    "page_lang": truncate_text(sample.get("page_lang"), max_length=80),
     "effective_lang": truncate_text(sample.get("effective_lang"), max_length=80),
   }
+
+
+def _is_page_language_scope_sample(sample: dict[str, Any]) -> bool:
+  tag = truncate_text(sample.get("tag"), max_length=30).casefold()
+  selector = truncate_text(sample.get("selector"), max_length=240).casefold()
+  xpath = truncate_text(sample.get("xpath"), max_length=240).casefold()
+  if tag in {"html", "body"}:
+    return True
+  if _is_page_language_scope_selector(selector):
+    return True
+  return xpath in {"/html[1]", "/html[1]/body[1]"}
+
+
+def _is_page_language_scope_selector(selector: str) -> bool:
+  return selector in {"html", "body"} or selector.startswith(
+    ("html#", "html.", "html[", "html:", "body#", "body.", "body[", "body:")
+  )
 
 
 def _build_language_of_parts_context(sample: dict[str, Any]) -> dict[str, object]:
@@ -87,6 +108,8 @@ def _build_language_of_parts_context(sample: dict[str, Any]) -> dict[str, object
       "local_lang": truncate_text(sample.get("local_lang"), max_length=80),
       "ancestor_lang": truncate_text(sample.get("ancestor_lang"), max_length=80),
       "root_lang": truncate_text(sample.get("root_lang"), max_length=80),
+      "body_lang": truncate_text(sample.get("body_lang"), max_length=80),
+      "page_lang": truncate_text(sample.get("page_lang"), max_length=80),
       "effective_lang": truncate_text(sample.get("effective_lang"), max_length=80),
     },
     "passage_text_evidence": {
