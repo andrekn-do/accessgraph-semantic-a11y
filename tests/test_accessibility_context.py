@@ -218,6 +218,13 @@ def test_extract_accessibility_context_uses_refined_accessibility_context_schema
                 <span id="button-desc" hidden>Hidden button description</span>
                 <button type="button" aria-describedby="button-desc">Save profile</button>
               </form>
+              <button type="button" aria-expanded="false" aria-controls="details-panel">Details</button>
+              <div id="details-panel" hidden>Hidden details panel</div>
+              <table>
+                <caption>Order lines</caption>
+                <tr><th id="product">Product</th><th id="price">Price</th></tr>
+                <tr><td headers="product">Desk lamp</td><td headers="price">EUR 39</td></tr>
+              </table>
               <a href="/docs">Docs link</a>
               <img alt="Planning board" width="20" height="20"
                    src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==">
@@ -288,6 +295,15 @@ def test_extract_accessibility_context_uses_refined_accessibility_context_schema
     assert any(control.get("label") == "Email address" for control in first["form_controls"])
     assert any(item.get("kind") == "form" for item in first["forms"])
     assert any(item.get("kind") == "video" for item in first["videos"])
+    details_button = _first_with_text(first["buttons"], "Details")
+    assert details_button["aria_expanded"] == "false"
+    assert details_button["aria_controls"] == "details-panel"
+    assert any(cue["cue_attributes"].get("aria_expanded") == "false" for cue in first["visual_cues"])
+    table = first["tables"][0]
+    assert table["caption"] == "Order lines"
+    assert table["header_count"] == 2
+    assert table["data_cells"][0]["headers_all_resolved"] is True
+    assert table["data_cells"][0]["associated_headers"][0]["text"] == "Product"
     assert first["focusables"]
     assert first["focus_order"][0]["order"] == 1
     assert not _contains_forbidden_key(first)

@@ -28,6 +28,11 @@ ALLOWED_PRIMARY_EVIDENCE_KEYS = {
   "landmark",
   "landmark_structure",
   "link",
+  "widget",
+  "semantic_element",
+  "aria_state",
+  "table",
+  "error_message",
   "language_sample",
   "positive_tabindex_focusables",
   "page",
@@ -537,6 +542,16 @@ def _matched_evidence(run_states: list[Any], expected_evidence: dict[str, Any]) 
           "tabindex": item.get("tabindex"),
           "tabindex_value": item.get("tabindex_value"),
           "dom_order_index": item.get("dom_order_index"),
+          "aria_controls": item.get("aria_controls"),
+          "aria_expanded": item.get("aria_expanded"),
+          "aria_selected": item.get("aria_selected"),
+          "aria_checked": item.get("aria_checked"),
+          "aria_pressed": item.get("aria_pressed"),
+          "checked": item.get("checked"),
+          "selected": item.get("selected"),
+          "caption": item.get("caption"),
+          "header_count": item.get("header_count"),
+          "data_cell_count": item.get("data_cell_count"),
         }
       )
   return matches
@@ -609,6 +624,16 @@ def _matched_candidates(
         "tabindex": primary_element.get("tabindex"),
         "tabindex_value": primary_element.get("tabindex_value"),
         "dom_order_index": primary_element.get("dom_order_index"),
+        "aria_controls": primary_element.get("aria_controls"),
+        "aria_expanded": primary_element.get("aria_expanded"),
+        "aria_selected": primary_element.get("aria_selected"),
+        "aria_checked": primary_element.get("aria_checked"),
+        "aria_pressed": primary_element.get("aria_pressed"),
+        "checked": primary_element.get("checked"),
+        "selected": primary_element.get("selected"),
+        "caption": primary_element.get("caption"),
+        "header_count": primary_element.get("header_count"),
+        "data_cell_count": primary_element.get("data_cell_count"),
       }
     )
   return matches
@@ -717,6 +742,7 @@ def _candidate_primary_key(expected_evidence: dict[str, Any]) -> str:
     "visual_cues": "visual_cue",
     "focusables": "positive_tabindex_focusables",
     "focus_traversal": "focus_traversal",
+    "tables": "table",
   }.get(bucket, "")
 
 

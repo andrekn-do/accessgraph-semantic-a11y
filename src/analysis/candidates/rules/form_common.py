@@ -253,7 +253,15 @@ def compact_form_control(control: dict[str, Any]) -> dict[str, object]:
     "disabled": bool(control.get("disabled")),
     "readonly": bool(control.get("readonly")),
     "aria_invalid": control.get("aria_invalid"),
+    "aria_controls": control.get("aria_controls"),
+    "aria_expanded": control.get("aria_expanded"),
+    "aria_selected": control.get("aria_selected"),
+    "aria_checked": control.get("aria_checked"),
+    "aria_pressed": control.get("aria_pressed"),
     "invalid": bool(control.get("invalid")),
+    "native_validity": control.get("native_validity") if isinstance(control.get("native_validity"), dict) else {},
+    "checked": control.get("checked"),
+    "selected": control.get("selected"),
     "has_value": bool(control.get("has_value")),
   }
 
@@ -325,6 +333,7 @@ def build_form_label_context(state: RunState, evidence: FormControlEvidence) -> 
       "disabled": bool(control.get("disabled")),
       "readonly": bool(control.get("readonly")),
       "aria_invalid": control.get("aria_invalid"),
+      "native_validity": control.get("native_validity") if isinstance(control.get("native_validity"), dict) else {},
       "value_state": _value_state(control),
     },
     "labeling": {

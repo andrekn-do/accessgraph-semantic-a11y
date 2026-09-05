@@ -4,6 +4,8 @@ from collections.abc import Mapping
 from dataclasses import dataclass
 from typing import Any
 
+from src.analysis.candidates.taxonomy import SUPPORTED_CANDIDATE_TYPES
+
 from .models import (
   CONTEXT_MODE_ADAPTIVE,
   CONTEXT_MODE_GRAPH,
@@ -12,7 +14,7 @@ from .models import (
   CONTEXT_MODES,
 )
 
-ADAPTIVE_CONTEXT_POLICY_VERSION = "adaptive_v1_3"
+ADAPTIVE_CONTEXT_POLICY_VERSION = "adaptive_v1_4"
 GRAPH_CONTEXT_OMITTED_EMPTY = "empty_graph_context"
 _GRAPH_CONTEXT_IGNORED_KEYS = frozenset(
   {
@@ -34,26 +36,16 @@ _GRAPH_CONTEXT_METADATA_KEYS = frozenset(
   }
 )
 
-ADAPTIVE_CONTEXT_ISOLATED_TYPES = frozenset(
-  {
-    "autocomplete-purpose-mismatch",
-    "button-label-mismatch",
-    "form-label-mismatch",
-    "image-alt-not-descriptive",
-    "landmark-purpose-mismatch",
-    "lang-mismatch",
-    "color-only-distinction",
-    "link-text-mismatch",
-  }
-)
-
 ADAPTIVE_CONTEXT_GRAPH_TYPES = frozenset(
   {
     "page-title-not-descriptive",
-    "ambiguous-heading",
+    "heading-not-descriptive",
+    "widget-label-purpose-mismatch",
     "illogical-focus-order",
   }
 )
+
+ADAPTIVE_CONTEXT_ISOLATED_TYPES = frozenset(SUPPORTED_CANDIDATE_TYPES) - ADAPTIVE_CONTEXT_GRAPH_TYPES
 
 
 @dataclass(frozen=True)

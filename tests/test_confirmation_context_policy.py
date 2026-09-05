@@ -24,16 +24,21 @@ def test_adaptive_context_policy_covers_all_supported_candidate_types_once():
   assert ADAPTIVE_CONTEXT_ISOLATED_TYPES | ADAPTIVE_CONTEXT_GRAPH_TYPES == set(SUPPORTED_CANDIDATE_TYPES)
 
 
-def test_current_migrated_types_default_to_isolated_context():
+def test_current_types_default_to_isolated_context_except_graph_preferring_types():
   expected = {
     "autocomplete-purpose-mismatch",
     "button-label-mismatch",
     "form-label-mismatch",
     "image-alt-not-descriptive",
+    "language-of-parts-mismatch",
     "landmark-purpose-mismatch",
     "lang-mismatch",
     "color-only-distinction",
     "link-text-mismatch",
+    "semantic-element-purpose-mismatch",
+    "aria-state-mismatch",
+    "table-header-association-mismatch",
+    "error-message-mismatch",
   }
   assert ADAPTIVE_CONTEXT_ISOLATED_TYPES == expected
   for candidate_type in expected:
@@ -44,10 +49,11 @@ def test_current_migrated_types_default_to_isolated_context():
     assert resolution.context_policy_version == ADAPTIVE_CONTEXT_POLICY_VERSION
 
 
-def test_graph_context_types_include_state_dependent_and_temporary_heading_material():
+def test_graph_context_types_include_state_dependent_current_types():
   assert ADAPTIVE_CONTEXT_GRAPH_TYPES == {
     "page-title-not-descriptive",
-    "ambiguous-heading",
+    "heading-not-descriptive",
+    "widget-label-purpose-mismatch",
     "illogical-focus-order",
   }
 

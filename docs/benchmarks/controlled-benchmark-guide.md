@@ -32,6 +32,8 @@ Before implementation, answer:
 - What interaction path reaches it?
 - What `pattern` describes it?
 
+Use the current 17-type semantic taxonomy in `SEMANTIC_VIOLATION_TAXONOMY.json`. Do not create cases for `video-captions-inaccurate`, and do not revive removed thesis-era slugs such as `ambiguous-heading` or `incorrect-semantic-tag`.
+
 Use the `pattern` field to avoid artificial dataset inflation. If two cases differ only in wording/content while the semantic mechanism, UI role, interaction/state, and mutation pattern are effectively the same, treat them as near-duplicates. The researcher makes the final diversity decision.
 
 ## Record The Planned Case
@@ -43,7 +45,7 @@ Tracker columns:
 | Column | Use |
 | --- | --- |
 | `case_id` | Case/seed ID, such as `co-sem-###`. |
-| `violation_type` | Supported semantic candidate type. |
+| `violation_type` | One of the current 17 in-scope semantic candidate types. |
 | `app` | Natural application home for the case. |
 | `short_description` | One short sentence describing the scenario. |
 | `pattern` | Reusable pattern label for duplicate review. |
@@ -121,7 +123,7 @@ Before grouping cases, check obvious `subject + mutation_property` conflicts:
 
 Then manually consider shared DOM, workflow dependencies, state interactions, focus changes, and hidden or removed subjects.
 
-The dataset consists of accepted batches listed in `benchmarks/dataset-manifest.json`. Pilot profiles stay excluded unless the researcher later reviews and promotes individual cases through the dataset process.
+The dataset consists of accepted batches listed in `benchmarks/dataset-manifest.json`. Pilot profiles stay excluded unless the researcher later reviews and promotes individual cases through the dataset process. No fixed final total, such as 20 cases per type or 340 cases overall, is encoded in the repository.
 
 A case may be marked `accepted` after all of the following are true:
 

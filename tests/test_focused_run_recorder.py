@@ -75,7 +75,7 @@ def test_focused_run_recorder_writes_candidate_compatible_graph(tmp_path):
   run = load_run_artifacts(run_dir)
   assert [state.state_id for state in run.states] == ["state_0000", "state_0001"]
 
-  summary = build_semantic_candidates(run_dir, candidate_types=["ambiguous-heading"])
+  summary = build_semantic_candidates(run_dir, candidate_types=["heading-not-descriptive"])
   assert summary.manifest["inputs"]["states_seen"] == 2
   assert (summary.output_dir / "candidates.jsonl").exists()
 

@@ -4,7 +4,7 @@ The `accessgraph.py judge` command runs an explicit post-crawl model-judgment st
 
 Supported providers are registered in `src/analysis/confirmation/providers/`. The `fake` provider is the default test provider. Real provider use requires explicit model/provider configuration and available credentials or local service configuration.
 
-Prompt templates live under `src/analysis/confirmation/prompts/`. In this migration they cover the migrated reusable candidate rules plus temporary `ambiguous-heading` implementation material. The prompt guidance will be updated again when Step 4 installs the canonical 17-type semantic taxonomy.
+Prompt templates live under `src/analysis/confirmation/prompts/`. They cover exactly the current 17 in-scope semantic candidate types and treat `video-captions-inaccurate` as out of scope for this project.
 
 Context modes:
 
@@ -13,6 +13,6 @@ Context modes:
 - `adaptive_context`: chooses isolated or graph context by candidate type and available evidence
 - `minimal_html_screenshot`: guided HTML/screenshot baseline for vision providers
 
-Adaptive graph-preferring types are `page-title-not-descriptive`, `ambiguous-heading`, and `illogical-focus-order`. `color-only-distinction` also resolves to graph context when a matched before/after state comparison is present.
+Adaptive graph-preferring types are `page-title-not-descriptive`, `heading-not-descriptive`, `widget-label-purpose-mismatch`, and `illogical-focus-order`. `color-only-distinction` also resolves to graph context when a matched before/after state comparison is present.
 
 Saved judgments are written under `<run>/confirmations/<judgment_run_id>/`. Reports and scorers read those saved files later.

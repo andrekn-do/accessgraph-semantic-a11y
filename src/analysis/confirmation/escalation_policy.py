@@ -126,6 +126,7 @@ def is_graph_escalation_eligible(
   _validate_escalation_policy(escalation_policy)
   return (
     escalation_policy == ESCALATION_POLICY_UNCERTAIN_GRAPH
+    and candidate_type in GRAPH_ESCALATION_ELIGIBLE_TYPES
     and requested_context_mode == CONTEXT_MODE_ADAPTIVE
     and selected_context_mode == CONTEXT_MODE_ISOLATED
     and initial_context_mode == CONTEXT_MODE_ISOLATED

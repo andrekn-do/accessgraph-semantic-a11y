@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from typing import Any
 
+from ..destination_state_context import saved_html_attributes
 from ..evidence_helpers import (
   bounding_box_ref,
   dom_snippet,
@@ -28,7 +29,7 @@ def build_image_alt_candidates(
     if not is_visible(image):
       continue
     name = first_present_text(image, ("alt", "accessible_name", "aria_label", "title", "text"))
-    if not name:
+    if not _has_present_text_alternative(image) or not name:
       continue
     snippet = dom_snippet(image)
     evidence = {
@@ -49,7 +50,7 @@ def build_image_alt_candidates(
         state=state,
         candidate_type=CANDIDATE_TYPE,
         element_refs=[element_ref("images", image)],
-        selection_reason=["visible_image_with_name_and_context_evidence"],
+        selection_reason=["visible_image_with_text_alternative_and_context"],
         required_context=["visual image context", "nearby text context", "image purpose"],
         evidence=evidence,
         graph_context=graph_context,
@@ -68,9 +69,21 @@ def _compact_image(image: dict[str, Any]) -> dict[str, object]:
     "accessible_name": image.get("accessible_name"),
     "alt": image.get("alt"),
     "aria_label": image.get("aria_label"),
+    "aria_labelledby": image.get("aria_labelledby"),
     "title": image.get("title"),
     "src": str(image.get("src") or ""),
+    "text_alternative_present": _has_present_text_alternative(image),
   }
+
+
+def _has_present_text_alternative(image: dict[str, Any]) -> bool:
+  attrs = saved_html_attributes(image.get("raw_html"))
+  if truncate_text(image.get("alt")) or truncate_text(attrs.get("alt")):
+    return True
+  tag = str(image.get("tag") or "").strip().lower()
+  if tag == "img":
+    return bool(first_present_text(image, ("aria_label", "aria_labelledby", "title")))
+  return bool(first_present_text(image, ("accessible_name", "aria_label", "aria_labelledby", "title", "text")))
 
 
 def _build_image_alt_context(state: RunState, image: dict[str, Any]) -> dict[str, object]:
@@ -105,8 +118,10 @@ def _build_image_alt_context(state: RunState, image: dict[str, Any]) -> dict[str
       "src": truncate_text(image.get("src")),
       "current_src": truncate_text(image.get("current_src")),
       "alt": truncate_text(image.get("alt")),
+      "text_alternative_present": _has_present_text_alternative(image),
       "accessible_name": truncate_text(image.get("accessible_name")),
       "aria_label": truncate_text(image.get("aria_label")),
+      "aria_labelledby": truncate_text(image.get("aria_labelledby")),
       "title": truncate_text(image.get("title")),
       "is_visible": image.get("visible") is not False,
       "bounding_box": bounding_box,
@@ -115,8 +130,10 @@ def _build_image_alt_context(state: RunState, image: dict[str, Any]) -> dict[str
       "alt": truncate_text(image.get("alt")),
       "accessible_name": truncate_text(image.get("accessible_name")),
       "aria_label": truncate_text(image.get("aria_label")),
+      "aria_labelledby": truncate_text(image.get("aria_labelledby")),
       "title": truncate_text(image.get("title")),
       "text": truncate_text(image.get("text")),
+      "present": _has_present_text_alternative(image),
     },
     "local_context": {
       "nearby_text": truncate_text(context.get("nearby_text")),

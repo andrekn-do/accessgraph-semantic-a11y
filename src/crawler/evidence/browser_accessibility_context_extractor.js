@@ -594,7 +594,12 @@
       ...baseElement(el, 'button', { includeControlValue: true }),
       type: attr(el, 'type') || '',
       value: textOf(el.value),
-      disabled: !!el.disabled || attr(el, 'aria-disabled') === 'true'
+      disabled: !!el.disabled || attr(el, 'aria-disabled') === 'true',
+      aria_controls: attrText(el, 'aria-controls'),
+      aria_expanded: attrText(el, 'aria-expanded'),
+      aria_selected: attrText(el, 'aria-selected'),
+      aria_checked: attrText(el, 'aria-checked'),
+      aria_pressed: attrText(el, 'aria-pressed')
     };
   });
 
@@ -655,7 +660,14 @@
       invalid: ariaInvalid === 'true' || (native ? native.valid === false : false),
       native_validity: native,
       parent_form: formSummary(el.closest('form')),
-      has_value: hasControlValue(el)
+      has_value: hasControlValue(el),
+      checked: 'checked' in el ? !!el.checked : null,
+      selected: 'selected' in el ? !!el.selected : null,
+      aria_controls: attrText(el, 'aria-controls'),
+      aria_expanded: attrText(el, 'aria-expanded'),
+      aria_selected: attrText(el, 'aria-selected'),
+      aria_checked: attrText(el, 'aria-checked'),
+      aria_pressed: attrText(el, 'aria-pressed')
     };
   });
 
@@ -672,6 +684,59 @@
     return {
       ...baseElement(el, 'landmark'),
       text_sample: textOf(el.innerText || el.textContent)
+    };
+  });
+
+  const tableElements = visibleMatches('table, [role="table"], [role="grid"]');
+  const tables = tableElements.map((el) => {
+    registerReferencesFor(el);
+    registerStructuralRelationshipsFor(el, { headingContext: true });
+    const tableHeaders = Array.from(el.querySelectorAll('th, [role="columnheader"], [role="rowheader"]'));
+    const headersById = new Map();
+    const compactHeader = (header) => {
+      const row = header.closest('tr, [role="row"]');
+      const cells = row ? Array.from(row.children).filter((cell) => ['th', 'td'].includes(tagOf(cell)) || /^(cell|gridcell|columnheader|rowheader)$/.test(roleOf(cell))) : [];
+      const headerId = attr(header, 'id') || '';
+      const item = {
+        id: headerId,
+        element_id: elementIdFor(header, 'table_header'),
+        selector: selectorOf(header),
+        tag: tagOf(header),
+        role: roleOf(header) || null,
+        text: textOf(header.innerText || header.textContent),
+        scope: attr(header, 'scope') || '',
+        row_index: row ? Array.from(el.querySelectorAll('tr, [role="row"]')).indexOf(row) : -1,
+        column_index: cells.indexOf(header)
+      };
+      if (headerId) headersById.set(headerId, item);
+      return item;
+    };
+    const headers = tableHeaders.map(compactHeader);
+    const dataCells = Array.from(el.querySelectorAll('td[headers], [role="cell"][headers], [role="gridcell"][headers]')).map((cell) => {
+      const row = cell.closest('tr, [role="row"]');
+      const cells = row ? Array.from(row.children).filter((item) => ['th', 'td'].includes(tagOf(item)) || /^(cell|gridcell|columnheader|rowheader)$/.test(roleOf(item))) : [];
+      const headerIds = String(attr(cell, 'headers') || '').split(/\s+/).filter(Boolean);
+      const associatedHeaders = headerIds.map((id) => headersById.get(id)).filter(Boolean);
+      return {
+        element_id: elementIdFor(cell, 'table_cell'),
+        selector: selectorOf(cell),
+        tag: tagOf(cell),
+        role: roleOf(cell) || null,
+        text: textOf(cell.innerText || cell.textContent),
+        header_ids: headerIds,
+        headers_all_resolved: headerIds.length > 0 && associatedHeaders.length === headerIds.length,
+        associated_headers: associatedHeaders,
+        row_index: row ? Array.from(el.querySelectorAll('tr, [role="row"]')).indexOf(row) : -1,
+        column_index: cells.indexOf(cell)
+      };
+    });
+    return {
+      ...baseElement(el, 'table'),
+      caption: maybeText((el.querySelector('caption') || {}).innerText || ''),
+      header_count: headers.length,
+      data_cell_count: Array.from(el.querySelectorAll('td, [role="cell"], [role="gridcell"]')).length,
+      headers,
+      data_cells: dataCells
     };
   });
 
@@ -700,7 +765,14 @@
       tabindex_raw: tabindexRaw,
       tabindex_value: Number.isFinite(parsedTabindex) ? parsedTabindex : null,
       disabled: !!el.disabled || attr(el, 'aria-disabled') === 'true',
-      dom_order_index: index
+      dom_order_index: index,
+      checked: 'checked' in el ? !!el.checked : null,
+      selected: 'selected' in el ? !!el.selected : null,
+      aria_controls: attrText(el, 'aria-controls'),
+      aria_expanded: attrText(el, 'aria-expanded'),
+      aria_selected: attrText(el, 'aria-selected'),
+      aria_checked: attrText(el, 'aria-checked'),
+      aria_pressed: attrText(el, 'aria-pressed')
     };
   });
 
@@ -750,6 +822,9 @@
     '[aria-current]',
     '[aria-selected]',
     '[aria-invalid]',
+    '[aria-expanded]',
+    '[aria-checked]',
+    '[aria-pressed]',
     '[data-state]',
     '[data-status]',
     'output',
@@ -761,12 +836,14 @@
   ].join(',');
   const visualCues = visibleMatches(visualCueSelector)
     .map((el) => {
+      registerReferencesFor(el);
+      registerStructuralRelationshipsFor(el, { headingContext: true });
       const text = textOf(el.innerText || el.textContent || '');
       const inlineStyle = attr(el, 'style') || '';
       const identity = `${attr(el, 'id') || ''} ${attr(el, 'class') || ''}`;
       const hasInlineColor = /\b(color|background(?:-color)?|border(?:-color)?)\s*:/i.test(inlineStyle);
       const hasStateAttribute = [
-        'role', 'aria-current', 'aria-selected', 'aria-invalid', 'data-state', 'data-status'
+        'role', 'aria-current', 'aria-selected', 'aria-invalid', 'aria-expanded', 'aria-checked', 'aria-pressed', 'data-state', 'data-status'
       ].some((name) => el.hasAttribute(name));
       const hasCueIdentity = /(status|error|warning|success|invalid|valid|selected|active|inactive|required|legend)/i.test(identity);
       if (!text || text.length > 180 || (!hasInlineColor && !hasStateAttribute && !hasCueIdentity)) {
@@ -783,6 +860,9 @@
           aria_current: attr(el, 'aria-current') || '',
           aria_selected: attr(el, 'aria-selected') || '',
           aria_invalid: attr(el, 'aria-invalid') || '',
+          aria_expanded: attr(el, 'aria-expanded') || '',
+          aria_checked: attr(el, 'aria-checked') || '',
+          aria_pressed: attr(el, 'aria-pressed') || '',
           data_state: attr(el, 'data-state') || '',
           data_status: attr(el, 'data-status') || ''
         }
@@ -814,6 +894,7 @@
     form_controls: capped('form_controls', formControls, 'max_form_controls_per_state'),
     headings: capped('headings', headings, 'max_headings_per_state'),
     landmarks: capped('landmarks', landmarks, 'max_landmarks_per_state'),
+    tables: capped('tables', tables, 'max_tables_per_state'),
     language_samples: capped('language_samples', languageSamples, 'max_language_samples_per_state'),
     visual_cues: capped('visual_cues', visualCues, 'max_visual_cues_per_state'),
     focusables: cappedFocusables,

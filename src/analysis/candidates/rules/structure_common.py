@@ -202,6 +202,8 @@ def _elements_by_id(state: RunState) -> dict[str, tuple[str, dict[str, Any]]]:
     "form_controls",
     "headings",
     "landmarks",
+    "tables",
+    "visual_cues",
     "focusables",
   )
   by_id: dict[str, tuple[str, dict[str, Any]]] = {}

@@ -12,6 +12,9 @@ from src.analysis.candidates.taxonomy import (
   CURRENT_REUSABLE_CANDIDATE_TYPES,
   EXCLUDED_LAYOUT_TYPES,
   EXCLUDED_SYNTAX_TYPES,
+  OUT_OF_SCOPE_CURRENT_SEMANTIC_TYPES,
+  REMOVED_OLD_SEMANTIC_TYPES,
+  SEMANTIC_TAXONOMY_ENTRIES,
   SUPPORTED_CANDIDATE_TYPES,
   TEMPORARY_LEGACY_IMPLEMENTATION_TYPES,
   is_excluded_taxonomy_type,
@@ -19,6 +22,26 @@ from src.analysis.candidates.taxonomy import (
   is_supported_candidate_type,
   is_temporary_legacy_implementation_type,
   require_supported_candidate_type,
+)
+
+CANONICAL_17_TYPES = (
+  "image-alt-not-descriptive",
+  "lang-mismatch",
+  "language-of-parts-mismatch",
+  "link-text-mismatch",
+  "button-label-mismatch",
+  "form-label-mismatch",
+  "widget-label-purpose-mismatch",
+  "heading-not-descriptive",
+  "semantic-element-purpose-mismatch",
+  "landmark-purpose-mismatch",
+  "page-title-not-descriptive",
+  "autocomplete-purpose-mismatch",
+  "aria-state-mismatch",
+  "table-header-association-mismatch",
+  "error-message-mismatch",
+  "color-only-distinction",
+  "illogical-focus-order",
 )
 
 
@@ -39,74 +62,57 @@ def test_stable_candidate_id_is_deterministic_and_sorts_element_ids():
   assert first.startswith("cand_")
 
 
-def test_taxonomy_exposes_only_migrated_current_rules_plus_temporary_heading_material():
-  expected_current = {
-    "image-alt-not-descriptive",
-    "lang-mismatch",
-    "link-text-mismatch",
-    "button-label-mismatch",
-    "form-label-mismatch",
-    "landmark-purpose-mismatch",
-    "page-title-not-descriptive",
-    "autocomplete-purpose-mismatch",
-    "color-only-distinction",
-    "illogical-focus-order",
-  }
-  assert set(CURRENT_REUSABLE_CANDIDATE_TYPES) == expected_current
-  assert set(ALL_SEMANTIC_TYPES) == expected_current
-  assert set(TEMPORARY_LEGACY_IMPLEMENTATION_TYPES) == {"ambiguous-heading"}
-  assert set(SUPPORTED_CANDIDATE_TYPES) == expected_current | {"ambiguous-heading"}
-  assert is_temporary_legacy_implementation_type("ambiguous-heading")
-  assert not is_semantic_taxonomy_type("ambiguous-heading")
-  assert is_supported_candidate_type("ambiguous-heading")
+def test_taxonomy_exposes_canonical_current_rules_from_root_json():
+  assert ALL_SEMANTIC_TYPES == CANONICAL_17_TYPES
+  assert CURRENT_REUSABLE_CANDIDATE_TYPES == CANONICAL_17_TYPES
+  assert SUPPORTED_CANDIDATE_TYPES == CANONICAL_17_TYPES
+  assert len(SEMANTIC_TAXONOMY_ENTRIES) == 17
+  assert TEMPORARY_LEGACY_IMPLEMENTATION_TYPES == ()
+  assert not is_temporary_legacy_implementation_type("ambiguous-heading")
+
+  assert all(is_semantic_taxonomy_type(candidate_type) for candidate_type in CANONICAL_17_TYPES)
+  assert all(is_supported_candidate_type(candidate_type) for candidate_type in CANONICAL_17_TYPES)
 
   dropped = {
+    *OUT_OF_SCOPE_CURRENT_SEMANTIC_TYPES,
+    *REMOVED_OLD_SEMANTIC_TYPES,
+  }
+  assert {
+    "video-captions-inaccurate",
+    "video-captions-not-descriptive",
     "missing-lang-tag",
     "landmark-structural-violation",
     "label-name-mismatch",
-    "video-captions-not-descriptive",
     "incorrect-semantic-tag",
-  }
+    "ambiguous-heading",
+  } <= dropped
   assert not any(is_supported_candidate_type(candidate_type) for candidate_type in dropped)
   for candidate_type in dropped:
     with pytest.raises(ValueError):
       require_supported_candidate_type(candidate_type)
+    assert is_excluded_taxonomy_type(candidate_type)
 
   assert all(is_excluded_taxonomy_type(candidate_type) for candidate_type in EXCLUDED_SYNTAX_TYPES)
   assert all(is_excluded_taxonomy_type(candidate_type) for candidate_type in EXCLUDED_LAYOUT_TYPES)
 
 
-def test_builder_writes_outputs_for_migrated_candidate_rules(tmp_path):
+def test_builder_writes_outputs_for_current_candidate_rules(tmp_path):
   run_dir = _make_run(tmp_path)
   _write_state(run_dir, "state_0000", accessibility_context=_semantic_payload())
   _write_graph(run_dir, ["state_0000"])
 
-  summary = build_semantic_candidates(
-    run_dir,
-    candidate_types=(
-      "image-alt-not-descriptive",
-      "lang-mismatch",
-      "button-label-mismatch",
-      "link-text-mismatch",
-      "page-title-not-descriptive",
-      "ambiguous-heading",
-    ),
-  )
+  summary = build_semantic_candidates(run_dir)
 
   manifest = _read_json(summary.output_dir / "manifest.json")
   assert manifest["schema_version"] == "1"
   assert manifest["taxonomy_scope"]["included_categories"] == ["semantic"]
-  assert set(manifest["counts"]["by_type"]) == set(SUPPORTED_CANDIDATE_TYPES)
-  assert manifest["counts"]["total_candidates"] >= 6
+  assert set(manifest["taxonomy_scope"]["candidate_types"]) == set(CANONICAL_17_TYPES)
+  assert set(manifest["counts"]["by_type"]) == set(CANONICAL_17_TYPES)
+
   records = _read_jsonl(summary.output_dir / "candidates.jsonl")
-  assert {record["candidate_type"] for record in records} >= {
-    "image-alt-not-descriptive",
-    "lang-mismatch",
-    "button-label-mismatch",
-    "link-text-mismatch",
-    "page-title-not-descriptive",
-    "ambiguous-heading",
-  }
+  produced_types = {record["candidate_type"] for record in records}
+  assert set(CANONICAL_17_TYPES) <= produced_types
+  assert "ambiguous-heading" not in produced_types
 
 
 def test_builder_rejects_dropped_old_taxonomy_types(tmp_path):
@@ -114,8 +120,25 @@ def test_builder_rejects_dropped_old_taxonomy_types(tmp_path):
   _write_state(run_dir, "state_0000", accessibility_context=_semantic_payload())
   _write_graph(run_dir, ["state_0000"])
 
-  with pytest.raises(ValueError, match="Unsupported semantic candidate type"):
-    build_semantic_candidates(run_dir, candidate_types=["missing-lang-tag"])
+  for candidate_type in REMOVED_OLD_SEMANTIC_TYPES + OUT_OF_SCOPE_CURRENT_SEMANTIC_TYPES:
+    with pytest.raises(ValueError, match="Unsupported semantic candidate type"):
+      build_semantic_candidates(run_dir, candidate_types=[candidate_type])
+
+
+def test_image_alt_candidate_requires_present_text_alternative(tmp_path):
+  payload = _semantic_payload()
+  payload["images"] = [
+    _element("e_missing_image", tag="img", selector="img#missing", text="", raw_html='<img id="missing" src="missing.png">')
+  ]
+  payload["images"][0]["alt"] = None
+  payload["images"][0]["accessible_name"] = None
+  run_dir = _make_run(tmp_path)
+  _write_state(run_dir, "state_0000", accessibility_context=payload)
+  _write_graph(run_dir, ["state_0000"])
+
+  summary = build_semantic_candidates(run_dir, candidate_types=["image-alt-not-descriptive"])
+
+  assert summary.manifest["counts"]["total_candidates"] == 0
 
 
 def _make_run(tmp_path: Path) -> Path:
@@ -155,8 +178,55 @@ def _write_graph(run_dir: Path, state_ids: list[str]) -> None:
 
 
 def _semantic_payload() -> dict[str, object]:
-  link = _element("e_link", tag="a", selector="a#docs", text="Project docs")
+  link = _element("e_link", tag="a", selector="a#docs", text="Project docs", raw_html='<a id="docs" href="/docs">Project docs</a>')
   link["href"] = "/docs"
+
+  button = _element(
+    "e_button",
+    tag="button",
+    selector="button#account-tab",
+    text="Profile",
+    raw_html='<button id="account-tab" role="tab" aria-selected="false" aria-expanded="false" aria-controls="panel-a">Profile</button>',
+  )
+  button["role"] = "tab"
+  button["aria_selected"] = "false"
+  button["aria_expanded"] = "false"
+  button["aria_controls"] = "panel-a"
+
+  control = _element("e_email", tag="input", selector="input#email", text="", raw_html='<input id="email" name="email" type="text" autocomplete="postal-code" aria-invalid="true" aria-describedby="email-error">')
+  control.update(
+    {
+      "kind": "form_control",
+      "type": "text",
+      "name": "email",
+      "id": "email",
+      "label": "Email address",
+      "placeholder": "name@example.com",
+      "autocomplete": "postal-code",
+      "aria_invalid": "true",
+      "aria_describedby": "email-error",
+      "invalid": True,
+      "native_validity": {"valid": False, "type_mismatch": True},
+      "has_value": True,
+      "parent_form": {"element_id": "e_form", "selector": "form#account", "accessible_name": "Account form"},
+    }
+  )
+
+  visual_cue = _element("e_status", tag="span", selector="span#status", text="Status", raw_html='<span id="status" class="status-danger" style="color: red">Status</span>')
+  visual_cue.update(
+    {
+      "kind": "visual_cue",
+      "inline_style": "color: red",
+      "has_inline_color": True,
+      "computed_style": {"color": "rgb(255, 0, 0)", "background_color": "rgba(0, 0, 0, 0)"},
+      "parent_computed_style": {"color": "rgb(0, 0, 0)", "background_color": "rgba(0, 0, 0, 0)"},
+      "cue_attributes": {"data_status": "requires-action"},
+    }
+  )
+
+  focus_a = _focusable("e_focus_a", "input#name", "Name", y=10, tabindex=2, dom_order=0)
+  focus_b = _focusable("e_focus_b", "input#newsletter", "Newsletter", y=80, tabindex=1, dom_order=1)
+
   return {
     "schema_version": "1",
     "state_id": "state_0000",
@@ -166,30 +236,62 @@ def _semantic_payload() -> dict[str, object]:
       "title": "Workspace dashboard",
       "document_lang": "en",
       "html_lang": "en",
-      "body_text_sample": "Workspace dashboard content",
-      "body_text_length": 27,
+      "body_text_sample": "Workspace dashboard account profile payment status Kontaktformular absenden",
+      "body_text_length": 72,
     },
-    "referenced_elements": [],
-    "images": [_element("e_image", tag="img", selector="img#hero", alt="Planning board", text="")],
+    "referenced_elements": [
+      _element("e_label", tag="label", selector="label#email-label", text="Email address"),
+      _element("e_error", tag="p", selector="p#email-error", text="Your password must contain eight characters."),
+      _element("e_panel", tag="div", selector="div#panel-a", text="Billing address and payment history"),
+    ],
+    "images": [_element("e_image", tag="img", selector="img#hero", alt="Planning board", text="", raw_html='<img id="hero" src="board.png" alt="Planning board">')],
     "videos": [],
     "links": [link],
-    "buttons": [_element("e_button", tag="button", selector="button#save", text="Save profile")],
-    "forms": [],
-    "form_controls": [],
+    "buttons": [button],
+    "forms": [_element("e_form", tag="form", selector="form#account", text="Account form Email address")],
+    "form_controls": [control],
     "headings": [_heading()],
-    "landmarks": [],
-    "language_samples": [],
-    "visual_cues": [],
-    "focusables": [],
-    "focus_order": [],
-    "focus_traversal": [],
-    "focus_traversal_metadata": {},
-    "relationships": [],
+    "landmarks": [_landmark()],
+    "tables": [_table()],
+    "language_samples": [
+      {
+        **_element("e_local_lang", tag="span", selector="span#local-lang", text="sehr interessant", raw_html='<span id="local-lang" lang="fr">sehr interessant</span>'),
+        "kind": "language_sample",
+        "language_text": "sehr interessant",
+        "word_count": 2,
+        "root_lang": "en",
+        "local_lang": "fr",
+        "ancestor_lang": "",
+        "effective_lang": "fr",
+      }
+    ],
+    "visual_cues": [visual_cue],
+    "focusables": [focus_a, focus_b],
+    "focus_order": [{"order": 1, "element_id": "e_focus_a"}, {"order": 2, "element_id": "e_focus_b"}],
+    "focus_traversal": [
+      {**focus_b, "order": 1, "accessible_name_hint": "Newsletter", "is_visible": True, "is_disabled": False},
+      {**focus_a, "order": 2, "accessible_name_hint": "Name", "is_visible": True, "is_disabled": False},
+    ],
+    "focus_traversal_metadata": {"captured_steps": 2, "traversal_complete": True, "partial": False, "stop_reason": "cycle_detected"},
+    "relationships": [
+      {"type": "labels", "from_element_id": "e_label", "to_element_id": "e_email", "method": "for"},
+      {"type": "describes", "from_element_id": "e_error", "to_element_id": "e_email", "method": "aria-describedby"},
+      {"type": "controls", "from_element_id": "e_button", "to_element_id": "e_panel", "method": "aria-controls"},
+      {"type": "landmark_contains", "from_element_id": "e_main", "to_element_id": "e_button", "method": "nearest"},
+    ],
     "extraction_metadata": {"status": "success", "truncated": False, "truncation": {}, "limits": {}},
   }
 
 
-def _element(element_id: str, *, tag: str, selector: str, text: str = "", alt: str | None = None) -> dict[str, object]:
+def _element(
+  element_id: str,
+  *,
+  tag: str,
+  selector: str,
+  text: str = "",
+  alt: str | None = None,
+  raw_html: str | None = None,
+) -> dict[str, object]:
   name = alt or text or "Named element"
   return {
     "element_id": element_id,
@@ -207,17 +309,66 @@ def _element(element_id: str, *, tag: str, selector: str, text: str = "", alt: s
     "title": None,
     "visible": True,
     "bounding_box": {"x": 1, "y": 2, "width": 30, "height": 40},
-    "computed_style": {"display": "block"},
-    "structure": {"nearest_landmark": {}, "nearest_heading": {}},
+    "computed_style": {"display": "block", "color": "rgb(0, 0, 0)", "background_color": "rgba(0, 0, 0, 0)"},
+    "structure": {"nearest_landmark": {"element_id": "e_main", "tag": "main"}, "nearest_heading": {"element_id": "e_heading", "text": "Workspace dashboard"}},
     "context": {"nearby_text": "Nearby context", "parent_text": "Parent context", "section_heading": "Evidence section"},
-    "raw_html": f"<{tag} id='{element_id}'>{text}</{tag}>",
+    "raw_html": raw_html or f"<{tag} id='{element_id}'>{text}</{tag}>",
   }
 
 
 def _heading() -> dict[str, object]:
   heading = _element("e_heading", tag="h1", selector="h1#dashboard", text="Workspace dashboard")
   heading["level"] = 1
+  heading["heading_scope"] = {
+    "schema_version": "heading_scope_v1",
+    "text_excerpt": "Account profile payment status controls",
+    "sampled_items": [{"kind": "paragraph", "text": "Account profile payment status controls"}],
+    "content_counts": {"paragraphs": 1},
+  }
   return heading
+
+
+def _landmark() -> dict[str, object]:
+  landmark = _element("e_main", tag="main", selector="main", text="Account profile payment status controls")
+  landmark.update({"kind": "landmark", "text_sample": "Account profile payment status controls"})
+  return landmark
+
+
+def _table() -> dict[str, object]:
+  table = _element("e_table", tag="table", selector="table#orders", text="Product Price Office chair EUR 120", raw_html='<table id="orders"><tr><th id="product">Product</th><th id="price">Price</th></tr><tr><td headers="price">Office chair</td><td headers="product">EUR 120</td></tr></table>')
+  product = {"id": "product", "text": "Product", "selector": "th#product", "row_index": 0, "column_index": 0, "scope": ""}
+  price = {"id": "price", "text": "Price", "selector": "th#price", "row_index": 0, "column_index": 1, "scope": ""}
+  table.update(
+    {
+      "kind": "table",
+      "caption": "Order lines",
+      "header_count": 2,
+      "data_cell_count": 2,
+      "headers": [product, price],
+      "data_cells": [
+        {"text": "Office chair", "header_ids": ["price"], "headers_all_resolved": True, "associated_headers": [price], "row_index": 1, "column_index": 0, "selector": "td:nth-of-type(1)"},
+        {"text": "EUR 120", "header_ids": ["product"], "headers_all_resolved": True, "associated_headers": [product], "row_index": 1, "column_index": 1, "selector": "td:nth-of-type(2)"},
+      ],
+    }
+  )
+  return table
+
+
+def _focusable(element_id: str, selector: str, text: str, *, y: int, tabindex: int, dom_order: int) -> dict[str, object]:
+  item = _element(element_id, tag="input", selector=selector, text="", raw_html=f'<input id="{element_id}" tabindex="{tabindex}">')
+  item.update(
+    {
+      "kind": "focusable",
+      "text": text,
+      "accessible_name": text,
+      "type": "text",
+      "tabindex": str(tabindex),
+      "tabindex_value": tabindex,
+      "dom_order_index": dom_order,
+      "bounding_box": {"x": 10, "y": y, "width": 100, "height": 20},
+    }
+  )
+  return item
 
 
 def _read_json(path: Path) -> dict[str, object]:

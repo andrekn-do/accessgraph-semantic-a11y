@@ -233,6 +233,7 @@ def test_capture_state_artifacts_writes_accessibility_context(tmp_path):
     "form_controls",
     "headings",
     "landmarks",
+    "tables",
     "focusables",
     "focus_order",
     "relationships",

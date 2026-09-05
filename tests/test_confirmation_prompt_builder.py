@@ -19,7 +19,7 @@ from src.analysis.confirmation.models import (
 from src.analysis.confirmation.prompt_builder import build_confirmation_prompt, load_prompt_templates
 
 
-def test_prompt_guidance_matches_migrated_supported_candidate_types():
+def test_prompt_guidance_matches_supported_candidate_types():
   for prompt_version in (
     CALIBRATED_TEXT_PROMPT_VERSION,
     CALIBRATED_VISION_PROMPT_VERSION,
@@ -27,7 +27,13 @@ def test_prompt_guidance_matches_migrated_supported_candidate_types():
   ):
     templates = load_prompt_templates(prompt_version)
     assert set(templates.type_guidance) == set(SUPPORTED_CANDIDATE_TYPES)
-    assert "pending Step 4 conversion" in templates.type_guidance["ambiguous-heading"]
+    assert "heading-not-descriptive" in templates.type_guidance
+    assert "ambiguous-heading" not in templates.type_guidance
+    assert "video-captions-inaccurate" not in templates.type_guidance
+    if prompt_version == GUIDED_HTML_SCREENSHOT_PROMPT_VERSION:
+      assert "supplied WCAG/type guidance" in templates.system_template
+    else:
+      assert "AccessGraph currently exposes exactly these in-scope semantic candidate types" in templates.system_template
     assert "missing-lang-tag" not in templates.system_template
     assert "label-name-mismatch" not in templates.system_template
 
@@ -50,9 +56,9 @@ def test_build_confirmation_prompt_keeps_graph_context_when_requested():
   payload = _candidate_payload(prompt.user_prompt)
 
   assert prompt.graph_context_included is True
-  assert payload["candidate_type"] == "ambiguous-heading"
+  assert payload["candidate_type"] == "heading-not-descriptive"
   assert "transition_heading_context" in payload["graph_context"]
-  assert "pending Step 4 conversion" in prompt.user_prompt
+  assert "heading-not-descriptive" in prompt.user_prompt
 
 
 def test_guided_html_screenshot_prompt_uses_local_type_guidance_without_external_glossary_dependency(tmp_path):
@@ -135,9 +141,9 @@ def _bundle(*, run_dir: Path | None = None) -> ReviewBundle:
 def _heading_bundle() -> ReviewBundle:
   return replace(
     _bundle(),
-    record={"candidate_id": "cand_heading", "candidate_type": "ambiguous-heading", "state_id": "state_0002"},
+    record={"candidate_id": "cand_heading", "candidate_type": "heading-not-descriptive", "state_id": "state_0002"},
     candidate_id="cand_heading",
-    candidate_type="ambiguous-heading",
+    candidate_type="heading-not-descriptive",
     state_id="state_0002",
     element_refs=({"bucket": "headings", "element_id": "heading-1", "selector": "h2#slot-list-heading"},),
     primary_element_ref={"bucket": "headings", "element_id": "heading-1", "selector": "h2#slot-list-heading"},

@@ -610,6 +610,9 @@ def _compact_cue_attributes(cue: dict[str, Any]) -> dict[str, object]:
     "aria_current": truncate_text(attributes.get("aria_current"), max_length=80),
     "aria_selected": truncate_text(attributes.get("aria_selected"), max_length=80),
     "aria_invalid": truncate_text(attributes.get("aria_invalid"), max_length=80),
+    "aria_expanded": truncate_text(attributes.get("aria_expanded"), max_length=80),
+    "aria_checked": truncate_text(attributes.get("aria_checked"), max_length=80),
+    "aria_pressed": truncate_text(attributes.get("aria_pressed"), max_length=80),
   }
 
 

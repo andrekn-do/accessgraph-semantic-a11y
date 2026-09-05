@@ -14,7 +14,7 @@ from ..evidence_helpers import (
 from ..models import RunArtifacts, RunState, sanitize_action
 from ..payload import build_candidate_payload
 
-CANDIDATE_TYPE = "ambiguous-heading"
+CANDIDATE_TYPE = "heading-not-descriptive"
 HEADING_OUTLINE_SCHEMA_VERSION = "heading_outline_v1"
 HEADING_SCOPE_SCHEMA_VERSION = "heading_scope_v1"
 HEADING_SCOPED_CONTENT_SCHEMA_VERSION = "heading_scoped_content_v1"
@@ -27,7 +27,7 @@ TRANSITION_HEADING_SCOPE_TEXT_LIMIT = 240
 TRANSITION_HEADING_OUTLINE_LIMIT = 3
 
 
-def build_ambiguous_heading_candidates(
+def build_heading_not_descriptive_candidates(
   run: RunArtifacts,
   state: RunState,
   graph_context: dict[str, object],

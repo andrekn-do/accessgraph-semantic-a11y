@@ -20,16 +20,21 @@ from src.analysis.confirmation.models import (
 )
 
 
-def test_uncertain_graph_policy_marks_migrated_isolated_types_eligible():
+def test_uncertain_graph_policy_marks_adaptive_isolated_types_eligible():
   expected = {
     "autocomplete-purpose-mismatch",
     "button-label-mismatch",
     "form-label-mismatch",
     "image-alt-not-descriptive",
+    "language-of-parts-mismatch",
     "landmark-purpose-mismatch",
     "lang-mismatch",
     "color-only-distinction",
     "link-text-mismatch",
+    "semantic-element-purpose-mismatch",
+    "aria-state-mismatch",
+    "table-header-association-mismatch",
+    "error-message-mismatch",
   }
   assert GRAPH_ESCALATION_ELIGIBLE_TYPES == expected
   for candidate_type in expected:
@@ -43,7 +48,7 @@ def test_uncertain_graph_policy_marks_migrated_isolated_types_eligible():
 
 
 def test_uncertain_graph_policy_keeps_graph_context_types_ineligible():
-  for candidate_type in {"page-title-not-descriptive", "ambiguous-heading", "illogical-focus-order"}:
+  for candidate_type in {"page-title-not-descriptive", "heading-not-descriptive", "widget-label-purpose-mismatch", "illogical-focus-order"}:
     assert not is_graph_escalation_eligible(
       candidate_type,
       ESCALATION_POLICY_UNCERTAIN_GRAPH,
@@ -51,6 +56,14 @@ def test_uncertain_graph_policy_keeps_graph_context_types_ineligible():
       selected_context_mode=CONTEXT_MODE_GRAPH,
       initial_context_mode=CONTEXT_MODE_GRAPH,
     )
+
+  assert not is_graph_escalation_eligible(
+    "page-title-not-descriptive",
+    ESCALATION_POLICY_UNCERTAIN_GRAPH,
+    requested_context_mode=CONTEXT_MODE_ADAPTIVE,
+    selected_context_mode=CONTEXT_MODE_ISOLATED,
+    initial_context_mode=CONTEXT_MODE_ISOLATED,
+  )
 
 
 def test_fixed_context_modes_and_none_policy_do_not_retry():
