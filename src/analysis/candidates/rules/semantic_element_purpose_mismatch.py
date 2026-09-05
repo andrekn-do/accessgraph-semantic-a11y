@@ -18,21 +18,13 @@ from .structure_common import compact_page, relationships_for_element
 
 CANDIDATE_TYPE = "semantic-element-purpose-mismatch"
 SEMANTIC_ELEMENT_CONTEXT_SCHEMA_VERSION = "semantic_element_purpose_context_v1"
-SEMANTIC_TAGS = frozenset(
+GENERIC_NATIVE_SEMANTIC_TAGS = frozenset(
   {
     "article",
-    "aside",
     "details",
     "dialog",
     "figcaption",
     "figure",
-    "footer",
-    "form",
-    "header",
-    "main",
-    "nav",
-    "section",
-    "summary",
     "table",
   }
 )
@@ -58,6 +50,53 @@ SEMANTIC_ROLES = frozenset(
     "rowheader",
   }
 )
+LANDMARK_PURPOSE_ROLES = frozenset(
+  {
+    "banner",
+    "complementary",
+    "contentinfo",
+    "form",
+    "main",
+    "navigation",
+    "region",
+    "search",
+  }
+)
+NATIVE_LANDMARK_TAGS_BY_ROLE = {
+  "banner": {"header"},
+  "complementary": {"aside"},
+  "contentinfo": {"footer"},
+  "form": {"form"},
+  "main": {"main"},
+  "navigation": {"nav"},
+  "region": {"section"},
+  "search": {"search"},
+}
+LANDMARK_PURPOSE_TAGS = frozenset(
+  tag
+  for tags in NATIVE_LANDMARK_TAGS_BY_ROLE.values()
+  for tag in tags
+)
+WIDGET_LABEL_PURPOSE_ROLES = frozenset(
+  {
+    "tab",
+    "menuitem",
+    "menuitemcheckbox",
+    "menuitemradio",
+    "treeitem",
+    "option",
+    "switch",
+    "checkbox",
+    "radio",
+    "slider",
+    "spinbutton",
+    "combobox",
+    "button",
+  }
+)
+WIDGET_LABEL_PURPOSE_TAGS = frozenset({"summary"})
+DEDICATED_NATIVE_INTERACTIVE_TAGS = frozenset({"a", "button", "input", "textarea", "select"})
+DEDICATED_INTERACTIVE_BUCKETS = frozenset({"links", "buttons", "form_controls"})
 
 
 def build_semantic_element_purpose_mismatch_candidates(
@@ -117,7 +156,7 @@ def _semantic_element_sources(state: RunState) -> list[tuple[str, dict[str, Any]
   seen: set[str] = set()
   for bucket in ("landmarks", "forms", "focusables", "visual_cues", "tables"):
     for item in evidence_items(state, bucket):
-      if not _has_semantic_role_or_tag(item):
+      if not _has_generic_semantic_role_or_tag(bucket, item):
         continue
       key = _identity_key(bucket, item)
       if key in seen:
@@ -127,11 +166,47 @@ def _semantic_element_sources(state: RunState) -> list[tuple[str, dict[str, Any]
   return sources
 
 
-def _has_semantic_role_or_tag(item: dict[str, Any]) -> bool:
+def _has_generic_semantic_role_or_tag(bucket: str, item: dict[str, Any]) -> bool:
   attrs = saved_html_attributes(item.get("raw_html"))
-  role = str(item.get("role") or attrs.get("role") or "").strip().lower()
-  tag = str(item.get("tag") or "").strip().lower()
-  return role in SEMANTIC_ROLES or tag in SEMANTIC_TAGS
+  role = _role(item, attrs)
+  tag = _tag(item)
+  if _is_more_specific_widget_or_interactive_source(bucket, tag, role):
+    return False
+  if _is_landmark_purpose_only_source(bucket, tag, role):
+    return False
+  return role in SEMANTIC_ROLES or tag in GENERIC_NATIVE_SEMANTIC_TAGS
+
+
+def _role(item: dict[str, Any], attrs: dict[str, str]) -> str:
+  return str(item.get("role") or attrs.get("role") or "").strip().lower()
+
+
+def _tag(item: dict[str, Any]) -> str:
+  return str(item.get("tag") or "").strip().lower()
+
+
+def _is_more_specific_widget_or_interactive_source(
+  bucket: str,
+  tag: str,
+  role: str,
+) -> bool:
+  if role in WIDGET_LABEL_PURPOSE_ROLES or tag in WIDGET_LABEL_PURPOSE_TAGS:
+    return True
+  if role:
+    return False
+  return bucket in DEDICATED_INTERACTIVE_BUCKETS or tag in DEDICATED_NATIVE_INTERACTIVE_TAGS
+
+
+def _is_landmark_purpose_only_source(bucket: str, tag: str, role: str) -> bool:
+  if role and role not in LANDMARK_PURPOSE_ROLES:
+    return False
+  if role in LANDMARK_PURPOSE_ROLES:
+    return not _has_non_native_landmark_role(tag, role)
+  return bucket == "landmarks" or tag in LANDMARK_PURPOSE_TAGS
+
+
+def _has_non_native_landmark_role(tag: str, role: str) -> bool:
+  return role in LANDMARK_PURPOSE_ROLES and tag not in NATIVE_LANDMARK_TAGS_BY_ROLE.get(role, set())
 
 
 def _identity_key(bucket: str, item: dict[str, Any]) -> str:

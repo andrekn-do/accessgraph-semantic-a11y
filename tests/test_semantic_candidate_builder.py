@@ -216,6 +216,102 @@ def test_language_of_parts_requires_explicit_descendant_local_language(tmp_path)
   assert records[0]["evidence"]["primary"]["language_sample"]["selector"] == "span#local-lang"
 
 
+def test_semantic_element_keeps_explicit_non_native_role_candidate(tmp_path):
+  payload = _semantic_payload()
+  payload["landmarks"] = [_explicit_role_component()]
+  payload["forms"] = []
+  payload["focusables"] = []
+  payload["visual_cues"] = []
+  payload["tables"] = []
+  run_dir = _make_run(tmp_path)
+  _write_state(run_dir, "state_0000", accessibility_context=payload)
+  _write_graph(run_dir, ["state_0000"])
+
+  summary = build_semantic_candidates(
+    run_dir,
+    candidate_types=["semantic-element-purpose-mismatch"],
+  )
+  records = _read_jsonl(summary.output_dir / "candidates.jsonl")
+
+  assert summary.manifest["counts"]["total_candidates"] == 1
+  assert records[0]["evidence"]["primary"]["semantic_element"]["tag"] == "div"
+  assert records[0]["evidence"]["primary"]["semantic_element"]["role"] == "search"
+
+
+def test_semantic_element_defers_native_landmark_purpose_to_landmark_type(tmp_path):
+  payload = _semantic_payload()
+  payload["landmarks"] = [_native_nav_landmark()]
+  payload["forms"] = []
+  payload["focusables"] = []
+  payload["visual_cues"] = []
+  payload["tables"] = []
+  run_dir = _make_run(tmp_path)
+  _write_state(run_dir, "state_0000", accessibility_context=payload)
+  _write_graph(run_dir, ["state_0000"])
+
+  generic_summary = build_semantic_candidates(
+    run_dir,
+    candidate_types=["semantic-element-purpose-mismatch"],
+  )
+  assert generic_summary.manifest["counts"]["total_candidates"] == 0
+
+  landmark_summary = build_semantic_candidates(
+    run_dir,
+    candidate_types=["landmark-purpose-mismatch"],
+  )
+  assert landmark_summary.manifest["counts"]["total_candidates"] == 1
+
+
+def test_semantic_element_defers_widget_and_plain_focusable_sources(tmp_path):
+  payload = _semantic_payload()
+  payload["buttons"] = []
+  payload["form_controls"] = []
+  payload["landmarks"] = []
+  payload["links"] = []
+  payload["forms"] = []
+  payload["focusables"] = [_summary_widget(), _plain_focusable()]
+  payload["visual_cues"] = []
+  payload["tables"] = []
+  run_dir = _make_run(tmp_path)
+  _write_state(run_dir, "state_0000", accessibility_context=payload)
+  _write_graph(run_dir, ["state_0000"])
+
+  generic_summary = build_semantic_candidates(
+    run_dir,
+    candidate_types=["semantic-element-purpose-mismatch"],
+  )
+  assert generic_summary.manifest["counts"]["total_candidates"] == 0
+
+  widget_summary = build_semantic_candidates(
+    run_dir,
+    candidate_types=["widget-label-purpose-mismatch"],
+  )
+  assert widget_summary.manifest["counts"]["total_candidates"] == 1
+
+
+def test_semantic_element_deduplicates_same_element_across_sources(tmp_path):
+  payload = _semantic_payload()
+  status_focusable = _status_role_element(kind="focusable")
+  status_cue = {**status_focusable, "kind": "visual_cue"}
+  payload["landmarks"] = []
+  payload["forms"] = []
+  payload["focusables"] = [status_focusable, _plain_focusable()]
+  payload["visual_cues"] = [status_cue]
+  payload["tables"] = []
+  run_dir = _make_run(tmp_path)
+  _write_state(run_dir, "state_0000", accessibility_context=payload)
+  _write_graph(run_dir, ["state_0000"])
+
+  summary = build_semantic_candidates(
+    run_dir,
+    candidate_types=["semantic-element-purpose-mismatch"],
+  )
+  records = _read_jsonl(summary.output_dir / "candidates.jsonl")
+
+  assert summary.manifest["counts"]["total_candidates"] == 1
+  assert records[0]["primary_element_ref"]["element_id"] == "e_status_role"
+
+
 def _make_run(tmp_path: Path) -> Path:
   run_dir = tmp_path / "20260429_120000"
   run_dir.mkdir()
@@ -425,6 +521,85 @@ def _language_sample(
     }
   )
   return sample
+
+
+def _explicit_role_component() -> dict[str, object]:
+  component = _element(
+    "e_role_search",
+    tag="div",
+    selector='div[role="search"]',
+    text="Review your order Total EUR 79 Confirm purchase",
+    raw_html=(
+      '<div role="search" aria-label="Product search">'
+      "<h2>Review your order</h2><p>Total EUR 79</p><button>Confirm purchase</button>"
+      "</div>"
+    ),
+  )
+  component.update(
+    {
+      "kind": "landmark",
+      "role": "search",
+      "aria_label": "Product search",
+      "accessible_name": "Product search",
+      "text_sample": "Review your order Total EUR 79 Confirm purchase",
+    }
+  )
+  return component
+
+
+def _native_nav_landmark() -> dict[str, object]:
+  nav = _element(
+    "e_nav",
+    tag="nav",
+    selector="nav#checkout",
+    text="Home Products Contact",
+    raw_html='<nav id="checkout" aria-label="Footer navigation">Home Products Contact</nav>',
+  )
+  nav.update(
+    {
+      "kind": "landmark",
+      "aria_label": "Footer navigation",
+      "accessible_name": "Footer navigation",
+      "text_sample": "Home Products Contact",
+    }
+  )
+  return nav
+
+
+def _summary_widget() -> dict[str, object]:
+  summary = _element(
+    "e_summary",
+    tag="summary",
+    selector="summary#profile",
+    text="Profile",
+    raw_html='<summary id="profile">Profile</summary>',
+  )
+  summary.update({"kind": "focusable"})
+  return summary
+
+
+def _plain_focusable() -> dict[str, object]:
+  focusable = _element(
+    "e_plain_focusable",
+    tag="div",
+    selector="div#plain-focusable",
+    text="Focusable text",
+    raw_html='<div id="plain-focusable" tabindex="0">Focusable text</div>',
+  )
+  focusable.update({"kind": "focusable", "tabindex": "0", "tabindex_value": 0})
+  return focusable
+
+
+def _status_role_element(*, kind: str) -> dict[str, object]:
+  status = _element(
+    "e_status_role",
+    tag="div",
+    selector="div#status",
+    text="Saving complete",
+    raw_html='<div id="status" role="status" tabindex="0">Saving complete</div>',
+  )
+  status.update({"kind": kind, "role": "status", "accessible_name": "Saving complete"})
+  return status
 
 
 def _heading() -> dict[str, object]:
