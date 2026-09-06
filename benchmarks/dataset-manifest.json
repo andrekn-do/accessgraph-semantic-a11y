@@ -1,7 +1,7 @@
 {
-    "version":  "0.0.0-step3",
+    "version":  "0.0.0",
     "dataset_id":  "accessgraph-controlled-local-spa-benchmark",
-    "description":  "Dataset manifest skeleton for the standalone controlled benchmark. Step 3 migrates developer fixtures only and has no accepted batches.",
+    "description":  "Controlled benchmark dataset manifest for AccessGraph. Accepted dataset batches are explicitly listed here; no accepted dataset batches exist yet.",
     "accepted_batches":  [
 
                          ],

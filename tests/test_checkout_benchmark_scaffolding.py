@@ -292,9 +292,13 @@ def test_dataset_manifest_has_no_accepted_batches_or_cases():
   manifest = _read_json(MANIFEST)
 
   assert manifest["dataset_id"] == "accessgraph-controlled-local-spa-benchmark"
-  assert manifest["version"] == "0.0.0-step3"
+  assert manifest["version"] == "0.0.0"
   assert manifest["registry_path"] == "benchmarks/registry/benchmark-case-registry.json"
+  assert isinstance(manifest["accepted_batches"], list)
   assert manifest["accepted_batches"] == []
+  accepted_membership = json.dumps(manifest["accepted_batches"])
+  assert PILOT_PROFILE_ID not in accepted_membership
+  assert HARD_PROFILE_ID not in accepted_membership
 
 
 def test_case_tracker_has_minimal_stable_contract():

@@ -7,6 +7,7 @@ This directory documents the standalone AccessGraph pipeline.
 - [Full Crawl Flow](architecture/full-crawl-flow.md)
 - [Run Metadata](architecture/run-metadata.md)
 - [Current Semantic Taxonomy](taxonomy/current-semantic-taxonomy.md)
+- [Controlled Benchmark Guide](benchmarks/controlled-benchmark-guide.md)
 - [Semantic Candidate Builder](candidates/semantic-candidate-builder.md)
 - [Model Judgment Reference](confirmation/confirmation-reference.md)
 - [Developer Report Reference](reporting/developer-report-reference.md)
