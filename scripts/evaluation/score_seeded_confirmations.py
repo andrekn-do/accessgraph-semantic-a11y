@@ -69,7 +69,7 @@ def _build_parser() -> argparse.ArgumentParser:
   parser.add_argument(
     "--config-id",
     required=True,
-    help="Seeded configuration id, for example checkout-semantic-eval-v1.",
+    help="Seeded configuration id, for example checkout-pilot-001.",
   )
   parser.add_argument(
     "--confirmation-run-id",

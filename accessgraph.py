@@ -338,7 +338,7 @@ def _run_judge(args: argparse.Namespace) -> int:
     save_prompts=args.save_prompts,
     save_raw_responses=args.save_raw_responses,
     fail_fast=args.fail_fast,
-    argv=tuple(sys.argv if args._raw_argv is None else ["accessgraph.py", "judge", *args._raw_argv]),
+    argv=tuple(sys.argv if args._raw_argv is None else ["accessgraph.py", *args._raw_argv]),
     cwd=Path.cwd(),
   )
 
@@ -378,7 +378,7 @@ def _run_report(args: argparse.Namespace) -> int:
     overwrite=args.overwrite,
     load_source_candidates=args.load_source_candidates,
     verify_artifacts=args.verify_artifacts,
-    argv=tuple(sys.argv if args._raw_argv is None else ["accessgraph.py", "report", *args._raw_argv]),
+    argv=tuple(sys.argv if args._raw_argv is None else ["accessgraph.py", *args._raw_argv]),
     cwd=Path.cwd(),
   )
 
