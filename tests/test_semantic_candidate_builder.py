@@ -312,6 +312,319 @@ def test_semantic_element_deduplicates_same_element_across_sources(tmp_path):
   assert records[0]["primary_element_ref"]["element_id"] == "e_status_role"
 
 
+def test_button_candidate_includes_matched_destination_state_context(tmp_path):
+  source_payload = _semantic_payload()
+  source_payload["buttons"] = [
+    _element(
+      "e_continue",
+      tag="button",
+      selector="button:nth-of-type(1)",
+      text="Continue",
+      raw_html='<button type="button" data-testid="continue-to-address">Continue</button>',
+    )
+  ]
+  source_payload["buttons"][0]["type"] = "button"
+  source_payload["links"] = []
+  target_payload = _semantic_payload_for_page(
+    state_id="state_0001",
+    url="https://example.com/address",
+    title="Address | Checkout",
+    body_text_sample="Address Shipping address Full name Email Continue to payment",
+    heading_text="Address",
+  )
+  run_dir = _make_run(tmp_path)
+  _write_state(run_dir, "state_0000", accessibility_context=source_payload)
+  _write_state(run_dir, "state_0001", accessibility_context=target_payload)
+  _write_graph(
+    run_dir,
+    ["state_0000", "state_0001"],
+    transitions=[
+      _transition(
+        "state_0000",
+        "state_0001",
+        {
+          "type": "focused_script_step",
+          "text": "Continue to address",
+          "primary_trigger": {
+            "type": "click",
+            "selector": '[data-testid="continue-to-address"]',
+            "data_testid": "continue-to-address",
+            "text": "Continue",
+            "accessible_name": "Continue",
+            "button_type": "button",
+            "tag_name": "button",
+          },
+        },
+      )
+    ],
+  )
+
+  summary = build_semantic_candidates(run_dir, candidate_types=["button-label-mismatch"])
+  records = _read_jsonl(summary.output_dir / "candidates.jsonl")
+
+  assert len(records) == 1
+  supporting = records[0]["evidence"]["supporting"]
+  destination = supporting["destination_state_context_v1"]
+  assert destination["source_state_id"] == "state_0000"
+  assert destination["match_basis"] == ["data_testid"]
+  assert destination["match_count"] == 1
+  assert destination["destinations"][0]["target_state_id"] == "state_0001"
+  assert destination["destinations"][0]["target_title"] == "Address | Checkout"
+  assert destination["destinations"][0]["trigger"]["data_testid"] == "continue-to-address"
+  assert destination["destinations"][0]["target_primary_headings"][0]["text"] == "Address"
+  assert (
+    supporting["button_action_context_v1"]["action_evidence"]["matched_outgoing_transition"][
+      "to_state"
+    ]
+    == "state_0001"
+  )
+
+
+def test_button_candidate_with_multiple_matching_transitions_reports_all_destinations(tmp_path):
+  source_payload = _semantic_payload()
+  source_payload["buttons"] = [
+    _element(
+      "e_continue",
+      tag="button",
+      selector="button:nth-of-type(1)",
+      text="Continue",
+      raw_html='<button type="submit" data-testid="continue-to-payment">Continue</button>',
+    )
+  ]
+  source_payload["buttons"][0]["type"] = "submit"
+  target_one = _semantic_payload_for_page(
+    state_id="state_0001",
+    url="https://example.com/address",
+    title="Address validation | Checkout",
+    body_text_sample="Address ZIP code required",
+    heading_text="Address",
+  )
+  target_two = _semantic_payload_for_page(
+    state_id="state_0002",
+    url="https://example.com/payment",
+    title="Payment | Checkout",
+    body_text_sample="Payment Card details",
+    heading_text="Payment",
+  )
+  run_dir = _make_run(tmp_path)
+  _write_state(run_dir, "state_0000", accessibility_context=source_payload)
+  _write_state(run_dir, "state_0001", accessibility_context=target_one)
+  _write_state(run_dir, "state_0002", accessibility_context=target_two)
+  trigger = {
+    "type": "click",
+    "selector": '[data-testid="continue-to-payment"]',
+    "data_testid": "continue-to-payment",
+    "text": "Continue",
+    "accessible_name": "Continue",
+    "button_type": "submit",
+    "tag_name": "button",
+  }
+  _write_graph(
+    run_dir,
+    ["state_0000", "state_0001", "state_0002"],
+    transitions=[
+      _transition(
+        "state_0000",
+        "state_0001",
+        {"type": "focused_script_step", "text": "Validation", "primary_trigger": trigger},
+      ),
+      _transition(
+        "state_0000",
+        "state_0002",
+        {"type": "focused_script_step", "text": "Payment", "primary_trigger": trigger},
+      ),
+    ],
+  )
+
+  summary = build_semantic_candidates(run_dir, candidate_types=["button-label-mismatch"])
+  records = _read_jsonl(summary.output_dir / "candidates.jsonl")
+
+  assert len(records) == 1
+  supporting = records[0]["evidence"]["supporting"]
+  destination = supporting["destination_state_context_v1"]
+  assert destination["match_basis"] == ["data_testid"]
+  assert destination["match_count"] == 2
+  assert [item["target_state_id"] for item in destination["destinations"]] == [
+    "state_0001",
+    "state_0002",
+  ]
+  action_evidence = supporting["button_action_context_v1"]["action_evidence"]
+  assert "matched_outgoing_transition" not in action_evidence
+  assert "result_state_context" not in action_evidence
+
+
+def test_button_candidate_without_reliable_transition_match_omits_destination_context(tmp_path):
+  source_payload = _semantic_payload()
+  source_payload["buttons"] = [
+    _element(
+      "e_continue",
+      tag="button",
+      selector="button:nth-of-type(1)",
+      text="Continue",
+      raw_html='<button type="button" data-testid="continue-to-address">Continue</button>',
+    )
+  ]
+  source_payload["buttons"][0]["type"] = "button"
+  run_dir = _make_run(tmp_path)
+  _write_state(run_dir, "state_0000", accessibility_context=source_payload)
+  _write_state(
+    run_dir,
+    "state_0001",
+    accessibility_context=_semantic_payload_for_page(
+      state_id="state_0001",
+      url="https://example.com/payment",
+      title="Payment | Checkout",
+      body_text_sample="Payment Card details",
+      heading_text="Payment",
+    ),
+  )
+  _write_graph(
+    run_dir,
+    ["state_0000", "state_0001"],
+    transitions=[
+      _transition(
+        "state_0000",
+        "state_0001",
+        {
+          "type": "focused_script_step",
+          "text": "Unrelated click",
+          "primary_trigger": {
+            "type": "click",
+            "data_testid": "unrelated-control",
+            "text": "Continue",
+            "tag_name": "button",
+          },
+        },
+      )
+    ],
+  )
+
+  summary = build_semantic_candidates(run_dir, candidate_types=["button-label-mismatch"])
+  records = _read_jsonl(summary.output_dir / "candidates.jsonl")
+
+  assert len(records) == 1
+  supporting = records[0]["evidence"]["supporting"]
+  assert "destination_state_context_v1" not in supporting
+  action_evidence = supporting["button_action_context_v1"]["action_evidence"]
+  assert "matched_outgoing_transition" not in action_evidence
+  assert "result_state_context" not in action_evidence
+
+
+def test_link_candidate_includes_graph_destination_context_when_transition_matches(tmp_path):
+  source_payload = _semantic_payload_for_page(
+    state_id="state_0000",
+    url="https://example.com/products",
+    title="Products | Checkout",
+    body_text_sample="Products Product list Cart",
+    heading_text="Products",
+  )
+  source_payload["links"] = [
+    _element(
+      "e_cart_link",
+      tag="a",
+      selector="a:nth-of-type(1)",
+      text="Cart",
+      raw_html='<a href="/cart" data-testid="nav-cart">Cart</a>',
+    )
+  ]
+  source_payload["links"][0]["href"] = "/cart"
+  target_payload = _semantic_payload_for_page(
+    state_id="state_0001",
+    url="https://example.com/cart",
+    title="Cart | Checkout",
+    body_text_sample="Cart Cart items Continue to address",
+    heading_text="Cart",
+  )
+  run_dir = _make_run(tmp_path)
+  _write_state(run_dir, "state_0000", accessibility_context=source_payload)
+  _write_state(run_dir, "state_0001", accessibility_context=target_payload)
+  _write_graph(
+    run_dir,
+    ["state_0000", "state_0001"],
+    transitions=[
+      _transition(
+        "state_0000",
+        "state_0001",
+        {
+          "type": "focused_script_step",
+          "text": "Open cart",
+          "primary_trigger": {
+            "type": "click",
+            "selector": '[data-testid="nav-cart"]',
+            "data_testid": "nav-cart",
+            "href": "/cart",
+            "text": "Cart",
+            "accessible_name": "Cart",
+            "tag_name": "a",
+          },
+        },
+      )
+    ],
+  )
+
+  summary = build_semantic_candidates(run_dir, candidate_types=["link-text-mismatch"])
+  records = _read_jsonl(summary.output_dir / "candidates.jsonl")
+
+  assert len(records) == 1
+  supporting = records[0]["evidence"]["supporting"]
+  assert supporting["link_destination_context_v1"]["match_status"] == "matched_state"
+  destination = supporting["destination_state_context_v1"]
+  assert destination["match_basis"] == ["data_testid"]
+  assert destination["destinations"][0]["target_state_id"] == "state_0001"
+  assert destination["destinations"][0]["trigger"]["href"] == "/cart"
+  assert destination["destinations"][0]["target_primary_headings"][0]["text"] == "Cart"
+
+
+def test_widget_candidate_keeps_same_state_controlled_content_without_transition(tmp_path):
+  payload = _semantic_payload()
+  payload["buttons"] = [
+    _element(
+      "e_profile_tab",
+      tag="button",
+      selector="button#account-tab",
+      text="Profile",
+      raw_html=(
+        '<button id="account-tab" role="tab" aria-controls="panel-a" '
+        'aria-selected="false">Profile</button>'
+      ),
+    )
+  ]
+  payload["buttons"][0]["role"] = "tab"
+  payload["buttons"][0]["aria_controls"] = "panel-a"
+  payload["buttons"][0]["aria_selected"] = "false"
+  payload["relationships"] = [
+    {
+      "type": "controls",
+      "from_element_id": "e_profile_tab",
+      "to_element_id": "e_panel",
+      "method": "aria-controls",
+    }
+  ]
+  run_dir = _make_run(tmp_path)
+  _write_state(run_dir, "state_0000", accessibility_context=payload)
+  _write_graph(run_dir, ["state_0000"])
+
+  summary = build_semantic_candidates(run_dir, candidate_types=["widget-label-purpose-mismatch"])
+  records = _read_jsonl(summary.output_dir / "candidates.jsonl")
+
+  assert len(records) == 1
+  supporting = records[0]["evidence"]["supporting"]
+  controlled = supporting["widget_label_purpose_context_v1"]["controlled_or_revealed_content"]
+  assert controlled == [
+    {
+      "relationship_type": "controls",
+      "bucket": "referenced_elements",
+      "element_id": "e_panel",
+      "tag": "div",
+      "role": None,
+      "selector": "div#panel-a",
+      "text_excerpt": "Billing address and payment history",
+      "visible": True,
+    }
+  ]
+  assert "destination_state_context_v1" not in supporting
+
+
 def _make_run(tmp_path: Path) -> Path:
   run_dir = tmp_path / "20260429_120000"
   run_dir.mkdir()
@@ -321,11 +634,15 @@ def _make_run(tmp_path: Path) -> Path:
 def _write_state(run_dir: Path, state_id: str, *, accessibility_context: dict[str, object]) -> None:
   state_dir = run_dir / "states" / state_id
   state_dir.mkdir(parents=True)
+  page = accessibility_context.get("page")
+  page = page if isinstance(page, dict) else {}
+  url = str(page.get("url") or f"https://example.com/{state_id}")
+  route = "/" + url.rsplit("/", maxsplit=1)[-1]
   metadata = {
     "state_id": state_id,
-    "url": f"https://example.com/{state_id}",
-    "route": f"/{state_id}",
-    "title": accessibility_context.get("page", {}).get("title") or "",
+    "url": url,
+    "route": route,
+    "title": page.get("title") or "",
     "depth": 0,
     "parent_state": None,
     "action_from_parent": None,
@@ -340,12 +657,106 @@ def _write_state(run_dir: Path, state_id: str, *, accessibility_context: dict[st
   state_dir.joinpath("screenshot.png").write_bytes(b"png")
 
 
-def _write_graph(run_dir: Path, state_ids: list[str]) -> None:
+def _write_graph(
+  run_dir: Path,
+  state_ids: list[str],
+  *,
+  transitions: list[dict[str, object]] | None = None,
+) -> None:
+  transitions = transitions or []
+  nodes = [
+    {
+      "state_id": state_id,
+      "url": f"https://example.com/{state_id}",
+      "route": f"/{state_id}",
+      "title": "",
+      "html_hash": f"hash-{state_id}",
+      "dom_identity_hash": f"identity-{state_id}",
+      "stable_state_key": f"identity-{state_id}|https://example.com/{state_id}",
+      "parent_state_id": None,
+      "incoming_action": None,
+    }
+    for state_id in state_ids
+  ]
+  for edge in transitions:
+    target = str(edge.get("to") or "")
+    source = str(edge.get("from") or "")
+    action = edge.get("action") if isinstance(edge.get("action"), dict) else {}
+    for node in nodes:
+      if node["state_id"] == target:
+        node["parent_state_id"] = source
+        node["incoming_action"] = action
   run_dir.joinpath("graph.json").write_text(
-    json.dumps({"start_state": state_ids[0], "states": state_ids, "nodes": [], "edges": []}),
+    json.dumps(
+      {
+        "start_state": state_ids[0],
+        "states": state_ids,
+        "nodes": nodes,
+        "edges": transitions,
+      }
+    ),
     encoding="utf-8",
   )
-  run_dir.joinpath("transitions.json").write_text("[]", encoding="utf-8")
+  run_dir.joinpath("transitions.json").write_text(json.dumps(transitions), encoding="utf-8")
+
+
+def _transition(
+  source_state_id: str,
+  target_state_id: str,
+  action: dict[str, object],
+) -> dict[str, object]:
+  return {
+    "from": source_state_id,
+    "to": target_state_id,
+    "action": action,
+  }
+
+
+def _semantic_payload_for_page(
+  *,
+  state_id: str,
+  url: str,
+  title: str,
+  body_text_sample: str,
+  heading_text: str,
+) -> dict[str, object]:
+  payload = _semantic_payload()
+  payload["state_id"] = state_id
+  payload["page"] = {
+    "url": url,
+    "title": title,
+    "document_lang": "en",
+    "html_lang": "en",
+    "body_text_sample": body_text_sample,
+    "body_text_length": len(body_text_sample),
+  }
+  payload["headings"] = [
+    {
+      **_heading(),
+      "element_id": f"e_heading_{state_id}",
+      "text": heading_text,
+      "accessible_name": heading_text,
+    }
+  ]
+  payload["landmarks"] = [
+    {
+      **_landmark(),
+      "element_id": f"e_main_{state_id}",
+      "text": body_text_sample,
+      "text_sample": body_text_sample,
+      "accessible_name": body_text_sample,
+    }
+  ]
+  payload["links"] = []
+  payload["buttons"] = []
+  payload["forms"] = []
+  payload["form_controls"] = []
+  payload["visual_cues"] = []
+  payload["focusables"] = []
+  payload["focus_order"] = []
+  payload["focus_traversal"] = []
+  payload["relationships"] = []
+  return payload
 
 
 def _semantic_payload() -> dict[str, object]:

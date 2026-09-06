@@ -24,6 +24,7 @@ FOCUSED_TRANSITION_DESCRIPTOR_KEYS = (
   "selector",
   "data_testid",
   "dom_path",
+  "href",
   "text",
   "accessible_name",
   "button_type",
@@ -271,6 +272,7 @@ async def capture_focused_transition_trigger(
           element.getAttribute('data-test-id') ||
           '',
         dom_path: path.join('>'),
+        href: element.getAttribute('href') || '',
         text: visibleText,
         accessible_name: ariaLabel || visibleText,
         button_type: (element.getAttribute('type') || '').toLowerCase(),

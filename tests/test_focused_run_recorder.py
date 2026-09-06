@@ -1,11 +1,16 @@
 from __future__ import annotations
 
+import asyncio
 import json
 from pathlib import Path
 
 from src.analysis.candidates import build_semantic_candidates
 from src.analysis.candidates.run_reader import load_run_artifacts
-from src.crawler.state.focused_run import FocusedRunRecorder, FocusedStateSpec
+from src.crawler.state.focused_run import (
+  FocusedRunRecorder,
+  FocusedStateSpec,
+  capture_focused_transition_trigger,
+)
 from src.crawler.state.state_extractor import StateArtifact
 
 
@@ -164,6 +169,49 @@ def test_focused_run_recorder_persists_neutral_primary_trigger_metadata(tmp_path
   assert graph["nodes"][1]["incoming_action"] == action
   metadata = _read_json(run_dir / "states" / "state_0001" / "metadata.json")
   assert metadata["action_from_parent"] == action
+
+
+def test_focused_trigger_capture_records_actual_click_element_identity():
+  descriptor = asyncio.run(
+    capture_focused_transition_trigger(
+      _FakeLocator(
+        {
+          "data_testid": "nav-cart",
+          "dom_path": 'a[data-testid="nav-cart"]',
+          "href": "/cart",
+          "text": "Cart",
+          "accessible_name": "Cart",
+          "role": "link",
+          "tag_name": "a",
+          "expected_destination": "cart step",
+        }
+      ),
+      action_type="click",
+      selector='[data-testid="nav-cart"]',
+    )
+  )
+
+  assert descriptor == {
+    "type": "click",
+    "selector": '[data-testid="nav-cart"]',
+    "data_testid": "nav-cart",
+    "dom_path": 'a[data-testid="nav-cart"]',
+    "href": "/cart",
+    "text": "Cart",
+    "accessible_name": "Cart",
+    "role": "link",
+    "tag_name": "a",
+  }
+  assert "expected_destination" not in descriptor
+  assert "violation" not in descriptor
+
+
+class _FakeLocator:
+  def __init__(self, payload: dict[str, object]) -> None:
+    self.payload = payload
+
+  async def evaluate(self, _script: str) -> dict[str, object]:
+    return self.payload
 
 
 def _write_artifact(run_dir: Path, state_id: str, *, route: str) -> StateArtifact:

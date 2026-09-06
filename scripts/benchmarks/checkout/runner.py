@@ -19,7 +19,11 @@ REPO_ROOT = Path(__file__).resolve().parents[3]
 if str(REPO_ROOT) not in sys.path:
   sys.path.insert(0, str(REPO_ROOT))
 
-from src.crawler.state.focused_run import FocusedRunRecorder, FocusedStateSpec
+from src.crawler.state.focused_run import (
+  FocusedRunRecorder,
+  FocusedStateSpec,
+  capture_focused_transition_trigger,
+)
 
 CHECKOUT_DIR = (
   REPO_ROOT / "benchmarks" / "local-spas" / "checkout-flow"
@@ -216,6 +220,7 @@ async def _capture_state(
   key_validated_selectors: list[str],
   parent_focused_state_name: str | None = None,
   transition_text: str | None = None,
+  transition_trigger: dict[str, object] | None = None,
 ) -> None:
   await recorder.capture_page_state(
     page,
@@ -227,7 +232,16 @@ async def _capture_state(
       active_test_id=await _active_test_id(page),
       parent_focused_state_name=parent_focused_state_name,
       transition_text=transition_text,
+      transition_trigger=transition_trigger or {},
     ),
+  )
+
+
+async def _capture_click_trigger(page: Page, selector: str) -> dict[str, object]:
+  return await capture_focused_transition_trigger(
+    page.locator(selector),
+    action_type="click",
+    selector=selector,
   )
 
 
@@ -507,6 +521,7 @@ async def _run_capture(
       ],
     )
 
+    open_cart_trigger = await _capture_click_trigger(page, '[data-testid="nav-cart"]')
     await page.locator('[data-testid="nav-cart"]').click()
     await page.wait_for_url("**/cart")
     await _assert_cart_workflow_ready(page)
@@ -525,8 +540,13 @@ async def _run_capture(
       ],
       parent_focused_state_name="products",
       transition_text="Open cart",
+      transition_trigger=open_cart_trigger,
     )
 
+    continue_to_address_trigger = await _capture_click_trigger(
+      page,
+      '[data-testid="continue-to-address"]',
+    )
     await page.locator('[data-testid="continue-to-address"]').click()
     await page.wait_for_url("**/checkout/address")
     await _assert_address_workflow_ready(page)
@@ -545,6 +565,7 @@ async def _run_capture(
       ],
       parent_focused_state_name="cart",
       transition_text="Continue to address",
+      transition_trigger=continue_to_address_trigger,
     )
 
     if _is_hard_pilot_profile(profile):
@@ -553,6 +574,10 @@ async def _run_capture(
         "address-postal-code": "",
       }
       await _fill_values(page, invalid_address_values)
+      address_validation_trigger = await _capture_click_trigger(
+        page,
+        '[data-testid="continue-to-payment"]',
+      )
       await page.locator('[data-testid="continue-to-payment"]').click()
       await page.locator('[data-testid="address-zip-color-cue"]').wait_for()
       await _assert_address_postal_code_validation_state(page)
@@ -570,6 +595,7 @@ async def _run_capture(
         ],
         parent_focused_state_name="address",
         transition_text="Submit address with missing ZIP code",
+        transition_trigger=address_validation_trigger,
       )
       await page.locator('[data-testid="address-postal-code"]').fill(
         VALID_ADDRESS_VALUES["address-postal-code"]
@@ -577,6 +603,10 @@ async def _run_capture(
     else:
       await _fill_values(page, VALID_ADDRESS_VALUES)
 
+    continue_to_payment_trigger = await _capture_click_trigger(
+      page,
+      '[data-testid="continue-to-payment"]',
+    )
     await page.locator('[data-testid="continue-to-payment"]').click()
     await page.wait_for_url("**/checkout/payment")
     await _assert_payment_workflow_ready(page)
@@ -595,9 +625,14 @@ async def _run_capture(
       ],
       parent_focused_state_name="address",
       transition_text="Submit shipping address",
+      transition_trigger=continue_to_payment_trigger,
     )
 
     await _fill_values(page, VALID_PAYMENT_VALUES)
+    continue_to_review_trigger = await _capture_click_trigger(
+      page,
+      '[data-testid="continue-to-review"]',
+    )
     await page.locator('[data-testid="continue-to-review"]').click()
     await page.wait_for_url("**/checkout/review")
     await _assert_review_workflow_ready(page)
@@ -616,6 +651,7 @@ async def _run_capture(
       ],
       parent_focused_state_name="payment",
       transition_text="Submit payment details",
+      transition_trigger=continue_to_review_trigger,
     )
 
     await browser.close()
