@@ -1,6 +1,8 @@
 # Current Semantic Taxonomy
 
-The canonical runtime taxonomy is `SEMANTIC_VIOLATION_TAXONOMY.json`. It reflects the supervisor-provided semantic accessibility taxonomy with one deliberate project exclusion: `video-captions-inaccurate` is out of scope because this repository does not acquire, align, or judge video caption transcripts.
+The canonical runtime taxonomy is `SEMANTIC_VIOLATION_TAXONOMY.json`. It defines the 17 semantic accessibility problem types currently in scope.
+
+`video-captions-inaccurate` is deliberately out of scope because this repository does not acquire, align, or judge video caption transcripts.
 
 ## In-Scope Types
 
@@ -26,10 +28,8 @@ The canonical runtime taxonomy is `SEMANTIC_VIOLATION_TAXONOMY.json`. It reflect
 
 ## Boundaries
 
-Candidate generation does not confirm violations, does not consult private benchmark expectations, and does not call a model provider. It only packages saved neutral evidence for later judgment.
+These types cover semantic mismatches in present, syntactically usable accessibility features. Missing or invalid syntax remains outside this semantic scope unless a separate semantic mismatch is grounded by saved evidence.
 
-The generation policy follows the supervisor examples: prefer clear contradictions, avoid borderline cases, keep HTML and ARIA syntactically valid, isolate one primary semantic issue per case, provide observable supplementary context, and never leak the intended judgment through seed/profile names or DOM identifiers.
+Examples outside this semantic scope include missing alt text, missing labels, invalid `autocomplete`, missing or invalid language declarations, absent page titles, invalid ARIA syntax, broken table header references, and color contrast.
 
-Syntax and layout rules are boundary markers. Examples outside this semantic scope include missing alt text, missing labels, invalid `autocomplete`, missing or invalid language declarations, absent page titles, invalid ARIA syntax, broken table header references, and color contrast.
-
-The benchmark tracker and registry may grow incrementally, but no final dataset size is encoded in code. Pilot profiles are validation fixtures until researcher review promotes accepted batches in `benchmarks/dataset-manifest.json`.
+Candidate-generation mechanics are described in `docs/candidates/semantic-candidate-builder.md`. Benchmark case design and acceptance are described in `docs/benchmarks/controlled-benchmark-guide.md`.

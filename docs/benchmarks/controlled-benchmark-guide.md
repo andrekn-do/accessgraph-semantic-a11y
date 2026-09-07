@@ -32,7 +32,9 @@ Before implementation, answer:
 - What interaction path reaches it?
 - What `pattern` describes it?
 
-Use the current 17-type semantic taxonomy in `SEMANTIC_VIOLATION_TAXONOMY.json`. Do not create cases for `video-captions-inaccurate`, and do not revive removed thesis-era slugs such as `ambiguous-heading` or `incorrect-semantic-tag`.
+Use only violation types currently in scope in `docs/taxonomy/current-semantic-taxonomy.md`.
+
+Design cases as clear semantic contradictions with valid HTML/ARIA, observable supporting context, and one primary semantic issue. Avoid borderline cases unless the researcher explicitly chooses them.
 
 Use the `pattern` field to avoid artificial dataset inflation. If two cases differ only in wording/content while the semantic mechanism, UI role, interaction/state, and mutation pattern are effectively the same, treat them as near-duplicates. The researcher makes the final diversity decision.
 
@@ -45,7 +47,7 @@ Tracker columns:
 | Column | Use |
 | --- | --- |
 | `case_id` | Case/seed ID, such as `co-sem-###`. |
-| `violation_type` | One of the current 17 in-scope semantic candidate types. |
+| `violation_type` | One of the current in-scope semantic candidate types. |
 | `app` | Natural application home for the case. |
 | `short_description` | One short sentence describing the scenario. |
 | `pattern` | Reusable pattern label for duplicate review. |
@@ -170,7 +172,7 @@ Current pilot profiles are not dataset batches:
 - `checkout-pilot-001`
 - `checkout-hard-pilot-001`
 
-The old landmark-structural pilot was deliberately excluded during standalone migration. `co-sem-003` is therefore intentionally absent.
+They are developer fixtures for validation and regression checks until researcher review promotes accepted batches through the dataset process.
 
 ## Boundaries
 
