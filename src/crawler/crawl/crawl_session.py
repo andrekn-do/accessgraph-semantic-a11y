@@ -27,7 +27,6 @@ from .priority import (
   _replay_candidate_scan_limit,
 )
 from .navigation.restore import StateRestorer, _best_effort_back, _navigate_to_url
-from .resume.artifacts import ActionStatus, ResumeArtifactWriter
 from .actions.execution import ActionTimeout, perform_action
 
 
@@ -76,12 +75,6 @@ class CrawlSession:
     self.root_state_id: str | None = None
     self.active_root_state_id: str | None = None
     self.scope = CrawlScope.from_start_url(start_url, cfg.scope_policy)
-    self.resume_artifacts = ResumeArtifactWriter(
-      run_dir=self.run_dir,
-      run_id=self.run_dir.name,
-      start_url=self.start_url,
-      cfg=self.cfg,
-    )
     # AccessGraph boundary: the crawler discovers states and writes raw
     # artifacts/graph data. Taxonomy-specific candidate generation belongs to
     # the later semantic analysis stage, not the live crawl loop.
@@ -102,9 +95,6 @@ class CrawlSession:
       navigate_to_url_fn=_navigate_to_url,
       best_effort_back_fn=_best_effort_back,
     )
-
-  def _resume_state_context(self, state_id: str) -> dict[str, str]:
-    return self.resume_artifacts.state_context(self.graph, state_id)
 
   def in_scope(self, url: str) -> bool:
     return self.scope.contains(url)
@@ -179,79 +169,14 @@ class CrawlSession:
     await _best_effort_back(self.page, current_url_for_back, self.cfg.back_timeout_ms)
     return True
 
-  def _record_action_status(
-    self,
-    *,
-    current_state_id: str,
-    resume_context: dict[str, str],
-    selected_candidate: ActionCandidate,
-    status: ActionStatus,
-    target_state_id: str | None = None,
-    transition_id: str | None = None,
-    skip_reason: str | None = None,
-    failure_reason: str | None = None,
-  ) -> None:
-    self.resume_artifacts.mark_action_status(
-      state_id=current_state_id,
-      state_hash=resume_context["state_hash"],
-      route=resume_context["route"],
-      url=resume_context["url"],
-      candidate=selected_candidate,
-      status=status,
-      target_state_id=target_state_id,
-      transition_id=transition_id,
-      skip_reason=skip_reason,
-      failure_reason=failure_reason,
-    )
-
-  def _record_failed_action(
-    self,
-    *,
-    current_state_id: str,
-    resume_context: dict[str, str],
-    selected_candidate: ActionCandidate,
-  ) -> None:
+  def _record_failed_action(self) -> None:
     self.metrics_recorder.increment_coverage("actions_failed")
-    self._record_action_status(
-      current_state_id=current_state_id,
-      resume_context=resume_context,
-      selected_candidate=selected_candidate,
-      status="failed",
-      failure_reason="action_failed",
-    )
 
-  def _record_out_of_scope_after_action(
-    self,
-    *,
-    current_state_id: str,
-    resume_context: dict[str, str],
-    selected_candidate: ActionCandidate,
-  ) -> None:
+  def _record_out_of_scope_after_action(self) -> None:
     self.metrics_recorder.increment_coverage("actions_skipped_out_of_scope_post")
-    self._record_action_status(
-      current_state_id=current_state_id,
-      resume_context=resume_context,
-      selected_candidate=selected_candidate,
-      status="skipped_policy",
-      skip_reason="out_of_scope_post",
-    )
 
-  def _record_no_state_change(
-    self,
-    *,
-    current_state_id: str,
-    resume_context: dict[str, str],
-    selected_candidate: ActionCandidate,
-    target_state_id: str | None = None,
-  ) -> None:
+  def _record_no_state_change(self) -> None:
     self.metrics_recorder.increment_coverage("actions_no_state_change")
-    self._record_action_status(
-      current_state_id=current_state_id,
-      resume_context=resume_context,
-      selected_candidate=selected_candidate,
-      status="no_change",
-      target_state_id=target_state_id,
-    )
 
   async def _expand_state(
     self,
@@ -285,14 +210,6 @@ class CrawlSession:
         break
 
       candidates = await self.action_selection.get_candidates()
-      resume_context = self._resume_state_context(current_state_id)
-      self.resume_artifacts.record_discovered_actions(
-        state_id=current_state_id,
-        state_hash=resume_context["state_hash"],
-        route=resume_context["route"],
-        url=resume_context["url"],
-        candidates=candidates,
-      )
       self.action_selection.record_previously_attempted_candidates(
         candidates,
         persisted_attempted_action_keys,
@@ -314,7 +231,6 @@ class CrawlSession:
         break
 
       selected_idx, selected_candidate, selected_key, priority_evaluation = selected
-      resume_context = self._resume_state_context(current_state_id)
       priority_reason_flags: tuple[str, ...] = priority_evaluation.reason_flags if priority_evaluation is not None else ()
       action_meta = _action_meta(
         selected_candidate,
@@ -328,13 +244,6 @@ class CrawlSession:
         selected_key=selected_key,
         attempted_action_keys=attempted_action_keys,
       ):
-        self._record_action_status(
-          current_state_id=current_state_id,
-          resume_context=resume_context,
-          selected_candidate=selected_candidate,
-          status="skipped_policy",
-          skip_reason="out_of_scope_pre",
-        )
         continue
 
       before_dom_identity_hash = await rendered_dom_identity_hash_for_page(self.page)
@@ -350,31 +259,13 @@ class CrawlSession:
         priority_evaluation=priority_evaluation,
         priority_reason_flags=priority_reason_flags,
       )
-      self.resume_artifacts.mark_action_attempted(
-        state_id=current_state_id,
-        state_hash=resume_context["state_hash"],
-        route=resume_context["route"],
-        url=resume_context["url"],
-        candidate=selected_candidate,
-      )
       budget_used += 1
       result = await self._perform_selected_action(selected_candidate)
       if result.timed_out:
-        self._record_action_status(
-          current_state_id=current_state_id,
-          resume_context=resume_context,
-          selected_candidate=selected_candidate,
-          status="failed",
-          failure_reason="action_timeout",
-        )
         continue
 
       if not result.succeeded:
-        self._record_failed_action(
-          current_state_id=current_state_id,
-          resume_context=resume_context,
-          selected_candidate=selected_candidate,
-        )
+        self._record_failed_action()
         continue
 
       after_dom_identity_hash = await rendered_dom_identity_hash_for_page(self.page)
@@ -383,11 +274,7 @@ class CrawlSession:
       after_key = state_dedup_key(dom_identity_hash=after_dom_identity_hash, url=after_url)
 
       if not self.in_scope(after_url):
-        self._record_out_of_scope_after_action(
-          current_state_id=current_state_id,
-          resume_context=resume_context,
-          selected_candidate=selected_candidate,
-        )
+        self._record_out_of_scope_after_action()
         if not await self._restore_after_action(
           current_url_for_back=current_url_for_back,
           restore_current_state=restore_current_state,
@@ -397,11 +284,7 @@ class CrawlSession:
         continue
 
       if before_key == after_key:
-        self._record_no_state_change(
-          current_state_id=current_state_id,
-          resume_context=resume_context,
-          selected_candidate=selected_candidate,
-        )
+        self._record_no_state_change()
         if not await self._restore_after_no_change_action(
           current_url_for_back=current_url_for_back,
           restore_current_state=restore_current_state_after_no_change,
@@ -415,12 +298,7 @@ class CrawlSession:
       if existing_state_id is not None:
         next_state_id = existing_state_id
         if next_state_id == current_state_id:
-          self._record_no_state_change(
-            current_state_id=current_state_id,
-            resume_context=resume_context,
-            selected_candidate=selected_candidate,
-            target_state_id=next_state_id,
-          )
+          self._record_no_state_change()
           if not await self._restore_after_no_change_action(
             current_url_for_back=current_url_for_back,
             restore_current_state=restore_current_state_after_no_change,
@@ -443,19 +321,11 @@ class CrawlSession:
         )
         discovered_new_state = True
 
-      transition_id = self.state_recorder.record_action_transition(
+      self.state_recorder.record_action_transition(
         current_state_id=current_state_id,
         next_state_id=next_state_id,
         action_meta=action_meta,
         discovered_new_state=discovered_new_state,
-      )
-      self._record_action_status(
-        current_state_id=current_state_id,
-        resume_context=resume_context,
-        selected_candidate=selected_candidate,
-        status="new_state" if discovered_new_state else "existing_state",
-        target_state_id=next_state_id,
-        transition_id=transition_id,
       )
 
       child_parent_url = self.page.url
@@ -566,7 +436,6 @@ class CrawlSession:
 
     self.metrics_recorder.finalize(self.graph)
     self.graph.metrics = self.metrics_recorder.metrics
-    self.resume_artifacts.write_artifacts(self.graph)
     return self.graph
 
 

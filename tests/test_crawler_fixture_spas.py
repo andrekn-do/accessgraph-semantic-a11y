@@ -116,24 +116,7 @@ def test_fixture_crawl_writes_artifacts_and_duplicate_transition(tmp_path):
   assert _coverage_value(graph, "existing_state_hits") >= 1
   assert _coverage_value(graph, "actions_no_state_change") >= 1
   assert not list(run_dir.rglob("*candidate*.jsonl"))
-
-  resume_dir = run_dir / "crawl_resume"
-  assert (resume_dir / "manifest.json").exists()
-  assert (resume_dir / "action_ledger.jsonl").exists()
-  assert (resume_dir / "frontier.json").exists()
-  manifest = json.loads((resume_dir / "manifest.json").read_text(encoding="utf-8"))
-  frontier = json.loads((resume_dir / "frontier.json").read_text(encoding="utf-8"))
-  ledger_rows = [
-    json.loads(line)
-    for line in (resume_dir / "action_ledger.jsonl").read_text(encoding="utf-8").splitlines()
-  ]
-  assert manifest["resume_capability"]["resume_execution_implemented"] is True
-  assert manifest["resume_capability"]["append_in_place_resume_implemented"] is True
-  assert manifest["current_state_count"] == len(graph.nodes)
-  assert ledger_rows
-  assert any(row["status"] in {"new_state", "existing_state", "no_change"} for row in ledger_rows)
-  assert isinstance(frontier["open_states"], list)
-  assert isinstance(frontier["exhausted_states"], list)
+  assert not (run_dir / "crawl_resume").exists()
 
 
 def test_fixture_crawl_enforces_same_origin_links(tmp_path):

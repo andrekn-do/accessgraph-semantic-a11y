@@ -154,7 +154,6 @@ A successful run usually contains sections like:
 | `runs/<run_id>/crawl_metrics.json` | Crawl measurements, action counts, coverage counters, and stop information. |
 | `runs/<run_id>/graph.json` | State graph nodes and transitions. |
 | `runs/<run_id>/transitions.json` | Transition edge list. |
-| `runs/<run_id>/crawl_resume/` | Action ledger and frontier data for resume tooling and crawl diagnostics; separate from per-state runtime restoration. |
 | `runs/<run_id>/states/<state_id>/` | Per-state DOM, screenshot, metadata, optional ARIA snapshot, optional tile screenshots, and `accessibility_context.json`. |
 
 Optional fields may be absent. For example, `browser.version` may be missing if browser metadata could not be read, Git details may be reduced to `available: false` outside a Git work tree, `crawl_metrics` appears only when metrics are written, and `warnings` or `cleanup` appear only when warning conditions occur.

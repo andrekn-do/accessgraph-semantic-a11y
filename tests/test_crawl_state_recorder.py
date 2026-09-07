@@ -109,15 +109,15 @@ def test_record_action_transition_updates_edge_parent_seed_and_metrics():
   assert metrics.coverage["actions_succeeded"] == 1
 
 
-def test_recorder_uses_current_graph_from_getter_after_resume_hydration():
+def test_recorder_uses_current_graph_from_getter_after_graph_swap():
   initial_graph = StateGraph()
-  resumed_graph = StateGraph()
-  resumed_graph.add_state("state_0000", "https://example.test/", "dom", "restore", "key")
+  updated_graph = StateGraph()
+  updated_graph.add_state("state_0000", "https://example.test/", "dom", "restore", "key")
   graph_ref = {"graph": initial_graph}
   recorder = _recorder(graph_ref=graph_ref)
 
-  graph_ref["graph"] = resumed_graph
+  graph_ref["graph"] = updated_graph
   recorder.set_state_metadata("state_0000", imported=True)
 
   assert "state_0000" not in initial_graph.nodes
-  assert resumed_graph.nodes["state_0000"]["imported"] is True
+  assert updated_graph.nodes["state_0000"]["imported"] is True

@@ -21,7 +21,7 @@ The crawl stage:
 - saves UI-state artifacts;
 - records graph nodes and transitions;
 - exports graph artifacts;
-- writes run metadata, optional timing data, crawl metrics, and crawl-resume diagnostics.
+- writes run metadata, optional timing data, and crawl metrics.
 
 The crawl stage does not generate semantic candidates, decide whether a violation exists, call an LLM provider, or create developer reports.
 
@@ -46,7 +46,7 @@ When `crawl.prioritize_action_candidates` is `false`, the crawler uses discovery
 
 State identity is based on canonical URL plus normalized rendered DOM identity. URL canonicalization normalizes routine URL differences such as default ports and tracking parameters. The rendered-DOM identity focuses on meaningful visible UI structure and interactive state, so two UI states can have the same route or URL but remain distinct when the rendered interface differs.
 
-Before trying another action from an already discovered state, the crawler restores that state. Restoration can use the current page when it already matches, direct URL or route navigation when appropriate, browser-back fallback, or replay of the saved action path from the start state. Replay matches actions by stable trigger identity where available, then by bounded action metadata such as strategy, href, text, and input type. This runtime restoration is separate from `crawl_resume/`, which stores an action ledger and frontier information for resume tooling and diagnostics.
+Before trying another action from an already discovered state, the crawler restores that state. Restoration can use the current page when it already matches, direct URL or route navigation when appropriate, browser-back fallback, or replay of the saved action path from the start state. Replay matches actions by stable trigger identity where available, then by bounded action metadata such as strategy, href, text, and input type.
 
 ## Graph Artifacts
 
@@ -68,10 +68,6 @@ runs/<run_id>/
   transitions.json
   graph.dot
   graph.png                    # optional, only when Graphviz dot renders it
-  crawl_resume/
-    manifest.json
-    action_ledger.jsonl
-    frontier.json
   states/
     state_0000/
       dom.html
@@ -97,7 +93,6 @@ runs/<run_id>/
 | `src/crawler/crawl/actions/` | Action candidate discovery, filtering, and execution. |
 | `src/crawler/crawl/navigation/` | URL scope handling and state restoration during traversal. |
 | `src/crawler/crawl/state_tracking/` | Saved-state registry, deduplication, parent links, and transitions. |
-| `src/crawler/crawl/resume/` | Crawl-resume ledger and frontier diagnostics. |
 | `src/crawler/state/` | UI-state artifact capture. |
 | `src/crawler/evidence/` | State-level accessibility context extraction. |
 | `src/crawler/graph/` | State graph representation and export. |
