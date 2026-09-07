@@ -53,17 +53,23 @@ Tracker columns:
 | `pattern` | Reusable pattern label for duplicate review. |
 | `baseline` | Correct behavior with no seed active. |
 | `mutation` | Intended seeded semantic fault. |
+| `why_unambiguous` | Short reason the seeded contradiction has clear ground truth, not a borderline interpretation. |
+| `interaction_path` | User actions or state needed to observe the case, such as `Products page (initial state)`. |
 | `batch_id` | Primary acquisition batch/profile, when known. |
 | `status` | `planned`, `implemented`, `accepted`, `rejected`, or `blocked`. |
 | `notes` | Short blocker or review notes only. |
 
 Status flow is `planned -> implemented -> accepted`; side states are `blocked` and `rejected`. Candidate recovery belongs inside the move from `implemented` to `accepted` and is not a separate tracker status.
 
+`case-tracker.csv` is the repository planning and progress record. It may be imported into a shared spreadsheet for supervisor review; spreadsheet filters and comments are a collaboration view, while implementation ground truth stays in the registry and accepted dataset membership stays in the manifest.
+
 Assign a case/seed ID when the tracker row first enters `planned`. Once allocated, do not renumber it. Gaps are acceptable.
 
 - Checkout: `co-sem-###`
 - Booking: `bs-sem-###`
 - Task Manager: `tm-sem-###`
+
+Existing Checkout developer-fixture IDs remain reserved and are not reused; real dataset case allocation begins at `co-sem-006`. Human-facing dataset ordinals may differ from the stable repository ID.
 
 Tracker = planning, progress, diversity, and weekly memory. Registry = implemented evaluation ground truth. Manifest = accepted batch membership.
 

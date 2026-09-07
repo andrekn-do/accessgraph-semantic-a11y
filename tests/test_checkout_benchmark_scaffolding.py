@@ -30,10 +30,19 @@ CASE_TRACKER_HEADER = [
   "pattern",
   "baseline",
   "mutation",
+  "why_unambiguous",
+  "interaction_path",
   "batch_id",
   "status",
   "notes",
 ]
+FORBIDDEN_TRACKER_ID_FIELDS = {
+  "dataset_no",
+  "dataset_case_id",
+  "ordinal",
+  "display_id",
+  "case_number",
+}
 CASE_TRACKER_STATUSES = {"planned", "implemented", "accepted", "rejected", "blocked"}
 
 
@@ -306,7 +315,10 @@ def test_case_tracker_has_minimal_stable_contract():
   case_ids = [row["case_id"].strip() for row in rows if row.get("case_id", "").strip()]
 
   assert header == CASE_TRACKER_HEADER
-  assert rows == []
+  assert not (FORBIDDEN_TRACKER_ID_FIELDS & set(header))
+  for row in rows:
+    assert None not in row
+    assert set(row) == set(CASE_TRACKER_HEADER)
   assert len(case_ids) == len(set(case_ids))
   assert {
     row["status"].strip()
