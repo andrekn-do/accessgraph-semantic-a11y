@@ -216,3 +216,83 @@ def test_checkout_product_category_tabs_are_accessible_and_preserve_products():
     )
 
   asyncio.run(_with_checkout_page(run))
+
+
+def test_checkout_shipping_information_dialog_is_modal_and_accessible():
+  async def run(page):
+    await page.get_by_role("link", name="Cart").click()
+
+    assert await page.locator("h1", has_text="Cart").is_visible()
+    assert await page.locator('[data-testid="cart-list"]').is_visible()
+    assert (
+      (await page.locator('[data-testid="cart-quantity-prod-desk-lamp"]').text_content())
+      or ""
+    ).strip() == "1"
+    assert (
+      (await page.locator('[data-testid="cart-summary-count"]').text_content())
+      or ""
+    ).strip() == "1 item"
+    assert (
+      (await page.locator('[data-testid="cart-summary-shipping"]').text_content())
+      or ""
+    ).strip() == "$5.00"
+
+    trigger = page.get_by_role("button", name="Shipping information")
+    continue_button = page.locator('[data-testid="continue-to-address"]')
+    assert await trigger.is_visible()
+    assert await continue_button.is_visible()
+    assert await page.locator('[data-testid="shipping-information-dialog"]').count() == 0
+
+    await trigger.click()
+
+    dialog_by_testid = page.locator('[data-testid="shipping-information-dialog"]')
+    dialog = page.get_by_role("dialog", name="Shipping information")
+    close_button = page.get_by_role("button", name="Close")
+    assert await dialog.is_visible()
+    assert await dialog_by_testid.get_attribute("role") == "dialog"
+    assert await dialog_by_testid.get_attribute("aria-modal") == "true"
+    assert (
+      await dialog_by_testid.get_attribute("aria-labelledby")
+    ) == "shipping-information-title"
+    assert (
+      (await page.locator("#shipping-information-title").text_content()) or ""
+    ).strip() == "Shipping information"
+    assert "Standard shipping is calculated during checkout." in (
+      (await dialog.text_content()) or ""
+    )
+
+    await page.wait_for_function(
+      "() => document.activeElement?.dataset?.testid === 'shipping-information-close'",
+    )
+    await page.keyboard.press("Tab")
+    await page.wait_for_function(
+      "() => document.activeElement?.dataset?.testid === 'shipping-information-close'",
+    )
+    await page.keyboard.press("Shift+Tab")
+    await page.wait_for_function(
+      "() => document.activeElement?.dataset?.testid === 'shipping-information-close'",
+    )
+
+    await close_button.click()
+    assert await page.locator('[data-testid="shipping-information-dialog"]').count() == 0
+    await page.wait_for_function(
+      "() => document.activeElement?.dataset?.testid === 'shipping-information-trigger'",
+    )
+
+    await trigger.click()
+    assert await dialog.is_visible()
+    await page.keyboard.press("Escape")
+    assert await page.locator('[data-testid="shipping-information-dialog"]').count() == 0
+    await page.wait_for_function(
+      "() => document.activeElement?.dataset?.testid === 'shipping-information-trigger'",
+    )
+
+    assert await page.locator("h1", has_text="Cart").is_visible()
+    assert await page.locator('[data-testid="cart-list"]').is_visible()
+    assert await continue_button.is_visible()
+    assert (
+      (await page.locator('[data-testid="cart-summary-total"]').text_content())
+      or ""
+    ).strip() == "$37.00"
+
+  asyncio.run(_with_checkout_page(run))

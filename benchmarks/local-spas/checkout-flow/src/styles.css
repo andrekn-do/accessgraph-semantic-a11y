@@ -500,6 +500,42 @@ p {
   margin-top: 12px;
 }
 
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  padding: 28px;
+  background: rgba(31, 37, 40, 0.52);
+}
+
+.shipping-information-dialog {
+  width: min(440px, 100%);
+  padding: 22px;
+  border: 1px solid #9ea9a5;
+  border-radius: 8px;
+  color: #1f2528;
+  background: #ffffff;
+  box-shadow: 0 22px 60px rgba(31, 37, 40, 0.28);
+}
+
+.shipping-information-dialog h2 {
+  margin-bottom: 10px;
+  font-size: 1.35rem;
+}
+
+.shipping-information-dialog p {
+  margin-bottom: 18px;
+  color: #5d6870;
+  line-height: 1.45;
+}
+
+.dialog-actions {
+  display: flex;
+  justify-content: end;
+}
+
 .cart-item {
   display: grid;
   grid-template-columns: minmax(250px, 1fr) auto minmax(130px, auto);
