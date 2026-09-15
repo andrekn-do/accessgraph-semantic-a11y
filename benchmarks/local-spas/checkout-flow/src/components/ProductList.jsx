@@ -105,7 +105,11 @@ export function ProductList({ cartItems, activeSeeds = [], onAdd }) {
                   tabRefs.current[category.id] = node;
                 }}
                 type="button"
-                className="product-category-tab"
+                className={
+                  isSelected
+                    ? "product-category-tab is-selected"
+                    : "product-category-tab"
+                }
                 role="tab"
                 id={tabId}
                 aria-selected={isSelected ? "true" : "false"}

@@ -102,6 +102,10 @@ async def _assert_tab_state(page, *, selected_tab_id: str, inactive_tab_id: str)
   assert await inactive_tab.get_attribute("aria-selected") == "false"
   assert await selected_tab.get_attribute("tabindex") == "0"
   assert await inactive_tab.get_attribute("tabindex") == "-1"
+  selected_classes = (await selected_tab.get_attribute("class")) or ""
+  inactive_classes = (await inactive_tab.get_attribute("class")) or ""
+  assert "is-selected" in selected_classes.split()
+  assert "is-selected" not in inactive_classes.split()
 
 
 async def _assert_active_element(page, expected_id: str) -> None:
@@ -247,10 +251,13 @@ def test_checkout_shipping_information_dialog_is_modal_and_accessible():
     assert await delivery_button.is_visible()
     assert await delivery_button.get_attribute("aria-expanded") == "false"
     assert await delivery_button.get_attribute("aria-controls") == "delivery-estimate-panel"
-    assert await delivery_panel.count() == 0
+    assert await delivery_panel.count() == 1
+    assert await delivery_panel.get_attribute("hidden") == ""
+    assert not await delivery_panel.is_visible()
 
     await delivery_button.click()
     assert await delivery_button.get_attribute("aria-expanded") == "true"
+    assert await delivery_panel.get_attribute("hidden") is None
     assert await delivery_panel.is_visible()
     assert (
       "Standard delivery usually arrives in 3-5 business days after dispatch."
@@ -259,7 +266,9 @@ def test_checkout_shipping_information_dialog_is_modal_and_accessible():
 
     await delivery_button.click()
     assert await delivery_button.get_attribute("aria-expanded") == "false"
-    assert await delivery_panel.count() == 0
+    assert await delivery_panel.count() == 1
+    assert await delivery_panel.get_attribute("hidden") == ""
+    assert not await delivery_panel.is_visible()
 
     trigger = page.get_by_role("button", name="Shipping information")
     continue_button = page.locator('[data-testid="continue-to-address"]')

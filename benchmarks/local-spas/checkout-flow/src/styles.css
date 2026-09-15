@@ -181,14 +181,14 @@ p {
   font-weight: 800;
 }
 
-.product-category-tab[aria-selected="true"] {
+.product-category-tab.is-selected {
   border-color: #155e54;
   border-bottom-width: 3px;
   color: #155e54;
   background: #e3f1ed;
 }
 
-.product-category-tab:not([aria-selected="true"]):hover {
+.product-category-tab:not(.is-selected):hover {
   border-color: #667672;
 }
 

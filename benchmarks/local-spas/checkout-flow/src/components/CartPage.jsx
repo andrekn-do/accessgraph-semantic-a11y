@@ -121,18 +121,17 @@ export function CartPage({
           >
             Delivery estimate
           </button>
-          {isDeliveryEstimateOpen ? (
-            <div
-              className="delivery-estimate-panel"
-              id="delivery-estimate-panel"
-              data-testid="delivery-estimate-panel"
-            >
-              <p>
-                Standard delivery usually arrives in 3-5 business days after
-                dispatch.
-              </p>
-            </div>
-          ) : null}
+          <div
+            className="delivery-estimate-panel"
+            id="delivery-estimate-panel"
+            data-testid="delivery-estimate-panel"
+            hidden={!isDeliveryEstimateOpen}
+          >
+            <p>
+              Standard delivery usually arrives in 3-5 business days after
+              dispatch.
+            </p>
+          </div>
           <button
             ref={shippingInfoTriggerRef}
             type="button"
