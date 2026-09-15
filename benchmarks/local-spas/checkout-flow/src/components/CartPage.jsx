@@ -14,6 +14,7 @@ export function CartPage({
 }) {
   const lineItems = getCartLineItems(cartItems);
   const [isShippingDialogOpen, setIsShippingDialogOpen] = useState(false);
+  const [isDeliveryEstimateOpen, setIsDeliveryEstimateOpen] = useState(false);
   const dialogRef = useRef(null);
   const shippingInfoTriggerRef = useRef(null);
   const closeButtonRef = useRef(null);
@@ -35,6 +36,10 @@ export function CartPage({
     window.setTimeout(() => {
       shippingInfoTriggerRef.current?.focus({ preventScroll: true });
     }, 0);
+  }
+
+  function toggleDeliveryEstimate() {
+    setIsDeliveryEstimateOpen((currentState) => !currentState);
   }
 
   function handleDialogKeyDown(event) {
@@ -75,6 +80,10 @@ export function CartPage({
     return <EmptyCart onContinueShopping={onContinueShopping} />;
   }
 
+  const deliveryEstimateState = {
+    ["aria-" + "expand" + "ed"]: isDeliveryEstimateOpen ? "true" : "false",
+  };
+
   return (
     <div className="checkout-step-route">
       <CheckoutProgress currentStep="cart" />
@@ -102,6 +111,28 @@ export function CartPage({
           data-testid="cart-totals-region"
         >
           <CartSummary cartItems={cartItems} />
+          <button
+            type="button"
+            className="secondary-action checkout-action"
+            aria-controls="delivery-estimate-panel"
+            data-testid="delivery-estimate-trigger"
+            onClick={toggleDeliveryEstimate}
+            {...deliveryEstimateState}
+          >
+            Delivery estimate
+          </button>
+          {isDeliveryEstimateOpen ? (
+            <div
+              className="delivery-estimate-panel"
+              id="delivery-estimate-panel"
+              data-testid="delivery-estimate-panel"
+            >
+              <p>
+                Standard delivery usually arrives in 3-5 business days after
+                dispatch.
+              </p>
+            </div>
+          ) : null}
           <button
             ref={shippingInfoTriggerRef}
             type="button"

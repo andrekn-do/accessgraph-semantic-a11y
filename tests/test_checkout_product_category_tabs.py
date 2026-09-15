@@ -242,6 +242,25 @@ def test_checkout_shipping_information_dialog_is_modal_and_accessible():
       or ""
     ).strip() == "$5.00"
 
+    delivery_button = page.get_by_role("button", name="Delivery estimate")
+    delivery_panel = page.locator('[data-testid="delivery-estimate-panel"]')
+    assert await delivery_button.is_visible()
+    assert await delivery_button.get_attribute("aria-expanded") == "false"
+    assert await delivery_button.get_attribute("aria-controls") == "delivery-estimate-panel"
+    assert await delivery_panel.count() == 0
+
+    await delivery_button.click()
+    assert await delivery_button.get_attribute("aria-expanded") == "true"
+    assert await delivery_panel.is_visible()
+    assert (
+      "Standard delivery usually arrives in 3-5 business days after dispatch."
+      in ((await delivery_panel.text_content()) or "")
+    )
+
+    await delivery_button.click()
+    assert await delivery_button.get_attribute("aria-expanded") == "false"
+    assert await delivery_panel.count() == 0
+
     trigger = page.get_by_role("button", name="Shipping information")
     continue_button = page.locator('[data-testid="continue-to-address"]')
     assert await trigger.is_visible()
