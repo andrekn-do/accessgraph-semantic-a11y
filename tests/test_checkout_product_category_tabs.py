@@ -113,12 +113,17 @@ async def _assert_active_element(page, expected_id: str) -> None:
 
 def test_checkout_product_category_tabs_are_accessible_and_preserve_products():
   async def run(page):
+    footer = page.locator(
+      '[data-testid="checkout-benchmark-app"] > footer.app-footer'
+    )
     tablist = page.get_by_role("tablist", name="Product categories")
     desk_tab = page.get_by_role("tab", name="Desk accessories")
     office_tab = page.get_by_role("tab", name="Office supplies")
     desk_panel = page.locator("#desk-accessories-panel")
     office_panel = page.locator("#office-supplies-panel")
 
+    assert await footer.count() == 1
+    assert "AccessGraph Shop" in ((await footer.text_content()) or "")
     assert await tablist.is_visible()
     assert await desk_tab.is_visible()
     assert await office_tab.is_visible()

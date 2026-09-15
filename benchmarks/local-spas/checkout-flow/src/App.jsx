@@ -231,6 +231,14 @@ export default function App() {
       </main>
 
       <StatusRegion message={statusMessage} />
+
+      <footer className="app-footer">
+        <div>
+          <p className="footer-brand">AccessGraph Shop</p>
+          <p>Demo checkout experience</p>
+        </div>
+        <p>&copy; 2026 AccessGraph Shop</p>
+      </footer>
     </div>
   );
 }
