@@ -15,6 +15,8 @@ export function CartPage({
   const lineItems = getCartLineItems(cartItems);
   const [isShippingDialogOpen, setIsShippingDialogOpen] = useState(false);
   const [isDeliveryEstimateOpen, setIsDeliveryEstimateOpen] = useState(false);
+  const [isGiftReceiptEnabled, setIsGiftReceiptEnabled] = useState(false);
+  const [isCartSaved, setIsCartSaved] = useState(false);
   const dialogRef = useRef(null);
   const shippingInfoTriggerRef = useRef(null);
   const closeButtonRef = useRef(null);
@@ -40,6 +42,14 @@ export function CartPage({
 
   function toggleDeliveryEstimate() {
     setIsDeliveryEstimateOpen((currentState) => !currentState);
+  }
+
+  function toggleGiftReceipt() {
+    setIsGiftReceiptEnabled((currentState) => !currentState);
+  }
+
+  function toggleCartSaved() {
+    setIsCartSaved((currentState) => !currentState);
   }
 
   function handleDialogKeyDown(event) {
@@ -111,6 +121,53 @@ export function CartPage({
           data-testid="cart-totals-region"
         >
           <CartSummary cartItems={cartItems} />
+          <div className="cart-preferences" data-testid="cart-preferences">
+            <div className="cart-preference">
+              <button
+                type="button"
+                className={
+                  isGiftReceiptEnabled
+                    ? "cart-switch is-on"
+                    : "cart-switch"
+                }
+                role="switch"
+                aria-checked={isGiftReceiptEnabled ? "true" : "false"}
+                data-testid="gift-receipt-switch"
+                onClick={toggleGiftReceipt}
+              >
+                <span className="cart-switch-track" aria-hidden="true">
+                  <span className="cart-switch-thumb" />
+                </span>
+                <span>Gift receipt</span>
+              </button>
+              {isGiftReceiptEnabled ? (
+                <p className="cart-preference-note" data-testid="gift-receipt-note">
+                  A gift receipt will be included.
+                </p>
+              ) : null}
+            </div>
+
+            <div className="cart-preference">
+              <button
+                type="button"
+                className={
+                  isCartSaved
+                    ? "secondary-action checkout-action cart-save-toggle is-saved"
+                    : "secondary-action checkout-action cart-save-toggle"
+                }
+                aria-pressed={isCartSaved ? "true" : "false"}
+                data-testid="save-cart-toggle"
+                onClick={toggleCartSaved}
+              >
+                Save cart
+              </button>
+              {isCartSaved ? (
+                <p className="cart-preference-note" data-testid="save-cart-note">
+                  Cart saved for later.
+                </p>
+              ) : null}
+            </div>
+          </div>
           <button
             type="button"
             className="secondary-action checkout-action"

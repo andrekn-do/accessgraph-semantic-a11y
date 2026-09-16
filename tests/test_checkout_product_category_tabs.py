@@ -246,6 +246,57 @@ def test_checkout_shipping_information_dialog_is_modal_and_accessible():
       or ""
     ).strip() == "$5.00"
 
+    gift_receipt_switch = page.get_by_role("switch", name="Gift receipt")
+    gift_receipt_note = page.locator('[data-testid="gift-receipt-note"]')
+    save_cart_button = page.get_by_role("button", name="Save cart")
+    save_cart_note = page.locator('[data-testid="save-cart-note"]')
+
+    assert await gift_receipt_switch.is_visible()
+    assert await gift_receipt_switch.get_attribute("aria-checked") == "false"
+    assert "is-on" not in (
+      (await gift_receipt_switch.get_attribute("class")) or ""
+    ).split()
+    assert await gift_receipt_note.count() == 0
+
+    await gift_receipt_switch.click()
+    assert await gift_receipt_switch.get_attribute("aria-checked") == "true"
+    assert "is-on" in (
+      (await gift_receipt_switch.get_attribute("class")) or ""
+    ).split()
+    assert "A gift receipt will be included." in (
+      (await gift_receipt_note.text_content()) or ""
+    )
+
+    await gift_receipt_switch.click()
+    assert await gift_receipt_switch.get_attribute("aria-checked") == "false"
+    assert "is-on" not in (
+      (await gift_receipt_switch.get_attribute("class")) or ""
+    ).split()
+    assert await gift_receipt_note.count() == 0
+
+    assert await save_cart_button.is_visible()
+    assert await save_cart_button.get_attribute("aria-pressed") == "false"
+    assert "is-saved" not in (
+      (await save_cart_button.get_attribute("class")) or ""
+    ).split()
+    assert await save_cart_note.count() == 0
+
+    await save_cart_button.click()
+    assert await save_cart_button.get_attribute("aria-pressed") == "true"
+    assert "is-saved" in (
+      (await save_cart_button.get_attribute("class")) or ""
+    ).split()
+    assert "Cart saved for later." in (
+      (await save_cart_note.text_content()) or ""
+    )
+
+    await save_cart_button.click()
+    assert await save_cart_button.get_attribute("aria-pressed") == "false"
+    assert "is-saved" not in (
+      (await save_cart_button.get_attribute("class")) or ""
+    ).split()
+    assert await save_cart_note.count() == 0
+
     delivery_button = page.get_by_role("button", name="Delivery estimate")
     delivery_panel = page.locator('[data-testid="delivery-estimate-panel"]')
     assert await delivery_button.is_visible()
