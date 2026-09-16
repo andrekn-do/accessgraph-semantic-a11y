@@ -149,33 +149,27 @@ export function ReviewPage({
               <p>Confirm the products included in this checkout.</p>
             </div>
 
-            <ul className="review-order-list">
-              {lineItems.map((item) => (
-                <li
-                  className="review-order-item"
-                  data-testid={`review-order-item-${item.id}`}
-                  key={item.id}
-                >
-                  {item.imageSrc ? (
-                    <img
-                      className="review-product-image"
-                      src={item.imageSrc}
-                      alt={item.imageAlt}
-                      width="64"
-                      height="64"
-                      data-testid={`review-product-image-${item.id}`}
-                    />
-                  ) : null}
-                  <div>
-                    <h3>{item.name}</h3>
-                    <p>
-                      Quantity {item.quantity} -{" "}
-                      {formatCurrency(item.lineTotalCents)}
-                    </p>
-                  </div>
-                </li>
-              ))}
-            </ul>
+            <table className="review-order-table" data-testid="review-order-table">
+              <caption>Product quantities and totals</caption>
+              <thead>
+                <tr>
+                  <th id="review-item-header" scope="col">
+                    Item
+                  </th>
+                  <th id="review-quantity-header" scope="col">
+                    Quantity
+                  </th>
+                  <th id="review-line-total-header" scope="col">
+                    Line total
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {lineItems.map((item) => (
+                  <ReviewOrderRow item={item} key={item.id} />
+                ))}
+              </tbody>
+            </table>
           </section>
         </div>
 
@@ -191,5 +185,47 @@ export function ReviewPage({
         </aside>
       </div>
     </ReviewContent>
+  );
+}
+
+function ReviewOrderRow({ item }) {
+  const rowHeaderId = `review-item-header-${item.id}`;
+
+  return (
+    <tr data-testid={`review-order-item-${item.id}`}>
+      <th
+        className="review-order-item-header"
+        id={rowHeaderId}
+        scope="row"
+      >
+        <span className="review-order-item-header-content">
+          {item.imageSrc ? (
+            <img
+              className="review-product-image"
+              src={item.imageSrc}
+              alt={item.imageAlt}
+              width="64"
+              height="64"
+              data-testid={`review-product-image-${item.id}`}
+            />
+          ) : null}
+          <span className="review-order-item-name">{item.name}</span>
+        </span>
+      </th>
+      <td
+        className="review-order-number"
+        headers={`${rowHeaderId} review-quantity-header`}
+        data-testid={`review-order-quantity-${item.id}`}
+      >
+        {item.quantity}
+      </td>
+      <td
+        className="review-order-number"
+        headers={`${rowHeaderId} review-line-total-header`}
+        data-testid={`review-order-line-total-${item.id}`}
+      >
+        {formatCurrency(item.lineTotalCents)}
+      </td>
+    </tr>
   );
 }

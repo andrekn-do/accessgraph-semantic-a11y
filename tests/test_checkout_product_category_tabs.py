@@ -14,6 +14,20 @@ import pytest
 REPO_ROOT = Path(__file__).resolve().parents[1]
 CHECKOUT_DIR = REPO_ROOT / "benchmarks" / "local-spas" / "checkout-flow"
 VIEWPORT = {"width": 1280, "height": 720}
+VALID_ADDRESS_VALUES = {
+  "address-full-name": "Jordan Lee",
+  "address-email": "jordan.lee@example.test",
+  "address-street": "42 Market Street",
+  "address-city": "Portland",
+  "address-state": "OR",
+  "address-postal-code": "97205",
+}
+VALID_PAYMENT_VALUES = {
+  "payment-cardholder": "Jordan Lee",
+  "payment-card-number": "4242424242424242",
+  "payment-expiry": "12/30",
+  "payment-security-code": "123",
+}
 
 
 def _find_free_port() -> int:
@@ -113,6 +127,24 @@ async def _assert_active_element(page, expected_id: str) -> None:
     "expectedId => document.activeElement && document.activeElement.id === expectedId",
     arg=expected_id,
   )
+
+
+async def _fill_testid_values(page, values: dict[str, str]) -> None:
+  for test_id, value in values.items():
+    await page.locator(f'[data-testid="{test_id}"]').fill(value)
+
+
+async def _complete_checkout_to_review(page) -> None:
+  await page.get_by_role("link", name="Cart").click()
+  await page.wait_for_url("**/cart")
+  await page.locator('[data-testid="continue-to-address"]').click()
+  await page.wait_for_url("**/checkout/address")
+  await _fill_testid_values(page, VALID_ADDRESS_VALUES)
+  await page.locator('[data-testid="continue-to-payment"]').click()
+  await page.wait_for_url("**/checkout/payment")
+  await _fill_testid_values(page, VALID_PAYMENT_VALUES)
+  await page.locator('[data-testid="continue-to-review"]').click()
+  await page.wait_for_url("**/checkout/review")
 
 
 def test_checkout_product_category_tabs_are_accessible_and_preserve_products():
@@ -378,5 +410,94 @@ def test_checkout_shipping_information_dialog_is_modal_and_accessible():
       (await page.locator('[data-testid="cart-summary-total"]').text_content())
       or ""
     ).strip() == "$37.00"
+
+  asyncio.run(_with_checkout_page(run))
+
+
+def test_checkout_review_order_items_table_uses_explicit_headers():
+  async def run(page):
+    await _complete_checkout_to_review(page)
+
+    table = page.locator('[data-testid="review-order-table"]')
+    assert await page.locator("h1", has_text="Review").is_visible()
+    assert await table.is_visible()
+    assert ((await table.locator("caption").text_content()) or "").strip() == (
+      "Product quantities and totals"
+    )
+
+    column_headers = {
+      "review-item-header": "Item",
+      "review-quantity-header": "Quantity",
+      "review-line-total-header": "Line total",
+    }
+    for header_id, expected_text in column_headers.items():
+      header = page.locator(f"#{header_id}")
+      assert ((await header.text_content()) or "").strip() == expected_text
+      assert await header.get_attribute("scope") == "col"
+
+    row_header = page.locator("#review-item-header-prod-desk-lamp")
+    assert await row_header.get_attribute("scope") == "row"
+    assert "Desk lamp" in ((await row_header.text_content()) or "")
+    assert await page.locator(
+      '[data-testid="review-product-image-prod-desk-lamp"]'
+    ).get_attribute("alt") == "Desk lamp with adjustable brass shade"
+
+    quantity_cell = page.locator(
+      '[data-testid="review-order-quantity-prod-desk-lamp"]'
+    )
+    line_total_cell = page.locator(
+      '[data-testid="review-order-line-total-prod-desk-lamp"]'
+    )
+    assert ((await quantity_cell.text_content()) or "").strip() == "1"
+    assert ((await line_total_cell.text_content()) or "").strip() == "$32.00"
+    assert await quantity_cell.get_attribute("headers") == (
+      "review-item-header-prod-desk-lamp review-quantity-header"
+    )
+    assert await line_total_cell.get_attribute("headers") == (
+      "review-item-header-prod-desk-lamp review-line-total-header"
+    )
+
+    header_resolution = await page.evaluate(
+      """() => Array.from(
+        document.querySelectorAll('[data-testid="review-order-table"] td[headers]')
+      ).map((cell) => {
+        const ids = (cell.getAttribute("headers") || "").split(/\\s+/).filter(Boolean);
+        return {
+          testId: cell.getAttribute("data-testid"),
+          headers: ids,
+          allResolved: ids.every((id) => Boolean(document.getElementById(id))),
+          headerTexts: ids.map((id) => document.getElementById(id).textContent.trim()),
+        };
+      })"""
+    )
+
+    assert header_resolution == [
+      {
+        "testId": "review-order-quantity-prod-desk-lamp",
+        "headers": [
+          "review-item-header-prod-desk-lamp",
+          "review-quantity-header",
+        ],
+        "allResolved": True,
+        "headerTexts": ["Desk lamp", "Quantity"],
+      },
+      {
+        "testId": "review-order-line-total-prod-desk-lamp",
+        "headers": [
+          "review-item-header-prod-desk-lamp",
+          "review-line-total-header",
+        ],
+        "allResolved": True,
+        "headerTexts": ["Desk lamp", "Line total"],
+      },
+    ]
+
+    row_header_ids = await page.evaluate(
+      """() => Array.from(
+        document.querySelectorAll('[data-testid="review-order-table"] tbody th[scope="row"]')
+      ).map((header) => header.id)"""
+    )
+    assert len(row_header_ids) == len(set(row_header_ids))
+    assert await page.get_by_role("button", name="Place order").is_visible()
 
   asyncio.run(_with_checkout_page(run))
