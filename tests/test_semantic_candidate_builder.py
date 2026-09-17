@@ -312,6 +312,99 @@ def test_semantic_element_deduplicates_same_element_across_sources(tmp_path):
   assert records[0]["primary_element_ref"]["element_id"] == "e_status_role"
 
 
+def test_color_only_candidate_accepts_explicit_aria_pressed_state(tmp_path):
+  payload = _semantic_payload()
+  payload["visual_cues"] = [
+    _color_state_visual_cue(
+      "e_pin",
+      selector="button#pin",
+      text="Pin item",
+      raw_html='<button id="pin" aria-pressed="true">Pin item</button>',
+      cue_attributes={"aria_pressed": "true"},
+    )
+  ]
+  run_dir = _make_run(tmp_path)
+  _write_state(run_dir, "state_0000", accessibility_context=payload)
+  _write_graph(run_dir, ["state_0000"])
+
+  summary = build_semantic_candidates(
+    run_dir,
+    candidate_types=["color-only-distinction"],
+  )
+  records = _read_jsonl(summary.output_dir / "candidates.jsonl")
+
+  assert summary.manifest["counts"]["total_candidates"] == 1
+  visual_cue = records[0]["evidence"]["primary"]["visual_cue"]
+  assert visual_cue["text"] == "Pin item"
+  assert visual_cue["cue_attributes"]["aria_pressed"] == "true"
+  assert visual_cue["computed_style"]["color"] == "rgb(21, 94, 84)"
+  context = records[0]["evidence"]["supporting"]["color_only_context_v1"]
+  assert context["programmatic_state_observations"]["aria_state_attributes"][
+    "aria_pressed"
+  ] == "true"
+  assert context["visual_reference"]["state_screenshot_available"] is True
+
+
+@pytest.mark.parametrize(
+  "attribute",
+  [
+    "aria_checked",
+    "aria_selected",
+    "aria_expanded",
+  ],
+)
+def test_color_only_candidate_accepts_explicit_aria_state_attributes(
+  tmp_path,
+  attribute,
+):
+  payload = _semantic_payload()
+  payload["visual_cues"] = [
+    _color_state_visual_cue(
+      "e_stateful_control",
+      selector="button#stateful-control",
+      text="Toggle option",
+      raw_html=f'<button id="stateful-control">{attribute}</button>',
+      cue_attributes={attribute: "true"},
+    )
+  ]
+  run_dir = _make_run(tmp_path)
+  _write_state(run_dir, "state_0000", accessibility_context=payload)
+  _write_graph(run_dir, ["state_0000"])
+
+  summary = build_semantic_candidates(
+    run_dir,
+    candidate_types=["color-only-distinction"],
+  )
+  records = _read_jsonl(summary.output_dir / "candidates.jsonl")
+
+  assert summary.manifest["counts"]["total_candidates"] == 1
+  visual_cue = records[0]["evidence"]["primary"]["visual_cue"]
+  assert visual_cue["cue_attributes"][attribute] == "true"
+
+
+def test_color_only_candidate_still_skips_explicit_visible_state_text(tmp_path):
+  payload = _semantic_payload()
+  payload["visual_cues"] = [
+    _color_state_visual_cue(
+      "e_active_option",
+      selector="button#active-option",
+      text="Active option",
+      raw_html='<button id="active-option" aria-pressed="true">Active option</button>',
+      cue_attributes={"aria_pressed": "true"},
+    )
+  ]
+  run_dir = _make_run(tmp_path)
+  _write_state(run_dir, "state_0000", accessibility_context=payload)
+  _write_graph(run_dir, ["state_0000"])
+
+  summary = build_semantic_candidates(
+    run_dir,
+    candidate_types=["color-only-distinction"],
+  )
+
+  assert summary.manifest["counts"]["total_candidates"] == 0
+
+
 def test_button_candidate_includes_matched_destination_state_context(tmp_path):
   source_payload = _semantic_payload()
   source_payload["buttons"] = [
@@ -757,6 +850,41 @@ def _semantic_payload_for_page(
   payload["focus_traversal"] = []
   payload["relationships"] = []
   return payload
+
+
+def _color_state_visual_cue(
+  element_id: str,
+  *,
+  selector: str,
+  text: str,
+  raw_html: str,
+  cue_attributes: dict[str, object],
+) -> dict[str, object]:
+  cue = _element(
+    element_id,
+    tag="button",
+    selector=selector,
+    text=text,
+    raw_html=raw_html,
+  )
+  cue.update(
+    {
+      "kind": "visual_cue",
+      "inline_style": "",
+      "has_inline_color": False,
+      "computed_style": {
+        "display": "block",
+        "color": "rgb(21, 94, 84)",
+        "background_color": "rgb(227, 241, 237)",
+      },
+      "parent_computed_style": {
+        "color": "rgb(31, 37, 40)",
+        "background_color": "rgb(255, 255, 255)",
+      },
+      "cue_attributes": cue_attributes,
+    }
+  )
+  return cue
 
 
 def _semantic_payload() -> dict[str, object]:

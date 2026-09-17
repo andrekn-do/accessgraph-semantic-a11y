@@ -48,6 +48,16 @@ _ICON_LIKE_DESCENDANT_TAGS = frozenset({"canvas", "img", "picture", "svg", "use"
 _IMAGE_OR_SVG_DESCENDANT_TAGS = frozenset({"img", "picture", "svg", "use"})
 _CHECKMARK_OR_SYMBOL_RE = re.compile(r"[\u2611\u2612\u2713\u2714]")
 _STATE_TOKEN_SOURCE_KEYS = ("class", "id", "data-testid", "data-state", "data-status")
+_MEANINGFUL_STATE_ATTRIBUTE_KEYS = (
+  "aria_current",
+  "aria_selected",
+  "aria_invalid",
+  "aria_expanded",
+  "aria_checked",
+  "aria_pressed",
+  "data_state",
+  "data_status",
+)
 
 
 def build_color_only_distinction_candidates(
@@ -107,13 +117,7 @@ def build_color_only_distinction_candidates(
 def _has_meaningful_cue(cue: dict[str, Any]) -> bool:
   attributes = cue.get("cue_attributes") if isinstance(cue.get("cue_attributes"), dict) else {}
   role = truncate_text(attributes.get("role"), max_length=80).casefold()
-  state_values = [
-    attributes.get("aria_current"),
-    attributes.get("aria_selected"),
-    attributes.get("aria_invalid"),
-    attributes.get("data_state"),
-    attributes.get("data_status"),
-  ]
+  state_values = [attributes.get(key) for key in _MEANINGFUL_STATE_ATTRIBUTE_KEYS]
   if role in _STATEFUL_ROLES or any(str(value or "").strip() for value in state_values):
     return True
   identity = " ".join(
