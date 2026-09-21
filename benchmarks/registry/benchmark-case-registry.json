@@ -378,6 +378,58 @@
                                                 }
                                             ],
                          "validation_approach":  "Run the Checkout co-sem-008 focused acquisition, inspect image evidence on the products route, build candidates, and match the Desk lamp product image candidate."
+                     },
+                     {
+                         "why_semantic":  "The image depicts the desk lamp but contains no purple coloration while the seeded alt text incorrectly describes the lamp as purple.",
+                         "expected_state":  {
+                                                "benchmark_state_ids":  [
+                                                                            "CO-S001"
+                                                                        ],
+                                                "routes":  [
+                                                               "/products"
+                                                           ]
+                                            },
+                         "candidate_type":  "image-alt-not-descriptive",
+                         "mutation_targets":  [
+                                                  {
+                                                      "mutation_property":  "alt",
+                                                      "subject":  "checkout.products.deskLamp.image"
+                                                  }
+                                              ],
+                         "variant_id":  "co-sem-009",
+                         "seeded_behavior":  "Keep the Desk lamp product image visible but change its alt text to Purple desk lamp.",
+                         "expected_candidate":  {
+                                                    "selector_hint":  "[data-testid=\"product-image-prod-desk-lamp\"]",
+                                                    "candidate_type":  "image-alt-not-descriptive",
+                                                    "selection_reason":  "visible_image_with_text_alternative_and_context",
+                                                    "type":  "image-alt-not-descriptive",
+                                                    "alt":  "Purple desk lamp"
+                                                },
+                         "baseline_behavior":  "Desk lamp product image uses descriptive alt text Desk lamp with adjustable brass shade.",
+                         "risk_subjectivity":  "low",
+                         "profile":  "checkout-co-sem-009",
+                         "expected_human_judgment":  "violation",
+                         "graph_context_needed":  "not_required",
+                         "expected_evidence":  {
+                                                   "selector_hint":  "[data-testid=\"product-image-prod-desk-lamp\"]",
+                                                   "attributes":  {
+                                                                      "alt":  "Purple desk lamp"
+                                                                  },
+                                                   "bucket":  "images"
+                                               },
+                         "app":  "checkout-flow",
+                         "workflow_state":  "CO-S001 /products",
+                         "wcag_wai_basis":  [
+                                                {
+                                                    "url":  "https://www.w3.org/WAI/WCAG22/Understanding/non-text-content",
+                                                    "criterion":  "1.1.1 Non-text Content"
+                                                },
+                                                {
+                                                    "url":  "https://www.w3.org/WAI/WCAG22/Techniques/failures/F30",
+                                                    "failure":  "F30"
+                                                }
+                                            ],
+                         "validation_approach":  "Run the Checkout co-sem-009 focused acquisition, inspect image evidence on the products route, build candidates, and match the Desk lamp product image candidate."
                      }
                  ],
     "description":  "Developer fixture registry for the standalone Checkout benchmark foundation. These pilot fixtures are not accepted dataset cases.",
@@ -459,6 +511,22 @@
                                       "individual_seed_activation_role":  "debugging_and_focused_validation",
                                       "seed_ids":  [
                                                        "co-sem-008"
+                                                   ],
+                                      "intended_use":  "implemented_dataset_case_not_accepted",
+                                      "preserves_workflow_routes":  true,
+                                      "app":  "checkout-flow",
+                                      "status":  "implemented",
+                                      "planned_seed_count":  1
+                                  },
+                                  {
+                                      "desired_activation":  "benchmark_runner_profile",
+                                      "current_activation_status":  "focused_runner_runtime_profile_injection_supported",
+                                      "description":  "Single-case Checkout profile for implemented dataset case co-sem-009.",
+                                      "configuration_id":  "checkout-co-sem-009",
+                                      "baseline_configuration":  "clean",
+                                      "individual_seed_activation_role":  "debugging_and_focused_validation",
+                                      "seed_ids":  [
+                                                       "co-sem-009"
                                                    ],
                                       "intended_use":  "implemented_dataset_case_not_accepted",
                                       "preserves_workflow_routes":  true,

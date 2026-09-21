@@ -20,6 +20,7 @@ DESK_LAMP_IMAGE_ALT_CASES = {
   "checkout-co-sem-006": "A dog",
   "checkout-co-sem-007": "Floor lamp",
   "checkout-co-sem-008": "User profile avatar",
+  "checkout-co-sem-009": "Purple desk lamp",
 }
 VALID_ADDRESS_VALUES = {
   "address-full-name": "Jordan Lee",

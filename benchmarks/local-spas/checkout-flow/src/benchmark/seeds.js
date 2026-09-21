@@ -6,6 +6,7 @@ export const CHECKOUT_BENCHMARK_SEEDS = Object.freeze({
   deskLampImageAltDog: "co-sem-006",
   deskLampImageAltFloorLamp: "co-sem-007",
   deskLampImageAltUserProfileAvatar: "co-sem-008",
+  deskLampImageAltPurpleDeskLamp: "co-sem-009",
 });
 
 export const CHECKOUT_BENCHMARK_SEED_IDS = Object.freeze(
