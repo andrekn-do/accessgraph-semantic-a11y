@@ -38,6 +38,10 @@ IMPLEMENTED_DATASET_CASES = {
     "seed_ids": ["co-sem-009"],
     "product_effects": {"imageAltOverrides": {"prod-desk-lamp": "Purple desk lamp"}},
   },
+  "checkout-co-sem-010": {
+    "seed_ids": ["co-sem-010"],
+    "product_effects": {"imageAltOverrides": {"prod-desk-lamp": "Two desk lamps"}},
+  },
 }
 IMPLEMENTED_DATASET_PROFILE_IDS = list(IMPLEMENTED_DATASET_CASES)
 IMPLEMENTED_DATASET_SEED_IDS = [
