@@ -16,7 +16,10 @@ CHECKOUT_DIR = REPO_ROOT / "benchmarks" / "local-spas" / "checkout-flow"
 VIEWPORT = {"width": 1280, "height": 720}
 CHECKOUT_PROFILE_GLOBAL = "__ACCESSGRAPH_CHECKOUT_PROFILE__"
 DESK_LAMP_BASELINE_ALT = "Desk lamp with adjustable brass shade"
-DESK_LAMP_CO_SEM_006_ALT = "A dog"
+DESK_LAMP_IMAGE_ALT_CASES = {
+  "checkout-co-sem-006": "A dog",
+  "checkout-co-sem-007": "Floor lamp",
+}
 VALID_ADDRESS_VALUES = {
   "address-full-name": "Jordan Lee",
   "address-email": "jordan.lee@example.test",
@@ -270,7 +273,7 @@ def test_checkout_product_category_tabs_are_accessible_and_preserve_products():
   asyncio.run(_with_checkout_page(run))
 
 
-def test_checkout_co_sem_006_overrides_only_products_desk_lamp_image_alt():
+def test_checkout_image_alt_cases_override_only_products_desk_lamp_image_alt():
   async def assert_baseline_alt(page):
     image = page.locator('[data-testid="product-image-prod-desk-lamp"]')
 
@@ -296,12 +299,12 @@ def test_checkout_co_sem_006_overrides_only_products_desk_lamp_image_alt():
       )
     ) == "Remove Desk lamp"
 
-  async def assert_co_sem_006_alt(page):
+  async def assert_seeded_image_alt(page, *, expected_alt: str):
     image = page.locator('[data-testid="product-image-prod-desk-lamp"]')
 
     assert await image.is_visible()
     assert (await image.get_attribute("src") or "").endswith("/desk-lamp.svg")
-    assert await image.get_attribute("alt") == DESK_LAMP_CO_SEM_006_ALT
+    assert await image.get_attribute("alt") == expected_alt
     assert await page.locator('[data-testid="product-list"]').is_visible()
     assert await page.locator("h1", has_text="Products").is_visible()
     assert (
@@ -323,9 +326,16 @@ def test_checkout_co_sem_006_overrides_only_products_desk_lamp_image_alt():
       profile="checkout-pilot-001",
     )
   )
-  asyncio.run(
-    _with_checkout_page(assert_co_sem_006_alt, profile="checkout-co-sem-006")
-  )
+  for profile, expected_alt in DESK_LAMP_IMAGE_ALT_CASES.items():
+    asyncio.run(
+      _with_checkout_page(
+        lambda page, expected_alt=expected_alt: assert_seeded_image_alt(
+          page,
+          expected_alt=expected_alt,
+        ),
+        profile=profile,
+      )
+    )
 
 
 def test_checkout_shipping_information_dialog_is_modal_and_accessible():

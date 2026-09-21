@@ -5,6 +5,9 @@ const PRODUCT_IMAGE_ALT_OVERRIDES_BY_SEED = Object.freeze({
   [CHECKOUT_BENCHMARK_SEEDS.deskLampImageAltDog]: Object.freeze({
     "prod-desk-lamp": "A dog",
   }),
+  [CHECKOUT_BENCHMARK_SEEDS.deskLampImageAltFloorLamp]: Object.freeze({
+    "prod-desk-lamp": "Floor lamp",
+  }),
 });
 
 export function resolveProductsEffects(activeSeeds = []) {

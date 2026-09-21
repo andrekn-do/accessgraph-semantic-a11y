@@ -4,6 +4,7 @@ export const CHECKOUT_BENCHMARK_SEEDS = Object.freeze({
   addressPostalCodeColorOnlyValidation: "co-sem-004",
   paymentCardNumberBeforeCardholderFocus: "co-sem-005",
   deskLampImageAltDog: "co-sem-006",
+  deskLampImageAltFloorLamp: "co-sem-007",
 });
 
 export const CHECKOUT_BENCHMARK_SEED_IDS = Object.freeze(

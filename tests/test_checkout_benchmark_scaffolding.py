@@ -20,10 +20,17 @@ RUNNER = REPO_ROOT / "scripts" / "benchmarks" / "checkout" / "runner.py"
 PILOT_PROFILE_ID = "checkout-pilot-001"
 HARD_PROFILE_ID = "checkout-hard-pilot-001"
 CO_SEM_006_PROFILE_ID = "checkout-co-sem-006"
+CO_SEM_007_PROFILE_ID = "checkout-co-sem-007"
 PILOT_SEED_IDS = ["co-sem-001", "co-sem-002"]
 HARD_SEED_IDS = ["co-sem-004", "co-sem-005"]
 CO_SEM_006_SEED_IDS = ["co-sem-006"]
-ALL_CHECKOUT_SEED_IDS = [*PILOT_SEED_IDS, *HARD_SEED_IDS, *CO_SEM_006_SEED_IDS]
+CO_SEM_007_SEED_IDS = ["co-sem-007"]
+ALL_CHECKOUT_SEED_IDS = [
+  *PILOT_SEED_IDS,
+  *HARD_SEED_IDS,
+  *CO_SEM_006_SEED_IDS,
+  *CO_SEM_007_SEED_IDS,
+]
 CASE_TRACKER_HEADER = [
   "case_id",
   "violation_type",
@@ -71,6 +78,7 @@ def _node_payload() -> dict:
     const pilotActiveSeeds = profiles.getActiveSeeds(profiles.CHECKOUT_PILOT_PROFILE);
     const hardActiveSeeds = profiles.getActiveSeeds(profiles.CHECKOUT_HARD_PILOT_PROFILE);
     const coSem006ActiveSeeds = profiles.getActiveSeeds(profiles.CHECKOUT_CO_SEM_006_PROFILE);
+    const coSem007ActiveSeeds = profiles.getActiveSeeds(profiles.CHECKOUT_CO_SEM_007_PROFILE);
 
     console.log(JSON.stringify({{
       subjectList: subjects.CHECKOUT_SUBJECT_LIST,
@@ -82,6 +90,7 @@ def _node_payload() -> dict:
       pilotProfileId: profiles.CHECKOUT_PILOT_PROFILE,
       hardProfileId: profiles.CHECKOUT_HARD_PILOT_PROFILE,
       coSem006ProfileId: profiles.CHECKOUT_CO_SEM_006_PROFILE,
+      coSem007ProfileId: profiles.CHECKOUT_CO_SEM_007_PROFILE,
       profileGlobal: profiles.CHECKOUT_PROFILE_GLOBAL,
       noProfileActiveSeeds: profiles.getActiveSeeds(),
       unknownProfileActiveSeeds: profiles.getActiveSeeds("checkout-unknown-profile"),
@@ -89,6 +98,7 @@ def _node_payload() -> dict:
       pilotProfileActiveSeeds: pilotActiveSeeds,
       hardProfileActiveSeeds: hardActiveSeeds,
       coSem006ProfileActiveSeeds: coSem006ActiveSeeds,
+      coSem007ProfileActiveSeeds: coSem007ActiveSeeds,
       noProfileAddressEffects: addressEffects.resolveAddressEffects(profiles.getActiveSeeds()),
       cleanAddressEffects: addressEffects.resolveAddressEffects(
         profiles.getActiveSeeds(profiles.CHECKOUT_CLEAN_PROFILE)
@@ -99,6 +109,7 @@ def _node_payload() -> dict:
       pilotAddressEffects: addressEffects.resolveAddressEffects(pilotActiveSeeds),
       hardAddressEffects: addressEffects.resolveAddressEffects(hardActiveSeeds),
       coSem006AddressEffects: addressEffects.resolveAddressEffects(coSem006ActiveSeeds),
+      coSem007AddressEffects: addressEffects.resolveAddressEffects(coSem007ActiveSeeds),
       noProfilePaymentEffects: paymentEffects.resolvePaymentEffects(profiles.getActiveSeeds()),
       cleanPaymentEffects: paymentEffects.resolvePaymentEffects(
         profiles.getActiveSeeds(profiles.CHECKOUT_CLEAN_PROFILE)
@@ -109,6 +120,7 @@ def _node_payload() -> dict:
       pilotPaymentEffects: paymentEffects.resolvePaymentEffects(pilotActiveSeeds),
       hardPaymentEffects: paymentEffects.resolvePaymentEffects(hardActiveSeeds),
       coSem006PaymentEffects: paymentEffects.resolvePaymentEffects(coSem006ActiveSeeds),
+      coSem007PaymentEffects: paymentEffects.resolvePaymentEffects(coSem007ActiveSeeds),
       noProfileProductEffects: productsEffects.resolveProductsEffects(profiles.getActiveSeeds()),
       cleanProductEffects: productsEffects.resolveProductsEffects(
         profiles.getActiveSeeds(profiles.CHECKOUT_CLEAN_PROFILE)
@@ -119,6 +131,7 @@ def _node_payload() -> dict:
       pilotProductEffects: productsEffects.resolveProductsEffects(pilotActiveSeeds),
       hardProductEffects: productsEffects.resolveProductsEffects(hardActiveSeeds),
       coSem006ProductEffects: productsEffects.resolveProductsEffects(coSem006ActiveSeeds),
+      coSem007ProductEffects: productsEffects.resolveProductsEffects(coSem007ActiveSeeds),
       noProfileReviewEffects: reviewEffects.resolveReviewEffects(profiles.getActiveSeeds()),
       cleanReviewEffects: reviewEffects.resolveReviewEffects(
         profiles.getActiveSeeds(profiles.CHECKOUT_CLEAN_PROFILE)
@@ -129,6 +142,7 @@ def _node_payload() -> dict:
       pilotReviewEffects: reviewEffects.resolveReviewEffects(pilotActiveSeeds),
       hardReviewEffects: reviewEffects.resolveReviewEffects(hardActiveSeeds),
       coSem006ReviewEffects: reviewEffects.resolveReviewEffects(coSem006ActiveSeeds),
+      coSem007ReviewEffects: reviewEffects.resolveReviewEffects(coSem007ActiveSeeds),
     }}));
   """
   completed = subprocess.run(
@@ -188,12 +202,14 @@ def test_checkout_profiles_activate_retained_fixtures_and_implemented_cases():
   assert payload["pilotProfileId"] == PILOT_PROFILE_ID
   assert payload["hardProfileId"] == HARD_PROFILE_ID
   assert payload["coSem006ProfileId"] == CO_SEM_006_PROFILE_ID
+  assert payload["coSem007ProfileId"] == CO_SEM_007_PROFILE_ID
   assert payload["noProfileActiveSeeds"] == []
   assert payload["unknownProfileActiveSeeds"] == []
   assert payload["cleanProfileActiveSeeds"] == []
   assert payload["pilotProfileActiveSeeds"] == PILOT_SEED_IDS
   assert payload["hardProfileActiveSeeds"] == HARD_SEED_IDS
   assert payload["coSem006ProfileActiveSeeds"] == CO_SEM_006_SEED_IDS
+  assert payload["coSem007ProfileActiveSeeds"] == CO_SEM_007_SEED_IDS
 
   for profile_id, profile_seed_ids in payload["profileMap"].items():
     assert profile_id.startswith("checkout-")
@@ -217,11 +233,15 @@ def test_effect_resolvers_keep_clean_and_unknown_profiles_unmutated():
   assert payload["unknownReviewEffects"] == {}
   assert payload["pilotAddressEffects"] == {"streetAutocomplete": "email"}
   assert payload["coSem006AddressEffects"] == {}
+  assert payload["coSem007AddressEffects"] == {}
   assert payload["pilotProductEffects"] == {
     "deskLampAddButtonAccessibleName": "Remove Desk lamp"
   }
   assert payload["coSem006ProductEffects"] == {
     "imageAltOverrides": {"prod-desk-lamp": "A dog"}
+  }
+  assert payload["coSem007ProductEffects"] == {
+    "imageAltOverrides": {"prod-desk-lamp": "Floor lamp"}
   }
   assert payload["pilotPaymentEffects"] == {}
   assert payload["pilotReviewEffects"] == {}
@@ -235,6 +255,8 @@ def test_effect_resolvers_keep_clean_and_unknown_profiles_unmutated():
   assert payload["hardReviewEffects"] == {}
   assert payload["coSem006PaymentEffects"] == {}
   assert payload["coSem006ReviewEffects"] == {}
+  assert payload["coSem007PaymentEffects"] == {}
+  assert payload["coSem007ReviewEffects"] == {}
 
 
 def test_checkout_subject_inventory_is_unique_and_maps_to_dom_testids():
@@ -275,6 +297,7 @@ def test_registry_registers_retained_fixtures_and_implemented_cases():
     PILOT_PROFILE_ID,
     HARD_PROFILE_ID,
     CO_SEM_006_PROFILE_ID,
+    CO_SEM_007_PROFILE_ID,
   }
   assert configurations[PILOT_PROFILE_ID]["seed_ids"] == PILOT_SEED_IDS
   assert configurations[PILOT_PROFILE_ID]["planned_seed_count"] == 2
@@ -283,6 +306,9 @@ def test_registry_registers_retained_fixtures_and_implemented_cases():
   assert configurations[CO_SEM_006_PROFILE_ID]["seed_ids"] == CO_SEM_006_SEED_IDS
   assert configurations[CO_SEM_006_PROFILE_ID]["planned_seed_count"] == 1
   assert configurations[CO_SEM_006_PROFILE_ID]["status"] == "implemented"
+  assert configurations[CO_SEM_007_PROFILE_ID]["seed_ids"] == CO_SEM_007_SEED_IDS
+  assert configurations[CO_SEM_007_PROFILE_ID]["planned_seed_count"] == 1
+  assert configurations[CO_SEM_007_PROFILE_ID]["status"] == "implemented"
 
 
 def test_registry_profile_and_mutation_targets_are_consistent():
@@ -333,7 +359,9 @@ def test_dataset_manifest_has_no_accepted_batches_or_cases():
   assert PILOT_PROFILE_ID not in accepted_membership
   assert HARD_PROFILE_ID not in accepted_membership
   assert CO_SEM_006_PROFILE_ID not in accepted_membership
+  assert CO_SEM_007_PROFILE_ID not in accepted_membership
   assert "co-sem-006" not in accepted_membership
+  assert "co-sem-007" not in accepted_membership
 
 
 def test_case_tracker_has_minimal_stable_contract():
