@@ -482,6 +482,58 @@
                                                 }
                                             ],
                          "validation_approach":  "Run the Checkout co-sem-010 focused acquisition, inspect image evidence on the products route, build candidates, and match the Desk lamp product image candidate."
+                     },
+                     {
+                         "why_semantic":  "The document declares Danish while the substantive Products UI is English, so the valid page-language declaration conflicts with the dominant visible page language.",
+                         "expected_state":  {
+                                                "benchmark_state_ids":  [
+                                                                            "CO-S001"
+                                                                        ],
+                                                "routes":  [
+                                                               "/products"
+                                                           ]
+                                            },
+                         "candidate_type":  "lang-mismatch",
+                         "mutation_targets":  [
+                                                  {
+                                                      "mutation_property":  "lang",
+                                                      "subject":  "checkout.page.root"
+                                                  }
+                                              ],
+                         "variant_id":  "co-sem-011",
+                         "seeded_behavior":  "Keep the Products page UI in English but declare the document language as Danish.",
+                         "expected_candidate":  {
+                                                    "candidate_type":  "lang-mismatch",
+                                                    "selection_reason":  "page_language_declaration_with_visible_text_evidence",
+                                                    "type":  "lang-mismatch",
+                                                    "html_lang":  "da",
+                                                    "document_lang":  "da"
+                                                },
+                         "baseline_behavior":  "Products page declares valid en and presents substantive English UI content.",
+                         "risk_subjectivity":  "low",
+                         "profile":  "checkout-co-sem-011",
+                         "expected_human_judgment":  "violation",
+                         "graph_context_needed":  "not_required",
+                         "expected_evidence":  {
+                                                   "attributes":  {
+                                                                      "html_lang":  "da",
+                                                                      "document_lang":  "da"
+                                                                  },
+                                                   "bucket":  "page"
+                                               },
+                         "app":  "checkout-flow",
+                         "workflow_state":  "CO-S001 /products",
+                         "wcag_wai_basis":  [
+                                                {
+                                                    "url":  "https://www.w3.org/WAI/WCAG22/Understanding/language-of-page",
+                                                    "criterion":  "3.1.1 Language of Page"
+                                                },
+                                                {
+                                                    "url":  "https://www.w3.org/WAI/WCAG22/Techniques/html/H57",
+                                                    "technique":  "H57"
+                                                }
+                                            ],
+                         "validation_approach":  "Run the Checkout co-sem-011 focused acquisition, inspect page language evidence on the products route, build candidates, and match the Products page language candidate."
                      }
                  ],
     "description":  "Developer fixture registry for the standalone Checkout benchmark foundation. These pilot fixtures are not accepted dataset cases.",
@@ -595,6 +647,22 @@
                                       "individual_seed_activation_role":  "debugging_and_focused_validation",
                                       "seed_ids":  [
                                                        "co-sem-010"
+                                                   ],
+                                      "intended_use":  "implemented_dataset_case_not_accepted",
+                                      "preserves_workflow_routes":  true,
+                                      "app":  "checkout-flow",
+                                      "status":  "implemented",
+                                      "planned_seed_count":  1
+                                  },
+                                  {
+                                      "desired_activation":  "benchmark_runner_profile",
+                                      "current_activation_status":  "focused_runner_runtime_profile_injection_supported",
+                                      "description":  "Single-case Checkout profile for implemented dataset case co-sem-011.",
+                                      "configuration_id":  "checkout-co-sem-011",
+                                      "baseline_configuration":  "clean",
+                                      "individual_seed_activation_role":  "debugging_and_focused_validation",
+                                      "seed_ids":  [
+                                                       "co-sem-011"
                                                    ],
                                       "intended_use":  "implemented_dataset_case_not_accepted",
                                       "preserves_workflow_routes":  true,

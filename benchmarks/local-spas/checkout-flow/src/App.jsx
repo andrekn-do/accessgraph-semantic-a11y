@@ -7,6 +7,10 @@ import { PaymentPage } from "./components/PaymentPage.jsx";
 import { ProductsPage } from "./components/ProductsPage.jsx";
 import { ReviewPage } from "./components/ReviewPage.jsx";
 import { StatusRegion } from "./components/StatusRegion.jsx";
+import {
+  resolveAppEffects,
+  resolveRootLangForRoute,
+} from "./benchmark/effects/appEffects.js";
 import { getActiveSeeds } from "./benchmark/profiles.js";
 import {
   addProduct,
@@ -36,6 +40,8 @@ export default function App() {
   const pageTitle = getPageTitle(routeId);
   const lineItems = useMemo(() => getCartLineItems(cartItems), [cartItems]);
   const activeSeeds = useMemo(() => getActiveSeeds(), []);
+  const appEffects = useMemo(() => resolveAppEffects(activeSeeds), [activeSeeds]);
+  const rootLang = resolveRootLangForRoute(appEffects, routeId);
 
   useEffect(() => {
     if (window.location.pathname !== currentPath) {
@@ -58,7 +64,7 @@ export default function App() {
 
   useEffect(() => {
     document.title = `${pageTitle} | Brightlane Checkout`;
-    document.documentElement.lang = "en";
+    document.documentElement.lang = rootLang;
 
     if (!hasMountedRef.current) {
       hasMountedRef.current = true;
@@ -68,7 +74,7 @@ export default function App() {
     window.setTimeout(() => {
       routeHeadingRef.current?.focus({ preventScroll: true });
     }, 0);
-  }, [pageTitle]);
+  }, [pageTitle, rootLang]);
 
   useEffect(() => {
     if (!pendingFocusTarget) {

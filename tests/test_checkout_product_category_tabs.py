@@ -23,6 +23,12 @@ DESK_LAMP_IMAGE_ALT_CASES = {
   "checkout-co-sem-009": "Purple desk lamp",
   "checkout-co-sem-010": "Two desk lamps",
 }
+ROOT_LANG_BASELINE_PROFILES = (
+  None,
+  "checkout-clean-v1",
+  "checkout-unknown-profile",
+  "checkout-co-sem-006",
+)
 VALID_ADDRESS_VALUES = {
   "address-full-name": "Jordan Lee",
   "address-email": "jordan.lee@example.test",
@@ -339,6 +345,44 @@ def test_checkout_image_alt_cases_override_only_products_desk_lamp_image_alt():
         profile=profile,
       )
     )
+
+
+def test_checkout_root_language_case_preserves_english_products_content():
+  async def assert_products_language(page, *, expected_lang: str):
+    products_route = page.locator('[data-testid="route-products"]')
+    route_text = (await products_route.inner_text()) or ""
+
+    assert await page.evaluate("document.documentElement.lang") == expected_lang
+    assert await page.locator("h1", has_text="Products").is_visible()
+    assert await page.locator('[data-testid="product-list"]').is_visible()
+    assert "Browse featured products and update the cart summary." in route_text
+    assert "Desk lamp" in route_text
+    assert "Cart summary" in route_text
+
+  async def assert_seeded_route_scope(page):
+    await assert_products_language(page, expected_lang="da")
+    await page.get_by_role("link", name="Cart").click()
+    await page.wait_for_url("**/cart")
+    assert await page.evaluate("document.documentElement.lang") == "en"
+    assert await page.locator("h1", has_text="Cart").is_visible()
+    await page.get_by_role("link", name="Products").click()
+    await page.wait_for_url("**/products")
+    await assert_products_language(page, expected_lang="da")
+
+  for profile in ROOT_LANG_BASELINE_PROFILES:
+    asyncio.run(
+      _with_checkout_page(
+        lambda page: assert_products_language(page, expected_lang="en"),
+        profile=profile,
+      )
+    )
+
+  asyncio.run(
+    _with_checkout_page(
+      assert_seeded_route_scope,
+      profile="checkout-co-sem-011",
+    )
+  )
 
 
 def test_checkout_shipping_information_dialog_is_modal_and_accessible():

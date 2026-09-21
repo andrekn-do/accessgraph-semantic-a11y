@@ -42,6 +42,11 @@ IMPLEMENTED_DATASET_CASES = {
     "seed_ids": ["co-sem-010"],
     "product_effects": {"imageAltOverrides": {"prod-desk-lamp": "Two desk lamps"}},
   },
+  "checkout-co-sem-011": {
+    "seed_ids": ["co-sem-011"],
+    "app_effects": {"rootLang": "en", "rootLangByRoute": {"products": "da"}},
+    "product_effects": {},
+  },
 }
 IMPLEMENTED_DATASET_PROFILE_IDS = list(IMPLEMENTED_DATASET_CASES)
 IMPLEMENTED_DATASET_SEED_IDS = [
@@ -93,6 +98,7 @@ def _node_payload() -> dict:
     const subjects = await import({json.dumps((CHECKOUT_SRC_ROOT / "benchmark" / "subjects.js").as_uri())});
     const seeds = await import({json.dumps((CHECKOUT_SRC_ROOT / "benchmark" / "seeds.js").as_uri())});
     const profiles = await import({json.dumps((CHECKOUT_SRC_ROOT / "benchmark" / "profiles.js").as_uri())});
+    const appEffects = await import({json.dumps((CHECKOUT_SRC_ROOT / "benchmark" / "effects" / "appEffects.js").as_uri())});
     const addressEffects = await import({json.dumps((CHECKOUT_SRC_ROOT / "benchmark" / "effects" / "addressEffects.js").as_uri())});
     const paymentEffects = await import({json.dumps((CHECKOUT_SRC_ROOT / "benchmark" / "effects" / "paymentEffects.js").as_uri())});
     const productsEffects = await import({json.dumps((CHECKOUT_SRC_ROOT / "benchmark" / "effects" / "productsEffects.js").as_uri())});
@@ -102,6 +108,7 @@ def _node_payload() -> dict:
     const hardActiveSeeds = profiles.getActiveSeeds(profiles.CHECKOUT_HARD_PILOT_PROFILE);
     const implementedProfileIds = {json.dumps(IMPLEMENTED_DATASET_PROFILE_IDS)};
     const effectsForSeeds = (activeSeeds) => ({{
+      appEffects: appEffects.resolveAppEffects(activeSeeds),
       addressEffects: addressEffects.resolveAddressEffects(activeSeeds),
       paymentEffects: paymentEffects.resolvePaymentEffects(activeSeeds),
       productEffects: productsEffects.resolveProductsEffects(activeSeeds),
@@ -133,6 +140,15 @@ def _node_payload() -> dict:
       cleanProfileActiveSeeds: profiles.getActiveSeeds(profiles.CHECKOUT_CLEAN_PROFILE),
       pilotProfileActiveSeeds: pilotActiveSeeds,
       hardProfileActiveSeeds: hardActiveSeeds,
+      noProfileAppEffects: appEffects.resolveAppEffects(profiles.getActiveSeeds()),
+      cleanAppEffects: appEffects.resolveAppEffects(
+        profiles.getActiveSeeds(profiles.CHECKOUT_CLEAN_PROFILE)
+      ),
+      unknownAppEffects: appEffects.resolveAppEffects(
+        profiles.getActiveSeeds("checkout-unknown-profile")
+      ),
+      pilotAppEffects: appEffects.resolveAppEffects(pilotActiveSeeds),
+      hardAppEffects: appEffects.resolveAppEffects(hardActiveSeeds),
       noProfileAddressEffects: addressEffects.resolveAddressEffects(profiles.getActiveSeeds()),
       cleanAddressEffects: addressEffects.resolveAddressEffects(
         profiles.getActiveSeeds(profiles.CHECKOUT_CLEAN_PROFILE)
@@ -245,6 +261,11 @@ def test_checkout_profiles_activate_retained_fixtures_and_implemented_cases():
 def test_effect_resolvers_keep_clean_and_unknown_profiles_unmutated():
   payload = _node_payload()
 
+  default_app_effects = {"rootLang": "en", "rootLangByRoute": {}}
+
+  assert payload["noProfileAppEffects"] == default_app_effects
+  assert payload["cleanAppEffects"] == default_app_effects
+  assert payload["unknownAppEffects"] == default_app_effects
   assert payload["noProfileAddressEffects"] == {}
   assert payload["cleanAddressEffects"] == {}
   assert payload["unknownAddressEffects"] == {}
@@ -261,11 +282,13 @@ def test_effect_resolvers_keep_clean_and_unknown_profiles_unmutated():
   assert payload["pilotProductEffects"] == {
     "deskLampAddButtonAccessibleName": "Remove Desk lamp"
   }
+  assert payload["pilotAppEffects"] == default_app_effects
   assert payload["pilotPaymentEffects"] == {}
   assert payload["pilotReviewEffects"] == {}
   assert payload["hardAddressEffects"] == {
     "suppressPostalCodeValidationText": True
   }
+  assert payload["hardAppEffects"] == default_app_effects
   assert payload["hardProductEffects"] == {}
   assert payload["hardPaymentEffects"] == {
     "cardNumberBeforeCardholderFocus": True
@@ -274,6 +297,10 @@ def test_effect_resolvers_keep_clean_and_unknown_profiles_unmutated():
 
   for profile_id, expected_case in IMPLEMENTED_DATASET_CASES.items():
     profile_payload = payload["implementedProfiles"][profile_id]
+    assert profile_payload["appEffects"] == expected_case.get(
+      "app_effects",
+      default_app_effects,
+    )
     assert profile_payload["addressEffects"] == {}
     assert profile_payload["paymentEffects"] == {}
     assert profile_payload["productEffects"] == expected_case["product_effects"]
@@ -287,6 +314,7 @@ def test_checkout_subject_inventory_is_unique_and_maps_to_dom_testids():
   test_ids = [subject["testId"] for subject in subjects if subject.get("testId")]
   component_text = _component_source_text()
   required_subject_ids = {
+    "checkout.page.root",
     "checkout.products.deskLamp.image",
     "checkout.products.deskLamp.addButton",
     "checkout.address.street",
@@ -355,7 +383,8 @@ def test_registry_profile_and_mutation_targets_are_consistent():
       assert variant["expected_state"]["benchmark_state_ids"]
       assert variant["expected_state"]["routes"]
       assert variant["expected_candidate"]["candidate_type"] == variant["candidate_type"]
-      assert variant["expected_evidence"]["selector_hint"]
+      if variant["expected_evidence"].get("bucket") != "page":
+        assert variant["expected_evidence"]["selector_hint"]
 
       for target in variant["mutation_targets"]:
         assert target["subject"] in subjects

@@ -3,6 +3,11 @@ function subject(id, testId, description) {
 }
 
 export const CHECKOUT_SUBJECTS = Object.freeze({
+  pageRoot: subject(
+    "checkout.page.root",
+    "",
+    "Document root language declaration.",
+  ),
   navigationProducts: subject(
     "checkout.navigation.products",
     "nav-products",
