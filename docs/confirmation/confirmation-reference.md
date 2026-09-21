@@ -16,3 +16,9 @@ Context modes:
 Adaptive graph-preferring types are `page-title-not-descriptive`, `heading-not-descriptive`, `widget-label-purpose-mismatch`, and `illogical-focus-order`. `color-only-distinction` also resolves to graph context when a matched before/after state comparison is present.
 
 Saved judgments are written under `<run>/confirmations/<judgment_run_id>/`. Reports and scorers read those saved files later.
+
+## Diagnostic Notes
+
+### Image-alt judgment smoke
+
+The five implemented image-alt cases (`co-sem-006`-`co-sem-010`) passed acquisition, candidate recovery, vision delivery, and result parsing. With `gpt-5.4-mini`, only `co-sem-006` was judged as a violation; the other four were false negatives. Inspection showed no seed or evidence problem. The current prompt is less explicit than the taxonomy about false subtype, purpose, color, and quantity claims, and the model often accepted a broadly correct object label despite those factual errors. Treat this as a prompt/model-calibration issue, not a reason to change the benchmark cases.
