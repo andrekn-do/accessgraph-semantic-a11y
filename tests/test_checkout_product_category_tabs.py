@@ -19,6 +19,7 @@ DESK_LAMP_BASELINE_ALT = "Desk lamp with adjustable brass shade"
 DESK_LAMP_IMAGE_ALT_CASES = {
   "checkout-co-sem-006": "A dog",
   "checkout-co-sem-007": "Floor lamp",
+  "checkout-co-sem-008": "User profile avatar",
 }
 VALID_ADDRESS_VALUES = {
   "address-full-name": "Jordan Lee",

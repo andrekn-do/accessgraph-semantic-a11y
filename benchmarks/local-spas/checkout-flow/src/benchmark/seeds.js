@@ -5,6 +5,7 @@ export const CHECKOUT_BENCHMARK_SEEDS = Object.freeze({
   paymentCardNumberBeforeCardholderFocus: "co-sem-005",
   deskLampImageAltDog: "co-sem-006",
   deskLampImageAltFloorLamp: "co-sem-007",
+  deskLampImageAltUserProfileAvatar: "co-sem-008",
 });
 
 export const CHECKOUT_BENCHMARK_SEED_IDS = Object.freeze(
