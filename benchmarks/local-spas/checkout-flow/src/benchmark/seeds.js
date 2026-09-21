@@ -3,6 +3,7 @@ export const CHECKOUT_BENCHMARK_SEEDS = Object.freeze({
   deskLampAddButtonNameRemove: "co-sem-002",
   addressPostalCodeColorOnlyValidation: "co-sem-004",
   paymentCardNumberBeforeCardholderFocus: "co-sem-005",
+  deskLampImageAltDog: "co-sem-006",
 });
 
 export const CHECKOUT_BENCHMARK_SEED_IDS = Object.freeze(

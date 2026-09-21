@@ -12,6 +12,8 @@ export function ProductCard({
     product.id === "prod-desk-lamp"
       ? productEffects.deskLampAddButtonAccessibleName
       : undefined;
+  const imageAlt =
+    productEffects.imageAltOverrides?.[product.id] ?? product.imageAlt;
 
   return (
     <li
@@ -23,7 +25,7 @@ export function ProductCard({
         <img
           className="product-image"
           src={product.imageSrc}
-          alt={product.imageAlt}
+          alt={imageAlt}
           width="72"
           height="72"
           data-testid={`product-image-${product.id}`}

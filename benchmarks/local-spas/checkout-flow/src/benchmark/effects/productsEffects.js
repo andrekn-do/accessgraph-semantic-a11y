@@ -1,8 +1,15 @@
 import { CHECKOUT_BENCHMARK_SEEDS } from "../seeds.js";
 import { hasActiveSeed } from "../profiles.js";
 
+const PRODUCT_IMAGE_ALT_OVERRIDES_BY_SEED = Object.freeze({
+  [CHECKOUT_BENCHMARK_SEEDS.deskLampImageAltDog]: Object.freeze({
+    "prod-desk-lamp": "A dog",
+  }),
+});
+
 export function resolveProductsEffects(activeSeeds = []) {
   const effects = {};
+  const imageAltOverrides = {};
 
   if (
     hasActiveSeed(
@@ -11,6 +18,17 @@ export function resolveProductsEffects(activeSeeds = []) {
     )
   ) {
     effects.deskLampAddButtonAccessibleName = "Remove Desk lamp";
+  }
+
+  for (const seedId of activeSeeds) {
+    const overrides = PRODUCT_IMAGE_ALT_OVERRIDES_BY_SEED[seedId];
+    if (overrides) {
+      Object.assign(imageAltOverrides, overrides);
+    }
+  }
+
+  if (Object.keys(imageAltOverrides).length > 0) {
+    effects.imageAltOverrides = Object.freeze(imageAltOverrides);
   }
 
   return Object.freeze(effects);

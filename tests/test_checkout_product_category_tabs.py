@@ -14,6 +14,9 @@ import pytest
 REPO_ROOT = Path(__file__).resolve().parents[1]
 CHECKOUT_DIR = REPO_ROOT / "benchmarks" / "local-spas" / "checkout-flow"
 VIEWPORT = {"width": 1280, "height": 720}
+CHECKOUT_PROFILE_GLOBAL = "__ACCESSGRAPH_CHECKOUT_PROFILE__"
+DESK_LAMP_BASELINE_ALT = "Desk lamp with adjustable brass shade"
+DESK_LAMP_CO_SEM_006_ALT = "A dog"
 VALID_ADDRESS_VALUES = {
   "address-full-name": "Jordan Lee",
   "address-email": "jordan.lee@example.test",
@@ -80,12 +83,13 @@ def _stop_process(process: subprocess.Popen[str]) -> None:
     process.kill()
 
 
-async def _with_checkout_page(callback):
+async def _with_checkout_page(callback, *, profile: str | None = None):
   playwright = pytest.importorskip("playwright.async_api")
   port = _find_free_port()
   server = _start_vite_dev(port=port)
   manager = None
   browser = None
+  context = None
   try:
     base_url = f"http://127.0.0.1:{port}/"
     _wait_for_url(base_url, timeout_seconds=20)
@@ -97,10 +101,17 @@ async def _with_checkout_page(callback):
       browser = await manager.chromium.launch(headless=True)
     except Exception as exc:
       pytest.skip(f"Playwright Chromium is unavailable: {exc}")
-    page = await browser.new_page(viewport=VIEWPORT)
+    context = await browser.new_context(viewport=VIEWPORT)
+    if profile is not None:
+      await context.add_init_script(
+        f"window[{CHECKOUT_PROFILE_GLOBAL!r}] = {profile!r};"
+      )
+    page = await context.new_page()
     await page.goto(base_url, wait_until="domcontentloaded")
     return await callback(page)
   finally:
+    if context is not None:
+      await context.close()
     if browser is not None:
       await browser.close()
     if manager is not None:
@@ -257,6 +268,64 @@ def test_checkout_product_category_tabs_are_accessible_and_preserve_products():
     )
 
   asyncio.run(_with_checkout_page(run))
+
+
+def test_checkout_co_sem_006_overrides_only_products_desk_lamp_image_alt():
+  async def assert_baseline_alt(page):
+    image = page.locator('[data-testid="product-image-prod-desk-lamp"]')
+
+    assert await image.is_visible()
+    assert (await image.get_attribute("src") or "").endswith("/desk-lamp.svg")
+    assert await image.get_attribute("alt") == DESK_LAMP_BASELINE_ALT
+    assert await page.locator('[data-testid="product-prod-desk-lamp"]').is_visible()
+    assert (
+      (await page.locator("#product-title-prod-desk-lamp").text_content()) or ""
+    ).strip() == "Desk lamp"
+    assert (
+      (await page.locator('[data-testid="product-add-prod-desk-lamp"]').text_content())
+      or ""
+    ).strip() == "Add Desk lamp"
+    assert await page.locator('[data-testid="product-prod-notebook-set"] img').count() == 0
+    assert await page.locator('[data-testid="product-prod-cable-organizer"] img').count() == 0
+
+  async def assert_historical_fixture_still_preserves_image_alt(page):
+    await assert_baseline_alt(page)
+    assert (
+      await page.locator('[data-testid="product-add-prod-desk-lamp"]').get_attribute(
+        "aria-label"
+      )
+    ) == "Remove Desk lamp"
+
+  async def assert_co_sem_006_alt(page):
+    image = page.locator('[data-testid="product-image-prod-desk-lamp"]')
+
+    assert await image.is_visible()
+    assert (await image.get_attribute("src") or "").endswith("/desk-lamp.svg")
+    assert await image.get_attribute("alt") == DESK_LAMP_CO_SEM_006_ALT
+    assert await page.locator('[data-testid="product-list"]').is_visible()
+    assert await page.locator("h1", has_text="Products").is_visible()
+    assert (
+      (await page.locator("#product-title-prod-desk-lamp").text_content()) or ""
+    ).strip() == "Desk lamp"
+    assert (
+      (await page.locator('[data-testid="product-add-prod-desk-lamp"]').text_content())
+      or ""
+    ).strip() == "Add Desk lamp"
+    assert await page.locator('[data-testid="product-prod-notebook-set"] img').count() == 0
+    assert await page.locator('[data-testid="product-prod-cable-organizer"] img').count() == 0
+
+  for profile in (None, "checkout-clean-v1", "checkout-unknown-profile"):
+    asyncio.run(_with_checkout_page(assert_baseline_alt, profile=profile))
+
+  asyncio.run(
+    _with_checkout_page(
+      assert_historical_fixture_still_preserves_image_alt,
+      profile="checkout-pilot-001",
+    )
+  )
+  asyncio.run(
+    _with_checkout_page(assert_co_sem_006_alt, profile="checkout-co-sem-006")
+  )
 
 
 def test_checkout_shipping_information_dialog_is_modal_and_accessible():

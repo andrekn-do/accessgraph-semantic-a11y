@@ -15,6 +15,7 @@ def test_scoreable_profiles_come_from_benchmark_registry():
   assert set(profiles) == {
     "checkout-pilot-001",
     "checkout-hard-pilot-001",
+    "checkout-co-sem-006",
   }
   assert "checkout-clean-v1" not in profiles
 
