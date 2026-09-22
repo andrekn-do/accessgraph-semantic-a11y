@@ -51,6 +51,11 @@ LINK_TEXT_SEEDED_CASES = {
     "accessible_name": "Cart",
     "aria_label": "Cart",
   },
+  "checkout-co-sem-023": {
+    "visible_text": "Shipping address",
+    "accessible_name": "Shipping address",
+    "aria_label": None,
+  },
 }
 VALID_ADDRESS_VALUES = {
   "address-full-name": "Jordan Lee",
