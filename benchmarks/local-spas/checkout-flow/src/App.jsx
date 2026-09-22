@@ -18,6 +18,7 @@ import {
   resolveRootLangForRoute,
 } from "./benchmark/effects/appEffects.js";
 import { resolveCartEffects } from "./benchmark/effects/cartEffects.js";
+import { resolveLocalLanguageEffects } from "./benchmark/effects/localLanguageEffects.js";
 import { resolveProductsEffects } from "./benchmark/effects/productsEffects.js";
 import { getActiveSeeds } from "./benchmark/profiles.js";
 import {
@@ -52,6 +53,10 @@ export default function App() {
   const activeSeeds = useMemo(() => getActiveSeeds(), []);
   const appEffects = useMemo(() => resolveAppEffects(activeSeeds), [activeSeeds]);
   const cartEffects = useMemo(() => resolveCartEffects(activeSeeds), [activeSeeds]);
+  const localLanguageEffects = useMemo(
+    () => resolveLocalLanguageEffects(activeSeeds),
+    [activeSeeds],
+  );
   const benchmarkProductsEffects = useMemo(
     () => resolveProductsEffects(activeSeeds),
     [activeSeeds],
@@ -332,6 +337,7 @@ export default function App() {
           <ProductsPage
             cartItems={cartItems}
             activeSeeds={activeSeeds}
+            localLanguageEffects={localLanguageEffects}
             productEffects={productsEffects}
             onAdd={handleAddProduct}
           />

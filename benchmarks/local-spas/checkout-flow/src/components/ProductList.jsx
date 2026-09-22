@@ -1,6 +1,10 @@
 import { useRef, useState } from "react";
 import { PRODUCTS } from "../data/fixtures.js";
 import { getProductQuantity } from "../state/cartStore.js";
+import {
+  CHECKOUT_LOCAL_LANGUAGE_TARGETS,
+  getLocalLangOverride,
+} from "../benchmark/effects/localLanguageEffects.js";
 import { resolveProductsEffects } from "../benchmark/effects/productsEffects.js";
 import { ProductCard } from "./ProductCard.jsx";
 
@@ -22,6 +26,7 @@ const PRODUCT_CATEGORY_TABS = [
 export function ProductList({
   cartItems,
   activeSeeds = [],
+  localLanguageEffects = {},
   productEffects = null,
   onAdd,
 }) {
@@ -36,6 +41,10 @@ export function ProductList({
   const listCopy = productsContent.list ?? {};
   const categoryCopyById = productsContent.categories ?? {};
   const productCopyById = productsContent.products ?? {};
+  const productsDescriptionLang = getLocalLangOverride(
+    localLanguageEffects,
+    CHECKOUT_LOCAL_LANGUAGE_TARGETS.productsDescription,
+  );
   const selectedCategoryIndex = PRODUCT_CATEGORY_TABS.findIndex(
     (category) => category.id === selectedCategoryId,
   );
@@ -91,7 +100,13 @@ export function ProductList({
         <h2 id="product-list-heading">
           {listCopy.heading ?? "Featured products"}
         </h2>
-        <p>{listCopy.description ?? "Browse featured products for your workspace."}</p>
+        <p
+          id="products-description"
+          data-testid="products-description"
+          lang={productsDescriptionLang}
+        >
+          {listCopy.description ?? "Browse featured products for your workspace."}
+        </p>
       </div>
 
       <div

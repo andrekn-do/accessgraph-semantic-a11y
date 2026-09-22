@@ -23,6 +23,11 @@ export const CHECKOUT_SUBJECTS = Object.freeze({
     "product-list",
     "Product browsing list region.",
   ),
+  productsDescription: subject(
+    "checkout.products.description",
+    "products-description",
+    "Products page explanatory paragraph.",
+  ),
   productsDeskLampImage: subject(
     "checkout.products.deskLamp.image",
     "product-image-prod-desk-lamp",

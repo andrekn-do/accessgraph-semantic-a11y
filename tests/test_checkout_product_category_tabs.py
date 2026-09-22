@@ -406,6 +406,101 @@ def test_checkout_language_switch_case_keeps_root_lang_stale_after_spanish_selec
   asyncio.run(_with_checkout_page(run, profile="checkout-co-sem-015"))
 
 
+def test_checkout_products_description_local_language_case_is_scoped():
+  async def assert_description_state(
+    page,
+    *,
+    expected_root_lang: str,
+    expected_text: str,
+    expected_local_lang: str | None,
+    expected_add_label: str = "Add Desk lamp",
+  ):
+    description = page.locator('[data-testid="products-description"]')
+
+    assert await description.is_visible()
+    assert ((await description.text_content()) or "").strip() == expected_text
+    assert await description.get_attribute("lang") == expected_local_lang
+    assert await page.evaluate("document.documentElement.lang") == expected_root_lang
+    assert await page.locator("#product-list-heading").get_attribute("lang") is None
+    assert await page.locator('[data-testid="products-list-region"]').get_attribute("lang") is None
+    assert await page.locator('[data-testid="product-category-browser"]').get_attribute("lang") is None
+    assert await page.locator('[data-testid="cart-summary"]').get_attribute("lang") is None
+    assert await page.locator('[data-testid="product-image-prod-desk-lamp"]').get_attribute(
+      "alt"
+    ) == DESK_LAMP_BASELINE_ALT
+    assert (
+      (await page.locator('[data-testid="product-add-prod-desk-lamp"]').text_content())
+      or ""
+    ).strip() == expected_add_label
+
+  async def assert_baseline_english(page, *, expected_root_lang: str):
+    await assert_description_state(
+      page,
+      expected_root_lang=expected_root_lang,
+      expected_text="Browse featured products for your workspace.",
+      expected_local_lang=None,
+    )
+
+  async def assert_static_spanish(page):
+    await assert_description_state(
+      page,
+      expected_root_lang="en",
+      expected_text="Explora productos destacados para tu espacio de trabajo.",
+      expected_local_lang=None,
+      expected_add_label="Agregar Lampara de escritorio",
+    )
+
+  async def assert_dynamic_spanish_stale_root(page):
+    await page.get_by_role("button", name="Spanish").click()
+    await assert_description_state(
+      page,
+      expected_root_lang="en",
+      expected_text="Explora productos destacados para tu espacio de trabajo.",
+      expected_local_lang=None,
+      expected_add_label="Agregar Lampara de escritorio",
+    )
+
+  async def assert_seeded_local_language(page):
+    await assert_description_state(
+      page,
+      expected_root_lang="en",
+      expected_text="Browse featured products for your workspace.",
+      expected_local_lang="fr",
+    )
+    assert await page.locator("h1", has_text="Products").is_visible()
+    assert "Browse featured products and update the cart summary." in (
+      (await page.locator('[data-testid="route-products"]').inner_text()) or ""
+    )
+
+  for profile in (None, "checkout-clean-v1", "checkout-unknown-profile"):
+    asyncio.run(
+      _with_checkout_page(
+        lambda page: assert_baseline_english(page, expected_root_lang="en"),
+        profile=profile,
+      )
+    )
+
+  asyncio.run(
+    _with_checkout_page(
+      lambda page: assert_baseline_english(page, expected_root_lang="da"),
+      profile="checkout-co-sem-011",
+    )
+  )
+  asyncio.run(_with_checkout_page(assert_static_spanish, profile="checkout-co-sem-012"))
+  asyncio.run(
+    _with_checkout_page(
+      assert_dynamic_spanish_stale_root,
+      profile="checkout-co-sem-015",
+    )
+  )
+  asyncio.run(
+    _with_checkout_page(
+      assert_seeded_local_language,
+      profile="checkout-co-sem-016",
+    )
+  )
+
+
 def test_checkout_image_alt_cases_override_only_products_desk_lamp_image_alt():
   async def assert_baseline_alt(page):
     image = page.locator('[data-testid="product-image-prod-desk-lamp"]')

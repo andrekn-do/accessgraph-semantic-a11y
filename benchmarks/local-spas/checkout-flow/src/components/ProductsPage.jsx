@@ -4,6 +4,7 @@ import { ProductList } from "./ProductList.jsx";
 export function ProductsPage({
   cartItems,
   activeSeeds = [],
+  localLanguageEffects = {},
   productEffects = {},
   onAdd,
 }) {
@@ -15,6 +16,7 @@ export function ProductsPage({
       <ProductList
         cartItems={cartItems}
         activeSeeds={activeSeeds}
+        localLanguageEffects={localLanguageEffects}
         productEffects={productEffects}
         onAdd={onAdd}
       />
