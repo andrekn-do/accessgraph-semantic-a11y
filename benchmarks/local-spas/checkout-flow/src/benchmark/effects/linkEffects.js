@@ -15,6 +15,10 @@ const LINK_TEXT_OVERRIDES_BY_SEED = Object.freeze({
   [CHECKOUT_BENCHMARK_SEEDS.cartNavLinkTextShippingAddress]: Object.freeze({
     [CHECKOUT_LINK_TARGETS.navigationCart]: "Shipping address",
   }),
+  [CHECKOUT_BENCHMARK_SEEDS.cartNavLinkTextShippingAddressAccessibleNameCart]:
+    Object.freeze({
+      [CHECKOUT_LINK_TARGETS.navigationCart]: "Shipping address",
+    }),
 });
 
 const LINK_ACCESSIBLE_NAME_OVERRIDES_BY_SEED = Object.freeze({
@@ -29,6 +33,10 @@ const LINK_ACCESSIBLE_NAME_OVERRIDES_BY_SEED = Object.freeze({
   [CHECKOUT_BENCHMARK_SEEDS.cartNavLinkAccessibleNameShippingAddress]:
     Object.freeze({
       [CHECKOUT_LINK_TARGETS.navigationCart]: "Shipping address",
+    }),
+  [CHECKOUT_BENCHMARK_SEEDS.cartNavLinkTextShippingAddressAccessibleNameCart]:
+    Object.freeze({
+      [CHECKOUT_LINK_TARGETS.navigationCart]: "Cart",
     }),
 });
 

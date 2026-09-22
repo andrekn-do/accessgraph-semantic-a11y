@@ -1364,6 +1364,74 @@
                                                 }
                                             ],
                          "validation_approach":  "Run the Checkout co-sem-024 focused acquisition, inspect link evidence on the Products state, build link-text-mismatch candidates, and match the Cart navigation link candidate with accessible-name and destination context for /cart."
+                     },
+                     {
+                         "why_semantic":  "The link's visible text identifies the different checkout step Shipping address, while its accessible name and href still identify Cart.",
+                         "expected_state":  {
+                                                "benchmark_state_ids":  [
+                                                                            "CO-S001"
+                                                                        ],
+                                                "routes":  [
+                                                               "/products"
+                                                           ]
+                                            },
+                         "candidate_type":  "link-text-mismatch",
+                         "mutation_targets":  [
+                                                  {
+                                                      "mutation_property":  "visible_text",
+                                                      "subject":  "checkout.navigation.cart"
+                                                  },
+                                                  {
+                                                      "mutation_property":  "accessible_name",
+                                                      "subject":  "checkout.navigation.cart"
+                                                  }
+                                              ],
+                         "variant_id":  "co-sem-025",
+                         "seeded_behavior":  "On the Products route, set the Cart navigation link visible text to Shipping address while keeping href /cart and accessible name Cart with aria-label.",
+                         "expected_candidate":  {
+                                                    "candidate_type":  "link-text-mismatch",
+                                                    "selection_reason":  "visible_link_with_text_destination_and_context",
+                                                    "type":  "link-text-mismatch",
+                                                    "selector_hint":  "[data-testid=\"nav-cart\"]",
+                                                    "text":  "Shipping address",
+                                                    "accessible_name":  "Cart",
+                                                    "aria_label":  "Cart",
+                                                    "href":  "/cart"
+                                                },
+                         "baseline_behavior":  "The Cart navigation link uses visible text Cart, has no accessible-name override, and points to /cart.",
+                         "risk_subjectivity":  "low",
+                         "profile":  "checkout-co-sem-025",
+                         "expected_human_judgment":  "violation",
+                         "graph_context_needed":  "helpful_not_required",
+                         "expected_evidence":  {
+                                                   "selector_hint":  "[data-testid=\"nav-cart\"]",
+                                                   "attributes":  {
+                                                                      "tag":  "a",
+                                                                      "text":  "Shipping address",
+                                                                      "accessible_name":  "Cart",
+                                                                      "aria_label":  "Cart",
+                                                                      "href":  "/cart"
+                                                                  },
+                                                   "bucket":  "links",
+                                                   "primary_evidence_key":  "link",
+                                                   "destination_context":  {
+                                                                              "raw_href":  "/cart",
+                                                                              "match_status":  "matched_state",
+                                                                              "target_benchmark_state_id":  "CO-S002",
+                                                                              "target_route":  "/cart",
+                                                                              "target_title":  "Cart | Brightlane Checkout",
+                                                                              "target_heading":  "Cart"
+                                                                          }
+                                               },
+                         "app":  "checkout-flow",
+                         "workflow_state":  "CO-S001 /products Products",
+                         "wcag_wai_basis":  [
+                                                {
+                                                    "url":  "https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-in-context",
+                                                    "criterion":  "2.4.4 Link Purpose (In Context)"
+                                                }
+                                            ],
+                         "validation_approach":  "Run the Checkout co-sem-025 focused acquisition, inspect link evidence on the Products state, build link-text-mismatch candidates, and match the Cart navigation link candidate with visible-text, accessible-name, and destination context for /cart."
                      }
                  ],
     "description":  "Developer fixture registry for the standalone Checkout benchmark foundation. These pilot fixtures are not accepted dataset cases.",
@@ -1701,6 +1769,22 @@
                                       "individual_seed_activation_role":  "debugging_and_focused_validation",
                                       "seed_ids":  [
                                                        "co-sem-024"
+                                                   ],
+                                      "intended_use":  "implemented_dataset_case_not_accepted",
+                                      "preserves_workflow_routes":  true,
+                                      "app":  "checkout-flow",
+                                      "status":  "implemented",
+                                      "planned_seed_count":  1
+                                  },
+                                  {
+                                      "desired_activation":  "benchmark_runner_profile",
+                                      "current_activation_status":  "focused_runner_runtime_profile_injection_supported",
+                                      "description":  "Single-case Checkout profile for implemented dataset case co-sem-025.",
+                                      "configuration_id":  "checkout-co-sem-025",
+                                      "baseline_configuration":  "clean",
+                                      "individual_seed_activation_role":  "debugging_and_focused_validation",
+                                      "seed_ids":  [
+                                                       "co-sem-025"
                                                    ],
                                       "intended_use":  "implemented_dataset_case_not_accepted",
                                       "preserves_workflow_routes":  true,
