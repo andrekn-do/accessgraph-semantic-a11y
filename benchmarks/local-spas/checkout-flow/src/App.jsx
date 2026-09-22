@@ -11,6 +11,7 @@ import {
   resolveAppEffects,
   resolveRootLangForRoute,
 } from "./benchmark/effects/appEffects.js";
+import { resolveCartEffects } from "./benchmark/effects/cartEffects.js";
 import { resolveProductsEffects } from "./benchmark/effects/productsEffects.js";
 import { getActiveSeeds } from "./benchmark/profiles.js";
 import {
@@ -42,11 +43,12 @@ export default function App() {
   const lineItems = useMemo(() => getCartLineItems(cartItems), [cartItems]);
   const activeSeeds = useMemo(() => getActiveSeeds(), []);
   const appEffects = useMemo(() => resolveAppEffects(activeSeeds), [activeSeeds]);
+  const cartEffects = useMemo(() => resolveCartEffects(activeSeeds), [activeSeeds]);
   const productsEffects = useMemo(
     () => resolveProductsEffects(activeSeeds),
     [activeSeeds],
   );
-  const routeCopy = getRouteCopy(routeId, productsEffects);
+  const routeCopy = getRouteCopy(routeId, productsEffects, cartEffects);
   const rootLang = resolveRootLangForRoute(appEffects, routeId);
 
   useEffect(() => {
@@ -158,12 +160,32 @@ export default function App() {
     }
 
     if (currentQuantity >= MAX_QUANTITY) {
-      setStatusMessage(`${product.name} is already at maximum quantity ${MAX_QUANTITY}.`);
+      setStatusMessage(
+        formatCartStatusMessage(
+          cartEffects,
+          "maxQuantity",
+          "{productName} is already at maximum quantity {maxQuantity}.",
+          {
+            maxQuantity: MAX_QUANTITY,
+            productName: getCartProductDisplayName(cartEffects, product),
+          },
+        ),
+      );
       return;
     }
 
     setCartItems((currentItems) => incrementProduct(currentItems, productId));
-    setStatusMessage(`${product.name} quantity updated to ${currentQuantity + 1}.`);
+    setStatusMessage(
+      formatCartStatusMessage(
+        cartEffects,
+        "quantityUpdated",
+        "{productName} quantity updated to {quantity}.",
+        {
+          productName: getCartProductDisplayName(cartEffects, product),
+          quantity: currentQuantity + 1,
+        },
+      ),
+    );
   }
 
   function handleDecrementProduct(productId) {
@@ -177,12 +199,31 @@ export default function App() {
     if (currentQuantity === 1) {
       setPendingFocusTarget(getPostRemovalFocusTarget(lineItems, productId));
       setCartItems((currentItems) => decrementProduct(currentItems, productId));
-      setStatusMessage(`${product.name} removed from cart.`);
+      setStatusMessage(
+        formatCartStatusMessage(
+          cartEffects,
+          "removed",
+          "{productName} removed from cart.",
+          {
+            productName: getCartProductDisplayName(cartEffects, product),
+          },
+        ),
+      );
       return;
     }
 
     setCartItems((currentItems) => decrementProduct(currentItems, productId));
-    setStatusMessage(`${product.name} quantity updated to ${currentQuantity - 1}.`);
+    setStatusMessage(
+      formatCartStatusMessage(
+        cartEffects,
+        "quantityUpdated",
+        "{productName} quantity updated to {quantity}.",
+        {
+          productName: getCartProductDisplayName(cartEffects, product),
+          quantity: currentQuantity - 1,
+        },
+      ),
+    );
   }
 
   function handleContinueShopping() {
@@ -228,6 +269,7 @@ export default function App() {
         {routeId === "cart" ? (
           <CartPage
             cartItems={cartItems}
+            cartEffects={cartEffects}
             onIncrement={handleIncrementProduct}
             onDecrement={handleDecrementProduct}
             onContinueShopping={handleContinueShopping}
@@ -321,14 +363,22 @@ function getRouteSummary(routeId) {
   return "Browse featured products and update the cart summary.";
 }
 
-function getRouteCopy(routeId, productsEffects = {}) {
+function getRouteCopy(routeId, productsEffects = {}, cartEffects = {}) {
   const productsRouteCopy =
     productsEffects.productsContentOverrides?.route ?? {};
+  const cartRouteCopy = cartEffects.cartContentOverrides?.route ?? {};
 
   if (routeId === "products") {
     return {
       heading: productsRouteCopy.heading ?? getPageTitle(routeId),
       summary: productsRouteCopy.summary ?? getRouteSummary(routeId),
+    };
+  }
+
+  if (routeId === "cart") {
+    return {
+      heading: cartRouteCopy.heading ?? getPageTitle(routeId),
+      summary: cartRouteCopy.summary ?? getRouteSummary(routeId),
     };
   }
 
@@ -345,6 +395,13 @@ function getProductDisplayName(productsEffects, product) {
   );
 }
 
+function getCartProductDisplayName(cartEffects, product) {
+  return (
+    cartEffects.cartContentOverrides?.cartItem?.products?.[product.id]?.name ??
+    product.name
+  );
+}
+
 function formatProductsStatusMessage(
   productsEffects,
   key,
@@ -354,6 +411,15 @@ function formatProductsStatusMessage(
   const template =
     productsEffects.productsContentOverrides?.statusMessages?.[key] ??
     fallbackTemplate;
+
+  return template.replace(/\{([a-zA-Z]+)\}/g, (_match, token) =>
+    String(values[token] ?? ""),
+  );
+}
+
+function formatCartStatusMessage(cartEffects, key, fallbackTemplate, values) {
+  const template =
+    cartEffects.cartContentOverrides?.statusMessages?.[key] ?? fallbackTemplate;
 
   return template.replace(/\{([a-zA-Z]+)\}/g, (_match, token) =>
     String(values[token] ?? ""),

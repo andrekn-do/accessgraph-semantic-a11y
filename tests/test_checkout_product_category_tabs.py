@@ -490,6 +490,118 @@ def test_checkout_spanish_products_content_case_keeps_english_root_lang():
   )
 
 
+def test_checkout_spanish_cart_content_case_keeps_english_root_lang():
+  async def open_cart(page):
+    await page.get_by_role("link", name="Cart").click()
+    await page.wait_for_url("**/cart")
+
+  async def assert_english_cart_copy(page, *, expected_lang: str):
+    await open_cart(page)
+    route_text = (
+      (await page.locator('[data-testid="route-cart"]').inner_text()) or ""
+    )
+
+    assert await page.evaluate("document.documentElement.lang") == expected_lang
+    assert await page.locator("h1", has_text="Cart").is_visible()
+    assert "Review cart items and quantity controls." in route_text
+    assert "Cart items" in route_text
+    assert "Review selected products before entering checkout details." in route_text
+    assert "Gift receipt" in route_text
+    assert "Delivery estimate" in route_text
+    assert "Continue to address" in route_text
+
+  async def assert_spanish_cart_copy(page):
+    await open_cart(page)
+    route = page.locator('[data-testid="route-cart"]')
+    route_text = (await route.inner_text()) or ""
+
+    assert await page.evaluate("document.documentElement.lang") == "en"
+    assert await page.title() == "Cart | Brightlane Checkout"
+    assert await page.locator("h1", has_text="Carrito").is_visible()
+    assert "Revisa los articulos del carrito y los controles de cantidad." in route_text
+    assert "Progreso de compra" in route_text
+    assert "Articulos del carrito" in route_text
+    assert "Revisa los productos seleccionados antes de ingresar" in route_text
+    assert "Precio unitario" in route_text
+    assert "Maximo 3 por articulo." in route_text
+    assert "Total de linea" in route_text
+    assert "Resumen del carrito" in route_text
+    assert "Recibo de regalo" in route_text
+    assert "Estimacion de entrega" in route_text
+    assert "Informacion de envio" in route_text
+    assert "Continuar a direccion" in route_text
+    assert "Checkout Flow" in ((await page.locator(".app-header").inner_text()) or "")
+    assert await page.get_by_role("link", name="Products").is_visible()
+    assert await page.get_by_role("link", name="Cart").is_visible()
+    assert "Desk lamp" in route_text
+
+    await page.get_by_role(
+      "button",
+      name="Aumentar cantidad de Desk lamp",
+    ).click()
+    assert (
+      (await page.locator('[data-testid="cart-summary-count"]').text_content())
+      or ""
+    ).strip() == "2 articulos"
+    assert "Cantidad de Desk lamp actualizada a 2." in (
+      (await page.locator('[data-testid="status-region"]').text_content()) or ""
+    )
+
+    await page.get_by_role("button", name="Guardar carrito").click()
+    assert "Carrito guardado para despues." in (
+      (await page.locator('[data-testid="save-cart-note"]').text_content()) or ""
+    )
+
+    gift_receipt = page.get_by_role("switch", name="Recibo de regalo")
+    assert await gift_receipt.get_attribute("aria-checked") == "false"
+    await gift_receipt.click()
+    assert await gift_receipt.get_attribute("aria-checked") == "true"
+    assert "Se incluira un recibo de regalo." in (
+      (await page.locator('[data-testid="gift-receipt-note"]').text_content()) or ""
+    )
+
+    delivery = page.get_by_role("button", name="Estimacion de entrega")
+    assert await delivery.get_attribute("aria-expanded") == "false"
+    await delivery.click()
+    assert await delivery.get_attribute("aria-expanded") == "true"
+    assert "La entrega estandar suele llegar en 3-5 dias habiles" in (
+      (await page.locator('[data-testid="delivery-estimate-panel"]').text_content())
+      or ""
+    )
+
+    await page.get_by_role("button", name="Informacion de envio").click()
+    dialog = page.get_by_role("dialog", name="Informacion de envio")
+    assert await dialog.is_visible()
+    assert "Los detalles de entrega se confirman despues" in (
+      (await dialog.text_content()) or ""
+    )
+    await page.get_by_role("button", name="Cerrar").click()
+    assert await page.locator('[data-testid="shipping-information-dialog"]').count() == 0
+
+  for profile, expected_lang in (
+    (None, "en"),
+    ("checkout-clean-v1", "en"),
+    ("checkout-unknown-profile", "en"),
+    ("checkout-co-sem-013", "da"),
+  ):
+    asyncio.run(
+      _with_checkout_page(
+        lambda page, expected_lang=expected_lang: assert_english_cart_copy(
+          page,
+          expected_lang=expected_lang,
+        ),
+        profile=profile,
+      )
+    )
+
+  asyncio.run(
+    _with_checkout_page(
+      assert_spanish_cart_copy,
+      profile="checkout-co-sem-014",
+    )
+  )
+
+
 def test_checkout_shipping_information_dialog_is_modal_and_accessible():
   async def run(page):
     await page.get_by_role("link", name="Cart").click()

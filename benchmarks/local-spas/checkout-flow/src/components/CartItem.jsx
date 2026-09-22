@@ -1,7 +1,11 @@
 import { MAX_QUANTITY } from "../data/fixtures.js";
 import { formatCurrency } from "../state/cartStore.js";
 
-export function CartItem({ item, onIncrement, onDecrement }) {
+export function CartItem({ item, copy = {}, onIncrement, onDecrement }) {
+  const itemCopy = copy.products?.[item.id] ?? {};
+  const itemName = itemCopy.name ?? item.name;
+  const itemCategory = copy.categories?.[item.id] ?? item.category;
+
   return (
     <li
       className="cart-item"
@@ -9,26 +13,36 @@ export function CartItem({ item, onIncrement, onDecrement }) {
       aria-labelledby={`cart-item-title-${item.id}`}
     >
       <div className="cart-item-copy">
-        <p className="product-category">{item.category}</p>
-        <h2 id={`cart-item-title-${item.id}`}>{item.name}</h2>
+        <p className="product-category">{itemCategory}</p>
+        <h2 id={`cart-item-title-${item.id}`}>{itemName}</h2>
         <p>
-          Unit price:{" "}
+          {copy.unitPrice ?? "Unit price"}:{" "}
           <span data-testid={`cart-item-price-${item.id}`}>
             {formatCurrency(item.priceCents)}
           </span>
         </p>
-        <p className="quantity-note">Maximum {MAX_QUANTITY} per item.</p>
+        <p className="quantity-note">
+          {formatCartItemText(copy.maxQuantity ?? "Maximum {maxQuantity} per item.", {
+            maxQuantity: MAX_QUANTITY,
+          })}
+        </p>
       </div>
 
       <div
         className="quantity-controls"
         role="group"
-        aria-label={`${item.name} quantity controls`}
+        aria-label={formatCartItemText(
+          copy.quantityGroupLabel ?? "{itemName} quantity controls",
+          { itemName },
+        )}
       >
         <button
           type="button"
           className="quantity-button"
-          aria-label={`Decrease ${item.name} quantity`}
+          aria-label={formatCartItemText(
+            copy.decreaseLabel ?? "Decrease {itemName} quantity",
+            { itemName },
+          )}
           data-testid={`cart-decrement-${item.id}`}
           onClick={() => onDecrement(item.id)}
         >
@@ -37,14 +51,20 @@ export function CartItem({ item, onIncrement, onDecrement }) {
         <output
           className="quantity-output"
           data-testid={`cart-quantity-${item.id}`}
-          aria-label={`${item.name} quantity`}
+          aria-label={formatCartItemText(
+            copy.quantityLabel ?? "{itemName} quantity",
+            { itemName },
+          )}
         >
           {item.quantity}
         </output>
         <button
           type="button"
           className="quantity-button"
-          aria-label={`Increase ${item.name} quantity`}
+          aria-label={formatCartItemText(
+            copy.increaseLabel ?? "Increase {itemName} quantity",
+            { itemName },
+          )}
           data-testid={`cart-increment-${item.id}`}
           onClick={() => onIncrement(item.id)}
         >
@@ -53,11 +73,17 @@ export function CartItem({ item, onIncrement, onDecrement }) {
       </div>
 
       <p className="line-total">
-        Line total{" "}
+        {copy.lineTotal ?? "Line total"}{" "}
         <strong data-testid={`cart-line-total-${item.id}`}>
           {formatCurrency(item.lineTotalCents)}
         </strong>
       </p>
     </li>
+  );
+}
+
+function formatCartItemText(template, values) {
+  return template.replace(/\{([a-zA-Z]+)\}/g, (_match, key) =>
+    String(values[key] ?? ""),
   );
 }

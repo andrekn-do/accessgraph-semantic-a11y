@@ -7,12 +7,20 @@ import { EmptyCart } from "./EmptyCart.jsx";
 
 export function CartPage({
   cartItems,
+  cartEffects = {},
   onIncrement,
   onDecrement,
   onContinueShopping,
   onContinueToAddress,
 }) {
   const lineItems = getCartLineItems(cartItems);
+  const cartContent = cartEffects.cartContentOverrides ?? {};
+  const cartSectionCopy = cartContent.cartSection ?? {};
+  const cartSummaryCopy = cartContent.cartSummary ?? {};
+  const preferencesCopy = cartContent.preferences ?? {};
+  const deliveryEstimateCopy = cartContent.deliveryEstimate ?? {};
+  const shippingInformationCopy = cartContent.shippingInformation ?? {};
+  const actionsCopy = cartContent.actions ?? {};
   const [isShippingDialogOpen, setIsShippingDialogOpen] = useState(false);
   const [isDeliveryEstimateOpen, setIsDeliveryEstimateOpen] = useState(false);
   const [isGiftReceiptEnabled, setIsGiftReceiptEnabled] = useState(false);
@@ -87,7 +95,12 @@ export function CartPage({
   }
 
   if (lineItems.length === 0) {
-    return <EmptyCart onContinueShopping={onContinueShopping} />;
+    return (
+      <EmptyCart
+        copy={cartContent.emptyCart ?? {}}
+        onContinueShopping={onContinueShopping}
+      />
+    );
   }
 
   const deliveryEstimateState = {
@@ -96,19 +109,28 @@ export function CartPage({
 
   return (
     <div className="checkout-step-route">
-      <CheckoutProgress currentStep="cart" />
+      <CheckoutProgress
+        currentStep="cart"
+        copy={cartContent.progress ?? {}}
+      />
 
       <div className="route-layout route-layout-with-aside">
         <section className="cart-section" aria-labelledby="cart-items-heading">
           <div className="section-heading">
-            <h2 id="cart-items-heading">Cart items</h2>
-            <p>Review selected products before entering checkout details.</p>
+            <h2 id="cart-items-heading">
+              {cartSectionCopy.heading ?? "Cart items"}
+            </h2>
+            <p>
+              {cartSectionCopy.description ??
+                "Review selected products before entering checkout details."}
+            </p>
           </div>
           <ul className="cart-list" data-testid="cart-list">
             {lineItems.map((item) => (
               <CartItem
                 key={item.id}
                 item={item}
+                copy={cartContent.cartItem ?? {}}
                 onIncrement={onIncrement}
                 onDecrement={onDecrement}
               />
@@ -117,10 +139,10 @@ export function CartPage({
         </section>
         <aside
           className="route-aside"
-          aria-label="Order totals"
+          aria-label={cartSummaryCopy.ariaLabel ?? "Order totals"}
           data-testid="cart-totals-region"
         >
-          <CartSummary cartItems={cartItems} />
+          <CartSummary cartItems={cartItems} copy={cartSummaryCopy} />
           <div className="cart-preferences" data-testid="cart-preferences">
             <div className="cart-preference">
               <button
@@ -138,11 +160,12 @@ export function CartPage({
                 <span className="cart-switch-track" aria-hidden="true">
                   <span className="cart-switch-thumb" />
                 </span>
-                <span>Gift receipt</span>
+                <span>{preferencesCopy.giftReceipt ?? "Gift receipt"}</span>
               </button>
               {isGiftReceiptEnabled ? (
                 <p className="cart-preference-note" data-testid="gift-receipt-note">
-                  A gift receipt will be included.
+                  {preferencesCopy.giftReceiptNote ??
+                    "A gift receipt will be included."}
                 </p>
               ) : null}
             </div>
@@ -159,11 +182,11 @@ export function CartPage({
                 data-testid="save-cart-toggle"
                 onClick={toggleCartSaved}
               >
-                Save cart
+                {preferencesCopy.saveCart ?? "Save cart"}
               </button>
               {isCartSaved ? (
                 <p className="cart-preference-note" data-testid="save-cart-note">
-                  Cart saved for later.
+                  {preferencesCopy.saveCartNote ?? "Cart saved for later."}
                 </p>
               ) : null}
             </div>
@@ -176,7 +199,7 @@ export function CartPage({
             onClick={toggleDeliveryEstimate}
             {...deliveryEstimateState}
           >
-            Delivery estimate
+            {deliveryEstimateCopy.trigger ?? "Delivery estimate"}
           </button>
           <div
             className="delivery-estimate-panel"
@@ -185,8 +208,8 @@ export function CartPage({
             hidden={!isDeliveryEstimateOpen}
           >
             <p>
-              Standard delivery usually arrives in 3-5 business days after
-              dispatch.
+              {deliveryEstimateCopy.panel ??
+                "Standard delivery usually arrives in 3-5 business days after dispatch."}
             </p>
           </div>
           <button
@@ -196,7 +219,7 @@ export function CartPage({
             data-testid="shipping-information-trigger"
             onClick={openShippingDialog}
           >
-            Shipping information
+            {shippingInformationCopy.trigger ?? "Shipping information"}
           </button>
           <button
             type="button"
@@ -204,7 +227,7 @@ export function CartPage({
             data-testid="continue-to-address"
             onClick={onContinueToAddress}
           >
-            Continue to address
+            {actionsCopy.continueToAddress ?? "Continue to address"}
           </button>
         </aside>
       </div>
@@ -221,10 +244,12 @@ export function CartPage({
             data-testid="shipping-information-dialog"
             onKeyDown={handleDialogKeyDown}
           >
-            <h2 id="shipping-information-title">Shipping information</h2>
+            <h2 id="shipping-information-title">
+              {shippingInformationCopy.heading ?? "Shipping information"}
+            </h2>
             <p>
-              Standard shipping is calculated during checkout. Delivery details
-              are confirmed after you enter the shipping address.
+              {shippingInformationCopy.body ??
+                "Standard shipping is calculated during checkout. Delivery details are confirmed after you enter the shipping address."}
             </p>
             <div className="dialog-actions">
               <button
@@ -234,7 +259,7 @@ export function CartPage({
                 data-testid="shipping-information-close"
                 onClick={closeShippingDialog}
               >
-                Close
+                {shippingInformationCopy.close ?? "Close"}
               </button>
             </div>
           </div>

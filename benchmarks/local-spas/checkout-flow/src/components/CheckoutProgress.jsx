@@ -17,8 +17,10 @@ const CHECKOUT_STEPS = [
   },
 ];
 
-export function CheckoutProgress({ currentStep }) {
+export function CheckoutProgress({ currentStep, copy = {} }) {
   const currentIndex = CHECKOUT_STEPS.findIndex((step) => step.id === currentStep);
+  const stepCopy = copy.steps ?? {};
+  const stateLabels = copy.stateLabels ?? {};
 
   return (
     <section
@@ -26,15 +28,17 @@ export function CheckoutProgress({ currentStep }) {
       aria-labelledby="checkout-progress-heading"
       data-testid="checkout-progress"
     >
-      <h2 id="checkout-progress-heading">Checkout progress</h2>
+      <h2 id="checkout-progress-heading">
+        {copy.heading ?? "Checkout progress"}
+      </h2>
       <ol>
         {CHECKOUT_STEPS.map((step, index) => {
           const isCurrent = step.id === currentStep;
           const stateLabel = isCurrent
-            ? "Current step"
+            ? stateLabels.current ?? "Current step"
             : index < currentIndex
-              ? "Previous step"
-              : "Not started";
+              ? stateLabels.previous ?? "Previous step"
+              : stateLabels.notStarted ?? "Not started";
 
           return (
             <li
@@ -43,7 +47,9 @@ export function CheckoutProgress({ currentStep }) {
               aria-current={isCurrent ? "step" : undefined}
               data-testid={`checkout-progress-${step.id}`}
             >
-              <span className="progress-label">{step.label}</span>
+              <span className="progress-label">
+                {stepCopy[step.id] ?? step.label}
+              </span>
               <span className="progress-state">{stateLabel}</span>
             </li>
           );
