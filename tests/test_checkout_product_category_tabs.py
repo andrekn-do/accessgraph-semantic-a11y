@@ -3,9 +3,11 @@ from __future__ import annotations
 import asyncio
 import socket
 import subprocess
+import sys
 import time
 from contextlib import closing
 from pathlib import Path
+from urllib.parse import urlparse
 from urllib.request import urlopen
 
 import pytest
@@ -13,8 +15,11 @@ import pytest
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 CHECKOUT_DIR = REPO_ROOT / "benchmarks" / "local-spas" / "checkout-flow"
+CHECKOUT_SUPPORT_TARGET_DIR = CHECKOUT_DIR / "public"
 VIEWPORT = {"width": 1280, "height": 720}
 CHECKOUT_PROFILE_GLOBAL = "__ACCESSGRAPH_CHECKOUT_PROFILE__"
+CHECKOUT_SUPPORT_ORIGIN_GLOBAL = "__ACCESSGRAPH_CHECKOUT_SUPPORT_ORIGIN__"
+RETURNS_SUPPORT_PATH = "/returns-and-refunds.html"
 DESK_LAMP_BASELINE_ALT = "Desk lamp with adjustable brass shade"
 DESK_LAMP_IMAGE_ALT_CASES = {
   "checkout-co-sem-006": "A dog",
@@ -128,6 +133,27 @@ def _start_vite_dev(*, port: int) -> subprocess.Popen[str]:
   )
 
 
+def _start_static_http(directory: Path, *, port: int) -> subprocess.Popen[str]:
+  if not directory.exists():
+    pytest.fail(f"Static fixture directory is unavailable: {directory}")
+  return subprocess.Popen(
+    [
+      sys.executable,
+      "-m",
+      "http.server",
+      str(port),
+      "--bind",
+      "127.0.0.1",
+      "--directory",
+      str(directory),
+    ],
+    cwd=directory,
+    text=True,
+    stdout=subprocess.PIPE,
+    stderr=subprocess.PIPE,
+  )
+
+
 def _stop_process(process: subprocess.Popen[str]) -> None:
   if process.poll() is not None:
     return
@@ -138,7 +164,12 @@ def _stop_process(process: subprocess.Popen[str]) -> None:
     process.kill()
 
 
-async def _with_checkout_page(callback, *, profile: str | None = None):
+async def _with_checkout_page(
+  callback,
+  *,
+  profile: str | None = None,
+  support_origin: str | None = None,
+):
   playwright = pytest.importorskip("playwright.async_api")
   port = _find_free_port()
   server = _start_vite_dev(port=port)
@@ -160,6 +191,10 @@ async def _with_checkout_page(callback, *, profile: str | None = None):
     if profile is not None:
       await context.add_init_script(
         f"window[{CHECKOUT_PROFILE_GLOBAL!r}] = {profile!r};"
+      )
+    if support_origin is not None:
+      await context.add_init_script(
+        f"window[{CHECKOUT_SUPPORT_ORIGIN_GLOBAL!r}] = {support_origin!r};"
       )
     page = await context.new_page()
     await page.goto(base_url, wait_until="domcontentloaded")
@@ -323,6 +358,49 @@ def test_checkout_product_category_tabs_are_accessible_and_preserve_products():
     )
 
   asyncio.run(_with_checkout_page(run))
+
+
+def test_checkout_products_exposes_controlled_returns_support_link():
+  support_port = _find_free_port()
+  support_origin = f"http://127.0.0.1:{support_port}"
+  support_url = f"{support_origin}{RETURNS_SUPPORT_PATH}"
+  support_server = _start_static_http(CHECKOUT_SUPPORT_TARGET_DIR, port=support_port)
+  try:
+    _wait_for_url(support_url, timeout_seconds=20)
+
+    async def run(page):
+      link = page.locator('[data-testid="support-returns"]')
+      page_origin = await page.evaluate("window.location.origin")
+      href = await link.get_attribute("href")
+
+      assert await page.locator("h1", has_text="Products").is_visible()
+      assert await link.is_visible()
+      assert ((await link.text_content()) or "").strip() == "Returns and refunds"
+      assert await link.get_attribute("aria-label") is None
+      assert href == support_url
+      assert urlparse(href).netloc != urlparse(page_origin).netloc
+      assert await page.get_by_role("link", name="Returns and refunds").is_visible()
+
+      await page.get_by_role("link", name="Cart").click()
+      await page.wait_for_url("**/cart")
+      assert await page.title() == "Cart | Brightlane Checkout"
+      assert await page.locator("h1", has_text="Cart").is_visible()
+      await page.get_by_role("link", name="Products").click()
+      await page.wait_for_url("**/products")
+
+      await link.click()
+      await page.wait_for_url(support_url)
+      assert await page.title() == "Returns and refunds"
+      assert await page.locator("h1", has_text="Returns and refunds").is_visible()
+
+    asyncio.run(
+      _with_checkout_page(
+        run,
+        support_origin=support_origin,
+      )
+    )
+  finally:
+    _stop_process(support_server)
 
 
 def test_checkout_link_text_case_updates_cart_nav_label_only():

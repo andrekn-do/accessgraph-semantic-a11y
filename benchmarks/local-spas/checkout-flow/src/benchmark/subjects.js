@@ -33,6 +33,11 @@ export const CHECKOUT_SUBJECTS = Object.freeze({
     "cart-summary",
     "Products page compact cart-summary component.",
   ),
+  supportReturns: subject(
+    "checkout.support.returns",
+    "support-returns",
+    "Support link to the controlled returns and refunds destination.",
+  ),
   productsDeskLampImage: subject(
     "checkout.products.deskLamp.image",
     "product-image-prod-desk-lamp",

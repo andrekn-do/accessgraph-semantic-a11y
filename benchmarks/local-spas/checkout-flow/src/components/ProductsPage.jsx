@@ -2,6 +2,10 @@ import {
   CHECKOUT_LOCAL_LANGUAGE_TARGETS,
   getLocalLangOverride,
 } from "../benchmark/effects/localLanguageEffects.js";
+import {
+  RETURNS_SUPPORT_LABEL,
+  getReturnsSupportHref,
+} from "../supportLinks.js";
 import { CartSummary } from "./CartSummary.jsx";
 import { ProductList } from "./ProductList.jsx";
 
@@ -38,6 +42,17 @@ export function ProductsPage({
           copy={cartSummaryCopy}
           localLang={cartSummaryLang}
         />
+        <section className="support-links" aria-labelledby="support-links-heading">
+          <h2 id="support-links-heading">Support</h2>
+          <p>Need help after checkout?</p>
+          <a
+            className="support-link"
+            data-testid="support-returns"
+            href={getReturnsSupportHref()}
+          >
+            {RETURNS_SUPPORT_LABEL}
+          </a>
+        </section>
       </aside>
     </div>
   );

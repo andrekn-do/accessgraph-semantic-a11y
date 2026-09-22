@@ -256,6 +256,7 @@ p {
 .product-card,
 .cart-item,
 .cart-summary,
+.support-links,
 .empty-cart,
 .stacked-form,
 .review-section {
@@ -342,6 +343,8 @@ p {
 .route-aside {
   position: sticky;
   top: 24px;
+  display: grid;
+  gap: 16px;
 }
 
 .cart-summary {
@@ -377,6 +380,30 @@ p {
 .summary-dl dd {
   margin: 0;
   font-weight: 800;
+}
+
+.support-links {
+  padding: 18px;
+}
+
+.support-links h2 {
+  margin-bottom: 8px;
+  font-size: 1.08rem;
+}
+
+.support-links p {
+  margin-bottom: 12px;
+  color: #5d6870;
+}
+
+.support-link {
+  color: #0f6f63;
+  font-weight: 800;
+}
+
+.support-link:hover,
+.support-link:focus-visible {
+  color: #084b43;
 }
 
 .checkout-progress {
