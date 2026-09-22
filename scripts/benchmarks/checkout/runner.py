@@ -31,7 +31,14 @@ CHECKOUT_DIR = (
 DEFAULT_RUNS_ROOT = REPO_ROOT / "runs" / "benchmark" / "checkout_flow"
 CLEAN_PROFILE = "checkout-clean-v1"
 HARD_PILOT_PROFILE = "checkout-hard-pilot-001"
-LANGUAGE_SWITCH_PROFILE = "checkout-co-sem-015"
+LANGUAGE_SWITCH_PROFILES = frozenset({
+  "checkout-co-sem-015",
+  "checkout-co-sem-019",
+})
+LANGUAGE_SWITCH_SPANISH_ROOT_LANG_BY_PROFILE = {
+  "checkout-co-sem-015": "en",
+  "checkout-co-sem-019": "es",
+}
 CHECKOUT_PROFILE_GLOBAL = "__ACCESSGRAPH_CHECKOUT_PROFILE__"
 VIEWPORT = {"width": 1280, "height": 720}
 
@@ -61,7 +68,7 @@ def _is_hard_pilot_profile(profile: str | None) -> bool:
 
 
 def _is_language_switch_profile(profile: str | None) -> bool:
-  return profile == LANGUAGE_SWITCH_PROFILE
+  return profile in LANGUAGE_SWITCH_PROFILES
 
 
 def _npm_executable() -> str:
@@ -563,6 +570,9 @@ async def _run_capture(
     cart_parent_state = "products"
     cart_action_path = ["Products", "Cart"]
     if _is_language_switch_profile(profile):
+      expected_spanish_root_lang = LANGUAGE_SWITCH_SPANISH_ROOT_LANG_BY_PROFILE[
+        profile
+      ]
       await _assert_products_language_state(
         page,
         expected_root_lang="en",
@@ -581,7 +591,7 @@ async def _run_capture(
       await page.locator('[data-testid="products-language-es"]').click()
       await _assert_products_language_state(
         page,
-        expected_root_lang="en",
+        expected_root_lang=expected_spanish_root_lang,
         expected_heading="Productos",
         expected_markers=[
           "Explora productos destacados y actualiza el resumen del carrito.",

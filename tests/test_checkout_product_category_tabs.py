@@ -490,6 +490,32 @@ def test_checkout_products_description_local_language_case_is_scoped():
     assert "1 item" in cart_summary_text
     assert "Order total" in cart_summary_text
 
+  async def assert_dynamic_spanish_stale_local_language(page):
+    await assert_description_state(
+      page,
+      expected_root_lang="en",
+      expected_text="Browse featured products for your workspace.",
+      expected_local_lang="en",
+    )
+    await page.get_by_role("button", name="Spanish").click()
+    await assert_description_state(
+      page,
+      expected_root_lang="es",
+      expected_text="Explora productos destacados para tu espacio de trabajo.",
+      expected_local_lang="en",
+      expected_add_label="Agregar Lampara de escritorio",
+    )
+    assert await page.locator("h1", has_text="Productos").is_visible()
+
+    await page.get_by_role("button", name="English").click()
+    await assert_description_state(
+      page,
+      expected_root_lang="en",
+      expected_text="Browse featured products for your workspace.",
+      expected_local_lang="en",
+    )
+    assert await page.locator("h1", has_text="Products").is_visible()
+
   for profile in (None, "checkout-clean-v1", "checkout-unknown-profile"):
     asyncio.run(
       _with_checkout_page(
@@ -521,6 +547,12 @@ def test_checkout_products_description_local_language_case_is_scoped():
     _with_checkout_page(
       assert_seeded_cart_summary_language,
       profile="checkout-co-sem-017",
+    )
+  )
+  asyncio.run(
+    _with_checkout_page(
+      assert_dynamic_spanish_stale_local_language,
+      profile="checkout-co-sem-019",
     )
   )
 

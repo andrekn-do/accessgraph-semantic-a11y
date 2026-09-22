@@ -16,6 +16,10 @@ const LOCAL_LANG_OVERRIDES_BY_SEED = Object.freeze({
   [CHECKOUT_BENCHMARK_SEEDS.cartDescriptionLangFrench]: Object.freeze({
     [CHECKOUT_LOCAL_LANGUAGE_TARGETS.cartDescription]: "fr",
   }),
+  [CHECKOUT_BENCHMARK_SEEDS.productsDescriptionSpanishLocalLangStaleEnglish]:
+    Object.freeze({
+      [CHECKOUT_LOCAL_LANGUAGE_TARGETS.productsDescription]: "en",
+    }),
 });
 
 export function resolveLocalLanguageEffects(activeSeeds = []) {
