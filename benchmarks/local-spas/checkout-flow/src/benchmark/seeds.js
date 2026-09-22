@@ -10,6 +10,7 @@ export const CHECKOUT_BENCHMARK_SEEDS = Object.freeze({
   deskLampImageAltTwoDeskLamps: "co-sem-010",
   productsPageRootLangDanish: "co-sem-011",
   productsPageSpanishContentEnglishRoot: "co-sem-012",
+  cartPageRootLangDanish: "co-sem-013",
 });
 
 export const CHECKOUT_BENCHMARK_SEED_IDS = Object.freeze(

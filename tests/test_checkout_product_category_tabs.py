@@ -359,15 +359,35 @@ def test_checkout_root_language_case_preserves_english_products_content():
     assert "Desk lamp" in route_text
     assert "Cart summary" in route_text
 
+  async def assert_cart_language(page, *, expected_lang: str):
+    cart_route = page.locator('[data-testid="route-cart"]')
+    route_text = (await cart_route.inner_text()) or ""
+
+    assert await page.evaluate("document.documentElement.lang") == expected_lang
+    assert await page.locator("h1", has_text="Cart").is_visible()
+    assert "Cart items" in route_text
+    assert "Review selected products before entering checkout details." in route_text
+    assert "Order total" in route_text
+    assert "Continue to address" in route_text
+
   async def assert_seeded_route_scope(page):
     await assert_products_language(page, expected_lang="da")
     await page.get_by_role("link", name="Cart").click()
     await page.wait_for_url("**/cart")
-    assert await page.evaluate("document.documentElement.lang") == "en"
-    assert await page.locator("h1", has_text="Cart").is_visible()
+    await assert_cart_language(page, expected_lang="en")
     await page.get_by_role("link", name="Products").click()
     await page.wait_for_url("**/products")
     await assert_products_language(page, expected_lang="da")
+
+  async def assert_cart_seeded_route_scope(page):
+    await assert_products_language(page, expected_lang="en")
+    await page.get_by_role("link", name="Cart").click()
+    await page.wait_for_url("**/cart")
+    await assert_cart_language(page, expected_lang="da")
+    await page.locator('[data-testid="continue-to-address"]').click()
+    await page.wait_for_url("**/checkout/address")
+    assert await page.evaluate("document.documentElement.lang") == "en"
+    assert await page.locator("h1", has_text="Shipping address").is_visible()
 
   for profile in ROOT_LANG_BASELINE_PROFILES:
     asyncio.run(
@@ -381,6 +401,12 @@ def test_checkout_root_language_case_preserves_english_products_content():
     _with_checkout_page(
       assert_seeded_route_scope,
       profile="checkout-co-sem-011",
+    )
+  )
+  asyncio.run(
+    _with_checkout_page(
+      assert_cart_seeded_route_scope,
+      profile="checkout-co-sem-013",
     )
   )
 
