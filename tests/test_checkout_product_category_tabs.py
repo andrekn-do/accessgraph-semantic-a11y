@@ -282,6 +282,87 @@ def test_checkout_product_category_tabs_are_accessible_and_preserve_products():
   asyncio.run(_with_checkout_page(run))
 
 
+def test_checkout_products_language_switch_updates_copy_and_root_lang():
+  async def assert_english_products(page):
+    route_text = (
+      (await page.locator('[data-testid="route-products"]').inner_text()) or ""
+    )
+
+    assert await page.evaluate("document.documentElement.lang") == "en"
+    assert await page.title() == "Products | Brightlane Checkout"
+    assert await page.locator("h1", has_text="Products").is_visible()
+    assert "Browse featured products and update the cart summary." in route_text
+    assert "Featured products" in route_text
+    assert "Desk accessories" in route_text
+    assert "Add Desk lamp" in route_text
+    assert "Cart summary" in route_text
+    assert (
+      await page.locator('[data-testid="products-language-en"]').get_attribute(
+        "aria-pressed"
+      )
+      == "true"
+    )
+    assert (
+      await page.locator('[data-testid="products-language-es"]').get_attribute(
+        "aria-pressed"
+      )
+      == "false"
+    )
+
+  async def assert_spanish_products(page):
+    route_text = (
+      (await page.locator('[data-testid="route-products"]').inner_text()) or ""
+    )
+
+    assert await page.evaluate("document.documentElement.lang") == "es"
+    assert await page.title() == "Productos | Brightlane Checkout"
+    assert await page.locator("h1", has_text="Productos").is_visible()
+    assert "Explora productos destacados y actualiza el resumen del carrito." in route_text
+    assert "Productos destacados" in route_text
+    assert "Accesorios de escritorio" in route_text
+    assert "Agregar Lampara de escritorio" in route_text
+    assert "Resumen del carrito" in route_text
+    assert (
+      await page.locator('[data-testid="products-language-en"]').get_attribute(
+        "aria-pressed"
+      )
+      == "false"
+    )
+    assert (
+      await page.locator('[data-testid="products-language-es"]').get_attribute(
+        "aria-pressed"
+      )
+      == "true"
+    )
+
+  async def run(page):
+    language_group = page.get_by_role("group", name="Products language")
+    english_button = page.get_by_role("button", name="English")
+    spanish_button = page.get_by_role("button", name="Spanish")
+
+    assert await language_group.is_visible()
+    assert await english_button.is_visible()
+    assert await spanish_button.is_visible()
+    await assert_english_products(page)
+
+    await spanish_button.click()
+    await assert_spanish_products(page)
+
+    await page.get_by_role("link", name="Cart").click()
+    await page.wait_for_url("**/cart")
+    assert await page.evaluate("document.documentElement.lang") == "en"
+    assert await page.locator("h1", has_text="Cart").is_visible()
+
+    await page.get_by_role("link", name="Products").click()
+    await page.wait_for_url("**/products")
+    await assert_spanish_products(page)
+
+    await english_button.click()
+    await assert_english_products(page)
+
+  asyncio.run(_with_checkout_page(run))
+
+
 def test_checkout_image_alt_cases_override_only_products_desk_lamp_image_alt():
   async def assert_baseline_alt(page):
     image = page.locator('[data-testid="product-image-prod-desk-lamp"]')

@@ -8,6 +8,12 @@ import { ProductsPage } from "./components/ProductsPage.jsx";
 import { ReviewPage } from "./components/ReviewPage.jsx";
 import { StatusRegion } from "./components/StatusRegion.jsx";
 import {
+  DEFAULT_PRODUCTS_LANGUAGE,
+  PRODUCTS_LANGUAGE_OPTIONS,
+  getProductsCopyForLanguage,
+  getProductsRootLang,
+} from "./content/productsCopy.js";
+import {
   resolveAppEffects,
   resolveRootLangForRoute,
 } from "./benchmark/effects/appEffects.js";
@@ -35,21 +41,37 @@ export default function App() {
   const [pendingFocusTarget, setPendingFocusTarget] = useState(null);
   const [submittedAddress, setSubmittedAddress] = useState(null);
   const [submittedPayment, setSubmittedPayment] = useState(null);
+  const [productsLanguage, setProductsLanguage] = useState(
+    DEFAULT_PRODUCTS_LANGUAGE,
+  );
   const routeHeadingRef = useRef(null);
   const hasMountedRef = useRef(false);
 
   const routeId = getRouteId(currentPath);
-  const documentPageTitle = getPageTitle(routeId);
   const lineItems = useMemo(() => getCartLineItems(cartItems), [cartItems]);
   const activeSeeds = useMemo(() => getActiveSeeds(), []);
   const appEffects = useMemo(() => resolveAppEffects(activeSeeds), [activeSeeds]);
   const cartEffects = useMemo(() => resolveCartEffects(activeSeeds), [activeSeeds]);
-  const productsEffects = useMemo(
+  const benchmarkProductsEffects = useMemo(
     () => resolveProductsEffects(activeSeeds),
     [activeSeeds],
   );
+  const normalProductsCopy = useMemo(
+    () => getProductsCopyForLanguage(productsLanguage),
+    [productsLanguage],
+  );
+  const productsEffects = useMemo(
+    () => ({
+      ...benchmarkProductsEffects,
+      productsContentOverrides:
+        benchmarkProductsEffects.productsContentOverrides ?? normalProductsCopy,
+    }),
+    [benchmarkProductsEffects, normalProductsCopy],
+  );
   const routeCopy = getRouteCopy(routeId, productsEffects, cartEffects);
-  const rootLang = resolveRootLangForRoute(appEffects, routeId);
+  const documentPageTitle = getDocumentPageTitle(routeId, normalProductsCopy);
+  const normalRootLang = getNormalRootLang(routeId, productsLanguage);
+  const rootLang = resolveRootLangForRoute(appEffects, routeId, normalRootLang);
 
   useEffect(() => {
     if (window.location.pathname !== currentPath) {
@@ -264,6 +286,12 @@ export default function App() {
             {routeCopy.heading}
           </h1>
           <p>{routeCopy.summary}</p>
+          {routeId === "products" ? (
+            <ProductsLanguageSwitcher
+              language={productsLanguage}
+              onLanguageChange={setProductsLanguage}
+            />
+          ) : null}
         </div>
 
         {routeId === "cart" ? (
@@ -341,6 +369,22 @@ function getPageTitle(routeId) {
   }
 
   return "Products";
+}
+
+function getDocumentPageTitle(routeId, productsCopy) {
+  if (routeId === "products") {
+    return productsCopy.route?.heading ?? getPageTitle(routeId);
+  }
+
+  return getPageTitle(routeId);
+}
+
+function getNormalRootLang(routeId, productsLanguage) {
+  if (routeId === "products") {
+    return getProductsRootLang(productsLanguage);
+  }
+
+  return "en";
 }
 
 function getRouteSummary(routeId) {
@@ -453,4 +497,37 @@ function getFocusTargetSelector(target) {
   }
 
   return null;
+}
+
+function ProductsLanguageSwitcher({ language, onLanguageChange }) {
+  return (
+    <div
+      className="language-switcher"
+      role="group"
+      aria-label="Products language"
+      data-testid="products-language-switcher"
+    >
+      <span className="language-switcher-label">Language</span>
+      {PRODUCTS_LANGUAGE_OPTIONS.map((option) => {
+        const isSelected = option.code === language;
+
+        return (
+          <button
+            key={option.code}
+            type="button"
+            className={
+              isSelected
+                ? "language-switcher-option is-selected"
+                : "language-switcher-option"
+            }
+            aria-pressed={isSelected ? "true" : "false"}
+            data-testid={`products-language-${option.code}`}
+            onClick={() => onLanguageChange(option.code)}
+          >
+            {option.label}
+          </button>
+        );
+      })}
+    </div>
+  );
 }

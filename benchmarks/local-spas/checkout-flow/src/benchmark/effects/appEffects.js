@@ -27,7 +27,19 @@ export function resolveAppEffects(activeSeeds = []) {
   });
 }
 
-export function resolveRootLangForRoute(appEffects, routeId) {
+export function resolveRootLangForRoute(
+  appEffects,
+  routeId,
+  fallbackRootLang = DEFAULT_ROOT_LANG,
+) {
   const rootLangByRoute = appEffects.rootLangByRoute ?? {};
-  return rootLangByRoute[routeId] ?? appEffects.rootLang ?? DEFAULT_ROOT_LANG;
+  if (rootLangByRoute[routeId]) {
+    return rootLangByRoute[routeId];
+  }
+
+  if (appEffects.rootLang && appEffects.rootLang !== DEFAULT_ROOT_LANG) {
+    return appEffects.rootLang;
+  }
+
+  return fallbackRootLang ?? appEffects.rootLang ?? DEFAULT_ROOT_LANG;
 }
