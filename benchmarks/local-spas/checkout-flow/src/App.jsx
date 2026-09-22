@@ -19,6 +19,7 @@ import {
 } from "./benchmark/effects/appEffects.js";
 import { resolveCartEffects } from "./benchmark/effects/cartEffects.js";
 import { resolveLocalLanguageEffects } from "./benchmark/effects/localLanguageEffects.js";
+import { resolveLinkEffects } from "./benchmark/effects/linkEffects.js";
 import { resolveProductsEffects } from "./benchmark/effects/productsEffects.js";
 import { getActiveSeeds } from "./benchmark/profiles.js";
 import {
@@ -55,6 +56,10 @@ export default function App() {
   const cartEffects = useMemo(() => resolveCartEffects(activeSeeds), [activeSeeds]);
   const localLanguageEffects = useMemo(
     () => resolveLocalLanguageEffects(activeSeeds),
+    [activeSeeds],
+  );
+  const linkEffects = useMemo(
+    () => resolveLinkEffects(activeSeeds),
     [activeSeeds],
   );
   const benchmarkProductsEffects = useMemo(
@@ -282,7 +287,11 @@ export default function App() {
           <p className="eyebrow">Brightlane Shop</p>
           <p className="app-name">Checkout Flow</p>
         </div>
-        <AppNav currentPath={currentPath} onNavigate={handleNavigate} />
+        <AppNav
+          currentPath={currentPath}
+          linkEffects={linkEffects}
+          onNavigate={handleNavigate}
+        />
       </header>
 
       <main className="main-content" data-testid={`route-${routeId}`}>

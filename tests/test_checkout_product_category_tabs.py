@@ -29,6 +29,12 @@ ROOT_LANG_BASELINE_PROFILES = (
   "checkout-unknown-profile",
   "checkout-co-sem-006",
 )
+LINK_TEXT_BASELINE_PROFILES = (
+  None,
+  "checkout-clean-v1",
+  "checkout-unknown-profile",
+  "checkout-co-sem-006",
+)
 VALID_ADDRESS_VALUES = {
   "address-full-name": "Jordan Lee",
   "address-email": "jordan.lee@example.test",
@@ -280,6 +286,46 @@ def test_checkout_product_category_tabs_are_accessible_and_preserve_products():
     )
 
   asyncio.run(_with_checkout_page(run))
+
+
+def test_checkout_link_text_case_updates_cart_nav_label_only():
+  async def assert_nav_state(
+    page,
+    *,
+    expected_cart_label: str,
+  ):
+    products_link = page.locator('[data-testid="nav-products"]')
+    cart_link = page.locator('[data-testid="nav-cart"]')
+
+    assert ((await products_link.text_content()) or "").strip() == "Products"
+    assert ((await cart_link.text_content()) or "").strip() == expected_cart_label
+    assert await cart_link.get_attribute("href") == "/cart"
+    assert await cart_link.get_attribute("aria-label") is None
+    assert await page.get_by_role("link", name=expected_cart_label).is_visible()
+
+    await cart_link.click()
+    await page.wait_for_url("**/cart")
+    assert await page.title() == "Cart | Brightlane Checkout"
+    assert await page.locator("h1", has_text="Cart").is_visible()
+    assert await page.locator('[data-testid="cart-list"]').is_visible()
+
+  for profile in LINK_TEXT_BASELINE_PROFILES:
+    asyncio.run(
+      _with_checkout_page(
+        lambda page: assert_nav_state(page, expected_cart_label="Cart"),
+        profile=profile,
+      )
+    )
+
+  asyncio.run(
+    _with_checkout_page(
+      lambda page: assert_nav_state(
+        page,
+        expected_cart_label="Weather forecast",
+      ),
+      profile="checkout-co-sem-020",
+    )
+  )
 
 
 def test_checkout_products_language_switch_updates_copy_and_root_lang():

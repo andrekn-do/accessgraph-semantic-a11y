@@ -1,11 +1,21 @@
 import { NAV_ITEMS } from "../utils/routes.js";
+import {
+  getLinkAccessibleNameOverride,
+  getLinkTextOverride,
+} from "../benchmark/effects/linkEffects.js";
 
-export function AppNav({ currentPath, onNavigate }) {
+export function AppNav({ currentPath, linkEffects = {}, onNavigate }) {
   return (
     <nav className="app-nav" aria-label="Checkout routes">
       <ul>
         {NAV_ITEMS.map((item) => {
           const isCurrent = currentPath === item.path;
+          const accessibleName = getLinkAccessibleNameOverride(
+            linkEffects,
+            item.subjectId,
+          );
+          const label =
+            getLinkTextOverride(linkEffects, item.subjectId) ?? item.label;
 
           return (
             <li key={item.id}>
@@ -13,13 +23,14 @@ export function AppNav({ currentPath, onNavigate }) {
                 className={isCurrent ? "nav-link active" : "nav-link"}
                 href={item.path}
                 aria-current={isCurrent ? "page" : undefined}
+                aria-label={accessibleName}
                 data-testid={item.testId}
                 onClick={(event) => {
                   event.preventDefault();
                   onNavigate(item.path);
                 }}
               >
-                {item.label}
+                {label}
               </a>
             </li>
           );

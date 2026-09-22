@@ -11,12 +11,14 @@ export const NAV_ITEMS = [
     id: "products",
     label: "Products",
     path: CHECKOUT_ROUTES.products,
+    subjectId: "checkout.navigation.products",
     testId: "nav-products",
   },
   {
     id: "cart",
     label: "Cart",
     path: CHECKOUT_ROUTES.cart,
+    subjectId: "checkout.navigation.cart",
     testId: "nav-cart",
   },
 ];
