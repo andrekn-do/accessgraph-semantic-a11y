@@ -8,12 +8,20 @@ const LINK_TEXT_OVERRIDES_BY_SEED = Object.freeze({
   [CHECKOUT_BENCHMARK_SEEDS.cartNavLinkTextWeatherForecast]: Object.freeze({
     [CHECKOUT_LINK_TARGETS.navigationCart]: "Weather forecast",
   }),
+  [CHECKOUT_BENCHMARK_SEEDS.cartNavLinkTextWeatherForecastAccessibleNameCart]:
+    Object.freeze({
+      [CHECKOUT_LINK_TARGETS.navigationCart]: "Weather forecast",
+    }),
 });
 
 const LINK_ACCESSIBLE_NAME_OVERRIDES_BY_SEED = Object.freeze({
   [CHECKOUT_BENCHMARK_SEEDS.cartNavLinkAccessibleNameWeatherForecast]:
     Object.freeze({
       [CHECKOUT_LINK_TARGETS.navigationCart]: "Weather forecast",
+    }),
+  [CHECKOUT_BENCHMARK_SEEDS.cartNavLinkTextWeatherForecastAccessibleNameCart]:
+    Object.freeze({
+      [CHECKOUT_LINK_TARGETS.navigationCart]: "Cart",
     }),
 });
 

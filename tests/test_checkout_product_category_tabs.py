@@ -46,6 +46,11 @@ LINK_TEXT_SEEDED_CASES = {
     "accessible_name": "Weather forecast",
     "aria_label": "Weather forecast",
   },
+  "checkout-co-sem-022": {
+    "visible_text": "Weather forecast",
+    "accessible_name": "Cart",
+    "aria_label": "Cart",
+  },
 }
 VALID_ADDRESS_VALUES = {
   "address-full-name": "Jordan Lee",
