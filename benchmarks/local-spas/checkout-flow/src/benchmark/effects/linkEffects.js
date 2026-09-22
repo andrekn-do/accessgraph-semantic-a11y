@@ -19,6 +19,9 @@ const LINK_TEXT_OVERRIDES_BY_SEED = Object.freeze({
     Object.freeze({
       [CHECKOUT_LINK_TARGETS.navigationCart]: "Shipping address",
     }),
+  [CHECKOUT_BENCHMARK_SEEDS.cartNavLinkTextClickHere]: Object.freeze({
+    [CHECKOUT_LINK_TARGETS.navigationCart]: "Click here",
+  }),
 });
 
 const LINK_ACCESSIBLE_NAME_OVERRIDES_BY_SEED = Object.freeze({
