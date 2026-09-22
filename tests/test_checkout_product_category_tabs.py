@@ -35,6 +35,18 @@ LINK_TEXT_BASELINE_PROFILES = (
   "checkout-unknown-profile",
   "checkout-co-sem-006",
 )
+LINK_TEXT_SEEDED_CASES = {
+  "checkout-co-sem-020": {
+    "visible_text": "Weather forecast",
+    "accessible_name": "Weather forecast",
+    "aria_label": None,
+  },
+  "checkout-co-sem-021": {
+    "visible_text": "Cart",
+    "accessible_name": "Weather forecast",
+    "aria_label": "Weather forecast",
+  },
+}
 VALID_ADDRESS_VALUES = {
   "address-full-name": "Jordan Lee",
   "address-email": "jordan.lee@example.test",
@@ -292,16 +304,18 @@ def test_checkout_link_text_case_updates_cart_nav_label_only():
   async def assert_nav_state(
     page,
     *,
-    expected_cart_label: str,
+    expected_accessible_name: str,
+    expected_aria_label: str | None,
+    expected_visible_text: str,
   ):
     products_link = page.locator('[data-testid="nav-products"]')
     cart_link = page.locator('[data-testid="nav-cart"]')
 
     assert ((await products_link.text_content()) or "").strip() == "Products"
-    assert ((await cart_link.text_content()) or "").strip() == expected_cart_label
+    assert ((await cart_link.text_content()) or "").strip() == expected_visible_text
     assert await cart_link.get_attribute("href") == "/cart"
-    assert await cart_link.get_attribute("aria-label") is None
-    assert await page.get_by_role("link", name=expected_cart_label).is_visible()
+    assert await cart_link.get_attribute("aria-label") == expected_aria_label
+    assert await page.get_by_role("link", name=expected_accessible_name).is_visible()
 
     await cart_link.click()
     await page.wait_for_url("**/cart")
@@ -312,20 +326,28 @@ def test_checkout_link_text_case_updates_cart_nav_label_only():
   for profile in LINK_TEXT_BASELINE_PROFILES:
     asyncio.run(
       _with_checkout_page(
-        lambda page: assert_nav_state(page, expected_cart_label="Cart"),
+        lambda page: assert_nav_state(
+          page,
+          expected_accessible_name="Cart",
+          expected_aria_label=None,
+          expected_visible_text="Cart",
+        ),
         profile=profile,
       )
     )
 
-  asyncio.run(
-    _with_checkout_page(
-      lambda page: assert_nav_state(
-        page,
-        expected_cart_label="Weather forecast",
-      ),
-      profile="checkout-co-sem-020",
+  for profile, expected in LINK_TEXT_SEEDED_CASES.items():
+    asyncio.run(
+      _with_checkout_page(
+        lambda page, expected=expected: assert_nav_state(
+          page,
+          expected_accessible_name=expected["accessible_name"],
+          expected_aria_label=expected["aria_label"],
+          expected_visible_text=expected["visible_text"],
+        ),
+        profile=profile,
+      )
     )
-  )
 
 
 def test_checkout_products_language_switch_updates_copy_and_root_lang():

@@ -118,6 +118,15 @@ IMPLEMENTED_DATASET_CASES = {
     },
     "product_effects": {},
   },
+  "checkout-co-sem-021": {
+    "seed_ids": ["co-sem-021"],
+    "link_effects": {
+      "linkAccessibleNameOverrides": {
+        "checkout.navigation.cart": "Weather forecast"
+      }
+    },
+    "product_effects": {},
+  },
 }
 IMPLEMENTED_DATASET_PROFILE_IDS = list(IMPLEMENTED_DATASET_CASES)
 IMPLEMENTED_DATASET_SEED_IDS = [

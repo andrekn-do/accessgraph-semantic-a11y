@@ -10,7 +10,12 @@ const LINK_TEXT_OVERRIDES_BY_SEED = Object.freeze({
   }),
 });
 
-const LINK_ACCESSIBLE_NAME_OVERRIDES_BY_SEED = Object.freeze({});
+const LINK_ACCESSIBLE_NAME_OVERRIDES_BY_SEED = Object.freeze({
+  [CHECKOUT_BENCHMARK_SEEDS.cartNavLinkAccessibleNameWeatherForecast]:
+    Object.freeze({
+      [CHECKOUT_LINK_TARGETS.navigationCart]: "Weather forecast",
+    }),
+});
 
 export function resolveLinkEffects(activeSeeds = []) {
   const linkAccessibleNameOverrides = {};
