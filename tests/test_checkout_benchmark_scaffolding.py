@@ -78,6 +78,11 @@ IMPLEMENTED_DATASET_CASES = {
     },
     "product_effects": {},
   },
+  "checkout-co-sem-015": {
+    "seed_ids": ["co-sem-015"],
+    "app_effects": {"rootLang": "en", "rootLangByRoute": {"products": "en"}},
+    "product_effects": {},
+  },
 }
 IMPLEMENTED_DATASET_PROFILE_IDS = list(IMPLEMENTED_DATASET_CASES)
 IMPLEMENTED_DATASET_SEED_IDS = [
@@ -531,7 +536,15 @@ def test_runner_profile_global_matches_spa_profile_contract():
 def test_runner_uses_standalone_state_namespace_without_ground_truth_fields():
   runner_text = RUNNER.read_text(encoding="utf-8")
 
-  for state_id in ("CO-S001", "CO-S002", "CO-S003", "CO-S004", "CO-S005", "CO-S006"):
+  for state_id in (
+    "CO-S001",
+    "CO-S002",
+    "CO-S003",
+    "CO-S004",
+    "CO-S005",
+    "CO-S006",
+    "CO-S007",
+  ):
     assert state_id in runner_text
 
   for forbidden in (

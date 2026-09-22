@@ -363,6 +363,49 @@ def test_checkout_products_language_switch_updates_copy_and_root_lang():
   asyncio.run(_with_checkout_page(run))
 
 
+def test_checkout_language_switch_case_keeps_root_lang_stale_after_spanish_selection():
+  async def run(page):
+    english_button = page.get_by_role("button", name="English")
+    spanish_button = page.get_by_role("button", name="Spanish")
+
+    assert await page.evaluate("document.documentElement.lang") == "en"
+    assert await page.locator("h1", has_text="Products").is_visible()
+    assert "Add Desk lamp" in (
+      (await page.locator('[data-testid="route-products"]').inner_text()) or ""
+    )
+    assert await english_button.get_attribute("aria-pressed") == "true"
+
+    await spanish_button.click()
+    spanish_text = (
+      (await page.locator('[data-testid="route-products"]').inner_text()) or ""
+    )
+
+    assert await page.evaluate("document.documentElement.lang") == "en"
+    assert await page.locator("h1", has_text="Productos").is_visible()
+    assert "Explora productos destacados y actualiza el resumen del carrito." in spanish_text
+    assert "Agregar Lampara de escritorio" in spanish_text
+    assert await spanish_button.get_attribute("aria-pressed") == "true"
+
+    await page.get_by_role("link", name="Cart").click()
+    await page.wait_for_url("**/cart")
+    assert await page.evaluate("document.documentElement.lang") == "en"
+    assert await page.locator("h1", has_text="Cart").is_visible()
+
+    await page.get_by_role("link", name="Products").click()
+    await page.wait_for_url("**/products")
+    assert await page.evaluate("document.documentElement.lang") == "en"
+    assert await page.locator("h1", has_text="Productos").is_visible()
+
+    await english_button.click()
+    assert await page.evaluate("document.documentElement.lang") == "en"
+    assert await page.locator("h1", has_text="Products").is_visible()
+    assert "Add Desk lamp" in (
+      (await page.locator('[data-testid="route-products"]').inner_text()) or ""
+    )
+
+  asyncio.run(_with_checkout_page(run, profile="checkout-co-sem-015"))
+
+
 def test_checkout_image_alt_cases_override_only_products_desk_lamp_image_alt():
   async def assert_baseline_alt(page):
     image = page.locator('[data-testid="product-image-prod-desk-lamp"]')

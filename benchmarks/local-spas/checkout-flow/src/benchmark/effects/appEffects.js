@@ -9,6 +9,9 @@ const ROOT_LANG_OVERRIDES_BY_ROUTE_AND_SEED = Object.freeze({
   [CHECKOUT_BENCHMARK_SEEDS.cartPageRootLangDanish]: Object.freeze({
     cart: "da",
   }),
+  [CHECKOUT_BENCHMARK_SEEDS.productsLanguageSwitchSpanishRootStale]: Object.freeze({
+    products: "en",
+  }),
 });
 
 export function resolveAppEffects(activeSeeds = []) {

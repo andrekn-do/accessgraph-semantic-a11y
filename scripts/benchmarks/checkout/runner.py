@@ -31,6 +31,7 @@ CHECKOUT_DIR = (
 DEFAULT_RUNS_ROOT = REPO_ROOT / "runs" / "benchmark" / "checkout_flow"
 CLEAN_PROFILE = "checkout-clean-v1"
 HARD_PILOT_PROFILE = "checkout-hard-pilot-001"
+LANGUAGE_SWITCH_PROFILE = "checkout-co-sem-015"
 CHECKOUT_PROFILE_GLOBAL = "__ACCESSGRAPH_CHECKOUT_PROFILE__"
 VIEWPORT = {"width": 1280, "height": 720}
 
@@ -57,6 +58,10 @@ def _is_clean_profile(profile: str | None) -> bool:
 
 def _is_hard_pilot_profile(profile: str | None) -> bool:
   return profile == HARD_PILOT_PROFILE
+
+
+def _is_language_switch_profile(profile: str | None) -> bool:
+  return profile == LANGUAGE_SWITCH_PROFILE
 
 
 def _npm_executable() -> str:
@@ -269,6 +274,40 @@ async def _assert_products_clean_baseline(page: Page) -> None:
     "button",
     "Add Desk lamp",
     "Desk lamp add button should expose the visible action name",
+  )
+
+
+async def _assert_products_language_state(
+  page: Page,
+  *,
+  expected_root_lang: str,
+  expected_heading: str,
+  expected_markers: list[str],
+  selected_language_test_id: str,
+) -> None:
+  actual_lang = await page.evaluate("document.documentElement.lang")
+  if actual_lang != expected_root_lang:
+    raise AssertionError(
+      f"Products root language should be {expected_root_lang!r}, got {actual_lang!r}"
+    )
+  await _assert_text(
+    page,
+    "h1",
+    expected_heading,
+    "Products language state should expose the expected h1",
+  )
+  route_text = ((await page.locator('[data-testid="route-products"]').text_content()) or "")
+  for marker in expected_markers:
+    if marker not in route_text:
+      raise AssertionError(
+        f"Products language state should include {marker!r}; got {route_text!r}"
+      )
+  await _assert_attribute(
+    page,
+    f'[data-testid="{selected_language_test_id}"]',
+    "aria-pressed",
+    "true",
+    "Selected Products language control should expose pressed state",
   )
 
 
@@ -521,6 +560,54 @@ async def _run_capture(
       ],
     )
 
+    cart_parent_state = "products"
+    cart_action_path = ["Products", "Cart"]
+    if _is_language_switch_profile(profile):
+      await _assert_products_language_state(
+        page,
+        expected_root_lang="en",
+        expected_heading="Products",
+        expected_markers=[
+          "Browse featured products and update the cart summary.",
+          "Desk accessories",
+          "Add Desk lamp",
+        ],
+        selected_language_test_id="products-language-en",
+      )
+      choose_spanish_trigger = await _capture_click_trigger(
+        page,
+        '[data-testid="products-language-es"]',
+      )
+      await page.locator('[data-testid="products-language-es"]').click()
+      await _assert_products_language_state(
+        page,
+        expected_root_lang="en",
+        expected_heading="Productos",
+        expected_markers=[
+          "Explora productos destacados y actualiza el resumen del carrito.",
+          "Accesorios de escritorio",
+          "Agregar Lampara de escritorio",
+        ],
+        selected_language_test_id="products-language-es",
+      )
+      await _capture_state(
+        page,
+        recorder,
+        benchmark_state_id="CO-S007",
+        focused_state_name="products_spanish",
+        action_path=["Products", "Spanish language"],
+        key_validated_selectors=[
+          '[data-testid="products-language-switcher"]',
+          '[data-testid="products-language-es"]',
+          '[data-testid="product-list"]',
+        ],
+        parent_focused_state_name="products",
+        transition_text="Choose Spanish products language",
+        transition_trigger=choose_spanish_trigger,
+      )
+      cart_parent_state = "products_spanish"
+      cart_action_path = ["Products", "Spanish language", "Cart"]
+
     open_cart_trigger = await _capture_click_trigger(page, '[data-testid="nav-cart"]')
     await page.locator('[data-testid="nav-cart"]').click()
     await page.wait_for_url("**/cart")
@@ -532,13 +619,13 @@ async def _run_capture(
       recorder,
       benchmark_state_id="CO-S002",
       focused_state_name="cart",
-      action_path=["Products", "Cart"],
+      action_path=cart_action_path,
       key_validated_selectors=[
         '[data-testid="cart-list"]',
         '[data-testid="cart-totals-region"]',
         '[data-testid="continue-to-address"]',
       ],
-      parent_focused_state_name="products",
+      parent_focused_state_name=cart_parent_state,
       transition_text="Open cart",
       transition_trigger=open_cart_trigger,
     )
