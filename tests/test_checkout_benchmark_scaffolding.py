@@ -142,6 +142,15 @@ IMPLEMENTED_DATASET_CASES = {
     },
     "product_effects": {},
   },
+  "checkout-co-sem-024": {
+    "seed_ids": ["co-sem-024"],
+    "link_effects": {
+      "linkAccessibleNameOverrides": {
+        "checkout.navigation.cart": "Shipping address"
+      }
+    },
+    "product_effects": {},
+  },
 }
 IMPLEMENTED_DATASET_PROFILE_IDS = list(IMPLEMENTED_DATASET_CASES)
 IMPLEMENTED_DATASET_SEED_IDS = [
