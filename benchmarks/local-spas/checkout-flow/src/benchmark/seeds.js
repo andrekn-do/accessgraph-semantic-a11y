@@ -15,6 +15,7 @@ export const CHECKOUT_BENCHMARK_SEEDS = Object.freeze({
   productsLanguageSwitchSpanishRootStale: "co-sem-015",
   productsDescriptionLangFrench: "co-sem-016",
   productsCartSummaryLangGerman: "co-sem-017",
+  cartDescriptionLangFrench: "co-sem-018",
 });
 
 export const CHECKOUT_BENCHMARK_SEED_IDS = Object.freeze(

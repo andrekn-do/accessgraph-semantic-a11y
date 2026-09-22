@@ -525,6 +525,46 @@ def test_checkout_products_description_local_language_case_is_scoped():
   )
 
 
+def test_checkout_cart_description_local_language_case_is_scoped():
+  async def assert_cart_description_state(
+    page,
+    *,
+    expected_local_lang: str | None,
+  ):
+    await page.get_by_role("link", name="Cart").click()
+    await page.wait_for_url("**/cart")
+
+    description = page.locator('[data-testid="cart-description"]')
+
+    assert await description.is_visible()
+    assert (
+      (await description.text_content()) or ""
+    ).strip() == "Review selected products before entering checkout details."
+    assert await description.get_attribute("lang") == expected_local_lang
+    assert await page.evaluate("document.documentElement.lang") == "en"
+    assert await page.locator('[data-testid="cart-list"]').get_attribute("lang") is None
+    assert await page.locator('[data-testid="cart-totals-region"]').get_attribute("lang") is None
+    assert await page.locator('[data-testid="cart-summary"]').get_attribute("lang") is None
+    assert await page.locator('[data-testid="delivery-estimate-trigger"]').get_attribute("lang") is None
+    assert await page.locator('[data-testid="shipping-information-trigger"]').get_attribute("lang") is None
+    assert await page.locator('[data-testid="continue-to-address"]').is_visible()
+
+  for profile in (None, "checkout-clean-v1", "checkout-co-sem-017"):
+    asyncio.run(
+      _with_checkout_page(
+        lambda page: assert_cart_description_state(page, expected_local_lang=None),
+        profile=profile,
+      )
+    )
+
+  asyncio.run(
+    _with_checkout_page(
+      lambda page: assert_cart_description_state(page, expected_local_lang="fr"),
+      profile="checkout-co-sem-018",
+    )
+  )
+
+
 def test_checkout_image_alt_cases_override_only_products_desk_lamp_image_alt():
   async def assert_baseline_alt(page):
     image = page.locator('[data-testid="product-image-prod-desk-lamp"]')

@@ -303,6 +303,7 @@ export default function App() {
           <CartPage
             cartItems={cartItems}
             cartEffects={cartEffects}
+            localLanguageEffects={localLanguageEffects}
             onIncrement={handleIncrementProduct}
             onDecrement={handleDecrementProduct}
             onContinueShopping={handleContinueShopping}

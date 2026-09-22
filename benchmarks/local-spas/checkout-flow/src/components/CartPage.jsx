@@ -1,4 +1,8 @@
 import { useEffect, useRef, useState } from "react";
+import {
+  CHECKOUT_LOCAL_LANGUAGE_TARGETS,
+  getLocalLangOverride,
+} from "../benchmark/effects/localLanguageEffects.js";
 import { getCartLineItems } from "../state/cartStore.js";
 import { CartItem } from "./CartItem.jsx";
 import { CartSummary } from "./CartSummary.jsx";
@@ -8,6 +12,7 @@ import { EmptyCart } from "./EmptyCart.jsx";
 export function CartPage({
   cartItems,
   cartEffects = {},
+  localLanguageEffects = {},
   onIncrement,
   onDecrement,
   onContinueShopping,
@@ -21,6 +26,10 @@ export function CartPage({
   const deliveryEstimateCopy = cartContent.deliveryEstimate ?? {};
   const shippingInformationCopy = cartContent.shippingInformation ?? {};
   const actionsCopy = cartContent.actions ?? {};
+  const cartDescriptionLang = getLocalLangOverride(
+    localLanguageEffects,
+    CHECKOUT_LOCAL_LANGUAGE_TARGETS.cartDescription,
+  );
   const [isShippingDialogOpen, setIsShippingDialogOpen] = useState(false);
   const [isDeliveryEstimateOpen, setIsDeliveryEstimateOpen] = useState(false);
   const [isGiftReceiptEnabled, setIsGiftReceiptEnabled] = useState(false);
@@ -120,7 +129,11 @@ export function CartPage({
             <h2 id="cart-items-heading">
               {cartSectionCopy.heading ?? "Cart items"}
             </h2>
-            <p>
+            <p
+              id="cart-description"
+              data-testid="cart-description"
+              lang={cartDescriptionLang}
+            >
               {cartSectionCopy.description ??
                 "Review selected products before entering checkout details."}
             </p>

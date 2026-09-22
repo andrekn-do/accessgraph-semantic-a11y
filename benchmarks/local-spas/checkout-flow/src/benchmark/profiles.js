@@ -16,6 +16,7 @@ export const CHECKOUT_CO_SEM_014_PROFILE = "checkout-co-sem-014";
 export const CHECKOUT_CO_SEM_015_PROFILE = "checkout-co-sem-015";
 export const CHECKOUT_CO_SEM_016_PROFILE = "checkout-co-sem-016";
 export const CHECKOUT_CO_SEM_017_PROFILE = "checkout-co-sem-017";
+export const CHECKOUT_CO_SEM_018_PROFILE = "checkout-co-sem-018";
 
 export const CHECKOUT_PROFILES = Object.freeze({
   [CHECKOUT_CLEAN_PROFILE]: Object.freeze([]),
@@ -39,6 +40,7 @@ export const CHECKOUT_PROFILES = Object.freeze({
   [CHECKOUT_CO_SEM_015_PROFILE]: Object.freeze(["co-sem-015"]),
   [CHECKOUT_CO_SEM_016_PROFILE]: Object.freeze(["co-sem-016"]),
   [CHECKOUT_CO_SEM_017_PROFILE]: Object.freeze(["co-sem-017"]),
+  [CHECKOUT_CO_SEM_018_PROFILE]: Object.freeze(["co-sem-018"]),
 });
 
 export function getActiveSeeds(profileId = getConfiguredProfileId()) {

@@ -58,6 +58,11 @@ export const CHECKOUT_SUBJECTS = Object.freeze({
     "cart-list",
     "Cart item list for the deterministic cart state.",
   ),
+  cartDescription: subject(
+    "checkout.cart.description",
+    "cart-description",
+    "Cart page instruction paragraph.",
+  ),
   cartDeskLampQuantity: subject(
     "checkout.cart.deskLamp.quantity",
     "cart-quantity-prod-desk-lamp",
