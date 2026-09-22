@@ -385,6 +385,85 @@ def test_checkout_root_language_case_preserves_english_products_content():
   )
 
 
+def test_checkout_spanish_products_content_case_keeps_english_root_lang():
+  async def assert_english_products_copy(page, *, expected_lang: str):
+    route_text = (
+      (await page.locator('[data-testid="route-products"]').inner_text())
+      or ""
+    )
+
+    assert await page.evaluate("document.documentElement.lang") == expected_lang
+    assert await page.locator("h1", has_text="Products").is_visible()
+    assert "Browse featured products and update the cart summary." in route_text
+    assert "Featured products" in route_text
+    assert "Desk accessories" in route_text
+    assert "Desk lamp" in route_text
+    assert "Add Desk lamp" in route_text
+    assert "Cart summary" in route_text
+
+  async def assert_spanish_products_copy(page):
+    route = page.locator('[data-testid="route-products"]')
+    route_text = (await route.inner_text()) or ""
+    notebook_button = page.get_by_role(
+      "button",
+      name="Agregar Juego de cuadernos",
+    )
+
+    assert await page.evaluate("document.documentElement.lang") == "en"
+    assert await page.title() == "Products | Brightlane Checkout"
+    assert await page.locator("h1", has_text="Productos").is_visible()
+    assert "Explora productos destacados y actualiza el resumen del carrito." in route_text
+    assert "Productos destacados" in route_text
+    assert "Accesorios de escritorio" in route_text
+    assert "Lampara de escritorio" in route_text
+    assert "Agregar Lampara de escritorio" in route_text
+    assert "Resumen del carrito" in route_text
+    assert "En el carrito: 1 articulo" in route_text
+    assert "Checkout Flow" in ((await page.locator(".app-header").inner_text()) or "")
+    assert await page.get_by_role("link", name="Products").is_visible()
+    assert await page.get_by_role("link", name="Cart").is_visible()
+    assert await page.locator('[data-testid="product-image-prod-desk-lamp"]').get_attribute(
+      "alt"
+    ) == DESK_LAMP_BASELINE_ALT
+
+    assert await notebook_button.is_visible()
+    assert await notebook_button.get_attribute("aria-label") is None
+    await notebook_button.click()
+    assert (
+      (await page.locator('[data-testid="cart-summary-count"]').text_content())
+      or ""
+    ).strip() == "2 articulos"
+    assert "Juego de cuadernos agregado al carrito." in (
+      (await page.locator('[data-testid="status-region"]').text_content()) or ""
+    )
+
+  for profile in (
+    None,
+    "checkout-clean-v1",
+    "checkout-unknown-profile",
+    "checkout-co-sem-006",
+  ):
+    asyncio.run(
+      _with_checkout_page(
+        lambda page: assert_english_products_copy(page, expected_lang="en"),
+        profile=profile,
+      )
+    )
+
+  asyncio.run(
+    _with_checkout_page(
+      lambda page: assert_english_products_copy(page, expected_lang="da"),
+      profile="checkout-co-sem-011",
+    )
+  )
+  asyncio.run(
+    _with_checkout_page(
+      assert_spanish_products_copy,
+      profile="checkout-co-sem-012",
+    )
+  )
+
+
 def test_checkout_shipping_information_dialog_is_modal_and_accessible():
   async def run(page):
     await page.get_by_role("link", name="Cart").click()

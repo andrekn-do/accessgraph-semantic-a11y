@@ -19,12 +19,23 @@ const PRODUCT_CATEGORY_TABS = [
   },
 ];
 
-export function ProductList({ cartItems, activeSeeds = [], onAdd }) {
+export function ProductList({
+  cartItems,
+  activeSeeds = [],
+  productEffects = null,
+  onAdd,
+}) {
   const [selectedCategoryId, setSelectedCategoryId] = useState(
     PRODUCT_CATEGORY_TABS[0].id,
   );
   const tabRefs = useRef({});
-  const productEffects = resolveProductsEffects(activeSeeds);
+  const resolvedProductEffects =
+    productEffects ?? resolveProductsEffects(activeSeeds);
+  const productsContent =
+    resolvedProductEffects.productsContentOverrides ?? {};
+  const listCopy = productsContent.list ?? {};
+  const categoryCopyById = productsContent.categories ?? {};
+  const productCopyById = productsContent.products ?? {};
   const selectedCategoryIndex = PRODUCT_CATEGORY_TABS.findIndex(
     (category) => category.id === selectedCategoryId,
   );
@@ -77,8 +88,10 @@ export function ProductList({ cartItems, activeSeeds = [], onAdd }) {
       data-testid="products-list-region"
     >
       <div className="section-heading">
-        <h2 id="product-list-heading">Featured products</h2>
-        <p>Browse featured products for your workspace.</p>
+        <h2 id="product-list-heading">
+          {listCopy.heading ?? "Featured products"}
+        </h2>
+        <p>{listCopy.description ?? "Browse featured products for your workspace."}</p>
       </div>
 
       <div
@@ -86,7 +99,9 @@ export function ProductList({ cartItems, activeSeeds = [], onAdd }) {
         aria-labelledby="product-category-browser-heading"
         data-testid="product-category-browser"
       >
-        <h3 id="product-category-browser-heading">Browse by category</h3>
+        <h3 id="product-category-browser-heading">
+          {listCopy.categoryBrowserHeading ?? "Browse by category"}
+        </h3>
         <div
           className="product-category-tablist"
           role="tablist"
@@ -94,6 +109,7 @@ export function ProductList({ cartItems, activeSeeds = [], onAdd }) {
           data-testid="product-category-tablist"
         >
           {PRODUCT_CATEGORY_TABS.map((category) => {
+            const categoryCopy = categoryCopyById[category.id] ?? {};
             const isSelected = category.id === selectedCategoryId;
             const tabId = `${category.id}-tab`;
             const panelId = `${category.id}-panel`;
@@ -119,13 +135,14 @@ export function ProductList({ cartItems, activeSeeds = [], onAdd }) {
                 onClick={() => activateCategory(category.id)}
                 onKeyDown={handleTabKeyDown}
               >
-                {category.label}
+                {categoryCopy.label ?? category.label}
               </button>
             );
           })}
         </div>
 
         {PRODUCT_CATEGORY_TABS.map((category) => {
+          const categoryCopy = categoryCopyById[category.id] ?? {};
           const isSelected = category.id === selectedCategoryId;
           const categoryProducts = PRODUCTS.filter((product) =>
             category.productIds.includes(product.id),
@@ -142,10 +159,12 @@ export function ProductList({ cartItems, activeSeeds = [], onAdd }) {
               hidden={!isSelected}
               data-testid={`product-category-panel-${category.id}`}
             >
-              <p>{category.description}</p>
+              <p>{categoryCopy.description ?? category.description}</p>
               <ul>
                 {categoryProducts.map((product) => (
-                  <li key={product.id}>{product.name}</li>
+                  <li key={product.id}>
+                    {productCopyById[product.id]?.name ?? product.name}
+                  </li>
                 ))}
               </ul>
             </div>
@@ -159,7 +178,7 @@ export function ProductList({ cartItems, activeSeeds = [], onAdd }) {
             key={product.id}
             product={product}
             quantity={getProductQuantity(cartItems, product.id)}
-            productEffects={productEffects}
+            productEffects={resolvedProductEffects}
             onAdd={onAdd}
           />
         ))}

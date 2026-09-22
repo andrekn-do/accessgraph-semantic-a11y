@@ -47,6 +47,20 @@ IMPLEMENTED_DATASET_CASES = {
     "app_effects": {"rootLang": "en", "rootLangByRoute": {"products": "da"}},
     "product_effects": {},
   },
+  "checkout-co-sem-012": {
+    "seed_ids": ["co-sem-012"],
+    "app_effects": {"rootLang": "en", "rootLangByRoute": {}},
+    "product_effects_subset": {
+      "productsContentOverrides": {
+        "route": {"heading": "Productos"},
+        "list": {"heading": "Productos destacados"},
+        "products": {
+          "prod-desk-lamp": {"name": "Lampara de escritorio"},
+        },
+        "cartSummary": {"heading": "Resumen del carrito"},
+      },
+    },
+  },
 }
 IMPLEMENTED_DATASET_PROFILE_IDS = list(IMPLEMENTED_DATASET_CASES)
 IMPLEMENTED_DATASET_SEED_IDS = [
@@ -211,6 +225,17 @@ def _component_source_text() -> str:
   return "\n".join(path.read_text(encoding="utf-8") for path in paths)
 
 
+def _assert_nested_subset(expected: object, actual: object) -> None:
+  if isinstance(expected, dict):
+    assert isinstance(actual, dict)
+    for key, expected_value in expected.items():
+      assert key in actual
+      _assert_nested_subset(expected_value, actual[key])
+    return
+
+  assert actual == expected
+
+
 def _testid_is_represented(test_id: str, source_text: str) -> bool:
   if test_id in source_text:
     return True
@@ -303,7 +328,13 @@ def test_effect_resolvers_keep_clean_and_unknown_profiles_unmutated():
     )
     assert profile_payload["addressEffects"] == {}
     assert profile_payload["paymentEffects"] == {}
-    assert profile_payload["productEffects"] == expected_case["product_effects"]
+    if "product_effects" in expected_case:
+      assert profile_payload["productEffects"] == expected_case["product_effects"]
+    else:
+      _assert_nested_subset(
+        expected_case["product_effects_subset"],
+        profile_payload["productEffects"],
+      )
     assert profile_payload["reviewEffects"] == {}
 
 
