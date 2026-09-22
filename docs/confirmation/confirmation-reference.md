@@ -22,3 +22,7 @@ Saved judgments are written under `<run>/confirmations/<judgment_run_id>/`. Repo
 ### Image-alt judgment smoke
 
 The five implemented image-alt cases (`co-sem-006`-`co-sem-010`) passed acquisition, candidate recovery, vision delivery, and result parsing. With `gpt-5.4-mini`, only `co-sem-006` was judged as a violation; the other four were false negatives. Inspection showed no seed or evidence problem. The current prompt is less explicit than the taxonomy about false subtype, purpose, color, and quantity claims, and the model often accepted a broadly correct object label despite those factual errors. Treat this as a prompt/model-calibration issue, not a reason to change the benchmark cases.
+
+### Language judgment smoke
+
+A vision smoke over `co-sem-011`-`co-sem-019` showed strong model sensitivity. With the same saved candidates and confirmation setup, `gpt-5.4-mini` judged 3/9 cases as violations, while `gpt-5.4` judged all 9/9 as violations. Deterministic recovery, target states, language evidence, screenshots, and parsing were sound, including the distinction between stale page language in `co-sem-015` and stale local language in `co-sem-019`. No benchmark seed changes are indicated by these results.
