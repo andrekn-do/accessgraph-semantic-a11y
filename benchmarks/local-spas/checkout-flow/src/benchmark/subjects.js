@@ -28,6 +28,11 @@ export const CHECKOUT_SUBJECTS = Object.freeze({
     "products-description",
     "Products page explanatory paragraph.",
   ),
+  productsCartSummary: subject(
+    "checkout.products.cartSummary",
+    "cart-summary",
+    "Products page compact cart-summary component.",
+  ),
   productsDeskLampImage: subject(
     "checkout.products.deskLamp.image",
     "product-image-prod-desk-lamp",

@@ -851,6 +851,73 @@
                                                 }
                                             ],
                          "validation_approach":  "Run the Checkout co-sem-016 focused acquisition, inspect language_samples evidence on the initial Products state, build language-of-parts-mismatch candidates, and match the Products description paragraph candidate."
+                     },
+                     {
+                         "why_semantic":  "The Products page cart-summary component groups substantive English labels and status text under a valid local German language declaration while the page root remains correctly declared as English.",
+                         "expected_state":  {
+                                                "benchmark_state_ids":  [
+                                                                            "CO-S001"
+                                                                        ],
+                                                "routes":  [
+                                                               "/products"
+                                                           ]
+                                            },
+                         "candidate_type":  "language-of-parts-mismatch",
+                         "mutation_targets":  [
+                                                  {
+                                                      "mutation_property":  "lang",
+                                                      "subject":  "checkout.products.cartSummary"
+                                                  }
+                                              ],
+                         "variant_id":  "co-sem-017",
+                         "seeded_behavior":  "Keep the initial Products page and compact cart summary in English with document language en, but declare the Products cart-summary component itself as German with lang=de.",
+                         "expected_candidate":  {
+                                                    "candidate_type":  "language-of-parts-mismatch",
+                                                    "selection_reason":  "visible_passage_with_local_language_declaration",
+                                                    "type":  "language-of-parts-mismatch",
+                                                    "local_lang":  "de",
+                                                    "root_lang":  "en",
+                                                    "effective_lang":  "de"
+                                                },
+                         "baseline_behavior":  "The Products page cart-summary component inherits document language en and contains English labels such as Cart summary, Items, Subtotal, Shipping, and Order total.",
+                         "risk_subjectivity":  "low",
+                         "profile":  "checkout-co-sem-017",
+                         "expected_human_judgment":  "violation",
+                         "graph_context_needed":  "not_required",
+                         "expected_evidence":  {
+                                                   "attributes":  {
+                                                                      "tag":  "section",
+                                                                      "root_lang":  "en",
+                                                                      "local_lang":  "de",
+                                                                      "effective_lang":  "de"
+                                                                  },
+                                                   "bucket":  "language_samples",
+                                                   "primary_evidence_key":  "language_sample",
+                                                   "selector_hint":  "[data-testid=\"cart-summary\"]",
+                                                   "content_markers":  {
+                                                                          "english":  [
+                                                                                          "Cart summary",
+                                                                                          "Items",
+                                                                                          "1 item",
+                                                                                          "Subtotal",
+                                                                                          "Shipping",
+                                                                                          "Order total"
+                                                                                      ]
+                                                                      }
+                                               },
+                         "app":  "checkout-flow",
+                         "workflow_state":  "CO-S001 /products Products",
+                         "wcag_wai_basis":  [
+                                                {
+                                                    "url":  "https://www.w3.org/WAI/WCAG22/Understanding/language-of-parts",
+                                                    "criterion":  "3.1.2 Language of Parts"
+                                                },
+                                                {
+                                                    "url":  "https://www.w3.org/WAI/WCAG22/Techniques/html/H58",
+                                                    "technique":  "H58"
+                                                }
+                                            ],
+                         "validation_approach":  "Run the Checkout co-sem-017 focused acquisition, inspect language_samples evidence on the initial Products state, build language-of-parts-mismatch candidates, and match the Products cart-summary component candidate."
                      }
                  ],
     "description":  "Developer fixture registry for the standalone Checkout benchmark foundation. These pilot fixtures are not accepted dataset cases.",
@@ -1060,6 +1127,22 @@
                                       "individual_seed_activation_role":  "debugging_and_focused_validation",
                                       "seed_ids":  [
                                                        "co-sem-016"
+                                                   ],
+                                      "intended_use":  "implemented_dataset_case_not_accepted",
+                                      "preserves_workflow_routes":  true,
+                                      "app":  "checkout-flow",
+                                      "status":  "implemented",
+                                      "planned_seed_count":  1
+                                  },
+                                  {
+                                      "desired_activation":  "benchmark_runner_profile",
+                                      "current_activation_status":  "focused_runner_runtime_profile_injection_supported",
+                                      "description":  "Single-case Checkout profile for implemented dataset case co-sem-017.",
+                                      "configuration_id":  "checkout-co-sem-017",
+                                      "baseline_configuration":  "clean",
+                                      "individual_seed_activation_role":  "debugging_and_focused_validation",
+                                      "seed_ids":  [
+                                                       "co-sem-017"
                                                    ],
                                       "intended_use":  "implemented_dataset_case_not_accepted",
                                       "preserves_workflow_routes":  true,

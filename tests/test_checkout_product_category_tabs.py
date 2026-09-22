@@ -414,6 +414,7 @@ def test_checkout_products_description_local_language_case_is_scoped():
     expected_text: str,
     expected_local_lang: str | None,
     expected_add_label: str = "Add Desk lamp",
+    expected_cart_summary_lang: str | None = None,
   ):
     description = page.locator('[data-testid="products-description"]')
 
@@ -424,7 +425,8 @@ def test_checkout_products_description_local_language_case_is_scoped():
     assert await page.locator("#product-list-heading").get_attribute("lang") is None
     assert await page.locator('[data-testid="products-list-region"]').get_attribute("lang") is None
     assert await page.locator('[data-testid="product-category-browser"]').get_attribute("lang") is None
-    assert await page.locator('[data-testid="cart-summary"]').get_attribute("lang") is None
+    cart_summary = page.locator('[data-testid="cart-summary"]')
+    assert await cart_summary.get_attribute("lang") == expected_cart_summary_lang
     assert await page.locator('[data-testid="product-image-prod-desk-lamp"]').get_attribute(
       "alt"
     ) == DESK_LAMP_BASELINE_ALT
@@ -472,6 +474,22 @@ def test_checkout_products_description_local_language_case_is_scoped():
       (await page.locator('[data-testid="route-products"]').inner_text()) or ""
     )
 
+  async def assert_seeded_cart_summary_language(page):
+    await assert_description_state(
+      page,
+      expected_root_lang="en",
+      expected_text="Browse featured products for your workspace.",
+      expected_local_lang=None,
+      expected_cart_summary_lang="de",
+    )
+    cart_summary_text = (
+      (await page.locator('[data-testid="cart-summary"]').inner_text()) or ""
+    )
+    assert "Cart summary" in cart_summary_text
+    assert "Items" in cart_summary_text
+    assert "1 item" in cart_summary_text
+    assert "Order total" in cart_summary_text
+
   for profile in (None, "checkout-clean-v1", "checkout-unknown-profile"):
     asyncio.run(
       _with_checkout_page(
@@ -497,6 +515,12 @@ def test_checkout_products_description_local_language_case_is_scoped():
     _with_checkout_page(
       assert_seeded_local_language,
       profile="checkout-co-sem-016",
+    )
+  )
+  asyncio.run(
+    _with_checkout_page(
+      assert_seeded_cart_summary_language,
+      profile="checkout-co-sem-017",
     )
   )
 

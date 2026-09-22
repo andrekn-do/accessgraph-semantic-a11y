@@ -2,11 +2,15 @@ import { CHECKOUT_BENCHMARK_SEEDS } from "../seeds.js";
 
 export const CHECKOUT_LOCAL_LANGUAGE_TARGETS = Object.freeze({
   productsDescription: "checkout.products.description",
+  productsCartSummary: "checkout.products.cartSummary",
 });
 
 const LOCAL_LANG_OVERRIDES_BY_SEED = Object.freeze({
   [CHECKOUT_BENCHMARK_SEEDS.productsDescriptionLangFrench]: Object.freeze({
     [CHECKOUT_LOCAL_LANGUAGE_TARGETS.productsDescription]: "fr",
+  }),
+  [CHECKOUT_BENCHMARK_SEEDS.productsCartSummaryLangGerman]: Object.freeze({
+    [CHECKOUT_LOCAL_LANGUAGE_TARGETS.productsCartSummary]: "de",
   }),
 });
 

@@ -5,7 +5,12 @@ import {
   getOrderTotalCents,
 } from "../state/cartStore.js";
 
-export function CartSummary({ cartItems, variant = "full", copy = {} }) {
+export function CartSummary({
+  cartItems,
+  variant = "full",
+  copy = {},
+  localLang,
+}) {
   const itemCount = getCartItemCount(cartItems);
   const subtotalCents = getCartSubtotalCents(cartItems);
   const orderTotalCents = getOrderTotalCents(cartItems);
@@ -20,6 +25,7 @@ export function CartSummary({ cartItems, variant = "full", copy = {} }) {
       className={`cart-summary cart-summary-${variant}`}
       aria-labelledby="cart-summary-heading"
       data-testid="cart-summary"
+      lang={localLang}
     >
       <h2 id="cart-summary-heading">{copy.heading ?? "Cart summary"}</h2>
       <dl>

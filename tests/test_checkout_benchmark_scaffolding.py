@@ -90,6 +90,13 @@ IMPLEMENTED_DATASET_CASES = {
     },
     "product_effects": {},
   },
+  "checkout-co-sem-017": {
+    "seed_ids": ["co-sem-017"],
+    "local_language_effects": {
+      "localLangOverrides": {"checkout.products.cartSummary": "de"}
+    },
+    "product_effects": {},
+  },
 }
 IMPLEMENTED_DATASET_PROFILE_IDS = list(IMPLEMENTED_DATASET_CASES)
 IMPLEMENTED_DATASET_SEED_IDS = [
@@ -419,6 +426,7 @@ def test_checkout_subject_inventory_is_unique_and_maps_to_dom_testids():
   required_subject_ids = {
     "checkout.page.root",
     "checkout.products.description",
+    "checkout.products.cartSummary",
     "checkout.products.deskLamp.image",
     "checkout.products.deskLamp.addButton",
     "checkout.address.street",

@@ -1,3 +1,7 @@
+import {
+  CHECKOUT_LOCAL_LANGUAGE_TARGETS,
+  getLocalLangOverride,
+} from "../benchmark/effects/localLanguageEffects.js";
 import { CartSummary } from "./CartSummary.jsx";
 import { ProductList } from "./ProductList.jsx";
 
@@ -10,6 +14,10 @@ export function ProductsPage({
 }) {
   const productsContent = productEffects.productsContentOverrides ?? {};
   const cartSummaryCopy = productsContent.cartSummary ?? {};
+  const cartSummaryLang = getLocalLangOverride(
+    localLanguageEffects,
+    CHECKOUT_LOCAL_LANGUAGE_TARGETS.productsCartSummary,
+  );
 
   return (
     <div className="route-layout route-layout-with-aside">
@@ -28,6 +36,7 @@ export function ProductsPage({
           cartItems={cartItems}
           variant="compact"
           copy={cartSummaryCopy}
+          localLang={cartSummaryLang}
         />
       </aside>
     </div>
