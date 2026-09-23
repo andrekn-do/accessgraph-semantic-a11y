@@ -1678,6 +1678,74 @@
                                                 }
                                             ],
                          "validation_approach":  "Run the Checkout co-sem-029 focused acquisition, inspect button evidence on the Products state, build button-label-mismatch candidates, and match the Notebook set add button candidate with visible text Add Notebook set and accessible name Weather forecast."
+                     },
+                     {
+                         "why_semantic":  "The visible button label Weather forecast misleads sighted users even though the accessible name and unchanged button action correctly identify Add Notebook set.",
+                         "expected_state":  {
+                                                "benchmark_state_ids":  [
+                                                                            "CO-S001"
+                                                                        ],
+                                                "routes":  [
+                                                               "/products"
+                                                           ]
+                                            },
+                         "candidate_type":  "button-label-mismatch",
+                         "mutation_targets":  [
+                                                  {
+                                                      "mutation_property":  "visible_text",
+                                                      "subject":  "checkout.products.notebookSet.addButton"
+                                                  },
+                                                  {
+                                                      "mutation_property":  "accessible_name",
+                                                      "subject":  "checkout.products.notebookSet.addButton"
+                                                  }
+                                              ],
+                         "variant_id":  "co-sem-030",
+                         "seeded_behavior":  "On the Products route, change the Notebook set product-card button visible text to Weather forecast while preserving the correct accessible name Add Notebook set with aria-label and keeping the add-to-cart action unchanged.",
+                         "expected_candidate":  {
+                                                    "candidate_type":  "button-label-mismatch",
+                                                    "selection_reason":  "visible_button_with_label_and_context_evidence",
+                                                    "type":  "button-label-mismatch",
+                                                    "selector_hint":  "[data-testid=\"product-add-prod-notebook-set\"]",
+                                                    "visible_text":  "Weather forecast",
+                                                    "accessible_name":  "Add Notebook set",
+                                                    "aria_label":  "Add Notebook set"
+                                                },
+                         "baseline_behavior":  "Notebook set product card has a visible Add Notebook set button whose accessible name matches the visible text and adds Notebook set to the cart.",
+                         "risk_subjectivity":  "low",
+                         "profile":  "checkout-co-sem-030",
+                         "expected_human_judgment":  "violation",
+                         "graph_context_needed":  "not_required",
+                         "expected_evidence":  {
+                                                   "selector_hint":  "[data-testid=\"product-add-prod-notebook-set\"]",
+                                                   "attributes":  {
+                                                                      "tag":  "button",
+                                                                      "type":  "button",
+                                                                      "text":  "Weather forecast",
+                                                                      "accessible_name":  "Add Notebook set",
+                                                                      "aria_label":  "Add Notebook set"
+                                                                  },
+                                                   "bucket":  "buttons",
+                                                   "primary_evidence_key":  "button",
+                                                   "context":  {
+                                                                   "nearest_heading":  "Notebook set",
+                                                                   "section_heading":  "Featured products",
+                                                                   "data_testid":  "product-add-prod-notebook-set"
+                                                               }
+                                               },
+                         "app":  "checkout-flow",
+                         "workflow_state":  "CO-S001 /products Products",
+                         "wcag_wai_basis":  [
+                                                {
+                                                    "url":  "https://www.w3.org/WAI/WCAG22/Understanding/headings-and-labels",
+                                                    "criterion":  "2.4.6 Headings and Labels"
+                                                },
+                                                {
+                                                    "url":  "https://www.w3.org/WAI/WCAG22/Understanding/label-in-name",
+                                                    "criterion":  "2.5.3 Label in Name"
+                                                }
+                                            ],
+                         "validation_approach":  "Run the Checkout co-sem-030 focused acquisition, inspect button evidence on the Products state, build button-label-mismatch candidates, and match the Notebook set add button candidate with visible text Weather forecast and accessible name Add Notebook set."
                      }
                  ],
     "description":  "Developer fixture registry for the standalone Checkout benchmark foundation. These pilot fixtures are not accepted dataset cases.",
@@ -2098,6 +2166,22 @@
                                       "individual_seed_activation_role":  "debugging_and_focused_validation",
                                       "seed_ids":  [
                                                        "co-sem-029"
+                                                   ],
+                                      "intended_use":  "implemented_dataset_case_not_accepted",
+                                      "preserves_workflow_routes":  true,
+                                      "app":  "checkout-flow",
+                                      "status":  "implemented",
+                                      "planned_seed_count":  1
+                                  },
+                                  {
+                                      "desired_activation":  "benchmark_runner_profile",
+                                      "current_activation_status":  "focused_runner_runtime_profile_injection_supported",
+                                      "description":  "Single-case Checkout profile for implemented dataset case co-sem-030.",
+                                      "configuration_id":  "checkout-co-sem-030",
+                                      "baseline_configuration":  "clean",
+                                      "individual_seed_activation_role":  "debugging_and_focused_validation",
+                                      "seed_ids":  [
+                                                       "co-sem-030"
                                                    ],
                                       "intended_use":  "implemented_dataset_case_not_accepted",
                                       "preserves_workflow_routes":  true,

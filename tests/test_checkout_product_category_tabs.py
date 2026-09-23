@@ -94,6 +94,11 @@ BUTTON_LABEL_SEEDED_CASES = {
     "accessible_name": "Weather forecast",
     "aria_label": "Weather forecast",
   },
+  "checkout-co-sem-030": {
+    "visible_text": "Weather forecast",
+    "accessible_name": "Add Notebook set",
+    "aria_label": "Add Notebook set",
+  },
 }
 VALID_ADDRESS_VALUES = {
   "address-full-name": "Jordan Lee",

@@ -199,6 +199,18 @@ IMPLEMENTED_DATASET_CASES = {
     },
     "product_effects": {},
   },
+  "checkout-co-sem-030": {
+    "seed_ids": ["co-sem-030"],
+    "button_effects": {
+      "buttonAccessibleNameOverrides": {
+        "checkout.products.notebookSet.addButton": "Add Notebook set"
+      },
+      "buttonTextOverrides": {
+        "checkout.products.notebookSet.addButton": "Weather forecast"
+      },
+    },
+    "product_effects": {},
+  },
 }
 IMPLEMENTED_DATASET_PROFILE_IDS = list(IMPLEMENTED_DATASET_CASES)
 IMPLEMENTED_DATASET_SEED_IDS = [
