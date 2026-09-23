@@ -26,3 +26,7 @@ The five implemented image-alt cases (`co-sem-006`-`co-sem-010`) passed acquisit
 ### Language judgment smoke
 
 A vision smoke over `co-sem-011`-`co-sem-019` showed strong model sensitivity. With the same saved candidates and confirmation setup, `gpt-5.4-mini` judged 3/9 cases as violations, while `gpt-5.4` judged all 9/9 as violations. Deterministic recovery, target states, language evidence, screenshots, and parsing were sound, including the distinction between stale page language in `co-sem-015` and stale local language in `co-sem-019`. No benchmark seed changes are indicated by these results.
+
+### Link-text judgment smoke
+
+A GPT-5.4 vision smoke over `co-sem-020`-`co-sem-027` judged all eight implemented link-text mismatch cases as violations. Deterministic candidate recovery, source and destination evidence, state screenshots, and parsing were sound. The smoke covered unrelated and related wrong labels, accessible-name-only mismatches, visible-text mismatches with correct accessible names, generic `Click here` text, and the controlled cross-origin destination case. For `co-sem-027`, saved destination-state evidence for `Returns and refunds` was available directly in the isolated candidate context, so no graph-context escalation or candidate-time network fetch was required. No benchmark seed or evidence changes are indicated by these results.
