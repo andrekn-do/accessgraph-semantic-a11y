@@ -1494,6 +1494,68 @@
                                                 }
                                             ],
                          "validation_approach":  "Run the Checkout co-sem-026 focused acquisition, inspect link evidence on the Products state, build link-text-mismatch candidates, and match the Cart navigation link candidate with generic visible text and destination context for /cart."
+                     },
+                     {
+                         "why_semantic":  "The source link label Shipping information identifies a support topic that differs from the unchanged controlled Returns and refunds destination established by the captured target title and heading.",
+                         "expected_state":  {
+                                                "benchmark_state_ids":  [
+                                                                            "CO-S001"
+                                                                        ],
+                                                "routes":  [
+                                                               "/products"
+                                                           ]
+                                            },
+                         "candidate_type":  "link-text-mismatch",
+                         "mutation_targets":  [
+                                                  {
+                                                      "mutation_property":  "visible_text",
+                                                      "subject":  "checkout.support.returns"
+                                                  }
+                                              ],
+                         "variant_id":  "co-sem-027",
+                         "seeded_behavior":  "On the Products route, keep the controlled support link href as http://127.0.0.1:8771/returns-and-refunds.html but change its visible and computed accessible name to Shipping information. Focused acquisition captures the unchanged Returns and refunds destination state.",
+                         "expected_candidate":  {
+                                                    "candidate_type":  "link-text-mismatch",
+                                                    "selection_reason":  "visible_link_with_text_destination_and_context",
+                                                    "type":  "link-text-mismatch",
+                                                    "selector_hint":  "[data-testid=\"support-returns\"]",
+                                                    "text":  "Shipping information",
+                                                    "accessible_name":  "Shipping information",
+                                                    "href":  "http://127.0.0.1:8771/returns-and-refunds.html"
+                                                },
+                         "baseline_behavior":  "The controlled support link uses visible text Returns and refunds, has no accessible-name override, and points to the benchmark-owned Returns and refunds fixture.",
+                         "risk_subjectivity":  "low",
+                         "profile":  "checkout-co-sem-027",
+                         "expected_human_judgment":  "violation",
+                         "graph_context_needed":  "required_destination_state_evidence",
+                         "expected_evidence":  {
+                                                   "selector_hint":  "[data-testid=\"support-returns\"]",
+                                                   "attributes":  {
+                                                                      "tag":  "a",
+                                                                      "text":  "Shipping information",
+                                                                      "accessible_name":  "Shipping information",
+                                                                      "href":  "http://127.0.0.1:8771/returns-and-refunds.html"
+                                                                  },
+                                                   "bucket":  "links",
+                                                   "primary_evidence_key":  "link",
+                                                   "destination_context":  {
+                                                                              "raw_href":  "http://127.0.0.1:8771/returns-and-refunds.html",
+                                                                              "match_status":  "external_or_out_of_scope",
+                                                                              "target_benchmark_state_id":  "CO-S008",
+                                                                              "target_route":  "/returns-and-refunds.html",
+                                                                              "target_title":  "Returns and refunds",
+                                                                              "target_heading":  "Returns and refunds"
+                                                                          }
+                                               },
+                         "app":  "checkout-flow",
+                         "workflow_state":  "CO-S001 /products Products",
+                         "wcag_wai_basis":  [
+                                                {
+                                                    "url":  "https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-in-context",
+                                                    "criterion":  "2.4.4 Link Purpose (In Context)"
+                                                }
+                                            ],
+                         "validation_approach":  "Run the Checkout co-sem-027 focused acquisition, inspect support-link evidence on the Products state, verify the Products -> controlled Returns destination edge, build link-text-mismatch candidates, and match the support link candidate with destination-state context for /returns-and-refunds.html."
                      }
                  ],
     "description":  "Developer fixture registry for the standalone Checkout benchmark foundation. These pilot fixtures are not accepted dataset cases.",
@@ -1866,6 +1928,25 @@
                                                    ],
                                       "intended_use":  "implemented_dataset_case_not_accepted",
                                       "preserves_workflow_routes":  true,
+                                      "app":  "checkout-flow",
+                                      "status":  "implemented",
+                                      "planned_seed_count":  1
+                                  },
+                                  {
+                                      "desired_activation":  "benchmark_runner_profile",
+                                      "current_activation_status":  "focused_runner_runtime_profile_injection_supported",
+                                      "description":  "Single-case Checkout profile for implemented dataset case co-sem-027.",
+                                      "configuration_id":  "checkout-co-sem-027",
+                                      "baseline_configuration":  "clean",
+                                      "individual_seed_activation_role":  "debugging_and_focused_validation",
+                                      "seed_ids":  [
+                                                       "co-sem-027"
+                                                   ],
+                                      "intended_use":  "implemented_dataset_case_not_accepted",
+                                      "preserves_workflow_routes":  true,
+                                      "acquisition_requirements":  [
+                                                                       "controlled_support_destination_capture"
+                                                                   ],
                                       "app":  "checkout-flow",
                                       "status":  "implemented",
                                       "planned_seed_count":  1

@@ -2,6 +2,7 @@ import { CHECKOUT_BENCHMARK_SEEDS } from "../seeds.js";
 
 export const CHECKOUT_LINK_TARGETS = Object.freeze({
   navigationCart: "checkout.navigation.cart",
+  supportReturns: "checkout.support.returns",
 });
 
 const LINK_TEXT_OVERRIDES_BY_SEED = Object.freeze({
@@ -22,6 +23,10 @@ const LINK_TEXT_OVERRIDES_BY_SEED = Object.freeze({
   [CHECKOUT_BENCHMARK_SEEDS.cartNavLinkTextClickHere]: Object.freeze({
     [CHECKOUT_LINK_TARGETS.navigationCart]: "Click here",
   }),
+  [CHECKOUT_BENCHMARK_SEEDS.supportReturnsLinkTextShippingInformation]:
+    Object.freeze({
+      [CHECKOUT_LINK_TARGETS.supportReturns]: "Shipping information",
+    }),
 });
 
 const LINK_ACCESSIBLE_NAME_OVERRIDES_BY_SEED = Object.freeze({

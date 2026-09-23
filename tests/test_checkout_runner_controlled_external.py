@@ -19,7 +19,7 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 CHECKOUT_DIR = REPO_ROOT / "benchmarks" / "local-spas" / "checkout-flow"
 
 
-def test_controlled_support_destination_capture_is_opt_in(tmp_path):
+def test_co_sem_027_profile_captures_controlled_support_destination(tmp_path):
   pytest.importorskip("playwright.async_api")
   from scripts.benchmarks.checkout import runner as checkout_runner
 
@@ -51,8 +51,12 @@ def test_controlled_support_destination_capture_is_opt_in(tmp_path):
       checkout_runner._run_capture(
         base_url=base_url,
         run_dir=opt_in_run,
-        profile=None,
-        capture_controlled_support_destination=True,
+        profile="checkout-co-sem-027",
+        capture_controlled_support_destination=(
+          checkout_runner._requires_controlled_support_destination_capture(
+            "checkout-co-sem-027"
+          )
+        ),
       )
     )
 
@@ -105,8 +109,8 @@ def test_controlled_support_destination_capture_is_opt_in(tmp_path):
   assert trigger["data_testid"] == "support-returns"
   assert trigger["tag_name"] == "a"
   assert trigger["href"] == checkout_runner.CONTROLLED_SUPPORT_RETURNS_URL
-  assert trigger["text"] == "Returns and refunds"
-  assert trigger["accessible_name"] == "Returns and refunds"
+  assert trigger["text"] == "Shipping information"
+  assert trigger["accessible_name"] == "Shipping information"
   assert not any(edge["from"] == destination_state["state_id"] for edge in transitions)
 
   graph = _read_json(opt_in_run / "graph.json")
@@ -151,8 +155,11 @@ def test_controlled_support_destination_capture_is_opt_in(tmp_path):
   support_candidate = _single(
     record
     for record in records
-    if record["evidence"]["primary"]["link"]["text"] == "Returns and refunds"
+    if record["evidence"]["primary"]["link"]["text"] == "Shipping information"
   )
+  link = support_candidate["evidence"]["primary"]["link"]
+  assert link["accessible_name"] == "Shipping information"
+  assert link["href"] == checkout_runner.CONTROLLED_SUPPORT_RETURNS_URL
   supporting = support_candidate["evidence"]["supporting"]
   link_context = supporting["link_destination_context_v1"]
   assert link_context["resolved_url"] == checkout_runner.CONTROLLED_SUPPORT_RETURNS_URL
@@ -178,6 +185,10 @@ def test_controlled_support_destination_capture_is_opt_in(tmp_path):
   assert captured_destination["trigger"]["href"] == (
     checkout_runner.CONTROLLED_SUPPORT_RETURNS_URL
   )
+  assert captured_destination["trigger"]["text"] == "Shipping information"
+  assert captured_destination["trigger"]["accessible_name"] == (
+    "Shipping information"
+  )
   parsed_target = urlparse(captured_destination["target_url"])
   assert parsed_target.netloc == "127.0.0.1:8771"
   assert parsed_target.path == checkout_runner.CONTROLLED_SUPPORT_RETURNS_PATH
@@ -193,6 +204,23 @@ def test_controlled_support_destination_capture_is_opt_in(tmp_path):
     edge.get("action", {}).get("primary_trigger", {}).get("data_testid")
     == "support-returns"
     for edge in default_transitions
+  )
+
+
+def test_controlled_support_destination_capture_profile_membership_is_narrow():
+  pytest.importorskip("playwright.async_api")
+  from scripts.benchmarks.checkout import runner as checkout_runner
+
+  assert checkout_runner._requires_controlled_support_destination_capture(
+    "checkout-co-sem-027"
+  )
+  for case_number in range(20, 27):
+    assert not checkout_runner._requires_controlled_support_destination_capture(
+      f"checkout-co-sem-{case_number:03d}"
+    )
+  assert not checkout_runner._requires_controlled_support_destination_capture(None)
+  assert not checkout_runner._requires_controlled_support_destination_capture(
+    "checkout-clean-v1"
   )
 
 

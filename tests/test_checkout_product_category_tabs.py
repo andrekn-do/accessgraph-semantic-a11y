@@ -403,6 +403,54 @@ def test_checkout_products_exposes_controlled_returns_support_link():
     _stop_process(support_server)
 
 
+def test_checkout_external_link_text_case_updates_support_label_only():
+  support_port = _find_free_port()
+  support_origin = f"http://127.0.0.1:{support_port}"
+  support_url = f"{support_origin}{RETURNS_SUPPORT_PATH}"
+  support_server = _start_static_http(CHECKOUT_SUPPORT_TARGET_DIR, port=support_port)
+  try:
+    _wait_for_url(support_url, timeout_seconds=20)
+
+    async def assert_support_link(page, *, expected_label: str):
+      link = page.locator('[data-testid="support-returns"]')
+      cart_link = page.locator('[data-testid="nav-cart"]')
+
+      assert await page.locator("h1", has_text="Products").is_visible()
+      assert ((await cart_link.text_content()) or "").strip() == "Cart"
+      assert await cart_link.get_attribute("href") == "/cart"
+      assert ((await link.text_content()) or "").strip() == expected_label
+      assert await link.get_attribute("aria-label") is None
+      assert await link.get_attribute("href") == support_url
+      assert await page.get_by_role("link", name=expected_label).is_visible()
+
+      await link.click()
+      await page.wait_for_url(support_url)
+      assert await page.title() == "Returns and refunds"
+      assert await page.locator("h1", has_text="Returns and refunds").is_visible()
+
+    asyncio.run(
+      _with_checkout_page(
+        lambda page: assert_support_link(
+          page,
+          expected_label="Returns and refunds",
+        ),
+        support_origin=support_origin,
+      )
+    )
+    asyncio.run(
+      _with_checkout_page(
+        lambda page: assert_support_link(
+          page,
+          expected_label="Shipping information",
+        ),
+        profile="checkout-co-sem-027",
+        support_origin=support_origin,
+      )
+    )
+  finally:
+    _stop_process(support_server)
+
+
 def test_checkout_link_text_case_updates_cart_nav_label_only():
   async def assert_nav_state(
     page,

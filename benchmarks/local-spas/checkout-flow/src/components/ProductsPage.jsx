@@ -1,4 +1,8 @@
 import {
+  CHECKOUT_LINK_TARGETS,
+  getLinkTextOverride,
+} from "../benchmark/effects/linkEffects.js";
+import {
   CHECKOUT_LOCAL_LANGUAGE_TARGETS,
   getLocalLangOverride,
 } from "../benchmark/effects/localLanguageEffects.js";
@@ -12,6 +16,7 @@ import { ProductList } from "./ProductList.jsx";
 export function ProductsPage({
   cartItems,
   activeSeeds = [],
+  linkEffects = {},
   localLanguageEffects = {},
   productEffects = {},
   onAdd,
@@ -22,6 +27,9 @@ export function ProductsPage({
     localLanguageEffects,
     CHECKOUT_LOCAL_LANGUAGE_TARGETS.productsCartSummary,
   );
+  const supportReturnsLabel =
+    getLinkTextOverride(linkEffects, CHECKOUT_LINK_TARGETS.supportReturns) ??
+    RETURNS_SUPPORT_LABEL;
 
   return (
     <div className="route-layout route-layout-with-aside">
@@ -50,7 +58,7 @@ export function ProductsPage({
             data-testid="support-returns"
             href={getReturnsSupportHref()}
           >
-            {RETURNS_SUPPORT_LABEL}
+            {supportReturnsLabel}
           </a>
         </section>
       </aside>

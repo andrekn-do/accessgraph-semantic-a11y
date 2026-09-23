@@ -54,6 +54,9 @@ CONTROLLED_SUPPORT_RETURNS_URL = (
 CONTROLLED_SUPPORT_LINK_SELECTOR = '[data-testid="support-returns"]'
 CONTROLLED_SUPPORT_DESTINATION_BENCHMARK_STATE_ID = "CO-S008"
 CONTROLLED_SUPPORT_DESTINATION_FOCUSED_STATE = "controlled_support_destination"
+CONTROLLED_SUPPORT_DESTINATION_PROFILES = frozenset({
+  "checkout-co-sem-027",
+})
 VIEWPORT = {"width": 1280, "height": 720}
 
 VALID_ADDRESS_VALUES = {
@@ -83,6 +86,10 @@ def _is_hard_pilot_profile(profile: str | None) -> bool:
 
 def _is_language_switch_profile(profile: str | None) -> bool:
   return profile in LANGUAGE_SWITCH_PROFILES
+
+
+def _requires_controlled_support_destination_capture(profile: str | None) -> bool:
+  return profile in CONTROLLED_SUPPORT_DESTINATION_PROFILES
 
 
 def _npm_executable() -> str:
@@ -923,8 +930,12 @@ def main() -> int:
   if not args.skip_build:
     _build_app()
 
+  capture_controlled_support_destination = (
+    args.capture_controlled_support_destination
+    or _requires_controlled_support_destination_capture(args.profile)
+  )
   support_server: subprocess.Popen[str] | None = None
-  if args.capture_controlled_support_destination:
+  if capture_controlled_support_destination:
     support_server = _start_controlled_support_server()
     _wait_for_url(CONTROLLED_SUPPORT_RETURNS_URL, timeout_seconds=20)
 
@@ -939,9 +950,7 @@ def main() -> int:
         base_url=base_url,
         run_dir=run_dir,
         profile=args.profile,
-        capture_controlled_support_destination=(
-          args.capture_controlled_support_destination
-        ),
+        capture_controlled_support_destination=capture_controlled_support_destination,
       )
     )
   finally:

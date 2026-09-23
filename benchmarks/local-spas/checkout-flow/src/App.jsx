@@ -347,6 +347,7 @@ export default function App() {
           <ProductsPage
             cartItems={cartItems}
             activeSeeds={activeSeeds}
+            linkEffects={linkEffects}
             localLanguageEffects={localLanguageEffects}
             productEffects={productsEffects}
             onAdd={handleAddProduct}
