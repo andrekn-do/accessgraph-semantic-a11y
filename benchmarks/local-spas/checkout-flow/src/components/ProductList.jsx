@@ -26,6 +26,7 @@ const PRODUCT_CATEGORY_TABS = [
 export function ProductList({
   cartItems,
   activeSeeds = [],
+  buttonEffects = {},
   localLanguageEffects = {},
   productEffects = null,
   onAdd,
@@ -193,6 +194,7 @@ export function ProductList({
             key={product.id}
             product={product}
             quantity={getProductQuantity(cartItems, product.id)}
+            buttonEffects={buttonEffects}
             productEffects={resolvedProductEffects}
             onAdd={onAdd}
           />

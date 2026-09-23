@@ -1,9 +1,19 @@
+import {
+  CHECKOUT_BUTTON_TARGETS,
+  getButtonAccessibleNameOverride,
+  getButtonTextOverride,
+} from "../benchmark/effects/buttonEffects.js";
 import { MAX_QUANTITY } from "../data/fixtures.js";
 import { formatCurrency } from "../state/cartStore.js";
+
+const PRODUCT_ADD_BUTTON_TARGETS = Object.freeze({
+  "prod-notebook-set": CHECKOUT_BUTTON_TARGETS.productsNotebookSetAddButton,
+});
 
 export function ProductCard({
   product,
   quantity,
+  buttonEffects = {},
   productEffects = {},
   onAdd,
 }) {
@@ -13,13 +23,22 @@ export function ProductCard({
   const productCardCopy = productsContent.productCard ?? {};
   const productName = productCopy.name ?? product.name;
   const productCategory = productCopy.category ?? product.category;
-  const addButtonAccessibleName =
+  const addButtonTarget = PRODUCT_ADD_BUTTON_TARGETS[product.id];
+  const buttonTextOverride = addButtonTarget
+    ? getButtonTextOverride(buttonEffects, addButtonTarget)
+    : undefined;
+  const buttonAccessibleNameOverride = addButtonTarget
+    ? getButtonAccessibleNameOverride(buttonEffects, addButtonTarget)
+    : undefined;
+  const legacyAddButtonAccessibleName =
     product.id === "prod-desk-lamp"
       ? productEffects.deskLampAddButtonAccessibleName
       : undefined;
+  const addButtonAccessibleName =
+    buttonAccessibleNameOverride ?? legacyAddButtonAccessibleName;
   const imageAlt =
     productEffects.imageAltOverrides?.[product.id] ?? product.imageAlt;
-  const addButtonText = isAtMax
+  const defaultAddButtonText = isAtMax
     ? formatProductText(
         productCardCopy.maxButtonLabel ?? "{productName} at maximum",
         { productName },
@@ -28,6 +47,7 @@ export function ProductCard({
         productCardCopy.addButtonLabel ?? "Add {productName}",
         { productName },
       );
+  const addButtonText = buttonTextOverride ?? defaultAddButtonText;
   const quantityStatus =
     quantity === 0
       ? productCardCopy.notInCart ?? "Not in cart"

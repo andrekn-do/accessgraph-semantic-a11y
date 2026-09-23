@@ -1556,6 +1556,64 @@
                                                 }
                                             ],
                          "validation_approach":  "Run the Checkout co-sem-027 focused acquisition, inspect support-link evidence on the Products state, verify the Products -> controlled Returns destination edge, build link-text-mismatch candidates, and match the support link candidate with destination-state context for /returns-and-refunds.html."
+                     },
+                     {
+                         "why_semantic":  "The button label Weather forecast describes an unrelated weather task while the unchanged button action adds the Notebook set product to the cart.",
+                         "expected_state":  {
+                                                "benchmark_state_ids":  [
+                                                                            "CO-S001"
+                                                                        ],
+                                                "routes":  [
+                                                               "/products"
+                                                           ]
+                                            },
+                         "candidate_type":  "button-label-mismatch",
+                         "mutation_targets":  [
+                                                  {
+                                                      "mutation_property":  "visible_text",
+                                                      "subject":  "checkout.products.notebookSet.addButton"
+                                                  }
+                                              ],
+                         "variant_id":  "co-sem-028",
+                         "seeded_behavior":  "On the Products route, keep the Notebook set product-card button action unchanged but change its visible and computed accessible name to Weather forecast.",
+                         "expected_candidate":  {
+                                                    "candidate_type":  "button-label-mismatch",
+                                                    "selection_reason":  "visible_button_with_label_and_context_evidence",
+                                                    "type":  "button-label-mismatch",
+                                                    "selector_hint":  "[data-testid=\"product-add-prod-notebook-set\"]",
+                                                    "visible_text":  "Weather forecast",
+                                                    "accessible_name":  "Weather forecast"
+                                                },
+                         "baseline_behavior":  "Notebook set product card has a visible Add Notebook set button whose accessible name matches the visible text and adds Notebook set to the cart.",
+                         "risk_subjectivity":  "low",
+                         "profile":  "checkout-co-sem-028",
+                         "expected_human_judgment":  "violation",
+                         "graph_context_needed":  "not_required",
+                         "expected_evidence":  {
+                                                   "selector_hint":  "[data-testid=\"product-add-prod-notebook-set\"]",
+                                                   "attributes":  {
+                                                                      "tag":  "button",
+                                                                      "type":  "button",
+                                                                      "text":  "Weather forecast",
+                                                                      "accessible_name":  "Weather forecast"
+                                                                  },
+                                                   "bucket":  "buttons",
+                                                   "primary_evidence_key":  "button",
+                                                   "context":  {
+                                                                   "nearest_heading":  "Notebook set",
+                                                                   "section_heading":  "Featured products",
+                                                                   "data_testid":  "product-add-prod-notebook-set"
+                                                               }
+                                               },
+                         "app":  "checkout-flow",
+                         "workflow_state":  "CO-S001 /products Products",
+                         "wcag_wai_basis":  [
+                                                {
+                                                    "url":  "https://www.w3.org/WAI/WCAG22/Understanding/headings-and-labels",
+                                                    "criterion":  "2.4.6 Headings and Labels"
+                                                }
+                                            ],
+                         "validation_approach":  "Run the Checkout co-sem-028 focused acquisition, inspect button evidence on the Products state, build button-label-mismatch candidates, and match the Notebook set add button candidate."
                      }
                  ],
     "description":  "Developer fixture registry for the standalone Checkout benchmark foundation. These pilot fixtures are not accepted dataset cases.",
@@ -1947,6 +2005,22 @@
                                       "acquisition_requirements":  [
                                                                        "controlled_support_destination_capture"
                                                                    ],
+                                      "app":  "checkout-flow",
+                                      "status":  "implemented",
+                                      "planned_seed_count":  1
+                                  },
+                                  {
+                                      "desired_activation":  "benchmark_runner_profile",
+                                      "current_activation_status":  "focused_runner_runtime_profile_injection_supported",
+                                      "description":  "Single-case Checkout profile for implemented dataset case co-sem-028.",
+                                      "configuration_id":  "checkout-co-sem-028",
+                                      "baseline_configuration":  "clean",
+                                      "individual_seed_activation_role":  "debugging_and_focused_validation",
+                                      "seed_ids":  [
+                                                       "co-sem-028"
+                                                   ],
+                                      "intended_use":  "implemented_dataset_case_not_accepted",
+                                      "preserves_workflow_routes":  true,
                                       "app":  "checkout-flow",
                                       "status":  "implemented",
                                       "planned_seed_count":  1

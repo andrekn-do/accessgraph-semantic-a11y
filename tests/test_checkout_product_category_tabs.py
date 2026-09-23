@@ -40,6 +40,12 @@ LINK_TEXT_BASELINE_PROFILES = (
   "checkout-unknown-profile",
   "checkout-co-sem-006",
 )
+BUTTON_LABEL_BASELINE_PROFILES = (
+  None,
+  "checkout-clean-v1",
+  "checkout-unknown-profile",
+  "checkout-co-sem-006",
+)
 LINK_TEXT_SEEDED_CASES = {
   "checkout-co-sem-020": {
     "visible_text": "Weather forecast",
@@ -74,6 +80,13 @@ LINK_TEXT_SEEDED_CASES = {
   "checkout-co-sem-026": {
     "visible_text": "Click here",
     "accessible_name": "Click here",
+    "aria_label": None,
+  },
+}
+BUTTON_LABEL_SEEDED_CASES = {
+  "checkout-co-sem-028": {
+    "visible_text": "Weather forecast",
+    "accessible_name": "Weather forecast",
     "aria_label": None,
   },
 }
@@ -449,6 +462,80 @@ def test_checkout_external_link_text_case_updates_support_label_only():
     )
   finally:
     _stop_process(support_server)
+
+
+def test_checkout_button_label_case_updates_notebook_add_label_only():
+  async def assert_button_state(
+    page,
+    *,
+    expected_accessible_name: str,
+    expected_aria_label: str | None,
+    expected_visible_text: str,
+  ):
+    notebook_add = page.locator('[data-testid="product-add-prod-notebook-set"]')
+    desk_add = page.locator('[data-testid="product-add-prod-desk-lamp"]')
+    cable_add = page.locator('[data-testid="product-add-prod-cable-organizer"]')
+
+    assert await page.locator("h1", has_text="Products").is_visible()
+    assert await notebook_add.is_visible()
+    assert await notebook_add.evaluate("node => node.tagName.toLowerCase()") == "button"
+    assert await notebook_add.get_attribute("type") == "button"
+    assert ((await notebook_add.text_content()) or "").strip() == expected_visible_text
+    assert await notebook_add.get_attribute("aria-label") == expected_aria_label
+    assert await page.get_by_role("button", name=expected_accessible_name).is_visible()
+    assert ((await desk_add.text_content()) or "").strip() == "Add Desk lamp"
+    assert await desk_add.get_attribute("aria-label") is None
+    assert ((await cable_add.text_content()) or "").strip() == "Add Cable organizer"
+    assert await cable_add.get_attribute("aria-label") is None
+    assert (
+      (await page.locator('[data-testid="product-quantity-prod-notebook-set"]').text_content())
+      or ""
+    ).strip() == "Not in cart"
+    assert (
+      (await page.locator('[data-testid="cart-summary-count"]').text_content())
+      or ""
+    ).strip() == "1 item"
+
+    await notebook_add.click()
+
+    assert (
+      (await page.locator('[data-testid="product-quantity-prod-notebook-set"]').text_content())
+      or ""
+    ).strip() == "In cart: 1 item"
+    assert (
+      (await page.locator('[data-testid="cart-summary-count"]').text_content())
+      or ""
+    ).strip() == "2 items"
+    assert "Notebook set added to cart." in (
+      (await page.locator('[data-testid="status-region"]').text_content()) or ""
+    )
+    assert await page.locator("h1", has_text="Products").is_visible()
+
+  for profile in BUTTON_LABEL_BASELINE_PROFILES:
+    asyncio.run(
+      _with_checkout_page(
+        lambda page: assert_button_state(
+          page,
+          expected_accessible_name="Add Notebook set",
+          expected_aria_label=None,
+          expected_visible_text="Add Notebook set",
+        ),
+        profile=profile,
+      )
+    )
+
+  for profile, expected in BUTTON_LABEL_SEEDED_CASES.items():
+    asyncio.run(
+      _with_checkout_page(
+        lambda page, expected=expected: assert_button_state(
+          page,
+          expected_accessible_name=expected["accessible_name"],
+          expected_aria_label=expected["aria_label"],
+          expected_visible_text=expected["visible_text"],
+        ),
+        profile=profile,
+      )
+    )
 
 
 def test_checkout_link_text_case_updates_cart_nav_label_only():

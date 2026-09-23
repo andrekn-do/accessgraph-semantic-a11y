@@ -17,6 +17,7 @@ import {
   resolveAppEffects,
   resolveRootLangForRoute,
 } from "./benchmark/effects/appEffects.js";
+import { resolveButtonEffects } from "./benchmark/effects/buttonEffects.js";
 import { resolveCartEffects } from "./benchmark/effects/cartEffects.js";
 import { resolveLocalLanguageEffects } from "./benchmark/effects/localLanguageEffects.js";
 import { resolveLinkEffects } from "./benchmark/effects/linkEffects.js";
@@ -53,6 +54,10 @@ export default function App() {
   const lineItems = useMemo(() => getCartLineItems(cartItems), [cartItems]);
   const activeSeeds = useMemo(() => getActiveSeeds(), []);
   const appEffects = useMemo(() => resolveAppEffects(activeSeeds), [activeSeeds]);
+  const buttonEffects = useMemo(
+    () => resolveButtonEffects(activeSeeds),
+    [activeSeeds],
+  );
   const cartEffects = useMemo(() => resolveCartEffects(activeSeeds), [activeSeeds]);
   const localLanguageEffects = useMemo(
     () => resolveLocalLanguageEffects(activeSeeds),
@@ -347,6 +352,7 @@ export default function App() {
           <ProductsPage
             cartItems={cartItems}
             activeSeeds={activeSeeds}
+            buttonEffects={buttonEffects}
             linkEffects={linkEffects}
             localLanguageEffects={localLanguageEffects}
             productEffects={productsEffects}

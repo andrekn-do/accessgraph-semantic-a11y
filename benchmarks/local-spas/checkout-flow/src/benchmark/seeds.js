@@ -25,6 +25,7 @@ export const CHECKOUT_BENCHMARK_SEEDS = Object.freeze({
   cartNavLinkTextShippingAddressAccessibleNameCart: "co-sem-025",
   cartNavLinkTextClickHere: "co-sem-026",
   supportReturnsLinkTextShippingInformation: "co-sem-027",
+  notebookSetAddButtonTextWeatherForecast: "co-sem-028",
 });
 
 export const CHECKOUT_BENCHMARK_SEED_IDS = Object.freeze(
