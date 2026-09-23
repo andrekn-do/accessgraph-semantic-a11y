@@ -12,7 +12,13 @@ const BUTTON_TEXT_OVERRIDES_BY_SEED = Object.freeze({
     }),
 });
 
-const BUTTON_ACCESSIBLE_NAME_OVERRIDES_BY_SEED = Object.freeze({});
+const BUTTON_ACCESSIBLE_NAME_OVERRIDES_BY_SEED = Object.freeze({
+  [CHECKOUT_BENCHMARK_SEEDS.notebookSetAddButtonAccessibleNameWeatherForecast]:
+    Object.freeze({
+      [CHECKOUT_BUTTON_TARGETS.productsNotebookSetAddButton]:
+        "Weather forecast",
+    }),
+});
 
 export function resolveButtonEffects(activeSeeds = []) {
   const buttonTextOverrides = {};
