@@ -28,6 +28,7 @@ from src.crawler.state.focused_run import (
 CHECKOUT_DIR = (
   REPO_ROOT / "benchmarks" / "local-spas" / "checkout-flow"
 )
+CHECKOUT_PUBLIC_DIR = CHECKOUT_DIR / "public"
 DEFAULT_RUNS_ROOT = REPO_ROOT / "runs" / "benchmark" / "checkout_flow"
 CLEAN_PROFILE = "checkout-clean-v1"
 HARD_PILOT_PROFILE = "checkout-hard-pilot-001"
@@ -40,6 +41,19 @@ LANGUAGE_SWITCH_SPANISH_ROOT_LANG_BY_PROFILE = {
   "checkout-co-sem-019": "es",
 }
 CHECKOUT_PROFILE_GLOBAL = "__ACCESSGRAPH_CHECKOUT_PROFILE__"
+CHECKOUT_SUPPORT_ORIGIN_GLOBAL = "__ACCESSGRAPH_CHECKOUT_SUPPORT_ORIGIN__"
+CONTROLLED_SUPPORT_HOST = "127.0.0.1"
+CONTROLLED_SUPPORT_PORT = 8771
+CONTROLLED_SUPPORT_ORIGIN = (
+  f"http://{CONTROLLED_SUPPORT_HOST}:{CONTROLLED_SUPPORT_PORT}"
+)
+CONTROLLED_SUPPORT_RETURNS_PATH = "/returns-and-refunds.html"
+CONTROLLED_SUPPORT_RETURNS_URL = (
+  f"{CONTROLLED_SUPPORT_ORIGIN}{CONTROLLED_SUPPORT_RETURNS_PATH}"
+)
+CONTROLLED_SUPPORT_LINK_SELECTOR = '[data-testid="support-returns"]'
+CONTROLLED_SUPPORT_DESTINATION_BENCHMARK_STATE_ID = "CO-S008"
+CONTROLLED_SUPPORT_DESTINATION_FOCUSED_STATE = "controlled_support_destination"
 VIEWPORT = {"width": 1280, "height": 720}
 
 VALID_ADDRESS_VALUES = {
@@ -110,6 +124,18 @@ def _find_free_port() -> int:
     return int(sock.getsockname()[1])
 
 
+def _assert_port_available(*, host: str, port: int) -> None:
+  with closing(socket.socket(socket.AF_INET, socket.SOCK_STREAM)) as sock:
+    try:
+      sock.bind((host, port))
+    except OSError as exc:
+      raise RuntimeError(
+        "Controlled support destination server cannot start because "
+        f"{host}:{port} is unavailable. Stop the process using that port "
+        "or rerun without --capture-controlled-support-destination."
+      ) from exc
+
+
 def _wait_for_url(url: str, *, timeout_seconds: int) -> None:
   deadline = time.perf_counter() + timeout_seconds
   last_error: Exception | None = None
@@ -142,6 +168,32 @@ def _start_vite_preview(*, port: int) -> subprocess.Popen[str]:
       str(port),
     ],
     cwd=CHECKOUT_DIR,
+    text=True,
+    stdout=subprocess.PIPE,
+    stderr=subprocess.PIPE,
+  )
+
+
+def _start_controlled_support_server() -> subprocess.Popen[str]:
+  fixture = CHECKOUT_PUBLIC_DIR / "returns-and-refunds.html"
+  if not fixture.exists():
+    raise FileNotFoundError(f"Controlled support fixture not found: {fixture}")
+  _assert_port_available(
+    host=CONTROLLED_SUPPORT_HOST,
+    port=CONTROLLED_SUPPORT_PORT,
+  )
+  return subprocess.Popen(
+    [
+      sys.executable,
+      "-m",
+      "http.server",
+      str(CONTROLLED_SUPPORT_PORT),
+      "--bind",
+      CONTROLLED_SUPPORT_HOST,
+      "--directory",
+      str(CHECKOUT_PUBLIC_DIR),
+    ],
+    cwd=CHECKOUT_PUBLIC_DIR,
     text=True,
     stdout=subprocess.PIPE,
     stderr=subprocess.PIPE,
@@ -527,11 +579,62 @@ async def _fill_values(page: Page, values: dict[str, str]) -> None:
     await page.locator(f'[data-testid="{test_id}"]').fill(value)
 
 
+async def _capture_controlled_support_destination(
+  page: Page,
+  recorder: FocusedRunRecorder,
+  *,
+  base_url: str,
+) -> None:
+  await page.goto(f"{base_url}/products", wait_until="networkidle")
+  await _assert_products_workflow_ready(page)
+  await _assert_attribute(
+    page,
+    CONTROLLED_SUPPORT_LINK_SELECTOR,
+    "href",
+    CONTROLLED_SUPPORT_RETURNS_URL,
+    "Controlled support link should point at the fixed support origin",
+  )
+
+  support_trigger = await _capture_click_trigger(
+    page,
+    CONTROLLED_SUPPORT_LINK_SELECTOR,
+  )
+  await page.locator(CONTROLLED_SUPPORT_LINK_SELECTOR).click()
+  await page.wait_for_url(CONTROLLED_SUPPORT_RETURNS_URL)
+  await page.wait_for_load_state("networkidle")
+
+  actual_title = await page.title()
+  if actual_title != "Returns and refunds":
+    raise AssertionError(
+      "Controlled support destination title should be "
+      f"'Returns and refunds', got {actual_title!r}"
+    )
+  await _assert_text(
+    page,
+    "h1",
+    "Returns and refunds",
+    "Controlled support destination should expose the expected h1",
+  )
+
+  await _capture_state(
+    page,
+    recorder,
+    benchmark_state_id=CONTROLLED_SUPPORT_DESTINATION_BENCHMARK_STATE_ID,
+    focused_state_name=CONTROLLED_SUPPORT_DESTINATION_FOCUSED_STATE,
+    action_path=["Products", "Controlled support destination"],
+    key_validated_selectors=["main", "h1"],
+    parent_focused_state_name="products",
+    transition_text="Open controlled support destination",
+    transition_trigger=support_trigger,
+  )
+
+
 async def _run_capture(
   *,
   base_url: str,
   run_dir: Path,
   profile: str | None,
+  capture_controlled_support_destination: bool = False,
 ) -> dict[str, object]:
   async with async_playwright() as playwright:
     browser = await playwright.chromium.launch()
@@ -540,6 +643,11 @@ async def _run_capture(
     if profile:
       await context.add_init_script(
         f"window[{json.dumps(CHECKOUT_PROFILE_GLOBAL)}] = {json.dumps(profile)};"
+      )
+    if capture_controlled_support_destination:
+      await context.add_init_script(
+        f"window[{json.dumps(CHECKOUT_SUPPORT_ORIGIN_GLOBAL)}] = "
+        f"{json.dumps(CONTROLLED_SUPPORT_ORIGIN)};"
       )
     page = await context.new_page()
 
@@ -751,6 +859,13 @@ async def _run_capture(
       transition_trigger=continue_to_review_trigger,
     )
 
+    if capture_controlled_support_destination:
+      await _capture_controlled_support_destination(
+        page,
+        recorder,
+        base_url=base_url,
+      )
+
     await browser.close()
     return recorder.write_run_artifacts()
 
@@ -789,6 +904,15 @@ def _parse_args() -> argparse.Namespace:
     action="store_true",
     help="Use the existing dist output instead of running npm run build first.",
   )
+  parser.add_argument(
+    "--capture-controlled-support-destination",
+    action="store_true",
+    help=(
+      "Opt into one controlled second-origin support destination capture. "
+      "This starts a fixed local support server on 127.0.0.1:8771 and records "
+      "a Products -> support destination edge."
+    ),
+  )
   return parser.parse_args()
 
 
@@ -799,21 +923,32 @@ def main() -> int:
   if not args.skip_build:
     _build_app()
 
-  port = _find_free_port()
-  preview = _start_vite_preview(port=port)
-  base_url = f"http://127.0.0.1:{port}"
+  support_server: subprocess.Popen[str] | None = None
+  if args.capture_controlled_support_destination:
+    support_server = _start_controlled_support_server()
+    _wait_for_url(CONTROLLED_SUPPORT_RETURNS_URL, timeout_seconds=20)
 
+  preview: subprocess.Popen[str] | None = None
   try:
+    port = _find_free_port()
+    preview = _start_vite_preview(port=port)
+    base_url = f"http://127.0.0.1:{port}"
     _wait_for_url(f"{base_url}/products", timeout_seconds=20)
     manifest = asyncio.run(
       _run_capture(
         base_url=base_url,
         run_dir=run_dir,
         profile=args.profile,
+        capture_controlled_support_destination=(
+          args.capture_controlled_support_destination
+        ),
       )
     )
   finally:
-    _stop_process(preview)
+    if preview is not None:
+      _stop_process(preview)
+    if support_server is not None:
+      _stop_process(support_server)
 
   print(json.dumps(manifest, ensure_ascii=False, indent=2))
   return 0
