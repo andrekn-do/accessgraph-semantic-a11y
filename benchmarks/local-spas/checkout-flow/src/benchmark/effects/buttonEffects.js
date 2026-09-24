@@ -27,6 +27,11 @@ const BUTTON_TEXT_OVERRIDES_BY_SEED = Object.freeze({
   [CHECKOUT_BENCHMARK_SEEDS.notebookSetAddButtonTextSubmit]: Object.freeze({
     [CHECKOUT_BUTTON_TARGETS.productsNotebookSetAddButton]: "Submit",
   }),
+  [CHECKOUT_BENCHMARK_SEEDS.notebookSetAddButtonTextAddCableOrganizer]:
+    Object.freeze({
+      [CHECKOUT_BUTTON_TARGETS.productsNotebookSetAddButton]:
+        "Add Cable organizer",
+    }),
 });
 
 const BUTTON_ACCESSIBLE_NAME_OVERRIDES_BY_SEED = Object.freeze({

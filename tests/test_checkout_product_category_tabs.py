@@ -119,6 +119,11 @@ BUTTON_LABEL_SEEDED_CASES = {
     "accessible_name": "Submit",
     "aria_label": None,
   },
+  "checkout-co-sem-035": {
+    "visible_text": "Add Cable organizer",
+    "accessible_name": "Add Cable organizer",
+    "aria_label": None,
+  },
 }
 VALID_ADDRESS_VALUES = {
   "address-full-name": "Jordan Lee",
@@ -503,8 +508,10 @@ def test_checkout_button_label_case_updates_notebook_add_label_only():
     expected_visible_text: str,
   ):
     notebook_add = page.locator('[data-testid="product-add-prod-notebook-set"]')
+    notebook_card = page.locator('[data-testid="product-prod-notebook-set"]')
     desk_add = page.locator('[data-testid="product-add-prod-desk-lamp"]')
     cable_add = page.locator('[data-testid="product-add-prod-cable-organizer"]')
+    cable_card = page.locator('[data-testid="product-prod-cable-organizer"]')
 
     assert await page.locator("h1", has_text="Products").is_visible()
     assert await notebook_add.is_visible()
@@ -512,13 +519,28 @@ def test_checkout_button_label_case_updates_notebook_add_label_only():
     assert await notebook_add.get_attribute("type") == "button"
     assert ((await notebook_add.text_content()) or "").strip() == expected_visible_text
     assert await notebook_add.get_attribute("aria-label") == expected_aria_label
-    assert await page.get_by_role("button", name=expected_accessible_name).is_visible()
+    assert await notebook_card.get_by_role(
+      "button",
+      name=expected_accessible_name,
+    ).is_visible()
     assert ((await desk_add.text_content()) or "").strip() == "Add Desk lamp"
     assert await desk_add.get_attribute("aria-label") is None
     assert ((await cable_add.text_content()) or "").strip() == "Add Cable organizer"
     assert await cable_add.get_attribute("aria-label") is None
+    assert await cable_card.get_by_role(
+      "button",
+      name="Add Cable organizer",
+    ).is_visible()
     assert (
       (await page.locator('[data-testid="product-quantity-prod-notebook-set"]').text_content())
+      or ""
+    ).strip() == "Not in cart"
+    assert (
+      (
+        await page.locator(
+          '[data-testid="product-quantity-prod-cable-organizer"]',
+        ).text_content()
+      )
       or ""
     ).strip() == "Not in cart"
     assert (
@@ -532,6 +554,14 @@ def test_checkout_button_label_case_updates_notebook_add_label_only():
       (await page.locator('[data-testid="product-quantity-prod-notebook-set"]').text_content())
       or ""
     ).strip() == "In cart: 1 item"
+    assert (
+      (
+        await page.locator(
+          '[data-testid="product-quantity-prod-cable-organizer"]',
+        ).text_content()
+      )
+      or ""
+    ).strip() == "Not in cart"
     assert (
       (await page.locator('[data-testid="cart-summary-count"]').text_content())
       or ""
