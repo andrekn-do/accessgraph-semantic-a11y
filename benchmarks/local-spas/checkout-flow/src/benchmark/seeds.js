@@ -29,6 +29,7 @@ export const CHECKOUT_BENCHMARK_SEEDS = Object.freeze({
   notebookSetAddButtonAccessibleNameWeatherForecast: "co-sem-029",
   notebookSetAddButtonTextWeatherForecastAccessibleNameAdd: "co-sem-030",
   notebookSetAddButtonTextRemove: "co-sem-031",
+  notebookSetAddButtonAccessibleNameRemove: "co-sem-032",
 });
 
 export const CHECKOUT_BENCHMARK_SEED_IDS = Object.freeze(

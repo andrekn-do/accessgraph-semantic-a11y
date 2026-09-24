@@ -32,6 +32,11 @@ const BUTTON_ACCESSIBLE_NAME_OVERRIDES_BY_SEED = Object.freeze({
       [CHECKOUT_BUTTON_TARGETS.productsNotebookSetAddButton]:
         "Add Notebook set",
     }),
+  [CHECKOUT_BENCHMARK_SEEDS.notebookSetAddButtonAccessibleNameRemove]:
+    Object.freeze({
+      [CHECKOUT_BUTTON_TARGETS.productsNotebookSetAddButton]:
+        "Remove Notebook set",
+    }),
 });
 
 export function resolveButtonEffects(activeSeeds = []) {

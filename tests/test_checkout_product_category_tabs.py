@@ -104,6 +104,11 @@ BUTTON_LABEL_SEEDED_CASES = {
     "accessible_name": "Remove Notebook set",
     "aria_label": None,
   },
+  "checkout-co-sem-032": {
+    "visible_text": "Add Notebook set",
+    "accessible_name": "Remove Notebook set",
+    "aria_label": "Remove Notebook set",
+  },
 }
 VALID_ADDRESS_VALUES = {
   "address-full-name": "Jordan Lee",
