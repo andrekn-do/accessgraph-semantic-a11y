@@ -137,6 +137,11 @@ WIDGET_LABEL_SEEDED_CASES = {
     "accessible_name": "Fishing supplies",
     "aria_label": None,
   },
+  "checkout-co-sem-037": {
+    "visible_text": "Stationery",
+    "accessible_name": "Stationery",
+    "aria_label": None,
+  },
 }
 VALID_ADDRESS_VALUES = {
   "address-full-name": "Jordan Lee",
@@ -459,12 +464,16 @@ def test_checkout_widget_label_case_updates_category_tab_label_only():
     desk_panel_text = (await desk_panel.text_content()) or ""
     assert "Desk lamp" in desk_panel_text
     assert "Cable organizer" in desk_panel_text
-    assert "Fishing supplies" not in desk_panel_text
+    assert expected_visible_text not in desk_panel_text
 
     assert ((await office_tab.text_content()) or "").strip() == "Office supplies"
     assert await office_tab.get_attribute("aria-label") is None
     assert await page.get_by_role("tab", name="Office supplies").is_visible()
     assert "Notebook set" in ((await office_panel.text_content()) or "")
+    assert "Stationery" in (
+      (await page.locator('[data-testid="product-prod-notebook-set"]').text_content())
+      or ""
+    )
 
     await office_tab.click()
     await _assert_tab_state(

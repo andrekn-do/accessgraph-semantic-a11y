@@ -2128,6 +2128,70 @@
                                                 }
                                             ],
                          "validation_approach":  "Run the Checkout co-sem-036 focused acquisition, inspect widget evidence on the Products state, build widget-label-purpose-mismatch candidates, and match the Desk accessories tab candidate with visible and accessible name Fishing supplies while aria-controls remains desk-accessories-panel."
+                     },
+                     {
+                         "why_semantic":  "The label Stationery is related to office retail and appears elsewhere in the product catalog, but the unchanged tab still selects the Desk accessories panel containing Desk lamp and Cable organizer.",
+                         "expected_state":  {
+                                                "benchmark_state_ids":  [
+                                                                            "CO-S001"
+                                                                        ],
+                                                "routes":  [
+                                                               "/products"
+                                                           ]
+                                            },
+                         "candidate_type":  "widget-label-purpose-mismatch",
+                         "mutation_targets":  [
+                                                  {
+                                                      "mutation_property":  "visible_text",
+                                                      "subject":  "checkout.products.categoryTabs.deskAccessories"
+                                                  }
+                                              ],
+                         "variant_id":  "co-sem-037",
+                         "seeded_behavior":  "On the Products route, keep the Desk accessories tab role, state, and aria-controls relationship unchanged but change its visible and computed accessible name to Stationery with no aria-label override.",
+                         "expected_candidate":  {
+                                                    "candidate_type":  "widget-label-purpose-mismatch",
+                                                    "selection_reason":  "interactive_widget_with_label_role_or_state_evidence",
+                                                    "type":  "widget-label-purpose-mismatch",
+                                                    "selector_hint":  "[data-testid=\"product-category-tab-desk-accessories\"]",
+                                                    "visible_text":  "Stationery",
+                                                    "accessible_name":  "Stationery"
+                                                },
+                         "baseline_behavior":  "The Products page exposes a selected Desk accessories tab whose visible text and computed accessible name are Desk accessories and whose aria-controls target is desk-accessories-panel.",
+                         "risk_subjectivity":  "low",
+                         "profile":  "checkout-co-sem-037",
+                         "expected_human_judgment":  "violation",
+                         "graph_context_needed":  "not_required",
+                         "expected_evidence":  {
+                                                   "selector_hint":  "[data-testid=\"product-category-tab-desk-accessories\"]",
+                                                   "attributes":  {
+                                                                      "tag":  "button",
+                                                                      "role":  "tab",
+                                                                      "text":  "Stationery",
+                                                                      "accessible_name":  "Stationery",
+                                                                      "aria_controls":  "desk-accessories-panel",
+                                                                      "aria_selected":  "true"
+                                                                  },
+                                                   "bucket":  "buttons",
+                                                   "primary_evidence_key":  "widget",
+                                                   "context":  {
+                                                                   "controlled_panel":  "desk-accessories-panel",
+                                                                   "controlled_panel_content":  "Desk lamp; Cable organizer",
+                                                                   "data_testid":  "product-category-tab-desk-accessories"
+                                                               }
+                                               },
+                         "app":  "checkout-flow",
+                         "workflow_state":  "CO-S001 /products Products",
+                         "wcag_wai_basis":  [
+                                                {
+                                                    "url":  "https://www.w3.org/WAI/WCAG22/Understanding/headings-and-labels",
+                                                    "criterion":  "2.4.6 Headings and Labels"
+                                                },
+                                                {
+                                                    "url":  "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value",
+                                                    "criterion":  "4.1.2 Name, Role, Value"
+                                                }
+                                            ],
+                         "validation_approach":  "Run the Checkout co-sem-037 focused acquisition, inspect widget evidence on the Products state, build widget-label-purpose-mismatch candidates, and match the Desk accessories tab candidate with visible and accessible name Stationery while aria-controls remains desk-accessories-panel."
                      }
                  ],
     "description":  "Developer fixture registry for the standalone Checkout benchmark foundation. These pilot fixtures are not accepted dataset cases.",
@@ -2660,6 +2724,22 @@
                                       "individual_seed_activation_role":  "debugging_and_focused_validation",
                                       "seed_ids":  [
                                                        "co-sem-036"
+                                                   ],
+                                      "intended_use":  "implemented_dataset_case_not_accepted",
+                                      "preserves_workflow_routes":  true,
+                                      "app":  "checkout-flow",
+                                      "status":  "implemented",
+                                      "planned_seed_count":  1
+                                  },
+                                  {
+                                      "desired_activation":  "benchmark_runner_profile",
+                                      "current_activation_status":  "focused_runner_runtime_profile_injection_supported",
+                                      "description":  "Single-case Checkout profile for implemented dataset case co-sem-037.",
+                                      "configuration_id":  "checkout-co-sem-037",
+                                      "baseline_configuration":  "clean",
+                                      "individual_seed_activation_role":  "debugging_and_focused_validation",
+                                      "seed_ids":  [
+                                                       "co-sem-037"
                                                    ],
                                       "intended_use":  "implemented_dataset_case_not_accepted",
                                       "preserves_workflow_routes":  true,

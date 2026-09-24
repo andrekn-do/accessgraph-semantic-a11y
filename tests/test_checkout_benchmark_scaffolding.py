@@ -268,6 +268,15 @@ IMPLEMENTED_DATASET_CASES = {
       }
     },
   },
+  "checkout-co-sem-037": {
+    "seed_ids": ["co-sem-037"],
+    "product_effects": {},
+    "widget_effects": {
+      "widgetTextOverrides": {
+        "checkout.products.categoryTabs.deskAccessories": "Stationery"
+      }
+    },
+  },
 }
 IMPLEMENTED_DATASET_PROFILE_IDS = list(IMPLEMENTED_DATASET_CASES)
 IMPLEMENTED_DATASET_SEED_IDS = [

@@ -34,6 +34,7 @@ export const CHECKOUT_BENCHMARK_SEEDS = Object.freeze({
   notebookSetAddButtonTextSubmit: "co-sem-034",
   notebookSetAddButtonTextAddCableOrganizer: "co-sem-035",
   deskAccessoriesTabTextFishingSupplies: "co-sem-036",
+  deskAccessoriesTabTextStationery: "co-sem-037",
 });
 
 export const CHECKOUT_BENCHMARK_SEED_IDS = Object.freeze(
