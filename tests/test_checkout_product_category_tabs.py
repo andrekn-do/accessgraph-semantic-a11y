@@ -46,6 +46,12 @@ BUTTON_LABEL_BASELINE_PROFILES = (
   "checkout-unknown-profile",
   "checkout-co-sem-006",
 )
+WIDGET_LABEL_BASELINE_PROFILES = (
+  None,
+  "checkout-clean-v1",
+  "checkout-unknown-profile",
+  "checkout-co-sem-006",
+)
 LINK_TEXT_SEEDED_CASES = {
   "checkout-co-sem-020": {
     "visible_text": "Weather forecast",
@@ -122,6 +128,13 @@ BUTTON_LABEL_SEEDED_CASES = {
   "checkout-co-sem-035": {
     "visible_text": "Add Cable organizer",
     "accessible_name": "Add Cable organizer",
+    "aria_label": None,
+  },
+}
+WIDGET_LABEL_SEEDED_CASES = {
+  "checkout-co-sem-036": {
+    "visible_text": "Fishing supplies",
+    "accessible_name": "Fishing supplies",
     "aria_label": None,
   },
 }
@@ -406,6 +419,97 @@ def test_checkout_product_category_tabs_are_accessible_and_preserve_products():
     )
 
   asyncio.run(_with_checkout_page(run))
+
+
+def test_checkout_widget_label_case_updates_category_tab_label_only():
+  async def assert_category_tab_state(
+    page,
+    *,
+    expected_accessible_name: str,
+    expected_aria_label: str | None,
+    expected_visible_text: str,
+  ):
+    target_tab = page.locator('[data-testid="product-category-tab-desk-accessories"]')
+    office_tab = page.locator('[data-testid="product-category-tab-office-supplies"]')
+    desk_panel = page.locator("#desk-accessories-panel")
+    office_panel = page.locator("#office-supplies-panel")
+
+    assert await page.locator("h1", has_text="Products").is_visible()
+    assert await target_tab.evaluate("node => node.tagName.toLowerCase()") == "button"
+    assert await target_tab.get_attribute("type") == "button"
+    assert await target_tab.get_attribute("role") == "tab"
+    assert await target_tab.get_attribute("id") == "desk-accessories-tab"
+    assert await target_tab.get_attribute("aria-controls") == "desk-accessories-panel"
+    assert await target_tab.get_attribute("aria-label") == expected_aria_label
+    assert ((await target_tab.text_content()) or "").strip() == expected_visible_text
+    assert await page.get_by_role("tab", name=expected_accessible_name).is_visible()
+    assert await page.get_by_role(
+      "tabpanel",
+      name=expected_accessible_name,
+    ).is_visible()
+
+    await _assert_tab_state(
+      page,
+      selected_tab_id="desk-accessories-tab",
+      inactive_tab_id="office-supplies-tab",
+    )
+    assert await desk_panel.get_attribute("role") == "tabpanel"
+    assert await desk_panel.get_attribute("aria-labelledby") == "desk-accessories-tab"
+    assert await desk_panel.is_visible()
+    desk_panel_text = (await desk_panel.text_content()) or ""
+    assert "Desk lamp" in desk_panel_text
+    assert "Cable organizer" in desk_panel_text
+    assert "Fishing supplies" not in desk_panel_text
+
+    assert ((await office_tab.text_content()) or "").strip() == "Office supplies"
+    assert await office_tab.get_attribute("aria-label") is None
+    assert await page.get_by_role("tab", name="Office supplies").is_visible()
+    assert "Notebook set" in ((await office_panel.text_content()) or "")
+
+    await office_tab.click()
+    await _assert_tab_state(
+      page,
+      selected_tab_id="office-supplies-tab",
+      inactive_tab_id="desk-accessories-tab",
+    )
+    assert not await desk_panel.is_visible()
+    assert await office_panel.is_visible()
+
+    await target_tab.click()
+    await _assert_tab_state(
+      page,
+      selected_tab_id="desk-accessories-tab",
+      inactive_tab_id="office-supplies-tab",
+    )
+    assert await desk_panel.is_visible()
+    assert "Desk lamp" in ((await desk_panel.text_content()) or "")
+    assert "Cable organizer" in ((await desk_panel.text_content()) or "")
+
+  for profile in WIDGET_LABEL_BASELINE_PROFILES:
+    asyncio.run(
+      _with_checkout_page(
+        lambda page: assert_category_tab_state(
+          page,
+          expected_accessible_name="Desk accessories",
+          expected_aria_label=None,
+          expected_visible_text="Desk accessories",
+        ),
+        profile=profile,
+      )
+    )
+
+  for profile, expected in WIDGET_LABEL_SEEDED_CASES.items():
+    asyncio.run(
+      _with_checkout_page(
+        lambda page, expected=expected: assert_category_tab_state(
+          page,
+          expected_accessible_name=expected["accessible_name"],
+          expected_aria_label=expected["aria_label"],
+          expected_visible_text=expected["visible_text"],
+        ),
+        profile=profile,
+      )
+    )
 
 
 def test_checkout_products_exposes_controlled_returns_support_link():

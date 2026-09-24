@@ -20,6 +20,7 @@ export function ProductsPage({
   linkEffects = {},
   localLanguageEffects = {},
   productEffects = {},
+  widgetEffects = {},
   onAdd,
 }) {
   const productsContent = productEffects.productsContentOverrides ?? {};
@@ -40,6 +41,7 @@ export function ProductsPage({
         buttonEffects={buttonEffects}
         localLanguageEffects={localLanguageEffects}
         productEffects={productEffects}
+        widgetEffects={widgetEffects}
         onAdd={onAdd}
       />
       <aside

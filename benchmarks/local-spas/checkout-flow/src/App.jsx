@@ -22,6 +22,7 @@ import { resolveCartEffects } from "./benchmark/effects/cartEffects.js";
 import { resolveLocalLanguageEffects } from "./benchmark/effects/localLanguageEffects.js";
 import { resolveLinkEffects } from "./benchmark/effects/linkEffects.js";
 import { resolveProductsEffects } from "./benchmark/effects/productsEffects.js";
+import { resolveWidgetEffects } from "./benchmark/effects/widgetEffects.js";
 import { getActiveSeeds } from "./benchmark/profiles.js";
 import {
   addProduct,
@@ -65,6 +66,10 @@ export default function App() {
   );
   const linkEffects = useMemo(
     () => resolveLinkEffects(activeSeeds),
+    [activeSeeds],
+  );
+  const widgetEffects = useMemo(
+    () => resolveWidgetEffects(activeSeeds),
     [activeSeeds],
   );
   const benchmarkProductsEffects = useMemo(
@@ -356,6 +361,7 @@ export default function App() {
             linkEffects={linkEffects}
             localLanguageEffects={localLanguageEffects}
             productEffects={productsEffects}
+            widgetEffects={widgetEffects}
             onAdd={handleAddProduct}
           />
         )}

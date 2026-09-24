@@ -259,6 +259,15 @@ IMPLEMENTED_DATASET_CASES = {
     },
     "product_effects": {},
   },
+  "checkout-co-sem-036": {
+    "seed_ids": ["co-sem-036"],
+    "product_effects": {},
+    "widget_effects": {
+      "widgetTextOverrides": {
+        "checkout.products.categoryTabs.deskAccessories": "Fishing supplies"
+      }
+    },
+  },
 }
 IMPLEMENTED_DATASET_PROFILE_IDS = list(IMPLEMENTED_DATASET_CASES)
 IMPLEMENTED_DATASET_SEED_IDS = [
@@ -319,6 +328,7 @@ def _node_payload() -> dict:
     const paymentEffects = await import({json.dumps((CHECKOUT_SRC_ROOT / "benchmark" / "effects" / "paymentEffects.js").as_uri())});
     const productsEffects = await import({json.dumps((CHECKOUT_SRC_ROOT / "benchmark" / "effects" / "productsEffects.js").as_uri())});
     const reviewEffects = await import({json.dumps((CHECKOUT_SRC_ROOT / "benchmark" / "effects" / "reviewEffects.js").as_uri())});
+    const widgetEffects = await import({json.dumps((CHECKOUT_SRC_ROOT / "benchmark" / "effects" / "widgetEffects.js").as_uri())});
 
     const pilotActiveSeeds = profiles.getActiveSeeds(profiles.CHECKOUT_PILOT_PROFILE);
     const hardActiveSeeds = profiles.getActiveSeeds(profiles.CHECKOUT_HARD_PILOT_PROFILE);
@@ -333,6 +343,7 @@ def _node_payload() -> dict:
       paymentEffects: paymentEffects.resolvePaymentEffects(activeSeeds),
       productEffects: productsEffects.resolveProductsEffects(activeSeeds),
       reviewEffects: reviewEffects.resolveReviewEffects(activeSeeds),
+      widgetEffects: widgetEffects.resolveWidgetEffects(activeSeeds),
     }});
     const implementedProfiles = Object.fromEntries(
       implementedProfileIds.map((profileId) => {{
@@ -441,6 +452,15 @@ def _node_payload() -> dict:
       ),
       pilotReviewEffects: reviewEffects.resolveReviewEffects(pilotActiveSeeds),
       hardReviewEffects: reviewEffects.resolveReviewEffects(hardActiveSeeds),
+      noProfileWidgetEffects: widgetEffects.resolveWidgetEffects(profiles.getActiveSeeds()),
+      cleanWidgetEffects: widgetEffects.resolveWidgetEffects(
+        profiles.getActiveSeeds(profiles.CHECKOUT_CLEAN_PROFILE)
+      ),
+      unknownWidgetEffects: widgetEffects.resolveWidgetEffects(
+        profiles.getActiveSeeds("checkout-unknown-profile")
+      ),
+      pilotWidgetEffects: widgetEffects.resolveWidgetEffects(pilotActiveSeeds),
+      hardWidgetEffects: widgetEffects.resolveWidgetEffects(hardActiveSeeds),
     }}));
   """
   completed = subprocess.run(
@@ -483,6 +503,7 @@ def _testid_is_represented(test_id: str, source_text: str) -> bool:
     return True
   dynamic_prefixes = {
     "product-add-": "product-add-${product.id}",
+    "product-category-tab-": "product-category-tab-${category.id}",
     "product-image-": "product-image-${product.id}",
     "cart-quantity-": "cart-quantity-${item.id}",
   }
@@ -554,6 +575,9 @@ def test_effect_resolvers_keep_clean_and_unknown_profiles_unmutated():
   assert payload["noProfileReviewEffects"] == {}
   assert payload["cleanReviewEffects"] == {}
   assert payload["unknownReviewEffects"] == {}
+  assert payload["noProfileWidgetEffects"] == {}
+  assert payload["cleanWidgetEffects"] == {}
+  assert payload["unknownWidgetEffects"] == {}
   assert payload["noProfileLocalLanguageEffects"] == {}
   assert payload["cleanLocalLanguageEffects"] == {}
   assert payload["unknownLocalLanguageEffects"] == {}
@@ -568,6 +592,7 @@ def test_effect_resolvers_keep_clean_and_unknown_profiles_unmutated():
   assert payload["pilotAppEffects"] == default_app_effects
   assert payload["pilotPaymentEffects"] == {}
   assert payload["pilotReviewEffects"] == {}
+  assert payload["pilotWidgetEffects"] == {}
   assert payload["hardAddressEffects"] == {
     "suppressPostalCodeValidationText": True
   }
@@ -581,6 +606,7 @@ def test_effect_resolvers_keep_clean_and_unknown_profiles_unmutated():
     "cardNumberBeforeCardholderFocus": True
   }
   assert payload["hardReviewEffects"] == {}
+  assert payload["hardWidgetEffects"] == {}
 
   for profile_id, expected_case in IMPLEMENTED_DATASET_CASES.items():
     profile_payload = payload["implementedProfiles"][profile_id]
@@ -606,6 +632,10 @@ def test_effect_resolvers_keep_clean_and_unknown_profiles_unmutated():
       {},
     )
     assert profile_payload["paymentEffects"] == {}
+    assert profile_payload["widgetEffects"] == expected_case.get(
+      "widget_effects",
+      {},
+    )
     if "product_effects" in expected_case:
       assert profile_payload["productEffects"] == expected_case["product_effects"]
     else:
@@ -626,6 +656,7 @@ def test_checkout_subject_inventory_is_unique_and_maps_to_dom_testids():
     "checkout.page.root",
     "checkout.products.description",
     "checkout.products.cartSummary",
+    "checkout.products.categoryTabs.deskAccessories",
     "checkout.cart.description",
     "checkout.products.deskLamp.image",
     "checkout.products.deskLamp.addButton",

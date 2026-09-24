@@ -6,6 +6,11 @@ import {
   getLocalLangOverride,
 } from "../benchmark/effects/localLanguageEffects.js";
 import { resolveProductsEffects } from "../benchmark/effects/productsEffects.js";
+import {
+  CHECKOUT_WIDGET_TARGETS,
+  getWidgetAccessibleNameOverride,
+  getWidgetTextOverride,
+} from "../benchmark/effects/widgetEffects.js";
 import { ProductCard } from "./ProductCard.jsx";
 
 const PRODUCT_CATEGORY_TABS = [
@@ -23,12 +28,17 @@ const PRODUCT_CATEGORY_TABS = [
   },
 ];
 
+const PRODUCT_CATEGORY_WIDGET_TARGETS = Object.freeze({
+  "desk-accessories": CHECKOUT_WIDGET_TARGETS.productsDeskAccessoriesCategoryTab,
+});
+
 export function ProductList({
   cartItems,
   activeSeeds = [],
   buttonEffects = {},
   localLanguageEffects = {},
   productEffects = null,
+  widgetEffects = {},
   onAdd,
 }) {
   const [selectedCategoryId, setSelectedCategoryId] = useState(
@@ -129,6 +139,13 @@ export function ProductList({
             const isSelected = category.id === selectedCategoryId;
             const tabId = `${category.id}-tab`;
             const panelId = `${category.id}-panel`;
+            const widgetTargetId = PRODUCT_CATEGORY_WIDGET_TARGETS[category.id];
+            const visibleLabel =
+              getWidgetTextOverride(widgetEffects, widgetTargetId) ??
+              categoryCopy.label ??
+              category.label;
+            const accessibleName =
+              getWidgetAccessibleNameOverride(widgetEffects, widgetTargetId);
 
             return (
               <button
@@ -144,6 +161,7 @@ export function ProductList({
                 }
                 role="tab"
                 id={tabId}
+                aria-label={accessibleName}
                 aria-selected={isSelected ? "true" : "false"}
                 aria-controls={panelId}
                 tabIndex={isSelected ? 0 : -1}
@@ -151,7 +169,7 @@ export function ProductList({
                 onClick={() => activateCategory(category.id)}
                 onKeyDown={handleTabKeyDown}
               >
-                {categoryCopy.label ?? category.label}
+                {visibleLabel}
               </button>
             );
           })}

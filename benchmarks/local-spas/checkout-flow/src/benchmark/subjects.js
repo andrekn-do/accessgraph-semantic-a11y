@@ -33,6 +33,11 @@ export const CHECKOUT_SUBJECTS = Object.freeze({
     "cart-summary",
     "Products page compact cart-summary component.",
   ),
+  productsDeskAccessoriesCategoryTab: subject(
+    "checkout.products.categoryTabs.deskAccessories",
+    "product-category-tab-desk-accessories",
+    "Desk accessories category tab that controls the desk accessories panel.",
+  ),
   supportReturns: subject(
     "checkout.support.returns",
     "support-returns",
