@@ -31,6 +31,7 @@ export const CHECKOUT_BENCHMARK_SEEDS = Object.freeze({
   notebookSetAddButtonTextRemove: "co-sem-031",
   notebookSetAddButtonAccessibleNameRemove: "co-sem-032",
   notebookSetAddButtonTextRemoveAccessibleNameAdd: "co-sem-033",
+  notebookSetAddButtonTextSubmit: "co-sem-034",
 });
 
 export const CHECKOUT_BENCHMARK_SEED_IDS = Object.freeze(
