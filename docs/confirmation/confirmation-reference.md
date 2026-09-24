@@ -30,3 +30,7 @@ A vision smoke over `co-sem-011`-`co-sem-019` showed strong model sensitivity. W
 ### Link-text judgment smoke
 
 A GPT-5.4 vision smoke over `co-sem-020`-`co-sem-027` judged all eight implemented link-text mismatch cases as violations. Deterministic candidate recovery, source and destination evidence, state screenshots, and parsing were sound. The smoke covered unrelated and related wrong labels, accessible-name-only mismatches, visible-text mismatches with correct accessible names, generic `Click here` text, and the controlled cross-origin destination case. For `co-sem-027`, saved destination-state evidence for `Returns and refunds` was available directly in the isolated candidate context, so no graph-context escalation or candidate-time network fetch was required. No benchmark seed or evidence changes are indicated by these results.
+
+### Button-label judgment smoke
+
+A GPT-5.4 vision smoke over `co-sem-028`-`co-sem-035` judged all eight implemented button-label mismatch cases as violations. Deterministic candidate recovery, Notebook-set target evidence, visible/accessibility-name relationships, state screenshots, and parsing were sound. The smoke covered unrelated labels, opposite-action labels, accessible-name-only mismatches, wrong-visible/correct-accessible cases, generic `Submit`, and the wrong-object `Add Cable organizer` case. No benchmark seed or evidence changes are indicated by these results.
