@@ -211,6 +211,15 @@ IMPLEMENTED_DATASET_CASES = {
     },
     "product_effects": {},
   },
+  "checkout-co-sem-031": {
+    "seed_ids": ["co-sem-031"],
+    "button_effects": {
+      "buttonTextOverrides": {
+        "checkout.products.notebookSet.addButton": "Remove Notebook set"
+      }
+    },
+    "product_effects": {},
+  },
 }
 IMPLEMENTED_DATASET_PROFILE_IDS = list(IMPLEMENTED_DATASET_CASES)
 IMPLEMENTED_DATASET_SEED_IDS = [
