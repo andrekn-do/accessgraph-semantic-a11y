@@ -17,7 +17,13 @@ const WIDGET_TEXT_OVERRIDES_BY_SEED = Object.freeze({
     }),
 });
 
-const WIDGET_ACCESSIBLE_NAME_OVERRIDES_BY_SEED = Object.freeze({});
+const WIDGET_ACCESSIBLE_NAME_OVERRIDES_BY_SEED = Object.freeze({
+  [CHECKOUT_BENCHMARK_SEEDS.deskAccessoriesTabAccessibleNameFishingSupplies]:
+    Object.freeze({
+      [CHECKOUT_WIDGET_TARGETS.productsDeskAccessoriesCategoryTab]:
+        "Fishing supplies",
+    }),
+});
 
 export function resolveWidgetEffects(activeSeeds = []) {
   const widgetAccessibleNameOverrides = {};

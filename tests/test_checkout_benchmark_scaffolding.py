@@ -277,6 +277,15 @@ IMPLEMENTED_DATASET_CASES = {
       }
     },
   },
+  "checkout-co-sem-038": {
+    "seed_ids": ["co-sem-038"],
+    "product_effects": {},
+    "widget_effects": {
+      "widgetAccessibleNameOverrides": {
+        "checkout.products.categoryTabs.deskAccessories": "Fishing supplies"
+      }
+    },
+  },
 }
 IMPLEMENTED_DATASET_PROFILE_IDS = list(IMPLEMENTED_DATASET_CASES)
 IMPLEMENTED_DATASET_SEED_IDS = [
