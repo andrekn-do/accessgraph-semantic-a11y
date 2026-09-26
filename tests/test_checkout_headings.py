@@ -35,6 +35,7 @@ FEATURED_PRODUCTS_HEADING_BASELINE_PROFILES = (
 )
 FEATURED_PRODUCTS_HEADING_CASES = {
   "checkout-co-sem-043": "Details",
+  "checkout-co-sem-044": "Order summary",
 }
 
 
