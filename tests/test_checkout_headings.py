@@ -27,6 +27,15 @@ PRODUCTS_PAGE_HEADING_CASES = {
   "checkout-co-sem-041": "Payment details",
   "checkout-co-sem-042": "Fishing techniques",
 }
+FEATURED_PRODUCTS_HEADING_BASELINE_PROFILES = (
+  None,
+  "checkout-clean-v1",
+  "checkout-unknown-profile",
+  "checkout-co-sem-006",
+)
+FEATURED_PRODUCTS_HEADING_CASES = {
+  "checkout-co-sem-043": "Details",
+}
 
 
 def _find_free_port() -> int:
@@ -155,6 +164,53 @@ async def _assert_products_heading_state(page, *, expected_h1: str) -> None:
   ).is_visible()
 
 
+async def _assert_featured_products_heading_state(
+  page,
+  *,
+  expected_h2: str,
+) -> None:
+  h1 = page.locator("main h1")
+  h2 = page.locator("#product-list-heading")
+  product_region = page.locator('[data-testid="products-list-region"]')
+  route_text = (await page.locator('[data-testid="route-products"]').inner_text()) or ""
+
+  assert await page.title() == PRODUCTS_TITLE
+  assert (await h1.text_content() or "").strip() == "Products"
+  assert await h1.evaluate("node => node.tagName.toLowerCase()") == "h1"
+  assert await page.get_by_role(
+    "heading",
+    level=1,
+    name="Products",
+    exact=True,
+  ).is_visible()
+  assert (await h2.text_content() or "").strip() == expected_h2
+  assert await h2.evaluate("node => node.tagName.toLowerCase()") == "h2"
+  assert await h2.get_attribute("role") is None
+  assert await h2.get_attribute("aria-label") is None
+  assert await h2.get_attribute("aria-labelledby") is None
+  assert await product_region.get_attribute("aria-labelledby") == "product-list-heading"
+  assert await page.get_by_role(
+    "heading",
+    level=2,
+    name=expected_h2,
+    exact=True,
+  ).is_visible()
+  assert await page.get_by_role("region", name=expected_h2, exact=True).is_visible()
+  assert page.url.endswith("/products")
+
+  assert "Browse featured products and update the cart summary." in route_text
+  assert "Browse by category" in route_text
+  assert "Desk lamp" in route_text
+  assert "Notebook set" in route_text
+  assert "Cable organizer" in route_text
+  assert await page.get_by_role(
+    "heading",
+    level=3,
+    name="Browse by category",
+    exact=True,
+  ).is_visible()
+
+
 def test_checkout_products_page_heading_baseline_profiles():
   for profile in HEADING_BASELINE_PROFILES:
     asyncio.run(
@@ -162,6 +218,19 @@ def test_checkout_products_page_heading_baseline_profiles():
         lambda page: _assert_products_heading_state(
           page,
           expected_h1="Products",
+        ),
+        profile=profile,
+      )
+    )
+
+
+def test_checkout_featured_products_heading_baseline_profiles():
+  for profile in FEATURED_PRODUCTS_HEADING_BASELINE_PROFILES:
+    asyncio.run(
+      _with_checkout_page(
+        lambda page: _assert_featured_products_heading_state(
+          page,
+          expected_h2="Featured products",
         ),
         profile=profile,
       )
@@ -179,6 +248,23 @@ def test_checkout_products_page_heading_cases_update_h1_only():
         lambda page, expected_heading=expected_heading: assert_seeded_heading(
           page,
           expected_h1=expected_heading,
+        ),
+        profile=profile,
+      )
+    )
+
+
+def test_checkout_featured_products_heading_case_updates_h2_only():
+  async def assert_seeded_heading(page, *, expected_h2: str):
+    await _assert_featured_products_heading_state(page, expected_h2=expected_h2)
+    assert await page.locator("#product-list-heading", has_text="Featured products").count() == 0
+
+  for profile, expected_heading in FEATURED_PRODUCTS_HEADING_CASES.items():
+    asyncio.run(
+      _with_checkout_page(
+        lambda page, expected_heading=expected_heading: assert_seeded_heading(
+          page,
+          expected_h2=expected_heading,
         ),
         profile=profile,
       )

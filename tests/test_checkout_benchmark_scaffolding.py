@@ -325,6 +325,15 @@ IMPLEMENTED_DATASET_CASES = {
     },
     "product_effects": {},
   },
+  "checkout-co-sem-043": {
+    "seed_ids": ["co-sem-043"],
+    "heading_effects": {
+      "headingTextOverrides": {
+        "checkout.products.featuredProductsHeading": "Details"
+      }
+    },
+    "product_effects": {},
+  },
 }
 IMPLEMENTED_DATASET_PROFILE_IDS = list(IMPLEMENTED_DATASET_CASES)
 IMPLEMENTED_DATASET_SEED_IDS = [
@@ -732,6 +741,7 @@ def test_checkout_subject_inventory_is_unique_and_maps_to_dom_testids():
   required_subject_ids = {
     "checkout.page.root",
     "checkout.products.pageHeading",
+    "checkout.products.featuredProductsHeading",
     "checkout.products.description",
     "checkout.products.cartSummary",
     "checkout.products.categoryTabs.deskAccessories",

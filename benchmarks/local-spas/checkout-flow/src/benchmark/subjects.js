@@ -33,6 +33,11 @@ export const CHECKOUT_SUBJECTS = Object.freeze({
     "",
     "Products route h1 heading.",
   ),
+  productsFeaturedProductsHeading: subject(
+    "checkout.products.featuredProductsHeading",
+    "",
+    "Featured products section h2 heading.",
+  ),
   productsCartSummary: subject(
     "checkout.products.cartSummary",
     "cart-summary",

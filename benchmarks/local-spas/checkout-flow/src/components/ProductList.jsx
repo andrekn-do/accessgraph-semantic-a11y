@@ -2,6 +2,10 @@ import { useRef, useState } from "react";
 import { PRODUCTS } from "../data/fixtures.js";
 import { getProductQuantity } from "../state/cartStore.js";
 import {
+  CHECKOUT_HEADING_TARGETS,
+  getHeadingTextOverride,
+} from "../benchmark/effects/headingEffects.js";
+import {
   CHECKOUT_LOCAL_LANGUAGE_TARGETS,
   getLocalLangOverride,
 } from "../benchmark/effects/localLanguageEffects.js";
@@ -36,6 +40,7 @@ export function ProductList({
   cartItems,
   activeSeeds = [],
   buttonEffects = {},
+  headingEffects = {},
   localLanguageEffects = {},
   productEffects = null,
   widgetEffects = {},
@@ -52,6 +57,13 @@ export function ProductList({
   const listCopy = productsContent.list ?? {};
   const categoryCopyById = productsContent.categories ?? {};
   const productCopyById = productsContent.products ?? {};
+  const productsListHeading =
+    getHeadingTextOverride(
+      headingEffects,
+      CHECKOUT_HEADING_TARGETS.productsFeaturedProductsHeading,
+    ) ??
+    listCopy.heading ??
+    "Featured products";
   const productsDescriptionLang = getLocalLangOverride(
     localLanguageEffects,
     CHECKOUT_LOCAL_LANGUAGE_TARGETS.productsDescription,
@@ -108,9 +120,7 @@ export function ProductList({
       data-testid="products-list-region"
     >
       <div className="section-heading">
-        <h2 id="product-list-heading">
-          {listCopy.heading ?? "Featured products"}
-        </h2>
+        <h2 id="product-list-heading">{productsListHeading}</h2>
         <p
           id="products-description"
           data-testid="products-description"

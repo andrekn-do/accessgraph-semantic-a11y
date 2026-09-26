@@ -2509,6 +2509,70 @@
                                                 }
                                             ],
                          "validation_approach":  "Run the Checkout co-sem-042 focused acquisition, inspect heading evidence on the Products state, build heading-not-descriptive candidates, and match the Products page h1 candidate with visible and accessible name Fishing techniques while the document title remains Products."
+                     },
+                     {
+                         "why_semantic":  "Details is a generic heading that gives too little information about the product catalogue section, whose surrounding content and product cards establish a featured-products browsing purpose.",
+                         "expected_state":  {
+                                                "benchmark_state_ids":  [
+                                                                            "CO-S001"
+                                                                        ],
+                                                "routes":  [
+                                                               "/products"
+                                                           ]
+                                            },
+                         "candidate_type":  "heading-not-descriptive",
+                         "mutation_targets":  [
+                                                  {
+                                                      "mutation_property":  "visible_text",
+                                                      "subject":  "checkout.products.featuredProductsHeading"
+                                                  }
+                                              ],
+                         "variant_id":  "co-sem-043",
+                         "seeded_behavior":  "On the Products route, keep the native h2 element, heading level, product-list section, aria-labelledby relationship, route, document title, and product cards unchanged but change the product-list h2 visible text and natural accessible name to Details. The product-list section accessible name derives from that h2.",
+                         "expected_candidate":  {
+                                                    "candidate_type":  "heading-not-descriptive",
+                                                    "selection_reason":  "heading_with_section_context_evidence",
+                                                    "type":  "heading-not-descriptive",
+                                                    "selector_hint":  "h2#product-list-heading",
+                                                    "tag":  "h2",
+                                                    "level":  2,
+                                                    "text":  "Details",
+                                                    "accessible_name":  "Details"
+                                                },
+                         "baseline_behavior":  "The Products route exposes a product-list section labelled by a native h2 whose visible text and computed accessible name are Featured products while the section contains the product catalogue cards.",
+                         "risk_subjectivity":  "low",
+                         "profile":  "checkout-co-sem-043",
+                         "expected_human_judgment":  "violation",
+                         "graph_context_needed":  "not_required",
+                         "expected_evidence":  {
+                                                   "selector_hint":  "h2#product-list-heading",
+                                                   "attributes":  {
+                                                                      "tag":  "h2",
+                                                                      "text":  "Details",
+                                                                      "level":  2,
+                                                                      "accessible_name":  "Details"
+                                                                  },
+                                                   "bucket":  "headings",
+                                                   "primary_evidence_key":  "heading",
+                                                   "context":  {
+                                                                   "route":  "/products",
+                                                                   "document_title":  "Products | Brightlane Checkout",
+                                                                   "outline_context":  "h1 Products, h2 Details, h3 Browse by category",
+                                                                   "section_selector":  "section[data-testid='products-list-region']",
+                                                                   "section_accessible_name":  "Details",
+                                                                   "section_aria_labelledby":  "product-list-heading",
+                                                                   "section_content_evidence":  "Browse featured products for your workspace; Desk lamp; Notebook set; Cable organizer."
+                                                               }
+                                               },
+                         "app":  "checkout-flow",
+                         "workflow_state":  "CO-S001 /products Products",
+                         "wcag_wai_basis":  [
+                                                {
+                                                    "url":  "https://www.w3.org/WAI/WCAG22/Understanding/headings-and-labels",
+                                                    "criterion":  "2.4.6 Headings and Labels"
+                                                }
+                                            ],
+                         "validation_approach":  "Run the Checkout co-sem-043 focused acquisition, inspect heading evidence on the Products state, build heading-not-descriptive candidates, and match the product-list h2 candidate with visible and accessible name Details while the Products h1 and document title remain Products."
                      }
                  ],
     "description":  "Developer fixture registry for the standalone Checkout benchmark foundation. These pilot fixtures are not accepted dataset cases.",
@@ -3137,6 +3201,22 @@
                                       "individual_seed_activation_role":  "debugging_and_focused_validation",
                                       "seed_ids":  [
                                                        "co-sem-042"
+                                                   ],
+                                      "intended_use":  "implemented_dataset_case_not_accepted",
+                                      "preserves_workflow_routes":  true,
+                                      "app":  "checkout-flow",
+                                      "status":  "implemented",
+                                      "planned_seed_count":  1
+                                  },
+                                  {
+                                      "desired_activation":  "benchmark_runner_profile",
+                                      "current_activation_status":  "focused_runner_runtime_profile_injection_supported",
+                                      "description":  "Single-case Checkout profile for implemented dataset case co-sem-043.",
+                                      "configuration_id":  "checkout-co-sem-043",
+                                      "baseline_configuration":  "clean",
+                                      "individual_seed_activation_role":  "debugging_and_focused_validation",
+                                      "seed_ids":  [
+                                                       "co-sem-043"
                                                    ],
                                       "intended_use":  "implemented_dataset_case_not_accepted",
                                       "preserves_workflow_routes":  true,

@@ -368,6 +368,7 @@ export default function App() {
             cartItems={cartItems}
             activeSeeds={activeSeeds}
             buttonEffects={buttonEffects}
+            headingEffects={headingEffects}
             linkEffects={linkEffects}
             localLanguageEffects={localLanguageEffects}
             productEffects={productsEffects}

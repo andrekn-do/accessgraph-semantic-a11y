@@ -2,6 +2,8 @@ import { CHECKOUT_BENCHMARK_SEEDS } from "../seeds.js";
 
 export const CHECKOUT_HEADING_TARGETS = Object.freeze({
   productsPageHeading: "checkout.products.pageHeading",
+  productsFeaturedProductsHeading:
+    "checkout.products.featuredProductsHeading",
 });
 
 const HEADING_TEXT_OVERRIDES_BY_SEED = Object.freeze({
@@ -13,6 +15,9 @@ const HEADING_TEXT_OVERRIDES_BY_SEED = Object.freeze({
   }),
   [CHECKOUT_BENCHMARK_SEEDS.productsPageHeadingFishingTechniques]: Object.freeze({
     [CHECKOUT_HEADING_TARGETS.productsPageHeading]: "Fishing techniques",
+  }),
+  [CHECKOUT_BENCHMARK_SEEDS.productsFeaturedHeadingDetails]: Object.freeze({
+    [CHECKOUT_HEADING_TARGETS.productsFeaturedProductsHeading]: "Details",
   }),
 });
 

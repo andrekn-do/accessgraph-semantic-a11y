@@ -17,6 +17,7 @@ export function ProductsPage({
   cartItems,
   activeSeeds = [],
   buttonEffects = {},
+  headingEffects = {},
   linkEffects = {},
   localLanguageEffects = {},
   productEffects = {},
@@ -39,6 +40,7 @@ export function ProductsPage({
         cartItems={cartItems}
         activeSeeds={activeSeeds}
         buttonEffects={buttonEffects}
+        headingEffects={headingEffects}
         localLanguageEffects={localLanguageEffects}
         productEffects={productEffects}
         widgetEffects={widgetEffects}
