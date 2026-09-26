@@ -24,6 +24,7 @@ HEADING_BASELINE_PROFILES = (
 )
 PRODUCTS_PAGE_HEADING_CASES = {
   "checkout-co-sem-040": "Information",
+  "checkout-co-sem-041": "Payment details",
 }
 
 
@@ -166,7 +167,7 @@ def test_checkout_products_page_heading_baseline_profiles():
     )
 
 
-def test_checkout_co_sem_040_updates_products_h1_only():
+def test_checkout_products_page_heading_cases_update_h1_only():
   async def assert_seeded_heading(page, *, expected_h1: str):
     await _assert_products_heading_state(page, expected_h1=expected_h1)
     assert await page.locator("main h1", has_text="Products").count() == 0

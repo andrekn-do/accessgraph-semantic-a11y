@@ -307,6 +307,15 @@ IMPLEMENTED_DATASET_CASES = {
     },
     "product_effects": {},
   },
+  "checkout-co-sem-041": {
+    "seed_ids": ["co-sem-041"],
+    "heading_effects": {
+      "headingTextOverrides": {
+        "checkout.products.pageHeading": "Payment details"
+      }
+    },
+    "product_effects": {},
+  },
 }
 IMPLEMENTED_DATASET_PROFILE_IDS = list(IMPLEMENTED_DATASET_CASES)
 IMPLEMENTED_DATASET_SEED_IDS = [
