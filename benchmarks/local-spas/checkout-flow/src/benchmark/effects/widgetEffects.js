@@ -15,6 +15,12 @@ const WIDGET_TEXT_OVERRIDES_BY_SEED = Object.freeze({
     Object.freeze({
       [CHECKOUT_WIDGET_TARGETS.productsDeskAccessoriesCategoryTab]: "Stationery",
     }),
+  [CHECKOUT_BENCHMARK_SEEDS
+    .deskAccessoriesTabTextFishingSuppliesAccessibleNameDeskAccessories]:
+    Object.freeze({
+      [CHECKOUT_WIDGET_TARGETS.productsDeskAccessoriesCategoryTab]:
+        "Fishing supplies",
+    }),
 });
 
 const WIDGET_ACCESSIBLE_NAME_OVERRIDES_BY_SEED = Object.freeze({
@@ -22,6 +28,12 @@ const WIDGET_ACCESSIBLE_NAME_OVERRIDES_BY_SEED = Object.freeze({
     Object.freeze({
       [CHECKOUT_WIDGET_TARGETS.productsDeskAccessoriesCategoryTab]:
         "Fishing supplies",
+    }),
+  [CHECKOUT_BENCHMARK_SEEDS
+    .deskAccessoriesTabTextFishingSuppliesAccessibleNameDeskAccessories]:
+    Object.freeze({
+      [CHECKOUT_WIDGET_TARGETS.productsDeskAccessoriesCategoryTab]:
+        "Desk accessories",
     }),
 });
 

@@ -147,6 +147,11 @@ WIDGET_LABEL_SEEDED_CASES = {
     "accessible_name": "Fishing supplies",
     "aria_label": "Fishing supplies",
   },
+  "checkout-co-sem-039": {
+    "visible_text": "Fishing supplies",
+    "accessible_name": "Desk accessories",
+    "aria_label": "Desk accessories",
+  },
 }
 VALID_ADDRESS_VALUES = {
   "address-full-name": "Jordan Lee",

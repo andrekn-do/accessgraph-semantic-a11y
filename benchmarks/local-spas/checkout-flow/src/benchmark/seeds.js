@@ -36,6 +36,8 @@ export const CHECKOUT_BENCHMARK_SEEDS = Object.freeze({
   deskAccessoriesTabTextFishingSupplies: "co-sem-036",
   deskAccessoriesTabTextStationery: "co-sem-037",
   deskAccessoriesTabAccessibleNameFishingSupplies: "co-sem-038",
+  deskAccessoriesTabTextFishingSuppliesAccessibleNameDeskAccessories:
+    "co-sem-039",
 });
 
 export const CHECKOUT_BENCHMARK_SEED_IDS = Object.freeze(
