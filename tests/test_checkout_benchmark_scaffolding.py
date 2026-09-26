@@ -298,6 +298,15 @@ IMPLEMENTED_DATASET_CASES = {
       }
     },
   },
+  "checkout-co-sem-040": {
+    "seed_ids": ["co-sem-040"],
+    "heading_effects": {
+      "headingTextOverrides": {
+        "checkout.products.pageHeading": "Information"
+      }
+    },
+    "product_effects": {},
+  },
 }
 IMPLEMENTED_DATASET_PROFILE_IDS = list(IMPLEMENTED_DATASET_CASES)
 IMPLEMENTED_DATASET_SEED_IDS = [
@@ -353,6 +362,7 @@ def _node_payload() -> dict:
     const addressEffects = await import({json.dumps((CHECKOUT_SRC_ROOT / "benchmark" / "effects" / "addressEffects.js").as_uri())});
     const buttonEffects = await import({json.dumps((CHECKOUT_SRC_ROOT / "benchmark" / "effects" / "buttonEffects.js").as_uri())});
     const cartEffects = await import({json.dumps((CHECKOUT_SRC_ROOT / "benchmark" / "effects" / "cartEffects.js").as_uri())});
+    const headingEffects = await import({json.dumps((CHECKOUT_SRC_ROOT / "benchmark" / "effects" / "headingEffects.js").as_uri())});
     const linkEffects = await import({json.dumps((CHECKOUT_SRC_ROOT / "benchmark" / "effects" / "linkEffects.js").as_uri())});
     const localLanguageEffects = await import({json.dumps((CHECKOUT_SRC_ROOT / "benchmark" / "effects" / "localLanguageEffects.js").as_uri())});
     const paymentEffects = await import({json.dumps((CHECKOUT_SRC_ROOT / "benchmark" / "effects" / "paymentEffects.js").as_uri())});
@@ -368,6 +378,7 @@ def _node_payload() -> dict:
       addressEffects: addressEffects.resolveAddressEffects(activeSeeds),
       buttonEffects: buttonEffects.resolveButtonEffects(activeSeeds),
       cartEffects: cartEffects.resolveCartEffects(activeSeeds),
+      headingEffects: headingEffects.resolveHeadingEffects(activeSeeds),
       linkEffects: linkEffects.resolveLinkEffects(activeSeeds),
       localLanguageEffects: localLanguageEffects.resolveLocalLanguageEffects(activeSeeds),
       paymentEffects: paymentEffects.resolvePaymentEffects(activeSeeds),
@@ -422,6 +433,7 @@ def _node_payload() -> dict:
       noProfileAddressEffects: addressEffects.resolveAddressEffects(profiles.getActiveSeeds()),
       noProfileButtonEffects: buttonEffects.resolveButtonEffects(profiles.getActiveSeeds()),
       noProfileCartEffects: cartEffects.resolveCartEffects(profiles.getActiveSeeds()),
+      noProfileHeadingEffects: headingEffects.resolveHeadingEffects(profiles.getActiveSeeds()),
       noProfileLinkEffects: linkEffects.resolveLinkEffects(profiles.getActiveSeeds()),
       cleanAddressEffects: addressEffects.resolveAddressEffects(
         profiles.getActiveSeeds(profiles.CHECKOUT_CLEAN_PROFILE)
@@ -430,6 +442,9 @@ def _node_payload() -> dict:
         profiles.getActiveSeeds(profiles.CHECKOUT_CLEAN_PROFILE)
       ),
       cleanCartEffects: cartEffects.resolveCartEffects(
+        profiles.getActiveSeeds(profiles.CHECKOUT_CLEAN_PROFILE)
+      ),
+      cleanHeadingEffects: headingEffects.resolveHeadingEffects(
         profiles.getActiveSeeds(profiles.CHECKOUT_CLEAN_PROFILE)
       ),
       cleanLinkEffects: linkEffects.resolveLinkEffects(
@@ -444,16 +459,21 @@ def _node_payload() -> dict:
       unknownCartEffects: cartEffects.resolveCartEffects(
         profiles.getActiveSeeds("checkout-unknown-profile")
       ),
+      unknownHeadingEffects: headingEffects.resolveHeadingEffects(
+        profiles.getActiveSeeds("checkout-unknown-profile")
+      ),
       unknownLinkEffects: linkEffects.resolveLinkEffects(
         profiles.getActiveSeeds("checkout-unknown-profile")
       ),
       pilotAddressEffects: addressEffects.resolveAddressEffects(pilotActiveSeeds),
       pilotButtonEffects: buttonEffects.resolveButtonEffects(pilotActiveSeeds),
       pilotCartEffects: cartEffects.resolveCartEffects(pilotActiveSeeds),
+      pilotHeadingEffects: headingEffects.resolveHeadingEffects(pilotActiveSeeds),
       pilotLinkEffects: linkEffects.resolveLinkEffects(pilotActiveSeeds),
       hardAddressEffects: addressEffects.resolveAddressEffects(hardActiveSeeds),
       hardButtonEffects: buttonEffects.resolveButtonEffects(hardActiveSeeds),
       hardCartEffects: cartEffects.resolveCartEffects(hardActiveSeeds),
+      hardHeadingEffects: headingEffects.resolveHeadingEffects(hardActiveSeeds),
       hardLinkEffects: linkEffects.resolveLinkEffects(hardActiveSeeds),
       noProfilePaymentEffects: paymentEffects.resolvePaymentEffects(profiles.getActiveSeeds()),
       cleanPaymentEffects: paymentEffects.resolvePaymentEffects(
@@ -587,14 +607,17 @@ def test_effect_resolvers_keep_clean_and_unknown_profiles_unmutated():
   assert payload["noProfileAddressEffects"] == {}
   assert payload["noProfileButtonEffects"] == {}
   assert payload["noProfileCartEffects"] == {}
+  assert payload["noProfileHeadingEffects"] == {}
   assert payload["noProfileLinkEffects"] == {}
   assert payload["cleanAddressEffects"] == {}
   assert payload["cleanButtonEffects"] == {}
   assert payload["cleanCartEffects"] == {}
+  assert payload["cleanHeadingEffects"] == {}
   assert payload["cleanLinkEffects"] == {}
   assert payload["unknownAddressEffects"] == {}
   assert payload["unknownButtonEffects"] == {}
   assert payload["unknownCartEffects"] == {}
+  assert payload["unknownHeadingEffects"] == {}
   assert payload["unknownLinkEffects"] == {}
   assert payload["noProfileProductEffects"] == {}
   assert payload["cleanProductEffects"] == {}
@@ -614,6 +637,7 @@ def test_effect_resolvers_keep_clean_and_unknown_profiles_unmutated():
   assert payload["pilotAddressEffects"] == {"streetAutocomplete": "email"}
   assert payload["pilotButtonEffects"] == {}
   assert payload["pilotCartEffects"] == {}
+  assert payload["pilotHeadingEffects"] == {}
   assert payload["pilotLinkEffects"] == {}
   assert payload["pilotLocalLanguageEffects"] == {}
   assert payload["pilotProductEffects"] == {
@@ -628,6 +652,7 @@ def test_effect_resolvers_keep_clean_and_unknown_profiles_unmutated():
   }
   assert payload["hardButtonEffects"] == {}
   assert payload["hardCartEffects"] == {}
+  assert payload["hardHeadingEffects"] == {}
   assert payload["hardLinkEffects"] == {}
   assert payload["hardLocalLanguageEffects"] == {}
   assert payload["hardAppEffects"] == default_app_effects
@@ -656,6 +681,10 @@ def test_effect_resolvers_keep_clean_and_unknown_profiles_unmutated():
       )
     else:
       assert profile_payload["cartEffects"] == expected_case.get("cart_effects", {})
+    assert profile_payload["headingEffects"] == expected_case.get(
+      "heading_effects",
+      {},
+    )
     assert profile_payload["linkEffects"] == expected_case.get("link_effects", {})
     assert profile_payload["localLanguageEffects"] == expected_case.get(
       "local_language_effects",
@@ -684,6 +713,7 @@ def test_checkout_subject_inventory_is_unique_and_maps_to_dom_testids():
   component_text = _component_source_text()
   required_subject_ids = {
     "checkout.page.root",
+    "checkout.products.pageHeading",
     "checkout.products.description",
     "checkout.products.cartSummary",
     "checkout.products.categoryTabs.deskAccessories",

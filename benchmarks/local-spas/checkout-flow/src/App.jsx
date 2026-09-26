@@ -19,6 +19,11 @@ import {
 } from "./benchmark/effects/appEffects.js";
 import { resolveButtonEffects } from "./benchmark/effects/buttonEffects.js";
 import { resolveCartEffects } from "./benchmark/effects/cartEffects.js";
+import {
+  CHECKOUT_HEADING_TARGETS,
+  getHeadingTextOverride,
+  resolveHeadingEffects,
+} from "./benchmark/effects/headingEffects.js";
 import { resolveLocalLanguageEffects } from "./benchmark/effects/localLanguageEffects.js";
 import { resolveLinkEffects } from "./benchmark/effects/linkEffects.js";
 import { resolveProductsEffects } from "./benchmark/effects/productsEffects.js";
@@ -60,6 +65,10 @@ export default function App() {
     [activeSeeds],
   );
   const cartEffects = useMemo(() => resolveCartEffects(activeSeeds), [activeSeeds]);
+  const headingEffects = useMemo(
+    () => resolveHeadingEffects(activeSeeds),
+    [activeSeeds],
+  );
   const localLanguageEffects = useMemo(
     () => resolveLocalLanguageEffects(activeSeeds),
     [activeSeeds],
@@ -89,6 +98,7 @@ export default function App() {
     [benchmarkProductsEffects, normalProductsCopy],
   );
   const routeCopy = getRouteCopy(routeId, productsEffects, cartEffects);
+  const routeHeading = getRouteHeading(routeId, routeCopy.heading, headingEffects);
   const documentPageTitle = getDocumentPageTitle(routeId, normalProductsCopy);
   const normalRootLang = getNormalRootLang(routeId, productsLanguage);
   const rootLang = resolveRootLangForRoute(appEffects, routeId, normalRootLang);
@@ -307,7 +317,7 @@ export default function App() {
       <main className="main-content" data-testid={`route-${routeId}`}>
         <div className="route-heading">
           <h1 ref={routeHeadingRef} tabIndex="-1">
-            {routeCopy.heading}
+            {routeHeading}
           </h1>
           <p>{routeCopy.summary}</p>
           {routeId === "products" ? (
@@ -406,6 +416,19 @@ function getDocumentPageTitle(routeId, productsCopy) {
   }
 
   return getPageTitle(routeId);
+}
+
+function getRouteHeading(routeId, heading, headingEffects) {
+  const targetId = getRouteHeadingTarget(routeId);
+  return getHeadingTextOverride(headingEffects, targetId) ?? heading;
+}
+
+function getRouteHeadingTarget(routeId) {
+  if (routeId === "products") {
+    return CHECKOUT_HEADING_TARGETS.productsPageHeading;
+  }
+
+  return "";
 }
 
 function getNormalRootLang(routeId, productsLanguage) {

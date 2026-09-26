@@ -1,0 +1,35 @@
+import { CHECKOUT_BENCHMARK_SEEDS } from "../seeds.js";
+
+export const CHECKOUT_HEADING_TARGETS = Object.freeze({
+  productsPageHeading: "checkout.products.pageHeading",
+});
+
+const HEADING_TEXT_OVERRIDES_BY_SEED = Object.freeze({
+  [CHECKOUT_BENCHMARK_SEEDS.productsPageHeadingInformation]: Object.freeze({
+    [CHECKOUT_HEADING_TARGETS.productsPageHeading]: "Information",
+  }),
+});
+
+export function resolveHeadingEffects(activeSeeds = []) {
+  const headingTextOverrides = {};
+
+  for (const seedId of activeSeeds) {
+    const textOverrides = HEADING_TEXT_OVERRIDES_BY_SEED[seedId];
+    if (textOverrides) {
+      Object.assign(headingTextOverrides, textOverrides);
+    }
+  }
+
+  if (Object.keys(headingTextOverrides).length === 0) {
+    return Object.freeze({});
+  }
+
+  return Object.freeze({
+    headingTextOverrides: Object.freeze(headingTextOverrides),
+  });
+}
+
+export function getHeadingTextOverride(headingEffects, targetId) {
+  const headingTextOverrides = headingEffects?.headingTextOverrides ?? {};
+  return headingTextOverrides[targetId] ?? undefined;
+}

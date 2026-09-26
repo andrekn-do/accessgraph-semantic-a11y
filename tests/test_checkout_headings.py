@@ -1,0 +1,183 @@
+from __future__ import annotations
+
+import asyncio
+import socket
+import subprocess
+import time
+from contextlib import closing
+from pathlib import Path
+from urllib.request import urlopen
+
+import pytest
+
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+CHECKOUT_DIR = REPO_ROOT / "benchmarks" / "local-spas" / "checkout-flow"
+CHECKOUT_PROFILE_GLOBAL = "__ACCESSGRAPH_CHECKOUT_PROFILE__"
+VIEWPORT = {"width": 1280, "height": 720}
+PRODUCTS_TITLE = "Products | Brightlane Checkout"
+HEADING_BASELINE_PROFILES = (
+  None,
+  "checkout-clean-v1",
+  "checkout-unknown-profile",
+  "checkout-co-sem-006",
+)
+PRODUCTS_PAGE_HEADING_CASES = {
+  "checkout-co-sem-040": "Information",
+}
+
+
+def _find_free_port() -> int:
+  with closing(socket.socket(socket.AF_INET, socket.SOCK_STREAM)) as sock:
+    sock.bind(("127.0.0.1", 0))
+    return int(sock.getsockname()[1])
+
+
+def _wait_for_url(url: str, *, timeout_seconds: int) -> None:
+  deadline = time.perf_counter() + timeout_seconds
+  last_error: Exception | None = None
+  while time.perf_counter() < deadline:
+    try:
+      with urlopen(url, timeout=1) as response:
+        if response.status == 200:
+          return
+    except Exception as error:
+      last_error = error
+      time.sleep(0.25)
+  raise RuntimeError(f"Timed out waiting for {url}: {last_error}")
+
+
+def _start_vite_dev(*, port: int) -> subprocess.Popen[str]:
+  vite_bin = CHECKOUT_DIR / "node_modules" / "vite" / "bin" / "vite.js"
+  if not vite_bin.exists():
+    pytest.skip(f"Vite executable is unavailable: {vite_bin}")
+  return subprocess.Popen(
+    [
+      "node",
+      str(vite_bin),
+      "--host",
+      "127.0.0.1",
+      "--port",
+      str(port),
+    ],
+    cwd=CHECKOUT_DIR,
+    text=True,
+    stdout=subprocess.PIPE,
+    stderr=subprocess.PIPE,
+  )
+
+
+def _stop_process(process: subprocess.Popen[str]) -> None:
+  if process.poll() is not None:
+    return
+  process.terminate()
+  try:
+    process.wait(timeout=5)
+  except subprocess.TimeoutExpired:
+    process.kill()
+
+
+async def _with_checkout_page(callback, *, profile: str | None = None):
+  playwright = pytest.importorskip("playwright.async_api")
+  port = _find_free_port()
+  server = _start_vite_dev(port=port)
+  manager = None
+  browser = None
+  context = None
+  try:
+    base_url = f"http://127.0.0.1:{port}/"
+    _wait_for_url(base_url, timeout_seconds=20)
+    try:
+      manager = await playwright.async_playwright().start()
+    except Exception as exc:
+      pytest.skip(f"Playwright could not start in this environment: {exc}")
+    try:
+      browser = await manager.chromium.launch(headless=True)
+    except Exception as exc:
+      pytest.skip(f"Playwright Chromium is unavailable: {exc}")
+    context = await browser.new_context(viewport=VIEWPORT)
+    if profile is not None:
+      await context.add_init_script(
+        f"window[{CHECKOUT_PROFILE_GLOBAL!r}] = {profile!r};"
+      )
+    page = await context.new_page()
+    await page.goto(base_url, wait_until="domcontentloaded")
+    await page.wait_for_selector('[data-testid="route-products"]')
+    return await callback(page)
+  finally:
+    if context is not None:
+      await context.close()
+    if browser is not None:
+      await browser.close()
+    if manager is not None:
+      await manager.stop()
+    _stop_process(server)
+
+
+async def _assert_products_heading_state(page, *, expected_h1: str) -> None:
+  h1 = page.locator("main h1")
+  route_text = (await page.locator('[data-testid="route-products"]').inner_text()) or ""
+
+  assert await page.title() == PRODUCTS_TITLE
+  assert (await h1.text_content() or "").strip() == expected_h1
+  assert await h1.evaluate("node => node.tagName.toLowerCase()") == "h1"
+  assert await h1.get_attribute("id") is None
+  assert await h1.get_attribute("role") is None
+  assert await h1.get_attribute("aria-label") is None
+  assert await h1.get_attribute("aria-labelledby") is None
+  assert await page.get_by_role(
+    "heading",
+    level=1,
+    name=expected_h1,
+    exact=True,
+  ).is_visible()
+  assert page.url.endswith("/products")
+
+  assert "Browse featured products and update the cart summary." in route_text
+  assert "Featured products" in route_text
+  assert "Browse by category" in route_text
+  assert "Desk lamp" in route_text
+  assert "Notebook set" in route_text
+  assert "Cable organizer" in route_text
+  assert await page.get_by_role(
+    "heading",
+    level=2,
+    name="Featured products",
+    exact=True,
+  ).is_visible()
+  assert await page.get_by_role(
+    "heading",
+    level=3,
+    name="Browse by category",
+    exact=True,
+  ).is_visible()
+
+
+def test_checkout_products_page_heading_baseline_profiles():
+  for profile in HEADING_BASELINE_PROFILES:
+    asyncio.run(
+      _with_checkout_page(
+        lambda page: _assert_products_heading_state(
+          page,
+          expected_h1="Products",
+        ),
+        profile=profile,
+      )
+    )
+
+
+def test_checkout_co_sem_040_updates_products_h1_only():
+  async def assert_seeded_heading(page, *, expected_h1: str):
+    await _assert_products_heading_state(page, expected_h1=expected_h1)
+    assert await page.locator("main h1", has_text="Products").count() == 0
+
+  for profile, expected_heading in PRODUCTS_PAGE_HEADING_CASES.items():
+    asyncio.run(
+      _with_checkout_page(
+        lambda page, expected_heading=expected_heading: assert_seeded_heading(
+          page,
+          expected_h1=expected_heading,
+        ),
+        profile=profile,
+      )
+    )

@@ -2326,6 +2326,67 @@
                                                 }
                                             ],
                          "validation_approach":  "Run the Checkout co-sem-039 focused acquisition, inspect widget evidence on the Products state, build widget-label-purpose-mismatch candidates, and match the Desk accessories tab candidate with visible text Fishing supplies, aria-label and accessible name Desk accessories, while aria-controls remains desk-accessories-panel."
+                     },
+                     {
+                         "why_semantic":  "Information is too generic to communicate that the current Products route is a product-browsing page, while the surrounding content establishes featured products, category browsing controls, product cards, and the current cart summary.",
+                         "expected_state":  {
+                                                "benchmark_state_ids":  [
+                                                                            "CO-S001"
+                                                                        ],
+                                                "routes":  [
+                                                               "/products"
+                                                           ]
+                                            },
+                         "candidate_type":  "heading-not-descriptive",
+                         "mutation_targets":  [
+                                                  {
+                                                      "mutation_property":  "visible_text",
+                                                      "subject":  "checkout.products.pageHeading"
+                                                  }
+                                              ],
+                         "variant_id":  "co-sem-040",
+                         "seeded_behavior":  "On the Products route, keep the native h1 element, heading level, route, document title, and page content unchanged but change the page h1 visible text and natural accessible name to Information.",
+                         "expected_candidate":  {
+                                                    "candidate_type":  "heading-not-descriptive",
+                                                    "selection_reason":  "heading_with_section_context_evidence",
+                                                    "type":  "heading-not-descriptive",
+                                                    "selector_hint":  "h1:nth-of-type(1)",
+                                                    "tag":  "h1",
+                                                    "level":  1,
+                                                    "text":  "Information",
+                                                    "accessible_name":  "Information"
+                                                },
+                         "baseline_behavior":  "The Products route exposes a native h1 whose visible text and computed accessible name are Products while the page content supports product browsing.",
+                         "risk_subjectivity":  "low",
+                         "profile":  "checkout-co-sem-040",
+                         "expected_human_judgment":  "violation",
+                         "graph_context_needed":  "not_required",
+                         "expected_evidence":  {
+                                                   "selector_hint":  "h1:nth-of-type(1)",
+                                                   "attributes":  {
+                                                                      "tag":  "h1",
+                                                                      "text":  "Information",
+                                                                      "level":  1,
+                                                                      "accessible_name":  "Information"
+                                                                  },
+                                                   "bucket":  "headings",
+                                                   "primary_evidence_key":  "heading",
+                                                   "context":  {
+                                                                   "route":  "/products",
+                                                                   "document_title":  "Products | Brightlane Checkout",
+                                                                   "outline_context":  "h1 Information, h2 Featured products, h3 Browse by category",
+                                                                   "page_purpose_evidence":  "Browse featured products and update the cart summary; Featured products; Desk lamp; Notebook set; Cable organizer."
+                                                               }
+                                               },
+                         "app":  "checkout-flow",
+                         "workflow_state":  "CO-S001 /products Products",
+                         "wcag_wai_basis":  [
+                                                {
+                                                    "url":  "https://www.w3.org/WAI/WCAG22/Understanding/headings-and-labels",
+                                                    "criterion":  "2.4.6 Headings and Labels"
+                                                }
+                                            ],
+                         "validation_approach":  "Run the Checkout co-sem-040 focused acquisition, inspect heading evidence on the Products state, build heading-not-descriptive candidates, and match the Products page h1 candidate with visible and accessible name Information while the document title remains Products."
                      }
                  ],
     "description":  "Developer fixture registry for the standalone Checkout benchmark foundation. These pilot fixtures are not accepted dataset cases.",
@@ -2906,6 +2967,22 @@
                                       "individual_seed_activation_role":  "debugging_and_focused_validation",
                                       "seed_ids":  [
                                                        "co-sem-039"
+                                                   ],
+                                      "intended_use":  "implemented_dataset_case_not_accepted",
+                                      "preserves_workflow_routes":  true,
+                                      "app":  "checkout-flow",
+                                      "status":  "implemented",
+                                      "planned_seed_count":  1
+                                  },
+                                  {
+                                      "desired_activation":  "benchmark_runner_profile",
+                                      "current_activation_status":  "focused_runner_runtime_profile_injection_supported",
+                                      "description":  "Single-case Checkout profile for implemented dataset case co-sem-040.",
+                                      "configuration_id":  "checkout-co-sem-040",
+                                      "baseline_configuration":  "clean",
+                                      "individual_seed_activation_role":  "debugging_and_focused_validation",
+                                      "seed_ids":  [
+                                                       "co-sem-040"
                                                    ],
                                       "intended_use":  "implemented_dataset_case_not_accepted",
                                       "preserves_workflow_routes":  true,
