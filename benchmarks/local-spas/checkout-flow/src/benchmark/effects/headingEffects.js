@@ -11,6 +11,9 @@ const HEADING_TEXT_OVERRIDES_BY_SEED = Object.freeze({
   [CHECKOUT_BENCHMARK_SEEDS.productsPageHeadingPaymentDetails]: Object.freeze({
     [CHECKOUT_HEADING_TARGETS.productsPageHeading]: "Payment details",
   }),
+  [CHECKOUT_BENCHMARK_SEEDS.productsPageHeadingFishingTechniques]: Object.freeze({
+    [CHECKOUT_HEADING_TARGETS.productsPageHeading]: "Fishing techniques",
+  }),
 });
 
 export function resolveHeadingEffects(activeSeeds = []) {

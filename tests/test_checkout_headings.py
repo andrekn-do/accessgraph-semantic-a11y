@@ -25,6 +25,7 @@ HEADING_BASELINE_PROFILES = (
 PRODUCTS_PAGE_HEADING_CASES = {
   "checkout-co-sem-040": "Information",
   "checkout-co-sem-041": "Payment details",
+  "checkout-co-sem-042": "Fishing techniques",
 }
 
 

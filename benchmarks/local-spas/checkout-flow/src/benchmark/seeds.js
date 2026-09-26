@@ -40,6 +40,7 @@ export const CHECKOUT_BENCHMARK_SEEDS = Object.freeze({
     "co-sem-039",
   productsPageHeadingInformation: "co-sem-040",
   productsPageHeadingPaymentDetails: "co-sem-041",
+  productsPageHeadingFishingTechniques: "co-sem-042",
 });
 
 export const CHECKOUT_BENCHMARK_SEED_IDS = Object.freeze(
