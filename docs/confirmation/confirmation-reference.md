@@ -34,3 +34,7 @@ A GPT-5.4 vision smoke over `co-sem-020`-`co-sem-027` judged all eight implement
 ### Button-label judgment smoke
 
 A GPT-5.4 vision smoke over `co-sem-028`-`co-sem-035` judged all eight implemented button-label mismatch cases as violations. Deterministic candidate recovery, Notebook-set target evidence, visible/accessibility-name relationships, state screenshots, and parsing were sound. The smoke covered unrelated labels, opposite-action labels, accessible-name-only mismatches, wrong-visible/correct-accessible cases, generic `Submit`, and the wrong-object `Add Cable organizer` case. No benchmark seed or evidence changes are indicated by these results.
+
+### Widget-label judgment smoke
+
+A GPT-5.4 vision smoke over `co-sem-036`-`co-sem-039` judged all four implemented widget-label purpose mismatch cases as violations. Deterministic candidate recovery, tab label/name evidence, controlled tabpanel evidence, state screenshots, and parsing were sound. The smoke covered unrelated labels, a related-but-wrong category label, an accessible-name-only mismatch, and a wrong-visible/correct-accessible mismatch. Adaptive confirmation graph-preferred this taxonomy, but graph context was empty for all four cases, so the judgments resolved to isolated state context; the benchmark cases themselves remain state-local. No benchmark seed or evidence changes are indicated by these results.
