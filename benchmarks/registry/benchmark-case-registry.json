@@ -2766,6 +2766,69 @@
                                                 }
                                             ],
                          "validation_approach":  "Run the Checkout co-sem-046 focused acquisition, inspect heading evidence on the Products state, build heading-not-descriptive candidates, and match the product-list h2 candidate with visible and accessible name Desk lamps while the Products h1 and document title remain Products and the section still contains Notebook set and Cable organizer."
+                     },
+                     {
+                         "why_semantic":  "Products is stale previous-page wording in the Cart state. The route, document title, checkout progress, cart items, quantity controls, order totals, and continue-to-address action establish the current page purpose as Cart.",
+                         "expected_state":  {
+                                                "benchmark_state_ids":  [
+                                                                            "CO-S002"
+                                                                        ],
+                                                "routes":  [
+                                                               "/cart"
+                                                           ]
+                                            },
+                         "candidate_type":  "heading-not-descriptive",
+                         "mutation_targets":  [
+                                                  {
+                                                      "mutation_property":  "visible_text",
+                                                      "subject":  "checkout.cart.pageHeading"
+                                                  }
+                                              ],
+                         "variant_id":  "co-sem-047",
+                         "seeded_behavior":  "After normal Products to Cart navigation, keep the Cart route, native h1 element, heading level, document title, cart content, quantity controls, order totals, checkout progress, and continue-to-address action unchanged but change the Cart page h1 visible text and natural accessible name to Products.",
+                         "expected_candidate":  {
+                                                    "candidate_type":  "heading-not-descriptive",
+                                                    "selection_reason":  "heading_with_cart_state_context_evidence",
+                                                    "type":  "heading-not-descriptive",
+                                                    "selector_hint":  "h1:nth-of-type(1)",
+                                                    "tag":  "h1",
+                                                    "level":  1,
+                                                    "text":  "Products",
+                                                    "accessible_name":  "Products"
+                                                },
+                         "baseline_behavior":  "After navigating to the Cart route, the page exposes a native h1 whose visible text and computed accessible name are Cart while the state contains cart items, quantity controls, checkout progress, order totals, and a continue-to-address action.",
+                         "risk_subjectivity":  "low",
+                         "profile":  "checkout-co-sem-047",
+                         "expected_human_judgment":  "violation",
+                         "graph_context_needed":  "helpful_not_required",
+                         "expected_evidence":  {
+                                                   "selector_hint":  "h1:nth-of-type(1)",
+                                                   "attributes":  {
+                                                                      "tag":  "h1",
+                                                                      "text":  "Products",
+                                                                      "level":  1,
+                                                                      "accessible_name":  "Products"
+                                                                  },
+                                                   "bucket":  "headings",
+                                                   "primary_evidence_key":  "heading",
+                                                   "context":  {
+                                                                   "route":  "/cart",
+                                                                   "document_title":  "Cart | Brightlane Checkout",
+                                                                   "outline_context":  "h1 Products, h2 Checkout progress, h2 Cart items, h2 Desk lamp, h2 Cart summary",
+                                                                   "current_state_purpose_evidence":  "Review cart items and quantity controls; Checkout progress; Cart items; Desk lamp quantity controls; Cart summary; Order totals; Continue to address.",
+                                                                   "incoming_transition_evidence":  "Products state -> activate Cart navigation link -> Cart state.",
+                                                                   "state_identity_note":  "The Products state can also expose h1 Products, so recovery must ground this candidate in the Cart state route and surrounding Cart content."
+                                                               }
+                                               },
+                         "app":  "checkout-flow",
+                         "workflow_state":  "CO-S002 /cart Cart",
+                         "wcag_wai_basis":  [
+                                                {
+                                                    "url":  "https://www.w3.org/WAI/WCAG22/Understanding/headings-and-labels",
+                                                    "criterion":  "2.4.6 Headings and Labels"
+                                                }
+                                            ],
+                         "validation_approach":  "Run the Checkout co-sem-047 focused acquisition, inspect heading evidence on the Cart state, build heading-not-descriptive candidates, and match the Cart route h1 candidate with visible and accessible name Products while the document title remains Cart and the Cart content remains unchanged."
                      }
                  ],
     "description":  "Developer fixture registry for the standalone Checkout benchmark foundation. These pilot fixtures are not accepted dataset cases.",
@@ -3458,6 +3521,22 @@
                                       "individual_seed_activation_role":  "debugging_and_focused_validation",
                                       "seed_ids":  [
                                                        "co-sem-046"
+                                                   ],
+                                      "intended_use":  "implemented_dataset_case_not_accepted",
+                                      "preserves_workflow_routes":  true,
+                                      "app":  "checkout-flow",
+                                      "status":  "implemented",
+                                      "planned_seed_count":  1
+                                  },
+                                  {
+                                      "desired_activation":  "benchmark_runner_profile",
+                                      "current_activation_status":  "focused_runner_runtime_profile_injection_supported",
+                                      "description":  "Single-case Checkout profile for implemented dataset case co-sem-047.",
+                                      "configuration_id":  "checkout-co-sem-047",
+                                      "baseline_configuration":  "clean",
+                                      "individual_seed_activation_role":  "debugging_and_focused_validation",
+                                      "seed_ids":  [
+                                                       "co-sem-047"
                                                    ],
                                       "intended_use":  "implemented_dataset_case_not_accepted",
                                       "preserves_workflow_routes":  true,

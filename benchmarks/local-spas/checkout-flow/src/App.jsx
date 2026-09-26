@@ -429,6 +429,10 @@ function getRouteHeadingTarget(routeId) {
     return CHECKOUT_HEADING_TARGETS.productsPageHeading;
   }
 
+  if (routeId === "cart") {
+    return CHECKOUT_HEADING_TARGETS.cartPageHeading;
+  }
+
   return "";
 }
 

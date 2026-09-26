@@ -16,11 +16,20 @@ CHECKOUT_DIR = REPO_ROOT / "benchmarks" / "local-spas" / "checkout-flow"
 CHECKOUT_PROFILE_GLOBAL = "__ACCESSGRAPH_CHECKOUT_PROFILE__"
 VIEWPORT = {"width": 1280, "height": 720}
 PRODUCTS_TITLE = "Products | Brightlane Checkout"
+CART_TITLE = "Cart | Brightlane Checkout"
 HEADING_BASELINE_PROFILES = (
   None,
   "checkout-clean-v1",
   "checkout-unknown-profile",
   "checkout-co-sem-006",
+)
+CART_HEADING_BASELINE_PROFILES = (
+  None,
+  "checkout-clean-v1",
+  "checkout-unknown-profile",
+  "checkout-co-sem-040",
+  "checkout-co-sem-043",
+  "checkout-co-sem-046",
 )
 PRODUCTS_PAGE_HEADING_CASES = {
   "checkout-co-sem-040": "Information",
@@ -38,6 +47,9 @@ FEATURED_PRODUCTS_HEADING_CASES = {
   "checkout-co-sem-044": "Order summary",
   "checkout-co-sem-045": "Weather forecast",
   "checkout-co-sem-046": "Desk lamps",
+}
+CART_PAGE_HEADING_CASES = {
+  "checkout-co-sem-047": "Products",
 }
 
 
@@ -214,6 +226,70 @@ async def _assert_featured_products_heading_state(
   ).is_visible()
 
 
+async def _open_cart(page) -> None:
+  await page.locator('[data-testid="nav-cart"]').click()
+  await page.wait_for_selector('[data-testid="route-cart"]')
+  assert page.url.endswith("/cart")
+
+
+async def _assert_cart_heading_state(page, *, expected_h1: str) -> None:
+  await _open_cart(page)
+  h1 = page.locator("main h1")
+  route_text = (await page.locator('[data-testid="route-cart"]').inner_text()) or ""
+
+  assert await page.title() == CART_TITLE
+  assert (await h1.text_content() or "").strip() == expected_h1
+  assert await h1.evaluate("node => node.tagName.toLowerCase()") == "h1"
+  assert await h1.get_attribute("id") is None
+  assert await h1.get_attribute("role") is None
+  assert await h1.get_attribute("aria-label") is None
+  assert await h1.get_attribute("aria-labelledby") is None
+  assert await page.get_by_role(
+    "heading",
+    level=1,
+    name=expected_h1,
+    exact=True,
+  ).is_visible()
+
+  assert "Review cart items and quantity controls." in route_text
+  assert "Checkout progress" in route_text
+  assert "Cart items" in route_text
+  assert "Desk lamp" in route_text
+  assert "Cart summary" in route_text
+  assert "Continue to address" in route_text
+  assert await page.get_by_role(
+    "heading",
+    level=2,
+    name="Checkout progress",
+    exact=True,
+  ).is_visible()
+  assert await page.get_by_role(
+    "heading",
+    level=2,
+    name="Cart items",
+    exact=True,
+  ).is_visible()
+  assert await page.get_by_role(
+    "heading",
+    level=2,
+    name="Desk lamp",
+    exact=True,
+  ).is_visible()
+  assert await page.get_by_role(
+    "heading",
+    level=2,
+    name="Cart summary",
+    exact=True,
+  ).is_visible()
+  assert await page.locator('[data-testid="cart-totals-region"]').get_attribute(
+    "aria-label"
+  ) == "Order totals"
+  assert (
+    await page.locator('[data-testid="cart-quantity-prod-desk-lamp"]').text_content()
+    or ""
+  ).strip() == "1"
+
+
 def test_checkout_products_page_heading_baseline_profiles():
   for profile in HEADING_BASELINE_PROFILES:
     asyncio.run(
@@ -240,12 +316,43 @@ def test_checkout_featured_products_heading_baseline_profiles():
     )
 
 
+def test_checkout_cart_page_heading_baseline_profiles():
+  for profile in CART_HEADING_BASELINE_PROFILES:
+    asyncio.run(
+      _with_checkout_page(
+        lambda page: _assert_cart_heading_state(
+          page,
+          expected_h1="Cart",
+        ),
+        profile=profile,
+      )
+    )
+
+
 def test_checkout_products_page_heading_cases_update_h1_only():
   async def assert_seeded_heading(page, *, expected_h1: str):
     await _assert_products_heading_state(page, expected_h1=expected_h1)
     assert await page.locator("main h1", has_text="Products").count() == 0
 
   for profile, expected_heading in PRODUCTS_PAGE_HEADING_CASES.items():
+    asyncio.run(
+      _with_checkout_page(
+        lambda page, expected_heading=expected_heading: assert_seeded_heading(
+          page,
+          expected_h1=expected_heading,
+        ),
+        profile=profile,
+      )
+    )
+
+
+def test_checkout_cart_page_heading_case_updates_cart_h1_only():
+  async def assert_seeded_heading(page, *, expected_h1: str):
+    await _assert_products_heading_state(page, expected_h1="Products")
+    await _assert_cart_heading_state(page, expected_h1=expected_h1)
+    assert await page.locator('[data-testid="route-cart"] h1', has_text="Cart").count() == 0
+
+  for profile, expected_heading in CART_PAGE_HEADING_CASES.items():
     asyncio.run(
       _with_checkout_page(
         lambda page, expected_heading=expected_heading: assert_seeded_heading(

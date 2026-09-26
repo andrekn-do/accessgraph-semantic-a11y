@@ -2,6 +2,7 @@ import { CHECKOUT_BENCHMARK_SEEDS } from "../seeds.js";
 
 export const CHECKOUT_HEADING_TARGETS = Object.freeze({
   productsPageHeading: "checkout.products.pageHeading",
+  cartPageHeading: "checkout.cart.pageHeading",
   productsFeaturedProductsHeading:
     "checkout.products.featuredProductsHeading",
 });
@@ -27,6 +28,9 @@ const HEADING_TEXT_OVERRIDES_BY_SEED = Object.freeze({
   }),
   [CHECKOUT_BENCHMARK_SEEDS.productsFeaturedHeadingDeskLamps]: Object.freeze({
     [CHECKOUT_HEADING_TARGETS.productsFeaturedProductsHeading]: "Desk lamps",
+  }),
+  [CHECKOUT_BENCHMARK_SEEDS.cartPageHeadingProducts]: Object.freeze({
+    [CHECKOUT_HEADING_TARGETS.cartPageHeading]: "Products",
   }),
 });
 
