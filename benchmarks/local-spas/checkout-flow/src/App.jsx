@@ -24,6 +24,7 @@ import {
   getHeadingTextOverride,
   resolveHeadingEffects,
 } from "./benchmark/effects/headingEffects.js";
+import { resolveLandmarkEffects } from "./benchmark/effects/landmarkEffects.js";
 import { resolveLocalLanguageEffects } from "./benchmark/effects/localLanguageEffects.js";
 import { resolveLinkEffects } from "./benchmark/effects/linkEffects.js";
 import { resolveProductsEffects } from "./benchmark/effects/productsEffects.js";
@@ -68,6 +69,10 @@ export default function App() {
   const cartEffects = useMemo(() => resolveCartEffects(activeSeeds), [activeSeeds]);
   const headingEffects = useMemo(
     () => resolveHeadingEffects(activeSeeds),
+    [activeSeeds],
+  );
+  const landmarkEffects = useMemo(
+    () => resolveLandmarkEffects(activeSeeds),
     [activeSeeds],
   );
   const localLanguageEffects = useMemo(
@@ -314,6 +319,7 @@ export default function App() {
         </div>
         <AppNav
           currentPath={currentPath}
+          landmarkEffects={landmarkEffects}
           linkEffects={linkEffects}
           onNavigate={handleNavigate}
         />

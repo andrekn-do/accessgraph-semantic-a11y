@@ -50,6 +50,7 @@ export const CHECKOUT_BENCHMARK_SEEDS = Object.freeze({
   statusRegionRoleArticle: "co-sem-049",
   shippingInformationDialogRoleArticle: "co-sem-050",
   shippingInformationDialogRoleStatus: "co-sem-051",
+  navigationRoutesAccessibleNameOrderTotals: "co-sem-052",
 });
 
 export const CHECKOUT_BENCHMARK_SEED_IDS = Object.freeze(

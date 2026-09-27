@@ -18,6 +18,11 @@ export const CHECKOUT_SUBJECTS = Object.freeze({
     "nav-cart",
     "Primary navigation link to the cart.",
   ),
+  navigationRoutes: subject(
+    "checkout.navigation.routes",
+    "",
+    "Primary route-navigation landmark containing Products and Cart links.",
+  ),
   productsList: subject(
     "checkout.products.list",
     "product-list",

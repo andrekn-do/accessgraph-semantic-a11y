@@ -1,12 +1,27 @@
 import { NAV_ITEMS } from "../utils/routes.js";
 import {
+  CHECKOUT_LANDMARK_TARGETS,
+  getLandmarkAccessibleNameOverride,
+} from "../benchmark/effects/landmarkEffects.js";
+import {
   getLinkAccessibleNameOverride,
   getLinkTextOverride,
 } from "../benchmark/effects/linkEffects.js";
 
-export function AppNav({ currentPath, linkEffects = {}, onNavigate }) {
+export function AppNav({
+  currentPath,
+  landmarkEffects = {},
+  linkEffects = {},
+  onNavigate,
+}) {
+  const navAccessibleName =
+    getLandmarkAccessibleNameOverride(
+      landmarkEffects,
+      CHECKOUT_LANDMARK_TARGETS.navigationRoutes,
+    ) ?? "Checkout routes";
+
   return (
-    <nav className="app-nav" aria-label="Checkout routes">
+    <nav className="app-nav" aria-label={navAccessibleName}>
       <ul>
         {NAV_ITEMS.map((item) => {
           const isCurrent = currentPath === item.path;
