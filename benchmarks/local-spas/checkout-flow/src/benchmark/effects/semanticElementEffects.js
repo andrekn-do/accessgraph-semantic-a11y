@@ -15,6 +15,9 @@ const SEMANTIC_ROLE_OVERRIDES_BY_SEED = Object.freeze({
   [CHECKOUT_BENCHMARK_SEEDS.shippingInformationDialogRoleArticle]: Object.freeze({
     [CHECKOUT_SEMANTIC_ELEMENT_TARGETS.cartShippingInformationDialog]: "article",
   }),
+  [CHECKOUT_BENCHMARK_SEEDS.shippingInformationDialogRoleStatus]: Object.freeze({
+    [CHECKOUT_SEMANTIC_ELEMENT_TARGETS.cartShippingInformationDialog]: "status",
+  }),
 });
 
 export function resolveSemanticElementEffects(activeSeeds = []) {

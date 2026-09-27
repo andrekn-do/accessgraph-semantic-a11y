@@ -68,6 +68,7 @@ STATUS_REGION_SELECTOR = '[data-testid="status-region"]'
 STATUS_REGION_MESSAGE = "Notebook set added to cart."
 SHIPPING_DIALOG_CAPTURE_PROFILES = frozenset({
   "checkout-co-sem-050",
+  "checkout-co-sem-051",
 })
 SHIPPING_DIALOG_BENCHMARK_STATE_ID = "CO-S010"
 SHIPPING_DIALOG_FOCUSED_STATE = "cart_shipping_information_dialog"

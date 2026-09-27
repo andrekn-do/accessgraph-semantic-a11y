@@ -50,6 +50,11 @@ SHIPPING_DIALOG_ROLE_CASES = {
     "aria_modal": None,
     "status_role": "status",
   },
+  "checkout-co-sem-051": {
+    "role": "status",
+    "aria_modal": None,
+    "status_role": "status",
+  },
 }
 
 
@@ -253,6 +258,8 @@ async def _assert_shipping_dialog_state(
   assert await dialog.get_attribute("role") == expected_role
   assert await dialog.get_attribute("aria-modal") == expected_aria_modal
   assert await dialog.get_attribute("aria-labelledby") == SHIPPING_DIALOG_TITLE_ID
+  assert await dialog.get_attribute("aria-live") is None
+  assert await dialog.get_attribute("aria-atomic") is None
   assert await page.get_by_role(expected_role, name=SHIPPING_DIALOG_TITLE).is_visible()
   assert await page.locator(f"#{SHIPPING_DIALOG_TITLE_ID}").inner_text() == (
     SHIPPING_DIALOG_TITLE
