@@ -2965,6 +2965,76 @@
                                                 }
                                             ],
                          "validation_approach":  "Run the Checkout co-sem-049 focused acquisition, inspect semantic-element evidence on the Products post-add status state, build semantic-element-purpose candidates, and match the status-region candidate with tag div, role article, exact status text Notebook set added to cart., and unchanged aria-live polite behavior."
+                    },
+                    {
+                         "variant_id":  "co-sem-050",
+                         "seeded_behavior":  "After opening Shipping information on the Cart page, keep the overlay, focus trap, heading, body text, Close behavior, focus restoration, route, title, and cart content unchanged but expose the modal container as role=article. The dialog-specific aria-modal attribute is omitted for the seeded article role to avoid introducing a separate ARIA validity defect.",
+                         "expected_candidate":  {
+                                                    "candidate_type":  "semantic-element-purpose-mismatch",
+                                                    "selection_reason":  "semantic_role_or_element_with_content_context",
+                                                    "type":  "semantic-element-purpose-mismatch",
+                                                    "selector_hint":  "[data-testid=\"shipping-information-dialog\"]",
+                                                    "tag":  "div",
+                                                    "role":  "article",
+                                                    "text":  "Shipping information Standard shipping is calculated during checkout. Delivery details are confirmed after you enter the shipping address. Close",
+                                                    "accessible_name":  "Shipping information"
+                                                },
+                         "baseline_behavior":  "On the Cart page, activating Shipping information opens a div role=dialog with aria-modal true and aria-labelledby shipping-information-title. Focus moves into the modal, remains trapped, Escape and Close dismiss it, and focus returns to the trigger.",
+                         "risk_subjectivity":  "low",
+                         "profile":  "checkout-co-sem-050",
+                         "expected_human_judgment":  "violation",
+                         "graph_context_needed":  "helpful_not_required",
+                         "expected_evidence":  {
+                                                   "selector_hint":  "[data-testid=\"shipping-information-dialog\"]",
+                                                   "attributes":  {
+                                                                      "tag":  "div",
+                                                                      "role":  "article",
+                                                                      "text":  "Shipping information Standard shipping is calculated during checkout. Delivery details are confirmed after you enter the shipping address. Close",
+                                                                      "accessible_name":  "Shipping information"
+                                                                  },
+                                                   "bucket":  "visual_cues",
+                                                   "primary_evidence_key":  "semantic_element",
+                                                   "context":  {
+                                                                   "route":  "/cart",
+                                                                   "document_title":  "Cart | Brightlane Checkout",
+                                                                   "dialog_heading":  "Shipping information",
+                                                                   "dialog_body":  "Standard shipping is calculated during checkout. Delivery details are confirmed after you enter the shipping address.",
+                                                                   "close_button":  "Close",
+                                                                   "aria_labelledby":  "shipping-information-title",
+                                                                   "aria_modal":  "omitted for seeded article role to avoid a dialog-specific ARIA validity defect",
+                                                                   "modal_behavior_evidence":  "Overlay, focus trap, Escape dismissal, Close dismissal, and focus restoration remain unchanged.",
+                                                                   "non_article_evidence":  "The component is a user-opened modal that interrupts the Cart page and requires dismissal, not standalone article content.",
+                                                                   "incoming_transition_evidence":  "Products state -> activate Cart navigation link -> Cart state -> activate Shipping information button -> Cart dialog-open state."
+                                                               }
+                                               },
+                         "app":  "checkout-flow",
+                         "workflow_state":  "CO-S010 /cart Cart with Shipping information dialog open",
+                         "mutation_targets":  [
+                                                {
+                                                    "subject":  "checkout.cart.shippingInformationDialog",
+                                                    "mutation_property":  "role"
+                                                }
+                                            ],
+                         "candidate_type":  "semantic-element-purpose-mismatch",
+                         "expected_state":  {
+                                                "benchmark_state_ids":  [
+                                                                            "CO-S010"
+                                                                        ],
+                                                "routes":  [
+                                                               "/cart"
+                                                           ]
+                                            },
+                         "wcag_wai_basis":  [
+                                                {
+                                                    "url":  "https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships",
+                                                    "criterion":  "1.3.1 Info and Relationships"
+                                                },
+                                                {
+                                                    "url":  "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value",
+                                                    "criterion":  "4.1.2 Name, Role, Value"
+                                                }
+                                            ],
+                         "validation_approach":  "Run the Checkout co-sem-050 focused acquisition, inspect semantic-element evidence on the Cart dialog-open state, build semantic-element-purpose candidates, and match the shipping-information dialog candidate with tag div, role article, accessible name Shipping information, omitted aria-modal purity behavior, unchanged dialog content, and unchanged modal interaction behavior."
                     }
                 ],
     "description":  "Developer fixture registry for the standalone Checkout benchmark foundation. These pilot fixtures are not accepted dataset cases.",
@@ -3705,6 +3775,22 @@
                                       "individual_seed_activation_role":  "debugging_and_focused_validation",
                                       "seed_ids":  [
                                                        "co-sem-049"
+                                                   ],
+                                      "intended_use":  "implemented_dataset_case_not_accepted",
+                                      "preserves_workflow_routes":  true,
+                                      "app":  "checkout-flow",
+                                      "status":  "implemented",
+                                      "planned_seed_count":  1
+                                  },
+                                  {
+                                      "desired_activation":  "benchmark_runner_profile",
+                                      "current_activation_status":  "focused_runner_runtime_profile_injection_supported",
+                                      "description":  "Single-case Checkout profile for implemented dataset case co-sem-050.",
+                                      "configuration_id":  "checkout-co-sem-050",
+                                      "baseline_configuration":  "clean",
+                                      "individual_seed_activation_role":  "debugging_and_focused_validation",
+                                      "seed_ids":  [
+                                                       "co-sem-050"
                                                    ],
                                       "intended_use":  "implemented_dataset_case_not_accepted",
                                       "preserves_workflow_routes":  true,

@@ -17,6 +17,15 @@ VIEWPORT = {"width": 1280, "height": 720}
 CHECKOUT_PROFILE_GLOBAL = "__ACCESSGRAPH_CHECKOUT_PROFILE__"
 STATUS_REGION_SELECTOR = '[data-testid="status-region"]'
 STATUS_TEXT = "Notebook set added to cart."
+SHIPPING_DIALOG_SELECTOR = '[data-testid="shipping-information-dialog"]'
+SHIPPING_DIALOG_TRIGGER_TEST_ID = "shipping-information-trigger"
+SHIPPING_DIALOG_CLOSE_TEST_ID = "shipping-information-close"
+SHIPPING_DIALOG_TITLE_ID = "shipping-information-title"
+SHIPPING_DIALOG_TITLE = "Shipping information"
+SHIPPING_DIALOG_BODY = (
+  "Standard shipping is calculated during checkout. Delivery details are "
+  "confirmed after you enter the shipping address."
+)
 BASELINE_PROFILES = (
   None,
   "checkout-clean-v1",
@@ -26,6 +35,21 @@ BASELINE_PROFILES = (
 SEMANTIC_ROLE_CASES = {
   "checkout-co-sem-048": "search",
   "checkout-co-sem-049": "article",
+}
+SHIPPING_DIALOG_BASELINE_PROFILES = {
+  None: "status",
+  "checkout-clean-v1": "status",
+  "checkout-unknown-profile": "status",
+  "checkout-co-sem-006": "status",
+  "checkout-co-sem-048": "search",
+  "checkout-co-sem-049": "article",
+}
+SHIPPING_DIALOG_ROLE_CASES = {
+  "checkout-co-sem-050": {
+    "role": "article",
+    "aria_modal": None,
+    "status_role": "status",
+  },
 }
 
 
@@ -172,6 +196,98 @@ async def _assert_status_region_after_notebook_add(
   assert await page.title() == "Products | Brightlane Checkout"
 
 
+async def _active_test_id(page) -> str | None:
+  return await page.evaluate(
+    """() => {
+      const active = document.activeElement;
+      return active ? active.getAttribute("data-testid") : null;
+    }"""
+  )
+
+
+async def _wait_for_active_test_id(page, test_id: str) -> None:
+  await page.wait_for_function(
+    """expectedTestId =>
+      document.activeElement?.getAttribute("data-testid") === expectedTestId
+    """,
+    arg=test_id,
+  )
+
+
+async def _open_shipping_dialog(page, *, expected_status_role: str):
+  await page.get_by_role("link", name="Cart").click()
+  await page.wait_for_url("**/cart")
+
+  trigger = page.get_by_role("button", name=SHIPPING_DIALOG_TITLE)
+  dialog = page.locator(SHIPPING_DIALOG_SELECTOR)
+
+  assert await page.locator('[data-testid="route-cart"]').is_visible()
+  assert await page.locator("h1", has_text="Cart").is_visible()
+  assert await page.title() == "Cart | Brightlane Checkout"
+  assert await trigger.is_visible()
+  assert (
+    await page.locator(STATUS_REGION_SELECTOR).get_attribute("role")
+    == expected_status_role
+  )
+
+  await trigger.click()
+  await dialog.wait_for(state="visible")
+  await _wait_for_active_test_id(page, SHIPPING_DIALOG_CLOSE_TEST_ID)
+
+  return dialog, trigger
+
+
+async def _assert_shipping_dialog_state(
+  page,
+  *,
+  expected_role: str,
+  expected_aria_modal: str | None,
+  expected_status_role: str,
+) -> None:
+  dialog, trigger = await _open_shipping_dialog(
+    page,
+    expected_status_role=expected_status_role,
+  )
+
+  assert await dialog.evaluate("node => node.tagName.toLowerCase()") == "div"
+  assert await dialog.get_attribute("role") == expected_role
+  assert await dialog.get_attribute("aria-modal") == expected_aria_modal
+  assert await dialog.get_attribute("aria-labelledby") == SHIPPING_DIALOG_TITLE_ID
+  assert await page.get_by_role(expected_role, name=SHIPPING_DIALOG_TITLE).is_visible()
+  assert await page.locator(f"#{SHIPPING_DIALOG_TITLE_ID}").inner_text() == (
+    SHIPPING_DIALOG_TITLE
+  )
+  assert SHIPPING_DIALOG_BODY in ((await dialog.text_content()) or "")
+  assert await page.get_by_role("button", name="Close").is_visible()
+  assert await _active_test_id(page) == SHIPPING_DIALOG_CLOSE_TEST_ID
+  assert (
+    await page.locator(STATUS_REGION_SELECTOR).get_attribute("role")
+    == expected_status_role
+  )
+  assert await page.locator('[data-testid="route-cart"]').is_visible()
+  assert await page.locator("h1", has_text="Cart").is_visible()
+  assert await page.title() == "Cart | Brightlane Checkout"
+
+  await page.keyboard.press("Tab")
+  assert await _active_test_id(page) == SHIPPING_DIALOG_CLOSE_TEST_ID
+  await page.keyboard.press("Shift+Tab")
+  assert await _active_test_id(page) == SHIPPING_DIALOG_CLOSE_TEST_ID
+
+  await page.keyboard.press("Escape")
+  await dialog.wait_for(state="detached")
+  await _wait_for_active_test_id(page, SHIPPING_DIALOG_TRIGGER_TEST_ID)
+  assert await _active_test_id(page) == SHIPPING_DIALOG_TRIGGER_TEST_ID
+  assert await trigger.is_visible()
+
+  await trigger.click()
+  await dialog.wait_for(state="visible")
+  assert await _active_test_id(page) == SHIPPING_DIALOG_CLOSE_TEST_ID
+  await page.get_by_role("button", name="Close").click()
+  await dialog.wait_for(state="detached")
+  await _wait_for_active_test_id(page, SHIPPING_DIALOG_TRIGGER_TEST_ID)
+  assert await _active_test_id(page) == SHIPPING_DIALOG_TRIGGER_TEST_ID
+
+
 @pytest.mark.parametrize("profile", BASELINE_PROFILES)
 def test_checkout_status_region_keeps_baseline_semantics_for_unrelated_profiles(
   profile,
@@ -181,6 +297,45 @@ def test_checkout_status_region_keeps_baseline_semantics_for_unrelated_profiles(
       lambda page: _assert_status_region_after_notebook_add(
         page,
         expected_role="status",
+      ),
+      profile=profile,
+    )
+  )
+
+
+@pytest.mark.parametrize(
+  "profile, expected_status_role",
+  SHIPPING_DIALOG_BASELINE_PROFILES.items(),
+)
+def test_checkout_shipping_dialog_keeps_baseline_semantics_for_unrelated_profiles(
+  profile,
+  expected_status_role,
+):
+  asyncio.run(
+    _with_checkout_page(
+      lambda page: _assert_shipping_dialog_state(
+        page,
+        expected_role="dialog",
+        expected_aria_modal="true",
+        expected_status_role=expected_status_role,
+      ),
+      profile=profile,
+    )
+  )
+
+
+@pytest.mark.parametrize("profile, expected", SHIPPING_DIALOG_ROLE_CASES.items())
+def test_checkout_shipping_dialog_role_cases_update_dialog_role_only(
+  profile,
+  expected,
+):
+  asyncio.run(
+    _with_checkout_page(
+      lambda page: _assert_shipping_dialog_state(
+        page,
+        expected_role=expected["role"],
+        expected_aria_modal=expected["aria_modal"],
+        expected_status_role=expected["status_role"],
       ),
       profile=profile,
     )

@@ -48,6 +48,7 @@ export const CHECKOUT_BENCHMARK_SEEDS = Object.freeze({
   cartPageHeadingProducts: "co-sem-047",
   statusRegionRoleSearch: "co-sem-048",
   statusRegionRoleArticle: "co-sem-049",
+  shippingInformationDialogRoleArticle: "co-sem-050",
 });
 
 export const CHECKOUT_BENCHMARK_SEED_IDS = Object.freeze(

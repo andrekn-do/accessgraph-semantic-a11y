@@ -108,6 +108,11 @@ export const CHECKOUT_SUBJECTS = Object.freeze({
     "continue-to-address",
     "Button that advances from cart to address.",
   ),
+  cartShippingInformationDialog: subject(
+    "checkout.cart.shippingInformationDialog",
+    "shipping-information-dialog",
+    "Shipping information modal dialog on the cart route.",
+  ),
   addressFullName: subject(
     "checkout.address.fullName",
     "address-full-name",

@@ -338,6 +338,7 @@ export default function App() {
             cartItems={cartItems}
             cartEffects={cartEffects}
             localLanguageEffects={localLanguageEffects}
+            semanticElementEffects={semanticElementEffects}
             onIncrement={handleIncrementProduct}
             onDecrement={handleDecrementProduct}
             onContinueShopping={handleContinueShopping}

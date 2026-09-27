@@ -66,6 +66,19 @@ STATUS_REGION_FOCUSED_STATE = "products_notebook_status"
 STATUS_REGION_ADD_SELECTOR = '[data-testid="product-add-prod-notebook-set"]'
 STATUS_REGION_SELECTOR = '[data-testid="status-region"]'
 STATUS_REGION_MESSAGE = "Notebook set added to cart."
+SHIPPING_DIALOG_CAPTURE_PROFILES = frozenset({
+  "checkout-co-sem-050",
+})
+SHIPPING_DIALOG_BENCHMARK_STATE_ID = "CO-S010"
+SHIPPING_DIALOG_FOCUSED_STATE = "cart_shipping_information_dialog"
+SHIPPING_DIALOG_TRIGGER_SELECTOR = '[data-testid="shipping-information-trigger"]'
+SHIPPING_DIALOG_SELECTOR = '[data-testid="shipping-information-dialog"]'
+SHIPPING_DIALOG_TITLE_SELECTOR = "#shipping-information-title"
+SHIPPING_DIALOG_CLOSE_SELECTOR = '[data-testid="shipping-information-close"]'
+SHIPPING_DIALOG_BODY = (
+  "Standard shipping is calculated during checkout. Delivery details are "
+  "confirmed after you enter the shipping address."
+)
 VIEWPORT = {"width": 1280, "height": 720}
 
 VALID_ADDRESS_VALUES = {
@@ -103,6 +116,10 @@ def _requires_controlled_support_destination_capture(profile: str | None) -> boo
 
 def _requires_status_region_capture(profile: str | None) -> bool:
   return profile in STATUS_REGION_CAPTURE_PROFILES
+
+
+def _requires_shipping_dialog_capture(profile: str | None) -> bool:
+  return profile in SHIPPING_DIALOG_CAPTURE_PROFILES
 
 
 def _npm_executable() -> str:
@@ -414,6 +431,54 @@ async def _assert_status_region_cart_update_state(page: Page) -> None:
     "2 items",
     "Products cart summary should reflect the added Notebook set",
   )
+
+
+async def _assert_shipping_information_dialog_state(page: Page) -> None:
+  await _assert_visible(
+    page,
+    '[data-testid="route-cart"]',
+    "Cart route should remain loaded with the Shipping information dialog open",
+  )
+  await _assert_visible(
+    page,
+    SHIPPING_DIALOG_SELECTOR,
+    "Shipping information dialog should be visible",
+  )
+  await _assert_text(
+    page,
+    "h1",
+    "Cart",
+    "Cart route heading should remain unchanged with the dialog open",
+  )
+  await _assert_text(
+    page,
+    SHIPPING_DIALOG_TITLE_SELECTOR,
+    "Shipping information",
+    "Shipping dialog heading should remain visible",
+  )
+  await _assert_text_contains(
+    page,
+    SHIPPING_DIALOG_SELECTOR,
+    SHIPPING_DIALOG_BODY,
+    "Shipping dialog should expose the baseline information text",
+  )
+  await _assert_visible(
+    page,
+    SHIPPING_DIALOG_CLOSE_SELECTOR,
+    "Shipping dialog Close button should be visible",
+  )
+  actual_title = await page.title()
+  if actual_title != "Cart | Brightlane Checkout":
+    raise AssertionError(
+      "Cart document title should remain unchanged with the dialog open: "
+      f"got {actual_title!r}"
+    )
+  active_test_id = await _active_test_id(page)
+  if active_test_id != "shipping-information-close":
+    raise AssertionError(
+      "Focus should enter the Shipping information dialog on the Close button, "
+      f"got {active_test_id!r}"
+    )
 
 
 async def _assert_cart_workflow_ready(page: Page) -> None:
@@ -825,6 +890,33 @@ async def _run_capture(
       transition_text="Open cart",
       transition_trigger=open_cart_trigger,
     )
+
+    if _requires_shipping_dialog_capture(profile):
+      open_dialog_trigger = await _capture_click_trigger(
+        page,
+        SHIPPING_DIALOG_TRIGGER_SELECTOR,
+      )
+      await page.locator(SHIPPING_DIALOG_TRIGGER_SELECTOR).click()
+      await page.locator(SHIPPING_DIALOG_SELECTOR).wait_for(state="visible")
+      await page.locator(SHIPPING_DIALOG_TITLE_SELECTOR).wait_for(state="visible")
+      await _assert_shipping_information_dialog_state(page)
+      await _capture_state(
+        page,
+        recorder,
+        benchmark_state_id=SHIPPING_DIALOG_BENCHMARK_STATE_ID,
+        focused_state_name=SHIPPING_DIALOG_FOCUSED_STATE,
+        action_path=["Products", "Cart", "Shipping information"],
+        key_validated_selectors=[
+          SHIPPING_DIALOG_SELECTOR,
+          SHIPPING_DIALOG_TITLE_SELECTOR,
+          SHIPPING_DIALOG_CLOSE_SELECTOR,
+        ],
+        parent_focused_state_name="cart",
+        transition_text="Open Shipping information",
+        transition_trigger=open_dialog_trigger,
+      )
+      await page.locator(SHIPPING_DIALOG_CLOSE_SELECTOR).click()
+      await page.locator(SHIPPING_DIALOG_SELECTOR).wait_for(state="detached")
 
     continue_to_address_trigger = await _capture_click_trigger(
       page,

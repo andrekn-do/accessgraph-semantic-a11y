@@ -2,6 +2,7 @@ import { CHECKOUT_BENCHMARK_SEEDS } from "../seeds.js";
 
 export const CHECKOUT_SEMANTIC_ELEMENT_TARGETS = Object.freeze({
   appStatusRegionCartUpdate: "checkout.app.statusRegion.cartUpdate",
+  cartShippingInformationDialog: "checkout.cart.shippingInformationDialog",
 });
 
 const SEMANTIC_ROLE_OVERRIDES_BY_SEED = Object.freeze({
@@ -10,6 +11,9 @@ const SEMANTIC_ROLE_OVERRIDES_BY_SEED = Object.freeze({
   }),
   [CHECKOUT_BENCHMARK_SEEDS.statusRegionRoleArticle]: Object.freeze({
     [CHECKOUT_SEMANTIC_ELEMENT_TARGETS.appStatusRegionCartUpdate]: "article",
+  }),
+  [CHECKOUT_BENCHMARK_SEEDS.shippingInformationDialogRoleArticle]: Object.freeze({
+    [CHECKOUT_SEMANTIC_ELEMENT_TARGETS.cartShippingInformationDialog]: "article",
   }),
 });
 
