@@ -59,6 +59,7 @@ CONTROLLED_SUPPORT_DESTINATION_PROFILES = frozenset({
 })
 STATUS_REGION_CAPTURE_PROFILES = frozenset({
   "checkout-co-sem-048",
+  "checkout-co-sem-049",
 })
 STATUS_REGION_BENCHMARK_STATE_ID = "CO-S009"
 STATUS_REGION_FOCUSED_STATE = "products_notebook_status"

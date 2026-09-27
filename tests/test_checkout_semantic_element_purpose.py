@@ -25,6 +25,7 @@ BASELINE_PROFILES = (
 )
 SEMANTIC_ROLE_CASES = {
   "checkout-co-sem-048": "search",
+  "checkout-co-sem-049": "article",
 }
 
 

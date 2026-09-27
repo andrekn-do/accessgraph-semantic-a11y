@@ -379,6 +379,15 @@ IMPLEMENTED_DATASET_CASES = {
       }
     },
   },
+  "checkout-co-sem-049": {
+    "seed_ids": ["co-sem-049"],
+    "product_effects": {},
+    "semantic_element_effects": {
+      "semanticRoleOverrides": {
+        "checkout.app.statusRegion.cartUpdate": "article"
+      }
+    },
+  },
 }
 IMPLEMENTED_DATASET_PROFILE_IDS = list(IMPLEMENTED_DATASET_CASES)
 IMPLEMENTED_DATASET_SEED_IDS = [

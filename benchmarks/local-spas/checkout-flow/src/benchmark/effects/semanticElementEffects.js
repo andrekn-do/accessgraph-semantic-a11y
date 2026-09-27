@@ -8,6 +8,9 @@ const SEMANTIC_ROLE_OVERRIDES_BY_SEED = Object.freeze({
   [CHECKOUT_BENCHMARK_SEEDS.statusRegionRoleSearch]: Object.freeze({
     [CHECKOUT_SEMANTIC_ELEMENT_TARGETS.appStatusRegionCartUpdate]: "search",
   }),
+  [CHECKOUT_BENCHMARK_SEEDS.statusRegionRoleArticle]: Object.freeze({
+    [CHECKOUT_SEMANTIC_ELEMENT_TARGETS.appStatusRegionCartUpdate]: "article",
+  }),
 });
 
 export function resolveSemanticElementEffects(activeSeeds = []) {

@@ -2897,6 +2897,74 @@
                                                 }
                                             ],
                          "validation_approach":  "Run the Checkout co-sem-048 focused acquisition, inspect semantic-element evidence on the Products post-add status state, build semantic-element-purpose candidates, and match the status-region candidate with tag div, role search, exact status text Notebook set added to cart., and unchanged aria-live polite behavior."
+                    },
+                    {
+                         "variant_id":  "co-sem-049",
+                         "seeded_behavior":  "After activating Add Notebook set on the Products page, keep the status region div tag, aria-live polite behavior, status message text, add-to-cart behavior, cart summary update, route, headings, and surrounding product content unchanged but expose the cart-update status region as role=article.",
+                         "expected_candidate":  {
+                                                    "candidate_type":  "semantic-element-purpose-mismatch",
+                                                    "selection_reason":  "semantic_role_or_element_with_content_context",
+                                                    "type":  "semantic-element-purpose-mismatch",
+                                                    "selector_hint":  "[data-testid=\"status-region\"]",
+                                                    "tag":  "div",
+                                                    "role":  "article",
+                                                    "text":  "Notebook set added to cart.",
+                                                    "accessible_name":  "Notebook set added to cart."
+                                                },
+                         "baseline_behavior":  "After activating Add Notebook set on the Products page, the app exposes a div role=status with aria-live polite whose visible text and approximate accessible name announce Notebook set added to cart. The cart summary updates to include the added item.",
+                         "risk_subjectivity":  "low",
+                         "profile":  "checkout-co-sem-049",
+                         "expected_human_judgment":  "violation",
+                         "graph_context_needed":  "helpful_not_required",
+                         "expected_evidence":  {
+                                                   "selector_hint":  "[data-testid=\"status-region\"]",
+                                                   "attributes":  {
+                                                                      "tag":  "div",
+                                                                      "role":  "article",
+                                                                      "text":  "Notebook set added to cart.",
+                                                                      "accessible_name":  "Notebook set added to cart."
+                                                                  },
+                                                   "bucket":  "visual_cues",
+                                                   "primary_evidence_key":  "semantic_element",
+                                                   "context":  {
+                                                                   "route":  "/products",
+                                                                   "document_title":  "Products | Brightlane Checkout",
+                                                                   "status_text":  "Notebook set added to cart.",
+                                                                   "aria_live":  "polite",
+                                                                   "aria_atomic":  "none present",
+                                                                   "cart_update_evidence":  "Notebook set quantity becomes In cart: 1 item and the Products cart summary count becomes 2 items.",
+                                                                   "non_article_evidence":  "The status region is a transient cart-update confirmation, not standalone document content or article-like structure.",
+                                                                   "incoming_transition_evidence":  "Products state -> activate Add Notebook set button -> Products state with cart-update status message."
+                                                               }
+                                               },
+                         "app":  "checkout-flow",
+                         "workflow_state":  "CO-S009 /products Products after Add Notebook set",
+                         "mutation_targets":  [
+                                                {
+                                                    "subject":  "checkout.app.statusRegion.cartUpdate",
+                                                    "mutation_property":  "role"
+                                                }
+                                            ],
+                         "candidate_type":  "semantic-element-purpose-mismatch",
+                         "expected_state":  {
+                                                "benchmark_state_ids":  [
+                                                                            "CO-S009"
+                                                                        ],
+                                                "routes":  [
+                                                               "/products"
+                                                           ]
+                                            },
+                         "wcag_wai_basis":  [
+                                                {
+                                                    "url":  "https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships",
+                                                    "criterion":  "1.3.1 Info and Relationships"
+                                                },
+                                                {
+                                                    "url":  "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value",
+                                                    "criterion":  "4.1.2 Name, Role, Value"
+                                                }
+                                            ],
+                         "validation_approach":  "Run the Checkout co-sem-049 focused acquisition, inspect semantic-element evidence on the Products post-add status state, build semantic-element-purpose candidates, and match the status-region candidate with tag div, role article, exact status text Notebook set added to cart., and unchanged aria-live polite behavior."
                     }
                 ],
     "description":  "Developer fixture registry for the standalone Checkout benchmark foundation. These pilot fixtures are not accepted dataset cases.",
@@ -3621,6 +3689,22 @@
                                       "individual_seed_activation_role":  "debugging_and_focused_validation",
                                       "seed_ids":  [
                                                        "co-sem-048"
+                                                   ],
+                                      "intended_use":  "implemented_dataset_case_not_accepted",
+                                      "preserves_workflow_routes":  true,
+                                      "app":  "checkout-flow",
+                                      "status":  "implemented",
+                                      "planned_seed_count":  1
+                                  },
+                                  {
+                                      "desired_activation":  "benchmark_runner_profile",
+                                      "current_activation_status":  "focused_runner_runtime_profile_injection_supported",
+                                      "description":  "Single-case Checkout profile for implemented dataset case co-sem-049.",
+                                      "configuration_id":  "checkout-co-sem-049",
+                                      "baseline_configuration":  "clean",
+                                      "individual_seed_activation_role":  "debugging_and_focused_validation",
+                                      "seed_ids":  [
+                                                       "co-sem-049"
                                                    ],
                                       "intended_use":  "implemented_dataset_case_not_accepted",
                                       "preserves_workflow_routes":  true,
