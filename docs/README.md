@@ -4,6 +4,7 @@ This directory documents the standalone AccessGraph pipeline.
 
 - [Project Context](architecture/accessgraph-project-context.md)
 - [Application Configuration](architecture/app-config.md)
+- [Crawler Improvement Backlog](architecture/crawler-improvement-backlog.md)
 - [Full Crawl Flow](architecture/full-crawl-flow.md)
 - [Run Metadata](architecture/run-metadata.md)
 - [Current Semantic Taxonomy](taxonomy/current-semantic-taxonomy.md)
