@@ -57,6 +57,14 @@ CONTROLLED_SUPPORT_DESTINATION_FOCUSED_STATE = "controlled_support_destination"
 CONTROLLED_SUPPORT_DESTINATION_PROFILES = frozenset({
   "checkout-co-sem-027",
 })
+STATUS_REGION_CAPTURE_PROFILES = frozenset({
+  "checkout-co-sem-048",
+})
+STATUS_REGION_BENCHMARK_STATE_ID = "CO-S009"
+STATUS_REGION_FOCUSED_STATE = "products_notebook_status"
+STATUS_REGION_ADD_SELECTOR = '[data-testid="product-add-prod-notebook-set"]'
+STATUS_REGION_SELECTOR = '[data-testid="status-region"]'
+STATUS_REGION_MESSAGE = "Notebook set added to cart."
 VIEWPORT = {"width": 1280, "height": 720}
 
 VALID_ADDRESS_VALUES = {
@@ -90,6 +98,10 @@ def _is_language_switch_profile(profile: str | None) -> bool:
 
 def _requires_controlled_support_destination_capture(profile: str | None) -> bool:
   return profile in CONTROLLED_SUPPORT_DESTINATION_PROFILES
+
+
+def _requires_status_region_capture(profile: str | None) -> bool:
+  return profile in STATUS_REGION_CAPTURE_PROFILES
 
 
 def _npm_executable() -> str:
@@ -374,6 +386,32 @@ async def _assert_products_language_state(
     "aria-pressed",
     "true",
     "Selected Products language control should expose pressed state",
+  )
+
+
+async def _assert_status_region_cart_update_state(page: Page) -> None:
+  await _assert_visible(
+    page,
+    '[data-testid="route-products"]',
+    "Products route should remain loaded after add-to-cart status update",
+  )
+  await _assert_text(
+    page,
+    STATUS_REGION_SELECTOR,
+    STATUS_REGION_MESSAGE,
+    "Notebook set add action should expose the cart-update status message",
+  )
+  await _assert_text(
+    page,
+    '[data-testid="product-quantity-prod-notebook-set"]',
+    "In cart: 1 item",
+    "Notebook set product quantity should reflect the add-to-cart action",
+  )
+  await _assert_text(
+    page,
+    '[data-testid="cart-summary-count"]',
+    "2 items",
+    "Products cart summary should reflect the added Notebook set",
   )
 
 
@@ -732,6 +770,38 @@ async def _run_capture(
       )
       cart_parent_state = "products_spanish"
       cart_action_path = ["Products", "Spanish language", "Cart"]
+
+    if _requires_status_region_capture(profile):
+      add_notebook_trigger = await _capture_click_trigger(
+        page,
+        STATUS_REGION_ADD_SELECTOR,
+      )
+      await page.locator(STATUS_REGION_ADD_SELECTOR).click()
+      await page.wait_for_function(
+        """({ selector, expected }) => {
+          const region = document.querySelector(selector);
+          return region && region.textContent.trim() === expected;
+        }""",
+        arg={"selector": STATUS_REGION_SELECTOR, "expected": STATUS_REGION_MESSAGE},
+      )
+      await _assert_status_region_cart_update_state(page)
+      await _capture_state(
+        page,
+        recorder,
+        benchmark_state_id=STATUS_REGION_BENCHMARK_STATE_ID,
+        focused_state_name=STATUS_REGION_FOCUSED_STATE,
+        action_path=["Products", "Add Notebook set"],
+        key_validated_selectors=[
+          STATUS_REGION_SELECTOR,
+          STATUS_REGION_ADD_SELECTOR,
+          '[data-testid="product-quantity-prod-notebook-set"]',
+        ],
+        parent_focused_state_name="products",
+        transition_text="Add Notebook set",
+        transition_trigger=add_notebook_trigger,
+      )
+      cart_parent_state = STATUS_REGION_FOCUSED_STATE
+      cart_action_path = ["Products", "Add Notebook set", "Cart"]
 
     open_cart_trigger = await _capture_click_trigger(page, '[data-testid="nav-cart"]')
     await page.locator('[data-testid="nav-cart"]').click()

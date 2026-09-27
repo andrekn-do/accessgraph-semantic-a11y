@@ -27,6 +27,7 @@ import {
 import { resolveLocalLanguageEffects } from "./benchmark/effects/localLanguageEffects.js";
 import { resolveLinkEffects } from "./benchmark/effects/linkEffects.js";
 import { resolveProductsEffects } from "./benchmark/effects/productsEffects.js";
+import { resolveSemanticElementEffects } from "./benchmark/effects/semanticElementEffects.js";
 import { resolveWidgetEffects } from "./benchmark/effects/widgetEffects.js";
 import { getActiveSeeds } from "./benchmark/profiles.js";
 import {
@@ -75,6 +76,10 @@ export default function App() {
   );
   const linkEffects = useMemo(
     () => resolveLinkEffects(activeSeeds),
+    [activeSeeds],
+  );
+  const semanticElementEffects = useMemo(
+    () => resolveSemanticElementEffects(activeSeeds),
     [activeSeeds],
   );
   const widgetEffects = useMemo(
@@ -378,7 +383,10 @@ export default function App() {
         )}
       </main>
 
-      <StatusRegion message={statusMessage} />
+      <StatusRegion
+        message={statusMessage}
+        semanticElementEffects={semanticElementEffects}
+      />
 
       <footer className="app-footer">
         <div>

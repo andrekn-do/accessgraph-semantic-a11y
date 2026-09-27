@@ -370,6 +370,15 @@ IMPLEMENTED_DATASET_CASES = {
     },
     "product_effects": {},
   },
+  "checkout-co-sem-048": {
+    "seed_ids": ["co-sem-048"],
+    "product_effects": {},
+    "semantic_element_effects": {
+      "semanticRoleOverrides": {
+        "checkout.app.statusRegion.cartUpdate": "search"
+      }
+    },
+  },
 }
 IMPLEMENTED_DATASET_PROFILE_IDS = list(IMPLEMENTED_DATASET_CASES)
 IMPLEMENTED_DATASET_SEED_IDS = [
@@ -431,6 +440,7 @@ def _node_payload() -> dict:
     const paymentEffects = await import({json.dumps((CHECKOUT_SRC_ROOT / "benchmark" / "effects" / "paymentEffects.js").as_uri())});
     const productsEffects = await import({json.dumps((CHECKOUT_SRC_ROOT / "benchmark" / "effects" / "productsEffects.js").as_uri())});
     const reviewEffects = await import({json.dumps((CHECKOUT_SRC_ROOT / "benchmark" / "effects" / "reviewEffects.js").as_uri())});
+    const semanticElementEffects = await import({json.dumps((CHECKOUT_SRC_ROOT / "benchmark" / "effects" / "semanticElementEffects.js").as_uri())});
     const widgetEffects = await import({json.dumps((CHECKOUT_SRC_ROOT / "benchmark" / "effects" / "widgetEffects.js").as_uri())});
 
     const pilotActiveSeeds = profiles.getActiveSeeds(profiles.CHECKOUT_PILOT_PROFILE);
@@ -447,6 +457,7 @@ def _node_payload() -> dict:
       paymentEffects: paymentEffects.resolvePaymentEffects(activeSeeds),
       productEffects: productsEffects.resolveProductsEffects(activeSeeds),
       reviewEffects: reviewEffects.resolveReviewEffects(activeSeeds),
+      semanticElementEffects: semanticElementEffects.resolveSemanticElementEffects(activeSeeds),
       widgetEffects: widgetEffects.resolveWidgetEffects(activeSeeds),
     }});
     const implementedProfiles = Object.fromEntries(
@@ -565,6 +576,15 @@ def _node_payload() -> dict:
       ),
       pilotReviewEffects: reviewEffects.resolveReviewEffects(pilotActiveSeeds),
       hardReviewEffects: reviewEffects.resolveReviewEffects(hardActiveSeeds),
+      noProfileSemanticElementEffects: semanticElementEffects.resolveSemanticElementEffects(profiles.getActiveSeeds()),
+      cleanSemanticElementEffects: semanticElementEffects.resolveSemanticElementEffects(
+        profiles.getActiveSeeds(profiles.CHECKOUT_CLEAN_PROFILE)
+      ),
+      unknownSemanticElementEffects: semanticElementEffects.resolveSemanticElementEffects(
+        profiles.getActiveSeeds("checkout-unknown-profile")
+      ),
+      pilotSemanticElementEffects: semanticElementEffects.resolveSemanticElementEffects(pilotActiveSeeds),
+      hardSemanticElementEffects: semanticElementEffects.resolveSemanticElementEffects(hardActiveSeeds),
       noProfileWidgetEffects: widgetEffects.resolveWidgetEffects(profiles.getActiveSeeds()),
       cleanWidgetEffects: widgetEffects.resolveWidgetEffects(
         profiles.getActiveSeeds(profiles.CHECKOUT_CLEAN_PROFILE)
@@ -691,6 +711,9 @@ def test_effect_resolvers_keep_clean_and_unknown_profiles_unmutated():
   assert payload["noProfileReviewEffects"] == {}
   assert payload["cleanReviewEffects"] == {}
   assert payload["unknownReviewEffects"] == {}
+  assert payload["noProfileSemanticElementEffects"] == {}
+  assert payload["cleanSemanticElementEffects"] == {}
+  assert payload["unknownSemanticElementEffects"] == {}
   assert payload["noProfileWidgetEffects"] == {}
   assert payload["cleanWidgetEffects"] == {}
   assert payload["unknownWidgetEffects"] == {}
@@ -709,6 +732,7 @@ def test_effect_resolvers_keep_clean_and_unknown_profiles_unmutated():
   assert payload["pilotAppEffects"] == default_app_effects
   assert payload["pilotPaymentEffects"] == {}
   assert payload["pilotReviewEffects"] == {}
+  assert payload["pilotSemanticElementEffects"] == {}
   assert payload["pilotWidgetEffects"] == {}
   assert payload["hardAddressEffects"] == {
     "suppressPostalCodeValidationText": True
@@ -724,6 +748,7 @@ def test_effect_resolvers_keep_clean_and_unknown_profiles_unmutated():
     "cardNumberBeforeCardholderFocus": True
   }
   assert payload["hardReviewEffects"] == {}
+  assert payload["hardSemanticElementEffects"] == {}
   assert payload["hardWidgetEffects"] == {}
 
   for profile_id, expected_case in IMPLEMENTED_DATASET_CASES.items():
@@ -754,6 +779,10 @@ def test_effect_resolvers_keep_clean_and_unknown_profiles_unmutated():
       {},
     )
     assert profile_payload["paymentEffects"] == {}
+    assert profile_payload["semanticElementEffects"] == expected_case.get(
+      "semantic_element_effects",
+      {},
+    )
     assert profile_payload["widgetEffects"] == expected_case.get(
       "widget_effects",
       {},
@@ -787,6 +816,7 @@ def test_checkout_subject_inventory_is_unique_and_maps_to_dom_testids():
     "checkout.products.deskLamp.addButton",
     "checkout.products.notebookSet.addButton",
     "checkout.address.street",
+    "checkout.app.statusRegion.cartUpdate",
     "checkout.payment.cardNumber",
     "checkout.payment.securityCode",
     "checkout.review.content",
@@ -937,6 +967,7 @@ def test_runner_uses_standalone_state_namespace_without_ground_truth_fields():
     "CO-S005",
     "CO-S006",
     "CO-S007",
+    "CO-S009",
   ):
     assert state_id in runner_text
 
