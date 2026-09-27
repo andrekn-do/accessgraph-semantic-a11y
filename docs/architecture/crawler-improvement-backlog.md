@@ -1,73 +1,55 @@
 # Crawler Improvement Backlog
 
-This backlog records potential general crawler improvements discovered while extending or auditing the controlled benchmark. Entries are observations and possible future work, not approved implementation tasks.
+Potential improvements to the general AccessGraph crawler that come up while
+working on controlled benchmark cases.
 
-AccessGraph keeps these concerns separate:
+These are deferred ideas, not planned implementation work. Benchmark-specific
+acquisition should stay narrow and deterministic; general crawler changes can
+be reconsidered after the benchmark extension is complete.
 
-- The general crawler discovers meaningful UI states, records transitions, saves raw artifacts, and extracts neutral evidence.
-- Focused benchmark acquisition deterministically exposes controlled benchmark states.
-- Offline analysis decides whether saved semantic evidence represents a taxonomy violation.
+The crawler should remain semantic-neutral: it discovers UI states and records
+evidence, while accessibility judgments happen later in the offline analysis
+pipeline.
 
-The crawler must not decide whether something is an accessibility violation, prioritize actions because they may reveal a specific taxonomy issue, generate taxonomy-specific judgments during crawling, call LLM confirmation, or perform semantic violation reasoning in the live crawl loop.
+## Working rule
 
-## How To Use This Backlog
+When benchmark work exposes a possible general crawler improvement:
 
-When a benchmark audit or implementation reveals something that might improve the general crawler:
+1. Do not implement it as part of the benchmark case unless the case genuinely
+   depends on it.
+2. Prefer focused benchmark acquisition for deterministic case exposure.
+3. Record the general idea here.
+4. Revisit it later if it becomes useful across multiple cases or there is time
+   after the benchmark work.
 
-1. Do not implement it automatically in the benchmark case.
-2. Ask whether it is required for the controlled benchmark case.
-3. If benchmark-specific acquisition can solve the immediate case cleanly, use that narrow acquisition path.
-4. Record the possible general crawler improvement here.
-5. Revisit it after benchmark extension, or earlier only if it becomes a genuine blocker for multiple cases.
+Future audits can report these as `Deferred crawler improvement`.
 
-General crawler improvements must be justified by generic crawling or state-discovery needs. Use framing such as "capture short-lived but meaningful UI states after interactions" or "improve discovery of meaningful interaction-result states." Do not justify crawler changes as "make the crawler find violation type X" or "prioritize controls likely to expose accessibility violations."
+## Preserve transient interaction-result states
 
-Future benchmark audits should report a `Deferred crawler improvement` when they identify a possible general crawler enhancement. The report should include the observation, why it might generalize, why it is not required for the current case, a possible future direction, and whether it should be added here.
+**Observed in:** `co-sem-048`, `co-sem-049`
 
-## Deferred Improvements
+These cases need to activate `Add Notebook set` and capture the temporary cart
+status message that appears afterward. Focused benchmark acquisition can handle
+this deterministically, so no general crawler change is needed now.
 
-### Preserve Transient Meaningful Interaction-Result States
+A possible future improvement is to investigate whether the crawler should
+preserve short-lived but meaningful states produced by interactions, for
+example:
 
-**Observed During**
+- live-region or status messages;
+- confirmations;
+- temporary validation feedback;
+- notifications.
 
-- `semantic-element-purpose-mismatch`
-- `co-sem-048`
-- `co-sem-049`
+This should be based on meaningful UI changes, not on whether the state might
+contain a particular accessibility violation.
 
-**Current Situation**
+### Things to investigate
 
-The `co-sem-048` and `co-sem-049` controlled benchmark cases need focused acquisition to activate `Add Notebook set` on the Products page and capture the resulting cart-update status message while it is visible. The existing general/focused acquisition does not automatically preserve this post-action transient status state for that benchmark need.
+- What makes a transient change significant enough to save?
+- How long should it persist before becoming a state?
+- Should some transient results be transition evidence rather than graph nodes?
+- How should repeated notifications be deduplicated?
+- How can this remain deterministic without causing state explosion?
 
-This is not recorded as a crawler defect. The current benchmark-specific solution is to use narrow focused benchmark acquisition to perform the known interaction and save the resulting state.
-
-**Possible General Improvement**
-
-Investigate whether the general crawler should more systematically recognize and preserve short-lived but meaningful UI states that appear after user actions. Examples include status or live-region messages, confirmations, transient validation results, temporary notification states, and other meaningful interaction-result states.
-
-The crawler should capture such a state because it represents a meaningful UI result of an interaction, not because its role, name, or content might constitute an accessibility violation. Violation detection remains offline.
-
-**Why Deferred**
-
-Focused benchmark acquisition is preferable now because the benchmark needs deterministic state exposure, does not require redesigning the general crawler, keeps the implementation local and reviewable, and avoids changing crawler behavior during dataset extension.
-
-**Architecture Boundary**
-
-Any future crawler change must remain semantic-neutral. It may improve generic discovery of meaningful interaction-result states, but it must not add taxonomy-specific action prioritization, candidate judgments, or live-loop accessibility reasoning.
-
-**State-Explosion Caution**
-
-Transient-state capture may increase saved state count significantly. Any future implementation would need to consider meaningful-change filtering, debounce or stability windows, state lifetime, deduplication, repeated notifications, timing sensitivity, bounded exploration, and whether the transient state adds useful semantic evidence.
-
-**Questions For Later**
-
-- What counts as a meaningful transient state?
-- How long must a state persist to be worth capturing?
-- Can live-region or status changes be detected without taxonomy-specific logic?
-- How should transient states participate in deduplication?
-- How can repeated toast or status messages avoid state explosion?
-- Should transient states always become graph nodes or sometimes remain transition/event evidence?
-- How can capture remain deterministic enough for offline analysis?
-
-**Status**
-
-Deferred / not investigated.
+**Status:** Deferred
