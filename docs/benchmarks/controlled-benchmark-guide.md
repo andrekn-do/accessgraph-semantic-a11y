@@ -1,6 +1,6 @@
 # Controlled Benchmark Guide
 
-This guide describes how to add reviewed cases to the standalone AccessGraph controlled benchmark.
+This guide describes how controlled benchmark cases are planned, implemented, validated, reviewed, and accepted in the standalone AccessGraph repository.
 
 Design the semantic case first. Implement and validate it second. A tracker case can be marked `accepted` after researcher review; it counts toward the final dataset only after its batch is accepted in the manifest.
 
@@ -11,13 +11,14 @@ brainstorm case
   -> researcher approves
   -> add tracker row as planned
   -> implement
-  -> set tracker row to implemented
   -> capture and validate
-  -> inspect result
+  -> inspect technical result
+  -> set tracker row to implemented
+  -> researcher review
   -> accept / revise / reject
 ```
 
-The researcher approves every dataset case. ChatGPT and Codex may help brainstorm, inspect the repository, suggest implementation approaches, write code, author registry entries, validate, and debug, but they do not decide dataset membership.
+The researcher approves every dataset case. Tools may assist with repository inspection, implementation, registry entries, validation, and debugging, but they do not decide dataset membership.
 
 ## Plan A Case
 
@@ -59,7 +60,7 @@ Tracker columns:
 | `status` | `planned`, `implemented`, `accepted`, `rejected`, or `blocked`. |
 | `notes` | Short blocker or review notes only. |
 
-Status flow is `planned -> implemented -> accepted`; side states are `blocked` and `rejected`. Candidate recovery belongs inside the move from `implemented` to `accepted` and is not a separate tracker status.
+Status flow is `planned -> implemented -> accepted`; side states are `blocked` and `rejected`. `planned` means the design exists but implementation or technical validation is incomplete. `implemented` means the executable case exists, the intended state/evidence/candidate have been technically validated, and deterministic recovery passes. `accepted` means researcher review has approved the case for inclusion through the dataset process. Candidate recovery is part of technical validation before `implemented`, not a separate tracker status.
 
 `case-tracker.csv` is the repository planning and progress record. It may be imported into a shared spreadsheet for supervisor review; spreadsheet filters and comments are a collaboration view, while implementation ground truth stays in the registry and accepted dataset membership stays in the manifest.
 
@@ -118,37 +119,6 @@ Use the runner to perform real application actions needed to reproduce that stat
 | `CO-S006` | Stable Checkout benchmark state ID. |
 
 Autonomous crawler reachability is evaluated separately. The crawler does not need to discover every dataset case for that case to be accepted. Later evaluation should distinguish state not reached, candidate not generated, and candidate generated but not judged as the intended violation.
-
-## Batches And Acceptance
-
-Profiles group compatible seeds for acquisition. One seed should have one primary acquisition batch. Temporary development profiles are fine.
-
-Before grouping cases, check obvious `subject + mutation_property` conflicts:
-
-```json
-{"subject": "checkout.address.street", "mutation_property": "autocomplete"}
-```
-
-Then manually consider shared DOM, workflow dependencies, state interactions, focus changes, and hidden or removed subjects.
-
-The dataset consists of accepted batches listed in `benchmarks/dataset-manifest.json`. Pilot profiles stay excluded unless the researcher later reviews and promotes individual cases through the dataset process. No fixed final total, such as 20 cases per type or 340 cases overall, is encoded in the repository.
-
-A case may be marked `accepted` after all of the following are true:
-
-- [ ] Researcher approved the design.
-- [ ] Tracker row exists.
-- [ ] Clean baseline is correct.
-- [ ] Seeded version introduces the intended fault.
-- [ ] Case is meaningfully distinct.
-- [ ] Subject/state are identified.
-- [ ] Deterministic focused path works.
-- [ ] Intended state is captured.
-- [ ] Relevant evidence/candidate exists.
-- [ ] Scorer matches the intended case.
-- [ ] Researcher inspects the final result.
-- [ ] Detector-aware adjustment, if any, remains independently defensible.
-
-Candidate recovery is technical validation, not scientific or dataset acceptance. An individually accepted case counts toward the final dataset only when its batch is also accepted in the manifest.
 
 ## Validate A Batch
 
@@ -229,6 +199,37 @@ If validation fails, diagnose in order:
 
 Do not weaken expectations or change crawler/candidate logic simply to make one case pass unless a general bug has been identified.
 
+## Batches And Acceptance
+
+Profiles group compatible seeds for acquisition. One seed should have one primary acquisition batch. Temporary development profiles are fine.
+
+Before grouping cases, check obvious `subject + mutation_property` conflicts:
+
+```json
+{"subject": "checkout.address.street", "mutation_property": "autocomplete"}
+```
+
+Then manually consider shared DOM, workflow dependencies, state interactions, focus changes, and hidden or removed subjects.
+
+The dataset consists of accepted batches listed in `benchmarks/dataset-manifest.json`. Pilot profiles stay excluded unless the researcher later reviews and promotes individual cases through the dataset process. No fixed final total, such as 20 cases per type or 340 cases overall, is encoded in the repository.
+
+A case may be marked `accepted` after all of the following are true:
+
+- [ ] Researcher approved the design.
+- [ ] Tracker row exists.
+- [ ] Clean baseline is correct.
+- [ ] Seeded version introduces the intended fault.
+- [ ] Case is meaningfully distinct.
+- [ ] Subject/state are identified.
+- [ ] Deterministic focused path works.
+- [ ] Intended state is captured.
+- [ ] Relevant evidence/candidate exists.
+- [ ] Scorer matches the intended case.
+- [ ] Researcher inspects the final result.
+- [ ] Detector-aware adjustment, if any, remains independently defensible.
+
+Candidate recovery is technical validation, not scientific or dataset acceptance. An implemented case counts toward the final dataset only when researcher review accepts it and its batch is listed in the manifest.
+
 ## Current Developer Fixtures
 
 Current pilot profiles are not dataset batches:
@@ -243,6 +244,6 @@ They are developer fixtures for validation and regression checks until researche
 - SPA runtime applies seed effects; it does not contain evaluation expectations.
 - Runner reproduces application states; it does not search for violations.
 - Registry stores evaluation ground truth; it does not control runtime.
-- Validator checks an implemented batch; it does not approve semantic quality.
+- Validator checks technical readiness; it does not approve semantic quality.
 - Do not expose seed/profile metadata in captured artifacts.
 - Do not treat autonomous crawler reachability as an acceptance requirement.
