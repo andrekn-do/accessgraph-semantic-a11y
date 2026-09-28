@@ -158,7 +158,65 @@ From the repository root:
 python scripts\benchmarks\checkout\validate_batch.py --profile <profile>
 ```
 
-The validator runs safeguards, focused acquisition, candidate generation, seeded scoring, and recovery summary. Passing validation does not automatically accept the case.
+For implemented Checkout dataset cases, the profile convention is:
+
+```text
+co-sem-NNN -> checkout-co-sem-NNN
+```
+
+For example, tracker case `co-sem-052` runs as profile `checkout-co-sem-052`:
+
+```powershell
+python scripts\benchmarks\checkout\validate_batch.py --profile checkout-co-sem-052
+```
+
+This is the preferred single-case reviewer entry point. It runs static safeguards, builds and launches the Checkout SPA through focused acquisition, generates semantic candidates, runs deterministic seeded recovery, and prints the generated run directory. It does not require a separately running SPA process, does not call an LLM, and does not approve dataset membership. Use `--skip-build` only when the current Checkout `dist/` build already exists and you intentionally want to reuse it.
+
+Fresh local setup needs the Python dependencies, the Checkout SPA dependencies, and a Playwright Chromium browser:
+
+```powershell
+python -m pip install -r requirements.txt
+python -m playwright install chromium
+cd benchmarks\local-spas\checkout-flow
+npm.cmd install
+cd ..\..\..
+```
+
+The validator writes runs under:
+
+```text
+runs/benchmark/checkout_flow/<profile-slug>/run_<timestamp>/
+```
+
+For `checkout-co-sem-052`, the profile slug is `checkout_co_sem_052`. Use the `Run:` line printed by the validator, or the newest `run_*` folder under that profile slug, instead of hardcoding a timestamp.
+
+Useful artifacts in a generated run include:
+
+| Artifact | Use |
+| --- | --- |
+| `run_metadata.json` | Stable benchmark state IDs, routes, focused state names, and state count. |
+| `graph.json`, `transitions.json` | Captured focused state graph and transitions. |
+| `states/<state>/metadata.json` | Route, title, benchmark state ID, screenshot metadata, and capture notes for one saved state. |
+| `states/<state>/screenshot.png` | Visual UI context for the saved state. |
+| `states/<state>/dom.html` | Rendered DOM snapshot. |
+| `states/<state>/accessibility_context.json` | Neutral extracted evidence such as landmarks, links, buttons, headings, language samples, and relationships. |
+| `candidates/manifest.json` and `candidates/by_type/<type>.jsonl` | Candidate-generation counts and type-specific candidate records. |
+| `evaluation/seeded_recovery/<score_run_id>/seeded_recovery_summary.json` | Deterministic registry-to-candidate recovery result. |
+
+Recovery `1/1` means the registry expectation for the one seed in the profile recovered the intended generated candidate. It is not an LLM judgment and does not mean the case is accepted into the dataset.
+
+A practical review loop is:
+
+1. Open `benchmarks/case-tracker.csv` and inspect the case row.
+2. Convert the case ID to its Checkout profile, for example `co-sem-052 -> checkout-co-sem-052`.
+3. Run the validator command above.
+4. Open the printed run directory.
+5. Use `run_metadata.json` to find the relevant benchmark state and route.
+6. Inspect that state's `screenshot.png`, `dom.html`, and `accessibility_context.json`.
+7. Inspect the relevant `candidates/by_type/<type>.jsonl` candidate.
+8. Confirm `seeded_recovery_summary.json` reports recovery for the case.
+
+For `co-sem-052`, expect an initial Products-state acquisition where the native Checkout route-navigation landmark is named `Order totals`, the Products and Cart links remain intact, and a `landmark-purpose-mismatch` candidate is recovered. Interaction-required cases use the same command; for example, `checkout-co-sem-050` captures Products -> Cart -> Shipping information before recovering the seeded modal-role candidate.
 
 If validation fails, diagnose in order:
 
