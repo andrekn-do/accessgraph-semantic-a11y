@@ -9,6 +9,14 @@
   },
   {
     "category": "Semantic",
+    "violation_name": "video-captions-inaccurate",
+    "description": "Captions are present but do not accurately represent the spoken content or meaningful audio information in the video.",
+    "guidelines": "1.2.2",
+    "impact": "Critical",
+    "supplementary_information": "Video/audio and captions"
+  },
+  {
+    "category": "Semantic",
     "violation_name": "lang-mismatch",
     "description": "A valid page-level lang attribute is present, but its value does not match the actual language of the page content.",
     "guidelines": "3.1.1",
@@ -65,14 +73,6 @@
   },
   {
     "category": "Semantic",
-    "violation_name": "semantic-element-purpose-mismatch",
-    "description": "A semantic HTML element or ARIA role is syntactically valid but does not correspond to the actual meaning, function, or purpose of the content or component it represents.",
-    "guidelines": "1.3.1, 4.1.2",
-    "impact": "Serious",
-    "supplementary_information": "Element content, behavior, and surrounding structure"
-  },
-  {
-    "category": "Semantic",
     "violation_name": "landmark-purpose-mismatch",
     "description": "A landmark is structurally valid, but its role or accessible label does not accurately describe the actual purpose of the region.",
     "guidelines": "1.3.6",
@@ -118,21 +118,5 @@
     "guidelines": "3.3.1",
     "impact": "Serious",
     "supplementary_information": "Form values, validation state, and error message"
-  },
-  {
-    "category": "Semantic",
-    "violation_name": "color-only-distinction",
-    "description": "Color is the only means used to convey meaningful information, status, state, category, or distinction, with no equivalent non-color indicator.",
-    "guidelines": "1.4.1",
-    "impact": "Serious",
-    "supplementary_information": "Rendered visual presentation and contextual meaning"
-  },
-  {
-    "category": "Semantic",
-    "violation_name": "illogical-focus-order",
-    "description": "Focusable elements can be reached, but their focus sequence does not preserve the logical relationships, meaning, or expected interaction sequence of the interface.",
-    "guidelines": "2.4.3",
-    "impact": "Serious",
-    "supplementary_information": "Focus sequence, page structure, and logical grouping"
   }
 ]

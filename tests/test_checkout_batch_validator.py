@@ -12,24 +12,12 @@ from scripts.benchmarks.checkout import validate_batch
 def test_scoreable_profiles_come_from_benchmark_registry():
   profiles = validate_batch.load_scoreable_profiles()
 
-  assert set(profiles) == {
+  expected_profiles = {
     "checkout-pilot-001",
-    "checkout-hard-pilot-001",
-    "checkout-co-sem-006",
-    "checkout-co-sem-007",
-    "checkout-co-sem-008",
-    "checkout-co-sem-009",
-    "checkout-co-sem-010",
-    "checkout-co-sem-011",
-    "checkout-co-sem-012",
-    "checkout-co-sem-013",
-    "checkout-co-sem-014",
-    "checkout-co-sem-015",
-    "checkout-co-sem-016",
-    "checkout-co-sem-017",
-    "checkout-co-sem-018",
-    "checkout-co-sem-019",
+    *(f"checkout-co-sem-{case_number:03d}" for case_number in range(6, 48)),
+    "checkout-co-sem-052",
   }
+  assert set(profiles) == expected_profiles
   assert "checkout-clean-v1" not in profiles
 
 
@@ -64,7 +52,7 @@ def test_child_python_commands_use_current_interpreter():
 def test_runner_command_targets_exact_run_directory():
   run_dir = Path("runs/benchmark/checkout_flow/example/run_1")
   command = validate_batch.build_runner_command(
-    profile="checkout-hard-pilot-001",
+    profile="checkout-pilot-001",
     run_dir=run_dir,
     skip_build=True,
   )
@@ -74,7 +62,7 @@ def test_runner_command_targets_exact_run_directory():
     str(validate_batch.RUNNER.relative_to(validate_batch.REPO_ROOT)),
   ]
   assert "--profile" in command
-  assert command[command.index("--profile") + 1] == "checkout-hard-pilot-001"
+  assert command[command.index("--profile") + 1] == "checkout-pilot-001"
   assert "--run-dir" in command
   assert command[command.index("--run-dir") + 1] == str(run_dir)
   assert "--skip-build" in command
@@ -84,12 +72,12 @@ def test_run_dir_and_score_id_are_timestamped_and_profile_scoped():
   generated_at = datetime(2026, 8, 20, 18, 50, 30, 123456, tzinfo=timezone.utc)
 
   run_dir = validate_batch.make_run_dir(
-    "checkout-hard-pilot-001",
+    "checkout-pilot-001",
     generated_at=generated_at,
   )
   score_run_id = validate_batch.make_score_run_id(generated_at=generated_at)
 
   assert run_dir.as_posix().endswith(
-    "checkout_hard_pilot_001/run_20260820T185030123456Z"
+    "checkout_pilot_001/run_20260820T185030123456Z"
   )
   assert score_run_id == "validate_batch_20260820T185030123456Z"

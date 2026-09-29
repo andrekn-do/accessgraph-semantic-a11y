@@ -4,7 +4,7 @@ The `accessgraph.py judge` command runs an explicit post-crawl model-judgment st
 
 Supported providers are registered in `src/analysis/confirmation/providers/`. The `fake` provider is the default test provider. Real provider use requires explicit model/provider configuration and available credentials or local service configuration.
 
-Prompt templates live under `src/analysis/confirmation/prompts/`. They cover exactly the current 17 in-scope semantic candidate types and treat `video-captions-inaccurate` as out of scope for this project.
+Prompt templates live under `src/analysis/confirmation/prompts/`. They cover the current executable semantic candidate types. `video-captions-inaccurate` is part of the final taxonomy, but it is not yet executable because the repository does not yet generate video-caption candidates or evidence.
 
 Context modes:
 
@@ -13,7 +13,7 @@ Context modes:
 - `adaptive_context`: chooses isolated or graph context by candidate type and available evidence
 - `minimal_html_screenshot`: guided HTML/screenshot baseline for vision providers
 
-Adaptive graph-preferring types are `page-title-not-descriptive`, `heading-not-descriptive`, `widget-label-purpose-mismatch`, and `illogical-focus-order`. `color-only-distinction` also resolves to graph context when a matched before/after state comparison is present.
+Adaptive graph-preferring types are `page-title-not-descriptive`, `heading-not-descriptive`, and `widget-label-purpose-mismatch`.
 
 Saved judgments are written under `<run>/confirmations/<judgment_run_id>/`. Reports and scorers read those saved files later.
 
@@ -42,7 +42,3 @@ A GPT-5.4 vision smoke over `co-sem-036`-`co-sem-039` judged all four implemente
 ### Heading judgment smoke
 
 A GPT-5.4 vision smoke over `co-sem-040`-`co-sem-047` judged seven of the eight implemented heading-descriptiveness cases as violations. The only `no_violation` judgment was `co-sem-046`, where `Desk lamps` partially matched the section because it contained a Desk lamp but was too narrow for the full section, which also contained Notebook set and Cable organizer. The supplied candidate evidence included that whole-section context, so the miss is consistent with model behavior rather than a seed, recovery, or evidence defect. Adaptive confirmation resolved `co-sem-040`-`co-sem-046` to isolated state context because graph context was empty; `co-sem-047` used the available Products-to-Cart graph context and was judged a violation. Deterministic recovery remained 8/8 and screenshots, evidence, and parsing were sound. No benchmark seed or evidence changes are indicated by these results.
-
-### Semantic-element-purpose judgment smoke
-
-A GPT-5.4 vision smoke over `co-sem-048`-`co-sem-051` judged all four implemented semantic-element-purpose mismatch cases as violations. Deterministic recovery remained 4/4, all responses parsed successfully without provider failures or retries, and adaptive confirmation resolved all four to isolated-state context. The saved evidence and screenshots were sufficient in this smoke for the model to distinguish the transient cart-update status cases exposed as `search` or `article`, and the Shipping information modal cases exposed as `article` or `status`. The dialog cases were still recognized as modal-purpose mismatches with the purity-preserving omission of `aria-modal`. No benchmark seed, evidence, candidate, prompt, or context-policy changes are indicated by these results.

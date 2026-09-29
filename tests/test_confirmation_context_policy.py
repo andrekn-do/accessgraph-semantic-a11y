@@ -33,9 +33,7 @@ def test_current_types_default_to_isolated_context_except_graph_preferring_types
     "language-of-parts-mismatch",
     "landmark-purpose-mismatch",
     "lang-mismatch",
-    "color-only-distinction",
     "link-text-mismatch",
-    "semantic-element-purpose-mismatch",
     "aria-state-mismatch",
     "table-header-association-mismatch",
     "error-message-mismatch",
@@ -54,31 +52,7 @@ def test_graph_context_types_include_state_dependent_current_types():
     "page-title-not-descriptive",
     "heading-not-descriptive",
     "widget-label-purpose-mismatch",
-    "illogical-focus-order",
   }
-
-
-def test_color_only_adaptive_context_uses_graph_for_matched_state_change_evidence():
-  state_comparison = {
-    "matching": {"status": "matched_unique", "basis": ["same selector"]},
-    "before_action": {"state_id": "state_0002", "text": "Task status"},
-    "after_action": {"state_id": "state_0003", "text": "Task status"},
-  }
-  resolution = resolve_confirmation_context_mode(
-    "color-only-distinction",
-    CONTEXT_MODE_ADAPTIVE,
-    candidate_record={
-      "candidate_type": "color-only-distinction",
-      "evidence": {"supporting": {"state_change_evidence": state_comparison}},
-      "state_context": {
-        "parent_state": "state_0002",
-        "action_from_parent": {"type": "click", "text": "mark complete"},
-      },
-      "graph_context": {"incoming_action": {"type": "click", "text": "mark complete"}},
-    },
-  )
-  assert resolution.selected_context_mode == CONTEXT_MODE_GRAPH
-  assert resolution.resolved_context_mode == CONTEXT_MODE_GRAPH
 
 
 def test_explicit_graph_context_falls_back_to_isolated_when_graph_context_is_empty():

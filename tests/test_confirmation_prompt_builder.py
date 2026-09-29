@@ -33,7 +33,7 @@ def test_prompt_guidance_matches_supported_candidate_types():
     if prompt_version == GUIDED_HTML_SCREENSHOT_PROMPT_VERSION:
       assert "supplied WCAG/type guidance" in templates.system_template
     else:
-      assert "AccessGraph currently exposes exactly these in-scope semantic candidate types" in templates.system_template
+      assert "AccessGraph currently exposes exactly these executable semantic candidate types" in templates.system_template
     assert "missing-lang-tag" not in templates.system_template
     assert "label-name-mismatch" not in templates.system_template
 

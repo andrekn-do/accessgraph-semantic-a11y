@@ -83,11 +83,6 @@ export const CHECKOUT_SUBJECTS = Object.freeze({
     "product-add-prod-cable-organizer",
     "Button that adds the cable organizer to the cart.",
   ),
-  appStatusRegionCartUpdate: subject(
-    "checkout.app.statusRegion.cartUpdate",
-    "status-region",
-    "Application status region that announces cart update confirmations.",
-  ),
   cartItems: subject(
     "checkout.cart.items",
     "cart-list",
@@ -112,11 +107,6 @@ export const CHECKOUT_SUBJECTS = Object.freeze({
     "checkout.cart.continueToAddress",
     "continue-to-address",
     "Button that advances from cart to address.",
-  ),
-  cartShippingInformationDialog: subject(
-    "checkout.cart.shippingInformationDialog",
-    "shipping-information-dialog",
-    "Shipping information modal dialog on the cart route.",
   ),
   addressFullName: subject(
     "checkout.address.fullName",

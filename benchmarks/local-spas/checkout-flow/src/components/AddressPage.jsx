@@ -68,8 +68,7 @@ export function AddressPage({
   const fieldRefs = useRef({});
   const addressEffects = resolveAddressEffects(activeSeeds);
   const hasErrors = hasSubmitted && Object.keys(errors).length > 0;
-  const showFormStatus =
-    hasErrors && !shouldSuppressValidationStatus(errors, addressEffects);
+  const showFormStatus = hasErrors;
 
   function handleChange(event) {
     const { name, value } = event.target;
@@ -115,10 +114,7 @@ export function AddressPage({
 
   function syncValidationStatus(nextErrors) {
     onStatus(
-      Object.keys(nextErrors).length &&
-        !shouldSuppressValidationStatus(nextErrors, addressEffects)
-        ? REQUIRED_FIELD_STATUS
-        : "",
+      Object.keys(nextErrors).length ? REQUIRED_FIELD_STATUS : "",
     );
   }
 
@@ -150,27 +146,11 @@ export function AddressPage({
                 const fieldId = `address-${field.name}`;
                 const errorId = `${fieldId}-error`;
                 const hasFieldError = hasSubmitted && Boolean(errors[field.name]);
-                const showColorOnlyCue =
-                  field.name === "postalCode" &&
-                  hasFieldError &&
-                  addressEffects.suppressPostalCodeValidationText;
-                const showFieldErrorText = hasFieldError && !showColorOnlyCue;
 
                 return (
                   <div className="form-field" key={field.name}>
                     <label htmlFor={fieldId}>
-                      <span
-                        className={
-                          showColorOnlyCue
-                            ? "zip-color-cue is-error-label"
-                            : undefined
-                        }
-                        data-testid={
-                          showColorOnlyCue ? "address-zip-color-cue" : undefined
-                        }
-                      >
-                        {field.label}
-                      </span>
+                      <span>{field.label}</span>
                       <span className="required-marker">Required</span>
                     </label>
                     <input
@@ -188,13 +168,12 @@ export function AddressPage({
                       }
                       value={values[field.name]}
                       required
-                      aria-invalid={showFieldErrorText ? "true" : undefined}
-                      aria-describedby={showFieldErrorText ? errorId : undefined}
-                      className={showColorOnlyCue ? "is-color-only-invalid" : undefined}
+                      aria-invalid={hasFieldError ? "true" : undefined}
+                      aria-describedby={hasFieldError ? errorId : undefined}
                       data-testid={field.testId}
                       onChange={handleChange}
                     />
-                    {showFieldErrorText ? (
+                    {hasFieldError ? (
                       <p className="field-error" id={errorId}>
                         {errors[field.name]}
                       </p>
@@ -219,15 +198,6 @@ export function AddressPage({
         </aside>
       </div>
     </div>
-  );
-}
-
-function shouldSuppressValidationStatus(errors, addressEffects) {
-  const errorFieldNames = Object.keys(errors);
-  return (
-    addressEffects.suppressPostalCodeValidationText &&
-    errorFieldNames.length === 1 &&
-    Boolean(errors.postalCode)
   );
 }
 

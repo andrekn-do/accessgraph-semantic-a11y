@@ -3,10 +3,6 @@ import {
   CHECKOUT_LOCAL_LANGUAGE_TARGETS,
   getLocalLangOverride,
 } from "../benchmark/effects/localLanguageEffects.js";
-import {
-  CHECKOUT_SEMANTIC_ELEMENT_TARGETS,
-  getSemanticRoleOverride,
-} from "../benchmark/effects/semanticElementEffects.js";
 import { getCartLineItems } from "../state/cartStore.js";
 import { CartItem } from "./CartItem.jsx";
 import { CartSummary } from "./CartSummary.jsx";
@@ -17,7 +13,6 @@ export function CartPage({
   cartItems,
   cartEffects = {},
   localLanguageEffects = {},
-  semanticElementEffects = {},
   onIncrement,
   onDecrement,
   onContinueShopping,
@@ -120,17 +115,6 @@ export function CartPage({
   const deliveryEstimateState = {
     ["aria-" + "expand" + "ed"]: isDeliveryEstimateOpen ? "true" : "false",
   };
-  const shippingInformationDialogRole =
-    getSemanticRoleOverride(
-      semanticElementEffects,
-      CHECKOUT_SEMANTIC_ELEMENT_TARGETS.cartShippingInformationDialog,
-    ) ?? "dialog";
-  const shippingInformationDialogModalProps =
-    shippingInformationDialogRole === "dialog" ||
-    shippingInformationDialogRole === "alertdialog"
-      ? { "aria-modal": "true" }
-      : {};
-
   return (
     <div className="checkout-step-route">
       <CheckoutProgress
@@ -265,8 +249,8 @@ export function CartPage({
           <div
             ref={dialogRef}
             className="shipping-information-dialog"
-            role={shippingInformationDialogRole}
-            {...shippingInformationDialogModalProps}
+            role="dialog"
+            aria-modal="true"
             aria-labelledby="shipping-information-title"
             tabIndex="-1"
             data-testid="shipping-information-dialog"

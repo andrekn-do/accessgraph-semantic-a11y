@@ -13,14 +13,5 @@ export function resolveAddressEffects(activeSeeds = []) {
     effects.streetAutocomplete = "email";
   }
 
-  if (
-    hasActiveSeed(
-      activeSeeds,
-      CHECKOUT_BENCHMARK_SEEDS.addressPostalCodeColorOnlyValidation,
-    )
-  ) {
-    effects.suppressPostalCodeValidationText = true;
-  }
-
   return Object.freeze(effects);
 }

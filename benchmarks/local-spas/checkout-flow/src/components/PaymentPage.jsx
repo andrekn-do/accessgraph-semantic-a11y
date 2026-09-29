@@ -1,5 +1,4 @@
 import { useRef, useState } from "react";
-import { resolvePaymentEffects } from "../benchmark/effects/paymentEffects.js";
 import { CartSummary } from "./CartSummary.jsx";
 import { CheckoutProgress } from "./CheckoutProgress.jsx";
 
@@ -46,7 +45,6 @@ const REQUIRED_PAYMENT_STATUS = "Enter the required payment fields.";
 
 export function PaymentPage({
   cartItems,
-  activeSeeds = [],
   submittedAddress,
   onReturnToAddress,
   onStatus,
@@ -56,14 +54,6 @@ export function PaymentPage({
   const [errors, setErrors] = useState({});
   const [hasSubmitted, setHasSubmitted] = useState(false);
   const fieldRefs = useRef({});
-  const paymentEffects = resolvePaymentEffects(activeSeeds);
-  const paymentFields = paymentEffects.cardNumberBeforeCardholderFocus
-    ? [
-        PAYMENT_FIELDS[1],
-        PAYMENT_FIELDS[0],
-        ...PAYMENT_FIELDS.slice(2),
-      ]
-    : PAYMENT_FIELDS;
 
   if (!submittedAddress) {
     return (
@@ -160,20 +150,15 @@ export function PaymentPage({
             <fieldset className="payment-fieldset">
               <legend>Card details</legend>
               <div className="field-grid">
-                {paymentFields.map((field) => {
+                {PAYMENT_FIELDS.map((field) => {
                   const fieldId = `payment-${field.name}`;
                   const errorId = `${fieldId}-error`;
                   const hasFieldError = hasSubmitted && Boolean(errors[field.name]);
-                  const fieldOrder =
-                    paymentEffects.cardNumberBeforeCardholderFocus
-                      ? PAYMENT_FIELDS.findIndex((item) => item.name === field.name) + 1
-                      : undefined;
 
                   return (
                     <div
                       className="form-field"
                       key={field.name}
-                      style={fieldOrder ? { order: fieldOrder } : undefined}
                     >
                       <label htmlFor={fieldId}>
                         <span>{field.label}</span>

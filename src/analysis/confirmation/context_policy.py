@@ -41,7 +41,6 @@ ADAPTIVE_CONTEXT_GRAPH_TYPES = frozenset(
     "page-title-not-descriptive",
     "heading-not-descriptive",
     "widget-label-purpose-mismatch",
-    "illogical-focus-order",
   }
 )
 
@@ -118,50 +117,9 @@ def _resolve_adaptive_context(
   candidate_type: str,
   candidate_record: Mapping[str, Any] | None,
 ) -> str:
-  if (
-    candidate_type == "color-only-distinction"
-    and _has_matched_color_state_comparison(candidate_record)
-  ):
-    return CONTEXT_MODE_GRAPH
   if candidate_type in ADAPTIVE_CONTEXT_GRAPH_TYPES:
     return CONTEXT_MODE_GRAPH
   return CONTEXT_MODE_ISOLATED
-
-
-def _has_matched_color_state_comparison(
-  candidate_record: Mapping[str, Any] | None,
-) -> bool:
-  if not isinstance(candidate_record, Mapping):
-    return False
-  evidence = candidate_record.get("evidence")
-  if not isinstance(evidence, Mapping):
-    return False
-  supporting = evidence.get("supporting")
-  if not isinstance(supporting, Mapping):
-    return False
-
-  if _is_matched_state_comparison(supporting.get("state_change_evidence")):
-    return True
-  color_context = supporting.get("color_only_context_v1")
-  if not isinstance(color_context, Mapping):
-    return False
-  return _is_matched_state_comparison(color_context.get("state_comparison"))
-
-
-def _is_matched_state_comparison(value: Any) -> bool:
-  if not isinstance(value, Mapping):
-    return False
-  matching = value.get("matching")
-  if not isinstance(matching, Mapping) or matching.get("status") != "matched_unique":
-    return False
-  before_action = value.get("before_action")
-  after_action = value.get("after_action")
-  return (
-    isinstance(before_action, Mapping)
-    and bool(before_action)
-    and isinstance(after_action, Mapping)
-    and bool(after_action)
-  )
 
 
 def _graph_context_omitted_reason(

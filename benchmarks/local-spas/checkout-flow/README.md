@@ -15,7 +15,6 @@ These profiles are developer smoke-test fixtures, not accepted production datase
 | Profile | Seeds |
 | --- | --- |
 | `checkout-pilot-001` | `co-sem-001`, `co-sem-002` |
-| `checkout-hard-pilot-001` | `co-sem-004`, `co-sem-005` |
 
 No profile, an unknown profile, and `checkout-clean-v1` activate no seeds. The dataset manifest has no accepted final batches.
 
@@ -53,7 +52,6 @@ Validate seeded developer fixture batches from the repository root:
 
 ```powershell
 python scripts\benchmarks\checkout\validate_batch.py --profile checkout-pilot-001
-python scripts\benchmarks\checkout\validate_batch.py --profile checkout-hard-pilot-001
 ```
 
 The validator runs static safeguards, focused acquisition, candidate generation, and seeded scoring. It does not run LLM judgment or approve dataset membership.

@@ -4,7 +4,7 @@ AccessGraph is a state-graph-based pipeline for studying semantic web accessibil
 
 This standalone research repository contains the AccessGraph acquisition and analysis pipeline, deterministic controlled local-SPA benchmark tooling, semantic candidate generation, model judgment support, and benchmark scoring utilities.
 
-The repository currently implements the supervisor-provided semantic taxonomy as 17 in-scope candidate types. The supervisor taxonomy's `video-captions-inaccurate` type is deliberately out of scope for this project because the standalone pipeline does not acquire or judge caption transcripts.
+The repository tracks the supervisor-approved semantic taxonomy as 15 in-scope problem types. The current candidate pipeline supports 14 of them; `video-captions-inaccurate` is taxonomy-defined but not yet executable because the standalone pipeline does not acquire or judge caption/audio evidence.
 
 Crawler artifacts stay neutral. Candidate generation proposes evidence-backed semantic hypotheses; model judgment, researcher review, and benchmark scoring operate afterward over saved artifacts.
 

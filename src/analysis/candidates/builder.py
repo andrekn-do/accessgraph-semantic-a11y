@@ -14,18 +14,15 @@ from .writer import write_candidate_outputs
 from .rules.aria_state_mismatch import build_aria_state_mismatch_candidates
 from .rules.autocomplete_purpose_mismatch import build_autocomplete_purpose_candidates
 from .rules.button_label_mismatch import build_button_label_candidates
-from .rules.color_only_distinction import build_color_only_distinction_candidates
 from .rules.error_message_mismatch import build_error_message_mismatch_candidates
 from .rules.form_label_mismatch import build_form_label_candidates
 from .rules.heading_not_descriptive import build_heading_not_descriptive_candidates
-from .rules.illogical_focus_order import build_illogical_focus_order_candidates
 from .rules.image_alt_not_descriptive import build_image_alt_candidates
 from .rules.landmark_purpose_mismatch import build_landmark_purpose_candidates
 from .rules.lang_mismatch import build_lang_mismatch_candidates
 from .rules.language_of_parts_mismatch import build_language_of_parts_mismatch_candidates
 from .rules.link_text_mismatch import build_link_text_candidates
 from .rules.page_title_not_descriptive import build_page_title_candidates
-from .rules.semantic_element_purpose_mismatch import build_semantic_element_purpose_mismatch_candidates
 from .rules.table_header_association_mismatch import build_table_header_association_mismatch_candidates
 from .rules.widget_label_purpose_mismatch import build_widget_label_purpose_mismatch_candidates
 
@@ -40,15 +37,12 @@ _RULES: dict[str, CandidateRule] = {
   "form-label-mismatch": build_form_label_candidates,
   "widget-label-purpose-mismatch": build_widget_label_purpose_mismatch_candidates,
   "heading-not-descriptive": build_heading_not_descriptive_candidates,
-  "semantic-element-purpose-mismatch": build_semantic_element_purpose_mismatch_candidates,
   "landmark-purpose-mismatch": build_landmark_purpose_candidates,
   "page-title-not-descriptive": build_page_title_candidates,
   "autocomplete-purpose-mismatch": build_autocomplete_purpose_candidates,
   "aria-state-mismatch": build_aria_state_mismatch_candidates,
   "table-header-association-mismatch": build_table_header_association_mismatch_candidates,
   "error-message-mismatch": build_error_message_mismatch_candidates,
-  "color-only-distinction": build_color_only_distinction_candidates,
-  "illogical-focus-order": build_illogical_focus_order_candidates,
 }
 
 

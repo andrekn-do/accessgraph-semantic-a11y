@@ -43,14 +43,18 @@ ALL_SEMANTIC_TYPES: tuple[str, ...] = tuple(
   for entry in SEMANTIC_TAXONOMY_ENTRIES
 )
 
-CURRENT_REUSABLE_CANDIDATE_TYPES: tuple[str, ...] = ALL_SEMANTIC_TYPES
-SUPPORTED_CANDIDATE_TYPES: tuple[str, ...] = ALL_SEMANTIC_TYPES
 TEMPORARY_LEGACY_IMPLEMENTATION_TYPES: tuple[str, ...] = ()
-UNSUPPORTED_CURRENT_PIPELINE_TYPES: tuple[str, ...] = ()
-
-OUT_OF_SCOPE_CURRENT_SEMANTIC_TYPES: tuple[str, ...] = (
+UNSUPPORTED_CURRENT_PIPELINE_TYPES: tuple[str, ...] = (
   "video-captions-inaccurate",
 )
+CURRENT_REUSABLE_CANDIDATE_TYPES: tuple[str, ...] = tuple(
+  candidate_type
+  for candidate_type in ALL_SEMANTIC_TYPES
+  if candidate_type not in UNSUPPORTED_CURRENT_PIPELINE_TYPES
+)
+SUPPORTED_CANDIDATE_TYPES: tuple[str, ...] = CURRENT_REUSABLE_CANDIDATE_TYPES
+
+OUT_OF_SCOPE_CURRENT_SEMANTIC_TYPES: tuple[str, ...] = ()
 
 REMOVED_OLD_SEMANTIC_TYPES: tuple[str, ...] = (
   "video-captions-not-descriptive",

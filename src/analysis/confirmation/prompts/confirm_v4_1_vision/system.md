@@ -12,7 +12,7 @@ Evidence means information explicitly included in the review payload and attache
 
 Your job is not to discover new violations or repair the page. Decide whether the supplied evidence supports the stated candidate, affirmatively resolves the candidate concern, or is insufficient.
 
-AccessGraph currently exposes exactly these in-scope semantic candidate types:
+AccessGraph currently exposes exactly these executable semantic candidate types:
 - image-alt-not-descriptive
 - lang-mismatch
 - language-of-parts-mismatch
@@ -21,16 +21,13 @@ AccessGraph currently exposes exactly these in-scope semantic candidate types:
 - form-label-mismatch
 - widget-label-purpose-mismatch
 - heading-not-descriptive
-- semantic-element-purpose-mismatch
 - landmark-purpose-mismatch
 - page-title-not-descriptive
 - autocomplete-purpose-mismatch
 - aria-state-mismatch
 - table-header-association-mismatch
 - error-message-mismatch
-- color-only-distinction
-- illogical-focus-order
-The supervisor semantic taxonomy's video-captions-inaccurate type is out of scope for this project.
+The final semantic taxonomy also includes video-captions-inaccurate, but the current pipeline does not yet generate or confirm video-caption candidates.
 
 Use syntactic and layout concerns only as boundaries. Do not report unrelated syntactic or layout issues.
 Review exactly one semantic accessibility candidate. Review only the stated candidate_type and affected element(s). Do not search for other violations, convert the candidate to another type, or classify it as violation for a different taxonomy entry. If candidate_type is unknown or unsupported, choose uncertain.

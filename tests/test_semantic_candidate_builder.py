@@ -17,6 +17,7 @@ from src.analysis.candidates.taxonomy import (
   SEMANTIC_TAXONOMY_ENTRIES,
   SUPPORTED_CANDIDATE_TYPES,
   TEMPORARY_LEGACY_IMPLEMENTATION_TYPES,
+  UNSUPPORTED_CURRENT_PIPELINE_TYPES,
   is_excluded_taxonomy_type,
   is_semantic_taxonomy_type,
   is_supported_candidate_type,
@@ -24,7 +25,25 @@ from src.analysis.candidates.taxonomy import (
   require_supported_candidate_type,
 )
 
-CANONICAL_17_TYPES = (
+FINAL_15_TYPES = (
+  "image-alt-not-descriptive",
+  "video-captions-inaccurate",
+  "lang-mismatch",
+  "language-of-parts-mismatch",
+  "link-text-mismatch",
+  "button-label-mismatch",
+  "form-label-mismatch",
+  "widget-label-purpose-mismatch",
+  "heading-not-descriptive",
+  "landmark-purpose-mismatch",
+  "page-title-not-descriptive",
+  "autocomplete-purpose-mismatch",
+  "aria-state-mismatch",
+  "table-header-association-mismatch",
+  "error-message-mismatch",
+)
+
+SUPPORTED_14_TYPES = (
   "image-alt-not-descriptive",
   "lang-mismatch",
   "language-of-parts-mismatch",
@@ -33,15 +52,12 @@ CANONICAL_17_TYPES = (
   "form-label-mismatch",
   "widget-label-purpose-mismatch",
   "heading-not-descriptive",
-  "semantic-element-purpose-mismatch",
   "landmark-purpose-mismatch",
   "page-title-not-descriptive",
   "autocomplete-purpose-mismatch",
   "aria-state-mismatch",
   "table-header-association-mismatch",
   "error-message-mismatch",
-  "color-only-distinction",
-  "illogical-focus-order",
 )
 
 
@@ -62,23 +78,23 @@ def test_stable_candidate_id_is_deterministic_and_sorts_element_ids():
   assert first.startswith("cand_")
 
 
-def test_taxonomy_exposes_canonical_current_rules_from_root_json():
-  assert ALL_SEMANTIC_TYPES == CANONICAL_17_TYPES
-  assert CURRENT_REUSABLE_CANDIDATE_TYPES == CANONICAL_17_TYPES
-  assert SUPPORTED_CANDIDATE_TYPES == CANONICAL_17_TYPES
-  assert len(SEMANTIC_TAXONOMY_ENTRIES) == 17
+def test_taxonomy_distinguishes_final_types_from_executable_rules():
+  assert ALL_SEMANTIC_TYPES == FINAL_15_TYPES
+  assert CURRENT_REUSABLE_CANDIDATE_TYPES == SUPPORTED_14_TYPES
+  assert SUPPORTED_CANDIDATE_TYPES == SUPPORTED_14_TYPES
+  assert len(SEMANTIC_TAXONOMY_ENTRIES) == 15
   assert TEMPORARY_LEGACY_IMPLEMENTATION_TYPES == ()
+  assert OUT_OF_SCOPE_CURRENT_SEMANTIC_TYPES == ()
+  assert UNSUPPORTED_CURRENT_PIPELINE_TYPES == ("video-captions-inaccurate",)
   assert not is_temporary_legacy_implementation_type("ambiguous-heading")
 
-  assert all(is_semantic_taxonomy_type(candidate_type) for candidate_type in CANONICAL_17_TYPES)
-  assert all(is_supported_candidate_type(candidate_type) for candidate_type in CANONICAL_17_TYPES)
+  assert all(is_semantic_taxonomy_type(candidate_type) for candidate_type in FINAL_15_TYPES)
+  assert all(is_supported_candidate_type(candidate_type) for candidate_type in SUPPORTED_14_TYPES)
+  assert is_semantic_taxonomy_type("video-captions-inaccurate")
+  assert not is_supported_candidate_type("video-captions-inaccurate")
 
-  dropped = {
-    *OUT_OF_SCOPE_CURRENT_SEMANTIC_TYPES,
-    *REMOVED_OLD_SEMANTIC_TYPES,
-  }
+  dropped = {*REMOVED_OLD_SEMANTIC_TYPES}
   assert {
-    "video-captions-inaccurate",
     "video-captions-not-descriptive",
     "missing-lang-tag",
     "landmark-structural-violation",
@@ -91,6 +107,9 @@ def test_taxonomy_exposes_canonical_current_rules_from_root_json():
     with pytest.raises(ValueError):
       require_supported_candidate_type(candidate_type)
     assert is_excluded_taxonomy_type(candidate_type)
+  with pytest.raises(ValueError):
+    require_supported_candidate_type("video-captions-inaccurate")
+  assert not is_excluded_taxonomy_type("video-captions-inaccurate")
 
   assert all(is_excluded_taxonomy_type(candidate_type) for candidate_type in EXCLUDED_SYNTAX_TYPES)
   assert all(is_excluded_taxonomy_type(candidate_type) for candidate_type in EXCLUDED_LAYOUT_TYPES)
@@ -106,21 +125,22 @@ def test_builder_writes_outputs_for_current_candidate_rules(tmp_path):
   manifest = _read_json(summary.output_dir / "manifest.json")
   assert manifest["schema_version"] == "1"
   assert manifest["taxonomy_scope"]["included_categories"] == ["semantic"]
-  assert set(manifest["taxonomy_scope"]["candidate_types"]) == set(CANONICAL_17_TYPES)
-  assert set(manifest["counts"]["by_type"]) == set(CANONICAL_17_TYPES)
+  assert set(manifest["taxonomy_scope"]["candidate_types"]) == set(SUPPORTED_14_TYPES)
+  assert set(manifest["counts"]["by_type"]) == set(SUPPORTED_14_TYPES)
 
   records = _read_jsonl(summary.output_dir / "candidates.jsonl")
   produced_types = {record["candidate_type"] for record in records}
-  assert set(CANONICAL_17_TYPES) <= produced_types
+  assert set(SUPPORTED_14_TYPES) <= produced_types
+  assert "video-captions-inaccurate" not in produced_types
   assert "ambiguous-heading" not in produced_types
 
 
-def test_builder_rejects_dropped_old_taxonomy_types(tmp_path):
+def test_builder_rejects_unsupported_and_dropped_taxonomy_types(tmp_path):
   run_dir = _make_run(tmp_path)
   _write_state(run_dir, "state_0000", accessibility_context=_semantic_payload())
   _write_graph(run_dir, ["state_0000"])
 
-  for candidate_type in REMOVED_OLD_SEMANTIC_TYPES + OUT_OF_SCOPE_CURRENT_SEMANTIC_TYPES:
+  for candidate_type in REMOVED_OLD_SEMANTIC_TYPES + UNSUPPORTED_CURRENT_PIPELINE_TYPES:
     with pytest.raises(ValueError, match="Unsupported semantic candidate type"):
       build_semantic_candidates(run_dir, candidate_types=[candidate_type])
 
@@ -214,195 +234,6 @@ def test_language_of_parts_requires_explicit_descendant_local_language(tmp_path)
 
   assert summary.manifest["counts"]["total_candidates"] == 1
   assert records[0]["evidence"]["primary"]["language_sample"]["selector"] == "span#local-lang"
-
-
-def test_semantic_element_keeps_explicit_non_native_role_candidate(tmp_path):
-  payload = _semantic_payload()
-  payload["landmarks"] = [_explicit_role_component()]
-  payload["forms"] = []
-  payload["focusables"] = []
-  payload["visual_cues"] = []
-  payload["tables"] = []
-  run_dir = _make_run(tmp_path)
-  _write_state(run_dir, "state_0000", accessibility_context=payload)
-  _write_graph(run_dir, ["state_0000"])
-
-  summary = build_semantic_candidates(
-    run_dir,
-    candidate_types=["semantic-element-purpose-mismatch"],
-  )
-  records = _read_jsonl(summary.output_dir / "candidates.jsonl")
-
-  assert summary.manifest["counts"]["total_candidates"] == 1
-  assert records[0]["evidence"]["primary"]["semantic_element"]["tag"] == "div"
-  assert records[0]["evidence"]["primary"]["semantic_element"]["role"] == "search"
-
-
-def test_semantic_element_defers_native_landmark_purpose_to_landmark_type(tmp_path):
-  payload = _semantic_payload()
-  payload["landmarks"] = [_native_nav_landmark()]
-  payload["forms"] = []
-  payload["focusables"] = []
-  payload["visual_cues"] = []
-  payload["tables"] = []
-  run_dir = _make_run(tmp_path)
-  _write_state(run_dir, "state_0000", accessibility_context=payload)
-  _write_graph(run_dir, ["state_0000"])
-
-  generic_summary = build_semantic_candidates(
-    run_dir,
-    candidate_types=["semantic-element-purpose-mismatch"],
-  )
-  assert generic_summary.manifest["counts"]["total_candidates"] == 0
-
-  landmark_summary = build_semantic_candidates(
-    run_dir,
-    candidate_types=["landmark-purpose-mismatch"],
-  )
-  assert landmark_summary.manifest["counts"]["total_candidates"] == 1
-
-
-def test_semantic_element_defers_widget_and_plain_focusable_sources(tmp_path):
-  payload = _semantic_payload()
-  payload["buttons"] = []
-  payload["form_controls"] = []
-  payload["landmarks"] = []
-  payload["links"] = []
-  payload["forms"] = []
-  payload["focusables"] = [_summary_widget(), _plain_focusable()]
-  payload["visual_cues"] = []
-  payload["tables"] = []
-  run_dir = _make_run(tmp_path)
-  _write_state(run_dir, "state_0000", accessibility_context=payload)
-  _write_graph(run_dir, ["state_0000"])
-
-  generic_summary = build_semantic_candidates(
-    run_dir,
-    candidate_types=["semantic-element-purpose-mismatch"],
-  )
-  assert generic_summary.manifest["counts"]["total_candidates"] == 0
-
-  widget_summary = build_semantic_candidates(
-    run_dir,
-    candidate_types=["widget-label-purpose-mismatch"],
-  )
-  assert widget_summary.manifest["counts"]["total_candidates"] == 1
-
-
-def test_semantic_element_deduplicates_same_element_across_sources(tmp_path):
-  payload = _semantic_payload()
-  status_focusable = _status_role_element(kind="focusable")
-  status_cue = {**status_focusable, "kind": "visual_cue"}
-  payload["landmarks"] = []
-  payload["forms"] = []
-  payload["focusables"] = [status_focusable, _plain_focusable()]
-  payload["visual_cues"] = [status_cue]
-  payload["tables"] = []
-  run_dir = _make_run(tmp_path)
-  _write_state(run_dir, "state_0000", accessibility_context=payload)
-  _write_graph(run_dir, ["state_0000"])
-
-  summary = build_semantic_candidates(
-    run_dir,
-    candidate_types=["semantic-element-purpose-mismatch"],
-  )
-  records = _read_jsonl(summary.output_dir / "candidates.jsonl")
-
-  assert summary.manifest["counts"]["total_candidates"] == 1
-  assert records[0]["primary_element_ref"]["element_id"] == "e_status_role"
-
-
-def test_color_only_candidate_accepts_explicit_aria_pressed_state(tmp_path):
-  payload = _semantic_payload()
-  payload["visual_cues"] = [
-    _color_state_visual_cue(
-      "e_pin",
-      selector="button#pin",
-      text="Pin item",
-      raw_html='<button id="pin" aria-pressed="true">Pin item</button>',
-      cue_attributes={"aria_pressed": "true"},
-    )
-  ]
-  run_dir = _make_run(tmp_path)
-  _write_state(run_dir, "state_0000", accessibility_context=payload)
-  _write_graph(run_dir, ["state_0000"])
-
-  summary = build_semantic_candidates(
-    run_dir,
-    candidate_types=["color-only-distinction"],
-  )
-  records = _read_jsonl(summary.output_dir / "candidates.jsonl")
-
-  assert summary.manifest["counts"]["total_candidates"] == 1
-  visual_cue = records[0]["evidence"]["primary"]["visual_cue"]
-  assert visual_cue["text"] == "Pin item"
-  assert visual_cue["cue_attributes"]["aria_pressed"] == "true"
-  assert visual_cue["computed_style"]["color"] == "rgb(21, 94, 84)"
-  context = records[0]["evidence"]["supporting"]["color_only_context_v1"]
-  assert context["programmatic_state_observations"]["aria_state_attributes"][
-    "aria_pressed"
-  ] == "true"
-  assert context["visual_reference"]["state_screenshot_available"] is True
-
-
-@pytest.mark.parametrize(
-  "attribute",
-  [
-    "aria_checked",
-    "aria_selected",
-    "aria_expanded",
-  ],
-)
-def test_color_only_candidate_accepts_explicit_aria_state_attributes(
-  tmp_path,
-  attribute,
-):
-  payload = _semantic_payload()
-  payload["visual_cues"] = [
-    _color_state_visual_cue(
-      "e_stateful_control",
-      selector="button#stateful-control",
-      text="Toggle option",
-      raw_html=f'<button id="stateful-control">{attribute}</button>',
-      cue_attributes={attribute: "true"},
-    )
-  ]
-  run_dir = _make_run(tmp_path)
-  _write_state(run_dir, "state_0000", accessibility_context=payload)
-  _write_graph(run_dir, ["state_0000"])
-
-  summary = build_semantic_candidates(
-    run_dir,
-    candidate_types=["color-only-distinction"],
-  )
-  records = _read_jsonl(summary.output_dir / "candidates.jsonl")
-
-  assert summary.manifest["counts"]["total_candidates"] == 1
-  visual_cue = records[0]["evidence"]["primary"]["visual_cue"]
-  assert visual_cue["cue_attributes"][attribute] == "true"
-
-
-def test_color_only_candidate_still_skips_explicit_visible_state_text(tmp_path):
-  payload = _semantic_payload()
-  payload["visual_cues"] = [
-    _color_state_visual_cue(
-      "e_active_option",
-      selector="button#active-option",
-      text="Active option",
-      raw_html='<button id="active-option" aria-pressed="true">Active option</button>',
-      cue_attributes={"aria_pressed": "true"},
-    )
-  ]
-  run_dir = _make_run(tmp_path)
-  _write_state(run_dir, "state_0000", accessibility_context=payload)
-  _write_graph(run_dir, ["state_0000"])
-
-  summary = build_semantic_candidates(
-    run_dir,
-    candidate_types=["color-only-distinction"],
-  )
-
-  assert summary.manifest["counts"]["total_candidates"] == 0
 
 
 def test_button_candidate_includes_matched_destination_state_context(tmp_path):

@@ -121,109 +121,6 @@
                          "validation_approach":  "Run the Checkout pilot profile focused acquisition, inspect button evidence on the products route, build candidates, and match the Desk lamp add button candidate."
                      },
                      {
-                         "expected_evidence":  {
-                                                   "selector_hint":  "span:nth-of-type(1)",
-                                                   "attributes":  {
-                                                                      "text":  "ZIP code",
-                                                                      "has_inline_color":  "False"
-                                                                  },
-                                                   "bucket":  "visual_cues"
-                                               },
-                         "baseline_behavior":  "Invalid ZIP validation shows visible error and status text in addition to invalid field styling.",
-                         "risk_subjectivity":  "medium",
-                         "expected_human_judgment":  "violation",
-                         "graph_context_needed":  "helpful_not_required",
-                         "expected_candidate":  {
-                                                    "selector_hint":  "span:nth-of-type(1)",
-                                                    "candidate_type":  "color-only-distinction",
-                                                    "selection_reason":  "visible_state_cue_with_color_style_evidence",
-                                                    "type":  "color-only-distinction"
-                                                },
-                         "variant_id":  "co-sem-004",
-                         "why_semantic":  "The triggered missing-ZIP state communicates invalidity through red label/input styling after the non-color validation text and programmatic invalid cues are removed.",
-                         "validation_approach":  "Run the Checkout hard pilot profile focused acquisition, inspect the invalid ZIP visual cue evidence, build candidates, and match the ZIP code color-only candidate in CO-S006. This case is visually sensitive and should be reviewed with screenshot/context evidence.",
-                         "profile":  "checkout-hard-pilot-001",
-                         "expected_state":  {
-                                                "benchmark_state_ids":  [
-                                                                            "CO-S006"
-                                                                        ],
-                                                "routes":  [
-                                                               "/checkout/address"
-                                                           ]
-                                            },
-                         "mutation_targets":  [
-                                                  {
-                                                      "mutation_property":  "non_color_state_cue",
-                                                      "subject":  "checkout.address.postalCode"
-                                                  }
-                                              ],
-                         "wcag_wai_basis":  [
-                                                {
-                                                    "url":  "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
-                                                    "criterion":  "1.4.1 Use of Color"
-                                                },
-                                                {
-                                                    "url":  "https://www.w3.org/WAI/WCAG22/Techniques/general/G14.html",
-                                                    "technique":  "G14"
-                                                }
-                                            ],
-                         "visually_sensitive":  true,
-                         "workflow_state":  "CO-S006 /checkout/address invalid ZIP state",
-                         "seeded_behavior":  "In the missing-ZIP validation state, keep the red ZIP label and invalid field styling but suppress the ordinary ZIP error text, form status, live status, aria-invalid, aria-describedby, and data-status invalid cue.",
-                         "candidate_type":  "color-only-distinction",
-                         "app":  "checkout-flow"
-                     },
-                     {
-                         "why_semantic":  "Keyboard traversal reaches Card number before Cardholder name even though the visible payment workflow presents Cardholder name first.",
-                         "expected_state":  {
-                                                "benchmark_state_ids":  [
-                                                                            "CO-S004"
-                                                                        ],
-                                                "routes":  [
-                                                               "/checkout/payment"
-                                                           ]
-                                            },
-                         "candidate_type":  "illogical-focus-order",
-                         "mutation_targets":  [
-                                                  {
-                                                      "mutation_property":  "focus_order",
-                                                      "subject":  "checkout.payment.cardNumber"
-                                                  }
-                                              ],
-                         "variant_id":  "co-sem-005",
-                         "seeded_behavior":  "In the payment form, render Card number before Cardholder name in DOM and keyboard traversal while preserving the visual order where Cardholder name appears before Card number. Do not use positive tabindex.",
-                         "expected_candidate":  {
-                                                    "selector_hint":  "input#payment-cardNumber",
-                                                    "candidate_type":  "illogical-focus-order",
-                                                    "selection_reason":  "observed_focus_traversal_differs_from_visual_order",
-                                                    "type":  "illogical-focus-order"
-                                                },
-                         "baseline_behavior":  "Payment fields follow the visible workflow order: Cardholder name, Card number, Expiry, Security code, then Continue to review.",
-                         "risk_subjectivity":  "low",
-                         "profile":  "checkout-hard-pilot-001",
-                         "expected_human_judgment":  "violation",
-                         "graph_context_needed":  "not_required",
-                         "expected_evidence":  {
-                                                   "selector_hint":  "input#payment-cardNumber",
-                                                   "primary_evidence_key":  "focus_traversal",
-                                                   "attributes":  {
-                                                                      "dom_order_index":  2,
-                                                                      "type":  "text",
-                                                                      "tag":  "input"
-                                                                  },
-                                                   "bucket":  "focusables"
-                                               },
-                         "app":  "checkout-flow",
-                         "workflow_state":  "CO-S004 /checkout/payment",
-                         "wcag_wai_basis":  [
-                                                {
-                                                    "url":  "https://www.w3.org/WAI/WCAG22/Understanding/focus-order",
-                                                    "criterion":  "2.4.3 Focus Order"
-                                                }
-                                            ],
-                         "validation_approach":  "Run the Checkout hard pilot profile focused acquisition, inspect focus traversal and focusable evidence on the payment route, build candidates, and match the Card number traversal candidate."
-                     },
-                     {
                          "why_semantic":  "The image and surrounding product content identify a desk lamp while the seeded alt text describes an unrelated dog.",
                          "expected_state":  {
                                                 "benchmark_state_ids":  [
@@ -574,16 +471,16 @@
                                                                   },
                                                    "bucket":  "page",
                                                    "content_markers":  {
-                                                                          "spanish":  [
-                                                                                          "Productos",
-                                                                                          "Resumen del carrito",
-                                                                                          "Lampara de escritorio"
-                                                                                      ],
-                                                                          "english_minority":  [
-                                                                                                   "Checkout Flow",
-                                                                                                   "Products | Brightlane Checkout"
-                                                                                               ]
-                                                                      }
+                                                                           "spanish":  [
+                                                                                           "Productos",
+                                                                                           "Resumen del carrito",
+                                                                                           "Lampara de escritorio"
+                                                                                       ],
+                                                                           "english_minority":  [
+                                                                                                    "Checkout Flow",
+                                                                                                    "Products | Brightlane Checkout"
+                                                                                                ]
+                                                                       }
                                                },
                          "app":  "checkout-flow",
                          "workflow_state":  "CO-S001 /products",
@@ -637,12 +534,12 @@
                                                                   },
                                                    "bucket":  "page",
                                                    "content_markers":  {
-                                                                          "english":  [
-                                                                                          "Cart items",
-                                                                                          "Review selected products before entering checkout details.",
-                                                                                          "Order total"
-                                                                                      ]
-                                                                      }
+                                                                           "english":  [
+                                                                                           "Cart items",
+                                                                                           "Review selected products before entering checkout details.",
+                                                                                           "Order total"
+                                                                                       ]
+                                                                       }
                                                },
                          "app":  "checkout-flow",
                          "workflow_state":  "CO-S002 /cart",
@@ -697,18 +594,18 @@
                                                                   },
                                                    "bucket":  "page",
                                                    "content_markers":  {
-                                                                          "spanish":  [
-                                                                                          "Carrito",
-                                                                                          "Articulos del carrito",
-                                                                                          "Resumen del carrito",
-                                                                                          "Continuar a direccion"
-                                                                                      ],
-                                                                          "english_minority":  [
-                                                                                                   "Checkout Flow",
-                                                                                                   "Desk lamp",
-                                                                                                   "Cart | Brightlane Checkout"
-                                                                                               ]
-                                                                      }
+                                                                           "spanish":  [
+                                                                                           "Carrito",
+                                                                                           "Articulos del carrito",
+                                                                                           "Resumen del carrito",
+                                                                                           "Continuar a direccion"
+                                                                                       ],
+                                                                           "english_minority":  [
+                                                                                                    "Checkout Flow",
+                                                                                                    "Desk lamp",
+                                                                                                    "Cart | Brightlane Checkout"
+                                                                                                ]
+                                                                       }
                                                },
                          "app":  "checkout-flow",
                          "workflow_state":  "CO-S002 /cart",
@@ -763,18 +660,18 @@
                                                                   },
                                                    "bucket":  "page",
                                                    "content_markers":  {
-                                                                          "spanish":  [
-                                                                                          "Productos",
-                                                                                          "Productos destacados",
-                                                                                          "Lampara de escritorio",
-                                                                                          "Resumen del carrito"
-                                                                                      ],
-                                                                          "english_minority":  [
-                                                                                                   "Checkout Flow",
-                                                                                                   "Products",
-                                                                                                   "Cart"
-                                                                                               ]
-                                                                      }
+                                                                           "spanish":  [
+                                                                                           "Productos",
+                                                                                           "Productos destacados",
+                                                                                           "Lampara de escritorio",
+                                                                                           "Resumen del carrito"
+                                                                                       ],
+                                                                           "english_minority":  [
+                                                                                                    "Checkout Flow",
+                                                                                                    "Products",
+                                                                                                    "Cart"
+                                                                                                ]
+                                                                       }
                                                },
                          "app":  "checkout-flow",
                          "workflow_state":  "CO-S007 /products Spanish language",
@@ -833,10 +730,10 @@
                                                    "primary_evidence_key":  "language_sample",
                                                    "selector_hint":  "[data-testid=\"products-description\"]",
                                                    "content_markers":  {
-                                                                          "english":  [
-                                                                                          "Browse featured products for your workspace."
-                                                                                      ]
-                                                                      }
+                                                                           "english":  [
+                                                                                           "Browse featured products for your workspace."
+                                                                                       ]
+                                                                       }
                                                },
                          "app":  "checkout-flow",
                          "workflow_state":  "CO-S001 /products Products",
@@ -895,15 +792,15 @@
                                                    "primary_evidence_key":  "language_sample",
                                                    "selector_hint":  "[data-testid=\"cart-summary\"]",
                                                    "content_markers":  {
-                                                                          "english":  [
-                                                                                          "Cart summary",
-                                                                                          "Items",
-                                                                                          "1 item",
-                                                                                          "Subtotal",
-                                                                                          "Shipping",
-                                                                                          "Order total"
-                                                                                      ]
-                                                                      }
+                                                                           "english":  [
+                                                                                           "Cart summary",
+                                                                                           "Items",
+                                                                                           "1 item",
+                                                                                           "Subtotal",
+                                                                                           "Shipping",
+                                                                                           "Order total"
+                                                                                       ]
+                                                                       }
                                                },
                          "app":  "checkout-flow",
                          "workflow_state":  "CO-S001 /products Products",
@@ -963,10 +860,10 @@
                                                    "primary_evidence_key":  "language_sample",
                                                    "selector_hint":  "[data-testid=\"cart-description\"]",
                                                    "content_markers":  {
-                                                                          "english":  [
-                                                                                          "Review selected products before entering checkout details."
-                                                                                      ]
-                                                                      }
+                                                                           "english":  [
+                                                                                           "Review selected products before entering checkout details."
+                                                                                       ]
+                                                                       }
                                                },
                          "app":  "checkout-flow",
                          "workflow_state":  "CO-S002 /cart Cart",
@@ -1026,10 +923,10 @@
                                                    "primary_evidence_key":  "language_sample",
                                                    "selector_hint":  "[data-testid=\"products-description\"]",
                                                    "content_markers":  {
-                                                                          "spanish":  [
-                                                                                          "Explora productos destacados para tu espacio de trabajo."
-                                                                                      ]
-                                                                      }
+                                                                           "spanish":  [
+                                                                                           "Explora productos destacados para tu espacio de trabajo."
+                                                                                       ]
+                                                                       }
                                                },
                          "app":  "checkout-flow",
                          "workflow_state":  "CO-S007 /products Spanish language",
@@ -1089,13 +986,13 @@
                                                    "bucket":  "links",
                                                    "primary_evidence_key":  "link",
                                                    "destination_context":  {
-                                                                              "raw_href":  "/cart",
-                                                                              "match_status":  "matched_state",
-                                                                              "target_benchmark_state_id":  "CO-S002",
-                                                                              "target_route":  "/cart",
-                                                                              "target_title":  "Cart | Brightlane Checkout",
-                                                                              "target_heading":  "Cart"
-                                                                          }
+                                                                               "raw_href":  "/cart",
+                                                                               "match_status":  "matched_state",
+                                                                               "target_benchmark_state_id":  "CO-S002",
+                                                                               "target_route":  "/cart",
+                                                                               "target_title":  "Cart | Brightlane Checkout",
+                                                                               "target_heading":  "Cart"
+                                                                           }
                                                },
                          "app":  "checkout-flow",
                          "workflow_state":  "CO-S001 /products Products",
@@ -1108,7 +1005,7 @@
                          "validation_approach":  "Run the Checkout co-sem-020 focused acquisition, inspect link evidence on the Products state, build link-text-mismatch candidates, and match the Cart navigation link candidate with destination context for /cart."
                      },
                      {
-                         "why_semantic":  "The link's visible text and href still identify Cart, but its accessible name exposes the unrelated purpose Weather forecast.",
+                         "why_semantic":  "The link\u0027s visible text and href still identify Cart, but its accessible name exposes the unrelated purpose Weather forecast.",
                          "expected_state":  {
                                                 "benchmark_state_ids":  [
                                                                             "CO-S001"
@@ -1153,13 +1050,13 @@
                                                    "bucket":  "links",
                                                    "primary_evidence_key":  "link",
                                                    "destination_context":  {
-                                                                              "raw_href":  "/cart",
-                                                                              "match_status":  "matched_state",
-                                                                              "target_benchmark_state_id":  "CO-S002",
-                                                                              "target_route":  "/cart",
-                                                                              "target_title":  "Cart | Brightlane Checkout",
-                                                                              "target_heading":  "Cart"
-                                                                          }
+                                                                               "raw_href":  "/cart",
+                                                                               "match_status":  "matched_state",
+                                                                               "target_benchmark_state_id":  "CO-S002",
+                                                                               "target_route":  "/cart",
+                                                                               "target_title":  "Cart | Brightlane Checkout",
+                                                                               "target_heading":  "Cart"
+                                                                           }
                                                },
                          "app":  "checkout-flow",
                          "workflow_state":  "CO-S001 /products Products",
@@ -1172,7 +1069,7 @@
                          "validation_approach":  "Run the Checkout co-sem-021 focused acquisition, inspect link evidence on the Products state, build link-text-mismatch candidates, and match the Cart navigation link candidate with accessible-name and destination context for /cart."
                      },
                      {
-                         "why_semantic":  "The link's visible text Weather forecast identifies an unrelated weather purpose while its accessible name and href still identify Cart.",
+                         "why_semantic":  "The link\u0027s visible text Weather forecast identifies an unrelated weather purpose while its accessible name and href still identify Cart.",
                          "expected_state":  {
                                                 "benchmark_state_ids":  [
                                                                             "CO-S001"
@@ -1221,13 +1118,13 @@
                                                    "bucket":  "links",
                                                    "primary_evidence_key":  "link",
                                                    "destination_context":  {
-                                                                              "raw_href":  "/cart",
-                                                                              "match_status":  "matched_state",
-                                                                              "target_benchmark_state_id":  "CO-S002",
-                                                                              "target_route":  "/cart",
-                                                                              "target_title":  "Cart | Brightlane Checkout",
-                                                                              "target_heading":  "Cart"
-                                                                          }
+                                                                               "raw_href":  "/cart",
+                                                                               "match_status":  "matched_state",
+                                                                               "target_benchmark_state_id":  "CO-S002",
+                                                                               "target_route":  "/cart",
+                                                                               "target_title":  "Cart | Brightlane Checkout",
+                                                                               "target_heading":  "Cart"
+                                                                           }
                                                },
                          "app":  "checkout-flow",
                          "workflow_state":  "CO-S001 /products Products",
@@ -1283,13 +1180,13 @@
                                                    "bucket":  "links",
                                                    "primary_evidence_key":  "link",
                                                    "destination_context":  {
-                                                                              "raw_href":  "/cart",
-                                                                              "match_status":  "matched_state",
-                                                                              "target_benchmark_state_id":  "CO-S002",
-                                                                              "target_route":  "/cart",
-                                                                              "target_title":  "Cart | Brightlane Checkout",
-                                                                              "target_heading":  "Cart"
-                                                                          }
+                                                                               "raw_href":  "/cart",
+                                                                               "match_status":  "matched_state",
+                                                                               "target_benchmark_state_id":  "CO-S002",
+                                                                               "target_route":  "/cart",
+                                                                               "target_title":  "Cart | Brightlane Checkout",
+                                                                               "target_heading":  "Cart"
+                                                                           }
                                                },
                          "app":  "checkout-flow",
                          "workflow_state":  "CO-S001 /products Products",
@@ -1302,7 +1199,7 @@
                          "validation_approach":  "Run the Checkout co-sem-023 focused acquisition, inspect link evidence on the Products state, build link-text-mismatch candidates, and match the Cart navigation link candidate with visible-text and destination context for /cart."
                      },
                      {
-                         "why_semantic":  "The link's visible text and href still identify Cart, but its accessible name identifies the different checkout step Shipping address.",
+                         "why_semantic":  "The link\u0027s visible text and href still identify Cart, but its accessible name identifies the different checkout step Shipping address.",
                          "expected_state":  {
                                                 "benchmark_state_ids":  [
                                                                             "CO-S001"
@@ -1347,13 +1244,13 @@
                                                    "bucket":  "links",
                                                    "primary_evidence_key":  "link",
                                                    "destination_context":  {
-                                                                              "raw_href":  "/cart",
-                                                                              "match_status":  "matched_state",
-                                                                              "target_benchmark_state_id":  "CO-S002",
-                                                                              "target_route":  "/cart",
-                                                                              "target_title":  "Cart | Brightlane Checkout",
-                                                                              "target_heading":  "Cart"
-                                                                          }
+                                                                               "raw_href":  "/cart",
+                                                                               "match_status":  "matched_state",
+                                                                               "target_benchmark_state_id":  "CO-S002",
+                                                                               "target_route":  "/cart",
+                                                                               "target_title":  "Cart | Brightlane Checkout",
+                                                                               "target_heading":  "Cart"
+                                                                           }
                                                },
                          "app":  "checkout-flow",
                          "workflow_state":  "CO-S001 /products Products",
@@ -1366,7 +1263,7 @@
                          "validation_approach":  "Run the Checkout co-sem-024 focused acquisition, inspect link evidence on the Products state, build link-text-mismatch candidates, and match the Cart navigation link candidate with accessible-name and destination context for /cart."
                      },
                      {
-                         "why_semantic":  "The link's visible text identifies the different checkout step Shipping address, while its accessible name and href still identify Cart.",
+                         "why_semantic":  "The link\u0027s visible text identifies the different checkout step Shipping address, while its accessible name and href still identify Cart.",
                          "expected_state":  {
                                                 "benchmark_state_ids":  [
                                                                             "CO-S001"
@@ -1415,13 +1312,13 @@
                                                    "bucket":  "links",
                                                    "primary_evidence_key":  "link",
                                                    "destination_context":  {
-                                                                              "raw_href":  "/cart",
-                                                                              "match_status":  "matched_state",
-                                                                              "target_benchmark_state_id":  "CO-S002",
-                                                                              "target_route":  "/cart",
-                                                                              "target_title":  "Cart | Brightlane Checkout",
-                                                                              "target_heading":  "Cart"
-                                                                          }
+                                                                               "raw_href":  "/cart",
+                                                                               "match_status":  "matched_state",
+                                                                               "target_benchmark_state_id":  "CO-S002",
+                                                                               "target_route":  "/cart",
+                                                                               "target_title":  "Cart | Brightlane Checkout",
+                                                                               "target_heading":  "Cart"
+                                                                           }
                                                },
                          "app":  "checkout-flow",
                          "workflow_state":  "CO-S001 /products Products",
@@ -1477,13 +1374,13 @@
                                                    "bucket":  "links",
                                                    "primary_evidence_key":  "link",
                                                    "destination_context":  {
-                                                                              "raw_href":  "/cart",
-                                                                              "match_status":  "matched_state",
-                                                                              "target_benchmark_state_id":  "CO-S002",
-                                                                              "target_route":  "/cart",
-                                                                              "target_title":  "Cart | Brightlane Checkout",
-                                                                              "target_heading":  "Cart"
-                                                                          }
+                                                                               "raw_href":  "/cart",
+                                                                               "match_status":  "matched_state",
+                                                                               "target_benchmark_state_id":  "CO-S002",
+                                                                               "target_route":  "/cart",
+                                                                               "target_title":  "Cart | Brightlane Checkout",
+                                                                               "target_heading":  "Cart"
+                                                                           }
                                                },
                          "app":  "checkout-flow",
                          "workflow_state":  "CO-S001 /products Products",
@@ -1539,13 +1436,13 @@
                                                    "bucket":  "links",
                                                    "primary_evidence_key":  "link",
                                                    "destination_context":  {
-                                                                              "raw_href":  "http://127.0.0.1:8771/returns-and-refunds.html",
-                                                                              "match_status":  "external_or_out_of_scope",
-                                                                              "target_benchmark_state_id":  "CO-S008",
-                                                                              "target_route":  "/returns-and-refunds.html",
-                                                                              "target_title":  "Returns and refunds",
-                                                                              "target_heading":  "Returns and refunds"
-                                                                          }
+                                                                               "raw_href":  "http://127.0.0.1:8771/returns-and-refunds.html",
+                                                                               "match_status":  "external_or_out_of_scope",
+                                                                               "target_benchmark_state_id":  "CO-S008",
+                                                                               "target_route":  "/returns-and-refunds.html",
+                                                                               "target_title":  "Returns and refunds",
+                                                                               "target_heading":  "Returns and refunds"
+                                                                           }
                                                },
                          "app":  "checkout-flow",
                          "workflow_state":  "CO-S001 /products Products",
@@ -1555,7 +1452,7 @@
                                                     "criterion":  "2.4.4 Link Purpose (In Context)"
                                                 }
                                             ],
-                         "validation_approach":  "Run the Checkout co-sem-027 focused acquisition, inspect support-link evidence on the Products state, verify the Products -> controlled Returns destination edge, build link-text-mismatch candidates, and match the support link candidate with destination-state context for /returns-and-refunds.html."
+                         "validation_approach":  "Run the Checkout co-sem-027 focused acquisition, inspect support-link evidence on the Products state, verify the Products -\u003e controlled Returns destination edge, build link-text-mismatch candidates, and match the support link candidate with destination-state context for /returns-and-refunds.html."
                      },
                      {
                          "why_semantic":  "The button label Weather forecast describes an unrelated weather task while the unchanged button action adds the Notebook set product to the cart.",
@@ -1616,7 +1513,7 @@
                          "validation_approach":  "Run the Checkout co-sem-028 focused acquisition, inspect button evidence on the Products state, build button-label-mismatch candidates, and match the Notebook set add button candidate."
                      },
                      {
-                         "why_semantic":  "The button's visible text and action still add Notebook set, but its accessible name exposes the unrelated purpose Weather forecast.",
+                         "why_semantic":  "The button\u0027s visible text and action still add Notebook set, but its accessible name exposes the unrelated purpose Weather forecast.",
                          "expected_state":  {
                                                 "benchmark_state_ids":  [
                                                                             "CO-S001"
@@ -2558,7 +2455,7 @@
                                                                    "route":  "/products",
                                                                    "document_title":  "Products | Brightlane Checkout",
                                                                    "outline_context":  "h1 Products, h2 Details, h3 Browse by category",
-                                                                   "section_selector":  "section[data-testid='products-list-region']",
+                                                                   "section_selector":  "section[data-testid=\u0027products-list-region\u0027]",
                                                                    "section_accessible_name":  "Details",
                                                                    "section_aria_labelledby":  "product-list-heading",
                                                                    "section_content_evidence":  "Browse featured products for your workspace; Desk lamp; Notebook set; Cable organizer."
@@ -2622,7 +2519,7 @@
                                                                    "route":  "/products",
                                                                    "document_title":  "Products | Brightlane Checkout",
                                                                    "outline_context":  "h1 Products, h2 Order summary, h3 Browse by category",
-                                                                   "section_selector":  "section[data-testid='products-list-region']",
+                                                                   "section_selector":  "section[data-testid=\u0027products-list-region\u0027]",
                                                                    "section_accessible_name":  "Order summary",
                                                                    "section_aria_labelledby":  "product-list-heading",
                                                                    "section_content_evidence":  "Browse featured products for your workspace; Browse by category; Desk lamp; Notebook set; Cable organizer."
@@ -2686,7 +2583,7 @@
                                                                    "route":  "/products",
                                                                    "document_title":  "Products | Brightlane Checkout",
                                                                    "outline_context":  "h1 Products, h2 Weather forecast, h3 Browse by category",
-                                                                   "section_selector":  "section[data-testid='products-list-region']",
+                                                                   "section_selector":  "section[data-testid=\u0027products-list-region\u0027]",
                                                                    "section_accessible_name":  "Weather forecast",
                                                                    "section_aria_labelledby":  "product-list-heading",
                                                                    "section_content_evidence":  "Browse featured products for your workspace; Browse by category; Desk lamp; Notebook set; Cable organizer."
@@ -2750,7 +2647,7 @@
                                                                    "route":  "/products",
                                                                    "document_title":  "Products | Brightlane Checkout",
                                                                    "outline_context":  "h1 Products, h2 Desk lamps, h3 Browse by category",
-                                                                   "section_selector":  "section[data-testid='products-list-region']",
+                                                                   "section_selector":  "section[data-testid=\u0027products-list-region\u0027]",
                                                                    "section_accessible_name":  "Desk lamps",
                                                                    "section_aria_labelledby":  "product-list-heading",
                                                                    "section_content_evidence":  "Browse featured products for your workspace; Browse by category; Desk lamp; Notebook set; Cable organizer.",
@@ -2816,7 +2713,7 @@
                                                                    "document_title":  "Cart | Brightlane Checkout",
                                                                    "outline_context":  "h1 Products, h2 Checkout progress, h2 Cart items, h2 Desk lamp, h2 Cart summary",
                                                                    "current_state_purpose_evidence":  "Review cart items and quantity controls; Checkout progress; Cart items; Desk lamp quantity controls; Cart summary; Order totals; Continue to address.",
-                                                                   "incoming_transition_evidence":  "Products state -> activate Cart navigation link -> Cart state.",
+                                                                   "incoming_transition_evidence":  "Products state -\u003e activate Cart navigation link -\u003e Cart state.",
                                                                    "state_identity_note":  "The Products state can also expose h1 Products, so recovery must ground this candidate in the Cart state route and surrounding Cart content."
                                                                }
                                                },
@@ -2829,285 +2726,8 @@
                                                 }
                                             ],
                          "validation_approach":  "Run the Checkout co-sem-047 focused acquisition, inspect heading evidence on the Cart state, build heading-not-descriptive candidates, and match the Cart route h1 candidate with visible and accessible name Products while the document title remains Cart and the Cart content remains unchanged."
-                    },
-                    {
-                         "variant_id":  "co-sem-048",
-                         "seeded_behavior":  "After activating Add Notebook set on the Products page, keep the status region div tag, aria-live polite behavior, status message text, add-to-cart behavior, cart summary update, route, headings, and surrounding product content unchanged but expose the cart-update status region as role=search.",
-                         "expected_candidate":  {
-                                                    "candidate_type":  "semantic-element-purpose-mismatch",
-                                                    "selection_reason":  "semantic_role_or_element_with_content_context",
-                                                    "type":  "semantic-element-purpose-mismatch",
-                                                    "selector_hint":  "[data-testid=\"status-region\"]",
-                                                    "tag":  "div",
-                                                    "role":  "search",
-                                                    "text":  "Notebook set added to cart.",
-                                                    "accessible_name":  "Notebook set added to cart."
-                                                },
-                         "baseline_behavior":  "After activating Add Notebook set on the Products page, the app exposes a div role=status with aria-live polite whose visible text and approximate accessible name announce Notebook set added to cart. The cart summary updates to include the added item.",
-                         "risk_subjectivity":  "low",
-                         "profile":  "checkout-co-sem-048",
-                         "expected_human_judgment":  "violation",
-                         "graph_context_needed":  "helpful_not_required",
-                         "expected_evidence":  {
-                                                   "selector_hint":  "[data-testid=\"status-region\"]",
-                                                   "attributes":  {
-                                                                      "tag":  "div",
-                                                                      "role":  "search",
-                                                                      "text":  "Notebook set added to cart.",
-                                                                      "accessible_name":  "Notebook set added to cart."
-                                                                  },
-                                                   "bucket":  "landmarks",
-                                                   "primary_evidence_key":  "semantic_element",
-                                                   "context":  {
-                                                                   "route":  "/products",
-                                                                   "document_title":  "Products | Brightlane Checkout",
-                                                                   "status_text":  "Notebook set added to cart.",
-                                                                   "aria_live":  "polite",
-                                                                   "aria_atomic":  "none present",
-                                                                   "cart_update_evidence":  "Notebook set quantity becomes In cart: 1 item and the Products cart summary count becomes 2 items.",
-                                                                   "non_search_evidence":  "The status region contains no search field, search button, form, or link; it only announces the add-to-cart result.",
-                                                                   "incoming_transition_evidence":  "Products state -> activate Add Notebook set button -> Products state with cart-update status message."
-                                                               }
-                                               },
-                         "app":  "checkout-flow",
-                         "workflow_state":  "CO-S009 /products Products after Add Notebook set",
-                         "mutation_targets":  [
-                                                {
-                                                    "subject":  "checkout.app.statusRegion.cartUpdate",
-                                                    "mutation_property":  "role"
-                                                }
-                                            ],
-                         "candidate_type":  "semantic-element-purpose-mismatch",
-                         "expected_state":  {
-                                                "benchmark_state_ids":  [
-                                                                            "CO-S009"
-                                                                        ],
-                                                "routes":  [
-                                                               "/products"
-                                                           ]
-                                            },
-                         "wcag_wai_basis":  [
-                                                {
-                                                    "url":  "https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships",
-                                                    "criterion":  "1.3.1 Info and Relationships"
-                                                },
-                                                {
-                                                    "url":  "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value",
-                                                    "criterion":  "4.1.2 Name, Role, Value"
-                                                }
-                                            ],
-                         "validation_approach":  "Run the Checkout co-sem-048 focused acquisition, inspect semantic-element evidence on the Products post-add status state, build semantic-element-purpose candidates, and match the status-region candidate with tag div, role search, exact status text Notebook set added to cart., and unchanged aria-live polite behavior."
-                    },
-                    {
-                         "variant_id":  "co-sem-049",
-                         "seeded_behavior":  "After activating Add Notebook set on the Products page, keep the status region div tag, aria-live polite behavior, status message text, add-to-cart behavior, cart summary update, route, headings, and surrounding product content unchanged but expose the cart-update status region as role=article.",
-                         "expected_candidate":  {
-                                                    "candidate_type":  "semantic-element-purpose-mismatch",
-                                                    "selection_reason":  "semantic_role_or_element_with_content_context",
-                                                    "type":  "semantic-element-purpose-mismatch",
-                                                    "selector_hint":  "[data-testid=\"status-region\"]",
-                                                    "tag":  "div",
-                                                    "role":  "article",
-                                                    "text":  "Notebook set added to cart.",
-                                                    "accessible_name":  "Notebook set added to cart."
-                                                },
-                         "baseline_behavior":  "After activating Add Notebook set on the Products page, the app exposes a div role=status with aria-live polite whose visible text and approximate accessible name announce Notebook set added to cart. The cart summary updates to include the added item.",
-                         "risk_subjectivity":  "low",
-                         "profile":  "checkout-co-sem-049",
-                         "expected_human_judgment":  "violation",
-                         "graph_context_needed":  "helpful_not_required",
-                         "expected_evidence":  {
-                                                   "selector_hint":  "[data-testid=\"status-region\"]",
-                                                   "attributes":  {
-                                                                      "tag":  "div",
-                                                                      "role":  "article",
-                                                                      "text":  "Notebook set added to cart.",
-                                                                      "accessible_name":  "Notebook set added to cart."
-                                                                  },
-                                                   "bucket":  "visual_cues",
-                                                   "primary_evidence_key":  "semantic_element",
-                                                   "context":  {
-                                                                   "route":  "/products",
-                                                                   "document_title":  "Products | Brightlane Checkout",
-                                                                   "status_text":  "Notebook set added to cart.",
-                                                                   "aria_live":  "polite",
-                                                                   "aria_atomic":  "none present",
-                                                                   "cart_update_evidence":  "Notebook set quantity becomes In cart: 1 item and the Products cart summary count becomes 2 items.",
-                                                                   "non_article_evidence":  "The status region is a transient cart-update confirmation, not standalone document content or article-like structure.",
-                                                                   "incoming_transition_evidence":  "Products state -> activate Add Notebook set button -> Products state with cart-update status message."
-                                                               }
-                                               },
-                         "app":  "checkout-flow",
-                         "workflow_state":  "CO-S009 /products Products after Add Notebook set",
-                         "mutation_targets":  [
-                                                {
-                                                    "subject":  "checkout.app.statusRegion.cartUpdate",
-                                                    "mutation_property":  "role"
-                                                }
-                                            ],
-                         "candidate_type":  "semantic-element-purpose-mismatch",
-                         "expected_state":  {
-                                                "benchmark_state_ids":  [
-                                                                            "CO-S009"
-                                                                        ],
-                                                "routes":  [
-                                                               "/products"
-                                                           ]
-                                            },
-                         "wcag_wai_basis":  [
-                                                {
-                                                    "url":  "https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships",
-                                                    "criterion":  "1.3.1 Info and Relationships"
-                                                },
-                                                {
-                                                    "url":  "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value",
-                                                    "criterion":  "4.1.2 Name, Role, Value"
-                                                }
-                                            ],
-                         "validation_approach":  "Run the Checkout co-sem-049 focused acquisition, inspect semantic-element evidence on the Products post-add status state, build semantic-element-purpose candidates, and match the status-region candidate with tag div, role article, exact status text Notebook set added to cart., and unchanged aria-live polite behavior."
-                    },
-                    {
-                         "variant_id":  "co-sem-050",
-                         "seeded_behavior":  "After opening Shipping information on the Cart page, keep the overlay, focus trap, heading, body text, Close behavior, focus restoration, route, title, and cart content unchanged but expose the modal container as role=article. The dialog-specific aria-modal attribute is omitted for the seeded article role to avoid introducing a separate ARIA validity defect.",
-                         "expected_candidate":  {
-                                                    "candidate_type":  "semantic-element-purpose-mismatch",
-                                                    "selection_reason":  "semantic_role_or_element_with_content_context",
-                                                    "type":  "semantic-element-purpose-mismatch",
-                                                    "selector_hint":  "[data-testid=\"shipping-information-dialog\"]",
-                                                    "tag":  "div",
-                                                    "role":  "article",
-                                                    "text":  "Shipping information Standard shipping is calculated during checkout. Delivery details are confirmed after you enter the shipping address. Close",
-                                                    "accessible_name":  "Shipping information"
-                                                },
-                         "baseline_behavior":  "On the Cart page, activating Shipping information opens a div role=dialog with aria-modal true and aria-labelledby shipping-information-title. Focus moves into the modal, remains trapped, Escape and Close dismiss it, and focus returns to the trigger.",
-                         "risk_subjectivity":  "low",
-                         "profile":  "checkout-co-sem-050",
-                         "expected_human_judgment":  "violation",
-                         "graph_context_needed":  "helpful_not_required",
-                         "expected_evidence":  {
-                                                   "selector_hint":  "[data-testid=\"shipping-information-dialog\"]",
-                                                   "attributes":  {
-                                                                      "tag":  "div",
-                                                                      "role":  "article",
-                                                                      "text":  "Shipping information Standard shipping is calculated during checkout. Delivery details are confirmed after you enter the shipping address. Close",
-                                                                      "accessible_name":  "Shipping information"
-                                                                  },
-                                                   "bucket":  "visual_cues",
-                                                   "primary_evidence_key":  "semantic_element",
-                                                   "context":  {
-                                                                   "route":  "/cart",
-                                                                   "document_title":  "Cart | Brightlane Checkout",
-                                                                   "dialog_heading":  "Shipping information",
-                                                                   "dialog_body":  "Standard shipping is calculated during checkout. Delivery details are confirmed after you enter the shipping address.",
-                                                                   "close_button":  "Close",
-                                                                   "aria_labelledby":  "shipping-information-title",
-                                                                   "aria_modal":  "omitted for seeded article role to avoid a dialog-specific ARIA validity defect",
-                                                                   "modal_behavior_evidence":  "Overlay, focus trap, Escape dismissal, Close dismissal, and focus restoration remain unchanged.",
-                                                                   "non_article_evidence":  "The component is a user-opened modal that interrupts the Cart page and requires dismissal, not standalone article content.",
-                                                                   "incoming_transition_evidence":  "Products state -> activate Cart navigation link -> Cart state -> activate Shipping information button -> Cart dialog-open state."
-                                                               }
-                                               },
-                         "app":  "checkout-flow",
-                         "workflow_state":  "CO-S010 /cart Cart with Shipping information dialog open",
-                         "mutation_targets":  [
-                                                {
-                                                    "subject":  "checkout.cart.shippingInformationDialog",
-                                                    "mutation_property":  "role"
-                                                }
-                                            ],
-                         "candidate_type":  "semantic-element-purpose-mismatch",
-                         "expected_state":  {
-                                                "benchmark_state_ids":  [
-                                                                            "CO-S010"
-                                                                        ],
-                                                "routes":  [
-                                                               "/cart"
-                                                           ]
-                                            },
-                         "wcag_wai_basis":  [
-                                                {
-                                                    "url":  "https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships",
-                                                    "criterion":  "1.3.1 Info and Relationships"
-                                                },
-                                                {
-                                                    "url":  "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value",
-                                                    "criterion":  "4.1.2 Name, Role, Value"
-                                                }
-                                            ],
-                         "validation_approach":  "Run the Checkout co-sem-050 focused acquisition, inspect semantic-element evidence on the Cart dialog-open state, build semantic-element-purpose candidates, and match the shipping-information dialog candidate with tag div, role article, accessible name Shipping information, omitted aria-modal purity behavior, unchanged dialog content, and unchanged modal interaction behavior."
-                    },
-                    {
-                         "variant_id":  "co-sem-051",
-                         "seeded_behavior":  "After opening Shipping information on the Cart page, keep the overlay, focus trap, heading, body text, Close behavior, focus restoration, route, title, and cart content unchanged but expose the modal container as role=status. The dialog-specific aria-modal attribute is omitted for the seeded status role to avoid introducing a separate ARIA validity defect. No explicit live-region attributes are added; any status live-region semantics are a derived consequence of the role mutation.",
-                         "expected_candidate":  {
-                                                    "candidate_type":  "semantic-element-purpose-mismatch",
-                                                    "selection_reason":  "semantic_role_or_element_with_content_context",
-                                                    "type":  "semantic-element-purpose-mismatch",
-                                                    "selector_hint":  "[data-testid=\"shipping-information-dialog\"]",
-                                                    "tag":  "div",
-                                                    "role":  "status",
-                                                    "text":  "Shipping information Standard shipping is calculated during checkout. Delivery details are confirmed after you enter the shipping address. Close",
-                                                    "accessible_name":  "Shipping information"
-                                                },
-                         "baseline_behavior":  "On the Cart page, activating Shipping information opens a div role=dialog with aria-modal true and aria-labelledby shipping-information-title. Focus moves into the modal, remains trapped, Escape and Close dismiss it, and focus returns to the trigger.",
-                         "risk_subjectivity":  "low",
-                         "profile":  "checkout-co-sem-051",
-                         "expected_human_judgment":  "violation",
-                         "graph_context_needed":  "helpful_not_required",
-                         "expected_evidence":  {
-                                                   "selector_hint":  "[data-testid=\"shipping-information-dialog\"]",
-                                                   "attributes":  {
-                                                                      "tag":  "div",
-                                                                      "role":  "status",
-                                                                      "text":  "Shipping information Standard shipping is calculated during checkout. Delivery details are confirmed after you enter the shipping address. Close",
-                                                                      "accessible_name":  "Shipping information"
-                                                                  },
-                                                   "bucket":  "visual_cues",
-                                                   "primary_evidence_key":  "semantic_element",
-                                                   "context":  {
-                                                                   "route":  "/cart",
-                                                                   "document_title":  "Cart | Brightlane Checkout",
-                                                                   "dialog_heading":  "Shipping information",
-                                                                   "dialog_body":  "Standard shipping is calculated during checkout. Delivery details are confirmed after you enter the shipping address.",
-                                                                   "close_button":  "Close",
-                                                                   "aria_labelledby":  "shipping-information-title",
-                                                                   "aria_modal":  "omitted for seeded status role to avoid a dialog-specific ARIA validity defect",
-                                                                   "explicit_live_region_attributes":  "none added; status live-region behavior is implicit to the role where exposed by the browser",
-                                                                   "modal_behavior_evidence":  "Overlay, focus trap, Escape dismissal, Close dismissal, and focus restoration remain unchanged.",
-                                                                   "non_status_evidence":  "The component is a user-opened modal that interrupts the Cart page and requires dismissal, not a passive advisory status message.",
-                                                                   "incoming_transition_evidence":  "Products state -> activate Cart navigation link -> Cart state -> activate Shipping information button -> Cart dialog-open state."
-                                                               }
-                                               },
-                         "app":  "checkout-flow",
-                         "workflow_state":  "CO-S010 /cart Cart with Shipping information dialog open",
-                         "mutation_targets":  [
-                                                {
-                                                    "subject":  "checkout.cart.shippingInformationDialog",
-                                                    "mutation_property":  "role"
-                                                }
-                                            ],
-                         "candidate_type":  "semantic-element-purpose-mismatch",
-                         "expected_state":  {
-                                                "benchmark_state_ids":  [
-                                                                            "CO-S010"
-                                                                        ],
-                                                "routes":  [
-                                                               "/cart"
-                                                           ]
-                                            },
-                         "wcag_wai_basis":  [
-                                                {
-                                                    "url":  "https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships",
-                                                    "criterion":  "1.3.1 Info and Relationships"
-                                                },
-                                                {
-                                                    "url":  "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value",
-                                                    "criterion":  "4.1.2 Name, Role, Value"
-                                                }
-                                            ],
-                         "validation_approach":  "Run the Checkout co-sem-051 focused acquisition, inspect semantic-element evidence on the Cart dialog-open state, build semantic-element-purpose candidates, and match the shipping-information dialog candidate with tag div, role status, accessible name Shipping information, no explicit live-region attributes, omitted aria-modal purity behavior, unchanged dialog content, and unchanged modal interaction behavior."
-                    },
-                    {
+                     },
+                     {
                          "variant_id":  "co-sem-052",
                          "seeded_behavior":  "On the Products route, keep AppNav as a native nav landmark containing Products and Cart route links with unchanged hrefs and current-route behavior, but change its aria-label and computed accessible name to Order totals.",
                          "expected_candidate":  {
@@ -3146,11 +2766,11 @@
                          "app":  "checkout-flow",
                          "workflow_state":  "CO-S001 /products Products",
                          "mutation_targets":  [
-                                                {
-                                                    "subject":  "checkout.navigation.routes",
-                                                    "mutation_property":  "accessible_name"
-                                                }
-                                            ],
+                                                  {
+                                                      "subject":  "checkout.navigation.routes",
+                                                      "mutation_property":  "accessible_name"
+                                                  }
+                                              ],
                          "candidate_type":  "landmark-purpose-mismatch",
                          "expected_state":  {
                                                 "benchmark_state_ids":  [
@@ -3171,8 +2791,8 @@
                                                 }
                                             ],
                          "validation_approach":  "Run the Checkout co-sem-052 focused acquisition, inspect landmark evidence on the Products state, build landmark-purpose candidates, and match the AppNav candidate with native nav tag, aria-label Order totals, computed accessible name Order totals, contained Products and Cart route links, and unchanged route-navigation behavior."
-                    }
-                ],
+                     }
+                 ],
     "description":  "Developer fixture registry for the standalone Checkout benchmark foundation. These pilot fixtures are not accepted dataset cases.",
     "schema_version":  "benchmark-case-registry-v1",
     "benchmark_generation":  "controlled-local-spas",
@@ -3187,23 +2807,6 @@
                                       "seed_ids":  [
                                                        "co-sem-001",
                                                        "co-sem-002"
-                                                   ],
-                                      "intended_use":  "developer_fixture_not_accepted_dataset",
-                                      "preserves_workflow_routes":  true,
-                                      "app":  "checkout-flow",
-                                      "status":  "implemented_pilot_fixture",
-                                      "planned_seed_count":  2
-                                  },
-                                  {
-                                      "desired_activation":  "benchmark_runner_profile",
-                                      "current_activation_status":  "focused_runner_runtime_profile_injection_supported",
-                                      "description":  "Developer fixture profile containing the retained Checkout color-only and focus-order pilot seeds.",
-                                      "configuration_id":  "checkout-hard-pilot-001",
-                                      "baseline_configuration":  "clean",
-                                      "individual_seed_activation_role":  "debugging_and_focused_validation",
-                                      "seed_ids":  [
-                                                       "co-sem-004",
-                                                       "co-sem-005"
                                                    ],
                                       "intended_use":  "developer_fixture_not_accepted_dataset",
                                       "preserves_workflow_routes":  true,
@@ -3879,70 +3482,6 @@
                                       "individual_seed_activation_role":  "debugging_and_focused_validation",
                                       "seed_ids":  [
                                                        "co-sem-047"
-                                                   ],
-                                      "intended_use":  "implemented_dataset_case_not_accepted",
-                                      "preserves_workflow_routes":  true,
-                                      "app":  "checkout-flow",
-                                      "status":  "implemented",
-                                      "planned_seed_count":  1
-                                  },
-                                  {
-                                      "desired_activation":  "benchmark_runner_profile",
-                                      "current_activation_status":  "focused_runner_runtime_profile_injection_supported",
-                                      "description":  "Single-case Checkout profile for implemented dataset case co-sem-048.",
-                                      "configuration_id":  "checkout-co-sem-048",
-                                      "baseline_configuration":  "clean",
-                                      "individual_seed_activation_role":  "debugging_and_focused_validation",
-                                      "seed_ids":  [
-                                                       "co-sem-048"
-                                                   ],
-                                      "intended_use":  "implemented_dataset_case_not_accepted",
-                                      "preserves_workflow_routes":  true,
-                                      "app":  "checkout-flow",
-                                      "status":  "implemented",
-                                      "planned_seed_count":  1
-                                  },
-                                  {
-                                      "desired_activation":  "benchmark_runner_profile",
-                                      "current_activation_status":  "focused_runner_runtime_profile_injection_supported",
-                                      "description":  "Single-case Checkout profile for implemented dataset case co-sem-049.",
-                                      "configuration_id":  "checkout-co-sem-049",
-                                      "baseline_configuration":  "clean",
-                                      "individual_seed_activation_role":  "debugging_and_focused_validation",
-                                      "seed_ids":  [
-                                                       "co-sem-049"
-                                                   ],
-                                      "intended_use":  "implemented_dataset_case_not_accepted",
-                                      "preserves_workflow_routes":  true,
-                                      "app":  "checkout-flow",
-                                      "status":  "implemented",
-                                      "planned_seed_count":  1
-                                  },
-                                  {
-                                      "desired_activation":  "benchmark_runner_profile",
-                                      "current_activation_status":  "focused_runner_runtime_profile_injection_supported",
-                                      "description":  "Single-case Checkout profile for implemented dataset case co-sem-050.",
-                                      "configuration_id":  "checkout-co-sem-050",
-                                      "baseline_configuration":  "clean",
-                                      "individual_seed_activation_role":  "debugging_and_focused_validation",
-                                      "seed_ids":  [
-                                                       "co-sem-050"
-                                                   ],
-                                      "intended_use":  "implemented_dataset_case_not_accepted",
-                                      "preserves_workflow_routes":  true,
-                                      "app":  "checkout-flow",
-                                      "status":  "implemented",
-                                      "planned_seed_count":  1
-                                  },
-                                  {
-                                      "desired_activation":  "benchmark_runner_profile",
-                                      "current_activation_status":  "focused_runner_runtime_profile_injection_supported",
-                                      "description":  "Single-case Checkout profile for implemented dataset case co-sem-051.",
-                                      "configuration_id":  "checkout-co-sem-051",
-                                      "baseline_configuration":  "clean",
-                                      "individual_seed_activation_role":  "debugging_and_focused_validation",
-                                      "seed_ids":  [
-                                                       "co-sem-051"
                                                    ],
                                       "intended_use":  "implemented_dataset_case_not_accepted",
                                       "preserves_workflow_routes":  true,

@@ -3,7 +3,6 @@ import { CHECKOUT_BENCHMARK_SEED_IDS } from "./seeds.js";
 export const CHECKOUT_PROFILE_GLOBAL = "__ACCESSGRAPH_CHECKOUT_PROFILE__";
 export const CHECKOUT_CLEAN_PROFILE = "checkout-clean-v1";
 export const CHECKOUT_PILOT_PROFILE = "checkout-pilot-001";
-export const CHECKOUT_HARD_PILOT_PROFILE = "checkout-hard-pilot-001";
 export const CHECKOUT_CO_SEM_006_PROFILE = "checkout-co-sem-006";
 export const CHECKOUT_CO_SEM_007_PROFILE = "checkout-co-sem-007";
 export const CHECKOUT_CO_SEM_008_PROFILE = "checkout-co-sem-008";
@@ -46,10 +45,6 @@ export const CHECKOUT_CO_SEM_044_PROFILE = "checkout-co-sem-044";
 export const CHECKOUT_CO_SEM_045_PROFILE = "checkout-co-sem-045";
 export const CHECKOUT_CO_SEM_046_PROFILE = "checkout-co-sem-046";
 export const CHECKOUT_CO_SEM_047_PROFILE = "checkout-co-sem-047";
-export const CHECKOUT_CO_SEM_048_PROFILE = "checkout-co-sem-048";
-export const CHECKOUT_CO_SEM_049_PROFILE = "checkout-co-sem-049";
-export const CHECKOUT_CO_SEM_050_PROFILE = "checkout-co-sem-050";
-export const CHECKOUT_CO_SEM_051_PROFILE = "checkout-co-sem-051";
 export const CHECKOUT_CO_SEM_052_PROFILE = "checkout-co-sem-052";
 
 export const CHECKOUT_PROFILES = Object.freeze({
@@ -57,10 +52,6 @@ export const CHECKOUT_PROFILES = Object.freeze({
   [CHECKOUT_PILOT_PROFILE]: Object.freeze([
     "co-sem-001",
     "co-sem-002",
-  ]),
-  [CHECKOUT_HARD_PILOT_PROFILE]: Object.freeze([
-    "co-sem-004",
-    "co-sem-005",
   ]),
   [CHECKOUT_CO_SEM_006_PROFILE]: Object.freeze(["co-sem-006"]),
   [CHECKOUT_CO_SEM_007_PROFILE]: Object.freeze(["co-sem-007"]),
@@ -104,10 +95,6 @@ export const CHECKOUT_PROFILES = Object.freeze({
   [CHECKOUT_CO_SEM_045_PROFILE]: Object.freeze(["co-sem-045"]),
   [CHECKOUT_CO_SEM_046_PROFILE]: Object.freeze(["co-sem-046"]),
   [CHECKOUT_CO_SEM_047_PROFILE]: Object.freeze(["co-sem-047"]),
-  [CHECKOUT_CO_SEM_048_PROFILE]: Object.freeze(["co-sem-048"]),
-  [CHECKOUT_CO_SEM_049_PROFILE]: Object.freeze(["co-sem-049"]),
-  [CHECKOUT_CO_SEM_050_PROFILE]: Object.freeze(["co-sem-050"]),
-  [CHECKOUT_CO_SEM_051_PROFILE]: Object.freeze(["co-sem-051"]),
   [CHECKOUT_CO_SEM_052_PROFILE]: Object.freeze(["co-sem-052"]),
 });
 

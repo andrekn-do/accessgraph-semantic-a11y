@@ -186,7 +186,7 @@ A practical review loop is:
 7. Inspect the relevant `candidates/by_type/<type>.jsonl` candidate.
 8. Confirm `seeded_recovery_summary.json` reports recovery for the case.
 
-For `co-sem-052`, expect an initial Products-state acquisition where the native Checkout route-navigation landmark is named `Order totals`, the Products and Cart links remain intact, and a `landmark-purpose-mismatch` candidate is recovered. Interaction-required cases use the same command; for example, `checkout-co-sem-050` captures Products -> Cart -> Shipping information before recovering the seeded modal-role candidate.
+For `co-sem-052`, expect an initial Products-state acquisition where the native Checkout route-navigation landmark is named `Order totals`, the Products and Cart links remain intact, and a `landmark-purpose-mismatch` candidate is recovered. Interaction-required cases use the same command; for example, `checkout-co-sem-047` captures Products -> Cart before recovering the stale Cart-heading candidate.
 
 If validation fails, diagnose in order:
 
@@ -235,7 +235,6 @@ Candidate recovery is technical validation, not scientific or dataset acceptance
 Current pilot profiles are not dataset batches:
 
 - `checkout-pilot-001`
-- `checkout-hard-pilot-001`
 
 They are developer fixtures for validation and regression checks until researcher review promotes accepted batches through the dataset process.
 

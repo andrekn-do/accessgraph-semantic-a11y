@@ -1,8 +1,6 @@
 export const CHECKOUT_BENCHMARK_SEEDS = Object.freeze({
   streetAutocompleteEmail: "co-sem-001",
   deskLampAddButtonNameRemove: "co-sem-002",
-  addressPostalCodeColorOnlyValidation: "co-sem-004",
-  paymentCardNumberBeforeCardholderFocus: "co-sem-005",
   deskLampImageAltDog: "co-sem-006",
   deskLampImageAltFloorLamp: "co-sem-007",
   deskLampImageAltUserProfileAvatar: "co-sem-008",
@@ -46,10 +44,6 @@ export const CHECKOUT_BENCHMARK_SEEDS = Object.freeze({
   productsFeaturedHeadingWeatherForecast: "co-sem-045",
   productsFeaturedHeadingDeskLamps: "co-sem-046",
   cartPageHeadingProducts: "co-sem-047",
-  statusRegionRoleSearch: "co-sem-048",
-  statusRegionRoleArticle: "co-sem-049",
-  shippingInformationDialogRoleArticle: "co-sem-050",
-  shippingInformationDialogRoleStatus: "co-sem-051",
   navigationRoutesAccessibleNameOrderTotals: "co-sem-052",
 });
 

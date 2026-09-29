@@ -505,15 +505,6 @@ p {
   background: #fff7f6;
 }
 
-.form-field input.is-color-only-invalid {
-  border-color: #b42318;
-  background: #fff7f6;
-}
-
-.zip-color-cue.is-error-label {
-  color: #b42318;
-}
-
 .payment-fieldset {
   padding: 0;
   margin: 0;

@@ -29,9 +29,7 @@ def test_uncertain_graph_policy_marks_adaptive_isolated_types_eligible():
     "language-of-parts-mismatch",
     "landmark-purpose-mismatch",
     "lang-mismatch",
-    "color-only-distinction",
     "link-text-mismatch",
-    "semantic-element-purpose-mismatch",
     "aria-state-mismatch",
     "table-header-association-mismatch",
     "error-message-mismatch",
@@ -48,7 +46,7 @@ def test_uncertain_graph_policy_marks_adaptive_isolated_types_eligible():
 
 
 def test_uncertain_graph_policy_keeps_graph_context_types_ineligible():
-  for candidate_type in {"page-title-not-descriptive", "heading-not-descriptive", "widget-label-purpose-mismatch", "illogical-focus-order"}:
+  for candidate_type in {"page-title-not-descriptive", "heading-not-descriptive", "widget-label-purpose-mismatch"}:
     assert not is_graph_escalation_eligible(
       candidate_type,
       ESCALATION_POLICY_UNCERTAIN_GRAPH,

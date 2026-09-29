@@ -26,11 +26,10 @@ Future audits can report these as `Deferred crawler improvement`.
 
 ## Preserve transient interaction-result states
 
-**Observed in:** `co-sem-048`, `co-sem-049`
-
-These cases need to activate `Add Notebook set` and capture the temporary cart
-status message that appears afterward. Focused benchmark acquisition can handle
-this deterministically, so no general crawler change is needed now.
+This came up while reviewing benchmark cases that needed to activate an
+interaction and capture the temporary status message that appears afterward.
+Focused benchmark acquisition can handle this deterministically, so no general
+crawler change is needed now.
 
 A possible future improvement is to investigate whether the crawler should
 preserve short-lived but meaningful states produced by interactions, for
