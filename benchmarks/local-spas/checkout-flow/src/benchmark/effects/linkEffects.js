@@ -9,19 +9,8 @@ const LINK_TEXT_OVERRIDES_BY_SEED = Object.freeze({
   [CHECKOUT_BENCHMARK_SEEDS.cartNavLinkTextWeatherForecast]: Object.freeze({
     [CHECKOUT_LINK_TARGETS.navigationCart]: "Weather forecast",
   }),
-  [CHECKOUT_BENCHMARK_SEEDS.cartNavLinkTextWeatherForecastAccessibleNameCart]:
-    Object.freeze({
-      [CHECKOUT_LINK_TARGETS.navigationCart]: "Weather forecast",
-    }),
   [CHECKOUT_BENCHMARK_SEEDS.cartNavLinkTextShippingAddress]: Object.freeze({
     [CHECKOUT_LINK_TARGETS.navigationCart]: "Shipping address",
-  }),
-  [CHECKOUT_BENCHMARK_SEEDS.cartNavLinkTextShippingAddressAccessibleNameCart]:
-    Object.freeze({
-      [CHECKOUT_LINK_TARGETS.navigationCart]: "Shipping address",
-    }),
-  [CHECKOUT_BENCHMARK_SEEDS.cartNavLinkTextClickHere]: Object.freeze({
-    [CHECKOUT_LINK_TARGETS.navigationCart]: "Click here",
   }),
   [CHECKOUT_BENCHMARK_SEEDS.supportReturnsLinkTextShippingInformation]:
     Object.freeze({
@@ -34,17 +23,9 @@ const LINK_ACCESSIBLE_NAME_OVERRIDES_BY_SEED = Object.freeze({
     Object.freeze({
       [CHECKOUT_LINK_TARGETS.navigationCart]: "Weather forecast",
     }),
-  [CHECKOUT_BENCHMARK_SEEDS.cartNavLinkTextWeatherForecastAccessibleNameCart]:
-    Object.freeze({
-      [CHECKOUT_LINK_TARGETS.navigationCart]: "Cart",
-    }),
   [CHECKOUT_BENCHMARK_SEEDS.cartNavLinkAccessibleNameShippingAddress]:
     Object.freeze({
       [CHECKOUT_LINK_TARGETS.navigationCart]: "Shipping address",
-    }),
-  [CHECKOUT_BENCHMARK_SEEDS.cartNavLinkTextShippingAddressAccessibleNameCart]:
-    Object.freeze({
-      [CHECKOUT_LINK_TARGETS.navigationCart]: "Cart",
     }),
 });
 

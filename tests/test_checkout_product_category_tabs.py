@@ -63,11 +63,6 @@ LINK_TEXT_SEEDED_CASES = {
     "accessible_name": "Weather forecast",
     "aria_label": "Weather forecast",
   },
-  "checkout-co-sem-022": {
-    "visible_text": "Weather forecast",
-    "accessible_name": "Cart",
-    "aria_label": "Cart",
-  },
   "checkout-co-sem-023": {
     "visible_text": "Shipping address",
     "accessible_name": "Shipping address",
@@ -77,16 +72,6 @@ LINK_TEXT_SEEDED_CASES = {
     "visible_text": "Cart",
     "accessible_name": "Shipping address",
     "aria_label": "Shipping address",
-  },
-  "checkout-co-sem-025": {
-    "visible_text": "Shipping address",
-    "accessible_name": "Cart",
-    "aria_label": "Cart",
-  },
-  "checkout-co-sem-026": {
-    "visible_text": "Click here",
-    "accessible_name": "Click here",
-    "aria_label": None,
   },
 }
 BUTTON_LABEL_SEEDED_CASES = {
@@ -100,11 +85,6 @@ BUTTON_LABEL_SEEDED_CASES = {
     "accessible_name": "Weather forecast",
     "aria_label": "Weather forecast",
   },
-  "checkout-co-sem-030": {
-    "visible_text": "Weather forecast",
-    "accessible_name": "Add Notebook set",
-    "aria_label": "Add Notebook set",
-  },
   "checkout-co-sem-031": {
     "visible_text": "Remove Notebook set",
     "accessible_name": "Remove Notebook set",
@@ -114,16 +94,6 @@ BUTTON_LABEL_SEEDED_CASES = {
     "visible_text": "Add Notebook set",
     "accessible_name": "Remove Notebook set",
     "aria_label": "Remove Notebook set",
-  },
-  "checkout-co-sem-033": {
-    "visible_text": "Remove Notebook set",
-    "accessible_name": "Add Notebook set",
-    "aria_label": "Add Notebook set",
-  },
-  "checkout-co-sem-034": {
-    "visible_text": "Submit",
-    "accessible_name": "Submit",
-    "aria_label": None,
   },
   "checkout-co-sem-035": {
     "visible_text": "Add Cable organizer",
@@ -146,11 +116,6 @@ WIDGET_LABEL_SEEDED_CASES = {
     "visible_text": "Desk accessories",
     "accessible_name": "Fishing supplies",
     "aria_label": "Fishing supplies",
-  },
-  "checkout-co-sem-039": {
-    "visible_text": "Fishing supplies",
-    "accessible_name": "Desk accessories",
-    "aria_label": "Desk accessories",
   },
 }
 VALID_ADDRESS_VALUES = {

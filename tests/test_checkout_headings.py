@@ -27,12 +27,8 @@ CART_HEADING_BASELINE_PROFILES = (
   None,
   "checkout-clean-v1",
   "checkout-unknown-profile",
-  "checkout-co-sem-040",
-  "checkout-co-sem-043",
-  "checkout-co-sem-046",
 )
 PRODUCTS_PAGE_HEADING_CASES = {
-  "checkout-co-sem-040": "Information",
   "checkout-co-sem-041": "Payment details",
   "checkout-co-sem-042": "Fishing techniques",
 }
@@ -43,10 +39,8 @@ FEATURED_PRODUCTS_HEADING_BASELINE_PROFILES = (
   "checkout-co-sem-006",
 )
 FEATURED_PRODUCTS_HEADING_CASES = {
-  "checkout-co-sem-043": "Details",
   "checkout-co-sem-044": "Order summary",
   "checkout-co-sem-045": "Weather forecast",
-  "checkout-co-sem-046": "Desk lamps",
 }
 CART_PAGE_HEADING_CASES = {
   "checkout-co-sem-047": "Products",

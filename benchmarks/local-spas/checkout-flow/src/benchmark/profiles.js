@@ -19,31 +19,21 @@ export const CHECKOUT_CO_SEM_018_PROFILE = "checkout-co-sem-018";
 export const CHECKOUT_CO_SEM_019_PROFILE = "checkout-co-sem-019";
 export const CHECKOUT_CO_SEM_020_PROFILE = "checkout-co-sem-020";
 export const CHECKOUT_CO_SEM_021_PROFILE = "checkout-co-sem-021";
-export const CHECKOUT_CO_SEM_022_PROFILE = "checkout-co-sem-022";
 export const CHECKOUT_CO_SEM_023_PROFILE = "checkout-co-sem-023";
 export const CHECKOUT_CO_SEM_024_PROFILE = "checkout-co-sem-024";
-export const CHECKOUT_CO_SEM_025_PROFILE = "checkout-co-sem-025";
-export const CHECKOUT_CO_SEM_026_PROFILE = "checkout-co-sem-026";
 export const CHECKOUT_CO_SEM_027_PROFILE = "checkout-co-sem-027";
 export const CHECKOUT_CO_SEM_028_PROFILE = "checkout-co-sem-028";
 export const CHECKOUT_CO_SEM_029_PROFILE = "checkout-co-sem-029";
-export const CHECKOUT_CO_SEM_030_PROFILE = "checkout-co-sem-030";
 export const CHECKOUT_CO_SEM_031_PROFILE = "checkout-co-sem-031";
 export const CHECKOUT_CO_SEM_032_PROFILE = "checkout-co-sem-032";
-export const CHECKOUT_CO_SEM_033_PROFILE = "checkout-co-sem-033";
-export const CHECKOUT_CO_SEM_034_PROFILE = "checkout-co-sem-034";
 export const CHECKOUT_CO_SEM_035_PROFILE = "checkout-co-sem-035";
 export const CHECKOUT_CO_SEM_036_PROFILE = "checkout-co-sem-036";
 export const CHECKOUT_CO_SEM_037_PROFILE = "checkout-co-sem-037";
 export const CHECKOUT_CO_SEM_038_PROFILE = "checkout-co-sem-038";
-export const CHECKOUT_CO_SEM_039_PROFILE = "checkout-co-sem-039";
-export const CHECKOUT_CO_SEM_040_PROFILE = "checkout-co-sem-040";
 export const CHECKOUT_CO_SEM_041_PROFILE = "checkout-co-sem-041";
 export const CHECKOUT_CO_SEM_042_PROFILE = "checkout-co-sem-042";
-export const CHECKOUT_CO_SEM_043_PROFILE = "checkout-co-sem-043";
 export const CHECKOUT_CO_SEM_044_PROFILE = "checkout-co-sem-044";
 export const CHECKOUT_CO_SEM_045_PROFILE = "checkout-co-sem-045";
-export const CHECKOUT_CO_SEM_046_PROFILE = "checkout-co-sem-046";
 export const CHECKOUT_CO_SEM_047_PROFILE = "checkout-co-sem-047";
 export const CHECKOUT_CO_SEM_052_PROFILE = "checkout-co-sem-052";
 
@@ -69,31 +59,21 @@ export const CHECKOUT_PROFILES = Object.freeze({
   [CHECKOUT_CO_SEM_019_PROFILE]: Object.freeze(["co-sem-019"]),
   [CHECKOUT_CO_SEM_020_PROFILE]: Object.freeze(["co-sem-020"]),
   [CHECKOUT_CO_SEM_021_PROFILE]: Object.freeze(["co-sem-021"]),
-  [CHECKOUT_CO_SEM_022_PROFILE]: Object.freeze(["co-sem-022"]),
   [CHECKOUT_CO_SEM_023_PROFILE]: Object.freeze(["co-sem-023"]),
   [CHECKOUT_CO_SEM_024_PROFILE]: Object.freeze(["co-sem-024"]),
-  [CHECKOUT_CO_SEM_025_PROFILE]: Object.freeze(["co-sem-025"]),
-  [CHECKOUT_CO_SEM_026_PROFILE]: Object.freeze(["co-sem-026"]),
   [CHECKOUT_CO_SEM_027_PROFILE]: Object.freeze(["co-sem-027"]),
   [CHECKOUT_CO_SEM_028_PROFILE]: Object.freeze(["co-sem-028"]),
   [CHECKOUT_CO_SEM_029_PROFILE]: Object.freeze(["co-sem-029"]),
-  [CHECKOUT_CO_SEM_030_PROFILE]: Object.freeze(["co-sem-030"]),
   [CHECKOUT_CO_SEM_031_PROFILE]: Object.freeze(["co-sem-031"]),
   [CHECKOUT_CO_SEM_032_PROFILE]: Object.freeze(["co-sem-032"]),
-  [CHECKOUT_CO_SEM_033_PROFILE]: Object.freeze(["co-sem-033"]),
-  [CHECKOUT_CO_SEM_034_PROFILE]: Object.freeze(["co-sem-034"]),
   [CHECKOUT_CO_SEM_035_PROFILE]: Object.freeze(["co-sem-035"]),
   [CHECKOUT_CO_SEM_036_PROFILE]: Object.freeze(["co-sem-036"]),
   [CHECKOUT_CO_SEM_037_PROFILE]: Object.freeze(["co-sem-037"]),
   [CHECKOUT_CO_SEM_038_PROFILE]: Object.freeze(["co-sem-038"]),
-  [CHECKOUT_CO_SEM_039_PROFILE]: Object.freeze(["co-sem-039"]),
-  [CHECKOUT_CO_SEM_040_PROFILE]: Object.freeze(["co-sem-040"]),
   [CHECKOUT_CO_SEM_041_PROFILE]: Object.freeze(["co-sem-041"]),
   [CHECKOUT_CO_SEM_042_PROFILE]: Object.freeze(["co-sem-042"]),
-  [CHECKOUT_CO_SEM_043_PROFILE]: Object.freeze(["co-sem-043"]),
   [CHECKOUT_CO_SEM_044_PROFILE]: Object.freeze(["co-sem-044"]),
   [CHECKOUT_CO_SEM_045_PROFILE]: Object.freeze(["co-sem-045"]),
-  [CHECKOUT_CO_SEM_046_PROFILE]: Object.freeze(["co-sem-046"]),
   [CHECKOUT_CO_SEM_047_PROFILE]: Object.freeze(["co-sem-047"]),
   [CHECKOUT_CO_SEM_052_PROFILE]: Object.freeze(["co-sem-052"]),
 });

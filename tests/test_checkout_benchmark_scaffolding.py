@@ -125,14 +125,6 @@ IMPLEMENTED_DATASET_CASES = {
     },
     "product_effects": {},
   },
-  "checkout-co-sem-022": {
-    "seed_ids": ["co-sem-022"],
-    "link_effects": {
-      "linkAccessibleNameOverrides": {"checkout.navigation.cart": "Cart"},
-      "linkTextOverrides": {"checkout.navigation.cart": "Weather forecast"},
-    },
-    "product_effects": {},
-  },
   "checkout-co-sem-023": {
     "seed_ids": ["co-sem-023"],
     "link_effects": {
@@ -145,27 +137,6 @@ IMPLEMENTED_DATASET_CASES = {
     "link_effects": {
       "linkAccessibleNameOverrides": {
         "checkout.navigation.cart": "Shipping address"
-      }
-    },
-    "product_effects": {},
-  },
-  "checkout-co-sem-025": {
-    "seed_ids": ["co-sem-025"],
-    "link_effects": {
-      "linkAccessibleNameOverrides": {
-        "checkout.navigation.cart": "Cart"
-      },
-      "linkTextOverrides": {
-        "checkout.navigation.cart": "Shipping address"
-      }
-    },
-    "product_effects": {},
-  },
-  "checkout-co-sem-026": {
-    "seed_ids": ["co-sem-026"],
-    "link_effects": {
-      "linkTextOverrides": {
-        "checkout.navigation.cart": "Click here"
       }
     },
     "product_effects": {},
@@ -197,18 +168,6 @@ IMPLEMENTED_DATASET_CASES = {
     },
     "product_effects": {},
   },
-  "checkout-co-sem-030": {
-    "seed_ids": ["co-sem-030"],
-    "button_effects": {
-      "buttonAccessibleNameOverrides": {
-        "checkout.products.notebookSet.addButton": "Add Notebook set"
-      },
-      "buttonTextOverrides": {
-        "checkout.products.notebookSet.addButton": "Weather forecast"
-      },
-    },
-    "product_effects": {},
-  },
   "checkout-co-sem-031": {
     "seed_ids": ["co-sem-031"],
     "button_effects": {
@@ -223,27 +182,6 @@ IMPLEMENTED_DATASET_CASES = {
     "button_effects": {
       "buttonAccessibleNameOverrides": {
         "checkout.products.notebookSet.addButton": "Remove Notebook set"
-      }
-    },
-    "product_effects": {},
-  },
-  "checkout-co-sem-033": {
-    "seed_ids": ["co-sem-033"],
-    "button_effects": {
-      "buttonAccessibleNameOverrides": {
-        "checkout.products.notebookSet.addButton": "Add Notebook set"
-      },
-      "buttonTextOverrides": {
-        "checkout.products.notebookSet.addButton": "Remove Notebook set"
-      },
-    },
-    "product_effects": {},
-  },
-  "checkout-co-sem-034": {
-    "seed_ids": ["co-sem-034"],
-    "button_effects": {
-      "buttonTextOverrides": {
-        "checkout.products.notebookSet.addButton": "Submit"
       }
     },
     "product_effects": {},
@@ -284,27 +222,6 @@ IMPLEMENTED_DATASET_CASES = {
       }
     },
   },
-  "checkout-co-sem-039": {
-    "seed_ids": ["co-sem-039"],
-    "product_effects": {},
-    "widget_effects": {
-      "widgetAccessibleNameOverrides": {
-        "checkout.products.categoryTabs.deskAccessories": "Desk accessories"
-      },
-      "widgetTextOverrides": {
-        "checkout.products.categoryTabs.deskAccessories": "Fishing supplies"
-      }
-    },
-  },
-  "checkout-co-sem-040": {
-    "seed_ids": ["co-sem-040"],
-    "heading_effects": {
-      "headingTextOverrides": {
-        "checkout.products.pageHeading": "Information"
-      }
-    },
-    "product_effects": {},
-  },
   "checkout-co-sem-041": {
     "seed_ids": ["co-sem-041"],
     "heading_effects": {
@@ -323,15 +240,6 @@ IMPLEMENTED_DATASET_CASES = {
     },
     "product_effects": {},
   },
-  "checkout-co-sem-043": {
-    "seed_ids": ["co-sem-043"],
-    "heading_effects": {
-      "headingTextOverrides": {
-        "checkout.products.featuredProductsHeading": "Details"
-      }
-    },
-    "product_effects": {},
-  },
   "checkout-co-sem-044": {
     "seed_ids": ["co-sem-044"],
     "heading_effects": {
@@ -346,15 +254,6 @@ IMPLEMENTED_DATASET_CASES = {
     "heading_effects": {
       "headingTextOverrides": {
         "checkout.products.featuredProductsHeading": "Weather forecast"
-      }
-    },
-    "product_effects": {},
-  },
-  "checkout-co-sem-046": {
-    "seed_ids": ["co-sem-046"],
-    "heading_effects": {
-      "headingTextOverrides": {
-        "checkout.products.featuredProductsHeading": "Desk lamps"
       }
     },
     "product_effects": {},

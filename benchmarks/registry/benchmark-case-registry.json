@@ -1068,75 +1068,7 @@
                                             ],
                          "validation_approach":  "Run the Checkout co-sem-021 focused acquisition, inspect link evidence on the Products state, build link-text-mismatch candidates, and match the Cart navigation link candidate with accessible-name and destination context for /cart."
                      },
-                     {
-                         "why_semantic":  "The link\u0027s visible text Weather forecast identifies an unrelated weather purpose while its accessible name and href still identify Cart.",
-                         "expected_state":  {
-                                                "benchmark_state_ids":  [
-                                                                            "CO-S001"
-                                                                        ],
-                                                "routes":  [
-                                                               "/products"
-                                                           ]
-                                            },
-                         "candidate_type":  "link-text-mismatch",
-                         "mutation_targets":  [
-                                                  {
-                                                      "mutation_property":  "text",
-                                                      "subject":  "checkout.navigation.cart"
-                                                  },
-                                                  {
-                                                      "mutation_property":  "accessible_name",
-                                                      "subject":  "checkout.navigation.cart"
-                                                  }
-                                              ],
-                         "variant_id":  "co-sem-022",
-                         "seeded_behavior":  "On the Products route, keep the Cart navigation link href as /cart and accessible name as Cart, but change its visible text to Weather forecast.",
-                         "expected_candidate":  {
-                                                    "candidate_type":  "link-text-mismatch",
-                                                    "selection_reason":  "visible_link_with_text_destination_and_context",
-                                                    "type":  "link-text-mismatch",
-                                                    "selector_hint":  "[data-testid=\"nav-cart\"]",
-                                                    "text":  "Weather forecast",
-                                                    "accessible_name":  "Cart",
-                                                    "aria_label":  "Cart",
-                                                    "href":  "/cart"
-                                                },
-                         "baseline_behavior":  "The Cart navigation link uses visible text Cart, has no accessible-name override, and points to /cart.",
-                         "risk_subjectivity":  "low",
-                         "profile":  "checkout-co-sem-022",
-                         "expected_human_judgment":  "violation",
-                         "graph_context_needed":  "helpful_not_required",
-                         "expected_evidence":  {
-                                                   "selector_hint":  "[data-testid=\"nav-cart\"]",
-                                                   "attributes":  {
-                                                                      "tag":  "a",
-                                                                      "text":  "Weather forecast",
-                                                                      "accessible_name":  "Cart",
-                                                                      "aria_label":  "Cart",
-                                                                      "href":  "/cart"
-                                                                  },
-                                                   "bucket":  "links",
-                                                   "primary_evidence_key":  "link",
-                                                   "destination_context":  {
-                                                                               "raw_href":  "/cart",
-                                                                               "match_status":  "matched_state",
-                                                                               "target_benchmark_state_id":  "CO-S002",
-                                                                               "target_route":  "/cart",
-                                                                               "target_title":  "Cart | Brightlane Checkout",
-                                                                               "target_heading":  "Cart"
-                                                                           }
-                                               },
-                         "app":  "checkout-flow",
-                         "workflow_state":  "CO-S001 /products Products",
-                         "wcag_wai_basis":  [
-                                                {
-                                                    "url":  "https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-in-context",
-                                                    "criterion":  "2.4.4 Link Purpose (In Context)"
-                                                }
-                                            ],
-                         "validation_approach":  "Run the Checkout co-sem-022 focused acquisition, inspect link evidence on the Products state, build link-text-mismatch candidates, and match the Cart navigation link candidate with visible-text, accessible-name, and destination context for /cart."
-                     },
-                     {
+                                          {
                          "why_semantic":  "Shipping address names a different checkout step than Cart while the unchanged link destination is the Cart route.",
                          "expected_state":  {
                                                 "benchmark_state_ids":  [
@@ -1262,137 +1194,7 @@
                                             ],
                          "validation_approach":  "Run the Checkout co-sem-024 focused acquisition, inspect link evidence on the Products state, build link-text-mismatch candidates, and match the Cart navigation link candidate with accessible-name and destination context for /cart."
                      },
-                     {
-                         "why_semantic":  "The link\u0027s visible text identifies the different checkout step Shipping address, while its accessible name and href still identify Cart.",
-                         "expected_state":  {
-                                                "benchmark_state_ids":  [
-                                                                            "CO-S001"
-                                                                        ],
-                                                "routes":  [
-                                                               "/products"
-                                                           ]
-                                            },
-                         "candidate_type":  "link-text-mismatch",
-                         "mutation_targets":  [
-                                                  {
-                                                      "mutation_property":  "visible_text",
-                                                      "subject":  "checkout.navigation.cart"
-                                                  },
-                                                  {
-                                                      "mutation_property":  "accessible_name",
-                                                      "subject":  "checkout.navigation.cart"
-                                                  }
-                                              ],
-                         "variant_id":  "co-sem-025",
-                         "seeded_behavior":  "On the Products route, set the Cart navigation link visible text to Shipping address while keeping href /cart and accessible name Cart with aria-label.",
-                         "expected_candidate":  {
-                                                    "candidate_type":  "link-text-mismatch",
-                                                    "selection_reason":  "visible_link_with_text_destination_and_context",
-                                                    "type":  "link-text-mismatch",
-                                                    "selector_hint":  "[data-testid=\"nav-cart\"]",
-                                                    "text":  "Shipping address",
-                                                    "accessible_name":  "Cart",
-                                                    "aria_label":  "Cart",
-                                                    "href":  "/cart"
-                                                },
-                         "baseline_behavior":  "The Cart navigation link uses visible text Cart, has no accessible-name override, and points to /cart.",
-                         "risk_subjectivity":  "low",
-                         "profile":  "checkout-co-sem-025",
-                         "expected_human_judgment":  "violation",
-                         "graph_context_needed":  "helpful_not_required",
-                         "expected_evidence":  {
-                                                   "selector_hint":  "[data-testid=\"nav-cart\"]",
-                                                   "attributes":  {
-                                                                      "tag":  "a",
-                                                                      "text":  "Shipping address",
-                                                                      "accessible_name":  "Cart",
-                                                                      "aria_label":  "Cart",
-                                                                      "href":  "/cart"
-                                                                  },
-                                                   "bucket":  "links",
-                                                   "primary_evidence_key":  "link",
-                                                   "destination_context":  {
-                                                                               "raw_href":  "/cart",
-                                                                               "match_status":  "matched_state",
-                                                                               "target_benchmark_state_id":  "CO-S002",
-                                                                               "target_route":  "/cart",
-                                                                               "target_title":  "Cart | Brightlane Checkout",
-                                                                               "target_heading":  "Cart"
-                                                                           }
-                                               },
-                         "app":  "checkout-flow",
-                         "workflow_state":  "CO-S001 /products Products",
-                         "wcag_wai_basis":  [
-                                                {
-                                                    "url":  "https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-in-context",
-                                                    "criterion":  "2.4.4 Link Purpose (In Context)"
-                                                }
-                                            ],
-                         "validation_approach":  "Run the Checkout co-sem-025 focused acquisition, inspect link evidence on the Products state, build link-text-mismatch candidates, and match the Cart navigation link candidate with visible-text, accessible-name, and destination context for /cart."
-                     },
-                     {
-                         "why_semantic":  "The generic link text Click here does not identify the Cart destination or checkout navigation purpose even though href remains /cart.",
-                         "expected_state":  {
-                                                "benchmark_state_ids":  [
-                                                                            "CO-S001"
-                                                                        ],
-                                                "routes":  [
-                                                               "/products"
-                                                           ]
-                                            },
-                         "candidate_type":  "link-text-mismatch",
-                         "mutation_targets":  [
-                                                  {
-                                                      "mutation_property":  "visible_text",
-                                                      "subject":  "checkout.navigation.cart"
-                                                  }
-                                              ],
-                         "variant_id":  "co-sem-026",
-                         "seeded_behavior":  "On the Products route, set the Cart navigation link visible text to Click here with no aria-label so the accessible name also derives as Click here, while href remains /cart.",
-                         "expected_candidate":  {
-                                                    "candidate_type":  "link-text-mismatch",
-                                                    "selection_reason":  "visible_link_with_text_destination_and_context",
-                                                    "type":  "link-text-mismatch",
-                                                    "selector_hint":  "[data-testid=\"nav-cart\"]",
-                                                    "text":  "Click here",
-                                                    "accessible_name":  "Click here",
-                                                    "href":  "/cart"
-                                                },
-                         "baseline_behavior":  "The Cart navigation link uses visible text Cart, has no accessible-name override, and points to /cart.",
-                         "risk_subjectivity":  "low",
-                         "profile":  "checkout-co-sem-026",
-                         "expected_human_judgment":  "violation",
-                         "graph_context_needed":  "helpful_not_required",
-                         "expected_evidence":  {
-                                                   "selector_hint":  "[data-testid=\"nav-cart\"]",
-                                                   "attributes":  {
-                                                                      "tag":  "a",
-                                                                      "text":  "Click here",
-                                                                      "accessible_name":  "Click here",
-                                                                      "href":  "/cart"
-                                                                  },
-                                                   "bucket":  "links",
-                                                   "primary_evidence_key":  "link",
-                                                   "destination_context":  {
-                                                                               "raw_href":  "/cart",
-                                                                               "match_status":  "matched_state",
-                                                                               "target_benchmark_state_id":  "CO-S002",
-                                                                               "target_route":  "/cart",
-                                                                               "target_title":  "Cart | Brightlane Checkout",
-                                                                               "target_heading":  "Cart"
-                                                                           }
-                                               },
-                         "app":  "checkout-flow",
-                         "workflow_state":  "CO-S001 /products Products",
-                         "wcag_wai_basis":  [
-                                                {
-                                                    "url":  "https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-in-context",
-                                                    "criterion":  "2.4.4 Link Purpose (In Context)"
-                                                }
-                                            ],
-                         "validation_approach":  "Run the Checkout co-sem-026 focused acquisition, inspect link evidence on the Products state, build link-text-mismatch candidates, and match the Cart navigation link candidate with generic visible text and destination context for /cart."
-                     },
-                     {
+                                                               {
                          "why_semantic":  "The source link label Shipping information identifies a support topic that differs from the unchanged controlled Returns and refunds destination established by the captured target title and heading.",
                          "expected_state":  {
                                                 "benchmark_state_ids":  [
@@ -1576,75 +1378,7 @@
                                             ],
                          "validation_approach":  "Run the Checkout co-sem-029 focused acquisition, inspect button evidence on the Products state, build button-label-mismatch candidates, and match the Notebook set add button candidate with visible text Add Notebook set and accessible name Weather forecast."
                      },
-                     {
-                         "why_semantic":  "The visible button label Weather forecast misleads sighted users even though the accessible name and unchanged button action correctly identify Add Notebook set.",
-                         "expected_state":  {
-                                                "benchmark_state_ids":  [
-                                                                            "CO-S001"
-                                                                        ],
-                                                "routes":  [
-                                                               "/products"
-                                                           ]
-                                            },
-                         "candidate_type":  "button-label-mismatch",
-                         "mutation_targets":  [
-                                                  {
-                                                      "mutation_property":  "visible_text",
-                                                      "subject":  "checkout.products.notebookSet.addButton"
-                                                  },
-                                                  {
-                                                      "mutation_property":  "accessible_name",
-                                                      "subject":  "checkout.products.notebookSet.addButton"
-                                                  }
-                                              ],
-                         "variant_id":  "co-sem-030",
-                         "seeded_behavior":  "On the Products route, change the Notebook set product-card button visible text to Weather forecast while preserving the correct accessible name Add Notebook set with aria-label and keeping the add-to-cart action unchanged.",
-                         "expected_candidate":  {
-                                                    "candidate_type":  "button-label-mismatch",
-                                                    "selection_reason":  "visible_button_with_label_and_context_evidence",
-                                                    "type":  "button-label-mismatch",
-                                                    "selector_hint":  "[data-testid=\"product-add-prod-notebook-set\"]",
-                                                    "visible_text":  "Weather forecast",
-                                                    "accessible_name":  "Add Notebook set",
-                                                    "aria_label":  "Add Notebook set"
-                                                },
-                         "baseline_behavior":  "Notebook set product card has a visible Add Notebook set button whose accessible name matches the visible text and adds Notebook set to the cart.",
-                         "risk_subjectivity":  "low",
-                         "profile":  "checkout-co-sem-030",
-                         "expected_human_judgment":  "violation",
-                         "graph_context_needed":  "not_required",
-                         "expected_evidence":  {
-                                                   "selector_hint":  "[data-testid=\"product-add-prod-notebook-set\"]",
-                                                   "attributes":  {
-                                                                      "tag":  "button",
-                                                                      "type":  "button",
-                                                                      "text":  "Weather forecast",
-                                                                      "accessible_name":  "Add Notebook set",
-                                                                      "aria_label":  "Add Notebook set"
-                                                                  },
-                                                   "bucket":  "buttons",
-                                                   "primary_evidence_key":  "button",
-                                                   "context":  {
-                                                                   "nearest_heading":  "Notebook set",
-                                                                   "section_heading":  "Featured products",
-                                                                   "data_testid":  "product-add-prod-notebook-set"
-                                                               }
-                                               },
-                         "app":  "checkout-flow",
-                         "workflow_state":  "CO-S001 /products Products",
-                         "wcag_wai_basis":  [
-                                                {
-                                                    "url":  "https://www.w3.org/WAI/WCAG22/Understanding/headings-and-labels",
-                                                    "criterion":  "2.4.6 Headings and Labels"
-                                                },
-                                                {
-                                                    "url":  "https://www.w3.org/WAI/WCAG22/Understanding/label-in-name",
-                                                    "criterion":  "2.5.3 Label in Name"
-                                                }
-                                            ],
-                         "validation_approach":  "Run the Checkout co-sem-030 focused acquisition, inspect button evidence on the Products state, build button-label-mismatch candidates, and match the Notebook set add button candidate with visible text Weather forecast and accessible name Add Notebook set."
-                     },
-                     {
+                                          {
                          "why_semantic":  "The button label Remove Notebook set states the opposite product action while the unchanged button action still adds Notebook set to the cart.",
                          "expected_state":  {
                                                 "benchmark_state_ids":  [
@@ -1770,137 +1504,7 @@
                                             ],
                          "validation_approach":  "Run the Checkout co-sem-032 focused acquisition, inspect button evidence on the Products state, build button-label-mismatch candidates, and match the Notebook set add button candidate with visible text Add Notebook set and accessible name Remove Notebook set."
                      },
-                     {
-                         "why_semantic":  "The visible label Remove Notebook set states the opposite product action while the accessible name and unchanged button action still identify Add Notebook set.",
-                         "expected_state":  {
-                                                "benchmark_state_ids":  [
-                                                                            "CO-S001"
-                                                                        ],
-                                                "routes":  [
-                                                               "/products"
-                                                           ]
-                                            },
-                         "candidate_type":  "button-label-mismatch",
-                         "mutation_targets":  [
-                                                  {
-                                                      "mutation_property":  "visible_text",
-                                                      "subject":  "checkout.products.notebookSet.addButton"
-                                                  },
-                                                  {
-                                                      "mutation_property":  "accessible_name",
-                                                      "subject":  "checkout.products.notebookSet.addButton"
-                                                  }
-                                              ],
-                         "variant_id":  "co-sem-033",
-                         "seeded_behavior":  "On the Products route, keep the Notebook set product-card button action unchanged, change the visible text to Remove Notebook set, and set aria-label to Add Notebook set so the computed accessible name remains correct.",
-                         "expected_candidate":  {
-                                                    "candidate_type":  "button-label-mismatch",
-                                                    "selection_reason":  "visible_button_with_label_and_context_evidence",
-                                                    "type":  "button-label-mismatch",
-                                                    "selector_hint":  "[data-testid=\"product-add-prod-notebook-set\"]",
-                                                    "visible_text":  "Remove Notebook set",
-                                                    "accessible_name":  "Add Notebook set",
-                                                    "aria_label":  "Add Notebook set"
-                                                },
-                         "baseline_behavior":  "Notebook set product card has a visible Add Notebook set button whose accessible name matches the visible text and adds Notebook set to the cart.",
-                         "risk_subjectivity":  "low",
-                         "profile":  "checkout-co-sem-033",
-                         "expected_human_judgment":  "violation",
-                         "graph_context_needed":  "not_required",
-                         "expected_evidence":  {
-                                                   "selector_hint":  "[data-testid=\"product-add-prod-notebook-set\"]",
-                                                   "attributes":  {
-                                                                      "tag":  "button",
-                                                                      "type":  "button",
-                                                                      "text":  "Remove Notebook set",
-                                                                      "accessible_name":  "Add Notebook set",
-                                                                      "aria_label":  "Add Notebook set"
-                                                                  },
-                                                   "bucket":  "buttons",
-                                                   "primary_evidence_key":  "button",
-                                                   "context":  {
-                                                                   "nearest_heading":  "Notebook set",
-                                                                   "section_heading":  "Featured products",
-                                                                   "data_testid":  "product-add-prod-notebook-set"
-                                                               }
-                                               },
-                         "app":  "checkout-flow",
-                         "workflow_state":  "CO-S001 /products Products",
-                         "wcag_wai_basis":  [
-                                                {
-                                                    "url":  "https://www.w3.org/WAI/WCAG22/Understanding/headings-and-labels",
-                                                    "criterion":  "2.4.6 Headings and Labels"
-                                                },
-                                                {
-                                                    "url":  "https://www.w3.org/WAI/WCAG22/Understanding/label-in-name",
-                                                    "criterion":  "2.5.3 Label in Name"
-                                                }
-                                            ],
-                         "validation_approach":  "Run the Checkout co-sem-033 focused acquisition, inspect button evidence on the Products state, build button-label-mismatch candidates, and match the Notebook set add button candidate with visible text Remove Notebook set and accessible name Add Notebook set."
-                     },
-                     {
-                         "why_semantic":  "The generic button label Submit does not identify the concrete product action of adding Notebook set to the cart.",
-                         "expected_state":  {
-                                                "benchmark_state_ids":  [
-                                                                            "CO-S001"
-                                                                        ],
-                                                "routes":  [
-                                                               "/products"
-                                                           ]
-                                            },
-                         "candidate_type":  "button-label-mismatch",
-                         "mutation_targets":  [
-                                                  {
-                                                      "mutation_property":  "visible_text",
-                                                      "subject":  "checkout.products.notebookSet.addButton"
-                                                  }
-                                              ],
-                         "variant_id":  "co-sem-034",
-                         "seeded_behavior":  "On the Products route, keep the Notebook set product-card button action unchanged but change its visible and computed accessible name to Submit with no aria-label override.",
-                         "expected_candidate":  {
-                                                    "candidate_type":  "button-label-mismatch",
-                                                    "selection_reason":  "visible_button_with_label_and_context_evidence",
-                                                    "type":  "button-label-mismatch",
-                                                    "selector_hint":  "[data-testid=\"product-add-prod-notebook-set\"]",
-                                                    "visible_text":  "Submit",
-                                                    "accessible_name":  "Submit"
-                                                },
-                         "baseline_behavior":  "Notebook set product card has a visible Add Notebook set button whose accessible name matches the visible text and adds Notebook set to the cart.",
-                         "risk_subjectivity":  "low",
-                         "profile":  "checkout-co-sem-034",
-                         "expected_human_judgment":  "violation",
-                         "graph_context_needed":  "not_required",
-                         "expected_evidence":  {
-                                                   "selector_hint":  "[data-testid=\"product-add-prod-notebook-set\"]",
-                                                   "attributes":  {
-                                                                      "tag":  "button",
-                                                                      "type":  "button",
-                                                                      "text":  "Submit",
-                                                                      "accessible_name":  "Submit"
-                                                                  },
-                                                   "bucket":  "buttons",
-                                                   "primary_evidence_key":  "button",
-                                                   "context":  {
-                                                                   "nearest_heading":  "Notebook set",
-                                                                   "section_heading":  "Featured products",
-                                                                   "data_testid":  "product-add-prod-notebook-set"
-                                                               }
-                                               },
-                         "app":  "checkout-flow",
-                         "workflow_state":  "CO-S001 /products Products",
-                         "wcag_wai_basis":  [
-                                                {
-                                                    "url":  "https://www.w3.org/WAI/WCAG22/Understanding/headings-and-labels",
-                                                    "criterion":  "2.4.6 Headings and Labels"
-                                                },
-                                                {
-                                                    "url":  "https://www.w3.org/WAI/WCAG22/Understanding/label-in-name",
-                                                    "criterion":  "2.5.3 Label in Name"
-                                                }
-                                            ],
-                         "validation_approach":  "Run the Checkout co-sem-034 focused acquisition, inspect button evidence on the Products state, build button-label-mismatch candidates, and match the Notebook set add button candidate with visible and accessible name Submit."
-                     },
-                     {
+                                                               {
                          "why_semantic":  "The button label Add Cable organizer uses the correct Add action verb but names the wrong product object while the unchanged button action still adds Notebook set to the cart.",
                          "expected_state":  {
                                                 "benchmark_state_ids":  [
@@ -2155,137 +1759,7 @@
                                             ],
                          "validation_approach":  "Run the Checkout co-sem-038 focused acquisition, inspect widget evidence on the Products state, build widget-label-purpose-mismatch candidates, and match the Desk accessories tab candidate with visible text Desk accessories, aria-label and accessible name Fishing supplies, while aria-controls remains desk-accessories-panel."
                      },
-                     {
-                         "why_semantic":  "The visible label Fishing supplies identifies an unrelated shopping category for sighted users, while the unchanged aria-controls relationship and accessible name identify the Desk accessories panel containing Desk lamp and Cable organizer.",
-                         "expected_state":  {
-                                                "benchmark_state_ids":  [
-                                                                            "CO-S001"
-                                                                        ],
-                                                "routes":  [
-                                                               "/products"
-                                                           ]
-                                            },
-                         "candidate_type":  "widget-label-purpose-mismatch",
-                         "mutation_targets":  [
-                                                  {
-                                                      "mutation_property":  "visible_text",
-                                                      "subject":  "checkout.products.categoryTabs.deskAccessories"
-                                                  },
-                                                  {
-                                                      "mutation_property":  "accessible_name",
-                                                      "subject":  "checkout.products.categoryTabs.deskAccessories"
-                                                  }
-                                              ],
-                         "variant_id":  "co-sem-039",
-                         "seeded_behavior":  "On the Products route, keep the Desk accessories tab role, state, and aria-controls relationship unchanged but change its visible text to Fishing supplies while preserving the computed accessible name as Desk accessories with an aria-label.",
-                         "expected_candidate":  {
-                                                    "candidate_type":  "widget-label-purpose-mismatch",
-                                                    "selection_reason":  "interactive_widget_with_label_role_or_state_evidence",
-                                                    "type":  "widget-label-purpose-mismatch",
-                                                    "selector_hint":  "[data-testid=\"product-category-tab-desk-accessories\"]",
-                                                    "visible_text":  "Fishing supplies",
-                                                    "accessible_name":  "Desk accessories"
-                                                },
-                         "baseline_behavior":  "The Products page exposes a selected Desk accessories tab whose visible text and computed accessible name are Desk accessories and whose aria-controls target is desk-accessories-panel.",
-                         "risk_subjectivity":  "low",
-                         "profile":  "checkout-co-sem-039",
-                         "expected_human_judgment":  "violation",
-                         "graph_context_needed":  "not_required",
-                         "expected_evidence":  {
-                                                   "selector_hint":  "[data-testid=\"product-category-tab-desk-accessories\"]",
-                                                   "attributes":  {
-                                                                      "tag":  "button",
-                                                                      "role":  "tab",
-                                                                      "text":  "Fishing supplies",
-                                                                      "accessible_name":  "Desk accessories",
-                                                                      "aria_label":  "Desk accessories",
-                                                                      "aria_controls":  "desk-accessories-panel",
-                                                                      "aria_selected":  "true"
-                                                                  },
-                                                   "bucket":  "buttons",
-                                                   "primary_evidence_key":  "widget",
-                                                   "context":  {
-                                                                   "controlled_panel":  "desk-accessories-panel",
-                                                                   "controlled_panel_content":  "Desk lamp; Cable organizer",
-                                                                   "data_testid":  "product-category-tab-desk-accessories"
-                                                               }
-                                               },
-                         "app":  "checkout-flow",
-                         "workflow_state":  "CO-S001 /products Products",
-                         "wcag_wai_basis":  [
-                                                {
-                                                    "url":  "https://www.w3.org/WAI/WCAG22/Understanding/headings-and-labels",
-                                                    "criterion":  "2.4.6 Headings and Labels"
-                                                },
-                                                {
-                                                    "url":  "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value",
-                                                    "criterion":  "4.1.2 Name, Role, Value"
-                                                }
-                                            ],
-                         "validation_approach":  "Run the Checkout co-sem-039 focused acquisition, inspect widget evidence on the Products state, build widget-label-purpose-mismatch candidates, and match the Desk accessories tab candidate with visible text Fishing supplies, aria-label and accessible name Desk accessories, while aria-controls remains desk-accessories-panel."
-                     },
-                     {
-                         "why_semantic":  "Information is too generic to communicate that the current Products route is a product-browsing page, while the surrounding content establishes featured products, category browsing controls, product cards, and the current cart summary.",
-                         "expected_state":  {
-                                                "benchmark_state_ids":  [
-                                                                            "CO-S001"
-                                                                        ],
-                                                "routes":  [
-                                                               "/products"
-                                                           ]
-                                            },
-                         "candidate_type":  "heading-not-descriptive",
-                         "mutation_targets":  [
-                                                  {
-                                                      "mutation_property":  "visible_text",
-                                                      "subject":  "checkout.products.pageHeading"
-                                                  }
-                                              ],
-                         "variant_id":  "co-sem-040",
-                         "seeded_behavior":  "On the Products route, keep the native h1 element, heading level, route, document title, and page content unchanged but change the page h1 visible text and natural accessible name to Information.",
-                         "expected_candidate":  {
-                                                    "candidate_type":  "heading-not-descriptive",
-                                                    "selection_reason":  "heading_with_section_context_evidence",
-                                                    "type":  "heading-not-descriptive",
-                                                    "selector_hint":  "h1:nth-of-type(1)",
-                                                    "tag":  "h1",
-                                                    "level":  1,
-                                                    "text":  "Information",
-                                                    "accessible_name":  "Information"
-                                                },
-                         "baseline_behavior":  "The Products route exposes a native h1 whose visible text and computed accessible name are Products while the page content supports product browsing.",
-                         "risk_subjectivity":  "low",
-                         "profile":  "checkout-co-sem-040",
-                         "expected_human_judgment":  "violation",
-                         "graph_context_needed":  "not_required",
-                         "expected_evidence":  {
-                                                   "selector_hint":  "h1:nth-of-type(1)",
-                                                   "attributes":  {
-                                                                      "tag":  "h1",
-                                                                      "text":  "Information",
-                                                                      "level":  1,
-                                                                      "accessible_name":  "Information"
-                                                                  },
-                                                   "bucket":  "headings",
-                                                   "primary_evidence_key":  "heading",
-                                                   "context":  {
-                                                                   "route":  "/products",
-                                                                   "document_title":  "Products | Brightlane Checkout",
-                                                                   "outline_context":  "h1 Information, h2 Featured products, h3 Browse by category",
-                                                                   "page_purpose_evidence":  "Browse featured products and update the cart summary; Featured products; Desk lamp; Notebook set; Cable organizer."
-                                                               }
-                                               },
-                         "app":  "checkout-flow",
-                         "workflow_state":  "CO-S001 /products Products",
-                         "wcag_wai_basis":  [
-                                                {
-                                                    "url":  "https://www.w3.org/WAI/WCAG22/Understanding/headings-and-labels",
-                                                    "criterion":  "2.4.6 Headings and Labels"
-                                                }
-                                            ],
-                         "validation_approach":  "Run the Checkout co-sem-040 focused acquisition, inspect heading evidence on the Products state, build heading-not-descriptive candidates, and match the Products page h1 candidate with visible and accessible name Information while the document title remains Products."
-                     },
-                     {
+                                                               {
                          "why_semantic":  "Payment details is a meaningful checkout concept, but it identifies a different checkout state than the current Products route, whose surrounding content establishes product browsing through featured products, category controls, product cards, and the current cart summary.",
                          "expected_state":  {
                                                 "benchmark_state_ids":  [
@@ -2407,71 +1881,7 @@
                                             ],
                          "validation_approach":  "Run the Checkout co-sem-042 focused acquisition, inspect heading evidence on the Products state, build heading-not-descriptive candidates, and match the Products page h1 candidate with visible and accessible name Fishing techniques while the document title remains Products."
                      },
-                     {
-                         "why_semantic":  "Details is a generic heading that gives too little information about the product catalogue section, whose surrounding content and product cards establish a featured-products browsing purpose.",
-                         "expected_state":  {
-                                                "benchmark_state_ids":  [
-                                                                            "CO-S001"
-                                                                        ],
-                                                "routes":  [
-                                                               "/products"
-                                                           ]
-                                            },
-                         "candidate_type":  "heading-not-descriptive",
-                         "mutation_targets":  [
-                                                  {
-                                                      "mutation_property":  "visible_text",
-                                                      "subject":  "checkout.products.featuredProductsHeading"
-                                                  }
-                                              ],
-                         "variant_id":  "co-sem-043",
-                         "seeded_behavior":  "On the Products route, keep the native h2 element, heading level, product-list section, aria-labelledby relationship, route, document title, and product cards unchanged but change the product-list h2 visible text and natural accessible name to Details. The product-list section accessible name derives from that h2.",
-                         "expected_candidate":  {
-                                                    "candidate_type":  "heading-not-descriptive",
-                                                    "selection_reason":  "heading_with_section_context_evidence",
-                                                    "type":  "heading-not-descriptive",
-                                                    "selector_hint":  "h2#product-list-heading",
-                                                    "tag":  "h2",
-                                                    "level":  2,
-                                                    "text":  "Details",
-                                                    "accessible_name":  "Details"
-                                                },
-                         "baseline_behavior":  "The Products route exposes a product-list section labelled by a native h2 whose visible text and computed accessible name are Featured products while the section contains the product catalogue cards.",
-                         "risk_subjectivity":  "low",
-                         "profile":  "checkout-co-sem-043",
-                         "expected_human_judgment":  "violation",
-                         "graph_context_needed":  "not_required",
-                         "expected_evidence":  {
-                                                   "selector_hint":  "h2#product-list-heading",
-                                                   "attributes":  {
-                                                                      "tag":  "h2",
-                                                                      "text":  "Details",
-                                                                      "level":  2,
-                                                                      "accessible_name":  "Details"
-                                                                  },
-                                                   "bucket":  "headings",
-                                                   "primary_evidence_key":  "heading",
-                                                   "context":  {
-                                                                   "route":  "/products",
-                                                                   "document_title":  "Products | Brightlane Checkout",
-                                                                   "outline_context":  "h1 Products, h2 Details, h3 Browse by category",
-                                                                   "section_selector":  "section[data-testid=\u0027products-list-region\u0027]",
-                                                                   "section_accessible_name":  "Details",
-                                                                   "section_aria_labelledby":  "product-list-heading",
-                                                                   "section_content_evidence":  "Browse featured products for your workspace; Desk lamp; Notebook set; Cable organizer."
-                                                               }
-                                               },
-                         "app":  "checkout-flow",
-                         "workflow_state":  "CO-S001 /products Products",
-                         "wcag_wai_basis":  [
-                                                {
-                                                    "url":  "https://www.w3.org/WAI/WCAG22/Understanding/headings-and-labels",
-                                                    "criterion":  "2.4.6 Headings and Labels"
-                                                }
-                                            ],
-                         "validation_approach":  "Run the Checkout co-sem-043 focused acquisition, inspect heading evidence on the Products state, build heading-not-descriptive candidates, and match the product-list h2 candidate with visible and accessible name Details while the Products h1 and document title remain Products."
-                     },
-                     {
+                                          {
                          "why_semantic":  "Order summary is meaningful checkout language, but it describes the wrong purpose for this Products-route section, whose content is the featured product catalogue rather than cart totals or order-review information.",
                          "expected_state":  {
                                                 "benchmark_state_ids":  [
@@ -2599,72 +2009,7 @@
                                             ],
                          "validation_approach":  "Run the Checkout co-sem-045 focused acquisition, inspect heading evidence on the Products state, build heading-not-descriptive candidates, and match the product-list h2 candidate with visible and accessible name Weather forecast while the Products h1 and document title remain Products."
                      },
-                     {
-                         "why_semantic":  "Desk lamps is partially grounded by the Desk lamp product, but it is too narrow for this section because the same heading scope also contains Notebook set and Cable organizer product content.",
-                         "expected_state":  {
-                                                "benchmark_state_ids":  [
-                                                                            "CO-S001"
-                                                                        ],
-                                                "routes":  [
-                                                               "/products"
-                                                           ]
-                                            },
-                         "candidate_type":  "heading-not-descriptive",
-                         "mutation_targets":  [
-                                                  {
-                                                      "mutation_property":  "visible_text",
-                                                      "subject":  "checkout.products.featuredProductsHeading"
-                                                  }
-                                              ],
-                         "variant_id":  "co-sem-046",
-                         "seeded_behavior":  "On the Products route, keep the native h2 element, heading level, product-list section, aria-labelledby relationship, route, document title, and product cards unchanged but change the product-list h2 visible text and natural accessible name to Desk lamps. The product-list section accessible name derives from that h2.",
-                         "expected_candidate":  {
-                                                    "candidate_type":  "heading-not-descriptive",
-                                                    "selection_reason":  "heading_with_section_context_evidence",
-                                                    "type":  "heading-not-descriptive",
-                                                    "selector_hint":  "h2#product-list-heading",
-                                                    "tag":  "h2",
-                                                    "level":  2,
-                                                    "text":  "Desk lamps",
-                                                    "accessible_name":  "Desk lamps"
-                                                },
-                         "baseline_behavior":  "The Products route exposes a product-list section labelled by a native h2 whose visible text and computed accessible name are Featured products while the section contains Desk lamp, Notebook set, and Cable organizer product cards.",
-                         "risk_subjectivity":  "low",
-                         "profile":  "checkout-co-sem-046",
-                         "expected_human_judgment":  "violation",
-                         "graph_context_needed":  "not_required",
-                         "expected_evidence":  {
-                                                   "selector_hint":  "h2#product-list-heading",
-                                                   "attributes":  {
-                                                                      "tag":  "h2",
-                                                                      "text":  "Desk lamps",
-                                                                      "level":  2,
-                                                                      "accessible_name":  "Desk lamps"
-                                                                  },
-                                                   "bucket":  "headings",
-                                                   "primary_evidence_key":  "heading",
-                                                   "context":  {
-                                                                   "route":  "/products",
-                                                                   "document_title":  "Products | Brightlane Checkout",
-                                                                   "outline_context":  "h1 Products, h2 Desk lamps, h3 Browse by category",
-                                                                   "section_selector":  "section[data-testid=\u0027products-list-region\u0027]",
-                                                                   "section_accessible_name":  "Desk lamps",
-                                                                   "section_aria_labelledby":  "product-list-heading",
-                                                                   "section_content_evidence":  "Browse featured products for your workspace; Browse by category; Desk lamp; Notebook set; Cable organizer.",
-                                                                   "scope_mismatch_evidence":  "Desk lamps matches Desk lamp but omits Notebook set and Cable organizer from the same product-list section."
-                                                               }
-                                               },
-                         "app":  "checkout-flow",
-                         "workflow_state":  "CO-S001 /products Products",
-                         "wcag_wai_basis":  [
-                                                {
-                                                    "url":  "https://www.w3.org/WAI/WCAG22/Understanding/headings-and-labels",
-                                                    "criterion":  "2.4.6 Headings and Labels"
-                                                }
-                                            ],
-                         "validation_approach":  "Run the Checkout co-sem-046 focused acquisition, inspect heading evidence on the Products state, build heading-not-descriptive candidates, and match the product-list h2 candidate with visible and accessible name Desk lamps while the Products h1 and document title remain Products and the section still contains Notebook set and Cable organizer."
-                     },
-                     {
+                                          {
                          "why_semantic":  "Products is stale previous-page wording in the Cart state. The route, document title, checkout progress, cart items, quantity controls, order totals, and continue-to-address action establish the current page purpose as Cart.",
                          "expected_state":  {
                                                 "benchmark_state_ids":  [
@@ -3070,23 +2415,7 @@
                                       "status":  "implemented",
                                       "planned_seed_count":  1
                                   },
-                                  {
-                                      "desired_activation":  "benchmark_runner_profile",
-                                      "current_activation_status":  "focused_runner_runtime_profile_injection_supported",
-                                      "description":  "Single-case Checkout profile for implemented dataset case co-sem-022.",
-                                      "configuration_id":  "checkout-co-sem-022",
-                                      "baseline_configuration":  "clean",
-                                      "individual_seed_activation_role":  "debugging_and_focused_validation",
-                                      "seed_ids":  [
-                                                       "co-sem-022"
-                                                   ],
-                                      "intended_use":  "implemented_dataset_case_not_accepted",
-                                      "preserves_workflow_routes":  true,
-                                      "app":  "checkout-flow",
-                                      "status":  "implemented",
-                                      "planned_seed_count":  1
-                                  },
-                                  {
+                                                                    {
                                       "desired_activation":  "benchmark_runner_profile",
                                       "current_activation_status":  "focused_runner_runtime_profile_injection_supported",
                                       "description":  "Single-case Checkout profile for implemented dataset case co-sem-023.",
@@ -3118,39 +2447,7 @@
                                       "status":  "implemented",
                                       "planned_seed_count":  1
                                   },
-                                  {
-                                      "desired_activation":  "benchmark_runner_profile",
-                                      "current_activation_status":  "focused_runner_runtime_profile_injection_supported",
-                                      "description":  "Single-case Checkout profile for implemented dataset case co-sem-025.",
-                                      "configuration_id":  "checkout-co-sem-025",
-                                      "baseline_configuration":  "clean",
-                                      "individual_seed_activation_role":  "debugging_and_focused_validation",
-                                      "seed_ids":  [
-                                                       "co-sem-025"
-                                                   ],
-                                      "intended_use":  "implemented_dataset_case_not_accepted",
-                                      "preserves_workflow_routes":  true,
-                                      "app":  "checkout-flow",
-                                      "status":  "implemented",
-                                      "planned_seed_count":  1
-                                  },
-                                  {
-                                      "desired_activation":  "benchmark_runner_profile",
-                                      "current_activation_status":  "focused_runner_runtime_profile_injection_supported",
-                                      "description":  "Single-case Checkout profile for implemented dataset case co-sem-026.",
-                                      "configuration_id":  "checkout-co-sem-026",
-                                      "baseline_configuration":  "clean",
-                                      "individual_seed_activation_role":  "debugging_and_focused_validation",
-                                      "seed_ids":  [
-                                                       "co-sem-026"
-                                                   ],
-                                      "intended_use":  "implemented_dataset_case_not_accepted",
-                                      "preserves_workflow_routes":  true,
-                                      "app":  "checkout-flow",
-                                      "status":  "implemented",
-                                      "planned_seed_count":  1
-                                  },
-                                  {
+                                                                                                      {
                                       "desired_activation":  "benchmark_runner_profile",
                                       "current_activation_status":  "focused_runner_runtime_profile_injection_supported",
                                       "description":  "Single-case Checkout profile for implemented dataset case co-sem-027.",
@@ -3201,23 +2498,7 @@
                                       "status":  "implemented",
                                       "planned_seed_count":  1
                                   },
-                                  {
-                                      "desired_activation":  "benchmark_runner_profile",
-                                      "current_activation_status":  "focused_runner_runtime_profile_injection_supported",
-                                      "description":  "Single-case Checkout profile for implemented dataset case co-sem-030.",
-                                      "configuration_id":  "checkout-co-sem-030",
-                                      "baseline_configuration":  "clean",
-                                      "individual_seed_activation_role":  "debugging_and_focused_validation",
-                                      "seed_ids":  [
-                                                       "co-sem-030"
-                                                   ],
-                                      "intended_use":  "implemented_dataset_case_not_accepted",
-                                      "preserves_workflow_routes":  true,
-                                      "app":  "checkout-flow",
-                                      "status":  "implemented",
-                                      "planned_seed_count":  1
-                                  },
-                                  {
+                                                                    {
                                       "desired_activation":  "benchmark_runner_profile",
                                       "current_activation_status":  "focused_runner_runtime_profile_injection_supported",
                                       "description":  "Single-case Checkout profile for implemented dataset case co-sem-031.",
@@ -3249,39 +2530,7 @@
                                       "status":  "implemented",
                                       "planned_seed_count":  1
                                   },
-                                  {
-                                      "desired_activation":  "benchmark_runner_profile",
-                                      "current_activation_status":  "focused_runner_runtime_profile_injection_supported",
-                                      "description":  "Single-case Checkout profile for implemented dataset case co-sem-033.",
-                                      "configuration_id":  "checkout-co-sem-033",
-                                      "baseline_configuration":  "clean",
-                                      "individual_seed_activation_role":  "debugging_and_focused_validation",
-                                      "seed_ids":  [
-                                                       "co-sem-033"
-                                                   ],
-                                      "intended_use":  "implemented_dataset_case_not_accepted",
-                                      "preserves_workflow_routes":  true,
-                                      "app":  "checkout-flow",
-                                      "status":  "implemented",
-                                      "planned_seed_count":  1
-                                  },
-                                  {
-                                      "desired_activation":  "benchmark_runner_profile",
-                                      "current_activation_status":  "focused_runner_runtime_profile_injection_supported",
-                                      "description":  "Single-case Checkout profile for implemented dataset case co-sem-034.",
-                                      "configuration_id":  "checkout-co-sem-034",
-                                      "baseline_configuration":  "clean",
-                                      "individual_seed_activation_role":  "debugging_and_focused_validation",
-                                      "seed_ids":  [
-                                                       "co-sem-034"
-                                                   ],
-                                      "intended_use":  "implemented_dataset_case_not_accepted",
-                                      "preserves_workflow_routes":  true,
-                                      "app":  "checkout-flow",
-                                      "status":  "implemented",
-                                      "planned_seed_count":  1
-                                  },
-                                  {
+                                                                                                      {
                                       "desired_activation":  "benchmark_runner_profile",
                                       "current_activation_status":  "focused_runner_runtime_profile_injection_supported",
                                       "description":  "Single-case Checkout profile for implemented dataset case co-sem-035.",
@@ -3345,39 +2594,7 @@
                                       "status":  "implemented",
                                       "planned_seed_count":  1
                                   },
-                                  {
-                                      "desired_activation":  "benchmark_runner_profile",
-                                      "current_activation_status":  "focused_runner_runtime_profile_injection_supported",
-                                      "description":  "Single-case Checkout profile for implemented dataset case co-sem-039.",
-                                      "configuration_id":  "checkout-co-sem-039",
-                                      "baseline_configuration":  "clean",
-                                      "individual_seed_activation_role":  "debugging_and_focused_validation",
-                                      "seed_ids":  [
-                                                       "co-sem-039"
-                                                   ],
-                                      "intended_use":  "implemented_dataset_case_not_accepted",
-                                      "preserves_workflow_routes":  true,
-                                      "app":  "checkout-flow",
-                                      "status":  "implemented",
-                                      "planned_seed_count":  1
-                                  },
-                                  {
-                                      "desired_activation":  "benchmark_runner_profile",
-                                      "current_activation_status":  "focused_runner_runtime_profile_injection_supported",
-                                      "description":  "Single-case Checkout profile for implemented dataset case co-sem-040.",
-                                      "configuration_id":  "checkout-co-sem-040",
-                                      "baseline_configuration":  "clean",
-                                      "individual_seed_activation_role":  "debugging_and_focused_validation",
-                                      "seed_ids":  [
-                                                       "co-sem-040"
-                                                   ],
-                                      "intended_use":  "implemented_dataset_case_not_accepted",
-                                      "preserves_workflow_routes":  true,
-                                      "app":  "checkout-flow",
-                                      "status":  "implemented",
-                                      "planned_seed_count":  1
-                                  },
-                                  {
+                                                                                                      {
                                       "desired_activation":  "benchmark_runner_profile",
                                       "current_activation_status":  "focused_runner_runtime_profile_injection_supported",
                                       "description":  "Single-case Checkout profile for implemented dataset case co-sem-041.",
@@ -3409,23 +2626,7 @@
                                       "status":  "implemented",
                                       "planned_seed_count":  1
                                   },
-                                  {
-                                      "desired_activation":  "benchmark_runner_profile",
-                                      "current_activation_status":  "focused_runner_runtime_profile_injection_supported",
-                                      "description":  "Single-case Checkout profile for implemented dataset case co-sem-043.",
-                                      "configuration_id":  "checkout-co-sem-043",
-                                      "baseline_configuration":  "clean",
-                                      "individual_seed_activation_role":  "debugging_and_focused_validation",
-                                      "seed_ids":  [
-                                                       "co-sem-043"
-                                                   ],
-                                      "intended_use":  "implemented_dataset_case_not_accepted",
-                                      "preserves_workflow_routes":  true,
-                                      "app":  "checkout-flow",
-                                      "status":  "implemented",
-                                      "planned_seed_count":  1
-                                  },
-                                  {
+                                                                    {
                                       "desired_activation":  "benchmark_runner_profile",
                                       "current_activation_status":  "focused_runner_runtime_profile_injection_supported",
                                       "description":  "Single-case Checkout profile for implemented dataset case co-sem-044.",
@@ -3457,23 +2658,7 @@
                                       "status":  "implemented",
                                       "planned_seed_count":  1
                                   },
-                                  {
-                                      "desired_activation":  "benchmark_runner_profile",
-                                      "current_activation_status":  "focused_runner_runtime_profile_injection_supported",
-                                      "description":  "Single-case Checkout profile for implemented dataset case co-sem-046.",
-                                      "configuration_id":  "checkout-co-sem-046",
-                                      "baseline_configuration":  "clean",
-                                      "individual_seed_activation_role":  "debugging_and_focused_validation",
-                                      "seed_ids":  [
-                                                       "co-sem-046"
-                                                   ],
-                                      "intended_use":  "implemented_dataset_case_not_accepted",
-                                      "preserves_workflow_routes":  true,
-                                      "app":  "checkout-flow",
-                                      "status":  "implemented",
-                                      "planned_seed_count":  1
-                                  },
-                                  {
+                                                                    {
                                       "desired_activation":  "benchmark_runner_profile",
                                       "current_activation_status":  "focused_runner_runtime_profile_injection_supported",
                                       "description":  "Single-case Checkout profile for implemented dataset case co-sem-047.",

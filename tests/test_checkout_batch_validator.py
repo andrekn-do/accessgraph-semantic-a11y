@@ -12,9 +12,14 @@ from scripts.benchmarks.checkout import validate_batch
 def test_scoreable_profiles_come_from_benchmark_registry():
   profiles = validate_batch.load_scoreable_profiles()
 
+  removed_profiles = {22, 25, 26, 30, 33, 34, 39, 40, 43, 46}
   expected_profiles = {
     "checkout-pilot-001",
-    *(f"checkout-co-sem-{case_number:03d}" for case_number in range(6, 48)),
+    *(
+      f"checkout-co-sem-{case_number:03d}"
+      for case_number in range(6, 48)
+      if case_number not in removed_profiles
+    ),
     "checkout-co-sem-052",
   }
   assert set(profiles) == expected_profiles
