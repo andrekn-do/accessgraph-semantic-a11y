@@ -37,7 +37,9 @@ export function ProductCard({
   const addButtonAccessibleName =
     buttonAccessibleNameOverride ?? legacyAddButtonAccessibleName;
   const imageAlt =
-    productEffects.imageAltOverrides?.[product.id] ?? product.imageAlt;
+    productEffects.imageAltOverrides?.[product.id] ??
+    productCopy.imageAlt ??
+    product.imageAlt;
   const defaultAddButtonText = isAtMax
     ? formatProductText(
         productCardCopy.maxButtonLabel ?? "{productName} at maximum",

@@ -4,7 +4,8 @@ import { formatCurrency } from "../state/cartStore.js";
 export function CartItem({ item, copy = {}, onIncrement, onDecrement }) {
   const itemCopy = copy.products?.[item.id] ?? {};
   const itemName = itemCopy.name ?? item.name;
-  const itemCategory = copy.categories?.[item.id] ?? item.category;
+  const itemCategory =
+    itemCopy.category ?? copy.categories?.[item.id] ?? item.category;
 
   return (
     <li

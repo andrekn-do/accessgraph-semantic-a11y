@@ -47,17 +47,8 @@ IMPLEMENTED_DATASET_CASES = {
   },
   "checkout-co-sem-012": {
     "seed_ids": ["co-sem-012"],
-    "app_effects": {"rootLang": "en", "rootLangByRoute": {}},
-    "product_effects_subset": {
-      "productsContentOverrides": {
-        "route": {"heading": "Productos"},
-        "list": {"heading": "Productos destacados"},
-        "products": {
-          "prod-desk-lamp": {"name": "Lampara de escritorio"},
-        },
-        "cartSummary": {"heading": "Resumen del carrito"},
-      },
-    },
+    "app_effects": {"rootLang": "en", "rootLangByRoute": {"products": "en"}},
+    "product_effects": {},
   },
   "checkout-co-sem-013": {
     "seed_ids": ["co-sem-013"],
@@ -66,14 +57,8 @@ IMPLEMENTED_DATASET_CASES = {
   },
   "checkout-co-sem-014": {
     "seed_ids": ["co-sem-014"],
-    "app_effects": {"rootLang": "en", "rootLangByRoute": {}},
-    "cart_effects_subset": {
-      "cartContentOverrides": {
-        "route": {"heading": "Carrito"},
-        "cartSection": {"heading": "Articulos del carrito"},
-        "cartSummary": {"heading": "Resumen del carrito"},
-      },
-    },
+    "app_effects": {"rootLang": "en", "rootLangByRoute": {"cart": "en"}},
+    "cart_effects": {},
     "product_effects": {},
   },
   "checkout-co-sem-015": {

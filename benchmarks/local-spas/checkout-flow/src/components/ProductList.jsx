@@ -141,7 +141,7 @@ export function ProductList({
         <div
           className="product-category-tablist"
           role="tablist"
-          aria-label="Product categories"
+          aria-label={listCopy.categoryTablistLabel ?? "Product categories"}
           data-testid="product-category-tablist"
         >
           {PRODUCT_CATEGORY_TABS.map((category) => {

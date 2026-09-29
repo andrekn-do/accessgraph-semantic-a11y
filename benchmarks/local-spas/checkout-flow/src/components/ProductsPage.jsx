@@ -26,12 +26,14 @@ export function ProductsPage({
 }) {
   const productsContent = productEffects.productsContentOverrides ?? {};
   const cartSummaryCopy = productsContent.cartSummary ?? {};
+  const supportCopy = productsContent.support ?? {};
   const cartSummaryLang = getLocalLangOverride(
     localLanguageEffects,
     CHECKOUT_LOCAL_LANGUAGE_TARGETS.productsCartSummary,
   );
   const supportReturnsLabel =
     getLinkTextOverride(linkEffects, CHECKOUT_LINK_TARGETS.supportReturns) ??
+    supportCopy.returnsLabel ??
     RETURNS_SUPPORT_LABEL;
 
   return (
@@ -57,8 +59,8 @@ export function ProductsPage({
           localLang={cartSummaryLang}
         />
         <section className="support-links" aria-labelledby="support-links-heading">
-          <h2 id="support-links-heading">Support</h2>
-          <p>Need help after checkout?</p>
+          <h2 id="support-links-heading">{supportCopy.heading ?? "Support"}</h2>
+          <p>{supportCopy.prompt ?? "Need help after checkout?"}</p>
           <a
             className="support-link"
             data-testid="support-returns"

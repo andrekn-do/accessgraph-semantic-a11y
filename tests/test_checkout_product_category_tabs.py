@@ -21,6 +21,7 @@ CHECKOUT_PROFILE_GLOBAL = "__ACCESSGRAPH_CHECKOUT_PROFILE__"
 CHECKOUT_SUPPORT_ORIGIN_GLOBAL = "__ACCESSGRAPH_CHECKOUT_SUPPORT_ORIGIN__"
 RETURNS_SUPPORT_PATH = "/returns-and-refunds.html"
 DESK_LAMP_BASELINE_ALT = "Desk lamp with adjustable brass shade"
+DESK_LAMP_SPANISH_ALT = "Lampara de escritorio con pantalla de laton ajustable"
 DESK_LAMP_IMAGE_ALT_CASES = {
   "checkout-co-sem-006": "A dog",
   "checkout-co-sem-007": "Floor lamp",
@@ -750,6 +751,18 @@ def test_checkout_products_language_switch_updates_copy_and_root_lang():
     assert "Desk accessories" in route_text
     assert "Add Desk lamp" in route_text
     assert "Cart summary" in route_text
+    assert "Checkout Flow" in ((await page.locator(".app-header").inner_text()) or "")
+    assert await page.get_by_role("navigation", name="Checkout routes").is_visible()
+    assert await page.get_by_role("link", name="Products").is_visible()
+    assert await page.get_by_role("link", name="Cart").is_visible()
+    assert await page.get_by_role("group", name="Products language").is_visible()
+    assert await page.get_by_role("button", name="English").is_visible()
+    assert await page.get_by_role("button", name="Spanish").is_visible()
+    assert "Support" in route_text
+    assert "Returns and refunds" in route_text
+    assert "Demo checkout experience" in (
+      (await page.locator(".app-footer").inner_text()) or ""
+    )
     assert (
       await page.locator('[data-testid="products-language-en"]').get_attribute(
         "aria-pressed"
@@ -776,6 +789,18 @@ def test_checkout_products_language_switch_updates_copy_and_root_lang():
     assert "Accesorios de escritorio" in route_text
     assert "Agregar Lampara de escritorio" in route_text
     assert "Resumen del carrito" in route_text
+    assert "Flujo de compra" in ((await page.locator(".app-header").inner_text()) or "")
+    assert await page.get_by_role("navigation", name="Rutas de compra").is_visible()
+    assert await page.get_by_role("link", name="Productos").is_visible()
+    assert await page.get_by_role("link", name="Carrito").is_visible()
+    assert await page.get_by_role("group", name="Idioma de productos").is_visible()
+    assert await page.get_by_role("button", name="Ingles").is_visible()
+    assert await page.get_by_role("button", name="Espanol").is_visible()
+    assert "Ayuda" in route_text
+    assert "Devoluciones y reembolsos" in route_text
+    assert "Experiencia de compra de demostracion" in (
+      (await page.locator(".app-footer").inner_text()) or ""
+    )
     assert (
       await page.locator('[data-testid="products-language-en"]').get_attribute(
         "aria-pressed"
@@ -790,11 +815,9 @@ def test_checkout_products_language_switch_updates_copy_and_root_lang():
     )
 
   async def run(page):
-    language_group = page.get_by_role("group", name="Products language")
-    english_button = page.get_by_role("button", name="English")
-    spanish_button = page.get_by_role("button", name="Spanish")
+    english_button = page.locator('[data-testid="products-language-en"]')
+    spanish_button = page.locator('[data-testid="products-language-es"]')
 
-    assert await language_group.is_visible()
     assert await english_button.is_visible()
     assert await spanish_button.is_visible()
     await assert_english_products(page)
@@ -802,12 +825,16 @@ def test_checkout_products_language_switch_updates_copy_and_root_lang():
     await spanish_button.click()
     await assert_spanish_products(page)
 
-    await page.get_by_role("link", name="Cart").click()
+    await page.get_by_role("link", name="Carrito").click()
     await page.wait_for_url("**/cart")
-    assert await page.evaluate("document.documentElement.lang") == "en"
-    assert await page.locator("h1", has_text="Cart").is_visible()
+    assert await page.evaluate("document.documentElement.lang") == "es"
+    assert await page.title() == "Carrito | Brightlane Checkout"
+    assert await page.locator("h1", has_text="Carrito").is_visible()
+    assert "Articulos del carrito" in (
+      (await page.locator('[data-testid="route-cart"]').inner_text()) or ""
+    )
 
-    await page.get_by_role("link", name="Products").click()
+    await page.get_by_role("link", name="Productos").click()
     await page.wait_for_url("**/products")
     await assert_spanish_products(page)
 
@@ -819,8 +846,8 @@ def test_checkout_products_language_switch_updates_copy_and_root_lang():
 
 def test_checkout_language_switch_case_keeps_root_lang_stale_after_spanish_selection():
   async def run(page):
-    english_button = page.get_by_role("button", name="English")
-    spanish_button = page.get_by_role("button", name="Spanish")
+    english_button = page.locator('[data-testid="products-language-en"]')
+    spanish_button = page.locator('[data-testid="products-language-es"]')
 
     assert await page.evaluate("document.documentElement.lang") == "en"
     assert await page.locator("h1", has_text="Products").is_visible()
@@ -836,16 +863,18 @@ def test_checkout_language_switch_case_keeps_root_lang_stale_after_spanish_selec
 
     assert await page.evaluate("document.documentElement.lang") == "en"
     assert await page.locator("h1", has_text="Productos").is_visible()
+    assert "Flujo de compra" in ((await page.locator(".app-header").inner_text()) or "")
+    assert await page.get_by_role("link", name="Carrito").is_visible()
     assert "Explora productos destacados y actualiza el resumen del carrito." in spanish_text
     assert "Agregar Lampara de escritorio" in spanish_text
     assert await spanish_button.get_attribute("aria-pressed") == "true"
 
-    await page.get_by_role("link", name="Cart").click()
+    await page.get_by_role("link", name="Carrito").click()
     await page.wait_for_url("**/cart")
-    assert await page.evaluate("document.documentElement.lang") == "en"
-    assert await page.locator("h1", has_text="Cart").is_visible()
+    assert await page.evaluate("document.documentElement.lang") == "es"
+    assert await page.locator("h1", has_text="Carrito").is_visible()
 
-    await page.get_by_role("link", name="Products").click()
+    await page.get_by_role("link", name="Productos").click()
     await page.wait_for_url("**/products")
     assert await page.evaluate("document.documentElement.lang") == "en"
     assert await page.locator("h1", has_text="Productos").is_visible()
@@ -868,6 +897,7 @@ def test_checkout_products_description_local_language_case_is_scoped():
     expected_text: str,
     expected_local_lang: str | None,
     expected_add_label: str = "Add Desk lamp",
+    expected_image_alt: str = DESK_LAMP_BASELINE_ALT,
     expected_cart_summary_lang: str | None = None,
   ):
     description = page.locator('[data-testid="products-description"]')
@@ -883,7 +913,7 @@ def test_checkout_products_description_local_language_case_is_scoped():
     assert await cart_summary.get_attribute("lang") == expected_cart_summary_lang
     assert await page.locator('[data-testid="product-image-prod-desk-lamp"]').get_attribute(
       "alt"
-    ) == DESK_LAMP_BASELINE_ALT
+    ) == expected_image_alt
     assert (
       (await page.locator('[data-testid="product-add-prod-desk-lamp"]').text_content())
       or ""
@@ -898,22 +928,25 @@ def test_checkout_products_description_local_language_case_is_scoped():
     )
 
   async def assert_static_spanish(page):
+    await page.locator('[data-testid="products-language-es"]').click()
     await assert_description_state(
       page,
       expected_root_lang="en",
       expected_text="Explora productos destacados para tu espacio de trabajo.",
       expected_local_lang=None,
       expected_add_label="Agregar Lampara de escritorio",
+      expected_image_alt=DESK_LAMP_SPANISH_ALT,
     )
 
   async def assert_dynamic_spanish_stale_root(page):
-    await page.get_by_role("button", name="Spanish").click()
+    await page.locator('[data-testid="products-language-es"]').click()
     await assert_description_state(
       page,
       expected_root_lang="en",
       expected_text="Explora productos destacados para tu espacio de trabajo.",
       expected_local_lang=None,
       expected_add_label="Agregar Lampara de escritorio",
+      expected_image_alt=DESK_LAMP_SPANISH_ALT,
     )
 
   async def assert_seeded_local_language(page):
@@ -951,17 +984,18 @@ def test_checkout_products_description_local_language_case_is_scoped():
       expected_text="Browse featured products for your workspace.",
       expected_local_lang="en",
     )
-    await page.get_by_role("button", name="Spanish").click()
+    await page.locator('[data-testid="products-language-es"]').click()
     await assert_description_state(
       page,
       expected_root_lang="es",
       expected_text="Explora productos destacados para tu espacio de trabajo.",
       expected_local_lang="en",
       expected_add_label="Agregar Lampara de escritorio",
+      expected_image_alt=DESK_LAMP_SPANISH_ALT,
     )
     assert await page.locator("h1", has_text="Productos").is_visible()
 
-    await page.get_by_role("button", name="English").click()
+    await page.locator('[data-testid="products-language-en"]').click()
     await assert_description_state(
       page,
       expected_root_lang="en",
@@ -1197,6 +1231,7 @@ def test_checkout_spanish_products_content_case_keeps_english_root_lang():
     assert "Cart summary" in route_text
 
   async def assert_spanish_products_copy(page):
+    await page.locator('[data-testid="products-language-es"]').click()
     route = page.locator('[data-testid="route-products"]')
     route_text = (await route.inner_text()) or ""
     notebook_button = page.get_by_role(
@@ -1205,7 +1240,7 @@ def test_checkout_spanish_products_content_case_keeps_english_root_lang():
     )
 
     assert await page.evaluate("document.documentElement.lang") == "en"
-    assert await page.title() == "Products | Brightlane Checkout"
+    assert await page.title() == "Productos | Brightlane Checkout"
     assert await page.locator("h1", has_text="Productos").is_visible()
     assert "Explora productos destacados y actualiza el resumen del carrito." in route_text
     assert "Productos destacados" in route_text
@@ -1214,12 +1249,21 @@ def test_checkout_spanish_products_content_case_keeps_english_root_lang():
     assert "Agregar Lampara de escritorio" in route_text
     assert "Resumen del carrito" in route_text
     assert "En el carrito: 1 articulo" in route_text
-    assert "Checkout Flow" in ((await page.locator(".app-header").inner_text()) or "")
-    assert await page.get_by_role("link", name="Products").is_visible()
-    assert await page.get_by_role("link", name="Cart").is_visible()
+    assert "Flujo de compra" in ((await page.locator(".app-header").inner_text()) or "")
+    assert await page.get_by_role("navigation", name="Rutas de compra").is_visible()
+    assert await page.get_by_role("link", name="Productos").is_visible()
+    assert await page.get_by_role("link", name="Carrito").is_visible()
+    assert await page.get_by_role("group", name="Idioma de productos").is_visible()
+    assert await page.get_by_role("button", name="Ingles").is_visible()
+    assert await page.get_by_role("button", name="Espanol").is_visible()
+    assert "Ayuda" in route_text
+    assert "Devoluciones y reembolsos" in route_text
+    assert "Experiencia de compra de demostracion" in (
+      (await page.locator(".app-footer").inner_text()) or ""
+    )
     assert await page.locator('[data-testid="product-image-prod-desk-lamp"]').get_attribute(
       "alt"
-    ) == DESK_LAMP_BASELINE_ALT
+    ) == DESK_LAMP_SPANISH_ALT
 
     assert await notebook_button.is_visible()
     assert await notebook_button.get_attribute("aria-label") is None
@@ -1260,8 +1304,8 @@ def test_checkout_spanish_products_content_case_keeps_english_root_lang():
 
 
 def test_checkout_spanish_cart_content_case_keeps_english_root_lang():
-  async def open_cart(page):
-    await page.get_by_role("link", name="Cart").click()
+  async def open_cart(page, *, link_name: str = "Cart"):
+    await page.get_by_role("link", name=link_name).click()
     await page.wait_for_url("**/cart")
 
   async def assert_english_cart_copy(page, *, expected_lang: str):
@@ -1280,12 +1324,14 @@ def test_checkout_spanish_cart_content_case_keeps_english_root_lang():
     assert "Continue to address" in route_text
 
   async def assert_spanish_cart_copy(page):
-    await open_cart(page)
+    await page.locator('[data-testid="products-language-es"]').click()
+    assert await page.evaluate("document.documentElement.lang") == "es"
+    await open_cart(page, link_name="Carrito")
     route = page.locator('[data-testid="route-cart"]')
     route_text = (await route.inner_text()) or ""
 
     assert await page.evaluate("document.documentElement.lang") == "en"
-    assert await page.title() == "Cart | Brightlane Checkout"
+    assert await page.title() == "Carrito | Brightlane Checkout"
     assert await page.locator("h1", has_text="Carrito").is_visible()
     assert "Revisa los articulos del carrito y los controles de cantidad." in route_text
     assert "Progreso de compra" in route_text
@@ -1299,20 +1345,22 @@ def test_checkout_spanish_cart_content_case_keeps_english_root_lang():
     assert "Estimacion de entrega" in route_text
     assert "Informacion de envio" in route_text
     assert "Continuar a direccion" in route_text
-    assert "Checkout Flow" in ((await page.locator(".app-header").inner_text()) or "")
-    assert await page.get_by_role("link", name="Products").is_visible()
-    assert await page.get_by_role("link", name="Cart").is_visible()
-    assert "Desk lamp" in route_text
+    assert "Flujo de compra" in ((await page.locator(".app-header").inner_text()) or "")
+    assert await page.get_by_role("navigation", name="Rutas de compra").is_visible()
+    assert await page.get_by_role("link", name="Productos").is_visible()
+    assert await page.get_by_role("link", name="Carrito").is_visible()
+    assert "OFICINA EN CASA" in route_text
+    assert "Lampara de escritorio" in route_text
 
     await page.get_by_role(
       "button",
-      name="Aumentar cantidad de Desk lamp",
+      name="Aumentar cantidad de Lampara de escritorio",
     ).click()
     assert (
       (await page.locator('[data-testid="cart-summary-count"]').text_content())
       or ""
     ).strip() == "2 articulos"
-    assert "Cantidad de Desk lamp actualizada a 2." in (
+    assert "Cantidad de Lampara de escritorio actualizada a 2." in (
       (await page.locator('[data-testid="status-region"]').text_content()) or ""
     )
 

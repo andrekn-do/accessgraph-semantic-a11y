@@ -65,7 +65,10 @@ export default function App() {
     () => resolveButtonEffects(activeSeeds),
     [activeSeeds],
   );
-  const cartEffects = useMemo(() => resolveCartEffects(activeSeeds), [activeSeeds]);
+  const benchmarkCartEffects = useMemo(
+    () => resolveCartEffects(activeSeeds),
+    [activeSeeds],
+  );
   const headingEffects = useMemo(
     () => resolveHeadingEffects(activeSeeds),
     [activeSeeds],
@@ -93,6 +96,14 @@ export default function App() {
   const normalProductsCopy = useMemo(
     () => getProductsCopyForLanguage(productsLanguage),
     [productsLanguage],
+  );
+  const cartEffects = useMemo(
+    () => ({
+      ...benchmarkCartEffects,
+      cartContentOverrides:
+        benchmarkCartEffects.cartContentOverrides ?? normalProductsCopy.cart,
+    }),
+    [benchmarkCartEffects, normalProductsCopy],
   );
   const productsEffects = useMemo(
     () => ({
@@ -309,13 +320,18 @@ export default function App() {
     >
       <header className="app-header">
         <div>
-          <p className="eyebrow">Brightlane Shop</p>
-          <p className="app-name">Checkout Flow</p>
+          <p className="eyebrow">
+            {normalProductsCopy.shell?.eyebrow ?? "Brightlane Shop"}
+          </p>
+          <p className="app-name">
+            {normalProductsCopy.shell?.appName ?? "Checkout Flow"}
+          </p>
         </div>
         <AppNav
           currentPath={currentPath}
           landmarkEffects={landmarkEffects}
           linkEffects={linkEffects}
+          navCopy={normalProductsCopy.nav}
           onNavigate={handleNavigate}
         />
       </header>
@@ -329,6 +345,7 @@ export default function App() {
           {routeId === "products" ? (
             <ProductsLanguageSwitcher
               language={productsLanguage}
+              copy={normalProductsCopy.languageSwitcher}
               onLanguageChange={setProductsLanguage}
             />
           ) : null}
@@ -387,16 +404,26 @@ export default function App() {
 
       <footer className="app-footer">
         <div>
-          <p className="footer-brand">AccessGraph Shop</p>
-          <p>Demo checkout experience</p>
+          <p className="footer-brand">
+            {normalProductsCopy.footer?.brand ?? "AccessGraph Shop"}
+          </p>
+          <p>
+            {normalProductsCopy.footer?.description ??
+              "Demo checkout experience"}
+          </p>
         </div>
-        <p>&copy; 2026 AccessGraph Shop</p>
+        <p>{normalProductsCopy.footer?.copyright ?? "© 2026 AccessGraph Shop"}</p>
       </footer>
     </div>
   );
 }
 
-function getPageTitle(routeId) {
+function getPageTitle(routeId, productsCopy = {}) {
+  const localizedTitle = productsCopy.pageTitles?.[routeId];
+  if (localizedTitle) {
+    return localizedTitle;
+  }
+
   if (routeId === "review") {
     return "Review";
   }
@@ -417,11 +444,7 @@ function getPageTitle(routeId) {
 }
 
 function getDocumentPageTitle(routeId, productsCopy) {
-  if (routeId === "products") {
-    return productsCopy.route?.heading ?? getPageTitle(routeId);
-  }
-
-  return getPageTitle(routeId);
+  return getPageTitle(routeId, productsCopy);
 }
 
 function getRouteHeading(routeId, heading, headingEffects) {
@@ -442,7 +465,7 @@ function getRouteHeadingTarget(routeId) {
 }
 
 function getNormalRootLang(routeId, productsLanguage) {
-  if (routeId === "products") {
+  if (routeId === "products" || routeId === "cart") {
     return getProductsRootLang(productsLanguage);
   }
 
@@ -561,17 +584,20 @@ function getFocusTargetSelector(target) {
   return null;
 }
 
-function ProductsLanguageSwitcher({ language, onLanguageChange }) {
+function ProductsLanguageSwitcher({ language, copy = {}, onLanguageChange }) {
   return (
     <div
       className="language-switcher"
       role="group"
-      aria-label="Products language"
+      aria-label={copy.ariaLabel ?? "Products language"}
       data-testid="products-language-switcher"
     >
-      <span className="language-switcher-label">Language</span>
+      <span className="language-switcher-label">
+        {copy.label ?? "Language"}
+      </span>
       {PRODUCTS_LANGUAGE_OPTIONS.map((option) => {
         const isSelected = option.code === language;
+        const label = copy.options?.[option.code] ?? option.code;
 
         return (
           <button
@@ -586,7 +612,7 @@ function ProductsLanguageSwitcher({ language, onLanguageChange }) {
             data-testid={`products-language-${option.code}`}
             onClick={() => onLanguageChange(option.code)}
           >
-            {option.label}
+            {label}
           </button>
         );
       })}

@@ -32,10 +32,14 @@ CHECKOUT_PUBLIC_DIR = CHECKOUT_DIR / "public"
 DEFAULT_RUNS_ROOT = REPO_ROOT / "runs" / "benchmark" / "checkout_flow"
 CLEAN_PROFILE = "checkout-clean-v1"
 LANGUAGE_SWITCH_PROFILES = frozenset({
+  "checkout-co-sem-012",
+  "checkout-co-sem-014",
   "checkout-co-sem-015",
   "checkout-co-sem-019",
 })
 LANGUAGE_SWITCH_SPANISH_ROOT_LANG_BY_PROFILE = {
+  "checkout-co-sem-012": "en",
+  "checkout-co-sem-014": "es",
   "checkout-co-sem-015": "en",
   "checkout-co-sem-019": "es",
 }

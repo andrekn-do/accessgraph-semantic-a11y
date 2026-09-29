@@ -1,11 +1,37 @@
 export const DEFAULT_PRODUCTS_LANGUAGE = "en";
 export const PRODUCTS_LANGUAGE_OPTIONS = Object.freeze([
-  Object.freeze({ code: "en", label: "English", rootLang: "en" }),
-  Object.freeze({ code: "es", label: "Spanish", rootLang: "es" }),
+  Object.freeze({ code: "en", rootLang: "en" }),
+  Object.freeze({ code: "es", rootLang: "es" }),
 ]);
 
 export const PRODUCTS_COPY_BY_LANGUAGE = deepFreeze({
   en: {
+    shell: {
+      eyebrow: "Brightlane Shop",
+      appName: "Checkout Flow",
+    },
+    nav: {
+      ariaLabel: "Checkout routes",
+      products: "Products",
+      cart: "Cart",
+    },
+    footer: {
+      brand: "AccessGraph Shop",
+      description: "Demo checkout experience",
+      copyright: "© 2026 AccessGraph Shop",
+    },
+    languageSwitcher: {
+      ariaLabel: "Products language",
+      label: "Language",
+      options: {
+        en: "English",
+        es: "Spanish",
+      },
+    },
+    pageTitles: {
+      products: "Products",
+      cart: "Cart",
+    },
     route: {
       heading: "Products",
       summary: "Browse featured products and update the cart summary.",
@@ -14,6 +40,7 @@ export const PRODUCTS_COPY_BY_LANGUAGE = deepFreeze({
       heading: "Featured products",
       description: "Browse featured products for your workspace.",
       categoryBrowserHeading: "Browse by category",
+      categoryTablistLabel: "Product categories",
     },
     categories: {
       "desk-accessories": {
@@ -29,6 +56,7 @@ export const PRODUCTS_COPY_BY_LANGUAGE = deepFreeze({
       "prod-desk-lamp": {
         category: "Home office",
         name: "Desk lamp",
+        imageAlt: "Desk lamp with adjustable brass shade",
       },
       "prod-notebook-set": {
         category: "Stationery",
@@ -62,8 +90,128 @@ export const PRODUCTS_COPY_BY_LANGUAGE = deepFreeze({
       quantityUpdated: "{productName} quantity updated to {quantity}.",
       maxQuantity: "{productName} is already at maximum quantity {maxQuantity}.",
     },
+    support: {
+      heading: "Support",
+      prompt: "Need help after checkout?",
+      returnsLabel: "Returns and refunds",
+    },
+    cart: {
+      route: {
+        heading: "Cart",
+        summary: "Review cart items and quantity controls.",
+      },
+      progress: {
+        heading: "Checkout progress",
+        steps: {
+          cart: "Cart",
+          address: "Shipping address",
+          payment: "Payment",
+          review: "Review",
+        },
+        stateLabels: {
+          current: "Current step",
+          previous: "Previous step",
+          notStarted: "Not started",
+        },
+      },
+      cartSection: {
+        heading: "Cart items",
+        description:
+          "Review selected products before entering checkout details.",
+      },
+      cartItem: {
+        products: {
+          "prod-desk-lamp": {
+            category: "Home office",
+            name: "Desk lamp",
+          },
+          "prod-notebook-set": {
+            category: "Stationery",
+            name: "Notebook set",
+          },
+          "prod-cable-organizer": {
+            category: "Accessories",
+            name: "Cable organizer",
+          },
+        },
+        unitPrice: "Unit price",
+        maxQuantity: "Maximum {maxQuantity} per item.",
+        quantityGroupLabel: "{itemName} quantity controls",
+        decreaseLabel: "Decrease {itemName} quantity",
+        quantityLabel: "{itemName} quantity",
+        increaseLabel: "Increase {itemName} quantity",
+        lineTotal: "Line total",
+      },
+      cartSummary: {
+        ariaLabel: "Order totals",
+        heading: "Cart summary",
+        items: "Items",
+        subtotal: "Subtotal",
+        shipping: "Shipping",
+        orderTotal: "Order total",
+        itemSingular: "item",
+        itemPlural: "items",
+      },
+      preferences: {
+        giftReceipt: "Gift receipt",
+        giftReceiptNote: "A gift receipt will be included.",
+        saveCart: "Save cart",
+        saveCartNote: "Cart saved for later.",
+      },
+      deliveryEstimate: {
+        trigger: "Delivery estimate",
+        panel:
+          "Standard delivery usually arrives in 3-5 business days after dispatch.",
+      },
+      shippingInformation: {
+        trigger: "Shipping information",
+        heading: "Shipping information",
+        body:
+          "Standard shipping is calculated during checkout. Delivery details are confirmed after you enter the shipping address.",
+        close: "Close",
+      },
+      actions: {
+        continueToAddress: "Continue to address",
+      },
+      emptyCart: {
+        heading: "Your cart is empty",
+        description: "Add a product before continuing checkout.",
+        continue: "Browse products",
+      },
+      statusMessages: {
+        maxQuantity: "{productName} is already at maximum quantity {maxQuantity}.",
+        quantityUpdated: "{productName} quantity updated to {quantity}.",
+        removed: "{productName} removed from cart.",
+      },
+    },
   },
   es: {
+    shell: {
+      eyebrow: "Brightlane Shop",
+      appName: "Flujo de compra",
+    },
+    nav: {
+      ariaLabel: "Rutas de compra",
+      products: "Productos",
+      cart: "Carrito",
+    },
+    footer: {
+      brand: "AccessGraph Shop",
+      description: "Experiencia de compra de demostracion",
+      copyright: "© 2026 AccessGraph Shop",
+    },
+    languageSwitcher: {
+      ariaLabel: "Idioma de productos",
+      label: "Idioma",
+      options: {
+        en: "Ingles",
+        es: "Espanol",
+      },
+    },
+    pageTitles: {
+      products: "Productos",
+      cart: "Carrito",
+    },
     route: {
       heading: "Productos",
       summary: "Explora productos destacados y actualiza el resumen del carrito.",
@@ -72,6 +220,7 @@ export const PRODUCTS_COPY_BY_LANGUAGE = deepFreeze({
       heading: "Productos destacados",
       description: "Explora productos destacados para tu espacio de trabajo.",
       categoryBrowserHeading: "Explora por categoria",
+      categoryTablistLabel: "Categorias de productos",
     },
     categories: {
       "desk-accessories": {
@@ -88,6 +237,8 @@ export const PRODUCTS_COPY_BY_LANGUAGE = deepFreeze({
       "prod-desk-lamp": {
         category: "Oficina en casa",
         name: "Lampara de escritorio",
+        imageAlt:
+          "Lampara de escritorio con pantalla de laton ajustable",
       },
       "prod-notebook-set": {
         category: "Papeleria",
@@ -120,6 +271,100 @@ export const PRODUCTS_COPY_BY_LANGUAGE = deepFreeze({
       addedToCart: "{productName} agregado al carrito.",
       quantityUpdated: "Cantidad de {productName} actualizada a {quantity}.",
       maxQuantity: "{productName} ya esta en la cantidad maxima {maxQuantity}.",
+    },
+    support: {
+      heading: "Ayuda",
+      prompt: "Necesitas ayuda despues de la compra?",
+      returnsLabel: "Devoluciones y reembolsos",
+    },
+    cart: {
+      route: {
+        heading: "Carrito",
+        summary: "Revisa los articulos del carrito y los controles de cantidad.",
+      },
+      progress: {
+        heading: "Progreso de compra",
+        steps: {
+          cart: "Carrito",
+          address: "Direccion de envio",
+          payment: "Pago",
+          review: "Revision",
+        },
+        stateLabels: {
+          current: "Paso actual",
+          previous: "Paso anterior",
+          notStarted: "No iniciado",
+        },
+      },
+      cartSection: {
+        heading: "Articulos del carrito",
+        description:
+          "Revisa los productos seleccionados antes de ingresar los detalles de compra.",
+      },
+      cartItem: {
+        products: {
+          "prod-desk-lamp": {
+            category: "Oficina en casa",
+            name: "Lampara de escritorio",
+          },
+          "prod-notebook-set": {
+            category: "Papeleria",
+            name: "Juego de cuadernos",
+          },
+          "prod-cable-organizer": {
+            category: "Accesorios",
+            name: "Organizador de cables",
+          },
+        },
+        unitPrice: "Precio unitario",
+        maxQuantity: "Maximo {maxQuantity} por articulo.",
+        quantityGroupLabel: "Controles de cantidad de {itemName}",
+        decreaseLabel: "Disminuir cantidad de {itemName}",
+        quantityLabel: "Cantidad de {itemName}",
+        increaseLabel: "Aumentar cantidad de {itemName}",
+        lineTotal: "Total de linea",
+      },
+      cartSummary: {
+        ariaLabel: "Totales del pedido",
+        heading: "Resumen del carrito",
+        items: "Articulos",
+        subtotal: "Subtotal",
+        shipping: "Envio",
+        orderTotal: "Total del pedido",
+        itemSingular: "articulo",
+        itemPlural: "articulos",
+      },
+      preferences: {
+        giftReceipt: "Recibo de regalo",
+        giftReceiptNote: "Se incluira un recibo de regalo.",
+        saveCart: "Guardar carrito",
+        saveCartNote: "Carrito guardado para despues.",
+      },
+      deliveryEstimate: {
+        trigger: "Estimacion de entrega",
+        panel:
+          "La entrega estandar suele llegar en 3-5 dias habiles despues del envio.",
+      },
+      shippingInformation: {
+        trigger: "Informacion de envio",
+        heading: "Informacion de envio",
+        body:
+          "El envio estandar se calcula durante la compra. Los detalles de entrega se confirman despues de ingresar la direccion de envio.",
+        close: "Cerrar",
+      },
+      actions: {
+        continueToAddress: "Continuar a direccion",
+      },
+      emptyCart: {
+        heading: "Tu carrito esta vacio",
+        description: "Agrega un producto antes de continuar con la compra.",
+        continue: "Explorar productos",
+      },
+      statusMessages: {
+        maxQuantity: "{productName} ya esta en cantidad maxima {maxQuantity}.",
+        quantityUpdated: "Cantidad de {productName} actualizada a {quantity}.",
+        removed: "{productName} eliminado del carrito.",
+      },
     },
   },
 });

@@ -433,10 +433,10 @@
                          "validation_approach":  "Run the Checkout co-sem-011 focused acquisition, inspect page language evidence on the products route, build candidates, and match the Products page language candidate."
                      },
                      {
-                         "why_semantic":  "The document declares English while the substantive Products UI is Spanish-dominant, so the valid page-language declaration conflicts with the dominant visible page language.",
+                         "why_semantic":  "The document declares English while the substantive Products UI is Spanish, so the valid page-language declaration conflicts with the visible page language.",
                          "expected_state":  {
                                                 "benchmark_state_ids":  [
-                                                                            "CO-S001"
+                                                                            "CO-S007"
                                                                         ],
                                                 "routes":  [
                                                                "/products"
@@ -450,7 +450,7 @@
                                                   }
                                               ],
                          "variant_id":  "co-sem-012",
-                         "seeded_behavior":  "Keep the document language as English while rendering the Products page with Spanish-dominant substantive visible UI content.",
+                         "seeded_behavior":  "Start on the normal English Products page, choose Spanish with the normal language control, render the Products page in Spanish, and keep the document language as English.",
                          "expected_candidate":  {
                                                     "candidate_type":  "lang-mismatch",
                                                     "selection_reason":  "page_language_declaration_with_visible_text_evidence",
@@ -459,7 +459,7 @@
                                                     "document_lang":  "en",
                                                     "strongest_marker_language_hint":  "es"
                                                 },
-                         "baseline_behavior":  "Products page declares valid en and presents substantive English UI content.",
+                         "baseline_behavior":  "Products page declares valid en and presents English UI content; choosing Spanish normally updates the Products UI and document language to Spanish.",
                          "risk_subjectivity":  "low",
                          "profile":  "checkout-co-sem-012",
                          "expected_human_judgment":  "violation",
@@ -475,15 +475,11 @@
                                                                                            "Productos",
                                                                                            "Resumen del carrito",
                                                                                            "Lampara de escritorio"
-                                                                                       ],
-                                                                           "english_minority":  [
-                                                                                                    "Checkout Flow",
-                                                                                                    "Products | Brightlane Checkout"
-                                                                                                ]
+                                                                                       ]
                                                                        }
                                                },
                          "app":  "checkout-flow",
-                         "workflow_state":  "CO-S001 /products",
+                         "workflow_state":  "CO-S007 /products Spanish language",
                          "wcag_wai_basis":  [
                                                 {
                                                     "url":  "https://www.w3.org/WAI/WCAG22/Understanding/language-of-page",
@@ -494,7 +490,7 @@
                                                     "technique":  "H57"
                                                 }
                                             ],
-                         "validation_approach":  "Run the Checkout co-sem-012 focused acquisition, inspect page language evidence on the Products route, build lang-mismatch candidates, and match the Spanish-dominant Products page language candidate."
+                         "validation_approach":  "Run the Checkout co-sem-012 focused acquisition, inspect page language evidence on the Spanish Products route, build lang-mismatch candidates, and match the Spanish Products page language candidate."
                      },
                      {
                          "why_semantic":  "The document declares Danish while the substantive Cart UI is English, so the valid page-language declaration conflicts with the dominant visible page language.",
@@ -556,7 +552,7 @@
                          "validation_approach":  "Run the Checkout co-sem-013 focused acquisition, inspect page language evidence on the Cart route, build lang-mismatch candidates, and match the Cart page language candidate."
                      },
                      {
-                         "why_semantic":  "The document declares English while the substantive Cart UI is Spanish-dominant, so the valid page-language declaration conflicts with the dominant visible Cart language.",
+                         "why_semantic":  "The document declares English while the substantive Cart UI is Spanish, so the valid page-language declaration conflicts with the visible Cart language.",
                          "expected_state":  {
                                                 "benchmark_state_ids":  [
                                                                             "CO-S002"
@@ -573,7 +569,7 @@
                                                   }
                                               ],
                          "variant_id":  "co-sem-014",
-                         "seeded_behavior":  "After navigating to Cart, keep the document language as English while rendering the Cart page with Spanish-dominant substantive visible UI content.",
+                         "seeded_behavior":  "Choose Spanish with the normal language control, navigate to Cart, render the Cart page in Spanish, and keep the document language as English.",
                          "expected_candidate":  {
                                                     "candidate_type":  "lang-mismatch",
                                                     "selection_reason":  "page_language_declaration_with_visible_text_evidence",
@@ -582,7 +578,7 @@
                                                     "document_lang":  "en",
                                                     "strongest_marker_language_hint":  "es"
                                                 },
-                         "baseline_behavior":  "Cart page declares valid en and presents substantive English UI content.",
+                         "baseline_behavior":  "Cart page declares valid en and presents English UI content; after choosing Spanish, navigating to Cart normally presents Spanish Cart UI with document language es.",
                          "risk_subjectivity":  "low",
                          "profile":  "checkout-co-sem-014",
                          "expected_human_judgment":  "violation",
@@ -599,16 +595,11 @@
                                                                                            "Articulos del carrito",
                                                                                            "Resumen del carrito",
                                                                                            "Continuar a direccion"
-                                                                                       ],
-                                                                           "english_minority":  [
-                                                                                                    "Checkout Flow",
-                                                                                                    "Desk lamp",
-                                                                                                    "Cart | Brightlane Checkout"
-                                                                                                ]
+                                                                                       ]
                                                                        }
                                                },
                          "app":  "checkout-flow",
-                         "workflow_state":  "CO-S002 /cart",
+                         "workflow_state":  "CO-S002 /cart after Spanish language",
                          "wcag_wai_basis":  [
                                                 {
                                                     "url":  "https://www.w3.org/WAI/WCAG22/Understanding/language-of-page",
@@ -619,7 +610,7 @@
                                                     "technique":  "H57"
                                                 }
                                             ],
-                         "validation_approach":  "Run the Checkout co-sem-014 focused acquisition, inspect page language evidence on the Cart route, build lang-mismatch candidates, and match the Spanish-dominant Cart page language candidate."
+                         "validation_approach":  "Run the Checkout co-sem-014 focused acquisition, inspect page language evidence on the Spanish Cart route, build lang-mismatch candidates, and match the Spanish Cart page language candidate."
                      },
                      {
                          "why_semantic":  "After the normal Products language switch updates visible Products content to Spanish, the document still declares English, so the valid page-language declaration conflicts with the dominant visible page language.",

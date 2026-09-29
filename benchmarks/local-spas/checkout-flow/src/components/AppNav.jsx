@@ -12,13 +12,16 @@ export function AppNav({
   currentPath,
   landmarkEffects = {},
   linkEffects = {},
+  navCopy = {},
   onNavigate,
 }) {
   const navAccessibleName =
     getLandmarkAccessibleNameOverride(
       landmarkEffects,
       CHECKOUT_LANDMARK_TARGETS.navigationRoutes,
-    ) ?? "Checkout routes";
+    ) ??
+    navCopy.ariaLabel ??
+    "Checkout routes";
 
   return (
     <nav className="app-nav" aria-label={navAccessibleName}>
@@ -30,7 +33,9 @@ export function AppNav({
             item.subjectId,
           );
           const label =
-            getLinkTextOverride(linkEffects, item.subjectId) ?? item.label;
+            getLinkTextOverride(linkEffects, item.subjectId) ??
+            navCopy[item.id] ??
+            item.label;
 
           return (
             <li key={item.id}>
