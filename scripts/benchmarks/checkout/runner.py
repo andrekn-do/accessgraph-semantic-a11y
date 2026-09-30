@@ -697,7 +697,7 @@ async def _run_capture(
         expected_markers=[
           "Explora productos destacados y actualiza el resumen del carrito.",
           "Accesorios de escritorio",
-          "Agregar Lampara de escritorio",
+          "Agregar Lámpara de escritorio",
         ],
         selected_language_test_id="products-language-es",
       )

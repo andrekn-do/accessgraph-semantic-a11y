@@ -197,15 +197,15 @@ export const PRODUCTS_COPY_BY_LANGUAGE = deepFreeze({
     },
     footer: {
       brand: "AccessGraph Shop",
-      description: "Experiencia de compra de demostracion",
+      description: "Experiencia de compra de demostración",
       copyright: "© 2026 AccessGraph Shop",
     },
     languageSwitcher: {
       ariaLabel: "Idioma de productos",
       label: "Idioma",
       options: {
-        en: "Ingles",
-        es: "Espanol",
+        en: "Inglés",
+        es: "Español",
       },
     },
     pageTitles: {
@@ -219,29 +219,29 @@ export const PRODUCTS_COPY_BY_LANGUAGE = deepFreeze({
     list: {
       heading: "Productos destacados",
       description: "Explora productos destacados para tu espacio de trabajo.",
-      categoryBrowserHeading: "Explora por categoria",
-      categoryTablistLabel: "Categorias de productos",
+      categoryBrowserHeading: "Explora por categoría",
+      categoryTablistLabel: "Categorías de productos",
     },
     categories: {
       "desk-accessories": {
         label: "Accesorios de escritorio",
         description:
-          "Iluminacion y herramientas para cables para un espacio de trabajo ordenado.",
+          "Iluminación y herramientas para cables para un espacio de trabajo ordenado.",
       },
       "office-supplies": {
         label: "Material de oficina",
-        description: "Suministros diarios para notas y planificacion.",
+        description: "Suministros diarios para notas y planificación.",
       },
     },
     products: {
       "prod-desk-lamp": {
         category: "Oficina en casa",
-        name: "Lampara de escritorio",
+        name: "Lámpara de escritorio",
         imageAlt:
-          "Lampara de escritorio con pantalla de laton ajustable",
+          "Lámpara de escritorio con pantalla de latón ajustable",
       },
       "prod-notebook-set": {
-        category: "Papeleria",
+        category: "Papelería",
         name: "Juego de cuadernos",
       },
       "prod-cable-organizer": {
@@ -251,44 +251,44 @@ export const PRODUCTS_COPY_BY_LANGUAGE = deepFreeze({
     },
     productCard: {
       addButtonLabel: "Agregar {productName}",
-      maxButtonLabel: "{productName} en cantidad maxima",
-      notInCart: "No esta en el carrito",
+      maxButtonLabel: "{productName} en cantidad máxima",
+      notInCart: "No está en el carrito",
       inCartPrefix: "En el carrito",
-      itemSingular: "articulo",
-      itemPlural: "articulos",
+      itemSingular: "artículo",
+      itemPlural: "artículos",
     },
     cartSummary: {
       ariaLabel: "Carrito actual",
       heading: "Resumen del carrito",
-      items: "Articulos",
+      items: "Artículos",
       subtotal: "Subtotal",
-      shipping: "Envio",
+      shipping: "Envío",
       orderTotal: "Total del pedido",
-      itemSingular: "articulo",
-      itemPlural: "articulos",
+      itemSingular: "artículo",
+      itemPlural: "artículos",
     },
     statusMessages: {
       addedToCart: "{productName} agregado al carrito.",
       quantityUpdated: "Cantidad de {productName} actualizada a {quantity}.",
-      maxQuantity: "{productName} ya esta en la cantidad maxima {maxQuantity}.",
+      maxQuantity: "{productName} ya está en la cantidad máxima {maxQuantity}.",
     },
     support: {
       heading: "Ayuda",
-      prompt: "Necesitas ayuda despues de la compra?",
+      prompt: "¿Necesitas ayuda después de la compra?",
       returnsLabel: "Devoluciones y reembolsos",
     },
     cart: {
       route: {
         heading: "Carrito",
-        summary: "Revisa los articulos del carrito y los controles de cantidad.",
+        summary: "Revisa los artículos del carrito y los controles de cantidad.",
       },
       progress: {
         heading: "Progreso de compra",
         steps: {
           cart: "Carrito",
-          address: "Direccion de envio",
+          address: "Dirección de envío",
           payment: "Pago",
-          review: "Revision",
+          review: "Revisión",
         },
         stateLabels: {
           current: "Paso actual",
@@ -297,7 +297,7 @@ export const PRODUCTS_COPY_BY_LANGUAGE = deepFreeze({
         },
       },
       cartSection: {
-        heading: "Articulos del carrito",
+        heading: "Artículos del carrito",
         description:
           "Revisa los productos seleccionados antes de ingresar los detalles de compra.",
       },
@@ -305,10 +305,10 @@ export const PRODUCTS_COPY_BY_LANGUAGE = deepFreeze({
         products: {
           "prod-desk-lamp": {
             category: "Oficina en casa",
-            name: "Lampara de escritorio",
+            name: "Lámpara de escritorio",
           },
           "prod-notebook-set": {
-            category: "Papeleria",
+            category: "Papelería",
             name: "Juego de cuadernos",
           },
           "prod-cable-organizer": {
@@ -317,51 +317,51 @@ export const PRODUCTS_COPY_BY_LANGUAGE = deepFreeze({
           },
         },
         unitPrice: "Precio unitario",
-        maxQuantity: "Maximo {maxQuantity} por articulo.",
+        maxQuantity: "Máximo {maxQuantity} por artículo.",
         quantityGroupLabel: "Controles de cantidad de {itemName}",
         decreaseLabel: "Disminuir cantidad de {itemName}",
         quantityLabel: "Cantidad de {itemName}",
         increaseLabel: "Aumentar cantidad de {itemName}",
-        lineTotal: "Total de linea",
+        lineTotal: "Total de línea",
       },
       cartSummary: {
         ariaLabel: "Totales del pedido",
         heading: "Resumen del carrito",
-        items: "Articulos",
+        items: "Artículos",
         subtotal: "Subtotal",
-        shipping: "Envio",
+        shipping: "Envío",
         orderTotal: "Total del pedido",
-        itemSingular: "articulo",
-        itemPlural: "articulos",
+        itemSingular: "artículo",
+        itemPlural: "artículos",
       },
       preferences: {
         giftReceipt: "Recibo de regalo",
-        giftReceiptNote: "Se incluira un recibo de regalo.",
+        giftReceiptNote: "Se incluirá un recibo de regalo.",
         saveCart: "Guardar carrito",
-        saveCartNote: "Carrito guardado para despues.",
+        saveCartNote: "Carrito guardado para después.",
       },
       deliveryEstimate: {
-        trigger: "Estimacion de entrega",
+        trigger: "Estimación de entrega",
         panel:
-          "La entrega estandar suele llegar en 3-5 dias habiles despues del envio.",
+          "La entrega estándar suele llegar en 3-5 días hábiles después del envío.",
       },
       shippingInformation: {
-        trigger: "Informacion de envio",
-        heading: "Informacion de envio",
+        trigger: "Información de envío",
+        heading: "Información de envío",
         body:
-          "El envio estandar se calcula durante la compra. Los detalles de entrega se confirman despues de ingresar la direccion de envio.",
+          "El envío estándar se calcula durante la compra. Los detalles de entrega se confirman después de ingresar la dirección de envío.",
         close: "Cerrar",
       },
       actions: {
-        continueToAddress: "Continuar a direccion",
+        continueToAddress: "Continuar a dirección",
       },
       emptyCart: {
-        heading: "Tu carrito esta vacio",
+        heading: "Tu carrito está vacío",
         description: "Agrega un producto antes de continuar con la compra.",
         continue: "Explorar productos",
       },
       statusMessages: {
-        maxQuantity: "{productName} ya esta en cantidad maxima {maxQuantity}.",
+        maxQuantity: "{productName} ya está en cantidad máxima {maxQuantity}.",
         quantityUpdated: "Cantidad de {productName} actualizada a {quantity}.",
         removed: "{productName} eliminado del carrito.",
       },
