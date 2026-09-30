@@ -278,10 +278,12 @@ CASE_TRACKER_HEADER = [
   "app",
   "short_description",
   "pattern",
+  "tier",
   "baseline",
   "mutation",
   "why_unambiguous",
   "interaction_path",
+  "evidence_state",
   "batch_id",
   "status",
   "notes",
@@ -294,6 +296,8 @@ FORBIDDEN_TRACKER_ID_FIELDS = {
   "case_number",
 }
 CASE_TRACKER_STATUSES = {"planned", "implemented", "accepted", "rejected", "blocked"}
+CASE_TRACKER_TIERS = {"easy", "hard"}
+CASE_TRACKER_EVIDENCE_STATES = {"initial", "post_interaction"}
 
 
 def _read_json(path: Path) -> dict:
@@ -748,6 +752,8 @@ def test_case_tracker_has_minimal_stable_contract():
   for row in rows:
     assert None not in row
     assert set(row) == set(CASE_TRACKER_HEADER)
+    assert row["tier"].strip() in CASE_TRACKER_TIERS
+    assert row["evidence_state"].strip() in CASE_TRACKER_EVIDENCE_STATES
   assert len(case_ids) == len(set(case_ids))
   assert {
     row["status"].strip()

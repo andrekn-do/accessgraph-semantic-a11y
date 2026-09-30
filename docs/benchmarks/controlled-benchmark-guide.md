@@ -52,13 +52,17 @@ Tracker columns:
 | `app` | Natural application home for the case. |
 | `short_description` | One short sentence describing the scenario. |
 | `pattern` | Reusable pattern label for duplicate review. |
+| `tier` | `easy` or `hard` semantic difficulty for review and later slicing. |
 | `baseline` | Correct behavior with no seed active. |
 | `mutation` | Intended seeded semantic fault. |
 | `why_unambiguous` | Short reason the seeded contradiction has clear ground truth, not a borderline interpretation. |
 | `interaction_path` | User actions or state needed to observe the case, such as `Products page (initial state)`. |
+| `evidence_state` | `initial` if the violating evidence is present without interaction, or `post_interaction` if user action is needed to expose it. |
 | `batch_id` | Primary acquisition batch/profile, when known. |
 | `status` | `planned`, `implemented`, `accepted`, `rejected`, or `blocked`. |
 | `notes` | Short blocker or review notes only. |
+
+`evidence_state` describes where the violating state is exposed; it does not by itself mean graph context is required for judgment.
 
 Status flow is `planned -> implemented -> accepted`; side states are `blocked` and `rejected`. `planned` means the design exists but implementation or technical validation is incomplete. `implemented` means the executable case exists, the intended state/evidence/candidate have been technically validated, and deterministic recovery passes. `accepted` means researcher review has approved the case for inclusion through the dataset process. Candidate recovery is part of technical validation before `implemented`, not a separate tracker status.
 
