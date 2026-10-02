@@ -3,15 +3,10 @@ from __future__ import annotations
 import argparse
 import asyncio
 import json
-import os
-import socket
 import subprocess
 import sys
-import time
-from contextlib import closing
 from datetime import datetime, timezone
 from pathlib import Path
-from urllib.request import urlopen
 
 from playwright.async_api import Page, async_playwright
 
@@ -24,11 +19,24 @@ from src.crawler.state.focused_run import (
   FocusedStateSpec,
   capture_focused_transition_trigger,
 )
-
-CHECKOUT_DIR = (
-  REPO_ROOT / "benchmarks" / "local-spas" / "checkout-flow"
+from scripts.benchmarks.checkout.spa_process import (
+  CHECKOUT_DIR,
+  CHECKOUT_PUBLIC_DIR,
+  CONTROLLED_SUPPORT_HOST,
+  CONTROLLED_SUPPORT_ORIGIN,
+  CONTROLLED_SUPPORT_PORT,
+  CONTROLLED_SUPPORT_RETURNS_PATH,
+  CONTROLLED_SUPPORT_RETURNS_URL,
+  build_checkout_app as _build_app,
+  find_free_port as _find_free_port,
+  requires_controlled_support_destination as _requires_controlled_support_destination_capture,
+  run_command as _run_command,
+  start_controlled_support_server as _start_controlled_support_server,
+  start_vite_preview as _start_vite_preview,
+  stop_process as _stop_process,
+  wait_for_url as _wait_for_url,
 )
-CHECKOUT_PUBLIC_DIR = CHECKOUT_DIR / "public"
+
 DEFAULT_RUNS_ROOT = REPO_ROOT / "runs" / "benchmark" / "checkout_flow"
 CLEAN_PROFILE = "checkout-clean-v1"
 LANGUAGE_SWITCH_PROFILES = frozenset({
@@ -45,21 +53,9 @@ LANGUAGE_SWITCH_SPANISH_ROOT_LANG_BY_PROFILE = {
 }
 CHECKOUT_PROFILE_GLOBAL = "__ACCESSGRAPH_CHECKOUT_PROFILE__"
 CHECKOUT_SUPPORT_ORIGIN_GLOBAL = "__ACCESSGRAPH_CHECKOUT_SUPPORT_ORIGIN__"
-CONTROLLED_SUPPORT_HOST = "127.0.0.1"
-CONTROLLED_SUPPORT_PORT = 8771
-CONTROLLED_SUPPORT_ORIGIN = (
-  f"http://{CONTROLLED_SUPPORT_HOST}:{CONTROLLED_SUPPORT_PORT}"
-)
-CONTROLLED_SUPPORT_RETURNS_PATH = "/returns-and-refunds.html"
-CONTROLLED_SUPPORT_RETURNS_URL = (
-  f"{CONTROLLED_SUPPORT_ORIGIN}{CONTROLLED_SUPPORT_RETURNS_PATH}"
-)
 CONTROLLED_SUPPORT_LINK_SELECTOR = '[data-testid="support-returns"]'
 CONTROLLED_SUPPORT_DESTINATION_BENCHMARK_STATE_ID = "CO-S008"
 CONTROLLED_SUPPORT_DESTINATION_FOCUSED_STATE = "controlled_support_destination"
-CONTROLLED_SUPPORT_DESTINATION_PROFILES = frozenset({
-  "checkout-co-sem-027",
-})
 VIEWPORT = {"width": 1280, "height": 720}
 
 VALID_ADDRESS_VALUES = {
@@ -85,135 +81,6 @@ def _is_clean_profile(profile: str | None) -> bool:
 
 def _is_language_switch_profile(profile: str | None) -> bool:
   return profile in LANGUAGE_SWITCH_PROFILES
-
-
-def _requires_controlled_support_destination_capture(profile: str | None) -> bool:
-  return profile in CONTROLLED_SUPPORT_DESTINATION_PROFILES
-
-
-def _npm_executable() -> str:
-  return "npm.cmd" if os.name == "nt" else "npm"
-
-
-def _run_command(
-  cmd: list[str],
-  *,
-  cwd: Path,
-  timeout_seconds: int,
-) -> subprocess.CompletedProcess[str]:
-  return subprocess.run(
-    cmd,
-    cwd=cwd,
-    text=True,
-    capture_output=True,
-    timeout=timeout_seconds,
-    check=False,
-  )
-
-
-def _build_app() -> None:
-  result = _run_command(
-    [_npm_executable(), "run", "build"],
-    cwd=CHECKOUT_DIR,
-    timeout_seconds=120,
-  )
-  if result.returncode != 0:
-    raise RuntimeError(
-      "Checkout benchmark build failed.\n"
-      f"STDOUT:\n{result.stdout}\n\nSTDERR:\n{result.stderr}"
-    )
-
-
-def _find_free_port() -> int:
-  with closing(socket.socket(socket.AF_INET, socket.SOCK_STREAM)) as sock:
-    sock.bind(("127.0.0.1", 0))
-    return int(sock.getsockname()[1])
-
-
-def _assert_port_available(*, host: str, port: int) -> None:
-  with closing(socket.socket(socket.AF_INET, socket.SOCK_STREAM)) as sock:
-    try:
-      sock.bind((host, port))
-    except OSError as exc:
-      raise RuntimeError(
-        "Controlled support destination server cannot start because "
-        f"{host}:{port} is unavailable. Stop the process using that port "
-        "or rerun without --capture-controlled-support-destination."
-      ) from exc
-
-
-def _wait_for_url(url: str, *, timeout_seconds: int) -> None:
-  deadline = time.perf_counter() + timeout_seconds
-  last_error: Exception | None = None
-  while time.perf_counter() < deadline:
-    try:
-      with urlopen(url, timeout=1) as response:
-        if response.status == 200:
-          return
-    except Exception as error:
-      last_error = error
-      time.sleep(0.25)
-  raise RuntimeError(f"Timed out waiting for {url}: {last_error}")
-
-
-def _start_vite_preview(*, port: int) -> subprocess.Popen[str]:
-  vite_bin = CHECKOUT_DIR / "node_modules" / "vite" / "bin" / "vite.js"
-  if not vite_bin.exists():
-    raise FileNotFoundError(
-      f"Vite executable not found at {vite_bin}. "
-      f"Run npm install in {CHECKOUT_DIR} first."
-    )
-  return subprocess.Popen(
-    [
-      "node",
-      str(vite_bin),
-      "preview",
-      "--host",
-      "127.0.0.1",
-      "--port",
-      str(port),
-    ],
-    cwd=CHECKOUT_DIR,
-    text=True,
-    stdout=subprocess.PIPE,
-    stderr=subprocess.PIPE,
-  )
-
-
-def _start_controlled_support_server() -> subprocess.Popen[str]:
-  fixture = CHECKOUT_PUBLIC_DIR / "returns-and-refunds.html"
-  if not fixture.exists():
-    raise FileNotFoundError(f"Controlled support fixture not found: {fixture}")
-  _assert_port_available(
-    host=CONTROLLED_SUPPORT_HOST,
-    port=CONTROLLED_SUPPORT_PORT,
-  )
-  return subprocess.Popen(
-    [
-      sys.executable,
-      "-m",
-      "http.server",
-      str(CONTROLLED_SUPPORT_PORT),
-      "--bind",
-      CONTROLLED_SUPPORT_HOST,
-      "--directory",
-      str(CHECKOUT_PUBLIC_DIR),
-    ],
-    cwd=CHECKOUT_PUBLIC_DIR,
-    text=True,
-    stdout=subprocess.PIPE,
-    stderr=subprocess.PIPE,
-  )
-
-
-def _stop_process(process: subprocess.Popen[str]) -> None:
-  if process.poll() is not None:
-    return
-  process.terminate()
-  try:
-    process.wait(timeout=5)
-  except subprocess.TimeoutExpired:
-    process.kill()
 
 
 async def _assert_visible(page: Page, selector: str, message: str) -> None:

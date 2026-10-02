@@ -146,6 +146,18 @@ python scripts\benchmarks\checkout\validate_batch.py --profile checkout-co-sem-0
 
 This is the preferred single-case reviewer entry point. It runs static safeguards, builds and launches the Checkout SPA through focused acquisition, generates semantic candidates, runs deterministic seeded recovery, and prints the generated run directory. It does not require a separately running SPA process, does not call an LLM, and does not approve dataset membership. Use `--skip-build` only when the current Checkout `dist/` build already exists and you intentionally want to reuse it.
 
+## Inspect A Case Interactively
+
+For implemented Checkout cases, open a headed browser with the selected variant active:
+
+```powershell
+python scripts\benchmarks\inspect_case.py co-sem-052
+```
+
+The inspector reads tracker metadata, resolves the executable registry profile, builds and starts the Checkout preview, injects the profile before the SPA loads, and prints the case summary and interaction path. Follow the printed interaction path manually for `post_interaction` cases. Press Ctrl+C in the terminal to close the browser and stop the preview server.
+
+This is for manual review only. It does not capture states, generate candidates, run seeded recovery, call an LLM, or approve dataset membership. Use `validate_batch.py` for deterministic technical validation.
+
 Fresh local setup needs the Python dependencies, the Checkout SPA dependencies, and a Playwright Chromium browser:
 
 ```powershell
