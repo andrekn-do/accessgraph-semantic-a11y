@@ -146,6 +146,18 @@ python scripts\benchmarks\checkout\validate_batch.py --profile checkout-co-sem-0
 
 This is the preferred single-case reviewer entry point. It runs static safeguards, builds and launches the Checkout SPA through focused acquisition, generates semantic candidates, runs deterministic seeded recovery, and prints the generated run directory. It does not require a separately running SPA process, does not call an LLM, and does not approve dataset membership. Use `--skip-build` only when the current Checkout `dist/` build already exists and you intentionally want to reuse it.
 
+## Explore Cases Visually
+
+Start the local AccessGraph Benchmark SPA Explorer from the repository root:
+
+```powershell
+python scripts\benchmarks\serve_benchmark_explorer.py
+```
+
+The Benchmark SPA Explorer opens a local case catalogue in the default browser. It reads tracker metadata, resolves executable registry profiles, supports search and filters, and shows planned cases even when they are not launchable yet. For implemented Checkout cases, use Open Variant to launch a separate headed Checkout browser with the selected benchmark profile active. Follow the displayed interaction path manually, and use Stop to close the active variant.
+
+The Benchmark SPA Explorer is for manual review only. It does not capture states, generate candidates, run seeded recovery, call an LLM, edit tracker rows, or approve dataset membership. Use `validate_batch.py` for deterministic technical validation.
+
 ## Inspect A Case Interactively
 
 For implemented Checkout cases, open a headed browser with the selected variant active:
@@ -154,7 +166,7 @@ For implemented Checkout cases, open a headed browser with the selected variant 
 python scripts\benchmarks\inspect_case.py co-sem-052
 ```
 
-The inspector reads tracker metadata, resolves the executable registry profile, builds and starts the Checkout preview, injects the profile before the SPA loads, and prints the case summary and interaction path. Follow the printed interaction path manually for `post_interaction` cases. Press Ctrl+C in the terminal to close the browser and stop the preview server.
+The CLI reads tracker metadata, resolves the executable registry profile, builds and starts the Checkout preview, injects the profile before the SPA loads, and prints the case summary and interaction path. Follow the printed interaction path manually for `post_interaction` cases. Press Ctrl+C in the terminal to close the browser and stop the preview server.
 
 This is for manual review only. It does not capture states, generate candidates, run seeded recovery, call an LLM, or approve dataset membership. Use `validate_batch.py` for deterministic technical validation.
 

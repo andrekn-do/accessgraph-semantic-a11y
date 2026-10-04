@@ -1,14 +1,10 @@
 from __future__ import annotations
 
 import argparse
-import asyncio
 import difflib
-import json
 import sys
-from collections.abc import Awaitable, Callable
+import time
 from pathlib import Path
-
-from playwright.async_api import Page, async_playwright
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 if str(REPO_ROOT) not in sys.path:
@@ -16,29 +12,14 @@ if str(REPO_ROOT) not in sys.path:
 
 from scripts.benchmarks.case_metadata import (
   BenchmarkCase,
-  CaseConfigurationError,
   CaseMetadataError,
   UnknownBenchmarkCaseError,
   resolve_case,
 )
-from scripts.benchmarks.checkout.spa_process import (
-  CONTROLLED_SUPPORT_ORIGIN,
-  CONTROLLED_SUPPORT_RETURNS_URL,
-  build_checkout_app,
-  find_free_port,
-  requires_controlled_support_destination,
-  start_controlled_support_server,
-  start_vite_preview,
-  stop_process,
-  wait_for_url,
+from scripts.benchmarks.explorer.session import (
+  BenchmarkExplorerSession,
+  SessionError,
 )
-
-
-CHECKOUT_APP = "checkout"
-CHECKOUT_INITIAL_ROUTE = "/products"
-CHECKOUT_PROFILE_GLOBAL = "__ACCESSGRAPH_CHECKOUT_PROFILE__"
-CHECKOUT_SUPPORT_ORIGIN_GLOBAL = "__ACCESSGRAPH_CHECKOUT_SUPPORT_ORIGIN__"
-VIEWPORT = {"width": 1280, "height": 720}
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -61,90 +42,23 @@ def main(argv: list[str] | None = None) -> int:
   except KeyboardInterrupt:
     print("\nStopped.")
     return 0
-  except CaseMetadataError as exc:
+  except (CaseMetadataError, SessionError) as exc:
     print(str(exc), file=sys.stderr)
     return 1
 
 
 def launch_case(benchmark_case: BenchmarkCase, *, skip_build: bool) -> int:
-  if benchmark_case.app == CHECKOUT_APP:
-    asyncio.run(launch_checkout_case(benchmark_case, skip_build=skip_build))
-    return 0
-
-  print(
-    f"Benchmark Inspector does not support app {benchmark_case.app!r} yet.",
-    file=sys.stderr,
-  )
-  return 2
-
-
-async def launch_checkout_case(
-  benchmark_case: BenchmarkCase,
-  *,
-  skip_build: bool,
-  wait_for_stop: Callable[[Page], Awaitable[None]] | None = None,
-) -> None:
-  profile = benchmark_case.executable_profile
-  if profile is None:
-    raise CaseConfigurationError(
-      f"Case {benchmark_case.case_id} has no executable Checkout profile."
-    )
-
-  support_server = None
-  preview = None
-  playwright_manager = None
-  playwright = None
-  browser = None
-  context = None
+  session = BenchmarkExplorerSession(skip_build=skip_build, logger=print)
   try:
-    if not skip_build:
-      build_checkout_app()
-
-    needs_support_server = requires_controlled_support_destination(profile)
-    if needs_support_server:
-      support_server = start_controlled_support_server()
-      wait_for_url(CONTROLLED_SUPPORT_RETURNS_URL, timeout_seconds=20)
-
-    port = find_free_port()
-    preview = start_vite_preview(port=port)
-    base_url = f"http://127.0.0.1:{port}"
-    initial_url = f"{base_url}{CHECKOUT_INITIAL_ROUTE}"
-    wait_for_url(initial_url, timeout_seconds=20)
-
-    print(format_case_summary(benchmark_case, opening_url=initial_url))
-    if needs_support_server:
-      print(f"Controlled support destination: {CONTROLLED_SUPPORT_RETURNS_URL}")
-
-    playwright_manager = async_playwright()
-    playwright = await playwright_manager.start()
-    browser = await playwright.chromium.launch(headless=False)
-    context = await browser.new_context(viewport=VIEWPORT)
-    await context.add_init_script(
-      f"window[{json.dumps(CHECKOUT_PROFILE_GLOBAL)}] = {json.dumps(profile)};"
-    )
-    if needs_support_server:
-      await context.add_init_script(
-        f"window[{json.dumps(CHECKOUT_SUPPORT_ORIGIN_GLOBAL)}] = "
-        f"{json.dumps(CONTROLLED_SUPPORT_ORIGIN)};"
-      )
-    page = await context.new_page()
-    await page.goto(initial_url, wait_until="networkidle")
+    status = session.open_case(benchmark_case)
+    print(format_case_summary(benchmark_case, opening_url=status.url or ""))
+    if status.support_url:
+      print(f"Controlled support destination: {status.support_url}")
     print("Browser opened. Press Ctrl+C to stop.")
-    if wait_for_stop is None:
-      await _wait_until_stopped()
-    else:
-      await wait_for_stop(page)
+    while True:
+      time.sleep(3600)
   finally:
-    if context is not None:
-      await context.close()
-    if browser is not None:
-      await browser.close()
-    if playwright is not None:
-      await playwright.stop()
-    if preview is not None:
-      stop_process(preview)
-    if support_server is not None:
-      stop_process(support_server)
+    session.shutdown()
 
 
 def format_case_summary(benchmark_case: BenchmarkCase, *, opening_url: str) -> str:
@@ -174,11 +88,6 @@ def format_case_summary(benchmark_case: BenchmarkCase, *, opening_url: str) -> s
       opening_url,
     ]
   )
-
-
-async def _wait_until_stopped() -> None:
-  while True:
-    await asyncio.sleep(3600)
 
 
 def _parse_args(argv: list[str] | None) -> argparse.Namespace:
