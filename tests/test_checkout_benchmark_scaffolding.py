@@ -271,6 +271,15 @@ IMPLEMENTED_DATASET_CASES = {
     },
     "product_effects": {},
   },
+  "checkout-co-sem-087": {
+    "seed_ids": ["co-sem-087"],
+    "form_label_effects": {
+      "formLabelTextOverrides": {
+        "checkout.address.email": "Full name",
+      }
+    },
+    "product_effects": {},
+  },
 }
 IMPLEMENTED_DATASET_PROFILE_IDS = list(IMPLEMENTED_DATASET_CASES)
 IMPLEMENTED_DATASET_SEED_IDS = [

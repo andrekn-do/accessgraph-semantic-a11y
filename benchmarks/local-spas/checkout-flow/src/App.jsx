@@ -370,6 +370,7 @@ export default function App() {
           <AddressPage
             cartItems={cartItems}
             activeSeeds={activeSeeds}
+            formLabelEffects={formLabelEffects}
             onStatus={setStatusMessage}
             onValidAddress={handleAddressSubmit}
           />

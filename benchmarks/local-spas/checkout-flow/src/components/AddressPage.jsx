@@ -1,5 +1,9 @@
 import { useRef, useState } from "react";
 import { resolveAddressEffects } from "../benchmark/effects/addressEffects.js";
+import {
+  CHECKOUT_FORM_LABEL_TARGETS,
+  getFormLabelTextOverride,
+} from "../benchmark/effects/formLabelEffects.js";
 import { CartSummary } from "./CartSummary.jsx";
 import { CheckoutProgress } from "./CheckoutProgress.jsx";
 
@@ -8,6 +12,7 @@ export const ADDRESS_FIELDS = [
     name: "fullName",
     label: "Full name",
     testId: "address-full-name",
+    targetId: "checkout.address.fullName",
     autoComplete: "name",
     type: "text",
   },
@@ -15,6 +20,7 @@ export const ADDRESS_FIELDS = [
     name: "email",
     label: "Email",
     testId: "address-email",
+    targetId: CHECKOUT_FORM_LABEL_TARGETS.addressEmail,
     autoComplete: "email",
     type: "email",
   },
@@ -22,6 +28,7 @@ export const ADDRESS_FIELDS = [
     name: "streetAddress",
     label: "Street address",
     testId: "address-street",
+    targetId: "checkout.address.street",
     autoComplete: "street-address",
     type: "text",
   },
@@ -29,6 +36,7 @@ export const ADDRESS_FIELDS = [
     name: "city",
     label: "City",
     testId: "address-city",
+    targetId: "checkout.address.city",
     autoComplete: "address-level2",
     type: "text",
   },
@@ -36,6 +44,7 @@ export const ADDRESS_FIELDS = [
     name: "state",
     label: "State",
     testId: "address-state",
+    targetId: "checkout.address.state",
     autoComplete: "address-level1",
     type: "text",
   },
@@ -43,6 +52,7 @@ export const ADDRESS_FIELDS = [
     name: "postalCode",
     label: "ZIP code",
     testId: "address-postal-code",
+    targetId: "checkout.address.postalCode",
     autoComplete: "postal-code",
     inputMode: "numeric",
     type: "text",
@@ -59,6 +69,7 @@ const REQUIRED_FIELD_STATUS = "Enter the required shipping address fields.";
 export function AddressPage({
   cartItems,
   activeSeeds = [],
+  formLabelEffects,
   onStatus,
   onValidAddress,
 }) {
@@ -146,11 +157,14 @@ export function AddressPage({
                 const fieldId = `address-${field.name}`;
                 const errorId = `${fieldId}-error`;
                 const hasFieldError = hasSubmitted && Boolean(errors[field.name]);
+                const labelText =
+                  getFormLabelTextOverride(formLabelEffects, field.targetId) ??
+                  field.label;
 
                 return (
                   <div className="form-field" key={field.name}>
                     <label htmlFor={fieldId}>
-                      <span>{field.label}</span>
+                      <span>{labelText}</span>
                       <span className="required-marker">Required</span>
                     </label>
                     <input

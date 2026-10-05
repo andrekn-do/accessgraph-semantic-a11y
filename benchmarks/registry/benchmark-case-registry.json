@@ -2227,6 +2227,73 @@
                                                }
                                            ],
                         "validation_approach":  "Run the Checkout co-sem-086 focused acquisition, inspect form-control evidence on the Payment state, build form-label-mismatch candidates, and require recovery of both paired candidates: Card number with label Security code and autocomplete cc-number, and Security code with label Card number and autocomplete cc-csc."
+                    },
+                    {
+                        "variant_id":  "co-sem-087",
+                        "seeded_behavior":  "On the Address route, keep the Email control in place with unchanged id, name, type, autocomplete, validation, value handling, and focus order, but change its visible label text to Full name.",
+                        "expected_candidate":  {
+                                                   "candidate_type":  "form-label-mismatch",
+                                                   "selection_reason":  "form_control_with_label_and_context_evidence",
+                                                   "type":  "form-label-mismatch",
+                                                   "selector_hint":  "[data-testid=\"address-email\"]",
+                                                   "label":  "Full name",
+                                                   "autocomplete":  "email"
+                                               },
+                        "baseline_behavior":  "On the Address route, the Email field is labelled Email, uses type email, name email, and autocomplete email.",
+                        "risk_subjectivity":  "low",
+                        "profile":  "checkout-co-sem-087",
+                        "expected_human_judgment":  "violation",
+                        "graph_context_needed":  "helpful_not_required",
+                        "expected_evidence":  {
+                                                  "bucket":  "form_controls",
+                                                  "selector_hint":  "[data-testid=\"address-email\"]",
+                                                  "control":  {
+                                                                  "id":  "address-email",
+                                                                  "name":  "email"
+                                                              },
+                                                  "attributes":  {
+                                                                     "type":  "email",
+                                                                     "autocomplete":  "email"
+                                                                 },
+                                                  "attribute_contains":  {
+                                                                             "label":  "Full name"
+                                                                         },
+                                                  "primary_evidence_key":  "form_control",
+                                                  "context":  {
+                                                                  "route":  "/checkout/address",
+                                                                  "document_title":  "Shipping address | Brightlane Checkout",
+                                                                  "form_context":  "Shipping details form.",
+                                                                  "purpose_evidence":  "Email keeps id address-email, name email, type email, and autocomplete email while its label says Full name."
+                                                              }
+                                              },
+                        "app":  "checkout-flow",
+                        "workflow_state":  "CO-S003 /checkout/address Shipping address",
+                        "mutation_targets":  [
+                                                 {
+                                                     "subject":  "checkout.address.email",
+                                                     "mutation_property":  "label_text"
+                                                 }
+                                             ],
+                        "candidate_type":  "form-label-mismatch",
+                        "expected_state":  {
+                                               "benchmark_state_ids":  [
+                                                                           "CO-S003"
+                                                                       ],
+                                               "routes":  [
+                                                              "/checkout/address"
+                                                          ]
+                                           },
+                        "wcag_wai_basis":  [
+                                               {
+                                                   "url":  "https://www.w3.org/WAI/WCAG22/Understanding/headings-and-labels",
+                                                   "criterion":  "2.4.6 Headings and Labels"
+                                               },
+                                               {
+                                                   "url":  "https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships",
+                                                   "criterion":  "1.3.1 Info and Relationships"
+                                               }
+                                           ],
+                        "validation_approach":  "Run the Checkout co-sem-087 focused acquisition, inspect form-control evidence on the Address state, build form-label-mismatch candidates, and match the Email control candidate with id address-email, name email, type email, autocomplete email, and label containing Full name."
                     }
                 ],
     "description":  "Developer fixture registry for the standalone Checkout benchmark foundation. These pilot fixtures are not accepted dataset cases.",
@@ -2790,6 +2857,22 @@
                                       "individual_seed_activation_role":  "debugging_and_focused_validation",
                                       "seed_ids":  [
                                                        "co-sem-086"
+                                                   ],
+                                      "intended_use":  "implemented_dataset_case_not_accepted",
+                                      "preserves_workflow_routes":  true,
+                                      "app":  "checkout-flow",
+                                      "status":  "implemented",
+                                      "planned_seed_count":  1
+                                  },
+                                  {
+                                      "desired_activation":  "benchmark_runner_profile",
+                                      "current_activation_status":  "focused_runner_runtime_profile_injection_supported",
+                                      "description":  "Single-case Checkout profile for implemented dataset case co-sem-087.",
+                                      "configuration_id":  "checkout-co-sem-087",
+                                      "baseline_configuration":  "clean",
+                                      "individual_seed_activation_role":  "debugging_and_focused_validation",
+                                      "seed_ids":  [
+                                                       "co-sem-087"
                                                    ],
                                       "intended_use":  "implemented_dataset_case_not_accepted",
                                       "preserves_workflow_routes":  true,

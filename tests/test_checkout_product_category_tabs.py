@@ -58,6 +58,14 @@ FORM_LABEL_BASELINE_PROFILES = (
   "checkout-clean-v1",
   "checkout-unknown-profile",
   "checkout-co-sem-006",
+  "checkout-co-sem-087",
+)
+ADDRESS_FORM_LABEL_BASELINE_PROFILES = (
+  None,
+  "checkout-clean-v1",
+  "checkout-unknown-profile",
+  "checkout-co-sem-006",
+  "checkout-co-sem-086",
 )
 LINK_TEXT_SEEDED_CASES = {
   "checkout-co-sem-020": {
@@ -129,6 +137,11 @@ FORM_LABEL_SEEDED_CASES = {
   "checkout-co-sem-086": {
     "payment-card-number": "Security code",
     "payment-security-code": "Card number",
+  },
+}
+ADDRESS_FORM_LABEL_SEEDED_CASES = {
+  "checkout-co-sem-087": {
+    "address-email": "Full name",
   },
 }
 VALID_ADDRESS_VALUES = {
@@ -310,6 +323,13 @@ async def _complete_checkout_to_payment(page) -> None:
   await _fill_testid_values(page, VALID_ADDRESS_VALUES)
   await page.locator('[data-testid="continue-to-payment"]').click()
   await page.wait_for_url("**/checkout/payment")
+
+
+async def _complete_checkout_to_address(page) -> None:
+  await page.get_by_role("link", name="Cart").click()
+  await page.wait_for_url("**/cart")
+  await page.locator('[data-testid="continue-to-address"]').click()
+  await page.wait_for_url("**/checkout/address")
 
 
 async def _label_text_for_testid(page, test_id: str) -> str:
@@ -604,6 +624,62 @@ def test_checkout_form_label_case_swaps_payment_labels_only():
     asyncio.run(
       _with_checkout_page(
         lambda page, expected_labels=expected_labels: assert_payment_labels(
+          page,
+          expected_labels,
+        ),
+        profile=profile,
+      )
+    )
+
+
+def test_checkout_form_label_case_updates_address_email_label_only():
+  async def assert_address_labels(page, expected_labels: dict[str, str]):
+    await _complete_checkout_to_address(page)
+
+    assert await page.locator("h1", has_text="Shipping address").is_visible()
+    assert await page.locator('[data-testid="address-form"]').is_visible()
+
+    baseline_labels = {
+      "address-full-name": "Full name",
+      "address-email": "Email",
+      "address-street": "Street address",
+      "address-city": "City",
+      "address-state": "State",
+      "address-postal-code": "ZIP code",
+    }
+    expected = {**baseline_labels, **expected_labels}
+
+    for test_id, label in expected.items():
+      assert await _label_for_matches_input_id(page, test_id)
+      label_text = await _label_text_for_testid(page, test_id)
+      assert label_text == label
+
+    assert await page.locator('[data-testid="address-email"]').get_attribute(
+      "type",
+    ) == "email"
+    assert await page.locator('[data-testid="address-email"]').get_attribute(
+      "autocomplete",
+    ) == "email"
+    assert await page.locator('[data-testid="address-full-name"]').get_attribute(
+      "type",
+    ) == "text"
+    assert await page.locator('[data-testid="address-full-name"]').get_attribute(
+      "autocomplete",
+    ) == "name"
+    assert await page.locator('[data-testid="continue-to-payment"]').is_visible()
+
+  for profile in ADDRESS_FORM_LABEL_BASELINE_PROFILES:
+    asyncio.run(
+      _with_checkout_page(
+        lambda page: assert_address_labels(page, {}),
+        profile=profile,
+      )
+    )
+
+  for profile, expected_labels in ADDRESS_FORM_LABEL_SEEDED_CASES.items():
+    asyncio.run(
+      _with_checkout_page(
+        lambda page, expected_labels=expected_labels: assert_address_labels(
           page,
           expected_labels,
         ),
