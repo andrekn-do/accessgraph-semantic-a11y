@@ -53,6 +53,12 @@ WIDGET_LABEL_BASELINE_PROFILES = (
   "checkout-unknown-profile",
   "checkout-co-sem-006",
 )
+FORM_LABEL_BASELINE_PROFILES = (
+  None,
+  "checkout-clean-v1",
+  "checkout-unknown-profile",
+  "checkout-co-sem-006",
+)
 LINK_TEXT_SEEDED_CASES = {
   "checkout-co-sem-020": {
     "visible_text": "Weather forecast",
@@ -117,6 +123,12 @@ WIDGET_LABEL_SEEDED_CASES = {
     "visible_text": "Desk accessories",
     "accessible_name": "Fishing supplies",
     "aria_label": "Fishing supplies",
+  },
+}
+FORM_LABEL_SEEDED_CASES = {
+  "checkout-co-sem-086": {
+    "payment-card-number": "Security code",
+    "payment-security-code": "Card number",
   },
 }
 VALID_ADDRESS_VALUES = {
@@ -288,6 +300,44 @@ async def _complete_checkout_to_review(page) -> None:
   await _fill_testid_values(page, VALID_PAYMENT_VALUES)
   await page.locator('[data-testid="continue-to-review"]').click()
   await page.wait_for_url("**/checkout/review")
+
+
+async def _complete_checkout_to_payment(page) -> None:
+  await page.get_by_role("link", name="Cart").click()
+  await page.wait_for_url("**/cart")
+  await page.locator('[data-testid="continue-to-address"]').click()
+  await page.wait_for_url("**/checkout/address")
+  await _fill_testid_values(page, VALID_ADDRESS_VALUES)
+  await page.locator('[data-testid="continue-to-payment"]').click()
+  await page.wait_for_url("**/checkout/payment")
+
+
+async def _label_text_for_testid(page, test_id: str) -> str:
+  return await page.evaluate(
+    """(testId) => {
+      const input = document.querySelector(`[data-testid="${testId}"]`);
+      if (!input || !input.id) {
+        return "";
+      }
+      const label = document.querySelector(`label[for="${input.id}"]`);
+      const primary = label ? label.querySelector("span:first-child") : null;
+      return primary ? primary.textContent.trim().replace(/\\s+/g, " ") : "";
+    }""",
+    arg=test_id,
+  )
+
+
+async def _label_for_matches_input_id(page, test_id: str) -> bool:
+  return await page.evaluate(
+    """(testId) => {
+      const input = document.querySelector(`[data-testid="${testId}"]`);
+      if (!input || !input.id) {
+        return false;
+      }
+      return Boolean(document.querySelector(`label[for="${input.id}"]`));
+    }""",
+    arg=test_id,
+  )
 
 
 def test_checkout_product_category_tabs_are_accessible_and_preserve_products():
@@ -491,6 +541,71 @@ def test_checkout_widget_label_case_updates_category_tab_label_only():
           expected_accessible_name=expected["accessible_name"],
           expected_aria_label=expected["aria_label"],
           expected_visible_text=expected["visible_text"],
+        ),
+        profile=profile,
+      )
+    )
+
+
+def test_checkout_form_label_case_swaps_payment_labels_only():
+  async def assert_payment_labels(page, expected_labels: dict[str, str]):
+    await _complete_checkout_to_payment(page)
+
+    assert await page.locator("h1", has_text="Payment").is_visible()
+    assert await page.get_by_role("group", name="Card details").is_visible()
+
+    baseline_labels = {
+      "payment-cardholder": "Cardholder name",
+      "payment-card-number": "Card number",
+      "payment-expiry": "Expiry",
+      "payment-security-code": "Security code",
+    }
+    expected = {**baseline_labels, **expected_labels}
+
+    for test_id, label in expected.items():
+      assert await _label_for_matches_input_id(page, test_id)
+      label_text = await _label_text_for_testid(page, test_id)
+      assert label_text == label
+
+    autocomplete = {
+      "payment-cardholder": "cc-name",
+      "payment-card-number": "cc-number",
+      "payment-expiry": "cc-exp",
+      "payment-security-code": "cc-csc",
+    }
+    for test_id, expected_autocomplete in autocomplete.items():
+      assert (
+        await page.locator(f'[data-testid="{test_id}"]').get_attribute(
+          "autocomplete",
+        )
+      ) == expected_autocomplete
+
+    assert (
+      await page.locator('[data-testid="payment-card-number"]').get_attribute(
+        "inputmode",
+      )
+    ) == "numeric"
+    assert (
+      await page.locator('[data-testid="payment-security-code"]').get_attribute(
+        "inputmode",
+      )
+    ) == "numeric"
+    assert await page.locator('[data-testid="continue-to-review"]').is_visible()
+
+  for profile in FORM_LABEL_BASELINE_PROFILES:
+    asyncio.run(
+      _with_checkout_page(
+        lambda page: assert_payment_labels(page, {}),
+        profile=profile,
+      )
+    )
+
+  for profile, expected_labels in FORM_LABEL_SEEDED_CASES.items():
+    asyncio.run(
+      _with_checkout_page(
+        lambda page, expected_labels=expected_labels: assert_payment_labels(
+          page,
+          expected_labels,
         ),
         profile=profile,
       )

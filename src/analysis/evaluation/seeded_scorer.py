@@ -264,7 +264,7 @@ def _score_seed(
     }
 
   expected_state = _expected_state(seed)
-  expected_evidence = _expected_evidence(seed)
+  expected_evidence_items = _expected_evidence_items(seed)
   has_expected_state_constraint = _has_expected_state_constraint(expected_state)
   matched_states = _matched_states(run_states, expected_state)
   matched_state_ids = {str(item["state_id"]) for item in matched_states}
@@ -282,22 +282,51 @@ def _score_seed(
       for state in run_states
       if not matched_state_ids or state.state_id in matched_state_ids
     ]
-    matched_evidence = _matched_evidence(states_for_evidence, expected_evidence)
-    matched_evidence_state_ids = {str(item["state_id"]) for item in matched_evidence}
-    evidence_status = "evidence_found" if matched_evidence else "evidence_missing"
-    matched_candidates = (
-      _matched_candidates(
-        candidates,
-        seed=seed,
-        expected_state=expected_state,
-        expected_evidence=expected_evidence,
-        matched_state_ids=matched_state_ids,
-        matched_evidence_state_ids=matched_evidence_state_ids,
-      )
-      if matched_evidence
-      else []
+    matched_evidence_groups = [
+      _matched_evidence(states_for_evidence, expected_evidence)
+      for expected_evidence in expected_evidence_items
+    ]
+    matched_evidence = _dedupe_match_records(
+      item
+      for group in matched_evidence_groups
+      for item in group
     )
-    candidate_status = "candidate_recovered" if matched_candidates else "candidate_missing"
+    evidence_status = (
+      "evidence_found"
+      if matched_evidence_groups and all(matched_evidence_groups)
+      else "evidence_missing"
+    )
+    matched_candidate_groups = []
+    if evidence_status == "evidence_found":
+      for expected_evidence, evidence_group in zip(
+        expected_evidence_items,
+        matched_evidence_groups,
+        strict=True,
+      ):
+        matched_evidence_state_ids = {
+          str(item["state_id"])
+          for item in evidence_group
+        }
+        matched_candidate_groups.append(
+          _matched_candidates(
+            candidates,
+            seed=seed,
+            expected_state=expected_state,
+            expected_evidence=expected_evidence,
+            matched_state_ids=matched_state_ids,
+            matched_evidence_state_ids=matched_evidence_state_ids,
+          )
+        )
+    matched_candidates = _dedupe_match_records(
+      item
+      for group in matched_candidate_groups
+      for item in group
+    )
+    candidate_status = (
+      "candidate_recovered"
+      if matched_candidate_groups and all(matched_candidate_groups)
+      else "candidate_missing"
+    )
     status = _overall_status(
       state_status=state_status,
       evidence_status=evidence_status,
@@ -652,6 +681,17 @@ def _element_matches_expected(
     if actual_text != str(expected_value):
       return False
 
+  attribute_contains = (
+    expected_evidence.get("attribute_contains")
+    if isinstance(expected_evidence.get("attribute_contains"), dict)
+    else {}
+  )
+  for key, expected_value in attribute_contains.items():
+    actual_value = item.get(str(key))
+    actual_text = "" if actual_value is None else str(actual_value)
+    if str(expected_value) not in actual_text:
+      return False
+
   control = expected_evidence.get("control") if isinstance(expected_evidence.get("control"), dict) else {}
   expected_id = str(control.get("id") or "")
   expected_name = str(control.get("name") or "")
@@ -809,6 +849,30 @@ def _expected_evidence(seed: dict[str, Any]) -> dict[str, Any]:
   if candidate.get("autocomplete"):
     fallback["attributes"] = {"autocomplete": candidate.get("autocomplete")}
   return fallback
+
+
+def _expected_evidence_items(seed: dict[str, Any]) -> list[dict[str, Any]]:
+  expected = _expected_evidence(seed)
+  all_of = expected.get("all_of")
+  if isinstance(all_of, list):
+    items = [item for item in all_of if isinstance(item, dict)]
+    if items:
+      return items
+  return [expected]
+
+
+def _dedupe_match_records(records: Any) -> list[dict[str, object]]:
+  deduped: list[dict[str, object]] = []
+  seen: set[str] = set()
+  for record in records:
+    if not isinstance(record, dict):
+      continue
+    key = json.dumps(record, sort_keys=True, default=str)
+    if key in seen:
+      continue
+    seen.add(key)
+    deduped.append(record)
+  return deduped
 
 
 def _route_from_workflow_state(value: str) -> str:

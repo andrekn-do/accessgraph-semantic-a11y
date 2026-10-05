@@ -261,6 +261,16 @@ IMPLEMENTED_DATASET_CASES = {
     },
     "product_effects": {},
   },
+  "checkout-co-sem-086": {
+    "seed_ids": ["co-sem-086"],
+    "form_label_effects": {
+      "formLabelTextOverrides": {
+        "checkout.payment.cardNumber": "Security code",
+        "checkout.payment.securityCode": "Card number",
+      }
+    },
+    "product_effects": {},
+  },
 }
 IMPLEMENTED_DATASET_PROFILE_IDS = list(IMPLEMENTED_DATASET_CASES)
 IMPLEMENTED_DATASET_SEED_IDS = [
@@ -319,6 +329,7 @@ def _node_payload() -> dict:
     const addressEffects = await import({json.dumps((CHECKOUT_SRC_ROOT / "benchmark" / "effects" / "addressEffects.js").as_uri())});
     const buttonEffects = await import({json.dumps((CHECKOUT_SRC_ROOT / "benchmark" / "effects" / "buttonEffects.js").as_uri())});
     const cartEffects = await import({json.dumps((CHECKOUT_SRC_ROOT / "benchmark" / "effects" / "cartEffects.js").as_uri())});
+    const formLabelEffects = await import({json.dumps((CHECKOUT_SRC_ROOT / "benchmark" / "effects" / "formLabelEffects.js").as_uri())});
     const headingEffects = await import({json.dumps((CHECKOUT_SRC_ROOT / "benchmark" / "effects" / "headingEffects.js").as_uri())});
     const landmarkEffects = await import({json.dumps((CHECKOUT_SRC_ROOT / "benchmark" / "effects" / "landmarkEffects.js").as_uri())});
     const linkEffects = await import({json.dumps((CHECKOUT_SRC_ROOT / "benchmark" / "effects" / "linkEffects.js").as_uri())});
@@ -334,6 +345,7 @@ def _node_payload() -> dict:
       addressEffects: addressEffects.resolveAddressEffects(activeSeeds),
       buttonEffects: buttonEffects.resolveButtonEffects(activeSeeds),
       cartEffects: cartEffects.resolveCartEffects(activeSeeds),
+      formLabelEffects: formLabelEffects.resolveFormLabelEffects(activeSeeds),
       headingEffects: headingEffects.resolveHeadingEffects(activeSeeds),
       landmarkEffects: landmarkEffects.resolveLandmarkEffects(activeSeeds),
       linkEffects: linkEffects.resolveLinkEffects(activeSeeds),
@@ -385,6 +397,7 @@ def _node_payload() -> dict:
       noProfileAddressEffects: addressEffects.resolveAddressEffects(profiles.getActiveSeeds()),
       noProfileButtonEffects: buttonEffects.resolveButtonEffects(profiles.getActiveSeeds()),
       noProfileCartEffects: cartEffects.resolveCartEffects(profiles.getActiveSeeds()),
+      noProfileFormLabelEffects: formLabelEffects.resolveFormLabelEffects(profiles.getActiveSeeds()),
       noProfileHeadingEffects: headingEffects.resolveHeadingEffects(profiles.getActiveSeeds()),
       noProfileLandmarkEffects: landmarkEffects.resolveLandmarkEffects(profiles.getActiveSeeds()),
       noProfileLinkEffects: linkEffects.resolveLinkEffects(profiles.getActiveSeeds()),
@@ -395,6 +408,9 @@ def _node_payload() -> dict:
         profiles.getActiveSeeds(profiles.CHECKOUT_CLEAN_PROFILE)
       ),
       cleanCartEffects: cartEffects.resolveCartEffects(
+        profiles.getActiveSeeds(profiles.CHECKOUT_CLEAN_PROFILE)
+      ),
+      cleanFormLabelEffects: formLabelEffects.resolveFormLabelEffects(
         profiles.getActiveSeeds(profiles.CHECKOUT_CLEAN_PROFILE)
       ),
       cleanHeadingEffects: headingEffects.resolveHeadingEffects(
@@ -415,6 +431,9 @@ def _node_payload() -> dict:
       unknownCartEffects: cartEffects.resolveCartEffects(
         profiles.getActiveSeeds("checkout-unknown-profile")
       ),
+      unknownFormLabelEffects: formLabelEffects.resolveFormLabelEffects(
+        profiles.getActiveSeeds("checkout-unknown-profile")
+      ),
       unknownHeadingEffects: headingEffects.resolveHeadingEffects(
         profiles.getActiveSeeds("checkout-unknown-profile")
       ),
@@ -427,6 +446,7 @@ def _node_payload() -> dict:
       pilotAddressEffects: addressEffects.resolveAddressEffects(pilotActiveSeeds),
       pilotButtonEffects: buttonEffects.resolveButtonEffects(pilotActiveSeeds),
       pilotCartEffects: cartEffects.resolveCartEffects(pilotActiveSeeds),
+      pilotFormLabelEffects: formLabelEffects.resolveFormLabelEffects(pilotActiveSeeds),
       pilotHeadingEffects: headingEffects.resolveHeadingEffects(pilotActiveSeeds),
       pilotLandmarkEffects: landmarkEffects.resolveLandmarkEffects(pilotActiveSeeds),
       pilotLinkEffects: linkEffects.resolveLinkEffects(pilotActiveSeeds),
@@ -548,18 +568,21 @@ def test_effect_resolvers_keep_clean_and_unknown_profiles_unmutated():
   assert payload["noProfileAddressEffects"] == {}
   assert payload["noProfileButtonEffects"] == {}
   assert payload["noProfileCartEffects"] == {}
+  assert payload["noProfileFormLabelEffects"] == {}
   assert payload["noProfileHeadingEffects"] == {}
   assert payload["noProfileLandmarkEffects"] == {}
   assert payload["noProfileLinkEffects"] == {}
   assert payload["cleanAddressEffects"] == {}
   assert payload["cleanButtonEffects"] == {}
   assert payload["cleanCartEffects"] == {}
+  assert payload["cleanFormLabelEffects"] == {}
   assert payload["cleanHeadingEffects"] == {}
   assert payload["cleanLandmarkEffects"] == {}
   assert payload["cleanLinkEffects"] == {}
   assert payload["unknownAddressEffects"] == {}
   assert payload["unknownButtonEffects"] == {}
   assert payload["unknownCartEffects"] == {}
+  assert payload["unknownFormLabelEffects"] == {}
   assert payload["unknownHeadingEffects"] == {}
   assert payload["unknownLandmarkEffects"] == {}
   assert payload["unknownLinkEffects"] == {}
@@ -578,6 +601,7 @@ def test_effect_resolvers_keep_clean_and_unknown_profiles_unmutated():
   assert payload["pilotAddressEffects"] == {"streetAutocomplete": "email"}
   assert payload["pilotButtonEffects"] == {}
   assert payload["pilotCartEffects"] == {}
+  assert payload["pilotFormLabelEffects"] == {}
   assert payload["pilotHeadingEffects"] == {}
   assert payload["pilotLandmarkEffects"] == {}
   assert payload["pilotLinkEffects"] == {}
@@ -598,6 +622,10 @@ def test_effect_resolvers_keep_clean_and_unknown_profiles_unmutated():
     assert profile_payload["addressEffects"] == {}
     assert profile_payload["buttonEffects"] == expected_case.get(
       "button_effects",
+      {},
+    )
+    assert profile_payload["formLabelEffects"] == expected_case.get(
+      "form_label_effects",
       {},
     )
     if "cart_effects_subset" in expected_case:

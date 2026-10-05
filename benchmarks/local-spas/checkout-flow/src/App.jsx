@@ -19,6 +19,7 @@ import {
 } from "./benchmark/effects/appEffects.js";
 import { resolveButtonEffects } from "./benchmark/effects/buttonEffects.js";
 import { resolveCartEffects } from "./benchmark/effects/cartEffects.js";
+import { resolveFormLabelEffects } from "./benchmark/effects/formLabelEffects.js";
 import {
   CHECKOUT_HEADING_TARGETS,
   getHeadingTextOverride,
@@ -67,6 +68,10 @@ export default function App() {
   );
   const benchmarkCartEffects = useMemo(
     () => resolveCartEffects(activeSeeds),
+    [activeSeeds],
+  );
+  const formLabelEffects = useMemo(
+    () => resolveFormLabelEffects(activeSeeds),
     [activeSeeds],
   );
   const headingEffects = useMemo(
@@ -371,6 +376,7 @@ export default function App() {
         ) : routeId === "payment" ? (
           <PaymentPage
             cartItems={cartItems}
+            formLabelEffects={formLabelEffects}
             submittedAddress={submittedAddress}
             onReturnToAddress={handleContinueToAddress}
             onStatus={setStatusMessage}

@@ -1,4 +1,8 @@
 import { useRef, useState } from "react";
+import {
+  CHECKOUT_FORM_LABEL_TARGETS,
+  getFormLabelTextOverride,
+} from "../benchmark/effects/formLabelEffects.js";
 import { CartSummary } from "./CartSummary.jsx";
 import { CheckoutProgress } from "./CheckoutProgress.jsx";
 
@@ -7,6 +11,7 @@ export const PAYMENT_FIELDS = [
     name: "cardholder",
     label: "Cardholder name",
     testId: "payment-cardholder",
+    targetId: "checkout.payment.cardholder",
     autoComplete: "cc-name",
     type: "text",
   },
@@ -14,6 +19,7 @@ export const PAYMENT_FIELDS = [
     name: "cardNumber",
     label: "Card number",
     testId: "payment-card-number",
+    targetId: CHECKOUT_FORM_LABEL_TARGETS.paymentCardNumber,
     autoComplete: "cc-number",
     inputMode: "numeric",
     type: "text",
@@ -22,6 +28,7 @@ export const PAYMENT_FIELDS = [
     name: "expiry",
     label: "Expiry",
     testId: "payment-expiry",
+    targetId: "checkout.payment.expiry",
     autoComplete: "cc-exp",
     inputMode: "numeric",
     type: "text",
@@ -30,6 +37,7 @@ export const PAYMENT_FIELDS = [
     name: "securityCode",
     label: "Security code",
     testId: "payment-security-code",
+    targetId: CHECKOUT_FORM_LABEL_TARGETS.paymentSecurityCode,
     autoComplete: "cc-csc",
     inputMode: "numeric",
     type: "text",
@@ -45,6 +53,7 @@ const REQUIRED_PAYMENT_STATUS = "Enter the required payment fields.";
 
 export function PaymentPage({
   cartItems,
+  formLabelEffects,
   submittedAddress,
   onReturnToAddress,
   onStatus,
@@ -154,6 +163,9 @@ export function PaymentPage({
                   const fieldId = `payment-${field.name}`;
                   const errorId = `${fieldId}-error`;
                   const hasFieldError = hasSubmitted && Boolean(errors[field.name]);
+                  const labelText =
+                    getFormLabelTextOverride(formLabelEffects, field.targetId) ??
+                    field.label;
 
                   return (
                     <div
@@ -161,7 +173,7 @@ export function PaymentPage({
                       key={field.name}
                     >
                       <label htmlFor={fieldId}>
-                        <span>{field.label}</span>
+                        <span>{labelText}</span>
                         <span className="required-marker">Required</span>
                       </label>
                       <input
