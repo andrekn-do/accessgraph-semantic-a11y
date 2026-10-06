@@ -47,6 +47,13 @@ BUTTON_LABEL_BASELINE_PROFILES = (
   "checkout-unknown-profile",
   "checkout-co-sem-006",
 )
+BUTTON_LABEL_WRONG_RESULT_BASELINE_PROFILES = (
+  None,
+  "checkout-clean-v1",
+  "checkout-unknown-profile",
+  "checkout-co-sem-006",
+  "checkout-co-sem-028",
+)
 WIDGET_LABEL_BASELINE_PROFILES = (
   None,
   "checkout-clean-v1",
@@ -880,6 +887,97 @@ def test_checkout_button_label_case_updates_notebook_add_label_only():
         profile=profile,
       )
     )
+
+
+def test_checkout_button_label_wrong_result_case_uses_real_shipping_dialog():
+  async def assert_baseline_delivery_result(page):
+    await page.get_by_role("link", name="Cart").click()
+    await page.wait_for_url("**/cart")
+
+    delivery_button = page.locator('[data-testid="delivery-estimate-trigger"]')
+    delivery_panel = page.locator('[data-testid="delivery-estimate-panel"]')
+
+    assert ((await delivery_button.text_content()) or "").strip() == "Delivery estimate"
+    assert await delivery_button.get_attribute("aria-label") is None
+    assert await delivery_button.get_attribute("aria-expanded") == "false"
+    assert await delivery_panel.get_attribute("hidden") == ""
+    assert await page.locator('[data-testid="shipping-information-dialog"]').count() == 0
+
+    await delivery_button.click()
+
+    assert await delivery_button.get_attribute("aria-expanded") == "true"
+    assert await delivery_panel.is_visible()
+    assert "Standard delivery usually arrives in 3-5 business days after dispatch." in (
+      (await delivery_panel.text_content()) or ""
+    )
+    assert await page.locator('[data-testid="shipping-information-dialog"]').count() == 0
+    assert await page.get_by_role("button", name="Shipping information").is_visible()
+
+  async def assert_seeded_wrong_result(page):
+    await page.get_by_role("link", name="Cart").click()
+    await page.wait_for_url("**/cart")
+
+    delivery_button = page.locator('[data-testid="delivery-estimate-trigger"]')
+    delivery_panel = page.locator('[data-testid="delivery-estimate-panel"]')
+    shipping_trigger = page.locator('[data-testid="shipping-information-trigger"]')
+
+    assert ((await delivery_button.text_content()) or "").strip() == "Delivery estimate"
+    assert await delivery_button.get_attribute("aria-label") is None
+    assert await delivery_button.get_attribute("aria-expanded") == "false"
+    assert await delivery_button.get_attribute("aria-controls") == "delivery-estimate-panel"
+    assert await delivery_panel.get_attribute("hidden") == ""
+    assert not await delivery_panel.is_visible()
+    assert ((await shipping_trigger.text_content()) or "").strip() == "Shipping information"
+
+    await delivery_button.click()
+
+    dialog = page.get_by_role("dialog", name="Shipping information")
+    dialog_by_testid = page.locator('[data-testid="shipping-information-dialog"]')
+    assert await dialog.is_visible()
+    assert await dialog_by_testid.get_attribute("role") == "dialog"
+    assert await dialog_by_testid.get_attribute("aria-modal") == "true"
+    assert (
+      await dialog_by_testid.get_attribute("aria-labelledby")
+    ) == "shipping-information-title"
+    assert (
+      (await page.locator("#shipping-information-title").text_content()) or ""
+    ).strip() == "Shipping information"
+    assert "Standard shipping is calculated during checkout." in (
+      (await dialog.text_content()) or ""
+    )
+    assert await delivery_button.get_attribute("aria-expanded") == "false"
+    assert await delivery_panel.get_attribute("hidden") == ""
+    assert not await delivery_panel.is_visible()
+    assert await page.locator('[data-testid="continue-to-address"]').is_visible()
+
+    await page.get_by_role("button", name="Close").click()
+    assert await page.locator('[data-testid="shipping-information-dialog"]').count() == 0
+    await page.wait_for_function(
+      "() => document.activeElement?.dataset?.testid === 'delivery-estimate-trigger'",
+    )
+
+    await shipping_trigger.click()
+    assert await dialog.is_visible()
+    await page.get_by_role("button", name="Close").click()
+    assert await page.locator('[data-testid="shipping-information-dialog"]').count() == 0
+    await page.wait_for_function(
+      "() => document.activeElement?.dataset?.testid === 'shipping-information-trigger'",
+    )
+
+  for profile in BUTTON_LABEL_WRONG_RESULT_BASELINE_PROFILES:
+    asyncio.run(
+      _with_checkout_page(
+        assert_baseline_delivery_result,
+        profile=profile,
+      )
+    )
+
+  asyncio.run(
+    _with_checkout_page(
+      assert_seeded_wrong_result,
+      profile="checkout-co-sem-089",
+    )
+  )
 
 
 def test_checkout_link_text_case_updates_cart_nav_label_only():

@@ -56,6 +56,10 @@ CHECKOUT_SUPPORT_ORIGIN_GLOBAL = "__ACCESSGRAPH_CHECKOUT_SUPPORT_ORIGIN__"
 CONTROLLED_SUPPORT_LINK_SELECTOR = '[data-testid="support-returns"]'
 CONTROLLED_SUPPORT_DESTINATION_BENCHMARK_STATE_ID = "CO-S008"
 CONTROLLED_SUPPORT_DESTINATION_FOCUSED_STATE = "controlled_support_destination"
+DELIVERY_ESTIMATE_WRONG_RESULT_PROFILE = "checkout-co-sem-089"
+DELIVERY_ESTIMATE_TRIGGER_SELECTOR = '[data-testid="delivery-estimate-trigger"]'
+DELIVERY_ESTIMATE_WRONG_RESULT_BENCHMARK_STATE_ID = "CO-S009"
+DELIVERY_ESTIMATE_WRONG_RESULT_FOCUSED_STATE = "cart_delivery_estimate_shipping_dialog"
 VIEWPORT = {"width": 1280, "height": 720}
 
 VALID_ADDRESS_VALUES = {
@@ -81,6 +85,10 @@ def _is_clean_profile(profile: str | None) -> bool:
 
 def _is_language_switch_profile(profile: str | None) -> bool:
   return profile in LANGUAGE_SWITCH_PROFILES
+
+
+def _requires_delivery_estimate_result_capture(profile: str | None) -> bool:
+  return profile == DELIVERY_ESTIMATE_WRONG_RESULT_PROFILE
 
 
 async def _assert_visible(page: Page, selector: str, message: str) -> None:
@@ -489,6 +497,81 @@ async def _capture_controlled_support_destination(
   )
 
 
+async def _capture_delivery_estimate_wrong_result(
+  page: Page,
+  recorder: FocusedRunRecorder,
+) -> None:
+  await _assert_visible(
+    page,
+    DELIVERY_ESTIMATE_TRIGGER_SELECTOR,
+    "Delivery estimate trigger should be available for focused acquisition",
+  )
+  await _assert_attribute(
+    page,
+    DELIVERY_ESTIMATE_TRIGGER_SELECTOR,
+    "aria-expanded",
+    "false",
+    "Delivery estimate should start collapsed before wrong-result activation",
+  )
+  await _assert_attribute(
+    page,
+    DELIVERY_ESTIMATE_TRIGGER_SELECTOR,
+    "aria-controls",
+    "delivery-estimate-panel",
+    "Delivery estimate trigger should keep its stable control relationship",
+  )
+  delivery_estimate_trigger = await _capture_click_trigger(
+    page,
+    DELIVERY_ESTIMATE_TRIGGER_SELECTOR,
+  )
+  await page.locator(DELIVERY_ESTIMATE_TRIGGER_SELECTOR).click()
+  await _assert_visible(
+    page,
+    '[data-testid="shipping-information-dialog"]',
+    "Delivery estimate activation should open the Shipping information dialog for co-sem-089",
+  )
+  await _assert_attribute(
+    page,
+    '[data-testid="shipping-information-dialog"]',
+    "role",
+    "dialog",
+    "Shipping information dialog role should remain valid",
+  )
+  await _assert_attribute(
+    page,
+    '[data-testid="shipping-information-dialog"]',
+    "aria-modal",
+    "true",
+    "Shipping information dialog modal semantics should remain valid",
+  )
+  await _assert_text(
+    page,
+    "#shipping-information-title",
+    "Shipping information",
+    "Wrong-result destination should be the real Shipping information dialog",
+  )
+
+  await _capture_state(
+    page,
+    recorder,
+    benchmark_state_id=DELIVERY_ESTIMATE_WRONG_RESULT_BENCHMARK_STATE_ID,
+    focused_state_name=DELIVERY_ESTIMATE_WRONG_RESULT_FOCUSED_STATE,
+    action_path=["Products", "Cart", "Delivery estimate"],
+    key_validated_selectors=[
+      '[data-testid="cart-list"]',
+      DELIVERY_ESTIMATE_TRIGGER_SELECTOR,
+      '[data-testid="shipping-information-dialog"]',
+      "#shipping-information-title",
+    ],
+    parent_focused_state_name="cart",
+    transition_text="Activate Delivery estimate",
+    transition_trigger=delivery_estimate_trigger,
+  )
+
+  await page.locator('[data-testid="shipping-information-close"]').click()
+  await page.locator('[data-testid="shipping-information-dialog"]').wait_for(state="detached")
+
+
 async def _run_capture(
   *,
   base_url: str,
@@ -607,6 +690,9 @@ async def _run_capture(
       transition_text="Open cart",
       transition_trigger=open_cart_trigger,
     )
+
+    if _requires_delivery_estimate_result_capture(profile):
+      await _capture_delivery_estimate_wrong_result(page, recorder)
 
     continue_to_address_trigger = await _capture_click_trigger(
       page,

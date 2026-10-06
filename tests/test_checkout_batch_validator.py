@@ -21,6 +21,10 @@ def test_scoreable_profiles_come_from_benchmark_registry():
       if case_number not in removed_profiles
     ),
     "checkout-co-sem-052",
+    "checkout-co-sem-086",
+    "checkout-co-sem-087",
+    "checkout-co-sem-088",
+    "checkout-co-sem-089",
   }
   assert set(profiles) == expected_profiles
   assert "checkout-clean-v1" not in profiles

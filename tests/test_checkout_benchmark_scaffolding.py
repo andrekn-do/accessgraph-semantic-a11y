@@ -289,6 +289,15 @@ IMPLEMENTED_DATASET_CASES = {
     },
     "product_effects": {},
   },
+  "checkout-co-sem-089": {
+    "seed_ids": ["co-sem-089"],
+    "cart_effects": {
+      "cartResultOverrides": {
+        "checkout.cart.deliveryEstimate": "shipping_information_dialog"
+      }
+    },
+    "product_effects": {},
+  },
 }
 IMPLEMENTED_DATASET_PROFILE_IDS = list(IMPLEMENTED_DATASET_CASES)
 IMPLEMENTED_DATASET_SEED_IDS = [
@@ -696,6 +705,8 @@ def test_checkout_subject_inventory_is_unique_and_maps_to_dom_testids():
     "checkout.products.categoryTabs.deskAccessories",
     "checkout.cart.pageHeading",
     "checkout.cart.description",
+    "checkout.cart.deliveryEstimate",
+    "checkout.cart.shippingInformationDialog",
     "checkout.products.deskLamp.image",
     "checkout.products.deskLamp.addButton",
     "checkout.products.notebookSet.addButton",
@@ -799,6 +810,40 @@ def test_registry_describes_stale_payment_form_label_case():
   assert expected_evidence["attributes"]["type"] == "text"
   assert expected_evidence["attributes"]["autocomplete"] == "cc-number"
   assert expected_evidence["attribute_contains"]["label"] == "Street address"
+
+
+def test_registry_describes_wrong_delivery_estimate_result_case():
+  registry = _read_json(REGISTRY)
+  configurations = {
+    configuration["configuration_id"]: configuration
+    for configuration in registry["seeded_configurations"]
+  }
+  variants = {variant["variant_id"]: variant for variant in registry["variants"]}
+
+  variant = variants["co-sem-089"]
+  expected_evidence = variant["expected_evidence"]
+
+  assert configurations["checkout-co-sem-089"]["status"] == "implemented"
+  assert configurations["checkout-co-sem-089"]["seed_ids"] == ["co-sem-089"]
+  assert variant["profile"] == "checkout-co-sem-089"
+  assert variant["candidate_type"] == "button-label-mismatch"
+  assert variant["expected_state"]["benchmark_state_ids"] == ["CO-S002"]
+  assert variant["expected_state"]["routes"] == ["/cart"]
+  assert variant["graph_context_needed"] == "required"
+  assert variant["mutation_targets"] == [
+    {
+      "subject": "checkout.cart.deliveryEstimate",
+      "mutation_property": "activation_result",
+    }
+  ]
+  assert expected_evidence["selector_hint"] == '[data-testid="delivery-estimate-trigger"]'
+  assert expected_evidence["attributes"] == {
+    "tag": "button",
+    "type": "button",
+    "text": "Delivery estimate",
+    "accessible_name": "Delivery estimate",
+  }
+  assert "destination_state_context_v1" in expected_evidence["context"]
 
 
 def test_dataset_manifest_has_no_accepted_batches_or_cases():

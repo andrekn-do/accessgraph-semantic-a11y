@@ -1,5 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import {
+  CHECKOUT_CART_RESULTS,
+  CHECKOUT_CART_TARGETS,
+  getCartResultOverride,
+} from "../benchmark/effects/cartEffects.js";
+import {
   CHECKOUT_LOCAL_LANGUAGE_TARGETS,
   getLocalLangOverride,
 } from "../benchmark/effects/localLanguageEffects.js";
@@ -35,8 +40,14 @@ export function CartPage({
   const [isGiftReceiptEnabled, setIsGiftReceiptEnabled] = useState(false);
   const [isCartSaved, setIsCartSaved] = useState(false);
   const dialogRef = useRef(null);
+  const deliveryEstimateTriggerRef = useRef(null);
   const shippingInfoTriggerRef = useRef(null);
+  const dialogReturnFocusRef = useRef(null);
   const closeButtonRef = useRef(null);
+  const deliveryEstimateResult = getCartResultOverride(
+    cartEffects,
+    CHECKOUT_CART_TARGETS.deliveryEstimate,
+  );
 
   useEffect(() => {
     if (!isShippingDialogOpen) {
@@ -46,19 +57,33 @@ export function CartPage({
     closeButtonRef.current?.focus({ preventScroll: true });
   }, [isShippingDialogOpen]);
 
-  function openShippingDialog() {
+  function openShippingDialog(returnFocusRef = shippingInfoTriggerRef) {
+    dialogReturnFocusRef.current = returnFocusRef;
     setIsShippingDialogOpen(true);
   }
 
   function closeShippingDialog() {
     setIsShippingDialogOpen(false);
     window.setTimeout(() => {
-      shippingInfoTriggerRef.current?.focus({ preventScroll: true });
+      const focusRef = dialogReturnFocusRef.current ?? shippingInfoTriggerRef;
+      focusRef.current?.focus({ preventScroll: true });
     }, 0);
   }
 
   function toggleDeliveryEstimate() {
     setIsDeliveryEstimateOpen((currentState) => !currentState);
+  }
+
+  function handleDeliveryEstimateActivation() {
+    if (
+      deliveryEstimateResult === CHECKOUT_CART_RESULTS.shippingInformationDialog
+    ) {
+      setIsDeliveryEstimateOpen(false);
+      openShippingDialog(deliveryEstimateTriggerRef);
+      return;
+    }
+
+    toggleDeliveryEstimate();
   }
 
   function toggleGiftReceipt() {
@@ -204,11 +229,12 @@ export function CartPage({
             </div>
           </div>
           <button
+            ref={deliveryEstimateTriggerRef}
             type="button"
             className="secondary-action checkout-action"
             aria-controls="delivery-estimate-panel"
             data-testid="delivery-estimate-trigger"
-            onClick={toggleDeliveryEstimate}
+            onClick={handleDeliveryEstimateActivation}
             {...deliveryEstimateState}
           >
             {deliveryEstimateCopy.trigger ?? "Delivery estimate"}
@@ -229,7 +255,7 @@ export function CartPage({
             type="button"
             className="secondary-action checkout-action"
             data-testid="shipping-information-trigger"
-            onClick={openShippingDialog}
+            onClick={() => openShippingDialog(shippingInfoTriggerRef)}
           >
             {shippingInformationCopy.trigger ?? "Shipping information"}
           </button>

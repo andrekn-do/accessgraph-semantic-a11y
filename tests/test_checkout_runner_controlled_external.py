@@ -224,6 +224,175 @@ def test_controlled_support_destination_capture_profile_membership_is_narrow():
   )
 
 
+def test_co_sem_089_profile_captures_delivery_estimate_wrong_result(tmp_path):
+  pytest.importorskip("playwright.async_api")
+  from scripts.benchmarks.checkout import runner as checkout_runner
+
+  _require_vite_preview()
+
+  vite_server: subprocess.Popen[str] | None = None
+  try:
+    vite_port = _find_free_port()
+    vite_server = checkout_runner._start_vite_preview(port=vite_port)
+    base_url = f"http://127.0.0.1:{vite_port}"
+    _wait_for_url(f"{base_url}/products", timeout_seconds=20)
+
+    opt_in_run = tmp_path / "delivery_wrong_result"
+    opt_in_manifest = asyncio.run(
+      checkout_runner._run_capture(
+        base_url=base_url,
+        run_dir=opt_in_run,
+        profile="checkout-co-sem-089",
+        capture_controlled_support_destination=False,
+      )
+    )
+
+    default_run = tmp_path / "default"
+    default_manifest = asyncio.run(
+      checkout_runner._run_capture(
+        base_url=base_url,
+        run_dir=default_run,
+        profile=None,
+        capture_controlled_support_destination=False,
+      )
+    )
+  finally:
+    if vite_server is not None:
+      checkout_runner._stop_process(vite_server)
+
+  assert [state["focused_state_name"] for state in opt_in_manifest["states"]] == [
+    "products",
+    "cart",
+    checkout_runner.DELIVERY_ESTIMATE_WRONG_RESULT_FOCUSED_STATE,
+    "address",
+    "payment",
+    "review",
+  ]
+  assert opt_in_manifest["state_count"] == 6
+  assert opt_in_manifest["transition_count"] == 5
+
+  cart_state = _state_by_focused_name(opt_in_manifest, "cart")
+  destination_state = _state_by_focused_name(
+    opt_in_manifest,
+    checkout_runner.DELIVERY_ESTIMATE_WRONG_RESULT_FOCUSED_STATE,
+  )
+  assert (
+    destination_state["benchmark_state_id"]
+    == checkout_runner.DELIVERY_ESTIMATE_WRONG_RESULT_BENCHMARK_STATE_ID
+  )
+  assert destination_state["parent_state_id"] == cart_state["state_id"]
+
+  transitions = _read_json(opt_in_run / "transitions.json")
+  delivery_edge = _single(
+    edge
+    for edge in transitions
+    if edge["from"] == cart_state["state_id"]
+    and edge["to"] == destination_state["state_id"]
+  )
+  trigger = delivery_edge["action"]["primary_trigger"]
+  assert trigger["selector"] == checkout_runner.DELIVERY_ESTIMATE_TRIGGER_SELECTOR
+  assert trigger["data_testid"] == "delivery-estimate-trigger"
+  assert trigger["tag_name"] == "button"
+  assert trigger["button_type"] == "button"
+  assert trigger["text"] == "Delivery estimate"
+  assert trigger["accessible_name"] == "Delivery estimate"
+
+  destination_dir = opt_in_run / "states" / destination_state["state_id"]
+  metadata = _read_json(destination_dir / "metadata.json")
+  accessibility_context = _read_json(destination_dir / "accessibility_context.json")
+  assert metadata["route"] == "/cart"
+  assert metadata["parent_state"] == cart_state["state_id"]
+  assert metadata["focused_acquisition"]["focused_state_name"] == (
+    checkout_runner.DELIVERY_ESTIMATE_WRONG_RESULT_FOCUSED_STATE
+  )
+  assert any(
+    heading.get("text") == "Shipping information"
+    for heading in accessibility_context["headings"]
+  )
+  assert any(
+    button.get("text") == "Close"
+    for button in accessibility_context["buttons"]
+  )
+
+  summary = build_semantic_candidates(
+    opt_in_run,
+    candidate_types=["button-label-mismatch"],
+  )
+  records = _read_jsonl(summary.output_dir / "candidates.jsonl")
+  delivery_candidate = _single(
+    record
+    for record in records
+    if record["state_id"] == cart_state["state_id"]
+    and record["evidence"]["supporting"]["button_action_context_v1"][
+      "action_evidence"
+    ]["data_testid"]
+    == "delivery-estimate-trigger"
+  )
+  button = delivery_candidate["evidence"]["primary"]["button"]
+  assert button["text"] == "Delivery estimate"
+  assert button["accessible_name"] == "Delivery estimate"
+  assert button["aria_label"] is None
+  supporting = delivery_candidate["evidence"]["supporting"]
+
+  destination_context = supporting["destination_state_context_v1"]
+  assert destination_context["source_state_id"] == cart_state["state_id"]
+  assert destination_context["match_basis"] == ["data_testid"]
+  assert destination_context["match_count"] == 1
+  captured_destination = destination_context["destinations"][0]
+  assert captured_destination["target_state_id"] == destination_state["state_id"]
+  assert captured_destination["target_route"] == "/cart"
+  assert captured_destination["trigger"]["data_testid"] == "delivery-estimate-trigger"
+  assert captured_destination["trigger"]["text"] == "Delivery estimate"
+  assert captured_destination["trigger"]["accessible_name"] == "Delivery estimate"
+
+  action_evidence = supporting["button_action_context_v1"]["action_evidence"]
+  assert action_evidence["matched_outgoing_transition"]["from_state"] == (
+    cart_state["state_id"]
+  )
+  assert action_evidence["matched_outgoing_transition"]["to_state"] == (
+    destination_state["state_id"]
+  )
+  assert action_evidence["matched_outgoing_transition"]["trigger"]["data_testid"] == (
+    "delivery-estimate-trigger"
+  )
+  assert any(
+    heading == "Shipping information"
+    for heading in action_evidence["result_state_context"]["headings"]
+  )
+
+  assert [
+    state["focused_state_name"]
+    for state in default_manifest["states"]
+  ] == ["products", "cart", "address", "payment", "review"]
+  assert default_manifest["state_count"] == 5
+  assert default_manifest["transition_count"] == 4
+  default_transitions = _read_json(default_run / "transitions.json")
+  assert not any(
+    edge.get("action", {}).get("primary_trigger", {}).get("data_testid")
+    == "delivery-estimate-trigger"
+    for edge in default_transitions
+  )
+
+
+def test_delivery_estimate_wrong_result_capture_profile_membership_is_narrow():
+  from scripts.benchmarks.checkout import runner as checkout_runner
+
+  assert checkout_runner._requires_delivery_estimate_result_capture(
+    "checkout-co-sem-089"
+  )
+  for profile in (
+    None,
+    "checkout-clean-v1",
+    "checkout-co-sem-028",
+    "checkout-co-sem-029",
+    "checkout-co-sem-031",
+    "checkout-co-sem-032",
+    "checkout-co-sem-035",
+    "checkout-co-sem-088",
+  ):
+    assert not checkout_runner._requires_delivery_estimate_result_capture(profile)
+
+
 def _require_vite_preview() -> None:
   vite_bin = CHECKOUT_DIR / "node_modules" / "vite" / "bin" / "vite.js"
   if not vite_bin.exists():

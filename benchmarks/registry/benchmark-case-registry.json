@@ -2361,6 +2361,65 @@
                                                }
                                            ],
                         "validation_approach":  "Run the Checkout co-sem-088 focused acquisition through Address to Payment, inspect form-control evidence on the Payment state, build form-label-mismatch candidates, and match the Card number control candidate with id payment-cardNumber, name cardNumber, autocomplete cc-number, and label containing Street address."
+                    },
+                    {
+                        "variant_id":  "co-sem-089",
+                        "seeded_behavior":  "On the Cart route, keep the Delivery estimate button labelled Delivery estimate with valid button semantics, but route its activation to the existing Shipping information dialog instead of the delivery-estimate panel.",
+                        "expected_candidate":  {
+                                                   "candidate_type":  "button-label-mismatch",
+                                                   "selection_reason":  "visible_button_with_label_and_context_evidence",
+                                                   "type":  "button-label-mismatch",
+                                                   "selector_hint":  "[data-testid=\"delivery-estimate-trigger\"]",
+                                                   "visible_text":  "Delivery estimate",
+                                                   "accessible_name":  "Delivery estimate",
+                                                   "destination_heading":  "Shipping information"
+                                               },
+                        "baseline_behavior":  "On the Cart route, Delivery estimate expands the delivery-estimate panel with timing text, while Shipping information separately opens its own dialog.",
+                        "risk_subjectivity":  "medium",
+                        "profile":  "checkout-co-sem-089",
+                        "expected_human_judgment":  "violation",
+                        "graph_context_needed":  "required",
+                        "expected_evidence":  {
+                                                  "bucket":  "buttons",
+                                                  "selector_hint":  "[data-testid=\"delivery-estimate-trigger\"]",
+                                                  "attributes":  {
+                                                                     "tag":  "button",
+                                                                     "type":  "button",
+                                                                     "text":  "Delivery estimate",
+                                                                     "accessible_name":  "Delivery estimate"
+                                                                 },
+                                                  "primary_evidence_key":  "button",
+                                                  "context":  {
+                                                                  "route":  "/cart",
+                                                                  "document_title":  "Cart | Brightlane Checkout",
+                                                                  "source_purpose":  "Delivery estimate is the source control.",
+                                                                  "destination_state_context_v1":  "The matched outgoing transition destination is a saved Cart state with the Shipping information dialog title and body visible."
+                                                              }
+                                              },
+                        "app":  "checkout-flow",
+                        "workflow_state":  "CO-S002 /cart Cart",
+                        "mutation_targets":  [
+                                                 {
+                                                     "subject":  "checkout.cart.deliveryEstimate",
+                                                     "mutation_property":  "activation_result"
+                                                 }
+                                             ],
+                        "candidate_type":  "button-label-mismatch",
+                        "expected_state":  {
+                                               "benchmark_state_ids":  [
+                                                                           "CO-S002"
+                                                                       ],
+                                               "routes":  [
+                                                              "/cart"
+                                                          ]
+                                           },
+                        "wcag_wai_basis":  [
+                                               {
+                                                   "url":  "https://www.w3.org/WAI/WCAG22/Understanding/headings-and-labels",
+                                                   "criterion":  "2.4.6 Headings and Labels"
+                                               }
+                                           ],
+                        "validation_approach":  "Run the Checkout co-sem-089 focused acquisition, inspect the Delivery estimate button candidate on the source Cart state, and confirm its neutral matched transition and destination-state context point to the saved Shipping information dialog result."
                     }
                 ],
     "description":  "Developer fixture registry for the standalone Checkout benchmark foundation. These pilot fixtures are not accepted dataset cases.",
@@ -2956,6 +3015,22 @@
                                       "individual_seed_activation_role":  "debugging_and_focused_validation",
                                       "seed_ids":  [
                                                        "co-sem-088"
+                                                   ],
+                                      "intended_use":  "implemented_dataset_case_not_accepted",
+                                      "preserves_workflow_routes":  true,
+                                      "app":  "checkout-flow",
+                                      "status":  "implemented",
+                                      "planned_seed_count":  1
+                                  },
+                                  {
+                                      "desired_activation":  "benchmark_runner_profile",
+                                      "current_activation_status":  "focused_runner_runtime_profile_injection_supported",
+                                      "description":  "Single-case Checkout profile for implemented dataset case co-sem-089.",
+                                      "configuration_id":  "checkout-co-sem-089",
+                                      "baseline_configuration":  "clean",
+                                      "individual_seed_activation_role":  "debugging_and_focused_validation",
+                                      "seed_ids":  [
+                                                       "co-sem-089"
                                                    ],
                                       "intended_use":  "implemented_dataset_case_not_accepted",
                                       "preserves_workflow_routes":  true,
