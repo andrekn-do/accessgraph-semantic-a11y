@@ -1,4 +1,5 @@
-import { NAV_ITEMS } from "../utils/routes.js";
+import { NAV_ITEMS, getRouteId } from "../utils/routes.js";
+import { getAriaCurrentOverride } from "../benchmark/effects/ariaStateEffects.js";
 import {
   CHECKOUT_LANDMARK_TARGETS,
   getLandmarkAccessibleNameOverride,
@@ -9,6 +10,7 @@ import {
 } from "../benchmark/effects/linkEffects.js";
 
 export function AppNav({
+  ariaStateEffects = {},
   currentPath,
   landmarkEffects = {},
   linkEffects = {},
@@ -22,6 +24,7 @@ export function AppNav({
     ) ??
     navCopy.ariaLabel ??
     "Checkout routes";
+  const routeId = getRouteId(currentPath);
 
   return (
     <nav className="app-nav" aria-label={navAccessibleName}>
@@ -36,13 +39,24 @@ export function AppNav({
             getLinkTextOverride(linkEffects, item.subjectId) ??
             navCopy[item.id] ??
             item.label;
+          const ariaCurrentOverride = getAriaCurrentOverride(
+            ariaStateEffects,
+            item.subjectId,
+            routeId,
+          );
+          const ariaCurrent =
+            ariaCurrentOverride !== undefined
+              ? ariaCurrentOverride
+              : isCurrent
+                ? "page"
+                : undefined;
 
           return (
             <li key={item.id}>
               <a
                 className={isCurrent ? "nav-link active" : "nav-link"}
                 href={item.path}
-                aria-current={isCurrent ? "page" : undefined}
+                aria-current={ariaCurrent ?? undefined}
                 aria-label={accessibleName}
                 data-testid={item.testId}
                 onClick={(event) => {

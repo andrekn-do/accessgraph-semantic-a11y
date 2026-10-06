@@ -549,6 +549,133 @@ def test_widget_candidate_keeps_same_state_controlled_content_without_transition
   assert "destination_state_context_v1" not in supporting
 
 
+def test_aria_state_candidate_includes_generic_aria_current_context(tmp_path):
+  payload = _semantic_payload_for_page(
+    state_id="state_0000",
+    url="https://example.com/section-b",
+    title="Section B | Example",
+    body_text_sample="Section B content Navigation Section A Section B",
+    heading_text="Section B",
+  )
+  current_link = _element(
+    "e_section_a_link",
+    tag="a",
+    selector='a[data-testid="section-a"]',
+    text="Section A",
+    raw_html=(
+      '<a href="/section-a" data-testid="section-a" '
+      'aria-current="page">Section A</a>'
+    ),
+  )
+  current_link["href"] = "/section-a"
+  peer_link = _element(
+    "e_section_b_link",
+    tag="a",
+    selector='a[data-testid="section-b"]',
+    text="Section B",
+    raw_html='<a href="/section-b" data-testid="section-b">Section B</a>',
+  )
+  peer_link["href"] = "/section-b"
+  payload["links"] = [current_link, peer_link]
+  run_dir = _make_run(tmp_path)
+  _write_state(run_dir, "state_0000", accessibility_context=payload)
+  _write_graph(run_dir, ["state_0000"])
+
+  summary = build_semantic_candidates(run_dir, candidate_types=["aria-state-mismatch"])
+  records = _read_jsonl(summary.output_dir / "candidates.jsonl")
+
+  assert len(records) == 1
+  primary = records[0]["evidence"]["primary"]["aria_state"]
+  assert primary["bucket"] == "links"
+  assert primary["selector"] == 'a[data-testid="section-a"]'
+  assert primary["text"] == "Section A"
+  assert primary["accessible_name"] == "Section A"
+  assert primary["href"] == "/section-a"
+  assert primary["state_attributes"] == {"aria_current": "page"}
+  assert "expected_current" not in primary
+
+  context = records[0]["evidence"]["supporting"]["aria_state_context_v1"]
+  current_context = context["current_item_context"]
+  assert current_context["page"]["url"] == "https://example.com/section-b"
+  assert current_context["headings"][0]["text"] == "Section B"
+  assert current_context["current_item"]["href"] == "/section-a"
+  assert current_context["current_item"]["state_attributes"] == {
+    "aria_current": "page"
+  }
+  assert current_context["peer_items"] == [
+    {
+      "bucket": "links",
+      "element_id": "e_section_b_link",
+      "tag": "a",
+      "role": None,
+      "selector": 'a[data-testid="section-b"]',
+      "text": "Section B",
+      "accessible_name": "Section B",
+      "href": "/section-b",
+      "state_attributes": {},
+    }
+  ]
+
+
+def test_aria_state_candidate_keeps_legacy_state_attribute_support(tmp_path):
+  payload = _semantic_payload_for_page(
+    state_id="state_0000",
+    url="https://example.com/widgets",
+    title="Widgets | Example",
+    body_text_sample="Widgets Details Profile Save Alerts",
+    heading_text="Widgets",
+  )
+  expanded = _element(
+    "e_disclosure",
+    tag="button",
+    selector="button#details",
+    text="Details",
+    raw_html='<button id="details" aria-expanded="false">Details</button>',
+  )
+  selected = _element(
+    "e_tab",
+    tag="button",
+    selector="button#profile",
+    text="Profile",
+    raw_html='<button id="profile" role="tab" aria-selected="true">Profile</button>',
+  )
+  selected["role"] = "tab"
+  checked = _element(
+    "e_switch",
+    tag="button",
+    selector="button#alerts",
+    text="Alerts",
+    raw_html='<button id="alerts" role="switch" aria-checked="false">Alerts</button>',
+  )
+  checked["role"] = "switch"
+  pressed = _element(
+    "e_toggle",
+    tag="button",
+    selector="button#save",
+    text="Save",
+    raw_html='<button id="save" aria-pressed="true">Save</button>',
+  )
+  payload["buttons"] = [expanded, selected, checked, pressed]
+  run_dir = _make_run(tmp_path)
+  _write_state(run_dir, "state_0000", accessibility_context=payload)
+  _write_graph(run_dir, ["state_0000"])
+
+  summary = build_semantic_candidates(run_dir, candidate_types=["aria-state-mismatch"])
+  records = _read_jsonl(summary.output_dir / "candidates.jsonl")
+
+  state_attributes = {
+    record["evidence"]["primary"]["aria_state"]["selector"]:
+    record["evidence"]["primary"]["aria_state"]["state_attributes"]
+    for record in records
+  }
+  assert state_attributes == {
+    "button#details": {"aria_expanded": "false"},
+    "button#profile": {"aria_selected": "true"},
+    "button#alerts": {"aria_checked": "false"},
+    "button#save": {"aria_pressed": "true"},
+  }
+
+
 def _make_run(tmp_path: Path) -> Path:
   run_dir = tmp_path / "20260429_120000"
   run_dir.mkdir()

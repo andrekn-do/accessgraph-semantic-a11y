@@ -26,6 +26,7 @@ def test_scoreable_profiles_come_from_benchmark_registry():
     "checkout-co-sem-087",
     "checkout-co-sem-088",
     "checkout-co-sem-089",
+    "checkout-co-sem-090",
   }
   assert set(profiles) == expected_profiles
   assert "checkout-clean-v1" not in profiles

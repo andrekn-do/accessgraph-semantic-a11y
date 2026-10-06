@@ -2474,6 +2474,72 @@
                                                }
                                            ],
                         "validation_approach":  "Run the Checkout co-sem-089 focused acquisition, inspect the Delivery estimate button candidate on the source Cart state, and confirm its neutral matched transition and destination-state context point to the saved Shipping information dialog result."
+                    },
+                    {
+                        "variant_id":  "co-sem-090",
+                        "seeded_behavior":  "After navigating from Products to Cart, keep the route, visible Cart heading, nav link text, hrefs, DOM order, and active styling unchanged, but leave aria-current=\"page\" on the Products nav link and omit aria-current from the Cart nav link.",
+                        "expected_candidate":  {
+                                                   "candidate_type":  "aria-state-mismatch",
+                                                   "selection_reason":  "element_with_observable_aria_state_attribute",
+                                                   "type":  "aria-state-mismatch",
+                                                   "selector_hint":  "[data-testid=\"nav-products\"]",
+                                                   "text":  "Products",
+                                                   "href":  "/products",
+                                                   "declared_state":  {
+                                                                          "aria_current":  "page"
+                                                                      }
+                                               },
+                        "baseline_behavior":  "On the Cart route, the Cart nav link has aria-current=\"page\" and the Products nav link has no aria-current.",
+                        "risk_subjectivity":  "medium",
+                        "profile":  "checkout-co-sem-090",
+                        "expected_human_judgment":  "violation",
+                        "graph_context_needed":  "not_required",
+                        "expected_evidence":  {
+                                                  "bucket":  "links",
+                                                  "selector_hint":  "[data-testid=\"nav-products\"]",
+                                                  "attributes":  {
+                                                                     "tag":  "a",
+                                                                     "text":  "Products",
+                                                                     "accessible_name":  "Products",
+                                                                     "href":  "/products"
+                                                                 },
+                                                  "primary_evidence_key":  "aria_state",
+                                                  "context":  {
+                                                                  "route":  "/cart",
+                                                                  "document_title":  "Cart | Brightlane Checkout",
+                                                                  "declared_state":  "Products link carries aria-current page.",
+                                                                  "current_page_evidence":  "The route URL, document title, visible Cart h1, and Cart page content identify Cart as the current page.",
+                                                                  "peer_navigation_evidence":  "The Cart nav link remains labelled Cart with href /cart and has no aria-current."
+                                                              }
+                                              },
+                        "app":  "checkout-flow",
+                        "workflow_state":  "CO-S002 /cart Cart",
+                        "mutation_targets":  [
+                                                 {
+                                                     "subject":  "checkout.navigation.products",
+                                                     "mutation_property":  "aria_current"
+                                                 },
+                                                 {
+                                                     "subject":  "checkout.navigation.cart",
+                                                     "mutation_property":  "aria_current"
+                                                 }
+                                             ],
+                        "candidate_type":  "aria-state-mismatch",
+                        "expected_state":  {
+                                               "benchmark_state_ids":  [
+                                                                           "CO-S002"
+                                                                       ],
+                                               "routes":  [
+                                                              "/cart"
+                                                          ]
+                                           },
+                        "wcag_wai_basis":  [
+                                               {
+                                                   "url":  "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value",
+                                                   "criterion":  "4.1.2 Name, Role, Value"
+                                               }
+                                           ],
+                        "validation_approach":  "Run the Checkout co-sem-090 focused acquisition, inspect aria-state evidence on the Cart state, build aria-state-mismatch candidates, and match the Products nav link candidate with href /products, declared aria-current page, route /cart, visible Cart heading/content, and Cart peer link not current."
                     }
                 ],
     "description":  "Developer fixture registry for the standalone Checkout benchmark foundation. These pilot fixtures are not accepted dataset cases.",
@@ -3101,6 +3167,22 @@
                                       "individual_seed_activation_role":  "debugging_and_focused_validation",
                                       "seed_ids":  [
                                                        "co-sem-089"
+                                                   ],
+                                      "intended_use":  "implemented_dataset_case_not_accepted",
+                                      "preserves_workflow_routes":  true,
+                                      "app":  "checkout-flow",
+                                      "status":  "implemented",
+                                      "planned_seed_count":  1
+                                  },
+                                  {
+                                      "desired_activation":  "benchmark_runner_profile",
+                                      "current_activation_status":  "focused_runner_runtime_profile_injection_supported",
+                                      "description":  "Single-case Checkout profile for implemented dataset case co-sem-090.",
+                                      "configuration_id":  "checkout-co-sem-090",
+                                      "baseline_configuration":  "clean",
+                                      "individual_seed_activation_role":  "debugging_and_focused_validation",
+                                      "seed_ids":  [
+                                                       "co-sem-090"
                                                    ],
                                       "intended_use":  "implemented_dataset_case_not_accepted",
                                       "preserves_workflow_routes":  true,

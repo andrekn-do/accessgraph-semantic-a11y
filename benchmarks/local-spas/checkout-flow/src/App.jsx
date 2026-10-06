@@ -17,6 +17,7 @@ import {
   resolveAppEffects,
   resolveRootLangForRoute,
 } from "./benchmark/effects/appEffects.js";
+import { resolveAriaStateEffects } from "./benchmark/effects/ariaStateEffects.js";
 import { resolveButtonEffects } from "./benchmark/effects/buttonEffects.js";
 import { resolveCartEffects } from "./benchmark/effects/cartEffects.js";
 import { resolveFormLabelEffects } from "./benchmark/effects/formLabelEffects.js";
@@ -66,6 +67,10 @@ export default function App() {
   const lineItems = useMemo(() => getCartLineItems(cartItems), [cartItems]);
   const activeSeeds = useMemo(() => getActiveSeeds(), []);
   const appEffects = useMemo(() => resolveAppEffects(activeSeeds), [activeSeeds]);
+  const ariaStateEffects = useMemo(
+    () => resolveAriaStateEffects(activeSeeds),
+    [activeSeeds],
+  );
   const buttonEffects = useMemo(
     () => resolveButtonEffects(activeSeeds),
     [activeSeeds],
@@ -343,6 +348,7 @@ export default function App() {
           </p>
         </div>
         <AppNav
+          ariaStateEffects={ariaStateEffects}
           currentPath={currentPath}
           landmarkEffects={landmarkEffects}
           linkEffects={linkEffects}

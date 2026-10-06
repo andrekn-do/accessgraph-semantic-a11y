@@ -39,6 +39,7 @@ export const CHECKOUT_BENCHMARK_SEEDS = Object.freeze({
   addressEmailLabelFullName: "co-sem-087",
   paymentCardNumberLabelStreetAddress: "co-sem-088",
   cartDeliveryEstimateOpensShippingInformation: "co-sem-089",
+  productsNavCurrentOnCart: "co-sem-090",
 });
 
 export const CHECKOUT_BENCHMARK_SEED_IDS = Object.freeze(

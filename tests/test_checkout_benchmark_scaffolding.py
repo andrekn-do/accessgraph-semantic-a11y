@@ -307,6 +307,16 @@ IMPLEMENTED_DATASET_CASES = {
     },
     "product_effects": {},
   },
+  "checkout-co-sem-090": {
+    "seed_ids": ["co-sem-090"],
+    "aria_state_effects": {
+      "ariaCurrentOverrides": {
+        "checkout.navigation.products": {"cart": "page"},
+        "checkout.navigation.cart": {"cart": None},
+      }
+    },
+    "product_effects": {},
+  },
 }
 IMPLEMENTED_DATASET_PROFILE_IDS = list(IMPLEMENTED_DATASET_CASES)
 IMPLEMENTED_DATASET_SEED_IDS = [
@@ -363,6 +373,7 @@ def _node_payload() -> dict:
     const profiles = await import({json.dumps((CHECKOUT_SRC_ROOT / "benchmark" / "profiles.js").as_uri())});
     const appEffects = await import({json.dumps((CHECKOUT_SRC_ROOT / "benchmark" / "effects" / "appEffects.js").as_uri())});
     const addressEffects = await import({json.dumps((CHECKOUT_SRC_ROOT / "benchmark" / "effects" / "addressEffects.js").as_uri())});
+    const ariaStateEffects = await import({json.dumps((CHECKOUT_SRC_ROOT / "benchmark" / "effects" / "ariaStateEffects.js").as_uri())});
     const buttonEffects = await import({json.dumps((CHECKOUT_SRC_ROOT / "benchmark" / "effects" / "buttonEffects.js").as_uri())});
     const cartEffects = await import({json.dumps((CHECKOUT_SRC_ROOT / "benchmark" / "effects" / "cartEffects.js").as_uri())});
     const formLabelEffects = await import({json.dumps((CHECKOUT_SRC_ROOT / "benchmark" / "effects" / "formLabelEffects.js").as_uri())});
@@ -380,6 +391,7 @@ def _node_payload() -> dict:
     const effectsForSeeds = (activeSeeds) => ({{
       appEffects: appEffects.resolveAppEffects(activeSeeds),
       addressEffects: addressEffects.resolveAddressEffects(activeSeeds),
+      ariaStateEffects: ariaStateEffects.resolveAriaStateEffects(activeSeeds),
       buttonEffects: buttonEffects.resolveButtonEffects(activeSeeds),
       cartEffects: cartEffects.resolveCartEffects(activeSeeds),
       formLabelEffects: formLabelEffects.resolveFormLabelEffects(activeSeeds),
@@ -433,6 +445,7 @@ def _node_payload() -> dict:
       ),
       pilotLocalLanguageEffects: localLanguageEffects.resolveLocalLanguageEffects(pilotActiveSeeds),
       noProfileAddressEffects: addressEffects.resolveAddressEffects(profiles.getActiveSeeds()),
+      noProfileAriaStateEffects: ariaStateEffects.resolveAriaStateEffects(profiles.getActiveSeeds()),
       noProfileButtonEffects: buttonEffects.resolveButtonEffects(profiles.getActiveSeeds()),
       noProfileCartEffects: cartEffects.resolveCartEffects(profiles.getActiveSeeds()),
       noProfileFormLabelEffects: formLabelEffects.resolveFormLabelEffects(profiles.getActiveSeeds()),
@@ -441,6 +454,9 @@ def _node_payload() -> dict:
       noProfileLinkEffects: linkEffects.resolveLinkEffects(profiles.getActiveSeeds()),
       noProfilePageTitleEffects: pageTitleEffects.resolvePageTitleEffects(profiles.getActiveSeeds()),
       cleanAddressEffects: addressEffects.resolveAddressEffects(
+        profiles.getActiveSeeds(profiles.CHECKOUT_CLEAN_PROFILE)
+      ),
+      cleanAriaStateEffects: ariaStateEffects.resolveAriaStateEffects(
         profiles.getActiveSeeds(profiles.CHECKOUT_CLEAN_PROFILE)
       ),
       cleanButtonEffects: buttonEffects.resolveButtonEffects(
@@ -467,6 +483,9 @@ def _node_payload() -> dict:
       unknownAddressEffects: addressEffects.resolveAddressEffects(
         profiles.getActiveSeeds("checkout-unknown-profile")
       ),
+      unknownAriaStateEffects: ariaStateEffects.resolveAriaStateEffects(
+        profiles.getActiveSeeds("checkout-unknown-profile")
+      ),
       unknownButtonEffects: buttonEffects.resolveButtonEffects(
         profiles.getActiveSeeds("checkout-unknown-profile")
       ),
@@ -489,6 +508,7 @@ def _node_payload() -> dict:
         profiles.getActiveSeeds("checkout-unknown-profile")
       ),
       pilotAddressEffects: addressEffects.resolveAddressEffects(pilotActiveSeeds),
+      pilotAriaStateEffects: ariaStateEffects.resolveAriaStateEffects(pilotActiveSeeds),
       pilotButtonEffects: buttonEffects.resolveButtonEffects(pilotActiveSeeds),
       pilotCartEffects: cartEffects.resolveCartEffects(pilotActiveSeeds),
       pilotFormLabelEffects: formLabelEffects.resolveFormLabelEffects(pilotActiveSeeds),
@@ -648,6 +668,10 @@ def test_effect_resolvers_keep_clean_and_unknown_profiles_unmutated():
   assert payload["cleanLocalLanguageEffects"] == {}
   assert payload["unknownLocalLanguageEffects"] == {}
   assert payload["pilotAddressEffects"] == {"streetAutocomplete": "email"}
+  assert payload["noProfileAriaStateEffects"] == {}
+  assert payload["cleanAriaStateEffects"] == {}
+  assert payload["unknownAriaStateEffects"] == {}
+  assert payload["pilotAriaStateEffects"] == {}
   assert payload["pilotButtonEffects"] == {}
   assert payload["pilotCartEffects"] == {}
   assert payload["pilotFormLabelEffects"] == {}
@@ -670,6 +694,10 @@ def test_effect_resolvers_keep_clean_and_unknown_profiles_unmutated():
       default_app_effects,
     )
     assert profile_payload["addressEffects"] == {}
+    assert profile_payload["ariaStateEffects"] == expected_case.get(
+      "aria_state_effects",
+      {},
+    )
     assert profile_payload["buttonEffects"] == expected_case.get(
       "button_effects",
       {},
@@ -872,6 +900,47 @@ def test_registry_describes_wrong_delivery_estimate_result_case():
     "accessible_name": "Delivery estimate",
   }
   assert "destination_state_context_v1" in expected_evidence["context"]
+
+
+def test_registry_describes_stale_aria_current_case():
+  registry = _read_json(REGISTRY)
+  configurations = {
+    configuration["configuration_id"]: configuration
+    for configuration in registry["seeded_configurations"]
+  }
+  variants = {variant["variant_id"]: variant for variant in registry["variants"]}
+
+  variant = variants["co-sem-090"]
+  expected_evidence = variant["expected_evidence"]
+
+  assert configurations["checkout-co-sem-090"]["status"] == "implemented"
+  assert configurations["checkout-co-sem-090"]["seed_ids"] == ["co-sem-090"]
+  assert variant["profile"] == "checkout-co-sem-090"
+  assert variant["candidate_type"] == "aria-state-mismatch"
+  assert variant["expected_state"]["benchmark_state_ids"] == ["CO-S002"]
+  assert variant["expected_state"]["routes"] == ["/cart"]
+  assert variant["graph_context_needed"] == "not_required"
+  assert variant["mutation_targets"] == [
+    {
+      "subject": "checkout.navigation.products",
+      "mutation_property": "aria_current",
+    },
+    {
+      "subject": "checkout.navigation.cart",
+      "mutation_property": "aria_current",
+    },
+  ]
+  assert expected_evidence["bucket"] == "links"
+  assert expected_evidence["selector_hint"] == '[data-testid="nav-products"]'
+  assert expected_evidence["primary_evidence_key"] == "aria_state"
+  assert expected_evidence["attributes"] == {
+    "tag": "a",
+    "text": "Products",
+    "accessible_name": "Products",
+    "href": "/products",
+  }
+  assert expected_evidence["context"]["route"] == "/cart"
+  assert "Cart peer link not current" in variant["validation_approach"]
 
 
 def test_registry_describes_stale_payment_page_title_case():

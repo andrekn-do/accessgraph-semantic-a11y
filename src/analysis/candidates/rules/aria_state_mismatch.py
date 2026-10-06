@@ -14,11 +14,12 @@ from ..evidence_helpers import (
 )
 from ..models import RunArtifacts, RunState
 from ..payload import build_candidate_payload
-from .structure_common import compact_page, relationships_for_element
+from .structure_common import compact_headings, compact_page, relationships_for_element
 
 CANDIDATE_TYPE = "aria-state-mismatch"
 ARIA_STATE_CONTEXT_SCHEMA_VERSION = "aria_state_context_v1"
 ARIA_STATE_ATTRIBUTES = (
+  "aria-current",
   "aria-expanded",
   "aria-selected",
   "aria-checked",
@@ -73,7 +74,7 @@ def build_aria_state_mismatch_candidates(
 def _stateful_elements(state: RunState) -> list[tuple[str, dict[str, Any]]]:
   sources: list[tuple[str, dict[str, Any]]] = []
   seen: set[str] = set()
-  for bucket in ("buttons", "form_controls", "focusables", "visual_cues"):
+  for bucket in ("links", "buttons", "form_controls", "focusables", "visual_cues"):
     for item in evidence_items(state, bucket):
       if not _aria_state_attributes(item):
         continue
@@ -116,6 +117,7 @@ def _compact_aria_state_element(
     "text": truncate_text(element.get("text")),
     "accessible_name": truncate_text(element.get("accessible_name")),
     "aria_label": truncate_text(element.get("aria_label")),
+    "href": truncate_text(element.get("href")),
     "state_attributes": attributes,
   }
 
@@ -146,6 +148,7 @@ def _build_aria_state_context(
       "computed_style": element.get("computed_style") if isinstance(element.get("computed_style"), dict) else {},
       "bounding_box": element.get("bounding_box") if isinstance(element.get("bounding_box"), dict) else {},
     },
+    "current_item_context": _current_item_context(state, element, attributes),
     "controlled_targets": _controlled_targets(state, relationships),
     "peer_state_context": _peer_state_context(state, element),
     "local_context": element.get("context") if isinstance(element.get("context"), dict) else {},
@@ -198,7 +201,7 @@ def _peer_state_context(state: RunState, element: dict[str, Any]) -> list[dict[s
   if role not in {"tab", "option", "radio", "checkbox", "switch", "button"}:
     return []
   peers: list[dict[str, object]] = []
-  for bucket in ("buttons", "form_controls", "focusables", "visual_cues"):
+  for bucket in ("links", "buttons", "form_controls", "focusables", "visual_cues"):
     for peer in evidence_items(state, bucket):
       if truncate_text(peer.get("role"), max_length=80).casefold() != role:
         continue
@@ -218,6 +221,80 @@ def _peer_state_context(state: RunState, element: dict[str, Any]) -> list[dict[s
       if len(peers) >= 8:
         return peers
   return peers
+
+
+def _current_item_context(
+  state: RunState,
+  element: dict[str, Any],
+  attributes: dict[str, str],
+) -> dict[str, object]:
+  if "aria_current" not in attributes:
+    return {}
+
+  return {
+    "page": compact_page(state),
+    "headings": compact_headings(state, limit=4),
+    "current_item": _compact_current_item(element, attributes),
+    "peer_items": _current_peer_items(state, element),
+  }
+
+
+def _compact_current_item(
+  element: dict[str, Any],
+  attributes: dict[str, str],
+) -> dict[str, object]:
+  return {
+    "element_id": str(element.get("element_id") or ""),
+    "tag": str(element.get("tag") or ""),
+    "role": element.get("role"),
+    "selector": str(element.get("selector") or ""),
+    "text": truncate_text(element.get("text")),
+    "accessible_name": truncate_text(element.get("accessible_name")),
+    "href": truncate_text(element.get("href")),
+    "state_attributes": attributes,
+  }
+
+
+def _current_peer_items(
+  state: RunState,
+  element: dict[str, Any],
+  *,
+  limit: int = 8,
+) -> list[dict[str, object]]:
+  element_id = str(element.get("element_id") or "")
+  landmark_key = _nearest_landmark_key(element)
+  peers: list[dict[str, object]] = []
+  for bucket in ("links", "buttons", "focusables", "visual_cues"):
+    for peer in evidence_items(state, bucket):
+      if str(peer.get("element_id") or "") == element_id:
+        continue
+      if landmark_key and _nearest_landmark_key(peer) != landmark_key:
+        continue
+      peer_text = first_present_text(peer, ("text", "accessible_name", "aria_label"))
+      if not peer_text:
+        continue
+      peers.append(
+        {
+          "bucket": bucket,
+          "element_id": str(peer.get("element_id") or ""),
+          "tag": str(peer.get("tag") or ""),
+          "role": peer.get("role"),
+          "selector": str(peer.get("selector") or ""),
+          "text": truncate_text(peer.get("text")),
+          "accessible_name": truncate_text(peer.get("accessible_name")),
+          "href": truncate_text(peer.get("href")),
+          "state_attributes": _aria_state_attributes(peer),
+        }
+      )
+      if len(peers) >= limit:
+        return peers
+  return peers
+
+
+def _nearest_landmark_key(element: dict[str, Any]) -> str:
+  structure = element.get("structure") if isinstance(element.get("structure"), dict) else {}
+  landmark = structure.get("nearest_landmark") if isinstance(structure.get("nearest_landmark"), dict) else {}
+  return str(landmark.get("element_id") or landmark.get("selector") or "")
 
 
 def _elements_by_id(state: RunState) -> dict[str, tuple[str, dict[str, Any]]]:

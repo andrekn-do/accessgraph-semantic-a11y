@@ -82,6 +82,13 @@ ADDRESS_FORM_LABEL_BASELINE_PROFILES = (
   "checkout-co-sem-086",
   "checkout-co-sem-088",
 )
+ARIA_CURRENT_BASELINE_PROFILES = (
+  None,
+  "checkout-clean-v1",
+  "checkout-unknown-profile",
+  "checkout-co-sem-006",
+  "checkout-co-sem-089",
+)
 LINK_TEXT_SEEDED_CASES = {
   "checkout-co-sem-020": {
     "visible_text": "Weather forecast",
@@ -1099,6 +1106,62 @@ def test_checkout_link_text_case_updates_cart_nav_label_only():
         profile=profile,
       )
     )
+
+
+def test_checkout_aria_current_stale_navigation_case_updates_current_state_only():
+  async def assert_nav_current_state(page, *, seeded: bool) -> None:
+    products_link = page.locator('[data-testid="nav-products"]')
+    cart_link = page.locator('[data-testid="nav-cart"]')
+
+    assert await page.title() == "Products | Brightlane Checkout"
+    assert await page.locator("h1", has_text="Products").is_visible()
+    assert await page.locator('[data-testid="route-products"]').is_visible()
+    assert ((await products_link.text_content()) or "").strip() == "Products"
+    assert ((await cart_link.text_content()) or "").strip() == "Cart"
+    assert await products_link.get_attribute("href") == "/products"
+    assert await cart_link.get_attribute("href") == "/cart"
+    assert await products_link.get_attribute("aria-label") is None
+    assert await cart_link.get_attribute("aria-label") is None
+    assert await products_link.get_attribute("aria-current") == "page"
+    assert await cart_link.get_attribute("aria-current") is None
+
+    await cart_link.click()
+    await page.wait_for_url("**/cart")
+
+    assert page.url.endswith("/cart")
+    assert await page.title() == "Cart | Brightlane Checkout"
+    assert await page.locator("h1", has_text="Cart").is_visible()
+    assert await page.locator('[data-testid="cart-list"]').is_visible()
+    assert ((await products_link.text_content()) or "").strip() == "Products"
+    assert ((await cart_link.text_content()) or "").strip() == "Cart"
+    assert await products_link.get_attribute("href") == "/products"
+    assert await cart_link.get_attribute("href") == "/cart"
+    assert await products_link.get_attribute("aria-label") is None
+    assert await cart_link.get_attribute("aria-label") is None
+    assert "active" not in ((await products_link.get_attribute("class")) or "").split()
+    assert "active" in ((await cart_link.get_attribute("class")) or "").split()
+
+    if seeded:
+      assert await products_link.get_attribute("aria-current") == "page"
+      assert await cart_link.get_attribute("aria-current") is None
+    else:
+      assert await products_link.get_attribute("aria-current") is None
+      assert await cart_link.get_attribute("aria-current") == "page"
+
+  for profile in ARIA_CURRENT_BASELINE_PROFILES:
+    asyncio.run(
+      _with_checkout_page(
+        lambda page: assert_nav_current_state(page, seeded=False),
+        profile=profile,
+      )
+    )
+
+  asyncio.run(
+    _with_checkout_page(
+      lambda page: assert_nav_current_state(page, seeded=True),
+      profile="checkout-co-sem-090",
+    )
+  )
 
 
 def test_checkout_products_language_switch_updates_copy_and_root_lang():
