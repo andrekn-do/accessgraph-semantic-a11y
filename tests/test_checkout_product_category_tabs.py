@@ -60,6 +60,13 @@ WIDGET_LABEL_BASELINE_PROFILES = (
   "checkout-unknown-profile",
   "checkout-co-sem-006",
 )
+PAGE_TITLE_BASELINE_PROFILES = (
+  None,
+  "checkout-clean-v1",
+  "checkout-unknown-profile",
+  "checkout-co-sem-006",
+  "checkout-co-sem-052",
+)
 FORM_LABEL_BASELINE_PROFILES = (
   None,
   "checkout-clean-v1",
@@ -697,6 +704,70 @@ def test_checkout_form_label_case_updates_address_email_label_only():
         profile=profile,
       )
     )
+
+
+def test_checkout_page_title_stale_after_step_case_updates_payment_title_only():
+  async def assert_payment_title(page, *, expected_payment_title: str):
+    assert await page.title() == "Products | Brightlane Checkout"
+    assert await page.locator("h1", has_text="Products").is_visible()
+
+    await page.get_by_role("link", name="Cart").click()
+    await page.wait_for_url("**/cart")
+    assert await page.title() == "Cart | Brightlane Checkout"
+    assert await page.locator("h1", has_text="Cart").is_visible()
+
+    await page.locator('[data-testid="continue-to-address"]').click()
+    await page.wait_for_url("**/checkout/address")
+    assert await page.title() == "Shipping address | Brightlane Checkout"
+    assert await page.locator("h1", has_text="Shipping address").is_visible()
+
+    await _fill_testid_values(page, VALID_ADDRESS_VALUES)
+    await page.locator('[data-testid="continue-to-payment"]').click()
+    await page.wait_for_url("**/checkout/payment")
+
+    assert page.url.endswith("/checkout/payment")
+    assert await page.title() == expected_payment_title
+    assert await page.locator("h1", has_text="Payment").is_visible()
+    assert await page.get_by_role("heading", name="Payment method").is_visible()
+    assert await page.get_by_role("group", name="Card details").is_visible()
+    assert (
+      await page.locator('[data-testid="checkout-progress-payment"]').get_attribute(
+        "aria-current",
+      )
+    ) == "step"
+
+    expected_labels = {
+      "payment-cardholder": "Cardholder name",
+      "payment-card-number": "Card number",
+      "payment-expiry": "Expiry",
+      "payment-security-code": "Security code",
+    }
+    for test_id, expected_label in expected_labels.items():
+      assert await _label_for_matches_input_id(page, test_id)
+      assert await _label_text_for_testid(page, test_id) == expected_label
+
+    assert await page.locator('[data-testid="continue-to-review"]').is_visible()
+
+  for profile in PAGE_TITLE_BASELINE_PROFILES:
+    asyncio.run(
+      _with_checkout_page(
+        lambda page: assert_payment_title(
+          page,
+          expected_payment_title="Payment | Brightlane Checkout",
+        ),
+        profile=profile,
+      )
+    )
+
+  asyncio.run(
+    _with_checkout_page(
+      lambda page: assert_payment_title(
+        page,
+        expected_payment_title="Shipping address | Brightlane Checkout",
+      ),
+      profile="checkout-co-sem-060",
+    )
+  )
 
 
 def test_checkout_products_exposes_controlled_returns_support_link():

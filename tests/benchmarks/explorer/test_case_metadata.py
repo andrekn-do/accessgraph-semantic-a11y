@@ -8,6 +8,14 @@ import pytest
 from scripts.benchmarks import case_metadata
 
 
+def _planned_non_launchable_case_id() -> str:
+  executable_case_ids = set(case_metadata.load_executable_configurations())
+  for case_id, row in case_metadata.load_tracker_cases().items():
+    if row["status"] == "planned" and case_id not in executable_case_ids:
+      return case_id
+  raise AssertionError("Expected at least one planned non-launchable case")
+
+
 def test_resolve_implemented_checkout_case_uses_registry_profile():
   benchmark_case = case_metadata.resolve_case("co-sem-052")
 
@@ -24,9 +32,10 @@ def test_resolve_implemented_checkout_case_uses_registry_profile():
 
 
 def test_resolve_planned_case_is_not_launchable():
-  benchmark_case = case_metadata.resolve_case("co-sem-060")
+  planned_case_id = _planned_non_launchable_case_id()
+  benchmark_case = case_metadata.resolve_case(planned_case_id)
 
-  assert benchmark_case.case_id == "co-sem-060"
+  assert benchmark_case.case_id == planned_case_id
   assert benchmark_case.status == "planned"
   assert benchmark_case.executable_profile is None
   assert not benchmark_case.is_launchable

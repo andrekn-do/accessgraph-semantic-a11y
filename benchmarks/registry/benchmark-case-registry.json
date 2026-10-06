@@ -2129,6 +2129,60 @@
                         "validation_approach":  "Run the Checkout co-sem-052 focused acquisition, inspect landmark evidence on the Products state, build landmark-purpose candidates, and match the AppNav candidate with native nav tag, aria-label Order totals, computed accessible name Order totals, contained Products and Cart route links, and unchanged route-navigation behavior."
                     },
                     {
+                        "variant_id":  "co-sem-060",
+                        "seeded_behavior":  "After progressing from Address to Payment, keep the Payment route, h1, payment form fields, checkout progress, validation, and focus behavior unchanged, but leave the document title at Shipping address | Brightlane Checkout.",
+                        "expected_candidate":  {
+                                                   "candidate_type":  "page-title-not-descriptive",
+                                                   "selection_reason":  "page_title_with_route_and_content_context",
+                                                   "type":  "page-title-not-descriptive",
+                                                   "title":  "Shipping address | Brightlane Checkout",
+                                                   "route":  "/checkout/payment",
+                                                   "primary_heading":  "Payment"
+                                               },
+                        "baseline_behavior":  "After submitting a valid shipping address, the Payment route has document title Payment | Brightlane Checkout and visible Payment content.",
+                        "risk_subjectivity":  "medium",
+                        "profile":  "checkout-co-sem-060",
+                        "expected_human_judgment":  "violation",
+                        "graph_context_needed":  "helpful_not_required",
+                        "expected_evidence":  {
+                                                  "bucket":  "page",
+                                                  "primary_evidence_key":  "page",
+                                                  "attributes":  {
+                                                                     "title":  "Shipping address | Brightlane Checkout"
+                                                                 },
+                                                  "context":  {
+                                                                  "route":  "/checkout/payment",
+                                                                  "expected_visible_heading":  "Payment",
+                                                                  "expected_payment_context":  "Payment method form with card fields is visible.",
+                                                                  "previous_state_title":  "Shipping address | Brightlane Checkout"
+                                                              }
+                                              },
+                        "app":  "checkout-flow",
+                        "workflow_state":  "CO-S004 /checkout/payment Payment",
+                        "mutation_targets":  [
+                                                 {
+                                                     "subject":  "checkout.page.payment",
+                                                     "mutation_property":  "document_title"
+                                                 }
+                                             ],
+                        "candidate_type":  "page-title-not-descriptive",
+                        "expected_state":  {
+                                               "benchmark_state_ids":  [
+                                                                           "CO-S004"
+                                                                       ],
+                                               "routes":  [
+                                                              "/checkout/payment"
+                                                          ]
+                                           },
+                        "wcag_wai_basis":  [
+                                               {
+                                                   "url":  "https://www.w3.org/WAI/WCAG22/Understanding/page-titled",
+                                                   "criterion":  "2.4.2 Page Titled"
+                                               }
+                                           ],
+                        "validation_approach":  "Run the Checkout co-sem-060 focused acquisition through Address to Payment, inspect page-title evidence on the Payment state, build page-title-not-descriptive candidates, and match the page candidate with title Shipping address | Brightlane Checkout on route /checkout/payment while visible Payment content remains unchanged."
+                    },
+                    {
                         "variant_id":  "co-sem-086",
                         "seeded_behavior":  "On the Payment route, keep the Card number and Security code controls in place with unchanged ids, names, input modes, autocomplete values, validation, and focus order, but swap their visible label text so Card number is labelled Security code and Security code is labelled Card number.",
                         "expected_candidate":  {
@@ -2442,6 +2496,22 @@
                                       "app":  "checkout-flow",
                                       "status":  "implemented_pilot_fixture",
                                       "planned_seed_count":  2
+                                  },
+                                  {
+                                      "desired_activation":  "benchmark_runner_profile",
+                                      "current_activation_status":  "focused_runner_runtime_profile_injection_supported",
+                                      "description":  "Single-case Checkout profile for implemented dataset case co-sem-060.",
+                                      "configuration_id":  "checkout-co-sem-060",
+                                      "baseline_configuration":  "clean",
+                                      "individual_seed_activation_role":  "debugging_and_focused_validation",
+                                      "seed_ids":  [
+                                                       "co-sem-060"
+                                                   ],
+                                      "intended_use":  "implemented_dataset_case_not_accepted",
+                                      "preserves_workflow_routes":  true,
+                                      "app":  "checkout-flow",
+                                      "status":  "implemented",
+                                      "planned_seed_count":  1
                                   },
                                   {
                                       "desired_activation":  "benchmark_runner_profile",

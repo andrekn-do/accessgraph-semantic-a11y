@@ -261,6 +261,15 @@ IMPLEMENTED_DATASET_CASES = {
     },
     "product_effects": {},
   },
+  "checkout-co-sem-060": {
+    "seed_ids": ["co-sem-060"],
+    "page_title_effects": {
+      "pageTitleTextOverrides": {
+        "checkout.page.payment": "Shipping address"
+      }
+    },
+    "product_effects": {},
+  },
   "checkout-co-sem-086": {
     "seed_ids": ["co-sem-086"],
     "form_label_effects": {
@@ -361,6 +370,7 @@ def _node_payload() -> dict:
     const landmarkEffects = await import({json.dumps((CHECKOUT_SRC_ROOT / "benchmark" / "effects" / "landmarkEffects.js").as_uri())});
     const linkEffects = await import({json.dumps((CHECKOUT_SRC_ROOT / "benchmark" / "effects" / "linkEffects.js").as_uri())});
     const localLanguageEffects = await import({json.dumps((CHECKOUT_SRC_ROOT / "benchmark" / "effects" / "localLanguageEffects.js").as_uri())});
+    const pageTitleEffects = await import({json.dumps((CHECKOUT_SRC_ROOT / "benchmark" / "effects" / "pageTitleEffects.js").as_uri())});
     const productsEffects = await import({json.dumps((CHECKOUT_SRC_ROOT / "benchmark" / "effects" / "productsEffects.js").as_uri())});
     const reviewEffects = await import({json.dumps((CHECKOUT_SRC_ROOT / "benchmark" / "effects" / "reviewEffects.js").as_uri())});
     const widgetEffects = await import({json.dumps((CHECKOUT_SRC_ROOT / "benchmark" / "effects" / "widgetEffects.js").as_uri())});
@@ -377,6 +387,7 @@ def _node_payload() -> dict:
       landmarkEffects: landmarkEffects.resolveLandmarkEffects(activeSeeds),
       linkEffects: linkEffects.resolveLinkEffects(activeSeeds),
       localLanguageEffects: localLanguageEffects.resolveLocalLanguageEffects(activeSeeds),
+      pageTitleEffects: pageTitleEffects.resolvePageTitleEffects(activeSeeds),
       productEffects: productsEffects.resolveProductsEffects(activeSeeds),
       reviewEffects: reviewEffects.resolveReviewEffects(activeSeeds),
       widgetEffects: widgetEffects.resolveWidgetEffects(activeSeeds),
@@ -428,6 +439,7 @@ def _node_payload() -> dict:
       noProfileHeadingEffects: headingEffects.resolveHeadingEffects(profiles.getActiveSeeds()),
       noProfileLandmarkEffects: landmarkEffects.resolveLandmarkEffects(profiles.getActiveSeeds()),
       noProfileLinkEffects: linkEffects.resolveLinkEffects(profiles.getActiveSeeds()),
+      noProfilePageTitleEffects: pageTitleEffects.resolvePageTitleEffects(profiles.getActiveSeeds()),
       cleanAddressEffects: addressEffects.resolveAddressEffects(
         profiles.getActiveSeeds(profiles.CHECKOUT_CLEAN_PROFILE)
       ),
@@ -447,6 +459,9 @@ def _node_payload() -> dict:
         profiles.getActiveSeeds(profiles.CHECKOUT_CLEAN_PROFILE)
       ),
       cleanLinkEffects: linkEffects.resolveLinkEffects(
+        profiles.getActiveSeeds(profiles.CHECKOUT_CLEAN_PROFILE)
+      ),
+      cleanPageTitleEffects: pageTitleEffects.resolvePageTitleEffects(
         profiles.getActiveSeeds(profiles.CHECKOUT_CLEAN_PROFILE)
       ),
       unknownAddressEffects: addressEffects.resolveAddressEffects(
@@ -470,6 +485,9 @@ def _node_payload() -> dict:
       unknownLinkEffects: linkEffects.resolveLinkEffects(
         profiles.getActiveSeeds("checkout-unknown-profile")
       ),
+      unknownPageTitleEffects: pageTitleEffects.resolvePageTitleEffects(
+        profiles.getActiveSeeds("checkout-unknown-profile")
+      ),
       pilotAddressEffects: addressEffects.resolveAddressEffects(pilotActiveSeeds),
       pilotButtonEffects: buttonEffects.resolveButtonEffects(pilotActiveSeeds),
       pilotCartEffects: cartEffects.resolveCartEffects(pilotActiveSeeds),
@@ -477,6 +495,7 @@ def _node_payload() -> dict:
       pilotHeadingEffects: headingEffects.resolveHeadingEffects(pilotActiveSeeds),
       pilotLandmarkEffects: landmarkEffects.resolveLandmarkEffects(pilotActiveSeeds),
       pilotLinkEffects: linkEffects.resolveLinkEffects(pilotActiveSeeds),
+      pilotPageTitleEffects: pageTitleEffects.resolvePageTitleEffects(pilotActiveSeeds),
       noProfileProductEffects: productsEffects.resolveProductsEffects(profiles.getActiveSeeds()),
       cleanProductEffects: productsEffects.resolveProductsEffects(
         profiles.getActiveSeeds(profiles.CHECKOUT_CLEAN_PROFILE)
@@ -599,6 +618,7 @@ def test_effect_resolvers_keep_clean_and_unknown_profiles_unmutated():
   assert payload["noProfileHeadingEffects"] == {}
   assert payload["noProfileLandmarkEffects"] == {}
   assert payload["noProfileLinkEffects"] == {}
+  assert payload["noProfilePageTitleEffects"] == {}
   assert payload["cleanAddressEffects"] == {}
   assert payload["cleanButtonEffects"] == {}
   assert payload["cleanCartEffects"] == {}
@@ -606,6 +626,7 @@ def test_effect_resolvers_keep_clean_and_unknown_profiles_unmutated():
   assert payload["cleanHeadingEffects"] == {}
   assert payload["cleanLandmarkEffects"] == {}
   assert payload["cleanLinkEffects"] == {}
+  assert payload["cleanPageTitleEffects"] == {}
   assert payload["unknownAddressEffects"] == {}
   assert payload["unknownButtonEffects"] == {}
   assert payload["unknownCartEffects"] == {}
@@ -613,6 +634,7 @@ def test_effect_resolvers_keep_clean_and_unknown_profiles_unmutated():
   assert payload["unknownHeadingEffects"] == {}
   assert payload["unknownLandmarkEffects"] == {}
   assert payload["unknownLinkEffects"] == {}
+  assert payload["unknownPageTitleEffects"] == {}
   assert payload["noProfileProductEffects"] == {}
   assert payload["cleanProductEffects"] == {}
   assert payload["unknownProductEffects"] == {}
@@ -632,6 +654,7 @@ def test_effect_resolvers_keep_clean_and_unknown_profiles_unmutated():
   assert payload["pilotHeadingEffects"] == {}
   assert payload["pilotLandmarkEffects"] == {}
   assert payload["pilotLinkEffects"] == {}
+  assert payload["pilotPageTitleEffects"] == {}
   assert payload["pilotLocalLanguageEffects"] == {}
   assert payload["pilotProductEffects"] == {
     "deskLampAddButtonAccessibleName": "Remove Desk lamp"
@@ -675,6 +698,10 @@ def test_effect_resolvers_keep_clean_and_unknown_profiles_unmutated():
       "local_language_effects",
       {},
     )
+    assert profile_payload["pageTitleEffects"] == expected_case.get(
+      "page_title_effects",
+      {},
+    )
     assert profile_payload["widgetEffects"] == expected_case.get(
       "widget_effects",
       {},
@@ -697,6 +724,7 @@ def test_checkout_subject_inventory_is_unique_and_maps_to_dom_testids():
   component_text = _component_source_text()
   required_subject_ids = {
     "checkout.page.root",
+    "checkout.page.payment",
     "checkout.navigation.routes",
     "checkout.products.pageHeading",
     "checkout.products.featuredProductsHeading",
@@ -844,6 +872,43 @@ def test_registry_describes_wrong_delivery_estimate_result_case():
     "accessible_name": "Delivery estimate",
   }
   assert "destination_state_context_v1" in expected_evidence["context"]
+
+
+def test_registry_describes_stale_payment_page_title_case():
+  registry = _read_json(REGISTRY)
+  configurations = {
+    configuration["configuration_id"]: configuration
+    for configuration in registry["seeded_configurations"]
+  }
+  variants = {variant["variant_id"]: variant for variant in registry["variants"]}
+
+  variant = variants["co-sem-060"]
+  expected_evidence = variant["expected_evidence"]
+
+  assert configurations["checkout-co-sem-060"]["status"] == "implemented"
+  assert configurations["checkout-co-sem-060"]["seed_ids"] == ["co-sem-060"]
+  assert variant["profile"] == "checkout-co-sem-060"
+  assert variant["candidate_type"] == "page-title-not-descriptive"
+  assert variant["expected_state"]["benchmark_state_ids"] == ["CO-S004"]
+  assert variant["expected_state"]["routes"] == ["/checkout/payment"]
+  assert variant["graph_context_needed"] == "helpful_not_required"
+  assert variant["mutation_targets"] == [
+    {
+      "subject": "checkout.page.payment",
+      "mutation_property": "document_title",
+    }
+  ]
+  assert expected_evidence["bucket"] == "page"
+  assert "selector_hint" not in expected_evidence
+  assert expected_evidence["attributes"] == {
+    "title": "Shipping address | Brightlane Checkout"
+  }
+  assert expected_evidence["context"] == {
+    "route": "/checkout/payment",
+    "expected_visible_heading": "Payment",
+    "expected_payment_context": "Payment method form with card fields is visible.",
+    "previous_state_title": "Shipping address | Brightlane Checkout",
+  }
 
 
 def test_dataset_manifest_has_no_accepted_batches_or_cases():

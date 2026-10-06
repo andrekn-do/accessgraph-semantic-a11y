@@ -8,6 +8,11 @@ export const CHECKOUT_SUBJECTS = Object.freeze({
     "",
     "Document root language declaration.",
   ),
+  pagePaymentTitle: subject(
+    "checkout.page.payment",
+    "",
+    "Payment route document title.",
+  ),
   navigationProducts: subject(
     "checkout.navigation.products",
     "nav-products",

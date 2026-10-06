@@ -28,6 +28,10 @@ import {
 import { resolveLandmarkEffects } from "./benchmark/effects/landmarkEffects.js";
 import { resolveLocalLanguageEffects } from "./benchmark/effects/localLanguageEffects.js";
 import { resolveLinkEffects } from "./benchmark/effects/linkEffects.js";
+import {
+  getPageTitleTextOverride,
+  resolvePageTitleEffects,
+} from "./benchmark/effects/pageTitleEffects.js";
 import { resolveProductsEffects } from "./benchmark/effects/productsEffects.js";
 import { resolveWidgetEffects } from "./benchmark/effects/widgetEffects.js";
 import { getActiveSeeds } from "./benchmark/profiles.js";
@@ -90,6 +94,10 @@ export default function App() {
     () => resolveLinkEffects(activeSeeds),
     [activeSeeds],
   );
+  const pageTitleEffects = useMemo(
+    () => resolvePageTitleEffects(activeSeeds),
+    [activeSeeds],
+  );
   const widgetEffects = useMemo(
     () => resolveWidgetEffects(activeSeeds),
     [activeSeeds],
@@ -120,7 +128,9 @@ export default function App() {
   );
   const routeCopy = getRouteCopy(routeId, productsEffects, cartEffects);
   const routeHeading = getRouteHeading(routeId, routeCopy.heading, headingEffects);
-  const documentPageTitle = getDocumentPageTitle(routeId, normalProductsCopy);
+  const normalDocumentPageTitle = getDocumentPageTitle(routeId, normalProductsCopy);
+  const documentPageTitle =
+    getPageTitleTextOverride(pageTitleEffects, routeId) ?? normalDocumentPageTitle;
   const normalRootLang = getNormalRootLang(routeId, productsLanguage);
   const rootLang = resolveRootLangForRoute(appEffects, routeId, normalRootLang);
 

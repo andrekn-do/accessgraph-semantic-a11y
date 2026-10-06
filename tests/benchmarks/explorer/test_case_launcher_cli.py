@@ -1,7 +1,19 @@
 from __future__ import annotations
 
 from scripts.benchmarks import inspect_case
-from scripts.benchmarks.case_metadata import resolve_case
+from scripts.benchmarks.case_metadata import (
+  load_executable_configurations,
+  load_tracker_cases,
+  resolve_case,
+)
+
+
+def _planned_non_launchable_case_id() -> str:
+  executable_case_ids = set(load_executable_configurations())
+  for case_id, row in load_tracker_cases().items():
+    if row["status"] == "planned" and case_id not in executable_case_ids:
+      return case_id
+  raise AssertionError("Expected at least one planned non-launchable case")
 
 
 def test_cli_launches_implemented_case_with_resolved_profile(monkeypatch):
@@ -18,14 +30,16 @@ def test_cli_launches_implemented_case_with_resolved_profile(monkeypatch):
 
 
 def test_cli_rejects_planned_case_without_launching(monkeypatch, capsys):
+  planned_case_id = _planned_non_launchable_case_id()
+
   def fail_launch_case(*args, **kwargs):
     raise AssertionError("planned case should not launch")
 
   monkeypatch.setattr(inspect_case, "launch_case", fail_launch_case)
 
-  assert inspect_case.main(["co-sem-060"]) == 2
+  assert inspect_case.main([planned_case_id]) == 2
   captured = capsys.readouterr()
-  assert "Case co-sem-060 exists but is not launchable yet." in captured.err
+  assert f"Case {planned_case_id} exists but is not launchable yet." in captured.err
   assert "Status: planned" in captured.err
   assert "No executable benchmark profile is available." in captured.err
 

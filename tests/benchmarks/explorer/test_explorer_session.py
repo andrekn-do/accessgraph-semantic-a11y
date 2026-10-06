@@ -7,6 +7,8 @@ import pytest
 from scripts.benchmarks.case_metadata import (
   BenchmarkCase,
   ExecutableConfiguration,
+  load_executable_configurations,
+  load_tracker_cases,
   resolve_case,
 )
 from scripts.benchmarks.explorer.session import (
@@ -29,6 +31,14 @@ async def _fake_runner(benchmark_case, skip_build, stop_event, on_ready, logger)
   )
   while not stop_event.is_set():
     await asyncio.sleep(0.01)
+
+
+def _planned_non_launchable_case_id() -> str:
+  executable_case_ids = set(load_executable_configurations())
+  for case_id, row in load_tracker_cases().items():
+    if row["status"] == "planned" and case_id not in executable_case_ids:
+      return case_id
+  raise AssertionError("Expected at least one planned non-launchable case")
 
 
 def test_session_starts_and_stops_case():
@@ -67,7 +77,7 @@ def test_session_rejects_planned_case():
   session = BenchmarkExplorerSession(skip_build=True, variant_runner=_fake_runner)
 
   with pytest.raises(CaseNotLaunchableError):
-    session.open_case(resolve_case("co-sem-060"))
+    session.open_case(resolve_case(_planned_non_launchable_case_id()))
 
 
 def test_session_rejects_unsupported_app():
