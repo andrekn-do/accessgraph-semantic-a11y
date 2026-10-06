@@ -36,6 +36,7 @@ export const CHECKOUT_BENCHMARK_SEEDS = Object.freeze({
   navigationRoutesAccessibleNameOrderTotals: "co-sem-052",
   paymentCardNumberSecurityCodeLabelSwap: "co-sem-086",
   addressEmailLabelFullName: "co-sem-087",
+  paymentCardNumberLabelStreetAddress: "co-sem-088",
 });
 
 export const CHECKOUT_BENCHMARK_SEED_IDS = Object.freeze(

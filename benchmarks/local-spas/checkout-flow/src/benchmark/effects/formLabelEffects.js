@@ -10,6 +10,9 @@ const FORM_LABEL_TEXT_OVERRIDES_BY_SEED = Object.freeze({
   [CHECKOUT_BENCHMARK_SEEDS.addressEmailLabelFullName]: Object.freeze({
     [CHECKOUT_FORM_LABEL_TARGETS.addressEmail]: "Full name",
   }),
+  [CHECKOUT_BENCHMARK_SEEDS.paymentCardNumberLabelStreetAddress]: Object.freeze({
+    [CHECKOUT_FORM_LABEL_TARGETS.paymentCardNumber]: "Street address",
+  }),
   [CHECKOUT_BENCHMARK_SEEDS.paymentCardNumberSecurityCodeLabelSwap]:
     Object.freeze({
       [CHECKOUT_FORM_LABEL_TARGETS.paymentCardNumber]: "Security code",

@@ -66,6 +66,7 @@ ADDRESS_FORM_LABEL_BASELINE_PROFILES = (
   "checkout-unknown-profile",
   "checkout-co-sem-006",
   "checkout-co-sem-086",
+  "checkout-co-sem-088",
 )
 LINK_TEXT_SEEDED_CASES = {
   "checkout-co-sem-020": {
@@ -137,6 +138,9 @@ FORM_LABEL_SEEDED_CASES = {
   "checkout-co-sem-086": {
     "payment-card-number": "Security code",
     "payment-security-code": "Card number",
+  },
+  "checkout-co-sem-088": {
+    "payment-card-number": "Street address",
   },
 }
 ADDRESS_FORM_LABEL_SEEDED_CASES = {

@@ -280,6 +280,15 @@ IMPLEMENTED_DATASET_CASES = {
     },
     "product_effects": {},
   },
+  "checkout-co-sem-088": {
+    "seed_ids": ["co-sem-088"],
+    "form_label_effects": {
+      "formLabelTextOverrides": {
+        "checkout.payment.cardNumber": "Street address",
+      }
+    },
+    "product_effects": {},
+  },
 }
 IMPLEMENTED_DATASET_PROFILE_IDS = list(IMPLEMENTED_DATASET_CASES)
 IMPLEMENTED_DATASET_SEED_IDS = [
@@ -762,6 +771,34 @@ def test_registry_profile_and_mutation_targets_are_consistent():
         mutation_keys.append((target["subject"], target["mutation_property"]))
 
     assert len(mutation_keys) == len(set(mutation_keys))
+
+
+def test_registry_describes_stale_payment_form_label_case():
+  registry = _read_json(REGISTRY)
+  configurations = {
+    configuration["configuration_id"]: configuration
+    for configuration in registry["seeded_configurations"]
+  }
+  variants = {variant["variant_id"]: variant for variant in registry["variants"]}
+
+  variant = variants["co-sem-088"]
+  expected_evidence = variant["expected_evidence"]
+
+  assert configurations["checkout-co-sem-088"]["status"] == "implemented"
+  assert configurations["checkout-co-sem-088"]["seed_ids"] == ["co-sem-088"]
+  assert variant["profile"] == "checkout-co-sem-088"
+  assert variant["candidate_type"] == "form-label-mismatch"
+  assert variant["expected_state"]["benchmark_state_ids"] == ["CO-S004"]
+  assert variant["expected_state"]["routes"] == ["/checkout/payment"]
+  assert "all_of" not in expected_evidence
+  assert expected_evidence["selector_hint"] == '[data-testid="payment-card-number"]'
+  assert expected_evidence["control"] == {
+    "id": "payment-cardNumber",
+    "name": "cardNumber",
+  }
+  assert expected_evidence["attributes"]["type"] == "text"
+  assert expected_evidence["attributes"]["autocomplete"] == "cc-number"
+  assert expected_evidence["attribute_contains"]["label"] == "Street address"
 
 
 def test_dataset_manifest_has_no_accepted_batches_or_cases():
