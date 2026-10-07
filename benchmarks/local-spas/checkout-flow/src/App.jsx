@@ -17,6 +17,7 @@ import {
   resolveAppEffects,
   resolveRootLangForRoute,
 } from "./benchmark/effects/appEffects.js";
+import { resolveAutocompleteEffects } from "./benchmark/effects/autocompleteEffects.js";
 import { resolveAriaStateEffects } from "./benchmark/effects/ariaStateEffects.js";
 import { resolveButtonEffects } from "./benchmark/effects/buttonEffects.js";
 import { resolveCartEffects } from "./benchmark/effects/cartEffects.js";
@@ -67,6 +68,10 @@ export default function App() {
   const lineItems = useMemo(() => getCartLineItems(cartItems), [cartItems]);
   const activeSeeds = useMemo(() => getActiveSeeds(), []);
   const appEffects = useMemo(() => resolveAppEffects(activeSeeds), [activeSeeds]);
+  const autocompleteEffects = useMemo(
+    () => resolveAutocompleteEffects(activeSeeds),
+    [activeSeeds],
+  );
   const ariaStateEffects = useMemo(
     () => resolveAriaStateEffects(activeSeeds),
     [activeSeeds],
@@ -385,7 +390,7 @@ export default function App() {
         ) : routeId === "address" ? (
           <AddressPage
             cartItems={cartItems}
-            activeSeeds={activeSeeds}
+            autocompleteEffects={autocompleteEffects}
             formLabelEffects={formLabelEffects}
             onStatus={setStatusMessage}
             onValidAddress={handleAddressSubmit}

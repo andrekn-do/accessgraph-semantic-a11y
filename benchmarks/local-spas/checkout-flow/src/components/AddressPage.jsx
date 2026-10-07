@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { resolveAddressEffects } from "../benchmark/effects/addressEffects.js";
+import { getAutocompleteValueOverride } from "../benchmark/effects/autocompleteEffects.js";
 import {
   CHECKOUT_FORM_LABEL_TARGETS,
   getFormLabelTextOverride,
@@ -68,7 +68,7 @@ const REQUIRED_FIELD_STATUS = "Enter the required shipping address fields.";
 
 export function AddressPage({
   cartItems,
-  activeSeeds = [],
+  autocompleteEffects,
   formLabelEffects,
   onStatus,
   onValidAddress,
@@ -77,7 +77,6 @@ export function AddressPage({
   const [errors, setErrors] = useState({});
   const [hasSubmitted, setHasSubmitted] = useState(false);
   const fieldRefs = useRef({});
-  const addressEffects = resolveAddressEffects(activeSeeds);
   const hasErrors = hasSubmitted && Object.keys(errors).length > 0;
   const showFormStatus = hasErrors;
 
@@ -176,9 +175,10 @@ export function AddressPage({
                       type={field.type}
                       inputMode={field.inputMode}
                       autoComplete={
-                        field.name === "streetAddress"
-                          ? addressEffects.streetAutocomplete ?? field.autoComplete
-                          : field.autoComplete
+                        getAutocompleteValueOverride(
+                          autocompleteEffects,
+                          field.targetId,
+                        ) ?? field.autoComplete
                       }
                       value={values[field.name]}
                       required

@@ -1,0 +1,39 @@
+import { CHECKOUT_BENCHMARK_SEEDS } from "../seeds.js";
+
+export const CHECKOUT_AUTOCOMPLETE_TARGETS = Object.freeze({
+  addressStreet: "checkout.address.street",
+});
+
+const AUTOCOMPLETE_VALUE_OVERRIDES_BY_SEED = Object.freeze({
+  [CHECKOUT_BENCHMARK_SEEDS.streetAutocompleteEmail]: Object.freeze({
+    [CHECKOUT_AUTOCOMPLETE_TARGETS.addressStreet]: "email",
+  }),
+  [CHECKOUT_BENCHMARK_SEEDS.addressStreetAutocompleteEmail]: Object.freeze({
+    [CHECKOUT_AUTOCOMPLETE_TARGETS.addressStreet]: "email",
+  }),
+});
+
+export function resolveAutocompleteEffects(activeSeeds = []) {
+  const autocompleteValueOverrides = {};
+
+  for (const seedId of activeSeeds) {
+    const valueOverrides = AUTOCOMPLETE_VALUE_OVERRIDES_BY_SEED[seedId];
+    if (valueOverrides) {
+      Object.assign(autocompleteValueOverrides, valueOverrides);
+    }
+  }
+
+  if (Object.keys(autocompleteValueOverrides).length === 0) {
+    return Object.freeze({});
+  }
+
+  return Object.freeze({
+    autocompleteValueOverrides: Object.freeze(autocompleteValueOverrides),
+  });
+}
+
+export function getAutocompleteValueOverride(autocompleteEffects, targetId) {
+  const autocompleteValueOverrides =
+    autocompleteEffects?.autocompleteValueOverrides ?? {};
+  return autocompleteValueOverrides[targetId] ?? undefined;
+}

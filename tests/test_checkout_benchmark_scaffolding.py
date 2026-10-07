@@ -270,6 +270,13 @@ IMPLEMENTED_DATASET_CASES = {
     },
     "product_effects": {},
   },
+  "checkout-co-sem-062": {
+    "seed_ids": ["co-sem-062"],
+    "autocomplete_effects": {
+      "autocompleteValueOverrides": {"checkout.address.street": "email"}
+    },
+    "product_effects": {},
+  },
   "checkout-co-sem-086": {
     "seed_ids": ["co-sem-086"],
     "form_label_effects": {
@@ -372,7 +379,7 @@ def _node_payload() -> dict:
     const seeds = await import({json.dumps((CHECKOUT_SRC_ROOT / "benchmark" / "seeds.js").as_uri())});
     const profiles = await import({json.dumps((CHECKOUT_SRC_ROOT / "benchmark" / "profiles.js").as_uri())});
     const appEffects = await import({json.dumps((CHECKOUT_SRC_ROOT / "benchmark" / "effects" / "appEffects.js").as_uri())});
-    const addressEffects = await import({json.dumps((CHECKOUT_SRC_ROOT / "benchmark" / "effects" / "addressEffects.js").as_uri())});
+    const autocompleteEffects = await import({json.dumps((CHECKOUT_SRC_ROOT / "benchmark" / "effects" / "autocompleteEffects.js").as_uri())});
     const ariaStateEffects = await import({json.dumps((CHECKOUT_SRC_ROOT / "benchmark" / "effects" / "ariaStateEffects.js").as_uri())});
     const buttonEffects = await import({json.dumps((CHECKOUT_SRC_ROOT / "benchmark" / "effects" / "buttonEffects.js").as_uri())});
     const cartEffects = await import({json.dumps((CHECKOUT_SRC_ROOT / "benchmark" / "effects" / "cartEffects.js").as_uri())});
@@ -390,7 +397,7 @@ def _node_payload() -> dict:
     const implementedProfileIds = {json.dumps(IMPLEMENTED_DATASET_PROFILE_IDS)};
     const effectsForSeeds = (activeSeeds) => ({{
       appEffects: appEffects.resolveAppEffects(activeSeeds),
-      addressEffects: addressEffects.resolveAddressEffects(activeSeeds),
+      autocompleteEffects: autocompleteEffects.resolveAutocompleteEffects(activeSeeds),
       ariaStateEffects: ariaStateEffects.resolveAriaStateEffects(activeSeeds),
       buttonEffects: buttonEffects.resolveButtonEffects(activeSeeds),
       cartEffects: cartEffects.resolveCartEffects(activeSeeds),
@@ -444,7 +451,7 @@ def _node_payload() -> dict:
         profiles.getActiveSeeds("checkout-unknown-profile")
       ),
       pilotLocalLanguageEffects: localLanguageEffects.resolveLocalLanguageEffects(pilotActiveSeeds),
-      noProfileAddressEffects: addressEffects.resolveAddressEffects(profiles.getActiveSeeds()),
+      noProfileAutocompleteEffects: autocompleteEffects.resolveAutocompleteEffects(profiles.getActiveSeeds()),
       noProfileAriaStateEffects: ariaStateEffects.resolveAriaStateEffects(profiles.getActiveSeeds()),
       noProfileButtonEffects: buttonEffects.resolveButtonEffects(profiles.getActiveSeeds()),
       noProfileCartEffects: cartEffects.resolveCartEffects(profiles.getActiveSeeds()),
@@ -453,7 +460,7 @@ def _node_payload() -> dict:
       noProfileLandmarkEffects: landmarkEffects.resolveLandmarkEffects(profiles.getActiveSeeds()),
       noProfileLinkEffects: linkEffects.resolveLinkEffects(profiles.getActiveSeeds()),
       noProfilePageTitleEffects: pageTitleEffects.resolvePageTitleEffects(profiles.getActiveSeeds()),
-      cleanAddressEffects: addressEffects.resolveAddressEffects(
+      cleanAutocompleteEffects: autocompleteEffects.resolveAutocompleteEffects(
         profiles.getActiveSeeds(profiles.CHECKOUT_CLEAN_PROFILE)
       ),
       cleanAriaStateEffects: ariaStateEffects.resolveAriaStateEffects(
@@ -480,7 +487,7 @@ def _node_payload() -> dict:
       cleanPageTitleEffects: pageTitleEffects.resolvePageTitleEffects(
         profiles.getActiveSeeds(profiles.CHECKOUT_CLEAN_PROFILE)
       ),
-      unknownAddressEffects: addressEffects.resolveAddressEffects(
+      unknownAutocompleteEffects: autocompleteEffects.resolveAutocompleteEffects(
         profiles.getActiveSeeds("checkout-unknown-profile")
       ),
       unknownAriaStateEffects: ariaStateEffects.resolveAriaStateEffects(
@@ -507,7 +514,7 @@ def _node_payload() -> dict:
       unknownPageTitleEffects: pageTitleEffects.resolvePageTitleEffects(
         profiles.getActiveSeeds("checkout-unknown-profile")
       ),
-      pilotAddressEffects: addressEffects.resolveAddressEffects(pilotActiveSeeds),
+      pilotAutocompleteEffects: autocompleteEffects.resolveAutocompleteEffects(pilotActiveSeeds),
       pilotAriaStateEffects: ariaStateEffects.resolveAriaStateEffects(pilotActiveSeeds),
       pilotButtonEffects: buttonEffects.resolveButtonEffects(pilotActiveSeeds),
       pilotCartEffects: cartEffects.resolveCartEffects(pilotActiveSeeds),
@@ -631,7 +638,7 @@ def test_effect_resolvers_keep_clean_and_unknown_profiles_unmutated():
   assert payload["noProfileAppEffects"] == default_app_effects
   assert payload["cleanAppEffects"] == default_app_effects
   assert payload["unknownAppEffects"] == default_app_effects
-  assert payload["noProfileAddressEffects"] == {}
+  assert payload["noProfileAutocompleteEffects"] == {}
   assert payload["noProfileButtonEffects"] == {}
   assert payload["noProfileCartEffects"] == {}
   assert payload["noProfileFormLabelEffects"] == {}
@@ -639,7 +646,7 @@ def test_effect_resolvers_keep_clean_and_unknown_profiles_unmutated():
   assert payload["noProfileLandmarkEffects"] == {}
   assert payload["noProfileLinkEffects"] == {}
   assert payload["noProfilePageTitleEffects"] == {}
-  assert payload["cleanAddressEffects"] == {}
+  assert payload["cleanAutocompleteEffects"] == {}
   assert payload["cleanButtonEffects"] == {}
   assert payload["cleanCartEffects"] == {}
   assert payload["cleanFormLabelEffects"] == {}
@@ -647,7 +654,7 @@ def test_effect_resolvers_keep_clean_and_unknown_profiles_unmutated():
   assert payload["cleanLandmarkEffects"] == {}
   assert payload["cleanLinkEffects"] == {}
   assert payload["cleanPageTitleEffects"] == {}
-  assert payload["unknownAddressEffects"] == {}
+  assert payload["unknownAutocompleteEffects"] == {}
   assert payload["unknownButtonEffects"] == {}
   assert payload["unknownCartEffects"] == {}
   assert payload["unknownFormLabelEffects"] == {}
@@ -667,7 +674,9 @@ def test_effect_resolvers_keep_clean_and_unknown_profiles_unmutated():
   assert payload["noProfileLocalLanguageEffects"] == {}
   assert payload["cleanLocalLanguageEffects"] == {}
   assert payload["unknownLocalLanguageEffects"] == {}
-  assert payload["pilotAddressEffects"] == {"streetAutocomplete": "email"}
+  assert payload["pilotAutocompleteEffects"] == {
+    "autocompleteValueOverrides": {"checkout.address.street": "email"}
+  }
   assert payload["noProfileAriaStateEffects"] == {}
   assert payload["cleanAriaStateEffects"] == {}
   assert payload["unknownAriaStateEffects"] == {}
@@ -693,7 +702,10 @@ def test_effect_resolvers_keep_clean_and_unknown_profiles_unmutated():
       "app_effects",
       default_app_effects,
     )
-    assert profile_payload["addressEffects"] == {}
+    assert profile_payload["autocompleteEffects"] == expected_case.get(
+      "autocomplete_effects",
+      {},
+    )
     assert profile_payload["ariaStateEffects"] == expected_case.get(
       "aria_state_effects",
       {},
