@@ -88,11 +88,23 @@ AUTOCOMPLETE_BASELINE_PROFILE_CASES = (
   ("checkout-unknown-profile", {}),
   ("checkout-co-sem-006", {}),
   ("checkout-co-sem-087", {"address-email": "Full name"}),
+  ("checkout-co-sem-064", {}),
 )
 AUTOCOMPLETE_TARGET_PROFILE_CASES = (
   ("checkout-pilot-001", {"address-street": "email"}),
   ("checkout-co-sem-062", {"address-street": "email"}),
   ("checkout-co-sem-063", {"address-postal-code": "address-level2"}),
+)
+AUTOCOMPLETE_PAYMENT_BASELINE_PROFILES = (
+  None,
+  "checkout-clean-v1",
+  "checkout-unknown-profile",
+  "checkout-co-sem-006",
+  "checkout-co-sem-062",
+  "checkout-co-sem-063",
+)
+AUTOCOMPLETE_PAYMENT_TARGET_PROFILE_CASES = (
+  ("checkout-co-sem-064", {"payment-card-number": "cc-name"}),
 )
 ARIA_CURRENT_BASELINE_PROFILES = (
   None,
@@ -805,6 +817,75 @@ def test_checkout_autocomplete_cases_update_only_target_field_purpose():
 
     assert await page.locator('[data-testid="continue-to-payment"]').is_visible()
 
+  async def assert_payment_autocomplete(
+    page,
+    *,
+    expected_autocomplete_overrides: dict[str, str],
+  ):
+    await _complete_checkout_to_payment(page)
+
+    assert await page.locator("h1", has_text="Payment").is_visible()
+    assert await page.locator('[data-testid="payment-form"]').is_visible()
+    assert await page.get_by_role("group", name="Card details").is_visible()
+
+    expected_labels = {
+      "payment-cardholder": "Cardholder name",
+      "payment-card-number": "Card number",
+      "payment-expiry": "Expiry",
+      "payment-security-code": "Security code",
+    }
+    for test_id, label in expected_labels.items():
+      assert await _label_for_matches_input_id(page, test_id)
+      assert await _label_text_for_testid(page, test_id) == label
+
+    expected_attributes = {
+      "payment-cardholder": {
+        "id": "payment-cardholder",
+        "name": "cardholder",
+        "type": "text",
+        "autocomplete": "cc-name",
+        "inputmode": None,
+      },
+      "payment-card-number": {
+        "id": "payment-cardNumber",
+        "name": "cardNumber",
+        "type": "text",
+        "autocomplete": "cc-number",
+        "inputmode": "numeric",
+      },
+      "payment-expiry": {
+        "id": "payment-expiry",
+        "name": "expiry",
+        "type": "text",
+        "autocomplete": "cc-exp",
+        "inputmode": "numeric",
+      },
+      "payment-security-code": {
+        "id": "payment-securityCode",
+        "name": "securityCode",
+        "type": "text",
+        "autocomplete": "cc-csc",
+        "inputmode": "numeric",
+      },
+    }
+    for test_id, autocomplete in expected_autocomplete_overrides.items():
+      expected_attributes[test_id]["autocomplete"] = autocomplete
+
+    assert await page.get_by_role("textbox", name="Card number").is_visible()
+    for test_id, attributes in expected_attributes.items():
+      control = page.locator(f'[data-testid="{test_id}"]')
+      assert await control.get_attribute("id") == attributes["id"]
+      assert await control.get_attribute("name") == attributes["name"]
+      assert await control.get_attribute("type") == attributes["type"]
+      assert (
+        await control.get_attribute("autocomplete")
+      ) == attributes["autocomplete"]
+      assert await control.get_attribute("inputmode") == attributes["inputmode"]
+      assert await control.get_attribute("required") is not None
+      assert await control.evaluate("node => node.validity.valueMissing")
+
+    assert await page.locator('[data-testid="continue-to-review"]').is_visible()
+
   for profile, expected_label_overrides in AUTOCOMPLETE_BASELINE_PROFILE_CASES:
     asyncio.run(
       _with_checkout_page(
@@ -812,6 +893,28 @@ def test_checkout_autocomplete_cases_update_only_target_field_purpose():
           page,
           expected_autocomplete_overrides={},
           expected_label_overrides=expected_label_overrides,
+        ),
+        profile=profile,
+      )
+    )
+
+  for profile in AUTOCOMPLETE_PAYMENT_BASELINE_PROFILES:
+    asyncio.run(
+      _with_checkout_page(
+        lambda page: assert_payment_autocomplete(
+          page,
+          expected_autocomplete_overrides={},
+        ),
+        profile=profile,
+      )
+    )
+
+  for profile, expected_autocomplete_overrides in AUTOCOMPLETE_PAYMENT_TARGET_PROFILE_CASES:
+    asyncio.run(
+      _with_checkout_page(
+        lambda page, overrides=expected_autocomplete_overrides: assert_payment_autocomplete(
+          page,
+          expected_autocomplete_overrides=overrides,
         ),
         profile=profile,
       )

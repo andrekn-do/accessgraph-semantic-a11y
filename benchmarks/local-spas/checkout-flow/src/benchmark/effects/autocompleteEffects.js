@@ -3,6 +3,7 @@ import { CHECKOUT_BENCHMARK_SEEDS } from "../seeds.js";
 export const CHECKOUT_AUTOCOMPLETE_TARGETS = Object.freeze({
   addressPostalCode: "checkout.address.postalCode",
   addressStreet: "checkout.address.street",
+  paymentCardNumber: "checkout.payment.cardNumber",
 });
 
 const AUTOCOMPLETE_VALUE_OVERRIDES_BY_SEED = Object.freeze({
@@ -15,6 +16,10 @@ const AUTOCOMPLETE_VALUE_OVERRIDES_BY_SEED = Object.freeze({
   [CHECKOUT_BENCHMARK_SEEDS.addressPostalCodeAutocompleteCity]: Object.freeze({
     [CHECKOUT_AUTOCOMPLETE_TARGETS.addressPostalCode]: "address-level2",
   }),
+  [CHECKOUT_BENCHMARK_SEEDS.paymentCardNumberAutocompleteCardholderName]:
+    Object.freeze({
+      [CHECKOUT_AUTOCOMPLETE_TARGETS.paymentCardNumber]: "cc-name",
+    }),
 });
 
 export function resolveAutocompleteEffects(activeSeeds = []) {

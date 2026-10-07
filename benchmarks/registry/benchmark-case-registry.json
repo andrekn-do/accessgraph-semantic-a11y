@@ -2325,6 +2325,77 @@
                         "validation_approach":  "Run the Checkout co-sem-063 focused acquisition, inspect form-control evidence on the Address state, build autocomplete-purpose candidates, and match the ZIP code control candidate with id address-postalCode, name postalCode, type text, label containing ZIP code, and autocomplete address-level2."
                     },
                     {
+                        "variant_id":  "co-sem-064",
+                        "seeded_behavior":  "After progressing from Address to Payment, keep the Card number control in place with unchanged label, accessible name, id, name, type, input mode, validation, value handling, and focus order, but change its autocomplete value from cc-number to cc-name.",
+                        "expected_candidate":  {
+                                                   "candidate_type":  "autocomplete-purpose-mismatch",
+                                                   "selection_reason":  "control_with_autocomplete_and_purpose_context",
+                                                   "type":  "autocomplete-purpose-mismatch",
+                                                   "selector_hint":  "[data-testid=\"payment-card-number\"]",
+                                                   "label":  "Card number",
+                                                   "autocomplete":  "cc-name"
+                                               },
+                        "baseline_behavior":  "On the Payment route, the Card number field is labelled Card number, uses type text, name cardNumber, input mode numeric, and autocomplete cc-number.",
+                        "risk_subjectivity":  "low",
+                        "profile":  "checkout-co-sem-064",
+                        "expected_human_judgment":  "violation",
+                        "graph_context_needed":  "not_required",
+                        "expected_evidence":  {
+                                                  "bucket":  "form_controls",
+                                                  "selector_hint":  "[data-testid=\"payment-card-number\"]",
+                                                  "control":  {
+                                                                  "id":  "payment-cardNumber",
+                                                                  "name":  "cardNumber"
+                                                              },
+                                                  "attributes":  {
+                                                                     "type":  "text",
+                                                                     "autocomplete":  "cc-name"
+                                                                 },
+                                                  "attribute_contains":  {
+                                                                             "label":  "Card number"
+                                                                         },
+                                                  "primary_evidence_key":  "form_control",
+                                                  "context":  {
+                                                                  "route":  "/checkout/payment",
+                                                                  "document_title":  "Payment | Brightlane Checkout",
+                                                                  "form_context":  "Payment method form, Card details fieldset.",
+                                                                  "purpose_evidence":  "Card number keeps id payment-cardNumber, name cardNumber, type text, input mode numeric, and visible label Card number while its autocomplete value says cc-name."
+                                                              }
+                                              },
+                        "app":  "checkout-flow",
+                        "workflow_state":  "CO-S004 /checkout/payment Payment",
+                        "mutation_targets":  [
+                                                 {
+                                                     "subject":  "checkout.payment.cardNumber",
+                                                     "mutation_property":  "autocomplete"
+                                                 }
+                                             ],
+                        "candidate_type":  "autocomplete-purpose-mismatch",
+                        "expected_state":  {
+                                               "benchmark_state_ids":  [
+                                                                           "CO-S004"
+                                                                       ],
+                                               "routes":  [
+                                                              "/checkout/payment"
+                                                          ]
+                                           },
+                        "wcag_wai_basis":  [
+                                               {
+                                                   "url":  "https://www.w3.org/WAI/WCAG22/Understanding/identify-input-purpose",
+                                                   "criterion":  "1.3.5 Identify Input Purpose"
+                                               },
+                                               {
+                                                   "url":  "https://www.w3.org/WAI/WCAG22/Techniques/html/H98.html",
+                                                   "technique":  "H98"
+                                               },
+                                               {
+                                                   "url":  "https://www.w3.org/WAI/WCAG22/Techniques/failures/F107",
+                                                   "failure":  "F107"
+                                               }
+                                           ],
+                        "validation_approach":  "Run the Checkout co-sem-064 focused acquisition through Address to Payment, inspect form-control evidence on the Payment state, build autocomplete-purpose candidates, and match the Card number control candidate with id payment-cardNumber, name cardNumber, type text, label containing Card number, and autocomplete cc-name."
+                    },
+                    {
                         "variant_id":  "co-sem-086",
                         "seeded_behavior":  "On the Payment route, keep the Card number and Security code controls in place with unchanged ids, names, input modes, autocomplete values, validation, and focus order, but swap their visible label text so Card number is labelled Security code and Security code is labelled Card number.",
                         "expected_candidate":  {
@@ -2746,6 +2817,22 @@
                                       "individual_seed_activation_role":  "debugging_and_focused_validation",
                                       "seed_ids":  [
                                                        "co-sem-063"
+                                                   ],
+                                      "intended_use":  "implemented_dataset_case_not_accepted",
+                                      "preserves_workflow_routes":  true,
+                                      "app":  "checkout-flow",
+                                      "status":  "implemented",
+                                      "planned_seed_count":  1
+                                  },
+                                  {
+                                      "desired_activation":  "benchmark_runner_profile",
+                                      "current_activation_status":  "focused_runner_runtime_profile_injection_supported",
+                                      "description":  "Single-case Checkout profile for implemented dataset case co-sem-064.",
+                                      "configuration_id":  "checkout-co-sem-064",
+                                      "baseline_configuration":  "clean",
+                                      "individual_seed_activation_role":  "debugging_and_focused_validation",
+                                      "seed_ids":  [
+                                                       "co-sem-064"
                                                    ],
                                       "intended_use":  "implemented_dataset_case_not_accepted",
                                       "preserves_workflow_routes":  true,

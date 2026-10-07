@@ -1,4 +1,5 @@
 import { useRef, useState } from "react";
+import { getAutocompleteValueOverride } from "../benchmark/effects/autocompleteEffects.js";
 import {
   CHECKOUT_FORM_LABEL_TARGETS,
   getFormLabelTextOverride,
@@ -52,6 +53,7 @@ const INITIAL_PAYMENT_VALUES = PAYMENT_FIELDS.reduce((values, field) => {
 const REQUIRED_PAYMENT_STATUS = "Enter the required payment fields.";
 
 export function PaymentPage({
+  autocompleteEffects,
   cartItems,
   formLabelEffects,
   submittedAddress,
@@ -184,7 +186,12 @@ export function PaymentPage({
                         name={field.name}
                         type={field.type}
                         inputMode={field.inputMode}
-                        autoComplete={field.autoComplete}
+                        autoComplete={
+                          getAutocompleteValueOverride(
+                            autocompleteEffects,
+                            field.targetId,
+                          ) ?? field.autoComplete
+                        }
                         value={values[field.name]}
                         required
                         aria-invalid={hasFieldError ? "true" : undefined}

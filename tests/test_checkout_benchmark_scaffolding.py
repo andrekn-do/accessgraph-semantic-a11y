@@ -284,6 +284,13 @@ IMPLEMENTED_DATASET_CASES = {
     },
     "product_effects": {},
   },
+  "checkout-co-sem-064": {
+    "seed_ids": ["co-sem-064"],
+    "autocomplete_effects": {
+      "autocompleteValueOverrides": {"checkout.payment.cardNumber": "cc-name"}
+    },
+    "product_effects": {},
+  },
   "checkout-co-sem-086": {
     "seed_ids": ["co-sem-086"],
     "form_label_effects": {

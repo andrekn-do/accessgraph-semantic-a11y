@@ -397,6 +397,7 @@ export default function App() {
           />
         ) : routeId === "payment" ? (
           <PaymentPage
+            autocompleteEffects={autocompleteEffects}
             cartItems={cartItems}
             formLabelEffects={formLabelEffects}
             submittedAddress={submittedAddress}
