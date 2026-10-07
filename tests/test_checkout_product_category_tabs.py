@@ -89,6 +89,7 @@ AUTOCOMPLETE_BASELINE_PROFILE_CASES = (
   ("checkout-co-sem-006", {}),
   ("checkout-co-sem-087", {"address-email": "Full name"}),
   ("checkout-co-sem-064", {}),
+  ("checkout-co-sem-065", {}),
 )
 AUTOCOMPLETE_TARGET_PROFILE_CASES = (
   ("checkout-pilot-001", {"address-street": "email"}),
@@ -105,6 +106,7 @@ AUTOCOMPLETE_PAYMENT_BASELINE_PROFILES = (
 )
 AUTOCOMPLETE_PAYMENT_TARGET_PROFILE_CASES = (
   ("checkout-co-sem-064", {"payment-card-number": "cc-name"}),
+  ("checkout-co-sem-065", {"payment-security-code": "cc-exp"}),
 )
 ARIA_CURRENT_BASELINE_PROFILES = (
   None,
