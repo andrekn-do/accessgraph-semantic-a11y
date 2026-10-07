@@ -89,9 +89,10 @@ AUTOCOMPLETE_BASELINE_PROFILE_CASES = (
   ("checkout-co-sem-006", {}),
   ("checkout-co-sem-087", {"address-email": "Full name"}),
 )
-AUTOCOMPLETE_STREET_EMAIL_PROFILES = (
-  "checkout-pilot-001",
-  "checkout-co-sem-062",
+AUTOCOMPLETE_TARGET_PROFILE_CASES = (
+  ("checkout-pilot-001", {"address-street": "email"}),
+  ("checkout-co-sem-062", {"address-street": "email"}),
+  ("checkout-co-sem-063", {"address-postal-code": "address-level2"}),
 )
 ARIA_CURRENT_BASELINE_PROFILES = (
   None,
@@ -724,11 +725,11 @@ def test_checkout_form_label_case_updates_address_email_label_only():
     )
 
 
-def test_checkout_autocomplete_case_updates_street_address_purpose_only():
+def test_checkout_autocomplete_cases_update_only_target_field_purpose():
   async def assert_address_autocomplete(
     page,
     *,
-    expected_street_autocomplete: str,
+    expected_autocomplete_overrides: dict[str, str],
     expected_label_overrides: dict[str, str] | None = None,
   ):
     await _complete_checkout_to_address(page)
@@ -749,26 +750,58 @@ def test_checkout_autocomplete_case_updates_street_address_purpose_only():
       assert await _label_for_matches_input_id(page, test_id)
       assert await _label_text_for_testid(page, test_id) == label
 
-    assert await page.get_by_role("textbox", name="Street address").is_visible()
-    street = page.locator('[data-testid="address-street"]')
-    assert await street.get_attribute("id") == "address-streetAddress"
-    assert await street.get_attribute("name") == "streetAddress"
-    assert await street.get_attribute("type") == "text"
-    assert await street.get_attribute("autocomplete") == expected_street_autocomplete
-
     expected_attributes = {
-      "address-full-name": {"type": "text", "autocomplete": "name"},
-      "address-email": {"type": "email", "autocomplete": "email"},
-      "address-city": {"type": "text", "autocomplete": "address-level2"},
-      "address-state": {"type": "text", "autocomplete": "address-level1"},
-      "address-postal-code": {"type": "text", "autocomplete": "postal-code"},
+      "address-full-name": {
+        "id": "address-fullName",
+        "name": "fullName",
+        "type": "text",
+        "autocomplete": "name",
+      },
+      "address-email": {
+        "id": "address-email",
+        "name": "email",
+        "type": "email",
+        "autocomplete": "email",
+      },
+      "address-street": {
+        "id": "address-streetAddress",
+        "name": "streetAddress",
+        "type": "text",
+        "autocomplete": "street-address",
+      },
+      "address-city": {
+        "id": "address-city",
+        "name": "city",
+        "type": "text",
+        "autocomplete": "address-level2",
+      },
+      "address-state": {
+        "id": "address-state",
+        "name": "state",
+        "type": "text",
+        "autocomplete": "address-level1",
+      },
+      "address-postal-code": {
+        "id": "address-postalCode",
+        "name": "postalCode",
+        "type": "text",
+        "autocomplete": "postal-code",
+      },
     }
+    for test_id, autocomplete in expected_autocomplete_overrides.items():
+      expected_attributes[test_id]["autocomplete"] = autocomplete
+
+    assert await page.get_by_role("textbox", name="Street address").is_visible()
+    assert await page.get_by_role("textbox", name="ZIP code").is_visible()
     for test_id, attributes in expected_attributes.items():
       control = page.locator(f'[data-testid="{test_id}"]')
+      assert await control.get_attribute("id") == attributes["id"]
+      assert await control.get_attribute("name") == attributes["name"]
       assert await control.get_attribute("type") == attributes["type"]
       assert (
         await control.get_attribute("autocomplete")
       ) == attributes["autocomplete"]
+      assert await control.get_attribute("required") is not None
 
     assert await page.locator('[data-testid="continue-to-payment"]').is_visible()
 
@@ -777,19 +810,19 @@ def test_checkout_autocomplete_case_updates_street_address_purpose_only():
       _with_checkout_page(
         lambda page: assert_address_autocomplete(
           page,
-          expected_street_autocomplete="street-address",
+          expected_autocomplete_overrides={},
           expected_label_overrides=expected_label_overrides,
         ),
         profile=profile,
       )
     )
 
-  for profile in AUTOCOMPLETE_STREET_EMAIL_PROFILES:
+  for profile, expected_autocomplete_overrides in AUTOCOMPLETE_TARGET_PROFILE_CASES:
     asyncio.run(
       _with_checkout_page(
-        lambda page: assert_address_autocomplete(
+        lambda page, overrides=expected_autocomplete_overrides: assert_address_autocomplete(
           page,
-          expected_street_autocomplete="email",
+          expected_autocomplete_overrides=overrides,
           expected_label_overrides={},
         ),
         profile=profile,

@@ -1,6 +1,7 @@
 import { CHECKOUT_BENCHMARK_SEEDS } from "../seeds.js";
 
 export const CHECKOUT_AUTOCOMPLETE_TARGETS = Object.freeze({
+  addressPostalCode: "checkout.address.postalCode",
   addressStreet: "checkout.address.street",
 });
 
@@ -10,6 +11,9 @@ const AUTOCOMPLETE_VALUE_OVERRIDES_BY_SEED = Object.freeze({
   }),
   [CHECKOUT_BENCHMARK_SEEDS.addressStreetAutocompleteEmail]: Object.freeze({
     [CHECKOUT_AUTOCOMPLETE_TARGETS.addressStreet]: "email",
+  }),
+  [CHECKOUT_BENCHMARK_SEEDS.addressPostalCodeAutocompleteCity]: Object.freeze({
+    [CHECKOUT_AUTOCOMPLETE_TARGETS.addressPostalCode]: "address-level2",
   }),
 });
 

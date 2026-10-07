@@ -277,6 +277,13 @@ IMPLEMENTED_DATASET_CASES = {
     },
     "product_effects": {},
   },
+  "checkout-co-sem-063": {
+    "seed_ids": ["co-sem-063"],
+    "autocomplete_effects": {
+      "autocompleteValueOverrides": {"checkout.address.postalCode": "address-level2"}
+    },
+    "product_effects": {},
+  },
   "checkout-co-sem-086": {
     "seed_ids": ["co-sem-086"],
     "form_label_effects": {
