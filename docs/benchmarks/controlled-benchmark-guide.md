@@ -4,6 +4,16 @@ This guide describes how controlled benchmark cases are planned, implemented, va
 
 Design the semantic case first. Implement and validate it second. A tracker case can be marked `accepted` after researcher review; it counts toward the final dataset only after its batch is accepted in the manifest.
 
+## Current Benchmark Status
+
+The active benchmark tracker currently contains 66 Checkout-focused extension cases: 40 implemented/executable and 26 planned. This is not the accepted dataset; the accepted dataset manifest currently has no accepted batches.
+
+Difficulty labels are 29 easy and 37 hard. Evidence-state labels are 32 initial and 34 post-interaction. Implemented/executable cases currently cover 12 of the 15 final taxonomy types. Planned-only families are `error-message-mismatch` and `table-header-association-mismatch`; `video-captions-inaccurate` has no active case yet.
+
+`benchmarks/case-tracker.csv` is the live source of truth for active benchmark design and progress. Accepted dataset membership, when used, is represented separately by `benchmarks/dataset-manifest.json`.
+
+The submitted thesis evaluation used a frozen 30-case benchmark across Checkout, Booking, and Task Manager. The current tracker is an ongoing Checkout-focused benchmark extension, so current tracker counts should not be read as the submitted thesis dataset size.
+
 ## Quick Workflow
 
 ```text
@@ -155,6 +165,8 @@ python scripts\benchmarks\serve_benchmark_explorer.py
 ```
 
 The Benchmark SPA Explorer opens a local case catalogue in the default browser. It reads tracker metadata, resolves executable registry profiles, supports search and filters, and shows planned cases even when they are not launchable yet. For implemented Checkout cases, use Open Variant to launch a separate headed Checkout browser with the selected benchmark profile active. Follow the displayed interaction path manually, and use Stop to close the active variant.
+
+Press Ctrl+C in the terminal running the Explorer server to stop it.
 
 The Benchmark SPA Explorer is for manual review only. It does not capture states, generate candidates, run seeded recovery, call an LLM, edit tracker rows, or approve dataset membership. Use `validate_batch.py` for deterministic technical validation.
 

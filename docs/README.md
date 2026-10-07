@@ -9,6 +9,12 @@ This directory documents the standalone AccessGraph pipeline.
 - [Run Metadata](architecture/run-metadata.md)
 - [Current Semantic Taxonomy](taxonomy/current-semantic-taxonomy.md)
 - [Controlled Benchmark Guide](benchmarks/controlled-benchmark-guide.md)
+- [Checkout Benchmark SPA](../benchmarks/local-spas/checkout-flow/README.md)
 - [Semantic Candidate Builder](candidates/semantic-candidate-builder.md)
 - [Model Judgment Reference](confirmation/confirmation-reference.md)
 - [Developer Report Reference](reporting/developer-report-reference.md)
+
+## Supervisor Review
+
+- [Nadeen Comment Tracker](supervisor/nadeen-comment-tracker.csv) - concise supervisor feedback/progress summary.
+- [Nadeen Detailed Comments](supervisor/nadeen-comments-detailed.csv) - Nadeen's original detailed comments with current response/status.
