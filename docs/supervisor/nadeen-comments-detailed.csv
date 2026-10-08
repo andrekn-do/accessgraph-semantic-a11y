@@ -62,7 +62,7 @@ co-sem-057,"Remove/Change. Generic labels are borderline: whether they are adequ
 co-sem-058,Keep.,Kept,Reviewed and kept this case in the benchmark set.,
 co-sem-059,Keep.,Kept,Reviewed and kept this case in the benchmark set.,
 co-sem-060,Keep. Strong state-graph case.,Kept,Kept and strengthened this as the stale Payment title case.,
-co-sem-061,"Run axe on the seeded version. axe's autocomplete-valid rule restricts which tokens fit which input types, so postal-code on type=""email"" may be flagged; that would make the case syntactic. If flagged, use type=""text"".",Pending,Still planned. The axe audit has not been run yet.,Run axe after seeding this case.
+co-sem-061,"Run axe on the seeded version. axe's autocomplete-valid rule restricts which tokens fit which input types, so postal-code on type=""email"" may be flagged; that would make the case syntactic. If flagged, use type=""text"".",Done,"Redesigned the case to use Full name with a wrong job-title autocomplete purpose, avoiding the Email/type validity ambiguity.",
 co-sem-062,Keep.,Kept,Reviewed and kept this case in the benchmark set.,
 co-sem-063,Keep.,Kept,Reviewed and kept this case in the benchmark set.,
 co-sem-064,Keep.,Kept,Reviewed and kept this case in the benchmark set.,

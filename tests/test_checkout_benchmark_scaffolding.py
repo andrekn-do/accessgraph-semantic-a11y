@@ -270,6 +270,13 @@ IMPLEMENTED_DATASET_CASES = {
     },
     "product_effects": {},
   },
+  "checkout-co-sem-061": {
+    "seed_ids": ["co-sem-061"],
+    "autocomplete_effects": {
+      "autocompleteValueOverrides": {"checkout.address.fullName": "organization-title"}
+    },
+    "product_effects": {},
+  },
   "checkout-co-sem-062": {
     "seed_ids": ["co-sem-062"],
     "autocomplete_effects": {

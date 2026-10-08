@@ -93,6 +93,7 @@ AUTOCOMPLETE_BASELINE_PROFILE_CASES = (
 )
 AUTOCOMPLETE_TARGET_PROFILE_CASES = (
   ("checkout-pilot-001", {"address-street": "email"}),
+  ("checkout-co-sem-061", {"address-full-name": "organization-title"}),
   ("checkout-co-sem-062", {"address-street": "email"}),
   ("checkout-co-sem-063", {"address-postal-code": "address-level2"}),
 )
@@ -101,6 +102,7 @@ AUTOCOMPLETE_PAYMENT_BASELINE_PROFILES = (
   "checkout-clean-v1",
   "checkout-unknown-profile",
   "checkout-co-sem-006",
+  "checkout-co-sem-061",
   "checkout-co-sem-062",
   "checkout-co-sem-063",
 )
@@ -816,6 +818,7 @@ def test_checkout_autocomplete_cases_update_only_target_field_purpose():
         await control.get_attribute("autocomplete")
       ) == attributes["autocomplete"]
       assert await control.get_attribute("required") is not None
+      assert await control.evaluate("node => node.validity.valueMissing")
 
     assert await page.locator('[data-testid="continue-to-payment"]').is_visible()
 

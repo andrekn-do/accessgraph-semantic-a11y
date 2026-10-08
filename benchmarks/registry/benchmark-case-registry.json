@@ -2183,6 +2183,77 @@
                         "validation_approach":  "Run the Checkout co-sem-060 focused acquisition through Address to Payment, inspect page-title evidence on the Payment state, build page-title-not-descriptive candidates, and match the page candidate with title Shipping address | Brightlane Checkout on route /checkout/payment while visible Payment content remains unchanged."
                     },
                     {
+                        "variant_id":  "co-sem-061",
+                        "seeded_behavior":  "On the Address route, keep the Full name control in place with unchanged label, accessible name, id, name, type, validation, value handling, and focus order, but change its autocomplete value from name to organization-title.",
+                        "expected_candidate":  {
+                                                   "candidate_type":  "autocomplete-purpose-mismatch",
+                                                   "selection_reason":  "control_with_autocomplete_and_purpose_context",
+                                                   "type":  "autocomplete-purpose-mismatch",
+                                                   "selector_hint":  "[data-testid=\"address-full-name\"]",
+                                                   "label":  "Full name",
+                                                   "autocomplete":  "organization-title"
+                                               },
+                        "baseline_behavior":  "On the Address route, the Full name field is labelled Full name, uses type text, name fullName, and autocomplete name.",
+                        "risk_subjectivity":  "low",
+                        "profile":  "checkout-co-sem-061",
+                        "expected_human_judgment":  "violation",
+                        "graph_context_needed":  "not_required",
+                        "expected_evidence":  {
+                                                  "bucket":  "form_controls",
+                                                  "selector_hint":  "[data-testid=\"address-full-name\"]",
+                                                  "control":  {
+                                                                  "id":  "address-fullName",
+                                                                  "name":  "fullName"
+                                                              },
+                                                  "attributes":  {
+                                                                     "type":  "text",
+                                                                     "autocomplete":  "organization-title"
+                                                                 },
+                                                  "attribute_contains":  {
+                                                                             "label":  "Full name"
+                                                                         },
+                                                  "primary_evidence_key":  "form_control",
+                                                  "context":  {
+                                                                  "route":  "/checkout/address",
+                                                                  "document_title":  "Shipping address | Brightlane Checkout",
+                                                                  "form_context":  "Shipping details form.",
+                                                                  "purpose_evidence":  "Full name keeps id address-fullName, name fullName, type text, and visible label Full name while its autocomplete value says organization-title."
+                                                              }
+                                              },
+                        "app":  "checkout-flow",
+                        "workflow_state":  "CO-S003 /checkout/address Shipping address",
+                        "mutation_targets":  [
+                                                 {
+                                                     "subject":  "checkout.address.fullName",
+                                                     "mutation_property":  "autocomplete"
+                                                 }
+                                             ],
+                        "candidate_type":  "autocomplete-purpose-mismatch",
+                        "expected_state":  {
+                                               "benchmark_state_ids":  [
+                                                                           "CO-S003"
+                                                                       ],
+                                               "routes":  [
+                                                              "/checkout/address"
+                                                          ]
+                                           },
+                        "wcag_wai_basis":  [
+                                               {
+                                                   "url":  "https://www.w3.org/WAI/WCAG22/Understanding/identify-input-purpose",
+                                                   "criterion":  "1.3.5 Identify Input Purpose"
+                                               },
+                                               {
+                                                   "url":  "https://www.w3.org/WAI/WCAG22/Techniques/html/H98.html",
+                                                   "technique":  "H98"
+                                               },
+                                               {
+                                                   "url":  "https://www.w3.org/WAI/WCAG22/Techniques/failures/F107",
+                                                   "failure":  "F107"
+                                               }
+                                           ],
+                        "validation_approach":  "Run the Checkout co-sem-061 focused acquisition, inspect form-control evidence on the Address state, build autocomplete-purpose candidates, and match the Full name control candidate with id address-fullName, name fullName, type text, label containing Full name, and autocomplete organization-title."
+                    },
+                    {
                         "variant_id":  "co-sem-062",
                         "seeded_behavior":  "On the Address route, keep the Street address control in place with unchanged label, accessible name, id, name, type, validation, value handling, and focus order, but change its autocomplete value from street-address to email.",
                         "expected_candidate":  {
@@ -2856,6 +2927,22 @@
                                       "individual_seed_activation_role":  "debugging_and_focused_validation",
                                       "seed_ids":  [
                                                        "co-sem-060"
+                                                   ],
+                                      "intended_use":  "implemented_dataset_case_not_accepted",
+                                      "preserves_workflow_routes":  true,
+                                      "app":  "checkout-flow",
+                                      "status":  "implemented",
+                                      "planned_seed_count":  1
+                                  },
+                                  {
+                                      "desired_activation":  "benchmark_runner_profile",
+                                      "current_activation_status":  "focused_runner_runtime_profile_injection_supported",
+                                      "description":  "Single-case Checkout profile for implemented dataset case co-sem-061.",
+                                      "configuration_id":  "checkout-co-sem-061",
+                                      "baseline_configuration":  "clean",
+                                      "individual_seed_activation_role":  "debugging_and_focused_validation",
+                                      "seed_ids":  [
+                                                       "co-sem-061"
                                                    ],
                                       "intended_use":  "implemented_dataset_case_not_accepted",
                                       "preserves_workflow_routes":  true,
