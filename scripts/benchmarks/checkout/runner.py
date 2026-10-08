@@ -60,6 +60,16 @@ DELIVERY_ESTIMATE_WRONG_RESULT_PROFILE = "checkout-co-sem-089"
 DELIVERY_ESTIMATE_TRIGGER_SELECTOR = '[data-testid="delivery-estimate-trigger"]'
 DELIVERY_ESTIMATE_WRONG_RESULT_BENCHMARK_STATE_ID = "CO-S009"
 DELIVERY_ESTIMATE_WRONG_RESULT_FOCUSED_STATE = "cart_delivery_estimate_shipping_dialog"
+INVALID_ADDRESS_SUBMIT_SCENARIOS = {
+  "checkout-co-sem-076": {
+    "empty_test_id": "address-email",
+    "error_selector": "#address-email-error",
+    "benchmark_state_id": "CO-S010",
+    "focused_state_name": "address_email_error",
+    "action_path": ["Products", "Cart", "Address", "Submit address with Email empty"],
+    "transition_text": "Submit address with Email empty",
+  },
+}
 VIEWPORT = {"width": 1280, "height": 720}
 
 VALID_ADDRESS_VALUES = {
@@ -89,6 +99,10 @@ def _is_language_switch_profile(profile: str | None) -> bool:
 
 def _requires_delivery_estimate_result_capture(profile: str | None) -> bool:
   return profile == DELIVERY_ESTIMATE_WRONG_RESULT_PROFILE
+
+
+def _invalid_address_submit_scenario(profile: str | None) -> dict[str, object] | None:
+  return INVALID_ADDRESS_SUBMIT_SCENARIOS.get(profile or "")
 
 
 async def _assert_visible(page: Page, selector: str, message: str) -> None:
@@ -447,6 +461,87 @@ async def _fill_values(page: Page, values: dict[str, str]) -> None:
     await page.locator(f'[data-testid="{test_id}"]').fill(value)
 
 
+async def _fill_values_except(
+  page: Page,
+  values: dict[str, str],
+  *,
+  skipped_test_id: str,
+) -> None:
+  for test_id, value in values.items():
+    if test_id == skipped_test_id:
+      continue
+    await page.locator(f'[data-testid="{test_id}"]').fill(value)
+
+
+async def _capture_invalid_address_submit(
+  page: Page,
+  recorder: FocusedRunRecorder,
+  *,
+  scenario: dict[str, object],
+) -> None:
+  empty_test_id = str(scenario["empty_test_id"])
+  error_selector = str(scenario["error_selector"])
+  transition_text = str(scenario["transition_text"])
+
+  submit_trigger = await _capture_click_trigger(
+    page,
+    '[data-testid="continue-to-payment"]',
+  )
+  await page.locator('[data-testid="continue-to-payment"]').click()
+  await _assert_visible(
+    page,
+    '[data-testid="route-address"]',
+    "Invalid address submit should remain on the Address route",
+  )
+  await page.locator(error_selector).wait_for(state="visible")
+  await _assert_attribute(
+    page,
+    f'[data-testid="{empty_test_id}"]',
+    "aria-invalid",
+    "true",
+    "Invalid address target should expose aria-invalid",
+  )
+  await _assert_attribute(
+    page,
+    f'[data-testid="{empty_test_id}"]',
+    "aria-describedby",
+    error_selector.removeprefix("#"),
+    "Invalid address target should keep its own error relationship",
+  )
+  await page.wait_for_function(
+    """testId => document.activeElement?.getAttribute("data-testid") === testId""",
+    arg=empty_test_id,
+  )
+
+  for test_id in VALID_ADDRESS_VALUES:
+    if test_id == empty_test_id:
+      continue
+    await _assert_attribute(
+      page,
+      f'[data-testid="{test_id}"]',
+      "aria-invalid",
+      None,
+      f"{test_id} should not be invalid in the focused invalid-address state",
+    )
+
+  await _capture_state(
+    page,
+    recorder,
+    benchmark_state_id=str(scenario["benchmark_state_id"]),
+    focused_state_name=str(scenario["focused_state_name"]),
+    action_path=list(scenario["action_path"]),
+    key_validated_selectors=[
+      '[data-testid="address-form"]',
+      f'[data-testid="{empty_test_id}"]',
+      error_selector,
+      '[data-testid="continue-to-payment"]',
+    ],
+    parent_focused_state_name="address",
+    transition_text=transition_text,
+    transition_trigger=submit_trigger,
+  )
+
+
 async def _capture_controlled_support_destination(
   page: Page,
   recorder: FocusedRunRecorder,
@@ -719,7 +814,24 @@ async def _run_capture(
       transition_trigger=continue_to_address_trigger,
     )
 
-    await _fill_values(page, VALID_ADDRESS_VALUES)
+    invalid_address_scenario = _invalid_address_submit_scenario(profile)
+    if invalid_address_scenario:
+      skipped_test_id = str(invalid_address_scenario["empty_test_id"])
+      await _fill_values_except(
+        page,
+        VALID_ADDRESS_VALUES,
+        skipped_test_id=skipped_test_id,
+      )
+      await _capture_invalid_address_submit(
+        page,
+        recorder,
+        scenario=invalid_address_scenario,
+      )
+      await page.locator(f'[data-testid="{skipped_test_id}"]').fill(
+        VALID_ADDRESS_VALUES[skipped_test_id],
+      )
+    else:
+      await _fill_values(page, VALID_ADDRESS_VALUES)
 
     continue_to_payment_trigger = await _capture_click_trigger(
       page,

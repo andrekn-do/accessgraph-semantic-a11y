@@ -1,0 +1,35 @@
+import { CHECKOUT_BENCHMARK_SEEDS } from "../seeds.js";
+
+export const CHECKOUT_ERROR_MESSAGE_TARGETS = Object.freeze({
+  addressEmail: "checkout.address.email",
+});
+
+const ERROR_TEXT_OVERRIDES_BY_SEED = Object.freeze({
+  [CHECKOUT_BENCHMARK_SEEDS.addressEmailErrorZipCodeRequired]: Object.freeze({
+    [CHECKOUT_ERROR_MESSAGE_TARGETS.addressEmail]: "ZIP code is required.",
+  }),
+});
+
+export function resolveErrorMessageEffects(activeSeeds = []) {
+  const errorTextOverrides = {};
+
+  for (const seedId of activeSeeds) {
+    const textOverrides = ERROR_TEXT_OVERRIDES_BY_SEED[seedId];
+    if (textOverrides) {
+      Object.assign(errorTextOverrides, textOverrides);
+    }
+  }
+
+  if (Object.keys(errorTextOverrides).length === 0) {
+    return Object.freeze({});
+  }
+
+  return Object.freeze({
+    errorTextOverrides: Object.freeze(errorTextOverrides),
+  });
+}
+
+export function getErrorMessageTextOverride(errorMessageEffects, targetId) {
+  const errorTextOverrides = errorMessageEffects?.errorTextOverrides ?? {};
+  return errorTextOverrides[targetId] ?? undefined;
+}

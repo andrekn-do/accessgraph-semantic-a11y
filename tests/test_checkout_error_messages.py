@@ -1,0 +1,209 @@
+from __future__ import annotations
+
+import asyncio
+import socket
+import subprocess
+import sys
+import time
+from contextlib import closing
+from pathlib import Path
+
+import pytest
+
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+CHECKOUT_DIR = REPO_ROOT / "benchmarks" / "local-spas" / "checkout-flow"
+VIEWPORT = {"width": 1280, "height": 720}
+CHECKOUT_PROFILE_GLOBAL = "__ACCESSGRAPH_CHECKOUT_PROFILE__"
+BASELINE_ERROR_MESSAGE_PROFILE_CASES = (
+  (None, "Email"),
+  ("checkout-clean-v1", "Email"),
+  ("checkout-unknown-profile", "Email"),
+  ("checkout-co-sem-006", "Email"),
+  ("checkout-co-sem-063", "Email"),
+  ("checkout-co-sem-087", "Full name"),
+)
+VALID_ADDRESS_VALUES = {
+  "address-full-name": "Jordan Lee",
+  "address-email": "jordan.lee@example.test",
+  "address-street": "42 Market Street",
+  "address-city": "Portland",
+  "address-state": "OR",
+  "address-postal-code": "97205",
+}
+
+
+def _find_free_port() -> int:
+  with closing(socket.socket(socket.AF_INET, socket.SOCK_STREAM)) as sock:
+    sock.bind(("127.0.0.1", 0))
+    return int(sock.getsockname()[1])
+
+
+def _wait_for_url(url: str, *, timeout_seconds: int) -> None:
+  from urllib.request import urlopen
+
+  deadline = time.perf_counter() + timeout_seconds
+  last_error: Exception | None = None
+  while time.perf_counter() < deadline:
+    try:
+      with urlopen(url, timeout=1) as response:
+        if response.status == 200:
+          return
+    except Exception as error:
+      last_error = error
+      time.sleep(0.25)
+  raise RuntimeError(f"Timed out waiting for {url}: {last_error}")
+
+
+def _start_vite_dev(*, port: int) -> subprocess.Popen[str]:
+  vite_bin = CHECKOUT_DIR / "node_modules" / "vite" / "bin" / "vite.js"
+  if not vite_bin.exists():
+    pytest.skip(f"Vite executable is unavailable: {vite_bin}")
+  return subprocess.Popen(
+    [
+      "node",
+      str(vite_bin),
+      "--host",
+      "127.0.0.1",
+      "--port",
+      str(port),
+    ],
+    cwd=CHECKOUT_DIR,
+    text=True,
+    stdout=subprocess.PIPE,
+    stderr=subprocess.PIPE,
+  )
+
+
+def _stop_process(process: subprocess.Popen[str]) -> None:
+  if process.poll() is not None:
+    return
+  process.terminate()
+  try:
+    process.wait(timeout=5)
+  except subprocess.TimeoutExpired:
+    process.kill()
+
+
+async def _with_checkout_page(callback, *, profile: str | None = None):
+  playwright = pytest.importorskip("playwright.async_api")
+  port = _find_free_port()
+  server = _start_vite_dev(port=port)
+  manager = None
+  browser = None
+  context = None
+  try:
+    base_url = f"http://127.0.0.1:{port}/"
+    _wait_for_url(base_url, timeout_seconds=20)
+    try:
+      manager = await playwright.async_playwright().start()
+    except Exception as exc:
+      pytest.skip(f"Playwright could not start in this environment: {exc}")
+    try:
+      browser = await manager.chromium.launch(headless=True)
+    except Exception as exc:
+      pytest.skip(f"Playwright Chromium is unavailable: {exc}")
+    context = await browser.new_context(viewport=VIEWPORT)
+    if profile is not None:
+      await context.add_init_script(
+        f"window[{CHECKOUT_PROFILE_GLOBAL!r}] = {profile!r};"
+      )
+    page = await context.new_page()
+    await page.goto(base_url, wait_until="domcontentloaded")
+    return await callback(page)
+  finally:
+    if context is not None:
+      await context.close()
+    if browser is not None:
+      await browser.close()
+    if manager is not None:
+      await manager.stop()
+    _stop_process(server)
+
+
+async def _fill_address_except_email(page) -> None:
+  await page.get_by_role("link", name="Cart").click()
+  await page.wait_for_url("**/cart")
+  await page.locator('[data-testid="continue-to-address"]').click()
+  await page.wait_for_url("**/checkout/address")
+
+  for test_id, value in VALID_ADDRESS_VALUES.items():
+    if test_id == "address-email":
+      continue
+    await page.locator(f'[data-testid="{test_id}"]').fill(value)
+
+
+async def _label_text_for_testid(page, test_id: str) -> str:
+  return await page.evaluate(
+    """(testId) => {
+      const input = document.querySelector(`[data-testid="${testId}"]`);
+      if (!input || !input.id) {
+        return "";
+      }
+      const label = document.querySelector(`label[for="${input.id}"]`);
+      const primary = label ? label.querySelector("span:first-child") : null;
+      return primary ? primary.textContent.trim().replace(/\\s+/g, " ") : "";
+    }""",
+    arg=test_id,
+  )
+
+
+def test_checkout_error_message_case_updates_only_email_error_text():
+  async def assert_email_required_error(
+    page,
+    *,
+    expected_error_text: str,
+    expected_visible_label: str,
+  ):
+    await _fill_address_except_email(page)
+
+    email = page.locator('[data-testid="address-email"]')
+    postal_code = page.locator('[data-testid="address-postal-code"]')
+
+    assert await page.locator("h1", has_text="Shipping address").is_visible()
+    assert await _label_text_for_testid(page, "address-email") == expected_visible_label
+    assert await email.is_visible()
+    assert await email.get_attribute("id") == "address-email"
+    assert await email.get_attribute("name") == "email"
+    assert await email.get_attribute("type") == "email"
+    assert await email.get_attribute("autocomplete") == "email"
+    assert await email.get_attribute("required") is not None
+    assert await email.evaluate("node => node.validity.valueMissing")
+
+    await page.locator('[data-testid="continue-to-payment"]').click()
+    await page.wait_for_function(
+      "() => document.activeElement?.getAttribute('data-testid') === 'address-email'",
+    )
+
+    error = page.locator("#address-email-error")
+    assert page.url.endswith("/checkout/address")
+    assert await page.locator('[data-testid="route-payment"]').count() == 0
+    assert await email.get_attribute("aria-invalid") == "true"
+    assert await email.get_attribute("aria-describedby") == "address-email-error"
+    assert ((await error.text_content()) or "").strip() == expected_error_text
+    assert await error.is_visible()
+    assert await postal_code.get_attribute("aria-invalid") is None
+    assert await page.locator("#address-postalCode-error").count() == 0
+
+  for profile, expected_visible_label in BASELINE_ERROR_MESSAGE_PROFILE_CASES:
+    asyncio.run(
+      _with_checkout_page(
+        lambda page, label=expected_visible_label: assert_email_required_error(
+          page,
+          expected_error_text="Email is required.",
+          expected_visible_label=label,
+        ),
+        profile=profile,
+      )
+    )
+
+  asyncio.run(
+    _with_checkout_page(
+      lambda page: assert_email_required_error(
+        page,
+        expected_error_text="ZIP code is required.",
+        expected_visible_label="Email",
+      ),
+      profile="checkout-co-sem-076",
+    )
+  )

@@ -305,6 +305,13 @@ IMPLEMENTED_DATASET_CASES = {
     },
     "product_effects": {},
   },
+  "checkout-co-sem-076": {
+    "seed_ids": ["co-sem-076"],
+    "error_message_effects": {
+      "errorTextOverrides": {"checkout.address.email": "ZIP code is required."}
+    },
+    "product_effects": {},
+  },
   "checkout-co-sem-086": {
     "seed_ids": ["co-sem-086"],
     "form_label_effects": {
@@ -411,6 +418,7 @@ def _node_payload() -> dict:
     const ariaStateEffects = await import({json.dumps((CHECKOUT_SRC_ROOT / "benchmark" / "effects" / "ariaStateEffects.js").as_uri())});
     const buttonEffects = await import({json.dumps((CHECKOUT_SRC_ROOT / "benchmark" / "effects" / "buttonEffects.js").as_uri())});
     const cartEffects = await import({json.dumps((CHECKOUT_SRC_ROOT / "benchmark" / "effects" / "cartEffects.js").as_uri())});
+    const errorMessageEffects = await import({json.dumps((CHECKOUT_SRC_ROOT / "benchmark" / "effects" / "errorMessageEffects.js").as_uri())});
     const formLabelEffects = await import({json.dumps((CHECKOUT_SRC_ROOT / "benchmark" / "effects" / "formLabelEffects.js").as_uri())});
     const headingEffects = await import({json.dumps((CHECKOUT_SRC_ROOT / "benchmark" / "effects" / "headingEffects.js").as_uri())});
     const landmarkEffects = await import({json.dumps((CHECKOUT_SRC_ROOT / "benchmark" / "effects" / "landmarkEffects.js").as_uri())});
@@ -429,6 +437,7 @@ def _node_payload() -> dict:
       ariaStateEffects: ariaStateEffects.resolveAriaStateEffects(activeSeeds),
       buttonEffects: buttonEffects.resolveButtonEffects(activeSeeds),
       cartEffects: cartEffects.resolveCartEffects(activeSeeds),
+      errorMessageEffects: errorMessageEffects.resolveErrorMessageEffects(activeSeeds),
       formLabelEffects: formLabelEffects.resolveFormLabelEffects(activeSeeds),
       headingEffects: headingEffects.resolveHeadingEffects(activeSeeds),
       landmarkEffects: landmarkEffects.resolveLandmarkEffects(activeSeeds),
@@ -483,6 +492,7 @@ def _node_payload() -> dict:
       noProfileAriaStateEffects: ariaStateEffects.resolveAriaStateEffects(profiles.getActiveSeeds()),
       noProfileButtonEffects: buttonEffects.resolveButtonEffects(profiles.getActiveSeeds()),
       noProfileCartEffects: cartEffects.resolveCartEffects(profiles.getActiveSeeds()),
+      noProfileErrorMessageEffects: errorMessageEffects.resolveErrorMessageEffects(profiles.getActiveSeeds()),
       noProfileFormLabelEffects: formLabelEffects.resolveFormLabelEffects(profiles.getActiveSeeds()),
       noProfileHeadingEffects: headingEffects.resolveHeadingEffects(profiles.getActiveSeeds()),
       noProfileLandmarkEffects: landmarkEffects.resolveLandmarkEffects(profiles.getActiveSeeds()),
@@ -498,6 +508,9 @@ def _node_payload() -> dict:
         profiles.getActiveSeeds(profiles.CHECKOUT_CLEAN_PROFILE)
       ),
       cleanCartEffects: cartEffects.resolveCartEffects(
+        profiles.getActiveSeeds(profiles.CHECKOUT_CLEAN_PROFILE)
+      ),
+      cleanErrorMessageEffects: errorMessageEffects.resolveErrorMessageEffects(
         profiles.getActiveSeeds(profiles.CHECKOUT_CLEAN_PROFILE)
       ),
       cleanFormLabelEffects: formLabelEffects.resolveFormLabelEffects(
@@ -527,6 +540,9 @@ def _node_payload() -> dict:
       unknownCartEffects: cartEffects.resolveCartEffects(
         profiles.getActiveSeeds("checkout-unknown-profile")
       ),
+      unknownErrorMessageEffects: errorMessageEffects.resolveErrorMessageEffects(
+        profiles.getActiveSeeds("checkout-unknown-profile")
+      ),
       unknownFormLabelEffects: formLabelEffects.resolveFormLabelEffects(
         profiles.getActiveSeeds("checkout-unknown-profile")
       ),
@@ -546,6 +562,7 @@ def _node_payload() -> dict:
       pilotAriaStateEffects: ariaStateEffects.resolveAriaStateEffects(pilotActiveSeeds),
       pilotButtonEffects: buttonEffects.resolveButtonEffects(pilotActiveSeeds),
       pilotCartEffects: cartEffects.resolveCartEffects(pilotActiveSeeds),
+      pilotErrorMessageEffects: errorMessageEffects.resolveErrorMessageEffects(pilotActiveSeeds),
       pilotFormLabelEffects: formLabelEffects.resolveFormLabelEffects(pilotActiveSeeds),
       pilotHeadingEffects: headingEffects.resolveHeadingEffects(pilotActiveSeeds),
       pilotLandmarkEffects: landmarkEffects.resolveLandmarkEffects(pilotActiveSeeds),
@@ -669,6 +686,7 @@ def test_effect_resolvers_keep_clean_and_unknown_profiles_unmutated():
   assert payload["noProfileAutocompleteEffects"] == {}
   assert payload["noProfileButtonEffects"] == {}
   assert payload["noProfileCartEffects"] == {}
+  assert payload["noProfileErrorMessageEffects"] == {}
   assert payload["noProfileFormLabelEffects"] == {}
   assert payload["noProfileHeadingEffects"] == {}
   assert payload["noProfileLandmarkEffects"] == {}
@@ -677,6 +695,7 @@ def test_effect_resolvers_keep_clean_and_unknown_profiles_unmutated():
   assert payload["cleanAutocompleteEffects"] == {}
   assert payload["cleanButtonEffects"] == {}
   assert payload["cleanCartEffects"] == {}
+  assert payload["cleanErrorMessageEffects"] == {}
   assert payload["cleanFormLabelEffects"] == {}
   assert payload["cleanHeadingEffects"] == {}
   assert payload["cleanLandmarkEffects"] == {}
@@ -685,6 +704,7 @@ def test_effect_resolvers_keep_clean_and_unknown_profiles_unmutated():
   assert payload["unknownAutocompleteEffects"] == {}
   assert payload["unknownButtonEffects"] == {}
   assert payload["unknownCartEffects"] == {}
+  assert payload["unknownErrorMessageEffects"] == {}
   assert payload["unknownFormLabelEffects"] == {}
   assert payload["unknownHeadingEffects"] == {}
   assert payload["unknownLandmarkEffects"] == {}
@@ -711,6 +731,7 @@ def test_effect_resolvers_keep_clean_and_unknown_profiles_unmutated():
   assert payload["pilotAriaStateEffects"] == {}
   assert payload["pilotButtonEffects"] == {}
   assert payload["pilotCartEffects"] == {}
+  assert payload["pilotErrorMessageEffects"] == {}
   assert payload["pilotFormLabelEffects"] == {}
   assert payload["pilotHeadingEffects"] == {}
   assert payload["pilotLandmarkEffects"] == {}
@@ -740,6 +761,10 @@ def test_effect_resolvers_keep_clean_and_unknown_profiles_unmutated():
     )
     assert profile_payload["buttonEffects"] == expected_case.get(
       "button_effects",
+      {},
+    )
+    assert profile_payload["errorMessageEffects"] == expected_case.get(
+      "error_message_effects",
       {},
     )
     assert profile_payload["formLabelEffects"] == expected_case.get(

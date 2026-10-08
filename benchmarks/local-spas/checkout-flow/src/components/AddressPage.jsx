@@ -1,5 +1,6 @@
 import { useRef, useState } from "react";
 import { getAutocompleteValueOverride } from "../benchmark/effects/autocompleteEffects.js";
+import { getErrorMessageTextOverride } from "../benchmark/effects/errorMessageEffects.js";
 import {
   CHECKOUT_FORM_LABEL_TARGETS,
   getFormLabelTextOverride,
@@ -69,6 +70,7 @@ const REQUIRED_FIELD_STATUS = "Enter the required shipping address fields.";
 export function AddressPage({
   cartItems,
   autocompleteEffects,
+  errorMessageEffects,
   formLabelEffects,
   onStatus,
   onValidAddress,
@@ -156,6 +158,11 @@ export function AddressPage({
                 const fieldId = `address-${field.name}`;
                 const errorId = `${fieldId}-error`;
                 const hasFieldError = hasSubmitted && Boolean(errors[field.name]);
+                const errorText =
+                  getErrorMessageTextOverride(
+                    errorMessageEffects,
+                    field.targetId,
+                  ) ?? errors[field.name];
                 const labelText =
                   getFormLabelTextOverride(formLabelEffects, field.targetId) ??
                   field.label;
@@ -189,7 +196,7 @@ export function AddressPage({
                     />
                     {hasFieldError ? (
                       <p className="field-error" id={errorId}>
-                        {errors[field.name]}
+                        {errorText}
                       </p>
                     ) : null}
                   </div>

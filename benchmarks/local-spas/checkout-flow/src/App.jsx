@@ -21,6 +21,7 @@ import { resolveAutocompleteEffects } from "./benchmark/effects/autocompleteEffe
 import { resolveAriaStateEffects } from "./benchmark/effects/ariaStateEffects.js";
 import { resolveButtonEffects } from "./benchmark/effects/buttonEffects.js";
 import { resolveCartEffects } from "./benchmark/effects/cartEffects.js";
+import { resolveErrorMessageEffects } from "./benchmark/effects/errorMessageEffects.js";
 import { resolveFormLabelEffects } from "./benchmark/effects/formLabelEffects.js";
 import {
   CHECKOUT_HEADING_TARGETS,
@@ -86,6 +87,10 @@ export default function App() {
   );
   const formLabelEffects = useMemo(
     () => resolveFormLabelEffects(activeSeeds),
+    [activeSeeds],
+  );
+  const errorMessageEffects = useMemo(
+    () => resolveErrorMessageEffects(activeSeeds),
     [activeSeeds],
   );
   const headingEffects = useMemo(
@@ -391,6 +396,7 @@ export default function App() {
           <AddressPage
             cartItems={cartItems}
             autocompleteEffects={autocompleteEffects}
+            errorMessageEffects={errorMessageEffects}
             formLabelEffects={formLabelEffects}
             onStatus={setStatusMessage}
             onValidAddress={handleAddressSubmit}
