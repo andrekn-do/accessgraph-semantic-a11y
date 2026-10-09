@@ -42,6 +42,7 @@ export const CHECKOUT_BENCHMARK_SEEDS = Object.freeze({
   paymentSecurityCodeAutocompleteExpiry: "co-sem-065",
   addressEmailErrorZipCodeRequired: "co-sem-076",
   addressPostalCodeErrorEmailRequired: "co-sem-077",
+  addressFullNameErrorStreetAddressRequired: "co-sem-078",
   paymentCardNumberSecurityCodeLabelSwap: "co-sem-086",
   addressEmailLabelFullName: "co-sem-087",
   paymentCardNumberLabelStreetAddress: "co-sem-088",

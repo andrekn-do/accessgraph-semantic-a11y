@@ -1,6 +1,7 @@
 import { CHECKOUT_BENCHMARK_SEEDS } from "../seeds.js";
 
 export const CHECKOUT_ERROR_MESSAGE_TARGETS = Object.freeze({
+  addressFullName: "checkout.address.fullName",
   addressEmail: "checkout.address.email",
   addressPostalCode: "checkout.address.postalCode",
 });
@@ -11,6 +12,9 @@ const ERROR_TEXT_OVERRIDES_BY_SEED = Object.freeze({
   }),
   [CHECKOUT_BENCHMARK_SEEDS.addressPostalCodeErrorEmailRequired]: Object.freeze({
     [CHECKOUT_ERROR_MESSAGE_TARGETS.addressPostalCode]: "Email is required.",
+  }),
+  [CHECKOUT_BENCHMARK_SEEDS.addressFullNameErrorStreetAddressRequired]: Object.freeze({
+    [CHECKOUT_ERROR_MESSAGE_TARGETS.addressFullName]: "Street address is required.",
   }),
 });
 

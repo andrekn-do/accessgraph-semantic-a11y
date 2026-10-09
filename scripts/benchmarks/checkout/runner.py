@@ -77,6 +77,14 @@ INVALID_ADDRESS_SUBMIT_SCENARIOS = {
     "action_path": ["Products", "Cart", "Address", "Submit address with ZIP code empty"],
     "transition_text": "Submit address with ZIP code empty",
   },
+  "checkout-co-sem-078": {
+    "empty_test_id": "address-full-name",
+    "error_selector": "#address-fullName-error",
+    "benchmark_state_id": "CO-S010",
+    "focused_state_name": "address_full_name_error",
+    "action_path": ["Products", "Cart", "Address", "Submit address with Full name empty"],
+    "transition_text": "Submit address with Full name empty",
+  },
 }
 VIEWPORT = {"width": 1280, "height": 720}
 

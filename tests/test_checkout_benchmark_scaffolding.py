@@ -319,6 +319,13 @@ IMPLEMENTED_DATASET_CASES = {
     },
     "product_effects": {},
   },
+  "checkout-co-sem-078": {
+    "seed_ids": ["co-sem-078"],
+    "error_message_effects": {
+      "errorTextOverrides": {"checkout.address.fullName": "Street address is required."}
+    },
+    "product_effects": {},
+  },
   "checkout-co-sem-086": {
     "seed_ids": ["co-sem-086"],
     "form_label_effects": {

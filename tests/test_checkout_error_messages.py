@@ -23,8 +23,27 @@ BASELINE_ERROR_MESSAGE_PROFILE_CASES = (
   ("checkout-co-sem-063", "Email"),
   ("checkout-co-sem-087", "Full name"),
   ("checkout-co-sem-077", "Email"),
+  ("checkout-co-sem-078", "Email"),
 )
 ADDRESS_ERROR_MESSAGE_CASES = (
+  {
+    "profile": None,
+    "empty_test_id": "address-full-name",
+    "expected_error_text": "Full name is required.",
+    "expected_visible_label": "Full name",
+  },
+  {
+    "profile": "checkout-co-sem-078",
+    "empty_test_id": "address-full-name",
+    "expected_error_text": "Street address is required.",
+    "expected_visible_label": "Full name",
+  },
+  {
+    "profile": "checkout-co-sem-078",
+    "empty_test_id": "address-street",
+    "expected_error_text": "Street address is required.",
+    "expected_visible_label": "Street address",
+  },
   {
     "profile": None,
     "empty_test_id": "address-postal-code",
@@ -45,12 +64,26 @@ ADDRESS_ERROR_MESSAGE_CASES = (
   },
 )
 ADDRESS_FIELD_EXPECTATIONS = {
+  "address-full-name": {
+    "id": "address-fullName",
+    "name": "fullName",
+    "type": "text",
+    "autocomplete": "name",
+    "error_id": "address-fullName-error",
+  },
   "address-email": {
     "id": "address-email",
     "name": "email",
     "type": "email",
     "autocomplete": "email",
     "error_id": "address-email-error",
+  },
+  "address-street": {
+    "id": "address-streetAddress",
+    "name": "streetAddress",
+    "type": "text",
+    "autocomplete": "street-address",
+    "error_id": "address-streetAddress-error",
   },
   "address-postal-code": {
     "id": "address-postalCode",
