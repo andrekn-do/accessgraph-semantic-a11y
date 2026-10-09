@@ -22,7 +22,44 @@ BASELINE_ERROR_MESSAGE_PROFILE_CASES = (
   ("checkout-co-sem-006", "Email"),
   ("checkout-co-sem-063", "Email"),
   ("checkout-co-sem-087", "Full name"),
+  ("checkout-co-sem-077", "Email"),
 )
+ADDRESS_ERROR_MESSAGE_CASES = (
+  {
+    "profile": None,
+    "empty_test_id": "address-postal-code",
+    "expected_error_text": "ZIP code is required.",
+    "expected_visible_label": "ZIP code",
+  },
+  {
+    "profile": "checkout-co-sem-076",
+    "empty_test_id": "address-postal-code",
+    "expected_error_text": "ZIP code is required.",
+    "expected_visible_label": "ZIP code",
+  },
+  {
+    "profile": "checkout-co-sem-077",
+    "empty_test_id": "address-postal-code",
+    "expected_error_text": "Email is required.",
+    "expected_visible_label": "ZIP code",
+  },
+)
+ADDRESS_FIELD_EXPECTATIONS = {
+  "address-email": {
+    "id": "address-email",
+    "name": "email",
+    "type": "email",
+    "autocomplete": "email",
+    "error_id": "address-email-error",
+  },
+  "address-postal-code": {
+    "id": "address-postalCode",
+    "name": "postalCode",
+    "type": "text",
+    "autocomplete": "postal-code",
+    "error_id": "address-postalCode-error",
+  },
+}
 VALID_ADDRESS_VALUES = {
   "address-full-name": "Jordan Lee",
   "address-email": "jordan.lee@example.test",
@@ -121,14 +158,14 @@ async def _with_checkout_page(callback, *, profile: str | None = None):
     _stop_process(server)
 
 
-async def _fill_address_except_email(page) -> None:
+async def _fill_address_except(page, skipped_test_id: str) -> None:
   await page.get_by_role("link", name="Cart").click()
   await page.wait_for_url("**/cart")
   await page.locator('[data-testid="continue-to-address"]').click()
   await page.wait_for_url("**/checkout/address")
 
   for test_id, value in VALID_ADDRESS_VALUES.items():
-    if test_id == "address-email":
+    if test_id == skipped_test_id:
       continue
     await page.locator(f'[data-testid="{test_id}"]').fill(value)
 
@@ -155,7 +192,7 @@ def test_checkout_error_message_case_updates_only_email_error_text():
     expected_error_text: str,
     expected_visible_label: str,
   ):
-    await _fill_address_except_email(page)
+    await _fill_address_except(page, "address-email")
 
     email = page.locator('[data-testid="address-email"]')
     postal_code = page.locator('[data-testid="address-postal-code"]')
@@ -207,3 +244,59 @@ def test_checkout_error_message_case_updates_only_email_error_text():
       profile="checkout-co-sem-076",
     )
   )
+
+
+def test_checkout_error_message_case_updates_only_zip_error_text():
+  async def assert_address_required_error(
+    page,
+    *,
+    empty_test_id: str,
+    expected_error_text: str,
+    expected_visible_label: str,
+  ):
+    await _fill_address_except(page, empty_test_id)
+
+    field = page.locator(f'[data-testid="{empty_test_id}"]')
+    expected = ADDRESS_FIELD_EXPECTATIONS[empty_test_id]
+
+    assert await page.locator("h1", has_text="Shipping address").is_visible()
+    assert await _label_text_for_testid(page, empty_test_id) == expected_visible_label
+    assert await field.is_visible()
+    assert await field.get_attribute("id") == expected["id"]
+    assert await field.get_attribute("name") == expected["name"]
+    assert await field.get_attribute("type") == expected["type"]
+    assert await field.get_attribute("autocomplete") == expected["autocomplete"]
+    assert await field.get_attribute("required") is not None
+    assert await field.evaluate("node => node.validity.valueMissing")
+
+    await page.locator('[data-testid="continue-to-payment"]').click()
+    await page.wait_for_function(
+      """testId => document.activeElement?.getAttribute("data-testid") === testId""",
+      arg=empty_test_id,
+    )
+
+    error = page.locator(f"#{expected['error_id']}")
+    assert page.url.endswith("/checkout/address")
+    assert await page.locator('[data-testid="route-payment"]').count() == 0
+    assert await field.get_attribute("aria-invalid") == "true"
+    assert await field.get_attribute("aria-describedby") == expected["error_id"]
+    assert ((await error.text_content()) or "").strip() == expected_error_text
+    assert await error.is_visible()
+
+    for test_id in VALID_ADDRESS_VALUES:
+      if test_id == empty_test_id:
+        continue
+      assert await page.locator(f'[data-testid="{test_id}"]').get_attribute("aria-invalid") is None
+
+  for case in ADDRESS_ERROR_MESSAGE_CASES:
+    asyncio.run(
+      _with_checkout_page(
+        lambda page, expected=case: assert_address_required_error(
+          page,
+          empty_test_id=expected["empty_test_id"],
+          expected_error_text=expected["expected_error_text"],
+          expected_visible_label=expected["expected_visible_label"],
+        ),
+        profile=case["profile"],
+      )
+    )
