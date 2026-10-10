@@ -5,6 +5,7 @@ export const CHECKOUT_ERROR_MESSAGE_TARGETS = Object.freeze({
   addressEmail: "checkout.address.email",
   addressPostalCode: "checkout.address.postalCode",
   paymentCardNumber: "checkout.payment.cardNumber",
+  paymentSecurityCode: "checkout.payment.securityCode",
 });
 
 const ERROR_TEXT_OVERRIDES_BY_SEED = Object.freeze({
@@ -21,6 +22,11 @@ const ERROR_TEXT_OVERRIDES_BY_SEED = Object.freeze({
     Object.freeze({
       [CHECKOUT_ERROR_MESSAGE_TARGETS.paymentCardNumber]:
         "Security code is required.",
+    }),
+  [CHECKOUT_BENCHMARK_SEEDS.paymentSecurityCodeErrorCardNumberRequired]:
+    Object.freeze({
+      [CHECKOUT_ERROR_MESSAGE_TARGETS.paymentSecurityCode]:
+        "Card number is required.",
     }),
 });
 

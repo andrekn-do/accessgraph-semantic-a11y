@@ -95,6 +95,14 @@ INVALID_PAYMENT_SUBMIT_SCENARIOS = {
     "action_path": ["Products", "Cart", "Address", "Payment", "Submit payment with Card number empty"],
     "transition_text": "Submit payment with Card number empty",
   },
+  "checkout-co-sem-080": {
+    "empty_test_id": "payment-security-code",
+    "error_selector": "#payment-securityCode-error",
+    "benchmark_state_id": "CO-S011",
+    "focused_state_name": "payment_security_code_error",
+    "action_path": ["Products", "Cart", "Address", "Payment", "Submit payment with Security code empty"],
+    "transition_text": "Submit payment with Security code empty",
+  },
 }
 VIEWPORT = {"width": 1280, "height": 720}
 

@@ -25,6 +25,7 @@ BASELINE_ERROR_MESSAGE_PROFILE_CASES = (
   ("checkout-co-sem-077", "Email"),
   ("checkout-co-sem-078", "Email"),
   ("checkout-co-sem-079", "Email"),
+  ("checkout-co-sem-080", "Email"),
 )
 ADDRESS_ERROR_MESSAGE_CASES = (
   {
@@ -112,6 +113,24 @@ PAYMENT_ERROR_MESSAGE_CASES = (
     "empty_test_id": "payment-security-code",
     "expected_error_text": "Security code is required.",
     "expected_visible_label": "Security code",
+  },
+  {
+    "profile": None,
+    "empty_test_id": "payment-security-code",
+    "expected_error_text": "Security code is required.",
+    "expected_visible_label": "Security code",
+  },
+  {
+    "profile": "checkout-co-sem-080",
+    "empty_test_id": "payment-security-code",
+    "expected_error_text": "Card number is required.",
+    "expected_visible_label": "Security code",
+  },
+  {
+    "profile": "checkout-co-sem-080",
+    "empty_test_id": "payment-card-number",
+    "expected_error_text": "Card number is required.",
+    "expected_visible_label": "Card number",
   },
 )
 PAYMENT_FIELD_EXPECTATIONS = {
@@ -407,7 +426,7 @@ def test_checkout_error_message_case_updates_only_zip_error_text():
     )
 
 
-def test_checkout_error_message_case_updates_only_payment_card_number_error_text():
+def test_checkout_error_message_cases_update_only_payment_target_error_text():
   async def assert_payment_required_error(
     page,
     *,

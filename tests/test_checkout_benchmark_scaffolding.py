@@ -333,6 +333,13 @@ IMPLEMENTED_DATASET_CASES = {
     },
     "product_effects": {},
   },
+  "checkout-co-sem-080": {
+    "seed_ids": ["co-sem-080"],
+    "error_message_effects": {
+      "errorTextOverrides": {"checkout.payment.securityCode": "Card number is required."}
+    },
+    "product_effects": {},
+  },
   "checkout-co-sem-086": {
     "seed_ids": ["co-sem-086"],
     "form_label_effects": {
