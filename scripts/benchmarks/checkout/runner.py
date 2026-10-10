@@ -86,6 +86,16 @@ INVALID_ADDRESS_SUBMIT_SCENARIOS = {
     "transition_text": "Submit address with Full name empty",
   },
 }
+INVALID_PAYMENT_SUBMIT_SCENARIOS = {
+  "checkout-co-sem-079": {
+    "empty_test_id": "payment-card-number",
+    "error_selector": "#payment-cardNumber-error",
+    "benchmark_state_id": "CO-S011",
+    "focused_state_name": "payment_card_number_error",
+    "action_path": ["Products", "Cart", "Address", "Payment", "Submit payment with Card number empty"],
+    "transition_text": "Submit payment with Card number empty",
+  },
+}
 VIEWPORT = {"width": 1280, "height": 720}
 
 VALID_ADDRESS_VALUES = {
@@ -119,6 +129,10 @@ def _requires_delivery_estimate_result_capture(profile: str | None) -> bool:
 
 def _invalid_address_submit_scenario(profile: str | None) -> dict[str, object] | None:
   return INVALID_ADDRESS_SUBMIT_SCENARIOS.get(profile or "")
+
+
+def _invalid_payment_submit_scenario(profile: str | None) -> dict[str, object] | None:
+  return INVALID_PAYMENT_SUBMIT_SCENARIOS.get(profile or "")
 
 
 async def _assert_visible(page: Page, selector: str, message: str) -> None:
@@ -558,6 +572,75 @@ async def _capture_invalid_address_submit(
   )
 
 
+async def _capture_invalid_payment_submit(
+  page: Page,
+  recorder: FocusedRunRecorder,
+  *,
+  scenario: dict[str, object],
+) -> None:
+  empty_test_id = str(scenario["empty_test_id"])
+  error_selector = str(scenario["error_selector"])
+  transition_text = str(scenario["transition_text"])
+
+  submit_trigger = await _capture_click_trigger(
+    page,
+    '[data-testid="continue-to-review"]',
+  )
+  await page.locator('[data-testid="continue-to-review"]').click()
+  await _assert_visible(
+    page,
+    '[data-testid="route-payment"]',
+    "Invalid payment submit should remain on the Payment route",
+  )
+  await page.locator(error_selector).wait_for(state="visible")
+  await _assert_attribute(
+    page,
+    f'[data-testid="{empty_test_id}"]',
+    "aria-invalid",
+    "true",
+    "Invalid payment target should expose aria-invalid",
+  )
+  await _assert_attribute(
+    page,
+    f'[data-testid="{empty_test_id}"]',
+    "aria-describedby",
+    error_selector.removeprefix("#"),
+    "Invalid payment target should keep its own error relationship",
+  )
+  await page.wait_for_function(
+    """testId => document.activeElement?.getAttribute("data-testid") === testId""",
+    arg=empty_test_id,
+  )
+
+  for test_id in VALID_PAYMENT_VALUES:
+    if test_id == empty_test_id:
+      continue
+    await _assert_attribute(
+      page,
+      f'[data-testid="{test_id}"]',
+      "aria-invalid",
+      None,
+      f"{test_id} should not be invalid in the focused invalid-payment state",
+    )
+
+  await _capture_state(
+    page,
+    recorder,
+    benchmark_state_id=str(scenario["benchmark_state_id"]),
+    focused_state_name=str(scenario["focused_state_name"]),
+    action_path=list(scenario["action_path"]),
+    key_validated_selectors=[
+      '[data-testid="payment-form"]',
+      f'[data-testid="{empty_test_id}"]',
+      error_selector,
+      '[data-testid="continue-to-review"]',
+    ],
+    parent_focused_state_name="payment",
+    transition_text=transition_text,
+    transition_trigger=submit_trigger,
+  )
+
+
 async def _capture_controlled_support_destination(
   page: Page,
   recorder: FocusedRunRecorder,
@@ -874,7 +957,25 @@ async def _run_capture(
       transition_trigger=continue_to_payment_trigger,
     )
 
-    await _fill_values(page, VALID_PAYMENT_VALUES)
+    invalid_payment_scenario = _invalid_payment_submit_scenario(profile)
+    if invalid_payment_scenario:
+      skipped_test_id = str(invalid_payment_scenario["empty_test_id"])
+      await _fill_values_except(
+        page,
+        VALID_PAYMENT_VALUES,
+        skipped_test_id=skipped_test_id,
+      )
+      await _capture_invalid_payment_submit(
+        page,
+        recorder,
+        scenario=invalid_payment_scenario,
+      )
+      await page.locator(f'[data-testid="{skipped_test_id}"]').fill(
+        VALID_PAYMENT_VALUES[skipped_test_id],
+      )
+    else:
+      await _fill_values(page, VALID_PAYMENT_VALUES)
+
     continue_to_review_trigger = await _capture_click_trigger(
       page,
       '[data-testid="continue-to-review"]',

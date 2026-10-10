@@ -326,6 +326,13 @@ IMPLEMENTED_DATASET_CASES = {
     },
     "product_effects": {},
   },
+  "checkout-co-sem-079": {
+    "seed_ids": ["co-sem-079"],
+    "error_message_effects": {
+      "errorTextOverrides": {"checkout.payment.cardNumber": "Security code is required."}
+    },
+    "product_effects": {},
+  },
   "checkout-co-sem-086": {
     "seed_ids": ["co-sem-086"],
     "form_label_effects": {
@@ -1133,6 +1140,7 @@ def test_runner_uses_standalone_state_namespace_without_ground_truth_fields():
     "CO-S004",
     "CO-S005",
     "CO-S007",
+    "CO-S011",
   ):
     assert state_id in runner_text
 

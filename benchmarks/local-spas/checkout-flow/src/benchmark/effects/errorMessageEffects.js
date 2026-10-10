@@ -4,6 +4,7 @@ export const CHECKOUT_ERROR_MESSAGE_TARGETS = Object.freeze({
   addressFullName: "checkout.address.fullName",
   addressEmail: "checkout.address.email",
   addressPostalCode: "checkout.address.postalCode",
+  paymentCardNumber: "checkout.payment.cardNumber",
 });
 
 const ERROR_TEXT_OVERRIDES_BY_SEED = Object.freeze({
@@ -16,6 +17,11 @@ const ERROR_TEXT_OVERRIDES_BY_SEED = Object.freeze({
   [CHECKOUT_BENCHMARK_SEEDS.addressFullNameErrorStreetAddressRequired]: Object.freeze({
     [CHECKOUT_ERROR_MESSAGE_TARGETS.addressFullName]: "Street address is required.",
   }),
+  [CHECKOUT_BENCHMARK_SEEDS.paymentCardNumberErrorSecurityCodeRequired]:
+    Object.freeze({
+      [CHECKOUT_ERROR_MESSAGE_TARGETS.paymentCardNumber]:
+        "Security code is required.",
+    }),
 });
 
 export function resolveErrorMessageEffects(activeSeeds = []) {

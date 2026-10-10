@@ -24,6 +24,7 @@ BASELINE_ERROR_MESSAGE_PROFILE_CASES = (
   ("checkout-co-sem-087", "Full name"),
   ("checkout-co-sem-077", "Email"),
   ("checkout-co-sem-078", "Email"),
+  ("checkout-co-sem-079", "Email"),
 )
 ADDRESS_ERROR_MESSAGE_CASES = (
   {
@@ -93,6 +94,60 @@ ADDRESS_FIELD_EXPECTATIONS = {
     "error_id": "address-postalCode-error",
   },
 }
+PAYMENT_ERROR_MESSAGE_CASES = (
+  {
+    "profile": None,
+    "empty_test_id": "payment-card-number",
+    "expected_error_text": "Card number is required.",
+    "expected_visible_label": "Card number",
+  },
+  {
+    "profile": "checkout-co-sem-079",
+    "empty_test_id": "payment-card-number",
+    "expected_error_text": "Security code is required.",
+    "expected_visible_label": "Card number",
+  },
+  {
+    "profile": "checkout-co-sem-079",
+    "empty_test_id": "payment-security-code",
+    "expected_error_text": "Security code is required.",
+    "expected_visible_label": "Security code",
+  },
+)
+PAYMENT_FIELD_EXPECTATIONS = {
+  "payment-cardholder": {
+    "id": "payment-cardholder",
+    "name": "cardholder",
+    "type": "text",
+    "autocomplete": "cc-name",
+    "inputmode": None,
+    "error_id": "payment-cardholder-error",
+  },
+  "payment-card-number": {
+    "id": "payment-cardNumber",
+    "name": "cardNumber",
+    "type": "text",
+    "autocomplete": "cc-number",
+    "inputmode": "numeric",
+    "error_id": "payment-cardNumber-error",
+  },
+  "payment-expiry": {
+    "id": "payment-expiry",
+    "name": "expiry",
+    "type": "text",
+    "autocomplete": "cc-exp",
+    "inputmode": "numeric",
+    "error_id": "payment-expiry-error",
+  },
+  "payment-security-code": {
+    "id": "payment-securityCode",
+    "name": "securityCode",
+    "type": "text",
+    "autocomplete": "cc-csc",
+    "inputmode": "numeric",
+    "error_id": "payment-securityCode-error",
+  },
+}
 VALID_ADDRESS_VALUES = {
   "address-full-name": "Jordan Lee",
   "address-email": "jordan.lee@example.test",
@@ -100,6 +155,12 @@ VALID_ADDRESS_VALUES = {
   "address-city": "Portland",
   "address-state": "OR",
   "address-postal-code": "97205",
+}
+VALID_PAYMENT_VALUES = {
+  "payment-cardholder": "Jordan Lee",
+  "payment-card-number": "4242424242424242",
+  "payment-expiry": "12/30",
+  "payment-security-code": "123",
 }
 
 
@@ -198,6 +259,17 @@ async def _fill_address_except(page, skipped_test_id: str) -> None:
   await page.wait_for_url("**/checkout/address")
 
   for test_id, value in VALID_ADDRESS_VALUES.items():
+    if test_id == skipped_test_id:
+      continue
+    await page.locator(f'[data-testid="{test_id}"]').fill(value)
+
+
+async def _fill_payment_except(page, skipped_test_id: str) -> None:
+  await _fill_address_except(page, "")
+  await page.locator('[data-testid="continue-to-payment"]').click()
+  await page.wait_for_url("**/checkout/payment")
+
+  for test_id, value in VALID_PAYMENT_VALUES.items():
     if test_id == skipped_test_id:
       continue
     await page.locator(f'[data-testid="{test_id}"]').fill(value)
@@ -325,6 +397,64 @@ def test_checkout_error_message_case_updates_only_zip_error_text():
     asyncio.run(
       _with_checkout_page(
         lambda page, expected=case: assert_address_required_error(
+          page,
+          empty_test_id=expected["empty_test_id"],
+          expected_error_text=expected["expected_error_text"],
+          expected_visible_label=expected["expected_visible_label"],
+        ),
+        profile=case["profile"],
+      )
+    )
+
+
+def test_checkout_error_message_case_updates_only_payment_card_number_error_text():
+  async def assert_payment_required_error(
+    page,
+    *,
+    empty_test_id: str,
+    expected_error_text: str,
+    expected_visible_label: str,
+  ):
+    await _fill_payment_except(page, empty_test_id)
+
+    field = page.locator(f'[data-testid="{empty_test_id}"]')
+    expected = PAYMENT_FIELD_EXPECTATIONS[empty_test_id]
+
+    assert await page.locator("h1", has_text="Payment").is_visible()
+    assert await page.get_by_role("group", name="Card details").is_visible()
+    assert await _label_text_for_testid(page, empty_test_id) == expected_visible_label
+    assert await field.is_visible()
+    assert await field.get_attribute("id") == expected["id"]
+    assert await field.get_attribute("name") == expected["name"]
+    assert await field.get_attribute("type") == expected["type"]
+    assert await field.get_attribute("autocomplete") == expected["autocomplete"]
+    assert await field.get_attribute("inputmode") == expected["inputmode"]
+    assert await field.get_attribute("required") is not None
+    assert await field.evaluate("node => node.validity.valueMissing")
+
+    await page.locator('[data-testid="continue-to-review"]').click()
+    await page.wait_for_function(
+      """testId => document.activeElement?.getAttribute("data-testid") === testId""",
+      arg=empty_test_id,
+    )
+
+    error = page.locator(f"#{expected['error_id']}")
+    assert page.url.endswith("/checkout/payment")
+    assert await page.locator('[data-testid="route-review"]').count() == 0
+    assert await field.get_attribute("aria-invalid") == "true"
+    assert await field.get_attribute("aria-describedby") == expected["error_id"]
+    assert ((await error.text_content()) or "").strip() == expected_error_text
+    assert await error.is_visible()
+
+    for test_id in VALID_PAYMENT_VALUES:
+      if test_id == empty_test_id:
+        continue
+      assert await page.locator(f'[data-testid="{test_id}"]').get_attribute("aria-invalid") is None
+
+  for case in PAYMENT_ERROR_MESSAGE_CASES:
+    asyncio.run(
+      _with_checkout_page(
+        lambda page, expected=case: assert_payment_required_error(
           page,
           empty_test_id=expected["empty_test_id"],
           expected_error_text=expected["expected_error_text"],

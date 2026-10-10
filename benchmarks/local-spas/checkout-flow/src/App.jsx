@@ -405,6 +405,7 @@ export default function App() {
           <PaymentPage
             autocompleteEffects={autocompleteEffects}
             cartItems={cartItems}
+            errorMessageEffects={errorMessageEffects}
             formLabelEffects={formLabelEffects}
             submittedAddress={submittedAddress}
             onReturnToAddress={handleContinueToAddress}

@@ -1,5 +1,6 @@
 import { useRef, useState } from "react";
 import { getAutocompleteValueOverride } from "../benchmark/effects/autocompleteEffects.js";
+import { getErrorMessageTextOverride } from "../benchmark/effects/errorMessageEffects.js";
 import {
   CHECKOUT_FORM_LABEL_TARGETS,
   getFormLabelTextOverride,
@@ -55,6 +56,7 @@ const REQUIRED_PAYMENT_STATUS = "Enter the required payment fields.";
 export function PaymentPage({
   autocompleteEffects,
   cartItems,
+  errorMessageEffects,
   formLabelEffects,
   submittedAddress,
   onReturnToAddress,
@@ -165,6 +167,11 @@ export function PaymentPage({
                   const fieldId = `payment-${field.name}`;
                   const errorId = `${fieldId}-error`;
                   const hasFieldError = hasSubmitted && Boolean(errors[field.name]);
+                  const errorText =
+                    getErrorMessageTextOverride(
+                      errorMessageEffects,
+                      field.targetId,
+                    ) ?? errors[field.name];
                   const labelText =
                     getFormLabelTextOverride(formLabelEffects, field.targetId) ??
                     field.label;
@@ -201,7 +208,7 @@ export function PaymentPage({
                       />
                       {hasFieldError ? (
                         <p className="field-error" id={errorId}>
-                          {errors[field.name]}
+                          {errorText}
                         </p>
                       ) : null}
                     </div>
