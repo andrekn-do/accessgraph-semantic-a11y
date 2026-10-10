@@ -26,6 +26,7 @@ BASELINE_ERROR_MESSAGE_PROFILE_CASES = (
   ("checkout-co-sem-078", "Email"),
   ("checkout-co-sem-079", "Email"),
   ("checkout-co-sem-080", "Email"),
+  ("checkout-co-sem-081", "Email"),
 )
 ADDRESS_ERROR_MESSAGE_CASES = (
   {
@@ -131,6 +132,30 @@ PAYMENT_ERROR_MESSAGE_CASES = (
     "empty_test_id": "payment-card-number",
     "expected_error_text": "Card number is required.",
     "expected_visible_label": "Card number",
+  },
+  {
+    "profile": None,
+    "empty_test_id": "payment-expiry",
+    "expected_error_text": "Expiry is required.",
+    "expected_visible_label": "Expiry",
+  },
+  {
+    "profile": "checkout-co-sem-081",
+    "empty_test_id": "payment-expiry",
+    "expected_error_text": "Cardholder name is required.",
+    "expected_visible_label": "Expiry",
+  },
+  {
+    "profile": "checkout-co-sem-081",
+    "empty_test_id": "payment-card-number",
+    "expected_error_text": "Card number is required.",
+    "expected_visible_label": "Card number",
+  },
+  {
+    "profile": "checkout-co-sem-081",
+    "empty_test_id": "payment-security-code",
+    "expected_error_text": "Security code is required.",
+    "expected_visible_label": "Security code",
   },
 )
 PAYMENT_FIELD_EXPECTATIONS = {

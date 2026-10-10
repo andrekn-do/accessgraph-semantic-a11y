@@ -2948,6 +2948,88 @@
                         "validation_approach":  "Run the Checkout co-sem-080 focused acquisition, submit Payment with Security code empty and all other required Payment fields filled, inspect form-control and referenced error evidence on the invalid Payment state, build error-message-mismatch candidates, and match the Security code control candidate with id payment-securityCode, name securityCode, type text, aria-invalid true, aria-describedby payment-securityCode-error, and associated error text Card number is required."
                     },
                     {
+                        "variant_id":  "co-sem-081",
+                        "seeded_behavior":  "After progressing to the Payment route, keep the Expiry control empty and invalid with unchanged label, accessible name, id, name, type, autocomplete, input mode, required state, aria-invalid, aria-describedby relationship, focus behavior, validation rule, and route behavior, but change only its associated error message text from Expiry is required. to Cardholder name is required.",
+                        "expected_candidate":  {
+                                                   "candidate_type":  "error-message-mismatch",
+                                                   "selection_reason":  "invalid_form_control_with_associated_message_evidence",
+                                                   "type":  "error-message-mismatch",
+                                                   "selector_hint":  "[data-testid=\"payment-expiry\"]",
+                                                   "label":  "Expiry",
+                                                   "error_text":  "Cardholder name is required."
+                                               },
+                        "baseline_behavior":  "On invalid Payment submission with only Expiry empty, the Expiry field remains invalid and associated with its own Expiry is required. error message.",
+                        "risk_subjectivity":  "low",
+                        "profile":  "checkout-co-sem-081",
+                        "expected_human_judgment":  "violation",
+                        "graph_context_needed":  "not_required",
+                        "expected_evidence":  {
+                                                  "bucket":  "form_controls",
+                                                  "selector_hint":  "[data-testid=\"payment-expiry\"]",
+                                                  "all_of":  [
+                                                                 {
+                                                                     "selector_hint":  "[data-testid=\"payment-expiry\"]",
+                                                                     "control":  {
+                                                                                     "id":  "payment-expiry",
+                                                                                     "name":  "expiry"
+                                                                                 },
+                                                                     "attributes":  {
+                                                                                        "type":  "text",
+                                                                                        "autocomplete":  "cc-exp",
+                                                                                        "aria_invalid":  "true",
+                                                                                        "aria_describedby":  "payment-expiry-error"
+                                                                                    },
+                                                                     "attribute_contains":  {
+                                                                                                "label":  "Expiry"
+                                                                                            },
+                                                                     "bucket":  "form_controls",
+                                                                     "primary_evidence_key":  "form_control"
+                                                                 },
+                                                                 {
+                                                                     "bucket":  "referenced_elements",
+                                                                     "attributes":  {
+                                                                                        "text":  "Cardholder name is required."
+                                                                                    },
+                                                                     "primary_evidence_key":  "error_message"
+                                                                 }
+                                                             ],
+                                                  "context":  {
+                                                                  "route":  "/checkout/payment",
+                                                                  "document_title":  "Payment | Brightlane Checkout",
+                                                                  "form_context":  "Payment method form after submitting with Expiry empty and all other required Payment fields filled.",
+                                                                  "purpose_evidence":  "Expiry keeps id payment-expiry, name expiry, type text, autocomplete cc-exp, numeric input mode, required state, aria-invalid true, and aria-describedby payment-expiry-error while its associated error text says Cardholder name is required."
+                                                              }
+                                              },
+                        "app":  "checkout-flow",
+                        "workflow_state":  "CO-S011 /checkout/payment Payment invalid Expiry",
+                        "mutation_targets":  [
+                                                 {
+                                                     "subject":  "checkout.payment.expiry",
+                                                     "mutation_property":  "error_message_text"
+                                                 }
+                                             ],
+                        "candidate_type":  "error-message-mismatch",
+                        "expected_state":  {
+                                               "benchmark_state_ids":  [
+                                                                           "CO-S011"
+                                                                       ],
+                                               "routes":  [
+                                                              "/checkout/payment"
+                                                          ]
+                                           },
+                        "wcag_wai_basis":  [
+                                               {
+                                                   "url":  "https://www.w3.org/WAI/WCAG22/Understanding/error-identification",
+                                                   "criterion":  "3.3.1 Error Identification"
+                                               },
+                                               {
+                                                   "url":  "https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions",
+                                                   "criterion":  "3.3.2 Labels or Instructions"
+                                               }
+                                           ],
+                        "validation_approach":  "Run the Checkout co-sem-081 focused acquisition, submit Payment with Expiry empty and all other required Payment fields filled, inspect form-control and referenced error evidence on the invalid Payment state, build error-message-mismatch candidates, and match the Expiry control candidate with id payment-expiry, name expiry, type text, aria-invalid true, aria-describedby payment-expiry-error, and associated error text Cardholder name is required."
+                    },
+                    {
                         "variant_id":  "co-sem-086",
                         "seeded_behavior":  "On the Payment route, keep the Card number and Security code controls in place with unchanged ids, names, input modes, autocomplete values, validation, and focus order, but swap their visible label text so Card number is labelled Security code and Security code is labelled Card number.",
                         "expected_candidate":  {
@@ -3337,6 +3419,22 @@
                                       "individual_seed_activation_role":  "debugging_and_focused_validation",
                                       "seed_ids":  [
                                                        "co-sem-060"
+                                                   ],
+                                      "intended_use":  "implemented_dataset_case_not_accepted",
+                                      "preserves_workflow_routes":  true,
+                                      "app":  "checkout-flow",
+                                      "status":  "implemented",
+                                      "planned_seed_count":  1
+                                  },
+                                  {
+                                      "desired_activation":  "benchmark_runner_profile",
+                                      "current_activation_status":  "focused_runner_runtime_profile_injection_supported",
+                                      "description":  "Single-case Checkout profile for implemented dataset case co-sem-081.",
+                                      "configuration_id":  "checkout-co-sem-081",
+                                      "baseline_configuration":  "clean",
+                                      "individual_seed_activation_role":  "debugging_and_focused_validation",
+                                      "seed_ids":  [
+                                                       "co-sem-081"
                                                    ],
                                       "intended_use":  "implemented_dataset_case_not_accepted",
                                       "preserves_workflow_routes":  true,

@@ -103,6 +103,14 @@ INVALID_PAYMENT_SUBMIT_SCENARIOS = {
     "action_path": ["Products", "Cart", "Address", "Payment", "Submit payment with Security code empty"],
     "transition_text": "Submit payment with Security code empty",
   },
+  "checkout-co-sem-081": {
+    "empty_test_id": "payment-expiry",
+    "error_selector": "#payment-expiry-error",
+    "benchmark_state_id": "CO-S011",
+    "focused_state_name": "payment_expiry_error",
+    "action_path": ["Products", "Cart", "Address", "Payment", "Submit payment with Expiry empty"],
+    "transition_text": "Submit payment with Expiry empty",
+  },
 }
 VIEWPORT = {"width": 1280, "height": 720}
 

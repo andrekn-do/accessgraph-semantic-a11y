@@ -6,6 +6,7 @@ export const CHECKOUT_ERROR_MESSAGE_TARGETS = Object.freeze({
   addressPostalCode: "checkout.address.postalCode",
   paymentCardNumber: "checkout.payment.cardNumber",
   paymentSecurityCode: "checkout.payment.securityCode",
+  paymentExpiry: "checkout.payment.expiry",
 });
 
 const ERROR_TEXT_OVERRIDES_BY_SEED = Object.freeze({
@@ -27,6 +28,11 @@ const ERROR_TEXT_OVERRIDES_BY_SEED = Object.freeze({
     Object.freeze({
       [CHECKOUT_ERROR_MESSAGE_TARGETS.paymentSecurityCode]:
         "Card number is required.",
+    }),
+  [CHECKOUT_BENCHMARK_SEEDS.paymentExpiryErrorCardholderNameRequired]:
+    Object.freeze({
+      [CHECKOUT_ERROR_MESSAGE_TARGETS.paymentExpiry]:
+        "Cardholder name is required.",
     }),
 });
 
