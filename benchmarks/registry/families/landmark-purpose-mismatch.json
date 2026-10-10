@@ -1,0 +1,70 @@
+{
+  "candidate_type": "landmark-purpose-mismatch",
+  "variants": [
+    {
+      "variant_id": "co-sem-052",
+      "seeded_behavior": "On the Products route, keep AppNav as a native nav landmark containing Products and Cart route links with unchanged hrefs and current-route behavior, but change its aria-label and computed accessible name to Order totals.",
+      "expected_candidate": {
+        "candidate_type": "landmark-purpose-mismatch",
+        "selection_reason": "visible_landmark_with_role_and_context_evidence",
+        "type": "landmark-purpose-mismatch",
+        "selector_hint": "nav:nth-of-type(1)",
+        "tag": "nav",
+        "accessible_name": "Order totals",
+        "aria_label": "Order totals"
+      },
+      "baseline_behavior": "AppNav renders a native nav landmark with aria-label Checkout routes and contains Products and Cart route links to /products and /cart.",
+      "risk_subjectivity": "low",
+      "profile": "checkout-co-sem-052",
+      "expected_human_judgment": "violation",
+      "graph_context_needed": "helpful_not_required",
+      "expected_evidence": {
+        "selector_hint": "nav:nth-of-type(1)",
+        "attributes": {
+          "tag": "nav",
+          "text": "Products Cart",
+          "accessible_name": "Order totals",
+          "aria_label": "Order totals"
+        },
+        "bucket": "landmarks",
+        "primary_evidence_key": "landmark",
+        "context": {
+          "route": "/products",
+          "document_title": "Products | Brightlane Checkout",
+          "implicit_role": "navigation",
+          "contained_links": "Products link href /products with aria-current page; Cart link href /cart.",
+          "non_order_totals_evidence": "The landmark contains route-navigation links only, with no subtotal, total, cart-summary, or checkout-action content.",
+          "actual_purpose": "Checkout route navigation"
+        }
+      },
+      "app": "checkout-flow",
+      "workflow_state": "CO-S001 /products Products",
+      "mutation_targets": [
+        {
+          "subject": "checkout.navigation.routes",
+          "mutation_property": "accessible_name"
+        }
+      ],
+      "candidate_type": "landmark-purpose-mismatch",
+      "expected_state": {
+        "benchmark_state_ids": [
+          "CO-S001"
+        ],
+        "routes": [
+          "/products"
+        ]
+      },
+      "wcag_wai_basis": [
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships",
+          "criterion": "1.3.1 Info and Relationships"
+        },
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value",
+          "criterion": "4.1.2 Name, Role, Value"
+        }
+      ],
+      "validation_approach": "Run the Checkout co-sem-052 focused acquisition, inspect landmark evidence on the Products state, build landmark-purpose candidates, and match the AppNav candidate with native nav tag, aria-label Order totals, computed accessible name Order totals, contained Products and Cart route links, and unchanged route-navigation behavior."
+    }
+  ]
+}

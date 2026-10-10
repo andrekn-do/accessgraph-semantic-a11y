@@ -1,0 +1,265 @@
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+import pytest
+
+from src.analysis.evaluation.benchmark_registry import load_benchmark_registry
+
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+REGISTRY = REPO_ROOT / "benchmarks" / "registry" / "benchmark-case-registry.json"
+
+EXPECTED_FAMILY_COUNTS = {
+  "autocomplete-purpose-mismatch": 6,
+  "aria-state-mismatch": 1,
+  "button-label-mismatch": 7,
+  "error-message-mismatch": 6,
+  "form-label-mismatch": 3,
+  "heading-not-descriptive": 5,
+  "image-alt-not-descriptive": 5,
+  "landmark-purpose-mismatch": 1,
+  "lang-mismatch": 5,
+  "language-of-parts-mismatch": 4,
+  "link-text-mismatch": 5,
+  "page-title-not-descriptive": 1,
+  "widget-label-purpose-mismatch": 3,
+}
+
+EXPECTED_VARIANT_IDS = [
+  "co-sem-001",
+  "co-sem-002",
+  "co-sem-006",
+  "co-sem-007",
+  "co-sem-008",
+  "co-sem-009",
+  "co-sem-010",
+  "co-sem-011",
+  "co-sem-012",
+  "co-sem-013",
+  "co-sem-014",
+  "co-sem-015",
+  "co-sem-016",
+  "co-sem-017",
+  "co-sem-018",
+  "co-sem-019",
+  "co-sem-020",
+  "co-sem-021",
+  "co-sem-023",
+  "co-sem-024",
+  "co-sem-027",
+  "co-sem-028",
+  "co-sem-029",
+  "co-sem-031",
+  "co-sem-032",
+  "co-sem-035",
+  "co-sem-036",
+  "co-sem-037",
+  "co-sem-038",
+  "co-sem-041",
+  "co-sem-042",
+  "co-sem-044",
+  "co-sem-045",
+  "co-sem-047",
+  "co-sem-052",
+  "co-sem-060",
+  "co-sem-061",
+  "co-sem-062",
+  "co-sem-063",
+  "co-sem-064",
+  "co-sem-065",
+  "co-sem-076",
+  "co-sem-077",
+  "co-sem-078",
+  "co-sem-079",
+  "co-sem-080",
+  "co-sem-081",
+  "co-sem-086",
+  "co-sem-087",
+  "co-sem-088",
+  "co-sem-089",
+  "co-sem-090",
+]
+
+
+def test_registry_loader_returns_compatibility_shape():
+  registry = load_benchmark_registry(REGISTRY)
+
+  assert list(registry) == [
+    "variants",
+    "description",
+    "schema_version",
+    "benchmark_generation",
+    "seeded_configurations",
+    "notes",
+  ]
+  assert registry["schema_version"] == "benchmark-case-registry-v1"
+  assert registry["benchmark_generation"] == "controlled-local-spas"
+  assert len(registry["variants"]) == 52
+  assert len(registry["seeded_configurations"]) == 51
+
+
+def test_registry_loader_preserves_variant_and_configuration_order():
+  registry = load_benchmark_registry(REGISTRY)
+
+  assert [variant["variant_id"] for variant in registry["variants"]] == EXPECTED_VARIANT_IDS
+  configuration_ids = [
+    configuration["configuration_id"]
+    for configuration in registry["seeded_configurations"]
+  ]
+  assert len(configuration_ids) == len(set(configuration_ids))
+  assert configuration_ids[0] == "checkout-pilot-001"
+  assert configuration_ids[-1] == "checkout-co-sem-090"
+
+
+def test_registry_loader_keeps_unique_ids_and_explicit_pilot_configuration():
+  registry = load_benchmark_registry(REGISTRY)
+  variants = registry["variants"]
+  configurations = {
+    configuration["configuration_id"]: configuration
+    for configuration in registry["seeded_configurations"]
+  }
+
+  variant_ids = [variant["variant_id"] for variant in variants]
+  assert len(variant_ids) == len(set(variant_ids))
+  assert configurations["checkout-pilot-001"]["seed_ids"] == ["co-sem-001", "co-sem-002"]
+  assert configurations["checkout-pilot-001"]["planned_seed_count"] == 2
+  assert configurations["checkout-co-sem-081"]["seed_ids"] == ["co-sem-081"]
+  assert configurations["checkout-co-sem-081"]["planned_seed_count"] == 1
+
+
+def test_registry_family_files_are_declared_and_type_consistent():
+  manifest = json.loads(REGISTRY.read_text(encoding="utf-8"))
+  family_files = manifest["family_files"]
+
+  assert len(family_files) == 13
+  assert "families/table-header-association-mismatch.json" not in family_files
+  assert "families/video-captions-inaccurate.json" not in family_files
+
+  counts: dict[str, int] = {}
+  for family_file in family_files:
+    family = json.loads((REGISTRY.parent / family_file).read_text(encoding="utf-8"))
+    candidate_type = family["candidate_type"]
+    variants = family["variants"]
+    assert family_file == f"families/{candidate_type}.json"
+    assert variants
+    assert all(variant["candidate_type"] == candidate_type for variant in variants)
+    counts[candidate_type] = len(variants)
+
+  assert counts == EXPECTED_FAMILY_COUNTS
+
+
+def test_registry_loader_is_independent_of_current_working_directory(tmp_path, monkeypatch):
+  monkeypatch.chdir(tmp_path)
+
+  registry = load_benchmark_registry(REGISTRY)
+
+  assert len(registry["variants"]) == 52
+  assert len(registry["seeded_configurations"]) == 51
+
+
+def test_registry_loader_rejects_family_candidate_type_mismatch(tmp_path):
+  manifest = tmp_path / "benchmark-case-registry.json"
+  family_dir = tmp_path / "families"
+  family_dir.mkdir()
+  manifest.write_text(
+    json.dumps(
+      {
+        "family_files": ["families/button-label-mismatch.json"],
+        "seeded_configurations": [],
+      }
+    ),
+    encoding="utf-8",
+  )
+  (family_dir / "button-label-mismatch.json").write_text(
+    json.dumps(
+      {
+        "candidate_type": "button-label-mismatch",
+        "variants": [
+          {
+            "variant_id": "co-sem-999",
+            "candidate_type": "link-text-mismatch",
+          }
+        ],
+      }
+    ),
+    encoding="utf-8",
+  )
+
+  with pytest.raises(ValueError, match="candidate_type mismatch"):
+    load_benchmark_registry(manifest)
+
+
+def test_registry_loader_rejects_duplicate_variant_ids(tmp_path):
+  manifest = tmp_path / "benchmark-case-registry.json"
+  family_dir = tmp_path / "families"
+  family_dir.mkdir()
+  manifest.write_text(
+    json.dumps(
+      {
+        "family_files": [
+          "families/button-label-mismatch.json",
+          "families/link-text-mismatch.json",
+        ],
+        "seeded_configurations": [],
+      }
+    ),
+    encoding="utf-8",
+  )
+  for candidate_type in ("button-label-mismatch", "link-text-mismatch"):
+    (family_dir / f"{candidate_type}.json").write_text(
+      json.dumps(
+        {
+          "candidate_type": candidate_type,
+          "variants": [
+            {
+              "variant_id": "co-sem-999",
+              "candidate_type": candidate_type,
+            }
+          ],
+        }
+      ),
+      encoding="utf-8",
+    )
+
+  with pytest.raises(ValueError, match="Duplicate registry variant_id"):
+    load_benchmark_registry(manifest)
+
+
+def test_registry_loader_rejects_unknown_seed_references(tmp_path):
+  manifest = tmp_path / "benchmark-case-registry.json"
+  family_dir = tmp_path / "families"
+  family_dir.mkdir()
+  manifest.write_text(
+    json.dumps(
+      {
+        "family_files": ["families/button-label-mismatch.json"],
+        "seeded_configurations": [
+          {
+            "configuration_id": "checkout-co-sem-998",
+            "app": "checkout-flow",
+            "seed_ids": ["co-sem-998"],
+          }
+        ],
+      }
+    ),
+    encoding="utf-8",
+  )
+  (family_dir / "button-label-mismatch.json").write_text(
+    json.dumps(
+      {
+        "candidate_type": "button-label-mismatch",
+        "variants": [
+          {
+            "variant_id": "co-sem-999",
+            "candidate_type": "button-label-mismatch",
+          }
+        ],
+      }
+    ),
+    encoding="utf-8",
+  )
+
+  with pytest.raises(ValueError, match="references unknown seed ids"):
+    load_benchmark_registry(manifest)

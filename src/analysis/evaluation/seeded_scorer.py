@@ -12,6 +12,7 @@ from typing import Any
 from urllib.parse import urlparse
 
 from src.analysis.candidates.run_reader import load_run_artifacts
+from src.analysis.evaluation.benchmark_registry import load_benchmark_registry
 from src.analysis.evaluation.reader import load_confirmation_runs
 
 SCHEMA_VERSION = "1"
@@ -1476,12 +1477,7 @@ def _format_number(value: object) -> str:
 
 
 def _load_registry(path: Path) -> dict[str, Any]:
-  if not path.exists() or not path.is_file():
-    raise FileNotFoundError(f"Seed expectation registry not found: {path}")
-  payload = json.loads(path.read_text(encoding="utf-8"))
-  if not isinstance(payload, dict):
-    raise ValueError(f"Seed expectation registry must be a JSON object: {path}")
-  return payload
+  return load_benchmark_registry(path)
 
 
 def _resolve_config(registry: dict[str, Any], config_id: str) -> tuple[dict[str, Any], tuple[dict[str, Any], ...]]:

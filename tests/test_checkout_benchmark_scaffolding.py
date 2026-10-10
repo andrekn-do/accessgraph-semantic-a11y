@@ -7,6 +7,7 @@ import subprocess
 from pathlib import Path
 
 from src.analysis.candidates.taxonomy import SUPPORTED_CANDIDATE_TYPES
+from src.analysis.evaluation.benchmark_registry import load_benchmark_registry
 
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
@@ -434,6 +435,8 @@ CASE_TRACKER_EVIDENCE_STATES = {"initial", "post_interaction"}
 
 
 def _read_json(path: Path) -> dict:
+  if path == REGISTRY:
+    return load_benchmark_registry(path)
   return json.loads(path.read_text(encoding="utf-8"))
 
 

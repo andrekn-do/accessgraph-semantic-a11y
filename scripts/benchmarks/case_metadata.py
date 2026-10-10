@@ -1,10 +1,11 @@
 from __future__ import annotations
 
 import csv
-import json
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
+
+from src.analysis.evaluation.benchmark_registry import load_benchmark_registry
 
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -211,11 +212,10 @@ def _parse_configuration(data: dict[str, Any]) -> ExecutableConfiguration:
 
 
 def _read_registry(path: Path) -> dict[str, Any]:
-  with path.open("r", encoding="utf-8") as handle:
-    data = json.load(handle)
-  if not isinstance(data, dict):
-    raise CaseMetadataError(f"Registry root must be a JSON object: {path}")
-  return data
+  try:
+    return load_benchmark_registry(path)
+  except (OSError, ValueError) as exc:
+    raise CaseMetadataError(f"Registry could not be loaded: {path}") from exc
 
 
 def _validate_tracker_registry_consistency(

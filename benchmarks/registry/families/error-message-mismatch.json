@@ -1,0 +1,497 @@
+{
+  "candidate_type": "error-message-mismatch",
+  "variants": [
+    {
+      "variant_id": "co-sem-076",
+      "seeded_behavior": "After progressing to the Address route, keep the Email control empty and invalid with unchanged label, accessible name, id, name, type, autocomplete, required state, aria-invalid, aria-describedby relationship, focus behavior, validation rule, and route behavior, but change only its associated error message text from Email is required. to ZIP code is required.",
+      "expected_candidate": {
+        "candidate_type": "error-message-mismatch",
+        "selection_reason": "invalid_form_control_with_associated_message_evidence",
+        "type": "error-message-mismatch",
+        "selector_hint": "[data-testid=\"address-email\"]",
+        "label": "Email",
+        "error_text": "ZIP code is required."
+      },
+      "baseline_behavior": "On invalid Address submission with only Email empty, the Email field remains invalid and associated with its own Email is required. error message.",
+      "risk_subjectivity": "low",
+      "profile": "checkout-co-sem-076",
+      "expected_human_judgment": "violation",
+      "graph_context_needed": "not_required",
+      "expected_evidence": {
+        "bucket": "form_controls",
+        "selector_hint": "[data-testid=\"address-email\"]",
+        "all_of": [
+          {
+            "selector_hint": "[data-testid=\"address-email\"]",
+            "control": {
+              "id": "address-email",
+              "name": "email"
+            },
+            "attributes": {
+              "type": "email",
+              "autocomplete": "email",
+              "aria_invalid": "true",
+              "aria_describedby": "address-email-error"
+            },
+            "attribute_contains": {
+              "label": "Email"
+            },
+            "bucket": "form_controls",
+            "primary_evidence_key": "form_control"
+          },
+          {
+            "bucket": "referenced_elements",
+            "attributes": {
+              "text": "ZIP code is required."
+            },
+            "primary_evidence_key": "error_message"
+          }
+        ],
+        "context": {
+          "route": "/checkout/address",
+          "document_title": "Shipping address | Brightlane Checkout",
+          "form_context": "Shipping details form after submitting with all required Address fields filled except Email.",
+          "purpose_evidence": "Email keeps id address-email, name email, type email, autocomplete email, required state, aria-invalid true, and aria-describedby address-email-error while its associated error text says ZIP code is required."
+        }
+      },
+      "app": "checkout-flow",
+      "workflow_state": "CO-S010 /checkout/address Shipping address invalid Email",
+      "mutation_targets": [
+        {
+          "subject": "checkout.address.email",
+          "mutation_property": "error_message_text"
+        }
+      ],
+      "candidate_type": "error-message-mismatch",
+      "expected_state": {
+        "benchmark_state_ids": [
+          "CO-S010"
+        ],
+        "routes": [
+          "/checkout/address"
+        ]
+      },
+      "wcag_wai_basis": [
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/error-identification",
+          "criterion": "3.3.1 Error Identification"
+        },
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions",
+          "criterion": "3.3.2 Labels or Instructions"
+        }
+      ],
+      "validation_approach": "Run the Checkout co-sem-076 focused acquisition, submit Address with all required fields except Email filled, inspect form-control and referenced error evidence on the invalid Address state, build error-message-mismatch candidates, and match the Email control candidate with id address-email, name email, type email, aria-invalid true, aria-describedby address-email-error, and associated error text ZIP code is required."
+    },
+    {
+      "variant_id": "co-sem-077",
+      "seeded_behavior": "After progressing to the Address route, keep the ZIP code control empty and invalid with unchanged label, accessible name, id, name, type, autocomplete, required state, aria-invalid, aria-describedby relationship, focus behavior, validation rule, and route behavior, but change only its associated error message text from ZIP code is required. to Email is required.",
+      "expected_candidate": {
+        "candidate_type": "error-message-mismatch",
+        "selection_reason": "invalid_form_control_with_associated_message_evidence",
+        "type": "error-message-mismatch",
+        "selector_hint": "[data-testid=\"address-postal-code\"]",
+        "label": "ZIP code",
+        "error_text": "Email is required."
+      },
+      "baseline_behavior": "On invalid Address submission with only ZIP code empty, the ZIP code field remains invalid and associated with its own ZIP code is required. error message.",
+      "risk_subjectivity": "low",
+      "profile": "checkout-co-sem-077",
+      "expected_human_judgment": "violation",
+      "graph_context_needed": "not_required",
+      "expected_evidence": {
+        "bucket": "form_controls",
+        "selector_hint": "[data-testid=\"address-postal-code\"]",
+        "all_of": [
+          {
+            "selector_hint": "[data-testid=\"address-postal-code\"]",
+            "control": {
+              "id": "address-postalCode",
+              "name": "postalCode"
+            },
+            "attributes": {
+              "type": "text",
+              "autocomplete": "postal-code",
+              "aria_invalid": "true",
+              "aria_describedby": "address-postalCode-error"
+            },
+            "attribute_contains": {
+              "label": "ZIP code"
+            },
+            "bucket": "form_controls",
+            "primary_evidence_key": "form_control"
+          },
+          {
+            "bucket": "referenced_elements",
+            "attributes": {
+              "text": "Email is required."
+            },
+            "primary_evidence_key": "error_message"
+          }
+        ],
+        "context": {
+          "route": "/checkout/address",
+          "document_title": "Shipping address | Brightlane Checkout",
+          "form_context": "Shipping details form after submitting with ZIP code empty and all other required Address fields filled.",
+          "purpose_evidence": "ZIP code keeps id address-postalCode, name postalCode, type text, autocomplete postal-code, required state, aria-invalid true, and aria-describedby address-postalCode-error while its associated error text says Email is required."
+        }
+      },
+      "app": "checkout-flow",
+      "workflow_state": "CO-S010 /checkout/address Shipping address invalid ZIP code",
+      "mutation_targets": [
+        {
+          "subject": "checkout.address.postalCode",
+          "mutation_property": "error_message_text"
+        }
+      ],
+      "candidate_type": "error-message-mismatch",
+      "expected_state": {
+        "benchmark_state_ids": [
+          "CO-S010"
+        ],
+        "routes": [
+          "/checkout/address"
+        ]
+      },
+      "wcag_wai_basis": [
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/error-identification",
+          "criterion": "3.3.1 Error Identification"
+        },
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions",
+          "criterion": "3.3.2 Labels or Instructions"
+        }
+      ],
+      "validation_approach": "Run the Checkout co-sem-077 focused acquisition, submit Address with ZIP code empty and all other required Address fields filled, inspect form-control and referenced error evidence on the invalid Address state, build error-message-mismatch candidates, and match the ZIP code control candidate with id address-postalCode, name postalCode, type text, aria-invalid true, aria-describedby address-postalCode-error, and associated error text Email is required."
+    },
+    {
+      "variant_id": "co-sem-078",
+      "seeded_behavior": "After progressing to the Address route, keep the Full name control empty and invalid with unchanged label, accessible name, id, name, type, autocomplete, required state, aria-invalid, aria-describedby relationship, focus behavior, validation rule, and route behavior, but change only its associated error message text from Full name is required. to Street address is required.",
+      "expected_candidate": {
+        "candidate_type": "error-message-mismatch",
+        "selection_reason": "invalid_form_control_with_associated_message_evidence",
+        "type": "error-message-mismatch",
+        "selector_hint": "[data-testid=\"address-full-name\"]",
+        "label": "Full name",
+        "error_text": "Street address is required."
+      },
+      "baseline_behavior": "On invalid Address submission with only Full name empty, the Full name field remains invalid and associated with its own Full name is required. error message.",
+      "risk_subjectivity": "low",
+      "profile": "checkout-co-sem-078",
+      "expected_human_judgment": "violation",
+      "graph_context_needed": "not_required",
+      "expected_evidence": {
+        "bucket": "form_controls",
+        "selector_hint": "[data-testid=\"address-full-name\"]",
+        "all_of": [
+          {
+            "selector_hint": "[data-testid=\"address-full-name\"]",
+            "control": {
+              "id": "address-fullName",
+              "name": "fullName"
+            },
+            "attributes": {
+              "type": "text",
+              "autocomplete": "name",
+              "aria_invalid": "true",
+              "aria_describedby": "address-fullName-error"
+            },
+            "attribute_contains": {
+              "label": "Full name"
+            },
+            "bucket": "form_controls",
+            "primary_evidence_key": "form_control"
+          },
+          {
+            "bucket": "referenced_elements",
+            "attributes": {
+              "text": "Street address is required."
+            },
+            "primary_evidence_key": "error_message"
+          }
+        ],
+        "context": {
+          "route": "/checkout/address",
+          "document_title": "Shipping address | Brightlane Checkout",
+          "form_context": "Shipping details form after submitting with Full name empty and all other required Address fields filled.",
+          "purpose_evidence": "Full name keeps id address-fullName, name fullName, type text, autocomplete name, required state, aria-invalid true, and aria-describedby address-fullName-error while its associated error text says Street address is required."
+        }
+      },
+      "app": "checkout-flow",
+      "workflow_state": "CO-S010 /checkout/address Shipping address invalid Full name",
+      "mutation_targets": [
+        {
+          "subject": "checkout.address.fullName",
+          "mutation_property": "error_message_text"
+        }
+      ],
+      "candidate_type": "error-message-mismatch",
+      "expected_state": {
+        "benchmark_state_ids": [
+          "CO-S010"
+        ],
+        "routes": [
+          "/checkout/address"
+        ]
+      },
+      "wcag_wai_basis": [
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/error-identification",
+          "criterion": "3.3.1 Error Identification"
+        },
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions",
+          "criterion": "3.3.2 Labels or Instructions"
+        }
+      ],
+      "validation_approach": "Run the Checkout co-sem-078 focused acquisition, submit Address with Full name empty and all other required Address fields filled, inspect form-control and referenced error evidence on the invalid Address state, build error-message-mismatch candidates, and match the Full name control candidate with id address-fullName, name fullName, type text, aria-invalid true, aria-describedby address-fullName-error, and associated error text Street address is required."
+    },
+    {
+      "variant_id": "co-sem-079",
+      "seeded_behavior": "After progressing to the Payment route, keep the Card number control empty and invalid with unchanged label, accessible name, id, name, type, autocomplete, input mode, required state, aria-invalid, aria-describedby relationship, focus behavior, validation rule, and route behavior, but change only its associated error message text from Card number is required. to Security code is required.",
+      "expected_candidate": {
+        "candidate_type": "error-message-mismatch",
+        "selection_reason": "invalid_form_control_with_associated_message_evidence",
+        "type": "error-message-mismatch",
+        "selector_hint": "[data-testid=\"payment-card-number\"]",
+        "label": "Card number",
+        "error_text": "Security code is required."
+      },
+      "baseline_behavior": "On invalid Payment submission with only Card number empty, the Card number field remains invalid and associated with its own Card number is required. error message.",
+      "risk_subjectivity": "low",
+      "profile": "checkout-co-sem-079",
+      "expected_human_judgment": "violation",
+      "graph_context_needed": "not_required",
+      "expected_evidence": {
+        "bucket": "form_controls",
+        "selector_hint": "[data-testid=\"payment-card-number\"]",
+        "all_of": [
+          {
+            "selector_hint": "[data-testid=\"payment-card-number\"]",
+            "control": {
+              "id": "payment-cardNumber",
+              "name": "cardNumber"
+            },
+            "attributes": {
+              "type": "text",
+              "autocomplete": "cc-number",
+              "aria_invalid": "true",
+              "aria_describedby": "payment-cardNumber-error"
+            },
+            "attribute_contains": {
+              "label": "Card number"
+            },
+            "bucket": "form_controls",
+            "primary_evidence_key": "form_control"
+          },
+          {
+            "bucket": "referenced_elements",
+            "attributes": {
+              "text": "Security code is required."
+            },
+            "primary_evidence_key": "error_message"
+          }
+        ],
+        "context": {
+          "route": "/checkout/payment",
+          "document_title": "Payment | Brightlane Checkout",
+          "form_context": "Payment method form after submitting with Card number empty and all other required Payment fields filled.",
+          "purpose_evidence": "Card number keeps id payment-cardNumber, name cardNumber, type text, autocomplete cc-number, numeric input mode, required state, aria-invalid true, and aria-describedby payment-cardNumber-error while its associated error text says Security code is required."
+        }
+      },
+      "app": "checkout-flow",
+      "workflow_state": "CO-S011 /checkout/payment Payment invalid Card number",
+      "mutation_targets": [
+        {
+          "subject": "checkout.payment.cardNumber",
+          "mutation_property": "error_message_text"
+        }
+      ],
+      "candidate_type": "error-message-mismatch",
+      "expected_state": {
+        "benchmark_state_ids": [
+          "CO-S011"
+        ],
+        "routes": [
+          "/checkout/payment"
+        ]
+      },
+      "wcag_wai_basis": [
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/error-identification",
+          "criterion": "3.3.1 Error Identification"
+        },
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions",
+          "criterion": "3.3.2 Labels or Instructions"
+        }
+      ],
+      "validation_approach": "Run the Checkout co-sem-079 focused acquisition, submit Payment with Card number empty and all other required Payment fields filled, inspect form-control and referenced error evidence on the invalid Payment state, build error-message-mismatch candidates, and match the Card number control candidate with id payment-cardNumber, name cardNumber, type text, aria-invalid true, aria-describedby payment-cardNumber-error, and associated error text Security code is required."
+    },
+    {
+      "variant_id": "co-sem-080",
+      "seeded_behavior": "After progressing to the Payment route, keep the Security code control empty and invalid with unchanged label, accessible name, id, name, type, autocomplete, input mode, required state, aria-invalid, aria-describedby relationship, focus behavior, validation rule, and route behavior, but change only its associated error message text from Security code is required. to Card number is required.",
+      "expected_candidate": {
+        "candidate_type": "error-message-mismatch",
+        "selection_reason": "invalid_form_control_with_associated_message_evidence",
+        "type": "error-message-mismatch",
+        "selector_hint": "[data-testid=\"payment-security-code\"]",
+        "label": "Security code",
+        "error_text": "Card number is required."
+      },
+      "baseline_behavior": "On invalid Payment submission with only Security code empty, the Security code field remains invalid and associated with its own Security code is required. error message.",
+      "risk_subjectivity": "low",
+      "profile": "checkout-co-sem-080",
+      "expected_human_judgment": "violation",
+      "graph_context_needed": "not_required",
+      "expected_evidence": {
+        "bucket": "form_controls",
+        "selector_hint": "[data-testid=\"payment-security-code\"]",
+        "all_of": [
+          {
+            "selector_hint": "[data-testid=\"payment-security-code\"]",
+            "control": {
+              "id": "payment-securityCode",
+              "name": "securityCode"
+            },
+            "attributes": {
+              "type": "text",
+              "autocomplete": "cc-csc",
+              "aria_invalid": "true",
+              "aria_describedby": "payment-securityCode-error"
+            },
+            "attribute_contains": {
+              "label": "Security code"
+            },
+            "bucket": "form_controls",
+            "primary_evidence_key": "form_control"
+          },
+          {
+            "bucket": "referenced_elements",
+            "attributes": {
+              "text": "Card number is required."
+            },
+            "primary_evidence_key": "error_message"
+          }
+        ],
+        "context": {
+          "route": "/checkout/payment",
+          "document_title": "Payment | Brightlane Checkout",
+          "form_context": "Payment method form after submitting with Security code empty and all other required Payment fields filled.",
+          "purpose_evidence": "Security code keeps id payment-securityCode, name securityCode, type text, autocomplete cc-csc, numeric input mode, required state, aria-invalid true, and aria-describedby payment-securityCode-error while its associated error text says Card number is required."
+        }
+      },
+      "app": "checkout-flow",
+      "workflow_state": "CO-S011 /checkout/payment Payment invalid Security code",
+      "mutation_targets": [
+        {
+          "subject": "checkout.payment.securityCode",
+          "mutation_property": "error_message_text"
+        }
+      ],
+      "candidate_type": "error-message-mismatch",
+      "expected_state": {
+        "benchmark_state_ids": [
+          "CO-S011"
+        ],
+        "routes": [
+          "/checkout/payment"
+        ]
+      },
+      "wcag_wai_basis": [
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/error-identification",
+          "criterion": "3.3.1 Error Identification"
+        },
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions",
+          "criterion": "3.3.2 Labels or Instructions"
+        }
+      ],
+      "validation_approach": "Run the Checkout co-sem-080 focused acquisition, submit Payment with Security code empty and all other required Payment fields filled, inspect form-control and referenced error evidence on the invalid Payment state, build error-message-mismatch candidates, and match the Security code control candidate with id payment-securityCode, name securityCode, type text, aria-invalid true, aria-describedby payment-securityCode-error, and associated error text Card number is required."
+    },
+    {
+      "variant_id": "co-sem-081",
+      "seeded_behavior": "After progressing to the Payment route, keep the Expiry control empty and invalid with unchanged label, accessible name, id, name, type, autocomplete, input mode, required state, aria-invalid, aria-describedby relationship, focus behavior, validation rule, and route behavior, but change only its associated error message text from Expiry is required. to Cardholder name is required.",
+      "expected_candidate": {
+        "candidate_type": "error-message-mismatch",
+        "selection_reason": "invalid_form_control_with_associated_message_evidence",
+        "type": "error-message-mismatch",
+        "selector_hint": "[data-testid=\"payment-expiry\"]",
+        "label": "Expiry",
+        "error_text": "Cardholder name is required."
+      },
+      "baseline_behavior": "On invalid Payment submission with only Expiry empty, the Expiry field remains invalid and associated with its own Expiry is required. error message.",
+      "risk_subjectivity": "low",
+      "profile": "checkout-co-sem-081",
+      "expected_human_judgment": "violation",
+      "graph_context_needed": "not_required",
+      "expected_evidence": {
+        "bucket": "form_controls",
+        "selector_hint": "[data-testid=\"payment-expiry\"]",
+        "all_of": [
+          {
+            "selector_hint": "[data-testid=\"payment-expiry\"]",
+            "control": {
+              "id": "payment-expiry",
+              "name": "expiry"
+            },
+            "attributes": {
+              "type": "text",
+              "autocomplete": "cc-exp",
+              "aria_invalid": "true",
+              "aria_describedby": "payment-expiry-error"
+            },
+            "attribute_contains": {
+              "label": "Expiry"
+            },
+            "bucket": "form_controls",
+            "primary_evidence_key": "form_control"
+          },
+          {
+            "bucket": "referenced_elements",
+            "attributes": {
+              "text": "Cardholder name is required."
+            },
+            "primary_evidence_key": "error_message"
+          }
+        ],
+        "context": {
+          "route": "/checkout/payment",
+          "document_title": "Payment | Brightlane Checkout",
+          "form_context": "Payment method form after submitting with Expiry empty and all other required Payment fields filled.",
+          "purpose_evidence": "Expiry keeps id payment-expiry, name expiry, type text, autocomplete cc-exp, numeric input mode, required state, aria-invalid true, and aria-describedby payment-expiry-error while its associated error text says Cardholder name is required."
+        }
+      },
+      "app": "checkout-flow",
+      "workflow_state": "CO-S011 /checkout/payment Payment invalid Expiry",
+      "mutation_targets": [
+        {
+          "subject": "checkout.payment.expiry",
+          "mutation_property": "error_message_text"
+        }
+      ],
+      "candidate_type": "error-message-mismatch",
+      "expected_state": {
+        "benchmark_state_ids": [
+          "CO-S011"
+        ],
+        "routes": [
+          "/checkout/payment"
+        ]
+      },
+      "wcag_wai_basis": [
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/error-identification",
+          "criterion": "3.3.1 Error Identification"
+        },
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions",
+          "criterion": "3.3.2 Labels or Instructions"
+        }
+      ],
+      "validation_approach": "Run the Checkout co-sem-081 focused acquisition, submit Payment with Expiry empty and all other required Payment fields filled, inspect form-control and referenced error evidence on the invalid Payment state, build error-message-mismatch candidates, and match the Expiry control candidate with id payment-expiry, name expiry, type text, aria-invalid true, aria-describedby payment-expiry-error, and associated error text Cardholder name is required."
+    }
+  ]
+}

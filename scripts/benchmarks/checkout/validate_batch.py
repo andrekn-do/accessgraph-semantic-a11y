@@ -11,6 +11,10 @@ from typing import Any
 
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
+if str(REPO_ROOT) not in sys.path:
+  sys.path.insert(0, str(REPO_ROOT))
+
+from src.analysis.evaluation.benchmark_registry import load_benchmark_registry  # noqa: E402
 DEFAULT_RUNS_ROOT = REPO_ROOT / "runs" / "benchmark" / "checkout_flow"
 BENCHMARK_REGISTRY = (
   REPO_ROOT
@@ -115,7 +119,7 @@ def build_scorer_command(
 
 
 def load_scoreable_profiles(registry_path: Path = BENCHMARK_REGISTRY) -> dict[str, dict[str, Any]]:
-  registry = _read_json(registry_path)
+  registry = load_benchmark_registry(registry_path)
   configurations = registry.get("seeded_configurations")
   if not isinstance(configurations, list):
     raise ValidationError(f"Registry has no seeded_configurations list: {registry_path}")
