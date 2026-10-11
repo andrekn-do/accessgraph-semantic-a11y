@@ -82,6 +82,59 @@ EXPECTED_VARIANT_IDS = [
   "co-sem-090",
 ]
 
+EXPLICIT_CONFIGURATION_IDS = {
+  "checkout-pilot-001",
+  "checkout-co-sem-027",
+}
+
+EXPLICIT_SEED_IDS = {
+  "co-sem-001",
+  "co-sem-002",
+  "co-sem-027",
+}
+
+
+def _manifest() -> dict:
+  return json.loads(REGISTRY.read_text(encoding="utf-8"))
+
+
+def _normal_configuration(variant_id: str) -> dict:
+  return {
+    "desired_activation": "benchmark_runner_profile",
+    "current_activation_status": "focused_runner_runtime_profile_injection_supported",
+    "description": f"Single-case Checkout profile for implemented dataset case {variant_id}.",
+    "configuration_id": f"checkout-{variant_id}",
+    "baseline_configuration": "clean",
+    "individual_seed_activation_role": "debugging_and_focused_validation",
+    "seed_ids": [
+      variant_id,
+    ],
+    "intended_use": "implemented_dataset_case_not_accepted",
+    "preserves_workflow_routes": True,
+    "app": "checkout-flow",
+    "status": "implemented",
+    "planned_seed_count": 1,
+  }
+
+
+def _expected_configuration_ids() -> list[str]:
+  ids: list[str] = []
+  emitted_explicit: set[str] = set()
+  explicit_by_seed = {
+    "co-sem-001": "checkout-pilot-001",
+    "co-sem-002": "checkout-pilot-001",
+    "co-sem-027": "checkout-co-sem-027",
+  }
+  for variant_id in EXPECTED_VARIANT_IDS:
+    explicit_id = explicit_by_seed.get(variant_id)
+    if explicit_id is not None:
+      if explicit_id not in emitted_explicit:
+        ids.append(explicit_id)
+        emitted_explicit.add(explicit_id)
+      continue
+    ids.append(f"checkout-{variant_id}")
+  return ids
+
 
 def test_registry_loader_returns_compatibility_shape():
   registry = load_benchmark_registry(REGISTRY)
@@ -100,7 +153,19 @@ def test_registry_loader_returns_compatibility_shape():
   assert len(registry["seeded_configurations"]) == 51
 
 
-def test_registry_loader_preserves_variant_and_configuration_order():
+def test_registry_manifest_stores_only_explicit_configuration_exceptions():
+  manifest = _manifest()
+  explicit_configurations = manifest["explicit_seeded_configurations"]
+
+  assert "seeded_configurations" not in manifest
+  assert len(explicit_configurations) == 2
+  assert [
+    configuration["configuration_id"]
+    for configuration in explicit_configurations
+  ] == ["checkout-pilot-001", "checkout-co-sem-027"]
+
+
+def test_registry_loader_preserves_variant_order_and_deterministic_configuration_order():
   registry = load_benchmark_registry(REGISTRY)
 
   assert [variant["variant_id"] for variant in registry["variants"]] == EXPECTED_VARIANT_IDS
@@ -108,29 +173,80 @@ def test_registry_loader_preserves_variant_and_configuration_order():
     configuration["configuration_id"]
     for configuration in registry["seeded_configurations"]
   ]
+  assert configuration_ids == _expected_configuration_ids()
   assert len(configuration_ids) == len(set(configuration_ids))
   assert configuration_ids[0] == "checkout-pilot-001"
   assert configuration_ids[-1] == "checkout-co-sem-090"
 
 
-def test_registry_loader_keeps_unique_ids_and_explicit_pilot_configuration():
+def test_registry_loader_preserves_explicit_configuration_exceptions():
+  manifest = _manifest()
   registry = load_benchmark_registry(REGISTRY)
-  variants = registry["variants"]
+  explicit_configurations = {
+    configuration["configuration_id"]: configuration
+    for configuration in manifest["explicit_seeded_configurations"]
+  }
+  assembled_configurations = {
+    configuration["configuration_id"]: configuration
+    for configuration in registry["seeded_configurations"]
+  }
+
+  assert assembled_configurations["checkout-pilot-001"] == explicit_configurations["checkout-pilot-001"]
+  assert assembled_configurations["checkout-pilot-001"]["seed_ids"] == ["co-sem-001", "co-sem-002"]
+  assert assembled_configurations["checkout-pilot-001"]["planned_seed_count"] == 2
+  assert assembled_configurations["checkout-co-sem-027"] == explicit_configurations["checkout-co-sem-027"]
+  assert assembled_configurations["checkout-co-sem-027"]["seed_ids"] == ["co-sem-027"]
+  assert assembled_configurations["checkout-co-sem-027"]["acquisition_requirements"] == [
+    "controlled_support_destination_capture"
+  ]
+
+
+def test_registry_loader_synthesizes_only_ordinary_single_case_configurations():
+  registry = load_benchmark_registry(REGISTRY)
+  configurations = registry["seeded_configurations"]
+  normal_configurations = [
+    configuration
+    for configuration in configurations
+    if configuration["configuration_id"] not in EXPLICIT_CONFIGURATION_IDS
+  ]
+
+  assert len(normal_configurations) == 49
+  for configuration in normal_configurations:
+    seed_ids = configuration["seed_ids"]
+    assert len(seed_ids) == 1
+    assert seed_ids[0] not in EXPLICIT_SEED_IDS
+    assert configuration == _normal_configuration(seed_ids[0])
+
+
+def test_registry_loader_does_not_synthesize_explicitly_owned_seeds():
+  registry = load_benchmark_registry(REGISTRY)
+  configuration_ids = [
+    configuration["configuration_id"]
+    for configuration in registry["seeded_configurations"]
+  ]
+
+  assert "checkout-co-sem-001" not in configuration_ids
+  assert "checkout-co-sem-002" not in configuration_ids
+  assert configuration_ids.count("checkout-co-sem-027") == 1
+  assert configuration_ids.count("checkout-pilot-001") == 1
+
+
+def test_registry_loader_representative_normal_config_matches_legacy_shape():
+  registry = load_benchmark_registry(REGISTRY)
   configurations = {
     configuration["configuration_id"]: configuration
     for configuration in registry["seeded_configurations"]
   }
 
-  variant_ids = [variant["variant_id"] for variant in variants]
-  assert len(variant_ids) == len(set(variant_ids))
-  assert configurations["checkout-pilot-001"]["seed_ids"] == ["co-sem-001", "co-sem-002"]
-  assert configurations["checkout-pilot-001"]["planned_seed_count"] == 2
-  assert configurations["checkout-co-sem-081"]["seed_ids"] == ["co-sem-081"]
-  assert configurations["checkout-co-sem-081"]["planned_seed_count"] == 1
+  assert configurations["checkout-co-sem-081"] == _normal_configuration("co-sem-081")
+  assert configurations["checkout-co-sem-080"] == _normal_configuration("co-sem-080")
+  assert configurations["checkout-co-sem-064"] == _normal_configuration("co-sem-064")
+  assert configurations["checkout-co-sem-062"] == _normal_configuration("co-sem-062")
+  assert configurations["checkout-co-sem-036"] == _normal_configuration("co-sem-036")
 
 
 def test_registry_family_files_are_declared_and_type_consistent():
-  manifest = json.loads(REGISTRY.read_text(encoding="utf-8"))
+  manifest = _manifest()
   family_files = manifest["family_files"]
 
   assert len(family_files) == 13
@@ -167,7 +283,7 @@ def test_registry_loader_rejects_family_candidate_type_mismatch(tmp_path):
     json.dumps(
       {
         "family_files": ["families/button-label-mismatch.json"],
-        "seeded_configurations": [],
+        "explicit_seeded_configurations": [],
       }
     ),
     encoding="utf-8",
@@ -202,7 +318,7 @@ def test_registry_loader_rejects_duplicate_variant_ids(tmp_path):
           "families/button-label-mismatch.json",
           "families/link-text-mismatch.json",
         ],
-        "seeded_configurations": [],
+        "explicit_seeded_configurations": [],
       }
     ),
     encoding="utf-8",
@@ -227,15 +343,33 @@ def test_registry_loader_rejects_duplicate_variant_ids(tmp_path):
     load_benchmark_registry(manifest)
 
 
-def test_registry_loader_rejects_unknown_seed_references(tmp_path):
+def _write_family(path: Path, *variant_ids: str) -> None:
+  path.parent.mkdir()
+  path.write_text(
+    json.dumps(
+      {
+        "candidate_type": "button-label-mismatch",
+        "variants": [
+          {
+            "variant_id": variant_id,
+            "candidate_type": "button-label-mismatch",
+          }
+          for variant_id in variant_ids
+        ],
+      }
+    ),
+    encoding="utf-8",
+  )
+
+
+def test_registry_loader_rejects_unknown_explicit_seed_references(tmp_path):
   manifest = tmp_path / "benchmark-case-registry.json"
-  family_dir = tmp_path / "families"
-  family_dir.mkdir()
+  family_path = tmp_path / "families" / "button-label-mismatch.json"
   manifest.write_text(
     json.dumps(
       {
         "family_files": ["families/button-label-mismatch.json"],
-        "seeded_configurations": [
+        "explicit_seeded_configurations": [
           {
             "configuration_id": "checkout-co-sem-998",
             "app": "checkout-flow",
@@ -246,20 +380,61 @@ def test_registry_loader_rejects_unknown_seed_references(tmp_path):
     ),
     encoding="utf-8",
   )
-  (family_dir / "button-label-mismatch.json").write_text(
+  _write_family(family_path, "co-sem-999")
+
+  with pytest.raises(ValueError, match="references unknown seed ids"):
+    load_benchmark_registry(manifest)
+
+
+def test_registry_loader_rejects_duplicate_explicit_configuration_ids(tmp_path):
+  manifest = tmp_path / "benchmark-case-registry.json"
+  family_path = tmp_path / "families" / "button-label-mismatch.json"
+  manifest.write_text(
     json.dumps(
       {
-        "candidate_type": "button-label-mismatch",
-        "variants": [
+        "family_files": ["families/button-label-mismatch.json"],
+        "explicit_seeded_configurations": [
           {
-            "variant_id": "co-sem-999",
-            "candidate_type": "button-label-mismatch",
-          }
+            "configuration_id": "checkout-special",
+            "seed_ids": ["co-sem-998"],
+          },
+          {
+            "configuration_id": "checkout-special",
+            "seed_ids": ["co-sem-999"],
+          },
         ],
       }
     ),
     encoding="utf-8",
   )
+  _write_family(family_path, "co-sem-998", "co-sem-999")
 
-  with pytest.raises(ValueError, match="references unknown seed ids"):
+  with pytest.raises(ValueError, match="Duplicate registry configuration_id"):
+    load_benchmark_registry(manifest)
+
+
+def test_registry_loader_rejects_overlapping_explicit_seed_ownership(tmp_path):
+  manifest = tmp_path / "benchmark-case-registry.json"
+  family_path = tmp_path / "families" / "button-label-mismatch.json"
+  manifest.write_text(
+    json.dumps(
+      {
+        "family_files": ["families/button-label-mismatch.json"],
+        "explicit_seeded_configurations": [
+          {
+            "configuration_id": "checkout-special-a",
+            "seed_ids": ["co-sem-999"],
+          },
+          {
+            "configuration_id": "checkout-special-b",
+            "seed_ids": ["co-sem-999"],
+          },
+        ],
+      }
+    ),
+    encoding="utf-8",
+  )
+  _write_family(family_path, "co-sem-999")
+
+  with pytest.raises(ValueError, match="already-owned seed ids"):
     load_benchmark_registry(manifest)

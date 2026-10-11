@@ -8,6 +8,8 @@ from typing import Any
 
 DEFAULT_REGISTRY_PATH = Path("benchmarks/registry/benchmark-case-registry.json")
 FAMILY_FILES_KEY = "family_files"
+SEEDED_CONFIGURATIONS_KEY = "seeded_configurations"
+EXPLICIT_SEEDED_CONFIGURATIONS_KEY = "explicit_seeded_configurations"
 CASE_ID_PATTERN = re.compile(r"^(?P<prefix>[a-z]+-[a-z]+)-(?P<number>\d+)$")
 
 
@@ -26,8 +28,21 @@ def load_benchmark_registry(path: Path | str = DEFAULT_REGISTRY_PATH) -> dict[st
     family_files=_validate_family_files(family_files, registry_path),
   )
   variant_ids = {str(variant["variant_id"]) for variant in variants}
-  _validate_seeded_configurations(payload, registry_path, variant_ids=variant_ids)
-  return _compatibility_registry(payload, variants)
+  if EXPLICIT_SEEDED_CONFIGURATIONS_KEY not in payload:
+    _validate_seeded_configurations(payload, registry_path, variant_ids=variant_ids)
+    return _compatibility_registry(
+      payload,
+      variants,
+      seeded_configurations=payload.get(SEEDED_CONFIGURATIONS_KEY),
+    )
+
+  explicit_configurations = _validate_explicit_seeded_configurations(
+    payload,
+    registry_path,
+    variant_ids=variant_ids,
+  )
+  seeded_configurations = _assemble_seeded_configurations(variants, explicit_configurations)
+  return _compatibility_registry(payload, variants, seeded_configurations=seeded_configurations)
 
 
 def _read_json_object(path: Path) -> dict[str, Any]:
@@ -118,13 +133,41 @@ def _validate_seeded_configurations(
   path: Path,
   *,
   variant_ids: set[str] | None,
-) -> None:
-  raw_configurations = payload.get("seeded_configurations")
+) -> list[dict[str, Any]]:
+  raw_configurations = payload.get(SEEDED_CONFIGURATIONS_KEY)
   if raw_configurations is None:
-    return
+    return []
   if not isinstance(raw_configurations, list):
     raise ValueError(f"Registry seeded_configurations must be a list: {path}")
+  return _validate_configuration_list(raw_configurations, path, variant_ids=variant_ids)
+
+
+def _validate_explicit_seeded_configurations(
+  payload: dict[str, Any],
+  path: Path,
+  *,
+  variant_ids: set[str],
+) -> list[dict[str, Any]]:
+  if SEEDED_CONFIGURATIONS_KEY in payload:
+    raise ValueError(
+      "Registry with explicit seeded configurations must not also define "
+      f"{SEEDED_CONFIGURATIONS_KEY!r}: {path}"
+    )
+  raw_configurations = payload.get(EXPLICIT_SEEDED_CONFIGURATIONS_KEY)
+  if not isinstance(raw_configurations, list):
+    raise ValueError(f"Registry explicit_seeded_configurations must be a list: {path}")
+  return _validate_configuration_list(raw_configurations, path, variant_ids=variant_ids)
+
+
+def _validate_configuration_list(
+  raw_configurations: list[object],
+  path: Path,
+  *,
+  variant_ids: set[str] | None,
+) -> list[dict[str, Any]]:
   configuration_ids: set[str] = set()
+  claimed_seed_ids: set[str] = set()
+  configurations: list[dict[str, Any]] = []
   for index, configuration in enumerate(raw_configurations):
     if not isinstance(configuration, dict):
       raise ValueError(f"Registry seeded configuration must be an object: {path}:{index}")
@@ -137,23 +180,90 @@ def _validate_seeded_configurations(
     seed_ids = configuration.get("seed_ids")
     if not isinstance(seed_ids, list) or not seed_ids:
       raise ValueError(f"Registry seeded configuration has no seed_ids: {configuration_id}")
-    if variant_ids is None:
-      continue
-    missing = [str(seed_id) for seed_id in seed_ids if str(seed_id) not in variant_ids]
-    if missing:
+    if variant_ids is not None:
+      missing = [str(seed_id) for seed_id in seed_ids if str(seed_id) not in variant_ids]
+      if missing:
+        raise ValueError(
+          f"Registry seeded configuration {configuration_id!r} references unknown seed ids: "
+          f"{', '.join(missing)}"
+        )
+    overlapping = [str(seed_id) for seed_id in seed_ids if str(seed_id) in claimed_seed_ids]
+    if overlapping:
       raise ValueError(
-        f"Registry seeded configuration {configuration_id!r} references unknown seed ids: "
-        f"{', '.join(missing)}"
+        f"Registry seeded configuration {configuration_id!r} claims already-owned seed ids: "
+        f"{', '.join(overlapping)}"
       )
+    claimed_seed_ids.update(str(seed_id) for seed_id in seed_ids)
+    configurations.append(configuration)
+  return configurations
 
 
-def _compatibility_registry(manifest: dict[str, Any], variants: list[dict[str, Any]]) -> dict[str, Any]:
+def _assemble_seeded_configurations(
+  variants: list[dict[str, Any]],
+  explicit_configurations: list[dict[str, Any]],
+) -> list[dict[str, Any]]:
+  explicit_by_seed_id: dict[str, dict[str, Any]] = {}
+  for configuration in explicit_configurations:
+    for seed_id in configuration["seed_ids"]:
+      explicit_by_seed_id[str(seed_id)] = configuration
+
+  explicit_configuration_ids = {
+    str(configuration["configuration_id"])
+    for configuration in explicit_configurations
+  }
+  seeded_configurations: list[dict[str, Any]] = []
+  emitted_explicit_ids: set[str] = set()
+
+  for variant in variants:
+    variant_id = str(variant["variant_id"])
+    explicit_configuration = explicit_by_seed_id.get(variant_id)
+    if explicit_configuration is not None:
+      configuration_id = str(explicit_configuration["configuration_id"])
+      if configuration_id not in emitted_explicit_ids:
+        seeded_configurations.append(explicit_configuration)
+        emitted_explicit_ids.add(configuration_id)
+      continue
+
+    configuration = _build_normal_seeded_configuration(variant_id)
+    configuration_id = str(configuration["configuration_id"])
+    if configuration_id in explicit_configuration_ids:
+      raise ValueError(f"Synthesized registry configuration_id collides with explicit config: {configuration_id}")
+    seeded_configurations.append(configuration)
+
+  return seeded_configurations
+
+
+def _build_normal_seeded_configuration(variant_id: str) -> dict[str, Any]:
+  return {
+    "desired_activation": "benchmark_runner_profile",
+    "current_activation_status": "focused_runner_runtime_profile_injection_supported",
+    "description": f"Single-case Checkout profile for implemented dataset case {variant_id}.",
+    "configuration_id": f"checkout-{variant_id}",
+    "baseline_configuration": "clean",
+    "individual_seed_activation_role": "debugging_and_focused_validation",
+    "seed_ids": [
+      variant_id,
+    ],
+    "intended_use": "implemented_dataset_case_not_accepted",
+    "preserves_workflow_routes": True,
+    "app": "checkout-flow",
+    "status": "implemented",
+    "planned_seed_count": 1,
+  }
+
+
+def _compatibility_registry(
+  manifest: dict[str, Any],
+  variants: list[dict[str, Any]],
+  *,
+  seeded_configurations: list[dict[str, Any]] | None,
+) -> dict[str, Any]:
   registry: dict[str, Any] = {"variants": variants}
   for key in ("description", "schema_version", "benchmark_generation"):
     if key in manifest:
       registry[key] = manifest[key]
-  if "seeded_configurations" in manifest:
-    registry["seeded_configurations"] = manifest["seeded_configurations"]
+  if seeded_configurations is not None:
+    registry[SEEDED_CONFIGURATIONS_KEY] = seeded_configurations
   if "notes" in manifest:
     registry["notes"] = manifest["notes"]
   return registry
