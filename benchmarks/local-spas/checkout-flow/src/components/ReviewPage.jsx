@@ -1,7 +1,18 @@
 import { CartSummary } from "./CartSummary.jsx";
 import { CheckoutProgress } from "./CheckoutProgress.jsx";
-import { resolveReviewEffects } from "../benchmark/effects/reviewEffects.js";
+import {
+  CHECKOUT_REVIEW_TABLE_TARGETS,
+  getReviewTableHeaderAssociationOverride,
+  resolveReviewEffects,
+} from "../benchmark/effects/reviewEffects.js";
 import { formatCurrency, getCartLineItems } from "../state/cartStore.js";
+
+const REVIEW_ORDER_CELL_TARGETS_BY_PRODUCT_ID = Object.freeze({
+  "prod-desk-lamp": Object.freeze({
+    quantity: CHECKOUT_REVIEW_TABLE_TARGETS.deskLampQuantityCell,
+    lineTotal: CHECKOUT_REVIEW_TABLE_TARGETS.deskLampLineTotalCell,
+  }),
+});
 
 export function ReviewPage({
   cartItems,
@@ -166,7 +177,11 @@ export function ReviewPage({
               </thead>
               <tbody>
                 {lineItems.map((item) => (
-                  <ReviewOrderRow item={item} key={item.id} />
+                  <ReviewOrderRow
+                    item={item}
+                    key={item.id}
+                    reviewEffects={reviewEffects}
+                  />
                 ))}
               </tbody>
             </table>
@@ -188,8 +203,19 @@ export function ReviewPage({
   );
 }
 
-function ReviewOrderRow({ item }) {
+function ReviewOrderRow({ item, reviewEffects }) {
   const rowHeaderId = `review-item-header-${item.id}`;
+  const cellTargets = REVIEW_ORDER_CELL_TARGETS_BY_PRODUCT_ID[item.id] ?? {};
+  const quantityHeaders = getEffectiveReviewCellHeaders(
+    reviewEffects,
+    cellTargets.quantity,
+    [rowHeaderId, "review-quantity-header"],
+  );
+  const lineTotalHeaders = getEffectiveReviewCellHeaders(
+    reviewEffects,
+    cellTargets.lineTotal,
+    [rowHeaderId, "review-line-total-header"],
+  );
 
   return (
     <tr data-testid={`review-order-item-${item.id}`}>
@@ -214,18 +240,27 @@ function ReviewOrderRow({ item }) {
       </th>
       <td
         className="review-order-number"
-        headers={`${rowHeaderId} review-quantity-header`}
+        headers={quantityHeaders}
         data-testid={`review-order-quantity-${item.id}`}
       >
         {item.quantity}
       </td>
       <td
         className="review-order-number"
-        headers={`${rowHeaderId} review-line-total-header`}
+        headers={lineTotalHeaders}
         data-testid={`review-order-line-total-${item.id}`}
       >
         {formatCurrency(item.lineTotalCents)}
       </td>
     </tr>
   );
+}
+
+function getEffectiveReviewCellHeaders(reviewEffects, targetId, normalHeaderIds) {
+  const overrideHeaderIds = targetId
+    ? getReviewTableHeaderAssociationOverride(reviewEffects, targetId)
+    : undefined;
+  const headerIds = overrideHeaderIds ?? normalHeaderIds;
+
+  return headerIds.join(" ");
 }

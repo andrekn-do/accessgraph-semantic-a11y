@@ -306,6 +306,18 @@ IMPLEMENTED_DATASET_CASES = {
     },
     "product_effects": {},
   },
+  "checkout-co-sem-074": {
+    "seed_ids": ["co-sem-074"],
+    "review_effects": {
+      "tableHeaderAssociationOverrides": {
+        "checkout.review.orderItems.deskLamp.lineTotalCell": [
+          "review-item-header-prod-desk-lamp",
+          "review-quantity-header",
+        ]
+      }
+    },
+    "product_effects": {},
+  },
   "checkout-co-sem-076": {
     "seed_ids": ["co-sem-076"],
     "error_message_effects": {
@@ -675,6 +687,8 @@ def _testid_is_represented(test_id: str, source_text: str) -> bool:
     "product-category-tab-": "product-category-tab-${category.id}",
     "product-image-": "product-image-${product.id}",
     "cart-quantity-": "cart-quantity-${item.id}",
+    "review-order-quantity-": "review-order-quantity-${item.id}",
+    "review-order-line-total-": "review-order-line-total-${item.id}",
   }
   return any(
     test_id.startswith(prefix) and pattern in source_text
@@ -844,7 +858,9 @@ def test_effect_resolvers_keep_clean_and_unknown_profiles_unmutated():
         expected_case["product_effects_subset"],
         profile_payload["productEffects"],
       )
-    assert profile_payload["reviewEffects"] == {}
+    assert profile_payload["reviewEffects"] == expected_case.get(
+      "review_effects", {}
+    )
 
 
 def test_checkout_subject_inventory_is_unique_and_maps_to_dom_testids():
@@ -874,6 +890,8 @@ def test_checkout_subject_inventory_is_unique_and_maps_to_dom_testids():
     "checkout.payment.securityCode",
     "checkout.review.content",
     "checkout.review.orderSummary",
+    "checkout.review.orderItems.deskLamp.quantityCell",
+    "checkout.review.orderItems.deskLamp.lineTotalCell",
   }
 
   assert subjects
@@ -969,6 +987,59 @@ def test_registry_describes_stale_payment_form_label_case():
   assert expected_evidence["attributes"]["type"] == "text"
   assert expected_evidence["attributes"]["autocomplete"] == "cc-number"
   assert expected_evidence["attribute_contains"]["label"] == "Street address"
+
+
+def test_registry_describes_line_total_table_header_case():
+  registry = _read_json(REGISTRY)
+  configurations = {
+    configuration["configuration_id"]: configuration
+    for configuration in registry["seeded_configurations"]
+  }
+  variants = {variant["variant_id"]: variant for variant in registry["variants"]}
+
+  variant = variants["co-sem-074"]
+  expected_evidence = variant["expected_evidence"]
+
+  assert configurations["checkout-co-sem-074"]["status"] == "implemented"
+  assert configurations["checkout-co-sem-074"]["seed_ids"] == ["co-sem-074"]
+  assert variant["profile"] == "checkout-co-sem-074"
+  assert variant["candidate_type"] == "table-header-association-mismatch"
+  assert variant["expected_state"]["benchmark_state_ids"] == ["CO-S005"]
+  assert variant["expected_state"]["routes"] == ["/checkout/review"]
+  assert variant["graph_context_needed"] == "not_required"
+  assert variant["mutation_targets"] == [
+    {
+      "subject": "checkout.review.orderItems.deskLamp.lineTotalCell",
+      "mutation_property": "table_header_association",
+    }
+  ]
+  assert expected_evidence["bucket"] == "tables"
+  assert expected_evidence["selector_hint"] == '[data-testid="review-order-table"]'
+  assert "all_of" not in expected_evidence
+  assert expected_evidence["primary_evidence_key"] == "table"
+  assert expected_evidence["attributes"] == {
+    "caption": "Product quantities and totals",
+    "header_count": 4,
+    "data_cell_count": 2,
+  }
+  assert expected_evidence["data_cell"] == {
+    "text": "$32.00",
+    "header_ids": [
+      "review-item-header-prod-desk-lamp",
+      "review-quantity-header",
+    ],
+    "headers_all_resolved": True,
+    "row_index": 1,
+    "column_index": 2,
+  }
+  assert variant["expected_candidate"]["selector_hint"] == (
+    '[data-testid="review-order-line-total-prod-desk-lamp"]'
+  )
+  assert variant["expected_candidate"]["target_text"] == "$32.00"
+  assert expected_evidence["context"]["seeded_header_ids"] == [
+    "review-item-header-prod-desk-lamp",
+    "review-quantity-header",
+  ]
 
 
 def test_registry_describes_wrong_delivery_estimate_result_case():

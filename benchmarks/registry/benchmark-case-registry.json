@@ -13,6 +13,7 @@
     "families/heading-not-descriptive.json",
     "families/landmark-purpose-mismatch.json",
     "families/page-title-not-descriptive.json",
+    "families/table-header-association-mismatch.json",
     "families/error-message-mismatch.json",
     "families/form-label-mismatch.json",
     "families/aria-state-mismatch.json"

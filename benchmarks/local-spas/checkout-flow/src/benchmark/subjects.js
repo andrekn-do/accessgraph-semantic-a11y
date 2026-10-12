@@ -203,6 +203,16 @@ export const CHECKOUT_SUBJECTS = Object.freeze({
     "review-order-summary",
     "Final order-item summary in review.",
   ),
+  reviewOrderDeskLampQuantityCell: subject(
+    "checkout.review.orderItems.deskLamp.quantityCell",
+    "review-order-quantity-prod-desk-lamp",
+    "Desk lamp quantity data cell in the Review order table.",
+  ),
+  reviewOrderDeskLampLineTotalCell: subject(
+    "checkout.review.orderItems.deskLamp.lineTotalCell",
+    "review-order-line-total-prod-desk-lamp",
+    "Desk lamp line-total data cell in the Review order table.",
+  ),
 });
 
 export const CHECKOUT_SUBJECT_LIST = Object.freeze(
