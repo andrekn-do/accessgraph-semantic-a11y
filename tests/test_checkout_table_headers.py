@@ -39,6 +39,9 @@ BASELINE_LINE_TOTAL_HEADERS = (
 SEEDED_LINE_TOTAL_HEADERS = (
   "review-item-header-prod-desk-lamp review-quantity-header"
 )
+SEEDED_QUANTITY_HEADERS = (
+  "review-item-header-prod-desk-lamp review-line-total-header"
+)
 
 
 def _find_free_port() -> int:
@@ -217,3 +220,17 @@ def test_co_sem_074_changes_only_line_total_header_association():
     assert snapshot["lineTotalAssociatedHeaders"] == ["Desk lamp", "Quantity"]
 
   asyncio.run(_with_checkout_page(run, profile="checkout-co-sem-074"))
+
+
+def test_co_sem_075_changes_only_quantity_header_association():
+  async def run(page):
+    await _complete_checkout_to_review(page)
+    snapshot = await _review_table_snapshot(page)
+
+    _assert_table_structure(snapshot)
+    assert snapshot["quantityHeaders"] == SEEDED_QUANTITY_HEADERS
+    assert snapshot["quantityAssociatedHeaders"] == ["Desk lamp", "Line total"]
+    assert snapshot["lineTotalHeaders"] == BASELINE_LINE_TOTAL_HEADERS
+    assert snapshot["lineTotalAssociatedHeaders"] == ["Desk lamp", "Line total"]
+
+  asyncio.run(_with_checkout_page(run, profile="checkout-co-sem-075"))

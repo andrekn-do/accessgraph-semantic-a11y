@@ -12,6 +12,12 @@ const TABLE_HEADER_ASSOCIATION_OVERRIDES_BY_SEED = Object.freeze({
       "review-quantity-header",
     ]),
   }),
+  [CHECKOUT_BENCHMARK_SEEDS.reviewDeskLampQuantityLineTotalHeader]: Object.freeze({
+    [CHECKOUT_REVIEW_TABLE_TARGETS.deskLampQuantityCell]: Object.freeze([
+      "review-item-header-prod-desk-lamp",
+      "review-line-total-header",
+    ]),
+  }),
 });
 
 export function resolveReviewEffects(activeSeeds = []) {
