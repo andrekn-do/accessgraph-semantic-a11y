@@ -938,10 +938,26 @@ def test_checkout_autocomplete_cases_update_only_target_field_purpose():
     )
 
 
-def test_checkout_page_title_stale_after_step_case_updates_payment_title_only():
-  async def assert_payment_title(page, *, expected_payment_title: str):
-    assert await page.title() == "Products | Brightlane Checkout"
+def test_checkout_page_title_cases_update_only_target_routes():
+  async def assert_products_title(page, *, expected_products_title: str):
+    if not page.url.endswith("/products"):
+      origin = await page.evaluate("window.location.origin")
+      await page.goto(f"{origin}/products", wait_until="domcontentloaded")
+    assert page.url.endswith("/products")
+    assert await page.title() == expected_products_title
     assert await page.locator("h1", has_text="Products").is_visible()
+    assert await page.locator('[data-testid="product-list"]').is_visible()
+    assert await page.get_by_role("heading", name="Featured products").is_visible()
+    assert await page.get_by_role("heading", name="Desk lamp").is_visible()
+    assert await page.get_by_role("heading", name="Notebook set").is_visible()
+    assert await page.get_by_role("heading", name="Cable organizer").is_visible()
+    assert await page.get_by_role("button", name="Add Notebook set").is_visible()
+
+  async def assert_payment_title(page, *, expected_payment_title: str):
+    await assert_products_title(
+      page,
+      expected_products_title="Products | Brightlane Checkout",
+    )
 
     await page.get_by_role("link", name="Cart").click()
     await page.wait_for_url("**/cart")
@@ -998,6 +1014,24 @@ def test_checkout_page_title_stale_after_step_case_updates_payment_title_only():
         expected_payment_title="Shipping address | Brightlane Checkout",
       ),
       profile="checkout-co-sem-060",
+    )
+  )
+
+  async def assert_products_wrong_title_case(page):
+    await assert_products_title(
+      page,
+      expected_products_title="Payment | Brightlane Checkout",
+    )
+
+    await page.get_by_role("link", name="Cart").click()
+    await page.wait_for_url("**/cart")
+    assert await page.title() == "Cart | Brightlane Checkout"
+    assert await page.locator("h1", has_text="Cart").is_visible()
+
+  asyncio.run(
+    _with_checkout_page(
+      assert_products_wrong_title_case,
+      profile="checkout-co-sem-058",
     )
   )
 

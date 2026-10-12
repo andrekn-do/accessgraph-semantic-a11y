@@ -262,6 +262,15 @@ IMPLEMENTED_DATASET_CASES = {
     },
     "product_effects": {},
   },
+  "checkout-co-sem-058": {
+    "seed_ids": ["co-sem-058"],
+    "page_title_effects": {
+      "pageTitleTextOverrides": {
+        "checkout.page.products": "Payment"
+      }
+    },
+    "product_effects": {},
+  },
   "checkout-co-sem-060": {
     "seed_ids": ["co-sem-060"],
     "page_title_effects": {
@@ -883,6 +892,7 @@ def test_checkout_subject_inventory_is_unique_and_maps_to_dom_testids():
   component_text = _component_source_text()
   required_subject_ids = {
     "checkout.page.root",
+    "checkout.page.products",
     "checkout.page.payment",
     "checkout.navigation.routes",
     "checkout.products.pageHeading",
@@ -1180,6 +1190,44 @@ def test_registry_describes_stale_aria_current_case():
   }
   assert expected_evidence["context"]["route"] == "/cart"
   assert "Cart peer link not current" in variant["validation_approach"]
+
+
+def test_registry_describes_wrong_purpose_products_page_title_case():
+  registry = _read_json(REGISTRY)
+  configurations = {
+    configuration["configuration_id"]: configuration
+    for configuration in registry["seeded_configurations"]
+  }
+  variants = {variant["variant_id"]: variant for variant in registry["variants"]}
+
+  variant = variants["co-sem-058"]
+  expected_evidence = variant["expected_evidence"]
+
+  assert configurations["checkout-co-sem-058"]["status"] == "implemented"
+  assert configurations["checkout-co-sem-058"]["seed_ids"] == ["co-sem-058"]
+  assert variant["profile"] == "checkout-co-sem-058"
+  assert variant["candidate_type"] == "page-title-not-descriptive"
+  assert variant["expected_state"]["benchmark_state_ids"] == ["CO-S001"]
+  assert variant["expected_state"]["routes"] == ["/products"]
+  assert variant["graph_context_needed"] == "not_required"
+  assert variant["mutation_targets"] == [
+    {
+      "subject": "checkout.page.products",
+      "mutation_property": "document_title",
+    }
+  ]
+  assert expected_evidence["bucket"] == "page"
+  assert "selector_hint" not in expected_evidence
+  assert expected_evidence["attributes"] == {
+    "title": "Payment | Brightlane Checkout"
+  }
+  assert expected_evidence["context"] == {
+    "route": "/products",
+    "expected_visible_heading": "Products",
+    "expected_products_context": (
+      "Featured products, product cards, and current cart summary are visible."
+    ),
+  }
 
 
 def test_registry_describes_stale_payment_page_title_case():

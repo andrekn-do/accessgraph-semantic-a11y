@@ -9,6 +9,9 @@ export const CHECKOUT_PAGE_TITLE_TARGETS = Object.freeze({
 });
 
 const PAGE_TITLE_TEXT_OVERRIDES_BY_SEED = Object.freeze({
+  [CHECKOUT_BENCHMARK_SEEDS.productsPageTitlePayment]: Object.freeze({
+    [CHECKOUT_PAGE_TITLE_TARGETS.products]: "Payment",
+  }),
   [CHECKOUT_BENCHMARK_SEEDS.paymentPageTitleShippingAddress]: Object.freeze({
     [CHECKOUT_PAGE_TITLE_TARGETS.payment]: "Shipping address",
   }),
