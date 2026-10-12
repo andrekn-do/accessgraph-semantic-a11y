@@ -693,6 +693,10 @@ def _element_matches_expected(
     if str(expected_value) not in actual_text:
       return False
 
+  data_cell = expected_evidence.get("data_cell") if isinstance(expected_evidence.get("data_cell"), dict) else {}
+  if data_cell and not _contains_matching_data_cell(item, data_cell, record=record):
+    return False
+
   control = expected_evidence.get("control") if isinstance(expected_evidence.get("control"), dict) else {}
   expected_id = str(control.get("id") or "")
   expected_name = str(control.get("name") or "")
@@ -709,6 +713,94 @@ def _element_matches_expected(
   if not has_identity_hint:
     return True
   return id_matches or name_matches or selector_matches or testid_matches or selector_id_matches
+
+
+def _contains_matching_data_cell(
+  item: dict[str, Any],
+  expected_data_cell: dict[str, Any],
+  *,
+  record: dict[str, Any] | None = None,
+) -> bool:
+  return any(
+    _data_cell_matches_expected(cell, expected_data_cell)
+    for cell in _table_data_cells(item, record=record)
+  )
+
+
+def _table_data_cells(
+  item: dict[str, Any],
+  *,
+  record: dict[str, Any] | None = None,
+) -> list[dict[str, Any]]:
+  cells: list[dict[str, Any]] = []
+  item_cells = item.get("data_cells") if isinstance(item.get("data_cells"), list) else []
+  cells.extend(cell for cell in item_cells if isinstance(cell, dict))
+
+  if record:
+    evidence = record.get("evidence") if isinstance(record.get("evidence"), dict) else {}
+    supporting = evidence.get("supporting") if isinstance(evidence.get("supporting"), dict) else {}
+    table_context = (
+      supporting.get("table_header_association_context_v1")
+      if isinstance(supporting.get("table_header_association_context_v1"), dict)
+      else {}
+    )
+    context_cells = (
+      table_context.get("associated_data_cells")
+      if isinstance(table_context.get("associated_data_cells"), list)
+      else []
+    )
+    relationship_summary = (
+      table_context.get("relationship_summary")
+      if isinstance(table_context.get("relationship_summary"), dict)
+      else {}
+    )
+    all_included_associations_resolved = relationship_summary.get(
+      "all_included_associations_resolved"
+    )
+    for cell in context_cells:
+      if not isinstance(cell, dict):
+        continue
+      normalized_cell = dict(cell)
+      if (
+        "headers_all_resolved" not in normalized_cell
+        and isinstance(all_included_associations_resolved, bool)
+      ):
+        normalized_cell["headers_all_resolved"] = all_included_associations_resolved
+      cells.append(normalized_cell)
+
+  return cells
+
+
+def _data_cell_matches_expected(
+  cell: dict[str, Any],
+  expected_data_cell: dict[str, Any],
+) -> bool:
+  if "text" in expected_data_cell and str(cell.get("text") or "") != str(expected_data_cell.get("text") or ""):
+    return False
+
+  if "selector" in expected_data_cell and str(cell.get("selector") or "") != str(expected_data_cell.get("selector") or ""):
+    return False
+
+  if "headers_all_resolved" in expected_data_cell:
+    if cell.get("headers_all_resolved") is not expected_data_cell.get("headers_all_resolved"):
+      return False
+
+  for key in ("row_index", "column_index"):
+    if key in expected_data_cell and not _optional_int_matches(cell.get(key), expected_data_cell.get(key)):
+      return False
+
+  if "header_ids" in expected_data_cell:
+    if set(_string_list(cell.get("header_ids"))) != set(_string_list(expected_data_cell.get("header_ids"))):
+      return False
+
+  return True
+
+
+def _optional_int_matches(actual: object, expected: object) -> bool:
+  try:
+    return int(str(actual)) == int(str(expected))
+  except (TypeError, ValueError):
+    return False
 
 
 def _candidate_primary_element(record: dict[str, Any], expected_evidence: dict[str, Any]) -> dict[str, Any]:
