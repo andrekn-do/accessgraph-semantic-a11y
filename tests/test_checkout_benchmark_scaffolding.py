@@ -271,6 +271,15 @@ IMPLEMENTED_DATASET_CASES = {
     },
     "product_effects": {},
   },
+  "checkout-co-sem-059": {
+    "seed_ids": ["co-sem-059"],
+    "page_title_effects": {
+      "pageTitleTextOverrides": {
+        "checkout.page.products": "Weather Forecast"
+      }
+    },
+    "product_effects": {},
+  },
   "checkout-co-sem-060": {
     "seed_ids": ["co-sem-060"],
     "page_title_effects": {
@@ -1220,6 +1229,44 @@ def test_registry_describes_wrong_purpose_products_page_title_case():
   assert "selector_hint" not in expected_evidence
   assert expected_evidence["attributes"] == {
     "title": "Payment | Brightlane Checkout"
+  }
+  assert expected_evidence["context"] == {
+    "route": "/products",
+    "expected_visible_heading": "Products",
+    "expected_products_context": (
+      "Featured products, product cards, and current cart summary are visible."
+    ),
+  }
+
+
+def test_registry_describes_unrelated_products_page_title_case():
+  registry = _read_json(REGISTRY)
+  configurations = {
+    configuration["configuration_id"]: configuration
+    for configuration in registry["seeded_configurations"]
+  }
+  variants = {variant["variant_id"]: variant for variant in registry["variants"]}
+
+  variant = variants["co-sem-059"]
+  expected_evidence = variant["expected_evidence"]
+
+  assert configurations["checkout-co-sem-059"]["status"] == "implemented"
+  assert configurations["checkout-co-sem-059"]["seed_ids"] == ["co-sem-059"]
+  assert variant["profile"] == "checkout-co-sem-059"
+  assert variant["candidate_type"] == "page-title-not-descriptive"
+  assert variant["expected_state"]["benchmark_state_ids"] == ["CO-S001"]
+  assert variant["expected_state"]["routes"] == ["/products"]
+  assert variant["graph_context_needed"] == "not_required"
+  assert variant["mutation_targets"] == [
+    {
+      "subject": "checkout.page.products",
+      "mutation_property": "document_title",
+    }
+  ]
+  assert expected_evidence["bucket"] == "page"
+  assert "selector_hint" not in expected_evidence
+  assert expected_evidence["attributes"] == {
+    "title": "Weather Forecast | Brightlane Checkout"
   }
   assert expected_evidence["context"] == {
     "route": "/products",

@@ -56,6 +56,60 @@
       "validation_approach": "Run the Checkout co-sem-058 focused acquisition, inspect page-title evidence on the Products state, build page-title-not-descriptive candidates, and match the page candidate with title Payment | Brightlane Checkout on route /products while visible Products content remains unchanged."
     },
     {
+      "variant_id": "co-sem-059",
+      "why_semantic": "Weather Forecast is meaningful page-title text, but the saved route, heading, and product-browsing content establish that the current state is the Products page.",
+      "seeded_behavior": "On the Products route, keep the route, h1, product cards, navigation, language, landmarks, controls, and page structure unchanged but change the document title to Weather Forecast | Brightlane Checkout.",
+      "expected_candidate": {
+        "candidate_type": "page-title-not-descriptive",
+        "selection_reason": "page_title_with_route_and_content_context",
+        "type": "page-title-not-descriptive",
+        "title": "Weather Forecast | Brightlane Checkout",
+        "route": "/products",
+        "primary_heading": "Products"
+      },
+      "baseline_behavior": "The Products route has document title Products | Brightlane Checkout and visible Products content.",
+      "risk_subjectivity": "low",
+      "profile": "checkout-co-sem-059",
+      "expected_human_judgment": "violation",
+      "graph_context_needed": "not_required",
+      "expected_evidence": {
+        "bucket": "page",
+        "primary_evidence_key": "page",
+        "attributes": {
+          "title": "Weather Forecast | Brightlane Checkout"
+        },
+        "context": {
+          "route": "/products",
+          "expected_visible_heading": "Products",
+          "expected_products_context": "Featured products, product cards, and current cart summary are visible."
+        }
+      },
+      "app": "checkout-flow",
+      "workflow_state": "CO-S001 /products Products",
+      "mutation_targets": [
+        {
+          "subject": "checkout.page.products",
+          "mutation_property": "document_title"
+        }
+      ],
+      "candidate_type": "page-title-not-descriptive",
+      "expected_state": {
+        "benchmark_state_ids": [
+          "CO-S001"
+        ],
+        "routes": [
+          "/products"
+        ]
+      },
+      "wcag_wai_basis": [
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/page-titled",
+          "criterion": "2.4.2 Page Titled"
+        }
+      ],
+      "validation_approach": "Run the Checkout co-sem-059 focused acquisition, inspect page-title evidence on the Products state, build page-title-not-descriptive candidates, and match the page candidate with title Weather Forecast | Brightlane Checkout on route /products while visible Products content remains unchanged."
+    },
+    {
       "variant_id": "co-sem-060",
       "seeded_behavior": "After progressing from Address to Payment, keep the Payment route, h1, payment form fields, checkout progress, validation, and focus behavior unchanged, but leave the document title at Shipping address | Brightlane Checkout.",
       "expected_candidate": {

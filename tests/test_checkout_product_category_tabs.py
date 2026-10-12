@@ -1017,10 +1017,10 @@ def test_checkout_page_title_cases_update_only_target_routes():
     )
   )
 
-  async def assert_products_wrong_title_case(page):
+  async def assert_products_wrong_title_case(page, *, expected_products_title: str):
     await assert_products_title(
       page,
-      expected_products_title="Payment | Brightlane Checkout",
+      expected_products_title=expected_products_title,
     )
 
     await page.get_by_role("link", name="Cart").click()
@@ -1030,8 +1030,21 @@ def test_checkout_page_title_cases_update_only_target_routes():
 
   asyncio.run(
     _with_checkout_page(
-      assert_products_wrong_title_case,
+      lambda page: assert_products_wrong_title_case(
+        page,
+        expected_products_title="Payment | Brightlane Checkout",
+      ),
       profile="checkout-co-sem-058",
+    )
+  )
+
+  asyncio.run(
+    _with_checkout_page(
+      lambda page: assert_products_wrong_title_case(
+        page,
+        expected_products_title="Weather Forecast | Brightlane Checkout",
+      ),
+      profile="checkout-co-sem-059",
     )
   )
 
