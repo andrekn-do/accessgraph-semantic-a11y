@@ -394,6 +394,7 @@ export default function App() {
           <CartPage
             cartItems={cartItems}
             cartEffects={cartEffects}
+            landmarkEffects={landmarkEffects}
             localLanguageEffects={localLanguageEffects}
             onIncrement={handleIncrementProduct}
             onDecrement={handleDecrementProduct}

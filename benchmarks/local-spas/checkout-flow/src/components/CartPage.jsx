@@ -8,6 +8,10 @@ import {
   CHECKOUT_LOCAL_LANGUAGE_TARGETS,
   getLocalLangOverride,
 } from "../benchmark/effects/localLanguageEffects.js";
+import {
+  CHECKOUT_LANDMARK_TARGETS,
+  getLandmarkRoleOverride,
+} from "../benchmark/effects/landmarkEffects.js";
 import { getCartLineItems } from "../state/cartStore.js";
 import { CartItem } from "./CartItem.jsx";
 import { CartSummary } from "./CartSummary.jsx";
@@ -17,6 +21,7 @@ import { EmptyCart } from "./EmptyCart.jsx";
 export function CartPage({
   cartItems,
   cartEffects = {},
+  landmarkEffects = {},
   localLanguageEffects = {},
   onIncrement,
   onDecrement,
@@ -31,6 +36,10 @@ export function CartPage({
   const deliveryEstimateCopy = cartContent.deliveryEstimate ?? {};
   const shippingInformationCopy = cartContent.shippingInformation ?? {};
   const actionsCopy = cartContent.actions ?? {};
+  const orderTotalsRole = getLandmarkRoleOverride(
+    landmarkEffects,
+    CHECKOUT_LANDMARK_TARGETS.cartOrderTotals,
+  );
   const cartDescriptionLang = getLocalLangOverride(
     localLanguageEffects,
     CHECKOUT_LOCAL_LANGUAGE_TARGETS.cartDescription,
@@ -176,6 +185,7 @@ export function CartPage({
         </section>
         <aside
           className="route-aside"
+          role={orderTotalsRole}
           aria-label={cartSummaryCopy.ariaLabel ?? "Order totals"}
           data-testid="cart-totals-region"
         >

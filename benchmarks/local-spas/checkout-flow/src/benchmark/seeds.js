@@ -35,6 +35,7 @@ export const CHECKOUT_BENCHMARK_SEEDS = Object.freeze({
   cartPageHeadingProducts: "co-sem-047",
   navigationRoutesAccessibleNameOrderTotals: "co-sem-052",
   productsFeaturedRegionAccessibleNameCheckoutRoutes: "co-sem-053",
+  cartOrderTotalsRoleSearch: "co-sem-054",
   footerContentinfoAccessibleNameCheckoutRoutes: "co-sem-056",
   productsPageTitlePayment: "co-sem-058",
   productsPageTitleWeatherForecast: "co-sem-059",

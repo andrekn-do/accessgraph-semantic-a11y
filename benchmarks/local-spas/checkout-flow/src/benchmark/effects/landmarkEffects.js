@@ -3,6 +3,7 @@ import { CHECKOUT_BENCHMARK_SEEDS } from "../seeds.js";
 export const CHECKOUT_LANDMARK_TARGETS = Object.freeze({
   navigationRoutes: "checkout.navigation.routes",
   productsFeaturedRegion: "checkout.products.featuredRegion",
+  cartOrderTotals: "checkout.cart.orderTotals",
   footerSite: "checkout.footer.site",
 });
 
@@ -21,8 +22,15 @@ const LANDMARK_ACCESSIBLE_NAME_OVERRIDES_BY_SEED = Object.freeze({
     }),
 });
 
+const LANDMARK_ROLE_OVERRIDES_BY_SEED = Object.freeze({
+  [CHECKOUT_BENCHMARK_SEEDS.cartOrderTotalsRoleSearch]: Object.freeze({
+    [CHECKOUT_LANDMARK_TARGETS.cartOrderTotals]: "search",
+  }),
+});
+
 export function resolveLandmarkEffects(activeSeeds = []) {
   const landmarkAccessibleNameOverrides = {};
+  const landmarkRoleOverrides = {};
 
   for (const seedId of activeSeeds) {
     const accessibleNameOverrides =
@@ -30,21 +38,35 @@ export function resolveLandmarkEffects(activeSeeds = []) {
     if (accessibleNameOverrides) {
       Object.assign(landmarkAccessibleNameOverrides, accessibleNameOverrides);
     }
+
+    const roleOverrides = LANDMARK_ROLE_OVERRIDES_BY_SEED[seedId];
+    if (roleOverrides) {
+      Object.assign(landmarkRoleOverrides, roleOverrides);
+    }
   }
 
-  if (Object.keys(landmarkAccessibleNameOverrides).length === 0) {
-    return Object.freeze({});
-  }
+  const resolvedEffects = {};
 
-  return Object.freeze({
-    landmarkAccessibleNameOverrides: Object.freeze(
+  if (Object.keys(landmarkAccessibleNameOverrides).length > 0) {
+    resolvedEffects.landmarkAccessibleNameOverrides = Object.freeze(
       landmarkAccessibleNameOverrides,
-    ),
-  });
+    );
+  }
+
+  if (Object.keys(landmarkRoleOverrides).length > 0) {
+    resolvedEffects.landmarkRoleOverrides = Object.freeze(landmarkRoleOverrides);
+  }
+
+  return Object.freeze(resolvedEffects);
 }
 
 export function getLandmarkAccessibleNameOverride(landmarkEffects, targetId) {
   const landmarkAccessibleNameOverrides =
     landmarkEffects?.landmarkAccessibleNameOverrides ?? {};
   return landmarkAccessibleNameOverrides[targetId] ?? undefined;
+}
+
+export function getLandmarkRoleOverride(landmarkEffects, targetId) {
+  const landmarkRoleOverrides = landmarkEffects?.landmarkRoleOverrides ?? {};
+  return landmarkRoleOverrides[targetId] ?? undefined;
 }

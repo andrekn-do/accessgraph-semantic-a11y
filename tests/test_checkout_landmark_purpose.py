@@ -17,6 +17,8 @@ BASELINE_FEATURED_REGION = {
   "products_region_aria_labelledby": "product-list-heading",
   "footer_name": None,
   "footer_aria_label": None,
+  "order_totals_role": None,
+  "order_totals_landmark_role": "complementary",
 }
 
 NAVIGATION_LANDMARK_CASES = {
@@ -68,10 +70,21 @@ NAVIGATION_LANDMARK_CASES = {
     "products_region_aria_labelledby": None,
     "footer_name": None,
     "footer_aria_label": None,
+    "order_totals_role": None,
+    "order_totals_landmark_role": "complementary",
     "nav_name": "Checkout routes",
     "cart_visible_text": "Cart",
     "cart_accessible_name": "Cart",
     "cart_aria_label": None,
+  },
+  "checkout-co-sem-054": {
+    **BASELINE_FEATURED_REGION,
+    "nav_name": "Checkout routes",
+    "cart_visible_text": "Cart",
+    "cart_accessible_name": "Cart",
+    "cart_aria_label": None,
+    "order_totals_role": "search",
+    "order_totals_landmark_role": "search",
   },
   "checkout-co-sem-056": {
     **BASELINE_FEATURED_REGION,
@@ -167,6 +180,23 @@ def test_checkout_landmark_name_cases_update_only_their_target_landmark():
     assert await page.title() == "Cart | Brightlane Checkout"
     assert await page.locator("h1", has_text="Cart").is_visible()
     assert await page.locator('[data-testid="cart-list"]').is_visible()
+    order_totals = page.locator('[data-testid="cart-totals-region"]')
+    assert await order_totals.evaluate("node => node.tagName.toLowerCase()") == "aside"
+    assert await order_totals.get_attribute("role") == expected["order_totals_role"]
+    assert await order_totals.get_attribute("aria-label") == "Order totals"
+    assert await page.get_by_role(
+      expected["order_totals_landmark_role"],
+      name="Order totals",
+    ).is_visible()
+    order_totals_text = (await order_totals.text_content()) or ""
+    for expected_text in (
+      "Cart summary",
+      "Order total",
+      "Delivery estimate",
+      "Shipping information",
+      "Continue to address",
+    ):
+      assert expected_text in order_totals_text
     assert await nav.get_attribute("aria-label") == expected["nav_name"]
     assert await page.locator('[data-testid="nav-products"]').get_attribute(
       "aria-current",
