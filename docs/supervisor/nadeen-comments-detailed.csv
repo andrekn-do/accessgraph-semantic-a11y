@@ -54,7 +54,7 @@ co-sem-049,Remove/Change: this type is no longer in the taxonomy. See row REMOVE
 co-sem-050,Remove/Change: this type is no longer in the taxonomy. See row REMOVED-TYPES.,Removed,Removed this case because the violation type is no longer in the final taxonomy.,
 co-sem-051,Remove/Change: this type is no longer in the taxonomy. See row REMOVED-TYPES.,Removed,Removed this case because the violation type is no longer in the final taxonomy.,
 co-sem-052,Keep.,Kept,Reviewed and kept this case in the benchmark set.,
-co-sem-053,Keep. ,Kept,Reviewed and kept this case in the benchmark set.,
+co-sem-053,Keep. ,Done,Implemented the Featured products landmark-name mismatch with a stable region target and validated recovery.,
 co-sem-054,Keep.,Kept,Reviewed and kept this case in the benchmark set.,
 co-sem-055,"Keep. Run axe after the change: removing the footer landmark must not trigger another rule (e.g., region).",Partial,Kept this planned landmark case. The axe audit is still pending.,Run axe after seeding this case.
 co-sem-056,Keep.,Kept,Reviewed and kept this case in the benchmark set.,

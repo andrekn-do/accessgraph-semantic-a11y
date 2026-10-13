@@ -11,39 +11,60 @@ if str(TESTS_DIR) not in sys.path:
 from test_checkout_product_category_tabs import _with_checkout_page
 
 
+BASELINE_FEATURED_REGION = {
+  "products_region_name": "Featured products",
+  "products_region_aria_label": None,
+  "products_region_aria_labelledby": "product-list-heading",
+}
+
 NAVIGATION_LANDMARK_CASES = {
   None: {
+    **BASELINE_FEATURED_REGION,
     "nav_name": "Checkout routes",
     "cart_visible_text": "Cart",
     "cart_accessible_name": "Cart",
     "cart_aria_label": None,
   },
   "checkout-clean-v1": {
+    **BASELINE_FEATURED_REGION,
     "nav_name": "Checkout routes",
     "cart_visible_text": "Cart",
     "cart_accessible_name": "Cart",
     "cart_aria_label": None,
   },
   "checkout-unknown-profile": {
+    **BASELINE_FEATURED_REGION,
     "nav_name": "Checkout routes",
     "cart_visible_text": "Cart",
     "cart_accessible_name": "Cart",
     "cart_aria_label": None,
   },
   "checkout-co-sem-006": {
+    **BASELINE_FEATURED_REGION,
     "nav_name": "Checkout routes",
     "cart_visible_text": "Cart",
     "cart_accessible_name": "Cart",
     "cart_aria_label": None,
   },
   "checkout-co-sem-020": {
+    **BASELINE_FEATURED_REGION,
     "nav_name": "Checkout routes",
     "cart_visible_text": "Weather forecast",
     "cart_accessible_name": "Weather forecast",
     "cart_aria_label": None,
   },
   "checkout-co-sem-052": {
+    **BASELINE_FEATURED_REGION,
     "nav_name": "Order totals",
+    "cart_visible_text": "Cart",
+    "cart_accessible_name": "Cart",
+    "cart_aria_label": None,
+  },
+  "checkout-co-sem-053": {
+    "products_region_name": "Checkout routes",
+    "products_region_aria_label": "Checkout routes",
+    "products_region_aria_labelledby": None,
+    "nav_name": "Checkout routes",
     "cart_visible_text": "Cart",
     "cart_accessible_name": "Cart",
     "cart_aria_label": None,
@@ -51,17 +72,21 @@ NAVIGATION_LANDMARK_CASES = {
 }
 
 
-def test_checkout_navigation_landmark_case_updates_nav_name_only():
-  async def assert_navigation_state(page, *, expected: dict[str, str | None]) -> None:
+def test_checkout_landmark_name_cases_update_only_their_target_landmark():
+  async def assert_landmark_state(page, *, expected: dict[str, str | None]) -> None:
     nav = page.locator("nav.app-nav")
     products_link = page.locator('[data-testid="nav-products"]')
     cart_link = page.locator('[data-testid="nav-cart"]')
+    product_region = page.locator('[data-testid="products-list-region"]')
     footer = page.locator("footer.app-footer")
 
-    assert await page.locator("h1", has_text="Products").is_visible()
+    products_heading = page.locator("h1", has_text="Products")
+    await products_heading.wait_for()
+    assert await products_heading.is_visible()
     assert await page.locator(
       '[data-testid="product-add-prod-notebook-set"]',
     ).is_visible()
+
     assert await nav.evaluate("node => node.tagName.toLowerCase()") == "nav"
     assert await nav.get_attribute("role") is None
     assert await nav.get_attribute("aria-label") == expected["nav_name"]
@@ -69,6 +94,26 @@ def test_checkout_navigation_landmark_case_updates_nav_name_only():
       "navigation",
       name=expected["nav_name"],
     ).is_visible()
+
+    assert await product_region.evaluate("node => node.tagName.toLowerCase()") == "section"
+    assert await product_region.get_attribute("role") is None
+    assert await product_region.get_attribute("aria-label") == expected[
+      "products_region_aria_label"
+    ]
+    assert await product_region.get_attribute("aria-labelledby") == expected[
+      "products_region_aria_labelledby"
+    ]
+    assert await page.get_by_role(
+      "region",
+      name=expected["products_region_name"],
+    ).is_visible()
+    assert await product_region.get_by_role(
+      "heading",
+      name="Featured products",
+    ).is_visible()
+    region_text = (await product_region.text_content()) or ""
+    for product_name in ("Desk lamp", "Notebook set", "Cable organizer"):
+      assert product_name in region_text
 
     assert ((await products_link.text_content()) or "").strip() == "Products"
     assert await products_link.get_attribute("href") == "/products"
@@ -112,7 +157,7 @@ def test_checkout_navigation_landmark_case_updates_nav_name_only():
   for profile, expected in NAVIGATION_LANDMARK_CASES.items():
     asyncio.run(
       _with_checkout_page(
-        lambda page, expected=expected: assert_navigation_state(
+        lambda page, expected=expected: assert_landmark_state(
           page,
           expected=expected,
         ),

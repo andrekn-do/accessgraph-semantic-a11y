@@ -2,12 +2,17 @@ import { CHECKOUT_BENCHMARK_SEEDS } from "../seeds.js";
 
 export const CHECKOUT_LANDMARK_TARGETS = Object.freeze({
   navigationRoutes: "checkout.navigation.routes",
+  productsFeaturedRegion: "checkout.products.featuredRegion",
 });
 
 const LANDMARK_ACCESSIBLE_NAME_OVERRIDES_BY_SEED = Object.freeze({
   [CHECKOUT_BENCHMARK_SEEDS.navigationRoutesAccessibleNameOrderTotals]:
     Object.freeze({
       [CHECKOUT_LANDMARK_TARGETS.navigationRoutes]: "Order totals",
+    }),
+  [CHECKOUT_BENCHMARK_SEEDS.productsFeaturedRegionAccessibleNameCheckoutRoutes]:
+    Object.freeze({
+      [CHECKOUT_LANDMARK_TARGETS.productsFeaturedRegion]: "Checkout routes",
     }),
 });
 

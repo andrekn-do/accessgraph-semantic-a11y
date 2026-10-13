@@ -34,6 +34,7 @@ export const CHECKOUT_BENCHMARK_SEEDS = Object.freeze({
   productsFeaturedHeadingWeatherForecast: "co-sem-045",
   cartPageHeadingProducts: "co-sem-047",
   navigationRoutesAccessibleNameOrderTotals: "co-sem-052",
+  productsFeaturedRegionAccessibleNameCheckoutRoutes: "co-sem-053",
   productsPageTitlePayment: "co-sem-058",
   productsPageTitleWeatherForecast: "co-sem-059",
   paymentPageTitleShippingAddress: "co-sem-060",

@@ -18,6 +18,7 @@ export function ProductsPage({
   activeSeeds = [],
   buttonEffects = {},
   headingEffects = {},
+  landmarkEffects = {},
   linkEffects = {},
   localLanguageEffects = {},
   productEffects = {},
@@ -43,6 +44,7 @@ export function ProductsPage({
         activeSeeds={activeSeeds}
         buttonEffects={buttonEffects}
         headingEffects={headingEffects}
+        landmarkEffects={landmarkEffects}
         localLanguageEffects={localLanguageEffects}
         productEffects={productEffects}
         widgetEffects={widgetEffects}

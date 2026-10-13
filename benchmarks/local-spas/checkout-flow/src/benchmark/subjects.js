@@ -33,6 +33,11 @@ export const CHECKOUT_SUBJECTS = Object.freeze({
     "",
     "Primary route-navigation landmark containing Products and Cart links.",
   ),
+  productsFeaturedRegion: subject(
+    "checkout.products.featuredRegion",
+    "products-list-region",
+    "Named Featured products landmark containing category tabs and product cards.",
+  ),
   productsList: subject(
     "checkout.products.list",
     "product-list",

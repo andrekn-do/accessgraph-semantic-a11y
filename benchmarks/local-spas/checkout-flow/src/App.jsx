@@ -427,6 +427,7 @@ export default function App() {
             activeSeeds={activeSeeds}
             buttonEffects={buttonEffects}
             headingEffects={headingEffects}
+            landmarkEffects={landmarkEffects}
             linkEffects={linkEffects}
             localLanguageEffects={localLanguageEffects}
             productEffects={productsEffects}

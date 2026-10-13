@@ -9,6 +9,10 @@ import {
   CHECKOUT_LOCAL_LANGUAGE_TARGETS,
   getLocalLangOverride,
 } from "../benchmark/effects/localLanguageEffects.js";
+import {
+  CHECKOUT_LANDMARK_TARGETS,
+  getLandmarkAccessibleNameOverride,
+} from "../benchmark/effects/landmarkEffects.js";
 import { resolveProductsEffects } from "../benchmark/effects/productsEffects.js";
 import {
   CHECKOUT_WIDGET_TARGETS,
@@ -41,6 +45,7 @@ export function ProductList({
   activeSeeds = [],
   buttonEffects = {},
   headingEffects = {},
+  landmarkEffects = {},
   localLanguageEffects = {},
   productEffects = null,
   widgetEffects = {},
@@ -64,6 +69,11 @@ export function ProductList({
     ) ??
     listCopy.heading ??
     "Featured products";
+  const productsListAccessibleNameOverride =
+    getLandmarkAccessibleNameOverride(
+      landmarkEffects,
+      CHECKOUT_LANDMARK_TARGETS.productsFeaturedRegion,
+    );
   const productsDescriptionLang = getLocalLangOverride(
     localLanguageEffects,
     CHECKOUT_LOCAL_LANGUAGE_TARGETS.productsDescription,
@@ -116,7 +126,10 @@ export function ProductList({
   return (
     <section
       className="product-list-section"
-      aria-labelledby="product-list-heading"
+      aria-label={productsListAccessibleNameOverride}
+      aria-labelledby={
+        productsListAccessibleNameOverride ? undefined : "product-list-heading"
+      }
       data-testid="products-list-region"
     >
       <div className="section-heading">

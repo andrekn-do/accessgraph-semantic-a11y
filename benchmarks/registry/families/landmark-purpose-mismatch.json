@@ -65,6 +65,70 @@
         }
       ],
       "validation_approach": "Run the Checkout co-sem-052 focused acquisition, inspect landmark evidence on the Products state, build landmark-purpose candidates, and match the AppNav candidate with native nav tag, aria-label Order totals, computed accessible name Order totals, contained Products and Cart route links, and unchanged route-navigation behavior."
+    },
+    {
+      "variant_id": "co-sem-053",
+      "seeded_behavior": "On the Products route, keep the Featured products section as a named product-browsing region with the same visible heading, category tabs, product cards, and add-to-cart controls, but replace its accessible landmark name with Checkout routes.",
+      "expected_candidate": {
+        "candidate_type": "landmark-purpose-mismatch",
+        "selection_reason": "visible_landmark_with_role_and_context_evidence",
+        "type": "landmark-purpose-mismatch",
+        "selector_hint": "[data-testid=\"products-list-region\"]",
+        "tag": "section",
+        "accessible_name": "Checkout routes",
+        "aria_label": "Checkout routes"
+      },
+      "baseline_behavior": "The Products route exposes the Featured products section as a named region via aria-labelledby=product-list-heading, with visible heading Featured products, category tabs, product cards, and add-to-cart controls.",
+      "risk_subjectivity": "low",
+      "profile": "checkout-co-sem-053",
+      "expected_human_judgment": "violation",
+      "graph_context_needed": "not_required",
+      "expected_evidence": {
+        "selector_hint": "[data-testid=\"products-list-region\"]",
+        "attributes": {
+          "tag": "section",
+          "accessible_name": "Checkout routes",
+          "aria_label": "Checkout routes"
+        },
+        "bucket": "landmarks",
+        "primary_evidence_key": "landmark",
+        "context": {
+          "route": "/products",
+          "document_title": "Products | Brightlane Checkout",
+          "implicit_role": "region",
+          "contained_heading": "Featured products",
+          "contained_product_content": "Desk lamp, Notebook set, Cable organizer, category tabs, and add-to-cart controls.",
+          "actual_purpose": "Featured product browsing region"
+        }
+      },
+      "app": "checkout-flow",
+      "workflow_state": "CO-S001 /products Products",
+      "mutation_targets": [
+        {
+          "subject": "checkout.products.featuredRegion",
+          "mutation_property": "accessible_name"
+        }
+      ],
+      "candidate_type": "landmark-purpose-mismatch",
+      "expected_state": {
+        "benchmark_state_ids": [
+          "CO-S001"
+        ],
+        "routes": [
+          "/products"
+        ]
+      },
+      "wcag_wai_basis": [
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships",
+          "criterion": "1.3.1 Info and Relationships"
+        },
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value",
+          "criterion": "4.1.2 Name, Role, Value"
+        }
+      ],
+      "validation_approach": "Run the Checkout co-sem-053 focused acquisition, inspect landmark evidence on the Products state, build landmark-purpose candidates, and match the Featured products region candidate with section tag, aria-label Checkout routes, computed accessible name Checkout routes, visible Featured products heading, category tabs, product cards, and unchanged product-browsing behavior."
     }
   ]
 }
