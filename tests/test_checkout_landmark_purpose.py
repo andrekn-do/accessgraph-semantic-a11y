@@ -15,6 +15,8 @@ BASELINE_FEATURED_REGION = {
   "products_region_name": "Featured products",
   "products_region_aria_label": None,
   "products_region_aria_labelledby": "product-list-heading",
+  "footer_name": None,
+  "footer_aria_label": None,
 }
 
 NAVIGATION_LANDMARK_CASES = {
@@ -64,6 +66,17 @@ NAVIGATION_LANDMARK_CASES = {
     "products_region_name": "Checkout routes",
     "products_region_aria_label": "Checkout routes",
     "products_region_aria_labelledby": None,
+    "footer_name": None,
+    "footer_aria_label": None,
+    "nav_name": "Checkout routes",
+    "cart_visible_text": "Cart",
+    "cart_accessible_name": "Cart",
+    "cart_aria_label": None,
+  },
+  "checkout-co-sem-056": {
+    **BASELINE_FEATURED_REGION,
+    "footer_name": "Checkout routes",
+    "footer_aria_label": "Checkout routes",
     "nav_name": "Checkout routes",
     "cart_visible_text": "Cart",
     "cart_accessible_name": "Cart",
@@ -133,8 +146,20 @@ def test_checkout_landmark_name_cases_update_only_their_target_landmark():
     ).is_visible()
 
     assert await page.locator("main").get_attribute("aria-label") is None
-    assert await footer.get_attribute("aria-label") is None
-    assert "AccessGraph Shop" in ((await footer.text_content()) or "")
+    assert await footer.evaluate("node => node.tagName.toLowerCase()") == "footer"
+    assert await footer.get_attribute("role") is None
+    assert await footer.get_attribute("aria-label") == expected["footer_aria_label"]
+    footer_text = (await footer.text_content()) or ""
+    assert "AccessGraph Shop" in footer_text
+    assert "Demo checkout experience" in footer_text
+    assert "2026 AccessGraph Shop" in footer_text
+    if expected["footer_name"] is None:
+      assert await page.get_by_role("contentinfo").is_visible()
+    else:
+      assert await page.get_by_role(
+        "contentinfo",
+        name=expected["footer_name"],
+      ).is_visible()
 
     await cart_link.click()
     await page.wait_for_url("**/cart")

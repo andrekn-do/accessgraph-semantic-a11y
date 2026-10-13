@@ -271,6 +271,15 @@ IMPLEMENTED_DATASET_CASES = {
     },
     "product_effects": {},
   },
+  "checkout-co-sem-056": {
+    "seed_ids": ["co-sem-056"],
+    "landmark_effects": {
+      "landmarkAccessibleNameOverrides": {
+        "checkout.footer.site": "Checkout routes"
+      }
+    },
+    "product_effects": {},
+  },
   "checkout-co-sem-058": {
     "seed_ids": ["co-sem-058"],
     "page_title_effects": {
@@ -913,6 +922,7 @@ def test_checkout_subject_inventory_is_unique_and_maps_to_dom_testids():
     "checkout.page.products",
     "checkout.page.payment",
     "checkout.navigation.routes",
+    "checkout.footer.site",
     "checkout.products.featuredRegion",
     "checkout.products.pageHeading",
     "checkout.products.featuredProductsHeading",

@@ -3,6 +3,7 @@ import { CHECKOUT_BENCHMARK_SEEDS } from "../seeds.js";
 export const CHECKOUT_LANDMARK_TARGETS = Object.freeze({
   navigationRoutes: "checkout.navigation.routes",
   productsFeaturedRegion: "checkout.products.featuredRegion",
+  footerSite: "checkout.footer.site",
 });
 
 const LANDMARK_ACCESSIBLE_NAME_OVERRIDES_BY_SEED = Object.freeze({
@@ -13,6 +14,10 @@ const LANDMARK_ACCESSIBLE_NAME_OVERRIDES_BY_SEED = Object.freeze({
   [CHECKOUT_BENCHMARK_SEEDS.productsFeaturedRegionAccessibleNameCheckoutRoutes]:
     Object.freeze({
       [CHECKOUT_LANDMARK_TARGETS.productsFeaturedRegion]: "Checkout routes",
+    }),
+  [CHECKOUT_BENCHMARK_SEEDS.footerContentinfoAccessibleNameCheckoutRoutes]:
+    Object.freeze({
+      [CHECKOUT_LANDMARK_TARGETS.footerSite]: "Checkout routes",
     }),
 });
 

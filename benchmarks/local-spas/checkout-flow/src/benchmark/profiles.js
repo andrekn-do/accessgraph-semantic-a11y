@@ -37,6 +37,7 @@ export const CHECKOUT_CO_SEM_045_PROFILE = "checkout-co-sem-045";
 export const CHECKOUT_CO_SEM_047_PROFILE = "checkout-co-sem-047";
 export const CHECKOUT_CO_SEM_052_PROFILE = "checkout-co-sem-052";
 export const CHECKOUT_CO_SEM_053_PROFILE = "checkout-co-sem-053";
+export const CHECKOUT_CO_SEM_056_PROFILE = "checkout-co-sem-056";
 export const CHECKOUT_CO_SEM_058_PROFILE = "checkout-co-sem-058";
 export const CHECKOUT_CO_SEM_059_PROFILE = "checkout-co-sem-059";
 export const CHECKOUT_CO_SEM_060_PROFILE = "checkout-co-sem-060";
@@ -99,6 +100,7 @@ export const CHECKOUT_PROFILES = Object.freeze({
   [CHECKOUT_CO_SEM_047_PROFILE]: Object.freeze(["co-sem-047"]),
   [CHECKOUT_CO_SEM_052_PROFILE]: Object.freeze(["co-sem-052"]),
   [CHECKOUT_CO_SEM_053_PROFILE]: Object.freeze(["co-sem-053"]),
+  [CHECKOUT_CO_SEM_056_PROFILE]: Object.freeze(["co-sem-056"]),
   [CHECKOUT_CO_SEM_058_PROFILE]: Object.freeze(["co-sem-058"]),
   [CHECKOUT_CO_SEM_059_PROFILE]: Object.freeze(["co-sem-059"]),
   [CHECKOUT_CO_SEM_060_PROFILE]: Object.freeze(["co-sem-060"]),

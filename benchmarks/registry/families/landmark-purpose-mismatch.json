@@ -129,6 +129,73 @@
         }
       ],
       "validation_approach": "Run the Checkout co-sem-053 focused acquisition, inspect landmark evidence on the Products state, build landmark-purpose candidates, and match the Featured products region candidate with section tag, aria-label Checkout routes, computed accessible name Checkout routes, visible Featured products heading, category tabs, product cards, and unchanged product-browsing behavior."
+    },
+    {
+      "variant_id": "co-sem-056",
+      "seeded_behavior": "On the Products route, keep the top-level native footer as a contentinfo landmark with unchanged AccessGraph Shop, demo-experience, and copyright content, but give it the accessible landmark name Checkout routes.",
+      "expected_candidate": {
+        "candidate_type": "landmark-purpose-mismatch",
+        "selection_reason": "visible_landmark_with_role_and_context_evidence",
+        "type": "landmark-purpose-mismatch",
+        "selector_hint": "[data-testid=\"app-footer\"]",
+        "tag": "footer",
+        "accessible_name": "Checkout routes",
+        "aria_label": "Checkout routes"
+      },
+      "baseline_behavior": "The Checkout app shell renders a top-level native footer after main content with no explicit role or ARIA label, exposing normal contentinfo semantics for AccessGraph Shop, demo checkout experience, and copyright text.",
+      "risk_subjectivity": "low",
+      "profile": "checkout-co-sem-056",
+      "expected_human_judgment": "violation",
+      "graph_context_needed": "not_required",
+      "expected_evidence": {
+        "selector_hint": "[data-testid=\"app-footer\"]",
+        "attributes": {
+          "tag": "footer",
+          "accessible_name": "Checkout routes",
+          "aria_label": "Checkout routes"
+        },
+        "attribute_contains": {
+          "text": "AccessGraph Shop"
+        },
+        "bucket": "landmarks",
+        "primary_evidence_key": "landmark",
+        "context": {
+          "route": "/products",
+          "document_title": "Products | Brightlane Checkout",
+          "implicit_role": "contentinfo",
+          "contained_footer_content": "AccessGraph Shop, Demo checkout experience, and copyright text.",
+          "non_navigation_evidence": "The landmark contains footer/site information only, with no Products or Cart route links.",
+          "actual_purpose": "Site footer contentinfo"
+        }
+      },
+      "app": "checkout-flow",
+      "workflow_state": "CO-S001 /products Products",
+      "mutation_targets": [
+        {
+          "subject": "checkout.footer.site",
+          "mutation_property": "accessible_name"
+        }
+      ],
+      "candidate_type": "landmark-purpose-mismatch",
+      "expected_state": {
+        "benchmark_state_ids": [
+          "CO-S001"
+        ],
+        "routes": [
+          "/products"
+        ]
+      },
+      "wcag_wai_basis": [
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships",
+          "criterion": "1.3.1 Info and Relationships"
+        },
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value",
+          "criterion": "4.1.2 Name, Role, Value"
+        }
+      ],
+      "validation_approach": "Run the Checkout co-sem-056 focused acquisition, inspect landmark evidence on the Products state, build landmark-purpose candidates, and match the footer/contentinfo candidate with footer tag, aria-label Checkout routes, computed accessible name Checkout routes, AccessGraph Shop footer content, and unchanged footer placement and contentinfo semantics."
     }
   ]
 }

@@ -28,7 +28,11 @@ import {
   getHeadingTextOverride,
   resolveHeadingEffects,
 } from "./benchmark/effects/headingEffects.js";
-import { resolveLandmarkEffects } from "./benchmark/effects/landmarkEffects.js";
+import {
+  CHECKOUT_LANDMARK_TARGETS,
+  getLandmarkAccessibleNameOverride,
+  resolveLandmarkEffects,
+} from "./benchmark/effects/landmarkEffects.js";
 import { resolveLocalLanguageEffects } from "./benchmark/effects/localLanguageEffects.js";
 import { resolveLinkEffects } from "./benchmark/effects/linkEffects.js";
 import {
@@ -148,6 +152,10 @@ export default function App() {
     getPageTitleTextOverride(pageTitleEffects, routeId) ?? normalDocumentPageTitle;
   const normalRootLang = getNormalRootLang(routeId, productsLanguage);
   const rootLang = resolveRootLangForRoute(appEffects, routeId, normalRootLang);
+  const footerAccessibleName = getLandmarkAccessibleNameOverride(
+    landmarkEffects,
+    CHECKOUT_LANDMARK_TARGETS.footerSite,
+  );
 
   useEffect(() => {
     if (window.location.pathname !== currentPath) {
@@ -439,7 +447,11 @@ export default function App() {
 
       <StatusRegion message={statusMessage} />
 
-      <footer className="app-footer">
+      <footer
+        className="app-footer"
+        aria-label={footerAccessibleName}
+        data-testid="app-footer"
+      >
         <div>
           <p className="footer-brand">
             {normalProductsCopy.footer?.brand ?? "AccessGraph Shop"}

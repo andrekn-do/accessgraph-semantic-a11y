@@ -33,6 +33,11 @@ export const CHECKOUT_SUBJECTS = Object.freeze({
     "",
     "Primary route-navigation landmark containing Products and Cart links.",
   ),
+  footerSite: subject(
+    "checkout.footer.site",
+    "app-footer",
+    "Application footer contentinfo landmark with site and copyright information.",
+  ),
   productsFeaturedRegion: subject(
     "checkout.products.featuredRegion",
     "products-list-region",
