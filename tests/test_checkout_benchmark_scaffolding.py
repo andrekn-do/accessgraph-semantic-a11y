@@ -280,6 +280,15 @@ IMPLEMENTED_DATASET_CASES = {
     },
     "product_effects": {},
   },
+  "checkout-co-sem-055": {
+    "seed_ids": ["co-sem-055"],
+    "landmark_effects": {
+      "landmarkRoleOverrides": {
+        "checkout.footer.site": "search"
+      }
+    },
+    "product_effects": {},
+  },
   "checkout-co-sem-056": {
     "seed_ids": ["co-sem-056"],
     "landmark_effects": {

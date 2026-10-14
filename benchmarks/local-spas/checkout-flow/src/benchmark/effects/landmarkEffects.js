@@ -26,6 +26,9 @@ const LANDMARK_ROLE_OVERRIDES_BY_SEED = Object.freeze({
   [CHECKOUT_BENCHMARK_SEEDS.cartOrderTotalsRoleSearch]: Object.freeze({
     [CHECKOUT_LANDMARK_TARGETS.cartOrderTotals]: "search",
   }),
+  [CHECKOUT_BENCHMARK_SEEDS.footerContentinfoRoleSearch]: Object.freeze({
+    [CHECKOUT_LANDMARK_TARGETS.footerSite]: "search",
+  }),
 });
 
 export function resolveLandmarkEffects(activeSeeds = []) {

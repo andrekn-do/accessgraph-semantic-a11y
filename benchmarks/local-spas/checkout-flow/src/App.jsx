@@ -31,6 +31,7 @@ import {
 import {
   CHECKOUT_LANDMARK_TARGETS,
   getLandmarkAccessibleNameOverride,
+  getLandmarkRoleOverride,
   resolveLandmarkEffects,
 } from "./benchmark/effects/landmarkEffects.js";
 import { resolveLocalLanguageEffects } from "./benchmark/effects/localLanguageEffects.js";
@@ -156,6 +157,11 @@ export default function App() {
     landmarkEffects,
     CHECKOUT_LANDMARK_TARGETS.footerSite,
   );
+  const footerRole = getLandmarkRoleOverride(
+    landmarkEffects,
+    CHECKOUT_LANDMARK_TARGETS.footerSite,
+  );
+  const FooterElement = footerRole === "search" ? "div" : "footer";
 
   useEffect(() => {
     if (window.location.pathname !== currentPath) {
@@ -448,8 +454,9 @@ export default function App() {
 
       <StatusRegion message={statusMessage} />
 
-      <footer
+      <FooterElement
         className="app-footer"
+        role={footerRole}
         aria-label={footerAccessibleName}
         data-testid="app-footer"
       >
@@ -463,7 +470,7 @@ export default function App() {
           </p>
         </div>
         <p>{normalProductsCopy.footer?.copyright ?? "© 2026 AccessGraph Shop"}</p>
-      </footer>
+      </FooterElement>
     </div>
   );
 }
