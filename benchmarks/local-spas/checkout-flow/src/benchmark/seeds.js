@@ -47,6 +47,7 @@ export const CHECKOUT_BENCHMARK_SEEDS = Object.freeze({
   paymentCardNumberAutocompleteCardholderName: "co-sem-064",
   paymentSecurityCodeAutocompleteExpiry: "co-sem-065",
   productsDeskAccessoriesTabSelectedFalse: "co-sem-066",
+  productsTabSelectionStaleAfterOffice: "co-sem-067",
   reviewDeskLampLineTotalQuantityHeader: "co-sem-074",
   reviewDeskLampQuantityLineTotalHeader: "co-sem-075",
   addressEmailErrorZipCodeRequired: "co-sem-076",

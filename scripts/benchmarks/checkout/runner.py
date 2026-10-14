@@ -60,6 +60,13 @@ DELIVERY_ESTIMATE_WRONG_RESULT_PROFILE = "checkout-co-sem-089"
 DELIVERY_ESTIMATE_TRIGGER_SELECTOR = '[data-testid="delivery-estimate-trigger"]'
 DELIVERY_ESTIMATE_WRONG_RESULT_BENCHMARK_STATE_ID = "CO-S009"
 DELIVERY_ESTIMATE_WRONG_RESULT_FOCUSED_STATE = "cart_delivery_estimate_shipping_dialog"
+OFFICE_CATEGORY_CAPTURE_PROFILE = "checkout-co-sem-067"
+DESK_CATEGORY_TAB_SELECTOR = '[data-testid="product-category-tab-desk-accessories"]'
+OFFICE_CATEGORY_TAB_SELECTOR = '[data-testid="product-category-tab-office-supplies"]'
+DESK_CATEGORY_PANEL_SELECTOR = '[data-testid="product-category-panel-desk-accessories"]'
+OFFICE_CATEGORY_PANEL_SELECTOR = '[data-testid="product-category-panel-office-supplies"]'
+OFFICE_CATEGORY_BENCHMARK_STATE_ID = "CO-S012"
+OFFICE_CATEGORY_FOCUSED_STATE = "products_office_supplies"
 INVALID_ADDRESS_SUBMIT_SCENARIOS = {
   "checkout-co-sem-076": {
     "empty_test_id": "address-email",
@@ -141,6 +148,10 @@ def _is_language_switch_profile(profile: str | None) -> bool:
 
 def _requires_delivery_estimate_result_capture(profile: str | None) -> bool:
   return profile == DELIVERY_ESTIMATE_WRONG_RESULT_PROFILE
+
+
+def _requires_office_category_capture(profile: str | None) -> bool:
+  return profile == OFFICE_CATEGORY_CAPTURE_PROFILE
 
 
 def _invalid_address_submit_scenario(profile: str | None) -> dict[str, object] | None:
@@ -275,6 +286,36 @@ async def _assert_products_clean_baseline(page: Page) -> None:
     "Add Desk lamp",
     "Desk lamp add button should expose the visible action name",
   )
+
+
+async def _assert_office_category_selected(page: Page) -> None:
+  await _assert_attribute(
+    page,
+    OFFICE_CATEGORY_TAB_SELECTOR,
+    "tabindex",
+    "0",
+    "Office supplies should be the roving-tabindex target",
+  )
+  await _assert_attribute(
+    page,
+    DESK_CATEGORY_TAB_SELECTOR,
+    "tabindex",
+    "-1",
+    "Desk accessories should leave the roving tabindex",
+  )
+  office_classes = (await page.locator(OFFICE_CATEGORY_TAB_SELECTOR).get_attribute("class")) or ""
+  desk_classes = (await page.locator(DESK_CATEGORY_TAB_SELECTOR).get_attribute("class")) or ""
+  if "is-selected" not in office_classes.split():
+    raise AssertionError("Office supplies should have selected styling")
+  if "is-selected" in desk_classes.split():
+    raise AssertionError("Desk accessories should not have selected styling")
+  await _assert_visible(
+    page,
+    OFFICE_CATEGORY_PANEL_SELECTOR,
+    "Office supplies panel should be visible",
+  )
+  if await page.locator(DESK_CATEGORY_PANEL_SELECTOR).is_visible():
+    raise AssertionError("Desk accessories panel should be hidden")
 
 
 async def _assert_products_language_state(
@@ -830,6 +871,31 @@ async def _run_capture(
 
     cart_parent_state = "products"
     cart_action_path = ["Products", "Cart"]
+    if _requires_office_category_capture(profile):
+      activate_office_trigger = await _capture_click_trigger(
+        page,
+        OFFICE_CATEGORY_TAB_SELECTOR,
+      )
+      await page.locator(OFFICE_CATEGORY_TAB_SELECTOR).click()
+      await _assert_office_category_selected(page)
+      await _capture_state(
+        page,
+        recorder,
+        benchmark_state_id=OFFICE_CATEGORY_BENCHMARK_STATE_ID,
+        focused_state_name=OFFICE_CATEGORY_FOCUSED_STATE,
+        action_path=["Products", "Office supplies"],
+        key_validated_selectors=[
+          DESK_CATEGORY_TAB_SELECTOR,
+          OFFICE_CATEGORY_TAB_SELECTOR,
+          OFFICE_CATEGORY_PANEL_SELECTOR,
+        ],
+        parent_focused_state_name="products",
+        transition_text="Activate Office supplies",
+        transition_trigger=activate_office_trigger,
+      )
+      cart_parent_state = OFFICE_CATEGORY_FOCUSED_STATE
+      cart_action_path = ["Products", "Office supplies", "Cart"]
+
     if _is_language_switch_profile(profile):
       expected_spanish_root_lang = LANGUAGE_SWITCH_SPANISH_ROOT_LANG_BY_PROFILE[
         profile

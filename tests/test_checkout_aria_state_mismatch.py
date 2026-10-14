@@ -55,7 +55,12 @@ async def _assert_desk_tab_actual_state(
   assert "Notebook set" in ((await office_panel.text_content()) or "")
 
 
-async def _assert_tab_switching_still_uses_application_state(page) -> None:
+async def _assert_tab_switching_still_uses_application_state(
+  page,
+  *,
+  office_selected_aria: tuple[str, str] = ("false", "true"),
+  desk_reselected_aria: tuple[str, str] = ("true", "false"),
+) -> None:
   desk_tab = page.locator('[data-testid="product-category-tab-desk-accessories"]')
   office_tab = page.locator('[data-testid="product-category-tab-office-supplies"]')
   desk_panel = page.locator("#desk-accessories-panel")
@@ -68,6 +73,8 @@ async def _assert_tab_switching_still_uses_application_state(page) -> None:
   assert "is-selected" not in (((await desk_tab.get_attribute("class")) or "").split())
   assert await office_panel.is_visible()
   assert not await desk_panel.is_visible()
+  assert await desk_tab.get_attribute("aria-selected") == office_selected_aria[0]
+  assert await office_tab.get_attribute("aria-selected") == office_selected_aria[1]
 
   await desk_tab.click()
   assert await desk_tab.get_attribute("tabindex") == "0"
@@ -76,6 +83,8 @@ async def _assert_tab_switching_still_uses_application_state(page) -> None:
   assert "is-selected" not in (((await office_tab.get_attribute("class")) or "").split())
   assert await desk_panel.is_visible()
   assert not await office_panel.is_visible()
+  assert await desk_tab.get_attribute("aria-selected") == desk_reselected_aria[0]
+  assert await office_tab.get_attribute("aria-selected") == desk_reselected_aria[1]
 
 
 def test_checkout_category_tabs_keep_baseline_aria_state_for_unrelated_profiles():
@@ -96,6 +105,25 @@ def test_checkout_co_sem_066_marks_active_desk_tab_declared_unselected_only():
       page,
       expected_desk_aria_selected="false",
     )
-    await _assert_tab_switching_still_uses_application_state(page)
+    await _assert_tab_switching_still_uses_application_state(
+      page,
+      office_selected_aria=("false", "true"),
+      desk_reselected_aria=("false", "false"),
+    )
 
   asyncio.run(_with_checkout_page(run, profile="checkout-co-sem-066"))
+
+
+def test_checkout_co_sem_067_keeps_stale_declared_selection_after_office_activation():
+  async def run(page):
+    await _assert_desk_tab_actual_state(
+      page,
+      expected_desk_aria_selected="true",
+    )
+    await _assert_tab_switching_still_uses_application_state(
+      page,
+      office_selected_aria=("true", "false"),
+      desk_reselected_aria=("true", "false"),
+    )
+
+  asyncio.run(_with_checkout_page(run, profile="checkout-co-sem-067"))

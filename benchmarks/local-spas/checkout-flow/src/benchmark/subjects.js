@@ -78,6 +78,11 @@ export const CHECKOUT_SUBJECTS = Object.freeze({
     "product-category-tab-desk-accessories",
     "Desk accessories category tab that controls the desk accessories panel.",
   ),
+  productsOfficeSuppliesCategoryTab: subject(
+    "checkout.products.categoryTabs.officeSupplies",
+    "product-category-tab-office-supplies",
+    "Office supplies category tab that controls the office supplies panel.",
+  ),
   supportReturns: subject(
     "checkout.support.returns",
     "support-returns",

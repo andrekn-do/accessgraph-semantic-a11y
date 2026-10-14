@@ -67,6 +67,75 @@
       "validation_approach": "Run the Checkout co-sem-066 focused acquisition, inspect aria-state evidence on the initial Products state, build aria-state-mismatch candidates, and match the Desk accessories tab candidate with role tab, text/accessibility identity Desk accessories, declared aria-selected false, visible selected panel context, and Office supplies peer state unchanged."
     },
     {
+      "variant_id": "co-sem-067",
+      "seeded_behavior": "After activating Office supplies, keep Office supplies functionally selected with selected styling, roving tabindex 0, and its controlled panel visible, but leave aria-selected=\"true\" on Desk accessories and aria-selected=\"false\" on Office supplies.",
+      "expected_candidate": {
+        "candidate_type": "aria-state-mismatch",
+        "selection_reason": "element_with_observable_aria_state_attribute",
+        "type": "aria-state-mismatch",
+        "selector_hint": "[data-testid=\"product-category-tab-office-supplies\"]",
+        "text": "Office supplies",
+        "role": "tab",
+        "declared_state": {
+          "aria_selected": "false"
+        }
+      },
+      "baseline_behavior": "After activating Office supplies, the Office supplies tab has aria-selected=\"true\", tabindex 0, selected styling, and controls the visible Office supplies panel, while Desk accessories has aria-selected=\"false\" and is inactive.",
+      "risk_subjectivity": "low",
+      "profile": "checkout-co-sem-067",
+      "expected_human_judgment": "violation",
+      "graph_context_needed": "not_required",
+      "expected_evidence": {
+        "bucket": "buttons",
+        "selector_hint": "[data-testid=\"product-category-tab-office-supplies\"]",
+        "attributes": {
+          "tag": "button",
+          "role": "tab",
+          "text": "Office supplies",
+          "accessible_name": "Office supplies"
+        },
+        "primary_evidence_key": "aria_state",
+        "state_attributes": {
+          "aria_selected": "false"
+        },
+        "context": {
+          "route": "/products",
+          "declared_state": "Office supplies carries aria-selected false while Desk accessories carries aria-selected true.",
+          "actual_state_evidence": "Office supplies has selected styling and tabindex 0 while Desk accessories is inactive with tabindex -1.",
+          "controlled_panel_evidence": "The office-supplies-panel is visible and labelled by the Office supplies tab while the desk-accessories-panel is hidden.",
+          "peer_state_evidence": "Desk accessories remains declared selected despite its inactive styling, tabindex -1, and hidden panel."
+        }
+      },
+      "app": "checkout-flow",
+      "workflow_state": "CO-S012 /products Office supplies",
+      "mutation_targets": [
+        {
+          "subject": "checkout.products.categoryTabs.deskAccessories",
+          "mutation_property": "aria_selected"
+        },
+        {
+          "subject": "checkout.products.categoryTabs.officeSupplies",
+          "mutation_property": "aria_selected"
+        }
+      ],
+      "candidate_type": "aria-state-mismatch",
+      "expected_state": {
+        "benchmark_state_ids": [
+          "CO-S012"
+        ],
+        "routes": [
+          "/products"
+        ]
+      },
+      "wcag_wai_basis": [
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value",
+          "criterion": "4.1.2 Name, Role, Value"
+        }
+      ],
+      "validation_approach": "Run the Checkout co-sem-067 focused acquisition, activate Office supplies, inspect aria-state evidence in CO-S012, build aria-state-mismatch candidates, and match the Office supplies tab candidate with declared aria-selected false, selected styling, tabindex 0, visible controlled panel, and stale Desk accessories peer state."
+    },
+    {
       "variant_id": "co-sem-090",
       "seeded_behavior": "After navigating from Products to Cart, keep the route, visible Cart heading, nav link text, hrefs, DOM order, and active styling unchanged, but leave aria-current=\"page\" on the Products nav link and omit aria-current from the Cart nav link.",
       "expected_candidate": {

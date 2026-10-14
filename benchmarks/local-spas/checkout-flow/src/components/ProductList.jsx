@@ -47,6 +47,8 @@ const PRODUCT_CATEGORY_WIDGET_TARGETS = Object.freeze({
 const PRODUCT_CATEGORY_ARIA_STATE_TARGETS = Object.freeze({
   "desk-accessories":
     CHECKOUT_ARIA_STATE_TARGETS.productsDeskAccessoriesCategoryTab,
+  "office-supplies":
+    CHECKOUT_ARIA_STATE_TARGETS.productsOfficeSuppliesCategoryTab,
 });
 
 export function ProductList({

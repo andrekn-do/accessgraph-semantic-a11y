@@ -5,6 +5,8 @@ export const CHECKOUT_ARIA_STATE_TARGETS = Object.freeze({
   navigationCart: "checkout.navigation.cart",
   productsDeskAccessoriesCategoryTab:
     "checkout.products.categoryTabs.deskAccessories",
+  productsOfficeSuppliesCategoryTab:
+    "checkout.products.categoryTabs.officeSupplies",
 });
 
 const ARIA_CURRENT_OVERRIDES_BY_SEED = Object.freeze({
@@ -21,6 +23,10 @@ const ARIA_CURRENT_OVERRIDES_BY_SEED = Object.freeze({
 const ARIA_SELECTED_OVERRIDES_BY_SEED = Object.freeze({
   [CHECKOUT_BENCHMARK_SEEDS.productsDeskAccessoriesTabSelectedFalse]: Object.freeze({
     [CHECKOUT_ARIA_STATE_TARGETS.productsDeskAccessoriesCategoryTab]: false,
+  }),
+  [CHECKOUT_BENCHMARK_SEEDS.productsTabSelectionStaleAfterOffice]: Object.freeze({
+    [CHECKOUT_ARIA_STATE_TARGETS.productsDeskAccessoriesCategoryTab]: true,
+    [CHECKOUT_ARIA_STATE_TARGETS.productsOfficeSuppliesCategoryTab]: false,
   }),
 });
 

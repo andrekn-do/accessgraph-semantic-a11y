@@ -369,6 +369,16 @@ IMPLEMENTED_DATASET_CASES = {
     },
     "product_effects": {},
   },
+  "checkout-co-sem-067": {
+    "seed_ids": ["co-sem-067"],
+    "aria_state_effects": {
+      "ariaSelectedOverrides": {
+        "checkout.products.categoryTabs.deskAccessories": True,
+        "checkout.products.categoryTabs.officeSupplies": False,
+      }
+    },
+    "product_effects": {},
+  },
   "checkout-co-sem-074": {
     "seed_ids": ["co-sem-074"],
     "review_effects": {
@@ -957,6 +967,7 @@ def test_checkout_subject_inventory_is_unique_and_maps_to_dom_testids():
     "checkout.products.description",
     "checkout.products.cartSummary",
     "checkout.products.categoryTabs.deskAccessories",
+    "checkout.products.categoryTabs.officeSupplies",
     "checkout.cart.pageHeading",
     "checkout.cart.description",
     "checkout.cart.deliveryEstimate",
@@ -1248,6 +1259,50 @@ def test_registry_describes_active_tab_declared_unselected_case():
   assert "Office supplies peer state unchanged" in variant["validation_approach"]
 
 
+def test_registry_describes_stale_tab_selection_after_category_switch():
+  registry = _read_json(REGISTRY)
+  configurations = {
+    configuration["configuration_id"]: configuration
+    for configuration in registry["seeded_configurations"]
+  }
+  variants = {variant["variant_id"]: variant for variant in registry["variants"]}
+
+  variant = variants["co-sem-067"]
+  expected_evidence = variant["expected_evidence"]
+
+  assert configurations["checkout-co-sem-067"]["status"] == "implemented"
+  assert configurations["checkout-co-sem-067"]["seed_ids"] == ["co-sem-067"]
+  assert variant["profile"] == "checkout-co-sem-067"
+  assert variant["candidate_type"] == "aria-state-mismatch"
+  assert variant["expected_state"]["benchmark_state_ids"] == ["CO-S012"]
+  assert variant["expected_state"]["routes"] == ["/products"]
+  assert variant["graph_context_needed"] == "not_required"
+  assert variant["mutation_targets"] == [
+    {
+      "subject": "checkout.products.categoryTabs.deskAccessories",
+      "mutation_property": "aria_selected",
+    },
+    {
+      "subject": "checkout.products.categoryTabs.officeSupplies",
+      "mutation_property": "aria_selected",
+    },
+  ]
+  assert expected_evidence["bucket"] == "buttons"
+  assert expected_evidence["selector_hint"] == (
+    '[data-testid="product-category-tab-office-supplies"]'
+  )
+  assert expected_evidence["primary_evidence_key"] == "aria_state"
+  assert expected_evidence["attributes"] == {
+    "tag": "button",
+    "role": "tab",
+    "text": "Office supplies",
+    "accessible_name": "Office supplies",
+  }
+  assert expected_evidence["state_attributes"] == {"aria_selected": "false"}
+  assert expected_evidence["context"]["route"] == "/products"
+  assert "stale Desk accessories peer state" in variant["validation_approach"]
+
+
 def test_registry_describes_stale_aria_current_case():
   registry = _read_json(REGISTRY)
   configurations = {
@@ -1477,6 +1532,7 @@ def test_runner_uses_standalone_state_namespace_without_ground_truth_fields():
     "CO-S005",
     "CO-S007",
     "CO-S011",
+    "CO-S012",
   ):
     assert state_id in runner_text
 
