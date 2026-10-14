@@ -5,6 +5,10 @@ import {
   getCartResultOverride,
 } from "../benchmark/effects/cartEffects.js";
 import {
+  CHECKOUT_ARIA_STATE_TARGETS,
+  getAriaExpandedOverride,
+} from "../benchmark/effects/ariaStateEffects.js";
+import {
   CHECKOUT_LOCAL_LANGUAGE_TARGETS,
   getLocalLangOverride,
 } from "../benchmark/effects/localLanguageEffects.js";
@@ -19,6 +23,7 @@ import { CheckoutProgress } from "./CheckoutProgress.jsx";
 import { EmptyCart } from "./EmptyCart.jsx";
 
 export function CartPage({
+  ariaStateEffects = {},
   cartItems,
   cartEffects = {},
   landmarkEffects = {},
@@ -56,6 +61,10 @@ export function CartPage({
   const deliveryEstimateResult = getCartResultOverride(
     cartEffects,
     CHECKOUT_CART_TARGETS.deliveryEstimate,
+  );
+  const deliveryEstimateExpandedOverride = getAriaExpandedOverride(
+    ariaStateEffects,
+    CHECKOUT_ARIA_STATE_TARGETS.cartDeliveryEstimate,
   );
 
   useEffect(() => {
@@ -146,8 +155,14 @@ export function CartPage({
     );
   }
 
+  const declaredDeliveryEstimateExpanded =
+    deliveryEstimateExpandedOverride !== undefined
+      ? deliveryEstimateExpandedOverride
+      : isDeliveryEstimateOpen;
   const deliveryEstimateState = {
-    ["aria-" + "expand" + "ed"]: isDeliveryEstimateOpen ? "true" : "false",
+    ["aria-" + "expand" + "ed"]: declaredDeliveryEstimateExpanded
+      ? "true"
+      : "false",
   };
   return (
     <div className="checkout-step-route">

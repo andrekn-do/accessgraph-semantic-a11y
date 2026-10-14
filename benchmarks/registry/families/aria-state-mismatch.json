@@ -136,6 +136,68 @@
       "validation_approach": "Run the Checkout co-sem-067 focused acquisition, activate Office supplies, inspect aria-state evidence in CO-S012, build aria-state-mismatch candidates, and match the Office supplies tab candidate with declared aria-selected false, selected styling, tabindex 0, visible controlled panel, and stale Desk accessories peer state."
     },
     {
+      "variant_id": "co-sem-069",
+      "seeded_behavior": "On the Cart route, keep the Delivery estimate disclosure functionally collapsed with its controlled panel hidden, but render aria-expanded=\"true\" on the trigger.",
+      "expected_candidate": {
+        "candidate_type": "aria-state-mismatch",
+        "selection_reason": "element_with_observable_aria_state_attribute",
+        "type": "aria-state-mismatch",
+        "selector_hint": "[data-testid=\"delivery-estimate-trigger\"]",
+        "text": "Delivery estimate",
+        "declared_state": {
+          "aria_expanded": "true"
+        }
+      },
+      "baseline_behavior": "On the Cart route, the Delivery estimate trigger has aria-expanded=\"false\" and controls the hidden delivery-estimate-panel until the user activates it.",
+      "risk_subjectivity": "low",
+      "profile": "checkout-co-sem-069",
+      "expected_human_judgment": "violation",
+      "graph_context_needed": "not_required",
+      "expected_evidence": {
+        "bucket": "buttons",
+        "selector_hint": "[data-testid=\"delivery-estimate-trigger\"]",
+        "attributes": {
+          "tag": "button",
+          "text": "Delivery estimate",
+          "accessible_name": "Delivery estimate"
+        },
+        "primary_evidence_key": "aria_state",
+        "state_attributes": {
+          "aria_expanded": "true"
+        },
+        "context": {
+          "route": "/cart",
+          "declared_state": "Delivery estimate carries aria-expanded true.",
+          "actual_state_evidence": "The disclosure remains functionally collapsed without activating the Delivery estimate trigger.",
+          "controlled_panel_evidence": "The persistent delivery-estimate-panel is the aria-controls target and remains hidden."
+        }
+      },
+      "app": "checkout-flow",
+      "workflow_state": "CO-S002 /cart Cart",
+      "mutation_targets": [
+        {
+          "subject": "checkout.cart.deliveryEstimate",
+          "mutation_property": "aria_expanded"
+        }
+      ],
+      "candidate_type": "aria-state-mismatch",
+      "expected_state": {
+        "benchmark_state_ids": [
+          "CO-S002"
+        ],
+        "routes": [
+          "/cart"
+        ]
+      },
+      "wcag_wai_basis": [
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value",
+          "criterion": "4.1.2 Name, Role, Value"
+        }
+      ],
+      "validation_approach": "Run the Checkout co-sem-069 focused acquisition, inspect aria-state evidence in the ordinary CO-S002 Cart state, build aria-state-mismatch candidates, and match the Delivery estimate button with declared aria-expanded true, its stable aria-controls relationship, and hidden controlled-panel context."
+    },
+    {
       "variant_id": "co-sem-090",
       "seeded_behavior": "After navigating from Products to Cart, keep the route, visible Cart heading, nav link text, hrefs, DOM order, and active styling unchanged, but leave aria-current=\"page\" on the Products nav link and omit aria-current from the Cart nav link.",
       "expected_candidate": {

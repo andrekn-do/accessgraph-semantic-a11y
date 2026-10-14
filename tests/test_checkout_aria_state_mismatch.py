@@ -9,6 +9,16 @@ BASELINE_PROFILES = (
   None,
   "checkout-clean-v1",
   "checkout-unknown-profile",
+  "checkout-co-sem-069",
+  "checkout-co-sem-090",
+)
+
+DISCLOSURE_BASELINE_PROFILES = (
+  None,
+  "checkout-clean-v1",
+  "checkout-unknown-profile",
+  "checkout-co-sem-066",
+  "checkout-co-sem-067",
   "checkout-co-sem-090",
 )
 
@@ -127,3 +137,60 @@ def test_checkout_co_sem_067_keeps_stale_declared_selection_after_office_activat
     )
 
   asyncio.run(_with_checkout_page(run, profile="checkout-co-sem-067"))
+
+
+async def _assert_delivery_estimate_collapsed(
+  page,
+  *,
+  expected_aria_expanded: str,
+) -> None:
+  await page.get_by_role("link", name="Cart").click()
+  await page.wait_for_url("**/cart")
+
+  delivery_button = page.locator('[data-testid="delivery-estimate-trigger"]')
+  delivery_panel = page.locator('[data-testid="delivery-estimate-panel"]')
+
+  assert ((await delivery_button.text_content()) or "").strip() == "Delivery estimate"
+  assert await delivery_button.get_attribute("aria-label") is None
+  assert await delivery_button.get_attribute("aria-controls") == "delivery-estimate-panel"
+  assert await delivery_button.get_attribute("aria-expanded") == expected_aria_expanded
+  assert await delivery_panel.get_attribute("id") == "delivery-estimate-panel"
+  assert await delivery_panel.get_attribute("hidden") == ""
+  assert not await delivery_panel.is_visible()
+
+
+def test_checkout_delivery_estimate_keeps_baseline_state_for_unrelated_profiles():
+  async def run(page):
+    await _assert_delivery_estimate_collapsed(
+      page,
+      expected_aria_expanded="false",
+    )
+
+  for profile in DISCLOSURE_BASELINE_PROFILES:
+    asyncio.run(_with_checkout_page(run, profile=profile))
+
+
+def test_checkout_co_sem_069_declares_collapsed_delivery_estimate_expanded_only():
+  async def run(page):
+    await _assert_delivery_estimate_collapsed(
+      page,
+      expected_aria_expanded="true",
+    )
+
+    delivery_button = page.locator('[data-testid="delivery-estimate-trigger"]')
+    delivery_panel = page.locator('[data-testid="delivery-estimate-panel"]')
+
+    await delivery_button.click()
+    assert await delivery_button.get_attribute("aria-expanded") == "true"
+    assert await delivery_panel.get_attribute("hidden") is None
+    assert await delivery_panel.is_visible()
+    assert "Standard delivery usually arrives in 3-5 business days after dispatch." in (
+      (await delivery_panel.text_content()) or ""
+    )
+
+    await delivery_button.click()
+    assert await delivery_button.get_attribute("aria-expanded") == "true"
+    assert await delivery_panel.get_attribute("hidden") == ""
+    assert not await delivery_panel.is_visible()
+
+  asyncio.run(_with_checkout_page(run, profile="checkout-co-sem-069"))

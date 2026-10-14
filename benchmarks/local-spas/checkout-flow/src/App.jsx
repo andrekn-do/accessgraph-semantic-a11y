@@ -398,6 +398,7 @@ export default function App() {
 
         {routeId === "cart" ? (
           <CartPage
+            ariaStateEffects={ariaStateEffects}
             cartItems={cartItems}
             cartEffects={cartEffects}
             landmarkEffects={landmarkEffects}

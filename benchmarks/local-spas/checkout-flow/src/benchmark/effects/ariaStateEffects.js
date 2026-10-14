@@ -7,6 +7,7 @@ export const CHECKOUT_ARIA_STATE_TARGETS = Object.freeze({
     "checkout.products.categoryTabs.deskAccessories",
   productsOfficeSuppliesCategoryTab:
     "checkout.products.categoryTabs.officeSupplies",
+  cartDeliveryEstimate: "checkout.cart.deliveryEstimate",
 });
 
 const ARIA_CURRENT_OVERRIDES_BY_SEED = Object.freeze({
@@ -30,9 +31,17 @@ const ARIA_SELECTED_OVERRIDES_BY_SEED = Object.freeze({
   }),
 });
 
+const ARIA_EXPANDED_OVERRIDES_BY_SEED = Object.freeze({
+  [CHECKOUT_BENCHMARK_SEEDS.cartDeliveryEstimateCollapsedDeclaredExpanded]:
+    Object.freeze({
+      [CHECKOUT_ARIA_STATE_TARGETS.cartDeliveryEstimate]: true,
+    }),
+});
+
 export function resolveAriaStateEffects(activeSeeds = []) {
   const ariaCurrentOverrides = {};
   const ariaSelectedOverrides = {};
+  const ariaExpandedOverrides = {};
 
   for (const seedId of activeSeeds) {
     const currentOverrides = ARIA_CURRENT_OVERRIDES_BY_SEED[seedId];
@@ -53,6 +62,15 @@ export function resolveAriaStateEffects(activeSeeds = []) {
         ariaSelectedOverrides[targetId] = declaredSelected;
       }
     }
+
+    const expandedOverrides = ARIA_EXPANDED_OVERRIDES_BY_SEED[seedId];
+    if (expandedOverrides) {
+      for (const [targetId, declaredExpanded] of Object.entries(
+        expandedOverrides,
+      )) {
+        ariaExpandedOverrides[targetId] = declaredExpanded;
+      }
+    }
   }
 
   const resolvedEffects = {};
@@ -63,6 +81,10 @@ export function resolveAriaStateEffects(activeSeeds = []) {
 
   if (Object.keys(ariaSelectedOverrides).length > 0) {
     resolvedEffects.ariaSelectedOverrides = Object.freeze(ariaSelectedOverrides);
+  }
+
+  if (Object.keys(ariaExpandedOverrides).length > 0) {
+    resolvedEffects.ariaExpandedOverrides = Object.freeze(ariaExpandedOverrides);
   }
 
   return Object.freeze(resolvedEffects);
@@ -84,6 +106,16 @@ export function getAriaSelectedOverride(ariaStateEffects, targetId) {
 
   if (Object.hasOwn(selectedOverrides, targetId)) {
     return selectedOverrides[targetId];
+  }
+
+  return undefined;
+}
+
+export function getAriaExpandedOverride(ariaStateEffects, targetId) {
+  const expandedOverrides = ariaStateEffects?.ariaExpandedOverrides ?? {};
+
+  if (Object.hasOwn(expandedOverrides, targetId)) {
+    return expandedOverrides[targetId];
   }
 
   return undefined;
