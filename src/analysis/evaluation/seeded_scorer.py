@@ -42,6 +42,13 @@ ALLOWED_PRIMARY_EVIDENCE_KEYS = {
   "visual_cue",
   "video",
 }
+ARIA_STATE_ATTRIBUTE_FIELDS = {
+  "aria_checked",
+  "aria_current",
+  "aria_expanded",
+  "aria_pressed",
+  "aria_selected",
+}
 
 
 @dataclass(frozen=True)
@@ -693,6 +700,9 @@ def _element_matches_expected(
     if str(expected_value) not in actual_text:
       return False
 
+  if not _state_attributes_match_expected(item, expected_evidence):
+    return False
+
   data_cell = expected_evidence.get("data_cell") if isinstance(expected_evidence.get("data_cell"), dict) else {}
   if data_cell and not _contains_matching_data_cell(item, data_cell, record=record):
     return False
@@ -713,6 +723,32 @@ def _element_matches_expected(
   if not has_identity_hint:
     return True
   return id_matches or name_matches or selector_matches or testid_matches or selector_id_matches
+
+
+def _state_attributes_match_expected(
+  item: dict[str, Any],
+  expected_evidence: dict[str, Any],
+) -> bool:
+  expected_state_attributes = (
+    expected_evidence.get("state_attributes")
+    if isinstance(expected_evidence.get("state_attributes"), dict)
+    else {}
+  )
+  for key, expected_value in expected_state_attributes.items():
+    field = str(key)
+    if field not in ARIA_STATE_ATTRIBUTE_FIELDS:
+      return False
+    actual_value = _state_attribute_value(item, field)
+    if actual_value is None or str(actual_value) != str(expected_value):
+      return False
+  return True
+
+
+def _state_attribute_value(item: dict[str, Any], field: str) -> Any:
+  state_attributes = item.get("state_attributes") if isinstance(item.get("state_attributes"), dict) else {}
+  if field in state_attributes:
+    return state_attributes.get(field)
+  return item.get(field)
 
 
 def _contains_matching_data_cell(

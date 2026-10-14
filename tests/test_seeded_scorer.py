@@ -378,6 +378,88 @@ def test_table_data_cell_header_id_order_is_not_semantic(tmp_path):
   assert seed_result["status"] == "recovered_to_candidate"
 
 
+def test_aria_state_expected_state_attributes_recover_supported_fields(tmp_path):
+  cases = [
+    ("aria_selected", "false"),
+    ("aria_expanded", "true"),
+    ("aria_checked", "true"),
+    ("aria_pressed", "false"),
+    ("aria_current", "page"),
+  ]
+  for field, value in cases:
+    result = _score_aria_state_candidates(
+      tmp_path,
+      evidence_state_attributes={field: value},
+      expected_state_attributes={field: value},
+      candidates=[_aria_state_candidate(f"cand_{field}", {field: value})],
+      score_run_id=f"score_{field}",
+    )
+
+    _assert_aria_state_candidate_ids(result, [f"cand_{field}"])
+
+
+def test_aria_state_expected_state_attributes_reject_wrong_values(tmp_path):
+  cases = [
+    ("aria_selected", "false", "true"),
+    ("aria_expanded", "true", "false"),
+    ("aria_checked", "true", "false"),
+    ("aria_pressed", "false", "true"),
+    ("aria_current", "page", "step"),
+  ]
+  for field, expected_value, actual_value in cases:
+    result = _score_aria_state_candidates(
+      tmp_path,
+      evidence_state_attributes={field: expected_value},
+      expected_state_attributes={field: expected_value},
+      candidates=[_aria_state_candidate(f"cand_wrong_{field}", {field: actual_value})],
+      score_run_id=f"score_wrong_{field}",
+    )
+
+    _assert_aria_state_candidate_ids(result, [])
+
+
+def test_aria_state_expected_state_attributes_are_optional(tmp_path):
+  result = _score_aria_state_candidates(
+    tmp_path,
+    evidence_state_attributes={"aria_selected": "false"},
+    expected_state_attributes=None,
+    candidates=[_aria_state_candidate("cand_tab", {"aria_selected": "true"})],
+    score_run_id="score_aria_state_optional",
+  )
+
+  _assert_aria_state_candidate_ids(result, ["cand_tab"])
+
+
+def test_aria_state_expected_state_attributes_match_multiple_fields_on_same_candidate(tmp_path):
+  result = _score_aria_state_candidates(
+    tmp_path,
+    evidence_state_attributes={"aria_selected": "false", "aria_expanded": "true"},
+    expected_state_attributes={"aria_selected": "false", "aria_expanded": "true"},
+    candidates=[
+      _aria_state_candidate("cand_partial", {"aria_selected": "false"}),
+      _aria_state_candidate("cand_complete", {"aria_selected": "false", "aria_expanded": "true"}),
+    ],
+    score_run_id="score_aria_state_multiple_fields",
+  )
+
+  _assert_aria_state_candidate_ids(result, ["cand_complete"])
+
+
+def test_aria_state_expected_state_attributes_do_not_match_across_peer_candidates(tmp_path):
+  result = _score_aria_state_candidates(
+    tmp_path,
+    evidence_state_attributes={"aria_selected": "false", "aria_expanded": "true"},
+    expected_state_attributes={"aria_selected": "false", "aria_expanded": "true"},
+    candidates=[
+      _aria_state_candidate("cand_selected", {"aria_selected": "false"}),
+      _aria_state_candidate("cand_expanded", {"aria_expanded": "true"}),
+    ],
+    score_run_id="score_aria_state_split_candidates",
+  )
+
+  _assert_aria_state_candidate_ids(result, [])
+
+
 def test_score_seeded_experiment_script_runs(tmp_path, capsys):
   run_dir = _write_run(tmp_path)
   registry_path = _write_registry(tmp_path)
@@ -409,6 +491,136 @@ def test_score_seeded_experiment_script_runs(tmp_path, capsys):
 
   assert exit_code == 0
   assert "Seeded experiment scoring complete" in capsys.readouterr().out
+
+
+def _assert_aria_state_candidate_ids(result, expected_candidate_ids: list[str]) -> None:
+  assert result.summary["counts"]["expected_seeds"] == 1
+  assert result.summary["counts"]["recovered_seeds"] == (1 if expected_candidate_ids else 0)
+  seed_result = result.summary["results"][0]
+  expected_status = "recovered_to_candidate" if expected_candidate_ids else "candidate_missing"
+  assert seed_result["status"] == expected_status
+  assert [
+    candidate["candidate_id"]
+    for candidate in seed_result["matched_candidates"]
+  ] == expected_candidate_ids
+
+
+def _score_aria_state_candidates(
+  tmp_path: Path,
+  *,
+  evidence_state_attributes: dict[str, object],
+  expected_state_attributes: dict[str, object] | None,
+  candidates: list[dict[str, object]],
+  score_run_id: str,
+):
+  run_dir = _write_aria_state_run(
+    tmp_path,
+    evidence_state_attributes=evidence_state_attributes,
+    run_name=score_run_id,
+  )
+  registry_path = _write_aria_state_registry(
+    tmp_path,
+    expected_state_attributes=expected_state_attributes,
+    registry_name=score_run_id,
+  )
+  _write_candidate_records(run_dir, candidates)
+
+  return score_seeded_experiment(
+    SeededScorerOptions(
+      run_dir=run_dir,
+      config_id="checkout-co-sem-aria-state",
+      registry_path=registry_path,
+      score_run_id=score_run_id,
+    ),
+    generated_at=datetime(2026, 5, 20, tzinfo=timezone.utc),
+  )
+
+
+def _write_aria_state_registry(
+  tmp_path: Path,
+  *,
+  expected_state_attributes: dict[str, object] | None,
+  registry_name: str,
+) -> Path:
+  expected_evidence = {
+    "bucket": "buttons",
+    "selector_hint": '[data-testid="sample-tab"]',
+    "primary_evidence_key": "aria_state",
+    "attributes": {
+      "tag": "button",
+      "role": "tab",
+      "text": "Sample tab",
+      "accessible_name": "Sample tab",
+    },
+  }
+  if expected_state_attributes is not None:
+    expected_evidence["state_attributes"] = expected_state_attributes
+  registry_path = tmp_path / f"{registry_name}-registry.json"
+  registry_path.write_text(
+    json.dumps(
+      {
+        "schema_version": "1",
+        "variants": [
+          {
+            "variant_id": "co-sem-aria-state",
+            "app": "checkout-flow",
+            "candidate_type": "aria-state-mismatch",
+            "expected_human_judgment": "violation",
+            "expected_state": {
+              "routes": ["/products"],
+              "benchmark_state_ids": ["CO-S001"],
+            },
+            "expected_candidate": {"type": "aria-state-mismatch"},
+            "expected_evidence": expected_evidence,
+          }
+        ],
+        "seeded_configurations": [
+          {
+            "configuration_id": "checkout-co-sem-aria-state",
+            "app": "checkout-flow",
+            "seed_ids": ["co-sem-aria-state"],
+          }
+        ],
+      }
+    ),
+    encoding="utf-8",
+  )
+  return registry_path
+
+
+def _write_aria_state_run(
+  tmp_path: Path,
+  *,
+  evidence_state_attributes: dict[str, object],
+  run_name: str,
+) -> Path:
+  run_dir = tmp_path / f"{run_name}-run"
+  state_dir = run_dir / "states" / "state_0000"
+  state_dir.mkdir(parents=True)
+  button = _aria_state_button_evidence(evidence_state_attributes)
+  payload = {
+    "schema_version": "1",
+    "state_id": "state_0000",
+    "state_context": {"route": "/products"},
+    "page": {"url": "https://example.test/products", "title": "Products"},
+    "buttons": [button],
+  }
+  state_dir.joinpath("accessibility_context.json").write_text(json.dumps(payload), encoding="utf-8")
+  state_dir.joinpath("metadata.json").write_text(
+    json.dumps(
+      {
+        "state_id": "state_0000",
+        "url": "https://example.test/products",
+        "route": "/products",
+        "title": "Products",
+        "focused_acquisition": {"benchmark_state_id": "CO-S001", "focused_state_name": "products"},
+      }
+    ),
+    encoding="utf-8",
+  )
+  run_dir.joinpath("graph.json").write_text(json.dumps({"states": ["state_0000"]}), encoding="utf-8")
+  run_dir.joinpath("transitions.json").write_text("[]", encoding="utf-8")
+  return run_dir
 
 
 def _score_table_header_candidates(
@@ -585,6 +797,43 @@ def _table_header_candidate(
     },
   }
 
+
+def _aria_state_candidate(
+  candidate_id: str,
+  state_attributes: dict[str, object],
+) -> dict[str, object]:
+  return {
+    "candidate_id": candidate_id,
+    "candidate_type": "aria-state-mismatch",
+    "state_id": "state_0000",
+    "state_context": {
+      "url": "https://example.test/products",
+      "route": "/products",
+    },
+    "evidence": {
+      "primary": {
+        "aria_state": {
+          **_aria_state_button_evidence({}),
+          "bucket": "buttons",
+          "aria_label": "",
+          "href": "",
+          "state_attributes": state_attributes,
+        }
+      }
+    },
+  }
+
+
+def _aria_state_button_evidence(state_attributes: dict[str, object]) -> dict[str, object]:
+  return {
+    "element_id": "e_sample_tab",
+    "tag": "button",
+    "role": "tab",
+    "selector": '[data-testid="sample-tab"]',
+    "text": "Sample tab",
+    "accessible_name": "Sample tab",
+    **state_attributes,
+  }
 
 def _candidate_context_cell(cell: dict[str, object]) -> dict[str, object]:
   return {
