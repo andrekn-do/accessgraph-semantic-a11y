@@ -440,6 +440,7 @@ export default function App() {
           <ProductsPage
             cartItems={cartItems}
             activeSeeds={activeSeeds}
+            ariaStateEffects={ariaStateEffects}
             buttonEffects={buttonEffects}
             headingEffects={headingEffects}
             landmarkEffects={landmarkEffects}

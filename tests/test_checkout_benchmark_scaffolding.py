@@ -360,6 +360,15 @@ IMPLEMENTED_DATASET_CASES = {
     },
     "product_effects": {},
   },
+  "checkout-co-sem-066": {
+    "seed_ids": ["co-sem-066"],
+    "aria_state_effects": {
+      "ariaSelectedOverrides": {
+        "checkout.products.categoryTabs.deskAccessories": False,
+      }
+    },
+    "product_effects": {},
+  },
   "checkout-co-sem-074": {
     "seed_ids": ["co-sem-074"],
     "review_effects": {
@@ -1197,6 +1206,46 @@ def test_registry_describes_wrong_delivery_estimate_result_case():
     "accessible_name": "Delivery estimate",
   }
   assert "destination_state_context_v1" in expected_evidence["context"]
+
+
+def test_registry_describes_active_tab_declared_unselected_case():
+  registry = _read_json(REGISTRY)
+  configurations = {
+    configuration["configuration_id"]: configuration
+    for configuration in registry["seeded_configurations"]
+  }
+  variants = {variant["variant_id"]: variant for variant in registry["variants"]}
+
+  variant = variants["co-sem-066"]
+  expected_evidence = variant["expected_evidence"]
+
+  assert configurations["checkout-co-sem-066"]["status"] == "implemented"
+  assert configurations["checkout-co-sem-066"]["seed_ids"] == ["co-sem-066"]
+  assert variant["profile"] == "checkout-co-sem-066"
+  assert variant["candidate_type"] == "aria-state-mismatch"
+  assert variant["expected_state"]["benchmark_state_ids"] == ["CO-S001"]
+  assert variant["expected_state"]["routes"] == ["/products"]
+  assert variant["graph_context_needed"] == "not_required"
+  assert variant["mutation_targets"] == [
+    {
+      "subject": "checkout.products.categoryTabs.deskAccessories",
+      "mutation_property": "aria_selected",
+    }
+  ]
+  assert expected_evidence["bucket"] == "buttons"
+  assert expected_evidence["selector_hint"] == (
+    '[data-testid="product-category-tab-desk-accessories"]'
+  )
+  assert expected_evidence["primary_evidence_key"] == "aria_state"
+  assert expected_evidence["attributes"] == {
+    "tag": "button",
+    "role": "tab",
+    "text": "Desk accessories",
+    "accessible_name": "Desk accessories",
+  }
+  assert expected_evidence["state_attributes"] == {"aria_selected": "false"}
+  assert expected_evidence["context"]["route"] == "/products"
+  assert "Office supplies peer state unchanged" in variant["validation_approach"]
 
 
 def test_registry_describes_stale_aria_current_case():

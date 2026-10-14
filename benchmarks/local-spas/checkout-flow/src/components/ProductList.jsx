@@ -2,6 +2,10 @@ import { useRef, useState } from "react";
 import { PRODUCTS } from "../data/fixtures.js";
 import { getProductQuantity } from "../state/cartStore.js";
 import {
+  CHECKOUT_ARIA_STATE_TARGETS,
+  getAriaSelectedOverride,
+} from "../benchmark/effects/ariaStateEffects.js";
+import {
   CHECKOUT_HEADING_TARGETS,
   getHeadingTextOverride,
 } from "../benchmark/effects/headingEffects.js";
@@ -40,9 +44,15 @@ const PRODUCT_CATEGORY_WIDGET_TARGETS = Object.freeze({
   "desk-accessories": CHECKOUT_WIDGET_TARGETS.productsDeskAccessoriesCategoryTab,
 });
 
+const PRODUCT_CATEGORY_ARIA_STATE_TARGETS = Object.freeze({
+  "desk-accessories":
+    CHECKOUT_ARIA_STATE_TARGETS.productsDeskAccessoriesCategoryTab,
+});
+
 export function ProductList({
   cartItems,
   activeSeeds = [],
+  ariaStateEffects = {},
   buttonEffects = {},
   headingEffects = {},
   landmarkEffects = {},
@@ -160,6 +170,14 @@ export function ProductList({
           {PRODUCT_CATEGORY_TABS.map((category) => {
             const categoryCopy = categoryCopyById[category.id] ?? {};
             const isSelected = category.id === selectedCategoryId;
+            const ariaStateTargetId =
+              PRODUCT_CATEGORY_ARIA_STATE_TARGETS[category.id];
+            const ariaSelectedOverride = getAriaSelectedOverride(
+              ariaStateEffects,
+              ariaStateTargetId,
+            );
+            const declaredSelected =
+              ariaSelectedOverride !== undefined ? ariaSelectedOverride : isSelected;
             const tabId = `${category.id}-tab`;
             const panelId = `${category.id}-panel`;
             const widgetTargetId = PRODUCT_CATEGORY_WIDGET_TARGETS[category.id];
@@ -185,7 +203,7 @@ export function ProductList({
                 role="tab"
                 id={tabId}
                 aria-label={accessibleName}
-                aria-selected={isSelected ? "true" : "false"}
+                aria-selected={declaredSelected ? "true" : "false"}
                 aria-controls={panelId}
                 tabIndex={isSelected ? 0 : -1}
                 data-testid={`product-category-tab-${category.id}`}
