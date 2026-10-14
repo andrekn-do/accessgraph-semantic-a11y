@@ -32,6 +32,10 @@ const ARIA_SELECTED_OVERRIDES_BY_SEED = Object.freeze({
 });
 
 const ARIA_EXPANDED_OVERRIDES_BY_SEED = Object.freeze({
+  [CHECKOUT_BENCHMARK_SEEDS.cartDeliveryEstimateExpandedDeclaredCollapsed]:
+    Object.freeze({
+      [CHECKOUT_ARIA_STATE_TARGETS.cartDeliveryEstimate]: false,
+    }),
   [CHECKOUT_BENCHMARK_SEEDS.cartDeliveryEstimateCollapsedDeclaredExpanded]:
     Object.freeze({
       [CHECKOUT_ARIA_STATE_TARGETS.cartDeliveryEstimate]: true,

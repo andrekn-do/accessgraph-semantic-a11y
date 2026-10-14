@@ -9,6 +9,7 @@ BASELINE_PROFILES = (
   None,
   "checkout-clean-v1",
   "checkout-unknown-profile",
+  "checkout-co-sem-068",
   "checkout-co-sem-069",
   "checkout-co-sem-090",
 )
@@ -19,6 +20,7 @@ DISCLOSURE_BASELINE_PROFILES = (
   "checkout-unknown-profile",
   "checkout-co-sem-066",
   "checkout-co-sem-067",
+  "checkout-co-sem-068",
   "checkout-co-sem-090",
 )
 
@@ -194,3 +196,29 @@ def test_checkout_co_sem_069_declares_collapsed_delivery_estimate_expanded_only(
     assert not await delivery_panel.is_visible()
 
   asyncio.run(_with_checkout_page(run, profile="checkout-co-sem-069"))
+
+
+def test_checkout_co_sem_068_declares_expanded_delivery_estimate_collapsed_only():
+  async def run(page):
+    await _assert_delivery_estimate_collapsed(
+      page,
+      expected_aria_expanded="false",
+    )
+
+    delivery_button = page.locator('[data-testid="delivery-estimate-trigger"]')
+    delivery_panel = page.locator('[data-testid="delivery-estimate-panel"]')
+
+    await delivery_button.click()
+    assert await delivery_button.get_attribute("aria-expanded") == "false"
+    assert await delivery_panel.get_attribute("hidden") is None
+    assert await delivery_panel.is_visible()
+    assert "Standard delivery usually arrives in 3-5 business days after dispatch." in (
+      (await delivery_panel.text_content()) or ""
+    )
+
+    await delivery_button.click()
+    assert await delivery_button.get_attribute("aria-expanded") == "false"
+    assert await delivery_panel.get_attribute("hidden") == ""
+    assert not await delivery_panel.is_visible()
+
+  asyncio.run(_with_checkout_page(run, profile="checkout-co-sem-068"))

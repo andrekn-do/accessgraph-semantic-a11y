@@ -379,6 +379,15 @@ IMPLEMENTED_DATASET_CASES = {
     },
     "product_effects": {},
   },
+  "checkout-co-sem-068": {
+    "seed_ids": ["co-sem-068"],
+    "aria_state_effects": {
+      "ariaExpandedOverrides": {
+        "checkout.cart.deliveryEstimate": False,
+      }
+    },
+    "product_effects": {},
+  },
   "checkout-co-sem-069": {
     "seed_ids": ["co-sem-069"],
     "aria_state_effects": {
@@ -1351,6 +1360,45 @@ def test_registry_describes_collapsed_disclosure_declared_expanded_case():
   assert "hidden controlled-panel context" in variant["validation_approach"]
 
 
+def test_registry_describes_expanded_disclosure_declared_collapsed_case():
+  registry = _read_json(REGISTRY)
+  configurations = {
+    configuration["configuration_id"]: configuration
+    for configuration in registry["seeded_configurations"]
+  }
+  variants = {variant["variant_id"]: variant for variant in registry["variants"]}
+
+  variant = variants["co-sem-068"]
+  expected_evidence = variant["expected_evidence"]
+
+  assert configurations["checkout-co-sem-068"]["status"] == "implemented"
+  assert configurations["checkout-co-sem-068"]["seed_ids"] == ["co-sem-068"]
+  assert variant["profile"] == "checkout-co-sem-068"
+  assert variant["candidate_type"] == "aria-state-mismatch"
+  assert variant["expected_state"]["benchmark_state_ids"] == ["CO-S013"]
+  assert variant["expected_state"]["routes"] == ["/cart"]
+  assert variant["graph_context_needed"] == "not_required"
+  assert variant["mutation_targets"] == [
+    {
+      "subject": "checkout.cart.deliveryEstimate",
+      "mutation_property": "aria_expanded",
+    }
+  ]
+  assert expected_evidence["bucket"] == "buttons"
+  assert expected_evidence["selector_hint"] == (
+    '[data-testid="delivery-estimate-trigger"]'
+  )
+  assert expected_evidence["primary_evidence_key"] == "aria_state"
+  assert expected_evidence["attributes"] == {
+    "tag": "button",
+    "text": "Delivery estimate",
+    "accessible_name": "Delivery estimate",
+  }
+  assert expected_evidence["state_attributes"] == {"aria_expanded": "false"}
+  assert expected_evidence["context"]["route"] == "/cart"
+  assert "visible controlled-panel context" in variant["validation_approach"]
+
+
 def test_registry_describes_stale_aria_current_case():
   registry = _read_json(REGISTRY)
   configurations = {
@@ -1581,6 +1629,7 @@ def test_runner_uses_standalone_state_namespace_without_ground_truth_fields():
     "CO-S007",
     "CO-S011",
     "CO-S012",
+    "CO-S013",
   ):
     assert state_id in runner_text
 

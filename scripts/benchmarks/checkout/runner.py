@@ -56,8 +56,12 @@ CHECKOUT_SUPPORT_ORIGIN_GLOBAL = "__ACCESSGRAPH_CHECKOUT_SUPPORT_ORIGIN__"
 CONTROLLED_SUPPORT_LINK_SELECTOR = '[data-testid="support-returns"]'
 CONTROLLED_SUPPORT_DESTINATION_BENCHMARK_STATE_ID = "CO-S008"
 CONTROLLED_SUPPORT_DESTINATION_FOCUSED_STATE = "controlled_support_destination"
+DELIVERY_ESTIMATE_EXPANDED_PROFILE = "checkout-co-sem-068"
 DELIVERY_ESTIMATE_WRONG_RESULT_PROFILE = "checkout-co-sem-089"
 DELIVERY_ESTIMATE_TRIGGER_SELECTOR = '[data-testid="delivery-estimate-trigger"]'
+DELIVERY_ESTIMATE_PANEL_SELECTOR = '[data-testid="delivery-estimate-panel"]'
+DELIVERY_ESTIMATE_EXPANDED_BENCHMARK_STATE_ID = "CO-S013"
+DELIVERY_ESTIMATE_EXPANDED_FOCUSED_STATE = "cart_delivery_estimate_expanded"
 DELIVERY_ESTIMATE_WRONG_RESULT_BENCHMARK_STATE_ID = "CO-S009"
 DELIVERY_ESTIMATE_WRONG_RESULT_FOCUSED_STATE = "cart_delivery_estimate_shipping_dialog"
 OFFICE_CATEGORY_CAPTURE_PROFILE = "checkout-co-sem-067"
@@ -148,6 +152,10 @@ def _is_language_switch_profile(profile: str | None) -> bool:
 
 def _requires_delivery_estimate_result_capture(profile: str | None) -> bool:
   return profile == DELIVERY_ESTIMATE_WRONG_RESULT_PROFILE
+
+
+def _requires_delivery_estimate_expanded_capture(profile: str | None) -> bool:
+  return profile == DELIVERY_ESTIMATE_EXPANDED_PROFILE
 
 
 def _requires_office_category_capture(profile: str | None) -> bool:
@@ -823,6 +831,52 @@ async def _capture_delivery_estimate_wrong_result(
   await page.locator('[data-testid="shipping-information-dialog"]').wait_for(state="detached")
 
 
+async def _capture_delivery_estimate_expanded(
+  page: Page,
+  recorder: FocusedRunRecorder,
+) -> None:
+  await _assert_visible(
+    page,
+    DELIVERY_ESTIMATE_TRIGGER_SELECTOR,
+    "Delivery estimate trigger should be available for focused acquisition",
+  )
+  if await page.locator(DELIVERY_ESTIMATE_PANEL_SELECTOR).is_visible():
+    raise AssertionError("Delivery estimate panel should start collapsed")
+
+  delivery_estimate_trigger = await _capture_click_trigger(
+    page,
+    DELIVERY_ESTIMATE_TRIGGER_SELECTOR,
+  )
+  await page.locator(DELIVERY_ESTIMATE_TRIGGER_SELECTOR).click()
+  await _assert_visible(
+    page,
+    DELIVERY_ESTIMATE_PANEL_SELECTOR,
+    "Delivery estimate panel should be visible after activation",
+  )
+  await _assert_text(
+    page,
+    DELIVERY_ESTIMATE_PANEL_SELECTOR,
+    "Standard delivery usually arrives in 3-5 business days after dispatch.",
+    "Expanded Delivery estimate panel should keep its normal content",
+  )
+
+  await _capture_state(
+    page,
+    recorder,
+    benchmark_state_id=DELIVERY_ESTIMATE_EXPANDED_BENCHMARK_STATE_ID,
+    focused_state_name=DELIVERY_ESTIMATE_EXPANDED_FOCUSED_STATE,
+    action_path=["Products", "Cart", "Delivery estimate"],
+    key_validated_selectors=[
+      '[data-testid="cart-list"]',
+      DELIVERY_ESTIMATE_TRIGGER_SELECTOR,
+      DELIVERY_ESTIMATE_PANEL_SELECTOR,
+    ],
+    parent_focused_state_name="cart",
+    transition_text="Activate Delivery estimate",
+    transition_trigger=delivery_estimate_trigger,
+  )
+
+
 async def _run_capture(
   *,
   base_url: str,
@@ -969,6 +1023,9 @@ async def _run_capture(
 
     if _requires_delivery_estimate_result_capture(profile):
       await _capture_delivery_estimate_wrong_result(page, recorder)
+
+    if _requires_delivery_estimate_expanded_capture(profile):
+      await _capture_delivery_estimate_expanded(page, recorder)
 
     continue_to_address_trigger = await _capture_click_trigger(
       page,

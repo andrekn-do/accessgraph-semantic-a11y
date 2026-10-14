@@ -48,6 +48,7 @@ export const CHECKOUT_BENCHMARK_SEEDS = Object.freeze({
   paymentSecurityCodeAutocompleteExpiry: "co-sem-065",
   productsDeskAccessoriesTabSelectedFalse: "co-sem-066",
   productsTabSelectionStaleAfterOffice: "co-sem-067",
+  cartDeliveryEstimateExpandedDeclaredCollapsed: "co-sem-068",
   cartDeliveryEstimateCollapsedDeclaredExpanded: "co-sem-069",
   reviewDeskLampLineTotalQuantityHeader: "co-sem-074",
   reviewDeskLampQuantityLineTotalHeader: "co-sem-075",
