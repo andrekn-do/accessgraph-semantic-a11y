@@ -1,0 +1,86 @@
+import { ALTERNATE_FIXTURE_DATE, FIXTURE_DATE } from "../data/fixtures.js";
+import { formatFixtureDate } from "../state/bookingStore.js";
+import { BookingSummary } from "./BookingSummary.jsx";
+import { SlotList } from "./SlotList.jsx";
+import { StepProgress } from "./StepProgress.jsx";
+
+export function SchedulePage({
+  selectedService,
+  selectedDate,
+  selectedSlotTime,
+  slots,
+  onDateChange,
+  onSelectSlot,
+  onContinueToDetails,
+}) {
+  const showSlots = slots.length > 0;
+  const continueButton = selectedSlotTime ? (
+    <button
+      type="button"
+      className="primary-action schedule-continue"
+      data-testid="continue-to-details"
+      onClick={onContinueToDetails}
+    >
+      Continue to details
+    </button>
+  ) : null;
+
+  return (
+    <div className="route-layout route-layout-with-aside">
+      <section className="schedule-section" aria-labelledby="schedule-heading">
+        <StepProgress currentStep="schedule" />
+
+        <div className="section-heading">
+          <h2 id="schedule-heading">Choose a date and time</h2>
+          <p>
+            This baseline slice exposes deterministic fixture dates with mixed
+            slot availability.
+          </p>
+        </div>
+
+        <div className="date-field">
+          <label htmlFor="booking-date">Appointment date</label>
+          <input
+            id="booking-date"
+            type="date"
+            min={FIXTURE_DATE}
+            max={ALTERNATE_FIXTURE_DATE}
+            step="2"
+            value={selectedDate}
+            aria-describedby="booking-date-help"
+            data-testid="schedule-date-input"
+            onChange={(event) => onDateChange(event.target.value)}
+          />
+          <p id="booking-date-help" className="field-help">
+            Supported fixture dates: {formatFixtureDate(FIXTURE_DATE)} and{" "}
+            {formatFixtureDate(ALTERNATE_FIXTURE_DATE)}.
+          </p>
+        </div>
+
+        {showSlots ? (
+          <SlotList
+            selectedDate={selectedDate}
+            headingDate={selectedDate}
+            slots={slots}
+            selectedSlotTime={selectedSlotTime}
+            onSelectSlot={onSelectSlot}
+          />
+        ) : (
+          <p className="empty-slot-prompt" data-testid="slot-empty-prompt">
+            Choose a supported fixture date to show appointment times.
+          </p>
+        )}
+
+        {continueButton}
+      </section>
+
+      <aside className="route-aside" aria-label="Current booking summary">
+        <BookingSummary
+          selectedService={selectedService}
+          selectedDate={selectedDate}
+          selectedSlotTime={selectedSlotTime}
+        />
+      </aside>
+    </div>
+  );
+}

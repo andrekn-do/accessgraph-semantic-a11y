@@ -1,0 +1,259 @@
+from __future__ import annotations
+
+import asyncio
+import socket
+import subprocess
+import time
+from contextlib import closing
+from pathlib import Path
+from urllib.request import urlopen
+
+import pytest
+
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+BOOKING_DIR = REPO_ROOT / "benchmarks" / "local-spas" / "booking-scheduler"
+VIEWPORT = {"width": 1280, "height": 800}
+
+
+def _find_free_port() -> int:
+  with closing(socket.socket(socket.AF_INET, socket.SOCK_STREAM)) as sock:
+    sock.bind(("127.0.0.1", 0))
+    return int(sock.getsockname()[1])
+
+
+def _wait_for_url(url: str, *, timeout_seconds: int) -> None:
+  deadline = time.perf_counter() + timeout_seconds
+  last_error: Exception | None = None
+  while time.perf_counter() < deadline:
+    try:
+      with urlopen(url, timeout=1) as response:
+        if response.status == 200:
+          return
+    except Exception as error:
+      last_error = error
+      time.sleep(0.25)
+  raise RuntimeError(f"Timed out waiting for {url}: {last_error}")
+
+
+def _start_vite_dev(*, port: int) -> subprocess.Popen[str]:
+  vite_bin = BOOKING_DIR / "node_modules" / "vite" / "bin" / "vite.js"
+  if not vite_bin.exists():
+    pytest.skip(f"Vite executable is unavailable: {vite_bin}")
+  return subprocess.Popen(
+    [
+      "node",
+      str(vite_bin),
+      "--host",
+      "127.0.0.1",
+      "--port",
+      str(port),
+    ],
+    cwd=BOOKING_DIR,
+    text=True,
+    stdout=subprocess.PIPE,
+    stderr=subprocess.PIPE,
+  )
+
+
+def _stop_process(process: subprocess.Popen[str]) -> None:
+  if process.poll() is not None:
+    return
+  process.terminate()
+  try:
+    process.wait(timeout=5)
+  except subprocess.TimeoutExpired:
+    process.kill()
+
+
+async def _with_booking_page(callback):
+  playwright = pytest.importorskip("playwright.async_api")
+  port = _find_free_port()
+  server = _start_vite_dev(port=port)
+  manager = None
+  browser = None
+  context = None
+  try:
+    base_url = f"http://127.0.0.1:{port}/"
+    _wait_for_url(base_url, timeout_seconds=20)
+    try:
+      manager = await playwright.async_playwright().start()
+      browser = await manager.chromium.launch(headless=True)
+    except Exception as exc:
+      pytest.skip(f"Playwright Chromium is unavailable: {exc}")
+    context = await browser.new_context(viewport=VIEWPORT)
+    page = await context.new_page()
+    return await callback(page, base_url)
+  finally:
+    if context is not None:
+      await context.close()
+    if browser is not None:
+      await browser.close()
+    if manager is not None:
+      await manager.stop()
+    _stop_process(server)
+
+
+async def _choose_consultation(page) -> None:
+  await page.locator('[data-testid="service-radio-svc-consultation"]').check()
+  await page.locator('[data-testid="continue-to-schedule"]').click()
+  await page.wait_for_url("**/schedule")
+
+
+async def _set_date(page, value: str) -> None:
+  await page.locator('[data-testid="schedule-date-input"]').fill(value)
+
+
+def test_booking_baseline_completes_service_to_review_flow():
+  async def run(page, base_url):
+    await page.goto(f"{base_url}services", wait_until="domcontentloaded")
+
+    assert await page.title() == "Select service | Booking Scheduler Benchmark"
+    assert await page.locator("html").get_attribute("lang") == "en"
+    assert await page.locator('[data-testid="route-services"]').count() == 1
+    assert await page.get_by_role("group", name="Available services").count() == 1
+    assert await page.locator('[data-testid="service-list"]').get_attribute(
+      "role"
+    ) is None
+    assert (
+      await page.locator('[data-testid="booking-progress-services"]').get_attribute(
+        "aria-current"
+      )
+      == "step"
+    )
+
+    await _choose_consultation(page)
+    assert await page.title() == "Schedule appointment | Booking Scheduler Benchmark"
+    assert await page.locator('[data-testid="slot-empty-prompt"]').is_visible()
+
+    await _set_date(page, "2026-06-16")
+    assert await page.locator('[data-testid="slot-button-0900"]').is_visible()
+    assert "Unavailable" in await page.locator(
+      '[data-testid="slot-unavailable-1030"]'
+    ).inner_text()
+
+    await page.locator('[data-testid="slot-button-0900"]').click()
+    assert (
+      await page.locator('[data-testid="slot-button-0900"]').get_attribute(
+        "aria-pressed"
+      )
+      == "true"
+    )
+    assert "Selected" in await page.locator(
+      '[data-testid="slot-button-0900"]'
+    ).inner_text()
+
+    await _set_date(page, "2026-06-18")
+    assert await page.locator('[data-testid="slot-button-0900"]').count() == 0
+    assert await page.locator('[data-testid="summary-slot"]').inner_text() == (
+      "No time selected"
+    )
+    assert "Selected time cleared" in await page.locator(
+      '[data-testid="status-region"]'
+    ).inner_text()
+
+    await _set_date(page, "2026-06-16")
+    await page.locator('[data-testid="slot-button-0900"]').click()
+    await page.locator('[data-testid="continue-to-details"]').click()
+    await page.wait_for_url("**/details")
+
+    assert await page.title() == "Booking details | Booking Scheduler Benchmark"
+    assert await page.locator("main").count() == 1
+    assert await page.locator("aside").count() == 1
+    assert await page.locator('[data-testid="details-full-name"]').get_attribute(
+      "autocomplete"
+    ) == "name"
+    assert await page.locator('[data-testid="details-email"]').get_attribute(
+      "autocomplete"
+    ) == "email"
+    assert await page.locator('[data-testid="details-phone"]').get_attribute(
+      "autocomplete"
+    ) == "tel"
+    for test_id in ("details-full-name", "details-email", "details-phone"):
+      field_id = await page.locator(f'[data-testid="{test_id}"]').get_attribute("id")
+      assert await page.locator(f'label[for="{field_id}"]').count() == 1
+
+    await page.locator('[data-testid="details-submit"]').click()
+    assert await page.locator('[data-testid="details-validation-status"]').is_visible()
+    assert await page.locator(
+      '[data-testid="details-full-name"]'
+    ).get_attribute("aria-invalid") == "true"
+    assert await page.locator(
+      '[data-testid="details-full-name"]'
+    ).get_attribute("aria-describedby") == "details-fullName-error"
+    assert await page.locator(
+      '[data-testid="details-full-name-error"]'
+    ).inner_text() == "Full name is required."
+
+    await page.locator('[data-testid="details-full-name"]').fill("Jordan Lee")
+    await page.locator('[data-testid="details-email"]').fill(
+      "jordan.lee@example.test"
+    )
+    await page.locator('[data-testid="details-phone"]').fill("555-0134")
+    await page.locator('[data-testid="details-submit"]').click()
+    await page.wait_for_url("**/review")
+
+    assert await page.title() == "Review appointment | Booking Scheduler Benchmark"
+    assert await page.locator("html").get_attribute("lang") == "en"
+    assert await page.locator("main").count() == 1
+    assert await page.locator("aside").count() == 1
+    assert await page.locator('[data-testid="review-service-name"]').inner_text() == (
+      "Consultation"
+    )
+    assert await page.locator('[data-testid="review-date"]').inner_text() == (
+      "June 16, 2026"
+    )
+    assert await page.locator('[data-testid="review-slot"]').inner_text() == "09:00"
+    assert await page.locator(
+      '[data-testid="review-customer-full-name"]'
+    ).inner_text() == "Jordan Lee"
+
+  asyncio.run(_with_booking_page(run))
+
+
+def test_booking_baseline_guards_routes_and_handles_unsupported_date():
+  async def run(page, base_url):
+    for guarded_route in ("schedule", "details", "review"):
+      await page.goto(f"{base_url}{guarded_route}", wait_until="domcontentloaded")
+      await page.wait_for_url("**/services")
+      assert await page.locator('[data-testid="route-services"]').count() == 1
+      assert "Select a service" in await page.locator(
+        '[data-testid="status-region"]'
+      ).inner_text()
+
+    await _choose_consultation(page)
+    date_input = page.locator('[data-testid="schedule-date-input"]')
+    await date_input.evaluate(
+      """input => {
+        input.value = "2026-06-17";
+        input.dispatchEvent(new Event("input", { bubbles: true }));
+        input.dispatchEvent(new Event("change", { bubbles: true }));
+      }"""
+    )
+
+    assert await date_input.input_value() == "2026-06-17"
+    assert await page.locator('[data-testid="slot-list"]').count() == 0
+    assert "supported fixture date" in (
+      await page.locator('[data-testid="slot-empty-prompt"]').inner_text()
+    )
+
+  asyncio.run(_with_booking_page(run))
+
+
+def test_booking_runtime_has_no_controlled_case_wiring():
+  source_files = list((BOOKING_DIR / "src").rglob("*.js"))
+  source_files.extend((BOOKING_DIR / "src").rglob("*.jsx"))
+  source_text = "\n".join(path.read_text(encoding="utf-8") for path in source_files)
+
+  blocked_tokens = (
+    "bs-sem-",
+    "semanticVariants",
+    "activeSemanticSeeds",
+    "semanticSeed",
+    "seedId",
+    "profileId",
+  )
+  for token in blocked_tokens:
+    assert token not in source_text
+
+  assert not (BOOKING_DIR / "src" / "utils" / "semanticVariants.js").exists()
