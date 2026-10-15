@@ -73,7 +73,7 @@ co-sem-068,Keep.,Done,Implemented the expanded Delivery estimate case where the 
 co-sem-069,Keep.,Done,Implemented the collapsed Delivery estimate case where the panel remains hidden but the trigger exposes aria-expanded=true.,
 co-sem-070,Keep.,Done,Implemented the enabled Gift receipt case where the switch remains on but reports aria-checked false.,
 co-sem-071,Keep.,Done,Implemented the disabled Gift receipt case where the switch remains off but reports aria-checked true.,
-co-sem-072,Keep.,Kept,Reviewed and kept this case in the benchmark set.,
+co-sem-072,Keep.,Done,Implemented the saved Save cart case where the toggle remains active but reports aria-pressed false.,
 co-sem-073,Keep.,Done,Implemented the unsaved Save cart case where the toggle remains inactive but reports aria-pressed true.,
 co-sem-074,Keep.,Done,Implemented the line-total table-header association mismatch.,
 co-sem-075,Keep.,Done,Implemented the quantity table-header association mismatch.,

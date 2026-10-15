@@ -13,6 +13,7 @@ BASELINE_PROFILES = (
   "checkout-co-sem-069",
   "checkout-co-sem-070",
   "checkout-co-sem-071",
+  "checkout-co-sem-072",
   "checkout-co-sem-073",
   "checkout-co-sem-090",
 )
@@ -26,6 +27,7 @@ DISCLOSURE_BASELINE_PROFILES = (
   "checkout-co-sem-068",
   "checkout-co-sem-070",
   "checkout-co-sem-071",
+  "checkout-co-sem-072",
   "checkout-co-sem-073",
   "checkout-co-sem-090",
 )
@@ -39,6 +41,7 @@ SWITCH_BASELINE_PROFILES = (
   "checkout-co-sem-068",
   "checkout-co-sem-069",
   "checkout-co-sem-070",
+  "checkout-co-sem-072",
   "checkout-co-sem-073",
   "checkout-co-sem-090",
 )
@@ -373,6 +376,61 @@ def test_checkout_save_cart_keeps_baseline_state_for_unrelated_profiles():
 
   for profile in PRESSED_BASELINE_PROFILES:
     asyncio.run(_with_checkout_page(run, profile=profile))
+
+
+async def _assert_save_cart_active(
+  page,
+  *,
+  expected_aria_pressed: str,
+) -> None:
+  save_cart = page.locator('[data-testid="save-cart-toggle"]')
+  save_cart_note = page.locator('[data-testid="save-cart-note"]')
+
+  await save_cart.click()
+  assert await save_cart.get_attribute("aria-pressed") == expected_aria_pressed
+  assert "is-saved" in (
+    ((await save_cart.get_attribute("class")) or "").split()
+  )
+  assert "Cart saved for later." in (
+    (await save_cart_note.text_content()) or ""
+  )
+
+
+def test_checkout_save_cart_active_state_is_correct_without_pressed_override():
+  async def run(page):
+    await _assert_save_cart_inactive(
+      page,
+      expected_aria_pressed="false",
+    )
+    await _assert_save_cart_active(
+      page,
+      expected_aria_pressed="true",
+    )
+
+  asyncio.run(_with_checkout_page(run, profile=None))
+
+
+def test_checkout_co_sem_072_declares_saved_cart_unpressed_only():
+  async def run(page):
+    await _assert_save_cart_inactive(
+      page,
+      expected_aria_pressed="false",
+    )
+    await _assert_save_cart_active(
+      page,
+      expected_aria_pressed="false",
+    )
+
+    save_cart = page.locator('[data-testid="save-cart-toggle"]')
+    save_cart_note = page.locator('[data-testid="save-cart-note"]')
+    await save_cart.click()
+    assert await save_cart.get_attribute("aria-pressed") == "false"
+    assert "is-saved" not in (
+      ((await save_cart.get_attribute("class")) or "").split()
+    )
+    assert await save_cart_note.count() == 0
+
+  asyncio.run(_with_checkout_page(run, profile="checkout-co-sem-072"))
 
 
 def test_checkout_co_sem_073_declares_unsaved_cart_pressed_only():

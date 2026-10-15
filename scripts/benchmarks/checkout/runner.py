@@ -67,6 +67,11 @@ GIFT_RECEIPT_SWITCH_SELECTOR = '[data-testid="gift-receipt-switch"]'
 GIFT_RECEIPT_NOTE_SELECTOR = '[data-testid="gift-receipt-note"]'
 GIFT_RECEIPT_ENABLED_BENCHMARK_STATE_ID = "CO-S014"
 GIFT_RECEIPT_ENABLED_FOCUSED_STATE = "cart_gift_receipt_enabled"
+SAVE_CART_ACTIVE_PROFILE = "checkout-co-sem-072"
+SAVE_CART_TOGGLE_SELECTOR = '[data-testid="save-cart-toggle"]'
+SAVE_CART_NOTE_SELECTOR = '[data-testid="save-cart-note"]'
+SAVE_CART_ACTIVE_BENCHMARK_STATE_ID = "CO-S015"
+SAVE_CART_ACTIVE_FOCUSED_STATE = "cart_saved"
 DELIVERY_ESTIMATE_WRONG_RESULT_BENCHMARK_STATE_ID = "CO-S009"
 DELIVERY_ESTIMATE_WRONG_RESULT_FOCUSED_STATE = "cart_delivery_estimate_shipping_dialog"
 OFFICE_CATEGORY_CAPTURE_PROFILE = "checkout-co-sem-067"
@@ -165,6 +170,10 @@ def _requires_delivery_estimate_expanded_capture(profile: str | None) -> bool:
 
 def _requires_gift_receipt_enabled_capture(profile: str | None) -> bool:
   return profile == GIFT_RECEIPT_ENABLED_PROFILE
+
+
+def _requires_save_cart_active_capture(profile: str | None) -> bool:
+  return profile == SAVE_CART_ACTIVE_PROFILE
 
 
 def _requires_office_category_capture(profile: str | None) -> bool:
@@ -943,6 +952,63 @@ async def _capture_gift_receipt_enabled(
   )
 
 
+async def _capture_save_cart_active(
+  page: Page,
+  recorder: FocusedRunRecorder,
+) -> None:
+  await _assert_visible(
+    page,
+    SAVE_CART_TOGGLE_SELECTOR,
+    "Save cart toggle should be available for focused acquisition",
+  )
+  initial_classes = (
+    await page.locator(SAVE_CART_TOGGLE_SELECTOR).get_attribute("class")
+  ) or ""
+  if "is-saved" in initial_classes.split():
+    raise AssertionError("Save cart should start functionally unsaved")
+  if await page.locator(SAVE_CART_NOTE_SELECTOR).count() != 0:
+    raise AssertionError("Saved-cart helper should start absent")
+
+  save_cart_trigger = await _capture_click_trigger(
+    page,
+    SAVE_CART_TOGGLE_SELECTOR,
+  )
+  await page.locator(SAVE_CART_TOGGLE_SELECTOR).click()
+
+  saved_classes = (
+    await page.locator(SAVE_CART_TOGGLE_SELECTOR).get_attribute("class")
+  ) or ""
+  if "is-saved" not in saved_classes.split():
+    raise AssertionError("Save cart should have active styling after activation")
+  await _assert_visible(
+    page,
+    SAVE_CART_NOTE_SELECTOR,
+    "Saved-cart helper should be visible after activation",
+  )
+  await _assert_text(
+    page,
+    SAVE_CART_NOTE_SELECTOR,
+    "Cart saved for later.",
+    "Saved-cart helper should keep its normal content",
+  )
+
+  await _capture_state(
+    page,
+    recorder,
+    benchmark_state_id=SAVE_CART_ACTIVE_BENCHMARK_STATE_ID,
+    focused_state_name=SAVE_CART_ACTIVE_FOCUSED_STATE,
+    action_path=["Products", "Cart", "Save cart"],
+    key_validated_selectors=[
+      '[data-testid="cart-list"]',
+      SAVE_CART_TOGGLE_SELECTOR,
+      SAVE_CART_NOTE_SELECTOR,
+    ],
+    parent_focused_state_name="cart",
+    transition_text="Activate Save cart",
+    transition_trigger=save_cart_trigger,
+  )
+
+
 async def _run_capture(
   *,
   base_url: str,
@@ -1095,6 +1161,9 @@ async def _run_capture(
 
     if _requires_gift_receipt_enabled_capture(profile):
       await _capture_gift_receipt_enabled(page, recorder)
+
+    if _requires_save_cart_active_capture(profile):
+      await _capture_save_cart_active(page, recorder)
 
     continue_to_address_trigger = await _capture_click_trigger(
       page,

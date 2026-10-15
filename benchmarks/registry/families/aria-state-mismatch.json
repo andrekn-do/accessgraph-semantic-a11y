@@ -388,6 +388,68 @@
       "validation_approach": "Run the Checkout co-sem-071 focused acquisition, inspect aria-state evidence in the ordinary CO-S002 Cart state, build aria-state-mismatch candidates, and match the Gift receipt switch with role switch, declared aria-checked true, off-state styling, and absent enabled helper text."
     },
     {
+      "variant_id": "co-sem-072",
+      "seeded_behavior": "After activating Save cart on the Cart route, keep the cart functionally saved with is-saved styling and the saved helper text, but render aria-pressed=\"false\" on the toggle button.",
+      "expected_candidate": {
+        "candidate_type": "aria-state-mismatch",
+        "selection_reason": "element_with_observable_aria_state_attribute",
+        "type": "aria-state-mismatch",
+        "selector_hint": "[data-testid=\"save-cart-toggle\"]",
+        "text": "Save cart",
+        "declared_state": {
+          "aria_pressed": "false"
+        }
+      },
+      "baseline_behavior": "After activating Save cart on the Cart route, the cart is functionally saved, the button has aria-pressed=\"true\" and is-saved styling, and the saved helper text is visible.",
+      "risk_subjectivity": "low",
+      "profile": "checkout-co-sem-072",
+      "expected_human_judgment": "violation",
+      "graph_context_needed": "not_required",
+      "expected_evidence": {
+        "bucket": "buttons",
+        "selector_hint": "[data-testid=\"save-cart-toggle\"]",
+        "attributes": {
+          "tag": "button",
+          "text": "Save cart",
+          "accessible_name": "Save cart"
+        },
+        "primary_evidence_key": "aria_state",
+        "state_attributes": {
+          "aria_pressed": "false"
+        },
+        "context": {
+          "route": "/cart",
+          "declared_state": "Save cart carries aria-pressed false.",
+          "actual_state_evidence": "The toggle remains functionally saved with is-saved styling.",
+          "helper_state_evidence": "The visible Cart saved for later. helper confirms the cart remains saved."
+        }
+      },
+      "app": "checkout-flow",
+      "workflow_state": "CO-S015 /cart Save cart active",
+      "mutation_targets": [
+        {
+          "subject": "checkout.cart.saveCart",
+          "mutation_property": "aria_pressed"
+        }
+      ],
+      "candidate_type": "aria-state-mismatch",
+      "expected_state": {
+        "benchmark_state_ids": [
+          "CO-S015"
+        ],
+        "routes": [
+          "/cart"
+        ]
+      },
+      "wcag_wai_basis": [
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value",
+          "criterion": "4.1.2 Name, Role, Value"
+        }
+      ],
+      "validation_approach": "Run the Checkout co-sem-072 focused acquisition, activate Save cart, inspect aria-state evidence in CO-S015, build aria-state-mismatch candidates, and match the Save cart button with declared aria-pressed false, active is-saved styling, and visible saved helper text."
+    },
+    {
       "variant_id": "co-sem-073",
       "seeded_behavior": "On the Cart route, keep Save cart functionally unsaved with its normal inactive styling and no saved helper text, but render aria-pressed=\"true\" on the toggle button.",
       "expected_candidate": {

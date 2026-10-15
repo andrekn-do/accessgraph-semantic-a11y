@@ -407,9 +407,31 @@ def test_gift_receipt_enabled_capture_profile_membership_is_narrow():
     "checkout-co-sem-068",
     "checkout-co-sem-069",
     "checkout-co-sem-071",
+    "checkout-co-sem-072",
     "checkout-co-sem-090",
   ):
     assert not checkout_runner._requires_gift_receipt_enabled_capture(profile)
+
+
+def test_save_cart_active_capture_profile_membership_is_narrow():
+  from scripts.benchmarks.checkout import runner as checkout_runner
+
+  assert checkout_runner._requires_save_cart_active_capture(
+    "checkout-co-sem-072"
+  )
+  for profile in (
+    None,
+    "checkout-clean-v1",
+    "checkout-co-sem-066",
+    "checkout-co-sem-067",
+    "checkout-co-sem-068",
+    "checkout-co-sem-069",
+    "checkout-co-sem-070",
+    "checkout-co-sem-071",
+    "checkout-co-sem-073",
+    "checkout-co-sem-090",
+  ):
+    assert not checkout_runner._requires_save_cart_active_capture(profile)
 
 
 def _require_vite_preview() -> None:

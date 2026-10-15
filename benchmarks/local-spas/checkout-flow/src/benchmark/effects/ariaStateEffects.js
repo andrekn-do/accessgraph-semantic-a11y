@@ -56,6 +56,9 @@ const ARIA_CHECKED_OVERRIDES_BY_SEED = Object.freeze({
 });
 
 const ARIA_PRESSED_OVERRIDES_BY_SEED = Object.freeze({
+  [CHECKOUT_BENCHMARK_SEEDS.cartSaveCartActiveDeclaredUnpressed]: Object.freeze({
+    [CHECKOUT_ARIA_STATE_TARGETS.cartSaveCart]: false,
+  }),
   [CHECKOUT_BENCHMARK_SEEDS.cartSaveCartInactiveDeclaredPressed]: Object.freeze({
     [CHECKOUT_ARIA_STATE_TARGETS.cartSaveCart]: true,
   }),

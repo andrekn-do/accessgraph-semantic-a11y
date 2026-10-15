@@ -415,6 +415,15 @@ IMPLEMENTED_DATASET_CASES = {
     },
     "product_effects": {},
   },
+  "checkout-co-sem-072": {
+    "seed_ids": ["co-sem-072"],
+    "aria_state_effects": {
+      "ariaPressedOverrides": {
+        "checkout.cart.saveCart": False,
+      }
+    },
+    "product_effects": {},
+  },
   "checkout-co-sem-073": {
     "seed_ids": ["co-sem-073"],
     "aria_state_effects": {
@@ -1468,6 +1477,43 @@ def test_registry_describes_disabled_switch_declared_checked_case():
   assert "off-state styling" in variant["validation_approach"]
 
 
+def test_registry_describes_saved_toggle_declared_unpressed_case():
+  registry = _read_json(REGISTRY)
+  configurations = {
+    configuration["configuration_id"]: configuration
+    for configuration in registry["seeded_configurations"]
+  }
+  variants = {variant["variant_id"]: variant for variant in registry["variants"]}
+
+  variant = variants["co-sem-072"]
+  expected_evidence = variant["expected_evidence"]
+
+  assert configurations["checkout-co-sem-072"]["status"] == "implemented"
+  assert configurations["checkout-co-sem-072"]["seed_ids"] == ["co-sem-072"]
+  assert variant["profile"] == "checkout-co-sem-072"
+  assert variant["candidate_type"] == "aria-state-mismatch"
+  assert variant["expected_state"]["benchmark_state_ids"] == ["CO-S015"]
+  assert variant["expected_state"]["routes"] == ["/cart"]
+  assert variant["graph_context_needed"] == "not_required"
+  assert variant["mutation_targets"] == [
+    {
+      "subject": "checkout.cart.saveCart",
+      "mutation_property": "aria_pressed",
+    }
+  ]
+  assert expected_evidence["bucket"] == "buttons"
+  assert expected_evidence["selector_hint"] == '[data-testid="save-cart-toggle"]'
+  assert expected_evidence["primary_evidence_key"] == "aria_state"
+  assert expected_evidence["attributes"] == {
+    "tag": "button",
+    "text": "Save cart",
+    "accessible_name": "Save cart",
+  }
+  assert expected_evidence["state_attributes"] == {"aria_pressed": "false"}
+  assert expected_evidence["context"]["route"] == "/cart"
+  assert "active is-saved styling" in variant["validation_approach"]
+
+
 def test_registry_describes_unsaved_toggle_declared_pressed_case():
   registry = _read_json(REGISTRY)
   configurations = {
@@ -1777,6 +1823,7 @@ def test_runner_uses_standalone_state_namespace_without_ground_truth_fields():
     "CO-S012",
     "CO-S013",
     "CO-S014",
+    "CO-S015",
   ):
     assert state_id in runner_text
 
