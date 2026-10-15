@@ -128,6 +128,11 @@ export const CHECKOUT_SUBJECTS = Object.freeze({
     "cart-totals-region",
     "Order totals landmark beside the cart items.",
   ),
+  cartGiftReceipt: subject(
+    "checkout.cart.giftReceipt",
+    "gift-receipt-switch",
+    "Gift receipt switch in the cart preferences.",
+  ),
   cartContinueToAddress: subject(
     "checkout.cart.continueToAddress",
     "continue-to-address",

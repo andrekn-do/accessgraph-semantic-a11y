@@ -8,6 +8,7 @@ export const CHECKOUT_ARIA_STATE_TARGETS = Object.freeze({
   productsOfficeSuppliesCategoryTab:
     "checkout.products.categoryTabs.officeSupplies",
   cartDeliveryEstimate: "checkout.cart.deliveryEstimate",
+  cartGiftReceipt: "checkout.cart.giftReceipt",
 });
 
 const ARIA_CURRENT_OVERRIDES_BY_SEED = Object.freeze({
@@ -42,10 +43,18 @@ const ARIA_EXPANDED_OVERRIDES_BY_SEED = Object.freeze({
     }),
 });
 
+const ARIA_CHECKED_OVERRIDES_BY_SEED = Object.freeze({
+  [CHECKOUT_BENCHMARK_SEEDS.cartGiftReceiptDisabledDeclaredChecked]:
+    Object.freeze({
+      [CHECKOUT_ARIA_STATE_TARGETS.cartGiftReceipt]: true,
+    }),
+});
+
 export function resolveAriaStateEffects(activeSeeds = []) {
   const ariaCurrentOverrides = {};
   const ariaSelectedOverrides = {};
   const ariaExpandedOverrides = {};
+  const ariaCheckedOverrides = {};
 
   for (const seedId of activeSeeds) {
     const currentOverrides = ARIA_CURRENT_OVERRIDES_BY_SEED[seedId];
@@ -75,6 +84,15 @@ export function resolveAriaStateEffects(activeSeeds = []) {
         ariaExpandedOverrides[targetId] = declaredExpanded;
       }
     }
+
+    const checkedOverrides = ARIA_CHECKED_OVERRIDES_BY_SEED[seedId];
+    if (checkedOverrides) {
+      for (const [targetId, declaredChecked] of Object.entries(
+        checkedOverrides,
+      )) {
+        ariaCheckedOverrides[targetId] = declaredChecked;
+      }
+    }
   }
 
   const resolvedEffects = {};
@@ -89,6 +107,10 @@ export function resolveAriaStateEffects(activeSeeds = []) {
 
   if (Object.keys(ariaExpandedOverrides).length > 0) {
     resolvedEffects.ariaExpandedOverrides = Object.freeze(ariaExpandedOverrides);
+  }
+
+  if (Object.keys(ariaCheckedOverrides).length > 0) {
+    resolvedEffects.ariaCheckedOverrides = Object.freeze(ariaCheckedOverrides);
   }
 
   return Object.freeze(resolvedEffects);
@@ -120,6 +142,16 @@ export function getAriaExpandedOverride(ariaStateEffects, targetId) {
 
   if (Object.hasOwn(expandedOverrides, targetId)) {
     return expandedOverrides[targetId];
+  }
+
+  return undefined;
+}
+
+export function getAriaCheckedOverride(ariaStateEffects, targetId) {
+  const checkedOverrides = ariaStateEffects?.ariaCheckedOverrides ?? {};
+
+  if (Object.hasOwn(checkedOverrides, targetId)) {
+    return checkedOverrides[targetId];
   }
 
   return undefined;

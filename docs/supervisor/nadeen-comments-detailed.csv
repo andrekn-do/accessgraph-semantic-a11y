@@ -72,7 +72,7 @@ co-sem-067,Keep. Strong state-graph case.,Done,Implemented the post-interaction 
 co-sem-068,Keep.,Done,Implemented the expanded Delivery estimate case where the panel remains visible but the trigger exposes aria-expanded=false.,
 co-sem-069,Keep.,Done,Implemented the collapsed Delivery estimate case where the panel remains hidden but the trigger exposes aria-expanded=true.,
 co-sem-070,Keep.,Kept,Reviewed and kept this case in the benchmark set.,
-co-sem-071,Keep.,Kept,Reviewed and kept this case in the benchmark set.,
+co-sem-071,Keep.,Done,Implemented the disabled Gift receipt case where the switch remains off but reports aria-checked true.,
 co-sem-072,Keep.,Kept,Reviewed and kept this case in the benchmark set.,
 co-sem-073,Keep.,Kept,Reviewed and kept this case in the benchmark set.,
 co-sem-074,Keep.,Done,Implemented the line-total table-header association mismatch.,

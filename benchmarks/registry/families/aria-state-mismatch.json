@@ -260,6 +260,70 @@
       "validation_approach": "Run the Checkout co-sem-069 focused acquisition, inspect aria-state evidence in the ordinary CO-S002 Cart state, build aria-state-mismatch candidates, and match the Delivery estimate button with declared aria-expanded true, its stable aria-controls relationship, and hidden controlled-panel context."
     },
     {
+      "variant_id": "co-sem-071",
+      "seeded_behavior": "On the Cart route, keep Gift receipt functionally off with its normal off styling and no enabled helper text, but render aria-checked=\"true\" on the switch.",
+      "expected_candidate": {
+        "candidate_type": "aria-state-mismatch",
+        "selection_reason": "element_with_observable_aria_state_attribute",
+        "type": "aria-state-mismatch",
+        "selector_hint": "[data-testid=\"gift-receipt-switch\"]",
+        "text": "Gift receipt",
+        "role": "switch",
+        "declared_state": {
+          "aria_checked": "true"
+        }
+      },
+      "baseline_behavior": "On the Cart route, Gift receipt is functionally off, has aria-checked=\"false\", lacks is-on styling, and has no enabled helper text.",
+      "risk_subjectivity": "low",
+      "profile": "checkout-co-sem-071",
+      "expected_human_judgment": "violation",
+      "graph_context_needed": "not_required",
+      "expected_evidence": {
+        "bucket": "buttons",
+        "selector_hint": "[data-testid=\"gift-receipt-switch\"]",
+        "attributes": {
+          "tag": "button",
+          "role": "switch",
+          "text": "Gift receipt",
+          "accessible_name": "Gift receipt"
+        },
+        "primary_evidence_key": "aria_state",
+        "state_attributes": {
+          "aria_checked": "true"
+        },
+        "context": {
+          "route": "/cart",
+          "declared_state": "Gift receipt carries aria-checked true.",
+          "actual_state_evidence": "The switch remains functionally off with its normal cart-switch class and without is-on styling.",
+          "helper_state_evidence": "The enabled Gift receipt helper text is absent, consistent with the switch remaining off."
+        }
+      },
+      "app": "checkout-flow",
+      "workflow_state": "CO-S002 /cart Cart",
+      "mutation_targets": [
+        {
+          "subject": "checkout.cart.giftReceipt",
+          "mutation_property": "aria_checked"
+        }
+      ],
+      "candidate_type": "aria-state-mismatch",
+      "expected_state": {
+        "benchmark_state_ids": [
+          "CO-S002"
+        ],
+        "routes": [
+          "/cart"
+        ]
+      },
+      "wcag_wai_basis": [
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value",
+          "criterion": "4.1.2 Name, Role, Value"
+        }
+      ],
+      "validation_approach": "Run the Checkout co-sem-071 focused acquisition, inspect aria-state evidence in the ordinary CO-S002 Cart state, build aria-state-mismatch candidates, and match the Gift receipt switch with role switch, declared aria-checked true, off-state styling, and absent enabled helper text."
+    },
+    {
       "variant_id": "co-sem-090",
       "seeded_behavior": "After navigating from Products to Cart, keep the route, visible Cart heading, nav link text, hrefs, DOM order, and active styling unchanged, but leave aria-current=\"page\" on the Products nav link and omit aria-current from the Cart nav link.",
       "expected_candidate": {

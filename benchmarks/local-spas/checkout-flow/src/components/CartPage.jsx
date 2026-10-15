@@ -6,6 +6,7 @@ import {
 } from "../benchmark/effects/cartEffects.js";
 import {
   CHECKOUT_ARIA_STATE_TARGETS,
+  getAriaCheckedOverride,
   getAriaExpandedOverride,
 } from "../benchmark/effects/ariaStateEffects.js";
 import {
@@ -65,6 +66,10 @@ export function CartPage({
   const deliveryEstimateExpandedOverride = getAriaExpandedOverride(
     ariaStateEffects,
     CHECKOUT_ARIA_STATE_TARGETS.cartDeliveryEstimate,
+  );
+  const giftReceiptCheckedOverride = getAriaCheckedOverride(
+    ariaStateEffects,
+    CHECKOUT_ARIA_STATE_TARGETS.cartGiftReceipt,
   );
 
   useEffect(() => {
@@ -159,6 +164,10 @@ export function CartPage({
     deliveryEstimateExpandedOverride !== undefined
       ? deliveryEstimateExpandedOverride
       : isDeliveryEstimateOpen;
+  const declaredGiftReceiptChecked =
+    giftReceiptCheckedOverride !== undefined
+      ? giftReceiptCheckedOverride
+      : isGiftReceiptEnabled;
   const deliveryEstimateState = {
     ["aria-" + "expand" + "ed"]: declaredDeliveryEstimateExpanded
       ? "true"
@@ -215,7 +224,7 @@ export function CartPage({
                     : "cart-switch"
                 }
                 role="switch"
-                aria-checked={isGiftReceiptEnabled ? "true" : "false"}
+                aria-checked={declaredGiftReceiptChecked ? "true" : "false"}
                 data-testid="gift-receipt-switch"
                 onClick={toggleGiftReceipt}
               >
