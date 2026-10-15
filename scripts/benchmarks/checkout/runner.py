@@ -62,6 +62,11 @@ DELIVERY_ESTIMATE_TRIGGER_SELECTOR = '[data-testid="delivery-estimate-trigger"]'
 DELIVERY_ESTIMATE_PANEL_SELECTOR = '[data-testid="delivery-estimate-panel"]'
 DELIVERY_ESTIMATE_EXPANDED_BENCHMARK_STATE_ID = "CO-S013"
 DELIVERY_ESTIMATE_EXPANDED_FOCUSED_STATE = "cart_delivery_estimate_expanded"
+GIFT_RECEIPT_ENABLED_PROFILE = "checkout-co-sem-070"
+GIFT_RECEIPT_SWITCH_SELECTOR = '[data-testid="gift-receipt-switch"]'
+GIFT_RECEIPT_NOTE_SELECTOR = '[data-testid="gift-receipt-note"]'
+GIFT_RECEIPT_ENABLED_BENCHMARK_STATE_ID = "CO-S014"
+GIFT_RECEIPT_ENABLED_FOCUSED_STATE = "cart_gift_receipt_enabled"
 DELIVERY_ESTIMATE_WRONG_RESULT_BENCHMARK_STATE_ID = "CO-S009"
 DELIVERY_ESTIMATE_WRONG_RESULT_FOCUSED_STATE = "cart_delivery_estimate_shipping_dialog"
 OFFICE_CATEGORY_CAPTURE_PROFILE = "checkout-co-sem-067"
@@ -156,6 +161,10 @@ def _requires_delivery_estimate_result_capture(profile: str | None) -> bool:
 
 def _requires_delivery_estimate_expanded_capture(profile: str | None) -> bool:
   return profile == DELIVERY_ESTIMATE_EXPANDED_PROFILE
+
+
+def _requires_gift_receipt_enabled_capture(profile: str | None) -> bool:
+  return profile == GIFT_RECEIPT_ENABLED_PROFILE
 
 
 def _requires_office_category_capture(profile: str | None) -> bool:
@@ -877,6 +886,63 @@ async def _capture_delivery_estimate_expanded(
   )
 
 
+async def _capture_gift_receipt_enabled(
+  page: Page,
+  recorder: FocusedRunRecorder,
+) -> None:
+  await _assert_visible(
+    page,
+    GIFT_RECEIPT_SWITCH_SELECTOR,
+    "Gift receipt switch should be available for focused acquisition",
+  )
+  initial_classes = (
+    await page.locator(GIFT_RECEIPT_SWITCH_SELECTOR).get_attribute("class")
+  ) or ""
+  if "is-on" in initial_classes.split():
+    raise AssertionError("Gift receipt should start functionally off")
+  if await page.locator(GIFT_RECEIPT_NOTE_SELECTOR).count() != 0:
+    raise AssertionError("Gift receipt enabled helper should start absent")
+
+  gift_receipt_trigger = await _capture_click_trigger(
+    page,
+    GIFT_RECEIPT_SWITCH_SELECTOR,
+  )
+  await page.locator(GIFT_RECEIPT_SWITCH_SELECTOR).click()
+
+  enabled_classes = (
+    await page.locator(GIFT_RECEIPT_SWITCH_SELECTOR).get_attribute("class")
+  ) or ""
+  if "is-on" not in enabled_classes.split():
+    raise AssertionError("Gift receipt should have enabled styling after activation")
+  await _assert_visible(
+    page,
+    GIFT_RECEIPT_NOTE_SELECTOR,
+    "Gift receipt enabled helper should be visible after activation",
+  )
+  await _assert_text(
+    page,
+    GIFT_RECEIPT_NOTE_SELECTOR,
+    "A gift receipt will be included.",
+    "Gift receipt enabled helper should keep its normal content",
+  )
+
+  await _capture_state(
+    page,
+    recorder,
+    benchmark_state_id=GIFT_RECEIPT_ENABLED_BENCHMARK_STATE_ID,
+    focused_state_name=GIFT_RECEIPT_ENABLED_FOCUSED_STATE,
+    action_path=["Products", "Cart", "Gift receipt"],
+    key_validated_selectors=[
+      '[data-testid="cart-list"]',
+      GIFT_RECEIPT_SWITCH_SELECTOR,
+      GIFT_RECEIPT_NOTE_SELECTOR,
+    ],
+    parent_focused_state_name="cart",
+    transition_text="Activate Gift receipt",
+    transition_trigger=gift_receipt_trigger,
+  )
+
+
 async def _run_capture(
   *,
   base_url: str,
@@ -1026,6 +1092,9 @@ async def _run_capture(
 
     if _requires_delivery_estimate_expanded_capture(profile):
       await _capture_delivery_estimate_expanded(page, recorder)
+
+    if _requires_gift_receipt_enabled_capture(profile):
+      await _capture_gift_receipt_enabled(page, recorder)
 
     continue_to_address_trigger = await _capture_click_trigger(
       page,

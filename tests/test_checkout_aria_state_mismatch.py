@@ -11,6 +11,7 @@ BASELINE_PROFILES = (
   "checkout-unknown-profile",
   "checkout-co-sem-068",
   "checkout-co-sem-069",
+  "checkout-co-sem-070",
   "checkout-co-sem-071",
   "checkout-co-sem-090",
 )
@@ -22,6 +23,7 @@ DISCLOSURE_BASELINE_PROFILES = (
   "checkout-co-sem-066",
   "checkout-co-sem-067",
   "checkout-co-sem-068",
+  "checkout-co-sem-070",
   "checkout-co-sem-071",
   "checkout-co-sem-090",
 )
@@ -34,6 +36,7 @@ SWITCH_BASELINE_PROFILES = (
   "checkout-co-sem-067",
   "checkout-co-sem-068",
   "checkout-co-sem-069",
+  "checkout-co-sem-070",
   "checkout-co-sem-090",
 )
 
@@ -266,6 +269,35 @@ def test_checkout_gift_receipt_keeps_baseline_state_for_unrelated_profiles():
 
   for profile in SWITCH_BASELINE_PROFILES:
     asyncio.run(_with_checkout_page(run, profile=profile))
+
+
+def test_checkout_co_sem_070_declares_enabled_gift_receipt_unchecked_only():
+  async def run(page):
+    await _assert_gift_receipt_off(
+      page,
+      expected_aria_checked="false",
+    )
+
+    gift_receipt = page.locator('[data-testid="gift-receipt-switch"]')
+    gift_receipt_note = page.locator('[data-testid="gift-receipt-note"]')
+
+    await gift_receipt.click()
+    assert await gift_receipt.get_attribute("aria-checked") == "false"
+    assert "is-on" in (
+      ((await gift_receipt.get_attribute("class")) or "").split()
+    )
+    assert "A gift receipt will be included." in (
+      (await gift_receipt_note.text_content()) or ""
+    )
+
+    await gift_receipt.click()
+    assert await gift_receipt.get_attribute("aria-checked") == "false"
+    assert "is-on" not in (
+      ((await gift_receipt.get_attribute("class")) or "").split()
+    )
+    assert await gift_receipt_note.count() == 0
+
+  asyncio.run(_with_checkout_page(run, profile="checkout-co-sem-070"))
 
 
 def test_checkout_co_sem_071_declares_disabled_gift_receipt_checked_only():

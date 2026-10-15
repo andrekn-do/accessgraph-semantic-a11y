@@ -44,6 +44,10 @@ const ARIA_EXPANDED_OVERRIDES_BY_SEED = Object.freeze({
 });
 
 const ARIA_CHECKED_OVERRIDES_BY_SEED = Object.freeze({
+  [CHECKOUT_BENCHMARK_SEEDS.cartGiftReceiptEnabledDeclaredUnchecked]:
+    Object.freeze({
+      [CHECKOUT_ARIA_STATE_TARGETS.cartGiftReceipt]: false,
+    }),
   [CHECKOUT_BENCHMARK_SEEDS.cartGiftReceiptDisabledDeclaredChecked]:
     Object.freeze({
       [CHECKOUT_ARIA_STATE_TARGETS.cartGiftReceipt]: true,

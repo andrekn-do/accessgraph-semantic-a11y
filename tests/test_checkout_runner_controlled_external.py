@@ -393,6 +393,25 @@ def test_delivery_estimate_wrong_result_capture_profile_membership_is_narrow():
     assert not checkout_runner._requires_delivery_estimate_result_capture(profile)
 
 
+def test_gift_receipt_enabled_capture_profile_membership_is_narrow():
+  from scripts.benchmarks.checkout import runner as checkout_runner
+
+  assert checkout_runner._requires_gift_receipt_enabled_capture(
+    "checkout-co-sem-070"
+  )
+  for profile in (
+    None,
+    "checkout-clean-v1",
+    "checkout-co-sem-066",
+    "checkout-co-sem-067",
+    "checkout-co-sem-068",
+    "checkout-co-sem-069",
+    "checkout-co-sem-071",
+    "checkout-co-sem-090",
+  ):
+    assert not checkout_runner._requires_gift_receipt_enabled_capture(profile)
+
+
 def _require_vite_preview() -> None:
   vite_bin = CHECKOUT_DIR / "node_modules" / "vite" / "bin" / "vite.js"
   if not vite_bin.exists():
