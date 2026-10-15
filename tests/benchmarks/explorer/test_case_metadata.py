@@ -8,14 +8,6 @@ import pytest
 from scripts.benchmarks import case_metadata
 
 
-def _planned_non_launchable_case_id() -> str:
-  executable_case_ids = set(case_metadata.load_executable_configurations())
-  for case_id, row in case_metadata.load_tracker_cases().items():
-    if row["status"] == "planned" and case_id not in executable_case_ids:
-      return case_id
-  raise AssertionError("Expected at least one planned non-launchable case")
-
-
 def test_resolve_implemented_checkout_case_uses_registry_profile():
   benchmark_case = case_metadata.resolve_case("co-sem-052")
 
@@ -31,14 +23,43 @@ def test_resolve_implemented_checkout_case_uses_registry_profile():
   assert benchmark_case.is_launchable
 
 
-def test_resolve_planned_case_is_not_launchable():
-  planned_case_id = _planned_non_launchable_case_id()
-  benchmark_case = case_metadata.resolve_case(planned_case_id)
+def test_resolve_planned_case_is_not_launchable(
+  tmp_path,
+  planned_benchmark_case,
+  planned_tracker_row,
+):
+  tracker_path = tmp_path / "case-tracker.csv"
+  registry_path = tmp_path / "benchmark-case-registry.json"
+  with tracker_path.open("w", encoding="utf-8", newline="") as handle:
+    writer = csv.DictWriter(handle, fieldnames=case_metadata.TRACKER_FIELDS)
+    writer.writeheader()
+    writer.writerow(planned_tracker_row)
+  registry_path.write_text(
+    json.dumps({"seeded_configurations": []}),
+    encoding="utf-8",
+  )
 
-  assert benchmark_case.case_id == planned_case_id
+  benchmark_case = case_metadata.resolve_case(
+    planned_benchmark_case.case_id,
+    tracker_path=tracker_path,
+    registry_path=registry_path,
+  )
+
+  assert benchmark_case.case_id == planned_benchmark_case.case_id
   assert benchmark_case.status == "planned"
   assert benchmark_case.executable_profile is None
   assert not benchmark_case.is_launchable
+
+
+def test_current_tracker_catalogue_is_fully_launchable():
+  cases = [
+    case_metadata.resolve_case(case_id)
+    for case_id in case_metadata.load_tracker_cases()
+  ]
+
+  assert len(cases) == 66
+  assert all(case.status == "implemented" for case in cases)
+  assert all(case.is_launchable for case in cases)
 
 
 def test_unknown_case_reports_available_ids():

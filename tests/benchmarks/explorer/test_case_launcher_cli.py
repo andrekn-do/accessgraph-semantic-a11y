@@ -1,19 +1,7 @@
 from __future__ import annotations
 
 from scripts.benchmarks import inspect_case
-from scripts.benchmarks.case_metadata import (
-  load_executable_configurations,
-  load_tracker_cases,
-  resolve_case,
-)
-
-
-def _planned_non_launchable_case_id() -> str:
-  executable_case_ids = set(load_executable_configurations())
-  for case_id, row in load_tracker_cases().items():
-    if row["status"] == "planned" and case_id not in executable_case_ids:
-      return case_id
-  raise AssertionError("Expected at least one planned non-launchable case")
+from scripts.benchmarks.case_metadata import resolve_case
 
 
 def test_cli_launches_implemented_case_with_resolved_profile(monkeypatch):
@@ -29,12 +17,21 @@ def test_cli_launches_implemented_case_with_resolved_profile(monkeypatch):
   assert calls == [("co-sem-052", "checkout-co-sem-052", True)]
 
 
-def test_cli_rejects_planned_case_without_launching(monkeypatch, capsys):
-  planned_case_id = _planned_non_launchable_case_id()
+def test_cli_rejects_planned_case_without_launching(
+  monkeypatch,
+  capsys,
+  planned_benchmark_case,
+):
+  planned_case_id = planned_benchmark_case.case_id
 
   def fail_launch_case(*args, **kwargs):
     raise AssertionError("planned case should not launch")
 
+  monkeypatch.setattr(
+    inspect_case,
+    "resolve_case",
+    lambda case_id: planned_benchmark_case,
+  )
   monkeypatch.setattr(inspect_case, "launch_case", fail_launch_case)
 
   assert inspect_case.main([planned_case_id]) == 2

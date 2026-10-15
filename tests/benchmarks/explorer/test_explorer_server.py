@@ -11,8 +11,6 @@ from scripts.benchmarks.case_metadata import (
   BenchmarkCase,
   CaseConfigurationError,
   ExecutableConfiguration,
-  load_executable_configurations,
-  load_tracker_cases,
 )
 from scripts.benchmarks.explorer import server
 from scripts.benchmarks.explorer.session import SessionStatus
@@ -49,7 +47,31 @@ class FakeSession:
 
 
 @pytest.fixture
-def explorer_server():
+def explorer_server(monkeypatch, planned_benchmark_case, planned_tracker_row):
+  load_tracker_cases = server.load_tracker_cases
+  resolve_case = server.resolve_case
+
+  def load_tracker_cases_with_planned_fixture():
+    return {
+      **load_tracker_cases(),
+      planned_benchmark_case.case_id: planned_tracker_row,
+    }
+
+  def resolve_case_with_planned_fixture(case_id):
+    if case_id == planned_benchmark_case.case_id:
+      return planned_benchmark_case
+    return resolve_case(case_id)
+
+  monkeypatch.setattr(
+    server,
+    "load_tracker_cases",
+    load_tracker_cases_with_planned_fixture,
+  )
+  monkeypatch.setattr(
+    server,
+    "resolve_case",
+    resolve_case_with_planned_fixture,
+  )
   fake_session = FakeSession()
   httpd = server.create_server("127.0.0.1", 0, session=fake_session)
   thread = threading.Thread(target=httpd.serve_forever, daemon=True)
@@ -63,7 +85,7 @@ def explorer_server():
     thread.join(timeout=5)
 
 
-def test_cases_api_returns_catalogue(explorer_server):
+def test_cases_api_returns_catalogue(explorer_server, planned_benchmark_case):
   base_url, _ = explorer_server
 
   status, data = request_json(f"{base_url}/api/cases")
@@ -72,7 +94,7 @@ def test_cases_api_returns_catalogue(explorer_server):
   cases = data["cases"]
   co_sem_052 = single(case for case in cases if case["case_id"] == "co-sem-052")
   assert co_sem_052["launchable"] is True
-  planned_case_id = planned_non_launchable_case_id()
+  planned_case_id = planned_benchmark_case.case_id
   planned_case = single(case for case in cases if case["case_id"] == planned_case_id)
   assert planned_case["launchable"] is False
   assert planned_case["launch_error"] == "Not implemented yet."
@@ -117,9 +139,12 @@ def test_open_endpoint_dispatches_to_session(explorer_server):
   assert data["session"]["case_id"] == "co-sem-052"
 
 
-def test_open_endpoint_rejects_planned_case(explorer_server):
+def test_open_endpoint_rejects_planned_case(
+  explorer_server,
+  planned_benchmark_case,
+):
   base_url, fake_session = explorer_server
-  planned_case_id = planned_non_launchable_case_id()
+  planned_case_id = planned_benchmark_case.case_id
 
   status, data = request_json(
     f"{base_url}/api/session/open",
@@ -255,11 +280,3 @@ def single(items):
   matches = list(items)
   assert len(matches) == 1
   return matches[0]
-
-
-def planned_non_launchable_case_id() -> str:
-  executable_case_ids = set(load_executable_configurations())
-  for case_id, row in load_tracker_cases().items():
-    if row["status"] == "planned" and case_id not in executable_case_ids:
-      return case_id
-  raise AssertionError("Expected at least one planned non-launchable case")
