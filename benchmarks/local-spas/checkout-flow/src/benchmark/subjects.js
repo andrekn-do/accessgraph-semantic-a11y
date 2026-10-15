@@ -133,6 +133,11 @@ export const CHECKOUT_SUBJECTS = Object.freeze({
     "gift-receipt-switch",
     "Gift receipt switch in the cart preferences.",
   ),
+  cartSaveCart: subject(
+    "checkout.cart.saveCart",
+    "save-cart-toggle",
+    "Save cart toggle button in the cart preferences.",
+  ),
   cartContinueToAddress: subject(
     "checkout.cart.continueToAddress",
     "continue-to-address",

@@ -8,6 +8,7 @@ import {
   CHECKOUT_ARIA_STATE_TARGETS,
   getAriaCheckedOverride,
   getAriaExpandedOverride,
+  getAriaPressedOverride,
 } from "../benchmark/effects/ariaStateEffects.js";
 import {
   CHECKOUT_LOCAL_LANGUAGE_TARGETS,
@@ -70,6 +71,10 @@ export function CartPage({
   const giftReceiptCheckedOverride = getAriaCheckedOverride(
     ariaStateEffects,
     CHECKOUT_ARIA_STATE_TARGETS.cartGiftReceipt,
+  );
+  const saveCartPressedOverride = getAriaPressedOverride(
+    ariaStateEffects,
+    CHECKOUT_ARIA_STATE_TARGETS.cartSaveCart,
   );
 
   useEffect(() => {
@@ -168,6 +173,10 @@ export function CartPage({
     giftReceiptCheckedOverride !== undefined
       ? giftReceiptCheckedOverride
       : isGiftReceiptEnabled;
+  const declaredCartSavedPressed =
+    saveCartPressedOverride !== undefined
+      ? saveCartPressedOverride
+      : isCartSaved;
   const deliveryEstimateState = {
     ["aria-" + "expand" + "ed"]: declaredDeliveryEstimateExpanded
       ? "true"
@@ -249,7 +258,7 @@ export function CartPage({
                     ? "secondary-action checkout-action cart-save-toggle is-saved"
                     : "secondary-action checkout-action cart-save-toggle"
                 }
-                aria-pressed={isCartSaved ? "true" : "false"}
+                aria-pressed={declaredCartSavedPressed ? "true" : "false"}
                 data-testid="save-cart-toggle"
                 onClick={toggleCartSaved}
               >

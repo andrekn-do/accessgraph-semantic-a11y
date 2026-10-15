@@ -13,6 +13,7 @@ BASELINE_PROFILES = (
   "checkout-co-sem-069",
   "checkout-co-sem-070",
   "checkout-co-sem-071",
+  "checkout-co-sem-073",
   "checkout-co-sem-090",
 )
 
@@ -25,6 +26,7 @@ DISCLOSURE_BASELINE_PROFILES = (
   "checkout-co-sem-068",
   "checkout-co-sem-070",
   "checkout-co-sem-071",
+  "checkout-co-sem-073",
   "checkout-co-sem-090",
 )
 
@@ -37,6 +39,20 @@ SWITCH_BASELINE_PROFILES = (
   "checkout-co-sem-068",
   "checkout-co-sem-069",
   "checkout-co-sem-070",
+  "checkout-co-sem-073",
+  "checkout-co-sem-090",
+)
+
+PRESSED_BASELINE_PROFILES = (
+  None,
+  "checkout-clean-v1",
+  "checkout-unknown-profile",
+  "checkout-co-sem-066",
+  "checkout-co-sem-067",
+  "checkout-co-sem-068",
+  "checkout-co-sem-069",
+  "checkout-co-sem-070",
+  "checkout-co-sem-071",
   "checkout-co-sem-090",
 )
 
@@ -327,3 +343,62 @@ def test_checkout_co_sem_071_declares_disabled_gift_receipt_checked_only():
     assert await gift_receipt_note.count() == 0
 
   asyncio.run(_with_checkout_page(run, profile="checkout-co-sem-071"))
+
+
+async def _assert_save_cart_inactive(
+  page,
+  *,
+  expected_aria_pressed: str,
+) -> None:
+  await page.get_by_role("link", name="Cart").click()
+  await page.wait_for_url("**/cart")
+
+  save_cart = page.locator('[data-testid="save-cart-toggle"]')
+  save_cart_note = page.locator('[data-testid="save-cart-note"]')
+
+  assert ((await save_cart.text_content()) or "").strip() == "Save cart"
+  assert await save_cart.get_attribute("aria-pressed") == expected_aria_pressed
+  assert "is-saved" not in (
+    ((await save_cart.get_attribute("class")) or "").split()
+  )
+  assert await save_cart_note.count() == 0
+
+
+def test_checkout_save_cart_keeps_baseline_state_for_unrelated_profiles():
+  async def run(page):
+    await _assert_save_cart_inactive(
+      page,
+      expected_aria_pressed="false",
+    )
+
+  for profile in PRESSED_BASELINE_PROFILES:
+    asyncio.run(_with_checkout_page(run, profile=profile))
+
+
+def test_checkout_co_sem_073_declares_unsaved_cart_pressed_only():
+  async def run(page):
+    await _assert_save_cart_inactive(
+      page,
+      expected_aria_pressed="true",
+    )
+
+    save_cart = page.locator('[data-testid="save-cart-toggle"]')
+    save_cart_note = page.locator('[data-testid="save-cart-note"]')
+
+    await save_cart.click()
+    assert await save_cart.get_attribute("aria-pressed") == "true"
+    assert "is-saved" in (
+      ((await save_cart.get_attribute("class")) or "").split()
+    )
+    assert "Cart saved for later." in (
+      (await save_cart_note.text_content()) or ""
+    )
+
+    await save_cart.click()
+    assert await save_cart.get_attribute("aria-pressed") == "true"
+    assert "is-saved" not in (
+      ((await save_cart.get_attribute("class")) or "").split()
+    )
+    assert await save_cart_note.count() == 0
+
+  asyncio.run(_with_checkout_page(run, profile="checkout-co-sem-073"))

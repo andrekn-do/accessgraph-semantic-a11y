@@ -415,6 +415,15 @@ IMPLEMENTED_DATASET_CASES = {
     },
     "product_effects": {},
   },
+  "checkout-co-sem-073": {
+    "seed_ids": ["co-sem-073"],
+    "aria_state_effects": {
+      "ariaPressedOverrides": {
+        "checkout.cart.saveCart": True,
+      }
+    },
+    "product_effects": {},
+  },
   "checkout-co-sem-074": {
     "seed_ids": ["co-sem-074"],
     "review_effects": {
@@ -997,6 +1006,7 @@ def test_checkout_subject_inventory_is_unique_and_maps_to_dom_testids():
     "checkout.navigation.routes",
     "checkout.cart.orderTotals",
     "checkout.cart.giftReceipt",
+    "checkout.cart.saveCart",
     "checkout.footer.site",
     "checkout.products.featuredRegion",
     "checkout.products.pageHeading",
@@ -1456,6 +1466,43 @@ def test_registry_describes_disabled_switch_declared_checked_case():
   assert expected_evidence["state_attributes"] == {"aria_checked": "true"}
   assert expected_evidence["context"]["route"] == "/cart"
   assert "off-state styling" in variant["validation_approach"]
+
+
+def test_registry_describes_unsaved_toggle_declared_pressed_case():
+  registry = _read_json(REGISTRY)
+  configurations = {
+    configuration["configuration_id"]: configuration
+    for configuration in registry["seeded_configurations"]
+  }
+  variants = {variant["variant_id"]: variant for variant in registry["variants"]}
+
+  variant = variants["co-sem-073"]
+  expected_evidence = variant["expected_evidence"]
+
+  assert configurations["checkout-co-sem-073"]["status"] == "implemented"
+  assert configurations["checkout-co-sem-073"]["seed_ids"] == ["co-sem-073"]
+  assert variant["profile"] == "checkout-co-sem-073"
+  assert variant["candidate_type"] == "aria-state-mismatch"
+  assert variant["expected_state"]["benchmark_state_ids"] == ["CO-S002"]
+  assert variant["expected_state"]["routes"] == ["/cart"]
+  assert variant["graph_context_needed"] == "not_required"
+  assert variant["mutation_targets"] == [
+    {
+      "subject": "checkout.cart.saveCart",
+      "mutation_property": "aria_pressed",
+    }
+  ]
+  assert expected_evidence["bucket"] == "buttons"
+  assert expected_evidence["selector_hint"] == '[data-testid="save-cart-toggle"]'
+  assert expected_evidence["primary_evidence_key"] == "aria_state"
+  assert expected_evidence["attributes"] == {
+    "tag": "button",
+    "text": "Save cart",
+    "accessible_name": "Save cart",
+  }
+  assert expected_evidence["state_attributes"] == {"aria_pressed": "true"}
+  assert expected_evidence["context"]["route"] == "/cart"
+  assert "inactive styling" in variant["validation_approach"]
 
 
 def test_registry_describes_enabled_switch_declared_unchecked_case():

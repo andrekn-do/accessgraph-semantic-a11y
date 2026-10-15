@@ -52,6 +52,7 @@ export const CHECKOUT_BENCHMARK_SEEDS = Object.freeze({
   cartDeliveryEstimateCollapsedDeclaredExpanded: "co-sem-069",
   cartGiftReceiptEnabledDeclaredUnchecked: "co-sem-070",
   cartGiftReceiptDisabledDeclaredChecked: "co-sem-071",
+  cartSaveCartInactiveDeclaredPressed: "co-sem-073",
   reviewDeskLampLineTotalQuantityHeader: "co-sem-074",
   reviewDeskLampQuantityLineTotalHeader: "co-sem-075",
   addressEmailErrorZipCodeRequired: "co-sem-076",
