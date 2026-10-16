@@ -1,0 +1,323 @@
+from __future__ import annotations
+
+import asyncio
+import json
+from pathlib import Path
+from urllib.parse import urlsplit
+
+import pytest
+
+from scripts.benchmarks.booking.runner import (
+  BOOKING_CLEAN_PROFILE,
+  BOOKING_PROFILE_GLOBAL,
+  open_booking_run,
+)
+from scripts.benchmarks.booking.spa_process import open_booking_spa
+from src.analysis.candidates.run_reader import load_run_artifacts
+from src.crawler.crawl.entrypoint import CrawlConfig, run_crawl
+from src.crawler.evidence.accessibility_context_schema import (
+  FORBIDDEN_EVIDENCE_KEYS,
+)
+from src.crawler.state.focused_run import FocusedRunRecorder, FocusedStateSpec
+
+
+PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
+SEMANTIC_JUDGMENT_KEYS = {
+  *(key.casefold() for key in FORBIDDEN_EVIDENCE_KEYS),
+  "candidate_type",
+  "confirmation",
+  "expected_violation",
+  "expectedviolation",
+  "llm_result",
+  "taxonomy",
+  "violations",
+}
+SEMANTIC_OUTPUT_NAMES = {
+  "candidates",
+  "confirmations",
+  "evaluation",
+  "reports",
+}
+
+
+@pytest.fixture(scope="module")
+def booking_spa():
+  with open_booking_spa() as server:
+    yield server
+
+
+@pytest.fixture(scope="module")
+def booking_browser():
+  playwright = pytest.importorskip("playwright.async_api")
+  loop = asyncio.new_event_loop()
+  manager = None
+  browser = None
+  try:
+    manager = loop.run_until_complete(playwright.async_playwright().start())
+    browser = loop.run_until_complete(manager.chromium.launch(headless=True))
+  except Exception as exc:
+    if manager is not None:
+      loop.run_until_complete(manager.stop())
+    loop.close()
+    pytest.skip(f"Playwright Chromium is unavailable: {exc}")
+
+  try:
+    yield loop, browser
+  finally:
+    loop.run_until_complete(browser.close())
+    loop.run_until_complete(manager.stop())
+    loop.close()
+
+
+def _run_async(booking_browser, coroutine):
+  loop, _ = booking_browser
+  return loop.run_until_complete(coroutine)
+
+
+def _read_json(path: Path):
+  return json.loads(path.read_text(encoding="utf-8"))
+
+
+def _json_keys(value) -> set[str]:
+  if isinstance(value, dict):
+    keys = {str(key).casefold() for key in value}
+    for child in value.values():
+      keys.update(_json_keys(child))
+    return keys
+  if isinstance(value, list):
+    keys: set[str] = set()
+    for child in value:
+      keys.update(_json_keys(child))
+    return keys
+  return set()
+
+
+def _assert_neutral_state_artifacts(
+  run_dir: Path,
+  state_id: str,
+  *,
+  dom_marker: str | None = None,
+) -> tuple[dict, dict]:
+  state_dir = run_dir / "states" / state_id
+  dom_path = state_dir / "dom.html"
+  screenshot_path = state_dir / "screenshot.png"
+  metadata_path = state_dir / "metadata.json"
+  context_path = state_dir / "accessibility_context.json"
+
+  dom = dom_path.read_text(encoding="utf-8")
+  assert dom.strip()
+  if dom_marker is not None:
+    assert dom_marker in dom
+
+  assert screenshot_path.stat().st_size > len(PNG_SIGNATURE)
+  assert screenshot_path.read_bytes()[: len(PNG_SIGNATURE)] == PNG_SIGNATURE
+
+  metadata = _read_json(metadata_path)
+  assert metadata["state_id"] == state_id
+  assert metadata["html_hash"]
+  assert metadata["dom_identity_hash"]
+
+  context = _read_json(context_path)
+  assert context["schema_version"] == "1"
+  assert SEMANTIC_JUDGMENT_KEYS.isdisjoint(_json_keys(context))
+
+  aria_path = state_dir / "aria_snapshot.json"
+  if aria_path.exists():
+    assert isinstance(_read_json(aria_path), dict)
+  else:
+    assert metadata["aria_snapshot"]["status"] == "error"
+
+  assert not (state_dir / "semantic_elements.json").exists()
+  return metadata, context
+
+
+def _assert_no_semantic_outputs(run_dir: Path) -> None:
+  assert SEMANTIC_OUTPUT_NAMES.isdisjoint(
+    path.name for path in run_dir.iterdir()
+  )
+
+
+def test_prepared_review_supports_neutral_focused_acquisition(
+  booking_spa,
+  booking_browser,
+  tmp_path,
+):
+  async def verify():
+    _, browser = booking_browser
+    run_dir = tmp_path / "focused"
+
+    async with open_booking_run(
+      browser,
+      base_url=booking_spa.base_url,
+      profile=BOOKING_CLEAN_PROFILE,
+      target_state="review",
+    ) as run:
+      assert urlsplit(run.page.url).path == "/review"
+      assert await run.page.get_by_role(
+        "heading",
+        name="Review appointment",
+        level=1,
+        exact=True,
+      ).is_visible()
+      assert await run.page.evaluate(
+        f"window[{json.dumps(BOOKING_PROFILE_GLOBAL)}]"
+      ) == BOOKING_CLEAN_PROFILE
+
+      recorder = FocusedRunRecorder(
+        run_dir=run_dir,
+        app_name="booking-scheduler",
+        benchmark_name="booking-clean-integration",
+        source_script="tests/test_booking_accessgraph_integration.py",
+      )
+      record = await recorder.capture_page_state(
+        run.page,
+        FocusedStateSpec(
+          benchmark_state_id="booking-review",
+          focused_state_name="review",
+          action_path=["prepare Review with the Booking functional-state runner"],
+          key_validated_selectors=[
+            '[data-testid="route-review"]',
+            '[data-testid="review-only-note"]',
+          ],
+        ),
+      )
+      manifest = recorder.write_run_artifacts()
+
+    persisted_manifest = _read_json(run_dir / "run_metadata.json")
+    expected_stable_manifest = {
+      "acquisition_method": "focused_scripted",
+      "app_name": "booking-scheduler",
+      "benchmark_name": "booking-clean-integration",
+      "source_script": "tests/test_booking_accessgraph_integration.py",
+      "ordinary_crawler_policy_changed": False,
+      "semantic_judgments_included": False,
+      "state_count": 1,
+      "transition_count": 0,
+    }
+    assert {
+      key: persisted_manifest[key]
+      for key in expected_stable_manifest
+    } == expected_stable_manifest
+    assert {
+      key: manifest[key]
+      for key in expected_stable_manifest
+    } == expected_stable_manifest
+
+    assert record.state_id == "state_0000"
+    assert record.route == "/review"
+    assert manifest["acquisition_method"] == "focused_scripted"
+    assert manifest["state_count"] == 1
+    assert manifest["transition_count"] == 0
+    assert manifest["semantic_judgments_included"] is False
+
+    graph = _read_json(run_dir / "graph.json")
+    transitions = _read_json(run_dir / "transitions.json")
+    assert graph["start_state"] == "state_0000"
+    assert graph["states"] == ["state_0000"]
+    assert graph["edges"] == []
+    assert transitions == []
+
+    metadata, _ = _assert_neutral_state_artifacts(
+      run_dir,
+      "state_0000",
+      dom_marker="Review appointment",
+    )
+    assert metadata["route"] == "/review"
+    assert metadata["parent_state"] is None
+    assert metadata["focused_acquisition"]["method"] == "focused_scripted"
+    assert metadata["focused_acquisition"]["focused_state_name"] == "review"
+
+    loaded = load_run_artifacts(run_dir)
+    assert [state.state_id for state in loaded.states] == ["state_0000"]
+    assert loaded.states[0].metadata["route"] == "/review"
+    _assert_no_semantic_outputs(run_dir)
+
+  _run_async(booking_browser, verify())
+
+
+def test_services_root_supports_bounded_autonomous_crawl(
+  booking_spa,
+  booking_browser,
+  tmp_path,
+):
+  async def verify():
+    _, browser = booking_browser
+    run_dir = tmp_path / "autonomous"
+    start_url = f"{booking_spa.base_url}/services"
+    cfg = CrawlConfig(
+      max_states=4,
+      max_depth=1,
+      max_actions_per_state=3,
+      back_timeout_ms=3_000,
+      traversal_strategy="bfs",
+      scope_policy="same_origin",
+      prioritize_action_candidates=True,
+      enable_tile_screenshots=False,
+      wait_timeout_ms=300,
+    )
+
+    async with open_booking_run(
+      browser,
+      base_url=booking_spa.base_url,
+      profile=BOOKING_CLEAN_PROFILE,
+      target_state="services",
+    ) as run:
+      assert urlsplit(run.page.url).path == "/services"
+      assert await run.page.get_by_role(
+        "heading",
+        name="Select service",
+        level=1,
+        exact=True,
+      ).is_visible()
+      assert await run.page.evaluate(
+        f"window[{json.dumps(BOOKING_PROFILE_GLOBAL)}]"
+      ) == BOOKING_CLEAN_PROFILE
+
+      graph = await run_crawl(run.page, start_url, run_dir, cfg)
+      assert await run.page.evaluate(
+        f"window[{json.dumps(BOOKING_PROFILE_GLOBAL)}]"
+      ) == BOOKING_CLEAN_PROFILE
+
+    graph.save_json(run_dir / "graph.json")
+    graph.save_transitions_json(run_dir / "transitions.json")
+
+    graph_payload = _read_json(run_dir / "graph.json")
+    transitions = _read_json(run_dir / "transitions.json")
+    state_ids = set(graph_payload["states"])
+
+    assert graph_payload["start_state"] == "state_0000"
+    assert len(state_ids) >= 2
+    assert transitions
+    assert graph_payload["edges"] == transitions
+    assert {node["state_id"] for node in graph_payload["nodes"]} == state_ids
+    assert all(edge["from"] in state_ids for edge in transitions)
+    assert all(edge["to"] in state_ids for edge in transitions)
+    assert all(isinstance(edge["action"], dict) for edge in transitions)
+
+    root = next(
+      node
+      for node in graph_payload["nodes"]
+      if node["state_id"] == graph_payload["start_state"]
+    )
+    assert root["route"] == "/services"
+    root_metadata, _ = _assert_neutral_state_artifacts(
+      run_dir,
+      "state_0000",
+      dom_marker="Select service",
+    )
+    assert root_metadata["route"] == "/services"
+
+    child_state_id = next(
+      edge["to"]
+      for edge in transitions
+      if edge["to"] != graph_payload["start_state"]
+    )
+    child_metadata, _ = _assert_neutral_state_artifacts(
+      run_dir,
+      child_state_id,
+    )
+    assert child_metadata["parent_state"] in state_ids
+    assert child_metadata["action_from_parent"]
+    _assert_no_semantic_outputs(run_dir)
+
+  _run_async(booking_browser, verify())
