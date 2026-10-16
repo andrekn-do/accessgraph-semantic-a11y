@@ -224,7 +224,7 @@ def _assemble_seeded_configurations(
         emitted_explicit_ids.add(configuration_id)
       continue
 
-    configuration = _build_normal_seeded_configuration(variant_id)
+    configuration = _build_normal_seeded_configuration(variant)
     configuration_id = str(configuration["configuration_id"])
     if configuration_id in explicit_configuration_ids:
       raise ValueError(f"Synthesized registry configuration_id collides with explicit config: {configuration_id}")
@@ -233,12 +233,13 @@ def _assemble_seeded_configurations(
   return seeded_configurations
 
 
-def _build_normal_seeded_configuration(variant_id: str) -> dict[str, Any]:
+def _build_normal_seeded_configuration(variant: dict[str, Any]) -> dict[str, Any]:
+  variant_id = str(variant["variant_id"])
   return {
     "desired_activation": "benchmark_runner_profile",
     "current_activation_status": "focused_runner_runtime_profile_injection_supported",
-    "description": f"Single-case Checkout profile for implemented dataset case {variant_id}.",
-    "configuration_id": f"checkout-{variant_id}",
+    "description": f"Single-case profile for implemented dataset case {variant_id}.",
+    "configuration_id": variant["profile"],
     "baseline_configuration": "clean",
     "individual_seed_activation_role": "debugging_and_focused_validation",
     "seed_ids": [
@@ -246,7 +247,7 @@ def _build_normal_seeded_configuration(variant_id: str) -> dict[str, Any]:
     ],
     "intended_use": "implemented_dataset_case_not_accepted",
     "preserves_workflow_routes": True,
-    "app": "checkout-flow",
+    "app": variant["app"],
     "status": "implemented",
     "planned_seed_count": 1,
   }

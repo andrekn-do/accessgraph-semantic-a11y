@@ -115,12 +115,17 @@ def _manifest() -> dict:
   return json.loads(REGISTRY.read_text(encoding="utf-8"))
 
 
-def _normal_configuration(variant_id: str) -> dict:
+def _normal_configuration(
+  variant_id: str,
+  *,
+  app: str = "checkout-flow",
+  profile: str | None = None,
+) -> dict:
   return {
     "desired_activation": "benchmark_runner_profile",
     "current_activation_status": "focused_runner_runtime_profile_injection_supported",
-    "description": f"Single-case Checkout profile for implemented dataset case {variant_id}.",
-    "configuration_id": f"checkout-{variant_id}",
+    "description": f"Single-case profile for implemented dataset case {variant_id}.",
+    "configuration_id": profile if profile is not None else f"checkout-{variant_id}",
     "baseline_configuration": "clean",
     "individual_seed_activation_role": "debugging_and_focused_validation",
     "seed_ids": [
@@ -128,7 +133,7 @@ def _normal_configuration(variant_id: str) -> dict:
     ],
     "intended_use": "implemented_dataset_case_not_accepted",
     "preserves_workflow_routes": True,
-    "app": "checkout-flow",
+    "app": app,
     "status": "implemented",
     "planned_seed_count": 1,
   }
@@ -233,6 +238,55 @@ def test_registry_loader_synthesizes_only_ordinary_single_case_configurations():
     assert len(seed_ids) == 1
     assert seed_ids[0] not in EXPLICIT_SEED_IDS
     assert configuration == _normal_configuration(seed_ids[0])
+
+
+def test_registry_loader_derives_normal_configuration_from_variant_metadata(tmp_path):
+  manifest = tmp_path / "benchmark-case-registry.json"
+  family_dir = tmp_path / "families"
+  family_dir.mkdir()
+  variant = {
+    "variant_id": "bs-sem-999",
+    "candidate_type": "button-label-mismatch",
+    "app": "booking-scheduler",
+    "profile": "booking-bs-sem-999",
+    "baseline_behavior": "The booking action has a descriptive label.",
+    "seeded_behavior": "The booking action has a mismatched label.",
+    "expected_evidence": {
+      "bucket": "buttons",
+      "selector_hint": "[data-testid=\"booking-action\"]",
+    },
+  }
+  manifest.write_text(
+    json.dumps(
+      {
+        "family_files": ["families/button-label-mismatch.json"],
+        "explicit_seeded_configurations": [],
+      }
+    ),
+    encoding="utf-8",
+  )
+  (family_dir / "button-label-mismatch.json").write_text(
+    json.dumps(
+      {
+        "candidate_type": "button-label-mismatch",
+        "variants": [variant],
+      }
+    ),
+    encoding="utf-8",
+  )
+
+  registry = load_benchmark_registry(manifest)
+
+  assert registry["variants"] == [variant]
+  assert registry["variants"][0]["expected_evidence"] == variant["expected_evidence"]
+  assert registry["seeded_configurations"] == [
+    _normal_configuration(
+      "bs-sem-999",
+      app="booking-scheduler",
+      profile="booking-bs-sem-999",
+    )
+  ]
+  assert "Checkout" not in registry["seeded_configurations"][0]["description"]
 
 
 def test_registry_loader_does_not_synthesize_explicitly_owned_seeds():
