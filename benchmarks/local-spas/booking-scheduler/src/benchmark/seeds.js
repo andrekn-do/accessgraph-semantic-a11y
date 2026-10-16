@@ -1,0 +1,37 @@
+export const BOOKING_BENCHMARK_SEED_IDS = Object.freeze([]);
+
+export function resolveBookingSeedIds(
+  requestedSeedIds,
+  knownSeedIds = BOOKING_BENCHMARK_SEED_IDS,
+) {
+  validateSeedIdList(knownSeedIds, "Booking seed catalogue");
+  validateSeedIdList(requestedSeedIds, "Booking profile seed list");
+
+  const knownSeeds = new Set(knownSeedIds);
+  for (const seedId of requestedSeedIds) {
+    if (!knownSeeds.has(seedId)) {
+      throw new Error(`Unknown Booking benchmark seed: ${seedId}`);
+    }
+  }
+
+  return Object.freeze([...requestedSeedIds]);
+}
+
+function validateSeedIdList(seedIds, label) {
+  if (!Array.isArray(seedIds)) {
+    throw new Error(`${label} must be an array.`);
+  }
+
+  const seenSeedIds = new Set();
+  for (const seedId of seedIds) {
+    if (typeof seedId !== "string" || seedId.length === 0) {
+      throw new Error(`${label} contains an invalid seed ID.`);
+    }
+
+    if (seenSeedIds.has(seedId)) {
+      throw new Error(`${label} contains duplicate seed ID: ${seedId}`);
+    }
+
+    seenSeedIds.add(seedId);
+  }
+}

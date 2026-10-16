@@ -1,4 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { resolveBookingEffects } from "./benchmark/effects.js";
+import { resolveBookingProfile } from "./benchmark/profiles.js";
 import { AppHeader } from "./components/AppHeader.jsx";
 import { ConfirmationPage } from "./components/ConfirmationPage.jsx";
 import { DetailsPage } from "./components/DetailsPage.jsx";
@@ -78,6 +80,10 @@ export default function App() {
   const [appState, setAppState] = useState(getInitialAppState);
   const routeHeadingRef = useRef(null);
   const hasMountedRef = useRef(false);
+  const benchmarkEffects = useMemo(
+    () => resolveBookingEffects(resolveBookingProfile()),
+    [],
+  );
 
   const routeId = getRouteId(appState.currentPath);
   const pageTitle = getPageTitle(routeId);
@@ -92,6 +98,8 @@ export default function App() {
   );
   const hasSelectedBooking = hasCompleteBookingSelection(appState);
   const stepStates = getBookingProgressSteps(appState, routeId);
+
+  void benchmarkEffects;
 
   useEffect(() => {
     function handlePopState() {

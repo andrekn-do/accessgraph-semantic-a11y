@@ -1,0 +1,442 @@
+from __future__ import annotations
+
+import json
+import subprocess
+from functools import lru_cache
+from pathlib import Path
+
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+BOOKING_SRC = (
+  REPO_ROOT / "benchmarks" / "local-spas" / "booking-scheduler" / "src"
+)
+BOOKING_BENCHMARK_SRC = BOOKING_SRC / "benchmark"
+
+
+def test_booking_subject_catalogue_is_unique_and_app_local():
+  runtime = _scaffolding_runtime()
+
+  assert runtime["subjectCount"] > 0
+  assert runtime["subjectCount"] == runtime["uniqueSubjectCount"]
+  assert runtime["allSubjectsBookingLocal"] is True
+  assert runtime["subjectLookups"] == {
+    "detailsEmail": "booking.details.email",
+    "reviewCancellation": "booking.review.cancellationLink",
+    "schedule0900": "booking.schedule.slot.0900",
+    "unknown": None,
+  }
+
+
+def test_booking_production_catalogues_contain_only_clean_profile():
+  runtime = _scaffolding_runtime()
+
+  assert runtime["production"] == {
+    "cleanProfile": "booking-clean",
+    "effectCount": 0,
+    "mutationProfileCount": 0,
+    "profileCount": 1,
+    "seedCount": 0,
+  }
+
+
+def test_booking_baseline_and_clean_profiles_resolve_no_effects():
+  runtime = _scaffolding_runtime()
+
+  assert runtime["baseline"] == {
+    "clean": {"effects": {}, "seedIds": []},
+    "empty": {"effects": {}, "seedIds": []},
+    "null": {"effects": {}, "seedIds": []},
+    "undefined": {"effects": {}, "seedIds": []},
+  }
+
+
+def test_booking_profile_global_resolves_clean_and_rejects_unknown_values():
+  configured = _scaffolding_runtime()["configuredGlobal"]
+
+  assert configured["clean"] == []
+  assert configured["unknown"]["ok"] is False
+  assert "booking-does-not-exist" in configured["unknown"]["message"]
+
+
+def test_booking_synthetic_label_profile_targets_one_subject_property():
+  runtime = _scaffolding_runtime()
+
+  assert runtime["label"] == {
+    "effects": {
+      "booking.review.cancellationLink": {
+        "visibleText": "Synthetic replacement",
+      },
+    },
+    "exactValue": "Synthetic replacement",
+    "seedIds": ["booking-test-seed-label"],
+    "unrelatedValue": None,
+  }
+
+
+def test_booking_synthetic_profiles_are_isolated():
+  runtime = _scaffolding_runtime()
+
+  assert runtime["state"] == {
+    "effects": {
+      "booking.progress.review": {
+        "ariaCurrent": "step",
+      },
+    },
+    "labelValue": None,
+    "seedIds": ["booking-test-seed-state"],
+    "stateValue": "step",
+  }
+  assert runtime["label"]["effects"].get("booking.progress.review") is None
+
+
+def test_booking_synthetic_multiple_seed_profile_combines_only_its_effects():
+  runtime = _scaffolding_runtime()
+
+  assert runtime["multiple"] == {
+    "effects": {
+      "booking.details.email": {
+        "accessibleName": "Synthetic email",
+      },
+      "booking.review.cancellationLink": {
+        "visibleText": "Synthetic replacement",
+      },
+    },
+    "seedIds": [
+      "booking-test-seed-label",
+      "booking-test-seed-secondary",
+    ],
+    "stateValue": None,
+  }
+
+
+def test_booking_unknown_profile_and_seed_fail_explicitly():
+  failures = _scaffolding_runtime()["failures"]
+
+  assert failures["unknownProfile"]["ok"] is False
+  assert "booking-does-not-exist" in failures["unknownProfile"]["message"]
+  assert failures["unknownSeed"]["ok"] is False
+  assert "booking-test-seed-missing" in failures["unknownSeed"]["message"]
+
+
+def test_booking_unknown_subject_and_malformed_effect_fail_explicitly():
+  failures = _scaffolding_runtime()["failures"]
+
+  assert failures["unknownSubject"]["ok"] is False
+  assert "booking.subject.doesNotExist" in failures["unknownSubject"]["message"]
+  assert failures["malformedEffect"]["ok"] is False
+  assert "property" in failures["malformedEffect"]["message"]
+
+
+def test_booking_duplicate_subject_property_ownership_fails_explicitly():
+  duplicate = _scaffolding_runtime()["failures"]["duplicateEffect"]
+
+  assert duplicate["ok"] is False
+  assert "booking.review.cancellationLink.visibleText" in duplicate["message"]
+
+
+def test_booking_app_resolves_profile_and_effects_once_at_startup():
+  app_source = (BOOKING_SRC / "App.jsx").read_text(encoding="utf-8")
+
+  assert "resolveBookingProfile()" in app_source
+  assert "resolveBookingEffects(resolveBookingProfile())" in app_source
+  assert "const benchmarkEffects = useMemo" in app_source
+  assert "window.location.pathname" not in (
+    BOOKING_BENCHMARK_SRC / "effects.js"
+  ).read_text(encoding="utf-8")
+  assert "window.location.pathname" not in (
+    BOOKING_BENCHMARK_SRC / "profiles.js"
+  ).read_text(encoding="utf-8")
+
+
+def test_booking_runtime_has_no_case_or_taxonomy_coupling():
+  source_text = "\n".join(
+    path.read_text(encoding="utf-8")
+    for path in BOOKING_BENCHMARK_SRC.glob("*.js")
+  )
+  blocked_tokens = (
+    "bs-sem-",
+    "co-sem-",
+    "tm-sem-",
+    "image-alt-not-descriptive",
+    "video-captions-inaccurate",
+    "lang-mismatch",
+    "language-of-parts-mismatch",
+    "link-text-mismatch",
+    "button-label-mismatch",
+    "form-label-mismatch",
+    "widget-label-purpose-mismatch",
+    "heading-not-descriptive",
+    "landmark-purpose-mismatch",
+    "page-title-not-descriptive",
+    "autocomplete-purpose-mismatch",
+    "aria-state-mismatch",
+    "table-header-association-mismatch",
+    "error-message-mismatch",
+    "candidate",
+    "violation",
+    "taxonomy",
+    "expectedViolation",
+    "checkout",
+    "task-manager",
+    "taskManager",
+    "__ACCESSGRAPH_CHECKOUT_PROFILE__",
+  )
+
+  for token in blocked_tokens:
+    assert token not in source_text
+
+
+@lru_cache(maxsize=1)
+def _scaffolding_runtime() -> dict[str, object]:
+  script = r"""
+    import {
+      BOOKING_EFFECTS,
+      getBookingEffect,
+      resolveBookingEffects,
+    } from "./benchmarks/local-spas/booking-scheduler/src/benchmark/effects.js";
+    import {
+      BOOKING_CLEAN_PROFILE,
+      BOOKING_PROFILE_GLOBAL,
+      BOOKING_PROFILES,
+      resolveBookingProfile,
+    } from "./benchmarks/local-spas/booking-scheduler/src/benchmark/profiles.js";
+    import {
+      BOOKING_BENCHMARK_SEED_IDS,
+    } from "./benchmarks/local-spas/booking-scheduler/src/benchmark/seeds.js";
+    import {
+      BOOKING_SUBJECT_LIST,
+      BOOKING_SUBJECTS,
+      getBookingSubject,
+    } from "./benchmarks/local-spas/booking-scheduler/src/benchmark/subjects.js";
+
+    const syntheticSeedIds = Object.freeze([
+      "booking-test-seed-label",
+      "booking-test-seed-state",
+      "booking-test-seed-secondary",
+    ]);
+    const syntheticProfiles = Object.freeze({
+      "booking-test-profile-label": Object.freeze([
+        "booking-test-seed-label",
+      ]),
+      "booking-test-profile-state": Object.freeze([
+        "booking-test-seed-state",
+      ]),
+      "booking-test-profile-multiple": Object.freeze([
+        "booking-test-seed-label",
+        "booking-test-seed-secondary",
+      ]),
+    });
+    const syntheticEffects = Object.freeze([
+      Object.freeze({
+        seedId: "booking-test-seed-label",
+        subjectId: BOOKING_SUBJECTS.review.cancellationLink.id,
+        property: "visibleText",
+        value: "Synthetic replacement",
+      }),
+      Object.freeze({
+        seedId: "booking-test-seed-state",
+        subjectId: BOOKING_SUBJECTS.progress.review.id,
+        property: "ariaCurrent",
+        value: "step",
+      }),
+      Object.freeze({
+        seedId: "booking-test-seed-secondary",
+        subjectId: BOOKING_SUBJECTS.details.email.id,
+        property: "accessibleName",
+        value: "Synthetic email",
+      }),
+    ]);
+
+    function resolveSynthetic(profileId) {
+      const seedIds = resolveBookingProfile(
+        profileId,
+        syntheticProfiles,
+        syntheticSeedIds,
+      );
+      return {
+        seedIds,
+        effects: resolveBookingEffects(
+          seedIds,
+          syntheticEffects,
+          BOOKING_SUBJECT_LIST,
+          syntheticSeedIds,
+        ),
+      };
+    }
+
+    function resolveProduction(profileId) {
+      const seedIds = resolveBookingProfile(profileId);
+      return {
+        seedIds,
+        effects: resolveBookingEffects(seedIds),
+      };
+    }
+
+    function attempt(callback) {
+      try {
+        return { ok: true, value: callback() };
+      } catch (error) {
+        return { ok: false, message: error.message };
+      }
+    }
+
+    const label = resolveSynthetic("booking-test-profile-label");
+    const state = resolveSynthetic("booking-test-profile-state");
+    const multiple = resolveSynthetic("booking-test-profile-multiple");
+    const duplicateEffects = [
+      syntheticEffects[0],
+      {
+        seedId: "booking-test-seed-secondary",
+        subjectId: BOOKING_SUBJECTS.review.cancellationLink.id,
+        property: "visibleText",
+        value: "Conflicting replacement",
+      },
+    ];
+    globalThis.window = {
+      [BOOKING_PROFILE_GLOBAL]: BOOKING_CLEAN_PROFILE,
+    };
+    const configuredClean = resolveBookingProfile();
+    globalThis.window = {
+      [BOOKING_PROFILE_GLOBAL]: "booking-does-not-exist",
+    };
+    const configuredUnknown = attempt(() => resolveBookingProfile());
+    delete globalThis.window;
+
+    const output = {
+      subjectCount: BOOKING_SUBJECT_LIST.length,
+      uniqueSubjectCount: new Set(
+        BOOKING_SUBJECT_LIST.map((subject) => subject.id),
+      ).size,
+      allSubjectsBookingLocal: BOOKING_SUBJECT_LIST.every((subject) =>
+        subject.id.startsWith("booking.")
+      ),
+      subjectLookups: {
+        detailsEmail: getBookingSubject("booking.details.email")?.id ?? null,
+        reviewCancellation:
+          getBookingSubject("booking.review.cancellationLink")?.id ?? null,
+        schedule0900:
+          getBookingSubject("booking.schedule.slot.0900")?.id ?? null,
+        unknown: getBookingSubject("booking.unknown")?.id ?? null,
+      },
+      production: {
+        cleanProfile: BOOKING_CLEAN_PROFILE,
+        profileCount: Object.keys(BOOKING_PROFILES).length,
+        mutationProfileCount: Object.keys(BOOKING_PROFILES).filter(
+          (profileId) => profileId !== BOOKING_CLEAN_PROFILE,
+        ).length,
+        seedCount: BOOKING_BENCHMARK_SEED_IDS.length,
+        effectCount: BOOKING_EFFECTS.length,
+      },
+      baseline: {
+        undefined: resolveProduction(undefined),
+        null: resolveProduction(null),
+        empty: resolveProduction(""),
+        clean: resolveProduction(BOOKING_CLEAN_PROFILE),
+      },
+      configuredGlobal: {
+        clean: configuredClean,
+        unknown: configuredUnknown,
+      },
+      label: {
+        ...label,
+        exactValue: getBookingEffect(
+          label.effects,
+          BOOKING_SUBJECTS.review.cancellationLink.id,
+          "visibleText",
+        ) ?? null,
+        unrelatedValue: getBookingEffect(
+          label.effects,
+          BOOKING_SUBJECTS.details.email.id,
+          "accessibleName",
+        ) ?? null,
+      },
+      state: {
+        ...state,
+        stateValue: getBookingEffect(
+          state.effects,
+          BOOKING_SUBJECTS.progress.review.id,
+          "ariaCurrent",
+        ) ?? null,
+        labelValue: getBookingEffect(
+          state.effects,
+          BOOKING_SUBJECTS.review.cancellationLink.id,
+          "visibleText",
+        ) ?? null,
+      },
+      multiple: {
+        ...multiple,
+        stateValue: getBookingEffect(
+          multiple.effects,
+          BOOKING_SUBJECTS.progress.review.id,
+          "ariaCurrent",
+        ) ?? null,
+      },
+      failures: {
+        unknownProfile: attempt(() =>
+          resolveBookingProfile(
+            "booking-does-not-exist",
+            syntheticProfiles,
+            syntheticSeedIds,
+          )
+        ),
+        unknownSeed: attempt(() =>
+          resolveBookingProfile(
+            "booking-test-profile-unknown-seed",
+            {
+              "booking-test-profile-unknown-seed": [
+                "booking-test-seed-missing",
+              ],
+            },
+            syntheticSeedIds,
+          )
+        ),
+        unknownSubject: attempt(() =>
+          resolveBookingEffects(
+            ["booking-test-seed-label"],
+            [{
+              seedId: "booking-test-seed-label",
+              subjectId: "booking.subject.doesNotExist",
+              property: "visibleText",
+              value: "Synthetic replacement",
+            }],
+            BOOKING_SUBJECT_LIST,
+            syntheticSeedIds,
+          )
+        ),
+        malformedEffect: attempt(() =>
+          resolveBookingEffects(
+            ["booking-test-seed-label"],
+            [{
+              seedId: "booking-test-seed-label",
+              subjectId: BOOKING_SUBJECTS.review.cancellationLink.id,
+              value: "Synthetic replacement",
+            }],
+            BOOKING_SUBJECT_LIST,
+            syntheticSeedIds,
+          )
+        ),
+        duplicateEffect: attempt(() =>
+          resolveBookingEffects(
+            [
+              "booking-test-seed-label",
+              "booking-test-seed-secondary",
+            ],
+            duplicateEffects,
+            BOOKING_SUBJECT_LIST,
+            syntheticSeedIds,
+          )
+        ),
+      },
+    };
+
+    console.log(JSON.stringify(output));
+  """
+  completed = subprocess.run(
+    ["node", "--input-type=module", "-e", script],
+    cwd=REPO_ROOT,
+    text=True,
+    capture_output=True,
+    check=False,
+  )
+  assert completed.returncode == 0, completed.stderr
+  return json.loads(completed.stdout)

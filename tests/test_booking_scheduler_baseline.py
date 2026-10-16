@@ -933,20 +933,29 @@ def test_booking_confirmation_help_links_preserve_confirmed_snapshot():
   asyncio.run(_with_booking_page(run))
 
 
-def test_booking_runtime_has_no_controlled_case_wiring():
+def test_booking_runtime_scaffolding_has_no_production_mutations():
   source_files = list((BOOKING_DIR / "src").rglob("*.js"))
   source_files.extend((BOOKING_DIR / "src").rglob("*.jsx"))
   source_text = "\n".join(path.read_text(encoding="utf-8") for path in source_files)
 
   blocked_tokens = (
     "bs-sem-",
+    "co-sem-",
+    "tm-sem-",
     "semanticVariants",
     "activeSemanticSeeds",
     "semanticSeed",
-    "seedId",
-    "profileId",
   )
   for token in blocked_tokens:
     assert token not in source_text
 
+  benchmark_dir = BOOKING_DIR / "src" / "benchmark"
+  assert {path.name for path in benchmark_dir.glob("*.js")} == {
+    "effects.js",
+    "profiles.js",
+    "seeds.js",
+    "subjects.js",
+  }
+  assert "__ACCESSGRAPH_BOOKING_PROFILE__" in source_text
+  assert "booking-clean" in source_text
   assert not (BOOKING_DIR / "src" / "utils" / "semanticVariants.js").exists()

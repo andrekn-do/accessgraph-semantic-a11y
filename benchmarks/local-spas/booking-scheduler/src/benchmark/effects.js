@@ -1,0 +1,113 @@
+import {
+  BOOKING_BENCHMARK_SEED_IDS,
+  resolveBookingSeedIds,
+} from "./seeds.js";
+import { BOOKING_SUBJECT_LIST } from "./subjects.js";
+
+export const BOOKING_EFFECTS = Object.freeze([]);
+
+export function resolveBookingEffects(
+  seedIds,
+  effects = BOOKING_EFFECTS,
+  subjects = BOOKING_SUBJECT_LIST,
+  knownSeedIds = BOOKING_BENCHMARK_SEED_IDS,
+) {
+  const activeSeedIds = resolveBookingSeedIds(seedIds, knownSeedIds);
+  const knownSeeds = new Set(knownSeedIds);
+  const knownSubjects = getKnownSubjectIds(subjects);
+
+  if (!Array.isArray(effects)) {
+    throw new Error("Booking effect catalogue must be an array.");
+  }
+
+  effects.forEach((effect, index) =>
+    validateEffect(effect, index, knownSeeds, knownSubjects),
+  );
+
+  const activeSeeds = new Set(activeSeedIds);
+  const resolvedEffects = {};
+  const claimedProperties = new Set();
+
+  for (const effect of effects) {
+    if (!activeSeeds.has(effect.seedId)) {
+      continue;
+    }
+
+    const claimKey = `${effect.subjectId}\u0000${effect.property}`;
+    if (claimedProperties.has(claimKey)) {
+      throw new Error(
+        `Duplicate Booking effect for ${effect.subjectId}.${effect.property}`,
+      );
+    }
+
+    claimedProperties.add(claimKey);
+    resolvedEffects[effect.subjectId] ??= {};
+    resolvedEffects[effect.subjectId][effect.property] = effect.value;
+  }
+
+  for (const subjectEffects of Object.values(resolvedEffects)) {
+    Object.freeze(subjectEffects);
+  }
+
+  return Object.freeze(resolvedEffects);
+}
+
+export function getBookingEffect(resolvedEffects, subjectId, property) {
+  return resolvedEffects[subjectId]?.[property];
+}
+
+function getKnownSubjectIds(subjects) {
+  if (!Array.isArray(subjects)) {
+    throw new Error("Booking subject catalogue must be an array.");
+  }
+
+  const subjectIds = new Set();
+  for (const item of subjects) {
+    if (
+      !item ||
+      typeof item !== "object" ||
+      typeof item.id !== "string" ||
+      item.id.length === 0
+    ) {
+      throw new Error("Booking subject catalogue contains an invalid subject.");
+    }
+
+    if (subjectIds.has(item.id)) {
+      throw new Error(`Duplicate Booking subject ID: ${item.id}`);
+    }
+
+    subjectIds.add(item.id);
+  }
+
+  return subjectIds;
+}
+
+function validateEffect(effect, index, knownSeeds, knownSubjects) {
+  if (!effect || typeof effect !== "object" || Array.isArray(effect)) {
+    throw new Error(`Booking effect at index ${index} must be an object.`);
+  }
+
+  for (const field of ["seedId", "subjectId", "property"]) {
+    if (typeof effect[field] !== "string" || effect[field].length === 0) {
+      throw new Error(
+        `Booking effect at index ${index} has invalid ${field}.`,
+      );
+    }
+  }
+
+  if (!Object.prototype.hasOwnProperty.call(effect, "value")) {
+    throw new Error(`Booking effect at index ${index} is missing value.`);
+  }
+
+  if (effect.value === undefined) {
+    throw new Error(`Booking effect at index ${index} has undefined value.`);
+  }
+
+  if (!knownSeeds.has(effect.seedId)) {
+    throw new Error(`Unknown Booking benchmark seed: ${effect.seedId}`);
+  }
+
+  if (!knownSubjects.has(effect.subjectId)) {
+    throw new Error(`Unknown Booking subject: ${effect.subjectId}`);
+  }
+}
