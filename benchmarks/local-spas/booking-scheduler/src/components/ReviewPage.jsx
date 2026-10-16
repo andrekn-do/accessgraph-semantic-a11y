@@ -11,6 +11,7 @@ export function ReviewPage({
   customerDetails,
   stepStates,
   onNavigate,
+  onConfirmBooking,
 }) {
   const hasNotes = Boolean(customerDetails.notes);
 
@@ -131,6 +132,15 @@ export function ReviewPage({
             </WorkflowLink>
           </section>
         </div>
+
+        <button
+          type="button"
+          className="primary-action review-confirm-action"
+          data-testid="confirm-booking"
+          onClick={onConfirmBooking}
+        >
+          Confirm booking
+        </button>
       </section>
 
       <aside className="route-aside" aria-label="Current booking summary">

@@ -3,13 +3,15 @@ export const BOOKING_ROUTES = {
   schedule: "/schedule",
   details: "/details",
   review: "/review",
+  confirmation: "/confirmation",
 };
 
 export function normalizeRoute(pathname) {
   if (
     pathname === BOOKING_ROUTES.schedule ||
     pathname === BOOKING_ROUTES.details ||
-    pathname === BOOKING_ROUTES.review
+    pathname === BOOKING_ROUTES.review ||
+    pathname === BOOKING_ROUTES.confirmation
   ) {
     return pathname;
   }
@@ -30,6 +32,10 @@ export function getRouteId(pathname) {
 
   if (route === BOOKING_ROUTES.review) {
     return "review";
+  }
+
+  if (route === BOOKING_ROUTES.confirmation) {
+    return "confirmation";
   }
 
   return "services";

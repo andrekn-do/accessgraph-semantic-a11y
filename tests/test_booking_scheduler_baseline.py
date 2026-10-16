@@ -137,6 +137,11 @@ async def _reach_review(page, base_url: str) -> None:
   await page.wait_for_url("**/review")
 
 
+async def _confirm_booking(page) -> None:
+  await page.locator('[data-testid="confirm-booking"]').click()
+  await page.wait_for_url("**/confirmation")
+
+
 async def _assert_current_progress(page, step_id: str) -> None:
   current_steps = page.locator('[aria-current="step"]')
   assert await current_steps.count() == 1
@@ -667,6 +672,107 @@ def test_booking_review_change_actions_preserve_then_invalidate_dependencies():
       await page.locator('[data-testid="review-customer-full-name"]').inner_text()
       == "Jordan Lee"
     )
+
+  asyncio.run(_with_booking_page(run))
+
+
+def test_booking_confirmation_creates_terminal_snapshot():
+  async def run(page, base_url):
+    await _reach_review(page, base_url)
+
+    confirm_button = page.get_by_role("button", name="Confirm booking")
+    assert await confirm_button.count() == 1
+    await _confirm_booking(page)
+
+    assert await page.title() == "Booking confirmed | Booking Scheduler Benchmark"
+    assert await page.get_by_role("heading", name="Booking confirmed").count() == 1
+    await page.wait_for_function(
+      "document.activeElement === document.querySelector('h1')"
+    )
+    assert await page.locator('[data-testid="confirmation-message"]').is_visible()
+    assert await page.locator('[data-testid="confirmation-reference"]').inner_text() == (
+      "BKG-20260616-0900-CONSULTATION"
+    )
+    assert await page.locator('[data-testid="confirmation-service"]').inner_text() == (
+      "Consultation"
+    )
+    assert await page.locator('[data-testid="confirmation-date"]').inner_text() == (
+      "June 16, 2026"
+    )
+    assert await page.locator('[data-testid="confirmation-time"]').inner_text() == (
+      "09:00"
+    )
+    assert await page.locator(
+      '[data-testid="confirmation-customer-name"]'
+    ).inner_text() == "Jordan Lee"
+    assert await page.locator(
+      '[data-testid="confirmation-customer-email"]'
+    ).inner_text() == "jordan.lee@example.test"
+    assert await page.locator(
+      '[data-testid="confirmation-customer-phone"]'
+    ).inner_text() == "555-0134"
+
+    await _assert_current_progress(page, "confirmation")
+    for step_id in ("services", "schedule", "details", "review"):
+      step = page.locator(f'[data-testid="booking-progress-{step_id}"]')
+      assert await step.get_attribute("data-state") == "completed"
+      assert await step.get_by_role("link").count() == 0
+
+    assert await page.locator('[data-testid="confirm-booking"]').count() == 0
+    assert await page.locator('[data-testid="change-service"]').count() == 0
+    assert await page.locator('[data-testid="change-appointment"]').count() == 0
+    assert await page.locator('[data-testid="edit-details"]').count() == 0
+
+    await page.go_back()
+    await page.wait_for_url("**/confirmation")
+    await _assert_current_progress(page, "confirmation")
+    assert await page.locator('[data-testid="confirmation-reference"]').inner_text() == (
+      "BKG-20260616-0900-CONSULTATION"
+    )
+
+  asyncio.run(_with_booking_page(run))
+
+
+def test_booking_confirmation_guard_and_book_another_reset_history():
+  async def run(page, base_url):
+    await page.goto(f"{base_url}confirmation", wait_until="domcontentloaded")
+    await page.wait_for_url("**/services")
+    assert await page.locator('[data-testid="confirmation-message"]').count() == 0
+    assert "Complete and confirm" in await page.locator(
+      '[data-testid="status-region"]'
+    ).inner_text()
+
+    await _reach_review(page, base_url)
+    await _confirm_booking(page)
+    await page.get_by_role("button", name="Book another appointment").click()
+    await page.wait_for_url("**/services")
+
+    assert await page.locator('input[name="service"]:checked').count() == 0
+    assert await page.locator('[data-testid="summary-service"]').inner_text() == (
+      "No service selected"
+    )
+    assert await page.locator('[data-testid="summary-date"]').inner_text() == (
+      "No date selected"
+    )
+    assert await page.locator('[data-testid="summary-slot"]').inner_text() == (
+      "No time selected"
+    )
+    await _assert_current_progress(page, "services")
+    confirmation_step = page.locator(
+      '[data-testid="booking-progress-confirmation"]'
+    )
+    assert await confirmation_step.get_attribute("data-state") == "unavailable"
+    assert await confirmation_step.get_by_role("link").count() == 0
+
+    await page.go_back()
+    await page.wait_for_url("**/services")
+    assert await page.locator('[data-testid="confirmation-message"]').count() == 0
+    assert await page.locator('input[name="service"]:checked').count() == 0
+
+    await _choose_consultation(page)
+    await _complete_schedule(page)
+    for test_id in ("details-full-name", "details-email", "details-phone"):
+      assert await page.locator(f'[data-testid="{test_id}"]').input_value() == ""
 
   asyncio.run(_with_booking_page(run))
 

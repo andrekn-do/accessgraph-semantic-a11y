@@ -1,7 +1,13 @@
 import { AVAILABILITY, SERVICES } from "../data/fixtures.js";
 import { areCustomerDetailsValid } from "./customerDetails.js";
 
-const BOOKING_STEP_IDS = ["services", "schedule", "details", "review"];
+const BOOKING_STEP_IDS = [
+  "services",
+  "schedule",
+  "details",
+  "review",
+  "confirmation",
+];
 
 export function getServiceById(serviceId) {
   return SERVICES.find((service) => service.id === serviceId) ?? null;
@@ -39,25 +45,57 @@ export function canReachReview(state) {
   );
 }
 
+export function createConfirmedBooking(state) {
+  if (!canReachReview(state)) {
+    return null;
+  }
+
+  const service = getServiceById(state.selectedServiceId);
+
+  if (!service) {
+    return null;
+  }
+
+  return Object.freeze({
+    reference: createBookingReference(state),
+    service: Object.freeze({
+      id: service.id,
+      name: service.name,
+      duration: service.duration,
+    }),
+    date: state.selectedDate,
+    time: state.selectedSlotTime,
+    customer: Object.freeze({
+      fullName: state.customerDetailsDraft.fullName,
+      email: state.customerDetailsDraft.email,
+      phone: state.customerDetailsDraft.phone,
+    }),
+  });
+}
+
 export function getBookingRouteAvailability(state) {
+  const isConfirmed = Boolean(state.confirmedBooking);
   const hasService = Boolean(state.selectedServiceId);
   const hasAppointment = hasCompleteBookingSelection(state);
 
   return {
-    services: true,
-    schedule: hasService,
-    details: hasAppointment,
-    review: canReachReview(state),
+    services: !isConfirmed,
+    schedule: !isConfirmed && hasService,
+    details: !isConfirmed && hasAppointment,
+    review: !isConfirmed && canReachReview(state),
+    confirmation: isConfirmed,
   };
 }
 
 export function getBookingProgressSteps(state, currentStep) {
   const availability = getBookingRouteAvailability(state);
+  const isConfirmed = Boolean(state.confirmedBooking);
   const completed = {
-    services: Boolean(state.selectedServiceId),
-    schedule: hasCompleteBookingSelection(state),
-    details: canReachReview(state),
-    review: false,
+    services: isConfirmed || Boolean(state.selectedServiceId),
+    schedule: isConfirmed || hasCompleteBookingSelection(state),
+    details: isConfirmed || canReachReview(state),
+    review: isConfirmed,
+    confirmation: false,
   };
 
   return BOOKING_STEP_IDS.reduce((stepStates, stepId) => {
@@ -93,4 +131,12 @@ export function formatFixtureDate(date) {
 
 export function formatSlotForTestId(time) {
   return time.replace(":", "");
+}
+
+function createBookingReference(state) {
+  const date = state.selectedDate.replaceAll("-", "");
+  const time = state.selectedSlotTime.replace(":", "");
+  const service = state.selectedServiceId.replace(/^svc-/, "").toUpperCase();
+
+  return `BKG-${date}-${time}-${service}`;
 }

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { AppHeader } from "./components/AppHeader.jsx";
+import { ConfirmationPage } from "./components/ConfirmationPage.jsx";
 import { DetailsPage } from "./components/DetailsPage.jsx";
 import { ReviewPage } from "./components/ReviewPage.jsx";
 import { SchedulePage } from "./components/SchedulePage.jsx";
@@ -12,6 +13,7 @@ import {
 } from "./data/fixtures.js";
 import {
   canReachReview,
+  createConfirmedBooking,
   getAvailabilityForDate,
   getBookingProgressSteps,
   getBookingRouteAvailability,
@@ -33,20 +35,27 @@ const REVIEW_SCHEDULE_GUARD_MESSAGE =
   "Choose a date and available time before reviewing the appointment.";
 const REVIEW_DETAILS_GUARD_MESSAGE =
   "Enter booking details before reviewing the appointment.";
+const CONFIRMATION_GUARD_MESSAGE =
+  "Complete and confirm a booking before viewing confirmation.";
 const SLOT_CLEARED_STATUS = "Selected time cleared because the date changed.";
 
-function getInitialAppState() {
-  const normalizedPath = normalizeRoute(window.location.pathname);
-  const isUnknownPath = window.location.pathname !== normalizedPath;
-  const initialState = {
-    currentPath: normalizedPath,
+function createEmptyAppState(currentPath = BOOKING_ROUTES.services) {
+  return {
+    currentPath,
     selectedServiceId: null,
     selectedDate: "",
     selectedSlotTime: null,
     customerDetailsDraft: createCustomerDetailsDraft(),
     customerDetailsSubmitted: false,
+    confirmedBooking: null,
     statusMessage: "",
   };
+}
+
+function getInitialAppState() {
+  const normalizedPath = normalizeRoute(window.location.pathname);
+  const isUnknownPath = window.location.pathname !== normalizedPath;
+  const initialState = createEmptyAppState(normalizedPath);
   const initialGuard = getRouteGuard(normalizedPath, initialState);
 
   if (isUnknownPath || initialGuard) {
@@ -248,6 +257,31 @@ export default function App() {
     navigateTo(BOOKING_ROUTES.review);
   }
 
+  function handleConfirmBooking() {
+    if (appState.confirmedBooking || !canReachReview(appState)) {
+      return;
+    }
+
+    const confirmedBooking = createConfirmedBooking(appState);
+
+    if (!confirmedBooking) {
+      return;
+    }
+
+    window.history.pushState({}, "", BOOKING_ROUTES.confirmation);
+    setAppState((currentState) => ({
+      ...currentState,
+      currentPath: BOOKING_ROUTES.confirmation,
+      confirmedBooking,
+      statusMessage: "",
+    }));
+  }
+
+  function handleBookAnother() {
+    window.history.replaceState({}, "", BOOKING_ROUTES.services);
+    setAppState(createEmptyAppState());
+  }
+
   return (
     <div className="app-shell" data-testid="booking-scheduler-app">
       <AppHeader />
@@ -260,7 +294,13 @@ export default function App() {
           <p>{getRouteSummary(routeId)}</p>
         </div>
 
-        {routeId === "review" &&
+        {routeId === "confirmation" && appState.confirmedBooking ? (
+          <ConfirmationPage
+            confirmedBooking={appState.confirmedBooking}
+            stepStates={stepStates}
+            onBookAnother={handleBookAnother}
+          />
+        ) : routeId === "review" &&
         selectedService &&
         hasSelectedBooking &&
         canReachReview(appState) ? (
@@ -271,6 +311,7 @@ export default function App() {
             customerDetails={appState.customerDetailsDraft}
             stepStates={stepStates}
             onNavigate={handleWorkflowNavigation}
+            onConfirmBooking={handleConfirmBooking}
           />
         ) : routeId === "details" && selectedService && hasSelectedBooking ? (
           <DetailsPage
@@ -322,6 +363,10 @@ export default function App() {
 }
 
 function getPageTitle(routeId) {
+  if (routeId === "confirmation") {
+    return "Booking confirmed";
+  }
+
   if (routeId === "review") {
     return "Review appointment";
   }
@@ -338,6 +383,10 @@ function getPageTitle(routeId) {
 }
 
 function getRouteSummary(routeId) {
+  if (routeId === "confirmation") {
+    return "View the completed appointment and booking reference.";
+  }
+
   if (routeId === "review") {
     return "Review the selected appointment and submitted customer details.";
   }
@@ -370,6 +419,24 @@ function getDateChangeStatus(date, { clearedSelectedSlot }) {
 }
 
 function getRouteGuard(path, state) {
+  if (state.confirmedBooking) {
+    if (path !== BOOKING_ROUTES.confirmation) {
+      return {
+        path: BOOKING_ROUTES.confirmation,
+        message: "",
+      };
+    }
+
+    return null;
+  }
+
+  if (path === BOOKING_ROUTES.confirmation) {
+    return {
+      path: BOOKING_ROUTES.services,
+      message: CONFIRMATION_GUARD_MESSAGE,
+    };
+  }
+
   const availability = getBookingRouteAvailability(state);
 
   if (path === BOOKING_ROUTES.schedule && !availability.schedule) {

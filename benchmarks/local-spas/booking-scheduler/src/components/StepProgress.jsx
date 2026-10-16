@@ -22,9 +22,19 @@ const BOOKING_STEPS = [
     label: "Review",
     path: BOOKING_ROUTES.review,
   },
+  {
+    id: "confirmation",
+    label: "Confirmation",
+    path: BOOKING_ROUTES.confirmation,
+  },
 ];
 
-export function StepProgress({ currentStep, stepStates, onNavigate }) {
+export function StepProgress({
+  currentStep,
+  stepStates,
+  onNavigate,
+  allowNavigation = true,
+}) {
   return (
     <nav
       className="step-progress"
@@ -38,7 +48,8 @@ export function StepProgress({ currentStep, stepStates, onNavigate }) {
           const stepState = stepStates[step.id];
           const stateLabel = getStateLabel(stepState);
           const isReachable =
-            stepState === "completed" || stepState === "available";
+            allowNavigation &&
+            (stepState === "completed" || stepState === "available");
 
           return (
             <li
