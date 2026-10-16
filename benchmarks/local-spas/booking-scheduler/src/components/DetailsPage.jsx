@@ -4,8 +4,10 @@ import {
   normalizeCustomerDetails,
   validateRequiredCustomerDetails,
 } from "../state/customerDetails.js";
+import { BOOKING_ROUTES } from "../utils/routes.js";
 import { BookingSummary } from "./BookingSummary.jsx";
 import { StepProgress } from "./StepProgress.jsx";
+import { WorkflowLink } from "./WorkflowLink.jsx";
 
 const REQUIRED_FIELD_STATUS = "Enter the required booking details.";
 
@@ -15,6 +17,7 @@ export function DetailsPage({
   selectedSlotTime,
   customerDetails,
   stepStates,
+  onNavigate,
   onCustomerDetailsChange,
   onStatus,
   onValidDetails,
@@ -68,7 +71,20 @@ export function DetailsPage({
   return (
     <div className="route-layout route-layout-with-aside">
       <section className="details-section" aria-labelledby="details-form-heading">
-        <StepProgress currentStep="details" stepStates={stepStates} />
+        <StepProgress
+          currentStep="details"
+          stepStates={stepStates}
+          onNavigate={onNavigate}
+        />
+
+        <WorkflowLink
+          className="workflow-back-link"
+          data-testid="back-to-schedule"
+          to={BOOKING_ROUTES.schedule}
+          onNavigate={onNavigate}
+        >
+          Back to schedule
+        </WorkflowLink>
 
         <div className="section-heading">
           <h2 id="details-form-heading">Customer details</h2>

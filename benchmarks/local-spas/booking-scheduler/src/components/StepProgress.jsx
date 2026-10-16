@@ -1,35 +1,44 @@
+import { BOOKING_ROUTES } from "../utils/routes.js";
+import { WorkflowLink } from "./WorkflowLink.jsx";
+
 const BOOKING_STEPS = [
   {
     id: "services",
     label: "Service",
+    path: BOOKING_ROUTES.services,
   },
   {
     id: "schedule",
     label: "Schedule",
+    path: BOOKING_ROUTES.schedule,
   },
   {
     id: "details",
     label: "Details",
+    path: BOOKING_ROUTES.details,
   },
   {
     id: "review",
     label: "Review",
+    path: BOOKING_ROUTES.review,
   },
 ];
 
-export function StepProgress({ currentStep, stepStates }) {
+export function StepProgress({ currentStep, stepStates, onNavigate }) {
   return (
-    <section
+    <nav
       className="step-progress"
-      aria-labelledby="booking-progress-heading"
+      aria-label="Booking progress"
       data-testid="booking-progress"
     >
-      <h2 id="booking-progress-heading">Booking progress</h2>
+      <h2>Booking progress</h2>
       <ol>
         {BOOKING_STEPS.map((step) => {
           const isCurrent = step.id === currentStep;
           const stepState = stepStates[step.id];
           const stateLabel = getStateLabel(stepState);
+          const isReachable =
+            stepState === "completed" || stepState === "available";
 
           return (
             <li
@@ -39,13 +48,23 @@ export function StepProgress({ currentStep, stepStates }) {
               data-state={stepState}
               data-testid={`booking-progress-${step.id}`}
             >
-              <span className="progress-label">{step.label}</span>
+              {isReachable ? (
+                <WorkflowLink
+                  className="progress-link"
+                  to={step.path}
+                  onNavigate={onNavigate}
+                >
+                  <span className="progress-label">{step.label}</span>
+                </WorkflowLink>
+              ) : (
+                <span className="progress-label">{step.label}</span>
+              )}
               <span className="progress-state">{stateLabel}</span>
             </li>
           );
         })}
       </ol>
-    </section>
+    </nav>
   );
 }
 

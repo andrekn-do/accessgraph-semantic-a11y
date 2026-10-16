@@ -27,6 +27,7 @@ textarea {
 button:focus-visible,
 input:focus-visible,
 textarea:focus-visible,
+a:focus-visible,
 h1:focus-visible {
   outline: 3px solid #245ed8;
   outline-offset: 3px;
@@ -175,6 +176,10 @@ p {
   background: #e9f4f3;
 }
 
+.progress-step.is-unavailable {
+  background: #f2f4f3;
+}
+
 .progress-label,
 .progress-state {
   display: block;
@@ -184,6 +189,16 @@ p {
   margin-bottom: 4px;
   color: #1f2528;
   font-weight: 800;
+}
+
+.progress-link {
+  color: #174f59;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+.progress-link .progress-label {
+  color: inherit;
 }
 
 .progress-state {
@@ -273,6 +288,23 @@ p {
   border-color: #bbc5c1;
   color: #657174;
   background: #e9eeec;
+}
+
+.workflow-back-link,
+.review-edit-link {
+  display: inline-block;
+  color: #174f59;
+  font-weight: 800;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+.workflow-back-link {
+  margin-bottom: 14px;
+}
+
+.review-edit-link {
+  margin-top: 14px;
 }
 
 .date-field {

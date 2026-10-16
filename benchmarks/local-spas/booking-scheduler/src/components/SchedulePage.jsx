@@ -1,8 +1,10 @@
 import { ALTERNATE_FIXTURE_DATE, FIXTURE_DATE } from "../data/fixtures.js";
 import { formatFixtureDate } from "../state/bookingStore.js";
+import { BOOKING_ROUTES } from "../utils/routes.js";
 import { BookingSummary } from "./BookingSummary.jsx";
 import { SlotList } from "./SlotList.jsx";
 import { StepProgress } from "./StepProgress.jsx";
+import { WorkflowLink } from "./WorkflowLink.jsx";
 
 export function SchedulePage({
   selectedService,
@@ -10,6 +12,7 @@ export function SchedulePage({
   selectedSlotTime,
   slots,
   stepStates,
+  onNavigate,
   onDateChange,
   onSelectSlot,
   onContinueToDetails,
@@ -29,7 +32,20 @@ export function SchedulePage({
   return (
     <div className="route-layout route-layout-with-aside">
       <section className="schedule-section" aria-labelledby="schedule-heading">
-        <StepProgress currentStep="schedule" stepStates={stepStates} />
+        <StepProgress
+          currentStep="schedule"
+          stepStates={stepStates}
+          onNavigate={onNavigate}
+        />
+
+        <WorkflowLink
+          className="workflow-back-link"
+          data-testid="back-to-services"
+          to={BOOKING_ROUTES.services}
+          onNavigate={onNavigate}
+        >
+          Back to services
+        </WorkflowLink>
 
         <div className="section-heading">
           <h2 id="schedule-heading">Choose a date and time</h2>

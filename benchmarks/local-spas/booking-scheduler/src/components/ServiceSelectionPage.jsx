@@ -8,6 +8,7 @@ export function ServiceSelectionPage({
   selectedDate,
   selectedSlotTime,
   stepStates,
+  onNavigate,
   onSelectService,
   onContinue,
 }) {
@@ -17,7 +18,11 @@ export function ServiceSelectionPage({
         className="service-section"
         aria-labelledby="service-selection-heading"
       >
-        <StepProgress currentStep="services" stepStates={stepStates} />
+        <StepProgress
+          currentStep="services"
+          stepStates={stepStates}
+          onNavigate={onNavigate}
+        />
 
         <div className="section-heading">
           <h2 id="service-selection-heading">Choose a service</h2>

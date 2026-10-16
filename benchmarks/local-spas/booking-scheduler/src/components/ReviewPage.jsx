@@ -1,6 +1,8 @@
 import { formatFixtureDate } from "../state/bookingStore.js";
+import { BOOKING_ROUTES } from "../utils/routes.js";
 import { BookingSummary } from "./BookingSummary.jsx";
 import { StepProgress } from "./StepProgress.jsx";
+import { WorkflowLink } from "./WorkflowLink.jsx";
 
 export function ReviewPage({
   selectedService,
@@ -8,13 +10,18 @@ export function ReviewPage({
   selectedSlotTime,
   customerDetails,
   stepStates,
+  onNavigate,
 }) {
   const hasNotes = Boolean(customerDetails.notes);
 
   return (
     <div className="route-layout route-layout-with-aside">
       <section className="review-section" aria-labelledby="review-heading">
-        <StepProgress currentStep="review" stepStates={stepStates} />
+        <StepProgress
+          currentStep="review"
+          stepStates={stepStates}
+          onNavigate={onNavigate}
+        />
 
         <div className="section-heading">
           <h2 id="review-heading">Review appointment details</h2>
@@ -42,6 +49,14 @@ export function ReviewPage({
                 </dd>
               </div>
             </dl>
+            <WorkflowLink
+              className="review-edit-link"
+              data-testid="change-service"
+              to={BOOKING_ROUTES.services}
+              onNavigate={onNavigate}
+            >
+              Change service
+            </WorkflowLink>
           </section>
 
           <section
@@ -62,6 +77,14 @@ export function ReviewPage({
                 <dd data-testid="review-slot">{selectedSlotTime}</dd>
               </div>
             </dl>
+            <WorkflowLink
+              className="review-edit-link"
+              data-testid="change-appointment"
+              to={BOOKING_ROUTES.schedule}
+              onNavigate={onNavigate}
+            >
+              Change appointment
+            </WorkflowLink>
           </section>
 
           <section
@@ -98,6 +121,14 @@ export function ReviewPage({
                 </div>
               ) : null}
             </dl>
+            <WorkflowLink
+              className="review-edit-link"
+              data-testid="edit-details"
+              to={BOOKING_ROUTES.details}
+              onNavigate={onNavigate}
+            >
+              Edit details
+            </WorkflowLink>
           </section>
         </div>
       </section>

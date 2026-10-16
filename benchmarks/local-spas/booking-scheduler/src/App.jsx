@@ -148,6 +148,17 @@ export default function App() {
     }));
   }
 
+  function handleWorkflowNavigation(path) {
+    const guard = getRouteGuard(path, appState);
+
+    if (guard) {
+      navigateTo(guard.path, { statusMessage: guard.message });
+      return;
+    }
+
+    navigateTo(path);
+  }
+
   function handleSelectService(serviceId) {
     const service = getServiceById(serviceId);
 
@@ -259,6 +270,7 @@ export default function App() {
             selectedSlotTime={appState.selectedSlotTime}
             customerDetails={appState.customerDetailsDraft}
             stepStates={stepStates}
+            onNavigate={handleWorkflowNavigation}
           />
         ) : routeId === "details" && selectedService && hasSelectedBooking ? (
           <DetailsPage
@@ -267,6 +279,7 @@ export default function App() {
             selectedSlotTime={appState.selectedSlotTime}
             customerDetails={appState.customerDetailsDraft}
             stepStates={stepStates}
+            onNavigate={handleWorkflowNavigation}
             onCustomerDetailsChange={handleCustomerDetailsChange}
             onStatus={(statusMessage) =>
               setAppState((currentState) => ({
@@ -283,6 +296,7 @@ export default function App() {
             selectedSlotTime={appState.selectedSlotTime}
             slots={slots}
             stepStates={stepStates}
+            onNavigate={handleWorkflowNavigation}
             onDateChange={handleDateChange}
             onSelectSlot={handleSelectSlot}
             onContinueToDetails={handleContinueToDetails}
@@ -295,6 +309,7 @@ export default function App() {
             selectedDate={appState.selectedDate}
             selectedSlotTime={appState.selectedSlotTime}
             stepStates={stepStates}
+            onNavigate={handleWorkflowNavigation}
             onSelectService={handleSelectService}
             onContinue={handleContinueToSchedule}
           />
