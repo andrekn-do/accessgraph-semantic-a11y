@@ -74,6 +74,19 @@ p {
   font-weight: 800;
 }
 
+.global-nav a,
+.context-link,
+.context-link-list a {
+  color: #174f59;
+  font-weight: 800;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+.global-nav a[aria-current="page"] {
+  color: #1f2528;
+}
+
 .main-content,
 .status-region {
   max-width: 1180px;
@@ -114,6 +127,7 @@ p {
 .details-section,
 .review-section,
 .confirmation-section,
+.help-layout,
 .booking-summary {
   border: 1px solid #d2d7d2;
   border-radius: 8px;
@@ -126,6 +140,83 @@ p {
 .review-section,
 .confirmation-section {
   padding: 18px;
+}
+
+.help-layout {
+  display: grid;
+  gap: 0;
+  max-width: 820px;
+  padding: 8px 20px;
+}
+
+.help-section {
+  padding: 18px 0;
+  border-bottom: 1px solid #dce2df;
+}
+
+.help-section:last-child {
+  border-bottom: 0;
+}
+
+.help-section h2,
+.provider-context h3 {
+  margin: 0 0 10px;
+  font-size: 1.2rem;
+}
+
+.help-section p:last-child {
+  margin-bottom: 0;
+}
+
+.provider-context {
+  padding: 14px 0;
+  margin-bottom: 16px;
+  border-block: 1px solid #dce2df;
+}
+
+.provider-details,
+.contact-details {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+}
+
+.provider-details div,
+.contact-details div {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr);
+  gap: 12px;
+}
+
+.provider-details dt,
+.contact-details dt {
+  color: #5d6b70;
+  font-weight: 800;
+}
+
+.provider-details dd,
+.contact-details dd {
+  margin: 0;
+  font-weight: 700;
+}
+
+.provider-details address {
+  font-style: normal;
+}
+
+.provider-context .context-link {
+  display: inline-block;
+  margin-top: 12px;
+}
+
+.context-link-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  padding: 14px 0 0;
+  margin: 14px 0 0;
+  border-top: 1px solid #e2e6e4;
+  list-style: none;
 }
 
 .section-heading {

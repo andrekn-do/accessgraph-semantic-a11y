@@ -1,9 +1,13 @@
 import { formatFixtureDate } from "../state/bookingStore.js";
+import { BOOKING_ROUTES } from "../utils/routes.js";
+import { ProviderDetails } from "./ProviderDetails.jsx";
 import { StepProgress } from "./StepProgress.jsx";
+import { WorkflowLink } from "./WorkflowLink.jsx";
 
 export function ConfirmationPage({
   confirmedBooking,
   stepStates,
+  onNavigate,
   onBookAnother,
 }) {
   return (
@@ -89,6 +93,35 @@ export function ConfirmationPage({
                 </dd>
               </div>
             </dl>
+          </section>
+
+          <section
+            className="review-summary-panel"
+            aria-labelledby="confirmation-provider-heading"
+            data-testid="confirmation-provider-summary"
+          >
+            <h3 id="confirmation-provider-heading">Clinic and location</h3>
+            <ProviderDetails testIdPrefix="confirmation" />
+            <ul className="context-link-list">
+              <li>
+                <WorkflowLink
+                  data-testid="directions-link"
+                  to={`${BOOKING_ROUTES.help}#directions`}
+                  onNavigate={onNavigate}
+                >
+                  Directions
+                </WorkflowLink>
+              </li>
+              <li>
+                <WorkflowLink
+                  data-testid="contact-clinic-link"
+                  to={`${BOOKING_ROUTES.help}#contact`}
+                  onNavigate={onNavigate}
+                >
+                  Contact clinic
+                </WorkflowLink>
+              </li>
+            </ul>
           </section>
         </div>
 

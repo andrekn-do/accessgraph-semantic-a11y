@@ -1,5 +1,8 @@
+import { BOOKING_ROUTES } from "../utils/routes.js";
 import { BookingSummary } from "./BookingSummary.jsx";
+import { ProviderDetails } from "./ProviderDetails.jsx";
 import { StepProgress } from "./StepProgress.jsx";
+import { WorkflowLink } from "./WorkflowLink.jsx";
 
 export function ServiceSelectionPage({
   services,
@@ -27,6 +30,19 @@ export function ServiceSelectionPage({
         <div className="section-heading">
           <h2 id="service-selection-heading">Choose a service</h2>
           <p>Select one deterministic fixture service before scheduling.</p>
+        </div>
+
+        <div className="provider-context" data-testid="service-provider-context">
+          <h3>Appointment location</h3>
+          <ProviderDetails testIdPrefix="service" />
+          <WorkflowLink
+            className="context-link"
+            data-testid="preparation-link"
+            to={`${BOOKING_ROUTES.help}#preparation`}
+            onNavigate={onNavigate}
+          >
+            Preparation information
+          </WorkflowLink>
         </div>
 
         <fieldset className="service-fieldset" data-testid="service-radio-group">

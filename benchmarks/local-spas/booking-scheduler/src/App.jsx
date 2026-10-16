@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { AppHeader } from "./components/AppHeader.jsx";
 import { ConfirmationPage } from "./components/ConfirmationPage.jsx";
 import { DetailsPage } from "./components/DetailsPage.jsx";
+import { HelpPage } from "./components/HelpPage.jsx";
 import { ReviewPage } from "./components/ReviewPage.jsx";
 import { SchedulePage } from "./components/SchedulePage.jsx";
 import { ServiceSelectionPage } from "./components/ServiceSelectionPage.jsx";
@@ -142,12 +143,12 @@ export default function App() {
   }, [documentTitle]);
 
   function navigateTo(path, { replace = false, statusMessage = "" } = {}) {
-    const nextPath = normalizeRoute(path);
+    const { nextPath, historyPath, fragment } = getNavigationTarget(path);
 
     if (replace) {
-      window.history.replaceState({}, "", nextPath);
+      window.history.replaceState({}, "", historyPath);
     } else {
-      window.history.pushState({}, "", nextPath);
+      window.history.pushState({}, "", historyPath);
     }
 
     setAppState((currentState) => ({
@@ -155,10 +156,17 @@ export default function App() {
       currentPath: nextPath,
       statusMessage,
     }));
+
+    if (fragment) {
+      window.setTimeout(() => {
+        document.getElementById(fragment)?.scrollIntoView({ block: "start" });
+      }, 0);
+    }
   }
 
   function handleWorkflowNavigation(path) {
-    const guard = getRouteGuard(path, appState);
+    const { nextPath } = getNavigationTarget(path);
+    const guard = getRouteGuard(nextPath, appState);
 
     if (guard) {
       navigateTo(guard.path, { statusMessage: guard.message });
@@ -284,7 +292,10 @@ export default function App() {
 
   return (
     <div className="app-shell" data-testid="booking-scheduler-app">
-      <AppHeader />
+      <AppHeader
+        currentPath={appState.currentPath}
+        onNavigate={handleWorkflowNavigation}
+      />
 
       <main className="main-content" data-testid={`route-${routeId}`}>
         <div className="route-heading">
@@ -294,10 +305,13 @@ export default function App() {
           <p>{getRouteSummary(routeId)}</p>
         </div>
 
-        {routeId === "confirmation" && appState.confirmedBooking ? (
+        {routeId === "help" ? (
+          <HelpPage />
+        ) : routeId === "confirmation" && appState.confirmedBooking ? (
           <ConfirmationPage
             confirmedBooking={appState.confirmedBooking}
             stepStates={stepStates}
+            onNavigate={handleWorkflowNavigation}
             onBookAnother={handleBookAnother}
           />
         ) : routeId === "review" &&
@@ -363,6 +377,10 @@ export default function App() {
 }
 
 function getPageTitle(routeId) {
+  if (routeId === "help") {
+    return "Help & policies";
+  }
+
   if (routeId === "confirmation") {
     return "Booking confirmed";
   }
@@ -383,6 +401,10 @@ function getPageTitle(routeId) {
 }
 
 function getRouteSummary(routeId) {
+  if (routeId === "help") {
+    return "Find clinic details, appointment policies, preparation guidance, and directions.";
+  }
+
   if (routeId === "confirmation") {
     return "View the completed appointment and booking reference.";
   }
@@ -419,6 +441,10 @@ function getDateChangeStatus(date, { clearedSelectedSlot }) {
 }
 
 function getRouteGuard(path, state) {
+  if (path === BOOKING_ROUTES.help) {
+    return null;
+  }
+
   if (state.confirmedBooking) {
     if (path !== BOOKING_ROUTES.confirmation) {
       return {
@@ -486,4 +512,20 @@ function getRouteGuard(path, state) {
   }
 
   return null;
+}
+
+function getNavigationTarget(path) {
+  const hashIndex = path.indexOf("#");
+  const requestedPath = hashIndex === -1 ? path : path.slice(0, hashIndex);
+  const nextPath = normalizeRoute(requestedPath);
+  const fragment =
+    hashIndex === -1 || requestedPath !== nextPath
+      ? ""
+      : path.slice(hashIndex + 1);
+
+  return {
+    nextPath,
+    historyPath: fragment ? `${nextPath}#${fragment}` : nextPath,
+    fragment,
+  };
 }

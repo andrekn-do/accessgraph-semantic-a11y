@@ -14,6 +14,8 @@ import pytest
 REPO_ROOT = Path(__file__).resolve().parents[1]
 BOOKING_DIR = REPO_ROOT / "benchmarks" / "local-spas" / "booking-scheduler"
 VIEWPORT = {"width": 1280, "height": 800}
+PROVIDER_NAME = "Harbor Point Clinic"
+PROVIDER_LOCATION = "24 Cedar Lane, Northbridge"
 
 
 def _find_free_port() -> int:
@@ -773,6 +775,160 @@ def test_booking_confirmation_guard_and_book_another_reset_history():
     await _complete_schedule(page)
     for test_id in ("details-full-name", "details-email", "details-phone"):
       assert await page.locator(f'[data-testid="{test_id}"]').input_value() == ""
+
+  asyncio.run(_with_booking_page(run))
+
+
+def test_booking_help_route_is_unguarded_and_preserves_schedule_state():
+  async def run(page, base_url):
+    await page.goto(f"{base_url}help", wait_until="domcontentloaded")
+
+    assert await page.title() == "Help & policies | Booking Scheduler Benchmark"
+    assert await page.get_by_role("heading", name="Help & policies").count() == 1
+    assert await page.locator('[data-testid="route-help"]').count() == 1
+    assert await page.locator('[data-testid="booking-progress"]').count() == 0
+    assert await page.get_by_role("navigation", name="General navigation").count() == 1
+    help_link = page.get_by_role("link", name="Help & policies")
+    assert await help_link.get_attribute("href") == "/help"
+    assert await help_link.get_attribute("aria-current") == "page"
+
+    for section_id, heading in (
+      ("cancellation", "Cancellation policy"),
+      ("rescheduling", "Rescheduling"),
+      ("preparation", "Preparing for your appointment"),
+      ("contact", "Contact"),
+      ("directions", "Directions"),
+    ):
+      section = page.locator(f"section#{section_id}")
+      assert await section.count() == 1
+      assert await section.get_by_role("heading", name=heading, exact=True).count() == 1
+
+    assert await page.locator('[data-testid="help-provider-name"]').inner_text() == (
+      PROVIDER_NAME
+    )
+    assert await page.locator(
+      '[data-testid="help-provider-location"]'
+    ).inner_text() == PROVIDER_LOCATION
+    assert "appointments@harborpoint.example" in await page.locator(
+      "#contact"
+    ).inner_text()
+    assert "555-0168" in await page.locator("#contact").inner_text()
+
+    await page.goto(f"{base_url}services", wait_until="domcontentloaded")
+    assert await page.locator(
+      '[data-testid="service-provider-name"]'
+    ).inner_text() == PROVIDER_NAME
+    assert await page.locator(
+      '[data-testid="service-provider-location"]'
+    ).inner_text() == PROVIDER_LOCATION
+    preparation_link = page.locator('[data-testid="preparation-link"]')
+    assert await preparation_link.evaluate("node => node.tagName") == "A"
+    assert await preparation_link.get_attribute("href") == "/help#preparation"
+    await preparation_link.click()
+    await page.wait_for_url("**/help#preparation")
+    assert await page.get_by_role(
+      "heading", name="Preparing for your appointment"
+    ).is_visible()
+    assert await page.locator('[data-testid="booking-progress"]').count() == 0
+
+    await page.go_back()
+    await page.wait_for_url("**/services")
+    await _choose_consultation(page)
+    await _set_date(page, "2026-06-16")
+    await page.locator('[data-testid="slot-button-0900"]').click()
+    await page.get_by_role("link", name="Help & policies").click()
+    await page.wait_for_url("**/help")
+    await page.go_back()
+    await page.wait_for_url("**/schedule")
+    assert await page.locator('[data-testid="schedule-date-input"]').input_value() == (
+      "2026-06-16"
+    )
+    assert (
+      await page.locator('[data-testid="slot-button-0900"]').get_attribute(
+        "aria-pressed"
+      )
+      == "true"
+    )
+
+  asyncio.run(_with_booking_page(run))
+
+
+def test_booking_review_help_links_preserve_booking_state():
+  async def run(page, base_url):
+    await _reach_review(page, base_url)
+
+    assert await page.locator('[data-testid="review-provider-name"]').inner_text() == (
+      PROVIDER_NAME
+    )
+    assert await page.locator(
+      '[data-testid="review-provider-location"]'
+    ).inner_text() == PROVIDER_LOCATION
+
+    cancellation_link = page.locator('[data-testid="cancellation-policy-link"]')
+    rescheduling_link = page.locator('[data-testid="rescheduling-help-link"]')
+    assert await cancellation_link.evaluate("node => node.tagName") == "A"
+    assert await cancellation_link.get_attribute("href") == "/help#cancellation"
+    assert await rescheduling_link.get_attribute("href") == "/help#rescheduling"
+
+    await cancellation_link.click()
+    await page.wait_for_url("**/help#cancellation")
+    assert await page.get_by_role(
+      "heading", name="Cancellation policy", exact=True
+    ).is_visible()
+    await page.go_back()
+    await page.wait_for_url("**/review")
+
+    assert await page.locator('[data-testid="review-service-name"]').inner_text() == (
+      "Consultation"
+    )
+    assert await page.locator('[data-testid="review-date"]').inner_text() == (
+      "June 16, 2026"
+    )
+    assert await page.locator('[data-testid="review-slot"]').inner_text() == "09:00"
+    assert await page.locator(
+      '[data-testid="review-customer-full-name"]'
+    ).inner_text() == "Jordan Lee"
+    await _assert_current_progress(page, "review")
+
+  asyncio.run(_with_booking_page(run))
+
+
+def test_booking_confirmation_help_links_preserve_confirmed_snapshot():
+  async def run(page, base_url):
+    await _reach_review(page, base_url)
+    await _confirm_booking(page)
+
+    reference = await page.locator(
+      '[data-testid="confirmation-reference"]'
+    ).inner_text()
+    assert await page.locator(
+      '[data-testid="confirmation-provider-name"]'
+    ).inner_text() == PROVIDER_NAME
+    assert await page.locator(
+      '[data-testid="confirmation-provider-location"]'
+    ).inner_text() == PROVIDER_LOCATION
+
+    directions_link = page.locator('[data-testid="directions-link"]')
+    contact_link = page.locator('[data-testid="contact-clinic-link"]')
+    assert await directions_link.evaluate("node => node.tagName") == "A"
+    assert await directions_link.get_attribute("href") == "/help#directions"
+    assert await contact_link.get_attribute("href") == "/help#contact"
+
+    await directions_link.click()
+    await page.wait_for_url("**/help#directions")
+    assert await page.title() == "Help & policies | Booking Scheduler Benchmark"
+    assert await page.get_by_role("heading", name="Directions", exact=True).is_visible()
+    assert await page.locator('[data-testid="booking-progress"]').count() == 0
+
+    await page.go_back()
+    await page.wait_for_url("**/confirmation")
+    assert await page.locator(
+      '[data-testid="confirmation-reference"]'
+    ).inner_text() == reference
+    assert await page.locator('[data-testid="confirmation-service"]').inner_text() == (
+      "Consultation"
+    )
+    await _assert_current_progress(page, "confirmation")
 
   asyncio.run(_with_booking_page(run))
 

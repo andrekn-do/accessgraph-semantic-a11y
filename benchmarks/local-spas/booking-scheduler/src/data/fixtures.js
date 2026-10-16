@@ -1,6 +1,15 @@
 export const FIXTURE_DATE = "2026-06-16";
 export const ALTERNATE_FIXTURE_DATE = "2026-06-18";
 
+export const BOOKING_PROVIDER = Object.freeze({
+  name: "Harbor Point Clinic",
+  address: "24 Cedar Lane, Northbridge",
+  email: "appointments@harborpoint.example",
+  phone: "555-0168",
+  arrivalNote:
+    "Use the Cedar Lane entrance and check in at reception on the ground floor.",
+});
+
 export const SERVICES = [
   {
     id: "svc-consultation",

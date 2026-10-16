@@ -1,6 +1,7 @@
 import { formatFixtureDate } from "../state/bookingStore.js";
 import { BOOKING_ROUTES } from "../utils/routes.js";
 import { BookingSummary } from "./BookingSummary.jsx";
+import { ProviderDetails } from "./ProviderDetails.jsx";
 import { StepProgress } from "./StepProgress.jsx";
 import { WorkflowLink } from "./WorkflowLink.jsx";
 
@@ -130,6 +131,35 @@ export function ReviewPage({
             >
               Edit details
             </WorkflowLink>
+          </section>
+
+          <section
+            className="review-summary-panel"
+            aria-labelledby="review-provider-heading"
+            data-testid="review-provider-summary"
+          >
+            <h3 id="review-provider-heading">Clinic and location</h3>
+            <ProviderDetails testIdPrefix="review" />
+            <ul className="context-link-list">
+              <li>
+                <WorkflowLink
+                  data-testid="cancellation-policy-link"
+                  to={`${BOOKING_ROUTES.help}#cancellation`}
+                  onNavigate={onNavigate}
+                >
+                  Cancellation policy
+                </WorkflowLink>
+              </li>
+              <li>
+                <WorkflowLink
+                  data-testid="rescheduling-help-link"
+                  to={`${BOOKING_ROUTES.help}#rescheduling`}
+                  onNavigate={onNavigate}
+                >
+                  Rescheduling help
+                </WorkflowLink>
+              </li>
+            </ul>
           </section>
         </div>
 
