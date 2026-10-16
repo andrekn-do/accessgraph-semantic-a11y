@@ -5,6 +5,9 @@ export function ServiceSelectionPage({
   services,
   selectedService,
   selectedServiceId,
+  selectedDate,
+  selectedSlotTime,
+  stepStates,
   onSelectService,
   onContinue,
 }) {
@@ -14,7 +17,7 @@ export function ServiceSelectionPage({
         className="service-section"
         aria-labelledby="service-selection-heading"
       >
-        <StepProgress currentStep="services" />
+        <StepProgress currentStep="services" stepStates={stepStates} />
 
         <div className="section-heading">
           <h2 id="service-selection-heading">Choose a service</h2>
@@ -70,8 +73,8 @@ export function ServiceSelectionPage({
       <aside className="route-aside" aria-label="Current booking summary">
         <BookingSummary
           selectedService={selectedService}
-          selectedDate=""
-          selectedSlotTime={null}
+          selectedDate={selectedDate}
+          selectedSlotTime={selectedSlotTime}
         />
       </aside>
     </div>

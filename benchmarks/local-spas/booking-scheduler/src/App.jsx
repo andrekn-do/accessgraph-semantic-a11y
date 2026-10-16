@@ -11,11 +11,15 @@ import {
   SERVICES,
 } from "./data/fixtures.js";
 import {
+  canReachReview,
   getAvailabilityForDate,
+  getBookingProgressSteps,
+  getBookingRouteAvailability,
   getServiceById,
+  hasCompleteBookingSelection,
   isAvailableSlot,
-  isSupportedFixtureDate,
 } from "./state/bookingStore.js";
+import { createCustomerDetailsDraft } from "./state/customerDetails.js";
 import { BOOKING_ROUTES, getRouteId, normalizeRoute } from "./utils/routes.js";
 
 const SCHEDULE_GUARD_MESSAGE = "Select a service before choosing a schedule.";
@@ -34,12 +38,16 @@ const SLOT_CLEARED_STATUS = "Selected time cleared because the date changed.";
 function getInitialAppState() {
   const normalizedPath = normalizeRoute(window.location.pathname);
   const isUnknownPath = window.location.pathname !== normalizedPath;
-  const initialGuard = getRouteGuard(normalizedPath, {
+  const initialState = {
+    currentPath: normalizedPath,
     selectedServiceId: null,
     selectedDate: "",
     selectedSlotTime: null,
-    submittedCustomerDetails: null,
-  });
+    customerDetailsDraft: createCustomerDetailsDraft(),
+    customerDetailsSubmitted: false,
+    statusMessage: "",
+  };
+  const initialGuard = getRouteGuard(normalizedPath, initialState);
 
   if (isUnknownPath || initialGuard) {
     window.history.replaceState(
@@ -50,11 +58,8 @@ function getInitialAppState() {
   }
 
   return {
-    currentPath: initialGuard?.path ?? BOOKING_ROUTES.services,
-    selectedServiceId: null,
-    selectedDate: "",
-    selectedSlotTime: null,
-    submittedCustomerDetails: null,
+    ...initialState,
+    currentPath: initialGuard?.path ?? normalizedPath,
     statusMessage: initialGuard?.message ?? "",
   };
 }
@@ -76,6 +81,7 @@ export default function App() {
     [appState.selectedDate],
   );
   const hasSelectedBooking = hasCompleteBookingSelection(appState);
+  const stepStates = getBookingProgressSteps(appState, routeId);
 
   useEffect(() => {
     function handlePopState() {
@@ -145,14 +151,22 @@ export default function App() {
   function handleSelectService(serviceId) {
     const service = getServiceById(serviceId);
 
-    setAppState((currentState) => ({
-      ...currentState,
-      selectedServiceId: serviceId,
-      selectedDate: "",
-      selectedSlotTime: null,
-      submittedCustomerDetails: null,
-      statusMessage: service ? `${service.name} selected.` : "",
-    }));
+    if (!service) {
+      return;
+    }
+
+    setAppState((currentState) => {
+      const serviceChanged = currentState.selectedServiceId !== serviceId;
+
+      return {
+        ...currentState,
+        selectedServiceId: serviceId,
+        selectedSlotTime: serviceChanged
+          ? null
+          : currentState.selectedSlotTime,
+        statusMessage: `${service.name} selected.`,
+      };
+    });
   }
 
   function handleContinueToSchedule() {
@@ -174,8 +188,10 @@ export default function App() {
       return {
         ...currentState,
         selectedDate: nextDate,
-        selectedSlotTime: null,
-        submittedCustomerDetails: null,
+        selectedSlotTime:
+          currentState.selectedDate === nextDate
+            ? currentState.selectedSlotTime
+            : null,
         statusMessage: getDateChangeStatus(nextDate, { clearedSelectedSlot }),
       };
     });
@@ -189,7 +205,6 @@ export default function App() {
     setAppState((currentState) => ({
       ...currentState,
       selectedSlotTime: slotTime,
-      submittedCustomerDetails: null,
       statusMessage: `${slotTime} selected for ${selectedService?.name ?? "the service"}.`,
     }));
   }
@@ -204,10 +219,19 @@ export default function App() {
     });
   }
 
-  function handleValidDetails(submittedCustomerDetails) {
+  function handleCustomerDetailsChange(customerDetailsDraft) {
     setAppState((currentState) => ({
       ...currentState,
-      submittedCustomerDetails,
+      customerDetailsDraft,
+      customerDetailsSubmitted: false,
+    }));
+  }
+
+  function handleValidDetails(customerDetailsDraft) {
+    setAppState((currentState) => ({
+      ...currentState,
+      customerDetailsDraft,
+      customerDetailsSubmitted: true,
       statusMessage: "",
     }));
     navigateTo(BOOKING_ROUTES.review);
@@ -228,18 +252,22 @@ export default function App() {
         {routeId === "review" &&
         selectedService &&
         hasSelectedBooking &&
-        appState.submittedCustomerDetails ? (
+        canReachReview(appState) ? (
           <ReviewPage
             selectedService={selectedService}
             selectedDate={appState.selectedDate}
             selectedSlotTime={appState.selectedSlotTime}
-            submittedCustomerDetails={appState.submittedCustomerDetails}
+            customerDetails={appState.customerDetailsDraft}
+            stepStates={stepStates}
           />
         ) : routeId === "details" && selectedService && hasSelectedBooking ? (
           <DetailsPage
             selectedService={selectedService}
             selectedDate={appState.selectedDate}
             selectedSlotTime={appState.selectedSlotTime}
+            customerDetails={appState.customerDetailsDraft}
+            stepStates={stepStates}
+            onCustomerDetailsChange={handleCustomerDetailsChange}
             onStatus={(statusMessage) =>
               setAppState((currentState) => ({
                 ...currentState,
@@ -254,6 +282,7 @@ export default function App() {
             selectedDate={appState.selectedDate}
             selectedSlotTime={appState.selectedSlotTime}
             slots={slots}
+            stepStates={stepStates}
             onDateChange={handleDateChange}
             onSelectSlot={handleSelectSlot}
             onContinueToDetails={handleContinueToDetails}
@@ -263,6 +292,9 @@ export default function App() {
             services={SERVICES}
             selectedService={selectedService}
             selectedServiceId={appState.selectedServiceId}
+            selectedDate={appState.selectedDate}
+            selectedSlotTime={appState.selectedSlotTime}
+            stepStates={stepStates}
             onSelectService={handleSelectService}
             onContinue={handleContinueToSchedule}
           />
@@ -306,14 +338,6 @@ function getRouteSummary(routeId) {
   return "Choose one deterministic service fixture before scheduling.";
 }
 
-function hasCompleteBookingSelection(state) {
-  return Boolean(
-    state.selectedServiceId &&
-      isSupportedFixtureDate(state.selectedDate) &&
-      isAvailableSlot(state.selectedDate, state.selectedSlotTime),
-  );
-}
-
 function getDateChangeStatus(date, { clearedSelectedSlot }) {
   if (clearedSelectedSlot) {
     return SLOT_CLEARED_STATUS;
@@ -331,7 +355,9 @@ function getDateChangeStatus(date, { clearedSelectedSlot }) {
 }
 
 function getRouteGuard(path, state) {
-  if (path === BOOKING_ROUTES.schedule && !state.selectedServiceId) {
+  const availability = getBookingRouteAvailability(state);
+
+  if (path === BOOKING_ROUTES.schedule && !availability.schedule) {
     return {
       path: BOOKING_ROUTES.services,
       message: SCHEDULE_GUARD_MESSAGE,
@@ -339,14 +365,14 @@ function getRouteGuard(path, state) {
   }
 
   if (path === BOOKING_ROUTES.details) {
-    if (!state.selectedServiceId) {
+    if (!availability.schedule) {
       return {
         path: BOOKING_ROUTES.services,
         message: DETAILS_SERVICE_GUARD_MESSAGE,
       };
     }
 
-    if (!hasCompleteBookingSelection(state)) {
+    if (!availability.details) {
       return {
         path: BOOKING_ROUTES.schedule,
         message: DETAILS_SCHEDULE_GUARD_MESSAGE,
@@ -355,21 +381,21 @@ function getRouteGuard(path, state) {
   }
 
   if (path === BOOKING_ROUTES.review) {
-    if (!state.selectedServiceId) {
+    if (!availability.schedule) {
       return {
         path: BOOKING_ROUTES.services,
         message: REVIEW_SERVICE_GUARD_MESSAGE,
       };
     }
 
-    if (!hasCompleteBookingSelection(state)) {
+    if (!availability.details) {
       return {
         path: BOOKING_ROUTES.schedule,
         message: REVIEW_SCHEDULE_GUARD_MESSAGE,
       };
     }
 
-    if (!state.submittedCustomerDetails) {
+    if (!availability.review) {
       return {
         path: BOOKING_ROUTES.details,
         message: REVIEW_DETAILS_GUARD_MESSAGE,

@@ -9,6 +9,7 @@ export function SchedulePage({
   selectedDate,
   selectedSlotTime,
   slots,
+  stepStates,
   onDateChange,
   onSelectSlot,
   onContinueToDetails,
@@ -28,7 +29,7 @@ export function SchedulePage({
   return (
     <div className="route-layout route-layout-with-aside">
       <section className="schedule-section" aria-labelledby="schedule-heading">
-        <StepProgress currentStep="schedule" />
+        <StepProgress currentStep="schedule" stepStates={stepStates} />
 
         <div className="section-heading">
           <h2 id="schedule-heading">Choose a date and time</h2>

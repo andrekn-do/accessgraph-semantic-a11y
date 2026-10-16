@@ -104,6 +104,39 @@ async def _set_date(page, value: str) -> None:
   await page.locator('[data-testid="schedule-date-input"]').fill(value)
 
 
+async def _complete_schedule(
+  page,
+  *,
+  date: str = "2026-06-16",
+  slot_test_id: str = "slot-button-0900",
+) -> None:
+  await _set_date(page, date)
+  await page.locator(f'[data-testid="{slot_test_id}"]').click()
+  await page.locator('[data-testid="continue-to-details"]').click()
+  await page.wait_for_url("**/details")
+
+
+async def _fill_customer_details(
+  page,
+  *,
+  full_name: str = "Jordan Lee",
+  email: str = "jordan.lee@example.test",
+  phone: str = "555-0134",
+) -> None:
+  await page.locator('[data-testid="details-full-name"]').fill(full_name)
+  await page.locator('[data-testid="details-email"]').fill(email)
+  await page.locator('[data-testid="details-phone"]').fill(phone)
+
+
+async def _reach_review(page, base_url: str) -> None:
+  await page.goto(f"{base_url}services", wait_until="domcontentloaded")
+  await _choose_consultation(page)
+  await _complete_schedule(page)
+  await _fill_customer_details(page)
+  await page.locator('[data-testid="details-submit"]').click()
+  await page.wait_for_url("**/review")
+
+
 def test_booking_baseline_completes_service_to_review_flow():
   async def run(page, base_url):
     await page.goto(f"{base_url}services", wait_until="domcontentloaded")
@@ -235,6 +268,169 @@ def test_booking_baseline_guards_routes_and_handles_unsupported_date():
     assert await page.locator('[data-testid="slot-list"]').count() == 0
     assert "supported fixture date" in (
       await page.locator('[data-testid="slot-empty-prompt"]').inner_text()
+    )
+
+  asyncio.run(_with_booking_page(run))
+
+
+def test_booking_preserves_customer_draft_through_browser_history():
+  async def run(page, base_url):
+    await page.goto(f"{base_url}services", wait_until="domcontentloaded")
+    await _choose_consultation(page)
+    await _complete_schedule(page)
+    await _fill_customer_details(page)
+
+    await page.go_back()
+    await page.wait_for_url("**/schedule")
+    assert await page.title() == "Schedule appointment | Booking Scheduler Benchmark"
+    assert await page.get_by_role("heading", name="Schedule appointment").count() == 1
+    assert (
+      await page.locator('[data-testid="booking-progress-schedule"]').get_attribute(
+        "aria-current"
+      )
+      == "step"
+    )
+    assert await page.locator('[data-testid="schedule-date-input"]').input_value() == (
+      "2026-06-16"
+    )
+    assert (
+      await page.locator('[data-testid="slot-button-0900"]').get_attribute(
+        "aria-pressed"
+      )
+      == "true"
+    )
+
+    await page.go_forward()
+    await page.wait_for_url("**/details")
+    assert await page.title() == "Booking details | Booking Scheduler Benchmark"
+    assert await page.locator('[data-testid="details-full-name"]').input_value() == (
+      "Jordan Lee"
+    )
+    assert await page.locator('[data-testid="details-email"]').input_value() == (
+      "jordan.lee@example.test"
+    )
+    assert await page.locator('[data-testid="details-phone"]').input_value() == (
+      "555-0134"
+    )
+
+    await page.locator('[data-testid="details-submit"]').click()
+    await page.wait_for_url("**/review")
+    await page.go_back()
+    await page.wait_for_url("**/details")
+    assert await page.locator('[data-testid="details-full-name"]').input_value() == (
+      "Jordan Lee"
+    )
+    assert (
+      await page.locator('[data-testid="booking-progress-review"]').get_attribute(
+        "data-state"
+      )
+      == "available"
+    )
+
+    await page.go_forward()
+    await page.wait_for_url("**/review")
+    assert await page.title() == "Review appointment | Booking Scheduler Benchmark"
+    assert (
+      await page.locator('[data-testid="review-customer-full-name"]').inner_text()
+      == "Jordan Lee"
+    )
+    assert (
+      await page.locator('[data-testid="booking-progress-review"]').get_attribute(
+        "aria-current"
+      )
+      == "step"
+    )
+
+  asyncio.run(_with_booking_page(run))
+
+
+def test_booking_upstream_changes_clear_slot_and_preserve_customer_details():
+  async def run(page, base_url):
+    await _reach_review(page, base_url)
+
+    await page.go_back()
+    await page.wait_for_url("**/details")
+    await page.go_back()
+    await page.wait_for_url("**/schedule")
+
+    await _set_date(page, "2026-06-18")
+    assert await page.locator('[data-testid="summary-slot"]').inner_text() == (
+      "No time selected"
+    )
+    await page.locator('[data-testid="slot-button-0830"]').click()
+    await page.locator('[data-testid="continue-to-details"]').click()
+    await page.wait_for_url("**/details")
+    assert await page.locator('[data-testid="details-full-name"]').input_value() == (
+      "Jordan Lee"
+    )
+    assert (
+      await page.locator('[data-testid="booking-progress-review"]').get_attribute(
+        "data-state"
+      )
+      == "available"
+    )
+
+    await page.go_back()
+    await page.wait_for_url("**/schedule")
+    await page.go_back()
+    await page.wait_for_url("**/services")
+    await page.locator(
+      '[data-testid="service-radio-svc-repair-assessment"]'
+    ).check()
+
+    assert await page.locator('[data-testid="summary-date"]').inner_text() == (
+      "June 18, 2026"
+    )
+    assert await page.locator('[data-testid="summary-slot"]').inner_text() == (
+      "No time selected"
+    )
+
+    await page.locator('[data-testid="continue-to-schedule"]').click()
+    await page.wait_for_url("**/schedule")
+    assert await page.locator('[data-testid="schedule-date-input"]').input_value() == (
+      "2026-06-18"
+    )
+    await page.locator('[data-testid="slot-button-0830"]').click()
+    await page.locator('[data-testid="continue-to-details"]').click()
+    await page.wait_for_url("**/details")
+    assert await page.locator('[data-testid="details-full-name"]').input_value() == (
+      "Jordan Lee"
+    )
+    assert await page.locator('[data-testid="details-email"]').input_value() == (
+      "jordan.lee@example.test"
+    )
+    assert (
+      await page.locator('[data-testid="booking-progress-review"]').get_attribute(
+        "data-state"
+      )
+      == "available"
+    )
+
+  asyncio.run(_with_booking_page(run))
+
+
+def test_booking_detail_edit_blocks_stale_review_until_resubmitted():
+  async def run(page, base_url):
+    await _reach_review(page, base_url)
+
+    await page.go_back()
+    await page.wait_for_url("**/details")
+    await page.locator('[data-testid="details-full-name"]').fill("")
+
+    await page.go_forward()
+    await page.wait_for_url("**/details")
+    assert await page.title() == "Booking details | Booking Scheduler Benchmark"
+    assert "Enter booking details" in await page.locator(
+      '[data-testid="status-region"]'
+    ).inner_text()
+    assert await page.locator('[data-testid="details-full-name"]').input_value() == ""
+
+    await page.locator('[data-testid="details-full-name"]').fill("Jordan Kim")
+    await page.locator('[data-testid="details-submit"]').click()
+    await page.wait_for_url("**/review")
+    assert (
+      await page.locator('[data-testid="review-customer-full-name"]').inner_text()
+      == "Jordan Kim"
     )
 
   asyncio.run(_with_booking_page(run))

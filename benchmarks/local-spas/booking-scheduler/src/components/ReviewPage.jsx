@@ -6,14 +6,15 @@ export function ReviewPage({
   selectedService,
   selectedDate,
   selectedSlotTime,
-  submittedCustomerDetails,
+  customerDetails,
+  stepStates,
 }) {
-  const hasNotes = Boolean(submittedCustomerDetails.notes);
+  const hasNotes = Boolean(customerDetails.notes);
 
   return (
     <div className="route-layout route-layout-with-aside">
       <section className="review-section" aria-labelledby="review-heading">
-        <StepProgress currentStep="review" />
+        <StepProgress currentStep="review" stepStates={stepStates} />
 
         <div className="section-heading">
           <h2 id="review-heading">Review appointment details</h2>
@@ -73,26 +74,26 @@ export function ReviewPage({
               <div>
                 <dt>Full name</dt>
                 <dd data-testid="review-customer-full-name">
-                  {submittedCustomerDetails.fullName}
+                  {customerDetails.fullName}
                 </dd>
               </div>
               <div>
                 <dt>Email</dt>
                 <dd data-testid="review-customer-email">
-                  {submittedCustomerDetails.email}
+                  {customerDetails.email}
                 </dd>
               </div>
               <div>
                 <dt>Phone</dt>
                 <dd data-testid="review-customer-phone">
-                  {submittedCustomerDetails.phone}
+                  {customerDetails.phone}
                 </dd>
               </div>
               {hasNotes ? (
                 <div>
                   <dt>Notes</dt>
                   <dd data-testid="review-customer-notes">
-                    {submittedCustomerDetails.notes}
+                    {customerDetails.notes}
                   </dd>
                 </div>
               ) : null}

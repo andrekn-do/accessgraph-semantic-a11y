@@ -17,9 +17,7 @@ const BOOKING_STEPS = [
   },
 ];
 
-export function StepProgress({ currentStep }) {
-  const currentIndex = BOOKING_STEPS.findIndex((step) => step.id === currentStep);
-
+export function StepProgress({ currentStep, stepStates }) {
   return (
     <section
       className="step-progress"
@@ -29,20 +27,16 @@ export function StepProgress({ currentStep }) {
       <h2 id="booking-progress-heading">Booking progress</h2>
       <ol>
         {BOOKING_STEPS.map((step) => {
-          const stepIndex = BOOKING_STEPS.findIndex((item) => item.id === step.id);
           const isCurrent = step.id === currentStep;
-          const isComplete = stepIndex < currentIndex;
-          const stateLabel = isCurrent
-            ? "Current step"
-            : isComplete
-              ? "Completed"
-              : "Not started";
+          const stepState = stepStates[step.id];
+          const stateLabel = getStateLabel(stepState);
 
           return (
             <li
               key={step.id}
-              className={isCurrent ? "progress-step is-current" : "progress-step"}
+              className={`progress-step is-${stepState}`}
               aria-current={isCurrent ? "step" : undefined}
+              data-state={stepState}
               data-testid={`booking-progress-${step.id}`}
             >
               <span className="progress-label">{step.label}</span>
@@ -53,4 +47,20 @@ export function StepProgress({ currentStep }) {
       </ol>
     </section>
   );
+}
+
+function getStateLabel(stepState) {
+  if (stepState === "current") {
+    return "Current step";
+  }
+
+  if (stepState === "completed") {
+    return "Completed";
+  }
+
+  if (stepState === "available") {
+    return "Available";
+  }
+
+  return "Not available";
 }

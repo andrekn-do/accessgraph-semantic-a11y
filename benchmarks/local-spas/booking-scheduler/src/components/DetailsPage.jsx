@@ -1,53 +1,11 @@
 import { useRef, useState } from "react";
+import {
+  CUSTOMER_FIELDS,
+  normalizeCustomerDetails,
+  validateRequiredCustomerDetails,
+} from "../state/customerDetails.js";
 import { BookingSummary } from "./BookingSummary.jsx";
 import { StepProgress } from "./StepProgress.jsx";
-
-const CUSTOMER_FIELDS = [
-  {
-    name: "fullName",
-    label: "Full name",
-    testId: "details-full-name",
-    type: "text",
-    autoComplete: "name",
-    required: true,
-  },
-  {
-    name: "email",
-    label: "Email",
-    testId: "details-email",
-    type: "email",
-    autoComplete: "email",
-    required: true,
-  },
-  {
-    name: "phone",
-    label: "Phone",
-    testId: "details-phone",
-    type: "tel",
-    autoComplete: "tel",
-    required: true,
-  },
-  {
-    name: "notes",
-    label: "Notes",
-    testId: "details-notes",
-    required: false,
-  },
-  {
-    name: "accessibilityNeeds",
-    label: "Accessibility needs",
-    testId: "details-accessibility-needs",
-    placeholder: "Accessibility needs, preparation notes, or special requests",
-    description:
-      "Share accessibility needs, preparation notes, or special requests for this appointment.",
-    required: false,
-  },
-];
-
-const INITIAL_DETAILS_VALUES = CUSTOMER_FIELDS.reduce((values, field) => {
-  values[field.name] = "";
-  return values;
-}, {});
 
 const REQUIRED_FIELD_STATUS = "Enter the required booking details.";
 
@@ -55,10 +13,12 @@ export function DetailsPage({
   selectedService,
   selectedDate,
   selectedSlotTime,
+  customerDetails,
+  stepStates,
+  onCustomerDetailsChange,
   onStatus,
   onValidDetails,
 }) {
-  const [values, setValues] = useState(INITIAL_DETAILS_VALUES);
   const [errors, setErrors] = useState({});
   const [hasSubmitted, setHasSubmitted] = useState(false);
   const fieldRefs = useRef({});
@@ -66,14 +26,14 @@ export function DetailsPage({
   function handleChange(event) {
     const { name, value } = event.target;
     const nextValues = {
-      ...values,
+      ...customerDetails,
       [name]: value,
     };
 
-    setValues(nextValues);
+    onCustomerDetailsChange(nextValues);
 
     if (hasSubmitted) {
-      const nextErrors = validateRequiredDetails(nextValues);
+      const nextErrors = validateRequiredCustomerDetails(nextValues);
       setErrors(nextErrors);
       onStatus(hasErrors(nextErrors) ? REQUIRED_FIELD_STATUS : "");
     }
@@ -82,7 +42,7 @@ export function DetailsPage({
   function handleSubmit(event) {
     event.preventDefault();
 
-    const nextErrors = validateRequiredDetails(values);
+    const nextErrors = validateRequiredCustomerDetails(customerDetails);
     const firstInvalidField = getFirstInvalidField(nextErrors);
 
     setHasSubmitted(true);
@@ -96,7 +56,7 @@ export function DetailsPage({
 
     setErrors({});
     onStatus("");
-    onValidDetails(getSubmittedDetails(values));
+    onValidDetails(normalizeCustomerDetails(customerDetails));
   }
 
   function focusField(fieldName) {
@@ -108,7 +68,7 @@ export function DetailsPage({
   return (
     <div className="route-layout route-layout-with-aside">
       <section className="details-section" aria-labelledby="details-form-heading">
-        <StepProgress currentStep="details" />
+        <StepProgress currentStep="details" stepStates={stepStates} />
 
         <div className="section-heading">
           <h2 id="details-form-heading">Customer details</h2>
@@ -156,7 +116,7 @@ export function DetailsPage({
                       }}
                       name={field.name}
                       rows="4"
-                      value={values[field.name]}
+                      value={customerDetails[field.name]}
                       placeholder={field.placeholder}
                       aria-describedby={
                         field.description ? `${fieldId}-hint` : undefined
@@ -173,7 +133,7 @@ export function DetailsPage({
                       name={field.name}
                       type={field.type}
                       autoComplete={field.autoComplete}
-                      value={values[field.name]}
+                      value={customerDetails[field.name]}
                       required={field.required}
                       aria-invalid={hasFieldError ? "true" : undefined}
                       aria-describedby={hasFieldError ? errorId : undefined}
@@ -223,29 +183,12 @@ export function DetailsPage({
   );
 }
 
-function validateRequiredDetails(values) {
-  return CUSTOMER_FIELDS.reduce((nextErrors, field) => {
-    if (field.required && !values[field.name].trim()) {
-      nextErrors[field.name] = `${field.label} is required.`;
-    }
-
-    return nextErrors;
-  }, {});
-}
-
 function isTextareaField(field) {
   return field.name === "notes" || field.name === "accessibilityNeeds";
 }
 
 function getFirstInvalidField(errors) {
   return CUSTOMER_FIELDS.find((field) => errors[field.name]);
-}
-
-function getSubmittedDetails(values) {
-  return CUSTOMER_FIELDS.reduce((submittedDetails, field) => {
-    submittedDetails[field.name] = values[field.name].trim();
-    return submittedDetails;
-  }, {});
 }
 
 function hasErrors(errors) {
