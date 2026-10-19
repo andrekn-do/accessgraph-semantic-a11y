@@ -260,6 +260,58 @@
         }
       ],
       "validation_approach": "Run the Checkout co-sem-010 focused acquisition, inspect image evidence on the products route, build candidates, and match the Desk lamp product image candidate."
+    },
+    {
+      "why_semantic": "The image and surrounding product context identify a Desk lamp while the generic seeded alt text Image communicates only the element type and not what the image depicts.",
+      "expected_state": {
+        "benchmark_state_ids": [
+          "CO-S001"
+        ],
+        "routes": [
+          "/products"
+        ]
+      },
+      "candidate_type": "image-alt-not-descriptive",
+      "mutation_targets": [
+        {
+          "mutation_property": "alt",
+          "subject": "checkout.products.deskLamp.image"
+        }
+      ],
+      "variant_id": "co-sem-095",
+      "seeded_behavior": "Keep the Desk lamp product image visible but change its alt text to Image.",
+      "expected_candidate": {
+        "selector_hint": "[data-testid=\"product-image-prod-desk-lamp\"]",
+        "candidate_type": "image-alt-not-descriptive",
+        "selection_reason": "visible_image_with_text_alternative_and_context",
+        "type": "image-alt-not-descriptive",
+        "alt": "Image"
+      },
+      "baseline_behavior": "Desk lamp product image uses descriptive alt text Desk lamp with adjustable brass shade.",
+      "risk_subjectivity": "low",
+      "profile": "checkout-co-sem-095",
+      "expected_human_judgment": "violation",
+      "graph_context_needed": "not_required",
+      "expected_evidence": {
+        "selector_hint": "[data-testid=\"product-image-prod-desk-lamp\"]",
+        "attributes": {
+          "alt": "Image"
+        },
+        "bucket": "images"
+      },
+      "app": "checkout-flow",
+      "workflow_state": "CO-S001 /products",
+      "wcag_wai_basis": [
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/non-text-content",
+          "criterion": "1.1.1 Non-text Content"
+        },
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Techniques/failures/F30",
+          "failure": "F30"
+        }
+      ],
+      "validation_approach": "Run the Checkout co-sem-095 focused acquisition, inspect image evidence on the products route, build candidates, and match the stable Desk lamp product image selector with alt text Image."
     }
   ]
 }

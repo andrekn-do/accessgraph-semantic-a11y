@@ -28,6 +28,7 @@ DESK_LAMP_IMAGE_ALT_CASES = {
   "checkout-co-sem-008": "User profile avatar",
   "checkout-co-sem-009": "Purple desk lamp",
   "checkout-co-sem-010": "Two desk lamps",
+  "checkout-co-sem-095": "Image",
 }
 ROOT_LANG_BASELINE_PROFILES = (
   None,

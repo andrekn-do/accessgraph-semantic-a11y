@@ -161,6 +161,40 @@ def test_image_alt_candidate_requires_present_text_alternative(tmp_path):
   assert summary.manifest["counts"]["total_candidates"] == 0
 
 
+def test_image_alt_candidate_accepts_generic_non_empty_text_alternative(tmp_path):
+  payload = _semantic_payload()
+  image = _element(
+    "e_desk_lamp_image",
+    tag="img",
+    selector='[data-testid="product-image-prod-desk-lamp"]',
+    alt="Image",
+    raw_html='<img data-testid="product-image-prod-desk-lamp" src="/desk-lamp.svg" alt="Image">',
+  )
+  image["src"] = "/desk-lamp.svg"
+  image["context"] = {
+    "nearby_text": "Desk lamp Adjustable brass shade",
+    "parent_text": "Desk lamp Adjustable brass shade $32.00 Add Desk lamp",
+    "section_heading": "Featured products",
+  }
+  payload["images"] = [image]
+  run_dir = _make_run(tmp_path)
+  _write_state(run_dir, "state_0000", accessibility_context=payload)
+  _write_graph(run_dir, ["state_0000"])
+
+  summary = build_semantic_candidates(
+    run_dir,
+    candidate_types=["image-alt-not-descriptive"],
+  )
+  records = _read_jsonl(summary.output_dir / "candidates.jsonl")
+
+  assert summary.manifest["counts"]["total_candidates"] == 1
+  primary = records[0]["evidence"]["primary"]["image"]
+  assert primary["selector"] == '[data-testid="product-image-prod-desk-lamp"]'
+  assert primary["alt"] == "Image"
+  assert primary["text_alternative_present"] is True
+  assert records[0]["evidence"]["supporting"]["context"] == image["context"]
+
+
 def test_language_of_parts_ignores_page_language_scope_samples(tmp_path):
   payload = _semantic_payload()
   payload["language_samples"] = [

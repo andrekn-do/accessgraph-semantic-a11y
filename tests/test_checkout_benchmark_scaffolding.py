@@ -546,6 +546,10 @@ IMPLEMENTED_DATASET_CASES = {
     },
     "product_effects": {},
   },
+  "checkout-co-sem-095": {
+    "seed_ids": ["co-sem-095"],
+    "product_effects": {"imageAltOverrides": {"prod-desk-lamp": "Image"}},
+  },
 }
 IMPLEMENTED_DATASET_PROFILE_IDS = list(IMPLEMENTED_DATASET_CASES)
 IMPLEMENTED_DATASET_SEED_IDS = [
@@ -1630,6 +1634,45 @@ def test_registry_describes_stale_aria_current_case():
   }
   assert expected_evidence["context"]["route"] == "/cart"
   assert "Cart peer link not current" in variant["validation_approach"]
+
+
+def test_registry_describes_generic_desk_lamp_image_alt_case():
+  registry = _read_json(REGISTRY)
+  configurations = {
+    configuration["configuration_id"]: configuration
+    for configuration in registry["seeded_configurations"]
+  }
+  variants = {variant["variant_id"]: variant for variant in registry["variants"]}
+
+  variant = variants["co-sem-095"]
+
+  assert configurations["checkout-co-sem-095"]["status"] == "implemented"
+  assert configurations["checkout-co-sem-095"]["seed_ids"] == ["co-sem-095"]
+  assert variant["profile"] == "checkout-co-sem-095"
+  assert variant["candidate_type"] == "image-alt-not-descriptive"
+  assert variant["expected_state"] == {
+    "benchmark_state_ids": ["CO-S001"],
+    "routes": ["/products"],
+  }
+  assert variant["mutation_targets"] == [
+    {
+      "mutation_property": "alt",
+      "subject": "checkout.products.deskLamp.image",
+    }
+  ]
+  assert variant["expected_candidate"] == {
+    "selector_hint": '[data-testid="product-image-prod-desk-lamp"]',
+    "candidate_type": "image-alt-not-descriptive",
+    "selection_reason": "visible_image_with_text_alternative_and_context",
+    "type": "image-alt-not-descriptive",
+    "alt": "Image",
+  }
+  assert variant["expected_evidence"] == {
+    "selector_hint": '[data-testid="product-image-prod-desk-lamp"]',
+    "attributes": {"alt": "Image"},
+    "bucket": "images",
+  }
+  assert variant["graph_context_needed"] == "not_required"
 
 
 def test_registry_describes_wrong_purpose_products_page_title_case():
