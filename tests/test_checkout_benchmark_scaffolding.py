@@ -559,6 +559,15 @@ IMPLEMENTED_DATASET_CASES = {
     "seed_ids": ["co-sem-095"],
     "product_effects": {"imageAltOverrides": {"prod-desk-lamp": "Image"}},
   },
+  "checkout-co-sem-116": {
+    "seed_ids": ["co-sem-116"],
+    "landmark_effects": {
+      "landmarkAccessibleNameOverrides": {
+        "checkout.navigation.routes": "Checkout progress"
+      }
+    },
+    "product_effects": {},
+  },
 }
 IMPLEMENTED_DATASET_PROFILE_IDS = list(IMPLEMENTED_DATASET_CASES)
 IMPLEMENTED_DATASET_SEED_IDS = [
@@ -1688,6 +1697,56 @@ def test_registry_describes_premature_cart_heading_case():
     "text": "Shipping address",
     "level": 1,
     "accessible_name": "Shipping address",
+  }
+  assert expected_evidence["context"]["route"] == "/cart"
+  assert expected_evidence["context"]["document_title"] == (
+    "Cart | Brightlane Checkout"
+  )
+  assert variant["graph_context_needed"] == "helpful_not_required"
+
+
+def test_registry_describes_navigation_copied_progress_label_case():
+  registry = _read_json(REGISTRY)
+  configurations = {
+    configuration["configuration_id"]: configuration
+    for configuration in registry["seeded_configurations"]
+  }
+  variants = {variant["variant_id"]: variant for variant in registry["variants"]}
+
+  variant = variants["co-sem-116"]
+
+  assert configurations["checkout-co-sem-116"]["status"] == "implemented"
+  assert configurations["checkout-co-sem-116"]["seed_ids"] == ["co-sem-116"]
+  assert variant["profile"] == "checkout-co-sem-116"
+  assert variant["candidate_type"] == "landmark-purpose-mismatch"
+  assert variant["expected_state"] == {
+    "benchmark_state_ids": ["CO-S002"],
+    "routes": ["/cart"],
+  }
+  assert variant["mutation_targets"] == [
+    {
+      "subject": "checkout.navigation.routes",
+      "mutation_property": "accessible_name",
+    }
+  ]
+  assert variant["expected_candidate"] == {
+    "candidate_type": "landmark-purpose-mismatch",
+    "selection_reason": "visible_landmark_with_role_and_context_evidence",
+    "type": "landmark-purpose-mismatch",
+    "selector_hint": "nav:nth-of-type(1)",
+    "tag": "nav",
+    "accessible_name": "Checkout progress",
+    "aria_label": "Checkout progress",
+  }
+  expected_evidence = variant["expected_evidence"]
+  assert expected_evidence["bucket"] == "landmarks"
+  assert expected_evidence["selector_hint"] == "nav:nth-of-type(1)"
+  assert expected_evidence["primary_evidence_key"] == "landmark"
+  assert expected_evidence["attributes"] == {
+    "tag": "nav",
+    "text": "Products Cart",
+    "accessible_name": "Checkout progress",
+    "aria_label": "Checkout progress",
   }
   assert expected_evidence["context"]["route"] == "/cart"
   assert expected_evidence["context"]["document_title"] == (

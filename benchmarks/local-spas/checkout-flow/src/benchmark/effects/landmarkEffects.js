@@ -12,6 +12,10 @@ const LANDMARK_ACCESSIBLE_NAME_OVERRIDES_BY_SEED = Object.freeze({
     Object.freeze({
       [CHECKOUT_LANDMARK_TARGETS.navigationRoutes]: "Order totals",
     }),
+  [CHECKOUT_BENCHMARK_SEEDS.navigationRoutesAccessibleNameCheckoutProgress]:
+    Object.freeze({
+      [CHECKOUT_LANDMARK_TARGETS.navigationRoutes]: "Checkout progress",
+    }),
   [CHECKOUT_BENCHMARK_SEEDS.productsFeaturedRegionAccessibleNameCheckoutRoutes]:
     Object.freeze({
       [CHECKOUT_LANDMARK_TARGETS.productsFeaturedRegion]: "Checkout routes",

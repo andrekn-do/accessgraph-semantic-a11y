@@ -281,6 +281,150 @@ def test_heading_candidate_preserves_cart_context_for_future_step_heading(tmp_pa
   assert supporting["heading_scoped_content"]["text_excerpt"] == cart_context
 
 
+def test_landmark_candidate_preserves_route_links_for_copied_progress_name(tmp_path):
+  payload = _semantic_payload()
+  products_link = _element(
+    "e_products_link",
+    tag="a",
+    selector='[data-testid="nav-products"]',
+    text="Products",
+    raw_html='<a href="/products" data-testid="nav-products">Products</a>',
+  )
+  products_link["href"] = "/products"
+  cart_link = _element(
+    "e_cart_link",
+    tag="a",
+    selector='[data-testid="nav-cart"]',
+    text="Cart",
+    raw_html=(
+      '<a href="/cart" aria-current="page" data-testid="nav-cart">Cart</a>'
+    ),
+  )
+  cart_link["href"] = "/cart"
+  cart_link["aria_current"] = "page"
+  navigation = _element(
+    "e_route_navigation",
+    tag="nav",
+    selector="nav:nth-of-type(1)",
+    text="Products Cart",
+    raw_html=(
+      '<nav aria-label="Checkout progress"><a href="/products">Products</a>'
+      '<a href="/cart" aria-current="page">Cart</a></nav>'
+    ),
+  )
+  navigation.update(
+    {
+      "kind": "landmark",
+      "aria_label": "Checkout progress",
+      "accessible_name": "Checkout progress",
+      "text_sample": "Products Cart",
+    }
+  )
+  progress_heading = _element(
+    "e_progress_heading",
+    tag="h2",
+    selector="h2#checkout-progress-heading",
+    text="Checkout progress",
+  )
+  progress = _element(
+    "e_progress_region",
+    tag="section",
+    selector='[data-testid="checkout-progress"]',
+    text="Checkout progress Cart Current step Shipping address Not started",
+    raw_html=(
+      '<section aria-labelledby="checkout-progress-heading" '
+      'data-testid="checkout-progress"><h2 id="checkout-progress-heading">'
+      'Checkout progress</h2></section>'
+    ),
+  )
+  progress.update(
+    {
+      "kind": "landmark",
+      "aria_labelledby": "checkout-progress-heading",
+      "accessible_name": "Checkout progress",
+      "text_sample": (
+        "Checkout progress Cart Current step Shipping address Not started"
+      ),
+    }
+  )
+  payload["page"] = {
+    "url": "https://example.com/cart",
+    "title": "Cart | Brightlane Checkout",
+    "document_lang": "en",
+    "html_lang": "en",
+    "body_text_sample": "Products Cart Checkout progress Cart Current step",
+    "body_text_length": 50,
+  }
+  payload["landmarks"] = [navigation, progress]
+  payload["links"] = [products_link, cart_link]
+  payload["headings"] = [progress_heading]
+  payload["relationships"] = [
+    {
+      "type": "landmark_contains",
+      "from_element_id": "e_route_navigation",
+      "to_element_id": "e_products_link",
+      "method": "nearest",
+    },
+    {
+      "type": "landmark_contains",
+      "from_element_id": "e_route_navigation",
+      "to_element_id": "e_cart_link",
+      "method": "nearest",
+    },
+    {
+      "type": "labelledby",
+      "from_element_id": "e_progress_region",
+      "to_element_id": "e_progress_heading",
+      "method": "aria-labelledby",
+    },
+  ]
+  run_dir = _make_run(tmp_path)
+  _write_state(run_dir, "state_0000", accessibility_context=payload)
+  _write_graph(run_dir, ["state_0000"])
+
+  summary = build_semantic_candidates(
+    run_dir,
+    candidate_types=["landmark-purpose-mismatch"],
+  )
+  records = _read_jsonl(summary.output_dir / "candidates.jsonl")
+  navigation_candidate = next(
+    record
+    for record in records
+    if record["primary_element_ref"]["selector"] == "nav:nth-of-type(1)"
+  )
+
+  assert summary.manifest["counts"]["total_candidates"] == 2
+  assert navigation_candidate["selection_reason"] == [
+    "visible_landmark_with_role_and_context_evidence"
+  ]
+  primary = navigation_candidate["evidence"]["primary"]["landmark"]
+  assert primary["tag"] == "nav"
+  assert primary["role"] is None
+  assert primary["accessible_name"] == "Checkout progress"
+  assert primary["aria_label"] == "Checkout progress"
+  supporting = navigation_candidate["evidence"]["supporting"]
+  assert supporting["page"]["title"] == "Cart | Brightlane Checkout"
+  identity = supporting["landmark_identity_v1"]
+  assert identity["possible_exposed_role"] == "navigation"
+  assert identity["label_source"] == "aria-label"
+  scoped = supporting["landmark_scoped_content_v1"]
+  assert scoped["label_text"] == "Checkout progress"
+  assert [item["text"] for item in scoped["contained_links"]] == [
+    "Products",
+    "Cart",
+  ]
+  progress_candidates = [
+    record
+    for record in records
+    if record["primary_element_ref"]["selector"]
+    == '[data-testid="checkout-progress"]'
+  ]
+  assert len(progress_candidates) == 1
+  assert progress_candidates[0]["evidence"]["supporting"][
+    "landmark_identity_v1"
+  ]["possible_exposed_role"] == "region"
+
+
 def test_language_of_parts_ignores_page_language_scope_samples(tmp_path):
   payload = _semantic_payload()
   payload["language_samples"] = [

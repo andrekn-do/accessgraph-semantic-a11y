@@ -111,6 +111,13 @@ NAVIGATION_LANDMARK_CASES = {
     "cart_accessible_name": "Cart",
     "cart_aria_label": None,
   },
+  "checkout-co-sem-116": {
+    **BASELINE_FEATURED_REGION,
+    "nav_name": "Checkout progress",
+    "cart_visible_text": "Cart",
+    "cart_accessible_name": "Cart",
+    "cart_aria_label": None,
+  },
 }
 
 
@@ -198,6 +205,36 @@ def test_checkout_landmark_name_cases_update_only_their_target_landmark():
     assert await page.title() == "Cart | Brightlane Checkout"
     assert await page.locator("h1", has_text="Cart").is_visible()
     assert await page.locator('[data-testid="cart-list"]').is_visible()
+    progress = page.locator('[data-testid="checkout-progress"]')
+    assert await progress.evaluate("node => node.tagName.toLowerCase()") == "section"
+    assert await progress.get_attribute("role") is None
+    assert (
+      await progress.get_attribute("aria-labelledby")
+      == "checkout-progress-heading"
+    )
+    assert await page.get_by_role(
+      "region",
+      name="Checkout progress",
+      exact=True,
+    ).is_visible()
+    assert await progress.get_by_role(
+      "heading",
+      level=2,
+      name="Checkout progress",
+      exact=True,
+    ).is_visible()
+    cart_step = progress.locator(
+      '[data-testid="checkout-progress-cart"]'
+    )
+    assert await cart_step.get_attribute("aria-current") == "step"
+    assert (
+      await cart_step.locator(".progress-label").text_content()
+      == "Cart"
+    )
+    assert (
+      await cart_step.locator(".progress-state").text_content()
+      == "Current step"
+    )
     order_totals = page.locator('[data-testid="cart-totals-region"]')
     assert await order_totals.evaluate("node => node.tagName.toLowerCase()") == "aside"
     assert await order_totals.get_attribute("role") == expected["order_totals_role"]

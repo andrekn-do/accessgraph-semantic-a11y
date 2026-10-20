@@ -332,6 +332,71 @@
         }
       ],
       "validation_approach": "Run the Checkout co-sem-056 focused acquisition, inspect landmark evidence on the Products state, build landmark-purpose candidates, and match the footer/contentinfo candidate with footer tag, aria-label Checkout routes, computed accessible name Checkout routes, AccessGraph Shop footer content, and unchanged footer placement and contentinfo semantics."
+    },
+    {
+      "variant_id": "co-sem-116",
+      "seeded_behavior": "After normal Products to Cart navigation, keep AppNav as a native nav landmark containing unchanged Products and Cart route links with normal current-route behavior, but change its aria-label and computed accessible name to Checkout progress. Keep the separate Checkout progress named region, heading, workflow steps, and current-step semantics unchanged.",
+      "expected_candidate": {
+        "candidate_type": "landmark-purpose-mismatch",
+        "selection_reason": "visible_landmark_with_role_and_context_evidence",
+        "type": "landmark-purpose-mismatch",
+        "selector_hint": "nav:nth-of-type(1)",
+        "tag": "nav",
+        "accessible_name": "Checkout progress",
+        "aria_label": "Checkout progress"
+      },
+      "baseline_behavior": "On the Cart route, AppNav renders a native nav landmark with aria-label Checkout routes and contains Products and Cart route links, while a separate section named Checkout progress exposes the checkout workflow steps as a region.",
+      "risk_subjectivity": "low",
+      "profile": "checkout-co-sem-116",
+      "expected_human_judgment": "violation",
+      "graph_context_needed": "helpful_not_required",
+      "expected_evidence": {
+        "selector_hint": "nav:nth-of-type(1)",
+        "attributes": {
+          "tag": "nav",
+          "text": "Products Cart",
+          "accessible_name": "Checkout progress",
+          "aria_label": "Checkout progress"
+        },
+        "bucket": "landmarks",
+        "primary_evidence_key": "landmark",
+        "context": {
+          "route": "/cart",
+          "document_title": "Cart | Brightlane Checkout",
+          "implicit_role": "navigation",
+          "contained_links": "Products link href /products; Cart link href /cart with aria-current page.",
+          "neighboring_progress_landmark": "A separate region named Checkout progress contains Cart Current step, Shipping address Not started, Payment Not started, and Review Not started.",
+          "actual_purpose": "Checkout route navigation"
+        }
+      },
+      "app": "checkout-flow",
+      "workflow_state": "CO-S002 /cart Cart",
+      "mutation_targets": [
+        {
+          "subject": "checkout.navigation.routes",
+          "mutation_property": "accessible_name"
+        }
+      ],
+      "candidate_type": "landmark-purpose-mismatch",
+      "expected_state": {
+        "benchmark_state_ids": [
+          "CO-S002"
+        ],
+        "routes": [
+          "/cart"
+        ]
+      },
+      "wcag_wai_basis": [
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships",
+          "criterion": "1.3.1 Info and Relationships"
+        },
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value",
+          "criterion": "4.1.2 Name, Role, Value"
+        }
+      ],
+      "validation_approach": "Run the Checkout co-sem-116 focused acquisition, inspect landmark evidence on the Cart state, build landmark-purpose candidates, and match only the AppNav candidate by Cart state, native nav tag, stable selector, aria-label Checkout progress, computed accessible name Checkout progress, and contained Products and Cart route links. Confirm the separate section/region named Checkout progress remains unchanged and does not satisfy the expected nav candidate."
     }
   ]
 }

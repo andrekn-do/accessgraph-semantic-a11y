@@ -69,6 +69,7 @@ export const CHECKOUT_BENCHMARK_SEEDS = Object.freeze({
   productsNavCurrentOnCart: "co-sem-090",
   cartPageHeadingShippingAddress: "co-sem-091",
   deskLampImageAltGenericImage: "co-sem-095",
+  navigationRoutesAccessibleNameCheckoutProgress: "co-sem-116",
 });
 
 export const CHECKOUT_BENCHMARK_SEED_IDS = Object.freeze(
