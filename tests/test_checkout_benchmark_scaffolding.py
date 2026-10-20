@@ -568,6 +568,15 @@ IMPLEMENTED_DATASET_CASES = {
     },
     "product_effects": {},
   },
+  "checkout-co-sem-121": {
+    "seed_ids": ["co-sem-121"],
+    "page_title_effects": {
+      "pageTitleTextOverrides": {
+        "checkout.page.payment": "Review"
+      }
+    },
+    "product_effects": {},
+  },
 }
 IMPLEMENTED_DATASET_PROFILE_IDS = list(IMPLEMENTED_DATASET_CASES)
 IMPLEMENTED_DATASET_SEED_IDS = [
@@ -1904,6 +1913,53 @@ def test_registry_describes_stale_payment_page_title_case():
     "expected_visible_heading": "Payment",
     "expected_payment_context": "Payment method form with card fields is visible.",
     "previous_state_title": "Shipping address | Brightlane Checkout",
+  }
+
+
+def test_registry_describes_premature_review_page_title_case():
+  registry = _read_json(REGISTRY)
+  configurations = {
+    configuration["configuration_id"]: configuration
+    for configuration in registry["seeded_configurations"]
+  }
+  variants = {variant["variant_id"]: variant for variant in registry["variants"]}
+
+  variant = variants["co-sem-121"]
+  expected_evidence = variant["expected_evidence"]
+
+  assert configurations["checkout-co-sem-121"]["status"] == "implemented"
+  assert configurations["checkout-co-sem-121"]["seed_ids"] == ["co-sem-121"]
+  assert variant["profile"] == "checkout-co-sem-121"
+  assert variant["candidate_type"] == "page-title-not-descriptive"
+  assert variant["expected_state"] == {
+    "benchmark_state_ids": ["CO-S004"],
+    "routes": ["/checkout/payment"],
+  }
+  assert variant["graph_context_needed"] == "not_required"
+  assert variant["mutation_targets"] == [
+    {
+      "subject": "checkout.page.payment",
+      "mutation_property": "document_title",
+    }
+  ]
+  assert variant["expected_candidate"] == {
+    "candidate_type": "page-title-not-descriptive",
+    "selection_reason": "page_title_with_route_and_content_context",
+    "type": "page-title-not-descriptive",
+    "title": "Review | Brightlane Checkout",
+    "route": "/checkout/payment",
+    "primary_heading": "Payment",
+  }
+  assert expected_evidence["bucket"] == "page"
+  assert expected_evidence["attributes"] == {
+    "title": "Review | Brightlane Checkout"
+  }
+  assert expected_evidence["context"] == {
+    "route": "/checkout/payment",
+    "expected_visible_heading": "Payment",
+    "expected_payment_context": "Payment method form with card fields is visible.",
+    "expected_progress_state": "Payment is the current checkout step.",
+    "next_step_action": "Continue to review",
   }
 
 

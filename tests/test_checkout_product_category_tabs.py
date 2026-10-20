@@ -996,6 +996,11 @@ def test_checkout_page_title_cases_update_only_target_routes():
       assert await _label_text_for_testid(page, test_id) == expected_label
 
     assert await page.locator('[data-testid="continue-to-review"]').is_visible()
+    assert await page.get_by_role(
+      "button",
+      name="Continue to review",
+      exact=True,
+    ).is_visible()
 
   for profile in PAGE_TITLE_BASELINE_PROFILES:
     asyncio.run(
@@ -1015,6 +1020,16 @@ def test_checkout_page_title_cases_update_only_target_routes():
         expected_payment_title="Shipping address | Brightlane Checkout",
       ),
       profile="checkout-co-sem-060",
+    )
+  )
+
+  asyncio.run(
+    _with_checkout_page(
+      lambda page: assert_payment_title(
+        page,
+        expected_payment_title="Review | Brightlane Checkout",
+      ),
+      profile="checkout-co-sem-121",
     )
   )
 

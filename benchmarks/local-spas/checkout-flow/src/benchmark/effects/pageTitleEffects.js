@@ -18,6 +18,9 @@ const PAGE_TITLE_TEXT_OVERRIDES_BY_SEED = Object.freeze({
   [CHECKOUT_BENCHMARK_SEEDS.paymentPageTitleShippingAddress]: Object.freeze({
     [CHECKOUT_PAGE_TITLE_TARGETS.payment]: "Shipping address",
   }),
+  [CHECKOUT_BENCHMARK_SEEDS.paymentPageTitleReview]: Object.freeze({
+    [CHECKOUT_PAGE_TITLE_TARGETS.payment]: "Review",
+  }),
 });
 
 export function resolvePageTitleEffects(activeSeeds = []) {

@@ -162,6 +162,62 @@
         }
       ],
       "validation_approach": "Run the Checkout co-sem-060 focused acquisition through Address to Payment, inspect page-title evidence on the Payment state, build page-title-not-descriptive candidates, and match the page candidate with title Shipping address | Brightlane Checkout on route /checkout/payment while visible Payment content remains unchanged."
+    },
+    {
+      "variant_id": "co-sem-121",
+      "why_semantic": "Review names the future checkout step rather than the current Payment page. The Payment route, heading, card-entry form, checkout progress, and Continue to review action establish Payment as the current purpose and Review as the next destination.",
+      "seeded_behavior": "After progressing from Address to Payment, keep the Payment route, h1, payment form fields, checkout progress, validation, focus behavior, and Continue to review action unchanged, but change the document title to Review | Brightlane Checkout.",
+      "expected_candidate": {
+        "candidate_type": "page-title-not-descriptive",
+        "selection_reason": "page_title_with_route_and_content_context",
+        "type": "page-title-not-descriptive",
+        "title": "Review | Brightlane Checkout",
+        "route": "/checkout/payment",
+        "primary_heading": "Payment"
+      },
+      "baseline_behavior": "After submitting a valid shipping address, the Payment route has document title Payment | Brightlane Checkout, Payment heading and form content, Payment marked as the current checkout step, and a Continue to review action.",
+      "risk_subjectivity": "low",
+      "profile": "checkout-co-sem-121",
+      "expected_human_judgment": "violation",
+      "graph_context_needed": "not_required",
+      "expected_evidence": {
+        "bucket": "page",
+        "primary_evidence_key": "page",
+        "attributes": {
+          "title": "Review | Brightlane Checkout"
+        },
+        "context": {
+          "route": "/checkout/payment",
+          "expected_visible_heading": "Payment",
+          "expected_payment_context": "Payment method form with card fields is visible.",
+          "expected_progress_state": "Payment is the current checkout step.",
+          "next_step_action": "Continue to review"
+        }
+      },
+      "app": "checkout-flow",
+      "workflow_state": "CO-S004 /checkout/payment Payment",
+      "mutation_targets": [
+        {
+          "subject": "checkout.page.payment",
+          "mutation_property": "document_title"
+        }
+      ],
+      "candidate_type": "page-title-not-descriptive",
+      "expected_state": {
+        "benchmark_state_ids": [
+          "CO-S004"
+        ],
+        "routes": [
+          "/checkout/payment"
+        ]
+      },
+      "wcag_wai_basis": [
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/page-titled",
+          "criterion": "2.4.2 Page Titled"
+        }
+      ],
+      "validation_approach": "Run the Checkout co-sem-121 focused acquisition through Address to Payment, inspect page-title evidence on the Payment state, build page-title-not-descriptive candidates, and match the page candidate with title Review | Brightlane Checkout on route /checkout/payment while the Payment heading, form, checkout progress, and Continue to review action remain unchanged."
     }
   ]
 }

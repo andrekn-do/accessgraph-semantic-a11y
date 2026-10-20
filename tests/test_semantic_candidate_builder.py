@@ -281,6 +281,52 @@ def test_heading_candidate_preserves_cart_context_for_future_step_heading(tmp_pa
   assert supporting["heading_scoped_content"]["text_excerpt"] == cart_context
 
 
+def test_page_title_candidate_preserves_payment_context_for_premature_review_title(
+  tmp_path,
+):
+  body_text = (
+    "Payment Payment method Card details Cardholder name Card number Expiry "
+    "Security code Checkout progress Payment Current step Review Not started "
+    "Continue to review"
+  )
+  payload = _semantic_payload_for_page(
+    state_id="state_0000",
+    url="https://example.com/checkout/payment",
+    title="Review | Brightlane Checkout",
+    body_text_sample=body_text,
+    heading_text="Payment",
+  )
+  run_dir = _make_run(tmp_path)
+  _write_state(run_dir, "state_0000", accessibility_context=payload)
+  metadata_path = run_dir / "states" / "state_0000" / "metadata.json"
+  metadata = _read_json(metadata_path)
+  metadata["route"] = "/checkout/payment"
+  metadata_path.write_text(json.dumps(metadata), encoding="utf-8")
+  _write_graph(run_dir, ["state_0000"])
+
+  summary = build_semantic_candidates(
+    run_dir,
+    candidate_types=["page-title-not-descriptive"],
+  )
+  records = _read_jsonl(summary.output_dir / "candidates.jsonl")
+
+  assert summary.manifest["counts"]["total_candidates"] == 1
+  candidate = records[0]
+  assert candidate["element_refs"] == []
+  assert candidate["selection_reason"] == [
+    "page_title_with_route_and_content_context"
+  ]
+  primary = candidate["evidence"]["primary"]["page"]
+  assert primary["title"] == "Review | Brightlane Checkout"
+  assert primary["url"] == "https://example.com/checkout/payment"
+  supporting = candidate["evidence"]["supporting"]
+  assert supporting["route"] == "/checkout/payment"
+  assert supporting["headings"][0]["text"] == "Payment"
+  assert "Payment method" in supporting["body_text_sample"]
+  assert "Payment Current step" in supporting["body_text_sample"]
+  assert "Continue to review" in supporting["body_text_sample"]
+
+
 def test_landmark_candidate_preserves_route_links_for_copied_progress_name(tmp_path):
   payload = _semantic_payload()
   products_link = _element(
