@@ -313,6 +313,69 @@
         }
       ],
       "validation_approach": "Run the Checkout co-sem-047 focused acquisition, inspect heading evidence on the Cart state, build heading-not-descriptive candidates, and match the Cart route h1 candidate with visible and accessible name Products while the document title remains Cart and the Cart content remains unchanged."
+    },
+    {
+      "why_semantic": "Shipping address names a future checkout step rather than the current Cart state. The /cart route, Cart document title, checkout progress, cart items, quantity controls, order totals, and continue-to-address action establish the current page purpose as Cart.",
+      "expected_state": {
+        "benchmark_state_ids": [
+          "CO-S002"
+        ],
+        "routes": [
+          "/cart"
+        ]
+      },
+      "candidate_type": "heading-not-descriptive",
+      "mutation_targets": [
+        {
+          "mutation_property": "visible_text",
+          "subject": "checkout.cart.pageHeading"
+        }
+      ],
+      "variant_id": "co-sem-091",
+      "seeded_behavior": "After normal Products to Cart navigation, keep the Cart route, native h1 element, heading level, document title, checkout progress, cart content, quantity controls, order totals, and continue-to-address action unchanged but change the Cart page h1 visible text and natural accessible name to Shipping address.",
+      "expected_candidate": {
+        "candidate_type": "heading-not-descriptive",
+        "selection_reason": "heading_with_section_context_evidence",
+        "type": "heading-not-descriptive",
+        "selector_hint": "h1:nth-of-type(1)",
+        "tag": "h1",
+        "level": 1,
+        "text": "Shipping address",
+        "accessible_name": "Shipping address"
+      },
+      "baseline_behavior": "After navigating to the Cart route, the page exposes a native h1 whose visible text and computed accessible name are Cart while the state contains cart items, quantity controls, checkout progress, order totals, and a continue-to-address action.",
+      "risk_subjectivity": "low",
+      "profile": "checkout-co-sem-091",
+      "expected_human_judgment": "violation",
+      "graph_context_needed": "helpful_not_required",
+      "expected_evidence": {
+        "selector_hint": "h1:nth-of-type(1)",
+        "attributes": {
+          "tag": "h1",
+          "text": "Shipping address",
+          "level": 1,
+          "accessible_name": "Shipping address"
+        },
+        "bucket": "headings",
+        "primary_evidence_key": "heading",
+        "context": {
+          "route": "/cart",
+          "document_title": "Cart | Brightlane Checkout",
+          "outline_context": "h1 Shipping address, h2 Checkout progress, h2 Cart items, h2 Desk lamp, h2 Cart summary",
+          "current_state_purpose_evidence": "Review cart items and quantity controls; Checkout progress; Cart items; Desk lamp quantity controls; Cart summary; Order totals; Continue to address.",
+          "incoming_transition_evidence": "Products state -> activate Cart navigation link -> Cart state.",
+          "state_identity_note": "Shipping address is the next checkout step, while the saved state remains the Cart route with Cart content and Cart current in checkout progress."
+        }
+      },
+      "app": "checkout-flow",
+      "workflow_state": "CO-S002 /cart Cart",
+      "wcag_wai_basis": [
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/headings-and-labels",
+          "criterion": "2.4.6 Headings and Labels"
+        }
+      ],
+      "validation_approach": "Run the Checkout co-sem-091 focused acquisition, inspect heading evidence on the Cart state, build heading-not-descriptive candidates, and match the Cart route h1 candidate with visible and accessible name Shipping address while the document title remains Cart, Cart remains current in checkout progress, and the Cart content remains unchanged."
     }
   ]
 }

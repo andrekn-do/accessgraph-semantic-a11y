@@ -546,6 +546,15 @@ IMPLEMENTED_DATASET_CASES = {
     },
     "product_effects": {},
   },
+  "checkout-co-sem-091": {
+    "seed_ids": ["co-sem-091"],
+    "heading_effects": {
+      "headingTextOverrides": {
+        "checkout.cart.pageHeading": "Shipping address"
+      }
+    },
+    "product_effects": {},
+  },
   "checkout-co-sem-095": {
     "seed_ids": ["co-sem-095"],
     "product_effects": {"imageAltOverrides": {"prod-desk-lamp": "Image"}},
@@ -1634,6 +1643,57 @@ def test_registry_describes_stale_aria_current_case():
   }
   assert expected_evidence["context"]["route"] == "/cart"
   assert "Cart peer link not current" in variant["validation_approach"]
+
+
+def test_registry_describes_premature_cart_heading_case():
+  registry = _read_json(REGISTRY)
+  configurations = {
+    configuration["configuration_id"]: configuration
+    for configuration in registry["seeded_configurations"]
+  }
+  variants = {variant["variant_id"]: variant for variant in registry["variants"]}
+
+  variant = variants["co-sem-091"]
+
+  assert configurations["checkout-co-sem-091"]["status"] == "implemented"
+  assert configurations["checkout-co-sem-091"]["seed_ids"] == ["co-sem-091"]
+  assert variant["profile"] == "checkout-co-sem-091"
+  assert variant["candidate_type"] == "heading-not-descriptive"
+  assert variant["expected_state"] == {
+    "benchmark_state_ids": ["CO-S002"],
+    "routes": ["/cart"],
+  }
+  assert variant["mutation_targets"] == [
+    {
+      "mutation_property": "visible_text",
+      "subject": "checkout.cart.pageHeading",
+    }
+  ]
+  assert variant["expected_candidate"] == {
+    "candidate_type": "heading-not-descriptive",
+    "selection_reason": "heading_with_section_context_evidence",
+    "type": "heading-not-descriptive",
+    "selector_hint": "h1:nth-of-type(1)",
+    "tag": "h1",
+    "level": 1,
+    "text": "Shipping address",
+    "accessible_name": "Shipping address",
+  }
+  expected_evidence = variant["expected_evidence"]
+  assert expected_evidence["bucket"] == "headings"
+  assert expected_evidence["selector_hint"] == "h1:nth-of-type(1)"
+  assert expected_evidence["primary_evidence_key"] == "heading"
+  assert expected_evidence["attributes"] == {
+    "tag": "h1",
+    "text": "Shipping address",
+    "level": 1,
+    "accessible_name": "Shipping address",
+  }
+  assert expected_evidence["context"]["route"] == "/cart"
+  assert expected_evidence["context"]["document_title"] == (
+    "Cart | Brightlane Checkout"
+  )
+  assert variant["graph_context_needed"] == "helpful_not_required"
 
 
 def test_registry_describes_generic_desk_lamp_image_alt_case():

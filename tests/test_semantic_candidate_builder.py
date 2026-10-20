@@ -195,6 +195,92 @@ def test_image_alt_candidate_accepts_generic_non_empty_text_alternative(tmp_path
   assert records[0]["evidence"]["supporting"]["context"] == image["context"]
 
 
+def test_heading_candidate_preserves_cart_context_for_future_step_heading(tmp_path):
+  payload = _semantic_payload()
+  cart_context = (
+    "Review cart items and quantity controls. Checkout progress Cart items "
+    "Desk lamp Cart summary Order totals Continue to address."
+  )
+  heading = _element(
+    "e_cart_heading",
+    tag="h1",
+    selector="h1:nth-of-type(1)",
+    text="Shipping address",
+    raw_html="<h1 tabindex=\"-1\">Shipping address</h1>",
+  )
+  heading.update(
+    {
+      "level": 1,
+      "context": {
+        "nearby_text": "Review cart items and quantity controls.",
+        "parent_text": cart_context,
+        "section_heading": "",
+      },
+      "heading_scope": {
+        "schema_version": "heading_scope_v1",
+        "strategy": "document_outline_until_next_same_or_higher_heading",
+        "text_excerpt": cart_context,
+        "sampled_items": [
+          {"kind": "paragraph", "text": "Review cart items and quantity controls."},
+          {"kind": "button", "text": "Continue to address"},
+        ],
+        "content_counts": {"paragraphs": 1, "buttons": 1},
+      },
+      "structure": {
+        "nearest_landmark": {"element_id": "e_cart_main", "tag": "main"},
+        "nearest_heading": {},
+      },
+    }
+  )
+  main = _element(
+    "e_cart_main",
+    tag="main",
+    selector="main",
+    text=cart_context,
+  )
+  main.update({"kind": "landmark", "text_sample": cart_context})
+  payload["page"] = {
+    "url": "https://example.com/cart",
+    "title": "Cart | Brightlane Checkout",
+    "document_lang": "en",
+    "html_lang": "en",
+    "body_text_sample": cart_context,
+    "body_text_length": len(cart_context),
+  }
+  payload["headings"] = [heading]
+  payload["landmarks"] = [main]
+  payload["relationships"] = []
+  run_dir = _make_run(tmp_path)
+  _write_state(run_dir, "state_0000", accessibility_context=payload)
+  _write_graph(run_dir, ["state_0000"])
+
+  summary = build_semantic_candidates(
+    run_dir,
+    candidate_types=["heading-not-descriptive"],
+  )
+  records = _read_jsonl(summary.output_dir / "candidates.jsonl")
+
+  assert summary.manifest["counts"]["total_candidates"] == 1
+  candidate = records[0]
+  assert candidate["selection_reason"] == [
+    "heading_with_section_context_evidence"
+  ]
+  assert candidate["state_context"]["url"] == "https://example.com/cart"
+  assert candidate["evidence"]["primary"]["heading"] == {
+    "element_id": "e_cart_heading",
+    "tag": "h1",
+    "role": None,
+    "selector": "h1:nth-of-type(1)",
+    "text": "Shipping address",
+    "level": 1,
+    "accessible_name": "Shipping address",
+  }
+  supporting = candidate["evidence"]["supporting"]
+  assert supporting["page"]["title"] == "Cart | Brightlane Checkout"
+  assert supporting["heading_scope"]["text_excerpt"] == cart_context
+  assert supporting["heading_scoped_content"]["text_excerpt"] == cart_context
+
+
 def test_language_of_parts_ignores_page_language_scope_samples(tmp_path):
   payload = _semantic_payload()
   payload["language_samples"] = [

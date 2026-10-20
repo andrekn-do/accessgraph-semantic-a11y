@@ -17,6 +17,7 @@ CHECKOUT_PROFILE_GLOBAL = "__ACCESSGRAPH_CHECKOUT_PROFILE__"
 VIEWPORT = {"width": 1280, "height": 720}
 PRODUCTS_TITLE = "Products | Brightlane Checkout"
 CART_TITLE = "Cart | Brightlane Checkout"
+ADDRESS_TITLE = "Shipping address | Brightlane Checkout"
 HEADING_BASELINE_PROFILES = (
   None,
   "checkout-clean-v1",
@@ -27,6 +28,7 @@ CART_HEADING_BASELINE_PROFILES = (
   None,
   "checkout-clean-v1",
   "checkout-unknown-profile",
+  "checkout-co-sem-095",
 )
 PRODUCTS_PAGE_HEADING_CASES = {
   "checkout-co-sem-041": "Payment details",
@@ -44,6 +46,7 @@ FEATURED_PRODUCTS_HEADING_CASES = {
 }
 CART_PAGE_HEADING_CASES = {
   "checkout-co-sem-047": "Products",
+  "checkout-co-sem-091": "Shipping address",
 }
 
 
@@ -340,11 +343,22 @@ def test_checkout_products_page_heading_cases_update_h1_only():
     )
 
 
-def test_checkout_cart_page_heading_case_updates_cart_h1_only():
+def test_checkout_cart_page_heading_cases_update_cart_h1_only():
   async def assert_seeded_heading(page, *, expected_h1: str):
     await _assert_products_heading_state(page, expected_h1="Products")
     await _assert_cart_heading_state(page, expected_h1=expected_h1)
     assert await page.locator('[data-testid="route-cart"] h1', has_text="Cart").count() == 0
+
+    await page.locator('[data-testid="continue-to-address"]').click()
+    await page.wait_for_selector('[data-testid="route-address"]')
+    assert page.url.endswith("/checkout/address")
+    assert await page.title() == ADDRESS_TITLE
+    assert await page.get_by_role(
+      "heading",
+      level=1,
+      name="Shipping address",
+      exact=True,
+    ).is_visible()
 
   for profile, expected_heading in CART_PAGE_HEADING_CASES.items():
     asyncio.run(
