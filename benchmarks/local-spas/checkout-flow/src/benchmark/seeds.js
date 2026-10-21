@@ -74,6 +74,7 @@ export const CHECKOUT_BENCHMARK_SEEDS = Object.freeze({
   navigationRoutesAccessibleNameCheckoutProgress: "co-sem-116",
   addressPageTitleBillingAddress: "co-sem-120",
   paymentPageTitleReview: "co-sem-121",
+  addressCityAutocompleteState: "co-sem-122",
   addressStreetAutocompleteBillingContext: "co-sem-124",
 });
 

@@ -97,6 +97,7 @@ AUTOCOMPLETE_TARGET_PROFILE_CASES = (
   ("checkout-co-sem-061", {"address-full-name": "organization-title"}),
   ("checkout-co-sem-062", {"address-street": "email"}),
   ("checkout-co-sem-063", {"address-postal-code": "address-level2"}),
+  ("checkout-co-sem-122", {"address-city": "address-level1"}),
   ("checkout-co-sem-124", {"address-street": "billing street-address"}),
 )
 AUTOCOMPLETE_PAYMENT_BASELINE_PROFILES = (
@@ -833,6 +834,14 @@ def test_checkout_autocomplete_cases_update_only_target_field_purpose():
 
     assert await page.get_by_role("textbox", name="Street address").is_visible()
     assert await page.get_by_role("textbox", name="ZIP code").is_visible()
+    assert (
+      'textbox "City Required"'
+      in await page.locator('[data-testid="address-city"]').aria_snapshot()
+    )
+    assert (
+      'textbox "State Required"'
+      in await page.locator('[data-testid="address-state"]').aria_snapshot()
+    )
     for test_id, attributes in expected_attributes.items():
       control = page.locator(f'[data-testid="{test_id}"]')
       assert await control.get_attribute("id") == attributes["id"]

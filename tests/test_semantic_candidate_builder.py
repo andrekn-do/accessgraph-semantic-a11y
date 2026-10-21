@@ -627,6 +627,181 @@ def test_autocomplete_candidate_parses_billing_context_for_shipping_street(tmp_p
   }
 
 
+def test_autocomplete_candidate_distinguishes_city_from_state_purpose(tmp_path):
+  body_text = (
+    "Shipping address Shipping details Full name Email Street address City "
+    "State ZIP code Continue to payment"
+  )
+  payload = _semantic_payload_for_page(
+    state_id="state_0002",
+    url="https://example.com/checkout/address",
+    title="Shipping address | Brightlane Checkout",
+    body_text_sample=body_text,
+    heading_text="Shipping address",
+  )
+  shipping_form = _element(
+    "e_shipping_form",
+    tag="form",
+    selector='[data-testid="address-form"]',
+    text=body_text,
+    raw_html='<form data-testid="address-form"></form>',
+  )
+  shipping_form["accessible_name"] = "Shipping details"
+
+  def address_control(
+    element_id: str,
+    *,
+    test_id: str,
+    name: str,
+    label: str,
+  ) -> tuple[dict[str, object], dict[str, object]]:
+    input_id = f"address-{name}"
+    label_element = _element(
+      f"{element_id}_label",
+      tag="label",
+      selector=f'label[for="{input_id}"]',
+      text=f"{label}Required",
+      raw_html=(
+        f'<label for="{input_id}"><span>{label}</span>'
+        '<span class="required-marker">Required</span></label>'
+      ),
+    )
+    control = _element(
+      element_id,
+      tag="input",
+      selector=f'[data-testid="{test_id}"]',
+      raw_html=(
+        f'<input id="{input_id}" name="{name}" type="text" '
+        f'autocomplete="address-level1" required data-testid="{test_id}">'
+      ),
+    )
+    control.update(
+      {
+        "kind": "form_control",
+        "type": "text",
+        "name": name,
+        "id": input_id,
+        "label": f"{label}Required",
+        "accessible_name": f"{label}Required",
+        "autocomplete": "address-level1",
+        "required": True,
+        "parent_form": {
+          "element_id": "e_shipping_form",
+          "selector": '[data-testid="address-form"]',
+          "accessible_name": "Shipping details",
+        },
+        "context": {
+          "nearby_text": "Street address City State ZIP code",
+          "parent_text": body_text,
+          "section_heading": "Shipping address",
+        },
+      }
+    )
+    return label_element, control
+
+  city_label, city_control = address_control(
+    "e_city",
+    test_id="address-city",
+    name="city",
+    label="City",
+  )
+  state_label, state_control = address_control(
+    "e_state",
+    test_id="address-state",
+    name="state",
+    label="State",
+  )
+  payload["forms"] = [shipping_form]
+  payload["form_controls"] = [city_control, state_control]
+  payload["referenced_elements"] = [city_label, state_label]
+  payload["relationships"] = [
+    {
+      "type": "labels",
+      "from_element_id": "e_city_label",
+      "to_element_id": "e_city",
+      "method": "for",
+    },
+    {
+      "type": "labels",
+      "from_element_id": "e_state_label",
+      "to_element_id": "e_state",
+      "method": "for",
+    },
+    {
+      "type": "form_contains",
+      "from_element_id": "e_shipping_form",
+      "to_element_id": "e_city",
+      "method": "ancestor",
+    },
+    {
+      "type": "form_contains",
+      "from_element_id": "e_shipping_form",
+      "to_element_id": "e_state",
+      "method": "ancestor",
+    },
+  ]
+
+  run_dir = _make_run(tmp_path)
+  _write_state(run_dir, "state_0002", accessibility_context=payload)
+  metadata_path = run_dir / "states" / "state_0002" / "metadata.json"
+  metadata = _read_json(metadata_path)
+  metadata["route"] = "/checkout/address"
+  metadata_path.write_text(json.dumps(metadata), encoding="utf-8")
+  _write_graph(run_dir, ["state_0002"])
+
+  summary = build_semantic_candidates(
+    run_dir,
+    candidate_types=["autocomplete-purpose-mismatch"],
+  )
+  records = _read_jsonl(summary.output_dir / "candidates.jsonl")
+
+  assert summary.manifest["counts"]["total_candidates"] == 2
+  candidates_by_selector = {
+    record["evidence"]["primary"]["form_control"]["selector"]: record
+    for record in records
+  }
+  city_candidate = candidates_by_selector['[data-testid="address-city"]']
+  city_primary = city_candidate["evidence"]["primary"]["form_control"]
+  assert city_primary["id"] == "address-city"
+  assert city_primary["name"] == "city"
+  assert city_primary["label"] == "CityRequired"
+  assert city_primary["accessible_name"] == "CityRequired"
+  assert city_primary["autocomplete"] == "address-level1"
+
+  context = city_candidate["evidence"]["supporting"][
+    "autocomplete_purpose_context_v1"
+  ]
+  assert context["control"]["id"] == "address-city"
+  assert context["control"]["name"] == "city"
+  assert context["labeling"]["visible_label"] == "CityRequired"
+  assert context["labeling"]["computed_accessible_name"] == "CityRequired"
+  assert context["autocomplete_evidence"] == {
+    "raw_value": "address-level1",
+    "tokens": ["address-level1"],
+    "section_tokens": [],
+    "context_tokens": [],
+    "purpose_token": "address-level1",
+    "recognized_purpose": "address administrative level 1",
+    "token_category": "address",
+    "is_known_token": True,
+    "unknown_tokens": [],
+  }
+  assert context["field_purpose_evidence"]["form_step_or_route_context"] == {
+    "url": "https://example.com/checkout/address",
+    "route": "/checkout/address",
+    "title": "Shipping address | Brightlane Checkout",
+    "section_heading": "Shipping address",
+  }
+
+  state_primary = candidates_by_selector[
+    '[data-testid="address-state"]'
+  ]["evidence"]["primary"]["form_control"]
+  assert state_primary["id"] == "address-state"
+  assert state_primary["name"] == "state"
+  assert state_primary["label"] == "StateRequired"
+  assert state_primary["autocomplete"] == "address-level1"
+
+
 def test_form_label_candidate_distinguishes_city_from_state_control(tmp_path):
   body_text = (
     "Shipping address Shipping details Full name Email Street address State "

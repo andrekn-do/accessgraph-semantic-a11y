@@ -604,6 +604,15 @@ IMPLEMENTED_DATASET_CASES = {
     },
     "product_effects": {},
   },
+  "checkout-co-sem-122": {
+    "seed_ids": ["co-sem-122"],
+    "autocomplete_effects": {
+      "autocompleteValueOverrides": {
+        "checkout.address.city": "address-level1"
+      }
+    },
+    "product_effects": {},
+  },
   "checkout-co-sem-124": {
     "seed_ids": ["co-sem-124"],
     "autocomplete_effects": {
@@ -716,6 +725,7 @@ def _node_payload() -> dict:
 
     console.log(JSON.stringify({{
       subjectList: subjects.CHECKOUT_SUBJECT_LIST,
+      autocompleteTargets: autocompleteEffects.CHECKOUT_AUTOCOMPLETE_TARGETS,
       seedIds: seeds.CHECKOUT_BENCHMARK_SEED_IDS,
       profileMap: Object.fromEntries(
         Object.entries(profiles.CHECKOUT_PROFILES).map(([key, value]) => [key, [...value]])
@@ -924,6 +934,7 @@ def test_checkout_profiles_activate_retained_fixtures_and_implemented_cases():
   assert payload["unknownProfileActiveSeeds"] == []
   assert payload["cleanProfileActiveSeeds"] == []
   assert payload["pilotProfileActiveSeeds"] == PILOT_SEED_IDS
+  assert payload["autocompleteTargets"]["addressCity"] == "checkout.address.city"
 
   for profile_id, expected_case in IMPLEMENTED_DATASET_CASES.items():
     assert payload["implementedProfiles"][profile_id]["activeSeeds"] == expected_case["seed_ids"]
@@ -2153,6 +2164,58 @@ def test_registry_describes_premature_review_page_title_case():
     "expected_progress_state": "Payment is the current checkout step.",
     "next_step_action": "Continue to review",
   }
+
+
+def test_registry_describes_city_autocomplete_state_purpose_case():
+  registry = _read_json(REGISTRY)
+  configurations = {
+    configuration["configuration_id"]: configuration
+    for configuration in registry["seeded_configurations"]
+  }
+  variants = {variant["variant_id"]: variant for variant in registry["variants"]}
+
+  variant = variants["co-sem-122"]
+  expected_evidence = variant["expected_evidence"]
+
+  assert configurations["checkout-co-sem-122"]["status"] == "implemented"
+  assert configurations["checkout-co-sem-122"]["seed_ids"] == ["co-sem-122"]
+  assert variant["profile"] == "checkout-co-sem-122"
+  assert variant["candidate_type"] == "autocomplete-purpose-mismatch"
+  assert variant["expected_state"] == {
+    "benchmark_state_ids": ["CO-S003"],
+    "routes": ["/checkout/address"],
+  }
+  assert variant["graph_context_needed"] == "not_required"
+  assert variant["mutation_targets"] == [
+    {
+      "subject": "checkout.address.city",
+      "mutation_property": "autocomplete",
+    }
+  ]
+  assert variant["expected_candidate"] == {
+    "candidate_type": "autocomplete-purpose-mismatch",
+    "selection_reason": "control_with_autocomplete_and_purpose_context",
+    "type": "autocomplete-purpose-mismatch",
+    "selector_hint": '[data-testid="address-city"]',
+    "label": "City",
+    "autocomplete": "address-level1",
+  }
+  assert expected_evidence["bucket"] == "form_controls"
+  assert expected_evidence["selector_hint"] == '[data-testid="address-city"]'
+  assert expected_evidence["control"] == {
+    "id": "address-city",
+    "name": "city",
+  }
+  assert expected_evidence["attributes"] == {
+    "type": "text",
+    "autocomplete": "address-level1",
+  }
+  assert expected_evidence["attribute_contains"] == {"label": "City"}
+  assert expected_evidence["context"]["route"] == "/checkout/address"
+  assert expected_evidence["context"]["document_title"] == (
+    "Shipping address | Brightlane Checkout"
+  )
+  assert "address-state" in expected_evidence["context"]["purpose_evidence"]
 
 
 def test_registry_describes_shipping_street_billing_context_case():
