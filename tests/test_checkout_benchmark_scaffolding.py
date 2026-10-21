@@ -577,6 +577,15 @@ IMPLEMENTED_DATASET_CASES = {
     },
     "product_effects": {},
   },
+  "checkout-co-sem-124": {
+    "seed_ids": ["co-sem-124"],
+    "autocomplete_effects": {
+      "autocompleteValueOverrides": {
+        "checkout.address.street": "billing street-address"
+      }
+    },
+    "product_effects": {},
+  },
 }
 IMPLEMENTED_DATASET_PROFILE_IDS = list(IMPLEMENTED_DATASET_CASES)
 IMPLEMENTED_DATASET_SEED_IDS = [
@@ -1961,6 +1970,58 @@ def test_registry_describes_premature_review_page_title_case():
     "expected_progress_state": "Payment is the current checkout step.",
     "next_step_action": "Continue to review",
   }
+
+
+def test_registry_describes_shipping_street_billing_context_case():
+  registry = _read_json(REGISTRY)
+  configurations = {
+    configuration["configuration_id"]: configuration
+    for configuration in registry["seeded_configurations"]
+  }
+  variants = {variant["variant_id"]: variant for variant in registry["variants"]}
+
+  variant = variants["co-sem-124"]
+  expected_evidence = variant["expected_evidence"]
+
+  assert configurations["checkout-co-sem-124"]["status"] == "implemented"
+  assert configurations["checkout-co-sem-124"]["seed_ids"] == ["co-sem-124"]
+  assert variant["profile"] == "checkout-co-sem-124"
+  assert variant["candidate_type"] == "autocomplete-purpose-mismatch"
+  assert variant["expected_state"] == {
+    "benchmark_state_ids": ["CO-S003"],
+    "routes": ["/checkout/address"],
+  }
+  assert variant["graph_context_needed"] == "not_required"
+  assert variant["mutation_targets"] == [
+    {
+      "subject": "checkout.address.street",
+      "mutation_property": "autocomplete",
+    }
+  ]
+  assert variant["expected_candidate"] == {
+    "candidate_type": "autocomplete-purpose-mismatch",
+    "selection_reason": "control_with_autocomplete_and_purpose_context",
+    "type": "autocomplete-purpose-mismatch",
+    "selector_hint": '[data-testid="address-street"]',
+    "label": "Street address",
+    "autocomplete": "billing street-address",
+  }
+  assert expected_evidence["bucket"] == "form_controls"
+  assert expected_evidence["selector_hint"] == '[data-testid="address-street"]'
+  assert expected_evidence["control"] == {
+    "id": "address-streetAddress",
+    "name": "streetAddress",
+  }
+  assert expected_evidence["attributes"] == {
+    "type": "text",
+    "autocomplete": "billing street-address",
+  }
+  assert expected_evidence["attribute_contains"] == {"label": "Street address"}
+  assert expected_evidence["context"]["route"] == "/checkout/address"
+  assert expected_evidence["context"]["document_title"] == (
+    "Shipping address | Brightlane Checkout"
+  )
+  assert expected_evidence["context"]["form_context"] == "Shipping details form."
 
 
 def test_dataset_manifest_has_no_accepted_batches_or_cases():

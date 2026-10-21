@@ -71,6 +71,7 @@ export const CHECKOUT_BENCHMARK_SEEDS = Object.freeze({
   deskLampImageAltGenericImage: "co-sem-095",
   navigationRoutesAccessibleNameCheckoutProgress: "co-sem-116",
   paymentPageTitleReview: "co-sem-121",
+  addressStreetAutocompleteBillingContext: "co-sem-124",
 });
 
 export const CHECKOUT_BENCHMARK_SEED_IDS = Object.freeze(

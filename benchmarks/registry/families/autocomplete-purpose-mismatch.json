@@ -415,6 +415,77 @@
         }
       ],
       "validation_approach": "Run the Checkout co-sem-065 focused acquisition through Address to Payment, inspect form-control evidence on the Payment state, build autocomplete-purpose candidates, and match the Security code control candidate with id payment-securityCode, name securityCode, type text, label containing Security code, and autocomplete cc-exp."
+    },
+    {
+      "variant_id": "co-sem-124",
+      "seeded_behavior": "On the Shipping address route, keep the Street address control in place with unchanged label, accessible name, id, name, type, validation, value handling, and focus order, but change its autocomplete value from street-address to the syntactically valid compound value billing street-address.",
+      "expected_candidate": {
+        "candidate_type": "autocomplete-purpose-mismatch",
+        "selection_reason": "control_with_autocomplete_and_purpose_context",
+        "type": "autocomplete-purpose-mismatch",
+        "selector_hint": "[data-testid=\"address-street\"]",
+        "label": "Street address",
+        "autocomplete": "billing street-address"
+      },
+      "baseline_behavior": "On the Shipping address route, the Street address field is labelled Street address, uses type text, name streetAddress, and autocomplete street-address.",
+      "risk_subjectivity": "low",
+      "profile": "checkout-co-sem-124",
+      "expected_human_judgment": "violation",
+      "graph_context_needed": "not_required",
+      "expected_evidence": {
+        "bucket": "form_controls",
+        "selector_hint": "[data-testid=\"address-street\"]",
+        "control": {
+          "id": "address-streetAddress",
+          "name": "streetAddress"
+        },
+        "attributes": {
+          "type": "text",
+          "autocomplete": "billing street-address"
+        },
+        "attribute_contains": {
+          "label": "Street address"
+        },
+        "primary_evidence_key": "form_control",
+        "context": {
+          "route": "/checkout/address",
+          "document_title": "Shipping address | Brightlane Checkout",
+          "form_context": "Shipping details form.",
+          "purpose_evidence": "Street address keeps id address-streetAddress, name streetAddress, type text, and visible label Street address on the Shipping address route while its autocomplete context token says billing and its purpose token remains street-address."
+        }
+      },
+      "app": "checkout-flow",
+      "workflow_state": "CO-S003 /checkout/address Shipping address",
+      "mutation_targets": [
+        {
+          "subject": "checkout.address.street",
+          "mutation_property": "autocomplete"
+        }
+      ],
+      "candidate_type": "autocomplete-purpose-mismatch",
+      "expected_state": {
+        "benchmark_state_ids": [
+          "CO-S003"
+        ],
+        "routes": [
+          "/checkout/address"
+        ]
+      },
+      "wcag_wai_basis": [
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/identify-input-purpose",
+          "criterion": "1.3.5 Identify Input Purpose"
+        },
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Techniques/html/H98.html",
+          "technique": "H98"
+        },
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Techniques/failures/F107",
+          "failure": "F107"
+        }
+      ],
+      "validation_approach": "Run the Checkout co-sem-124 focused acquisition to Shipping address, inspect form-control evidence on CO-S003, build autocomplete-purpose candidates, and recover exactly the Street address control with id address-streetAddress, name streetAddress, label containing Street address, and autocomplete billing street-address. Confirm parsed context token billing and purpose token street-address while route and Shipping form context remain unchanged."
     }
   ]
 }

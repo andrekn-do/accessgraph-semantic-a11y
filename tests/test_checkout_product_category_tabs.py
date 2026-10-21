@@ -97,6 +97,7 @@ AUTOCOMPLETE_TARGET_PROFILE_CASES = (
   ("checkout-co-sem-061", {"address-full-name": "organization-title"}),
   ("checkout-co-sem-062", {"address-street": "email"}),
   ("checkout-co-sem-063", {"address-postal-code": "address-level2"}),
+  ("checkout-co-sem-124", {"address-street": "billing street-address"}),
 )
 AUTOCOMPLETE_PAYMENT_BASELINE_PROFILES = (
   None,

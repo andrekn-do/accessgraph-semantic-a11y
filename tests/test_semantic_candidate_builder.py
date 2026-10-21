@@ -327,6 +327,136 @@ def test_page_title_candidate_preserves_payment_context_for_premature_review_tit
   assert "Continue to review" in supporting["body_text_sample"]
 
 
+def test_autocomplete_candidate_parses_billing_context_for_shipping_street(tmp_path):
+  payload = _semantic_payload()
+  body_text = (
+    "Shipping address Shipping details Full name Email Street address City "
+    "State ZIP code Continue to payment"
+  )
+  payload["page"] = {
+    "url": "https://example.com/checkout/address",
+    "title": "Shipping address | Brightlane Checkout",
+    "document_lang": "en",
+    "html_lang": "en",
+    "body_text_sample": body_text,
+    "body_text_length": len(body_text),
+  }
+  payload["headings"] = [
+    {
+      **_heading(),
+      "text": "Shipping address",
+      "accessible_name": "Shipping address",
+    }
+  ]
+  shipping_form = _element(
+    "e_shipping_form",
+    tag="form",
+    selector='[data-testid="address-form"]',
+    text=body_text,
+    raw_html='<form data-testid="address-form" aria-label="Shipping details"></form>',
+  )
+  shipping_form["accessible_name"] = "Shipping details"
+  street_label = _element(
+    "e_street_label",
+    tag="label",
+    selector='label[for="address-streetAddress"]',
+    text="Street address",
+    raw_html='<label for="address-streetAddress">Street address</label>',
+  )
+  street_control = _element(
+    "e_street",
+    tag="input",
+    selector='[data-testid="address-street"]',
+    raw_html=(
+      '<input id="address-streetAddress" name="streetAddress" type="text" '
+      'autocomplete="billing street-address" required '
+      'data-testid="address-street">'
+    ),
+  )
+  street_control.update(
+    {
+      "kind": "form_control",
+      "type": "text",
+      "name": "streetAddress",
+      "id": "address-streetAddress",
+      "label": "Street address",
+      "accessible_name": "Street address",
+      "autocomplete": "billing street-address",
+      "required": True,
+      "parent_form": {
+        "element_id": "e_shipping_form",
+        "selector": '[data-testid="address-form"]',
+        "accessible_name": "Shipping details",
+      },
+      "context": {
+        "nearby_text": "Street address City State ZIP code",
+        "parent_text": body_text,
+        "section_heading": "Shipping address",
+      },
+    }
+  )
+  payload["forms"] = [shipping_form]
+  payload["form_controls"] = [street_control]
+  payload["referenced_elements"] = [street_label]
+  payload["relationships"] = [
+    {
+      "type": "labels",
+      "from_element_id": "e_street_label",
+      "to_element_id": "e_street",
+      "method": "for",
+    },
+    {
+      "type": "form_contains",
+      "from_element_id": "e_shipping_form",
+      "to_element_id": "e_street",
+      "method": "ancestor",
+    },
+  ]
+  run_dir = _make_run(tmp_path)
+  _write_state(run_dir, "state_0000", accessibility_context=payload)
+  metadata_path = run_dir / "states" / "state_0000" / "metadata.json"
+  metadata = _read_json(metadata_path)
+  metadata["route"] = "/checkout/address"
+  metadata_path.write_text(json.dumps(metadata), encoding="utf-8")
+  _write_graph(run_dir, ["state_0000"])
+
+  summary = build_semantic_candidates(
+    run_dir,
+    candidate_types=["autocomplete-purpose-mismatch"],
+  )
+  records = _read_jsonl(summary.output_dir / "candidates.jsonl")
+
+  assert summary.manifest["counts"]["total_candidates"] == 1
+  candidate = records[0]
+  primary = candidate["evidence"]["primary"]["form_control"]
+  assert primary["selector"] == '[data-testid="address-street"]'
+  assert primary["label"] == "Street address"
+  assert primary["autocomplete"] == "billing street-address"
+  context = candidate["evidence"]["supporting"][
+    "autocomplete_purpose_context_v1"
+  ]
+  assert context["control"]["id"] == "address-streetAddress"
+  assert context["control"]["name"] == "streetAddress"
+  assert context["labeling"]["computed_accessible_name"] == "Street address"
+  assert context["field_purpose_evidence"]["form_step_or_route_context"] == {
+    "url": "https://example.com/checkout/address",
+    "route": "/checkout/address",
+    "title": "Shipping address | Brightlane Checkout",
+    "section_heading": "Shipping address",
+  }
+  assert context["autocomplete_evidence"] == {
+    "raw_value": "billing street-address",
+    "tokens": ["billing", "street-address"],
+    "section_tokens": [],
+    "context_tokens": ["billing"],
+    "purpose_token": "street-address",
+    "recognized_purpose": "street address",
+    "token_category": "address",
+    "is_known_token": True,
+    "unknown_tokens": [],
+  }
+
+
 def test_landmark_candidate_preserves_route_links_for_copied_progress_name(tmp_path):
   payload = _semantic_payload()
   products_link = _element(
