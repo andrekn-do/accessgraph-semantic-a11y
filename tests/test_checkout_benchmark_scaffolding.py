@@ -568,6 +568,13 @@ IMPLEMENTED_DATASET_CASES = {
     "seed_ids": ["co-sem-095"],
     "product_effects": {"imageAltOverrides": {"prod-desk-lamp": "Image"}},
   },
+  "checkout-co-sem-100": {
+    "seed_ids": ["co-sem-100"],
+    "link_effects": {
+      "linkDestinationOverrides": {"checkout.navigation.products": "/cart"}
+    },
+    "product_effects": {},
+  },
   "checkout-co-sem-109": {
     "seed_ids": ["co-sem-109"],
     "form_label_effects": {
@@ -735,6 +742,7 @@ def _node_payload() -> dict:
     console.log(JSON.stringify({{
       subjectList: subjects.CHECKOUT_SUBJECT_LIST,
       autocompleteTargets: autocompleteEffects.CHECKOUT_AUTOCOMPLETE_TARGETS,
+      linkTargets: linkEffects.CHECKOUT_LINK_TARGETS,
       seedIds: seeds.CHECKOUT_BENCHMARK_SEED_IDS,
       profileMap: Object.fromEntries(
         Object.entries(profiles.CHECKOUT_PROFILES).map(([key, value]) => [key, [...value]])
@@ -944,6 +952,7 @@ def test_checkout_profiles_activate_retained_fixtures_and_implemented_cases():
   assert payload["cleanProfileActiveSeeds"] == []
   assert payload["pilotProfileActiveSeeds"] == PILOT_SEED_IDS
   assert payload["autocompleteTargets"]["addressCity"] == "checkout.address.city"
+  assert payload["linkTargets"]["navigationProducts"] == "checkout.navigation.products"
 
   for profile_id, expected_case in IMPLEMENTED_DATASET_CASES.items():
     assert payload["implementedProfiles"][profile_id]["activeSeeds"] == expected_case["seed_ids"]

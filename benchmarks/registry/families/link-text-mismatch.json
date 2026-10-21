@@ -314,6 +314,68 @@
         }
       ],
       "validation_approach": "Run the Checkout co-sem-027 focused acquisition, inspect support-link evidence on the Products state, verify the Products -> controlled Returns destination edge, build link-text-mismatch candidates, and match the support link candidate with destination-state context for /returns-and-refunds.html."
+    },
+    {
+      "why_semantic": "The link text and accessible name identify Products while the explicit destination points to the Cart route.",
+      "expected_state": {
+        "benchmark_state_ids": [
+          "CO-S001"
+        ],
+        "routes": [
+          "/products"
+        ]
+      },
+      "candidate_type": "link-text-mismatch",
+      "mutation_targets": [
+        {
+          "mutation_property": "href",
+          "subject": "checkout.navigation.products"
+        }
+      ],
+      "variant_id": "co-sem-100",
+      "seeded_behavior": "On the Products route, keep the Products navigation link visible and accessible name as Products but change its href and navigation destination to /cart.",
+      "expected_candidate": {
+        "candidate_type": "link-text-mismatch",
+        "selection_reason": "visible_link_with_text_destination_and_context",
+        "type": "link-text-mismatch",
+        "selector_hint": "[data-testid=\"nav-products\"]",
+        "text": "Products",
+        "accessible_name": "Products",
+        "href": "/cart"
+      },
+      "baseline_behavior": "The Products navigation link uses visible and accessible name Products and points to /products.",
+      "risk_subjectivity": "low",
+      "profile": "checkout-co-sem-100",
+      "expected_human_judgment": "violation",
+      "graph_context_needed": "helpful_not_required",
+      "expected_evidence": {
+        "selector_hint": "[data-testid=\"nav-products\"]",
+        "attributes": {
+          "tag": "a",
+          "text": "Products",
+          "accessible_name": "Products",
+          "href": "/cart"
+        },
+        "bucket": "links",
+        "primary_evidence_key": "link",
+        "destination_context": {
+          "raw_href": "/cart",
+          "match_status": "matched_state",
+          "target_benchmark_state_id": "CO-S002",
+          "target_route": "/cart",
+          "target_title": "Cart | Brightlane Checkout",
+          "target_heading": "Cart"
+        }
+      },
+      "app": "checkout-flow",
+      "workflow_state": "CO-S001 /products Products",
+      "wcag_wai_basis": [
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-in-context",
+          "criterion": "2.4.4 Link Purpose (In Context)"
+        }
+      ],
+      "validation_approach": "Run the Checkout co-sem-100 focused acquisition, inspect Products navigation-link evidence on the Products state, build link-text-mismatch candidates, and match the Products link by stable selector, label, route, and /cart destination evidence."
     }
   ]
 }

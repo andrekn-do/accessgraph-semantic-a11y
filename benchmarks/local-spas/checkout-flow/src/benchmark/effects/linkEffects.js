@@ -1,8 +1,15 @@
 import { CHECKOUT_BENCHMARK_SEEDS } from "../seeds.js";
 
 export const CHECKOUT_LINK_TARGETS = Object.freeze({
+  navigationProducts: "checkout.navigation.products",
   navigationCart: "checkout.navigation.cart",
   supportReturns: "checkout.support.returns",
+});
+
+const LINK_DESTINATION_OVERRIDES_BY_SEED = Object.freeze({
+  [CHECKOUT_BENCHMARK_SEEDS.productsNavLinkDestinationCart]: Object.freeze({
+    [CHECKOUT_LINK_TARGETS.navigationProducts]: "/cart",
+  }),
 });
 
 const LINK_TEXT_OVERRIDES_BY_SEED = Object.freeze({
@@ -31,6 +38,7 @@ const LINK_ACCESSIBLE_NAME_OVERRIDES_BY_SEED = Object.freeze({
 
 export function resolveLinkEffects(activeSeeds = []) {
   const linkAccessibleNameOverrides = {};
+  const linkDestinationOverrides = {};
   const linkTextOverrides = {};
 
   for (const seedId of activeSeeds) {
@@ -38,6 +46,11 @@ export function resolveLinkEffects(activeSeeds = []) {
       LINK_ACCESSIBLE_NAME_OVERRIDES_BY_SEED[seedId];
     if (accessibleNameOverrides) {
       Object.assign(linkAccessibleNameOverrides, accessibleNameOverrides);
+    }
+
+    const destinationOverrides = LINK_DESTINATION_OVERRIDES_BY_SEED[seedId];
+    if (destinationOverrides) {
+      Object.assign(linkDestinationOverrides, destinationOverrides);
     }
 
     const overrides = LINK_TEXT_OVERRIDES_BY_SEED[seedId];
@@ -48,6 +61,7 @@ export function resolveLinkEffects(activeSeeds = []) {
 
   if (
     Object.keys(linkAccessibleNameOverrides).length === 0 &&
+    Object.keys(linkDestinationOverrides).length === 0 &&
     Object.keys(linkTextOverrides).length === 0
   ) {
     return Object.freeze({});
@@ -61,6 +75,10 @@ export function resolveLinkEffects(activeSeeds = []) {
     );
   }
 
+  if (Object.keys(linkDestinationOverrides).length > 0) {
+    effects.linkDestinationOverrides = Object.freeze(linkDestinationOverrides);
+  }
+
   if (Object.keys(linkTextOverrides).length > 0) {
     effects.linkTextOverrides = Object.freeze(linkTextOverrides);
   }
@@ -72,6 +90,11 @@ export function getLinkAccessibleNameOverride(linkEffects, targetId) {
   const linkAccessibleNameOverrides =
     linkEffects?.linkAccessibleNameOverrides ?? {};
   return linkAccessibleNameOverrides[targetId] ?? undefined;
+}
+
+export function getLinkDestinationOverride(linkEffects, targetId) {
+  const linkDestinationOverrides = linkEffects?.linkDestinationOverrides ?? {};
+  return linkDestinationOverrides[targetId] ?? undefined;
 }
 
 export function getLinkTextOverride(linkEffects, targetId) {

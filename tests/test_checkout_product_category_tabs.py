@@ -1509,6 +1509,53 @@ def test_checkout_link_text_case_updates_cart_nav_label_only():
     )
 
 
+def test_checkout_link_destination_case_updates_products_destination_only():
+  async def assert_nav_state(page, *, expected_products_destination: str):
+    navigation = page.get_by_role("navigation", name="Checkout routes")
+    products_link = page.locator('[data-testid="nav-products"]')
+    cart_link = page.locator('[data-testid="nav-cart"]')
+
+    assert await navigation.is_visible()
+    assert ((await products_link.text_content()) or "").strip() == "Products"
+    assert await products_link.get_attribute("aria-label") is None
+    assert await products_link.get_attribute("href") == expected_products_destination
+    assert await page.get_by_role("link", name="Products", exact=True).is_visible()
+    assert ((await cart_link.text_content()) or "").strip() == "Cart"
+    assert await cart_link.get_attribute("aria-label") is None
+    assert await cart_link.get_attribute("href") == "/cart"
+    assert await page.get_by_role("link", name="Cart", exact=True).is_visible()
+    assert await page.title() == "Products | Brightlane Checkout"
+    assert await page.locator("h1", has_text="Products").is_visible()
+
+    if expected_products_destination == "/cart":
+      await products_link.click()
+      await page.wait_for_url("**/cart")
+      assert await page.title() == "Cart | Brightlane Checkout"
+      assert await page.locator("h1", has_text="Cart").is_visible()
+      assert await page.locator('[data-testid="cart-list"]').is_visible()
+
+  for profile in LINK_TEXT_BASELINE_PROFILES:
+    asyncio.run(
+      _with_checkout_page(
+        lambda page: assert_nav_state(
+          page,
+          expected_products_destination="/products",
+        ),
+        profile=profile,
+      )
+    )
+
+  asyncio.run(
+    _with_checkout_page(
+      lambda page: assert_nav_state(
+        page,
+        expected_products_destination="/cart",
+      ),
+      profile="checkout-co-sem-100",
+    )
+  )
+
+
 def test_checkout_aria_current_stale_navigation_case_updates_current_state_only():
   async def assert_nav_current_state(page, *, seeded: bool) -> None:
     products_link = page.locator('[data-testid="nav-products"]')

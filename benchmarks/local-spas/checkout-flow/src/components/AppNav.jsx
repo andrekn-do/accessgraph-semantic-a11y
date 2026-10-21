@@ -6,6 +6,7 @@ import {
 } from "../benchmark/effects/landmarkEffects.js";
 import {
   getLinkAccessibleNameOverride,
+  getLinkDestinationOverride,
   getLinkTextOverride,
 } from "../benchmark/effects/linkEffects.js";
 
@@ -35,6 +36,8 @@ export function AppNav({
             linkEffects,
             item.subjectId,
           );
+          const destination =
+            getLinkDestinationOverride(linkEffects, item.subjectId) ?? item.path;
           const label =
             getLinkTextOverride(linkEffects, item.subjectId) ??
             navCopy[item.id] ??
@@ -55,13 +58,13 @@ export function AppNav({
             <li key={item.id}>
               <a
                 className={isCurrent ? "nav-link active" : "nav-link"}
-                href={item.path}
+                href={destination}
                 aria-current={ariaCurrent ?? undefined}
                 aria-label={accessibleName}
                 data-testid={item.testId}
                 onClick={(event) => {
                   event.preventDefault();
-                  onNavigate(item.path);
+                  onNavigate(destination);
                 }}
               >
                 {label}

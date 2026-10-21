@@ -1581,6 +1581,79 @@ def test_link_candidate_includes_graph_destination_context_when_transition_match
   assert destination["destinations"][0]["target_primary_headings"][0]["text"] == "Cart"
 
 
+def test_link_candidates_keep_products_identity_when_products_and_cart_share_destination(
+  tmp_path,
+):
+  source_payload = _semantic_payload_for_page(
+    state_id="state_0000",
+    url="https://example.com/products",
+    title="Products | Brightlane Checkout",
+    body_text_sample="Products Cart Featured products",
+    heading_text="Products",
+  )
+  products_link = _element(
+    "e_products_link",
+    tag="a",
+    selector='[data-testid="nav-products"]',
+    text="Products",
+    raw_html='<a href="/cart" data-testid="nav-products">Products</a>',
+  )
+  products_link.update({"accessible_name": "Products", "href": "/cart"})
+  cart_link = _element(
+    "e_cart_link",
+    tag="a",
+    selector='[data-testid="nav-cart"]',
+    text="Cart",
+    raw_html='<a href="/cart" data-testid="nav-cart">Cart</a>',
+  )
+  cart_link.update({"accessible_name": "Cart", "href": "/cart"})
+  source_payload["links"] = [products_link, cart_link]
+
+  target_payload = _semantic_payload_for_page(
+    state_id="state_0001",
+    url="https://example.com/cart",
+    title="Cart | Brightlane Checkout",
+    body_text_sample="Cart Cart items Continue to address",
+    heading_text="Cart",
+  )
+  run_dir = _make_run(tmp_path)
+  _write_state(run_dir, "state_0000", accessibility_context=source_payload)
+  _write_state(run_dir, "state_0001", accessibility_context=target_payload)
+  _write_graph(run_dir, ["state_0000", "state_0001"])
+
+  summary = build_semantic_candidates(
+    run_dir,
+    candidate_types=["link-text-mismatch"],
+  )
+  records = _read_jsonl(summary.output_dir / "candidates.jsonl")
+  candidates_by_selector = {
+    record["evidence"]["primary"]["link"]["selector"]: record
+    for record in records
+  }
+
+  assert set(candidates_by_selector) == {
+    '[data-testid="nav-products"]',
+    '[data-testid="nav-cart"]',
+  }
+  products_candidate = candidates_by_selector['[data-testid="nav-products"]']
+  products_primary = products_candidate["evidence"]["primary"]["link"]
+  assert products_primary["text"] == "Products"
+  assert products_primary["accessible_name"] == "Products"
+  assert products_primary["href"] == "/cart"
+  destination = products_candidate["evidence"]["supporting"][
+    "link_destination_context_v1"
+  ]
+  assert destination["match_status"] == "matched_state"
+  assert destination["target_state_route"] == "/cart"
+
+  cart_primary = candidates_by_selector['[data-testid="nav-cart"]']["evidence"][
+    "primary"
+  ]["link"]
+  assert cart_primary["text"] == "Cart"
+  assert cart_primary["accessible_name"] == "Cart"
+  assert cart_primary["href"] == "/cart"
+
+
 def test_widget_candidate_keeps_same_state_controlled_content_without_transition(tmp_path):
   payload = _semantic_payload()
   payload["buttons"] = [
