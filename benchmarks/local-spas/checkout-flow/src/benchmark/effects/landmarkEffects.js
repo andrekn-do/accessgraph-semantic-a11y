@@ -2,6 +2,7 @@ import { CHECKOUT_BENCHMARK_SEEDS } from "../seeds.js";
 
 export const CHECKOUT_LANDMARK_TARGETS = Object.freeze({
   navigationRoutes: "checkout.navigation.routes",
+  checkoutProgress: "checkout.progress",
   productsFeaturedRegion: "checkout.products.featuredRegion",
   cartOrderTotals: "checkout.cart.orderTotals",
   footerSite: "checkout.footer.site",
@@ -15,6 +16,10 @@ const LANDMARK_ACCESSIBLE_NAME_OVERRIDES_BY_SEED = Object.freeze({
   [CHECKOUT_BENCHMARK_SEEDS.navigationRoutesAccessibleNameCheckoutProgress]:
     Object.freeze({
       [CHECKOUT_LANDMARK_TARGETS.navigationRoutes]: "Checkout progress",
+    }),
+  [CHECKOUT_BENCHMARK_SEEDS.checkoutProgressAccessibleNameOrderTotals]:
+    Object.freeze({
+      [CHECKOUT_LANDMARK_TARGETS.checkoutProgress]: "Order totals",
     }),
   [CHECKOUT_BENCHMARK_SEEDS.productsFeaturedRegionAccessibleNameCheckoutRoutes]:
     Object.freeze({

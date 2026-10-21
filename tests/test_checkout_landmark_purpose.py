@@ -22,6 +22,9 @@ BASELINE_FEATURED_REGION = {
   "footer_aria_label": None,
   "order_totals_role": None,
   "order_totals_landmark_role": "complementary",
+  "progress_name": "Checkout progress",
+  "progress_aria_label": None,
+  "progress_aria_labelledby": "checkout-progress-heading",
 }
 
 NAVIGATION_LANDMARK_CASES = {
@@ -118,6 +121,16 @@ NAVIGATION_LANDMARK_CASES = {
     "cart_accessible_name": "Cart",
     "cart_aria_label": None,
   },
+  "checkout-co-sem-117": {
+    **BASELINE_FEATURED_REGION,
+    "nav_name": "Checkout routes",
+    "cart_visible_text": "Cart",
+    "cart_accessible_name": "Cart",
+    "cart_aria_label": None,
+    "progress_name": "Order totals",
+    "progress_aria_label": "Order totals",
+    "progress_aria_labelledby": None,
+  },
 }
 
 
@@ -208,13 +221,16 @@ def test_checkout_landmark_name_cases_update_only_their_target_landmark():
     progress = page.locator('[data-testid="checkout-progress"]')
     assert await progress.evaluate("node => node.tagName.toLowerCase()") == "section"
     assert await progress.get_attribute("role") is None
-    assert (
-      await progress.get_attribute("aria-labelledby")
-      == "checkout-progress-heading"
+    assert await progress.get_attribute("aria-label") == expected.get(
+      "progress_aria_label"
+    )
+    assert await progress.get_attribute("aria-labelledby") == expected.get(
+      "progress_aria_labelledby",
+      "checkout-progress-heading",
     )
     assert await page.get_by_role(
       "region",
-      name="Checkout progress",
+      name=expected.get("progress_name", "Checkout progress"),
       exact=True,
     ).is_visible()
     assert await progress.get_by_role(
@@ -235,6 +251,15 @@ def test_checkout_landmark_name_cases_update_only_their_target_landmark():
       await cart_step.locator(".progress-state").text_content()
       == "Current step"
     )
+    for step_id, label in (
+      ("address", "Shipping address"),
+      ("payment", "Payment"),
+      ("review", "Review"),
+    ):
+      step = progress.locator(f'[data-testid="checkout-progress-{step_id}"]')
+      assert await step.get_attribute("aria-current") is None
+      assert await step.locator(".progress-label").text_content() == label
+      assert await step.locator(".progress-state").text_content() == "Not started"
     order_totals = page.locator('[data-testid="cart-totals-region"]')
     assert await order_totals.evaluate("node => node.tagName.toLowerCase()") == "aside"
     assert await order_totals.get_attribute("role") == expected["order_totals_role"]

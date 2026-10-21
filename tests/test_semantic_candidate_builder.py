@@ -1130,6 +1130,119 @@ def test_landmark_candidate_preserves_route_links_for_copied_progress_name(tmp_p
   ]["possible_exposed_role"] == "region"
 
 
+def test_landmark_candidates_disambiguate_progress_from_same_named_totals(tmp_path):
+  payload = _semantic_payload()
+  progress = _element(
+    "e_progress_region",
+    tag="section",
+    selector='[data-testid="checkout-progress"]',
+    text=(
+      "Checkout progress Cart Current step Shipping address Not started "
+      "Payment Not started Review Not started"
+    ),
+    raw_html=(
+      '<section aria-label="Order totals" data-testid="checkout-progress">'
+      '<h2 id="checkout-progress-heading">Checkout progress</h2>'
+      '<ol><li aria-current="step">Cart Current step</li>'
+      '<li>Shipping address Not started</li><li>Payment Not started</li>'
+      '<li>Review Not started</li></ol></section>'
+    ),
+  )
+  progress.update(
+    {
+      "kind": "landmark",
+      "aria_label": "Order totals",
+      "accessible_name": "Order totals",
+      "text_sample": (
+        "Checkout progress Cart Current step Shipping address Not started "
+        "Payment Not started Review Not started"
+      ),
+    }
+  )
+  order_totals = _element(
+    "e_order_totals",
+    tag="aside",
+    selector='[data-testid="cart-totals-region"]',
+    text=(
+      "Cart summary Items 1 item Subtotal $32.00 Shipping $5.00 "
+      "Order total $37.00 Continue to address"
+    ),
+    raw_html=(
+      '<aside aria-label="Order totals" data-testid="cart-totals-region">'
+      '<h2>Cart summary</h2><p>Order total $37.00</p></aside>'
+    ),
+  )
+  order_totals.update(
+    {
+      "kind": "landmark",
+      "aria_label": "Order totals",
+      "accessible_name": "Order totals",
+      "text_sample": (
+        "Cart summary Items 1 item Subtotal $32.00 Shipping $5.00 "
+        "Order total $37.00 Continue to address"
+      ),
+    }
+  )
+  payload["page"] = {
+    "url": "https://example.com/cart",
+    "title": "Cart | Brightlane Checkout",
+    "document_lang": "en",
+    "html_lang": "en",
+    "body_text_sample": (
+      "Checkout progress Cart Current step Order totals Cart summary"
+    ),
+    "body_text_length": 65,
+  }
+  payload["landmarks"] = [progress, order_totals]
+  payload["relationships"] = []
+  run_dir = _make_run(tmp_path)
+  _write_state(run_dir, "state_0000", accessibility_context=payload)
+  _write_graph(run_dir, ["state_0000"])
+
+  summary = build_semantic_candidates(
+    run_dir,
+    candidate_types=["landmark-purpose-mismatch"],
+  )
+  records = _read_jsonl(summary.output_dir / "candidates.jsonl")
+  candidates_by_selector = {
+    record["primary_element_ref"]["selector"]: record for record in records
+  }
+
+  assert summary.manifest["counts"]["total_candidates"] == 2
+  progress_candidate = candidates_by_selector[
+    '[data-testid="checkout-progress"]'
+  ]
+  totals_candidate = candidates_by_selector[
+    '[data-testid="cart-totals-region"]'
+  ]
+
+  progress_primary = progress_candidate["evidence"]["primary"]["landmark"]
+  assert progress_primary["tag"] == "section"
+  assert progress_primary["accessible_name"] == "Order totals"
+  assert progress_primary["aria_label"] == "Order totals"
+  progress_supporting = progress_candidate["evidence"]["supporting"]
+  assert progress_supporting["landmark_identity_v1"][
+    "possible_exposed_role"
+  ] == "region"
+  progress_excerpt = progress_supporting["landmark_scoped_content_v1"][
+    "contained_content_excerpt"
+  ]
+  assert "Cart Current step" in progress_excerpt
+  assert "Shipping address Not started" in progress_excerpt
+
+  totals_primary = totals_candidate["evidence"]["primary"]["landmark"]
+  assert totals_primary["tag"] == "aside"
+  assert totals_primary["accessible_name"] == "Order totals"
+  assert totals_candidate["evidence"]["supporting"]["landmark_identity_v1"][
+    "possible_exposed_role"
+  ] == "complementary"
+  totals_excerpt = totals_candidate["evidence"]["supporting"][
+    "landmark_scoped_content_v1"
+  ]["contained_content_excerpt"]
+  assert "Cart summary" in totals_excerpt
+  assert "Order total $37.00" in totals_excerpt
+
+
 def test_language_of_parts_ignores_page_language_scope_samples(tmp_path):
   payload = _semantic_payload()
   payload["language_samples"] = [

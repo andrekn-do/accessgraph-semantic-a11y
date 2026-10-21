@@ -397,6 +397,73 @@
         }
       ],
       "validation_approach": "Run the Checkout co-sem-116 focused acquisition, inspect landmark evidence on the Cart state, build landmark-purpose candidates, and match only the AppNav candidate by Cart state, native nav tag, stable selector, aria-label Checkout progress, computed accessible name Checkout progress, and contained Products and Cart route links. Confirm the separate section/region named Checkout progress remains unchanged and does not satisfy the expected nav candidate."
+    },
+    {
+      "variant_id": "co-sem-117",
+      "seeded_behavior": "After normal Products to Cart navigation, keep the Checkout progress section as a region containing unchanged Cart, Shipping address, Payment, and Review step states with Cart as the current step, but change its computed accessible name from Checkout progress to Order totals. Keep the separate Order totals complementary landmark and route navigation unchanged.",
+      "expected_candidate": {
+        "candidate_type": "landmark-purpose-mismatch",
+        "selection_reason": "visible_landmark_with_role_and_context_evidence",
+        "type": "landmark-purpose-mismatch",
+        "selector_hint": "[data-testid=\"checkout-progress\"]",
+        "tag": "section",
+        "accessible_name": "Order totals",
+        "aria_label": "Order totals"
+      },
+      "baseline_behavior": "On the Cart route, a section named Checkout progress exposes the checkout workflow steps as a region with Cart as the current step, while a separate aside named Order totals exposes the complementary pricing summary.",
+      "risk_subjectivity": "low",
+      "profile": "checkout-co-sem-117",
+      "expected_human_judgment": "violation",
+      "graph_context_needed": "helpful_not_required",
+      "expected_evidence": {
+        "selector_hint": "[data-testid=\"checkout-progress\"]",
+        "attributes": {
+          "tag": "section",
+          "accessible_name": "Order totals",
+          "aria_label": "Order totals"
+        },
+        "attribute_contains": {
+          "text": "Cart"
+        },
+        "bucket": "landmarks",
+        "primary_evidence_key": "landmark",
+        "context": {
+          "route": "/cart",
+          "document_title": "Cart | Brightlane Checkout",
+          "implicit_role": "region",
+          "contained_progress_steps": "Cart Current step; Shipping address Not started; Payment Not started; Review Not started.",
+          "neighboring_order_totals_landmark": "A separate aside/complementary landmark named Order totals contains Cart summary, Items, Subtotal, Shipping, Order total, and checkout controls.",
+          "actual_purpose": "Checkout workflow progress"
+        }
+      },
+      "app": "checkout-flow",
+      "workflow_state": "CO-S002 /cart Cart",
+      "mutation_targets": [
+        {
+          "subject": "checkout.progress",
+          "mutation_property": "accessible_name"
+        }
+      ],
+      "candidate_type": "landmark-purpose-mismatch",
+      "expected_state": {
+        "benchmark_state_ids": [
+          "CO-S002"
+        ],
+        "routes": [
+          "/cart"
+        ]
+      },
+      "wcag_wai_basis": [
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships",
+          "criterion": "1.3.1 Info and Relationships"
+        },
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value",
+          "criterion": "4.1.2 Name, Role, Value"
+        }
+      ],
+      "validation_approach": "Run the Checkout co-sem-117 focused acquisition, inspect landmark evidence on the Cart state, build landmark-purpose candidates, and match only the Checkout progress candidate by Cart state, stable checkout-progress test ID, native section tag, aria-label Order totals, computed accessible name Order totals, and contained workflow-step text. Confirm the separate aside/complementary landmark named Order totals remains unchanged and does not satisfy the expected progress candidate."
     }
   ]
 }

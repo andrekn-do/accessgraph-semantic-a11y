@@ -187,6 +187,7 @@ export function CartPage({
       <CheckoutProgress
         currentStep="cart"
         copy={cartContent.progress ?? {}}
+        landmarkEffects={landmarkEffects}
       />
 
       <div className="route-layout route-layout-with-aside">
