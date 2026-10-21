@@ -423,6 +423,7 @@ export default function App() {
             cartItems={cartItems}
             errorMessageEffects={errorMessageEffects}
             formLabelEffects={formLabelEffects}
+            headingEffects={headingEffects}
             submittedAddress={submittedAddress}
             onReturnToAddress={handleContinueToAddress}
             onStatus={setStatusMessage}

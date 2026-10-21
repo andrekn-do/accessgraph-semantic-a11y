@@ -555,6 +555,15 @@ IMPLEMENTED_DATASET_CASES = {
     },
     "product_effects": {},
   },
+  "checkout-co-sem-093": {
+    "seed_ids": ["co-sem-093"],
+    "heading_effects": {
+      "headingTextOverrides": {
+        "checkout.payment.methodHeading": "Card number"
+      }
+    },
+    "product_effects": {},
+  },
   "checkout-co-sem-095": {
     "seed_ids": ["co-sem-095"],
     "product_effects": {"imageAltOverrides": {"prod-desk-lamp": "Image"}},
@@ -1075,6 +1084,7 @@ def test_checkout_subject_inventory_is_unique_and_maps_to_dom_testids():
     "checkout.products.categoryTabs.deskAccessories",
     "checkout.products.categoryTabs.officeSupplies",
     "checkout.cart.pageHeading",
+    "checkout.payment.methodHeading",
     "checkout.cart.description",
     "checkout.cart.deliveryEstimate",
     "checkout.cart.shippingInformationDialog",
@@ -1731,6 +1741,63 @@ def test_registry_describes_premature_cart_heading_case():
     "Cart | Brightlane Checkout"
   )
   assert variant["graph_context_needed"] == "helpful_not_required"
+
+
+def test_registry_describes_narrow_payment_section_heading_case():
+  registry = _read_json(REGISTRY)
+  configurations = {
+    configuration["configuration_id"]: configuration
+    for configuration in registry["seeded_configurations"]
+  }
+  variants = {variant["variant_id"]: variant for variant in registry["variants"]}
+
+  variant = variants["co-sem-093"]
+
+  assert configurations["checkout-co-sem-093"]["status"] == "implemented"
+  assert configurations["checkout-co-sem-093"]["seed_ids"] == ["co-sem-093"]
+  assert variant["profile"] == "checkout-co-sem-093"
+  assert variant["candidate_type"] == "heading-not-descriptive"
+  assert variant["expected_state"] == {
+    "benchmark_state_ids": ["CO-S004"],
+    "routes": ["/checkout/payment"],
+  }
+  assert variant["mutation_targets"] == [
+    {
+      "mutation_property": "visible_text",
+      "subject": "checkout.payment.methodHeading",
+    }
+  ]
+  assert variant["expected_candidate"] == {
+    "candidate_type": "heading-not-descriptive",
+    "selection_reason": "heading_with_section_context_evidence",
+    "type": "heading-not-descriptive",
+    "selector_hint": "h2#payment-form-heading",
+    "tag": "h2",
+    "level": 2,
+    "text": "Card number",
+    "accessible_name": "Card number",
+  }
+  expected_evidence = variant["expected_evidence"]
+  assert expected_evidence["bucket"] == "headings"
+  assert expected_evidence["selector_hint"] == "h2#payment-form-heading"
+  assert expected_evidence["primary_evidence_key"] == "heading"
+  assert expected_evidence["attributes"] == {
+    "tag": "h2",
+    "text": "Card number",
+    "level": 2,
+    "accessible_name": "Card number",
+  }
+  assert expected_evidence["context"]["route"] == "/checkout/payment"
+  assert expected_evidence["context"]["document_title"] == (
+    "Payment | Brightlane Checkout"
+  )
+  assert "Cardholder name" in expected_evidence["context"][
+    "section_content_evidence"
+  ]
+  assert "Security code" in expected_evidence["context"][
+    "section_content_evidence"
+  ]
+  assert variant["graph_context_needed"] == "not_required"
 
 
 def test_registry_describes_navigation_copied_progress_label_case():

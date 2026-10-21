@@ -5,6 +5,10 @@ import {
   CHECKOUT_FORM_LABEL_TARGETS,
   getFormLabelTextOverride,
 } from "../benchmark/effects/formLabelEffects.js";
+import {
+  CHECKOUT_HEADING_TARGETS,
+  getHeadingTextOverride,
+} from "../benchmark/effects/headingEffects.js";
 import { CartSummary } from "./CartSummary.jsx";
 import { CheckoutProgress } from "./CheckoutProgress.jsx";
 
@@ -58,6 +62,7 @@ export function PaymentPage({
   cartItems,
   errorMessageEffects,
   formLabelEffects,
+  headingEffects,
   submittedAddress,
   onReturnToAddress,
   onStatus,
@@ -144,7 +149,12 @@ export function PaymentPage({
       <div className="route-layout route-layout-with-aside">
         <section className="form-section" aria-labelledby="payment-form-heading">
           <div className="section-heading">
-            <h2 id="payment-form-heading">Payment method</h2>
+            <h2 id="payment-form-heading">
+              {getHeadingTextOverride(
+                headingEffects,
+                CHECKOUT_HEADING_TARGETS.paymentMethodHeading,
+              ) ?? "Payment method"}
+            </h2>
             <p>Add card details before reviewing the order.</p>
           </div>
 

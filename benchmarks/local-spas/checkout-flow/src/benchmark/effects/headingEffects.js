@@ -5,6 +5,7 @@ export const CHECKOUT_HEADING_TARGETS = Object.freeze({
   cartPageHeading: "checkout.cart.pageHeading",
   productsFeaturedProductsHeading:
     "checkout.products.featuredProductsHeading",
+  paymentMethodHeading: "checkout.payment.methodHeading",
 });
 
 const HEADING_TEXT_OVERRIDES_BY_SEED = Object.freeze({
@@ -25,6 +26,9 @@ const HEADING_TEXT_OVERRIDES_BY_SEED = Object.freeze({
   }),
   [CHECKOUT_BENCHMARK_SEEDS.cartPageHeadingShippingAddress]: Object.freeze({
     [CHECKOUT_HEADING_TARGETS.cartPageHeading]: "Shipping address",
+  }),
+  [CHECKOUT_BENCHMARK_SEEDS.paymentMethodHeadingCardNumber]: Object.freeze({
+    [CHECKOUT_HEADING_TARGETS.paymentMethodHeading]: "Card number",
   }),
 });
 

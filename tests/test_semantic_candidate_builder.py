@@ -281,6 +281,128 @@ def test_heading_candidate_preserves_cart_context_for_future_step_heading(tmp_pa
   assert supporting["heading_scoped_content"]["text_excerpt"] == cart_context
 
 
+def test_heading_candidate_distinguishes_payment_section_heading_from_field_label(
+  tmp_path,
+):
+  payload = _semantic_payload()
+  payment_context = (
+    "Add card details before reviewing the order. Card details Cardholder name "
+    "Card number Expiry Security code Continue to review."
+  )
+  heading = _element(
+    "e_payment_method_heading",
+    tag="h2",
+    selector="h2#payment-form-heading",
+    text="Card number",
+    raw_html='<h2 id="payment-form-heading">Card number</h2>',
+  )
+  heading.update(
+    {
+      "level": 2,
+      "context": {
+        "nearby_text": "Add card details before reviewing the order.",
+        "parent_text": payment_context,
+        "section_heading": "",
+      },
+      "heading_scope": {
+        "schema_version": "heading_scope_v1",
+        "strategy": "document_outline_until_next_same_or_higher_heading",
+        "text_excerpt": payment_context,
+        "sampled_items": [
+          {
+            "kind": "paragraph",
+            "text": "Add card details before reviewing the order.",
+          },
+          {"kind": "legend", "text": "Card details"},
+          {"kind": "label", "text": "Cardholder name Required"},
+          {"kind": "label", "text": "Card number Required"},
+          {"kind": "label", "text": "Expiry Required"},
+          {"kind": "label", "text": "Security code Required"},
+          {"kind": "button", "text": "Continue to review"},
+        ],
+        "content_counts": {
+          "paragraphs": 1,
+          "legends": 1,
+          "labels": 4,
+          "buttons": 1,
+        },
+      },
+      "structure": {
+        "nearest_landmark": {
+          "element_id": "e_payment_section",
+          "tag": "section",
+        },
+        "nearest_heading": {},
+      },
+    }
+  )
+  payment_section = _element(
+    "e_payment_section",
+    tag="section",
+    selector='section[aria-labelledby="payment-form-heading"]',
+    text=payment_context,
+  )
+  payment_section.update(
+    {
+      "kind": "landmark",
+      "accessible_name": "Card number",
+      "aria_labelledby": "payment-form-heading",
+      "text_sample": payment_context,
+    }
+  )
+  payload["page"] = {
+    "url": "https://example.com/checkout/payment",
+    "title": "Payment | Brightlane Checkout",
+    "document_lang": "en",
+    "html_lang": "en",
+    "body_text_sample": f"Payment Checkout progress {payment_context}",
+    "body_text_length": len(payment_context),
+  }
+  payload["headings"] = [heading]
+  payload["landmarks"] = [payment_section]
+  payload["relationships"] = []
+  run_dir = _make_run(tmp_path)
+  _write_state(run_dir, "state_0000", accessibility_context=payload)
+  _write_graph(run_dir, ["state_0000"])
+
+  summary = build_semantic_candidates(
+    run_dir,
+    candidate_types=["heading-not-descriptive"],
+  )
+  records = _read_jsonl(summary.output_dir / "candidates.jsonl")
+
+  assert summary.manifest["counts"]["total_candidates"] == 1
+  candidate = records[0]
+  assert candidate["selection_reason"] == [
+    "heading_with_section_context_evidence"
+  ]
+  assert candidate["state_context"]["url"] == (
+    "https://example.com/checkout/payment"
+  )
+  assert candidate["evidence"]["primary"]["heading"] == {
+    "element_id": "e_payment_method_heading",
+    "tag": "h2",
+    "role": None,
+    "selector": "h2#payment-form-heading",
+    "text": "Card number",
+    "level": 2,
+    "accessible_name": "Card number",
+  }
+  supporting = candidate["evidence"]["supporting"]
+  assert supporting["page"]["title"] == "Payment | Brightlane Checkout"
+  assert supporting["heading_scope"]["text_excerpt"] == payment_context
+  assert supporting["heading_scoped_content"]["text_excerpt"] == payment_context
+  assert "Cardholder name" in supporting["heading_scope"]["text_excerpt"]
+  assert "Security code" in supporting["heading_scope"]["text_excerpt"]
+  assert candidate["evidence"]["dom_snippets"] == [
+    {
+      "element_id": "e_payment_method_heading",
+      "selector": "h2#payment-form-heading",
+      "html": '<h2 id="payment-form-heading">Card number</h2>',
+    }
+  ]
+
+
 def test_page_title_candidate_preserves_payment_context_for_premature_review_title(
   tmp_path,
 ):

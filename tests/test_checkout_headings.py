@@ -18,6 +18,7 @@ VIEWPORT = {"width": 1280, "height": 720}
 PRODUCTS_TITLE = "Products | Brightlane Checkout"
 CART_TITLE = "Cart | Brightlane Checkout"
 ADDRESS_TITLE = "Shipping address | Brightlane Checkout"
+PAYMENT_TITLE = "Payment | Brightlane Checkout"
 HEADING_BASELINE_PROFILES = (
   None,
   "checkout-clean-v1",
@@ -47,6 +48,23 @@ FEATURED_PRODUCTS_HEADING_CASES = {
 CART_PAGE_HEADING_CASES = {
   "checkout-co-sem-047": "Products",
   "checkout-co-sem-091": "Shipping address",
+}
+PAYMENT_METHOD_HEADING_BASELINE_PROFILES = (
+  None,
+  "checkout-clean-v1",
+  "checkout-unknown-profile",
+  "checkout-co-sem-091",
+)
+PAYMENT_METHOD_HEADING_CASES = {
+  "checkout-co-sem-093": "Card number",
+}
+VALID_ADDRESS_VALUES = {
+  "address-full-name": "Jordan Lee",
+  "address-email": "jordan.lee@example.test",
+  "address-street": "42 Market Street",
+  "address-city": "Portland",
+  "address-state": "OR",
+  "address-postal-code": "97205",
 }
 
 
@@ -229,6 +247,85 @@ async def _open_cart(page) -> None:
   assert page.url.endswith("/cart")
 
 
+async def _open_payment(page) -> None:
+  await _open_cart(page)
+  await page.locator('[data-testid="continue-to-address"]').click()
+  await page.wait_for_url("**/checkout/address")
+  for test_id, value in VALID_ADDRESS_VALUES.items():
+    await page.locator(f'[data-testid="{test_id}"]').fill(value)
+  await page.locator('[data-testid="continue-to-payment"]').click()
+  await page.wait_for_url("**/checkout/payment")
+
+
+async def _assert_payment_method_heading_state(page, *, expected_h2: str) -> None:
+  await _open_payment(page)
+  h1 = page.locator("main h1")
+  h2 = page.locator("#payment-form-heading")
+  payment_section = page.locator(
+    'section[aria-labelledby="payment-form-heading"]'
+  )
+
+  assert await page.title() == PAYMENT_TITLE
+  assert page.url.endswith("/checkout/payment")
+  assert (await h1.text_content() or "").strip() == "Payment"
+  assert await page.get_by_role(
+    "heading",
+    level=1,
+    name="Payment",
+    exact=True,
+  ).is_visible()
+  assert (await h2.text_content() or "").strip() == expected_h2
+  assert await h2.evaluate("node => node.tagName.toLowerCase()") == "h2"
+  assert await h2.get_attribute("id") == "payment-form-heading"
+  assert await h2.get_attribute("role") is None
+  assert await h2.get_attribute("aria-label") is None
+  assert await h2.get_attribute("aria-labelledby") is None
+  assert await payment_section.get_attribute("aria-labelledby") == (
+    "payment-form-heading"
+  )
+  assert await page.get_by_role(
+    "heading",
+    level=2,
+    name=expected_h2,
+    exact=True,
+  ).is_visible()
+  assert await page.get_by_role(
+    "heading",
+    level=2,
+    name="Checkout progress",
+    exact=True,
+  ).is_visible()
+  assert await page.get_by_role(
+    "heading",
+    level=2,
+    name="Cart summary",
+    exact=True,
+  ).is_visible()
+
+  assert await page.locator('[data-testid="checkout-progress-payment"]').get_attribute(
+    "aria-current"
+  ) == "step"
+  assert await page.locator('[data-testid="checkout-progress-address"]').get_attribute(
+    "aria-current"
+  ) is None
+  assert await page.locator('[data-testid="payment-form"]').is_visible()
+  assert await page.get_by_text("Card details", exact=True).is_visible()
+  for test_id, label in {
+    "payment-cardholder": "Cardholder name",
+    "payment-card-number": "Card number",
+    "payment-expiry": "Expiry",
+    "payment-security-code": "Security code",
+  }.items():
+    control = page.locator(f'[data-testid="{test_id}"]')
+    control_id = await control.get_attribute("id")
+    assert control_id
+    assert (
+      await page.locator(f'label[for="{control_id}"] span').first.text_content()
+      or ""
+    ).strip() == label
+  assert await page.locator('[data-testid="continue-to-review"]').is_visible()
+
+
 async def _assert_cart_heading_state(page, *, expected_h1: str) -> None:
   await _open_cart(page)
   h1 = page.locator("main h1")
@@ -326,6 +423,19 @@ def test_checkout_cart_page_heading_baseline_profiles():
     )
 
 
+def test_checkout_payment_method_heading_baseline_profiles():
+  for profile in PAYMENT_METHOD_HEADING_BASELINE_PROFILES:
+    asyncio.run(
+      _with_checkout_page(
+        lambda page: _assert_payment_method_heading_state(
+          page,
+          expected_h2="Payment method",
+        ),
+        profile=profile,
+      )
+    )
+
+
 def test_checkout_products_page_heading_cases_update_h1_only():
   async def assert_seeded_heading(page, *, expected_h1: str):
     await _assert_products_heading_state(page, expected_h1=expected_h1)
@@ -378,6 +488,26 @@ def test_checkout_featured_products_heading_case_updates_h2_only():
     assert await page.locator("#product-list-heading", has_text="Featured products").count() == 0
 
   for profile, expected_heading in FEATURED_PRODUCTS_HEADING_CASES.items():
+    asyncio.run(
+      _with_checkout_page(
+        lambda page, expected_heading=expected_heading: assert_seeded_heading(
+          page,
+          expected_h2=expected_heading,
+        ),
+        profile=profile,
+      )
+    )
+
+
+def test_checkout_payment_method_heading_case_updates_h2_only():
+  async def assert_seeded_heading(page, *, expected_h2: str):
+    await _assert_payment_method_heading_state(page, expected_h2=expected_h2)
+    assert await page.locator(
+      "#payment-form-heading",
+      has_text="Payment method",
+    ).count() == 0
+
+  for profile, expected_heading in PAYMENT_METHOD_HEADING_CASES.items():
     asyncio.run(
       _with_checkout_page(
         lambda page, expected_heading=expected_heading: assert_seeded_heading(

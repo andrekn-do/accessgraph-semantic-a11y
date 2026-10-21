@@ -376,6 +376,70 @@
         }
       ],
       "validation_approach": "Run the Checkout co-sem-091 focused acquisition, inspect heading evidence on the Cart state, build heading-not-descriptive candidates, and match the Cart route h1 candidate with visible and accessible name Shipping address while the document title remains Cart, Cart remains current in checkout progress, and the Cart content remains unchanged."
+    },
+    {
+      "why_semantic": "Card number names only one child field, but the section contains the complete payment method form: Cardholder name, Card number, Expiry, and Security code. The heading therefore misrepresents the broader section purpose.",
+      "expected_state": {
+        "benchmark_state_ids": [
+          "CO-S004"
+        ],
+        "routes": [
+          "/checkout/payment"
+        ]
+      },
+      "candidate_type": "heading-not-descriptive",
+      "mutation_targets": [
+        {
+          "mutation_property": "visible_text",
+          "subject": "checkout.payment.methodHeading"
+        }
+      ],
+      "variant_id": "co-sem-093",
+      "seeded_behavior": "On the Payment route, keep the native h2 element, heading level, payment section, aria-labelledby relationship, document title, Payment h1, checkout progress, form fields, validation, route behavior, and Continue to review action unchanged but change the payment method section h2 visible text and natural accessible name to Card number.",
+      "expected_candidate": {
+        "candidate_type": "heading-not-descriptive",
+        "selection_reason": "heading_with_section_context_evidence",
+        "type": "heading-not-descriptive",
+        "selector_hint": "h2#payment-form-heading",
+        "tag": "h2",
+        "level": 2,
+        "text": "Card number",
+        "accessible_name": "Card number"
+      },
+      "baseline_behavior": "The Payment route exposes a payment form section labelled by a native h2 whose visible text and computed accessible name are Payment method while the section contains Cardholder name, Card number, Expiry, and Security code controls.",
+      "risk_subjectivity": "low",
+      "profile": "checkout-co-sem-093",
+      "expected_human_judgment": "violation",
+      "graph_context_needed": "not_required",
+      "expected_evidence": {
+        "selector_hint": "h2#payment-form-heading",
+        "attributes": {
+          "tag": "h2",
+          "text": "Card number",
+          "level": 2,
+          "accessible_name": "Card number"
+        },
+        "bucket": "headings",
+        "primary_evidence_key": "heading",
+        "context": {
+          "route": "/checkout/payment",
+          "document_title": "Payment | Brightlane Checkout",
+          "outline_context": "h1 Payment, h2 Checkout progress, h2 Card number, h2 Cart summary",
+          "section_selector": "section[aria-labelledby='payment-form-heading']",
+          "section_accessible_name": "Card number",
+          "section_aria_labelledby": "payment-form-heading",
+          "section_content_evidence": "Add card details before reviewing the order; Card details; Cardholder name; Card number; Expiry; Security code; Continue to review."
+        }
+      },
+      "app": "checkout-flow",
+      "workflow_state": "CO-S004 /checkout/payment Payment",
+      "wcag_wai_basis": [
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/headings-and-labels",
+          "criterion": "2.4.6 Headings and Labels"
+        }
+      ],
+      "validation_approach": "Run the Checkout co-sem-093 focused acquisition, inspect heading evidence on the Payment state, build heading-not-descriptive candidates, and match the payment section h2 candidate with visible and accessible name Card number while the Payment title, Payment h1, section content, field labels, checkout progress, and route remain unchanged."
     }
   ]
 }

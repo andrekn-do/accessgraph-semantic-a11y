@@ -73,6 +73,11 @@ export const CHECKOUT_SUBJECTS = Object.freeze({
     "",
     "Cart route h1 heading.",
   ),
+  paymentMethodHeading: subject(
+    "checkout.payment.methodHeading",
+    "",
+    "Payment method section h2 heading.",
+  ),
   productsCartSummary: subject(
     "checkout.products.cartSummary",
     "cart-summary",
