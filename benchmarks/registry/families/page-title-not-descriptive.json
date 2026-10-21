@@ -164,6 +164,62 @@
       "validation_approach": "Run the Checkout co-sem-060 focused acquisition through Address to Payment, inspect page-title evidence on the Payment state, build page-title-not-descriptive candidates, and match the page candidate with title Shipping address | Brightlane Checkout on route /checkout/payment while visible Payment content remains unchanged."
     },
     {
+      "variant_id": "co-sem-120",
+      "why_semantic": "Billing address names a related but different address purpose from the current Shipping address step. The route, heading, shipping form, checkout progress, and Continue to payment action all establish shipping as the actual page purpose.",
+      "seeded_behavior": "On the Shipping address route, keep the route, h1, shipping form fields, autocomplete values, checkout progress, validation, focus behavior, and Continue to payment action unchanged, but change the document title to Billing address | Brightlane Checkout.",
+      "expected_candidate": {
+        "candidate_type": "page-title-not-descriptive",
+        "selection_reason": "page_title_with_route_and_content_context",
+        "type": "page-title-not-descriptive",
+        "title": "Billing address | Brightlane Checkout",
+        "route": "/checkout/address",
+        "primary_heading": "Shipping address"
+      },
+      "baseline_behavior": "After advancing from Cart, the Shipping address route has document title Shipping address | Brightlane Checkout, Shipping address heading and form content, Shipping address marked as the current checkout step, and a Continue to payment action.",
+      "risk_subjectivity": "low",
+      "profile": "checkout-co-sem-120",
+      "expected_human_judgment": "violation",
+      "graph_context_needed": "not_required",
+      "expected_evidence": {
+        "bucket": "page",
+        "primary_evidence_key": "page",
+        "attributes": {
+          "title": "Billing address | Brightlane Checkout"
+        },
+        "context": {
+          "route": "/checkout/address",
+          "expected_visible_heading": "Shipping address",
+          "expected_shipping_context": "Shipping details form with shipping-address fields is visible.",
+          "expected_progress_state": "Shipping address is the current checkout step.",
+          "next_step_action": "Continue to payment"
+        }
+      },
+      "app": "checkout-flow",
+      "workflow_state": "CO-S003 /checkout/address Shipping address",
+      "mutation_targets": [
+        {
+          "subject": "checkout.page.address",
+          "mutation_property": "document_title"
+        }
+      ],
+      "candidate_type": "page-title-not-descriptive",
+      "expected_state": {
+        "benchmark_state_ids": [
+          "CO-S003"
+        ],
+        "routes": [
+          "/checkout/address"
+        ]
+      },
+      "wcag_wai_basis": [
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/page-titled",
+          "criterion": "2.4.2 Page Titled"
+        }
+      ],
+      "validation_approach": "Run the Checkout co-sem-120 focused acquisition through Cart to Shipping address, inspect page-title evidence on CO-S003, build page-title-not-descriptive candidates, and recover the page candidate with title Billing address | Brightlane Checkout on route /checkout/address while the Shipping address heading, Shipping details form, checkout progress, and Continue to payment action remain unchanged."
+    },
+    {
       "variant_id": "co-sem-121",
       "why_semantic": "Review names the future checkout step rather than the current Payment page. The Payment route, heading, card-entry form, checkout progress, and Continue to review action establish Payment as the current purpose and Review as the next destination.",
       "seeded_behavior": "After progressing from Address to Payment, keep the Payment route, h1, payment form fields, checkout progress, validation, focus behavior, and Continue to review action unchanged, but change the document title to Review | Brightlane Checkout.",

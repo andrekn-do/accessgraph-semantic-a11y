@@ -955,6 +955,77 @@ def test_checkout_page_title_cases_update_only_target_routes():
     assert await page.get_by_role("heading", name="Cable organizer").is_visible()
     assert await page.get_by_role("button", name="Add Notebook set").is_visible()
 
+  async def assert_address_title(page, *, expected_address_title: str):
+    await assert_products_title(
+      page,
+      expected_products_title="Products | Brightlane Checkout",
+    )
+
+    await page.get_by_role("link", name="Cart").click()
+    await page.wait_for_url("**/cart")
+    assert await page.title() == "Cart | Brightlane Checkout"
+    assert await page.locator("h1", has_text="Cart").is_visible()
+
+    await page.locator('[data-testid="continue-to-address"]').click()
+    await page.wait_for_url("**/checkout/address")
+
+    assert page.url.endswith("/checkout/address")
+    assert await page.title() == expected_address_title
+    assert await page.locator("h1", has_text="Shipping address").is_visible()
+    assert await page.get_by_role("heading", name="Shipping details").is_visible()
+    assert await page.locator('[data-testid="address-form"]').is_visible()
+    assert (
+      await page.locator('[data-testid="checkout-progress-address"]').get_attribute(
+        "aria-current",
+      )
+    ) == "step"
+    assert (
+      await page.locator('[data-testid="checkout-progress-cart"]').get_attribute(
+        "aria-current",
+      )
+    ) is None
+    assert (
+      await page.locator('[data-testid="checkout-progress-payment"]').get_attribute(
+        "aria-current",
+      )
+    ) is None
+
+    expected_address_fields = {
+      "address-full-name": ("Full name", "name"),
+      "address-email": ("Email", "email"),
+      "address-street": ("Street address", "street-address"),
+      "address-city": ("City", "address-level2"),
+      "address-state": ("State", "address-level1"),
+      "address-postal-code": ("ZIP code", "postal-code"),
+    }
+    for test_id, (
+      expected_label,
+      expected_autocomplete,
+    ) in expected_address_fields.items():
+      assert await _label_for_matches_input_id(page, test_id)
+      assert await _label_text_for_testid(page, test_id) == expected_label
+      assert (
+        await page.locator(f'[data-testid="{test_id}"]').get_attribute(
+          "autocomplete",
+        )
+      ) == expected_autocomplete
+
+    assert await page.get_by_role(
+      "button",
+      name="Continue to payment",
+      exact=True,
+    ).is_visible()
+
+    await _fill_testid_values(page, VALID_ADDRESS_VALUES)
+    await page.locator('[data-testid="continue-to-payment"]').click()
+    await page.wait_for_url("**/checkout/payment")
+    assert await page.title() == "Payment | Brightlane Checkout"
+
+    await _fill_testid_values(page, VALID_PAYMENT_VALUES)
+    await page.locator('[data-testid="continue-to-review"]').click()
+    await page.wait_for_url("**/checkout/review")
+    assert await page.title() == "Review | Brightlane Checkout"
+
   async def assert_payment_title(page, *, expected_payment_title: str):
     await assert_products_title(
       page,
@@ -1013,6 +1084,16 @@ def test_checkout_page_title_cases_update_only_target_routes():
         profile=profile,
       )
     )
+
+  asyncio.run(
+    _with_checkout_page(
+      lambda page: assert_address_title(
+        page,
+        expected_address_title="Billing address | Brightlane Checkout",
+      ),
+      profile="checkout-co-sem-120",
+    )
+  )
 
   asyncio.run(
     _with_checkout_page(

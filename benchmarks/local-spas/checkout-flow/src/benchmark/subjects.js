@@ -13,6 +13,11 @@ export const CHECKOUT_SUBJECTS = Object.freeze({
     "",
     "Products route document title.",
   ),
+  pageAddressTitle: subject(
+    "checkout.page.address",
+    "",
+    "Shipping address route document title.",
+  ),
   pagePaymentTitle: subject(
     "checkout.page.payment",
     "",

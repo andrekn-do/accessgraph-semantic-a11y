@@ -327,6 +327,54 @@ def test_page_title_candidate_preserves_payment_context_for_premature_review_tit
   assert "Continue to review" in supporting["body_text_sample"]
 
 
+def test_page_title_candidate_preserves_shipping_context_for_billing_title(
+  tmp_path,
+):
+  body_text = (
+    "Shipping address Shipping details Enter the shipping address for this order. "
+    "Full name Email Street address City State ZIP code Checkout progress "
+    "Cart Completed Shipping address Current step Payment Not started "
+    "Continue to payment"
+  )
+  payload = _semantic_payload_for_page(
+    state_id="state_0000",
+    url="https://example.com/checkout/address",
+    title="Billing address | Brightlane Checkout",
+    body_text_sample=body_text,
+    heading_text="Shipping address",
+  )
+  run_dir = _make_run(tmp_path)
+  _write_state(run_dir, "state_0000", accessibility_context=payload)
+  metadata_path = run_dir / "states" / "state_0000" / "metadata.json"
+  metadata = _read_json(metadata_path)
+  metadata["route"] = "/checkout/address"
+  metadata_path.write_text(json.dumps(metadata), encoding="utf-8")
+  _write_graph(run_dir, ["state_0000"])
+
+  summary = build_semantic_candidates(
+    run_dir,
+    candidate_types=["page-title-not-descriptive"],
+  )
+  records = _read_jsonl(summary.output_dir / "candidates.jsonl")
+
+  assert summary.manifest["counts"]["total_candidates"] == 1
+  candidate = records[0]
+  assert candidate["element_refs"] == []
+  assert candidate["selection_reason"] == [
+    "page_title_with_route_and_content_context"
+  ]
+  primary = candidate["evidence"]["primary"]["page"]
+  assert primary["title"] == "Billing address | Brightlane Checkout"
+  assert primary["url"] == "https://example.com/checkout/address"
+  supporting = candidate["evidence"]["supporting"]
+  assert supporting["route"] == "/checkout/address"
+  assert supporting["headings"][0]["text"] == "Shipping address"
+  assert "Shipping details" in supporting["body_text_sample"]
+  assert "Street address" in supporting["body_text_sample"]
+  assert "Shipping address Current step" in supporting["body_text_sample"]
+  assert "Continue to payment" in supporting["body_text_sample"]
+
+
 def test_autocomplete_candidate_parses_billing_context_for_shipping_street(tmp_path):
   payload = _semantic_payload()
   body_text = (
