@@ -198,6 +198,9 @@ ADDRESS_FORM_LABEL_SEEDED_CASES = {
   "checkout-co-sem-087": {
     "address-email": "Full name",
   },
+  "checkout-co-sem-109": {
+    "address-city": "State",
+  },
 }
 VALID_ADDRESS_VALUES = {
   "address-full-name": "Jordan Lee",
@@ -687,7 +690,7 @@ def test_checkout_form_label_case_swaps_payment_labels_only():
     )
 
 
-def test_checkout_form_label_case_updates_address_email_label_only():
+def test_checkout_form_label_cases_update_only_the_target_address_label():
   async def assert_address_labels(page, expected_labels: dict[str, str]):
     await _complete_checkout_to_address(page)
 
@@ -721,6 +724,25 @@ def test_checkout_form_label_case_updates_address_email_label_only():
     assert await page.locator('[data-testid="address-full-name"]').get_attribute(
       "autocomplete",
     ) == "name"
+
+    city = page.locator('[data-testid="address-city"]')
+    assert await city.get_attribute("id") == "address-city"
+    assert await city.get_attribute("name") == "city"
+    assert await city.get_attribute("type") == "text"
+    assert await city.get_attribute("autocomplete") == "address-level2"
+    assert await city.get_attribute("required") == ""
+    assert (
+      f'textbox "{expected["address-city"]} Required"'
+      in await city.aria_snapshot()
+    )
+
+    state = page.locator('[data-testid="address-state"]')
+    assert await state.get_attribute("id") == "address-state"
+    assert await state.get_attribute("name") == "state"
+    assert await state.get_attribute("type") == "text"
+    assert await state.get_attribute("autocomplete") == "address-level1"
+    assert await state.get_attribute("required") == ""
+    assert 'textbox "State Required"' in await state.aria_snapshot()
     assert await page.locator('[data-testid="continue-to-payment"]').is_visible()
 
   for profile in ADDRESS_FORM_LABEL_BASELINE_PROFILES:

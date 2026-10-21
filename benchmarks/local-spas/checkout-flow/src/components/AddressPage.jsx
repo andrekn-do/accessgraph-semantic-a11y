@@ -37,7 +37,7 @@ export const ADDRESS_FIELDS = [
     name: "city",
     label: "City",
     testId: "address-city",
-    targetId: "checkout.address.city",
+    targetId: CHECKOUT_FORM_LABEL_TARGETS.addressCity,
     autoComplete: "address-level2",
     type: "text",
   },

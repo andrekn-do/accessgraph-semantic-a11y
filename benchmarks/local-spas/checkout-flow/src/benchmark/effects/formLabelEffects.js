@@ -1,12 +1,16 @@
 import { CHECKOUT_BENCHMARK_SEEDS } from "../seeds.js";
 
 export const CHECKOUT_FORM_LABEL_TARGETS = Object.freeze({
+  addressCity: "checkout.address.city",
   addressEmail: "checkout.address.email",
   paymentCardNumber: "checkout.payment.cardNumber",
   paymentSecurityCode: "checkout.payment.securityCode",
 });
 
 const FORM_LABEL_TEXT_OVERRIDES_BY_SEED = Object.freeze({
+  [CHECKOUT_BENCHMARK_SEEDS.addressCityLabelState]: Object.freeze({
+    [CHECKOUT_FORM_LABEL_TARGETS.addressCity]: "State",
+  }),
   [CHECKOUT_BENCHMARK_SEEDS.addressEmailLabelFullName]: Object.freeze({
     [CHECKOUT_FORM_LABEL_TARGETS.addressEmail]: "Full name",
   }),

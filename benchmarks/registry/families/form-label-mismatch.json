@@ -234,6 +234,73 @@
         }
       ],
       "validation_approach": "Run the Checkout co-sem-088 focused acquisition through Address to Payment, inspect form-control evidence on the Payment state, build form-label-mismatch candidates, and match the Card number control candidate with id payment-cardNumber, name cardNumber, autocomplete cc-number, and label containing Street address."
+    },
+    {
+      "variant_id": "co-sem-109",
+      "seeded_behavior": "On the Address route, keep the City control in place with unchanged id, name, type, autocomplete, validation, value handling, required state, and focus order, but change its visible label text to State while the separate State control remains correctly labelled State.",
+      "expected_candidate": {
+        "candidate_type": "form-label-mismatch",
+        "selection_reason": "form_control_with_label_and_context_evidence",
+        "type": "form-label-mismatch",
+        "selector_hint": "[data-testid=\"address-city\"]",
+        "label": "State",
+        "autocomplete": "address-level2"
+      },
+      "baseline_behavior": "On the Address route, the City field is labelled City, uses type text, name city, and autocomplete address-level2; the separate State field is labelled State and uses autocomplete address-level1.",
+      "risk_subjectivity": "low",
+      "profile": "checkout-co-sem-109",
+      "expected_human_judgment": "violation",
+      "graph_context_needed": "not_required",
+      "expected_evidence": {
+        "bucket": "form_controls",
+        "selector_hint": "[data-testid=\"address-city\"]",
+        "control": {
+          "id": "address-city",
+          "name": "city"
+        },
+        "attributes": {
+          "type": "text",
+          "autocomplete": "address-level2"
+        },
+        "attribute_contains": {
+          "label": "State"
+        },
+        "primary_evidence_key": "form_control",
+        "context": {
+          "route": "/checkout/address",
+          "document_title": "Shipping address | Brightlane Checkout",
+          "form_context": "Shipping details form.",
+          "purpose_evidence": "The mutated control keeps id address-city, name city, type text, and autocomplete address-level2 while its label says State; the separate control with id address-state, name state, and autocomplete address-level1 also remains labelled State."
+        }
+      },
+      "app": "checkout-flow",
+      "workflow_state": "CO-S003 /checkout/address Shipping address",
+      "mutation_targets": [
+        {
+          "subject": "checkout.address.city",
+          "mutation_property": "label_text"
+        }
+      ],
+      "candidate_type": "form-label-mismatch",
+      "expected_state": {
+        "benchmark_state_ids": [
+          "CO-S003"
+        ],
+        "routes": [
+          "/checkout/address"
+        ]
+      },
+      "wcag_wai_basis": [
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/headings-and-labels",
+          "criterion": "2.4.6 Headings and Labels"
+        },
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships",
+          "criterion": "1.3.1 Info and Relationships"
+        }
+      ],
+      "validation_approach": "Run the Checkout co-sem-109 focused acquisition to Address, inspect form-control evidence on the Shipping address state, build form-label-mismatch candidates, and match the City control using selector address-city, id address-city, name city, type text, autocomplete address-level2, and label containing State so it cannot be confused with the genuine State control."
     }
   ]
 }

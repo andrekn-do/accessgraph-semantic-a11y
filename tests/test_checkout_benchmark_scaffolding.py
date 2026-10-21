@@ -568,6 +568,15 @@ IMPLEMENTED_DATASET_CASES = {
     "seed_ids": ["co-sem-095"],
     "product_effects": {"imageAltOverrides": {"prod-desk-lamp": "Image"}},
   },
+  "checkout-co-sem-109": {
+    "seed_ids": ["co-sem-109"],
+    "form_label_effects": {
+      "formLabelTextOverrides": {
+        "checkout.address.city": "State",
+      }
+    },
+    "product_effects": {},
+  },
   "checkout-co-sem-116": {
     "seed_ids": ["co-sem-116"],
     "landmark_effects": {
@@ -1193,6 +1202,54 @@ def test_registry_describes_stale_payment_form_label_case():
   assert expected_evidence["attributes"]["type"] == "text"
   assert expected_evidence["attributes"]["autocomplete"] == "cc-number"
   assert expected_evidence["attribute_contains"]["label"] == "Street address"
+
+
+def test_registry_describes_city_labelled_as_state_case():
+  registry = _read_json(REGISTRY)
+  configurations = {
+    configuration["configuration_id"]: configuration
+    for configuration in registry["seeded_configurations"]
+  }
+  variants = {variant["variant_id"]: variant for variant in registry["variants"]}
+
+  variant = variants["co-sem-109"]
+  expected_evidence = variant["expected_evidence"]
+
+  assert configurations["checkout-co-sem-109"]["status"] == "implemented"
+  assert configurations["checkout-co-sem-109"]["seed_ids"] == ["co-sem-109"]
+  assert variant["profile"] == "checkout-co-sem-109"
+  assert variant["candidate_type"] == "form-label-mismatch"
+  assert variant["expected_state"] == {
+    "benchmark_state_ids": ["CO-S003"],
+    "routes": ["/checkout/address"],
+  }
+  assert variant["graph_context_needed"] == "not_required"
+  assert variant["mutation_targets"] == [
+    {
+      "subject": "checkout.address.city",
+      "mutation_property": "label_text",
+    }
+  ]
+  assert variant["expected_candidate"] == {
+    "candidate_type": "form-label-mismatch",
+    "selection_reason": "form_control_with_label_and_context_evidence",
+    "type": "form-label-mismatch",
+    "selector_hint": '[data-testid="address-city"]',
+    "label": "State",
+    "autocomplete": "address-level2",
+  }
+  assert expected_evidence["bucket"] == "form_controls"
+  assert expected_evidence["selector_hint"] == '[data-testid="address-city"]'
+  assert expected_evidence["control"] == {
+    "id": "address-city",
+    "name": "city",
+  }
+  assert expected_evidence["attributes"] == {
+    "type": "text",
+    "autocomplete": "address-level2",
+  }
+  assert expected_evidence["attribute_contains"] == {"label": "State"}
+  assert "address-state" in expected_evidence["context"]["purpose_evidence"]
 
 
 def test_registry_describes_line_total_table_header_case():
