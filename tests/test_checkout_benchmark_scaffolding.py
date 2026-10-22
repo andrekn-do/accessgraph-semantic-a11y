@@ -629,6 +629,15 @@ IMPLEMENTED_DATASET_CASES = {
     },
     "product_effects": {},
   },
+  "checkout-co-sem-123": {
+    "seed_ids": ["co-sem-123"],
+    "autocomplete_effects": {
+      "autocompleteValueOverrides": {
+        "checkout.address.state": "address-level2"
+      }
+    },
+    "product_effects": {},
+  },
   "checkout-co-sem-124": {
     "seed_ids": ["co-sem-124"],
     "autocomplete_effects": {
@@ -974,6 +983,7 @@ def test_checkout_profiles_activate_retained_fixtures_and_implemented_cases():
   assert payload["cleanProfileActiveSeeds"] == []
   assert payload["pilotProfileActiveSeeds"] == PILOT_SEED_IDS
   assert payload["autocompleteTargets"]["addressCity"] == "checkout.address.city"
+  assert payload["autocompleteTargets"]["addressState"] == "checkout.address.state"
   assert payload["ariaStateTargets"]["checkoutProgressCart"] == "checkout.progress.cart"
   assert payload["ariaStateTargets"]["checkoutProgressAddress"] == (
     "checkout.progress.address"
@@ -2357,6 +2367,58 @@ def test_registry_describes_city_autocomplete_state_purpose_case():
     "Shipping address | Brightlane Checkout"
   )
   assert "address-state" in expected_evidence["context"]["purpose_evidence"]
+
+
+def test_registry_describes_state_autocomplete_city_purpose_case():
+  registry = _read_json(REGISTRY)
+  configurations = {
+    configuration["configuration_id"]: configuration
+    for configuration in registry["seeded_configurations"]
+  }
+  variants = {variant["variant_id"]: variant for variant in registry["variants"]}
+
+  variant = variants["co-sem-123"]
+  expected_evidence = variant["expected_evidence"]
+
+  assert configurations["checkout-co-sem-123"]["status"] == "implemented"
+  assert configurations["checkout-co-sem-123"]["seed_ids"] == ["co-sem-123"]
+  assert variant["profile"] == "checkout-co-sem-123"
+  assert variant["candidate_type"] == "autocomplete-purpose-mismatch"
+  assert variant["expected_state"] == {
+    "benchmark_state_ids": ["CO-S003"],
+    "routes": ["/checkout/address"],
+  }
+  assert variant["graph_context_needed"] == "not_required"
+  assert variant["mutation_targets"] == [
+    {
+      "subject": "checkout.address.state",
+      "mutation_property": "autocomplete",
+    }
+  ]
+  assert variant["expected_candidate"] == {
+    "candidate_type": "autocomplete-purpose-mismatch",
+    "selection_reason": "control_with_autocomplete_and_purpose_context",
+    "type": "autocomplete-purpose-mismatch",
+    "selector_hint": '[data-testid="address-state"]',
+    "label": "State",
+    "autocomplete": "address-level2",
+  }
+  assert expected_evidence["bucket"] == "form_controls"
+  assert expected_evidence["selector_hint"] == '[data-testid="address-state"]'
+  assert expected_evidence["control"] == {
+    "id": "address-state",
+    "name": "state",
+  }
+  assert expected_evidence["attributes"] == {
+    "type": "text",
+    "autocomplete": "address-level2",
+  }
+  assert expected_evidence["attribute_contains"] == {"label": "State"}
+  assert expected_evidence["context"]["route"] == "/checkout/address"
+  assert expected_evidence["context"]["document_title"] == (
+    "Shipping address | Brightlane Checkout"
+  )
+  assert "address-city" in expected_evidence["context"]["purpose_evidence"]
 
 
 def test_registry_describes_shipping_street_billing_context_case():

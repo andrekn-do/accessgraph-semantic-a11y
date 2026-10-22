@@ -627,7 +627,59 @@ def test_autocomplete_candidate_parses_billing_context_for_shipping_street(tmp_p
   }
 
 
-def test_autocomplete_candidate_distinguishes_city_from_state_purpose(tmp_path):
+@pytest.mark.parametrize(
+  (
+    "autocomplete",
+    "target_selector",
+    "target_id",
+    "target_name",
+    "target_label",
+    "recognized_purpose",
+    "other_selector",
+    "other_id",
+    "other_name",
+    "other_label",
+  ),
+  (
+    (
+      "address-level1",
+      '[data-testid="address-city"]',
+      "address-city",
+      "city",
+      "City",
+      "address administrative level 1",
+      '[data-testid="address-state"]',
+      "address-state",
+      "state",
+      "State",
+    ),
+    (
+      "address-level2",
+      '[data-testid="address-state"]',
+      "address-state",
+      "state",
+      "State",
+      "address administrative level 2",
+      '[data-testid="address-city"]',
+      "address-city",
+      "city",
+      "City",
+    ),
+  ),
+)
+def test_autocomplete_candidate_distinguishes_city_from_state_purpose(
+  tmp_path,
+  autocomplete,
+  target_selector,
+  target_id,
+  target_name,
+  target_label,
+  recognized_purpose,
+  other_selector,
+  other_id,
+  other_name,
+  other_label,
+):
   body_text = (
     "Shipping address Shipping details Full name Email Street address City "
     "State ZIP code Continue to payment"
@@ -654,6 +706,7 @@ def test_autocomplete_candidate_distinguishes_city_from_state_purpose(tmp_path):
     test_id: str,
     name: str,
     label: str,
+    autocomplete: str,
   ) -> tuple[dict[str, object], dict[str, object]]:
     input_id = f"address-{name}"
     label_element = _element(
@@ -672,7 +725,7 @@ def test_autocomplete_candidate_distinguishes_city_from_state_purpose(tmp_path):
       selector=f'[data-testid="{test_id}"]',
       raw_html=(
         f'<input id="{input_id}" name="{name}" type="text" '
-        f'autocomplete="address-level1" required data-testid="{test_id}">'
+        f'autocomplete="{autocomplete}" required data-testid="{test_id}">'
       ),
     )
     control.update(
@@ -683,7 +736,7 @@ def test_autocomplete_candidate_distinguishes_city_from_state_purpose(tmp_path):
         "id": input_id,
         "label": f"{label}Required",
         "accessible_name": f"{label}Required",
-        "autocomplete": "address-level1",
+        "autocomplete": autocomplete,
         "required": True,
         "parent_form": {
           "element_id": "e_shipping_form",
@@ -704,12 +757,14 @@ def test_autocomplete_candidate_distinguishes_city_from_state_purpose(tmp_path):
     test_id="address-city",
     name="city",
     label="City",
+    autocomplete=autocomplete,
   )
   state_label, state_control = address_control(
     "e_state",
     test_id="address-state",
     name="state",
     label="State",
+    autocomplete=autocomplete,
   )
   payload["forms"] = [shipping_form]
   payload["form_controls"] = [city_control, state_control]
@@ -760,28 +815,28 @@ def test_autocomplete_candidate_distinguishes_city_from_state_purpose(tmp_path):
     record["evidence"]["primary"]["form_control"]["selector"]: record
     for record in records
   }
-  city_candidate = candidates_by_selector['[data-testid="address-city"]']
-  city_primary = city_candidate["evidence"]["primary"]["form_control"]
-  assert city_primary["id"] == "address-city"
-  assert city_primary["name"] == "city"
-  assert city_primary["label"] == "CityRequired"
-  assert city_primary["accessible_name"] == "CityRequired"
-  assert city_primary["autocomplete"] == "address-level1"
+  target_candidate = candidates_by_selector[target_selector]
+  target_primary = target_candidate["evidence"]["primary"]["form_control"]
+  assert target_primary["id"] == target_id
+  assert target_primary["name"] == target_name
+  assert target_primary["label"] == f"{target_label}Required"
+  assert target_primary["accessible_name"] == f"{target_label}Required"
+  assert target_primary["autocomplete"] == autocomplete
 
-  context = city_candidate["evidence"]["supporting"][
+  context = target_candidate["evidence"]["supporting"][
     "autocomplete_purpose_context_v1"
   ]
-  assert context["control"]["id"] == "address-city"
-  assert context["control"]["name"] == "city"
-  assert context["labeling"]["visible_label"] == "CityRequired"
-  assert context["labeling"]["computed_accessible_name"] == "CityRequired"
+  assert context["control"]["id"] == target_id
+  assert context["control"]["name"] == target_name
+  assert context["labeling"]["visible_label"] == f"{target_label}Required"
+  assert context["labeling"]["computed_accessible_name"] == f"{target_label}Required"
   assert context["autocomplete_evidence"] == {
-    "raw_value": "address-level1",
-    "tokens": ["address-level1"],
+    "raw_value": autocomplete,
+    "tokens": [autocomplete],
     "section_tokens": [],
     "context_tokens": [],
-    "purpose_token": "address-level1",
-    "recognized_purpose": "address administrative level 1",
+    "purpose_token": autocomplete,
+    "recognized_purpose": recognized_purpose,
     "token_category": "address",
     "is_known_token": True,
     "unknown_tokens": [],
@@ -793,13 +848,13 @@ def test_autocomplete_candidate_distinguishes_city_from_state_purpose(tmp_path):
     "section_heading": "Shipping address",
   }
 
-  state_primary = candidates_by_selector[
-    '[data-testid="address-state"]'
-  ]["evidence"]["primary"]["form_control"]
-  assert state_primary["id"] == "address-state"
-  assert state_primary["name"] == "state"
-  assert state_primary["label"] == "StateRequired"
-  assert state_primary["autocomplete"] == "address-level1"
+  other_primary = candidates_by_selector[other_selector]["evidence"]["primary"][
+    "form_control"
+  ]
+  assert other_primary["id"] == other_id
+  assert other_primary["name"] == other_name
+  assert other_primary["label"] == f"{other_label}Required"
+  assert other_primary["autocomplete"] == autocomplete
 
 
 def test_form_label_candidate_distinguishes_city_from_state_control(tmp_path):
