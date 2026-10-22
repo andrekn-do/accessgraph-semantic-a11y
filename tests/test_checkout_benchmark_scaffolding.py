@@ -647,6 +647,15 @@ IMPLEMENTED_DATASET_CASES = {
     },
     "product_effects": {},
   },
+  "checkout-co-sem-125": {
+    "seed_ids": ["co-sem-125"],
+    "autocomplete_effects": {
+      "autocompleteValueOverrides": {
+        "checkout.payment.expiry": "cc-csc"
+      }
+    },
+    "product_effects": {},
+  },
   "checkout-co-sem-127": {
     "seed_ids": ["co-sem-127"],
     "aria_state_effects": {
@@ -984,6 +993,7 @@ def test_checkout_profiles_activate_retained_fixtures_and_implemented_cases():
   assert payload["pilotProfileActiveSeeds"] == PILOT_SEED_IDS
   assert payload["autocompleteTargets"]["addressCity"] == "checkout.address.city"
   assert payload["autocompleteTargets"]["addressState"] == "checkout.address.state"
+  assert payload["autocompleteTargets"]["paymentExpiry"] == "checkout.payment.expiry"
   assert payload["ariaStateTargets"]["checkoutProgressCart"] == "checkout.progress.cart"
   assert payload["ariaStateTargets"]["checkoutProgressAddress"] == (
     "checkout.progress.address"
@@ -2471,6 +2481,60 @@ def test_registry_describes_shipping_street_billing_context_case():
     "Shipping address | Brightlane Checkout"
   )
   assert expected_evidence["context"]["form_context"] == "Shipping details form."
+
+
+def test_registry_describes_expiry_autocomplete_security_code_purpose_case():
+  registry = _read_json(REGISTRY)
+  configurations = {
+    configuration["configuration_id"]: configuration
+    for configuration in registry["seeded_configurations"]
+  }
+  variants = {variant["variant_id"]: variant for variant in registry["variants"]}
+
+  variant = variants["co-sem-125"]
+  expected_evidence = variant["expected_evidence"]
+
+  assert configurations["checkout-co-sem-125"]["status"] == "implemented"
+  assert configurations["checkout-co-sem-125"]["seed_ids"] == ["co-sem-125"]
+  assert variant["profile"] == "checkout-co-sem-125"
+  assert variant["candidate_type"] == "autocomplete-purpose-mismatch"
+  assert variant["expected_state"] == {
+    "benchmark_state_ids": ["CO-S004"],
+    "routes": ["/checkout/payment"],
+  }
+  assert variant["graph_context_needed"] == "not_required"
+  assert variant["mutation_targets"] == [
+    {
+      "subject": "checkout.payment.expiry",
+      "mutation_property": "autocomplete",
+    }
+  ]
+  assert variant["expected_candidate"] == {
+    "candidate_type": "autocomplete-purpose-mismatch",
+    "selection_reason": "control_with_autocomplete_and_purpose_context",
+    "type": "autocomplete-purpose-mismatch",
+    "selector_hint": '[data-testid="payment-expiry"]',
+    "label": "Expiry",
+    "autocomplete": "cc-csc",
+  }
+  assert expected_evidence["bucket"] == "form_controls"
+  assert expected_evidence["selector_hint"] == '[data-testid="payment-expiry"]'
+  assert expected_evidence["control"] == {
+    "id": "payment-expiry",
+    "name": "expiry",
+  }
+  assert expected_evidence["attributes"] == {
+    "type": "text",
+    "autocomplete": "cc-csc",
+  }
+  assert expected_evidence["attribute_contains"] == {"label": "Expiry"}
+  assert expected_evidence["context"]["route"] == "/checkout/payment"
+  assert expected_evidence["context"]["document_title"] == (
+    "Payment | Brightlane Checkout"
+  )
+  assert "payment-security-code" in expected_evidence["context"][
+    "purpose_evidence"
+  ]
 
 
 def test_dataset_manifest_has_no_accepted_batches_or_cases():

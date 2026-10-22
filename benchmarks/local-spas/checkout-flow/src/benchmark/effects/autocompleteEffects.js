@@ -7,6 +7,7 @@ export const CHECKOUT_AUTOCOMPLETE_TARGETS = Object.freeze({
   addressPostalCode: "checkout.address.postalCode",
   addressStreet: "checkout.address.street",
   paymentCardNumber: "checkout.payment.cardNumber",
+  paymentExpiry: "checkout.payment.expiry",
   paymentSecurityCode: "checkout.payment.securityCode",
 });
 
@@ -37,6 +38,10 @@ const AUTOCOMPLETE_VALUE_OVERRIDES_BY_SEED = Object.freeze({
   [CHECKOUT_BENCHMARK_SEEDS.paymentCardNumberAutocompleteCardholderName]:
     Object.freeze({
       [CHECKOUT_AUTOCOMPLETE_TARGETS.paymentCardNumber]: "cc-name",
+    }),
+  [CHECKOUT_BENCHMARK_SEEDS.paymentExpiryAutocompleteSecurityCode]:
+    Object.freeze({
+      [CHECKOUT_AUTOCOMPLETE_TARGETS.paymentExpiry]: "cc-csc",
     }),
   [CHECKOUT_BENCHMARK_SEEDS.paymentSecurityCodeAutocompleteExpiry]: Object.freeze({
     [CHECKOUT_AUTOCOMPLETE_TARGETS.paymentSecurityCode]: "cc-exp",

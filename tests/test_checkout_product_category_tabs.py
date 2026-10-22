@@ -113,6 +113,7 @@ AUTOCOMPLETE_PAYMENT_BASELINE_PROFILES = (
 AUTOCOMPLETE_PAYMENT_TARGET_PROFILE_CASES = (
   ("checkout-co-sem-064", {"payment-card-number": "cc-name"}),
   ("checkout-co-sem-065", {"payment-security-code": "cc-exp"}),
+  ("checkout-co-sem-125", {"payment-expiry": "cc-csc"}),
 )
 ARIA_CURRENT_BASELINE_PROFILES = (
   None,
@@ -911,6 +912,14 @@ def test_checkout_autocomplete_cases_update_only_target_field_purpose():
       expected_attributes[test_id]["autocomplete"] = autocomplete
 
     assert await page.get_by_role("textbox", name="Card number").is_visible()
+    assert (
+      'textbox "Expiry Required"'
+      in await page.locator('[data-testid="payment-expiry"]').aria_snapshot()
+    )
+    assert (
+      'textbox "Security code Required"'
+      in await page.locator('[data-testid="payment-security-code"]').aria_snapshot()
+    )
     for test_id, attributes in expected_attributes.items():
       control = page.locator(f'[data-testid="{test_id}"]')
       assert await control.get_attribute("id") == attributes["id"]

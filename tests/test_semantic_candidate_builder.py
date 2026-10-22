@@ -857,6 +857,185 @@ def test_autocomplete_candidate_distinguishes_city_from_state_purpose(
   assert other_primary["autocomplete"] == autocomplete
 
 
+def test_autocomplete_candidate_distinguishes_expiry_from_security_code(tmp_path):
+  body_text = (
+    "Payment Payment method Card details Cardholder name Card number Expiry "
+    "Security code Continue to review"
+  )
+  payload = _semantic_payload_for_page(
+    state_id="state_0003",
+    url="https://example.com/checkout/payment",
+    title="Payment | Brightlane Checkout",
+    body_text_sample=body_text,
+    heading_text="Payment",
+  )
+  payment_form = _element(
+    "e_payment_form",
+    tag="form",
+    selector='[data-testid="payment-form"]',
+    text=body_text,
+    raw_html='<form data-testid="payment-form"></form>',
+  )
+  payment_form["accessible_name"] = "Payment method"
+
+  def payment_control(
+    element_id: str,
+    *,
+    test_id: str,
+    input_id: str,
+    name: str,
+    label: str,
+  ) -> tuple[dict[str, object], dict[str, object]]:
+    label_element = _element(
+      f"{element_id}_label",
+      tag="label",
+      selector=f'label[for="{input_id}"]',
+      text=f"{label}Required",
+      raw_html=(
+        f'<label for="{input_id}"><span>{label}</span>'
+        '<span class="required-marker">Required</span></label>'
+      ),
+    )
+    control = _element(
+      element_id,
+      tag="input",
+      selector=f'[data-testid="{test_id}"]',
+      raw_html=(
+        f'<input id="{input_id}" name="{name}" type="text" '
+        f'autocomplete="cc-csc" inputmode="numeric" required '
+        f'data-testid="{test_id}">'
+      ),
+    )
+    control.update(
+      {
+        "kind": "form_control",
+        "type": "text",
+        "name": name,
+        "id": input_id,
+        "label": f"{label}Required",
+        "accessible_name": f"{label}Required",
+        "autocomplete": "cc-csc",
+        "required": True,
+        "parent_form": {
+          "element_id": "e_payment_form",
+          "selector": '[data-testid="payment-form"]',
+          "accessible_name": "Payment method",
+        },
+        "context": {
+          "nearby_text": "Card number Expiry Security code",
+          "parent_text": body_text,
+          "section_heading": "Payment method",
+        },
+      }
+    )
+    return label_element, control
+
+  expiry_label, expiry_control = payment_control(
+    "e_expiry",
+    test_id="payment-expiry",
+    input_id="payment-expiry",
+    name="expiry",
+    label="Expiry",
+  )
+  security_label, security_control = payment_control(
+    "e_security_code",
+    test_id="payment-security-code",
+    input_id="payment-securityCode",
+    name="securityCode",
+    label="Security code",
+  )
+  payload["forms"] = [payment_form]
+  payload["form_controls"] = [expiry_control, security_control]
+  payload["referenced_elements"] = [expiry_label, security_label]
+  payload["relationships"] = [
+    {
+      "type": "labels",
+      "from_element_id": "e_expiry_label",
+      "to_element_id": "e_expiry",
+      "method": "for",
+    },
+    {
+      "type": "labels",
+      "from_element_id": "e_security_code_label",
+      "to_element_id": "e_security_code",
+      "method": "for",
+    },
+    {
+      "type": "form_contains",
+      "from_element_id": "e_payment_form",
+      "to_element_id": "e_expiry",
+      "method": "ancestor",
+    },
+    {
+      "type": "form_contains",
+      "from_element_id": "e_payment_form",
+      "to_element_id": "e_security_code",
+      "method": "ancestor",
+    },
+  ]
+
+  run_dir = _make_run(tmp_path)
+  _write_state(run_dir, "state_0003", accessibility_context=payload)
+  metadata_path = run_dir / "states" / "state_0003" / "metadata.json"
+  metadata = _read_json(metadata_path)
+  metadata["route"] = "/checkout/payment"
+  metadata_path.write_text(json.dumps(metadata), encoding="utf-8")
+  _write_graph(run_dir, ["state_0003"])
+
+  summary = build_semantic_candidates(
+    run_dir,
+    candidate_types=["autocomplete-purpose-mismatch"],
+  )
+  records = _read_jsonl(summary.output_dir / "candidates.jsonl")
+
+  assert summary.manifest["counts"]["total_candidates"] == 2
+  candidates_by_selector = {
+    record["evidence"]["primary"]["form_control"]["selector"]: record
+    for record in records
+  }
+  expiry_candidate = candidates_by_selector['[data-testid="payment-expiry"]']
+  expiry_primary = expiry_candidate["evidence"]["primary"]["form_control"]
+  assert expiry_primary["id"] == "payment-expiry"
+  assert expiry_primary["name"] == "expiry"
+  assert expiry_primary["label"] == "ExpiryRequired"
+  assert expiry_primary["accessible_name"] == "ExpiryRequired"
+  assert expiry_primary["autocomplete"] == "cc-csc"
+
+  context = expiry_candidate["evidence"]["supporting"][
+    "autocomplete_purpose_context_v1"
+  ]
+  assert context["control"]["id"] == "payment-expiry"
+  assert context["control"]["name"] == "expiry"
+  assert context["labeling"]["visible_label"] == "ExpiryRequired"
+  assert context["labeling"]["computed_accessible_name"] == "ExpiryRequired"
+  assert context["autocomplete_evidence"] == {
+    "raw_value": "cc-csc",
+    "tokens": ["cc-csc"],
+    "section_tokens": [],
+    "context_tokens": [],
+    "purpose_token": "cc-csc",
+    "recognized_purpose": "payment card security code",
+    "token_category": "payment",
+    "is_known_token": True,
+    "unknown_tokens": [],
+  }
+  assert context["field_purpose_evidence"]["form_step_or_route_context"] == {
+    "url": "https://example.com/checkout/payment",
+    "route": "/checkout/payment",
+    "title": "Payment | Brightlane Checkout",
+    "section_heading": "Payment method",
+  }
+
+  security_primary = candidates_by_selector[
+    '[data-testid="payment-security-code"]'
+  ]["evidence"]["primary"]["form_control"]
+  assert security_primary["id"] == "payment-securityCode"
+  assert security_primary["name"] == "securityCode"
+  assert security_primary["label"] == "Security codeRequired"
+  assert security_primary["accessible_name"] == "Security codeRequired"
+  assert security_primary["autocomplete"] == "cc-csc"
+
+
 def test_form_label_candidate_distinguishes_city_from_state_control(tmp_path):
   body_text = (
     "Shipping address Shipping details Full name Email Street address State "
