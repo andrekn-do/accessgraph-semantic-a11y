@@ -178,6 +178,11 @@ export const CHECKOUT_SUBJECTS = Object.freeze({
     "shipping-information-dialog",
     "Shipping information dialog opened from the cart.",
   ),
+  cartShippingInformationBody: subject(
+    "checkout.cart.shippingInformationBody",
+    "shipping-information-body",
+    "Substantive delivery-information passage in the Shipping information dialog.",
+  ),
   addressFullName: subject(
     "checkout.address.fullName",
     "address-full-name",

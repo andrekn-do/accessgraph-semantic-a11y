@@ -44,12 +44,14 @@ LANGUAGE_SWITCH_PROFILES = frozenset({
   "checkout-co-sem-014",
   "checkout-co-sem-015",
   "checkout-co-sem-019",
+  "checkout-co-sem-138",
 })
 LANGUAGE_SWITCH_SPANISH_ROOT_LANG_BY_PROFILE = {
   "checkout-co-sem-012": "en",
   "checkout-co-sem-014": "es",
   "checkout-co-sem-015": "en",
   "checkout-co-sem-019": "es",
+  "checkout-co-sem-138": "es",
 }
 CHECKOUT_PROFILE_GLOBAL = "__ACCESSGRAPH_CHECKOUT_PROFILE__"
 CHECKOUT_SUPPORT_ORIGIN_GLOBAL = "__ACCESSGRAPH_CHECKOUT_SUPPORT_ORIGIN__"
@@ -72,6 +74,12 @@ SAVE_CART_TOGGLE_SELECTOR = '[data-testid="save-cart-toggle"]'
 SAVE_CART_NOTE_SELECTOR = '[data-testid="save-cart-note"]'
 SAVE_CART_ACTIVE_BENCHMARK_STATE_ID = "CO-S015"
 SAVE_CART_ACTIVE_FOCUSED_STATE = "cart_saved"
+SHIPPING_INFORMATION_DIALOG_PROFILE = "checkout-co-sem-138"
+SHIPPING_INFORMATION_TRIGGER_SELECTOR = '[data-testid="shipping-information-trigger"]'
+SHIPPING_INFORMATION_DIALOG_SELECTOR = '[data-testid="shipping-information-dialog"]'
+SHIPPING_INFORMATION_BODY_SELECTOR = '[data-testid="shipping-information-body"]'
+SHIPPING_INFORMATION_DIALOG_BENCHMARK_STATE_ID = "CO-S016"
+SHIPPING_INFORMATION_DIALOG_FOCUSED_STATE = "cart_shipping_information_dialog"
 DELIVERY_ESTIMATE_WRONG_RESULT_BENCHMARK_STATE_ID = "CO-S009"
 DELIVERY_ESTIMATE_WRONG_RESULT_FOCUSED_STATE = "cart_delivery_estimate_shipping_dialog"
 OFFICE_CATEGORY_CAPTURE_PROFILE = "checkout-co-sem-067"
@@ -174,6 +182,10 @@ def _requires_gift_receipt_enabled_capture(profile: str | None) -> bool:
 
 def _requires_save_cart_active_capture(profile: str | None) -> bool:
   return profile == SAVE_CART_ACTIVE_PROFILE
+
+
+def _requires_shipping_information_dialog_capture(profile: str | None) -> bool:
+  return profile == SHIPPING_INFORMATION_DIALOG_PROFILE
 
 
 def _requires_office_category_capture(profile: str | None) -> bool:
@@ -1009,6 +1021,103 @@ async def _capture_save_cart_active(
   )
 
 
+async def _capture_shipping_information_dialog(
+  page: Page,
+  recorder: FocusedRunRecorder,
+) -> None:
+  if await page.evaluate("document.documentElement.lang") != "es":
+    raise AssertionError("Shipping information dialog capture requires Spanish root lang es")
+  await _assert_text(
+    page,
+    SHIPPING_INFORMATION_TRIGGER_SELECTOR,
+    "Información de envío",
+    "Shipping information trigger should remain localized in Spanish",
+  )
+
+  shipping_information_trigger = await _capture_click_trigger(
+    page,
+    SHIPPING_INFORMATION_TRIGGER_SELECTOR,
+  )
+  await page.locator(SHIPPING_INFORMATION_TRIGGER_SELECTOR).click()
+
+  await _assert_visible(
+    page,
+    SHIPPING_INFORMATION_DIALOG_SELECTOR,
+    "Shipping information dialog should be visible after activation",
+  )
+  await _assert_attribute(
+    page,
+    SHIPPING_INFORMATION_DIALOG_SELECTOR,
+    "role",
+    "dialog",
+    "Shipping information dialog should retain its dialog role",
+  )
+  await _assert_attribute(
+    page,
+    SHIPPING_INFORMATION_DIALOG_SELECTOR,
+    "aria-modal",
+    "true",
+    "Shipping information dialog should retain modal semantics",
+  )
+  await _assert_attribute(
+    page,
+    SHIPPING_INFORMATION_DIALOG_SELECTOR,
+    "aria-labelledby",
+    "shipping-information-title",
+    "Shipping information dialog should retain its title relationship",
+  )
+  await _assert_role_visible(
+    page,
+    "dialog",
+    "Información de envío",
+    "Shipping information dialog should retain its Spanish accessible name",
+  )
+  await _assert_text(
+    page,
+    "#shipping-information-title",
+    "Información de envío",
+    "Shipping information dialog should retain its Spanish title",
+  )
+  await _assert_text(
+    page,
+    SHIPPING_INFORMATION_BODY_SELECTOR,
+    (
+      "El envío estándar se calcula durante la compra. Los detalles de entrega "
+      "se confirman después de ingresar la dirección de envío."
+    ),
+    "Shipping information dialog should retain its Spanish body copy",
+  )
+  await _assert_attribute(
+    page,
+    SHIPPING_INFORMATION_BODY_SELECTOR,
+    "lang",
+    "en",
+    "Shipping information body should expose the seeded local English declaration",
+  )
+  if await page.evaluate("document.documentElement.lang") != "es":
+    raise AssertionError("Shipping information body override must not change root lang es")
+
+  await _capture_state(
+    page,
+    recorder,
+    benchmark_state_id=SHIPPING_INFORMATION_DIALOG_BENCHMARK_STATE_ID,
+    focused_state_name=SHIPPING_INFORMATION_DIALOG_FOCUSED_STATE,
+    action_path=["Products", "Spanish language", "Cart", "Shipping information"],
+    key_validated_selectors=[
+      SHIPPING_INFORMATION_TRIGGER_SELECTOR,
+      SHIPPING_INFORMATION_DIALOG_SELECTOR,
+      "#shipping-information-title",
+      SHIPPING_INFORMATION_BODY_SELECTOR,
+    ],
+    parent_focused_state_name="cart",
+    transition_text="Open Shipping information",
+    transition_trigger=shipping_information_trigger,
+  )
+
+  await page.locator('[data-testid="shipping-information-close"]').click()
+  await page.locator(SHIPPING_INFORMATION_DIALOG_SELECTOR).wait_for(state="detached")
+
+
 async def _run_capture(
   *,
   base_url: str,
@@ -1164,6 +1273,9 @@ async def _run_capture(
 
     if _requires_save_cart_active_capture(profile):
       await _capture_save_cart_active(page, recorder)
+
+    if _requires_shipping_information_dialog_capture(profile):
+      await _capture_shipping_information_dialog(page, recorder)
 
     continue_to_address_trigger = await _capture_click_trigger(
       page,

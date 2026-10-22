@@ -1960,6 +1960,86 @@ def test_checkout_cart_description_local_language_case_is_scoped():
   )
 
 
+def test_checkout_shipping_information_dialog_local_language_case_is_scoped():
+  spanish_body = (
+    "El envío estándar se calcula durante la compra. Los detalles de entrega "
+    "se confirman después de ingresar la dirección de envío."
+  )
+
+  async def assert_dialog_state(page, *, expected_local_lang: str | None):
+    spanish_control = page.locator('[data-testid="products-language-es"]')
+    english_control = page.locator('[data-testid="products-language-en"]')
+    assert await spanish_control.get_attribute("aria-pressed") == "false"
+    assert await english_control.get_attribute("aria-pressed") == "true"
+
+    await spanish_control.click()
+    assert await spanish_control.get_attribute("aria-pressed") == "true"
+    assert await english_control.get_attribute("aria-pressed") == "false"
+    assert await page.evaluate("document.documentElement.lang") == "es"
+    assert await page.locator("h1", has_text="Productos").is_visible()
+
+    await page.get_by_role("link", name="Carrito").click()
+    await page.wait_for_url("**/cart")
+    assert await page.evaluate("document.documentElement.lang") == "es"
+    assert await page.locator("h1", has_text="Carrito").is_visible()
+
+    trigger = page.locator('[data-testid="shipping-information-trigger"]')
+    assert ((await trigger.text_content()) or "").strip() == "Información de envío"
+    await trigger.click()
+
+    dialog_by_testid = page.locator('[data-testid="shipping-information-dialog"]')
+    dialog = page.get_by_role("dialog", name="Información de envío")
+    body = page.locator('[data-testid="shipping-information-body"]')
+    close_button = page.get_by_role("button", name="Cerrar")
+    assert await dialog.is_visible()
+    assert await dialog_by_testid.get_attribute("role") == "dialog"
+    assert await dialog_by_testid.get_attribute("aria-modal") == "true"
+    assert (
+      await dialog_by_testid.get_attribute("aria-labelledby")
+    ) == "shipping-information-title"
+    assert (
+      (await page.locator("#shipping-information-title").text_content()) or ""
+    ).strip() == "Información de envío"
+    assert ((await body.text_content()) or "").strip() == spanish_body
+    assert await body.get_attribute("lang") == expected_local_lang
+    assert await body.evaluate(
+      "node => node.closest('[lang]')?.getAttribute('lang')",
+    ) == (expected_local_lang or "es")
+    assert await page.evaluate("document.documentElement.lang") == "es"
+
+    assert await dialog_by_testid.get_attribute("lang") is None
+    assert await page.locator("#shipping-information-title").get_attribute("lang") is None
+    assert await close_button.get_attribute("lang") is None
+    assert await page.locator('[data-testid="cart-description"]').get_attribute("lang") is None
+    assert await page.locator('[data-testid="cart-list"]').get_attribute("lang") is None
+
+    await close_button.click()
+    assert await dialog_by_testid.count() == 0
+    await page.wait_for_function(
+      "() => document.activeElement?.dataset?.testid === 'shipping-information-trigger'",
+    )
+    await page.get_by_role("link", name="Productos").click()
+    await page.wait_for_url("**/products")
+    assert await spanish_control.get_attribute("aria-pressed") == "true"
+    assert await english_control.get_attribute("aria-pressed") == "false"
+    assert await page.evaluate("document.documentElement.lang") == "es"
+
+  for profile in (None, "checkout-clean-v1", "checkout-co-sem-019"):
+    asyncio.run(
+      _with_checkout_page(
+        lambda page: assert_dialog_state(page, expected_local_lang=None),
+        profile=profile,
+      )
+    )
+
+  asyncio.run(
+    _with_checkout_page(
+      lambda page: assert_dialog_state(page, expected_local_lang="en"),
+      profile="checkout-co-sem-138",
+    )
+  )
+
+
 def test_checkout_image_alt_cases_override_only_products_desk_lamp_image_alt():
   async def assert_baseline_alt(page):
     image = page.locator('[data-testid="product-image-prod-desk-lamp"]')

@@ -4,6 +4,7 @@ export const CHECKOUT_LOCAL_LANGUAGE_TARGETS = Object.freeze({
   productsDescription: "checkout.products.description",
   productsCartSummary: "checkout.products.cartSummary",
   cartDescription: "checkout.cart.description",
+  cartShippingInformationBody: "checkout.cart.shippingInformationBody",
 });
 
 const LOCAL_LANG_OVERRIDES_BY_SEED = Object.freeze({
@@ -19,6 +20,10 @@ const LOCAL_LANG_OVERRIDES_BY_SEED = Object.freeze({
   [CHECKOUT_BENCHMARK_SEEDS.productsDescriptionSpanishLocalLangStaleEnglish]:
     Object.freeze({
       [CHECKOUT_LOCAL_LANGUAGE_TARGETS.productsDescription]: "en",
+    }),
+  [CHECKOUT_BENCHMARK_SEEDS.shippingInformationBodySpanishLocalLangEnglish]:
+    Object.freeze({
+      [CHECKOUT_LOCAL_LANGUAGE_TARGETS.cartShippingInformationBody]: "en",
     }),
 });
 

@@ -255,6 +255,70 @@
         }
       ],
       "validation_approach": "Run the Checkout co-sem-019 focused acquisition, click the normal Products Spanish language control, inspect language_samples evidence in CO-S007, build language-of-parts-mismatch candidates, and match the Spanish Products description paragraph candidate."
+    },
+    {
+      "why_semantic": "The Spanish Shipping information passage has a valid local English language declaration while the dialog and surrounding page remain correctly localized in Spanish.",
+      "expected_state": {
+        "benchmark_state_ids": [
+          "CO-S016"
+        ],
+        "routes": [
+          "/cart"
+        ]
+      },
+      "candidate_type": "language-of-parts-mismatch",
+      "mutation_targets": [
+        {
+          "mutation_property": "lang",
+          "subject": "checkout.cart.shippingInformationBody"
+        }
+      ],
+      "variant_id": "co-sem-138",
+      "seeded_behavior": "After choosing Spanish and opening Shipping information on Cart, keep the Spanish root, dialog title, body copy, and modal behavior, but declare the dialog body itself as English with lang=en.",
+      "expected_candidate": {
+        "candidate_type": "language-of-parts-mismatch",
+        "selection_reason": "visible_passage_with_local_language_declaration",
+        "type": "language-of-parts-mismatch",
+        "local_lang": "en",
+        "root_lang": "es",
+        "effective_lang": "en"
+      },
+      "baseline_behavior": "After choosing Spanish and opening Shipping information on Cart, the Spanish dialog body has no explicit local lang attribute and inherits the correctly synchronized document language es.",
+      "risk_subjectivity": "low",
+      "profile": "checkout-co-sem-138",
+      "expected_human_judgment": "violation",
+      "graph_context_needed": "not_required",
+      "expected_evidence": {
+        "attributes": {
+          "tag": "p",
+          "text": "El envío estándar se calcula durante la compra. Los detalles de entrega se confirman después de ingresar la dirección de envío.",
+          "root_lang": "es",
+          "local_lang": "en",
+          "effective_lang": "en"
+        },
+        "bucket": "language_samples",
+        "primary_evidence_key": "language_sample",
+        "selector_hint": "[data-testid=\"shipping-information-body\"]",
+        "content_markers": {
+          "spanish": [
+            "El envío estándar se calcula durante la compra.",
+            "Los detalles de entrega se confirman después de ingresar la dirección de envío."
+          ]
+        }
+      },
+      "app": "checkout-flow",
+      "workflow_state": "CO-S016 /cart Shipping information dialog",
+      "wcag_wai_basis": [
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/language-of-parts",
+          "criterion": "3.1.2 Language of Parts"
+        },
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Techniques/html/H58",
+          "technique": "H58"
+        }
+      ],
+      "validation_approach": "Run the Checkout co-sem-138 focused acquisition, choose Spanish, open the Shipping information dialog on Cart, inspect language_samples evidence for the dialog body in CO-S016, build language-of-parts-mismatch candidates, and match the stable dialog-body candidate."
     }
   ]
 }

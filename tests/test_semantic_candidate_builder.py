@@ -1318,6 +1318,68 @@ def test_language_of_parts_requires_explicit_descendant_local_language(tmp_path)
   assert records[0]["evidence"]["primary"]["language_sample"]["selector"] == "span#local-lang"
 
 
+def test_language_of_parts_preserves_dialog_context_for_local_passage(tmp_path):
+  payload = _semantic_payload()
+  sample = _language_sample(
+    "e_shipping_information_body",
+    tag="p",
+    selector='[data-testid="shipping-information-body"]',
+    text=(
+      "El envío estándar se calcula durante la compra. Los detalles de entrega "
+      "se confirman después de ingresar la dirección de envío."
+    ),
+    local_lang="en",
+  )
+  sample.update(
+    {
+      "root_lang": "es",
+      "page_lang": "es",
+      "effective_lang": "en",
+      "context": {
+        "nearby_text": "Información de envío",
+        "parent_text": "Información de envío Cerrar",
+      },
+      "structure": {
+        "ancestor_chain": [
+          {
+            "tag": "div",
+            "role": "dialog",
+            "accessible_name": "Información de envío",
+          }
+        ]
+      },
+    }
+  )
+  payload["language_samples"] = [sample]
+  run_dir = _make_run(tmp_path)
+  _write_state(run_dir, "state_0000", accessibility_context=payload)
+  _write_graph(run_dir, ["state_0000"])
+
+  summary = build_semantic_candidates(
+    run_dir,
+    candidate_types=["language-of-parts-mismatch"],
+  )
+  records = _read_jsonl(summary.output_dir / "candidates.jsonl")
+
+  assert summary.manifest["counts"]["total_candidates"] == 1
+  evidence = records[0]["evidence"]
+  assert evidence["primary"]["language_sample"] == {
+    "element_id": "e_shipping_information_body",
+    "tag": "p",
+    "role": None,
+    "selector": '[data-testid="shipping-information-body"]',
+    "text": sample["language_text"],
+    "local_lang": "en",
+    "ancestor_lang": "",
+    "root_lang": "es",
+    "body_lang": "",
+    "page_lang": "es",
+    "effective_lang": "en",
+  }
+  assert evidence["supporting"]["context"] == sample["context"]
+  assert evidence["supporting"]["structure"] == sample["structure"]
+
+
 def test_button_candidate_includes_matched_destination_state_context(tmp_path):
   source_payload = _semantic_payload()
   source_payload["buttons"] = [

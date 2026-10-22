@@ -21,7 +21,7 @@ EXPECTED_FAMILY_COUNTS = {
   "image-alt-not-descriptive": 6,
   "landmark-purpose-mismatch": 7,
   "lang-mismatch": 5,
-  "language-of-parts-mismatch": 4,
+  "language-of-parts-mismatch": 5,
   "table-header-association-mismatch": 2,
   "link-text-mismatch": 6,
   "page-title-not-descriptive": 5,
@@ -109,6 +109,7 @@ EXPECTED_VARIANT_IDS = [
   "co-sem-122",
   "co-sem-124",
   "co-sem-127",
+  "co-sem-138",
 ]
 
 EXPLICIT_CONFIGURATION_IDS = {
@@ -183,8 +184,8 @@ def test_registry_loader_returns_compatibility_shape():
   ]
   assert registry["schema_version"] == "benchmark-case-registry-v1"
   assert registry["benchmark_generation"] == "controlled-local-spas"
-  assert len(registry["variants"]) == 80
-  assert len(registry["seeded_configurations"]) == 79
+  assert len(registry["variants"]) == 81
+  assert len(registry["seeded_configurations"]) == 80
 
 
 def test_registry_manifest_stores_only_explicit_configuration_exceptions():
@@ -210,7 +211,7 @@ def test_registry_loader_preserves_variant_order_and_deterministic_configuration
   assert configuration_ids == _expected_configuration_ids()
   assert len(configuration_ids) == len(set(configuration_ids))
   assert configuration_ids[0] == "checkout-pilot-001"
-  assert configuration_ids[-1] == "checkout-co-sem-127"
+  assert configuration_ids[-1] == "checkout-co-sem-138"
 
 
 def test_registry_loader_preserves_explicit_configuration_exceptions():
@@ -244,7 +245,7 @@ def test_registry_loader_synthesizes_only_ordinary_single_case_configurations():
     if configuration["configuration_id"] not in EXPLICIT_CONFIGURATION_IDS
   ]
 
-  assert len(normal_configurations) == 77
+  assert len(normal_configurations) == 78
   for configuration in normal_configurations:
     seed_ids = configuration["seed_ids"]
     assert len(seed_ids) == 1
@@ -356,8 +357,8 @@ def test_registry_loader_is_independent_of_current_working_directory(tmp_path, m
 
   registry = load_benchmark_registry(REGISTRY)
 
-  assert len(registry["variants"]) == 80
-  assert len(registry["seeded_configurations"]) == 79
+  assert len(registry["variants"]) == 81
+  assert len(registry["seeded_configurations"]) == 80
 
 
 def test_registry_loader_rejects_family_candidate_type_mismatch(tmp_path):

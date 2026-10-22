@@ -51,6 +51,10 @@ export function CartPage({
     localLanguageEffects,
     CHECKOUT_LOCAL_LANGUAGE_TARGETS.cartDescription,
   );
+  const shippingInformationBodyLang = getLocalLangOverride(
+    localLanguageEffects,
+    CHECKOUT_LOCAL_LANGUAGE_TARGETS.cartShippingInformationBody,
+  );
   const [isShippingDialogOpen, setIsShippingDialogOpen] = useState(false);
   const [isDeliveryEstimateOpen, setIsDeliveryEstimateOpen] = useState(false);
   const [isGiftReceiptEnabled, setIsGiftReceiptEnabled] = useState(false);
@@ -330,7 +334,10 @@ export function CartPage({
             <h2 id="shipping-information-title">
               {shippingInformationCopy.heading ?? "Shipping information"}
             </h2>
-            <p>
+            <p
+              data-testid="shipping-information-body"
+              lang={shippingInformationBodyLang}
+            >
               {shippingInformationCopy.body ??
                 "Standard shipping is calculated during checkout. Delivery details are confirmed after you enter the shipping address."}
             </p>

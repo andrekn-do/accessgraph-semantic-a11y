@@ -648,6 +648,15 @@ IMPLEMENTED_DATASET_CASES = {
     },
     "product_effects": {},
   },
+  "checkout-co-sem-138": {
+    "seed_ids": ["co-sem-138"],
+    "local_language_effects": {
+      "localLangOverrides": {
+        "checkout.cart.shippingInformationBody": "en"
+      }
+    },
+    "product_effects": {},
+  },
 }
 IMPLEMENTED_DATASET_PROFILE_IDS = list(IMPLEMENTED_DATASET_CASES)
 IMPLEMENTED_DATASET_SEED_IDS = [
@@ -754,6 +763,7 @@ def _node_payload() -> dict:
       autocompleteTargets: autocompleteEffects.CHECKOUT_AUTOCOMPLETE_TARGETS,
       ariaStateTargets: ariaStateEffects.CHECKOUT_ARIA_STATE_TARGETS,
       linkTargets: linkEffects.CHECKOUT_LINK_TARGETS,
+      localLanguageTargets: localLanguageEffects.CHECKOUT_LOCAL_LANGUAGE_TARGETS,
       seedIds: seeds.CHECKOUT_BENCHMARK_SEED_IDS,
       profileMap: Object.fromEntries(
         Object.entries(profiles.CHECKOUT_PROFILES).map(([key, value]) => [key, [...value]])
@@ -969,6 +979,9 @@ def test_checkout_profiles_activate_retained_fixtures_and_implemented_cases():
     "checkout.progress.address"
   )
   assert payload["linkTargets"]["navigationProducts"] == "checkout.navigation.products"
+  assert payload["localLanguageTargets"]["cartShippingInformationBody"] == (
+    "checkout.cart.shippingInformationBody"
+  )
 
   for profile_id, expected_case in IMPLEMENTED_DATASET_CASES.items():
     assert payload["implementedProfiles"][profile_id]["activeSeeds"] == expected_case["seed_ids"]
@@ -1143,6 +1156,7 @@ def test_checkout_subject_inventory_is_unique_and_maps_to_dom_testids():
     "checkout.cart.description",
     "checkout.cart.deliveryEstimate",
     "checkout.cart.shippingInformationDialog",
+    "checkout.cart.shippingInformationBody",
     "checkout.products.deskLamp.image",
     "checkout.products.deskLamp.addButton",
     "checkout.products.notebookSet.addButton",
@@ -2476,6 +2490,7 @@ def test_runner_uses_standalone_state_namespace_without_ground_truth_fields():
     "CO-S013",
     "CO-S014",
     "CO-S015",
+    "CO-S016",
   ):
     assert state_id in runner_text
 
