@@ -1,7 +1,16 @@
 import {
+  CHECKOUT_ARIA_STATE_TARGETS,
+  getAriaCurrentOverride,
+} from "../benchmark/effects/ariaStateEffects.js";
+import {
   CHECKOUT_LANDMARK_TARGETS,
   getLandmarkAccessibleNameOverride,
 } from "../benchmark/effects/landmarkEffects.js";
+
+const CHECKOUT_PROGRESS_ARIA_TARGETS = Object.freeze({
+  cart: CHECKOUT_ARIA_STATE_TARGETS.checkoutProgressCart,
+  address: CHECKOUT_ARIA_STATE_TARGETS.checkoutProgressAddress,
+});
 
 const CHECKOUT_STEPS = [
   {
@@ -23,6 +32,7 @@ const CHECKOUT_STEPS = [
 ];
 
 export function CheckoutProgress({
+  ariaStateEffects = {},
   currentStep,
   copy = {},
   landmarkEffects = {},
@@ -50,6 +60,20 @@ export function CheckoutProgress({
       <ol>
         {CHECKOUT_STEPS.map((step, index) => {
           const isCurrent = step.id === currentStep;
+          const ariaStateTarget = CHECKOUT_PROGRESS_ARIA_TARGETS[step.id];
+          const currentOverride = ariaStateTarget
+            ? getAriaCurrentOverride(
+                ariaStateEffects,
+                ariaStateTarget,
+                currentStep,
+              )
+            : undefined;
+          const declaredCurrent =
+            currentOverride !== undefined
+              ? currentOverride
+              : isCurrent
+                ? "step"
+                : null;
           const stateLabel = isCurrent
             ? stateLabels.current ?? "Current step"
             : index < currentIndex
@@ -60,7 +84,7 @@ export function CheckoutProgress({
             <li
               key={step.id}
               className={isCurrent ? "progress-step is-current" : "progress-step"}
-              aria-current={isCurrent ? "step" : undefined}
+              aria-current={declaredCurrent ?? undefined}
               data-testid={`checkout-progress-${step.id}`}
             >
               <span className="progress-label">

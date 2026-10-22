@@ -10,6 +10,8 @@ export const CHECKOUT_ARIA_STATE_TARGETS = Object.freeze({
   cartDeliveryEstimate: "checkout.cart.deliveryEstimate",
   cartGiftReceipt: "checkout.cart.giftReceipt",
   cartSaveCart: "checkout.cart.saveCart",
+  checkoutProgressCart: "checkout.progress.cart",
+  checkoutProgressAddress: "checkout.progress.address",
 });
 
 const ARIA_CURRENT_OVERRIDES_BY_SEED = Object.freeze({
@@ -19,6 +21,14 @@ const ARIA_CURRENT_OVERRIDES_BY_SEED = Object.freeze({
     }),
     [CHECKOUT_ARIA_STATE_TARGETS.navigationCart]: Object.freeze({
       cart: null,
+    }),
+  }),
+  [CHECKOUT_BENCHMARK_SEEDS.cartProgressCurrentAddress]: Object.freeze({
+    [CHECKOUT_ARIA_STATE_TARGETS.checkoutProgressCart]: Object.freeze({
+      cart: null,
+    }),
+    [CHECKOUT_ARIA_STATE_TARGETS.checkoutProgressAddress]: Object.freeze({
+      cart: "step",
     }),
   }),
 });

@@ -185,6 +185,7 @@ export function CartPage({
   return (
     <div className="checkout-step-route">
       <CheckoutProgress
+        ariaStateEffects={ariaStateEffects}
         currentStep="cart"
         copy={cartContent.progress ?? {}}
         landmarkEffects={landmarkEffects}

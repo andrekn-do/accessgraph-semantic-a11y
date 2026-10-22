@@ -638,6 +638,16 @@ IMPLEMENTED_DATASET_CASES = {
     },
     "product_effects": {},
   },
+  "checkout-co-sem-127": {
+    "seed_ids": ["co-sem-127"],
+    "aria_state_effects": {
+      "ariaCurrentOverrides": {
+        "checkout.progress.cart": {"cart": None},
+        "checkout.progress.address": {"cart": "step"},
+      }
+    },
+    "product_effects": {},
+  },
 }
 IMPLEMENTED_DATASET_PROFILE_IDS = list(IMPLEMENTED_DATASET_CASES)
 IMPLEMENTED_DATASET_SEED_IDS = [
@@ -742,6 +752,7 @@ def _node_payload() -> dict:
     console.log(JSON.stringify({{
       subjectList: subjects.CHECKOUT_SUBJECT_LIST,
       autocompleteTargets: autocompleteEffects.CHECKOUT_AUTOCOMPLETE_TARGETS,
+      ariaStateTargets: ariaStateEffects.CHECKOUT_ARIA_STATE_TARGETS,
       linkTargets: linkEffects.CHECKOUT_LINK_TARGETS,
       seedIds: seeds.CHECKOUT_BENCHMARK_SEED_IDS,
       profileMap: Object.fromEntries(
@@ -922,6 +933,7 @@ def _testid_is_represented(test_id: str, source_text: str) -> bool:
     "cart-quantity-": "cart-quantity-${item.id}",
     "review-order-quantity-": "review-order-quantity-${item.id}",
     "review-order-line-total-": "review-order-line-total-${item.id}",
+    "checkout-progress-": "checkout-progress-${step.id}",
   }
   return any(
     test_id.startswith(prefix) and pattern in source_text
@@ -952,6 +964,10 @@ def test_checkout_profiles_activate_retained_fixtures_and_implemented_cases():
   assert payload["cleanProfileActiveSeeds"] == []
   assert payload["pilotProfileActiveSeeds"] == PILOT_SEED_IDS
   assert payload["autocompleteTargets"]["addressCity"] == "checkout.address.city"
+  assert payload["ariaStateTargets"]["checkoutProgressCart"] == "checkout.progress.cart"
+  assert payload["ariaStateTargets"]["checkoutProgressAddress"] == (
+    "checkout.progress.address"
+  )
   assert payload["linkTargets"]["navigationProducts"] == "checkout.navigation.products"
 
   for profile_id, expected_case in IMPLEMENTED_DATASET_CASES.items():
@@ -1777,6 +1793,48 @@ def test_registry_describes_stale_aria_current_case():
   }
   assert expected_evidence["context"]["route"] == "/cart"
   assert "Cart peer link not current" in variant["validation_approach"]
+
+
+def test_registry_describes_wrong_checkout_progress_current_step_case():
+  registry = _read_json(REGISTRY)
+  configurations = {
+    configuration["configuration_id"]: configuration
+    for configuration in registry["seeded_configurations"]
+  }
+  variants = {variant["variant_id"]: variant for variant in registry["variants"]}
+
+  variant = variants["co-sem-127"]
+  expected_evidence = variant["expected_evidence"]
+
+  assert configurations["checkout-co-sem-127"]["status"] == "implemented"
+  assert configurations["checkout-co-sem-127"]["seed_ids"] == ["co-sem-127"]
+  assert variant["profile"] == "checkout-co-sem-127"
+  assert variant["candidate_type"] == "aria-state-mismatch"
+  assert variant["expected_state"]["benchmark_state_ids"] == ["CO-S002"]
+  assert variant["expected_state"]["routes"] == ["/cart"]
+  assert variant["graph_context_needed"] == "not_required"
+  assert variant["mutation_targets"] == [
+    {
+      "subject": "checkout.progress.cart",
+      "mutation_property": "aria_current",
+    },
+    {
+      "subject": "checkout.progress.address",
+      "mutation_property": "aria_current",
+    },
+  ]
+  assert expected_evidence["bucket"] == "visual_cues"
+  assert expected_evidence["selector_hint"] == (
+    '[data-testid="checkout-progress-address"]'
+  )
+  assert expected_evidence["state_attributes"] == {"aria_current": "step"}
+  assert expected_evidence["peer_state"] == {
+    "selector_hint": '[data-testid="checkout-progress-cart"]',
+    "attributes": {"tag": "li"},
+    "attribute_contains": {"text": "Cart"},
+    "absent_state_attributes": ["aria_current"],
+  }
+  assert "conjunctively match" in variant["validation_approach"]
 
 
 def test_registry_describes_premature_cart_heading_case():

@@ -59,6 +59,13 @@ PRESSED_BASELINE_PROFILES = (
   "checkout-co-sem-090",
 )
 
+PROGRESS_BASELINE_PROFILES = (
+  None,
+  "checkout-clean-v1",
+  "checkout-unknown-profile",
+  "checkout-co-sem-090",
+)
+
 
 async def _assert_desk_tab_actual_state(
   page,
@@ -460,3 +467,62 @@ def test_checkout_co_sem_073_declares_unsaved_cart_pressed_only():
     assert await save_cart_note.count() == 0
 
   asyncio.run(_with_checkout_page(run, profile="checkout-co-sem-073"))
+
+
+async def _assert_cart_progress_current_mapping(
+  page,
+  *,
+  declared_current_step: str,
+) -> None:
+  await page.get_by_role("link", name="Cart").click()
+  await page.wait_for_url("**/cart")
+
+  assert page.url.endswith("/cart")
+  assert await page.title() == "Cart | Brightlane Checkout"
+  assert await page.locator("h1", has_text="Cart").is_visible()
+  assert await page.locator('[data-testid="cart-list"]').is_visible()
+  assert await page.locator('[data-testid="cart-totals-region"]').is_visible()
+  assert await page.locator('[data-testid="continue-to-address"]').is_visible()
+
+  progress = page.get_by_role("region", name="Checkout progress", exact=True)
+  steps = (
+    ("cart", "Cart", "Current step"),
+    ("address", "Shipping address", "Not started"),
+    ("payment", "Payment", "Not started"),
+    ("review", "Review", "Not started"),
+  )
+  for step_id, label, state_label in steps:
+    step = progress.locator(f'[data-testid="checkout-progress-{step_id}"]')
+    assert await step.locator(".progress-label").text_content() == label
+    assert await step.locator(".progress-state").text_content() == state_label
+    classes = ((await step.get_attribute("class")) or "").split()
+    assert ("is-current" in classes) is (step_id == "cart")
+    expected_aria_current = "step" if step_id == declared_current_step else None
+    assert await step.get_attribute("aria-current") == expected_aria_current
+
+  assert await progress.locator('[aria-current="step"]').count() == 1
+
+
+def test_checkout_progress_keeps_baseline_current_mapping_for_unrelated_profiles():
+  for profile in PROGRESS_BASELINE_PROFILES:
+    asyncio.run(
+      _with_checkout_page(
+        lambda page: _assert_cart_progress_current_mapping(
+          page,
+          declared_current_step="cart",
+        ),
+        profile=profile,
+      )
+    )
+
+
+def test_checkout_co_sem_127_declares_shipping_current_while_cart_remains_actual():
+  asyncio.run(
+    _with_checkout_page(
+      lambda page: _assert_cart_progress_current_mapping(
+        page,
+        declared_current_step="address",
+      ),
+      profile="checkout-co-sem-127",
+    )
+  )

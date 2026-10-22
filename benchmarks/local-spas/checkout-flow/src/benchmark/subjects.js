@@ -43,6 +43,16 @@ export const CHECKOUT_SUBJECTS = Object.freeze({
     "checkout-progress",
     "Checkout workflow progress landmark containing step states.",
   ),
+  checkoutProgressCart: subject(
+    "checkout.progress.cart",
+    "checkout-progress-cart",
+    "Cart step in the checkout workflow progress indicator.",
+  ),
+  checkoutProgressAddress: subject(
+    "checkout.progress.address",
+    "checkout-progress-address",
+    "Shipping address step in the checkout workflow progress indicator.",
+  ),
   footerSite: subject(
     "checkout.footer.site",
     "app-footer",

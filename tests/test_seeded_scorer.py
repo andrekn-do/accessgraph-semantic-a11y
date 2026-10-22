@@ -9,6 +9,7 @@ from src.analysis.evaluation.seeded_scorer import (
   DEFAULT_REGISTRY_PATH,
   SeededScorerOptions,
   _route_matches,
+  _state_attribute_value,
   _state_matches_expected_constraints,
   score_seeded_experiment,
 )
@@ -34,6 +35,13 @@ def test_route_matching_and_state_constraints():
     has_benchmark_state_ids=True,
     benchmark_matches=False,
   )
+
+
+def test_state_attribute_value_reads_visual_cue_attributes():
+  assert _state_attribute_value(
+    {"cue_attributes": {"aria_current": "step"}},
+    "aria_current",
+  ) == "step"
 
 
 def test_scores_seeded_case_from_temp_registry(tmp_path):
@@ -460,6 +468,37 @@ def test_aria_state_expected_state_attributes_do_not_match_across_peer_candidate
   _assert_aria_state_candidate_ids(result, [])
 
 
+def test_aria_state_peer_recovery_requires_declared_state_absence(tmp_path):
+  expected_peer_state = {
+    "selector_hint": '[data-testid="peer-tab"]',
+    "attributes": {"tag": "button", "text": "Peer tab"},
+    "absent_state_attributes": ["aria_current"],
+  }
+  result = _score_aria_state_candidates(
+    tmp_path,
+    evidence_state_attributes={"aria_current": "step"},
+    expected_state_attributes={"aria_current": "step"},
+    expected_peer_state=expected_peer_state,
+    candidates=[
+      _aria_state_candidate(
+        "cand_duplicate_current",
+        {"aria_current": "step"},
+        peer_items=[
+          _aria_state_peer_evidence({"aria_current": "step"}),
+        ],
+      ),
+      _aria_state_candidate(
+        "cand_atomic_mapping",
+        {"aria_current": "step"},
+        peer_items=[_aria_state_peer_evidence({})],
+      ),
+    ],
+    score_run_id="score_aria_state_peer_absence",
+  )
+
+  _assert_aria_state_candidate_ids(result, ["cand_atomic_mapping"])
+
+
 def test_score_seeded_experiment_script_runs(tmp_path, capsys):
   run_dir = _write_run(tmp_path)
   registry_path = _write_registry(tmp_path)
@@ -510,6 +549,7 @@ def _score_aria_state_candidates(
   *,
   evidence_state_attributes: dict[str, object],
   expected_state_attributes: dict[str, object] | None,
+  expected_peer_state: dict[str, object] | None = None,
   candidates: list[dict[str, object]],
   score_run_id: str,
 ):
@@ -521,6 +561,7 @@ def _score_aria_state_candidates(
   registry_path = _write_aria_state_registry(
     tmp_path,
     expected_state_attributes=expected_state_attributes,
+    expected_peer_state=expected_peer_state,
     registry_name=score_run_id,
   )
   _write_candidate_records(run_dir, candidates)
@@ -540,6 +581,7 @@ def _write_aria_state_registry(
   tmp_path: Path,
   *,
   expected_state_attributes: dict[str, object] | None,
+  expected_peer_state: dict[str, object] | None,
   registry_name: str,
 ) -> Path:
   expected_evidence = {
@@ -555,6 +597,8 @@ def _write_aria_state_registry(
   }
   if expected_state_attributes is not None:
     expected_evidence["state_attributes"] = expected_state_attributes
+  if expected_peer_state is not None:
+    expected_evidence["peer_state"] = expected_peer_state
   registry_path = tmp_path / f"{registry_name}-registry.json"
   registry_path.write_text(
     json.dumps(
@@ -801,8 +845,10 @@ def _table_header_candidate(
 def _aria_state_candidate(
   candidate_id: str,
   state_attributes: dict[str, object],
+  *,
+  peer_items: list[dict[str, object]] | None = None,
 ) -> dict[str, object]:
-  return {
+  candidate = {
     "candidate_id": candidate_id,
     "candidate_type": "aria-state-mismatch",
     "state_id": "state_0000",
@@ -822,6 +868,13 @@ def _aria_state_candidate(
       }
     },
   }
+  if peer_items is not None:
+    candidate["evidence"]["supporting"] = {
+      "aria_state_context_v1": {
+        "current_item_context": {"peer_items": peer_items},
+      }
+    }
+  return candidate
 
 
 def _aria_state_button_evidence(state_attributes: dict[str, object]) -> dict[str, object]:
@@ -833,6 +886,20 @@ def _aria_state_button_evidence(state_attributes: dict[str, object]) -> dict[str
     "text": "Sample tab",
     "accessible_name": "Sample tab",
     **state_attributes,
+  }
+
+
+def _aria_state_peer_evidence(
+  state_attributes: dict[str, object],
+) -> dict[str, object]:
+  return {
+    "element_id": "e_peer_tab",
+    "tag": "button",
+    "role": "tab",
+    "selector": '[data-testid="peer-tab"]',
+    "text": "Peer tab",
+    "accessible_name": "Peer tab",
+    "state_attributes": state_attributes,
   }
 
 def _candidate_context_cell(cell: dict[str, object]) -> dict[str, object]:

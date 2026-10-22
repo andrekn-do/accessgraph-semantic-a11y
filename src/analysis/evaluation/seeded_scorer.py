@@ -703,6 +703,18 @@ def _element_matches_expected(
   if not _state_attributes_match_expected(item, expected_evidence):
     return False
 
+  peer_state = (
+    expected_evidence.get("peer_state")
+    if isinstance(expected_evidence.get("peer_state"), dict)
+    else {}
+  )
+  if (
+    peer_state
+    and record is not None
+    and not _contains_matching_aria_state_peer(record, peer_state)
+  ):
+    return False
+
   data_cell = expected_evidence.get("data_cell") if isinstance(expected_evidence.get("data_cell"), dict) else {}
   if data_cell and not _contains_matching_data_cell(item, data_cell, record=record):
     return False
@@ -741,6 +753,16 @@ def _state_attributes_match_expected(
     actual_value = _state_attribute_value(item, field)
     if actual_value is None or str(actual_value) != str(expected_value):
       return False
+
+  absent_state_attributes = expected_evidence.get("absent_state_attributes")
+  if not isinstance(absent_state_attributes, list):
+    absent_state_attributes = []
+  for key in absent_state_attributes:
+    field = str(key)
+    if field not in ARIA_STATE_ATTRIBUTE_FIELDS:
+      return False
+    if _state_attribute_value(item, field) not in (None, ""):
+      return False
   return True
 
 
@@ -748,7 +770,39 @@ def _state_attribute_value(item: dict[str, Any], field: str) -> Any:
   state_attributes = item.get("state_attributes") if isinstance(item.get("state_attributes"), dict) else {}
   if field in state_attributes:
     return state_attributes.get(field)
+  cue_attributes = item.get("cue_attributes") if isinstance(item.get("cue_attributes"), dict) else {}
+  if field in cue_attributes:
+    return cue_attributes.get(field)
   return item.get(field)
+
+
+def _contains_matching_aria_state_peer(
+  record: dict[str, Any],
+  expected_peer: dict[str, Any],
+) -> bool:
+  return any(
+    _element_matches_expected(peer, expected_peer)
+    for peer in _aria_state_peer_items(record)
+  )
+
+
+def _aria_state_peer_items(record: dict[str, Any]) -> list[dict[str, Any]]:
+  evidence = record.get("evidence") if isinstance(record.get("evidence"), dict) else {}
+  supporting = evidence.get("supporting") if isinstance(evidence.get("supporting"), dict) else {}
+  aria_state_context = (
+    supporting.get("aria_state_context_v1")
+    if isinstance(supporting.get("aria_state_context_v1"), dict)
+    else {}
+  )
+  current_item_context = (
+    aria_state_context.get("current_item_context")
+    if isinstance(aria_state_context.get("current_item_context"), dict)
+    else {}
+  )
+  peers = current_item_context.get("peer_items")
+  if not isinstance(peers, list):
+    return []
+  return [peer for peer in peers if isinstance(peer, dict)]
 
 
 def _contains_matching_data_cell(

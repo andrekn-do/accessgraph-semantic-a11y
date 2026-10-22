@@ -263,8 +263,17 @@ def _current_peer_items(
 ) -> list[dict[str, object]]:
   element_id = str(element.get("element_id") or "")
   landmark_key = _nearest_landmark_key(element)
+  tag = str(element.get("tag") or "").casefold()
   peers: list[dict[str, object]] = []
-  for bucket in ("links", "buttons", "focusables", "visual_cues"):
+  peer_buckets = (
+    "links",
+    "buttons",
+    "focusables",
+    "visual_cues",
+  )
+  if landmark_key and tag == "li":
+    peer_buckets = (*peer_buckets, "language_samples")
+  for bucket in peer_buckets:
     for peer in evidence_items(state, bucket):
       if str(peer.get("element_id") or "") == element_id:
         continue
@@ -280,6 +289,7 @@ def _current_peer_items(
           "tag": str(peer.get("tag") or ""),
           "role": peer.get("role"),
           "selector": str(peer.get("selector") or ""),
+          "raw_html": truncate_text(peer.get("raw_html"), max_length=500),
           "text": truncate_text(peer.get("text")),
           "accessible_name": truncate_text(peer.get("accessible_name")),
           "href": truncate_text(peer.get("href")),

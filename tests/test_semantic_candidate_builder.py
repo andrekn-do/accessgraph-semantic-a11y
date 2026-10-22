@@ -1764,12 +1764,90 @@ def test_aria_state_candidate_includes_generic_aria_current_context(tmp_path):
       "tag": "a",
       "role": None,
       "selector": 'a[data-testid="section-b"]',
+      "raw_html": '<a href="/section-b" data-testid="section-b">Section B</a>',
       "text": "Section B",
       "accessible_name": "Section B",
       "href": "/section-b",
       "state_attributes": {},
     }
   ]
+
+
+def test_aria_state_candidate_includes_noncurrent_language_sample_peers(tmp_path):
+  payload = _semantic_payload_for_page(
+    state_id="state_0000",
+    url="https://example.com/cart",
+    title="Cart | Brightlane Checkout",
+    body_text_sample=(
+      "Cart Checkout progress Cart Current step Shipping address Not started "
+      "Payment Not started Review Not started"
+    ),
+    heading_text="Cart",
+  )
+  landmark = {
+    "element_id": "e_checkout_progress",
+    "selector": '[data-testid="checkout-progress"]',
+  }
+
+  def progress_step(
+    element_id: str,
+    step_id: str,
+    text: str,
+    *,
+    aria_current: bool = False,
+  ) -> dict[str, object]:
+    aria_attribute = ' aria-current="step"' if aria_current else ""
+    step = _element(
+      element_id,
+      tag="li",
+      selector=f'[data-testid="checkout-progress-{step_id}"]',
+      text=text,
+      raw_html=(
+        f'<li data-testid="checkout-progress-{step_id}"{aria_attribute}>'
+        f"{text}</li>"
+      ),
+    )
+    step["structure"] = {"nearest_landmark": landmark}
+    return step
+
+  shipping_current = progress_step(
+    "e_progress_address",
+    "address",
+    "Shipping address Not started",
+    aria_current=True,
+  )
+  payload["visual_cues"] = [shipping_current]
+  payload["language_samples"] = [
+    progress_step("e_progress_cart", "cart", "Cart Current step"),
+    shipping_current,
+    progress_step("e_progress_payment", "payment", "Payment Not started"),
+    progress_step("e_progress_review", "review", "Review Not started"),
+  ]
+  run_dir = _make_run(tmp_path)
+  _write_state(run_dir, "state_0000", accessibility_context=payload)
+  _write_graph(run_dir, ["state_0000"])
+
+  summary = build_semantic_candidates(
+    run_dir,
+    candidate_types=["aria-state-mismatch"],
+  )
+  records = _read_jsonl(summary.output_dir / "candidates.jsonl")
+
+  assert len(records) == 1
+  primary = records[0]["evidence"]["primary"]["aria_state"]
+  assert primary["selector"] == '[data-testid="checkout-progress-address"]'
+  assert primary["state_attributes"] == {"aria_current": "step"}
+  context = records[0]["evidence"]["supporting"]["aria_state_context_v1"]
+  peers = {
+    peer["selector"]: peer
+    for peer in context["current_item_context"]["peer_items"]
+  }
+  assert peers['[data-testid="checkout-progress-cart"]']["text"] == (
+    "Cart Current step"
+  )
+  assert peers['[data-testid="checkout-progress-cart"]']["state_attributes"] == {}
+  assert peers['[data-testid="checkout-progress-payment"]']["state_attributes"] == {}
+  assert peers['[data-testid="checkout-progress-review"]']["state_attributes"] == {}
 
 
 def test_aria_state_candidate_keeps_legacy_state_attribute_support(tmp_path):

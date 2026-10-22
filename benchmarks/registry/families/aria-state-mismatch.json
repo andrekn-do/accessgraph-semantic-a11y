@@ -576,6 +576,91 @@
         }
       ],
       "validation_approach": "Run the Checkout co-sem-090 focused acquisition, inspect aria-state evidence on the Cart state, build aria-state-mismatch candidates, and match the Products nav link candidate with href /products, declared aria-current page, route /cart, visible Cart heading/content, and Cart peer link not current."
+    },
+    {
+      "variant_id": "co-sem-127",
+      "seeded_behavior": "After navigating from Products to Cart, keep the route, title, Cart heading and content, progress labels, visible current-step styling, and progress status text unchanged, but move the single aria-current=\"step\" declaration from Cart to Shipping address.",
+      "expected_candidate": {
+        "candidate_type": "aria-state-mismatch",
+        "selection_reason": "element_with_observable_aria_state_attribute",
+        "type": "aria-state-mismatch",
+        "selector_hint": "[data-testid=\"checkout-progress-address\"]",
+        "declared_state": {
+          "aria_current": "step"
+        },
+        "peer_state": {
+          "selector_hint": "[data-testid=\"checkout-progress-cart\"]",
+          "absent_state_attributes": [
+            "aria_current"
+          ]
+        }
+      },
+      "baseline_behavior": "On the Cart route, the Cart progress step has aria-current=\"step\" and Shipping address, Payment, and Review have no aria-current declaration.",
+      "risk_subjectivity": "low",
+      "profile": "checkout-co-sem-127",
+      "expected_human_judgment": "violation",
+      "graph_context_needed": "not_required",
+      "expected_evidence": {
+        "bucket": "visual_cues",
+        "selector_hint": "[data-testid=\"checkout-progress-address\"]",
+        "attributes": {
+          "tag": "li"
+        },
+        "attribute_contains": {
+          "text": "Shipping address"
+        },
+        "state_attributes": {
+          "aria_current": "step"
+        },
+        "peer_state": {
+          "selector_hint": "[data-testid=\"checkout-progress-cart\"]",
+          "attributes": {
+            "tag": "li"
+          },
+          "attribute_contains": {
+            "text": "Cart"
+          },
+          "absent_state_attributes": [
+            "aria_current"
+          ]
+        },
+        "primary_evidence_key": "aria_state",
+        "context": {
+          "route": "/cart",
+          "document_title": "Cart | Brightlane Checkout",
+          "declared_state": "Shipping address carries aria-current step while the Cart peer has no aria-current declaration.",
+          "actual_state_evidence": "The /cart route, Cart document title, visible Cart h1, cart items, quantity controls, order totals, Cart is-current styling, and Current step status text identify Cart as the actual workflow step.",
+          "unchanged_progress_evidence": "The progress landmark remains Checkout progress and keeps the Cart, Shipping address, Payment, and Review labels in their normal order."
+        }
+      },
+      "app": "checkout-flow",
+      "workflow_state": "CO-S002 /cart Cart",
+      "mutation_targets": [
+        {
+          "subject": "checkout.progress.cart",
+          "mutation_property": "aria_current"
+        },
+        {
+          "subject": "checkout.progress.address",
+          "mutation_property": "aria_current"
+        }
+      ],
+      "candidate_type": "aria-state-mismatch",
+      "expected_state": {
+        "benchmark_state_ids": [
+          "CO-S002"
+        ],
+        "routes": [
+          "/cart"
+        ]
+      },
+      "wcag_wai_basis": [
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value",
+          "criterion": "4.1.2 Name, Role, Value"
+        }
+      ],
+      "validation_approach": "Run the Checkout co-sem-127 focused acquisition, navigate from Products to Cart, inspect neutral aria-state evidence on CO-S002, build aria-state-mismatch candidates, and conjunctively match the Shipping address step with aria-current step plus the Cart peer with no aria-current declaration."
     }
   ]
 }
