@@ -3,6 +3,7 @@ import { getAutocompleteValueOverride } from "../benchmark/effects/autocompleteE
 import { getErrorMessageTextOverride } from "../benchmark/effects/errorMessageEffects.js";
 import {
   CHECKOUT_FORM_LABEL_TARGETS,
+  getFormAccessibleNameOverride,
   getFormLabelTextOverride,
 } from "../benchmark/effects/formLabelEffects.js";
 import {
@@ -17,7 +18,7 @@ export const PAYMENT_FIELDS = [
     name: "cardholder",
     label: "Cardholder name",
     testId: "payment-cardholder",
-    targetId: "checkout.payment.cardholder",
+    targetId: CHECKOUT_FORM_LABEL_TARGETS.paymentCardholder,
     autoComplete: "cc-name",
     type: "text",
   },
@@ -185,6 +186,10 @@ export function PaymentPage({
                   const labelText =
                     getFormLabelTextOverride(formLabelEffects, field.targetId) ??
                     field.label;
+                  const accessibleName = getFormAccessibleNameOverride(
+                    formLabelEffects,
+                    field.targetId,
+                  );
 
                   return (
                     <div
@@ -211,6 +216,7 @@ export function PaymentPage({
                         }
                         value={values[field.name]}
                         required
+                        aria-label={accessibleName}
                         aria-invalid={hasFieldError ? "true" : undefined}
                         aria-describedby={hasFieldError ? errorId : undefined}
                         data-testid={field.testId}

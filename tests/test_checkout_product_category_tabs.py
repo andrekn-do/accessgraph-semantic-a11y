@@ -693,6 +693,73 @@ def test_checkout_form_label_case_swaps_payment_labels_only():
     )
 
 
+@pytest.mark.parametrize(
+  ("profile", "expected_accessible_name", "expected_aria_label"),
+  [
+    (None, "Cardholder name Required", None),
+    ("checkout-co-sem-109", "Cardholder name Required", None),
+    ("checkout-co-sem-110", "Card number", "Card number"),
+  ],
+)
+def test_checkout_cardholder_accessible_name_override_preserves_field_semantics(
+  profile,
+  expected_accessible_name,
+  expected_aria_label,
+):
+  async def run(page):
+    await _complete_checkout_to_payment(page)
+
+    assert page.url.endswith("/checkout/payment")
+    assert await page.title() == "Payment | Brightlane Checkout"
+    assert await page.locator("h1", has_text="Payment").is_visible()
+    assert await page.get_by_role("group", name="Card details").is_visible()
+
+    cardholder = page.locator('[data-testid="payment-cardholder"]')
+    assert await _label_for_matches_input_id(page, "payment-cardholder")
+    assert await _label_text_for_testid(page, "payment-cardholder") == (
+      "Cardholder name"
+    )
+    assert await cardholder.get_attribute("id") == "payment-cardholder"
+    assert await cardholder.get_attribute("name") == "cardholder"
+    assert await cardholder.get_attribute("type") == "text"
+    assert await cardholder.get_attribute("autocomplete") == "cc-name"
+    assert await cardholder.get_attribute("inputmode") is None
+    assert await cardholder.get_attribute("required") == ""
+    assert await cardholder.get_attribute("aria-label") == expected_aria_label
+    assert (
+      f'textbox "{expected_accessible_name}"'
+      in await cardholder.aria_snapshot()
+    )
+
+    card_number = page.locator('[data-testid="payment-card-number"]')
+    assert await _label_for_matches_input_id(page, "payment-card-number")
+    assert await _label_text_for_testid(page, "payment-card-number") == (
+      "Card number"
+    )
+    assert await card_number.get_attribute("id") == "payment-cardNumber"
+    assert await card_number.get_attribute("name") == "cardNumber"
+    assert await card_number.get_attribute("type") == "text"
+    assert await card_number.get_attribute("autocomplete") == "cc-number"
+    assert await card_number.get_attribute("inputmode") == "numeric"
+    assert await card_number.get_attribute("required") == ""
+    assert await card_number.get_attribute("aria-label") is None
+    assert 'textbox "Card number Required"' in await card_number.aria_snapshot()
+
+    await _fill_testid_values(page, VALID_PAYMENT_VALUES)
+    await page.locator('[data-testid="continue-to-review"]').click()
+    await page.wait_for_url("**/checkout/review")
+    assert (
+      (
+        await page.locator(
+          '[data-testid="review-payment-cardholder"]'
+        ).text_content()
+      )
+      or ""
+    ).strip() == "Jordan Lee"
+
+  asyncio.run(_with_checkout_page(run, profile=profile))
+
+
 def test_checkout_form_label_cases_update_only_the_target_address_label():
   async def assert_address_labels(page, expected_labels: dict[str, str]):
     await _complete_checkout_to_address(page)

@@ -584,6 +584,15 @@ IMPLEMENTED_DATASET_CASES = {
     },
     "product_effects": {},
   },
+  "checkout-co-sem-110": {
+    "seed_ids": ["co-sem-110"],
+    "form_label_effects": {
+      "formAccessibleNameOverrides": {
+        "checkout.payment.cardholder": "Card number",
+      }
+    },
+    "product_effects": {},
+  },
   "checkout-co-sem-116": {
     "seed_ids": ["co-sem-116"],
     "landmark_effects": {
@@ -792,6 +801,7 @@ def _node_payload() -> dict:
       subjectList: subjects.CHECKOUT_SUBJECT_LIST,
       autocompleteTargets: autocompleteEffects.CHECKOUT_AUTOCOMPLETE_TARGETS,
       ariaStateTargets: ariaStateEffects.CHECKOUT_ARIA_STATE_TARGETS,
+      formLabelTargets: formLabelEffects.CHECKOUT_FORM_LABEL_TARGETS,
       linkTargets: linkEffects.CHECKOUT_LINK_TARGETS,
       localLanguageTargets: localLanguageEffects.CHECKOUT_LOCAL_LANGUAGE_TARGETS,
       seedIds: seeds.CHECKOUT_BENCHMARK_SEED_IDS,
@@ -1006,6 +1016,9 @@ def test_checkout_profiles_activate_retained_fixtures_and_implemented_cases():
   assert payload["autocompleteTargets"]["addressCity"] == "checkout.address.city"
   assert payload["autocompleteTargets"]["addressState"] == "checkout.address.state"
   assert payload["autocompleteTargets"]["paymentExpiry"] == "checkout.payment.expiry"
+  assert payload["formLabelTargets"]["paymentCardholder"] == (
+    "checkout.payment.cardholder"
+  )
   assert payload["ariaStateTargets"]["checkoutProgressCart"] == "checkout.progress.cart"
   assert payload["ariaStateTargets"]["checkoutProgressAddress"] == (
     "checkout.progress.address"
@@ -1193,6 +1206,7 @@ def test_checkout_subject_inventory_is_unique_and_maps_to_dom_testids():
     "checkout.products.deskLamp.addButton",
     "checkout.products.notebookSet.addButton",
     "checkout.address.street",
+    "checkout.payment.cardholder",
     "checkout.payment.cardNumber",
     "checkout.payment.securityCode",
     "checkout.review.content",
@@ -1342,6 +1356,53 @@ def test_registry_describes_city_labelled_as_state_case():
   }
   assert expected_evidence["attribute_contains"] == {"label": "State"}
   assert "address-state" in expected_evidence["context"]["purpose_evidence"]
+
+
+def test_registry_describes_cardholder_accessible_name_case():
+  registry = _read_json(REGISTRY)
+  configurations = {
+    configuration["configuration_id"]: configuration
+    for configuration in registry["seeded_configurations"]
+  }
+  variants = {variant["variant_id"]: variant for variant in registry["variants"]}
+
+  variant = variants["co-sem-110"]
+  expected_evidence = variant["expected_evidence"]
+
+  assert configurations["checkout-co-sem-110"]["status"] == "implemented"
+  assert configurations["checkout-co-sem-110"]["seed_ids"] == ["co-sem-110"]
+  assert variant["profile"] == "checkout-co-sem-110"
+  assert variant["candidate_type"] == "form-label-mismatch"
+  assert variant["expected_state"] == {
+    "benchmark_state_ids": ["CO-S004"],
+    "routes": ["/checkout/payment"],
+  }
+  assert variant["graph_context_needed"] == "not_required"
+  assert variant["mutation_targets"] == [
+    {
+      "subject": "checkout.payment.cardholder",
+      "mutation_property": "accessible_name",
+    }
+  ]
+  assert expected_evidence["bucket"] == "form_controls"
+  assert expected_evidence["selector_hint"] == (
+    '[data-testid="payment-cardholder"]'
+  )
+  assert expected_evidence["control"] == {
+    "id": "payment-cardholder",
+    "name": "cardholder",
+  }
+  assert expected_evidence["attributes"] == {
+    "type": "text",
+    "autocomplete": "cc-name",
+    "required": True,
+    "aria_label": "Card number",
+    "accessible_name": "Card number",
+  }
+  assert expected_evidence["attribute_contains"] == {
+    "label": "Cardholder name",
+  }
+  assert "payment-cardNumber" in expected_evidence["context"]["purpose_evidence"]
 
 
 def test_registry_describes_line_total_table_header_case():

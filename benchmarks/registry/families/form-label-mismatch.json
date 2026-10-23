@@ -301,6 +301,77 @@
         }
       ],
       "validation_approach": "Run the Checkout co-sem-109 focused acquisition to Address, inspect form-control evidence on the Shipping address state, build form-label-mismatch candidates, and match the City control using selector address-city, id address-city, name city, type text, autocomplete address-level2, and label containing State so it cannot be confused with the genuine State control."
+    },
+    {
+      "variant_id": "co-sem-110",
+      "seeded_behavior": "On the Payment route, keep the Cardholder name control and its visible label in place with unchanged id, name, type, autocomplete, required state, validation, value handling, and focus order, but override only its computed accessible name to Card number while the genuine Card number control remains unchanged.",
+      "expected_candidate": {
+        "candidate_type": "form-label-mismatch",
+        "selection_reason": "form_control_with_label_and_context_evidence",
+        "type": "form-label-mismatch",
+        "selector_hint": "[data-testid=\"payment-cardholder\"]",
+        "label": "Cardholder nameRequired",
+        "accessible_name": "Card number",
+        "autocomplete": "cc-name"
+      },
+      "baseline_behavior": "On the Payment route, the Cardholder name field has the visible label and computed accessible name Cardholder name Required, uses id payment-cardholder, name cardholder, type text, autocomplete cc-name, and remains required; the separate Card number field remains correctly identified.",
+      "risk_subjectivity": "low",
+      "profile": "checkout-co-sem-110",
+      "expected_human_judgment": "violation",
+      "graph_context_needed": "not_required",
+      "expected_evidence": {
+        "bucket": "form_controls",
+        "selector_hint": "[data-testid=\"payment-cardholder\"]",
+        "control": {
+          "id": "payment-cardholder",
+          "name": "cardholder"
+        },
+        "attributes": {
+          "type": "text",
+          "autocomplete": "cc-name",
+          "required": true,
+          "aria_label": "Card number",
+          "accessible_name": "Card number"
+        },
+        "attribute_contains": {
+          "label": "Cardholder name"
+        },
+        "primary_evidence_key": "form_control",
+        "context": {
+          "route": "/checkout/payment",
+          "document_title": "Payment | Brightlane Checkout",
+          "form_context": "Payment method form with Card details fieldset.",
+          "purpose_evidence": "The target keeps selector payment-cardholder, id payment-cardholder, name cardholder, autocomplete cc-name, and visible label Cardholder name while its aria-label and computed accessible name say Card number; the separate input payment-cardNumber remains the genuine Card number field."
+        }
+      },
+      "app": "checkout-flow",
+      "workflow_state": "CO-S004 /checkout/payment Payment",
+      "mutation_targets": [
+        {
+          "subject": "checkout.payment.cardholder",
+          "mutation_property": "accessible_name"
+        }
+      ],
+      "candidate_type": "form-label-mismatch",
+      "expected_state": {
+        "benchmark_state_ids": [
+          "CO-S004"
+        ],
+        "routes": [
+          "/checkout/payment"
+        ]
+      },
+      "wcag_wai_basis": [
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/headings-and-labels",
+          "criterion": "2.4.6 Headings and Labels"
+        },
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships",
+          "criterion": "1.3.1 Info and Relationships"
+        }
+      ],
+      "validation_approach": "Run the Checkout co-sem-110 focused acquisition through Address to Payment, inspect neutral form-control evidence on CO-S004, build form-label-mismatch candidates, and match only the Cardholder control using selector payment-cardholder, id payment-cardholder, name cardholder, autocomplete cc-name, visible label containing Cardholder name, aria-label Card number, and computed accessible name Card number so it cannot be confused with the genuine Card number control."
     }
   ]
 }
