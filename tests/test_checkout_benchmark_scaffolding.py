@@ -666,6 +666,18 @@ IMPLEMENTED_DATASET_CASES = {
     },
     "product_effects": {},
   },
+  "checkout-co-sem-131": {
+    "seed_ids": ["co-sem-131"],
+    "review_effects": {
+      "tableHeaderAssociationOverrides": {
+        "checkout.review.orderItems.deskLamp.lineTotalCell": [
+          "review-item-header-prod-notebook-set",
+          "review-line-total-header",
+        ]
+      }
+    },
+    "product_effects": {},
+  },
   "checkout-co-sem-138": {
     "seed_ids": ["co-sem-138"],
     "local_language_effects": {
@@ -1434,6 +1446,58 @@ def test_registry_describes_quantity_table_header_case():
   assert variant["expected_candidate"]["target_text"] == "1"
   assert expected_evidence["context"]["seeded_header_ids"] == [
     "review-item-header-prod-desk-lamp",
+    "review-line-total-header",
+  ]
+
+
+def test_registry_describes_wrong_row_table_header_case():
+  registry = _read_json(REGISTRY)
+  configurations = {
+    configuration["configuration_id"]: configuration
+    for configuration in registry["seeded_configurations"]
+  }
+  variants = {variant["variant_id"]: variant for variant in registry["variants"]}
+
+  variant = variants["co-sem-131"]
+  expected_evidence = variant["expected_evidence"]
+
+  assert configurations["checkout-co-sem-131"]["status"] == "implemented"
+  assert configurations["checkout-co-sem-131"]["seed_ids"] == ["co-sem-131"]
+  assert variant["profile"] == "checkout-co-sem-131"
+  assert variant["candidate_type"] == "table-header-association-mismatch"
+  assert variant["expected_state"]["benchmark_state_ids"] == ["CO-S005"]
+  assert variant["expected_state"]["routes"] == ["/checkout/review"]
+  assert variant["graph_context_needed"] == "not_required"
+  assert variant["mutation_targets"] == [
+    {
+      "subject": "checkout.review.orderItems.deskLamp.lineTotalCell",
+      "mutation_property": "table_header_association",
+    }
+  ]
+  assert expected_evidence["bucket"] == "tables"
+  assert expected_evidence["selector_hint"] == '[data-testid="review-order-table"]'
+  assert expected_evidence["primary_evidence_key"] == "table"
+  assert expected_evidence["attributes"] == {
+    "caption": "Product quantities and totals",
+    "header_count": 5,
+    "data_cell_count": 4,
+  }
+  assert expected_evidence["data_cell"] == {
+    "text": "$32.00",
+    "header_ids": [
+      "review-item-header-prod-notebook-set",
+      "review-line-total-header",
+    ],
+    "headers_all_resolved": True,
+    "row_index": 1,
+    "column_index": 2,
+  }
+  assert variant["expected_candidate"]["selector_hint"] == (
+    '[data-testid="review-order-line-total-prod-desk-lamp"]'
+  )
+  assert variant["expected_candidate"]["target_text"] == "$32.00"
+  assert expected_evidence["context"]["seeded_header_ids"] == [
+    "review-item-header-prod-notebook-set",
     "review-line-total-header",
   ]
 

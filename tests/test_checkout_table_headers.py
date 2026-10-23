@@ -42,6 +42,9 @@ SEEDED_LINE_TOTAL_HEADERS = (
 SEEDED_QUANTITY_HEADERS = (
   "review-item-header-prod-desk-lamp review-line-total-header"
 )
+NOTEBOOK_ROW_LINE_TOTAL_HEADERS = (
+  "review-item-header-prod-notebook-set review-line-total-header"
+)
 
 
 def _find_free_port() -> int:
@@ -135,7 +138,17 @@ async def _fill_testid_values(page, values: dict[str, str]) -> None:
     await page.locator(f'[data-testid="{test_id}"]').fill(value)
 
 
-async def _complete_checkout_to_review(page) -> None:
+async def _complete_checkout_to_review(page, *, add_notebook_set: bool = False) -> None:
+  if add_notebook_set:
+    await page.locator('[data-testid="product-add-prod-notebook-set"]').click()
+    assert (
+      (
+        await page.locator(
+          '[data-testid="product-quantity-prod-notebook-set"]'
+        ).text_content()
+      )
+      or ""
+    ).strip() == "In cart: 1 item"
   await page.get_by_role("link", name="Cart").click()
   await page.wait_for_url("**/cart")
   await page.locator('[data-testid="continue-to-address"]').click()
@@ -173,6 +186,20 @@ async def _review_table_snapshot(page) -> dict[str, object]:
         lineTotalText: text('[data-testid="review-order-line-total-prod-desk-lamp"]'),
         lineTotalHeaders: attr('[data-testid="review-order-line-total-prod-desk-lamp"]', 'headers'),
         lineTotalAssociatedHeaders: headerTexts(attr('[data-testid="review-order-line-total-prod-desk-lamp"]', 'headers')),
+        rows: Array.from(table.querySelectorAll('tbody tr')).map((row) => {
+          const rowHeader = row.querySelector('th[scope="row"]');
+          const cells = row.querySelectorAll('td');
+          return {
+            rowTestId: row.getAttribute('data-testid'),
+            rowHeaderId: rowHeader.id,
+            rowHeaderText: rowHeader.textContent.trim(),
+            rowHeaderScope: rowHeader.getAttribute('scope'),
+            quantityText: cells[0].textContent.trim(),
+            quantityHeaders: cells[0].getAttribute('headers'),
+            lineTotalText: cells[1].textContent.trim(),
+            lineTotalHeaders: cells[1].getAttribute('headers'),
+          };
+        }),
       };
     }"""
   )
@@ -234,3 +261,57 @@ def test_co_sem_075_changes_only_quantity_header_association():
     assert snapshot["lineTotalAssociatedHeaders"] == ["Desk lamp", "Line total"]
 
   asyncio.run(_with_checkout_page(run, profile="checkout-co-sem-075"))
+
+
+@pytest.mark.parametrize(
+  ("profile", "expected_desk_lamp_line_total_headers"),
+  [
+    (None, BASELINE_LINE_TOTAL_HEADERS),
+    ("checkout-co-sem-131", NOTEBOOK_ROW_LINE_TOTAL_HEADERS),
+  ],
+)
+def test_co_sem_131_changes_only_desk_lamp_line_total_row_header(
+  profile,
+  expected_desk_lamp_line_total_headers,
+):
+  async def run(page):
+    await _complete_checkout_to_review(page, add_notebook_set=True)
+    snapshot = await _review_table_snapshot(page)
+
+    assert page.url.endswith("/checkout/review")
+    assert await page.title() == "Review | Brightlane Checkout"
+    assert ((await page.locator("h1").text_content()) or "").strip() == "Review"
+    assert snapshot["caption"] == "Product quantities and totals"
+    assert snapshot["rowCount"] == 2
+    assert snapshot["columnCount"] == 3
+    assert snapshot["columnHeaders"] == [
+      {"id": "review-item-header", "text": "Item", "scope": "col"},
+      {"id": "review-quantity-header", "text": "Quantity", "scope": "col"},
+      {"id": "review-line-total-header", "text": "Line total", "scope": "col"},
+    ]
+    assert snapshot["rows"] == [
+      {
+        "rowTestId": "review-order-item-prod-desk-lamp",
+        "rowHeaderId": "review-item-header-prod-desk-lamp",
+        "rowHeaderText": "Desk lamp",
+        "rowHeaderScope": "row",
+        "quantityText": "1",
+        "quantityHeaders": BASELINE_QUANTITY_HEADERS,
+        "lineTotalText": "$32.00",
+        "lineTotalHeaders": expected_desk_lamp_line_total_headers,
+      },
+      {
+        "rowTestId": "review-order-item-prod-notebook-set",
+        "rowHeaderId": "review-item-header-prod-notebook-set",
+        "rowHeaderText": "Notebook set",
+        "rowHeaderScope": "row",
+        "quantityText": "1",
+        "quantityHeaders": (
+          "review-item-header-prod-notebook-set review-quantity-header"
+        ),
+        "lineTotalText": "$18.00",
+        "lineTotalHeaders": NOTEBOOK_ROW_LINE_TOTAL_HEADERS,
+      },
+    ]
+
+  asyncio.run(_with_checkout_page(run, profile=profile))

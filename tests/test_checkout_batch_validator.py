@@ -68,6 +68,7 @@ def test_scoreable_profiles_come_from_benchmark_registry():
     "checkout-co-sem-124",
     "checkout-co-sem-125",
     "checkout-co-sem-127",
+    "checkout-co-sem-131",
     "checkout-co-sem-138",
   }
   assert set(profiles) == expected_profiles

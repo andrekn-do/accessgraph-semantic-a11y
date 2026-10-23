@@ -18,6 +18,12 @@ const TABLE_HEADER_ASSOCIATION_OVERRIDES_BY_SEED = Object.freeze({
       "review-line-total-header",
     ]),
   }),
+  [CHECKOUT_BENCHMARK_SEEDS.reviewDeskLampLineTotalNotebookSetRowHeader]: Object.freeze({
+    [CHECKOUT_REVIEW_TABLE_TARGETS.deskLampLineTotalCell]: Object.freeze([
+      "review-item-header-prod-notebook-set",
+      "review-line-total-header",
+    ]),
+  }),
 });
 
 export function resolveReviewEffects(activeSeeds = []) {

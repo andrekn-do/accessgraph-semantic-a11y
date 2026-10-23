@@ -89,6 +89,9 @@ DESK_CATEGORY_PANEL_SELECTOR = '[data-testid="product-category-panel-desk-access
 OFFICE_CATEGORY_PANEL_SELECTOR = '[data-testid="product-category-panel-office-supplies"]'
 OFFICE_CATEGORY_BENCHMARK_STATE_ID = "CO-S012"
 OFFICE_CATEGORY_FOCUSED_STATE = "products_office_supplies"
+TWO_ITEM_REVIEW_PROFILE = "checkout-co-sem-131"
+NOTEBOOK_SET_ADD_SELECTOR = '[data-testid="product-add-prod-notebook-set"]'
+NOTEBOOK_SET_QUANTITY_SELECTOR = '[data-testid="product-quantity-prod-notebook-set"]'
 INVALID_ADDRESS_SUBMIT_SCENARIOS = {
   "checkout-co-sem-076": {
     "empty_test_id": "address-email",
@@ -190,6 +193,10 @@ def _requires_shipping_information_dialog_capture(profile: str | None) -> bool:
 
 def _requires_office_category_capture(profile: str | None) -> bool:
   return profile == OFFICE_CATEGORY_CAPTURE_PROFILE
+
+
+def _requires_two_item_review(profile: str | None) -> bool:
+  return profile == TWO_ITEM_REVIEW_PROFILE
 
 
 def _invalid_address_submit_scenario(profile: str | None) -> dict[str, object] | None:
@@ -578,6 +585,33 @@ async def _assert_review_clean_baseline(page: Page) -> None:
     "button",
     "Place order",
     "Review route should expose the final order action by name",
+  )
+
+
+async def _assert_two_item_review_ready(page: Page) -> None:
+  await _assert_text(
+    page,
+    '#review-item-header-prod-desk-lamp',
+    "Desk lamp",
+    "Two-item Review should retain the Desk lamp row",
+  )
+  await _assert_text(
+    page,
+    '#review-item-header-prod-notebook-set',
+    "Notebook set",
+    "Two-item Review should include the Notebook set row",
+  )
+  await _assert_text(
+    page,
+    '[data-testid="review-order-line-total-prod-desk-lamp"]',
+    "$32.00",
+    "Desk lamp line total should remain unchanged",
+  )
+  await _assert_text(
+    page,
+    '[data-testid="review-order-line-total-prod-notebook-set"]',
+    "$18.00",
+    "Notebook set line total should reflect one added item",
   )
 
 
@@ -1166,6 +1200,7 @@ async def _run_capture(
 
     cart_parent_state = "products"
     cart_action_path = ["Products", "Cart"]
+    checkout_action_path = ["Products", "Cart"]
     if _requires_office_category_capture(profile):
       activate_office_trigger = await _capture_click_trigger(
         page,
@@ -1240,6 +1275,23 @@ async def _run_capture(
       cart_parent_state = "products_spanish"
       cart_action_path = ["Products", "Spanish language", "Cart"]
 
+    if _requires_two_item_review(profile):
+      await page.locator(NOTEBOOK_SET_ADD_SELECTOR).click()
+      await _assert_text(
+        page,
+        NOTEBOOK_SET_QUANTITY_SELECTOR,
+        "In cart: 1 item",
+        "Notebook set should be added once before checkout",
+      )
+      await _assert_text(
+        page,
+        '[data-testid="cart-summary-count"]',
+        "2 items",
+        "Two-item Review acquisition should have two cart items",
+      )
+      cart_action_path = ["Products", "Add Notebook set", "Cart"]
+      checkout_action_path = ["Products", "Add Notebook set", "Cart"]
+
     open_cart_trigger = await _capture_click_trigger(page, '[data-testid="nav-cart"]')
     await page.locator('[data-testid="nav-cart"]').click()
     await page.wait_for_url("**/cart")
@@ -1291,7 +1343,7 @@ async def _run_capture(
       recorder,
       benchmark_state_id="CO-S003",
       focused_state_name="address",
-      action_path=["Products", "Cart", "Address"],
+      action_path=[*checkout_action_path, "Address"],
       key_validated_selectors=[
         '[data-testid="address-form"]',
         '[data-testid="address-street"]',
@@ -1335,7 +1387,7 @@ async def _run_capture(
       recorder,
       benchmark_state_id="CO-S004",
       focused_state_name="payment",
-      action_path=["Products", "Cart", "Address", "Payment"],
+      action_path=[*checkout_action_path, "Address", "Payment"],
       key_validated_selectors=[
         '[data-testid="payment-form"]',
         '[data-testid="payment-card-number"]',
@@ -1372,6 +1424,8 @@ async def _run_capture(
     await page.locator('[data-testid="continue-to-review"]').click()
     await page.wait_for_url("**/checkout/review")
     await _assert_review_workflow_ready(page)
+    if _requires_two_item_review(profile):
+      await _assert_two_item_review_ready(page)
     if should_assert_clean_baseline:
       await _assert_review_clean_baseline(page)
     await _capture_state(
@@ -1379,7 +1433,7 @@ async def _run_capture(
       recorder,
       benchmark_state_id="CO-S005",
       focused_state_name="review",
-      action_path=["Products", "Cart", "Address", "Payment", "Review"],
+      action_path=[*checkout_action_path, "Address", "Payment", "Review"],
       key_validated_selectors=[
         '[data-testid="review-shipping-summary"]',
         '[data-testid="review-payment-summary"]',

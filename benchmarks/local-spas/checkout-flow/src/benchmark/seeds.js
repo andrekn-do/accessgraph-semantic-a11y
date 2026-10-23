@@ -81,6 +81,7 @@ export const CHECKOUT_BENCHMARK_SEEDS = Object.freeze({
   addressStreetAutocompleteBillingContext: "co-sem-124",
   paymentExpiryAutocompleteSecurityCode: "co-sem-125",
   cartProgressCurrentAddress: "co-sem-127",
+  reviewDeskLampLineTotalNotebookSetRowHeader: "co-sem-131",
   shippingInformationBodySpanishLocalLangEnglish: "co-sem-138",
 });
 
