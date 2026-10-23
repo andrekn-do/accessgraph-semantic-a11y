@@ -21,6 +21,7 @@ import { resolveProductsEffects } from "../benchmark/effects/productsEffects.js"
 import {
   CHECKOUT_WIDGET_TARGETS,
   getWidgetAccessibleNameOverride,
+  getWidgetContentBindingOverride,
   getWidgetTextOverride,
 } from "../benchmark/effects/widgetEffects.js";
 import { ProductCard } from "./ProductCard.jsx";
@@ -219,10 +220,18 @@ export function ProductList({
         </div>
 
         {PRODUCT_CATEGORY_TABS.map((category) => {
-          const categoryCopy = categoryCopyById[category.id] ?? {};
+          const widgetTargetId = PRODUCT_CATEGORY_WIDGET_TARGETS[category.id];
+          const contentCategoryId =
+            getWidgetContentBindingOverride(widgetEffects, widgetTargetId) ??
+            category.id;
+          const contentCategory =
+            PRODUCT_CATEGORY_TABS.find(
+              (candidate) => candidate.id === contentCategoryId,
+            ) ?? category;
+          const categoryCopy = categoryCopyById[contentCategory.id] ?? {};
           const isSelected = category.id === selectedCategoryId;
           const categoryProducts = PRODUCTS.filter((product) =>
-            category.productIds.includes(product.id),
+            contentCategory.productIds.includes(product.id),
           );
 
           return (
@@ -236,7 +245,7 @@ export function ProductList({
               hidden={!isSelected}
               data-testid={`product-category-panel-${category.id}`}
             >
-              <p>{categoryCopy.description ?? category.description}</p>
+              <p>{categoryCopy.description ?? contentCategory.description}</p>
               <ul>
                 {categoryProducts.map((product) => (
                   <li key={product.id}>

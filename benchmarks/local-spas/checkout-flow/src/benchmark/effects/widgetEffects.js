@@ -25,8 +25,17 @@ const WIDGET_ACCESSIBLE_NAME_OVERRIDES_BY_SEED = Object.freeze({
     }),
 });
 
+const WIDGET_CONTENT_BINDING_OVERRIDES_BY_SEED = Object.freeze({
+  [CHECKOUT_BENCHMARK_SEEDS.deskAccessoriesTabContentOfficeSupplies]:
+    Object.freeze({
+      [CHECKOUT_WIDGET_TARGETS.productsDeskAccessoriesCategoryTab]:
+        "office-supplies",
+    }),
+});
+
 export function resolveWidgetEffects(activeSeeds = []) {
   const widgetAccessibleNameOverrides = {};
+  const widgetContentBindingOverrides = {};
   const widgetTextOverrides = {};
 
   for (const seedId of activeSeeds) {
@@ -40,10 +49,17 @@ export function resolveWidgetEffects(activeSeeds = []) {
     if (textOverrides) {
       Object.assign(widgetTextOverrides, textOverrides);
     }
+
+    const contentBindingOverrides =
+      WIDGET_CONTENT_BINDING_OVERRIDES_BY_SEED[seedId];
+    if (contentBindingOverrides) {
+      Object.assign(widgetContentBindingOverrides, contentBindingOverrides);
+    }
   }
 
   if (
     Object.keys(widgetAccessibleNameOverrides).length === 0 &&
+    Object.keys(widgetContentBindingOverrides).length === 0 &&
     Object.keys(widgetTextOverrides).length === 0
   ) {
     return Object.freeze({});
@@ -54,6 +70,12 @@ export function resolveWidgetEffects(activeSeeds = []) {
   if (Object.keys(widgetAccessibleNameOverrides).length > 0) {
     effects.widgetAccessibleNameOverrides = Object.freeze(
       widgetAccessibleNameOverrides,
+    );
+  }
+
+  if (Object.keys(widgetContentBindingOverrides).length > 0) {
+    effects.widgetContentBindingOverrides = Object.freeze(
+      widgetContentBindingOverrides,
     );
   }
 
@@ -73,4 +95,10 @@ export function getWidgetAccessibleNameOverride(widgetEffects, targetId) {
 export function getWidgetTextOverride(widgetEffects, targetId) {
   const widgetTextOverrides = widgetEffects?.widgetTextOverrides ?? {};
   return widgetTextOverrides[targetId] ?? undefined;
+}
+
+export function getWidgetContentBindingOverride(widgetEffects, targetId) {
+  const widgetContentBindingOverrides =
+    widgetEffects?.widgetContentBindingOverrides ?? {};
+  return widgetContentBindingOverrides[targetId] ?? undefined;
 }

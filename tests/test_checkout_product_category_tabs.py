@@ -628,6 +628,102 @@ def test_checkout_widget_label_case_updates_category_tab_label_only():
     )
 
 
+def test_checkout_widget_content_binding_case_preserves_tab_semantics():
+  async def run(page):
+    origin = await page.evaluate("window.location.origin")
+    await page.goto(f"{origin}/products", wait_until="domcontentloaded")
+
+    tablist = page.get_by_role("tablist", name="Product categories")
+    desk_tab = page.locator(
+      '[data-testid="product-category-tab-desk-accessories"]'
+    )
+    office_tab = page.locator(
+      '[data-testid="product-category-tab-office-supplies"]'
+    )
+    desk_panel = page.locator("#desk-accessories-panel")
+    office_panel = page.locator("#office-supplies-panel")
+
+    assert page.url.endswith("/products")
+    assert await page.title() == "Products | Brightlane Checkout"
+    assert await page.locator("h1", has_text="Products").is_visible()
+    assert await tablist.is_visible()
+
+    assert ((await desk_tab.text_content()) or "").strip() == "Desk accessories"
+    assert await page.get_by_role("tab", name="Desk accessories").is_visible()
+    assert await desk_tab.get_attribute("role") == "tab"
+    assert await desk_tab.get_attribute("id") == "desk-accessories-tab"
+    assert await desk_tab.get_attribute("aria-controls") == (
+      "desk-accessories-panel"
+    )
+    assert await desk_tab.get_attribute("aria-label") is None
+
+    assert ((await office_tab.text_content()) or "").strip() == "Office supplies"
+    assert await page.get_by_role("tab", name="Office supplies").is_visible()
+    assert await office_tab.get_attribute("role") == "tab"
+    assert await office_tab.get_attribute("id") == "office-supplies-tab"
+    assert await office_tab.get_attribute("aria-controls") == (
+      "office-supplies-panel"
+    )
+    assert await office_tab.get_attribute("aria-label") is None
+
+    await _assert_tab_state(
+      page,
+      selected_tab_id="desk-accessories-tab",
+      inactive_tab_id="office-supplies-tab",
+    )
+    assert await desk_panel.get_attribute("role") == "tabpanel"
+    assert await desk_panel.get_attribute("aria-labelledby") == (
+      "desk-accessories-tab"
+    )
+    assert await desk_panel.is_visible()
+    desk_panel_text = (await desk_panel.text_content()) or ""
+    assert "Everyday supplies for notes and planning." in desk_panel_text
+    assert "Notebook set" in desk_panel_text
+    assert "Desk lamp" not in desk_panel_text
+    assert "Cable organizer" not in desk_panel_text
+
+    assert await office_panel.get_attribute("role") == "tabpanel"
+    assert await office_panel.get_attribute("aria-labelledby") == (
+      "office-supplies-tab"
+    )
+    assert not await office_panel.is_visible()
+    office_panel_text = (await office_panel.text_content()) or ""
+    assert "Everyday supplies for notes and planning." in office_panel_text
+    assert "Notebook set" in office_panel_text
+
+    for product_id in (
+      "prod-desk-lamp",
+      "prod-notebook-set",
+      "prod-cable-organizer",
+    ):
+      product = page.locator(f'[data-testid="product-{product_id}"]')
+      assert await product.is_visible()
+
+    await desk_tab.focus()
+    await page.keyboard.press("ArrowRight")
+    await _assert_active_element(page, "office-supplies-tab")
+    await _assert_tab_state(
+      page,
+      selected_tab_id="office-supplies-tab",
+      inactive_tab_id="desk-accessories-tab",
+    )
+    assert not await desk_panel.is_visible()
+    assert await office_panel.is_visible()
+    assert "Notebook set" in ((await office_panel.text_content()) or "")
+
+    await page.keyboard.press("ArrowLeft")
+    await _assert_active_element(page, "desk-accessories-tab")
+    await _assert_tab_state(
+      page,
+      selected_tab_id="desk-accessories-tab",
+      inactive_tab_id="office-supplies-tab",
+    )
+    assert await desk_panel.is_visible()
+    assert "Notebook set" in ((await desk_panel.text_content()) or "")
+
+  asyncio.run(_with_checkout_page(run, profile="checkout-co-sem-113"))
+
+
 def test_checkout_form_label_case_swaps_payment_labels_only():
   async def assert_payment_labels(page, expected_labels: dict[str, str]):
     await _complete_checkout_to_payment(page)

@@ -593,6 +593,15 @@ IMPLEMENTED_DATASET_CASES = {
     },
     "product_effects": {},
   },
+  "checkout-co-sem-113": {
+    "seed_ids": ["co-sem-113"],
+    "product_effects": {},
+    "widget_effects": {
+      "widgetContentBindingOverrides": {
+        "checkout.products.categoryTabs.deskAccessories": "office-supplies"
+      }
+    },
+  },
   "checkout-co-sem-116": {
     "seed_ids": ["co-sem-116"],
     "landmark_effects": {
@@ -1403,6 +1412,55 @@ def test_registry_describes_cardholder_accessible_name_case():
     "label": "Cardholder name",
   }
   assert "payment-cardNumber" in expected_evidence["context"]["purpose_evidence"]
+
+
+def test_registry_describes_correct_tab_label_with_wrong_controlled_content_case():
+  registry = _read_json(REGISTRY)
+  configurations = {
+    configuration["configuration_id"]: configuration
+    for configuration in registry["seeded_configurations"]
+  }
+  variants = {variant["variant_id"]: variant for variant in registry["variants"]}
+
+  variant = variants["co-sem-113"]
+  expected_evidence = variant["expected_evidence"]
+
+  assert configurations["checkout-co-sem-113"]["status"] == "implemented"
+  assert configurations["checkout-co-sem-113"]["seed_ids"] == ["co-sem-113"]
+  assert variant["profile"] == "checkout-co-sem-113"
+  assert variant["candidate_type"] == "widget-label-purpose-mismatch"
+  assert variant["expected_state"] == {
+    "benchmark_state_ids": ["CO-S001"],
+    "routes": ["/products"],
+  }
+  assert variant["graph_context_needed"] == "not_required"
+  assert variant["mutation_targets"] == [
+    {
+      "subject": "checkout.products.categoryTabs.deskAccessories",
+      "mutation_property": "controlled_content",
+    }
+  ]
+  assert expected_evidence["bucket"] == "buttons"
+  assert expected_evidence["selector_hint"] == (
+    '[data-testid="product-category-tab-desk-accessories"]'
+  )
+  assert expected_evidence["attributes"] == {
+    "tag": "button",
+    "role": "tab",
+    "text": "Desk accessories",
+    "accessible_name": "Desk accessories",
+    "aria_controls": "desk-accessories-panel",
+    "aria_selected": "true",
+  }
+  assert expected_evidence["context"] == {
+    "controlled_panel": "desk-accessories-panel",
+    "controlled_panel_content": (
+      "Everyday supplies for notes and planning.Notebook set"
+    ),
+    "controlled_panel_visible": True,
+    "tablist_name": "Product categories",
+    "data_testid": "product-category-tab-desk-accessories",
+  }
 
 
 def test_registry_describes_line_total_table_header_case():
