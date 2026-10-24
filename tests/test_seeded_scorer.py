@@ -8,6 +8,7 @@ from scripts.evaluation.score_seeded_experiment import main as scorer_script_mai
 from src.analysis.evaluation.seeded_scorer import (
   DEFAULT_REGISTRY_PATH,
   SeededScorerOptions,
+  _aria_state_peer_items,
   _route_matches,
   _state_attribute_value,
   _state_matches_expected_constraints,
@@ -499,6 +500,136 @@ def test_aria_state_peer_recovery_requires_declared_state_absence(tmp_path):
   _assert_aria_state_candidate_ids(result, ["cand_atomic_mapping"])
 
 
+def test_aria_state_peer_recovery_matches_generic_peer_state_context(tmp_path):
+  expected_peer_state = _expected_pressed_peer_state()
+  result = _score_aria_state_candidates(
+    tmp_path,
+    evidence_state_attributes={"aria_pressed": "true"},
+    expected_state_attributes={"aria_pressed": "true"},
+    expected_peer_state=expected_peer_state,
+    candidates=[
+      _aria_state_candidate(
+        "cand_pressed_mapping",
+        {"aria_pressed": "true"},
+        peer_state_items=[
+          _aria_state_peer_evidence({"aria_pressed": "false"}),
+        ],
+      ),
+    ],
+    score_run_id="score_aria_state_generic_pressed_peer",
+  )
+
+  _assert_aria_state_candidate_ids(result, ["cand_pressed_mapping"])
+
+
+def test_aria_state_peer_recovery_rejects_wrong_generic_peer_state(tmp_path):
+  result = _score_aria_state_candidates(
+    tmp_path,
+    evidence_state_attributes={"aria_pressed": "true"},
+    expected_state_attributes={"aria_pressed": "true"},
+    expected_peer_state=_expected_pressed_peer_state(),
+    candidates=[
+      _aria_state_candidate(
+        "cand_wrong_pressed_peer",
+        {"aria_pressed": "true"},
+        peer_state_items=[
+          _aria_state_peer_evidence({"aria_pressed": "true"}),
+        ],
+      ),
+    ],
+    score_run_id="score_aria_state_wrong_pressed_peer",
+  )
+
+  _assert_aria_state_candidate_ids(result, [])
+
+
+def test_aria_state_peer_recovery_rejects_missing_generic_peer(tmp_path):
+  result = _score_aria_state_candidates(
+    tmp_path,
+    evidence_state_attributes={"aria_pressed": "true"},
+    expected_state_attributes={"aria_pressed": "true"},
+    expected_peer_state=_expected_pressed_peer_state(),
+    candidates=[
+      _aria_state_candidate(
+        "cand_missing_pressed_peer",
+        {"aria_pressed": "true"},
+        peer_state_items=[],
+      ),
+    ],
+    score_run_id="score_aria_state_missing_pressed_peer",
+  )
+
+  _assert_aria_state_candidate_ids(result, [])
+
+
+def test_aria_state_peer_recovery_rejects_wrong_primary_with_matching_peer(tmp_path):
+  result = _score_aria_state_candidates(
+    tmp_path,
+    evidence_state_attributes={"aria_pressed": "true"},
+    expected_state_attributes={"aria_pressed": "true"},
+    expected_peer_state=_expected_pressed_peer_state(),
+    candidates=[
+      _aria_state_candidate(
+        "cand_wrong_pressed_primary",
+        {"aria_pressed": "false"},
+        peer_state_items=[
+          _aria_state_peer_evidence({"aria_pressed": "false"}),
+        ],
+      ),
+    ],
+    score_run_id="score_aria_state_wrong_pressed_primary",
+  )
+
+  _assert_aria_state_candidate_ids(result, [])
+
+
+def test_aria_state_generic_peer_context_is_nonconstraining_without_expectation(tmp_path):
+  result = _score_aria_state_candidates(
+    tmp_path,
+    evidence_state_attributes={"aria_pressed": "true"},
+    expected_state_attributes={"aria_pressed": "true"},
+    candidates=[
+      _aria_state_candidate(
+        "cand_pressed_without_peer_expectation",
+        {"aria_pressed": "true"},
+        peer_state_items=[
+          _aria_state_peer_evidence({"aria_pressed": "true"}),
+        ],
+      ),
+    ],
+    score_run_id="score_aria_state_pressed_without_peer_expectation",
+  )
+
+  _assert_aria_state_candidate_ids(result, ["cand_pressed_without_peer_expectation"])
+
+
+def test_aria_state_peer_lookup_deduplicates_overlapping_contexts(tmp_path):
+  peer = _aria_state_peer_evidence({})
+  candidate = _aria_state_candidate(
+    "cand_overlapping_peer_context",
+    {"aria_current": "step"},
+    peer_items=[peer],
+    peer_state_items=[peer],
+  )
+
+  assert _aria_state_peer_items(candidate) == [peer]
+
+  result = _score_aria_state_candidates(
+    tmp_path,
+    evidence_state_attributes={"aria_current": "step"},
+    expected_state_attributes={"aria_current": "step"},
+    expected_peer_state={
+      "selector_hint": '[data-testid="peer-tab"]',
+      "attributes": {"tag": "button", "text": "Peer tab"},
+      "absent_state_attributes": ["aria_current"],
+    },
+    candidates=[candidate],
+    score_run_id="score_aria_state_overlapping_peer_context",
+  )
+
+  _assert_aria_state_candidate_ids(result, ["cand_overlapping_peer_context"])
+
+
 def test_score_seeded_experiment_script_runs(tmp_path, capsys):
   run_dir = _write_run(tmp_path)
   registry_path = _write_registry(tmp_path)
@@ -847,6 +978,7 @@ def _aria_state_candidate(
   state_attributes: dict[str, object],
   *,
   peer_items: list[dict[str, object]] | None = None,
+  peer_state_items: list[dict[str, object]] | None = None,
 ) -> dict[str, object]:
   candidate = {
     "candidate_id": candidate_id,
@@ -868,13 +1000,24 @@ def _aria_state_candidate(
       }
     },
   }
+  aria_state_context = {}
   if peer_items is not None:
+    aria_state_context["current_item_context"] = {"peer_items": peer_items}
+  if peer_state_items is not None:
+    aria_state_context["peer_state_context"] = peer_state_items
+  if aria_state_context:
     candidate["evidence"]["supporting"] = {
-      "aria_state_context_v1": {
-        "current_item_context": {"peer_items": peer_items},
-      }
+      "aria_state_context_v1": aria_state_context,
     }
   return candidate
+
+
+def _expected_pressed_peer_state() -> dict[str, object]:
+  return {
+    "selector_hint": '[data-testid="peer-tab"]',
+    "attributes": {"tag": "button", "text": "Peer tab"},
+    "state_attributes": {"aria_pressed": "false"},
+  }
 
 
 def _aria_state_button_evidence(state_attributes: dict[str, object]) -> dict[str, object]:

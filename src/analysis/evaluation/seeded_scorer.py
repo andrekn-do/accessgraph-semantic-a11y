@@ -799,10 +799,35 @@ def _aria_state_peer_items(record: dict[str, Any]) -> list[dict[str, Any]]:
     if isinstance(aria_state_context.get("current_item_context"), dict)
     else {}
   )
-  peers = current_item_context.get("peer_items")
-  if not isinstance(peers, list):
-    return []
-  return [peer for peer in peers if isinstance(peer, dict)]
+  peer_sources = (
+    current_item_context.get("peer_items"),
+    aria_state_context.get("peer_state_context"),
+  )
+  peers: list[dict[str, Any]] = []
+  seen_identities: set[tuple[str, str]] = set()
+  for peer_source in peer_sources:
+    if not isinstance(peer_source, list):
+      continue
+    for peer in peer_source:
+      if not isinstance(peer, dict):
+        continue
+      identity = _aria_state_peer_identity(peer)
+      if identity and identity in seen_identities:
+        continue
+      if identity:
+        seen_identities.add(identity)
+      peers.append(peer)
+  return peers
+
+
+def _aria_state_peer_identity(peer: dict[str, Any]) -> tuple[str, str] | None:
+  element_id = str(peer.get("element_id") or "").strip()
+  if element_id:
+    return ("element_id", element_id)
+  selector = str(peer.get("selector") or "").strip()
+  if selector:
+    return ("selector", selector)
+  return None
 
 
 def _contains_matching_data_cell(
