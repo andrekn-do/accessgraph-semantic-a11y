@@ -555,6 +555,15 @@ IMPLEMENTED_DATASET_CASES = {
     },
     "product_effects": {},
   },
+  "checkout-co-sem-092": {
+    "seed_ids": ["co-sem-092"],
+    "heading_effects": {
+      "headingTextOverrides": {
+        "checkout.cart.emptyHeading": "Cart items"
+      }
+    },
+    "product_effects": {},
+  },
   "checkout-co-sem-093": {
     "seed_ids": ["co-sem-093"],
     "heading_effects": {
@@ -1206,6 +1215,7 @@ def test_checkout_subject_inventory_is_unique_and_maps_to_dom_testids():
     "checkout.products.categoryTabs.deskAccessories",
     "checkout.products.categoryTabs.officeSupplies",
     "checkout.cart.pageHeading",
+    "checkout.cart.emptyHeading",
     "checkout.payment.methodHeading",
     "checkout.cart.description",
     "checkout.cart.deliveryEstimate",
@@ -2105,6 +2115,60 @@ def test_registry_describes_premature_cart_heading_case():
   assert variant["graph_context_needed"] == "helpful_not_required"
 
 
+def test_registry_describes_conditional_empty_cart_heading_case():
+  registry = _read_json(REGISTRY)
+  configurations = {
+    configuration["configuration_id"]: configuration
+    for configuration in registry["seeded_configurations"]
+  }
+  variants = {variant["variant_id"]: variant for variant in registry["variants"]}
+
+  variant = variants["co-sem-092"]
+
+  assert configurations["checkout-co-sem-092"]["status"] == "implemented"
+  assert configurations["checkout-co-sem-092"]["seed_ids"] == ["co-sem-092"]
+  assert variant["profile"] == "checkout-co-sem-092"
+  assert variant["candidate_type"] == "heading-not-descriptive"
+  assert variant["expected_state"] == {
+    "benchmark_state_ids": ["CO-S017"],
+    "routes": ["/cart"],
+  }
+  assert variant["mutation_targets"] == [
+    {
+      "mutation_property": "visible_text",
+      "subject": "checkout.cart.emptyHeading",
+    }
+  ]
+  assert variant["expected_candidate"] == {
+    "candidate_type": "heading-not-descriptive",
+    "selection_reason": "heading_with_section_context_evidence",
+    "type": "heading-not-descriptive",
+    "selector_hint": "h2#empty-cart-heading",
+    "tag": "h2",
+    "level": 2,
+    "text": "Cart items",
+    "accessible_name": "Cart items",
+  }
+  expected_evidence = variant["expected_evidence"]
+  assert expected_evidence["bucket"] == "headings"
+  assert expected_evidence["selector_hint"] == "h2#empty-cart-heading"
+  assert expected_evidence["primary_evidence_key"] == "heading"
+  assert expected_evidence["attributes"] == {
+    "tag": "h2",
+    "text": "Cart items",
+    "level": 2,
+    "accessible_name": "Cart items",
+  }
+  assert expected_evidence["context"]["route"] == "/cart"
+  assert expected_evidence["context"]["document_title"] == (
+    "Cart | Brightlane Checkout"
+  )
+  assert "zero cart-item elements" in expected_evidence["context"][
+    "state_identity_note"
+  ]
+  assert variant["graph_context_needed"] == "helpful_not_required"
+
+
 def test_registry_describes_narrow_payment_section_heading_case():
   registry = _read_json(REGISTRY)
   configurations = {
@@ -2800,6 +2864,7 @@ def test_runner_uses_standalone_state_namespace_without_ground_truth_fields():
     "CO-S014",
     "CO-S015",
     "CO-S016",
+    "CO-S017",
   ):
     assert state_id in runner_text
 

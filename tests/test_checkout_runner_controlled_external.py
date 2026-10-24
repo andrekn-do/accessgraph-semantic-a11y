@@ -393,6 +393,20 @@ def test_delivery_estimate_wrong_result_capture_profile_membership_is_narrow():
     assert not checkout_runner._requires_delivery_estimate_result_capture(profile)
 
 
+def test_empty_cart_capture_profile_membership_is_narrow():
+  from scripts.benchmarks.checkout import runner as checkout_runner
+
+  assert checkout_runner._requires_empty_cart_capture("checkout-co-sem-092")
+  for profile in (
+    None,
+    "checkout-clean-v1",
+    "checkout-co-sem-047",
+    "checkout-co-sem-091",
+    "checkout-co-sem-093",
+  ):
+    assert not checkout_runner._requires_empty_cart_capture(profile)
+
+
 def test_gift_receipt_enabled_capture_profile_membership_is_narrow():
   from scripts.benchmarks.checkout import runner as checkout_runner
 

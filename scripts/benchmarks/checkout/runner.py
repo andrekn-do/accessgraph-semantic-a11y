@@ -80,6 +80,11 @@ SHIPPING_INFORMATION_DIALOG_SELECTOR = '[data-testid="shipping-information-dialo
 SHIPPING_INFORMATION_BODY_SELECTOR = '[data-testid="shipping-information-body"]'
 SHIPPING_INFORMATION_DIALOG_BENCHMARK_STATE_ID = "CO-S016"
 SHIPPING_INFORMATION_DIALOG_FOCUSED_STATE = "cart_shipping_information_dialog"
+EMPTY_CART_CAPTURE_PROFILE = "checkout-co-sem-092"
+EMPTY_CART_DECREMENT_SELECTOR = '[data-testid="cart-decrement-prod-desk-lamp"]'
+EMPTY_CART_HEADING_SELECTOR = "#empty-cart-heading"
+EMPTY_CART_BENCHMARK_STATE_ID = "CO-S017"
+EMPTY_CART_FOCUSED_STATE = "cart_empty"
 DELIVERY_ESTIMATE_WRONG_RESULT_BENCHMARK_STATE_ID = "CO-S009"
 DELIVERY_ESTIMATE_WRONG_RESULT_FOCUSED_STATE = "cart_delivery_estimate_shipping_dialog"
 OFFICE_CATEGORY_CAPTURE_PROFILE = "checkout-co-sem-067"
@@ -189,6 +194,10 @@ def _requires_save_cart_active_capture(profile: str | None) -> bool:
 
 def _requires_shipping_information_dialog_capture(profile: str | None) -> bool:
   return profile == SHIPPING_INFORMATION_DIALOG_PROFILE
+
+
+def _requires_empty_cart_capture(profile: str | None) -> bool:
+  return profile == EMPTY_CART_CAPTURE_PROFILE
 
 
 def _requires_office_category_capture(profile: str | None) -> bool:
@@ -1152,6 +1161,61 @@ async def _capture_shipping_information_dialog(
   await page.locator(SHIPPING_INFORMATION_DIALOG_SELECTOR).wait_for(state="detached")
 
 
+async def _capture_empty_cart(
+  page: Page,
+  recorder: FocusedRunRecorder,
+) -> None:
+  empty_cart_trigger = await _capture_click_trigger(
+    page,
+    EMPTY_CART_DECREMENT_SELECTOR,
+  )
+  await page.locator(EMPTY_CART_DECREMENT_SELECTOR).click()
+  await page.locator(EMPTY_CART_HEADING_SELECTOR).wait_for(state="visible")
+
+  if await page.locator('[data-testid^="cart-item-"]').count() != 0:
+    raise AssertionError("Empty Cart capture should contain zero cart items")
+  await _assert_visible(
+    page,
+    '[data-testid="empty-cart-continue"]',
+    "Empty Cart should offer a return to Products",
+  )
+  await _assert_text_contains(
+    page,
+    '[data-testid="route-cart"]',
+    "Add a product before continuing checkout.",
+    "Empty Cart should retain its explanatory content",
+  )
+
+  await _capture_state(
+    page,
+    recorder,
+    benchmark_state_id=EMPTY_CART_BENCHMARK_STATE_ID,
+    focused_state_name=EMPTY_CART_FOCUSED_STATE,
+    action_path=["Products", "Cart", "Decrease Desk lamp quantity"],
+    key_validated_selectors=[
+      '[data-testid="route-cart"]',
+      EMPTY_CART_HEADING_SELECTOR,
+      '[data-testid="empty-cart-continue"]',
+    ],
+    parent_focused_state_name="cart",
+    transition_text="Decrease Desk lamp quantity to zero",
+    transition_trigger=empty_cart_trigger,
+  )
+
+  await page.locator('[data-testid="empty-cart-continue"]').click()
+  await page.wait_for_url("**/products")
+  await page.locator('[data-testid="product-add-prod-desk-lamp"]').click()
+  await _assert_text(
+    page,
+    '[data-testid="cart-summary-count"]',
+    "1 item",
+    "Desk lamp should be restored before the remaining checkout workflow",
+  )
+  await page.locator('[data-testid="nav-cart"]').click()
+  await page.wait_for_url("**/cart")
+  await _assert_cart_workflow_ready(page)
+
+
 async def _run_capture(
   *,
   base_url: str,
@@ -1328,6 +1392,9 @@ async def _run_capture(
 
     if _requires_shipping_information_dialog_capture(profile):
       await _capture_shipping_information_dialog(page, recorder)
+
+    if _requires_empty_cart_capture(profile):
+      await _capture_empty_cart(page, recorder)
 
     continue_to_address_trigger = await _capture_click_trigger(
       page,

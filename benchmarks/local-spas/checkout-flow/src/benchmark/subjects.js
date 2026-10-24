@@ -88,6 +88,11 @@ export const CHECKOUT_SUBJECTS = Object.freeze({
     "",
     "Cart route h1 heading.",
   ),
+  cartEmptyHeading: subject(
+    "checkout.cart.emptyHeading",
+    "",
+    "Empty Cart state h2 heading.",
+  ),
   paymentMethodHeading: subject(
     "checkout.payment.methodHeading",
     "",

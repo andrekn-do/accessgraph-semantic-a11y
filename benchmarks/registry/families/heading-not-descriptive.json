@@ -378,6 +378,69 @@
       "validation_approach": "Run the Checkout co-sem-091 focused acquisition, inspect heading evidence on the Cart state, build heading-not-descriptive candidates, and match the Cart route h1 candidate with visible and accessible name Shipping address while the document title remains Cart, Cart remains current in checkout progress, and the Cart content remains unchanged."
     },
     {
+      "why_semantic": "Cart items describes the non-empty Cart list, but the current conditional state contains zero items and instead presents the empty-cart explanation and Browse products action. The heading is therefore stale for the actual empty Cart condition even though the route remains /cart.",
+      "expected_state": {
+        "benchmark_state_ids": [
+          "CO-S017"
+        ],
+        "routes": [
+          "/cart"
+        ]
+      },
+      "candidate_type": "heading-not-descriptive",
+      "mutation_targets": [
+        {
+          "mutation_property": "visible_text",
+          "subject": "checkout.cart.emptyHeading"
+        }
+      ],
+      "variant_id": "co-sem-092",
+      "seeded_behavior": "After the sole Desk lamp item is removed through its normal decrement control, keep the /cart route, Cart document title, Cart h1, native empty-state h2, empty-cart description, Browse products action, zero-item state, navigation, and behavior unchanged but change the empty-state h2 visible text and natural accessible name to Cart items.",
+      "expected_candidate": {
+        "candidate_type": "heading-not-descriptive",
+        "selection_reason": "heading_with_section_context_evidence",
+        "type": "heading-not-descriptive",
+        "selector_hint": "h2#empty-cart-heading",
+        "tag": "h2",
+        "level": 2,
+        "text": "Cart items",
+        "accessible_name": "Cart items"
+      },
+      "baseline_behavior": "After the sole Desk lamp item is removed through its normal decrement control, the /cart route keeps its Cart h1 and renders a native empty-state h2 whose visible text and computed accessible name are Your cart is empty above the empty-cart explanation and Browse products action.",
+      "risk_subjectivity": "low",
+      "profile": "checkout-co-sem-092",
+      "expected_human_judgment": "violation",
+      "graph_context_needed": "helpful_not_required",
+      "expected_evidence": {
+        "selector_hint": "h2#empty-cart-heading",
+        "attributes": {
+          "tag": "h2",
+          "text": "Cart items",
+          "level": 2,
+          "accessible_name": "Cart items"
+        },
+        "bucket": "headings",
+        "primary_evidence_key": "heading",
+        "context": {
+          "route": "/cart",
+          "document_title": "Cart | Brightlane Checkout",
+          "outline_context": "h1 Cart, h2 Cart items",
+          "current_state_purpose_evidence": "Review cart items and quantity controls; Add a product before continuing checkout; Browse products; no Cart item list is present.",
+          "incoming_transition_evidence": "Non-empty Cart state -> activate Decrease Desk lamp quantity at quantity one -> empty Cart state.",
+          "state_identity_note": "The final state remains /cart but contains zero cart-item elements and the empty-cart description and Browse products action, distinguishing this conditional h2 from the Cart route h1 and the non-empty Cart items h2."
+        }
+      },
+      "app": "checkout-flow",
+      "workflow_state": "CO-S017 /cart Empty cart",
+      "wcag_wai_basis": [
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/headings-and-labels",
+          "criterion": "2.4.6 Headings and Labels"
+        }
+      ],
+      "validation_approach": "Run the Checkout co-sem-092 focused acquisition, remove the sole Desk lamp item through the normal decrement control, inspect heading and empty-state evidence on CO-S017, build heading-not-descriptive candidates, and recover the h2#empty-cart-heading candidate with visible and accessible name Cart items while the route, Cart title and h1, zero-item state, empty explanation, Browse products action, and transition evidence remain unchanged."
+    },
+    {
       "why_semantic": "Card number names only one child field, but the section contains the complete payment method form: Cardholder name, Card number, Expiry, and Security code. The heading therefore misrepresents the broader section purpose.",
       "expected_state": {
         "benchmark_state_ids": [

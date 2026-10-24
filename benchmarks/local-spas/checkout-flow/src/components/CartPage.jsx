@@ -28,6 +28,7 @@ export function CartPage({
   ariaStateEffects = {},
   cartItems,
   cartEffects = {},
+  headingEffects = {},
   landmarkEffects = {},
   localLanguageEffects = {},
   onIncrement,
@@ -164,6 +165,7 @@ export function CartPage({
     return (
       <EmptyCart
         copy={cartContent.emptyCart ?? {}}
+        headingEffects={headingEffects}
         onContinueShopping={onContinueShopping}
       />
     );

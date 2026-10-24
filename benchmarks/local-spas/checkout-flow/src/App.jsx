@@ -401,6 +401,7 @@ export default function App() {
             ariaStateEffects={ariaStateEffects}
             cartItems={cartItems}
             cartEffects={cartEffects}
+            headingEffects={headingEffects}
             landmarkEffects={landmarkEffects}
             localLanguageEffects={localLanguageEffects}
             onIncrement={handleIncrementProduct}

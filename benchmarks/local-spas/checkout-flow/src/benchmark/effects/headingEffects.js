@@ -3,6 +3,7 @@ import { CHECKOUT_BENCHMARK_SEEDS } from "../seeds.js";
 export const CHECKOUT_HEADING_TARGETS = Object.freeze({
   productsPageHeading: "checkout.products.pageHeading",
   cartPageHeading: "checkout.cart.pageHeading",
+  cartEmptyHeading: "checkout.cart.emptyHeading",
   productsFeaturedProductsHeading:
     "checkout.products.featuredProductsHeading",
   paymentMethodHeading: "checkout.payment.methodHeading",
@@ -26,6 +27,9 @@ const HEADING_TEXT_OVERRIDES_BY_SEED = Object.freeze({
   }),
   [CHECKOUT_BENCHMARK_SEEDS.cartPageHeadingShippingAddress]: Object.freeze({
     [CHECKOUT_HEADING_TARGETS.cartPageHeading]: "Shipping address",
+  }),
+  [CHECKOUT_BENCHMARK_SEEDS.cartEmptyHeadingCartItems]: Object.freeze({
+    [CHECKOUT_HEADING_TARGETS.cartEmptyHeading]: "Cart items",
   }),
   [CHECKOUT_BENCHMARK_SEEDS.paymentMethodHeadingCardNumber]: Object.freeze({
     [CHECKOUT_HEADING_TARGETS.paymentMethodHeading]: "Card number",

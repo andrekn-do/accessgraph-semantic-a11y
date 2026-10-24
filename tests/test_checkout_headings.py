@@ -30,6 +30,12 @@ CART_HEADING_BASELINE_PROFILES = (
   "checkout-clean-v1",
   "checkout-unknown-profile",
   "checkout-co-sem-095",
+  "checkout-co-sem-092",
+)
+EMPTY_CART_HEADING_BASELINE_PROFILES = (
+  None,
+  "checkout-clean-v1",
+  "checkout-co-sem-095",
 )
 PRODUCTS_PAGE_HEADING_CASES = {
   "checkout-co-sem-041": "Payment details",
@@ -384,6 +390,59 @@ async def _assert_cart_heading_state(page, *, expected_h1: str) -> None:
   ).strip() == "1"
 
 
+async def _assert_empty_cart_heading_state(page, *, expected_h2: str) -> None:
+  await _open_cart(page)
+  await page.locator('[data-testid="cart-decrement-prod-desk-lamp"]').click()
+  await page.locator("#empty-cart-heading").wait_for(state="visible")
+
+  route = page.locator('[data-testid="route-cart"]')
+  empty_section = page.locator(
+    'section[aria-labelledby="empty-cart-heading"]'
+  )
+  h1 = page.locator("main h1")
+  h2 = page.locator("#empty-cart-heading")
+
+  assert page.url.endswith("/cart")
+  assert await page.title() == CART_TITLE
+  assert (await h1.text_content() or "").strip() == "Cart"
+  assert (await h2.text_content() or "").strip() == expected_h2
+  assert await h2.evaluate("node => node.tagName.toLowerCase()") == "h2"
+  assert await h2.get_attribute("id") == "empty-cart-heading"
+  assert await h2.get_attribute("role") is None
+  assert await h2.get_attribute("aria-label") is None
+  assert await h2.get_attribute("aria-labelledby") is None
+  assert await empty_section.get_attribute("aria-labelledby") == (
+    "empty-cart-heading"
+  )
+  assert await page.get_by_role(
+    "heading",
+    level=2,
+    name=expected_h2,
+    exact=True,
+  ).is_visible()
+  assert await page.get_by_role(
+    "region",
+    name=expected_h2,
+    exact=True,
+  ).is_visible()
+  assert await route.get_by_text(
+    "Add a product before continuing checkout.",
+    exact=True,
+  ).is_visible()
+  assert await route.get_by_role(
+    "button",
+    name="Browse products",
+    exact=True,
+  ).is_visible()
+  assert await page.locator('[data-testid^="cart-item-"]').count() == 0
+  assert await page.locator('[data-testid="cart-list"]').count() == 0
+  assert await page.locator('[data-testid="continue-to-address"]').count() == 0
+  assert await page.locator("main h1, main h2").all_text_contents() == [
+    "Cart",
+    expected_h2,
+  ]
+
+
 def test_checkout_products_page_heading_baseline_profiles():
   for profile in HEADING_BASELINE_PROFILES:
     asyncio.run(
@@ -430,6 +489,19 @@ def test_checkout_payment_method_heading_baseline_profiles():
         lambda page: _assert_payment_method_heading_state(
           page,
           expected_h2="Payment method",
+        ),
+        profile=profile,
+      )
+    )
+
+
+def test_checkout_empty_cart_heading_baseline_profiles():
+  for profile in EMPTY_CART_HEADING_BASELINE_PROFILES:
+    asyncio.run(
+      _with_checkout_page(
+        lambda page: _assert_empty_cart_heading_state(
+          page,
+          expected_h2="Your cart is empty",
         ),
         profile=profile,
       )
@@ -517,3 +589,19 @@ def test_checkout_payment_method_heading_case_updates_h2_only():
         profile=profile,
       )
     )
+
+
+def test_checkout_empty_cart_heading_case_updates_conditional_h2_only():
+  async def assert_seeded_heading(page):
+    await _assert_empty_cart_heading_state(page, expected_h2="Cart items")
+    assert await page.locator(
+      "#empty-cart-heading",
+      has_text="Your cart is empty",
+    ).count() == 0
+
+  asyncio.run(
+    _with_checkout_page(
+      assert_seeded_heading,
+      profile="checkout-co-sem-092",
+    )
+  )
