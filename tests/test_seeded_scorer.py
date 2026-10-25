@@ -129,6 +129,191 @@ def test_legacy_single_expected_evidence_non_match_does_not_recover(tmp_path):
   assert seed_result["candidate_status"] == "candidate_missing"
 
 
+def test_destination_expectations_match_same_observed_destination(tmp_path):
+  result = _score_destination_candidates(
+    tmp_path,
+    candidates=[
+      _destination_candidate(
+        "cand_place_order",
+        selector="button#place-order",
+        accessible_name="Place order",
+        destination_route="/cart",
+        destination_heading="Cart",
+      )
+    ],
+    destination_route="/cart",
+    destination_heading="Cart",
+    score_run_id="destination_match",
+  )
+
+  _assert_destination_candidate_ids(result, ["cand_place_order"])
+
+
+def test_destination_expectations_reject_wrong_route(tmp_path):
+  result = _score_destination_candidates(
+    tmp_path,
+    candidates=[
+      _destination_candidate(
+        "cand_place_order",
+        selector="button#place-order",
+        accessible_name="Place order",
+        destination_route="/checkout/payment",
+        destination_heading="Cart",
+      )
+    ],
+    destination_route="/cart",
+    destination_heading="Cart",
+    score_run_id="destination_wrong_route",
+  )
+
+  _assert_destination_candidate_ids(result, [])
+
+
+def test_destination_expectations_reject_missing_destination(tmp_path):
+  result = _score_destination_candidates(
+    tmp_path,
+    candidates=[
+      _destination_candidate(
+        "cand_place_order",
+        selector="button#place-order",
+        accessible_name="Place order",
+      )
+    ],
+    destination_route="/cart",
+    destination_heading="Cart",
+    score_run_id="destination_missing",
+  )
+
+  _assert_destination_candidate_ids(result, [])
+
+
+def test_destination_expectations_remain_conjunctive_with_source_identity(tmp_path):
+  result = _score_destination_candidates(
+    tmp_path,
+    candidates=[
+      _destination_candidate(
+        "cand_cancel_order",
+        selector="button#cancel-order",
+        accessible_name="Cancel order",
+        destination_route="/cart",
+        destination_heading="Cart",
+      )
+    ],
+    destination_route="/cart",
+    destination_heading="Cart",
+    score_run_id="destination_wrong_source",
+  )
+
+  _assert_destination_candidate_ids(result, [])
+
+
+def test_destination_expectations_require_all_constraints_on_same_destination(tmp_path):
+  result = _score_destination_candidates(
+    tmp_path,
+    candidates=[
+      _destination_candidate(
+        "cand_place_order",
+        selector="button#place-order",
+        accessible_name="Place order",
+        destination_route="/cart",
+        destination_heading="Payment",
+      )
+    ],
+    destination_route="/cart",
+    destination_heading="Cart",
+    score_run_id="destination_wrong_heading",
+  )
+
+  _assert_destination_candidate_ids(result, [])
+
+
+def test_destination_constraints_do_not_match_across_different_destinations(tmp_path):
+  result = _score_destination_candidates(
+    tmp_path,
+    candidates=[
+      _destination_candidate(
+        "cand_place_order",
+        selector="button#place-order",
+        accessible_name="Place order",
+        destination_route="/cart",
+        destination_heading="Payment",
+        additional_destinations=[("/checkout/payment", "Cart")],
+      )
+    ],
+    destination_route="/cart",
+    destination_heading="Cart",
+    score_run_id="destination_split_constraints",
+  )
+
+  _assert_destination_candidate_ids(result, [])
+
+
+def test_destination_recovery_is_candidate_order_independent(tmp_path):
+  result = _score_destination_candidates(
+    tmp_path,
+    candidates=[
+      _destination_candidate(
+        "cand_wrong_destination",
+        selector="button#place-order",
+        accessible_name="Place order",
+        destination_route="/checkout/payment",
+        destination_heading="Payment",
+      ),
+      _destination_candidate(
+        "cand_expected_destination",
+        selector="button#place-order",
+        accessible_name="Place order",
+        destination_route="/cart",
+        destination_heading="Cart",
+      ),
+    ],
+    destination_route="/cart",
+    destination_heading="Cart",
+    score_run_id="destination_candidate_order",
+  )
+
+  _assert_destination_candidate_ids(result, ["cand_expected_destination"])
+
+
+def test_destination_heading_matches_saved_result_context(tmp_path):
+  result = _score_destination_candidates(
+    tmp_path,
+    candidates=[
+      _destination_candidate(
+        "cand_place_order",
+        selector="button#place-order",
+        accessible_name="Place order",
+        destination_route="/cart",
+        destination_heading="Cart",
+        result_headings=["Cart", "Shipping information"],
+      )
+    ],
+    destination_route=None,
+    destination_heading="Shipping information",
+    score_run_id="destination_result_heading",
+  )
+
+  _assert_destination_candidate_ids(result, ["cand_place_order"])
+
+
+def test_destination_context_is_optional_without_destination_expectations(tmp_path):
+  result = _score_destination_candidates(
+    tmp_path,
+    candidates=[
+      _destination_candidate(
+        "cand_place_order",
+        selector="button#place-order",
+        accessible_name="Place order",
+      )
+    ],
+    destination_route=None,
+    destination_heading=None,
+    score_run_id="destination_optional",
+  )
+
+  _assert_destination_candidate_ids(result, ["cand_place_order"])
+
+
 def test_scores_seeded_case_with_paired_evidence_targets(tmp_path):
   run_dir = _write_form_label_run(tmp_path)
   registry_path = _write_paired_form_label_registry(tmp_path)
@@ -1436,3 +1621,160 @@ def _write_candidate_records(run_dir: Path, records: list[dict[str, object]]) ->
     "".join(json.dumps(record) + "\n" for record in records),
     encoding="utf-8",
   )
+
+
+def _score_destination_candidates(
+  tmp_path: Path,
+  *,
+  candidates: list[dict[str, object]],
+  destination_route: str | None,
+  destination_heading: str | None,
+  score_run_id: str,
+):
+  run_dir = _write_run(tmp_path)
+  registry_path = _write_destination_registry(
+    tmp_path,
+    destination_route=destination_route,
+    destination_heading=destination_heading,
+  )
+  _write_candidate_records(run_dir, candidates)
+
+  return score_seeded_experiment(
+    SeededScorerOptions(
+      run_dir=run_dir,
+      config_id="checkout-destination",
+      registry_path=registry_path,
+      score_run_id=score_run_id,
+    ),
+    generated_at=datetime(2026, 5, 20, tzinfo=timezone.utc),
+  )
+
+
+def _assert_destination_candidate_ids(result, expected_candidate_ids: list[str]) -> None:
+  assert result.summary["counts"]["recovered_seeds"] == (1 if expected_candidate_ids else 0)
+  seed_result = result.summary["results"][0]
+  expected_status = "recovered_to_candidate" if expected_candidate_ids else "candidate_missing"
+  assert seed_result["status"] == expected_status
+  assert [
+    candidate["candidate_id"]
+    for candidate in seed_result["matched_candidates"]
+  ] == expected_candidate_ids
+
+
+def _destination_candidate(
+  candidate_id: str,
+  *,
+  selector: str,
+  accessible_name: str,
+  destination_route: str | None = None,
+  destination_heading: str | None = None,
+  additional_destinations: list[tuple[str, str]] | None = None,
+  result_headings: list[str] | None = None,
+) -> dict[str, object]:
+  candidate: dict[str, object] = {
+    "candidate_id": candidate_id,
+    "candidate_type": "button-label-mismatch",
+    "state_id": "state_0000",
+    "state_context": {"url": "https://example.test/checkout/review"},
+    "evidence": {
+      "primary": {
+        "button": {
+          "element_id": "e_button",
+          "selector": selector,
+          "text": accessible_name,
+          "accessible_name": accessible_name,
+        }
+      }
+    },
+  }
+  if (
+    destination_route is None
+    and destination_heading is None
+    and not additional_destinations
+    and result_headings is None
+  ):
+    return candidate
+
+  destinations = [
+    {
+      "target_route": route,
+      "target_primary_headings": [
+        {
+          "text": heading,
+          "accessible_name": heading,
+        }
+      ],
+    }
+    for route, heading in [
+      (destination_route, destination_heading),
+      *(additional_destinations or []),
+    ]
+  ]
+  supporting = {
+    "destination_state_context_v1": {
+      "schema_version": "destination_state_context_v1",
+      "destinations": destinations,
+    }
+  }
+  if result_headings is not None:
+    supporting["button_action_context_v1"] = {
+      "action_evidence": {
+        "result_state_context": {
+          "state_id": "state_destination",
+          "route": destination_route,
+          "title": "Destination",
+          "headings": result_headings,
+        }
+      }
+    }
+  candidate["evidence"]["supporting"] = supporting
+  return candidate
+
+
+def _write_destination_registry(
+  tmp_path: Path,
+  *,
+  destination_route: str | None,
+  destination_heading: str | None,
+) -> Path:
+  expected_candidate: dict[str, object] = {"type": "button-label-mismatch"}
+  if destination_route is not None:
+    expected_candidate["destination_route"] = destination_route
+  if destination_heading is not None:
+    expected_candidate["destination_heading"] = destination_heading
+
+  registry_path = tmp_path / "destination-registry.json"
+  registry_path.write_text(
+    json.dumps(
+      {
+        "schema_version": "1",
+        "variants": [
+          {
+            "variant_id": "co-sem-destination",
+            "app": "checkout-flow",
+            "candidate_type": "button-label-mismatch",
+            "expected_human_judgment": "violation",
+            "expected_state": {
+              "routes": ["/checkout/review"],
+              "benchmark_state_ids": ["CO-S004"],
+            },
+            "expected_candidate": expected_candidate,
+            "expected_evidence": {
+              "bucket": "buttons",
+              "selector_hint": "button#place-order",
+              "attributes": {"accessible_name": "Place order"},
+            },
+          }
+        ],
+        "seeded_configurations": [
+          {
+            "configuration_id": "checkout-destination",
+            "app": "checkout-flow",
+            "seed_ids": ["co-sem-destination"],
+          }
+        ],
+      }
+    ),
+    encoding="utf-8",
+  )
+  return registry_path

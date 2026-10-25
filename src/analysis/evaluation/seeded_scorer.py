@@ -604,6 +604,11 @@ def _matched_candidates(
   matched_evidence_state_ids: set[str],
 ) -> list[dict[str, object]]:
   candidate_type = _expected_candidate_type(seed)
+  expected_candidate = (
+    seed.get("expected_candidate")
+    if isinstance(seed.get("expected_candidate"), dict)
+    else {}
+  )
   routes = _string_list(expected_state.get("routes"))
   matches: list[dict[str, object]] = []
   for candidate in candidates:
@@ -618,6 +623,8 @@ def _matched_candidates(
       continue
     primary_element = _candidate_primary_element(record, expected_evidence)
     if not primary_element or not _element_matches_expected(primary_element, expected_evidence, record=record):
+      continue
+    if not _candidate_matches_expected_destination(record, expected_candidate):
       continue
     matches.append(
       {
@@ -674,6 +681,95 @@ def _matched_candidates(
       }
     )
   return matches
+
+
+def _candidate_matches_expected_destination(
+  record: dict[str, Any],
+  expected_candidate: dict[str, Any],
+) -> bool:
+  expected_route = str(expected_candidate.get("destination_route") or "").strip()
+  expected_heading = str(expected_candidate.get("destination_heading") or "").strip()
+  if not expected_route and not expected_heading:
+    return True
+
+  for destination in _candidate_destinations(record):
+    if expected_route and not _destination_route_matches(
+      str(destination.get("target_route") or ""),
+      expected_route,
+    ):
+      continue
+    if expected_heading and not _destination_heading_matches(destination, expected_heading):
+      continue
+    return True
+  return False
+
+
+def _candidate_destinations(record: dict[str, Any]) -> list[dict[str, Any]]:
+  evidence = record.get("evidence") if isinstance(record.get("evidence"), dict) else {}
+  supporting = evidence.get("supporting") if isinstance(evidence.get("supporting"), dict) else {}
+  context = (
+    supporting.get("destination_state_context_v1")
+    if isinstance(supporting.get("destination_state_context_v1"), dict)
+    else {}
+  )
+  destinations = context.get("destinations") if isinstance(context.get("destinations"), list) else []
+  observations = [item for item in destinations if isinstance(item, dict)]
+
+  for candidate_context in supporting.values():
+    if not isinstance(candidate_context, dict):
+      continue
+    action_evidence = (
+      candidate_context.get("action_evidence")
+      if isinstance(candidate_context.get("action_evidence"), dict)
+      else {}
+    )
+    result_context = (
+      action_evidence.get("result_state_context")
+      if isinstance(action_evidence.get("result_state_context"), dict)
+      else {}
+    )
+    if not result_context:
+      continue
+    headings = (
+      result_context.get("headings")
+      if isinstance(result_context.get("headings"), list)
+      else []
+    )
+    observations.append(
+      {
+        "target_state_id": result_context.get("state_id"),
+        "target_route": result_context.get("route"),
+        "target_title": result_context.get("title"),
+        "target_primary_headings": [
+          {"text": str(heading)}
+          for heading in headings
+          if str(heading or "").strip()
+        ],
+      }
+    )
+  return observations
+
+
+def _destination_route_matches(actual: str, expected: str) -> bool:
+  if not actual or not expected:
+    return False
+  return _normalize_route_path(_path_from_url(actual)) == _normalize_route_path(
+    _path_from_url(expected)
+  )
+
+
+def _destination_heading_matches(destination: dict[str, Any], expected: str) -> bool:
+  headings = (
+    destination.get("target_primary_headings")
+    if isinstance(destination.get("target_primary_headings"), list)
+    else []
+  )
+  return any(
+    str(heading.get(key) or "").strip() == expected
+    for heading in headings
+    if isinstance(heading, dict)
+    for key in ("text", "accessible_name")
+  )
 
 
 def _element_matches_expected(
