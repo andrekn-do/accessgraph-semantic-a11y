@@ -7,6 +7,8 @@ export const CHECKOUT_ARIA_STATE_TARGETS = Object.freeze({
     "checkout.products.categoryTabs.deskAccessories",
   productsOfficeSuppliesCategoryTab:
     "checkout.products.categoryTabs.officeSupplies",
+  productsLanguageEnglish: "checkout.products.language.en",
+  productsLanguageSpanish: "checkout.products.language.es",
   cartDeliveryEstimate: "checkout.cart.deliveryEstimate",
   cartGiftReceipt: "checkout.cart.giftReceipt",
   cartSaveCart: "checkout.cart.saveCart",
@@ -66,6 +68,11 @@ const ARIA_CHECKED_OVERRIDES_BY_SEED = Object.freeze({
 });
 
 const ARIA_PRESSED_OVERRIDES_BY_SEED = Object.freeze({
+  [CHECKOUT_BENCHMARK_SEEDS.productsLanguageSpanishDeclaredPressed]:
+    Object.freeze({
+      [CHECKOUT_ARIA_STATE_TARGETS.productsLanguageEnglish]: false,
+      [CHECKOUT_ARIA_STATE_TARGETS.productsLanguageSpanish]: true,
+    }),
   [CHECKOUT_BENCHMARK_SEEDS.cartSaveCartActiveDeclaredUnpressed]: Object.freeze({
     [CHECKOUT_ARIA_STATE_TARGETS.cartSaveCart]: false,
   }),

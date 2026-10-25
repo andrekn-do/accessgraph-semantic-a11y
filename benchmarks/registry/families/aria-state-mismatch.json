@@ -661,6 +661,90 @@
         }
       ],
       "validation_approach": "Run the Checkout co-sem-127 focused acquisition, navigate from Products to Cart, inspect neutral aria-state evidence on CO-S002, build aria-state-mismatch candidates, and conjunctively match the Shipping address step with aria-current step plus the Cart peer with no aria-current declaration."
+    },
+    {
+      "variant_id": "co-sem-129",
+      "seeded_behavior": "On the initial English Products page, keep the active locale, root language, localized content, and selected-language styling English, but expose aria-pressed=\"true\" on Spanish and aria-pressed=\"false\" on English.",
+      "expected_candidate": {
+        "candidate_type": "aria-state-mismatch",
+        "selection_reason": "element_with_observable_aria_state_attribute",
+        "type": "aria-state-mismatch",
+        "selector_hint": "button#products-language-es",
+        "text": "Spanish",
+        "declared_state": {
+          "aria_pressed": "true"
+        },
+        "peer_state": {
+          "selector_hint": "button#products-language-en",
+          "declared_state": {
+            "aria_pressed": "false"
+          }
+        }
+      },
+      "baseline_behavior": "On the initial English Products page, the root language is en, English content is visible, English has aria-pressed=\"true\", and Spanish has aria-pressed=\"false\".",
+      "risk_subjectivity": "low",
+      "profile": "checkout-co-sem-129",
+      "expected_human_judgment": "violation",
+      "graph_context_needed": "not_required",
+      "expected_evidence": {
+        "bucket": "buttons",
+        "selector_hint": "button#products-language-es",
+        "attributes": {
+          "tag": "button",
+          "role": "button",
+          "text": "Spanish",
+          "accessible_name": "Spanish"
+        },
+        "state_attributes": {
+          "aria_pressed": "true"
+        },
+        "peer_state": {
+          "selector_hint": "button#products-language-en",
+          "attributes": {
+            "text": "English",
+            "accessible_name": "English"
+          },
+          "state_attributes": {
+            "aria_pressed": "false"
+          }
+        },
+        "primary_evidence_key": "aria_state",
+        "context": {
+          "route": "/products",
+          "document_title": "Products | Brightlane Checkout",
+          "document_language": "en",
+          "actual_locale_evidence": "The root lang, Products heading, English navigation, product copy, and English selected-language styling identify English as the active locale.",
+          "declared_state": "Spanish carries aria-pressed true while the English peer carries aria-pressed false."
+        }
+      },
+      "app": "checkout-flow",
+      "workflow_state": "CO-S001 /products Products",
+      "mutation_targets": [
+        {
+          "subject": "checkout.products.language.en",
+          "mutation_property": "aria_pressed"
+        },
+        {
+          "subject": "checkout.products.language.es",
+          "mutation_property": "aria_pressed"
+        }
+      ],
+      "candidate_type": "aria-state-mismatch",
+      "expected_state": {
+        "benchmark_state_ids": [
+          "CO-S001"
+        ],
+        "routes": [
+          "/products"
+        ]
+      },
+      "wcag_wai_basis": [
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value",
+          "criterion": "4.1.2 Name, Role, Value"
+        }
+      ],
+      "validation_approach": "Run the Checkout co-sem-129 focused acquisition without changing language, verify CO-S001 remains the English Products state, inspect neutral aria-state evidence, and conjunctively match Spanish with aria-pressed true plus the English peer with aria-pressed false. The CO-S001 constraint excludes the genuine Spanish CO-S007 state."
     }
   ]
 }

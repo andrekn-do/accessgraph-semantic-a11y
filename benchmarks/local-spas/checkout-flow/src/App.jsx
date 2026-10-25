@@ -18,7 +18,11 @@ import {
   resolveRootLangForRoute,
 } from "./benchmark/effects/appEffects.js";
 import { resolveAutocompleteEffects } from "./benchmark/effects/autocompleteEffects.js";
-import { resolveAriaStateEffects } from "./benchmark/effects/ariaStateEffects.js";
+import {
+  CHECKOUT_ARIA_STATE_TARGETS,
+  getAriaPressedOverride,
+  resolveAriaStateEffects,
+} from "./benchmark/effects/ariaStateEffects.js";
 import { resolveButtonEffects } from "./benchmark/effects/buttonEffects.js";
 import { resolveCartEffects } from "./benchmark/effects/cartEffects.js";
 import { resolveErrorMessageEffects } from "./benchmark/effects/errorMessageEffects.js";
@@ -389,6 +393,7 @@ export default function App() {
           <p>{routeCopy.summary}</p>
           {routeId === "products" ? (
             <ProductsLanguageSwitcher
+              ariaStateEffects={ariaStateEffects}
               language={productsLanguage}
               copy={normalProductsCopy.languageSwitcher}
               onLanguageChange={setProductsLanguage}
@@ -645,7 +650,22 @@ function getFocusTargetSelector(target) {
   return null;
 }
 
-function ProductsLanguageSwitcher({ language, copy = {}, onLanguageChange }) {
+const PRODUCTS_LANGUAGE_ARIA_TARGETS = Object.freeze({
+  en: CHECKOUT_ARIA_STATE_TARGETS.productsLanguageEnglish,
+  es: CHECKOUT_ARIA_STATE_TARGETS.productsLanguageSpanish,
+});
+
+const PRODUCTS_LANGUAGE_TEST_IDS = Object.freeze({
+  en: "products-language-en",
+  es: "products-language-es",
+});
+
+function ProductsLanguageSwitcher({
+  ariaStateEffects,
+  language,
+  copy = {},
+  onLanguageChange,
+}) {
   return (
     <div
       className="language-switcher"
@@ -658,19 +678,26 @@ function ProductsLanguageSwitcher({ language, copy = {}, onLanguageChange }) {
       </span>
       {PRODUCTS_LANGUAGE_OPTIONS.map((option) => {
         const isSelected = option.code === language;
+        const declaredPressed =
+          getAriaPressedOverride(
+            ariaStateEffects,
+            PRODUCTS_LANGUAGE_ARIA_TARGETS[option.code],
+          ) ?? isSelected;
         const label = copy.options?.[option.code] ?? option.code;
 
         return (
           <button
             key={option.code}
+            id={PRODUCTS_LANGUAGE_TEST_IDS[option.code]}
             type="button"
+            role="button"
             className={
               isSelected
                 ? "language-switcher-option is-selected"
                 : "language-switcher-option"
             }
-            aria-pressed={isSelected ? "true" : "false"}
-            data-testid={`products-language-${option.code}`}
+            aria-pressed={declaredPressed ? "true" : "false"}
+            data-testid={PRODUCTS_LANGUAGE_TEST_IDS[option.code]}
             onClick={() => onLanguageChange(option.code)}
           >
             {label}

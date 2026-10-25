@@ -2146,6 +2146,65 @@ def test_aria_state_candidate_includes_noncurrent_language_sample_peers(tmp_path
   assert peers['[data-testid="checkout-progress-review"]']["state_attributes"] == {}
 
 
+def test_aria_state_candidate_includes_generic_pressed_peer_context(tmp_path):
+  payload = _semantic_payload_for_page(
+    state_id="state_0000",
+    url="https://example.com/products",
+    title="Products | Example",
+    body_text_sample="Products Language English Spanish",
+    heading_text="Products",
+  )
+  english = _element(
+    "e_language_en",
+    tag="button",
+    selector="button#products-language-en",
+    text="English",
+    raw_html=(
+      '<button id="products-language-en" role="button" aria-pressed="false" '
+      'data-testid="products-language-en">English</button>'
+    ),
+  )
+  english["role"] = "button"
+  spanish = _element(
+    "e_language_es",
+    tag="button",
+    selector="button#products-language-es",
+    text="Spanish",
+    raw_html=(
+      '<button id="products-language-es" role="button" aria-pressed="true" '
+      'data-testid="products-language-es">Spanish</button>'
+    ),
+  )
+  spanish["role"] = "button"
+  payload["buttons"] = [english, spanish]
+  run_dir = _make_run(tmp_path)
+  _write_state(run_dir, "state_0000", accessibility_context=payload)
+  _write_graph(run_dir, ["state_0000"])
+
+  summary = build_semantic_candidates(
+    run_dir,
+    candidate_types=["aria-state-mismatch"],
+  )
+  records = _read_jsonl(summary.output_dir / "candidates.jsonl")
+  spanish_record = next(
+    record
+    for record in records
+    if record["evidence"]["primary"]["aria_state"]["text"] == "Spanish"
+  )
+  supporting = spanish_record["evidence"]["supporting"]
+  peer_context = supporting["aria_state_context_v1"]["peer_state_context"]
+  peers = {peer["selector"]: peer for peer in peer_context}
+
+  assert supporting["page"]["document_lang"] == "en"
+  assert supporting["page"]["title"] == "Products | Example"
+  assert peers["button#products-language-en"][
+    "state_attributes"
+  ] == {"aria_pressed": "false"}
+  assert peers["button#products-language-es"][
+    "state_attributes"
+  ] == {"aria_pressed": "true"}
+
+
 def test_aria_state_candidate_keeps_legacy_state_attribute_support(tmp_path):
   payload = _semantic_payload_for_page(
     state_id="state_0000",

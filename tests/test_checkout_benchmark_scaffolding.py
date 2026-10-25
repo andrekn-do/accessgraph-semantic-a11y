@@ -693,6 +693,16 @@ IMPLEMENTED_DATASET_CASES = {
     },
     "product_effects": {},
   },
+  "checkout-co-sem-129": {
+    "seed_ids": ["co-sem-129"],
+    "aria_state_effects": {
+      "ariaPressedOverrides": {
+        "checkout.products.language.en": False,
+        "checkout.products.language.es": True,
+      }
+    },
+    "product_effects": {},
+  },
   "checkout-co-sem-131": {
     "seed_ids": ["co-sem-131"],
     "review_effects": {
@@ -1041,6 +1051,12 @@ def test_checkout_profiles_activate_retained_fixtures_and_implemented_cases():
   assert payload["ariaStateTargets"]["checkoutProgressAddress"] == (
     "checkout.progress.address"
   )
+  assert payload["ariaStateTargets"]["productsLanguageEnglish"] == (
+    "checkout.products.language.en"
+  )
+  assert payload["ariaStateTargets"]["productsLanguageSpanish"] == (
+    "checkout.products.language.es"
+  )
   assert payload["linkTargets"]["navigationProducts"] == "checkout.navigation.products"
   assert payload["localLanguageTargets"]["cartShippingInformationBody"] == (
     "checkout.cart.shippingInformationBody"
@@ -1211,6 +1227,8 @@ def test_checkout_subject_inventory_is_unique_and_maps_to_dom_testids():
     "checkout.products.pageHeading",
     "checkout.products.featuredProductsHeading",
     "checkout.products.description",
+    "checkout.products.language.en",
+    "checkout.products.language.es",
     "checkout.products.cartSummary",
     "checkout.products.categoryTabs.deskAccessories",
     "checkout.products.categoryTabs.officeSupplies",
@@ -2062,6 +2080,57 @@ def test_registry_describes_wrong_checkout_progress_current_step_case():
     "absent_state_attributes": ["aria_current"],
   }
   assert "conjunctively match" in variant["validation_approach"]
+
+
+def test_registry_describes_wrong_initial_language_pressed_mapping_case():
+  registry = _read_json(REGISTRY)
+  configurations = {
+    configuration["configuration_id"]: configuration
+    for configuration in registry["seeded_configurations"]
+  }
+  variants = {variant["variant_id"]: variant for variant in registry["variants"]}
+
+  variant = variants["co-sem-129"]
+  expected_evidence = variant["expected_evidence"]
+
+  assert configurations["checkout-co-sem-129"]["status"] == "implemented"
+  assert configurations["checkout-co-sem-129"]["seed_ids"] == ["co-sem-129"]
+  assert variant["profile"] == "checkout-co-sem-129"
+  assert variant["candidate_type"] == "aria-state-mismatch"
+  assert variant["expected_state"] == {
+    "benchmark_state_ids": ["CO-S001"],
+    "routes": ["/products"],
+  }
+  assert variant["graph_context_needed"] == "not_required"
+  assert variant["mutation_targets"] == [
+    {
+      "subject": "checkout.products.language.en",
+      "mutation_property": "aria_pressed",
+    },
+    {
+      "subject": "checkout.products.language.es",
+      "mutation_property": "aria_pressed",
+    },
+  ]
+  assert expected_evidence["bucket"] == "buttons"
+  assert expected_evidence["selector_hint"] == "button#products-language-es"
+  assert expected_evidence["attributes"] == {
+    "tag": "button",
+    "role": "button",
+    "text": "Spanish",
+    "accessible_name": "Spanish",
+  }
+  assert expected_evidence["state_attributes"] == {"aria_pressed": "true"}
+  assert expected_evidence["peer_state"] == {
+    "selector_hint": "button#products-language-en",
+    "attributes": {
+      "text": "English",
+      "accessible_name": "English",
+    },
+    "state_attributes": {"aria_pressed": "false"},
+  }
+  assert expected_evidence["context"]["document_language"] == "en"
+  assert "CO-S001 constraint excludes" in variant["validation_approach"]
 
 
 def test_registry_describes_premature_cart_heading_case():

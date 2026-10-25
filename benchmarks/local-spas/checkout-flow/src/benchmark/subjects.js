@@ -73,6 +73,16 @@ export const CHECKOUT_SUBJECTS = Object.freeze({
     "products-description",
     "Products page explanatory paragraph.",
   ),
+  productsLanguageEnglish: subject(
+    "checkout.products.language.en",
+    "products-language-en",
+    "English option in the Products language selector.",
+  ),
+  productsLanguageSpanish: subject(
+    "checkout.products.language.es",
+    "products-language-es",
+    "Spanish option in the Products language selector.",
+  ),
   productsPageHeading: subject(
     "checkout.products.pageHeading",
     "",
