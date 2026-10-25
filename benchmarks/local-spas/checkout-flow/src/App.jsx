@@ -413,6 +413,7 @@ export default function App() {
         {routeId === "cart" ? (
           <CartPage
             ariaStateEffects={ariaStateEffects}
+            buttonEffects={buttonEffects}
             cartItems={cartItems}
             cartEffects={cartEffects}
             headingEffects={headingEffects}

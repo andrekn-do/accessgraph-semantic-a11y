@@ -91,6 +91,13 @@ ADDRESS_CONTINUE_WRONG_RESULT_PROFILE = "checkout-co-sem-103"
 ADDRESS_CONTINUE_TO_PAYMENT_SELECTOR = '[data-testid="continue-to-payment"]'
 ADDRESS_CONTINUE_WRONG_RESULT_BENCHMARK_STATE_ID = "CO-S018"
 ADDRESS_CONTINUE_WRONG_RESULT_FOCUSED_STATE = "address_continue_to_payment_cart"
+CART_QUANTITY_WRONG_OBJECT_PROFILE = "checkout-co-sem-104"
+DESK_LAMP_INCREMENT_SELECTOR = '[data-testid="cart-increment-prod-desk-lamp"]'
+DESK_LAMP_CART_QUANTITY_SELECTOR = '[data-testid="cart-quantity-prod-desk-lamp"]'
+NOTEBOOK_SET_INCREMENT_SELECTOR = '[data-testid="cart-increment-prod-notebook-set"]'
+NOTEBOOK_SET_CART_QUANTITY_SELECTOR = '[data-testid="cart-quantity-prod-notebook-set"]'
+CART_QUANTITY_RESULT_BENCHMARK_STATE_ID = "CO-S019"
+CART_QUANTITY_RESULT_FOCUSED_STATE = "cart_quantity_result"
 OFFICE_CATEGORY_CAPTURE_PROFILE = "checkout-co-sem-067"
 DESK_CATEGORY_TAB_SELECTOR = '[data-testid="product-category-tab-desk-accessories"]'
 OFFICE_CATEGORY_TAB_SELECTOR = '[data-testid="product-category-tab-office-supplies"]'
@@ -186,6 +193,10 @@ def _requires_delivery_estimate_result_capture(profile: str | None) -> bool:
 
 def _requires_address_continue_wrong_result_capture(profile: str | None) -> bool:
   return profile == ADDRESS_CONTINUE_WRONG_RESULT_PROFILE
+
+
+def _requires_cart_quantity_result_capture(profile: str | None) -> bool:
+  return profile == CART_QUANTITY_WRONG_OBJECT_PROFILE
 
 
 def _requires_delivery_estimate_expanded_capture(profile: str | None) -> bool:
@@ -912,6 +923,60 @@ async def _capture_delivery_estimate_wrong_result(
   await page.locator('[data-testid="shipping-information-dialog"]').wait_for(state="detached")
 
 
+async def _capture_cart_quantity_result(
+  page: Page,
+  recorder: FocusedRunRecorder,
+  *,
+  trigger_selector: str,
+  action_path: list[str],
+) -> None:
+  await _assert_text(
+    page,
+    DESK_LAMP_CART_QUANTITY_SELECTOR,
+    "1",
+    "Desk lamp should start at quantity one before quantity-result capture",
+  )
+  await _assert_text(
+    page,
+    NOTEBOOK_SET_CART_QUANTITY_SELECTOR,
+    "1",
+    "Notebook set should start at quantity one before quantity-result capture",
+  )
+  await _assert_visible(
+    page,
+    trigger_selector,
+    "Configured Cart quantity trigger should be visible",
+  )
+  quantity_trigger = await _capture_click_trigger(page, trigger_selector)
+  trigger_name = str(quantity_trigger.get("accessible_name") or "quantity control")
+
+  await page.locator(trigger_selector).click()
+  await _assert_cart_workflow_ready(page)
+  await _assert_text(page, "h1", "Cart", "Quantity result should remain on Cart")
+  actual_title = await page.title()
+  if actual_title != "Cart | Brightlane Checkout":
+    raise AssertionError(
+      "Cart quantity result title should remain "
+      f"'Cart | Brightlane Checkout', got {actual_title!r}"
+    )
+
+  await _capture_state(
+    page,
+    recorder,
+    benchmark_state_id=CART_QUANTITY_RESULT_BENCHMARK_STATE_ID,
+    focused_state_name=CART_QUANTITY_RESULT_FOCUSED_STATE,
+    action_path=[*action_path, trigger_name],
+    key_validated_selectors=[
+      trigger_selector,
+      DESK_LAMP_CART_QUANTITY_SELECTOR,
+      NOTEBOOK_SET_CART_QUANTITY_SELECTOR,
+    ],
+    parent_focused_state_name="cart",
+    transition_text=f"Activate {trigger_name}",
+    transition_trigger=quantity_trigger,
+  )
+
+
 async def _capture_delivery_estimate_expanded(
   page: Page,
   recorder: FocusedRunRecorder,
@@ -1230,11 +1295,18 @@ async def _run_capture(
   run_dir: Path,
   profile: str | None,
   capture_controlled_support_destination: bool = False,
+  cart_quantity_result_trigger_selector: str | None = None,
 ) -> dict[str, object]:
   async with async_playwright() as playwright:
     browser = await playwright.chromium.launch()
     context = await browser.new_context(viewport=VIEWPORT)
     should_assert_clean_baseline = _is_clean_profile(profile)
+    quantity_result_trigger_selector = cart_quantity_result_trigger_selector
+    if (
+      quantity_result_trigger_selector is None
+      and _requires_cart_quantity_result_capture(profile)
+    ):
+      quantity_result_trigger_selector = DESK_LAMP_INCREMENT_SELECTOR
     if profile:
       await context.add_init_script(
         f"window[{json.dumps(CHECKOUT_PROFILE_GLOBAL)}] = {json.dumps(profile)};"
@@ -1347,7 +1419,7 @@ async def _run_capture(
       cart_parent_state = "products_spanish"
       cart_action_path = ["Products", "Spanish language", "Cart"]
 
-    if _requires_two_item_review(profile):
+    if _requires_two_item_review(profile) or quantity_result_trigger_selector:
       await page.locator(NOTEBOOK_SET_ADD_SELECTOR).click()
       await _assert_text(
         page,
@@ -1359,7 +1431,7 @@ async def _run_capture(
         page,
         '[data-testid="cart-summary-count"]',
         "2 items",
-        "Two-item Review acquisition should have two cart items",
+        "Multi-item Cart acquisition should have two cart items",
       )
       cart_action_path = ["Products", "Add Notebook set", "Cart"]
       checkout_action_path = ["Products", "Add Notebook set", "Cart"]
@@ -1368,7 +1440,7 @@ async def _run_capture(
     await page.locator('[data-testid="nav-cart"]').click()
     await page.wait_for_url("**/cart")
     await _assert_cart_workflow_ready(page)
-    if should_assert_clean_baseline:
+    if should_assert_clean_baseline and not quantity_result_trigger_selector:
       await _assert_cart_clean_baseline(page)
     await _capture_state(
       page,
@@ -1385,6 +1457,16 @@ async def _run_capture(
       transition_text="Open cart",
       transition_trigger=open_cart_trigger,
     )
+
+    if quantity_result_trigger_selector:
+      await _capture_cart_quantity_result(
+        page,
+        recorder,
+        trigger_selector=quantity_result_trigger_selector,
+        action_path=cart_action_path,
+      )
+      await browser.close()
+      return recorder.write_run_artifacts()
 
     if _requires_delivery_estimate_result_capture(profile):
       await _capture_delivery_estimate_wrong_result(page, recorder)

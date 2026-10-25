@@ -73,6 +73,7 @@ export const CHECKOUT_BENCHMARK_SEEDS = Object.freeze({
   deskLampImageAltGenericImage: "co-sem-095",
   productsNavLinkDestinationCart: "co-sem-100",
   addressContinueToPaymentDestinationCart: "co-sem-103",
+  cartDeskLampIncrementTargetsNotebookSet: "co-sem-104",
   addressCityLabelState: "co-sem-109",
   paymentCardholderAccessibleNameCardNumber: "co-sem-110",
   deskAccessoriesTabContentOfficeSupplies: "co-sem-113",

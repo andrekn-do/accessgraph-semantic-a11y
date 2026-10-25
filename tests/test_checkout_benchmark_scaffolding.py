@@ -593,6 +593,15 @@ IMPLEMENTED_DATASET_CASES = {
     },
     "product_effects": {},
   },
+  "checkout-co-sem-104": {
+    "seed_ids": ["co-sem-104"],
+    "button_effects": {
+      "buttonActionTargetOverrides": {
+        "checkout.cart.deskLamp.increment": "prod-notebook-set"
+      }
+    },
+    "product_effects": {},
+  },
   "checkout-co-sem-109": {
     "seed_ids": ["co-sem-109"],
     "form_label_effects": {
@@ -1015,6 +1024,7 @@ def _testid_is_represented(test_id: str, source_text: str) -> bool:
   if test_id in source_text:
     return True
   dynamic_prefixes = {
+    "cart-increment-": "cart-increment-" + "${item.id}",
     "product-add-": "product-add-${product.id}",
     "product-category-tab-": "product-category-tab-${category.id}",
     "product-image-": "product-image-${product.id}",
@@ -1069,6 +1079,9 @@ def test_checkout_profiles_activate_retained_fixtures_and_implemented_cases():
   )
   assert payload["buttonTargets"]["addressContinueToPayment"] == (
     "checkout.address.continueToPayment"
+  )
+  assert payload["buttonTargets"]["cartDeskLampIncrement"] == (
+    "checkout.cart.deskLamp.increment"
   )
   assert payload["linkTargets"]["navigationProducts"] == "checkout.navigation.products"
   assert payload["localLanguageTargets"]["cartShippingInformationBody"] == (
@@ -1728,6 +1741,56 @@ def test_registry_describes_continue_to_payment_wrong_result_case():
     "accessible_name": "Continue to payment",
   }
   assert "destination_state_context_v1" in expected_evidence["context"]
+
+
+def test_registry_describes_cart_wrong_object_result_case():
+  registry = _read_json(REGISTRY)
+  configurations = {
+    configuration["configuration_id"]: configuration
+    for configuration in registry["seeded_configurations"]
+  }
+  variants = {variant["variant_id"]: variant for variant in registry["variants"]}
+
+  variant = variants["co-sem-104"]
+  expected_candidate = variant["expected_candidate"]
+  expected_evidence = variant["expected_evidence"]
+
+  assert configurations["checkout-co-sem-104"]["status"] == "implemented"
+  assert configurations["checkout-co-sem-104"]["seed_ids"] == ["co-sem-104"]
+  assert variant["profile"] == "checkout-co-sem-104"
+  assert variant["candidate_type"] == "button-label-mismatch"
+  assert variant["expected_state"]["benchmark_state_ids"] == ["CO-S002"]
+  assert variant["expected_state"]["routes"] == ["/cart"]
+  assert variant["graph_context_needed"] == "required"
+  assert variant["mutation_targets"] == [
+    {
+      "subject": "checkout.cart.deskLamp.increment",
+      "mutation_property": "activation_target",
+    }
+  ]
+  assert expected_evidence["selector_hint"] == (
+    '[data-testid="cart-increment-prod-desk-lamp"]'
+  )
+  assert expected_evidence["attributes"] == {
+    "tag": "button",
+    "type": "button",
+    "text": "+",
+    "accessible_name": "Increase Desk lamp quantity",
+  }
+  assert expected_candidate["destination_route"] == "/cart"
+  assert expected_candidate["destination_heading"] == "Cart"
+  assert expected_candidate["destination_elements"] == [
+    {
+      "bucket": "visual_cues",
+      "accessible_name": "Desk lamp quantity controls",
+      "text": "- 1 +",
+    },
+    {
+      "bucket": "visual_cues",
+      "accessible_name": "Notebook set quantity controls",
+      "text": "- 2 +",
+    },
+  ]
 
 
 def test_registry_describes_active_tab_declared_unselected_case():

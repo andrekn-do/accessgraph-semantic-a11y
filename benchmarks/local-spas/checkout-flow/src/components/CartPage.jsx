@@ -26,6 +26,7 @@ import { EmptyCart } from "./EmptyCart.jsx";
 
 export function CartPage({
   ariaStateEffects = {},
+  buttonEffects = {},
   cartItems,
   cartEffects = {},
   headingEffects = {},
@@ -217,6 +218,7 @@ export function CartPage({
               <CartItem
                 key={item.id}
                 item={item}
+                buttonEffects={buttonEffects}
                 copy={cartContent.cartItem ?? {}}
                 onIncrement={onIncrement}
                 onDecrement={onDecrement}

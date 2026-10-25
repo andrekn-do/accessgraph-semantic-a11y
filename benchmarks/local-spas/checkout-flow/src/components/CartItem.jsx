@@ -1,11 +1,29 @@
 import { MAX_QUANTITY } from "../data/fixtures.js";
 import { formatCurrency } from "../state/cartStore.js";
+import {
+  CHECKOUT_BUTTON_TARGETS,
+  getButtonActionTargetOverride,
+} from "../benchmark/effects/buttonEffects.js";
 
-export function CartItem({ item, copy = {}, onIncrement, onDecrement }) {
+const CART_INCREMENT_BUTTON_TARGETS = Object.freeze({
+  "prod-desk-lamp": CHECKOUT_BUTTON_TARGETS.cartDeskLampIncrement,
+});
+
+export function CartItem({
+  item,
+  buttonEffects = {},
+  copy = {},
+  onIncrement,
+  onDecrement,
+}) {
   const itemCopy = copy.products?.[item.id] ?? {};
   const itemName = itemCopy.name ?? item.name;
   const itemCategory =
     itemCopy.category ?? copy.categories?.[item.id] ?? item.category;
+  const incrementButtonTarget = CART_INCREMENT_BUTTON_TARGETS[item.id];
+  const incrementProductId =
+    getButtonActionTargetOverride(buttonEffects, incrementButtonTarget) ??
+    item.id;
 
   return (
     <li
@@ -67,7 +85,7 @@ export function CartItem({ item, copy = {}, onIncrement, onDecrement }) {
             { itemName },
           )}
           data-testid={`cart-increment-${item.id}`}
-          onClick={() => onIncrement(item.id)}
+          onClick={() => onIncrement(incrementProductId)}
         >
           +
         </button>

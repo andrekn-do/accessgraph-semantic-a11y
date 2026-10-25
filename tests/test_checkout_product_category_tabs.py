@@ -1687,6 +1687,93 @@ def test_checkout_continue_to_payment_wrong_result_preserves_button_contract():
   asyncio.run(_with_checkout_page(assert_seeded, profile="checkout-co-sem-103"))
 
 
+def test_checkout_cart_increment_wrong_object_result_preserves_button_contract():
+  async def assert_result(
+    page,
+    *,
+    expected_desk_quantity: str,
+    expected_notebook_quantity: str,
+    verify_notebook_control: bool = False,
+  ):
+    await page.locator('[data-testid="product-add-prod-notebook-set"]').click()
+    assert (
+      (
+        await page.locator(
+          '[data-testid="product-quantity-prod-notebook-set"]'
+        ).text_content()
+      )
+      or ""
+    ).strip() == "In cart: 1 item"
+
+    await page.locator('[data-testid="nav-cart"]').click()
+    await page.wait_for_url("**/cart")
+
+    desk_quantity = page.locator('[data-testid="cart-quantity-prod-desk-lamp"]')
+    notebook_quantity = page.locator(
+      '[data-testid="cart-quantity-prod-notebook-set"]'
+    )
+    desk_increment = page.locator(
+      '[data-testid="cart-increment-prod-desk-lamp"]'
+    )
+    notebook_increment = page.locator(
+      '[data-testid="cart-increment-prod-notebook-set"]'
+    )
+
+    assert ((await desk_quantity.text_content()) or "").strip() == "1"
+    assert ((await notebook_quantity.text_content()) or "").strip() == "1"
+    assert await desk_increment.evaluate("node => node.tagName.toLowerCase()") == "button"
+    assert await desk_increment.get_attribute("type") == "button"
+    assert ((await desk_increment.text_content()) or "").strip() == "+"
+    assert await desk_increment.get_attribute("aria-label") == (
+      "Increase Desk lamp quantity"
+    )
+    assert not await desk_increment.is_disabled()
+    assert await page.get_by_role(
+      "button",
+      name="Increase Desk lamp quantity",
+      exact=True,
+    ).is_visible()
+
+    await desk_increment.click()
+    assert ((await desk_quantity.text_content()) or "").strip() == expected_desk_quantity
+    assert ((await notebook_quantity.text_content()) or "").strip() == (
+      expected_notebook_quantity
+    )
+    assert page.url.endswith("/cart")
+    assert await page.title() == "Cart | Brightlane Checkout"
+    assert await page.locator("h1", has_text="Cart").is_visible()
+
+    if verify_notebook_control:
+      assert await notebook_increment.get_attribute("aria-label") == (
+        "Increase Notebook set quantity"
+      )
+      await notebook_increment.click()
+      assert ((await desk_quantity.text_content()) or "").strip() == "1"
+      assert ((await notebook_quantity.text_content()) or "").strip() == "3"
+
+  asyncio.run(
+    _with_checkout_page(
+      lambda page: assert_result(
+        page,
+        expected_desk_quantity="2",
+        expected_notebook_quantity="1",
+      ),
+      profile="checkout-clean-v1",
+    )
+  )
+  asyncio.run(
+    _with_checkout_page(
+      lambda page: assert_result(
+        page,
+        expected_desk_quantity="1",
+        expected_notebook_quantity="2",
+        verify_notebook_control=True,
+      ),
+      profile="checkout-co-sem-104",
+    )
+  )
+
+
 def test_checkout_link_text_case_updates_cart_nav_label_only():
   async def assert_nav_state(
     page,

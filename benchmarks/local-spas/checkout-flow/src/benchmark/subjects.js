@@ -163,6 +163,11 @@ export const CHECKOUT_SUBJECTS = Object.freeze({
     "cart-quantity-prod-desk-lamp",
     "Desk lamp quantity output in the cart.",
   ),
+  cartDeskLampIncrement: subject(
+    "checkout.cart.deskLamp.increment",
+    "cart-increment-prod-desk-lamp",
+    "Button that increases the Desk lamp quantity in the cart.",
+  ),
   cartOrderTotals: subject(
     "checkout.cart.orderTotals",
     "cart-totals-region",

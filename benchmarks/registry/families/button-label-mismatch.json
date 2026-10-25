@@ -489,6 +489,79 @@
         }
       ],
       "validation_approach": "Run the Checkout co-sem-103 focused acquisition through a valid Shipping address submission, inspect the Continue to payment source-button candidate, and confirm its uniquely matched outgoing transition and destination-state context identify the saved Cart result."
+    },
+    {
+      "variant_id": "co-sem-104",
+      "seeded_behavior": "In a two-item Cart, keep the Desk lamp increment button's visible label, accessible name, native semantics, and row placement unchanged, but bind its activation to the Notebook set so Desk lamp remains at quantity 1 and Notebook set increases to quantity 2.",
+      "expected_candidate": {
+        "candidate_type": "button-label-mismatch",
+        "selection_reason": "visible_button_with_label_and_context_evidence",
+        "type": "button-label-mismatch",
+        "selector_hint": "[data-testid=\"cart-increment-prod-desk-lamp\"]",
+        "visible_text": "+",
+        "accessible_name": "Increase Desk lamp quantity",
+        "destination_route": "/cart",
+        "destination_heading": "Cart",
+        "destination_elements": [
+          {
+            "bucket": "visual_cues",
+            "accessible_name": "Desk lamp quantity controls",
+            "text": "- 1 +"
+          },
+          {
+            "bucket": "visual_cues",
+            "accessible_name": "Notebook set quantity controls",
+            "text": "- 2 +"
+          }
+        ]
+      },
+      "baseline_behavior": "In a two-item Cart starting at quantity 1 for both products, Increase Desk lamp quantity increases Desk lamp to quantity 2 and leaves Notebook set at quantity 1.",
+      "risk_subjectivity": "low",
+      "profile": "checkout-co-sem-104",
+      "expected_human_judgment": "violation",
+      "graph_context_needed": "required",
+      "expected_evidence": {
+        "bucket": "buttons",
+        "selector_hint": "[data-testid=\"cart-increment-prod-desk-lamp\"]",
+        "attributes": {
+          "tag": "button",
+          "type": "button",
+          "text": "+",
+          "accessible_name": "Increase Desk lamp quantity"
+        },
+        "primary_evidence_key": "button",
+        "context": {
+          "route": "/cart",
+          "document_title": "Cart | Brightlane Checkout",
+          "nearest_heading": "Desk lamp",
+          "source_purpose": "Increase Desk lamp quantity is the increment control in the Desk lamp row.",
+          "destination_state_context_v1": "The uniquely matched outgoing transition stays on Cart and exposes Desk lamp quantity controls at 1 and Notebook set quantity controls at 2."
+        }
+      },
+      "app": "checkout-flow",
+      "workflow_state": "CO-S002 /cart Cart",
+      "mutation_targets": [
+        {
+          "subject": "checkout.cart.deskLamp.increment",
+          "mutation_property": "activation_target"
+        }
+      ],
+      "candidate_type": "button-label-mismatch",
+      "expected_state": {
+        "benchmark_state_ids": [
+          "CO-S002"
+        ],
+        "routes": [
+          "/cart"
+        ]
+      },
+      "wcag_wai_basis": [
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/headings-and-labels",
+          "criterion": "2.4.6 Headings and Labels"
+        }
+      ],
+      "validation_approach": "Run the Checkout co-sem-104 focused acquisition through the two-item Cart, inspect the Desk lamp increment source-button candidate, and require its uniquely matched same-page destination to contain both the unchanged Desk lamp quantity 1 controls and the incremented Notebook set quantity 2 controls."
     }
   ]
 }

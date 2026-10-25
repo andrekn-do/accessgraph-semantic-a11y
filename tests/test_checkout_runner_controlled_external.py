@@ -13,6 +13,10 @@ from urllib.request import urlopen
 import pytest
 
 from src.analysis.candidates import build_semantic_candidates
+from src.analysis.evaluation.seeded_scorer import (
+  SeededScorerOptions,
+  score_seeded_experiment,
+)
 
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
@@ -546,6 +550,251 @@ def test_co_sem_103_profile_captures_continue_to_payment_wrong_result(tmp_path):
   assert [item["target_route"] for item in default_destinations] == [
     "/checkout/payment"
   ]
+
+
+def test_co_sem_104_profile_captures_wrong_object_result_and_controls(tmp_path):
+  pytest.importorskip("playwright.async_api")
+  from scripts.benchmarks.checkout import runner as checkout_runner
+
+  _require_vite_preview()
+
+  vite_server: subprocess.Popen[str] | None = None
+  try:
+    vite_port = _find_free_port()
+    vite_server = checkout_runner._start_vite_preview(port=vite_port)
+    base_url = f"http://127.0.0.1:{vite_port}"
+    _wait_for_url(f"{base_url}/products", timeout_seconds=20)
+
+    seeded_run = tmp_path / "seeded_desk_increment"
+    seeded_manifest = asyncio.run(
+      checkout_runner._run_capture(
+        base_url=base_url,
+        run_dir=seeded_run,
+        profile="checkout-co-sem-104",
+        capture_controlled_support_destination=False,
+      )
+    )
+
+    clean_run = tmp_path / "clean_desk_increment"
+    clean_manifest = asyncio.run(
+      checkout_runner._run_capture(
+        base_url=base_url,
+        run_dir=clean_run,
+        profile=checkout_runner.CLEAN_PROFILE,
+        capture_controlled_support_destination=False,
+        cart_quantity_result_trigger_selector=(
+          checkout_runner.DESK_LAMP_INCREMENT_SELECTOR
+        ),
+      )
+    )
+
+    other_control_run = tmp_path / "clean_notebook_increment"
+    other_control_manifest = asyncio.run(
+      checkout_runner._run_capture(
+        base_url=base_url,
+        run_dir=other_control_run,
+        profile=checkout_runner.CLEAN_PROFILE,
+        capture_controlled_support_destination=False,
+        cart_quantity_result_trigger_selector=(
+          checkout_runner.NOTEBOOK_SET_INCREMENT_SELECTOR
+        ),
+      )
+    )
+  finally:
+    if vite_server is not None:
+      checkout_runner._stop_process(vite_server)
+
+  for manifest in (seeded_manifest, clean_manifest, other_control_manifest):
+    assert [state["focused_state_name"] for state in manifest["states"]] == [
+      "products",
+      "cart",
+      checkout_runner.CART_QUANTITY_RESULT_FOCUSED_STATE,
+    ]
+    assert manifest["state_count"] == 3
+    assert manifest["transition_count"] == 2
+
+  source_state = _state_by_focused_name(seeded_manifest, "cart")
+  result_state = _state_by_focused_name(
+    seeded_manifest,
+    checkout_runner.CART_QUANTITY_RESULT_FOCUSED_STATE,
+  )
+  assert source_state["benchmark_state_id"] == "CO-S002"
+  assert result_state["benchmark_state_id"] == (
+    checkout_runner.CART_QUANTITY_RESULT_BENCHMARK_STATE_ID
+  )
+  assert result_state["parent_state_id"] == source_state["state_id"]
+
+  transitions = _read_json(seeded_run / "transitions.json")
+  result_edge = _single(
+    edge
+    for edge in transitions
+    if edge["from"] == source_state["state_id"]
+    and edge["to"] == result_state["state_id"]
+  )
+  trigger = result_edge["action"]["primary_trigger"]
+  assert trigger["selector"] == checkout_runner.DESK_LAMP_INCREMENT_SELECTOR
+  assert trigger["data_testid"] == "cart-increment-prod-desk-lamp"
+  assert trigger["tag_name"] == "button"
+  assert trigger["button_type"] == "button"
+  assert trigger["text"] == "+"
+  assert trigger["accessible_name"] == "Increase Desk lamp quantity"
+
+  source_context = _read_json(
+    seeded_run
+    / "states"
+    / source_state["state_id"]
+    / "accessibility_context.json"
+  )
+  result_context = _read_json(
+    seeded_run
+    / "states"
+    / result_state["state_id"]
+    / "accessibility_context.json"
+  )
+
+  def quantity_group(context, accessible_name):
+    return _single(
+      cue
+      for cue in context["visual_cues"]
+      if cue.get("accessible_name") == accessible_name
+    )
+
+  assert quantity_group(
+    source_context,
+    "Desk lamp quantity controls",
+  )["text"] == "- 1 +"
+  assert quantity_group(
+    source_context,
+    "Notebook set quantity controls",
+  )["text"] == "- 1 +"
+  assert quantity_group(
+    result_context,
+    "Desk lamp quantity controls",
+  )["text"] == "- 1 +"
+  assert quantity_group(
+    result_context,
+    "Notebook set quantity controls",
+  )["text"] == "- 2 +"
+
+  expected_destination_elements = {
+    (
+      "visual_cues",
+      "Desk lamp quantity controls",
+      "- 1 +",
+    ),
+    (
+      "visual_cues",
+      "Notebook set quantity controls",
+      "- 2 +",
+    ),
+  }
+
+  def build_and_find_candidate(run_dir, manifest, expected_testid):
+    summary = build_semantic_candidates(
+      run_dir,
+      candidate_types=["button-label-mismatch"],
+    )
+    records = _read_jsonl(summary.output_dir / "candidates.jsonl")
+    cart_state = _state_by_focused_name(manifest, "cart")
+    return _single(
+      record
+      for record in records
+      if record["state_id"] == cart_state["state_id"]
+      and record["evidence"]["supporting"]["button_action_context_v1"][
+        "action_evidence"
+      ]["data_testid"]
+      == expected_testid
+    )
+
+  seeded_candidate = build_and_find_candidate(
+    seeded_run,
+    seeded_manifest,
+    "cart-increment-prod-desk-lamp",
+  )
+  button = seeded_candidate["evidence"]["primary"]["button"]
+  assert button["text"] == "+"
+  assert button["accessible_name"] == "Increase Desk lamp quantity"
+  assert button["aria_label"] == "Increase Desk lamp quantity"
+  assert button["type"] == "button"
+  assert button["disabled"] is False
+  supporting = seeded_candidate["evidence"]["supporting"]
+  assert supporting["structure"]["nearest_heading"]["text"] == "Desk lamp"
+  destination_context = supporting["destination_state_context_v1"]
+  assert destination_context["source_state_id"] == source_state["state_id"]
+  assert destination_context["match_basis"] == ["data_testid"]
+  assert destination_context["match_count"] == 1
+  captured_destination = destination_context["destinations"][0]
+  assert captured_destination["target_state_id"] == result_state["state_id"]
+  assert captured_destination["target_route"] == "/cart"
+  assert captured_destination["target_title"] == "Cart | Brightlane Checkout"
+  assert captured_destination["target_primary_headings"][0]["text"] == "Cart"
+  assert captured_destination["trigger"]["data_testid"] == (
+    "cart-increment-prod-desk-lamp"
+  )
+  compact_elements = {
+    (
+      element.get("bucket"),
+      element.get("accessible_name"),
+      element.get("text"),
+    )
+    for element in captured_destination["target_elements"]
+  }
+  assert expected_destination_elements <= compact_elements
+  assert len(captured_destination["target_elements"]) <= 40
+
+  clean_candidate = build_and_find_candidate(
+    clean_run,
+    clean_manifest,
+    "cart-increment-prod-desk-lamp",
+  )
+  clean_destination = clean_candidate["evidence"]["supporting"][
+    "destination_state_context_v1"
+  ]["destinations"][0]
+  clean_elements = {
+    (element.get("accessible_name"), element.get("text"))
+    for element in clean_destination["target_elements"]
+  }
+  assert ("Desk lamp quantity controls", "- 2 +") in clean_elements
+  assert ("Notebook set quantity controls", "- 1 +") in clean_elements
+
+  other_candidate = build_and_find_candidate(
+    other_control_run,
+    other_control_manifest,
+    "cart-increment-prod-notebook-set",
+  )
+  assert other_candidate["evidence"]["primary"]["button"]["accessible_name"] == (
+    "Increase Notebook set quantity"
+  )
+
+  def recovery_count(run_dir, score_run_id):
+    result = score_seeded_experiment(
+      SeededScorerOptions(
+        run_dir=run_dir,
+        config_id="checkout-co-sem-104",
+        score_run_id=score_run_id,
+      )
+    )
+    return result.summary["counts"]["recovered_seeds"]
+
+  assert recovery_count(seeded_run, "co_sem_104_seeded") == 1
+  assert recovery_count(clean_run, "co_sem_104_clean") == 0
+  assert recovery_count(other_control_run, "co_sem_104_other_control") == 0
+
+
+def test_cart_quantity_result_capture_profile_membership_is_narrow():
+  from scripts.benchmarks.checkout import runner as checkout_runner
+
+  assert checkout_runner._requires_cart_quantity_result_capture(
+    "checkout-co-sem-104"
+  )
+  for profile in (
+    None,
+    "checkout-clean-v1",
+    "checkout-co-sem-089",
+    "checkout-co-sem-103",
+    "checkout-co-sem-131",
+  ):
+    assert not checkout_runner._requires_cart_quantity_result_capture(profile)
 
 
 def test_address_continue_wrong_result_capture_profile_membership_is_narrow():
