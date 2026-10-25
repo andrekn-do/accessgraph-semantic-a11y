@@ -1,7 +1,12 @@
 import { CHECKOUT_BENCHMARK_SEEDS } from "../seeds.js";
 
 export const CHECKOUT_BUTTON_TARGETS = Object.freeze({
+  addressContinueToPayment: "checkout.address.continueToPayment",
   productsNotebookSetAddButton: "checkout.products.notebookSet.addButton",
+});
+
+export const CHECKOUT_BUTTON_DESTINATIONS = Object.freeze({
+  cart: "/cart",
 });
 
 const BUTTON_TEXT_OVERRIDES_BY_SEED = Object.freeze({
@@ -34,9 +39,18 @@ const BUTTON_ACCESSIBLE_NAME_OVERRIDES_BY_SEED = Object.freeze({
     }),
 });
 
+const BUTTON_DESTINATION_OVERRIDES_BY_SEED = Object.freeze({
+  [CHECKOUT_BENCHMARK_SEEDS.addressContinueToPaymentDestinationCart]:
+    Object.freeze({
+      [CHECKOUT_BUTTON_TARGETS.addressContinueToPayment]:
+        CHECKOUT_BUTTON_DESTINATIONS.cart,
+    }),
+});
+
 export function resolveButtonEffects(activeSeeds = []) {
   const buttonTextOverrides = {};
   const buttonAccessibleNameOverrides = {};
+  const buttonDestinationOverrides = {};
 
   for (const seedId of activeSeeds) {
     const textOverrides = BUTTON_TEXT_OVERRIDES_BY_SEED[seedId];
@@ -49,11 +63,17 @@ export function resolveButtonEffects(activeSeeds = []) {
     if (accessibleNameOverrides) {
       Object.assign(buttonAccessibleNameOverrides, accessibleNameOverrides);
     }
+
+    const destinationOverrides = BUTTON_DESTINATION_OVERRIDES_BY_SEED[seedId];
+    if (destinationOverrides) {
+      Object.assign(buttonDestinationOverrides, destinationOverrides);
+    }
   }
 
   if (
     Object.keys(buttonTextOverrides).length === 0 &&
-    Object.keys(buttonAccessibleNameOverrides).length === 0
+    Object.keys(buttonAccessibleNameOverrides).length === 0 &&
+    Object.keys(buttonDestinationOverrides).length === 0
   ) {
     return Object.freeze({});
   }
@@ -70,6 +90,12 @@ export function resolveButtonEffects(activeSeeds = []) {
     );
   }
 
+  if (Object.keys(buttonDestinationOverrides).length > 0) {
+    effects.buttonDestinationOverrides = Object.freeze(
+      buttonDestinationOverrides,
+    );
+  }
+
   return Object.freeze(effects);
 }
 
@@ -82,4 +108,10 @@ export function getButtonAccessibleNameOverride(buttonEffects, targetId) {
   const buttonAccessibleNameOverrides =
     buttonEffects?.buttonAccessibleNameOverrides ?? {};
   return buttonAccessibleNameOverrides[targetId] ?? undefined;
+}
+
+export function getButtonDestinationOverride(buttonEffects, targetId) {
+  const buttonDestinationOverrides =
+    buttonEffects?.buttonDestinationOverrides ?? {};
+  return buttonDestinationOverrides[targetId] ?? undefined;
 }

@@ -23,7 +23,11 @@ import {
   getAriaPressedOverride,
   resolveAriaStateEffects,
 } from "./benchmark/effects/ariaStateEffects.js";
-import { resolveButtonEffects } from "./benchmark/effects/buttonEffects.js";
+import {
+  CHECKOUT_BUTTON_TARGETS,
+  getButtonDestinationOverride,
+  resolveButtonEffects,
+} from "./benchmark/effects/buttonEffects.js";
 import { resolveCartEffects } from "./benchmark/effects/cartEffects.js";
 import { resolveErrorMessageEffects } from "./benchmark/effects/errorMessageEffects.js";
 import { resolveFormLabelEffects } from "./benchmark/effects/formLabelEffects.js";
@@ -353,7 +357,12 @@ export default function App() {
   function handleAddressSubmit(address) {
     setSubmittedAddress(address);
     setSubmittedPayment(null);
-    handleNavigate(CHECKOUT_ROUTES.payment);
+    const destination =
+      getButtonDestinationOverride(
+        buttonEffects,
+        CHECKOUT_BUTTON_TARGETS.addressContinueToPayment,
+      ) ?? CHECKOUT_ROUTES.payment;
+    handleNavigate(destination);
   }
 
   function handlePaymentSubmit(payment) {

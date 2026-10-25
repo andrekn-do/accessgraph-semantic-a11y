@@ -87,6 +87,10 @@ EMPTY_CART_BENCHMARK_STATE_ID = "CO-S017"
 EMPTY_CART_FOCUSED_STATE = "cart_empty"
 DELIVERY_ESTIMATE_WRONG_RESULT_BENCHMARK_STATE_ID = "CO-S009"
 DELIVERY_ESTIMATE_WRONG_RESULT_FOCUSED_STATE = "cart_delivery_estimate_shipping_dialog"
+ADDRESS_CONTINUE_WRONG_RESULT_PROFILE = "checkout-co-sem-103"
+ADDRESS_CONTINUE_TO_PAYMENT_SELECTOR = '[data-testid="continue-to-payment"]'
+ADDRESS_CONTINUE_WRONG_RESULT_BENCHMARK_STATE_ID = "CO-S018"
+ADDRESS_CONTINUE_WRONG_RESULT_FOCUSED_STATE = "address_continue_to_payment_cart"
 OFFICE_CATEGORY_CAPTURE_PROFILE = "checkout-co-sem-067"
 DESK_CATEGORY_TAB_SELECTOR = '[data-testid="product-category-tab-desk-accessories"]'
 OFFICE_CATEGORY_TAB_SELECTOR = '[data-testid="product-category-tab-office-supplies"]'
@@ -178,6 +182,10 @@ def _is_language_switch_profile(profile: str | None) -> bool:
 
 def _requires_delivery_estimate_result_capture(profile: str | None) -> bool:
   return profile == DELIVERY_ESTIMATE_WRONG_RESULT_PROFILE
+
+
+def _requires_address_continue_wrong_result_capture(profile: str | None) -> bool:
+  return profile == ADDRESS_CONTINUE_WRONG_RESULT_PROFILE
 
 
 def _requires_delivery_estimate_expanded_capture(profile: str | None) -> bool:
@@ -1442,9 +1450,42 @@ async def _run_capture(
 
     continue_to_payment_trigger = await _capture_click_trigger(
       page,
-      '[data-testid="continue-to-payment"]',
+      ADDRESS_CONTINUE_TO_PAYMENT_SELECTOR,
     )
-    await page.locator('[data-testid="continue-to-payment"]').click()
+    await page.locator(ADDRESS_CONTINUE_TO_PAYMENT_SELECTOR).click()
+    if _requires_address_continue_wrong_result_capture(profile):
+      await page.wait_for_url("**/cart")
+      await _assert_cart_workflow_ready(page)
+      await _assert_text(
+        page,
+        "h1",
+        "Cart",
+        "Continue to payment should reach the seeded Cart result",
+      )
+      actual_title = await page.title()
+      if actual_title != "Cart | Brightlane Checkout":
+        raise AssertionError(
+          "Seeded wrong-result destination title should be "
+          f"'Cart | Brightlane Checkout', got {actual_title!r}"
+        )
+      await _capture_state(
+        page,
+        recorder,
+        benchmark_state_id=ADDRESS_CONTINUE_WRONG_RESULT_BENCHMARK_STATE_ID,
+        focused_state_name=ADDRESS_CONTINUE_WRONG_RESULT_FOCUSED_STATE,
+        action_path=[*checkout_action_path, "Address", "Cart"],
+        key_validated_selectors=[
+          '[data-testid="cart-list"]',
+          '[data-testid="cart-totals-region"]',
+          '[data-testid="continue-to-address"]',
+        ],
+        parent_focused_state_name="address",
+        transition_text="Submit shipping address",
+        transition_trigger=continue_to_payment_trigger,
+      )
+      await browser.close()
+      return recorder.write_run_artifacts()
+
     await page.wait_for_url("**/checkout/payment")
     await _assert_payment_workflow_ready(page)
     if should_assert_clean_baseline:

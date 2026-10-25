@@ -429,6 +429,66 @@
         }
       ],
       "validation_approach": "Run the Checkout co-sem-089 focused acquisition, inspect the Delivery estimate button candidate on the source Cart state, and confirm its neutral matched transition and destination-state context point to the saved Shipping information dialog result."
+    },
+    {
+      "variant_id": "co-sem-103",
+      "seeded_behavior": "On the Shipping address route, keep the Continue to payment submit button and valid address form unchanged, but route a valid submission to the existing Cart page instead of Payment.",
+      "expected_candidate": {
+        "candidate_type": "button-label-mismatch",
+        "selection_reason": "visible_button_with_label_and_context_evidence",
+        "type": "button-label-mismatch",
+        "selector_hint": "[data-testid=\"continue-to-payment\"]",
+        "visible_text": "Continue to payment",
+        "accessible_name": "Continue to payment",
+        "destination_route": "/cart",
+        "destination_heading": "Cart"
+      },
+      "baseline_behavior": "After a valid Shipping address submission, Continue to payment advances to the Payment route with the Payment page title, heading, form, and checkout step.",
+      "risk_subjectivity": "low",
+      "profile": "checkout-co-sem-103",
+      "expected_human_judgment": "violation",
+      "graph_context_needed": "required",
+      "expected_evidence": {
+        "bucket": "buttons",
+        "selector_hint": "[data-testid=\"continue-to-payment\"]",
+        "attributes": {
+          "tag": "button",
+          "type": "submit",
+          "text": "Continue to payment",
+          "accessible_name": "Continue to payment"
+        },
+        "primary_evidence_key": "button",
+        "context": {
+          "route": "/checkout/address",
+          "document_title": "Shipping address | Brightlane Checkout",
+          "source_purpose": "Continue to payment is the Shipping address form submit control.",
+          "destination_state_context_v1": "The uniquely matched outgoing transition leads to a saved /cart state with title Cart | Brightlane Checkout and h1 Cart."
+        }
+      },
+      "app": "checkout-flow",
+      "workflow_state": "CO-S003 /checkout/address Shipping address",
+      "mutation_targets": [
+        {
+          "subject": "checkout.address.continueToPayment",
+          "mutation_property": "activation_destination"
+        }
+      ],
+      "candidate_type": "button-label-mismatch",
+      "expected_state": {
+        "benchmark_state_ids": [
+          "CO-S003"
+        ],
+        "routes": [
+          "/checkout/address"
+        ]
+      },
+      "wcag_wai_basis": [
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/headings-and-labels",
+          "criterion": "2.4.6 Headings and Labels"
+        }
+      ],
+      "validation_approach": "Run the Checkout co-sem-103 focused acquisition through a valid Shipping address submission, inspect the Continue to payment source-button candidate, and confirm its uniquely matched outgoing transition and destination-state context identify the saved Cart result."
     }
   ]
 }

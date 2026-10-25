@@ -584,6 +584,15 @@ IMPLEMENTED_DATASET_CASES = {
     },
     "product_effects": {},
   },
+  "checkout-co-sem-103": {
+    "seed_ids": ["co-sem-103"],
+    "button_effects": {
+      "buttonDestinationOverrides": {
+        "checkout.address.continueToPayment": "/cart"
+      }
+    },
+    "product_effects": {},
+  },
   "checkout-co-sem-109": {
     "seed_ids": ["co-sem-109"],
     "form_label_effects": {
@@ -829,6 +838,7 @@ def _node_payload() -> dict:
       subjectList: subjects.CHECKOUT_SUBJECT_LIST,
       autocompleteTargets: autocompleteEffects.CHECKOUT_AUTOCOMPLETE_TARGETS,
       ariaStateTargets: ariaStateEffects.CHECKOUT_ARIA_STATE_TARGETS,
+      buttonTargets: buttonEffects.CHECKOUT_BUTTON_TARGETS,
       formLabelTargets: formLabelEffects.CHECKOUT_FORM_LABEL_TARGETS,
       linkTargets: linkEffects.CHECKOUT_LINK_TARGETS,
       localLanguageTargets: localLanguageEffects.CHECKOUT_LOCAL_LANGUAGE_TARGETS,
@@ -1056,6 +1066,9 @@ def test_checkout_profiles_activate_retained_fixtures_and_implemented_cases():
   )
   assert payload["ariaStateTargets"]["productsLanguageSpanish"] == (
     "checkout.products.language.es"
+  )
+  assert payload["buttonTargets"]["addressContinueToPayment"] == (
+    "checkout.address.continueToPayment"
   )
   assert payload["linkTargets"]["navigationProducts"] == "checkout.navigation.products"
   assert payload["localLanguageTargets"]["cartShippingInformationBody"] == (
@@ -1679,6 +1692,40 @@ def test_registry_describes_wrong_delivery_estimate_result_case():
     "type": "button",
     "text": "Delivery estimate",
     "accessible_name": "Delivery estimate",
+  }
+  assert "destination_state_context_v1" in expected_evidence["context"]
+
+
+def test_registry_describes_continue_to_payment_wrong_result_case():
+  registry = _read_json(REGISTRY)
+  configurations = {
+    configuration["configuration_id"]: configuration
+    for configuration in registry["seeded_configurations"]
+  }
+  variants = {variant["variant_id"]: variant for variant in registry["variants"]}
+
+  variant = variants["co-sem-103"]
+  expected_evidence = variant["expected_evidence"]
+
+  assert configurations["checkout-co-sem-103"]["status"] == "implemented"
+  assert configurations["checkout-co-sem-103"]["seed_ids"] == ["co-sem-103"]
+  assert variant["profile"] == "checkout-co-sem-103"
+  assert variant["candidate_type"] == "button-label-mismatch"
+  assert variant["expected_state"]["benchmark_state_ids"] == ["CO-S003"]
+  assert variant["expected_state"]["routes"] == ["/checkout/address"]
+  assert variant["graph_context_needed"] == "required"
+  assert variant["mutation_targets"] == [
+    {
+      "subject": "checkout.address.continueToPayment",
+      "mutation_property": "activation_destination",
+    }
+  ]
+  assert expected_evidence["selector_hint"] == '[data-testid="continue-to-payment"]'
+  assert expected_evidence["attributes"] == {
+    "tag": "button",
+    "type": "submit",
+    "text": "Continue to payment",
+    "accessible_name": "Continue to payment",
   }
   assert "destination_state_context_v1" in expected_evidence["context"]
 

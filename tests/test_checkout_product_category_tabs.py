@@ -1632,6 +1632,61 @@ def test_checkout_button_label_wrong_result_case_uses_real_shipping_dialog():
   )
 
 
+def test_checkout_continue_to_payment_wrong_result_preserves_button_contract():
+  async def submit_address(page, *, expected_route: str, expected_title: str):
+    await page.get_by_role("link", name="Cart").click()
+    await page.wait_for_url("**/cart")
+    await page.locator('[data-testid="continue-to-address"]').click()
+    await page.wait_for_url("**/checkout/address")
+
+    button = page.locator('[data-testid="continue-to-payment"]')
+    assert ((await button.text_content()) or "").strip() == "Continue to payment"
+    assert await button.get_attribute("type") == "submit"
+    assert await button.get_attribute("aria-label") is None
+    assert not await button.is_disabled()
+    assert await page.get_by_role(
+      "button",
+      name="Continue to payment",
+      exact=True,
+    ).is_visible()
+    assert (
+      await page.locator('[data-testid="checkout-progress-address"]').get_attribute(
+        "aria-current",
+      )
+    ) == "step"
+
+    await _fill_testid_values(page, VALID_ADDRESS_VALUES)
+    await button.click()
+    await page.wait_for_url(f"**{expected_route}")
+    assert await page.title() == expected_title
+
+  async def assert_baseline(page):
+    await submit_address(
+      page,
+      expected_route="/checkout/payment",
+      expected_title="Payment | Brightlane Checkout",
+    )
+    assert await page.locator("h1", has_text="Payment").is_visible()
+    assert await page.locator('[data-testid="payment-form"]').is_visible()
+
+  async def assert_seeded(page):
+    await submit_address(
+      page,
+      expected_route="/cart",
+      expected_title="Cart | Brightlane Checkout",
+    )
+    assert await page.locator("h1", has_text="Cart").is_visible()
+    assert await page.locator('[data-testid="cart-list"]').is_visible()
+    assert await page.get_by_role(
+      "button",
+      name="Continue to address",
+      exact=True,
+    ).is_visible()
+
+  asyncio.run(_with_checkout_page(assert_baseline, profile="checkout-clean-v1"))
+  asyncio.run(_with_checkout_page(assert_seeded, profile="checkout-co-sem-103"))
+
+
 def test_checkout_link_text_case_updates_cart_nav_label_only():
   async def assert_nav_state(
     page,
