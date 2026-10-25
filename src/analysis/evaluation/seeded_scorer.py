@@ -689,7 +689,22 @@ def _candidate_matches_expected_destination(
 ) -> bool:
   expected_route = str(expected_candidate.get("destination_route") or "").strip()
   expected_heading = str(expected_candidate.get("destination_heading") or "").strip()
-  if not expected_route and not expected_heading:
+  raw_expected_elements = expected_candidate.get("destination_elements")
+  has_expected_elements = "destination_elements" in expected_candidate
+  if has_expected_elements and (
+    not isinstance(raw_expected_elements, list)
+    or any(
+      not isinstance(item, dict) or not item
+      for item in raw_expected_elements
+    )
+  ):
+    return False
+  expected_elements = (
+    [item for item in raw_expected_elements if isinstance(item, dict)]
+    if isinstance(raw_expected_elements, list)
+    else []
+  )
+  if not expected_route and not expected_heading and not expected_elements:
     return True
 
   for destination in _candidate_destinations(record):
@@ -699,6 +714,11 @@ def _candidate_matches_expected_destination(
     ):
       continue
     if expected_heading and not _destination_heading_matches(destination, expected_heading):
+      continue
+    if expected_elements and not _destination_elements_match(
+      destination,
+      expected_elements,
+    ):
       continue
     return True
   return False
@@ -770,6 +790,53 @@ def _destination_heading_matches(destination: dict[str, Any], expected: str) -> 
     if isinstance(heading, dict)
     for key in ("text", "accessible_name")
   )
+
+
+def _destination_elements_match(
+  destination: dict[str, Any],
+  expected_elements: list[dict[str, Any]],
+) -> bool:
+  observed_elements = (
+    destination.get("target_elements")
+    if isinstance(destination.get("target_elements"), list)
+    else []
+  )
+  observed_elements = [
+    item
+    for item in observed_elements
+    if isinstance(item, dict)
+  ]
+  if not observed_elements:
+    return False
+  return all(
+    any(
+      _destination_element_matches(observed, expected)
+      for observed in observed_elements
+    )
+    for expected in expected_elements
+  )
+
+
+def _destination_element_matches(
+  observed: dict[str, Any],
+  expected: dict[str, Any],
+) -> bool:
+  for key, expected_value in expected.items():
+    if key not in observed:
+      return False
+    observed_value = observed[key]
+    if isinstance(expected_value, str):
+      if _normalize_destination_element_text(observed_value) != (
+        _normalize_destination_element_text(expected_value)
+      ):
+        return False
+    elif observed_value != expected_value:
+      return False
+  return True
+
+
+def _normalize_destination_element_text(value: object) -> str:
+  return " ".join(str(value or "").split())
 
 
 def _element_matches_expected(

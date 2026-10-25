@@ -1634,6 +1634,33 @@ def test_button_candidate_includes_matched_destination_state_context(tmp_path):
     body_text_sample="Address Shipping address Full name Email Continue to payment",
     heading_text="Address",
   )
+  object_a_controls = _element(
+    "e_object_a_controls",
+    tag="div",
+    selector='[data-testid="object-a-controls"]',
+    text="- 1 +",
+  )
+  object_a_controls.update(
+    {
+      "kind": "visual_cue",
+      "role": "group",
+      "accessible_name": "Object A controls",
+    }
+  )
+  object_b_controls = _element(
+    "e_object_b_controls",
+    tag="div",
+    selector='[data-testid="object-b-controls"]',
+    text="- 2 +",
+  )
+  object_b_controls.update(
+    {
+      "kind": "visual_cue",
+      "role": "group",
+      "accessible_name": "Object B controls",
+    }
+  )
+  target_payload["visual_cues"] = [object_a_controls, object_b_controls]
   run_dir = _make_run(tmp_path)
   _write_state(run_dir, "state_0000", accessibility_context=source_payload)
   _write_state(run_dir, "state_0001", accessibility_context=target_payload)
@@ -1674,6 +1701,28 @@ def test_button_candidate_includes_matched_destination_state_context(tmp_path):
   assert destination["destinations"][0]["target_title"] == "Address | Checkout"
   assert destination["destinations"][0]["trigger"]["data_testid"] == "continue-to-address"
   assert destination["destinations"][0]["target_primary_headings"][0]["text"] == "Address"
+  assert destination["destinations"][0]["target_elements"][:2] == [
+    {
+      "bucket": "visual_cues",
+      "element_id": "e_object_a_controls",
+      "kind": "visual_cue",
+      "tag": "div",
+      "role": "group",
+      "selector": '[data-testid="object-a-controls"]',
+      "text": "- 1 +",
+      "accessible_name": "Object A controls",
+    },
+    {
+      "bucket": "visual_cues",
+      "element_id": "e_object_b_controls",
+      "kind": "visual_cue",
+      "tag": "div",
+      "role": "group",
+      "selector": '[data-testid="object-b-controls"]',
+      "text": "- 2 +",
+      "accessible_name": "Object B controls",
+    },
+  ]
   assert (
     supporting["button_action_context_v1"]["action_evidence"]["matched_outgoing_transition"][
       "to_state"

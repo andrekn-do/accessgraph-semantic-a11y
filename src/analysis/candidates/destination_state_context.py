@@ -17,6 +17,21 @@ MAX_DESTINATION_LANDMARKS = 5
 MAX_DESTINATION_STATUS_TEXTS = 5
 MAX_DESTINATION_TEXT_EXCERPT = 280
 MAX_DESTINATION_ACTION_TEXT = 160
+MAX_DESTINATION_ELEMENTS = 40
+DESTINATION_ELEMENT_BUCKETS = (
+  "visual_cues",
+  "form_controls",
+  "buttons",
+  "links",
+  "tables",
+  "images",
+  "videos",
+  "forms",
+  "headings",
+  "landmarks",
+  "language_samples",
+  "referenced_elements",
+)
 COMPACT_TRIGGER_KEYS = (
   "element_id",
   "type",
@@ -220,6 +235,7 @@ def _destination_summary(
     "trigger": _compact_trigger(trigger),
     "target_primary_headings": _compact_headings(target_state),
     "target_landmarks": _compact_landmarks(target_state),
+    "target_elements": compact_destination_elements(target_state),
     "target_status_texts": _unique_texts(
       [
         item
@@ -281,6 +297,43 @@ def _compact_landmarks(state: RunState) -> list[dict[str, object]]:
     )
     if len(compact) >= MAX_DESTINATION_LANDMARKS:
       break
+  return compact
+
+
+def compact_destination_elements(
+  state: RunState,
+  *,
+  limit: int = MAX_DESTINATION_ELEMENTS,
+) -> list[dict[str, object]]:
+  """Return a bounded, neutral view of visible destination-state elements."""
+
+  compact: list[dict[str, object]] = []
+  for bucket in DESTINATION_ELEMENT_BUCKETS:
+    for element in evidence_items(state, bucket):
+      if not is_visible(element):
+        continue
+      observation = {
+        "bucket": bucket,
+        "element_id": str(element.get("element_id") or ""),
+        "kind": str(element.get("kind") or ""),
+        "tag": str(element.get("tag") or ""),
+        "role": element.get("role"),
+        "selector": str(element.get("selector") or ""),
+        "text": truncate_text(element.get("text"), max_length=160),
+        "accessible_name": truncate_text(
+          element.get("accessible_name"),
+          max_length=160,
+        ),
+      }
+      compact.append(
+        {
+          key: value
+          for key, value in observation.items()
+          if value not in (None, "")
+        }
+      )
+      if len(compact) >= limit:
+        return compact
   return compact
 
 

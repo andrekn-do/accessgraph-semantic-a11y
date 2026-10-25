@@ -314,6 +314,236 @@ def test_destination_context_is_optional_without_destination_expectations(tmp_pa
   _assert_destination_candidate_ids(result, ["cand_place_order"])
 
 
+def test_destination_elements_match_structured_result_state(tmp_path):
+  expected_elements = [
+    {
+      "bucket": "visual_cues",
+      "accessible_name": "Object A controls",
+      "text": "- 1 +",
+    },
+    {
+      "bucket": "visual_cues",
+      "accessible_name": "Object B controls",
+      "text": "- 2 +",
+    },
+  ]
+  result = _score_destination_candidates(
+    tmp_path,
+    candidates=[
+      _destination_candidate(
+        "cand_place_order",
+        selector="button#place-order",
+        accessible_name="Place order",
+        destination_route="/cart",
+        destination_heading="Cart",
+        destination_elements=expected_elements,
+      )
+    ],
+    destination_route="/cart",
+    destination_heading="Cart",
+    destination_elements=expected_elements,
+    score_run_id="destination_elements_match",
+  )
+
+  _assert_destination_candidate_ids(result, ["cand_place_order"])
+
+
+def test_destination_elements_reject_swapped_result_values(tmp_path):
+  result = _score_destination_candidates(
+    tmp_path,
+    candidates=[
+      _destination_candidate(
+        "cand_place_order",
+        selector="button#place-order",
+        accessible_name="Place order",
+        destination_route="/cart",
+        destination_heading="Cart",
+        destination_elements=[
+          {
+            "bucket": "visual_cues",
+            "accessible_name": "Object A controls",
+            "text": "- 2 +",
+          },
+          {
+            "bucket": "visual_cues",
+            "accessible_name": "Object B controls",
+            "text": "- 1 +",
+          },
+        ],
+      )
+    ],
+    destination_route="/cart",
+    destination_heading="Cart",
+    destination_elements=[
+      {
+        "bucket": "visual_cues",
+        "accessible_name": "Object A controls",
+        "text": "- 1 +",
+      },
+      {
+        "bucket": "visual_cues",
+        "accessible_name": "Object B controls",
+        "text": "- 2 +",
+      },
+    ],
+    score_run_id="destination_elements_swapped",
+  )
+
+  _assert_destination_candidate_ids(result, [])
+
+
+def test_destination_element_fields_must_match_same_observed_element(tmp_path):
+  result = _score_destination_candidates(
+    tmp_path,
+    candidates=[
+      _destination_candidate(
+        "cand_place_order",
+        selector="button#place-order",
+        accessible_name="Place order",
+        destination_route="/cart",
+        destination_elements=[
+          {
+            "bucket": "visual_cues",
+            "accessible_name": "Object A controls",
+            "text": "- 2 +",
+          },
+          {
+            "bucket": "visual_cues",
+            "accessible_name": "Object B controls",
+            "text": "- 1 +",
+          },
+        ],
+      )
+    ],
+    destination_route="/cart",
+    destination_heading=None,
+    destination_elements=[
+      {
+        "bucket": "visual_cues",
+        "accessible_name": "Object A controls",
+        "text": "- 1 +",
+      }
+    ],
+    score_run_id="destination_element_field_conjunction",
+  )
+
+  _assert_destination_candidate_ids(result, [])
+
+
+def test_destination_elements_require_every_expected_element(tmp_path):
+  result = _score_destination_candidates(
+    tmp_path,
+    candidates=[
+      _destination_candidate(
+        "cand_place_order",
+        selector="button#place-order",
+        accessible_name="Place order",
+        destination_route="/cart",
+        destination_elements=[
+          {
+            "bucket": "visual_cues",
+            "accessible_name": "Object A controls",
+            "text": "- 1 +",
+          }
+        ],
+      )
+    ],
+    destination_route="/cart",
+    destination_heading=None,
+    destination_elements=[
+      {
+        "bucket": "visual_cues",
+        "accessible_name": "Object A controls",
+        "text": "- 1 +",
+      },
+      {
+        "bucket": "visual_cues",
+        "accessible_name": "Object B controls",
+        "text": "- 2 +",
+      },
+    ],
+    score_run_id="destination_elements_all_required",
+  )
+
+  _assert_destination_candidate_ids(result, [])
+
+
+def test_destination_elements_do_not_match_across_destinations(tmp_path):
+  result = _score_destination_candidates(
+    tmp_path,
+    candidates=[
+      _destination_candidate(
+        "cand_place_order",
+        selector="button#place-order",
+        accessible_name="Place order",
+        destination_route="/cart",
+        destination_heading="Cart",
+        destination_elements=[
+          {
+            "bucket": "visual_cues",
+            "accessible_name": "Object A controls",
+            "text": "- 1 +",
+          }
+        ],
+        additional_destinations=[("/other", "Other")],
+        additional_destination_elements=[
+          [
+            {
+              "bucket": "visual_cues",
+              "accessible_name": "Object B controls",
+              "text": "- 2 +",
+            }
+          ]
+        ],
+      )
+    ],
+    destination_route="/cart",
+    destination_heading="Cart",
+    destination_elements=[
+      {
+        "bucket": "visual_cues",
+        "accessible_name": "Object A controls",
+        "text": "- 1 +",
+      },
+      {
+        "bucket": "visual_cues",
+        "accessible_name": "Object B controls",
+        "text": "- 2 +",
+      },
+    ],
+    score_run_id="destination_elements_split_destinations",
+  )
+
+  _assert_destination_candidate_ids(result, [])
+
+
+def test_destination_elements_fail_closed_without_structured_context(tmp_path):
+  result = _score_destination_candidates(
+    tmp_path,
+    candidates=[
+      _destination_candidate(
+        "cand_place_order",
+        selector="button#place-order",
+        accessible_name="Place order",
+        destination_route="/cart",
+        destination_heading="Cart",
+      )
+    ],
+    destination_route="/cart",
+    destination_heading="Cart",
+    destination_elements=[
+      {
+        "bucket": "visual_cues",
+        "accessible_name": "Object A controls",
+        "text": "- 1 +",
+      }
+    ],
+    score_run_id="destination_elements_missing_context",
+  )
+
+  _assert_destination_candidate_ids(result, [])
+
+
 def test_scores_seeded_case_with_paired_evidence_targets(tmp_path):
   run_dir = _write_form_label_run(tmp_path)
   registry_path = _write_paired_form_label_registry(tmp_path)
@@ -1630,12 +1860,14 @@ def _score_destination_candidates(
   destination_route: str | None,
   destination_heading: str | None,
   score_run_id: str,
+  destination_elements: list[dict[str, object]] | None = None,
 ):
   run_dir = _write_run(tmp_path)
   registry_path = _write_destination_registry(
     tmp_path,
     destination_route=destination_route,
     destination_heading=destination_heading,
+    destination_elements=destination_elements,
   )
   _write_candidate_records(run_dir, candidates)
 
@@ -1669,6 +1901,8 @@ def _destination_candidate(
   destination_route: str | None = None,
   destination_heading: str | None = None,
   additional_destinations: list[tuple[str, str]] | None = None,
+  destination_elements: list[dict[str, object]] | None = None,
+  additional_destination_elements: list[list[dict[str, object]]] | None = None,
   result_headings: list[str] | None = None,
 ) -> dict[str, object]:
   candidate: dict[str, object] = {
@@ -1691,12 +1925,34 @@ def _destination_candidate(
     destination_route is None
     and destination_heading is None
     and not additional_destinations
+    and destination_elements is None
     and result_headings is None
   ):
     return candidate
 
-  destinations = [
-    {
+  destinations = []
+  destination_specs = [
+    (
+      destination_route,
+      destination_heading,
+      destination_elements,
+    ),
+    *[
+      (
+        route,
+        heading,
+        (
+          additional_destination_elements[index]
+          if additional_destination_elements
+          and index < len(additional_destination_elements)
+          else None
+        ),
+      )
+      for index, (route, heading) in enumerate(additional_destinations or [])
+    ],
+  ]
+  for route, heading, elements in destination_specs:
+    destination = {
       "target_route": route,
       "target_primary_headings": [
         {
@@ -1705,11 +1961,9 @@ def _destination_candidate(
         }
       ],
     }
-    for route, heading in [
-      (destination_route, destination_heading),
-      *(additional_destinations or []),
-    ]
-  ]
+    if elements is not None:
+      destination["target_elements"] = elements
+    destinations.append(destination)
   supporting = {
     "destination_state_context_v1": {
       "schema_version": "destination_state_context_v1",
@@ -1736,12 +1990,15 @@ def _write_destination_registry(
   *,
   destination_route: str | None,
   destination_heading: str | None,
+  destination_elements: list[dict[str, object]] | None = None,
 ) -> Path:
   expected_candidate: dict[str, object] = {"type": "button-label-mismatch"}
   if destination_route is not None:
     expected_candidate["destination_route"] = destination_route
   if destination_heading is not None:
     expected_candidate["destination_heading"] = destination_heading
+  if destination_elements is not None:
+    expected_candidate["destination_elements"] = destination_elements
 
   registry_path = tmp_path / "destination-registry.json"
   registry_path.write_text(
