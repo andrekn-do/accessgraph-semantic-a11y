@@ -503,6 +503,72 @@ async def _assert_cart_progress_current_mapping(
   assert await progress.locator('[aria-current="step"]').count() == 1
 
 
+async def _assert_address_progress_current_mapping(
+  page,
+  *,
+  declared_current_step: str,
+) -> None:
+  await _assert_cart_progress_current_mapping(
+    page,
+    declared_current_step="cart",
+  )
+
+  await page.locator('[data-testid="continue-to-address"]').click()
+  await page.wait_for_url("**/checkout/address")
+
+  assert page.url.endswith("/checkout/address")
+  assert await page.title() == "Shipping address | Brightlane Checkout"
+  assert await page.get_by_role(
+    "heading",
+    name="Shipping address",
+    exact=True,
+  ).is_visible()
+  assert await page.get_by_role(
+    "heading",
+    name="Shipping details",
+    exact=True,
+  ).is_visible()
+  assert await page.locator('[data-testid="address-form"]').is_visible()
+  assert await page.locator('[data-testid="continue-to-payment"]').is_visible()
+
+  expected_fields = (
+    ("address-full-name", "address-fullName", "Full name"),
+    ("address-email", "address-email", "Email"),
+    ("address-street", "address-streetAddress", "Street address"),
+    ("address-city", "address-city", "City"),
+    ("address-state", "address-state", "State"),
+    ("address-postal-code", "address-postalCode", "ZIP code"),
+  )
+  for test_id, field_id, label in expected_fields:
+    field = page.locator(f'[data-testid="{test_id}"]')
+    assert await field.is_visible()
+    assert await field.get_attribute("id") == field_id
+    assert (
+      (
+        await page.locator(f'label[for="{field_id}"] > span').first.text_content()
+      )
+      or ""
+    ).strip() == label
+
+  progress = page.get_by_role("region", name="Checkout progress", exact=True)
+  steps = (
+    ("cart", "Cart", "Previous step"),
+    ("address", "Shipping address", "Current step"),
+    ("payment", "Payment", "Not started"),
+    ("review", "Review", "Not started"),
+  )
+  for step_id, label, state_label in steps:
+    step = progress.locator(f'[data-testid="checkout-progress-{step_id}"]')
+    assert await step.locator(".progress-label").text_content() == label
+    assert await step.locator(".progress-state").text_content() == state_label
+    classes = ((await step.get_attribute("class")) or "").split()
+    assert ("is-current" in classes) is (step_id == "address")
+    expected_aria_current = "step" if step_id == declared_current_step else None
+    assert await step.get_attribute("aria-current") == expected_aria_current
+
+  assert await progress.locator('[aria-current="step"]').count() == 1
+
+
 def test_checkout_progress_keeps_baseline_current_mapping_for_unrelated_profiles():
   for profile in PROGRESS_BASELINE_PROFILES:
     asyncio.run(
@@ -524,6 +590,30 @@ def test_checkout_co_sem_127_declares_shipping_current_while_cart_remains_actual
         declared_current_step="address",
       ),
       profile="checkout-co-sem-127",
+    )
+  )
+
+
+def test_checkout_progress_moves_current_mapping_to_address_in_clean_profile():
+  asyncio.run(
+    _with_checkout_page(
+      lambda page: _assert_address_progress_current_mapping(
+        page,
+        declared_current_step="address",
+      ),
+      profile="checkout-clean-v1",
+    )
+  )
+
+
+def test_checkout_co_sem_128_keeps_cart_current_after_address_transition():
+  asyncio.run(
+    _with_checkout_page(
+      lambda page: _assert_address_progress_current_mapping(
+        page,
+        declared_current_step="cart",
+      ),
+      profile="checkout-co-sem-128",
     )
   )
 

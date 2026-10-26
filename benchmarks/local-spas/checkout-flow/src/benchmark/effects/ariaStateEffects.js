@@ -33,6 +33,14 @@ const ARIA_CURRENT_OVERRIDES_BY_SEED = Object.freeze({
       cart: "step",
     }),
   }),
+  [CHECKOUT_BENCHMARK_SEEDS.checkoutProgressCartStaleOnAddress]: Object.freeze({
+    [CHECKOUT_ARIA_STATE_TARGETS.checkoutProgressCart]: Object.freeze({
+      address: "step",
+    }),
+    [CHECKOUT_ARIA_STATE_TARGETS.checkoutProgressAddress]: Object.freeze({
+      address: null,
+    }),
+  }),
 });
 
 const ARIA_SELECTED_OVERRIDES_BY_SEED = Object.freeze({

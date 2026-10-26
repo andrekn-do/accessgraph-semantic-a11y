@@ -426,6 +426,7 @@ export default function App() {
           />
         ) : routeId === "address" ? (
           <AddressPage
+            ariaStateEffects={ariaStateEffects}
             cartItems={cartItems}
             autocompleteEffects={autocompleteEffects}
             errorMessageEffects={errorMessageEffects}

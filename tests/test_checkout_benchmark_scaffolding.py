@@ -730,6 +730,16 @@ IMPLEMENTED_DATASET_CASES = {
     },
     "product_effects": {},
   },
+  "checkout-co-sem-128": {
+    "seed_ids": ["co-sem-128"],
+    "aria_state_effects": {
+      "ariaCurrentOverrides": {
+        "checkout.progress.cart": {"address": "step"},
+        "checkout.progress.address": {"address": None},
+      }
+    },
+    "product_effects": {},
+  },
   "checkout-co-sem-129": {
     "seed_ids": ["co-sem-129"],
     "aria_state_effects": {
@@ -2460,6 +2470,56 @@ def test_registry_describes_wrong_checkout_progress_current_step_case():
     "absent_state_attributes": ["aria_current"],
   }
   assert "conjunctively match" in variant["validation_approach"]
+
+
+def test_registry_describes_stale_checkout_progress_after_address_transition_case():
+  registry = _read_json(REGISTRY)
+  configurations = {
+    configuration["configuration_id"]: configuration
+    for configuration in registry["seeded_configurations"]
+  }
+  variants = {variant["variant_id"]: variant for variant in registry["variants"]}
+
+  variant = variants["co-sem-128"]
+  expected_evidence = variant["expected_evidence"]
+
+  assert configurations["checkout-co-sem-128"]["status"] == "implemented"
+  assert configurations["checkout-co-sem-128"]["seed_ids"] == ["co-sem-128"]
+  assert variant["profile"] == "checkout-co-sem-128"
+  assert variant["candidate_type"] == "aria-state-mismatch"
+  assert variant["expected_state"] == {
+    "benchmark_state_ids": ["CO-S003"],
+    "routes": ["/checkout/address"],
+  }
+  assert variant["graph_context_needed"] == "not_required"
+  assert variant["mutation_targets"] == [
+    {
+      "subject": "checkout.progress.cart",
+      "mutation_property": "aria_current",
+    },
+    {
+      "subject": "checkout.progress.address",
+      "mutation_property": "aria_current",
+    },
+  ]
+  assert expected_evidence["bucket"] == "visual_cues"
+  assert expected_evidence["selector_hint"] == (
+    '[data-testid="checkout-progress-cart"]'
+  )
+  assert expected_evidence["state_attributes"] == {"aria_current": "step"}
+  assert expected_evidence["peer_state"] == {
+    "selector_hint": '[data-testid="checkout-progress-address"]',
+    "attributes": {"tag": "li"},
+    "attribute_contains": {"text": "Shipping address"},
+    "absent_state_attributes": ["aria_current"],
+  }
+  assert expected_evidence["context"]["route"] == "/checkout/address"
+  assert expected_evidence["context"]["document_title"] == (
+    "Shipping address | Brightlane Checkout"
+  )
+  assert "Clean Address and co-sem-127 Cart-state controls" in (
+    variant["validation_approach"]
+  )
 
 
 def test_registry_describes_wrong_initial_language_pressed_mapping_case():

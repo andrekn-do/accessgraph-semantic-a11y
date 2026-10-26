@@ -663,6 +663,91 @@
       "validation_approach": "Run the Checkout co-sem-127 focused acquisition, navigate from Products to Cart, inspect neutral aria-state evidence on CO-S002, build aria-state-mismatch candidates, and conjunctively match the Shipping address step with aria-current step plus the Cart peer with no aria-current declaration."
     },
     {
+      "variant_id": "co-sem-128",
+      "seeded_behavior": "Navigate normally from Products through Cart to Shipping address, keep the /checkout/address route, title, Shipping address heading and form, progress labels, visible current-step styling, and progress status text unchanged, but retain the single aria-current=\"step\" declaration on Cart instead of moving it to Shipping address.",
+      "expected_candidate": {
+        "candidate_type": "aria-state-mismatch",
+        "selection_reason": "element_with_observable_aria_state_attribute",
+        "type": "aria-state-mismatch",
+        "selector_hint": "[data-testid=\"checkout-progress-cart\"]",
+        "declared_state": {
+          "aria_current": "step"
+        },
+        "peer_state": {
+          "selector_hint": "[data-testid=\"checkout-progress-address\"]",
+          "absent_state_attributes": [
+            "aria_current"
+          ]
+        }
+      },
+      "baseline_behavior": "After Continue to address, the Shipping address progress step has aria-current=\"step\" and Cart, Payment, and Review have no aria-current declaration.",
+      "risk_subjectivity": "low",
+      "profile": "checkout-co-sem-128",
+      "expected_human_judgment": "violation",
+      "graph_context_needed": "not_required",
+      "expected_evidence": {
+        "bucket": "visual_cues",
+        "selector_hint": "[data-testid=\"checkout-progress-cart\"]",
+        "attributes": {
+          "tag": "li"
+        },
+        "attribute_contains": {
+          "text": "Cart"
+        },
+        "state_attributes": {
+          "aria_current": "step"
+        },
+        "peer_state": {
+          "selector_hint": "[data-testid=\"checkout-progress-address\"]",
+          "attributes": {
+            "tag": "li"
+          },
+          "attribute_contains": {
+            "text": "Shipping address"
+          },
+          "absent_state_attributes": [
+            "aria_current"
+          ]
+        },
+        "primary_evidence_key": "aria_state",
+        "context": {
+          "route": "/checkout/address",
+          "document_title": "Shipping address | Brightlane Checkout",
+          "declared_state": "Cart retains stale aria-current step while the Shipping address peer has no aria-current declaration.",
+          "actual_state_evidence": "The /checkout/address route, Shipping address document title and h1, address form, Shipping address is-current styling, and Current step status text identify Shipping address as the actual workflow step.",
+          "unchanged_progress_evidence": "The progress landmark remains Checkout progress and keeps the Cart, Shipping address, Payment, and Review labels in their normal order."
+        }
+      },
+      "app": "checkout-flow",
+      "workflow_state": "CO-S003 /checkout/address Shipping address",
+      "mutation_targets": [
+        {
+          "subject": "checkout.progress.cart",
+          "mutation_property": "aria_current"
+        },
+        {
+          "subject": "checkout.progress.address",
+          "mutation_property": "aria_current"
+        }
+      ],
+      "candidate_type": "aria-state-mismatch",
+      "expected_state": {
+        "benchmark_state_ids": [
+          "CO-S003"
+        ],
+        "routes": [
+          "/checkout/address"
+        ]
+      },
+      "wcag_wai_basis": [
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value",
+          "criterion": "4.1.2 Name, Role, Value"
+        }
+      ],
+      "validation_approach": "Run the Checkout co-sem-128 focused acquisition, preserve the correct seeded Cart CO-S002 state, activate Continue to address through the real UI, inspect neutral aria-state evidence in CO-S003, and conjunctively match Cart with stale aria-current step plus the Shipping address peer with no aria-current declaration. Clean Address and co-sem-127 Cart-state controls must not recover."
+    },
+    {
       "variant_id": "co-sem-129",
       "seeded_behavior": "On the initial English Products page, keep the active locale, root language, localized content, and selected-language styling English, but expose aria-pressed=\"true\" on Spanish and aria-pressed=\"false\" on English.",
       "expected_candidate": {

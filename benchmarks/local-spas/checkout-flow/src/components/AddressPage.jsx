@@ -68,6 +68,7 @@ const INITIAL_ADDRESS_VALUES = ADDRESS_FIELDS.reduce((values, field) => {
 const REQUIRED_FIELD_STATUS = "Enter the required shipping address fields.";
 
 export function AddressPage({
+  ariaStateEffects,
   cartItems,
   autocompleteEffects,
   errorMessageEffects,
@@ -132,7 +133,10 @@ export function AddressPage({
 
   return (
     <div className="checkout-step-route">
-      <CheckoutProgress currentStep="address" />
+      <CheckoutProgress
+        ariaStateEffects={ariaStateEffects}
+        currentStep="address"
+      />
 
       <div className="route-layout route-layout-with-aside">
         <section className="form-section" aria-labelledby="address-form-heading">
