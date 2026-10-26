@@ -731,6 +731,16 @@ IMPLEMENTED_DATASET_CASES = {
     },
     "product_effects": {},
   },
+  "checkout-co-sem-130": {
+    "seed_ids": ["co-sem-130"],
+    "aria_state_effects": {
+      "ariaPressedOverrides": {
+        "checkout.products.language.en": True,
+        "checkout.products.language.es": False,
+      }
+    },
+    "product_effects": {},
+  },
   "checkout-co-sem-131": {
     "seed_ids": ["co-sem-131"],
     "review_effects": {
@@ -2447,6 +2457,58 @@ def test_registry_describes_wrong_initial_language_pressed_mapping_case():
   }
   assert expected_evidence["context"]["document_language"] == "en"
   assert "CO-S001 constraint excludes" in variant["validation_approach"]
+
+
+def test_registry_describes_stale_language_pressed_mapping_after_spanish_switch():
+  registry = _read_json(REGISTRY)
+  configurations = {
+    configuration["configuration_id"]: configuration
+    for configuration in registry["seeded_configurations"]
+  }
+  variants = {variant["variant_id"]: variant for variant in registry["variants"]}
+
+  variant = variants["co-sem-130"]
+  expected_evidence = variant["expected_evidence"]
+
+  assert configurations["checkout-co-sem-130"]["status"] == "implemented"
+  assert configurations["checkout-co-sem-130"]["seed_ids"] == ["co-sem-130"]
+  assert variant["profile"] == "checkout-co-sem-130"
+  assert variant["candidate_type"] == "aria-state-mismatch"
+  assert variant["expected_state"] == {
+    "benchmark_state_ids": ["CO-S007"],
+    "routes": ["/products"],
+  }
+  assert variant["graph_context_needed"] == "not_required"
+  assert variant["mutation_targets"] == [
+    {
+      "subject": "checkout.products.language.en",
+      "mutation_property": "aria_pressed",
+    },
+    {
+      "subject": "checkout.products.language.es",
+      "mutation_property": "aria_pressed",
+    },
+  ]
+  assert expected_evidence["bucket"] == "buttons"
+  assert expected_evidence["selector_hint"] == "button#products-language-en"
+  assert expected_evidence["attributes"] == {
+    "tag": "button",
+    "role": "button",
+    "text": "Inglés",
+    "accessible_name": "Inglés",
+  }
+  assert expected_evidence["state_attributes"] == {"aria_pressed": "true"}
+  assert expected_evidence["peer_state"] == {
+    "selector_hint": "button#products-language-es",
+    "attributes": {
+      "text": "Español",
+      "accessible_name": "Español",
+    },
+    "state_attributes": {"aria_pressed": "false"},
+  }
+  assert expected_evidence["context"]["document_language"] == "es"
+  assert "initial English CO-S001 state" in variant["validation_approach"]
+  assert "Spanish CO-S007 result" in variant["validation_approach"]
 
 
 def test_registry_describes_premature_cart_heading_case():

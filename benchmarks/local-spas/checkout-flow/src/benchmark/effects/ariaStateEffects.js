@@ -73,6 +73,11 @@ const ARIA_PRESSED_OVERRIDES_BY_SEED = Object.freeze({
       [CHECKOUT_ARIA_STATE_TARGETS.productsLanguageEnglish]: false,
       [CHECKOUT_ARIA_STATE_TARGETS.productsLanguageSpanish]: true,
     }),
+  [CHECKOUT_BENCHMARK_SEEDS.productsLanguageSelectionStaleAfterSpanish]:
+    Object.freeze({
+      [CHECKOUT_ARIA_STATE_TARGETS.productsLanguageEnglish]: true,
+      [CHECKOUT_ARIA_STATE_TARGETS.productsLanguageSpanish]: false,
+    }),
   [CHECKOUT_BENCHMARK_SEEDS.cartSaveCartActiveDeclaredUnpressed]: Object.freeze({
     [CHECKOUT_ARIA_STATE_TARGETS.cartSaveCart]: false,
   }),

@@ -566,3 +566,57 @@ def test_checkout_co_sem_129_declares_spanish_pressed_while_locale_remains_engli
     assert await route.locator('[aria-pressed="true"]').count() == 1
 
   asyncio.run(_with_checkout_page(run, profile="checkout-co-sem-129"))
+
+
+def test_checkout_co_sem_130_keeps_initial_language_state_clean_then_stale_after_spanish():
+  async def assert_language_transition(page, *, expected_result_pressed):
+    origin = await page.evaluate("window.location.origin")
+    await page.goto(f"{origin}/products", wait_until="domcontentloaded")
+    english = page.locator('[data-testid="products-language-en"]')
+    spanish = page.locator('[data-testid="products-language-es"]')
+    route = page.locator('[data-testid="route-products"]')
+
+    assert page.url.endswith("/products")
+    assert await page.evaluate("document.documentElement.lang") == "en"
+    assert ((await english.text_content()) or "").strip() == "English"
+    assert ((await spanish.text_content()) or "").strip() == "Spanish"
+    assert await english.get_attribute("aria-pressed") == "true"
+    assert await spanish.get_attribute("aria-pressed") == "false"
+    assert "is-selected" in ((await english.get_attribute("class")) or "").split()
+    assert "is-selected" not in ((await spanish.get_attribute("class")) or "").split()
+
+    await spanish.click()
+    route_text = (await route.inner_text()) or ""
+
+    assert page.url.endswith("/products")
+    assert await page.evaluate("document.documentElement.lang") == "es"
+    assert await page.title() == "Productos | Brightlane Checkout"
+    assert await page.get_by_role("heading", name="Productos", exact=True).is_visible()
+    assert "Explora productos destacados y actualiza el resumen del carrito." in route_text
+    assert "Productos destacados" in route_text
+    assert "Lámpara de escritorio" in route_text
+    assert ((await english.text_content()) or "").strip() == "Inglés"
+    assert ((await spanish.text_content()) or "").strip() == "Español"
+    assert await english.get_attribute("aria-pressed") == expected_result_pressed[0]
+    assert await spanish.get_attribute("aria-pressed") == expected_result_pressed[1]
+    assert "is-selected" not in ((await english.get_attribute("class")) or "").split()
+    assert "is-selected" in ((await spanish.get_attribute("class")) or "").split()
+
+  asyncio.run(
+    _with_checkout_page(
+      lambda page: assert_language_transition(
+        page,
+        expected_result_pressed=("false", "true"),
+      ),
+      profile="checkout-clean-v1",
+    )
+  )
+  asyncio.run(
+    _with_checkout_page(
+      lambda page: assert_language_transition(
+        page,
+        expected_result_pressed=("true", "false"),
+      ),
+      profile="checkout-co-sem-130",
+    )
+  )

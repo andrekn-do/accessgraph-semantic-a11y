@@ -1158,6 +1158,50 @@ def test_aria_state_peer_lookup_deduplicates_overlapping_contexts(tmp_path):
   _assert_aria_state_candidate_ids(result, ["cand_overlapping_peer_context"])
 
 
+def test_co_sem_130_recovery_requires_spanish_result_and_stale_pressed_pair(tmp_path):
+  registry_path = (
+    Path(__file__).resolve().parents[1]
+    / "benchmarks"
+    / "registry"
+    / "benchmark-case-registry.json"
+  )
+  controls = (
+    ("clean_spanish", "CO-S007", "es", "false", "true", 0),
+    ("co_sem_129_initial", "CO-S001", "en", "false", "true", 0),
+    ("seeded_spanish", "CO-S007", "es", "true", "false", 1),
+  )
+
+  for run_name, benchmark_state_id, language, english_pressed, spanish_pressed, expected in controls:
+    run_dir = _write_co_sem_130_language_run(
+      tmp_path,
+      run_name=run_name,
+      benchmark_state_id=benchmark_state_id,
+      language=language,
+      english_pressed=english_pressed,
+      spanish_pressed=spanish_pressed,
+    )
+    result = score_seeded_experiment(
+      SeededScorerOptions(
+        run_dir=run_dir,
+        config_id="checkout-co-sem-130",
+        registry_path=registry_path,
+        score_run_id=f"score_{run_name}",
+      ),
+      generated_at=datetime(2026, 5, 20, tzinfo=timezone.utc),
+    )
+
+    assert result.summary["counts"]["recovered_seeds"] == expected
+    seed_result = result.summary["results"][0]
+    if expected:
+      assert seed_result["status"] == "recovered_to_candidate"
+      assert [
+        candidate["candidate_id"]
+        for candidate in seed_result["matched_candidates"]
+      ] == [f"cand_{run_name}_english"]
+    else:
+      assert seed_result["status"] in {"state_not_acquired", "evidence_missing"}
+
+
 def test_score_seeded_experiment_script_runs(tmp_path, capsys):
   run_dir = _write_run(tmp_path)
   registry_path = _write_registry(tmp_path)
@@ -1639,6 +1683,148 @@ def _aria_state_candidate(
       "aria_state_context_v1": aria_state_context,
     }
   return candidate
+
+
+def _write_co_sem_130_language_run(
+  tmp_path: Path,
+  *,
+  run_name: str,
+  benchmark_state_id: str,
+  language: str,
+  english_pressed: str,
+  spanish_pressed: str,
+) -> Path:
+  run_dir = tmp_path / run_name
+  state_dir = run_dir / "states" / "state_0000"
+  state_dir.mkdir(parents=True)
+  is_spanish = language == "es"
+  english_label = "Inglés" if is_spanish else "English"
+  spanish_label = "Español" if is_spanish else "Spanish"
+  title = (
+    "Productos | Brightlane Checkout"
+    if is_spanish
+    else "Products | Brightlane Checkout"
+  )
+  english = _language_state_button(
+    element_id="e_language_en",
+    selector="button#products-language-en",
+    label=english_label,
+    aria_pressed=english_pressed,
+  )
+  spanish = _language_state_button(
+    element_id="e_language_es",
+    selector="button#products-language-es",
+    label=spanish_label,
+    aria_pressed=spanish_pressed,
+  )
+
+  state_dir.joinpath("accessibility_context.json").write_text(
+    json.dumps(
+      {
+        "schema_version": "1",
+        "state_id": "state_0000",
+        "state_context": {"route": "/products"},
+        "page": {
+          "url": "https://example.test/products",
+          "title": title,
+          "document_lang": language,
+          "html_lang": language,
+          "body_text_sample": (
+            "Productos Explora productos destacados Idioma Inglés Español"
+            if is_spanish
+            else "Products Browse featured products Language English Spanish"
+          ),
+        },
+        "buttons": [english, spanish],
+      },
+      ensure_ascii=False,
+    ),
+    encoding="utf-8",
+  )
+  state_dir.joinpath("metadata.json").write_text(
+    json.dumps(
+      {
+        "state_id": "state_0000",
+        "url": "https://example.test/products",
+        "route": "/products",
+        "title": title,
+        "focused_acquisition": {
+          "benchmark_state_id": benchmark_state_id,
+          "focused_state_name": (
+            "products_spanish" if is_spanish else "products"
+          ),
+        },
+      },
+      ensure_ascii=False,
+    ),
+    encoding="utf-8",
+  )
+  run_dir.joinpath("graph.json").write_text(
+    json.dumps({"states": ["state_0000"]}),
+    encoding="utf-8",
+  )
+  run_dir.joinpath("transitions.json").write_text("[]", encoding="utf-8")
+  _write_candidate_records(
+    run_dir,
+    [
+      {
+        "candidate_id": f"cand_{run_name}_english",
+        "candidate_type": "aria-state-mismatch",
+        "state_id": "state_0000",
+        "state_context": {
+          "url": "https://example.test/products",
+          "route": "/products",
+        },
+        "evidence": {
+          "primary": {
+            "aria_state": {
+              **english,
+              "state_attributes": {"aria_pressed": english_pressed},
+            }
+          },
+          "supporting": {
+            "page": {
+              "url": "https://example.test/products",
+              "title": title,
+              "document_lang": language,
+              "html_lang": language,
+            },
+            "aria_state_context_v1": {
+              "declared_state": {"aria_pressed": english_pressed},
+              "peer_state_context": [
+                {
+                  **spanish,
+                  "state_attributes": {"aria_pressed": spanish_pressed},
+                }
+              ],
+            },
+          },
+        },
+      }
+    ],
+  )
+  return run_dir
+
+
+def _language_state_button(
+  *,
+  element_id: str,
+  selector: str,
+  label: str,
+  aria_pressed: str,
+) -> dict[str, object]:
+  return {
+    "bucket": "buttons",
+    "element_id": element_id,
+    "tag": "button",
+    "role": "button",
+    "selector": selector,
+    "text": label,
+    "accessible_name": label,
+    "aria_label": "",
+    "href": "",
+    "aria_pressed": aria_pressed,
+  }
 
 
 def _expected_pressed_peer_state() -> dict[str, object]:

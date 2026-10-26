@@ -745,6 +745,91 @@
         }
       ],
       "validation_approach": "Run the Checkout co-sem-129 focused acquisition without changing language, verify CO-S001 remains the English Products state, inspect neutral aria-state evidence, and conjunctively match Spanish with aria-pressed true plus the English peer with aria-pressed false. The CO-S001 constraint excludes the genuine Spanish CO-S007 state."
+    },
+    {
+      "variant_id": "co-sem-130",
+      "seeded_behavior": "Begin on the correct English Products state, activate Spanish through the normal language control, and keep the resulting Spanish content, root lang=es, selected-language styling, route, and behavior correct, but retain the previous pressed-state mapping with English aria-pressed=\"true\" and Spanish aria-pressed=\"false\".",
+      "expected_candidate": {
+        "candidate_type": "aria-state-mismatch",
+        "selection_reason": "element_with_observable_aria_state_attribute",
+        "type": "aria-state-mismatch",
+        "selector_hint": "button#products-language-en",
+        "text": "Ingl\u00e9s",
+        "declared_state": {
+          "aria_pressed": "true"
+        },
+        "peer_state": {
+          "selector_hint": "button#products-language-es",
+          "declared_state": {
+            "aria_pressed": "false"
+          }
+        }
+      },
+      "baseline_behavior": "After activating Spanish from the initial English Products state, the page is localized to Spanish with root lang=es, English reports aria-pressed=\"false\", and Spanish reports aria-pressed=\"true\".",
+      "risk_subjectivity": "low",
+      "profile": "checkout-co-sem-130",
+      "expected_human_judgment": "violation",
+      "graph_context_needed": "not_required",
+      "expected_evidence": {
+        "bucket": "buttons",
+        "selector_hint": "button#products-language-en",
+        "attributes": {
+          "tag": "button",
+          "role": "button",
+          "text": "Ingl\u00e9s",
+          "accessible_name": "Ingl\u00e9s"
+        },
+        "state_attributes": {
+          "aria_pressed": "true"
+        },
+        "peer_state": {
+          "selector_hint": "button#products-language-es",
+          "attributes": {
+            "text": "Espa\u00f1ol",
+            "accessible_name": "Espa\u00f1ol"
+          },
+          "state_attributes": {
+            "aria_pressed": "false"
+          }
+        },
+        "primary_evidence_key": "aria_state",
+        "context": {
+          "route": "/products",
+          "document_title": "Productos | Brightlane Checkout",
+          "document_language": "es",
+          "actual_locale_evidence": "The root lang, Productos heading, Spanish navigation, localized product copy, and Spanish selected-language styling identify Spanish as the active locale.",
+          "declared_state": "English carries stale aria-pressed true while the Spanish peer carries aria-pressed false.",
+          "transition_evidence": "CO-S007 is captured after activating the Spanish language control from the initial English CO-S001 state."
+        }
+      },
+      "app": "checkout-flow",
+      "workflow_state": "CO-S007 /products Productos",
+      "mutation_targets": [
+        {
+          "subject": "checkout.products.language.en",
+          "mutation_property": "aria_pressed"
+        },
+        {
+          "subject": "checkout.products.language.es",
+          "mutation_property": "aria_pressed"
+        }
+      ],
+      "candidate_type": "aria-state-mismatch",
+      "expected_state": {
+        "benchmark_state_ids": [
+          "CO-S007"
+        ],
+        "routes": [
+          "/products"
+        ]
+      },
+      "wcag_wai_basis": [
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value",
+          "criterion": "4.1.2 Name, Role, Value"
+        }
+      ],
+      "validation_approach": "Run the Checkout co-sem-130 focused acquisition, preserve the correct initial English CO-S001 state, activate Spanish through the real UI, inspect neutral aria-state evidence in the Spanish CO-S007 result, and conjunctively match English with stale aria-pressed true plus the Spanish peer with aria-pressed false. Clean Spanish and co-sem-129 initial-state controls must not recover."
     }
   ]
 }

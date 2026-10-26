@@ -812,6 +812,26 @@ def test_two_item_review_profile_membership_is_narrow():
     assert not checkout_runner._requires_two_item_review(profile)
 
 
+def test_language_switch_profile_mapping_includes_stale_pressed_result_case():
+  from scripts.benchmarks.checkout import runner as checkout_runner
+
+  assert checkout_runner._is_language_switch_profile("checkout-co-sem-130")
+  assert (
+    checkout_runner.LANGUAGE_SWITCH_SPANISH_ROOT_LANG_BY_PROFILE[
+      "checkout-co-sem-130"
+    ]
+    == "es"
+  )
+  assert (
+    checkout_runner.LANGUAGE_SWITCH_SPANISH_ARIA_PRESSED_BY_PROFILE[
+      "checkout-co-sem-130"
+    ]
+    == "false"
+  )
+  for profile in (None, "checkout-clean-v1", "checkout-co-sem-129"):
+    assert not checkout_runner._is_language_switch_profile(profile)
+
+
 def test_address_continue_wrong_result_capture_profile_membership_is_narrow():
   from scripts.benchmarks.checkout import runner as checkout_runner
 

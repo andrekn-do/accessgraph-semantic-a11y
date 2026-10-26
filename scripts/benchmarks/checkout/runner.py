@@ -44,6 +44,7 @@ LANGUAGE_SWITCH_PROFILES = frozenset({
   "checkout-co-sem-014",
   "checkout-co-sem-015",
   "checkout-co-sem-019",
+  "checkout-co-sem-130",
   "checkout-co-sem-138",
 })
 LANGUAGE_SWITCH_SPANISH_ROOT_LANG_BY_PROFILE = {
@@ -51,7 +52,11 @@ LANGUAGE_SWITCH_SPANISH_ROOT_LANG_BY_PROFILE = {
   "checkout-co-sem-014": "es",
   "checkout-co-sem-015": "en",
   "checkout-co-sem-019": "es",
+  "checkout-co-sem-130": "es",
   "checkout-co-sem-138": "es",
+}
+LANGUAGE_SWITCH_SPANISH_ARIA_PRESSED_BY_PROFILE = {
+  "checkout-co-sem-130": "false",
 }
 CHECKOUT_PROFILE_GLOBAL = "__ACCESSGRAPH_CHECKOUT_PROFILE__"
 CHECKOUT_SUPPORT_ORIGIN_GLOBAL = "__ACCESSGRAPH_CHECKOUT_SUPPORT_ORIGIN__"
@@ -401,6 +406,7 @@ async def _assert_products_language_state(
   expected_heading: str,
   expected_markers: list[str],
   selected_language_test_id: str,
+  expected_selected_language_pressed: str = "true",
 ) -> None:
   actual_lang = await page.evaluate("document.documentElement.lang")
   if actual_lang != expected_root_lang:
@@ -423,7 +429,7 @@ async def _assert_products_language_state(
     page,
     f'[data-testid="{selected_language_test_id}"]',
     "aria-pressed",
-    "true",
+    expected_selected_language_pressed,
     "Selected Products language control should expose pressed state",
   )
 
@@ -1403,6 +1409,9 @@ async def _run_capture(
           "Agregar Lámpara de escritorio",
         ],
         selected_language_test_id="products-language-es",
+        expected_selected_language_pressed=(
+          LANGUAGE_SWITCH_SPANISH_ARIA_PRESSED_BY_PROFILE.get(profile, "true")
+        ),
       )
       await _capture_state(
         page,
