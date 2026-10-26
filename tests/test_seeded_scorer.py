@@ -802,6 +802,76 @@ def test_table_data_cell_header_id_order_is_not_semantic(tmp_path):
   assert seed_result["status"] == "recovered_to_candidate"
 
 
+def test_paired_table_header_evidence_recovers_reciprocal_swap(tmp_path):
+  result = _score_paired_table_header_candidates(
+    tmp_path,
+    _two_item_review_table_cells(
+      desk_line_total_headers=[
+        "review-item-header-prod-notebook-set",
+        "review-line-total-header",
+      ],
+      notebook_line_total_headers=[
+        "review-item-header-prod-desk-lamp",
+        "review-line-total-header",
+      ],
+    ),
+    score_run_id="score_paired_table_swap",
+  )
+
+  assert result.summary["counts"]["expected_seeds"] == 1
+  assert result.summary["counts"]["recovered_seeds"] == 1
+  seed_result = result.summary["results"][0]
+  assert seed_result["status"] == "recovered_to_candidate"
+  assert [
+    candidate["candidate_id"]
+    for candidate in seed_result["matched_candidates"]
+  ] == ["cand_table"]
+
+
+def test_paired_table_header_evidence_rejects_clean_baseline(tmp_path):
+  result = _score_paired_table_header_candidates(
+    tmp_path,
+    _two_item_review_table_cells(
+      desk_line_total_headers=[
+        "review-item-header-prod-desk-lamp",
+        "review-line-total-header",
+      ],
+      notebook_line_total_headers=[
+        "review-item-header-prod-notebook-set",
+        "review-line-total-header",
+      ],
+    ),
+    score_run_id="score_paired_table_clean",
+  )
+
+  assert result.summary["counts"]["recovered_seeds"] == 0
+  seed_result = result.summary["results"][0]
+  assert seed_result["status"] == "evidence_missing"
+  assert seed_result["matched_candidates"] == []
+
+
+def test_paired_table_header_evidence_rejects_single_wrong_association(tmp_path):
+  result = _score_paired_table_header_candidates(
+    tmp_path,
+    _two_item_review_table_cells(
+      desk_line_total_headers=[
+        "review-item-header-prod-notebook-set",
+        "review-line-total-header",
+      ],
+      notebook_line_total_headers=[
+        "review-item-header-prod-notebook-set",
+        "review-line-total-header",
+      ],
+    ),
+    score_run_id="score_paired_table_single_wrong",
+  )
+
+  assert result.summary["counts"]["recovered_seeds"] == 0
+  seed_result = result.summary["results"][0]
+  assert seed_result["status"] == "evidence_missing"
+  assert seed_result["matched_candidates"] == []
+
+
 def test_aria_state_expected_state_attributes_recover_supported_fields(tmp_path):
   cases = [
     ("aria_selected", "false"),
@@ -1237,6 +1307,30 @@ def _score_table_header_candidates(
   )
 
 
+def _score_paired_table_header_candidates(
+  tmp_path: Path,
+  data_cells: list[dict[str, object]],
+  *,
+  score_run_id: str,
+):
+  run_dir = _write_table_header_run(tmp_path, data_cells)
+  registry_path = _write_paired_table_header_registry(tmp_path)
+  _write_candidate_records(
+    run_dir,
+    [_table_header_candidate("cand_table", data_cells)],
+  )
+
+  return score_seeded_experiment(
+    SeededScorerOptions(
+      run_dir=run_dir,
+      config_id="checkout-co-sem-132",
+      registry_path=registry_path,
+      score_run_id=score_run_id,
+    ),
+    generated_at=datetime(2026, 5, 20, tzinfo=timezone.utc),
+  )
+
+
 def _write_table_header_registry(tmp_path: Path) -> Path:
   registry_path = tmp_path / "table-header-registry.json"
   registry_path.write_text(
@@ -1283,6 +1377,83 @@ def _write_table_header_registry(tmp_path: Path) -> Path:
             "configuration_id": "checkout-co-sem-074",
             "app": "checkout-flow",
             "seed_ids": ["co-sem-074"],
+          }
+        ],
+      }
+    ),
+    encoding="utf-8",
+  )
+  return registry_path
+
+
+def _write_paired_table_header_registry(tmp_path: Path) -> Path:
+  registry_path = tmp_path / "paired-table-header-registry.json"
+  common_evidence = {
+    "bucket": "tables",
+    "selector_hint": "table:nth-of-type(1)",
+    "primary_evidence_key": "table",
+    "attributes": {
+      "caption": "Product quantities and totals",
+      "header_count": 5,
+      "data_cell_count": 4,
+    },
+  }
+  registry_path.write_text(
+    json.dumps(
+      {
+        "schema_version": "1",
+        "variants": [
+          {
+            "variant_id": "co-sem-132",
+            "app": "checkout-flow",
+            "candidate_type": "table-header-association-mismatch",
+            "expected_human_judgment": "violation",
+            "expected_state": {
+              "routes": ["/checkout/review"],
+              "benchmark_state_ids": ["CO-S005"],
+            },
+            "expected_candidate": {
+              "type": "table-header-association-mismatch",
+            },
+            "expected_evidence": {
+              "bucket": "tables",
+              "selector_hint": "table:nth-of-type(1)",
+              "all_of": [
+                {
+                  **common_evidence,
+                  "data_cell": {
+                    "text": "$32.00",
+                    "header_ids": [
+                      "review-item-header-prod-notebook-set",
+                      "review-line-total-header",
+                    ],
+                    "headers_all_resolved": True,
+                    "row_index": 1,
+                    "column_index": 2,
+                  },
+                },
+                {
+                  **common_evidence,
+                  "data_cell": {
+                    "text": "$18.00",
+                    "header_ids": [
+                      "review-item-header-prod-desk-lamp",
+                      "review-line-total-header",
+                    ],
+                    "headers_all_resolved": True,
+                    "row_index": 2,
+                    "column_index": 2,
+                  },
+                },
+              ],
+            },
+          }
+        ],
+        "seeded_configurations": [
+          {
+            "configuration_id": "checkout-co-sem-132",
+            "app": "checkout-flow",
+            "seed_ids": ["co-sem-132"],
           }
         ],
       }
@@ -1469,6 +1640,23 @@ def _candidate_context_cell(cell: dict[str, object]) -> dict[str, object]:
 
 
 def _review_table_evidence(data_cells: list[dict[str, object]]) -> dict[str, object]:
+  has_notebook_row = any(cell.get("row_index") == 2 for cell in data_cells)
+  headers = [
+    _table_header("review-item-header", "Item", "col", 0, 0),
+    _table_header("review-quantity-header", "Quantity", "col", 0, 1),
+    _table_header("review-line-total-header", "Line total", "col", 0, 2),
+    _table_header("review-item-header-prod-desk-lamp", "Desk lamp", "row", 1, 0),
+  ]
+  if has_notebook_row:
+    headers.append(
+      _table_header(
+        "review-item-header-prod-notebook-set",
+        "Notebook set",
+        "row",
+        2,
+        0,
+      )
+    )
   return {
     "element_id": "e_table",
     "kind": "table",
@@ -1478,14 +1666,9 @@ def _review_table_evidence(data_cells: list[dict[str, object]]) -> dict[str, obj
     "text": "Product quantities and totals Item Quantity Line total Desk lamp 1 $32.00",
     "accessible_name": "Product quantities and totals Item Quantity Line total Desk lamp 1 $32.00",
     "caption": "Product quantities and totals",
-    "header_count": 4,
-    "data_cell_count": 2,
-    "headers": [
-      _table_header("review-item-header", "Item", "col", 0, 0),
-      _table_header("review-quantity-header", "Quantity", "col", 0, 1),
-      _table_header("review-line-total-header", "Line total", "col", 0, 2),
-      _table_header("review-item-header-prod-desk-lamp", "Desk lamp", "row", 1, 0),
-    ],
+    "header_count": len(headers),
+    "data_cell_count": len(data_cells),
+    "headers": headers,
     "data_cells": data_cells,
   }
 
@@ -1499,6 +1682,39 @@ def _review_table_cells(line_total_cell: dict[str, object]) -> list[dict[str, ob
       ]
     ),
     line_total_cell,
+  ]
+
+
+def _two_item_review_table_cells(
+  *,
+  desk_line_total_headers: list[str],
+  notebook_line_total_headers: list[str],
+) -> list[dict[str, object]]:
+  return [
+    _quantity_cell(
+      header_ids=[
+        "review-item-header-prod-desk-lamp",
+        "review-quantity-header",
+      ]
+    ),
+    _line_total_cell(header_ids=desk_line_total_headers),
+    _table_data_cell(
+      text="1",
+      header_ids=[
+        "review-item-header-prod-notebook-set",
+        "review-quantity-header",
+      ],
+      row_index=2,
+      column_index=1,
+      selector="td:nth-of-type(1)",
+    ),
+    _table_data_cell(
+      text="$18.00",
+      header_ids=notebook_line_total_headers,
+      row_index=2,
+      column_index=2,
+      selector="td:nth-of-type(2)",
+    ),
   ]
 
 
@@ -1586,6 +1802,13 @@ def _associated_header(header_id: str) -> dict[str, object]:
       "Desk lamp",
       "row",
       1,
+      0,
+    ),
+    "review-item-header-prod-notebook-set": _table_header(
+      "review-item-header-prod-notebook-set",
+      "Notebook set",
+      "row",
+      2,
       0,
     ),
     "review-quantity-header": _table_header(

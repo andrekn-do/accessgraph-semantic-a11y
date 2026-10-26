@@ -105,7 +105,10 @@ DESK_CATEGORY_PANEL_SELECTOR = '[data-testid="product-category-panel-desk-access
 OFFICE_CATEGORY_PANEL_SELECTOR = '[data-testid="product-category-panel-office-supplies"]'
 OFFICE_CATEGORY_BENCHMARK_STATE_ID = "CO-S012"
 OFFICE_CATEGORY_FOCUSED_STATE = "products_office_supplies"
-TWO_ITEM_REVIEW_PROFILE = "checkout-co-sem-131"
+TWO_ITEM_REVIEW_PROFILES = frozenset({
+  "checkout-co-sem-131",
+  "checkout-co-sem-132",
+})
 NOTEBOOK_SET_ADD_SELECTOR = '[data-testid="product-add-prod-notebook-set"]'
 NOTEBOOK_SET_QUANTITY_SELECTOR = '[data-testid="product-quantity-prod-notebook-set"]'
 INVALID_ADDRESS_SUBMIT_SCENARIOS = {
@@ -224,7 +227,7 @@ def _requires_office_category_capture(profile: str | None) -> bool:
 
 
 def _requires_two_item_review(profile: str | None) -> bool:
-  return profile == TWO_ITEM_REVIEW_PROFILE
+  return profile in TWO_ITEM_REVIEW_PROFILES
 
 
 def _invalid_address_submit_scenario(profile: str | None) -> dict[str, object] | None:

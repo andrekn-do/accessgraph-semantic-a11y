@@ -315,3 +315,47 @@ def test_co_sem_131_changes_only_desk_lamp_line_total_row_header(
     ]
 
   asyncio.run(_with_checkout_page(run, profile=profile))
+
+
+def test_co_sem_132_swaps_both_line_total_row_header_associations():
+  async def run(page):
+    await _complete_checkout_to_review(page, add_notebook_set=True)
+    snapshot = await _review_table_snapshot(page)
+
+    assert page.url.endswith("/checkout/review")
+    assert await page.title() == "Review | Brightlane Checkout"
+    assert ((await page.locator("h1").text_content()) or "").strip() == "Review"
+    assert snapshot["caption"] == "Product quantities and totals"
+    assert snapshot["rowCount"] == 2
+    assert snapshot["columnCount"] == 3
+    assert snapshot["columnHeaders"] == [
+      {"id": "review-item-header", "text": "Item", "scope": "col"},
+      {"id": "review-quantity-header", "text": "Quantity", "scope": "col"},
+      {"id": "review-line-total-header", "text": "Line total", "scope": "col"},
+    ]
+    assert snapshot["rows"] == [
+      {
+        "rowTestId": "review-order-item-prod-desk-lamp",
+        "rowHeaderId": "review-item-header-prod-desk-lamp",
+        "rowHeaderText": "Desk lamp",
+        "rowHeaderScope": "row",
+        "quantityText": "1",
+        "quantityHeaders": BASELINE_QUANTITY_HEADERS,
+        "lineTotalText": "$32.00",
+        "lineTotalHeaders": NOTEBOOK_ROW_LINE_TOTAL_HEADERS,
+      },
+      {
+        "rowTestId": "review-order-item-prod-notebook-set",
+        "rowHeaderId": "review-item-header-prod-notebook-set",
+        "rowHeaderText": "Notebook set",
+        "rowHeaderScope": "row",
+        "quantityText": "1",
+        "quantityHeaders": (
+          "review-item-header-prod-notebook-set review-quantity-header"
+        ),
+        "lineTotalText": "$18.00",
+        "lineTotalHeaders": BASELINE_LINE_TOTAL_HEADERS,
+      },
+    ]
+
+  asyncio.run(_with_checkout_page(run, profile="checkout-co-sem-132"))

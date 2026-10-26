@@ -797,6 +797,21 @@ def test_cart_quantity_result_capture_profile_membership_is_narrow():
     assert not checkout_runner._requires_cart_quantity_result_capture(profile)
 
 
+def test_two_item_review_profile_membership_is_narrow():
+  from scripts.benchmarks.checkout import runner as checkout_runner
+
+  for profile in ("checkout-co-sem-131", "checkout-co-sem-132"):
+    assert checkout_runner._requires_two_item_review(profile)
+  for profile in (
+    None,
+    "checkout-clean-v1",
+    "checkout-co-sem-074",
+    "checkout-co-sem-075",
+    "checkout-co-sem-138",
+  ):
+    assert not checkout_runner._requires_two_item_review(profile)
+
+
 def test_address_continue_wrong_result_capture_profile_membership_is_narrow():
   from scripts.benchmarks.checkout import runner as checkout_runner
 

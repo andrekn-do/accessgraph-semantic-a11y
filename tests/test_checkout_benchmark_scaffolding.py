@@ -733,6 +733,22 @@ IMPLEMENTED_DATASET_CASES = {
     },
     "product_effects": {},
   },
+  "checkout-co-sem-132": {
+    "seed_ids": ["co-sem-132"],
+    "review_effects": {
+      "tableHeaderAssociationOverrides": {
+        "checkout.review.orderItems.deskLamp.lineTotalCell": [
+          "review-item-header-prod-notebook-set",
+          "review-line-total-header",
+        ],
+        "checkout.review.orderItems.notebookSet.lineTotalCell": [
+          "review-item-header-prod-desk-lamp",
+          "review-line-total-header",
+        ],
+      }
+    },
+    "product_effects": {},
+  },
   "checkout-co-sem-138": {
     "seed_ids": ["co-sem-138"],
     "local_language_effects": {
@@ -1276,6 +1292,7 @@ def test_checkout_subject_inventory_is_unique_and_maps_to_dom_testids():
     "checkout.review.orderSummary",
     "checkout.review.orderItems.deskLamp.quantityCell",
     "checkout.review.orderItems.deskLamp.lineTotalCell",
+    "checkout.review.orderItems.notebookSet.lineTotalCell",
   }
 
   assert subjects
@@ -1672,6 +1689,102 @@ def test_registry_describes_wrong_row_table_header_case():
   assert expected_evidence["context"]["seeded_header_ids"] == [
     "review-item-header-prod-notebook-set",
     "review-line-total-header",
+  ]
+
+
+def test_registry_describes_swapped_row_table_header_case():
+  registry = _read_json(REGISTRY)
+  configurations = {
+    configuration["configuration_id"]: configuration
+    for configuration in registry["seeded_configurations"]
+  }
+  variants = {variant["variant_id"]: variant for variant in registry["variants"]}
+
+  variant = variants["co-sem-132"]
+  expected_evidence = variant["expected_evidence"]
+
+  assert configurations["checkout-co-sem-132"]["status"] == "implemented"
+  assert configurations["checkout-co-sem-132"]["seed_ids"] == ["co-sem-132"]
+  assert variant["profile"] == "checkout-co-sem-132"
+  assert variant["candidate_type"] == "table-header-association-mismatch"
+  assert variant["expected_state"] == {
+    "benchmark_state_ids": ["CO-S005"],
+    "routes": ["/checkout/review"],
+  }
+  assert variant["graph_context_needed"] == "not_required"
+  assert variant["mutation_targets"] == [
+    {
+      "subject": "checkout.review.orderItems.deskLamp.lineTotalCell",
+      "mutation_property": "table_header_association",
+    },
+    {
+      "subject": "checkout.review.orderItems.notebookSet.lineTotalCell",
+      "mutation_property": "table_header_association",
+    },
+  ]
+  assert expected_evidence["bucket"] == "tables"
+  assert expected_evidence["selector_hint"] == '[data-testid="review-order-table"]'
+  assert expected_evidence["all_of"] == [
+    {
+      "bucket": "tables",
+      "selector_hint": '[data-testid="review-order-table"]',
+      "primary_evidence_key": "table",
+      "attributes": {
+        "caption": "Product quantities and totals",
+        "header_count": 5,
+        "data_cell_count": 4,
+      },
+      "data_cell": {
+        "text": "$32.00",
+        "header_ids": [
+          "review-item-header-prod-notebook-set",
+          "review-line-total-header",
+        ],
+        "headers_all_resolved": True,
+        "row_index": 1,
+        "column_index": 2,
+      },
+    },
+    {
+      "bucket": "tables",
+      "selector_hint": '[data-testid="review-order-table"]',
+      "primary_evidence_key": "table",
+      "attributes": {
+        "caption": "Product quantities and totals",
+        "header_count": 5,
+        "data_cell_count": 4,
+      },
+      "data_cell": {
+        "text": "$18.00",
+        "header_ids": [
+          "review-item-header-prod-desk-lamp",
+          "review-line-total-header",
+        ],
+        "headers_all_resolved": True,
+        "row_index": 2,
+        "column_index": 2,
+      },
+    },
+  ]
+  assert variant["expected_candidate"]["paired_targets"] == [
+    {
+      "selector_hint": '[data-testid="review-order-line-total-prod-desk-lamp"]',
+      "target_text": "$32.00",
+      "header_ids": [
+        "review-item-header-prod-notebook-set",
+        "review-line-total-header",
+      ],
+      "associated_headers": ["Notebook set", "Line total"],
+    },
+    {
+      "selector_hint": '[data-testid="review-order-line-total-prod-notebook-set"]',
+      "target_text": "$18.00",
+      "header_ids": [
+        "review-item-header-prod-desk-lamp",
+        "review-line-total-header",
+      ],
+      "associated_headers": ["Desk lamp", "Line total"],
+    },
   ]
 
 

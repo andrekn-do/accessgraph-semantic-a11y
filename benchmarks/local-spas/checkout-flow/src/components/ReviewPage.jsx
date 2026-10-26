@@ -12,6 +12,9 @@ const REVIEW_ORDER_CELL_TARGETS_BY_PRODUCT_ID = Object.freeze({
     quantity: CHECKOUT_REVIEW_TABLE_TARGETS.deskLampQuantityCell,
     lineTotal: CHECKOUT_REVIEW_TABLE_TARGETS.deskLampLineTotalCell,
   }),
+  "prod-notebook-set": Object.freeze({
+    lineTotal: CHECKOUT_REVIEW_TABLE_TARGETS.notebookSetLineTotalCell,
+  }),
 });
 
 export function ReviewPage({
