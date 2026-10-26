@@ -620,6 +620,15 @@ IMPLEMENTED_DATASET_CASES = {
     },
     "product_effects": {},
   },
+  "checkout-co-sem-111": {
+    "seed_ids": ["co-sem-111"],
+    "form_label_effects": {
+      "formLabelTextOverrides": {
+        "checkout.payment.cardholder": "Card number",
+      }
+    },
+    "product_effects": {},
+  },
   "checkout-co-sem-112": {
     "seed_ids": ["co-sem-112"],
     "product_effects": {},
@@ -1502,6 +1511,51 @@ def test_registry_describes_cardholder_accessible_name_case():
   assert expected_evidence["attribute_contains"] == {
     "label": "Cardholder name",
   }
+  assert "payment-cardNumber" in expected_evidence["context"]["purpose_evidence"]
+
+
+def test_registry_describes_cardholder_visible_label_case():
+  registry = _read_json(REGISTRY)
+  configurations = {
+    configuration["configuration_id"]: configuration
+    for configuration in registry["seeded_configurations"]
+  }
+  variants = {variant["variant_id"]: variant for variant in registry["variants"]}
+
+  variant = variants["co-sem-111"]
+  expected_evidence = variant["expected_evidence"]
+
+  assert configurations["checkout-co-sem-111"]["status"] == "implemented"
+  assert configurations["checkout-co-sem-111"]["seed_ids"] == ["co-sem-111"]
+  assert variant["profile"] == "checkout-co-sem-111"
+  assert variant["candidate_type"] == "form-label-mismatch"
+  assert variant["expected_state"] == {
+    "benchmark_state_ids": ["CO-S004"],
+    "routes": ["/checkout/payment"],
+  }
+  assert variant["graph_context_needed"] == "not_required"
+  assert variant["mutation_targets"] == [
+    {
+      "subject": "checkout.payment.cardholder",
+      "mutation_property": "label_text",
+    }
+  ]
+  assert expected_evidence["bucket"] == "form_controls"
+  assert expected_evidence["selector_hint"] == (
+    '[data-testid="payment-cardholder"]'
+  )
+  assert expected_evidence["control"] == {
+    "id": "payment-cardholder",
+    "name": "cardholder",
+  }
+  assert expected_evidence["attributes"] == {
+    "type": "text",
+    "autocomplete": "cc-name",
+    "required": True,
+    "aria_label": "",
+    "accessible_name": "Card numberRequired",
+  }
+  assert expected_evidence["attribute_contains"] == {"label": "Card number"}
   assert "payment-cardNumber" in expected_evidence["context"]["purpose_evidence"]
 
 

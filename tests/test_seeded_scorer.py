@@ -676,6 +676,74 @@ def test_paired_evidence_recovery_is_clause_order_independent(tmp_path):
   } == {"cand_card_number", "cand_security_code"}
 
 
+def test_cardholder_visible_label_recovery_distinguishes_semantic_controls(tmp_path):
+  scenarios = {
+    "clean_cardholder": {
+      "target_label": "Cardholder nameRequired",
+      "target_accessible_name": "Cardholder nameRequired",
+      "target_aria_label": None,
+      "candidate_test_id": "payment-cardholder",
+      "expected_status": "evidence_missing",
+    },
+    "genuine_card_number": {
+      "target_label": "Card numberRequired",
+      "target_accessible_name": "Card numberRequired",
+      "target_aria_label": None,
+      "candidate_test_id": "payment-card-number",
+      "expected_status": "candidate_missing",
+    },
+    "co_sem_110": {
+      "target_label": "Cardholder nameRequired",
+      "target_accessible_name": "Card number",
+      "target_aria_label": "Card number",
+      "candidate_test_id": "payment-cardholder",
+      "expected_status": "evidence_missing",
+    },
+    "co_sem_111": {
+      "target_label": "Card numberRequired",
+      "target_accessible_name": "Card numberRequired",
+      "target_aria_label": None,
+      "candidate_test_id": "payment-cardholder",
+      "expected_status": "recovered_to_candidate",
+    },
+  }
+  registry_path = (
+    Path(__file__).resolve().parents[1]
+    / "benchmarks"
+    / "registry"
+    / "benchmark-case-registry.json"
+  )
+
+  for scenario, values in scenarios.items():
+    run_dir = _write_cardholder_label_run(
+      tmp_path / scenario,
+      target_label=values["target_label"],
+      target_accessible_name=values["target_accessible_name"],
+      target_aria_label=values["target_aria_label"],
+      candidate_test_id=values["candidate_test_id"],
+    )
+    result = score_seeded_experiment(
+      SeededScorerOptions(
+        run_dir=run_dir,
+        config_id="checkout-co-sem-111",
+        registry_path=registry_path,
+        score_run_id=f"score_{scenario}",
+      ),
+      generated_at=datetime(2026, 5, 20, tzinfo=timezone.utc),
+    )
+
+    expected_recovered = int(values["expected_status"] == "recovered_to_candidate")
+    assert result.summary["counts"]["expected_seeds"] == 1
+    assert result.summary["counts"]["recovered_seeds"] == expected_recovered
+    seed_result = result.summary["results"][0]
+    assert seed_result["status"] == values["expected_status"]
+    if expected_recovered:
+      assert [
+        candidate["candidate_id"]
+        for candidate in seed_result["matched_candidates"]
+      ] == ["cand_payment_cardholder"]
+
+
 def test_widget_tab_swap_recovery_rejects_clean_labels(tmp_path):
   result = _score_widget_tab_swap(
     tmp_path,
@@ -2206,6 +2274,100 @@ def _write_registry(tmp_path: Path) -> Path:
     encoding="utf-8",
   )
   return registry_path
+
+
+def _write_cardholder_label_run(
+  tmp_path: Path,
+  *,
+  target_label: str,
+  target_accessible_name: str,
+  target_aria_label: str | None,
+  candidate_test_id: str,
+) -> Path:
+  run_dir = tmp_path / "cardholder-label-run"
+  state_dir = run_dir / "states" / "state_0000"
+  state_dir.mkdir(parents=True)
+  form_controls = {
+    "payment-cardholder": {
+      "element_id": "e_cardholder",
+      "selector": '[data-testid="payment-cardholder"]',
+      "id": "payment-cardholder",
+      "name": "cardholder",
+      "label": target_label,
+      "accessible_name": target_accessible_name,
+      "aria_label": target_aria_label,
+      "type": "text",
+      "autocomplete": "cc-name",
+      "required": True,
+    },
+    "payment-card-number": {
+      "element_id": "e_card_number",
+      "selector": '[data-testid="payment-card-number"]',
+      "id": "payment-cardNumber",
+      "name": "cardNumber",
+      "label": "Card numberRequired",
+      "accessible_name": "Card numberRequired",
+      "aria_label": None,
+      "type": "text",
+      "autocomplete": "cc-number",
+      "required": True,
+    },
+  }
+  state_dir.joinpath("accessibility_context.json").write_text(
+    json.dumps(
+      {
+        "schema_version": "1",
+        "state_id": "state_0000",
+        "state_context": {"route": "/checkout/payment"},
+        "page": {
+          "url": "https://example.test/checkout/payment",
+          "title": "Payment | Brightlane Checkout",
+        },
+        "form_controls": list(form_controls.values()),
+      }
+    ),
+    encoding="utf-8",
+  )
+  state_dir.joinpath("metadata.json").write_text(
+    json.dumps(
+      {
+        "state_id": "state_0000",
+        "url": "https://example.test/checkout/payment",
+        "route": "/checkout/payment",
+        "title": "Payment | Brightlane Checkout",
+        "focused_acquisition": {
+          "benchmark_state_id": "CO-S004",
+          "focused_state_name": "payment",
+        },
+      }
+    ),
+    encoding="utf-8",
+  )
+  run_dir.joinpath("graph.json").write_text(
+    json.dumps({"states": ["state_0000"]}),
+    encoding="utf-8",
+  )
+  run_dir.joinpath("transitions.json").write_text("[]", encoding="utf-8")
+  _write_candidate_records(
+    run_dir,
+    [
+      {
+        "candidate_id": f"cand_{candidate_test_id.replace('-', '_')}",
+        "candidate_type": "form-label-mismatch",
+        "state_id": "state_0000",
+        "state_context": {
+          "url": "https://example.test/checkout/payment",
+          "route": "/checkout/payment",
+        },
+        "evidence": {
+          "primary": {
+            "form_control": form_controls[candidate_test_id],
+          }
+        },
+      }
+    ],
+  )
+  return run_dir
 
 
 def _write_form_label_run(tmp_path: Path) -> Path:
