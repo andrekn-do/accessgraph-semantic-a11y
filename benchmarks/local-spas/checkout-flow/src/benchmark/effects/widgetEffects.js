@@ -3,6 +3,8 @@ import { CHECKOUT_BENCHMARK_SEEDS } from "../seeds.js";
 export const CHECKOUT_WIDGET_TARGETS = Object.freeze({
   productsDeskAccessoriesCategoryTab:
     "checkout.products.categoryTabs.deskAccessories",
+  productsOfficeSuppliesCategoryTab:
+    "checkout.products.categoryTabs.officeSupplies",
 });
 
 const WIDGET_TEXT_OVERRIDES_BY_SEED = Object.freeze({
@@ -15,6 +17,12 @@ const WIDGET_TEXT_OVERRIDES_BY_SEED = Object.freeze({
     Object.freeze({
       [CHECKOUT_WIDGET_TARGETS.productsDeskAccessoriesCategoryTab]: "Stationery",
     }),
+  [CHECKOUT_BENCHMARK_SEEDS.productCategoryTabLabelsSwapped]: Object.freeze({
+    [CHECKOUT_WIDGET_TARGETS.productsDeskAccessoriesCategoryTab]:
+      "Office supplies",
+    [CHECKOUT_WIDGET_TARGETS.productsOfficeSuppliesCategoryTab]:
+      "Desk accessories",
+  }),
 });
 
 const WIDGET_ACCESSIBLE_NAME_OVERRIDES_BY_SEED = Object.freeze({

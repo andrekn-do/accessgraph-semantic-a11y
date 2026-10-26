@@ -620,6 +620,16 @@ IMPLEMENTED_DATASET_CASES = {
     },
     "product_effects": {},
   },
+  "checkout-co-sem-112": {
+    "seed_ids": ["co-sem-112"],
+    "product_effects": {},
+    "widget_effects": {
+      "widgetTextOverrides": {
+        "checkout.products.categoryTabs.deskAccessories": "Office supplies",
+        "checkout.products.categoryTabs.officeSupplies": "Desk accessories",
+      }
+    },
+  },
   "checkout-co-sem-113": {
     "seed_ids": ["co-sem-113"],
     "product_effects": {},
@@ -1532,6 +1542,89 @@ def test_registry_describes_correct_tab_label_with_wrong_controlled_content_case
     "tablist_name": "Product categories",
     "data_testid": "product-category-tab-desk-accessories",
   }
+
+
+def test_registry_describes_reciprocal_category_tab_label_swap():
+  registry = _read_json(REGISTRY)
+  configurations = {
+    configuration["configuration_id"]: configuration
+    for configuration in registry["seeded_configurations"]
+  }
+  variants = {variant["variant_id"]: variant for variant in registry["variants"]}
+
+  variant = variants["co-sem-112"]
+  expected_evidence = variant["expected_evidence"]
+
+  assert configurations["checkout-co-sem-112"]["status"] == "implemented"
+  assert configurations["checkout-co-sem-112"]["seed_ids"] == ["co-sem-112"]
+  assert variant["profile"] == "checkout-co-sem-112"
+  assert variant["candidate_type"] == "widget-label-purpose-mismatch"
+  assert variant["expected_state"] == {
+    "benchmark_state_ids": ["CO-S001"],
+    "routes": ["/products"],
+  }
+  assert variant["graph_context_needed"] == "not_required"
+  assert variant["mutation_targets"] == [
+    {
+      "subject": "checkout.products.categoryTabs.deskAccessories",
+      "mutation_property": "visible_text",
+    },
+    {
+      "subject": "checkout.products.categoryTabs.officeSupplies",
+      "mutation_property": "visible_text",
+    },
+  ]
+  assert expected_evidence["bucket"] == "buttons"
+  assert expected_evidence["selector_hint"] == (
+    '[data-testid="product-category-tab-desk-accessories"]'
+  )
+  assert expected_evidence["all_of"] == [
+    {
+      "bucket": "buttons",
+      "selector_hint": '[data-testid="product-category-tab-desk-accessories"]',
+      "primary_evidence_key": "widget",
+      "attributes": {
+        "tag": "button",
+        "role": "tab",
+        "text": "Office supplies",
+        "accessible_name": "Office supplies",
+        "aria_controls": "desk-accessories-panel",
+        "aria_selected": "true",
+      },
+      "context": {
+        "controlled_panel": "desk-accessories-panel",
+        "controlled_panel_content": (
+          "Lighting and cable tools for a tidy workspace. "
+          "Desk lamp Cable organizer"
+        ),
+        "controlled_panel_visible": True,
+        "tablist_name": "Product categories",
+        "data_testid": "product-category-tab-desk-accessories",
+      },
+    },
+    {
+      "bucket": "buttons",
+      "selector_hint": '[data-testid="product-category-tab-office-supplies"]',
+      "primary_evidence_key": "widget",
+      "attributes": {
+        "tag": "button",
+        "role": "tab",
+        "text": "Desk accessories",
+        "accessible_name": "Desk accessories",
+        "aria_controls": "office-supplies-panel",
+        "aria_selected": "false",
+      },
+      "context": {
+        "controlled_panel": "office-supplies-panel",
+        "controlled_panel_content": (
+          "Everyday supplies for notes and planning.Notebook set"
+        ),
+        "controlled_panel_visible": False,
+        "tablist_name": "Product categories",
+        "data_testid": "product-category-tab-office-supplies",
+      },
+    },
+  ]
 
 
 def test_registry_describes_line_total_table_header_case():

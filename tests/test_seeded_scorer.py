@@ -676,6 +676,49 @@ def test_paired_evidence_recovery_is_clause_order_independent(tmp_path):
   } == {"cand_card_number", "cand_security_code"}
 
 
+def test_widget_tab_swap_recovery_rejects_clean_labels(tmp_path):
+  result = _score_widget_tab_swap(
+    tmp_path,
+    desk_label="Desk accessories",
+    office_label="Office supplies",
+    score_run_id="score_widget_swap_clean",
+  )
+
+  assert result.summary["counts"]["recovered_seeds"] == 0
+  assert result.summary["results"][0]["status"] == "evidence_missing"
+
+
+def test_widget_tab_swap_recovery_rejects_one_sided_swap(tmp_path):
+  result = _score_widget_tab_swap(
+    tmp_path,
+    desk_label="Office supplies",
+    office_label="Office supplies",
+    score_run_id="score_widget_swap_partial",
+  )
+
+  assert result.summary["counts"]["recovered_seeds"] == 0
+  seed_result = result.summary["results"][0]
+  assert seed_result["status"] == "evidence_missing"
+  assert seed_result["evidence_status"] == "evidence_missing"
+
+
+def test_widget_tab_swap_recovery_requires_both_reciprocal_labels(tmp_path):
+  result = _score_widget_tab_swap(
+    tmp_path,
+    desk_label="Office supplies",
+    office_label="Desk accessories",
+    score_run_id="score_widget_swap_full",
+  )
+
+  assert result.summary["counts"]["recovered_seeds"] == 1
+  seed_result = result.summary["results"][0]
+  assert seed_result["status"] == "recovered_to_candidate"
+  assert {
+    candidate["candidate_id"]
+    for candidate in seed_result["matched_candidates"]
+  } == {"cand_desk_tab", "cand_office_tab"}
+
+
 def test_paired_evidence_ignores_extra_unrelated_candidates(tmp_path):
   result = _score_paired_form_label_candidates(
     tmp_path,
@@ -2029,6 +2072,141 @@ def _write_form_label_run(tmp_path: Path) -> Path:
   run_dir.joinpath("graph.json").write_text(json.dumps({"states": ["state_0000"]}), encoding="utf-8")
   run_dir.joinpath("transitions.json").write_text("[]", encoding="utf-8")
   return run_dir
+
+
+def _score_widget_tab_swap(
+  tmp_path: Path,
+  *,
+  desk_label: str,
+  office_label: str,
+  score_run_id: str,
+):
+  run_dir = _write_widget_tab_swap_run(
+    tmp_path,
+    desk_label=desk_label,
+    office_label=office_label,
+  )
+  registry_path = (
+    Path(__file__).resolve().parents[1]
+    / "benchmarks"
+    / "registry"
+    / "benchmark-case-registry.json"
+  )
+
+  return score_seeded_experiment(
+    SeededScorerOptions(
+      run_dir=run_dir,
+      config_id="checkout-co-sem-112",
+      registry_path=registry_path,
+      score_run_id=score_run_id,
+    ),
+    generated_at=datetime(2026, 5, 20, tzinfo=timezone.utc),
+  )
+
+
+def _write_widget_tab_swap_run(
+  tmp_path: Path,
+  *,
+  desk_label: str,
+  office_label: str,
+) -> Path:
+  run_dir = tmp_path / "widget-swap-run"
+  state_dir = run_dir / "states" / "state_0000"
+  state_dir.mkdir(parents=True)
+  desk_tab = _widget_tab_element(
+    element_id="e_desk_tab",
+    test_id="product-category-tab-desk-accessories",
+    label=desk_label,
+    controls="desk-accessories-panel",
+    selected="true",
+  )
+  office_tab = _widget_tab_element(
+    element_id="e_office_tab",
+    test_id="product-category-tab-office-supplies",
+    label=office_label,
+    controls="office-supplies-panel",
+    selected="false",
+  )
+  state_dir.joinpath("accessibility_context.json").write_text(
+    json.dumps(
+      {
+        "schema_version": "1",
+        "state_id": "state_0000",
+        "state_context": {"route": "/products"},
+        "page": {
+          "url": "https://example.test/products",
+          "title": "Products | Brightlane Checkout",
+        },
+        "buttons": [desk_tab, office_tab],
+      }
+    ),
+    encoding="utf-8",
+  )
+  state_dir.joinpath("metadata.json").write_text(
+    json.dumps(
+      {
+        "state_id": "state_0000",
+        "url": "https://example.test/products",
+        "route": "/products",
+        "title": "Products | Brightlane Checkout",
+        "focused_acquisition": {
+          "benchmark_state_id": "CO-S001",
+          "focused_state_name": "products",
+        },
+      }
+    ),
+    encoding="utf-8",
+  )
+  run_dir.joinpath("graph.json").write_text(
+    json.dumps({"states": ["state_0000"]}),
+    encoding="utf-8",
+  )
+  run_dir.joinpath("transitions.json").write_text("[]", encoding="utf-8")
+  _write_candidate_records(
+    run_dir,
+    [
+      _widget_tab_candidate("cand_desk_tab", desk_tab),
+      _widget_tab_candidate("cand_office_tab", office_tab),
+    ],
+  )
+  return run_dir
+
+
+def _widget_tab_element(
+  *,
+  element_id: str,
+  test_id: str,
+  label: str,
+  controls: str,
+  selected: str,
+) -> dict[str, object]:
+  return {
+    "bucket": "buttons",
+    "element_id": element_id,
+    "tag": "button",
+    "role": "tab",
+    "selector": f'[data-testid="{test_id}"]',
+    "text": label,
+    "accessible_name": label,
+    "aria_controls": controls,
+    "aria_selected": selected,
+  }
+
+
+def _widget_tab_candidate(
+  candidate_id: str,
+  widget: dict[str, object],
+) -> dict[str, object]:
+  return {
+    "candidate_id": candidate_id,
+    "candidate_type": "widget-label-purpose-mismatch",
+    "state_id": "state_0000",
+    "state_context": {
+      "url": "https://example.test/products",
+      "route": "/products",
+    },
+    "evidence": {"primary": {"widget": widget}},
+  }
 
 
 def _write_run(tmp_path: Path) -> Path:

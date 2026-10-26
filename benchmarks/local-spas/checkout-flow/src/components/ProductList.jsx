@@ -43,6 +43,7 @@ const PRODUCT_CATEGORY_TABS = [
 
 const PRODUCT_CATEGORY_WIDGET_TARGETS = Object.freeze({
   "desk-accessories": CHECKOUT_WIDGET_TARGETS.productsDeskAccessoriesCategoryTab,
+  "office-supplies": CHECKOUT_WIDGET_TARGETS.productsOfficeSuppliesCategoryTab,
 });
 
 const PRODUCT_CATEGORY_ARIA_STATE_TARGETS = Object.freeze({

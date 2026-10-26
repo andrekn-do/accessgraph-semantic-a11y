@@ -195,6 +195,111 @@
       "validation_approach": "Run the Checkout co-sem-038 focused acquisition, inspect widget evidence on the Products state, build widget-label-purpose-mismatch candidates, and match the Desk accessories tab candidate with visible text Desk accessories, aria-label and accessible name Fishing supplies, while aria-controls remains desk-accessories-panel."
     },
     {
+      "why_semantic": "The two tabs retain their original identities and controlled panels, but each presents the other category's label, so both labels describe the wrong widget purpose.",
+      "expected_state": {
+        "benchmark_state_ids": [
+          "CO-S001"
+        ],
+        "routes": [
+          "/products"
+        ]
+      },
+      "candidate_type": "widget-label-purpose-mismatch",
+      "mutation_targets": [
+        {
+          "mutation_property": "visible_text",
+          "subject": "checkout.products.categoryTabs.deskAccessories"
+        },
+        {
+          "mutation_property": "visible_text",
+          "subject": "checkout.products.categoryTabs.officeSupplies"
+        }
+      ],
+      "variant_id": "co-sem-112",
+      "seeded_behavior": "On the initial Products route, keep both tab identities, roles, states, aria-controls relationships, keyboard behavior, and panel contents unchanged, but swap the visible and computed accessible labels so the Desk accessories tab reads Office supplies and the Office supplies tab reads Desk accessories.",
+      "expected_candidate": {
+        "candidate_type": "widget-label-purpose-mismatch",
+        "selection_reason": "interactive_widget_with_label_role_or_state_evidence",
+        "type": "widget-label-purpose-mismatch",
+        "paired_targets": [
+          {
+            "selector_hint": "[data-testid=\"product-category-tab-desk-accessories\"]",
+            "visible_text": "Office supplies",
+            "accessible_name": "Office supplies"
+          },
+          {
+            "selector_hint": "[data-testid=\"product-category-tab-office-supplies\"]",
+            "visible_text": "Desk accessories",
+            "accessible_name": "Desk accessories"
+          }
+        ]
+      },
+      "baseline_behavior": "The Products page exposes a selected Desk accessories tab controlling desk-accessories-panel and an unselected Office supplies tab controlling office-supplies-panel, with each visible and computed accessible label matching its panel content.",
+      "risk_subjectivity": "low",
+      "profile": "checkout-co-sem-112",
+      "expected_human_judgment": "violation",
+      "graph_context_needed": "not_required",
+      "expected_evidence": {
+        "bucket": "buttons",
+        "selector_hint": "[data-testid=\"product-category-tab-desk-accessories\"]",
+        "all_of": [
+          {
+            "bucket": "buttons",
+            "selector_hint": "[data-testid=\"product-category-tab-desk-accessories\"]",
+            "primary_evidence_key": "widget",
+            "attributes": {
+              "tag": "button",
+              "role": "tab",
+              "text": "Office supplies",
+              "accessible_name": "Office supplies",
+              "aria_controls": "desk-accessories-panel",
+              "aria_selected": "true"
+            },
+            "context": {
+              "controlled_panel": "desk-accessories-panel",
+              "controlled_panel_content": "Lighting and cable tools for a tidy workspace. Desk lamp Cable organizer",
+              "controlled_panel_visible": true,
+              "tablist_name": "Product categories",
+              "data_testid": "product-category-tab-desk-accessories"
+            }
+          },
+          {
+            "bucket": "buttons",
+            "selector_hint": "[data-testid=\"product-category-tab-office-supplies\"]",
+            "primary_evidence_key": "widget",
+            "attributes": {
+              "tag": "button",
+              "role": "tab",
+              "text": "Desk accessories",
+              "accessible_name": "Desk accessories",
+              "aria_controls": "office-supplies-panel",
+              "aria_selected": "false"
+            },
+            "context": {
+              "controlled_panel": "office-supplies-panel",
+              "controlled_panel_content": "Everyday supplies for notes and planning.Notebook set",
+              "controlled_panel_visible": false,
+              "tablist_name": "Product categories",
+              "data_testid": "product-category-tab-office-supplies"
+            }
+          }
+        ]
+      },
+      "app": "checkout-flow",
+      "workflow_state": "CO-S001 /products Products",
+      "wcag_wai_basis": [
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/headings-and-labels",
+          "criterion": "2.4.6 Headings and Labels"
+        },
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value",
+          "criterion": "4.1.2 Name, Role, Value"
+        }
+      ],
+      "validation_approach": "Run the Checkout co-sem-112 focused acquisition on the initial Products state, inspect neutral widget evidence, build widget-label-purpose-mismatch candidates, and require both the Desk-tab identity labelled Office supplies and the Office-tab identity labelled Desk accessories through conjunctive expected evidence; verify clean, one-sided, and co-sem-113 controls do not recover."
+    },
+    {
       "why_semantic": "The tab consistently identifies Desk accessories, but the unchanged panel it controls contains the Office supplies description and Notebook set instead of Desk accessories content.",
       "expected_state": {
         "benchmark_state_ids": [

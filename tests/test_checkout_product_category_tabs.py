@@ -724,6 +724,91 @@ def test_checkout_widget_content_binding_case_preserves_tab_semantics():
   asyncio.run(_with_checkout_page(run, profile="checkout-co-sem-113"))
 
 
+def test_checkout_widget_label_swap_preserves_tab_panel_behavior():
+  async def run(page):
+    origin = await page.evaluate("window.location.origin")
+    await page.goto(f"{origin}/products", wait_until="domcontentloaded")
+
+    tablist = page.get_by_role("tablist", name="Product categories")
+    desk_tab = page.locator(
+      '[data-testid="product-category-tab-desk-accessories"]'
+    )
+    office_tab = page.locator(
+      '[data-testid="product-category-tab-office-supplies"]'
+    )
+    desk_panel = page.locator("#desk-accessories-panel")
+    office_panel = page.locator("#office-supplies-panel")
+
+    assert page.url.endswith("/products")
+    assert await tablist.is_visible()
+    assert ((await desk_tab.text_content()) or "").strip() == "Office supplies"
+    assert ((await office_tab.text_content()) or "").strip() == "Desk accessories"
+    assert await desk_tab.get_attribute("aria-label") is None
+    assert await office_tab.get_attribute("aria-label") is None
+    assert await page.get_by_role("tab", name="Office supplies").get_attribute(
+      "id"
+    ) == "desk-accessories-tab"
+    assert await page.get_by_role("tab", name="Desk accessories").get_attribute(
+      "id"
+    ) == "office-supplies-tab"
+
+    assert await desk_tab.get_attribute("id") == "desk-accessories-tab"
+    assert await desk_tab.get_attribute("aria-controls") == (
+      "desk-accessories-panel"
+    )
+    assert await office_tab.get_attribute("id") == "office-supplies-tab"
+    assert await office_tab.get_attribute("aria-controls") == (
+      "office-supplies-panel"
+    )
+    assert await desk_panel.get_attribute("aria-labelledby") == (
+      "desk-accessories-tab"
+    )
+    assert await office_panel.get_attribute("aria-labelledby") == (
+      "office-supplies-tab"
+    )
+
+    await _assert_tab_state(
+      page,
+      selected_tab_id="desk-accessories-tab",
+      inactive_tab_id="office-supplies-tab",
+    )
+    assert await desk_panel.is_visible()
+    assert not await office_panel.is_visible()
+    desk_content = (await desk_panel.text_content()) or ""
+    office_content = (await office_panel.text_content()) or ""
+    assert "Lighting and cable tools for a tidy workspace." in desk_content
+    assert "Desk lamp" in desk_content
+    assert "Cable organizer" in desk_content
+    assert "Everyday supplies for notes and planning." in office_content
+    assert "Notebook set" in office_content
+
+    await desk_tab.focus()
+    await page.keyboard.press("ArrowRight")
+    await _assert_active_element(page, "office-supplies-tab")
+    await _assert_tab_state(
+      page,
+      selected_tab_id="office-supplies-tab",
+      inactive_tab_id="desk-accessories-tab",
+    )
+    assert not await desk_panel.is_visible()
+    assert await office_panel.is_visible()
+    assert "Notebook set" in ((await office_panel.text_content()) or "")
+
+    await page.keyboard.press("ArrowLeft")
+    await _assert_active_element(page, "desk-accessories-tab")
+    await page.keyboard.press("End")
+    await _assert_active_element(page, "office-supplies-tab")
+    await page.keyboard.press("Home")
+    await _assert_active_element(page, "desk-accessories-tab")
+    await _assert_tab_state(
+      page,
+      selected_tab_id="desk-accessories-tab",
+      inactive_tab_id="office-supplies-tab",
+    )
+
+  asyncio.run(_with_checkout_page(run, profile="checkout-co-sem-112"))
+
+
 def test_checkout_form_label_case_swaps_payment_labels_only():
   async def assert_payment_labels(page, expected_labels: dict[str, str]):
     await _complete_checkout_to_payment(page)
