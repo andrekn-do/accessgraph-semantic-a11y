@@ -464,6 +464,73 @@
         }
       ],
       "validation_approach": "Run the Checkout co-sem-117 focused acquisition, inspect landmark evidence on the Cart state, build landmark-purpose candidates, and match only the Checkout progress candidate by Cart state, stable checkout-progress test ID, native section tag, aria-label Order totals, computed accessible name Order totals, and contained workflow-step text. Confirm the separate aside/complementary landmark named Order totals remains unchanged and does not satisfy the expected progress candidate."
+    },
+    {
+      "variant_id": "co-sem-118",
+      "seeded_behavior": "After normal Products to Cart to Shipping address navigation, keep the Address order-totals aside as a complementary landmark containing the unchanged Cart summary, item count, subtotal, shipping, and order total, but change its aria-label and computed accessible name from Order totals to Shipping details. Keep the separate Shipping details region, address form, and page structure unchanged.",
+      "expected_candidate": {
+        "candidate_type": "landmark-purpose-mismatch",
+        "selection_reason": "visible_landmark_with_role_and_context_evidence",
+        "type": "landmark-purpose-mismatch",
+        "selector_hint": "[data-testid=\"address-totals-region\"]",
+        "tag": "aside",
+        "accessible_name": "Shipping details",
+        "aria_label": "Shipping details"
+      },
+      "baseline_behavior": "On the Shipping address route, the native aside/complementary landmark is named Order totals and contains the checkout pricing summary, while a separate section/region named Shipping details contains the shipping-address form.",
+      "risk_subjectivity": "low",
+      "profile": "checkout-co-sem-118",
+      "expected_human_judgment": "violation",
+      "graph_context_needed": "not_required",
+      "expected_evidence": {
+        "selector_hint": "[data-testid=\"address-totals-region\"]",
+        "attributes": {
+          "tag": "aside",
+          "accessible_name": "Shipping details",
+          "aria_label": "Shipping details"
+        },
+        "attribute_contains": {
+          "text": "Cart summary"
+        },
+        "bucket": "landmarks",
+        "primary_evidence_key": "landmark",
+        "context": {
+          "route": "/checkout/address",
+          "document_title": "Shipping address | Brightlane Checkout",
+          "implicit_role": "complementary",
+          "contained_order_summary": "Cart summary with 1 item, Subtotal $32.00, Shipping $5.00, and Order total $37.00.",
+          "neighboring_shipping_details_landmark": "A separate section/region named Shipping details contains the shipping-address form and Full name, Email, Street address, City, State, and ZIP code fields.",
+          "actual_purpose": "Address-step order totals and checkout pricing summary"
+        }
+      },
+      "app": "checkout-flow",
+      "workflow_state": "CO-S003 /checkout/address Shipping address",
+      "mutation_targets": [
+        {
+          "subject": "checkout.address.orderTotals",
+          "mutation_property": "accessible_name"
+        }
+      ],
+      "candidate_type": "landmark-purpose-mismatch",
+      "expected_state": {
+        "benchmark_state_ids": [
+          "CO-S003"
+        ],
+        "routes": [
+          "/checkout/address"
+        ]
+      },
+      "wcag_wai_basis": [
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships",
+          "criterion": "1.3.1 Info and Relationships"
+        },
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value",
+          "criterion": "4.1.2 Name, Role, Value"
+        }
+      ],
+      "validation_approach": "Run the Checkout co-sem-118 focused acquisition, navigate through the real UI to Shipping address, inspect landmark evidence on CO-S003, and match only the address-totals aside by its stable test ID, complementary role, Shipping details accessible name, and contained Cart summary/order-total text. Confirm the clean totals landmark, the genuine Shipping details form region, and the co-sem-117 progress-landmark case do not satisfy the expectation."
     }
   ]
 }

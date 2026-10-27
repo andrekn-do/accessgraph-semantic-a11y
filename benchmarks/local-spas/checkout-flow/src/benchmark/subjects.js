@@ -238,6 +238,11 @@ export const CHECKOUT_SUBJECTS = Object.freeze({
     "continue-to-payment",
     "Button that submits the address and advances to payment.",
   ),
+  addressOrderTotals: subject(
+    "checkout.address.orderTotals",
+    "address-totals-region",
+    "Order totals complementary landmark beside the shipping-address form.",
+  ),
   paymentCardholder: subject(
     "checkout.payment.cardholder",
     "payment-cardholder",

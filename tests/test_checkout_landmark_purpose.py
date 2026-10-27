@@ -133,6 +133,11 @@ NAVIGATION_LANDMARK_CASES = {
   },
 }
 
+ADDRESS_TOTALS_LANDMARK_CASES = {
+  "checkout-clean-v1": "Order totals",
+  "checkout-co-sem-118": "Shipping details",
+}
+
 
 def test_checkout_landmark_name_cases_update_only_their_target_landmark():
   async def assert_landmark_state(page, *, expected: dict[str, str | None]) -> None:
@@ -295,6 +300,100 @@ def test_checkout_landmark_name_cases_update_only_their_target_landmark():
         lambda page, expected=expected: assert_landmark_state(
           page,
           expected=expected,
+        ),
+        profile=profile,
+      )
+    )
+
+
+def test_address_totals_landmark_name_case_preserves_role_content_and_neighbor():
+  async def assert_address_landmarks(
+    page,
+    *,
+    expected_totals_name: str,
+  ) -> None:
+    await page.locator('[data-testid="nav-cart"]').click()
+    await page.wait_for_url("**/cart")
+    await page.locator('[data-testid="continue-to-address"]').click()
+    await page.wait_for_url("**/checkout/address")
+
+    assert page.url.endswith("/checkout/address")
+    assert await page.title() == "Shipping address | Brightlane Checkout"
+    assert await page.get_by_role(
+      "heading",
+      level=1,
+      name="Shipping address",
+      exact=True,
+    ).is_visible()
+
+    progress = page.get_by_role("region", name="Checkout progress", exact=True)
+    assert await progress.locator(
+      '[data-testid="checkout-progress-address"]'
+    ).get_attribute("aria-current") == "step"
+
+    shipping_details = page.locator("section.form-section")
+    assert await shipping_details.evaluate(
+      "node => node.tagName.toLowerCase()"
+    ) == "section"
+    assert await shipping_details.get_attribute("role") is None
+    assert await shipping_details.get_attribute("aria-label") is None
+    assert await shipping_details.get_attribute("aria-labelledby") == (
+      "address-form-heading"
+    )
+    assert await page.get_by_role(
+      "region",
+      name="Shipping details",
+      exact=True,
+    ).is_visible()
+    assert await shipping_details.get_by_role(
+      "heading",
+      level=2,
+      name="Shipping details",
+      exact=True,
+    ).is_visible()
+    assert await shipping_details.locator('[data-testid="address-form"]').is_visible()
+    assert "Enter the shipping address for this order." in (
+      (await shipping_details.text_content()) or ""
+    )
+
+    order_totals = page.locator('[data-testid="address-totals-region"]')
+    assert await order_totals.evaluate(
+      "node => node.tagName.toLowerCase()"
+    ) == "aside"
+    assert await order_totals.get_attribute("role") is None
+    assert await order_totals.get_attribute("aria-labelledby") is None
+    assert await order_totals.get_attribute("aria-label") == expected_totals_name
+    assert await page.get_by_role(
+      "complementary",
+      name=expected_totals_name,
+      exact=True,
+    ).is_visible()
+
+    totals_text = (await order_totals.text_content()) or ""
+    for expected_text in (
+      "Cart summary",
+      "Items",
+      "1 item",
+      "Subtotal",
+      "$32.00",
+      "Shipping",
+      "$5.00",
+      "Order total",
+      "$37.00",
+    ):
+      assert expected_text in totals_text
+
+    assert await page.locator("main").count() == 1
+    assert await page.locator('[data-testid="continue-to-payment"]').is_visible()
+
+  for profile, expected_totals_name in ADDRESS_TOTALS_LANDMARK_CASES.items():
+    asyncio.run(
+      _with_checkout_page(
+        lambda page, expected_totals_name=expected_totals_name: (
+          assert_address_landmarks(
+            page,
+            expected_totals_name=expected_totals_name,
+          )
         ),
         profile=profile,
       )

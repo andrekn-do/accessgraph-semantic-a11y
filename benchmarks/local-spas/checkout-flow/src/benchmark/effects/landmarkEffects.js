@@ -5,6 +5,7 @@ export const CHECKOUT_LANDMARK_TARGETS = Object.freeze({
   checkoutProgress: "checkout.progress",
   productsFeaturedRegion: "checkout.products.featuredRegion",
   cartOrderTotals: "checkout.cart.orderTotals",
+  addressOrderTotals: "checkout.address.orderTotals",
   footerSite: "checkout.footer.site",
 });
 
@@ -20,6 +21,10 @@ const LANDMARK_ACCESSIBLE_NAME_OVERRIDES_BY_SEED = Object.freeze({
   [CHECKOUT_BENCHMARK_SEEDS.checkoutProgressAccessibleNameOrderTotals]:
     Object.freeze({
       [CHECKOUT_LANDMARK_TARGETS.checkoutProgress]: "Order totals",
+    }),
+  [CHECKOUT_BENCHMARK_SEEDS.addressOrderTotalsAccessibleNameShippingDetails]:
+    Object.freeze({
+      [CHECKOUT_LANDMARK_TARGETS.addressOrderTotals]: "Shipping details",
     }),
   [CHECKOUT_BENCHMARK_SEEDS.productsFeaturedRegionAccessibleNameCheckoutRoutes]:
     Object.freeze({

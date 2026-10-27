@@ -666,6 +666,15 @@ IMPLEMENTED_DATASET_CASES = {
     },
     "product_effects": {},
   },
+  "checkout-co-sem-118": {
+    "seed_ids": ["co-sem-118"],
+    "landmark_effects": {
+      "landmarkAccessibleNameOverrides": {
+        "checkout.address.orderTotals": "Shipping details"
+      }
+    },
+    "product_effects": {},
+  },
   "checkout-co-sem-120": {
     "seed_ids": ["co-sem-120"],
     "page_title_effects": {
@@ -904,6 +913,7 @@ def _node_payload() -> dict:
       ariaStateTargets: ariaStateEffects.CHECKOUT_ARIA_STATE_TARGETS,
       buttonTargets: buttonEffects.CHECKOUT_BUTTON_TARGETS,
       formLabelTargets: formLabelEffects.CHECKOUT_FORM_LABEL_TARGETS,
+      landmarkTargets: landmarkEffects.CHECKOUT_LANDMARK_TARGETS,
       linkTargets: linkEffects.CHECKOUT_LINK_TARGETS,
       localLanguageTargets: localLanguageEffects.CHECKOUT_LOCAL_LANGUAGE_TARGETS,
       seedIds: seeds.CHECKOUT_BENCHMARK_SEED_IDS,
@@ -1137,6 +1147,9 @@ def test_checkout_profiles_activate_retained_fixtures_and_implemented_cases():
   )
   assert payload["buttonTargets"]["cartDeskLampIncrement"] == (
     "checkout.cart.deskLamp.increment"
+  )
+  assert payload["landmarkTargets"]["addressOrderTotals"] == (
+    "checkout.address.orderTotals"
   )
   assert payload["linkTargets"]["navigationProducts"] == "checkout.navigation.products"
   assert payload["localLanguageTargets"]["cartShippingInformationBody"] == (
@@ -2885,6 +2898,59 @@ def test_registry_describes_progress_copied_order_totals_label_case():
     "Cart | Brightlane Checkout"
   )
   assert variant["graph_context_needed"] == "helpful_not_required"
+
+
+def test_registry_describes_address_totals_copied_shipping_details_label_case():
+  registry = _read_json(REGISTRY)
+  configurations = {
+    configuration["configuration_id"]: configuration
+    for configuration in registry["seeded_configurations"]
+  }
+  variants = {variant["variant_id"]: variant for variant in registry["variants"]}
+
+  variant = variants["co-sem-118"]
+
+  assert configurations["checkout-co-sem-118"]["status"] == "implemented"
+  assert configurations["checkout-co-sem-118"]["seed_ids"] == ["co-sem-118"]
+  assert variant["profile"] == "checkout-co-sem-118"
+  assert variant["candidate_type"] == "landmark-purpose-mismatch"
+  assert variant["expected_state"] == {
+    "benchmark_state_ids": ["CO-S003"],
+    "routes": ["/checkout/address"],
+  }
+  assert variant["mutation_targets"] == [
+    {
+      "subject": "checkout.address.orderTotals",
+      "mutation_property": "accessible_name",
+    }
+  ]
+  assert variant["expected_candidate"] == {
+    "candidate_type": "landmark-purpose-mismatch",
+    "selection_reason": "visible_landmark_with_role_and_context_evidence",
+    "type": "landmark-purpose-mismatch",
+    "selector_hint": '[data-testid="address-totals-region"]',
+    "tag": "aside",
+    "accessible_name": "Shipping details",
+    "aria_label": "Shipping details",
+  }
+  expected_evidence = variant["expected_evidence"]
+  assert expected_evidence["bucket"] == "landmarks"
+  assert expected_evidence["selector_hint"] == (
+    '[data-testid="address-totals-region"]'
+  )
+  assert expected_evidence["primary_evidence_key"] == "landmark"
+  assert expected_evidence["attributes"] == {
+    "tag": "aside",
+    "accessible_name": "Shipping details",
+    "aria_label": "Shipping details",
+  }
+  assert expected_evidence["attribute_contains"] == {"text": "Cart summary"}
+  assert expected_evidence["context"]["route"] == "/checkout/address"
+  assert expected_evidence["context"]["document_title"] == (
+    "Shipping address | Brightlane Checkout"
+  )
+  assert expected_evidence["context"]["implicit_role"] == "complementary"
+  assert variant["graph_context_needed"] == "not_required"
 
 
 def test_registry_describes_generic_desk_lamp_image_alt_case():

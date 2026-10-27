@@ -5,6 +5,10 @@ import {
   CHECKOUT_FORM_LABEL_TARGETS,
   getFormLabelTextOverride,
 } from "../benchmark/effects/formLabelEffects.js";
+import {
+  CHECKOUT_LANDMARK_TARGETS,
+  getLandmarkAccessibleNameOverride,
+} from "../benchmark/effects/landmarkEffects.js";
 import { CartSummary } from "./CartSummary.jsx";
 import { CheckoutProgress } from "./CheckoutProgress.jsx";
 
@@ -73,6 +77,7 @@ export function AddressPage({
   autocompleteEffects,
   errorMessageEffects,
   formLabelEffects,
+  landmarkEffects,
   onStatus,
   onValidAddress,
 }) {
@@ -82,6 +87,11 @@ export function AddressPage({
   const fieldRefs = useRef({});
   const hasErrors = hasSubmitted && Object.keys(errors).length > 0;
   const showFormStatus = hasErrors;
+  const orderTotalsAccessibleName =
+    getLandmarkAccessibleNameOverride(
+      landmarkEffects,
+      CHECKOUT_LANDMARK_TARGETS.addressOrderTotals,
+    ) ?? "Order totals";
 
   function handleChange(event) {
     const { name, value } = event.target;
@@ -218,7 +228,11 @@ export function AddressPage({
           </form>
         </section>
 
-        <aside className="route-aside" aria-label="Order totals">
+        <aside
+          className="route-aside"
+          aria-label={orderTotalsAccessibleName}
+          data-testid="address-totals-region"
+        >
           <CartSummary cartItems={cartItems} />
         </aside>
       </div>

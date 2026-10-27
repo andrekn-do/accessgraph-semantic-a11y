@@ -81,6 +81,7 @@ export const CHECKOUT_BENCHMARK_SEEDS = Object.freeze({
   deskAccessoriesTabContentOfficeSupplies: "co-sem-113",
   navigationRoutesAccessibleNameCheckoutProgress: "co-sem-116",
   checkoutProgressAccessibleNameOrderTotals: "co-sem-117",
+  addressOrderTotalsAccessibleNameShippingDetails: "co-sem-118",
   addressPageTitleBillingAddress: "co-sem-120",
   paymentPageTitleReview: "co-sem-121",
   addressCityAutocompleteState: "co-sem-122",
