@@ -1,6 +1,7 @@
 import { CHECKOUT_BENCHMARK_SEEDS } from "../seeds.js";
 
 export const CHECKOUT_WIDGET_TARGETS = Object.freeze({
+  productsCategoryTablist: "checkout.products.categoryTablist",
   productsDeskAccessoriesCategoryTab:
     "checkout.products.categoryTabs.deskAccessories",
   productsOfficeSuppliesCategoryTab:
@@ -30,6 +31,10 @@ const WIDGET_ACCESSIBLE_NAME_OVERRIDES_BY_SEED = Object.freeze({
     Object.freeze({
       [CHECKOUT_WIDGET_TARGETS.productsDeskAccessoriesCategoryTab]:
         "Fishing supplies",
+    }),
+  [CHECKOUT_BENCHMARK_SEEDS.productCategoryTablistAccessibleNamePaymentMethods]:
+    Object.freeze({
+      [CHECKOUT_WIDGET_TARGETS.productsCategoryTablist]: "Payment methods",
     }),
 });
 

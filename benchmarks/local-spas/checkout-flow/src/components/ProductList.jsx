@@ -92,6 +92,13 @@ export function ProductList({
     localLanguageEffects,
     CHECKOUT_LOCAL_LANGUAGE_TARGETS.productsDescription,
   );
+  const productCategoryTablistAccessibleName =
+    getWidgetAccessibleNameOverride(
+      widgetEffects,
+      CHECKOUT_WIDGET_TARGETS.productsCategoryTablist,
+    ) ??
+    listCopy.categoryTablistLabel ??
+    "Product categories";
   const selectedCategoryIndex = PRODUCT_CATEGORY_TABS.findIndex(
     (category) => category.id === selectedCategoryId,
   );
@@ -168,7 +175,7 @@ export function ProductList({
         <div
           className="product-category-tablist"
           role="tablist"
-          aria-label={listCopy.categoryTablistLabel ?? "Product categories"}
+          aria-label={productCategoryTablistAccessibleName}
           data-testid="product-category-tablist"
         >
           {PRODUCT_CATEGORY_TABS.map((category) => {

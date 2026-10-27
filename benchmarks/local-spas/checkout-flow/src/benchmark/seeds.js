@@ -79,6 +79,7 @@ export const CHECKOUT_BENCHMARK_SEEDS = Object.freeze({
   paymentCardholderLabelCardNumber: "co-sem-111",
   productCategoryTabLabelsSwapped: "co-sem-112",
   deskAccessoriesTabContentOfficeSupplies: "co-sem-113",
+  productCategoryTablistAccessibleNamePaymentMethods: "co-sem-114",
   navigationRoutesAccessibleNameCheckoutProgress: "co-sem-116",
   checkoutProgressAccessibleNameOrderTotals: "co-sem-117",
   addressOrderTotalsAccessibleNameShippingDetails: "co-sem-118",

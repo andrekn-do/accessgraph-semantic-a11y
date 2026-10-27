@@ -787,6 +787,49 @@ def test_widget_tab_swap_recovery_requires_both_reciprocal_labels(tmp_path):
   } == {"cand_desk_tab", "cand_office_tab"}
 
 
+def test_widget_tablist_name_recovery_rejects_clean_group_name(tmp_path):
+  result = _score_widget_tablist_name(
+    tmp_path,
+    tablist_name="Product categories",
+    include_tablist_candidate=True,
+    score_run_id="score_widget_tablist_clean",
+  )
+
+  assert result.summary["counts"]["recovered_seeds"] == 0
+  assert result.summary["results"][0]["status"] == "evidence_missing"
+
+
+def test_widget_tablist_name_recovery_rejects_individual_tab_candidates(tmp_path):
+  result = _score_widget_tablist_name(
+    tmp_path,
+    tablist_name="Payment methods",
+    include_tablist_candidate=False,
+    score_run_id="score_widget_tablist_children_only",
+  )
+
+  assert result.summary["counts"]["recovered_seeds"] == 0
+  seed_result = result.summary["results"][0]
+  assert seed_result["evidence_status"] == "evidence_found"
+  assert seed_result["status"] == "candidate_missing"
+
+
+def test_widget_tablist_name_recovery_matches_only_seeded_group(tmp_path):
+  result = _score_widget_tablist_name(
+    tmp_path,
+    tablist_name="Payment methods",
+    include_tablist_candidate=True,
+    score_run_id="score_widget_tablist_seeded",
+  )
+
+  assert result.summary["counts"]["recovered_seeds"] == 1
+  seed_result = result.summary["results"][0]
+  assert seed_result["status"] == "recovered_to_candidate"
+  assert [
+    candidate["candidate_id"]
+    for candidate in seed_result["matched_candidates"]
+  ] == ["cand_product_category_tablist"]
+
+
 def test_paired_evidence_ignores_extra_unrelated_candidates(tmp_path):
   result = _score_paired_form_label_candidates(
     tmp_path,
@@ -2450,6 +2493,135 @@ def _score_widget_tab_swap(
     ),
     generated_at=datetime(2026, 5, 20, tzinfo=timezone.utc),
   )
+
+
+def _score_widget_tablist_name(
+  tmp_path: Path,
+  *,
+  tablist_name: str,
+  include_tablist_candidate: bool,
+  score_run_id: str,
+):
+  run_dir = _write_widget_tablist_name_run(
+    tmp_path,
+    tablist_name=tablist_name,
+    include_tablist_candidate=include_tablist_candidate,
+  )
+  registry_path = (
+    Path(__file__).resolve().parents[1]
+    / "benchmarks"
+    / "registry"
+    / "benchmark-case-registry.json"
+  )
+
+  return score_seeded_experiment(
+    SeededScorerOptions(
+      run_dir=run_dir,
+      config_id="checkout-co-sem-114",
+      registry_path=registry_path,
+      score_run_id=score_run_id,
+    ),
+    generated_at=datetime(2026, 5, 20, tzinfo=timezone.utc),
+  )
+
+
+def _write_widget_tablist_name_run(
+  tmp_path: Path,
+  *,
+  tablist_name: str,
+  include_tablist_candidate: bool,
+) -> Path:
+  run_dir = tmp_path / "widget-tablist-name-run"
+  state_dir = run_dir / "states" / "state_0000"
+  state_dir.mkdir(parents=True)
+  tablist = {
+    "bucket": "visual_cues",
+    "element_id": "e_product_category_tablist",
+    "tag": "div",
+    "role": "tablist",
+    "selector": '[data-testid="product-category-tablist"]',
+    "text": "Desk accessories Office supplies",
+    "accessible_name": tablist_name,
+    "aria_label": tablist_name,
+    "raw_html": (
+      f'<div role="tablist" aria-label="{tablist_name}" '
+      'data-testid="product-category-tablist">'
+      '<button role="tab" aria-controls="desk-accessories-panel">'
+      'Desk accessories</button>'
+      '<button role="tab" aria-controls="office-supplies-panel">'
+      'Office supplies</button></div>'
+    ),
+  }
+  desk_tab = _widget_tab_element(
+    element_id="e_desk_tab",
+    test_id="product-category-tab-desk-accessories",
+    label="Desk accessories",
+    controls="desk-accessories-panel",
+    selected="true",
+  )
+  office_tab = _widget_tab_element(
+    element_id="e_office_tab",
+    test_id="product-category-tab-office-supplies",
+    label="Office supplies",
+    controls="office-supplies-panel",
+    selected="false",
+  )
+  state_dir.joinpath("accessibility_context.json").write_text(
+    json.dumps(
+      {
+        "schema_version": "1",
+        "state_id": "state_0000",
+        "state_context": {"route": "/products"},
+        "page": {
+          "url": "https://example.test/products",
+          "title": "Products | Brightlane Checkout",
+        },
+        "buttons": [desk_tab, office_tab],
+        "visual_cues": [tablist],
+      }
+    ),
+    encoding="utf-8",
+  )
+  state_dir.joinpath("metadata.json").write_text(
+    json.dumps(
+      {
+        "state_id": "state_0000",
+        "url": "https://example.test/products",
+        "route": "/products",
+        "title": "Products | Brightlane Checkout",
+        "focused_acquisition": {
+          "benchmark_state_id": "CO-S001",
+          "focused_state_name": "products",
+        },
+      }
+    ),
+    encoding="utf-8",
+  )
+  run_dir.joinpath("graph.json").write_text(
+    json.dumps({"states": ["state_0000"]}),
+    encoding="utf-8",
+  )
+  run_dir.joinpath("transitions.json").write_text("[]", encoding="utf-8")
+  candidates = [
+    _widget_tab_candidate("cand_desk_tab", desk_tab),
+    _widget_tab_candidate("cand_office_tab", office_tab),
+  ]
+  if include_tablist_candidate:
+    candidates.insert(
+      0,
+      {
+        "candidate_id": "cand_product_category_tablist",
+        "candidate_type": "widget-label-purpose-mismatch",
+        "state_id": "state_0000",
+        "state_context": {
+          "url": "https://example.test/products",
+          "route": "/products",
+        },
+        "evidence": {"primary": {"widget": tablist}},
+      },
+    )
+  _write_candidate_records(run_dir, candidates)
+  return run_dir
 
 
 def _write_widget_tab_swap_run(

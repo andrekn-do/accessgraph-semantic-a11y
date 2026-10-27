@@ -648,6 +648,15 @@ IMPLEMENTED_DATASET_CASES = {
       }
     },
   },
+  "checkout-co-sem-114": {
+    "seed_ids": ["co-sem-114"],
+    "product_effects": {},
+    "widget_effects": {
+      "widgetAccessibleNameOverrides": {
+        "checkout.products.categoryTablist": "Payment methods"
+      }
+    },
+  },
   "checkout-co-sem-116": {
     "seed_ids": ["co-sem-116"],
     "landmark_effects": {
@@ -916,6 +925,7 @@ def _node_payload() -> dict:
       landmarkTargets: landmarkEffects.CHECKOUT_LANDMARK_TARGETS,
       linkTargets: linkEffects.CHECKOUT_LINK_TARGETS,
       localLanguageTargets: localLanguageEffects.CHECKOUT_LOCAL_LANGUAGE_TARGETS,
+      widgetTargets: widgetEffects.CHECKOUT_WIDGET_TARGETS,
       seedIds: seeds.CHECKOUT_BENCHMARK_SEED_IDS,
       profileMap: Object.fromEntries(
         Object.entries(profiles.CHECKOUT_PROFILES).map(([key, value]) => [key, [...value]])
@@ -1324,6 +1334,7 @@ def test_checkout_subject_inventory_is_unique_and_maps_to_dom_testids():
     "checkout.products.language.en",
     "checkout.products.language.es",
     "checkout.products.cartSummary",
+    "checkout.products.categoryTablist",
     "checkout.products.categoryTabs.deskAccessories",
     "checkout.products.categoryTabs.officeSupplies",
     "checkout.cart.pageHeading",
@@ -1628,6 +1639,68 @@ def test_registry_describes_correct_tab_label_with_wrong_controlled_content_case
     "controlled_panel_visible": True,
     "tablist_name": "Product categories",
     "data_testid": "product-category-tab-desk-accessories",
+  }
+
+
+def test_registry_describes_tablist_with_wrong_group_purpose_name():
+  registry = _read_json(REGISTRY)
+  configurations = {
+    configuration["configuration_id"]: configuration
+    for configuration in registry["seeded_configurations"]
+  }
+  variants = {variant["variant_id"]: variant for variant in registry["variants"]}
+  payload = _node_payload()
+
+  variant = variants["co-sem-114"]
+  expected_evidence = variant["expected_evidence"]
+
+  assert configurations["checkout-co-sem-114"]["status"] == "implemented"
+  assert configurations["checkout-co-sem-114"]["seed_ids"] == ["co-sem-114"]
+  assert variant["profile"] == "checkout-co-sem-114"
+  assert variant["candidate_type"] == "widget-label-purpose-mismatch"
+  assert variant["expected_state"] == {
+    "benchmark_state_ids": ["CO-S001"],
+    "routes": ["/products"],
+  }
+  assert variant["graph_context_needed"] == "not_required"
+  assert variant["mutation_targets"] == [
+    {
+      "subject": "checkout.products.categoryTablist",
+      "mutation_property": "accessible_name",
+    }
+  ]
+  assert payload["widgetTargets"]["productsCategoryTablist"] == (
+    "checkout.products.categoryTablist"
+  )
+  assert expected_evidence["bucket"] == "visual_cues"
+  assert expected_evidence["selector_hint"] == (
+    '[data-testid="product-category-tablist"]'
+  )
+  assert expected_evidence["primary_evidence_key"] == "widget"
+  assert expected_evidence["attributes"] == {
+    "tag": "div",
+    "role": "tablist",
+    "text": "Desk accessories Office supplies",
+    "accessible_name": "Payment methods",
+    "aria_label": "Payment methods",
+  }
+  assert expected_evidence["context"] == {
+    "data_testid": "product-category-tablist",
+    "route": "/products",
+    "child_tabs": [
+      {
+        "id": "desk-accessories-tab",
+        "name": "Desk accessories",
+        "aria_controls": "desk-accessories-panel",
+        "aria_selected": "true",
+      },
+      {
+        "id": "office-supplies-tab",
+        "name": "Office supplies",
+        "aria_controls": "office-supplies-panel",
+        "aria_selected": "false",
+      },
+    ],
   }
 
 

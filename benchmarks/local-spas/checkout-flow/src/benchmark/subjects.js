@@ -113,6 +113,11 @@ export const CHECKOUT_SUBJECTS = Object.freeze({
     "cart-summary",
     "Products page compact cart-summary component.",
   ),
+  productsCategoryTablist: subject(
+    "checkout.products.categoryTablist",
+    "product-category-tablist",
+    "Product category tablist that groups the category selection tabs.",
+  ),
   productsDeskAccessoriesCategoryTab: subject(
     "checkout.products.categoryTabs.deskAccessories",
     "product-category-tab-desk-accessories",
