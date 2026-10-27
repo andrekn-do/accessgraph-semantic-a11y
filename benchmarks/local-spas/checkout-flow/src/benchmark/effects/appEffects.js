@@ -21,20 +21,43 @@ const ROOT_LANG_OVERRIDES_BY_ROUTE_AND_SEED = Object.freeze({
   }),
 });
 
+const ROOT_LANG_CARRYOVER_TRANSITIONS_BY_SEED = Object.freeze({
+  [CHECKOUT_BENCHMARK_SEEDS.productsRootLanguageRetainedAfterEnglishSelection]:
+    Object.freeze([
+      Object.freeze({
+        fromLanguage: "es",
+        toLanguage: "en",
+      }),
+    ]),
+});
+
 export function resolveAppEffects(activeSeeds = []) {
   const rootLangByRoute = {};
+  const rootLangCarryoverTransitions = [];
 
   for (const seedId of activeSeeds) {
     const overrides = ROOT_LANG_OVERRIDES_BY_ROUTE_AND_SEED[seedId];
     if (overrides) {
       Object.assign(rootLangByRoute, overrides);
     }
+
+    const carryoverTransitions = ROOT_LANG_CARRYOVER_TRANSITIONS_BY_SEED[seedId];
+    if (carryoverTransitions) {
+      rootLangCarryoverTransitions.push(...carryoverTransitions);
+    }
   }
 
-  return Object.freeze({
+  const resolvedEffects = {
     rootLang: DEFAULT_ROOT_LANG,
     rootLangByRoute: Object.freeze(rootLangByRoute),
-  });
+  };
+  if (rootLangCarryoverTransitions.length > 0) {
+    resolvedEffects.rootLangCarryoverTransitions = Object.freeze(
+      rootLangCarryoverTransitions,
+    );
+  }
+
+  return Object.freeze(resolvedEffects);
 }
 
 export function resolveRootLangForRoute(
@@ -52,4 +75,17 @@ export function resolveRootLangForRoute(
   }
 
   return fallbackRootLang ?? appEffects.rootLang ?? DEFAULT_ROOT_LANG;
+}
+
+export function shouldCarryRootLangAcrossLanguageTransition(
+  appEffects,
+  fromLanguage,
+  toLanguage,
+) {
+  const transitions = appEffects?.rootLangCarryoverTransitions ?? [];
+  return transitions.some(
+    (transition) =>
+      transition.fromLanguage === fromLanguage &&
+      transition.toLanguage === toLanguage,
+  );
 }

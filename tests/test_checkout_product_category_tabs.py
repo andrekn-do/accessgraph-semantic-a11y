@@ -2344,6 +2344,77 @@ def test_checkout_language_switch_case_keeps_root_lang_stale_after_spanish_selec
   asyncio.run(_with_checkout_page(run, profile="checkout-co-sem-015"))
 
 
+def test_checkout_language_switch_back_case_keeps_only_root_lang_stale():
+  async def run(page, *, expected_final_root_lang: str):
+    english_button = page.locator('[data-testid="products-language-en"]')
+    spanish_button = page.locator('[data-testid="products-language-es"]')
+
+    assert await page.evaluate("document.documentElement.lang") == "en"
+    assert await page.title() == "Products | Brightlane Checkout"
+    assert await page.locator("h1", has_text="Products").is_visible()
+    assert await english_button.get_attribute("aria-pressed") == "true"
+    assert await spanish_button.get_attribute("aria-pressed") == "false"
+
+    await spanish_button.click()
+    spanish_text = (
+      (await page.locator('[data-testid="route-products"]').inner_text()) or ""
+    )
+    assert await page.evaluate("document.documentElement.lang") == "es"
+    assert await page.title() == "Productos | Brightlane Checkout"
+    assert await page.locator("h1", has_text="Productos").is_visible()
+    assert "Explora productos destacados y actualiza el resumen del carrito." in spanish_text
+    assert await english_button.get_attribute("aria-pressed") == "false"
+    assert await spanish_button.get_attribute("aria-pressed") == "true"
+
+    await english_button.click()
+    english_text = (
+      (await page.locator('[data-testid="route-products"]').inner_text()) or ""
+    )
+    assert await page.evaluate("document.documentElement.lang") == expected_final_root_lang
+    assert await page.title() == "Products | Brightlane Checkout"
+    assert await page.locator("h1", has_text="Products").is_visible()
+    assert "Browse featured products and update the cart summary." in english_text
+    assert "Featured products" in english_text
+    assert "Desk accessories" in english_text
+    assert "Office supplies" in english_text
+    assert "Desk lamp" in english_text
+    assert "Notebook set" in english_text
+    assert "Cable organizer" in english_text
+    assert "Add Desk lamp" in english_text
+    assert "Explora productos destacados y actualiza el resumen del carrito." not in english_text
+    assert "Productos destacados" not in english_text
+    assert "Flujo de compra" not in (
+      (await page.locator(".app-header").inner_text()) or ""
+    )
+    assert "Checkout Flow" in (
+      (await page.locator(".app-header").inner_text()) or ""
+    )
+    assert await page.get_by_role("navigation", name="Checkout routes").is_visible()
+    assert await page.get_by_role("link", name="Products").is_visible()
+    assert await page.get_by_role("link", name="Cart").is_visible()
+    assert await page.get_by_role("group", name="Products language").is_visible()
+    assert await page.get_by_role("button", name="English").is_visible()
+    assert await page.get_by_role("button", name="Spanish").is_visible()
+    assert await english_button.get_attribute("aria-pressed") == "true"
+    assert await spanish_button.get_attribute("aria-pressed") == "false"
+    assert await page.locator('[data-testid="products-description"]').get_attribute(
+      "lang"
+    ) is None
+
+    await page.get_by_role("link", name="Cart").click()
+    await page.wait_for_url("**/cart")
+    assert await page.evaluate("document.documentElement.lang") == "en"
+
+  async def run_clean(page):
+    await run(page, expected_final_root_lang="en")
+
+  async def run_seeded(page):
+    await run(page, expected_final_root_lang="es")
+
+  asyncio.run(_with_checkout_page(run_clean))
+  asyncio.run(_with_checkout_page(run_seeded, profile="checkout-co-sem-137"))
+
+
 def test_checkout_products_description_local_language_case_is_scoped():
   async def assert_description_state(
     page,

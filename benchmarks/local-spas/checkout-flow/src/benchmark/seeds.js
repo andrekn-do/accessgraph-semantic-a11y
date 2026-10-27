@@ -96,6 +96,7 @@ export const CHECKOUT_BENCHMARK_SEEDS = Object.freeze({
   productsLanguageSelectionStaleAfterSpanish: "co-sem-130",
   reviewDeskLampLineTotalNotebookSetRowHeader: "co-sem-131",
   reviewLineTotalRowHeaderAssociationsSwapped: "co-sem-132",
+  productsRootLanguageRetainedAfterEnglishSelection: "co-sem-137",
   shippingInformationBodySpanishLocalLangEnglish: "co-sem-138",
 });
 

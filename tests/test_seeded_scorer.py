@@ -1376,6 +1376,76 @@ def test_co_sem_130_recovery_requires_spanish_result_and_stale_pressed_pair(tmp_
       assert seed_result["status"] in {"state_not_acquired", "evidence_missing"}
 
 
+def test_co_sem_137_recovery_requires_final_english_with_stale_spanish_root(tmp_path):
+  registry_path = (
+    Path(__file__).resolve().parents[1]
+    / "benchmarks"
+    / "registry"
+    / "benchmark-case-registry.json"
+  )
+  english_body = "Products Browse featured products Language English Spanish"
+  spanish_body = "Productos Explora productos destacados Idioma InglÃ©s EspaÃ±ol"
+  controls = (
+    ("initial_english", "CO-S001", "en", "Products | Brightlane Checkout", english_body, 0),
+    (
+      "spanish_intermediate",
+      "CO-S007",
+      "es",
+      "Productos | Brightlane Checkout",
+      spanish_body,
+      0,
+    ),
+    ("clean_final_english", "CO-S020", "en", "Products | Brightlane Checkout", english_body, 0),
+    (
+      "co_sem_015_cross",
+      "CO-S020",
+      "en",
+      "Productos | Brightlane Checkout",
+      spanish_body,
+      0,
+    ),
+    (
+      "co_sem_130_cross",
+      "CO-S007",
+      "es",
+      "Productos | Brightlane Checkout",
+      spanish_body,
+      0,
+    ),
+    ("seeded_final_english", "CO-S020", "es", "Products | Brightlane Checkout", english_body, 1),
+  )
+
+  for run_name, benchmark_state_id, language, title, body_text, expected in controls:
+    run_dir = _write_co_sem_137_language_run(
+      tmp_path,
+      run_name=run_name,
+      benchmark_state_id=benchmark_state_id,
+      language=language,
+      title=title,
+      body_text_sample=body_text,
+    )
+    result = score_seeded_experiment(
+      SeededScorerOptions(
+        run_dir=run_dir,
+        config_id="checkout-co-sem-137",
+        registry_path=registry_path,
+        score_run_id=f"score_{run_name}",
+      ),
+      generated_at=datetime(2026, 10, 27, tzinfo=timezone.utc),
+    )
+
+    assert result.summary["counts"]["recovered_seeds"] == expected
+    seed_result = result.summary["results"][0]
+    if expected:
+      assert seed_result["status"] == "recovered_to_candidate"
+      assert [
+        candidate["candidate_id"]
+        for candidate in seed_result["matched_candidates"]
+      ] == [f"cand_{run_name}"]
+    else:
+      assert seed_result["status"] in {"state_not_acquired", "evidence_missing"}
+
+
 def test_score_seeded_experiment_script_runs(tmp_path, capsys):
   run_dir = _write_run(tmp_path)
   registry_path = _write_registry(tmp_path)
@@ -1973,6 +2043,79 @@ def _write_co_sem_130_language_run(
               ],
             },
           },
+        },
+      }
+    ],
+  )
+  return run_dir
+
+
+def _write_co_sem_137_language_run(
+  tmp_path: Path,
+  *,
+  run_name: str,
+  benchmark_state_id: str,
+  language: str,
+  title: str,
+  body_text_sample: str,
+) -> Path:
+  run_dir = tmp_path / run_name
+  state_dir = run_dir / "states" / "state_0000"
+  state_dir.mkdir(parents=True)
+  page_evidence = {
+    "url": "https://example.test/products",
+    "title": title,
+    "document_lang": language,
+    "html_lang": language,
+    "body_text_sample": body_text_sample,
+  }
+  state_dir.joinpath("accessibility_context.json").write_text(
+    json.dumps(
+      {
+        "schema_version": "1",
+        "state_id": "state_0000",
+        "state_context": {"route": "/products"},
+        "page": page_evidence,
+      },
+      ensure_ascii=False,
+    ),
+    encoding="utf-8",
+  )
+  state_dir.joinpath("metadata.json").write_text(
+    json.dumps(
+      {
+        "state_id": "state_0000",
+        "url": "https://example.test/products",
+        "route": "/products",
+        "title": title,
+        "focused_acquisition": {
+          "benchmark_state_id": benchmark_state_id,
+          "focused_state_name": run_name,
+        },
+      },
+      ensure_ascii=False,
+    ),
+    encoding="utf-8",
+  )
+  run_dir.joinpath("graph.json").write_text(
+    json.dumps({"states": ["state_0000"]}),
+    encoding="utf-8",
+  )
+  run_dir.joinpath("transitions.json").write_text("[]", encoding="utf-8")
+  _write_candidate_records(
+    run_dir,
+    [
+      {
+        "candidate_id": f"cand_{run_name}",
+        "candidate_type": "lang-mismatch",
+        "state_id": "state_0000",
+        "state_context": {
+          "url": "https://example.test/products",
+          "route": "/products",
+        },
+        "evidence": {
+          "primary": {"page": page_evidence},
+          "supporting": {"body_text_sample": body_text_sample},
         },
       }
     ],

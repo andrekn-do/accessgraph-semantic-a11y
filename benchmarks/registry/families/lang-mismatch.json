@@ -298,6 +298,71 @@
         }
       ],
       "validation_approach": "Run the Checkout co-sem-015 focused acquisition, click the normal Products Spanish language control, inspect page language evidence in CO-S007, build lang-mismatch candidates, and match the post-switch Spanish Products page language candidate."
+    },
+    {
+      "why_semantic": "After the Products page correctly transitions from English to Spanish and visibly returns to English, the document still declares Spanish, so the valid page-language declaration conflicts with the dominant final English UI.",
+      "expected_state": {
+        "benchmark_state_ids": [
+          "CO-S020"
+        ],
+        "routes": [
+          "/products"
+        ]
+      },
+      "candidate_type": "lang-mismatch",
+      "mutation_targets": [
+        {
+          "mutation_property": "lang",
+          "subject": "checkout.page.root"
+        }
+      ],
+      "variant_id": "co-sem-137",
+      "seeded_behavior": "Start with the correct English Products state and lang=en, switch normally to Spanish with lang=es, then switch visibly back to English while retaining the previous Spanish document language declaration lang=es.",
+      "expected_candidate": {
+        "candidate_type": "lang-mismatch",
+        "selection_reason": "page_language_declaration_with_visible_text_evidence",
+        "type": "lang-mismatch",
+        "html_lang": "es",
+        "document_lang": "es",
+        "strongest_marker_language_hint": "en"
+      },
+      "baseline_behavior": "Products starts in English with lang=en, switching to Spanish updates both content and lang to es, and switching back to English restores both content and lang to en.",
+      "risk_subjectivity": "low",
+      "profile": "checkout-co-sem-137",
+      "expected_human_judgment": "violation",
+      "graph_context_needed": "not_required",
+      "expected_evidence": {
+        "attributes": {
+          "html_lang": "es",
+          "document_lang": "es",
+          "title": "Products | Brightlane Checkout"
+        },
+        "attribute_contains": {
+          "body_text_sample": "Browse featured products"
+        },
+        "bucket": "page",
+        "content_markers": {
+          "english": [
+            "Products",
+            "Featured products",
+            "Desk lamp",
+            "Cart summary"
+          ]
+        }
+      },
+      "app": "checkout-flow",
+      "workflow_state": "CO-S020 /products English restored after Spanish",
+      "wcag_wai_basis": [
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/language-of-page",
+          "criterion": "3.1.1 Language of Page"
+        },
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Techniques/html/H57",
+          "technique": "H57"
+        }
+      ],
+      "validation_approach": "Run the Checkout co-sem-137 focused acquisition through correct English CO-S001 and Spanish CO-S007 states, activate English, inspect the final English CO-S020 page-language evidence, build lang-mismatch candidates, and require English content with the stale Spanish root declaration. Initial English, intermediate Spanish, clean final English, co-sem-015, and co-sem-130 controls must not recover."
     }
   ]
 }

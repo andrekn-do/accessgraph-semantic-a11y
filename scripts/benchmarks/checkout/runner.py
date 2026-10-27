@@ -45,6 +45,7 @@ LANGUAGE_SWITCH_PROFILES = frozenset({
   "checkout-co-sem-015",
   "checkout-co-sem-019",
   "checkout-co-sem-130",
+  "checkout-co-sem-137",
   "checkout-co-sem-138",
 })
 LANGUAGE_SWITCH_SPANISH_ROOT_LANG_BY_PROFILE = {
@@ -53,11 +54,17 @@ LANGUAGE_SWITCH_SPANISH_ROOT_LANG_BY_PROFILE = {
   "checkout-co-sem-015": "en",
   "checkout-co-sem-019": "es",
   "checkout-co-sem-130": "es",
+  "checkout-co-sem-137": "es",
   "checkout-co-sem-138": "es",
 }
 LANGUAGE_SWITCH_SPANISH_ARIA_PRESSED_BY_PROFILE = {
   "checkout-co-sem-130": "false",
 }
+LANGUAGE_SWITCH_BACK_TO_ENGLISH_PROFILES = frozenset({
+  "checkout-co-sem-137",
+})
+LANGUAGE_SWITCH_BACK_BENCHMARK_STATE_ID = "CO-S020"
+LANGUAGE_SWITCH_BACK_FOCUSED_STATE = "products_english_restored"
 CHECKOUT_PROFILE_GLOBAL = "__ACCESSGRAPH_CHECKOUT_PROFILE__"
 CHECKOUT_SUPPORT_ORIGIN_GLOBAL = "__ACCESSGRAPH_CHECKOUT_SUPPORT_ORIGIN__"
 CONTROLLED_SUPPORT_LINK_SELECTOR = '[data-testid="support-returns"]'
@@ -193,6 +200,10 @@ def _is_clean_profile(profile: str | None) -> bool:
 
 def _is_language_switch_profile(profile: str | None) -> bool:
   return profile in LANGUAGE_SWITCH_PROFILES
+
+
+def _requires_language_switch_back_capture(profile: str | None) -> bool:
+  return profile in LANGUAGE_SWITCH_BACK_TO_ENGLISH_PROFILES
 
 
 def _requires_delivery_estimate_result_capture(profile: str | None) -> bool:
@@ -1430,6 +1441,46 @@ async def _run_capture(
       )
       cart_parent_state = "products_spanish"
       cart_action_path = ["Products", "Spanish language", "Cart"]
+
+      if _requires_language_switch_back_capture(profile):
+        choose_english_trigger = await _capture_click_trigger(
+          page,
+          '[data-testid="products-language-en"]',
+        )
+        await page.locator('[data-testid="products-language-en"]').click()
+        await _assert_products_language_state(
+          page,
+          expected_root_lang="es",
+          expected_heading="Products",
+          expected_markers=[
+            "Browse featured products and update the cart summary.",
+            "Desk accessories",
+            "Add Desk lamp",
+          ],
+          selected_language_test_id="products-language-en",
+        )
+        await _capture_state(
+          page,
+          recorder,
+          benchmark_state_id=LANGUAGE_SWITCH_BACK_BENCHMARK_STATE_ID,
+          focused_state_name=LANGUAGE_SWITCH_BACK_FOCUSED_STATE,
+          action_path=["Products", "Spanish language", "English language"],
+          key_validated_selectors=[
+            '[data-testid="products-language-switcher"]',
+            '[data-testid="products-language-en"]',
+            '[data-testid="product-list"]',
+          ],
+          parent_focused_state_name="products_spanish",
+          transition_text="Choose English products language",
+          transition_trigger=choose_english_trigger,
+        )
+        cart_parent_state = LANGUAGE_SWITCH_BACK_FOCUSED_STATE
+        cart_action_path = [
+          "Products",
+          "Spanish language",
+          "English language",
+          "Cart",
+        ]
 
     if _requires_two_item_review(profile) or quantity_result_trigger_selector:
       await page.locator(NOTEBOOK_SET_ADD_SELECTOR).click()

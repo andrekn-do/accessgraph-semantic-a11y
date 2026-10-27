@@ -812,7 +812,7 @@ def test_two_item_review_profile_membership_is_narrow():
     assert not checkout_runner._requires_two_item_review(profile)
 
 
-def test_language_switch_profile_mapping_includes_stale_pressed_result_case():
+def test_language_switch_profile_mapping_includes_stale_result_cases():
   from scripts.benchmarks.checkout import runner as checkout_runner
 
   assert checkout_runner._is_language_switch_profile("checkout-co-sem-130")
@@ -828,8 +828,20 @@ def test_language_switch_profile_mapping_includes_stale_pressed_result_case():
     ]
     == "false"
   )
+  assert checkout_runner._is_language_switch_profile("checkout-co-sem-137")
+  assert (
+    checkout_runner.LANGUAGE_SWITCH_SPANISH_ROOT_LANG_BY_PROFILE[
+      "checkout-co-sem-137"
+    ]
+    == "es"
+  )
+  assert checkout_runner._requires_language_switch_back_capture(
+    "checkout-co-sem-137"
+  )
+  assert checkout_runner.LANGUAGE_SWITCH_BACK_BENCHMARK_STATE_ID == "CO-S020"
   for profile in (None, "checkout-clean-v1", "checkout-co-sem-129"):
     assert not checkout_runner._is_language_switch_profile(profile)
+    assert not checkout_runner._requires_language_switch_back_capture(profile)
 
 
 def test_address_continue_wrong_result_capture_profile_membership_is_narrow():

@@ -16,6 +16,7 @@ import {
 import {
   resolveAppEffects,
   resolveRootLangForRoute,
+  shouldCarryRootLangAcrossLanguageTransition,
 } from "./benchmark/effects/appEffects.js";
 import { resolveAutocompleteEffects } from "./benchmark/effects/autocompleteEffects.js";
 import {
@@ -73,6 +74,7 @@ export default function App() {
   const [pendingFocusTarget, setPendingFocusTarget] = useState(null);
   const [submittedAddress, setSubmittedAddress] = useState(null);
   const [carriedPageTitle, setCarriedPageTitle] = useState(null);
+  const [carriedRootLang, setCarriedRootLang] = useState(null);
   const [submittedPayment, setSubmittedPayment] = useState(null);
   const [productsLanguage, setProductsLanguage] = useState(
     DEFAULT_PRODUCTS_LANGUAGE,
@@ -163,7 +165,12 @@ export default function App() {
     getPageTitleTextOverride(pageTitleEffects, routeId) ?? normalDocumentPageTitle;
   const documentPageTitle = carriedPageTitle ?? resolvedDocumentPageTitle;
   const normalRootLang = getNormalRootLang(routeId, productsLanguage);
-  const rootLang = resolveRootLangForRoute(appEffects, routeId, normalRootLang);
+  const resolvedRootLang = resolveRootLangForRoute(
+    appEffects,
+    routeId,
+    normalRootLang,
+  );
+  const rootLang = carriedRootLang ?? resolvedRootLang;
   const footerAccessibleName = getLandmarkAccessibleNameOverride(
     landmarkEffects,
     CHECKOUT_LANDMARK_TARGETS.footerSite,
@@ -183,6 +190,7 @@ export default function App() {
   useEffect(() => {
     function handlePopState() {
       setCarriedPageTitle(null);
+      setCarriedRootLang(null);
       setStatusMessage("");
       setCurrentPath(getCurrentPath());
     }
@@ -232,9 +240,21 @@ export default function App() {
         nextRouteId,
       ) ? documentPageTitle : null,
     );
+    setCarriedRootLang(null);
     window.history.pushState({}, "", nextPath);
     setStatusMessage("");
     setCurrentPath(nextPath);
+  }
+
+  function handleProductsLanguageChange(nextLanguage) {
+    setCarriedRootLang(
+      shouldCarryRootLangAcrossLanguageTransition(
+        appEffects,
+        productsLanguage,
+        nextLanguage,
+      ) ? rootLang : null,
+    );
+    setProductsLanguage(nextLanguage);
   }
 
   function handleAddProduct(productId) {
@@ -417,7 +437,7 @@ export default function App() {
               ariaStateEffects={ariaStateEffects}
               language={productsLanguage}
               copy={normalProductsCopy.languageSwitcher}
-              onLanguageChange={setProductsLanguage}
+              onLanguageChange={handleProductsLanguageChange}
             />
           ) : null}
         </div>

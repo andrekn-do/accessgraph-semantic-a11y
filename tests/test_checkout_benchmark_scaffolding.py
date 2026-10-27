@@ -818,6 +818,17 @@ IMPLEMENTED_DATASET_CASES = {
     },
     "product_effects": {},
   },
+  "checkout-co-sem-137": {
+    "seed_ids": ["co-sem-137"],
+    "app_effects": {
+      "rootLang": "en",
+      "rootLangByRoute": {},
+      "rootLangCarryoverTransitions": [
+        {"fromLanguage": "es", "toLanguage": "en"}
+      ],
+    },
+    "product_effects": {},
+  },
   "checkout-co-sem-138": {
     "seed_ids": ["co-sem-138"],
     "local_language_effects": {
@@ -2721,6 +2732,47 @@ def test_registry_describes_stale_language_pressed_mapping_after_spanish_switch(
   assert expected_evidence["context"]["document_language"] == "es"
   assert "initial English CO-S001 state" in variant["validation_approach"]
   assert "Spanish CO-S007 result" in variant["validation_approach"]
+
+
+def test_registry_describes_stale_root_language_after_switching_back_to_english():
+  registry = _read_json(REGISTRY)
+  configurations = {
+    configuration["configuration_id"]: configuration
+    for configuration in registry["seeded_configurations"]
+  }
+  variants = {variant["variant_id"]: variant for variant in registry["variants"]}
+
+  variant = variants["co-sem-137"]
+  expected_evidence = variant["expected_evidence"]
+
+  assert configurations["checkout-co-sem-137"]["status"] == "implemented"
+  assert configurations["checkout-co-sem-137"]["seed_ids"] == ["co-sem-137"]
+  assert variant["profile"] == "checkout-co-sem-137"
+  assert variant["candidate_type"] == "lang-mismatch"
+  assert variant["expected_state"] == {
+    "benchmark_state_ids": ["CO-S020"],
+    "routes": ["/products"],
+  }
+  assert variant["graph_context_needed"] == "not_required"
+  assert variant["mutation_targets"] == [
+    {
+      "subject": "checkout.page.root",
+      "mutation_property": "lang",
+    }
+  ]
+  assert expected_evidence["bucket"] == "page"
+  assert expected_evidence["attributes"] == {
+    "html_lang": "es",
+    "document_lang": "es",
+    "title": "Products | Brightlane Checkout",
+  }
+  assert expected_evidence["attribute_contains"] == {
+    "body_text_sample": "Browse featured products"
+  }
+  assert "correct English CO-S001 and Spanish CO-S007 states" in (
+    variant["validation_approach"]
+  )
+  assert "final English CO-S020" in variant["validation_approach"]
 
 
 def test_registry_describes_premature_cart_heading_case():
