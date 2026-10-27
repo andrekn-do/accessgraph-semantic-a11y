@@ -2049,6 +2049,248 @@ def test_widget_candidate_keeps_same_state_controlled_content_without_transition
   assert "destination_state_context_v1" not in supporting
 
 
+def test_widget_candidate_emits_generic_tablist_with_child_context(tmp_path):
+  payload = _semantic_payload_for_page(
+    state_id="state_0000",
+    url="https://example.com/account",
+    title="Account | Example",
+    body_text_sample="Account sections Profile Security",
+    heading_text="Account",
+  )
+  tablist = _element(
+    "e_account_tablist",
+    tag="div",
+    selector='[data-testid="account-sections"]',
+    text="Profile Security",
+    raw_html=(
+      '<div role="tablist" aria-label="Account sections" '
+      'data-testid="account-sections">'
+      '<button role="tab" aria-controls="profile-panel">Profile</button>'
+      '<button role="tab" aria-controls="security-panel">Security</button>'
+      "</div>"
+    ),
+  )
+  tablist.update(
+    {
+      "role": "tablist",
+      "accessible_name": "Account sections",
+      "aria_label": "Account sections",
+    }
+  )
+  payload["visual_cues"] = [tablist]
+  run_dir = _make_run(tmp_path)
+  _write_state(run_dir, "state_0000", accessibility_context=payload)
+  _write_graph(run_dir, ["state_0000"])
+
+  summary = build_semantic_candidates(
+    run_dir,
+    candidate_types=["widget-label-purpose-mismatch"],
+  )
+  records = _read_jsonl(summary.output_dir / "candidates.jsonl")
+
+  assert len(records) == 1
+  record = records[0]
+  primary = record["evidence"]["primary"]["widget"]
+  assert primary == {
+    "bucket": "visual_cues",
+    "element_id": "e_account_tablist",
+    "tag": "div",
+    "role": "tablist",
+    "selector": '[data-testid="account-sections"]',
+    "text": "Profile Security",
+    "accessible_name": "Account sections",
+    "aria_label": "Account sections",
+    "aria_labelledby": "",
+    "title": "",
+    "href": "",
+    "type": "",
+    "aria_controls": "",
+    "aria_expanded": "",
+    "aria_selected": "",
+    "aria_checked": "",
+    "aria_pressed": "",
+  }
+  assert record["candidate_id"] == stable_candidate_id(
+    run_id=run_dir.name,
+    state_id="state_0000",
+    candidate_type="widget-label-purpose-mismatch",
+    element_ids=["e_account_tablist"],
+  )
+  context = record["evidence"]["supporting"]["widget_label_purpose_context_v1"]
+  assert context["widget"] == primary
+  assert context["labeling"]["computed_accessible_name"] == "Account sections"
+  snippet = record["evidence"]["dom_snippets"][0]["html"]
+  assert 'data-testid="account-sections"' in snippet
+  assert '<button role="tab" aria-controls="profile-panel">Profile</button>' in snippet
+  assert '<button role="tab" aria-controls="security-panel">Security</button>' in snippet
+  serialized = json.dumps(record)
+  for judgment_field in (
+    "expected_group_purpose",
+    "wrong_group_name",
+    "violation",
+    "payment_wrong",
+    "category_correct",
+  ):
+    assert judgment_field not in serialized
+
+
+def test_widget_candidate_emits_checkout_tablist_without_suppressing_tabs(tmp_path):
+  payload = _semantic_payload_for_page(
+    state_id="state_0000",
+    url="https://example.com/products",
+    title="Products | Brightlane Checkout",
+    body_text_sample=(
+      "Featured products Product categories Desk accessories Office supplies"
+    ),
+    heading_text="Products",
+  )
+  tablist = _element(
+    "e_product_category_tablist",
+    tag="div",
+    selector='div[role="tablist"]',
+    text="Desk accessories Office supplies",
+    raw_html=(
+      '<div role="tablist" aria-label="Product categories" '
+      'data-testid="product-category-tablist">'
+      '<button role="tab" id="desk-accessories-tab" aria-selected="true" '
+      'aria-controls="desk-accessories-panel">Desk accessories</button>'
+      '<button role="tab" id="office-supplies-tab" aria-selected="false" '
+      'aria-controls="office-supplies-panel">Office supplies</button>'
+      "</div>"
+    ),
+  )
+  tablist.update(
+    {
+      "role": "tablist",
+      "accessible_name": "Product categories",
+      "aria_label": "Product categories",
+      "context": {
+        "nearby_text": "Lighting and cable tools for a tidy workspace.",
+        "parent_text": (
+          "Browse by category Desk accessories Office supplies "
+          "Lighting and cable tools for a tidy workspace."
+        ),
+        "section_heading": "Featured products",
+      },
+    }
+  )
+  desk_tab = _element(
+    "e_desk_tab",
+    tag="button",
+    selector="button#desk-accessories-tab",
+    text="Desk accessories",
+    raw_html=(
+      '<button role="tab" id="desk-accessories-tab" aria-selected="true" '
+      'aria-controls="desk-accessories-panel" '
+      'data-testid="product-category-tab-desk-accessories">'
+      "Desk accessories</button>"
+    ),
+  )
+  desk_tab.update(
+    {
+      "role": "tab",
+      "aria_controls": "desk-accessories-panel",
+      "aria_selected": "true",
+    }
+  )
+  office_tab = _element(
+    "e_office_tab",
+    tag="button",
+    selector="button#office-supplies-tab",
+    text="Office supplies",
+    raw_html=(
+      '<button role="tab" id="office-supplies-tab" aria-selected="false" '
+      'aria-controls="office-supplies-panel" '
+      'data-testid="product-category-tab-office-supplies">'
+      "Office supplies</button>"
+    ),
+  )
+  office_tab.update(
+    {
+      "role": "tab",
+      "aria_controls": "office-supplies-panel",
+      "aria_selected": "false",
+    }
+  )
+  desk_panel = _element(
+    "e_desk_panel",
+    tag="div",
+    selector="div#desk-accessories-panel",
+    text="Lighting and cable tools for a tidy workspace.",
+  )
+  office_panel = _element(
+    "e_office_panel",
+    tag="div",
+    selector="div#office-supplies-panel",
+    text="Everyday supplies for notes and planning.",
+  )
+  payload["visual_cues"] = [tablist]
+  payload["buttons"] = [desk_tab, office_tab]
+  payload["referenced_elements"] = [desk_panel, office_panel]
+  payload["relationships"] = [
+    {
+      "type": "controls",
+      "from_element_id": "e_desk_tab",
+      "to_element_id": "e_desk_panel",
+      "method": "aria-controls",
+    },
+    {
+      "type": "controls",
+      "from_element_id": "e_office_tab",
+      "to_element_id": "e_office_panel",
+      "method": "aria-controls",
+    },
+  ]
+  run_dir = _make_run(tmp_path)
+  _write_state(run_dir, "state_0000", accessibility_context=payload)
+  _write_graph(run_dir, ["state_0000"])
+
+  summary = build_semantic_candidates(
+    run_dir,
+    candidate_types=["widget-label-purpose-mismatch"],
+  )
+  records = _read_jsonl(summary.output_dir / "candidates.jsonl")
+  records_by_element_id = {
+    record["evidence"]["primary"]["widget"]["element_id"]: record
+    for record in records
+  }
+
+  assert set(records_by_element_id) == {
+    "e_product_category_tablist",
+    "e_desk_tab",
+    "e_office_tab",
+  }
+  tablist_candidates = [
+    record
+    for record in records
+    if record["evidence"]["primary"]["widget"]["role"] == "tablist"
+  ]
+  assert len(tablist_candidates) == 1
+  tablist_record = tablist_candidates[0]
+  tablist_primary = tablist_record["evidence"]["primary"]["widget"]
+  assert tablist_primary["element_id"] == "e_product_category_tablist"
+  assert tablist_primary["selector"] == 'div[role="tablist"]'
+  assert tablist_primary["accessible_name"] == "Product categories"
+  assert tablist_primary["text"] == "Desk accessories Office supplies"
+  assert tablist_record["state_context"]["url"] == "https://example.com/products"
+  assert 'data-testid="product-category-tablist"' in (
+    tablist_record["evidence"]["dom_snippets"][0]["html"]
+  )
+
+  desk_primary = records_by_element_id["e_desk_tab"]["evidence"]["primary"][
+    "widget"
+  ]
+  assert desk_primary["role"] == "tab"
+  assert desk_primary["accessible_name"] == "Desk accessories"
+  assert desk_primary["aria_controls"] == "desk-accessories-panel"
+  office_primary = records_by_element_id["e_office_tab"]["evidence"]["primary"][
+    "widget"
+  ]
+  assert office_primary["role"] == "tab"
+  assert office_primary["accessible_name"] == "Office supplies"
+  assert office_primary["aria_controls"] == "office-supplies-panel"
+
+
 def test_aria_state_candidate_includes_generic_aria_current_context(tmp_path):
   payload = _semantic_payload_for_page(
     state_id="state_0000",

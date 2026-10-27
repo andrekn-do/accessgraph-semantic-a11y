@@ -21,6 +21,7 @@ WIDGET_LABEL_CONTEXT_SCHEMA_VERSION = "widget_label_purpose_context_v1"
 WIDGET_ROLES = frozenset(
   {
     "tab",
+    "tablist",
     "menuitem",
     "menuitemcheckbox",
     "menuitemradio",
