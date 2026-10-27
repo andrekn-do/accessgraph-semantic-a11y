@@ -47,6 +47,7 @@ import { resolveLinkEffects } from "./benchmark/effects/linkEffects.js";
 import {
   getPageTitleTextOverride,
   resolvePageTitleEffects,
+  shouldCarryPageTitleAcrossTransition,
 } from "./benchmark/effects/pageTitleEffects.js";
 import { resolveProductsEffects } from "./benchmark/effects/productsEffects.js";
 import { resolveWidgetEffects } from "./benchmark/effects/widgetEffects.js";
@@ -71,6 +72,7 @@ export default function App() {
   const [statusMessage, setStatusMessage] = useState("");
   const [pendingFocusTarget, setPendingFocusTarget] = useState(null);
   const [submittedAddress, setSubmittedAddress] = useState(null);
+  const [carriedPageTitle, setCarriedPageTitle] = useState(null);
   const [submittedPayment, setSubmittedPayment] = useState(null);
   const [productsLanguage, setProductsLanguage] = useState(
     DEFAULT_PRODUCTS_LANGUAGE,
@@ -157,8 +159,9 @@ export default function App() {
   const routeCopy = getRouteCopy(routeId, productsEffects, cartEffects);
   const routeHeading = getRouteHeading(routeId, routeCopy.heading, headingEffects);
   const normalDocumentPageTitle = getDocumentPageTitle(routeId, normalProductsCopy);
-  const documentPageTitle =
+  const resolvedDocumentPageTitle =
     getPageTitleTextOverride(pageTitleEffects, routeId) ?? normalDocumentPageTitle;
+  const documentPageTitle = carriedPageTitle ?? resolvedDocumentPageTitle;
   const normalRootLang = getNormalRootLang(routeId, productsLanguage);
   const rootLang = resolveRootLangForRoute(appEffects, routeId, normalRootLang);
   const footerAccessibleName = getLandmarkAccessibleNameOverride(
@@ -179,6 +182,7 @@ export default function App() {
 
   useEffect(() => {
     function handlePopState() {
+      setCarriedPageTitle(null);
       setStatusMessage("");
       setCurrentPath(getCurrentPath());
     }
@@ -220,6 +224,14 @@ export default function App() {
 
   function handleNavigate(path) {
     const nextPath = normalizeRoute(path);
+    const nextRouteId = getRouteId(nextPath);
+    setCarriedPageTitle(
+      shouldCarryPageTitleAcrossTransition(
+        pageTitleEffects,
+        routeId,
+        nextRouteId,
+      ) ? documentPageTitle : null,
+    );
     window.history.pushState({}, "", nextPath);
     setStatusMessage("");
     setCurrentPath(nextPath);

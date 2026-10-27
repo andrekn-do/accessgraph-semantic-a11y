@@ -684,6 +684,18 @@ IMPLEMENTED_DATASET_CASES = {
     },
     "product_effects": {},
   },
+  "checkout-co-sem-119": {
+    "seed_ids": ["co-sem-119"],
+    "page_title_effects": {
+      "pageTitleCarryoverTransitions": [
+        {
+          "fromTarget": "checkout.page.cart",
+          "toTarget": "checkout.page.address",
+        }
+      ]
+    },
+    "product_effects": {},
+  },
   "checkout-co-sem-120": {
     "seed_ids": ["co-sem-120"],
     "page_title_effects": {
@@ -3175,6 +3187,56 @@ def test_registry_describes_stale_payment_page_title_case():
     "expected_visible_heading": "Payment",
     "expected_payment_context": "Payment method form with card fields is visible.",
     "previous_state_title": "Shipping address | Brightlane Checkout",
+  }
+
+
+def test_registry_describes_cart_title_stale_on_address_case():
+  registry = _read_json(REGISTRY)
+  configurations = {
+    configuration["configuration_id"]: configuration
+    for configuration in registry["seeded_configurations"]
+  }
+  variants = {variant["variant_id"]: variant for variant in registry["variants"]}
+
+  variant = variants["co-sem-119"]
+  expected_evidence = variant["expected_evidence"]
+
+  assert configurations["checkout-co-sem-119"]["status"] == "implemented"
+  assert configurations["checkout-co-sem-119"]["seed_ids"] == ["co-sem-119"]
+  assert variant["profile"] == "checkout-co-sem-119"
+  assert variant["candidate_type"] == "page-title-not-descriptive"
+  assert variant["expected_state"] == {
+    "benchmark_state_ids": ["CO-S003"],
+    "routes": ["/checkout/address"],
+  }
+  assert variant["graph_context_needed"] == "not_required"
+  assert variant["mutation_targets"] == [
+    {
+      "subject": "checkout.page.address",
+      "mutation_property": "document_title",
+    }
+  ]
+  assert variant["expected_candidate"] == {
+    "candidate_type": "page-title-not-descriptive",
+    "selection_reason": "page_title_with_route_and_content_context",
+    "type": "page-title-not-descriptive",
+    "title": "Cart | Brightlane Checkout",
+    "route": "/checkout/address",
+    "primary_heading": "Shipping address",
+  }
+  assert expected_evidence["bucket"] == "page"
+  assert expected_evidence["attributes"] == {
+    "title": "Cart | Brightlane Checkout"
+  }
+  assert expected_evidence["context"] == {
+    "route": "/checkout/address",
+    "expected_visible_heading": "Shipping address",
+    "expected_shipping_context": (
+      "Shipping details form with shipping-address fields is visible."
+    ),
+    "expected_progress_state": "Shipping address is the current checkout step.",
+    "previous_state_title": "Cart | Brightlane Checkout",
+    "next_step_action": "Continue to payment",
   }
 
 

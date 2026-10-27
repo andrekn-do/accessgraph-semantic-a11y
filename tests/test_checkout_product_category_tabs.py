@@ -1535,6 +1535,25 @@ def test_checkout_page_title_cases_update_only_target_routes():
       )
     )
 
+  async def assert_cart_title_carried_to_address(page):
+    await assert_address_title(
+      page,
+      expected_address_title="Cart | Brightlane Checkout",
+    )
+
+    origin = await page.evaluate("window.location.origin")
+    await page.goto(f"{origin}/checkout/address", wait_until="domcontentloaded")
+    assert await page.title() == "Shipping address | Brightlane Checkout"
+    assert await page.locator("h1", has_text="Shipping address").is_visible()
+    assert await page.locator('[data-testid="address-form"]').is_visible()
+
+  asyncio.run(
+    _with_checkout_page(
+      assert_cart_title_carried_to_address,
+      profile="checkout-co-sem-119",
+    )
+  )
+
   asyncio.run(
     _with_checkout_page(
       lambda page: assert_address_title(

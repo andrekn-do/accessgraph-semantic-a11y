@@ -70,6 +70,7 @@ def test_scoreable_profiles_come_from_benchmark_registry():
     "checkout-co-sem-116",
     "checkout-co-sem-117",
     "checkout-co-sem-118",
+    "checkout-co-sem-119",
     "checkout-co-sem-120",
     "checkout-co-sem-121",
     "checkout-co-sem-122",

@@ -129,6 +129,69 @@ def test_legacy_single_expected_evidence_non_match_does_not_recover(tmp_path):
   assert seed_result["candidate_status"] == "candidate_missing"
 
 
+def test_co_sem_119_recovery_requires_cart_title_in_address_state(tmp_path):
+  scenarios = (
+    (
+      "clean_address",
+      "CO-S003",
+      "/checkout/address",
+      "Shipping address | Brightlane Checkout",
+      0,
+    ),
+    (
+      "source_cart",
+      "CO-S002",
+      "/cart",
+      "Cart | Brightlane Checkout",
+      0,
+    ),
+    (
+      "related_wrong_address",
+      "CO-S003",
+      "/checkout/address",
+      "Billing address | Brightlane Checkout",
+      0,
+    ),
+    (
+      "seeded_address",
+      "CO-S003",
+      "/checkout/address",
+      "Cart | Brightlane Checkout",
+      1,
+    ),
+  )
+  registry_path = (
+    Path(__file__).resolve().parents[1]
+    / "benchmarks"
+    / "registry"
+    / "benchmark-case-registry.json"
+  )
+
+  for name, benchmark_state_id, route, title, expected_recovered in scenarios:
+    run_dir = _write_page_title_run(
+      tmp_path / name,
+      benchmark_state_id=benchmark_state_id,
+      route=route,
+      title=title,
+    )
+    result = score_seeded_experiment(
+      SeededScorerOptions(
+        run_dir=run_dir,
+        config_id="checkout-co-sem-119",
+        registry_path=registry_path,
+        score_run_id=f"score_{name}",
+      ),
+      generated_at=datetime(2026, 10, 27, tzinfo=timezone.utc),
+    )
+
+    assert result.summary["counts"]["recovered_seeds"] == expected_recovered
+    matched_ids = [
+      candidate["candidate_id"]
+      for candidate in result.summary["results"][0]["matched_candidates"]
+    ]
+    assert matched_ids == ([f"cand_{name}"] if expected_recovered else [])
+
+
 def test_destination_expectations_match_same_observed_destination(tmp_path):
   result = _score_destination_candidates(
     tmp_path,
@@ -2762,6 +2825,72 @@ def _write_run(tmp_path: Path) -> Path:
   )
   run_dir.joinpath("graph.json").write_text(json.dumps({"states": ["state_0000"]}), encoding="utf-8")
   run_dir.joinpath("transitions.json").write_text("[]", encoding="utf-8")
+  return run_dir
+
+
+def _write_page_title_run(
+  tmp_path: Path,
+  *,
+  benchmark_state_id: str,
+  route: str,
+  title: str,
+) -> Path:
+  run_dir = tmp_path / "run"
+  state_dir = run_dir / "states" / "state_0000"
+  state_dir.mkdir(parents=True)
+  url = f"https://example.test{route}"
+  heading = "Cart" if route == "/cart" else "Shipping address"
+  page = {
+    "url": url,
+    "title": title,
+    "document_lang": "en",
+    "html_lang": "en",
+    "body_text_sample": f"{heading} Checkout progress Shipping details",
+  }
+  state_dir.joinpath("accessibility_context.json").write_text(
+    json.dumps(
+      {
+        "schema_version": "1",
+        "state_id": "state_0000",
+        "state_context": {"route": route},
+        "page": page,
+        "headings": [{"level": 1, "text": heading, "selector": "h1"}],
+      }
+    ),
+    encoding="utf-8",
+  )
+  state_dir.joinpath("metadata.json").write_text(
+    json.dumps(
+      {
+        "state_id": "state_0000",
+        "url": url,
+        "route": route,
+        "title": title,
+        "focused_acquisition": {
+          "benchmark_state_id": benchmark_state_id,
+          "focused_state_name": "cart" if route == "/cart" else "address",
+        },
+      }
+    ),
+    encoding="utf-8",
+  )
+  run_dir.joinpath("graph.json").write_text(
+    json.dumps({"states": ["state_0000"]}),
+    encoding="utf-8",
+  )
+  run_dir.joinpath("transitions.json").write_text("[]", encoding="utf-8")
+  _write_candidate_records(
+    run_dir,
+    [
+      {
+        "candidate_id": f"cand_{tmp_path.name}",
+        "candidate_type": "page-title-not-descriptive",
+        "state_id": "state_0000",
+        "state_context": {"url": url, "route": route, "title": title},
+        "evidence": {"primary": {"page": page}},
+      }
+    ],
+  )
   return run_dir
 
 
