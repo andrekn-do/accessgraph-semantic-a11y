@@ -624,6 +624,8 @@ def _matched_candidates(
     primary_element = _candidate_primary_element(record, expected_evidence)
     if not primary_element or not _element_matches_expected(primary_element, expected_evidence, record=record):
       continue
+    if not _candidate_matches_expected_evidence(record, expected_evidence):
+      continue
     if not _candidate_matches_expected_destination(record, expected_candidate):
       continue
     matches.append(
@@ -681,6 +683,41 @@ def _matched_candidates(
       }
     )
   return matches
+
+
+def _candidate_matches_expected_evidence(
+  record: dict[str, Any],
+  expected_evidence: dict[str, Any],
+) -> bool:
+  if "candidate_evidence" not in expected_evidence:
+    return True
+  required = expected_evidence.get("candidate_evidence")
+  actual = record.get("evidence")
+  if not isinstance(required, dict) or not isinstance(actual, dict):
+    return False
+  return _structured_value_contains(actual, required)
+
+
+def _structured_value_contains(actual: object, expected: object) -> bool:
+  if isinstance(expected, dict):
+    if not isinstance(actual, dict):
+      return False
+    return all(
+      key in actual and _structured_value_contains(actual[key], expected_value)
+      for key, expected_value in expected.items()
+    )
+
+  if isinstance(expected, list):
+    if not isinstance(actual, list):
+      return False
+    return all(
+      any(_structured_value_contains(actual_item, expected_item) for actual_item in actual)
+      for expected_item in expected
+    )
+
+  if isinstance(actual, (dict, list)):
+    return False
+  return actual == expected
 
 
 def _candidate_matches_expected_destination(

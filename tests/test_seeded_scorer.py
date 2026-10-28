@@ -12,6 +12,7 @@ from src.analysis.evaluation.seeded_scorer import (
   _route_matches,
   _state_attribute_value,
   _state_matches_expected_constraints,
+  _structured_value_contains,
   score_seeded_experiment,
 )
 
@@ -127,6 +128,208 @@ def test_legacy_single_expected_evidence_non_match_does_not_recover(tmp_path):
   seed_result = result.summary["results"][0]
   assert seed_result["status"] == "candidate_missing"
   assert seed_result["candidate_status"] == "candidate_missing"
+
+
+def test_structured_value_contains_uses_recursive_subset_semantics():
+  actual = {
+    "schema_version": "heading_scoped_content_v1",
+    "source_element_ref": {
+      "bucket": "landmarks",
+      "selector": "main:nth-of-type(1)",
+      "tags": ["main", {"name": "primary", "active": True}],
+    },
+    "text_excerpt": "Products Browse featured products and update the cart summary.",
+    "truncated": False,
+  }
+
+  assert _structured_value_contains(
+    actual,
+    {
+      "source_element_ref": {
+        "tags": [{"active": True}, "main"],
+      },
+      "truncated": False,
+    },
+  )
+  assert not _structured_value_contains(actual, {"source_element_ref": {"role": "main"}})
+  assert not _structured_value_contains(actual, {"source_element_ref": "main"})
+  assert not _structured_value_contains(actual, {"truncated": {"value": False}})
+  assert not _structured_value_contains(actual, {"source_element_ref": {"tags": ["aside"]}})
+  assert _structured_value_contains({"optional": None}, {"optional": None})
+  assert not _structured_value_contains({}, {"optional": None})
+
+
+def test_candidate_evidence_constraint_is_optional_for_existing_candidates(tmp_path):
+  run_dir = _write_run(tmp_path)
+  registry_path = _write_registry(tmp_path)
+  _write_candidate_records(
+    run_dir,
+    [
+      {
+        "candidate_id": "cand_without_supporting_evidence",
+        "candidate_type": "button-label-mismatch",
+        "state_id": "state_0000",
+        "state_context": {
+          "url": "https://example.test/checkout/review",
+          "route": "/checkout/review",
+        },
+        "evidence": {
+          "primary": {
+            "button": {
+              "element_id": "e_button",
+              "selector": "button#place-order",
+              "text": "Place order",
+              "accessible_name": "Place order",
+            }
+          }
+        },
+      }
+    ],
+  )
+
+  result = score_seeded_experiment(
+    SeededScorerOptions(
+      run_dir=run_dir,
+      config_id="checkout-pilot",
+      registry_path=registry_path,
+      score_run_id="score_without_candidate_evidence_constraint",
+    ),
+    generated_at=datetime(2026, 5, 20, tzinfo=timezone.utc),
+  )
+
+  assert result.summary["counts"]["recovered_seeds"] == 1
+
+
+def test_heading_candidate_evidence_constraint_control_matrix(tmp_path):
+  products_intro = "Products Browse featured products and update the cart summary."
+  scenarios = (
+    {
+      "name": "clean_cart",
+      "route": "/cart",
+      "state_heading": "Cart",
+      "candidate_heading": "Cart",
+      "scoped_content": "Cart Review cart items and quantity controls.",
+      "expected_recovered": 0,
+    },
+    {
+      "name": "products_source",
+      "route": "/products",
+      "state_heading": "Products",
+      "candidate_heading": "Products",
+      "scoped_content": products_intro,
+      "expected_recovered": 0,
+    },
+    {
+      "name": "h1_only_mutation",
+      "route": "/cart",
+      "state_heading": "Products",
+      "candidate_heading": "Products",
+      "scoped_content": "Cart Review cart items and quantity controls.",
+      "expected_recovered": 0,
+    },
+    {
+      "name": "missing_scoped_content",
+      "route": "/cart",
+      "state_heading": "Products",
+      "candidate_heading": "Products",
+      "scoped_content": None,
+      "expected_recovered": 0,
+    },
+    {
+      "name": "wrong_scoped_content",
+      "route": "/cart",
+      "state_heading": "Products",
+      "candidate_heading": "Products",
+      "scoped_content": "Payment Enter card details for the current checkout.",
+      "expected_recovered": 0,
+    },
+    {
+      "name": "same_text_elsewhere",
+      "route": "/cart",
+      "state_heading": "Products",
+      "candidate_heading": "Products",
+      "scoped_content": "Cart Review cart items and quantity controls.",
+      "elsewhere_text": products_intro,
+      "expected_recovered": 0,
+    },
+    {
+      "name": "compound_stale_block",
+      "route": "/cart",
+      "state_heading": "Products",
+      "candidate_heading": "Products",
+      "scoped_content": products_intro,
+      "expected_recovered": 1,
+    },
+  )
+
+  for scenario in scenarios:
+    scenario_dir = tmp_path / str(scenario["name"])
+    run_dir = _write_heading_context_run(
+      scenario_dir,
+      route=str(scenario["route"]),
+      heading=str(scenario["state_heading"]),
+    )
+    registry_path = _write_heading_context_registry(scenario_dir, products_intro=products_intro)
+    supporting: dict[str, object] = {
+      "page": {
+        "body_text_sample": str(
+          scenario.get("elsewhere_text")
+          or "Cart Review cart items and quantity controls."
+        )
+      }
+    }
+    scoped_content = scenario.get("scoped_content")
+    if scoped_content is not None:
+      supporting["heading_scoped_content"] = {
+        "schema_version": "heading_scoped_content_v1",
+        "source": "labelledby_landmark_text_sample",
+        "source_element_ref": {
+          "bucket": "landmarks",
+          "selector": "main:nth-of-type(1)",
+          "tag": "main",
+        },
+        "text_excerpt": scoped_content,
+        "truncated": False,
+      }
+    _write_candidate_records(
+      run_dir,
+      [
+        {
+          "candidate_id": f"cand_{scenario['name']}",
+          "candidate_type": "heading-not-descriptive",
+          "state_id": "state_0000",
+          "state_context": {
+            "url": f"https://example.test{scenario['route']}",
+            "route": scenario["route"],
+          },
+          "evidence": {
+            "primary": {
+              "heading": {
+                "element_id": "e_page_heading",
+                "selector": "h1:nth-of-type(1)",
+                "tag": "h1",
+                "text": scenario["candidate_heading"],
+                "level": 1,
+                "accessible_name": scenario["candidate_heading"],
+              }
+            },
+            "supporting": supporting,
+          },
+        }
+      ],
+    )
+
+    result = score_seeded_experiment(
+      SeededScorerOptions(
+        run_dir=run_dir,
+        config_id="checkout-heading-context",
+        registry_path=registry_path,
+        score_run_id=f"score_{scenario['name']}",
+      ),
+      generated_at=datetime(2026, 5, 20, tzinfo=timezone.utc),
+    )
+
+    assert result.summary["counts"]["recovered_seeds"] == scenario["expected_recovered"], scenario["name"]
 
 
 def test_co_sem_134_recovery_requires_filled_zip_pattern_failure(tmp_path):
@@ -3409,6 +3612,116 @@ def _write_run(tmp_path: Path) -> Path:
   run_dir.joinpath("graph.json").write_text(json.dumps({"states": ["state_0000"]}), encoding="utf-8")
   run_dir.joinpath("transitions.json").write_text("[]", encoding="utf-8")
   return run_dir
+
+
+def _write_heading_context_run(
+  tmp_path: Path,
+  *,
+  route: str,
+  heading: str,
+) -> Path:
+  run_dir = tmp_path / "run"
+  state_dir = run_dir / "states" / "state_0000"
+  state_dir.mkdir(parents=True)
+  url = f"https://example.test{route}"
+  payload = {
+    "schema_version": "1",
+    "state_id": "state_0000",
+    "state_context": {"route": route},
+    "page": {"url": url, "title": f"{heading} | Brightlane Checkout"},
+    "headings": [
+      {
+        "element_id": "e_page_heading",
+        "selector": "h1:nth-of-type(1)",
+        "tag": "h1",
+        "text": heading,
+        "level": 1,
+        "accessible_name": heading,
+      }
+    ],
+  }
+  state_dir.joinpath("accessibility_context.json").write_text(
+    json.dumps(payload),
+    encoding="utf-8",
+  )
+  state_dir.joinpath("metadata.json").write_text(
+    json.dumps(
+      {
+        "state_id": "state_0000",
+        "url": url,
+        "route": route,
+        "title": payload["page"]["title"],
+        "focused_acquisition": {
+          "benchmark_state_id": "CO-S002" if route == "/cart" else "CO-S001",
+          "focused_state_name": "cart" if route == "/cart" else "products",
+        },
+      }
+    ),
+    encoding="utf-8",
+  )
+  run_dir.joinpath("graph.json").write_text(
+    json.dumps({"states": ["state_0000"]}),
+    encoding="utf-8",
+  )
+  run_dir.joinpath("transitions.json").write_text("[]", encoding="utf-8")
+  return run_dir
+
+
+def _write_heading_context_registry(tmp_path: Path, *, products_intro: str) -> Path:
+  registry_path = tmp_path / "registry.json"
+  registry_path.write_text(
+    json.dumps(
+      {
+        "schema_version": "1",
+        "variants": [
+          {
+            "variant_id": "synthetic-heading-context",
+            "app": "checkout-flow",
+            "candidate_type": "heading-not-descriptive",
+            "expected_human_judgment": "violation",
+            "expected_state": {
+              "routes": ["/cart"],
+              "benchmark_state_ids": ["CO-S002"],
+            },
+            "expected_candidate": {"type": "heading-not-descriptive"},
+            "expected_evidence": {
+              "bucket": "headings",
+              "primary_evidence_key": "heading",
+              "selector_hint": "h1:nth-of-type(1)",
+              "attributes": {
+                "tag": "h1",
+                "text": "Products",
+                "level": 1,
+                "accessible_name": "Products",
+              },
+              "candidate_evidence": {
+                "supporting": {
+                  "heading_scoped_content": {
+                    "schema_version": "heading_scoped_content_v1",
+                    "source_element_ref": {
+                      "bucket": "landmarks",
+                      "tag": "main",
+                    },
+                    "text_excerpt": products_intro,
+                    "truncated": False,
+                  }
+                }
+              },
+            },
+          }
+        ],
+        "seeded_configurations": [
+          {
+            "configuration_id": "checkout-heading-context",
+            "app": "checkout-flow",
+            "seed_ids": ["synthetic-heading-context"],
+          }
+        ],
+      }
+    ),
+    encoding="utf-8",
+  )
+  return registry_path
 
 
 def _write_page_title_run(
