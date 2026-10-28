@@ -48,6 +48,9 @@ export const PAYMENT_FIELDS = [
     autoComplete: "cc-csc",
     inputMode: "numeric",
     type: "text",
+    pattern: "\\d{3,4}",
+    formatPattern: /^\d{3,4}$/,
+    formatError: "Enter a 3 or 4 digit security code.",
   },
 ];
 
@@ -57,6 +60,7 @@ const INITIAL_PAYMENT_VALUES = PAYMENT_FIELDS.reduce((values, field) => {
 }, {});
 
 const REQUIRED_PAYMENT_STATUS = "Enter the required payment fields.";
+const INVALID_PAYMENT_STATUS = "Correct the highlighted payment fields.";
 
 export function PaymentPage({
   autocompleteEffects,
@@ -111,23 +115,23 @@ export function PaymentPage({
     setValues(nextValues);
 
     if (hasSubmitted) {
-      const nextErrors = validateRequiredFields(nextValues);
+      const nextErrors = validatePaymentFields(nextValues);
       setErrors(nextErrors);
-      onStatus(Object.keys(nextErrors).length ? REQUIRED_PAYMENT_STATUS : "");
+      onStatus(getPaymentValidationStatus(nextErrors));
     }
   }
 
   function handleSubmit(event) {
     event.preventDefault();
 
-    const nextErrors = validateRequiredFields(values);
+    const nextErrors = validatePaymentFields(values);
     const firstInvalidField = PAYMENT_FIELDS.find((field) => nextErrors[field.name]);
 
     setHasSubmitted(true);
 
     if (firstInvalidField) {
       setErrors(nextErrors);
-      onStatus(REQUIRED_PAYMENT_STATUS);
+      onStatus(getPaymentValidationStatus(nextErrors));
       focusField(firstInvalidField.name);
       return;
     }
@@ -207,6 +211,7 @@ export function PaymentPage({
                         }}
                         name={field.name}
                         type={field.type}
+                        pattern={field.pattern}
                         inputMode={field.inputMode}
                         autoComplete={
                           getAutocompleteValueOverride(
@@ -251,14 +256,26 @@ export function PaymentPage({
   );
 }
 
-function validateRequiredFields(values) {
+function validatePaymentFields(values) {
   return PAYMENT_FIELDS.reduce((nextErrors, field) => {
-    if (!values[field.name].trim()) {
+    const value = values[field.name].trim();
+
+    if (!value) {
       nextErrors[field.name] = `${field.label} is required.`;
+    } else if (field.formatPattern && !field.formatPattern.test(value)) {
+      nextErrors[field.name] = field.formatError;
     }
 
     return nextErrors;
   }, {});
+}
+
+function getPaymentValidationStatus(errors) {
+  const messages = Object.values(errors);
+  if (!messages.length) return "";
+  return messages.every((message) => message.endsWith(" is required."))
+    ? REQUIRED_PAYMENT_STATUS
+    : INVALID_PAYMENT_STATUS;
 }
 
 function getSubmittedPayment(values) {

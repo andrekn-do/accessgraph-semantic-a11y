@@ -28,6 +28,9 @@ export const ADDRESS_FIELDS = [
     targetId: CHECKOUT_FORM_LABEL_TARGETS.addressEmail,
     autoComplete: "email",
     type: "email",
+    pattern: "[^\\s@]+@[^\\s@]+\\.[^\\s@]+",
+    formatPattern: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+    formatError: "Enter a valid email address.",
   },
   {
     name: "streetAddress",
@@ -61,6 +64,9 @@ export const ADDRESS_FIELDS = [
     autoComplete: "postal-code",
     inputMode: "numeric",
     type: "text",
+    pattern: "\\d{5}",
+    formatPattern: /^\d{5}$/,
+    formatError: "Enter a valid 5-digit ZIP code.",
   },
 ];
 
@@ -70,6 +76,7 @@ const INITIAL_ADDRESS_VALUES = ADDRESS_FIELDS.reduce((values, field) => {
 }, {});
 
 const REQUIRED_FIELD_STATUS = "Enter the required shipping address fields.";
+const INVALID_ADDRESS_STATUS = "Correct the highlighted shipping address fields.";
 
 export function AddressPage({
   ariaStateEffects,
@@ -103,7 +110,7 @@ export function AddressPage({
     setValues(nextValues);
 
     if (hasSubmitted) {
-      const nextErrors = validateRequiredFields(nextValues);
+      const nextErrors = validateAddressFields(nextValues);
       setErrors(nextErrors);
       syncValidationStatus(nextErrors);
     }
@@ -112,7 +119,7 @@ export function AddressPage({
   function handleSubmit(event) {
     event.preventDefault();
 
-    const nextErrors = validateRequiredFields(values);
+    const nextErrors = validateAddressFields(values);
     const firstInvalidField = ADDRESS_FIELDS.find((field) => nextErrors[field.name]);
 
     setHasSubmitted(true);
@@ -136,9 +143,7 @@ export function AddressPage({
   }
 
   function syncValidationStatus(nextErrors) {
-    onStatus(
-      Object.keys(nextErrors).length ? REQUIRED_FIELD_STATUS : "",
-    );
+    onStatus(getAddressValidationStatus(nextErrors));
   }
 
   return (
@@ -195,6 +200,7 @@ export function AddressPage({
                       name={field.name}
                       type={field.type}
                       inputMode={field.inputMode}
+                      pattern={field.pattern}
                       autoComplete={
                         getAutocompleteValueOverride(
                           autocompleteEffects,
@@ -240,14 +246,26 @@ export function AddressPage({
   );
 }
 
-function validateRequiredFields(values) {
+function validateAddressFields(values) {
   return ADDRESS_FIELDS.reduce((nextErrors, field) => {
-    if (!values[field.name].trim()) {
+    const value = values[field.name].trim();
+
+    if (!value) {
       nextErrors[field.name] = `${field.label} is required.`;
+    } else if (field.formatPattern && !field.formatPattern.test(value)) {
+      nextErrors[field.name] = field.formatError;
     }
 
     return nextErrors;
   }, {});
+}
+
+function getAddressValidationStatus(errors) {
+  const messages = Object.values(errors);
+  if (!messages.length) return "";
+  return messages.every((message) => message.endsWith(" is required."))
+    ? REQUIRED_FIELD_STATUS
+    : INVALID_ADDRESS_STATUS;
 }
 
 function getSubmittedAddress(values) {

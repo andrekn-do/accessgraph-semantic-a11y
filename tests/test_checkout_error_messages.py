@@ -507,3 +507,98 @@ def test_checkout_error_message_cases_update_only_payment_target_error_text():
         profile=case["profile"],
       )
     )
+
+
+def test_checkout_clean_format_validation_replaces_required_errors_and_accepts_valid_values():
+  async def assert_clean_format_validation(page):
+    await _fill_address_except(page, "address-postal-code")
+
+    postal_code = page.locator('[data-testid="address-postal-code"]')
+    postal_error = page.locator("#address-postalCode-error")
+    assert await postal_code.get_attribute("pattern") == r"\d{5}"
+
+    await page.locator('[data-testid="continue-to-payment"]').click()
+    assert await postal_code.evaluate("node => node.validity.valueMissing")
+    assert ((await postal_error.text_content()) or "").strip() == "ZIP code is required."
+    assert await postal_code.get_attribute("aria-invalid") == "true"
+    assert await postal_code.get_attribute("aria-describedby") == "address-postalCode-error"
+
+    await postal_code.fill("12A")
+    assert not await postal_code.evaluate("node => node.validity.valueMissing")
+    assert await postal_code.evaluate("node => node.validity.patternMismatch")
+    assert (
+      (await postal_error.text_content()) or ""
+    ).strip() == "Enter a valid 5-digit ZIP code."
+    assert await postal_code.get_attribute("aria-invalid") == "true"
+    assert await postal_code.get_attribute("aria-describedby") == "address-postalCode-error"
+
+    await postal_code.fill(VALID_ADDRESS_VALUES["address-postal-code"])
+    assert await postal_code.evaluate("node => node.validity.valid")
+    assert await postal_code.get_attribute("aria-invalid") is None
+    assert await postal_code.get_attribute("aria-describedby") is None
+    assert await postal_error.count() == 0
+
+    email = page.locator('[data-testid="address-email"]')
+    email_error = page.locator("#address-email-error")
+    await email.fill("")
+    await page.locator('[data-testid="continue-to-payment"]').click()
+    assert await email.evaluate("node => node.validity.valueMissing")
+    assert ((await email_error.text_content()) or "").strip() == "Email is required."
+    assert await email.get_attribute("aria-invalid") == "true"
+    assert await email.get_attribute("aria-describedby") == "address-email-error"
+
+    await email.fill("not-an-email")
+    assert not await email.evaluate("node => node.validity.valueMissing")
+    assert await email.evaluate("node => node.validity.typeMismatch")
+    assert (
+      (await email_error.text_content()) or ""
+    ).strip() == "Enter a valid email address."
+    assert await email.get_attribute("aria-invalid") == "true"
+    assert await email.get_attribute("aria-describedby") == "address-email-error"
+
+    await email.fill(VALID_ADDRESS_VALUES["address-email"])
+    assert await email.evaluate("node => node.validity.valid")
+    assert await email.get_attribute("aria-invalid") is None
+    assert await email.get_attribute("aria-describedby") is None
+    assert await email_error.count() == 0
+
+    await page.locator('[data-testid="continue-to-payment"]').click()
+    await page.wait_for_url("**/checkout/payment")
+
+    for test_id, value in VALID_PAYMENT_VALUES.items():
+      if test_id == "payment-security-code":
+        continue
+      await page.locator(f'[data-testid="{test_id}"]').fill(value)
+
+    security_code = page.locator('[data-testid="payment-security-code"]')
+    security_error = page.locator("#payment-securityCode-error")
+    assert await security_code.get_attribute("pattern") == r"\d{3,4}"
+
+    await page.locator('[data-testid="continue-to-review"]').click()
+    assert await security_code.evaluate("node => node.validity.valueMissing")
+    assert (
+      (await security_error.text_content()) or ""
+    ).strip() == "Security code is required."
+    assert await security_code.get_attribute("aria-invalid") == "true"
+    assert await security_code.get_attribute("aria-describedby") == "payment-securityCode-error"
+
+    await security_code.fill("12A")
+    assert not await security_code.evaluate("node => node.validity.valueMissing")
+    assert await security_code.evaluate("node => node.validity.patternMismatch")
+    assert (
+      (await security_error.text_content()) or ""
+    ).strip() == "Enter a 3 or 4 digit security code."
+    assert await security_code.get_attribute("aria-invalid") == "true"
+    assert await security_code.get_attribute("aria-describedby") == "payment-securityCode-error"
+
+    await security_code.fill("1234")
+    assert await security_code.evaluate("node => node.validity.valid")
+    assert await security_code.get_attribute("aria-invalid") is None
+    assert await security_code.get_attribute("aria-describedby") is None
+    assert await security_error.count() == 0
+
+    await page.locator('[data-testid="continue-to-review"]').click()
+    await page.wait_for_url("**/checkout/review")
+    assert await page.locator('[data-testid="checkout-review-content"]').is_visible()
+
+  asyncio.run(_with_checkout_page(assert_clean_format_validation))
