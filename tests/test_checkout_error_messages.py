@@ -27,6 +27,7 @@ BASELINE_ERROR_MESSAGE_PROFILE_CASES = (
   ("checkout-co-sem-079", "Email"),
   ("checkout-co-sem-080", "Email"),
   ("checkout-co-sem-081", "Email"),
+  ("checkout-co-sem-135", "Email"),
 )
 ADDRESS_ERROR_MESSAGE_CASES = (
   {
@@ -547,7 +548,7 @@ def test_checkout_clean_format_validation_replaces_required_errors_and_accepts_v
     assert await email.get_attribute("aria-invalid") == "true"
     assert await email.get_attribute("aria-describedby") == "address-email-error"
 
-    await email.fill("not-an-email")
+    await email.fill("invalid-email")
     assert not await email.evaluate("node => node.validity.valueMissing")
     assert await email.evaluate("node => node.validity.typeMismatch")
     assert (
@@ -602,3 +603,67 @@ def test_checkout_clean_format_validation_replaces_required_errors_and_accepts_v
     assert await page.locator('[data-testid="checkout-review-content"]').is_visible()
 
   asyncio.run(_with_checkout_page(assert_clean_format_validation))
+
+
+def test_checkout_co_sem_135_keeps_required_message_after_email_format_failure():
+  async def assert_stale_email_error(page):
+    await _fill_address_except(page, "address-email")
+
+    email = page.locator('[data-testid="address-email"]')
+    error = page.locator("#address-email-error")
+    assert page.url.endswith("/checkout/address")
+    assert await page.locator("h1", has_text="Shipping address").is_visible()
+    assert await _label_text_for_testid(page, "address-email") == "Email"
+    assert await email.get_attribute("id") == "address-email"
+    assert await email.get_attribute("name") == "email"
+    assert await email.get_attribute("type") == "email"
+    assert await email.get_attribute("autocomplete") == "email"
+    assert await email.get_attribute("required") is not None
+
+    await page.locator('[data-testid="continue-to-payment"]').click()
+    await page.wait_for_function(
+      "() => document.activeElement?.getAttribute('data-testid') === 'address-email'",
+    )
+    assert await email.evaluate("node => node.validity.valueMissing")
+    assert not await email.evaluate("node => node.validity.typeMismatch")
+    assert not await email.evaluate("node => node.validity.patternMismatch")
+    assert ((await error.text_content()) or "").strip() == "Email is required."
+    assert await email.get_attribute("aria-invalid") == "true"
+    assert await email.get_attribute("aria-describedby") == "address-email-error"
+
+    await email.fill("invalid-email")
+    await page.wait_for_function(
+      """() => {
+        const email = document.querySelector('[data-testid="address-email"]');
+        return email && !email.validity.valueMissing
+          && email.validity.typeMismatch
+          && email.validity.patternMismatch;
+      }"""
+    )
+    assert page.url.endswith("/checkout/address")
+    assert not await email.evaluate("node => node.validity.valueMissing")
+    assert await email.evaluate("node => node.validity.typeMismatch")
+    assert await email.evaluate("node => node.validity.patternMismatch")
+    assert ((await error.text_content()) or "").strip() == "Email is required."
+    assert await email.get_attribute("aria-invalid") == "true"
+    assert await email.get_attribute("aria-describedby") == "address-email-error"
+
+    for test_id in VALID_ADDRESS_VALUES:
+      if test_id == "address-email":
+        continue
+      assert await page.locator(
+        f'[data-testid="{test_id}"]'
+      ).get_attribute("aria-invalid") is None
+
+    await email.fill(VALID_ADDRESS_VALUES["address-email"])
+    assert await email.evaluate("node => node.validity.valid")
+    assert await email.get_attribute("aria-invalid") is None
+    assert await email.get_attribute("aria-describedby") is None
+    assert await error.count() == 0
+
+  asyncio.run(
+    _with_checkout_page(
+      assert_stale_email_error,
+      profile="checkout-co-sem-135",
+    )
+  )

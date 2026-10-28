@@ -129,6 +129,92 @@ def test_legacy_single_expected_evidence_non_match_does_not_recover(tmp_path):
   assert seed_result["candidate_status"] == "candidate_missing"
 
 
+def test_co_sem_135_recovery_requires_final_filled_email_format_failure(tmp_path):
+  registry_path = (
+    Path(__file__).resolve().parents[1]
+    / "benchmarks"
+    / "registry"
+    / "benchmark-case-registry.json"
+  )
+  scenarios = (
+    {
+      "name": "initial_required",
+      "benchmark_state_id": "CO-S010",
+      "control_id": "address-email",
+      "control_name": "email",
+      "has_value": False,
+      "native_validity": _email_native_validity(value_missing=True),
+      "error_text": "Email is required.",
+      "expected_candidate_ids": [],
+    },
+    {
+      "name": "clean_malformed",
+      "benchmark_state_id": "CO-S021",
+      "control_id": "address-email",
+      "control_name": "email",
+      "has_value": True,
+      "native_validity": _email_native_validity(format_mismatch=True),
+      "error_text": "Enter a valid email address.",
+      "expected_candidate_ids": [],
+    },
+    {
+      "name": "valid_email",
+      "benchmark_state_id": "CO-S021",
+      "control_id": "address-email",
+      "control_name": "email",
+      "has_value": True,
+      "native_validity": _email_native_validity(),
+      "error_text": None,
+      "expected_candidate_ids": [],
+    },
+    {
+      "name": "unrelated_control",
+      "benchmark_state_id": "CO-S021",
+      "control_id": "address-postalCode",
+      "control_name": "postalCode",
+      "has_value": True,
+      "native_validity": _email_native_validity(format_mismatch=True),
+      "error_text": "Email is required.",
+      "expected_candidate_ids": [],
+    },
+    {
+      "name": "seeded_final",
+      "benchmark_state_id": "CO-S021",
+      "control_id": "address-email",
+      "control_name": "email",
+      "has_value": True,
+      "native_validity": _email_native_validity(format_mismatch=True),
+      "error_text": "Email is required.",
+      "expected_candidate_ids": ["cand_seeded_final"],
+    },
+  )
+
+  for scenario in scenarios:
+    run_dir = _write_error_message_recovery_run(
+      tmp_path / str(scenario["name"]),
+      benchmark_state_id=str(scenario["benchmark_state_id"]),
+      control_id=str(scenario["control_id"]),
+      control_name=str(scenario["control_name"]),
+      has_value=bool(scenario["has_value"]),
+      native_validity=dict(scenario["native_validity"]),
+      error_text=scenario["error_text"],
+    )
+    result = score_seeded_experiment(
+      SeededScorerOptions(
+        run_dir=run_dir,
+        config_id="checkout-co-sem-135",
+        registry_path=registry_path,
+        score_run_id=f"score_{scenario['name']}",
+      ),
+      generated_at=datetime(2026, 10, 28, tzinfo=timezone.utc),
+    )
+    seed_result = result.summary["results"][0]
+    assert sorted({
+      candidate["candidate_id"]
+      for candidate in seed_result["matched_candidates"]
+    }) == scenario["expected_candidate_ids"]
+
+
 def test_co_sem_119_recovery_requires_cart_title_in_address_state(tmp_path):
   scenarios = (
     (
@@ -2933,6 +3019,143 @@ def _widget_tab_candidate(
     },
     "evidence": {"primary": {"widget": widget}},
   }
+
+
+def _email_native_validity(
+  *,
+  value_missing: bool = False,
+  format_mismatch: bool = False,
+) -> dict[str, bool]:
+  return {
+    "valid": not value_missing and not format_mismatch,
+    "value_missing": value_missing,
+    "type_mismatch": format_mismatch,
+    "pattern_mismatch": format_mismatch,
+    "too_long": False,
+    "too_short": False,
+    "range_underflow": False,
+    "range_overflow": False,
+    "step_mismatch": False,
+    "bad_input": False,
+    "custom_error": False,
+  }
+
+
+def _write_error_message_recovery_run(
+  tmp_path: Path,
+  *,
+  benchmark_state_id: str,
+  control_id: str,
+  control_name: str,
+  has_value: bool,
+  native_validity: dict[str, bool],
+  error_text: object,
+) -> Path:
+  run_dir = tmp_path / "run"
+  state_dir = run_dir / "states" / "state_0000"
+  state_dir.mkdir(parents=True)
+  is_email = control_id == "address-email"
+  error_id = "address-email-error" if is_email else "address-postalCode-error"
+  selector = (
+    '[data-testid="address-email"]'
+    if is_email
+    else '[data-testid="address-postal-code"]'
+  )
+  control = {
+    "element_id": "e_control",
+    "selector": selector,
+    "tag": "input",
+    "role": None,
+    "text": "",
+    "accessible_name": "EmailRequired" if is_email else "ZIP codeRequired",
+    "aria_label": None,
+    "aria_labelledby": None,
+    "aria_describedby": error_id if error_text is not None else None,
+    "label": "Email Required" if is_email else "ZIP code Required",
+    "wrapping_label": None,
+    "type": "email" if is_email else "text",
+    "name": control_name,
+    "id": control_id,
+    "placeholder": None,
+    "autocomplete": "email" if is_email else "postal-code",
+    "required": True,
+    "disabled": False,
+    "readonly": False,
+    "aria_invalid": "true" if error_text is not None else None,
+    "invalid": not native_validity["valid"],
+    "native_validity": native_validity,
+    "has_value": has_value,
+  }
+  error_message = (
+    {
+      "element_id": "e_error",
+      "selector": f"#{error_id}",
+      "text": error_text,
+      "relationship_type": "aria-describedby",
+      "method": "idref",
+    }
+    if error_text is not None
+    else None
+  )
+  state_dir.joinpath("accessibility_context.json").write_text(
+    json.dumps(
+      {
+        "schema_version": "1",
+        "state_id": "state_0000",
+        "state_context": {"route": "/checkout/address"},
+        "page": {
+          "url": "https://example.test/checkout/address",
+          "title": "Shipping address | Brightlane Checkout",
+        },
+        "form_controls": [control],
+        "referenced_elements": [error_message] if error_message else [],
+      }
+    ),
+    encoding="utf-8",
+  )
+  state_dir.joinpath("metadata.json").write_text(
+    json.dumps(
+      {
+        "state_id": "state_0000",
+        "url": "https://example.test/checkout/address",
+        "route": "/checkout/address",
+        "title": "Shipping address | Brightlane Checkout",
+        "focused_acquisition": {
+          "benchmark_state_id": benchmark_state_id,
+          "focused_state_name": "address_email_format_error",
+        },
+      }
+    ),
+    encoding="utf-8",
+  )
+  run_dir.joinpath("graph.json").write_text(
+    json.dumps({"states": ["state_0000"]}),
+    encoding="utf-8",
+  )
+  run_dir.joinpath("transitions.json").write_text("[]", encoding="utf-8")
+
+  candidates = []
+  if error_message is not None:
+    candidates.append(
+      {
+        "candidate_id": f"cand_{tmp_path.name}",
+        "candidate_type": "error-message-mismatch",
+        "state_id": "state_0000",
+        "state_context": {
+          "url": "https://example.test/checkout/address",
+          "route": "/checkout/address",
+          "title": "Shipping address | Brightlane Checkout",
+        },
+        "evidence": {
+          "primary": {
+            "form_control": control,
+            "error_message": error_message,
+          }
+        },
+      }
+    )
+  _write_candidate_records(run_dir, candidates)
+  return run_dir
 
 
 def _write_run(tmp_path: Path) -> Path:

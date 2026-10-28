@@ -123,6 +123,8 @@ TWO_ITEM_REVIEW_PROFILES = frozenset({
 })
 NOTEBOOK_SET_ADD_SELECTOR = '[data-testid="product-add-prod-notebook-set"]'
 NOTEBOOK_SET_QUANTITY_SELECTOR = '[data-testid="product-quantity-prod-notebook-set"]'
+EMAIL_FORMAT_INVALID_BENCHMARK_STATE_ID = "CO-S021"
+EMAIL_FORMAT_INVALID_FOCUSED_STATE = "address_email_format_error"
 INVALID_ADDRESS_SUBMIT_SCENARIOS = {
   "checkout-co-sem-076": {
     "empty_test_id": "address-email",
@@ -147,6 +149,39 @@ INVALID_ADDRESS_SUBMIT_SCENARIOS = {
     "focused_state_name": "address_full_name_error",
     "action_path": ["Products", "Cart", "Address", "Submit address with Full name empty"],
     "transition_text": "Submit address with Full name empty",
+  },
+  "checkout-co-sem-135": {
+    "empty_test_id": "address-email",
+    "error_selector": "#address-email-error",
+    "benchmark_state_id": "CO-S010",
+    "focused_state_name": "address_email_required_error",
+    "action_path": ["Products", "Cart", "Address", "Submit address with Email empty"],
+    "transition_text": "Submit address with Email empty",
+    "changed_value": "invalid-email",
+    "changed_error_text": "Email is required.",
+    "changed_benchmark_state_id": EMAIL_FORMAT_INVALID_BENCHMARK_STATE_ID,
+    "changed_focused_state_name": EMAIL_FORMAT_INVALID_FOCUSED_STATE,
+    "changed_action_path": [
+      "Products",
+      "Cart",
+      "Address",
+      "Submit address with Email empty",
+      "Enter malformed Email",
+    ],
+    "changed_transition_text": "Enter malformed Email",
+    "changed_native_validity": {
+      "valid": False,
+      "value_missing": False,
+      "type_mismatch": True,
+      "pattern_mismatch": True,
+      "too_long": False,
+      "too_short": False,
+      "range_underflow": False,
+      "range_overflow": False,
+      "step_mismatch": False,
+      "bad_input": False,
+      "custom_error": False,
+    },
   },
 }
 INVALID_PAYMENT_SUBMIT_SCENARIOS = {
@@ -746,6 +781,93 @@ async def _capture_invalid_address_submit(
     parent_focused_state_name="address",
     transition_text=transition_text,
     transition_trigger=submit_trigger,
+  )
+
+  changed_value = scenario.get("changed_value")
+  if changed_value is None:
+    return
+
+  target_selector = f'[data-testid="{empty_test_id}"]'
+  target = page.locator(target_selector)
+  changed_value_trigger = await capture_focused_transition_trigger(
+    target,
+    action_type="fill",
+    selector=target_selector,
+  )
+  await target.fill(str(changed_value))
+  await page.locator(error_selector).wait_for(state="visible")
+  await _assert_visible(
+    page,
+    '[data-testid="route-address"]',
+    "Changed invalid address value should remain on the Address route",
+  )
+  await _assert_text(
+    page,
+    error_selector,
+    str(scenario["changed_error_text"]),
+    "Changed invalid address value should expose the configured error text",
+  )
+  await _assert_attribute(
+    page,
+    target_selector,
+    "aria-invalid",
+    "true",
+    "Changed invalid address target should expose aria-invalid",
+  )
+  await _assert_attribute(
+    page,
+    target_selector,
+    "aria-describedby",
+    error_selector.removeprefix("#"),
+    "Changed invalid address target should keep its own error relationship",
+  )
+  native_validity = await target.evaluate(
+    """node => ({
+      valid: node.validity.valid,
+      value_missing: node.validity.valueMissing,
+      type_mismatch: node.validity.typeMismatch,
+      pattern_mismatch: node.validity.patternMismatch,
+      too_long: node.validity.tooLong,
+      too_short: node.validity.tooShort,
+      range_underflow: node.validity.rangeUnderflow,
+      range_overflow: node.validity.rangeOverflow,
+      step_mismatch: node.validity.stepMismatch,
+      bad_input: node.validity.badInput,
+      custom_error: node.validity.customError,
+    })"""
+  )
+  if native_validity != scenario["changed_native_validity"]:
+    raise AssertionError(
+      "Changed invalid address target should expose the expected native validity: "
+      f"expected {scenario['changed_native_validity']!r}, got {native_validity!r}"
+    )
+
+  for test_id in VALID_ADDRESS_VALUES:
+    if test_id == empty_test_id:
+      continue
+    await _assert_attribute(
+      page,
+      f'[data-testid="{test_id}"]',
+      "aria-invalid",
+      None,
+      f"{test_id} should remain valid after changing the focused invalid value",
+    )
+
+  await _capture_state(
+    page,
+    recorder,
+    benchmark_state_id=str(scenario["changed_benchmark_state_id"]),
+    focused_state_name=str(scenario["changed_focused_state_name"]),
+    action_path=list(scenario["changed_action_path"]),
+    key_validated_selectors=[
+      '[data-testid="address-form"]',
+      target_selector,
+      error_selector,
+      '[data-testid="continue-to-payment"]',
+    ],
+    parent_focused_state_name=str(scenario["focused_state_name"]),
+    transition_text=str(scenario["changed_transition_text"]),
+    transition_trigger=changed_value_trigger,
   )
 
 
