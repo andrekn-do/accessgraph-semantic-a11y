@@ -1195,10 +1195,16 @@ def test_checkout_profiles_activate_retained_fixtures_and_implemented_cases():
   assert payload["cleanProfileActiveSeeds"] == []
   assert payload["pilotProfileActiveSeeds"] == PILOT_SEED_IDS
   assert payload["autocompleteTargets"]["addressCity"] == "checkout.address.city"
+  assert payload["autocompleteTargets"]["addressCountry"] == (
+    "checkout.address.country"
+  )
   assert payload["autocompleteTargets"]["addressState"] == "checkout.address.state"
   assert payload["autocompleteTargets"]["paymentExpiry"] == "checkout.payment.expiry"
   assert payload["formLabelTargets"]["paymentCardholder"] == (
     "checkout.payment.cardholder"
+  )
+  assert payload["formLabelTargets"]["addressCountry"] == (
+    "checkout.address.country"
   )
   assert payload["ariaStateTargets"]["checkoutProgressCart"] == "checkout.progress.cart"
   assert payload["ariaStateTargets"]["checkoutProgressAddress"] == (
@@ -1408,6 +1414,7 @@ def test_checkout_subject_inventory_is_unique_and_maps_to_dom_testids():
     "checkout.products.deskLamp.addButton",
     "checkout.products.notebookSet.addButton",
     "checkout.address.street",
+    "checkout.address.country",
     "checkout.payment.cardholder",
     "checkout.payment.cardNumber",
     "checkout.payment.securityCode",

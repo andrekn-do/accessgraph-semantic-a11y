@@ -490,7 +490,8 @@ p {
   text-transform: uppercase;
 }
 
-.form-field input {
+.form-field input,
+.form-field select {
   width: 100%;
   min-height: 42px;
   padding: 8px 10px;
@@ -500,7 +501,8 @@ p {
   background: #ffffff;
 }
 
-.form-field input[aria-invalid="true"] {
+.form-field input[aria-invalid="true"],
+.form-field select[aria-invalid="true"] {
   border-color: #b42318;
   background: #fff7f6;
 }

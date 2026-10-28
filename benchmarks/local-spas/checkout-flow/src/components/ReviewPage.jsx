@@ -121,6 +121,9 @@ export function ReviewPage({
                   {submittedAddress.postalCode}
                 </span>
               </span>
+              <span data-testid="review-shipping-country">
+                {submittedAddress.country}
+              </span>
             </address>
           </section>
 

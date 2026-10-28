@@ -2,6 +2,7 @@ import { CHECKOUT_BENCHMARK_SEEDS } from "../seeds.js";
 
 export const CHECKOUT_AUTOCOMPLETE_TARGETS = Object.freeze({
   addressCity: "checkout.address.city",
+  addressCountry: "checkout.address.country",
   addressState: "checkout.address.state",
   addressFullName: "checkout.address.fullName",
   addressPostalCode: "checkout.address.postalCode",

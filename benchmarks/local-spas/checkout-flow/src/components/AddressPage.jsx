@@ -57,6 +57,16 @@ export const ADDRESS_FIELDS = [
     type: "text",
   },
   {
+    name: "country",
+    label: "Country/region",
+    testId: "address-country",
+    targetId: CHECKOUT_FORM_LABEL_TARGETS.addressCountry,
+    autoComplete: "country-name",
+    control: "select",
+    defaultValue: "United States",
+    options: ["United States", "Canada", "Germany"],
+  },
+  {
     name: "postalCode",
     label: "ZIP code",
     testId: "address-postal-code",
@@ -71,7 +81,7 @@ export const ADDRESS_FIELDS = [
 ];
 
 const INITIAL_ADDRESS_VALUES = ADDRESS_FIELDS.reduce((values, field) => {
-  values[field.name] = "";
+  values[field.name] = field.defaultValue ?? "";
   return values;
 }, {});
 
@@ -185,6 +195,11 @@ export function AddressPage({
                 const labelText =
                   getFormLabelTextOverride(formLabelEffects, field.targetId) ??
                   field.label;
+                const autoComplete =
+                  getAutocompleteValueOverride(
+                    autocompleteEffects,
+                    field.targetId,
+                  ) ?? field.autoComplete;
 
                 return (
                   <div className="form-field" key={field.name}>
@@ -192,26 +207,16 @@ export function AddressPage({
                       <span>{labelText}</span>
                       <span className="required-marker">Required</span>
                     </label>
-                    <input
-                      id={fieldId}
-                      ref={(node) => {
+                    <AddressFieldControl
+                      field={field}
+                      fieldId={fieldId}
+                      inputRef={(node) => {
                         fieldRefs.current[field.name] = node;
                       }}
-                      name={field.name}
-                      type={field.type}
-                      inputMode={field.inputMode}
-                      pattern={field.pattern}
-                      autoComplete={
-                        getAutocompleteValueOverride(
-                          autocompleteEffects,
-                          field.targetId,
-                        ) ?? field.autoComplete
-                      }
+                      autoComplete={autoComplete}
                       value={values[field.name]}
-                      required
-                      aria-invalid={hasFieldError ? "true" : undefined}
-                      aria-describedby={hasFieldError ? errorId : undefined}
-                      data-testid={field.testId}
+                      hasFieldError={hasFieldError}
+                      errorId={errorId}
                       onChange={handleChange}
                     />
                     {hasFieldError ? (
@@ -243,6 +248,51 @@ export function AddressPage({
         </aside>
       </div>
     </div>
+  );
+}
+
+function AddressFieldControl({
+  field,
+  fieldId,
+  inputRef,
+  autoComplete,
+  value,
+  hasFieldError,
+  errorId,
+  onChange,
+}) {
+  const sharedProps = {
+    id: fieldId,
+    ref: inputRef,
+    name: field.name,
+    autoComplete,
+    value,
+    required: true,
+    "aria-invalid": hasFieldError ? "true" : undefined,
+    "aria-describedby": hasFieldError ? errorId : undefined,
+    "data-testid": field.testId,
+    onChange,
+  };
+
+  if (field.control === "select") {
+    return (
+      <select {...sharedProps}>
+        {field.options.map((option) => (
+          <option key={option} value={option}>
+            {option}
+          </option>
+        ))}
+      </select>
+    );
+  }
+
+  return (
+    <input
+      {...sharedProps}
+      type={field.type}
+      inputMode={field.inputMode}
+      pattern={field.pattern}
+    />
   );
 }
 

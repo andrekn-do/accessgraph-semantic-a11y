@@ -1115,6 +1115,7 @@ def test_checkout_form_label_cases_update_only_the_target_address_label():
       "address-street": "Street address",
       "address-city": "City",
       "address-state": "State",
+      "address-country": "Country/region",
       "address-postal-code": "ZIP code",
     }
     expected = {**baseline_labels, **expected_labels}
@@ -1195,6 +1196,7 @@ def test_checkout_autocomplete_cases_update_only_target_field_purpose():
       "address-street": "Street address",
       "address-city": "City",
       "address-state": "State",
+      "address-country": "Country/region",
       "address-postal-code": "ZIP code",
     }
     expected_labels.update(expected_label_overrides or {})
@@ -1233,6 +1235,12 @@ def test_checkout_autocomplete_cases_update_only_target_field_purpose():
         "type": "text",
         "autocomplete": "address-level1",
       },
+      "address-country": {
+        "id": "address-country",
+        "name": "country",
+        "type": None,
+        "autocomplete": "country-name",
+      },
       "address-postal-code": {
         "id": "address-postalCode",
         "name": "postalCode",
@@ -1262,7 +1270,9 @@ def test_checkout_autocomplete_cases_update_only_target_field_purpose():
         await control.get_attribute("autocomplete")
       ) == attributes["autocomplete"]
       assert await control.get_attribute("required") is not None
-      assert await control.evaluate("node => node.validity.valueMissing")
+      assert await control.evaluate("node => node.validity.valueMissing") is (
+        test_id != "address-country"
+      )
 
     assert await page.locator('[data-testid="continue-to-payment"]').is_visible()
 
@@ -1390,6 +1400,62 @@ def test_checkout_autocomplete_cases_update_only_target_field_purpose():
     )
 
 
+def test_checkout_country_select_baseline_is_semantically_coherent():
+  async def run(page):
+    await _complete_checkout_to_address(page)
+
+    country = page.locator('[data-testid="address-country"]')
+    assert await country.evaluate("node => node.tagName.toLowerCase()") == "select"
+    assert await country.get_attribute("id") == "address-country"
+    assert await country.get_attribute("name") == "country"
+    assert await country.get_attribute("autocomplete") == "country-name"
+    assert await country.get_attribute("required") is not None
+    assert await country.get_attribute("aria-label") is None
+    assert await _label_for_matches_input_id(page, "address-country")
+    assert await _label_text_for_testid(page, "address-country") == "Country/region"
+    assert 'combobox "Country/region Required"' in await country.aria_snapshot()
+    assert await country.input_value() == "United States"
+    assert await country.locator("option").all_text_contents() == [
+      "United States",
+      "Canada",
+      "Germany",
+    ]
+
+    await page.locator('[data-testid="continue-to-payment"]').click()
+    assert page.url.endswith("/checkout/address")
+    assert await page.locator('[data-testid="address-full-name"]').get_attribute(
+      "aria-invalid"
+    ) == "true"
+    assert await country.get_attribute("aria-invalid") is None
+    assert await country.input_value() == "United States"
+
+  asyncio.run(_with_checkout_page(run))
+
+
+def test_checkout_selected_country_persists_to_review():
+  async def run(page):
+    await _complete_checkout_to_address(page)
+    country = page.locator('[data-testid="address-country"]')
+    await country.select_option(label="Germany")
+    assert await country.input_value() == "Germany"
+
+    await _fill_testid_values(page, VALID_ADDRESS_VALUES)
+    await page.locator('[data-testid="continue-to-payment"]').click()
+    await page.wait_for_url("**/checkout/payment")
+    await _fill_testid_values(page, VALID_PAYMENT_VALUES)
+    await page.locator('[data-testid="continue-to-review"]').click()
+    await page.wait_for_url("**/checkout/review")
+
+    review_country = page.locator('[data-testid="review-shipping-country"]')
+    assert await review_country.is_visible()
+    assert (await review_country.text_content() or "").strip() == "Germany"
+    assert "Portland, OR 97205" in (
+      await page.locator('[data-testid="review-shipping-summary"]').inner_text()
+    )
+
+  asyncio.run(_with_checkout_page(run))
+
+
 def test_checkout_page_title_cases_update_only_target_routes():
   async def assert_products_title(page, *, expected_products_title: str):
     if not page.url.endswith("/products"):
@@ -1446,6 +1512,7 @@ def test_checkout_page_title_cases_update_only_target_routes():
       "address-street": ("Street address", "street-address"),
       "address-city": ("City", "address-level2"),
       "address-state": ("State", "address-level1"),
+      "address-country": ("Country/region", "country-name"),
       "address-postal-code": ("ZIP code", "postal-code"),
     }
     for test_id, (

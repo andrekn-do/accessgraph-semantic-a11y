@@ -1036,6 +1036,144 @@ def test_autocomplete_candidate_distinguishes_expiry_from_security_code(tmp_path
   assert security_primary["autocomplete"] == "cc-csc"
 
 
+def test_country_select_is_ready_for_label_and_autocomplete_candidates(tmp_path):
+  body_text = (
+    "Shipping address Shipping details City State Country/region ZIP code "
+    "Continue to payment"
+  )
+  payload = _semantic_payload_for_page(
+    state_id="state_0002",
+    url="https://example.com/checkout/address",
+    title="Shipping address | Brightlane Checkout",
+    body_text_sample=body_text,
+    heading_text="Shipping address",
+  )
+  shipping_form = _element(
+    "e_shipping_form",
+    tag="form",
+    selector='[data-testid="address-form"]',
+    text=body_text,
+    raw_html='<form data-testid="address-form"></form>',
+  )
+  shipping_form["accessible_name"] = "Shipping details"
+  country_label = _element(
+    "e_country_label",
+    tag="label",
+    selector='label[for="address-country"]',
+    text="Country/regionRequired",
+    raw_html=(
+      '<label for="address-country"><span>Country/region</span>'
+      '<span class="required-marker">Required</span></label>'
+    ),
+  )
+  country_control = _element(
+    "e_country",
+    tag="select",
+    selector='[data-testid="address-country"]',
+    raw_html=(
+      '<select id="address-country" name="country" '
+      'autocomplete="country-name" required data-testid="address-country">'
+      '<option selected>United States</option><option>Canada</option>'
+      '<option>Germany</option></select>'
+    ),
+  )
+  country_control.update(
+    {
+      "kind": "form_control",
+      "type": "",
+      "name": "country",
+      "id": "address-country",
+      "label": "Country/regionRequired",
+      "accessible_name": "Country/regionRequired",
+      "autocomplete": "country-name",
+      "required": True,
+      "has_value": True,
+      "parent_form": {
+        "element_id": "e_shipping_form",
+        "selector": '[data-testid="address-form"]',
+        "accessible_name": "Shipping details",
+      },
+      "context": {
+        "nearby_text": "City State Country/region ZIP code",
+        "parent_text": body_text,
+        "section_heading": "Shipping address",
+      },
+    }
+  )
+  payload["forms"] = [shipping_form]
+  payload["form_controls"] = [country_control]
+  payload["referenced_elements"] = [country_label]
+  payload["relationships"] = [
+    {
+      "type": "labels",
+      "from_element_id": "e_country_label",
+      "to_element_id": "e_country",
+      "method": "for",
+    },
+    {
+      "type": "form_contains",
+      "from_element_id": "e_shipping_form",
+      "to_element_id": "e_country",
+      "method": "ancestor",
+    },
+  ]
+
+  run_dir = _make_run(tmp_path)
+  _write_state(run_dir, "state_0002", accessibility_context=payload)
+  metadata_path = run_dir / "states" / "state_0002" / "metadata.json"
+  metadata = _read_json(metadata_path)
+  metadata["route"] = "/checkout/address"
+  metadata_path.write_text(json.dumps(metadata), encoding="utf-8")
+  _write_graph(run_dir, ["state_0002"])
+
+  summary = build_semantic_candidates(
+    run_dir,
+    candidate_types=[
+      "form-label-mismatch",
+      "autocomplete-purpose-mismatch",
+    ],
+  )
+  records = _read_jsonl(summary.output_dir / "candidates.jsonl")
+
+  assert summary.manifest["counts"]["total_candidates"] == 2
+  candidates_by_type = {record["candidate_type"]: record for record in records}
+  for candidate in candidates_by_type.values():
+    primary = candidate["evidence"]["primary"]["form_control"]
+    assert primary["tag"] == "select"
+    assert primary["id"] == "address-country"
+    assert primary["name"] == "country"
+    assert primary["label"] == "Country/regionRequired"
+    assert primary["accessible_name"] == "Country/regionRequired"
+    assert primary["autocomplete"] == "country-name"
+    assert primary["required"] is True
+    assert primary["has_value"] is True
+    snippet = candidate["evidence"]["dom_snippets"][0]["html"]
+    assert "United States" in snippet
+    assert "Canada" in snippet
+    assert "Germany" in snippet
+
+  form_context = candidates_by_type["form-label-mismatch"]["evidence"][
+    "supporting"
+  ]["form_label_context_v1"]
+  assert form_context["control"]["tag"] == "select"
+  assert form_context["labeling"]["visible_label"] == "Country/regionRequired"
+
+  autocomplete_context = candidates_by_type["autocomplete-purpose-mismatch"][
+    "evidence"
+  ]["supporting"]["autocomplete_purpose_context_v1"]
+  assert autocomplete_context["autocomplete_evidence"] == {
+    "raw_value": "country-name",
+    "tokens": ["country-name"],
+    "section_tokens": [],
+    "context_tokens": [],
+    "purpose_token": "country-name",
+    "recognized_purpose": "country name",
+    "token_category": "address",
+    "is_known_token": True,
+    "unknown_tokens": [],
+  }
+
+
 def test_form_label_candidate_distinguishes_city_from_state_control(tmp_path):
   body_text = (
     "Shipping address Shipping details Full name Email Street address State "

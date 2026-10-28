@@ -243,6 +243,11 @@ export const CHECKOUT_SUBJECTS = Object.freeze({
     "address-state",
     "Shipping state field.",
   ),
+  addressCountry: subject(
+    "checkout.address.country",
+    "address-country",
+    "Shipping country or region select.",
+  ),
   addressPostalCode: subject(
     "checkout.address.postalCode",
     "address-postal-code",
