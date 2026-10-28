@@ -573,6 +573,18 @@ IMPLEMENTED_DATASET_CASES = {
     },
     "product_effects": {},
   },
+  "checkout-co-sem-094": {
+    "seed_ids": ["co-sem-094"],
+    "heading_effects": {
+      "headingTextOverrides": {
+        "checkout.cart.pageHeading": "Products",
+        "checkout.cart.pageSummary": (
+          "Browse featured products and update the cart summary."
+        ),
+      }
+    },
+    "product_effects": {},
+  },
   "checkout-co-sem-095": {
     "seed_ids": ["co-sem-095"],
     "product_effects": {"imageAltOverrides": {"prod-desk-lamp": "Image"}},
@@ -1375,6 +1387,7 @@ def test_checkout_subject_inventory_is_unique_and_maps_to_dom_testids():
     "checkout.footer.site",
     "checkout.products.featuredRegion",
     "checkout.products.pageHeading",
+    "checkout.products.pageSummary",
     "checkout.products.featuredProductsHeading",
     "checkout.products.description",
     "checkout.products.language.en",
@@ -1384,6 +1397,7 @@ def test_checkout_subject_inventory_is_unique_and_maps_to_dom_testids():
     "checkout.products.categoryTabs.deskAccessories",
     "checkout.products.categoryTabs.officeSupplies",
     "checkout.cart.pageHeading",
+    "checkout.cart.pageSummary",
     "checkout.cart.emptyHeading",
     "checkout.payment.methodHeading",
     "checkout.cart.description",
@@ -1460,8 +1474,13 @@ def test_registry_profile_and_mutation_targets_are_consistent():
       assert variant["expected_state"]["benchmark_state_ids"]
       assert variant["expected_state"]["routes"]
       assert variant["expected_candidate"]["candidate_type"] == variant["candidate_type"]
-      if variant["expected_evidence"].get("bucket") != "page":
-        assert variant["expected_evidence"]["selector_hint"]
+      expected_evidence = variant["expected_evidence"]
+      if expected_evidence.get("bucket") != "page":
+        selector_hint = expected_evidence.get("selector_hint")
+        if not selector_hint:
+          attributes = expected_evidence.get("attributes")
+          assert isinstance(attributes, dict) and attributes.get("tag")
+          assert expected_evidence.get("candidate_evidence")
 
       for target in variant["mutation_targets"]:
         assert target["subject"] in subjects
@@ -2958,6 +2977,81 @@ def test_registry_describes_narrow_payment_section_heading_case():
     "section_content_evidence"
   ]
   assert variant["graph_context_needed"] == "not_required"
+
+
+def test_registry_describes_stale_products_heading_block_on_cart():
+  registry = _read_json(REGISTRY)
+  configurations = {
+    configuration["configuration_id"]: configuration
+    for configuration in registry["seeded_configurations"]
+  }
+  variants = {variant["variant_id"]: variant for variant in registry["variants"]}
+
+  variant = variants["co-sem-094"]
+  expected_evidence = variant["expected_evidence"]
+
+  assert configurations["checkout-co-sem-094"]["status"] == "implemented"
+  assert configurations["checkout-co-sem-094"]["seed_ids"] == ["co-sem-094"]
+  assert variant["profile"] == "checkout-co-sem-094"
+  assert variant["candidate_type"] == "heading-not-descriptive"
+  assert variant["expected_state"] == {
+    "benchmark_state_ids": ["CO-S002"],
+    "routes": ["/cart"],
+  }
+  assert variant["mutation_targets"] == [
+    {
+      "mutation_property": "visible_text",
+      "subject": "checkout.cart.pageHeading",
+    },
+    {
+      "mutation_property": "visible_text",
+      "subject": "checkout.cart.pageSummary",
+    },
+  ]
+  assert variant["expected_candidate"] == {
+    "candidate_type": "heading-not-descriptive",
+    "selection_reason": "heading_with_section_context_evidence",
+    "type": "heading-not-descriptive",
+    "tag": "h1",
+    "level": 1,
+    "text": "Products",
+    "accessible_name": "Products",
+  }
+  assert "selector_hint" not in variant["expected_candidate"]
+  assert expected_evidence["bucket"] == "headings"
+  assert "selector_hint" not in expected_evidence
+  assert expected_evidence["primary_evidence_key"] == "heading"
+  assert expected_evidence["attributes"] == {
+    "tag": "h1",
+    "text": "Products",
+    "level": 1,
+    "accessible_name": "Products",
+  }
+  assert expected_evidence["candidate_evidence"] == {
+    "supporting": {
+      "heading_scoped_content": {
+        "schema_version": "heading_scoped_content_v1",
+        "source_element_ref": {
+          "bucket": "landmarks",
+          "tag": "main",
+        },
+        "truncated": False,
+      },
+      "heading_scope": {
+        "sampled_items": [
+          {
+            "kind": "paragraph",
+            "text": "Browse featured products and update the cart summary.",
+          }
+        ]
+      },
+    }
+  }
+  assert expected_evidence["context"]["route"] == "/cart"
+  assert expected_evidence["context"]["document_title"] == (
+    "Cart | Brightlane Checkout"
+  )
+  assert variant["graph_context_needed"] == "helpful_not_required"
 
 
 def test_registry_describes_navigation_copied_progress_label_case():

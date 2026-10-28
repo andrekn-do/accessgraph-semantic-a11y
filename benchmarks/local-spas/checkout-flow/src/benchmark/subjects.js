@@ -88,6 +88,11 @@ export const CHECKOUT_SUBJECTS = Object.freeze({
     "",
     "Products route h1 heading.",
   ),
+  productsPageSummary: subject(
+    "checkout.products.pageSummary",
+    "",
+    "Products route heading summary.",
+  ),
   productsFeaturedProductsHeading: subject(
     "checkout.products.featuredProductsHeading",
     "",
@@ -97,6 +102,11 @@ export const CHECKOUT_SUBJECTS = Object.freeze({
     "checkout.cart.pageHeading",
     "",
     "Cart route h1 heading.",
+  ),
+  cartPageSummary: subject(
+    "checkout.cart.pageSummary",
+    "",
+    "Cart route heading summary.",
   ),
   cartEmptyHeading: subject(
     "checkout.cart.emptyHeading",

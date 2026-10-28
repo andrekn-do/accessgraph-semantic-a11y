@@ -503,6 +503,91 @@
         }
       ],
       "validation_approach": "Run the Checkout co-sem-093 focused acquisition, inspect heading evidence on the Payment state, build heading-not-descriptive candidates, and match the payment section h2 candidate with visible and accessible name Card number while the Payment title, Payment h1, section content, field labels, checkout progress, and route remain unchanged."
+    },
+    {
+      "why_semantic": "The retained Products heading and Products-oriented introduction form a locally coherent but stale header block on the Cart destination. The /cart route, Cart document title, current Cart checkout step, cart items, quantity controls, order totals, and Continue to address action establish that the current page purpose is Cart.",
+      "expected_state": {
+        "benchmark_state_ids": [
+          "CO-S002"
+        ],
+        "routes": [
+          "/cart"
+        ]
+      },
+      "candidate_type": "heading-not-descriptive",
+      "mutation_targets": [
+        {
+          "mutation_property": "visible_text",
+          "subject": "checkout.cart.pageHeading"
+        },
+        {
+          "mutation_property": "visible_text",
+          "subject": "checkout.cart.pageSummary"
+        }
+      ],
+      "variant_id": "co-sem-094",
+      "seeded_behavior": "After normal Products to Cart navigation, retain the Products route header block on the Cart destination by keeping the native Cart h1 position and level but rendering Products together with Browse featured products and update the cart summary. Keep the /cart route, Cart document title, current Cart navigation and checkout step, cart items, quantity controls, order totals, and Continue to address action correct.",
+      "expected_candidate": {
+        "candidate_type": "heading-not-descriptive",
+        "selection_reason": "heading_with_section_context_evidence",
+        "type": "heading-not-descriptive",
+        "tag": "h1",
+        "level": 1,
+        "text": "Products",
+        "accessible_name": "Products"
+      },
+      "baseline_behavior": "After navigating from Products to Cart, the Cart route exposes a native h1 Cart followed by Review cart items and quantity controls while the surrounding destination state contains Cart checkout progress, cart items, quantity controls, order totals, and a Continue to address action.",
+      "risk_subjectivity": "low",
+      "profile": "checkout-co-sem-094",
+      "expected_human_judgment": "violation",
+      "graph_context_needed": "helpful_not_required",
+      "expected_evidence": {
+        "attributes": {
+          "tag": "h1",
+          "text": "Products",
+          "level": 1,
+          "accessible_name": "Products"
+        },
+        "bucket": "headings",
+        "primary_evidence_key": "heading",
+        "candidate_evidence": {
+          "supporting": {
+            "heading_scoped_content": {
+              "schema_version": "heading_scoped_content_v1",
+              "source_element_ref": {
+                "bucket": "landmarks",
+                "tag": "main"
+              },
+              "truncated": false
+            },
+            "heading_scope": {
+              "sampled_items": [
+                {
+                  "kind": "paragraph",
+                  "text": "Browse featured products and update the cart summary."
+                }
+              ]
+            }
+          }
+        },
+        "context": {
+          "route": "/cart",
+          "document_title": "Cart | Brightlane Checkout",
+          "outline_context": "h1 Products, h2 Checkout progress, h2 Cart items, h2 Desk lamp, h2 Cart summary",
+          "current_state_purpose_evidence": "Cart is current in navigation and checkout progress; Cart items; Desk lamp quantity controls; Cart summary; Order totals; Continue to address.",
+          "incoming_transition_evidence": "Products state -> activate Cart navigation link -> Cart state.",
+          "state_identity_note": "The Products source state contains the same heading and introduction, so recovery must bind the stale Products block to the Cart route and CO-S002 destination state."
+        }
+      },
+      "app": "checkout-flow",
+      "workflow_state": "CO-S002 /cart Cart",
+      "wcag_wai_basis": [
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/headings-and-labels",
+          "criterion": "2.4.6 Headings and Labels"
+        }
+      ],
+      "validation_approach": "Run the Checkout co-sem-094 focused acquisition through the real Products-to-Cart transition, inspect the Cart h1 candidate's heading_scoped_content structure and candidate-local heading_scope sampled paragraph, and recover only the Cart destination candidate that combines Products heading evidence with the retained Products introduction. Verify clean Cart, the Products source, co-sem-047 h1-only evidence, missing or wrong scoped evidence, and Products text elsewhere do not recover this seed."
     }
   ]
 }

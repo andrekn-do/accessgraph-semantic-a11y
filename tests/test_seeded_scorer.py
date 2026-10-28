@@ -201,14 +201,14 @@ def test_candidate_evidence_constraint_is_optional_for_existing_candidates(tmp_p
 
 
 def test_heading_candidate_evidence_constraint_control_matrix(tmp_path):
-  products_intro = "Products Browse featured products and update the cart summary."
+  products_intro = "Browse featured products and update the cart summary."
   scenarios = (
     {
       "name": "clean_cart",
       "route": "/cart",
       "state_heading": "Cart",
       "candidate_heading": "Cart",
-      "scoped_content": "Cart Review cart items and quantity controls.",
+      "sampled_paragraph": "Review cart items and quantity controls.",
       "expected_recovered": 0,
     },
     {
@@ -216,7 +216,7 @@ def test_heading_candidate_evidence_constraint_control_matrix(tmp_path):
       "route": "/products",
       "state_heading": "Products",
       "candidate_heading": "Products",
-      "scoped_content": products_intro,
+      "sampled_paragraph": products_intro,
       "expected_recovered": 0,
     },
     {
@@ -224,7 +224,7 @@ def test_heading_candidate_evidence_constraint_control_matrix(tmp_path):
       "route": "/cart",
       "state_heading": "Products",
       "candidate_heading": "Products",
-      "scoped_content": "Cart Review cart items and quantity controls.",
+      "sampled_paragraph": "Review cart items and quantity controls.",
       "expected_recovered": 0,
     },
     {
@@ -232,7 +232,8 @@ def test_heading_candidate_evidence_constraint_control_matrix(tmp_path):
       "route": "/cart",
       "state_heading": "Products",
       "candidate_heading": "Products",
-      "scoped_content": None,
+      "include_scoped_content": False,
+      "sampled_paragraph": None,
       "expected_recovered": 0,
     },
     {
@@ -240,7 +241,7 @@ def test_heading_candidate_evidence_constraint_control_matrix(tmp_path):
       "route": "/cart",
       "state_heading": "Products",
       "candidate_heading": "Products",
-      "scoped_content": "Payment Enter card details for the current checkout.",
+      "sampled_paragraph": "Enter card details for the current checkout.",
       "expected_recovered": 0,
     },
     {
@@ -248,16 +249,37 @@ def test_heading_candidate_evidence_constraint_control_matrix(tmp_path):
       "route": "/cart",
       "state_heading": "Products",
       "candidate_heading": "Products",
-      "scoped_content": "Cart Review cart items and quantity controls.",
+      "sampled_paragraph": "Review cart items and quantity controls.",
       "elsewhere_text": products_intro,
       "expected_recovered": 0,
+    },
+    {
+      "name": "incidental_cart_content_changed",
+      "route": "/cart",
+      "state_heading": "Products",
+      "candidate_heading": "Products",
+      "sampled_paragraph": products_intro,
+      "full_scoped_text": (
+        "Products Cart content with different prices, quantities, totals, "
+        "and controls."
+      ),
+      "expected_recovered": 1,
+    },
+    {
+      "name": "selector_changed",
+      "route": "/cart",
+      "state_heading": "Products",
+      "candidate_heading": "Products",
+      "candidate_selector": "main > h1",
+      "sampled_paragraph": products_intro,
+      "expected_recovered": 1,
     },
     {
       "name": "compound_stale_block",
       "route": "/cart",
       "state_heading": "Products",
       "candidate_heading": "Products",
-      "scoped_content": products_intro,
+      "sampled_paragraph": products_intro,
       "expected_recovered": 1,
     },
   )
@@ -278,8 +300,7 @@ def test_heading_candidate_evidence_constraint_control_matrix(tmp_path):
         )
       }
     }
-    scoped_content = scenario.get("scoped_content")
-    if scoped_content is not None:
+    if scenario.get("include_scoped_content", True):
       supporting["heading_scoped_content"] = {
         "schema_version": "heading_scoped_content_v1",
         "source": "labelledby_landmark_text_sample",
@@ -288,8 +309,31 @@ def test_heading_candidate_evidence_constraint_control_matrix(tmp_path):
           "selector": "main:nth-of-type(1)",
           "tag": "main",
         },
-        "text_excerpt": scoped_content,
+        "text_excerpt": scenario.get(
+          "full_scoped_text",
+          "Products and Cart content that is not part of the recovery contract.",
+        ),
         "truncated": False,
+      }
+    sampled_paragraph = scenario.get("sampled_paragraph")
+    if sampled_paragraph is not None:
+      supporting["heading_scope"] = {
+        "sampled_items": [
+          {
+            "kind": "paragraph",
+            "element_id": "e_route_summary",
+            "tag": "p",
+            "selector": "p:nth-of-type(1)",
+            "text": sampled_paragraph,
+          },
+          {
+            "kind": "list_item",
+            "element_id": "e_cart_progress",
+            "tag": "li",
+            "selector": "li:nth-of-type(1)",
+            "text": "Cart Current step",
+          },
+        ],
       }
     _write_candidate_records(
       run_dir,
@@ -306,7 +350,10 @@ def test_heading_candidate_evidence_constraint_control_matrix(tmp_path):
             "primary": {
               "heading": {
                 "element_id": "e_page_heading",
-                "selector": "h1:nth-of-type(1)",
+                "selector": scenario.get(
+                  "candidate_selector",
+                  "h1:nth-of-type(1)",
+                ),
                 "tag": "h1",
                 "text": scenario["candidate_heading"],
                 "level": 1,
@@ -3687,7 +3734,6 @@ def _write_heading_context_registry(tmp_path: Path, *, products_intro: str) -> P
             "expected_evidence": {
               "bucket": "headings",
               "primary_evidence_key": "heading",
-              "selector_hint": "h1:nth-of-type(1)",
               "attributes": {
                 "tag": "h1",
                 "text": "Products",
@@ -3702,9 +3748,16 @@ def _write_heading_context_registry(tmp_path: Path, *, products_intro: str) -> P
                       "bucket": "landmarks",
                       "tag": "main",
                     },
-                    "text_excerpt": products_intro,
                     "truncated": False,
-                  }
+                  },
+                  "heading_scope": {
+                    "sampled_items": [
+                      {
+                        "kind": "paragraph",
+                        "text": products_intro,
+                      }
+                    ],
+                  },
                 }
               },
             },

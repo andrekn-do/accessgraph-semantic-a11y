@@ -70,6 +70,7 @@ export const CHECKOUT_BENCHMARK_SEEDS = Object.freeze({
   cartPageHeadingShippingAddress: "co-sem-091",
   cartEmptyHeadingCartItems: "co-sem-092",
   paymentMethodHeadingCardNumber: "co-sem-093",
+  cartHeadingBlockProducts: "co-sem-094",
   deskLampImageAltGenericImage: "co-sem-095",
   productsNavLinkDestinationCart: "co-sem-100",
   addressContinueToPaymentDestinationCart: "co-sem-103",

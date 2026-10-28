@@ -332,7 +332,12 @@ async def _assert_payment_method_heading_state(page, *, expected_h2: str) -> Non
   assert await page.locator('[data-testid="continue-to-review"]').is_visible()
 
 
-async def _assert_cart_heading_state(page, *, expected_h1: str) -> None:
+async def _assert_cart_heading_state(
+  page,
+  *,
+  expected_h1: str,
+  expected_summary: str = "Review cart items and quantity controls.",
+) -> None:
   await _open_cart(page)
   h1 = page.locator("main h1")
   route_text = (await page.locator('[data-testid="route-cart"]').inner_text()) or ""
@@ -351,7 +356,7 @@ async def _assert_cart_heading_state(page, *, expected_h1: str) -> None:
     exact=True,
   ).is_visible()
 
-  assert "Review cart items and quantity controls." in route_text
+  assert expected_summary in route_text
   assert "Checkout progress" in route_text
   assert "Cart items" in route_text
   assert "Desk lamp" in route_text
@@ -552,6 +557,47 @@ def test_checkout_cart_page_heading_cases_update_cart_h1_only():
         profile=profile,
       )
     )
+
+
+def test_checkout_stale_products_heading_block_is_retained_only_on_cart():
+  async def assert_seeded_heading_block(page):
+    products_intro = "Browse featured products and update the cart summary."
+    cart_intro = "Review cart items and quantity controls."
+
+    await _assert_products_heading_state(page, expected_h1="Products")
+    assert (await page.locator(".route-heading p").text_content() or "").strip() == (
+      products_intro
+    )
+
+    await _assert_cart_heading_state(
+      page,
+      expected_h1="Products",
+      expected_summary=products_intro,
+    )
+    route = page.locator('[data-testid="route-cart"]')
+    assert (await route.locator(".route-heading p").text_content() or "").strip() == (
+      products_intro
+    )
+    assert await route.get_by_text(cart_intro, exact=True).count() == 0
+    assert await page.locator('[data-testid="nav-cart"]').get_attribute(
+      "aria-current"
+    ) == "page"
+    assert await page.locator('[data-testid="nav-products"]').get_attribute(
+      "aria-current"
+    ) is None
+    assert await page.locator('[data-testid="checkout-progress-cart"]').get_attribute(
+      "aria-current"
+    ) == "step"
+    assert await page.locator(
+      '[data-testid="checkout-progress-address"]'
+    ).get_attribute("aria-current") is None
+
+  asyncio.run(
+    _with_checkout_page(
+      assert_seeded_heading_block,
+      profile="checkout-co-sem-094",
+    )
+  )
 
 
 def test_checkout_featured_products_heading_case_updates_h2_only():

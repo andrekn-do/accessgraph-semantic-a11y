@@ -160,6 +160,11 @@ export default function App() {
   );
   const routeCopy = getRouteCopy(routeId, productsEffects, cartEffects);
   const routeHeading = getRouteHeading(routeId, routeCopy.heading, headingEffects);
+  const routeSummary = getRouteSummaryText(
+    routeId,
+    routeCopy.summary,
+    headingEffects,
+  );
   const normalDocumentPageTitle = getDocumentPageTitle(routeId, normalProductsCopy);
   const resolvedDocumentPageTitle =
     getPageTitleTextOverride(pageTitleEffects, routeId) ?? normalDocumentPageTitle;
@@ -431,7 +436,7 @@ export default function App() {
           <h1 ref={routeHeadingRef} tabIndex="-1">
             {routeHeading}
           </h1>
-          <p>{routeCopy.summary}</p>
+          <p>{routeSummary}</p>
           {routeId === "products" ? (
             <ProductsLanguageSwitcher
               ariaStateEffects={ariaStateEffects}
@@ -569,6 +574,23 @@ function getRouteHeadingTarget(routeId) {
 
   if (routeId === "cart") {
     return CHECKOUT_HEADING_TARGETS.cartPageHeading;
+  }
+
+  return "";
+}
+
+function getRouteSummaryText(routeId, summary, headingEffects) {
+  const targetId = getRouteSummaryTarget(routeId);
+  return getHeadingTextOverride(headingEffects, targetId) ?? summary;
+}
+
+function getRouteSummaryTarget(routeId) {
+  if (routeId === "products") {
+    return CHECKOUT_HEADING_TARGETS.productsPageSummary;
+  }
+
+  if (routeId === "cart") {
+    return CHECKOUT_HEADING_TARGETS.cartPageSummary;
   }
 
   return "";

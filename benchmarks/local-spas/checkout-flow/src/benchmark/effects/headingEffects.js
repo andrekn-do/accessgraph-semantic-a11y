@@ -2,7 +2,9 @@ import { CHECKOUT_BENCHMARK_SEEDS } from "../seeds.js";
 
 export const CHECKOUT_HEADING_TARGETS = Object.freeze({
   productsPageHeading: "checkout.products.pageHeading",
+  productsPageSummary: "checkout.products.pageSummary",
   cartPageHeading: "checkout.cart.pageHeading",
+  cartPageSummary: "checkout.cart.pageSummary",
   cartEmptyHeading: "checkout.cart.emptyHeading",
   productsFeaturedProductsHeading:
     "checkout.products.featuredProductsHeading",
@@ -33,6 +35,11 @@ const HEADING_TEXT_OVERRIDES_BY_SEED = Object.freeze({
   }),
   [CHECKOUT_BENCHMARK_SEEDS.paymentMethodHeadingCardNumber]: Object.freeze({
     [CHECKOUT_HEADING_TARGETS.paymentMethodHeading]: "Card number",
+  }),
+  [CHECKOUT_BENCHMARK_SEEDS.cartHeadingBlockProducts]: Object.freeze({
+    [CHECKOUT_HEADING_TARGETS.cartPageHeading]: "Products",
+    [CHECKOUT_HEADING_TARGETS.cartPageSummary]:
+      "Browse featured products and update the cart summary.",
   }),
 });
 
