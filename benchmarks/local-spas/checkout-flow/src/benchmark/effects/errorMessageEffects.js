@@ -34,6 +34,9 @@ const ERROR_TEXT_OVERRIDES_BY_SEED = Object.freeze({
       [CHECKOUT_ERROR_MESSAGE_TARGETS.paymentExpiry]:
         "Cardholder name is required.",
     }),
+  [CHECKOUT_BENCHMARK_SEEDS.addressPostalCodeFormatErrorRequired]: Object.freeze({
+    [CHECKOUT_ERROR_MESSAGE_TARGETS.addressPostalCode]: "ZIP code is required.",
+  }),
   [CHECKOUT_BENCHMARK_SEEDS.addressEmailFormatErrorStaleRequired]: Object.freeze({
     [CHECKOUT_ERROR_MESSAGE_TARGETS.addressEmail]: "Email is required.",
   }),

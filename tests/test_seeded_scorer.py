@@ -129,6 +129,82 @@ def test_legacy_single_expected_evidence_non_match_does_not_recover(tmp_path):
   assert seed_result["candidate_status"] == "candidate_missing"
 
 
+def test_co_sem_134_recovery_requires_filled_zip_pattern_failure(tmp_path):
+  registry_path = (
+    Path(__file__).resolve().parents[1]
+    / "benchmarks"
+    / "registry"
+    / "benchmark-case-registry.json"
+  )
+  scenarios = (
+    {
+      "name": "empty_required",
+      "benchmark_state_id": "CO-S010",
+      "has_value": False,
+      "native_validity": _postal_code_native_validity(value_missing=True),
+      "error_text": "ZIP code is required.",
+      "expected_candidate_ids": [],
+    },
+    {
+      "name": "clean_malformed",
+      "benchmark_state_id": "CO-S022",
+      "has_value": True,
+      "native_validity": _postal_code_native_validity(format_mismatch=True),
+      "error_text": "Enter a valid 5-digit ZIP code.",
+      "expected_candidate_ids": [],
+    },
+    {
+      "name": "valid_zip",
+      "benchmark_state_id": "CO-S022",
+      "has_value": True,
+      "native_validity": _postal_code_native_validity(),
+      "error_text": None,
+      "expected_candidate_ids": [],
+    },
+    {
+      "name": "different_wrong_message",
+      "benchmark_state_id": "CO-S022",
+      "has_value": True,
+      "native_validity": _postal_code_native_validity(format_mismatch=True),
+      "error_text": "Email is required.",
+      "expected_candidate_ids": [],
+    },
+    {
+      "name": "seeded_final",
+      "benchmark_state_id": "CO-S022",
+      "has_value": True,
+      "native_validity": _postal_code_native_validity(format_mismatch=True),
+      "error_text": "ZIP code is required.",
+      "expected_candidate_ids": ["cand_seeded_final"],
+    },
+  )
+
+  for scenario in scenarios:
+    run_dir = _write_error_message_recovery_run(
+      tmp_path / str(scenario["name"]),
+      benchmark_state_id=str(scenario["benchmark_state_id"]),
+      control_id="address-postalCode",
+      control_name="postalCode",
+      has_value=bool(scenario["has_value"]),
+      native_validity=dict(scenario["native_validity"]),
+      error_text=scenario["error_text"],
+    )
+    result = score_seeded_experiment(
+      SeededScorerOptions(
+        run_dir=run_dir,
+        config_id="checkout-co-sem-134",
+        registry_path=registry_path,
+        score_run_id=f"score_{scenario['name']}",
+      ),
+      generated_at=datetime(2026, 10, 28, tzinfo=timezone.utc),
+    )
+    seed_result = result.summary["results"][0]
+    assert sorted({
+      candidate["candidate_id"]
+      for candidate in seed_result["matched_candidates"]
+    }) == scenario["expected_candidate_ids"]
+
+
 def test_co_sem_135_recovery_requires_final_filled_email_format_failure(tmp_path):
   registry_path = (
     Path(__file__).resolve().parents[1]
@@ -3041,6 +3117,26 @@ def _email_native_validity(
   }
 
 
+def _postal_code_native_validity(
+  *,
+  value_missing: bool = False,
+  format_mismatch: bool = False,
+) -> dict[str, bool]:
+  return {
+    "valid": not value_missing and not format_mismatch,
+    "value_missing": value_missing,
+    "type_mismatch": False,
+    "pattern_mismatch": format_mismatch,
+    "too_long": False,
+    "too_short": False,
+    "range_underflow": False,
+    "range_overflow": False,
+    "step_mismatch": False,
+    "bad_input": False,
+    "custom_error": False,
+  }
+
+
 def _write_error_message_recovery_run(
   tmp_path: Path,
   *,
@@ -3122,7 +3218,11 @@ def _write_error_message_recovery_run(
         "title": "Shipping address | Brightlane Checkout",
         "focused_acquisition": {
           "benchmark_state_id": benchmark_state_id,
-          "focused_state_name": "address_email_format_error",
+          "focused_state_name": (
+            "address_email_format_error"
+            if is_email
+            else "address_postal_code_format_error"
+          ),
         },
       }
     ),

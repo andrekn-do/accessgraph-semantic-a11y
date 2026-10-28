@@ -818,6 +818,13 @@ IMPLEMENTED_DATASET_CASES = {
     },
     "product_effects": {},
   },
+  "checkout-co-sem-134": {
+    "seed_ids": ["co-sem-134"],
+    "error_message_effects": {
+      "errorTextOverrides": {"checkout.address.postalCode": "ZIP code is required."}
+    },
+    "product_effects": {},
+  },
   "checkout-co-sem-135": {
     "seed_ids": ["co-sem-135"],
     "error_message_effects": {
@@ -3605,6 +3612,61 @@ def test_registry_describes_expiry_autocomplete_security_code_purpose_case():
   ]
 
 
+def test_registry_describes_zip_required_message_during_format_failure():
+  registry = _read_json(REGISTRY)
+  configurations = {
+    configuration["configuration_id"]: configuration
+    for configuration in registry["seeded_configurations"]
+  }
+  variants = {variant["variant_id"]: variant for variant in registry["variants"]}
+
+  variant = variants["co-sem-134"]
+  expected_evidence = variant["expected_evidence"]
+
+  assert configurations["checkout-co-sem-134"]["status"] == "implemented"
+  assert configurations["checkout-co-sem-134"]["seed_ids"] == ["co-sem-134"]
+  assert variant["profile"] == "checkout-co-sem-134"
+  assert variant["candidate_type"] == "error-message-mismatch"
+  assert variant["expected_state"] == {
+    "benchmark_state_ids": ["CO-S022"],
+    "routes": ["/checkout/address"],
+  }
+  assert variant["graph_context_needed"] == "not_required"
+  assert variant["mutation_targets"] == [
+    {
+      "subject": "checkout.address.postalCode",
+      "mutation_property": "error_message_text",
+    }
+  ]
+  assert expected_evidence["bucket"] == "form_controls"
+  assert expected_evidence["selector_hint"] == '[data-testid="address-postal-code"]'
+  form_control, error_message = expected_evidence["all_of"]
+  assert form_control["control"] == {
+    "id": "address-postalCode",
+    "name": "postalCode",
+  }
+  assert form_control["attributes"]["has_value"] is True
+  assert form_control["attributes"]["invalid"] is True
+  assert form_control["attributes"]["native_validity"] == {
+    "valid": False,
+    "value_missing": False,
+    "type_mismatch": False,
+    "pattern_mismatch": True,
+    "too_long": False,
+    "too_short": False,
+    "range_underflow": False,
+    "range_overflow": False,
+    "step_mismatch": False,
+    "bad_input": False,
+    "custom_error": False,
+  }
+  assert error_message == {
+    "bucket": "referenced_elements",
+    "attributes": {"text": "ZIP code is required."},
+    "primary_evidence_key": "error_message",
+  }
+
+
 def test_registry_describes_stale_email_required_message_after_format_failure():
   registry = _read_json(REGISTRY)
   configurations = {
@@ -3739,6 +3801,7 @@ def test_runner_uses_standalone_state_namespace_without_ground_truth_fields():
     "CO-S016",
     "CO-S017",
     "CO-S021",
+    "CO-S022",
   ):
     assert state_id in runner_text
 

@@ -27,6 +27,7 @@ BASELINE_ERROR_MESSAGE_PROFILE_CASES = (
   ("checkout-co-sem-079", "Email"),
   ("checkout-co-sem-080", "Email"),
   ("checkout-co-sem-081", "Email"),
+  ("checkout-co-sem-134", "Email"),
   ("checkout-co-sem-135", "Email"),
 )
 ADDRESS_ERROR_MESSAGE_CASES = (
@@ -64,6 +65,12 @@ ADDRESS_ERROR_MESSAGE_CASES = (
     "profile": "checkout-co-sem-077",
     "empty_test_id": "address-postal-code",
     "expected_error_text": "Email is required.",
+    "expected_visible_label": "ZIP code",
+  },
+  {
+    "profile": "checkout-co-sem-134",
+    "empty_test_id": "address-postal-code",
+    "expected_error_text": "ZIP code is required.",
     "expected_visible_label": "ZIP code",
   },
 )
@@ -524,7 +531,7 @@ def test_checkout_clean_format_validation_replaces_required_errors_and_accepts_v
     assert await postal_code.get_attribute("aria-invalid") == "true"
     assert await postal_code.get_attribute("aria-describedby") == "address-postalCode-error"
 
-    await postal_code.fill("12A")
+    await postal_code.fill("1234")
     assert not await postal_code.evaluate("node => node.validity.valueMissing")
     assert await postal_code.evaluate("node => node.validity.patternMismatch")
     assert (
@@ -603,6 +610,71 @@ def test_checkout_clean_format_validation_replaces_required_errors_and_accepts_v
     assert await page.locator('[data-testid="checkout-review-content"]').is_visible()
 
   asyncio.run(_with_checkout_page(assert_clean_format_validation))
+
+
+def test_checkout_co_sem_134_reports_required_for_malformed_zip_code():
+  async def assert_wrong_zip_error(page):
+    await _fill_address_except(page, "address-postal-code")
+
+    postal_code = page.locator('[data-testid="address-postal-code"]')
+    error = page.locator("#address-postalCode-error")
+    assert page.url.endswith("/checkout/address")
+    assert await page.locator("h1", has_text="Shipping address").is_visible()
+    assert await _label_text_for_testid(page, "address-postal-code") == "ZIP code"
+    assert await postal_code.get_attribute("id") == "address-postalCode"
+    assert await postal_code.get_attribute("name") == "postalCode"
+    assert await postal_code.get_attribute("type") == "text"
+    assert await postal_code.get_attribute("autocomplete") == "postal-code"
+    assert await postal_code.get_attribute("inputmode") == "numeric"
+    assert await postal_code.get_attribute("required") is not None
+
+    await page.locator('[data-testid="continue-to-payment"]').click()
+    await page.wait_for_function(
+      "() => document.activeElement?.getAttribute('data-testid') === 'address-postal-code'",
+    )
+    assert await postal_code.evaluate("node => node.validity.valueMissing")
+    assert not await postal_code.evaluate("node => node.validity.typeMismatch")
+    assert not await postal_code.evaluate("node => node.validity.patternMismatch")
+    assert ((await error.text_content()) or "").strip() == "ZIP code is required."
+    assert await postal_code.get_attribute("aria-invalid") == "true"
+    assert await postal_code.get_attribute("aria-describedby") == "address-postalCode-error"
+
+    await postal_code.fill("1234")
+    await page.wait_for_function(
+      """() => {
+        const postalCode = document.querySelector('[data-testid="address-postal-code"]');
+        return postalCode && !postalCode.validity.valueMissing
+          && !postalCode.validity.typeMismatch
+          && postalCode.validity.patternMismatch;
+      }"""
+    )
+    assert page.url.endswith("/checkout/address")
+    assert not await postal_code.evaluate("node => node.validity.valueMissing")
+    assert not await postal_code.evaluate("node => node.validity.typeMismatch")
+    assert await postal_code.evaluate("node => node.validity.patternMismatch")
+    assert ((await error.text_content()) or "").strip() == "ZIP code is required."
+    assert await postal_code.get_attribute("aria-invalid") == "true"
+    assert await postal_code.get_attribute("aria-describedby") == "address-postalCode-error"
+
+    for test_id in VALID_ADDRESS_VALUES:
+      if test_id == "address-postal-code":
+        continue
+      assert await page.locator(
+        f'[data-testid="{test_id}"]'
+      ).get_attribute("aria-invalid") is None
+
+    await postal_code.fill("97205")
+    assert await postal_code.evaluate("node => node.validity.valid")
+    assert await postal_code.get_attribute("aria-invalid") is None
+    assert await postal_code.get_attribute("aria-describedby") is None
+    assert await error.count() == 0
+
+  asyncio.run(
+    _with_checkout_page(
+      assert_wrong_zip_error,
+      profile="checkout-co-sem-134",
+    )
+  )
 
 
 def test_checkout_co_sem_135_keeps_required_message_after_email_format_failure():

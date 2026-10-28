@@ -123,6 +123,8 @@ TWO_ITEM_REVIEW_PROFILES = frozenset({
 })
 NOTEBOOK_SET_ADD_SELECTOR = '[data-testid="product-add-prod-notebook-set"]'
 NOTEBOOK_SET_QUANTITY_SELECTOR = '[data-testid="product-quantity-prod-notebook-set"]'
+POSTAL_CODE_FORMAT_INVALID_BENCHMARK_STATE_ID = "CO-S022"
+POSTAL_CODE_FORMAT_INVALID_FOCUSED_STATE = "address_postal_code_format_error"
 EMAIL_FORMAT_INVALID_BENCHMARK_STATE_ID = "CO-S021"
 EMAIL_FORMAT_INVALID_FOCUSED_STATE = "address_email_format_error"
 INVALID_ADDRESS_SUBMIT_SCENARIOS = {
@@ -149,6 +151,39 @@ INVALID_ADDRESS_SUBMIT_SCENARIOS = {
     "focused_state_name": "address_full_name_error",
     "action_path": ["Products", "Cart", "Address", "Submit address with Full name empty"],
     "transition_text": "Submit address with Full name empty",
+  },
+  "checkout-co-sem-134": {
+    "empty_test_id": "address-postal-code",
+    "error_selector": "#address-postalCode-error",
+    "benchmark_state_id": "CO-S010",
+    "focused_state_name": "address_postal_code_required_error",
+    "action_path": ["Products", "Cart", "Address", "Submit address with ZIP code empty"],
+    "transition_text": "Submit address with ZIP code empty",
+    "changed_value": "1234",
+    "changed_error_text": "ZIP code is required.",
+    "changed_benchmark_state_id": POSTAL_CODE_FORMAT_INVALID_BENCHMARK_STATE_ID,
+    "changed_focused_state_name": POSTAL_CODE_FORMAT_INVALID_FOCUSED_STATE,
+    "changed_action_path": [
+      "Products",
+      "Cart",
+      "Address",
+      "Submit address with ZIP code empty",
+      "Enter malformed ZIP code",
+    ],
+    "changed_transition_text": "Enter malformed ZIP code",
+    "changed_native_validity": {
+      "valid": False,
+      "value_missing": False,
+      "type_mismatch": False,
+      "pattern_mismatch": True,
+      "too_long": False,
+      "too_short": False,
+      "range_underflow": False,
+      "range_overflow": False,
+      "step_mismatch": False,
+      "bad_input": False,
+      "custom_error": False,
+    },
   },
   "checkout-co-sem-135": {
     "empty_test_id": "address-email",
