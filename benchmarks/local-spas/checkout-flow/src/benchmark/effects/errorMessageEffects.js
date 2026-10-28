@@ -40,6 +40,10 @@ const ERROR_TEXT_OVERRIDES_BY_SEED = Object.freeze({
   [CHECKOUT_BENCHMARK_SEEDS.addressEmailFormatErrorStaleRequired]: Object.freeze({
     [CHECKOUT_ERROR_MESSAGE_TARGETS.addressEmail]: "Email is required.",
   }),
+  [CHECKOUT_BENCHMARK_SEEDS.paymentSecurityCodeFormatErrorRequired]: Object.freeze({
+    [CHECKOUT_ERROR_MESSAGE_TARGETS.paymentSecurityCode]:
+      "Security code is required.",
+  }),
 });
 
 export function resolveErrorMessageEffects(activeSeeds = []) {

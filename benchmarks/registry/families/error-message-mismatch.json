@@ -688,6 +688,104 @@
         }
       ],
       "validation_approach": "Run the Checkout co-sem-135 focused acquisition, submit Address with Email empty and all other required fields valid, then enter deterministic malformed non-empty Email text. Confirm the initial CO-S010 Required state, clean malformed format-message state, valid Email state, and unrelated error cases do not recover. In final CO-S021, conjunctively match the stable Email control identity, filled native format-mismatch validity state, unchanged error association, and stale Email is required. message."
+    },
+    {
+      "variant_id": "co-sem-136",
+      "seeded_behavior": "On the Payment route, keep the Security code control filled with malformed non-empty text and invalid because it does not match the three-or-four-digit format. Preserve its label, accessible name, id, name, type, autocomplete, required state, aria-invalid state, aria-describedby relationship, route, focus behavior, validation rule, and all other fields, but change only its associated error message from Enter a 3 or 4 digit security code. to Security code is required.",
+      "expected_candidate": {
+        "candidate_type": "error-message-mismatch",
+        "selection_reason": "invalid_form_control_with_associated_message_evidence",
+        "type": "error-message-mismatch",
+        "selector_hint": "[data-testid=\"payment-security-code\"]",
+        "label": "Security code",
+        "error_text": "Security code is required."
+      },
+      "baseline_behavior": "After all other required Payment fields are valid, entering malformed non-empty Security code text and submitting keeps the Security code control invalid with value_missing false and pattern_mismatch true, and associates it with the format-specific message Enter a 3 or 4 digit security code.",
+      "risk_subjectivity": "low",
+      "profile": "checkout-co-sem-136",
+      "expected_human_judgment": "violation",
+      "graph_context_needed": "not_required",
+      "expected_evidence": {
+        "bucket": "form_controls",
+        "selector_hint": "[data-testid=\"payment-security-code\"]",
+        "all_of": [
+          {
+            "selector_hint": "[data-testid=\"payment-security-code\"]",
+            "control": {
+              "id": "payment-securityCode",
+              "name": "securityCode"
+            },
+            "attributes": {
+              "type": "text",
+              "autocomplete": "cc-csc",
+              "required": true,
+              "aria_invalid": "true",
+              "aria_describedby": "payment-securityCode-error",
+              "invalid": true,
+              "has_value": true,
+              "native_validity": {
+                "valid": false,
+                "value_missing": false,
+                "type_mismatch": false,
+                "pattern_mismatch": true,
+                "too_long": false,
+                "too_short": false,
+                "range_underflow": false,
+                "range_overflow": false,
+                "step_mismatch": false,
+                "bad_input": false,
+                "custom_error": false
+              }
+            },
+            "attribute_contains": {
+              "label": "Security code"
+            },
+            "bucket": "form_controls",
+            "primary_evidence_key": "form_control"
+          },
+          {
+            "bucket": "referenced_elements",
+            "attributes": {
+              "text": "Security code is required."
+            },
+            "primary_evidence_key": "error_message"
+          }
+        ],
+        "context": {
+          "route": "/checkout/payment",
+          "document_title": "Payment | Brightlane Checkout",
+          "form_context": "Payment details form after submitting with malformed non-empty Security code text and all other required Payment fields valid.",
+          "purpose_evidence": "Security code keeps id payment-securityCode, name securityCode, type text, autocomplete cc-csc, required state, aria-invalid true, and aria-describedby payment-securityCode-error. The control is filled with value_missing false and pattern_mismatch true, while its associated error text says Security code is required."
+        }
+      },
+      "app": "checkout-flow",
+      "workflow_state": "CO-S023 /checkout/payment Payment malformed Security code with required message",
+      "mutation_targets": [
+        {
+          "subject": "checkout.payment.securityCode",
+          "mutation_property": "error_message_text"
+        }
+      ],
+      "candidate_type": "error-message-mismatch",
+      "expected_state": {
+        "benchmark_state_ids": [
+          "CO-S023"
+        ],
+        "routes": [
+          "/checkout/payment"
+        ]
+      },
+      "wcag_wai_basis": [
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/error-identification",
+          "criterion": "3.3.1 Error Identification"
+        },
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions",
+          "criterion": "3.3.2 Labels or Instructions"
+        }
+      ],
+      "validation_approach": "Run the Checkout co-sem-136 focused acquisition, submit Payment with Security code empty and all other required fields valid, then enter deterministic malformed non-empty Security code text. Confirm the initial empty Required state, clean malformed format-message state, valid Security code state, and unrelated error cases do not recover. In final CO-S023, conjunctively match the stable Security code control identity, filled native pattern-mismatch validity state, unchanged error association, and incorrect Security code is required. message."
     }
   ]
 }

@@ -127,6 +127,8 @@ POSTAL_CODE_FORMAT_INVALID_BENCHMARK_STATE_ID = "CO-S022"
 POSTAL_CODE_FORMAT_INVALID_FOCUSED_STATE = "address_postal_code_format_error"
 EMAIL_FORMAT_INVALID_BENCHMARK_STATE_ID = "CO-S021"
 EMAIL_FORMAT_INVALID_FOCUSED_STATE = "address_email_format_error"
+SECURITY_CODE_FORMAT_INVALID_BENCHMARK_STATE_ID = "CO-S023"
+SECURITY_CODE_FORMAT_INVALID_FOCUSED_STATE = "payment_security_code_format_error"
 INVALID_ADDRESS_SUBMIT_SCENARIOS = {
   "checkout-co-sem-076": {
     "empty_test_id": "address-email",
@@ -243,6 +245,40 @@ INVALID_PAYMENT_SUBMIT_SCENARIOS = {
     "focused_state_name": "payment_expiry_error",
     "action_path": ["Products", "Cart", "Address", "Payment", "Submit payment with Expiry empty"],
     "transition_text": "Submit payment with Expiry empty",
+  },
+  "checkout-co-sem-136": {
+    "empty_test_id": "payment-security-code",
+    "error_selector": "#payment-securityCode-error",
+    "benchmark_state_id": "CO-S011",
+    "focused_state_name": "payment_security_code_required_error",
+    "action_path": ["Products", "Cart", "Address", "Payment", "Submit payment with Security code empty"],
+    "transition_text": "Submit payment with Security code empty",
+    "changed_value": "12",
+    "changed_error_text": "Security code is required.",
+    "changed_benchmark_state_id": SECURITY_CODE_FORMAT_INVALID_BENCHMARK_STATE_ID,
+    "changed_focused_state_name": SECURITY_CODE_FORMAT_INVALID_FOCUSED_STATE,
+    "changed_action_path": [
+      "Products",
+      "Cart",
+      "Address",
+      "Payment",
+      "Submit payment with Security code empty",
+      "Enter malformed Security code",
+    ],
+    "changed_transition_text": "Enter malformed Security code",
+    "changed_native_validity": {
+      "valid": False,
+      "value_missing": False,
+      "type_mismatch": False,
+      "pattern_mismatch": True,
+      "too_long": False,
+      "too_short": False,
+      "range_underflow": False,
+      "range_overflow": False,
+      "step_mismatch": False,
+      "bad_input": False,
+      "custom_error": False,
+    },
   },
 }
 VIEWPORT = {"width": 1280, "height": 720}
@@ -972,6 +1008,93 @@ async def _capture_invalid_payment_submit(
     parent_focused_state_name="payment",
     transition_text=transition_text,
     transition_trigger=submit_trigger,
+  )
+
+  changed_value = scenario.get("changed_value")
+  if changed_value is None:
+    return
+
+  target_selector = f'[data-testid="{empty_test_id}"]'
+  target = page.locator(target_selector)
+  changed_value_trigger = await capture_focused_transition_trigger(
+    target,
+    action_type="fill",
+    selector=target_selector,
+  )
+  await target.fill(str(changed_value))
+  await page.locator(error_selector).wait_for(state="visible")
+  await _assert_visible(
+    page,
+    '[data-testid="route-payment"]',
+    "Changed invalid payment value should remain on the Payment route",
+  )
+  await _assert_text(
+    page,
+    error_selector,
+    str(scenario["changed_error_text"]),
+    "Changed invalid payment value should expose the configured error text",
+  )
+  await _assert_attribute(
+    page,
+    target_selector,
+    "aria-invalid",
+    "true",
+    "Changed invalid payment target should expose aria-invalid",
+  )
+  await _assert_attribute(
+    page,
+    target_selector,
+    "aria-describedby",
+    error_selector.removeprefix("#"),
+    "Changed invalid payment target should keep its own error relationship",
+  )
+  native_validity = await target.evaluate(
+    """node => ({
+      valid: node.validity.valid,
+      value_missing: node.validity.valueMissing,
+      type_mismatch: node.validity.typeMismatch,
+      pattern_mismatch: node.validity.patternMismatch,
+      too_long: node.validity.tooLong,
+      too_short: node.validity.tooShort,
+      range_underflow: node.validity.rangeUnderflow,
+      range_overflow: node.validity.rangeOverflow,
+      step_mismatch: node.validity.stepMismatch,
+      bad_input: node.validity.badInput,
+      custom_error: node.validity.customError,
+    })"""
+  )
+  if native_validity != scenario["changed_native_validity"]:
+    raise AssertionError(
+      "Changed invalid payment target should expose the expected native validity: "
+      f"expected {scenario['changed_native_validity']!r}, got {native_validity!r}"
+    )
+
+  for test_id in VALID_PAYMENT_VALUES:
+    if test_id == empty_test_id:
+      continue
+    await _assert_attribute(
+      page,
+      f'[data-testid="{test_id}"]',
+      "aria-invalid",
+      None,
+      f"{test_id} should remain valid after changing the focused invalid value",
+    )
+
+  await _capture_state(
+    page,
+    recorder,
+    benchmark_state_id=str(scenario["changed_benchmark_state_id"]),
+    focused_state_name=str(scenario["changed_focused_state_name"]),
+    action_path=list(scenario["changed_action_path"]),
+    key_validated_selectors=[
+      '[data-testid="payment-form"]',
+      target_selector,
+      error_selector,
+      '[data-testid="continue-to-review"]',
+    ],
+    parent_focused_state_name=str(scenario["focused_state_name"]),
+    transition_text=str(scenario["changed_transition_text"]),
+    transition_trigger=changed_value_trigger,
   )
 
 

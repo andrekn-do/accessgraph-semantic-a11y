@@ -205,6 +205,82 @@ def test_co_sem_134_recovery_requires_filled_zip_pattern_failure(tmp_path):
     }) == scenario["expected_candidate_ids"]
 
 
+def test_co_sem_136_recovery_requires_filled_security_code_pattern_failure(tmp_path):
+  registry_path = (
+    Path(__file__).resolve().parents[1]
+    / "benchmarks"
+    / "registry"
+    / "benchmark-case-registry.json"
+  )
+  scenarios = (
+    {
+      "name": "empty_required",
+      "benchmark_state_id": "CO-S011",
+      "has_value": False,
+      "native_validity": _security_code_native_validity(value_missing=True),
+      "error_text": "Security code is required.",
+      "expected_candidate_ids": [],
+    },
+    {
+      "name": "clean_malformed",
+      "benchmark_state_id": "CO-S023",
+      "has_value": True,
+      "native_validity": _security_code_native_validity(format_mismatch=True),
+      "error_text": "Enter a 3 or 4 digit security code.",
+      "expected_candidate_ids": [],
+    },
+    {
+      "name": "valid_security_code",
+      "benchmark_state_id": "CO-S023",
+      "has_value": True,
+      "native_validity": _security_code_native_validity(),
+      "error_text": None,
+      "expected_candidate_ids": [],
+    },
+    {
+      "name": "different_wrong_message",
+      "benchmark_state_id": "CO-S023",
+      "has_value": True,
+      "native_validity": _security_code_native_validity(format_mismatch=True),
+      "error_text": "Card number is required.",
+      "expected_candidate_ids": [],
+    },
+    {
+      "name": "seeded_final",
+      "benchmark_state_id": "CO-S023",
+      "has_value": True,
+      "native_validity": _security_code_native_validity(format_mismatch=True),
+      "error_text": "Security code is required.",
+      "expected_candidate_ids": ["cand_seeded_final"],
+    },
+  )
+
+  for scenario in scenarios:
+    run_dir = _write_error_message_recovery_run(
+      tmp_path / str(scenario["name"]),
+      benchmark_state_id=str(scenario["benchmark_state_id"]),
+      control_id="payment-securityCode",
+      control_name="securityCode",
+      has_value=bool(scenario["has_value"]),
+      native_validity=dict(scenario["native_validity"]),
+      error_text=scenario["error_text"],
+    )
+    result = score_seeded_experiment(
+      SeededScorerOptions(
+        run_dir=run_dir,
+        config_id="checkout-co-sem-136",
+        registry_path=registry_path,
+        score_run_id=f"score_{scenario['name']}",
+      ),
+      generated_at=datetime(2026, 10, 28, tzinfo=timezone.utc),
+    )
+    seed_result = result.summary["results"][0]
+    assert sorted({
+      candidate["candidate_id"]
+      for candidate in seed_result["matched_candidates"]
+    }) == scenario["expected_candidate_ids"]
+
+
 def test_co_sem_135_recovery_requires_final_filled_email_format_failure(tmp_path):
   registry_path = (
     Path(__file__).resolve().parents[1]
@@ -3137,6 +3213,26 @@ def _postal_code_native_validity(
   }
 
 
+def _security_code_native_validity(
+  *,
+  value_missing: bool = False,
+  format_mismatch: bool = False,
+) -> dict[str, bool]:
+  return {
+    "valid": not value_missing and not format_mismatch,
+    "value_missing": value_missing,
+    "type_mismatch": False,
+    "pattern_mismatch": format_mismatch,
+    "too_long": False,
+    "too_short": False,
+    "range_underflow": False,
+    "range_overflow": False,
+    "step_mismatch": False,
+    "bad_input": False,
+    "custom_error": False,
+  }
+
+
 def _write_error_message_recovery_run(
   tmp_path: Path,
   *,
@@ -3151,29 +3247,54 @@ def _write_error_message_recovery_run(
   state_dir = run_dir / "states" / "state_0000"
   state_dir.mkdir(parents=True)
   is_email = control_id == "address-email"
-  error_id = "address-email-error" if is_email else "address-postalCode-error"
-  selector = (
-    '[data-testid="address-email"]'
-    if is_email
-    else '[data-testid="address-postal-code"]'
-  )
+  is_security_code = control_id == "payment-securityCode"
+  if is_email:
+    error_id = "address-email-error"
+    selector = '[data-testid="address-email"]'
+    accessible_name = "EmailRequired"
+    label = "Email Required"
+    control_type = "email"
+    autocomplete = "email"
+    route = "/checkout/address"
+    title = "Shipping address | Brightlane Checkout"
+    focused_state_name = "address_email_format_error"
+  elif is_security_code:
+    error_id = "payment-securityCode-error"
+    selector = '[data-testid="payment-security-code"]'
+    accessible_name = "Security codeRequired"
+    label = "Security code Required"
+    control_type = "text"
+    autocomplete = "cc-csc"
+    route = "/checkout/payment"
+    title = "Payment | Brightlane Checkout"
+    focused_state_name = "payment_security_code_format_error"
+  else:
+    error_id = "address-postalCode-error"
+    selector = '[data-testid="address-postal-code"]'
+    accessible_name = "ZIP codeRequired"
+    label = "ZIP code Required"
+    control_type = "text"
+    autocomplete = "postal-code"
+    route = "/checkout/address"
+    title = "Shipping address | Brightlane Checkout"
+    focused_state_name = "address_postal_code_format_error"
   control = {
     "element_id": "e_control",
     "selector": selector,
     "tag": "input",
     "role": None,
     "text": "",
-    "accessible_name": "EmailRequired" if is_email else "ZIP codeRequired",
+    "accessible_name": accessible_name,
     "aria_label": None,
     "aria_labelledby": None,
     "aria_describedby": error_id if error_text is not None else None,
-    "label": "Email Required" if is_email else "ZIP code Required",
+    "label": label,
     "wrapping_label": None,
-    "type": "email" if is_email else "text",
+    "type": control_type,
     "name": control_name,
     "id": control_id,
     "placeholder": None,
-    "autocomplete": "email" if is_email else "postal-code",
+    "autocomplete": autocomplete,
     "required": True,
     "disabled": False,
     "readonly": False,
@@ -3198,10 +3319,10 @@ def _write_error_message_recovery_run(
       {
         "schema_version": "1",
         "state_id": "state_0000",
-        "state_context": {"route": "/checkout/address"},
+        "state_context": {"route": route},
         "page": {
-          "url": "https://example.test/checkout/address",
-          "title": "Shipping address | Brightlane Checkout",
+          "url": f"https://example.test{route}",
+          "title": title,
         },
         "form_controls": [control],
         "referenced_elements": [error_message] if error_message else [],
@@ -3213,16 +3334,12 @@ def _write_error_message_recovery_run(
     json.dumps(
       {
         "state_id": "state_0000",
-        "url": "https://example.test/checkout/address",
-        "route": "/checkout/address",
-        "title": "Shipping address | Brightlane Checkout",
+        "url": f"https://example.test{route}",
+        "route": route,
+        "title": title,
         "focused_acquisition": {
           "benchmark_state_id": benchmark_state_id,
-          "focused_state_name": (
-            "address_email_format_error"
-            if is_email
-            else "address_postal_code_format_error"
-          ),
+          "focused_state_name": focused_state_name,
         },
       }
     ),
@@ -3242,9 +3359,9 @@ def _write_error_message_recovery_run(
         "candidate_type": "error-message-mismatch",
         "state_id": "state_0000",
         "state_context": {
-          "url": "https://example.test/checkout/address",
-          "route": "/checkout/address",
-          "title": "Shipping address | Brightlane Checkout",
+          "url": f"https://example.test{route}",
+          "route": route,
+          "title": title,
         },
         "evidence": {
           "primary": {

@@ -29,6 +29,7 @@ BASELINE_ERROR_MESSAGE_PROFILE_CASES = (
   ("checkout-co-sem-081", "Email"),
   ("checkout-co-sem-134", "Email"),
   ("checkout-co-sem-135", "Email"),
+  ("checkout-co-sem-136", "Email"),
 )
 ADDRESS_ERROR_MESSAGE_CASES = (
   {
@@ -140,6 +141,12 @@ PAYMENT_ERROR_MESSAGE_CASES = (
     "empty_test_id": "payment-card-number",
     "expected_error_text": "Card number is required.",
     "expected_visible_label": "Card number",
+  },
+  {
+    "profile": "checkout-co-sem-136",
+    "empty_test_id": "payment-security-code",
+    "expected_error_text": "Security code is required.",
+    "expected_visible_label": "Security code",
   },
   {
     "profile": None,
@@ -590,7 +597,7 @@ def test_checkout_clean_format_validation_replaces_required_errors_and_accepts_v
     assert await security_code.get_attribute("aria-invalid") == "true"
     assert await security_code.get_attribute("aria-describedby") == "payment-securityCode-error"
 
-    await security_code.fill("12A")
+    await security_code.fill("12")
     assert not await security_code.evaluate("node => node.validity.valueMissing")
     assert await security_code.evaluate("node => node.validity.patternMismatch")
     assert (
@@ -737,5 +744,72 @@ def test_checkout_co_sem_135_keeps_required_message_after_email_format_failure()
     _with_checkout_page(
       assert_stale_email_error,
       profile="checkout-co-sem-135",
+    )
+  )
+
+
+def test_checkout_co_sem_136_reports_required_for_malformed_security_code():
+  async def assert_wrong_security_code_error(page):
+    await _fill_payment_except(page, "payment-security-code")
+
+    security_code = page.locator('[data-testid="payment-security-code"]')
+    error = page.locator("#payment-securityCode-error")
+    assert page.url.endswith("/checkout/payment")
+    assert await page.locator("h1", has_text="Payment").is_visible()
+    assert await page.get_by_role("group", name="Card details").is_visible()
+    assert await _label_text_for_testid(page, "payment-security-code") == "Security code"
+    assert await security_code.get_attribute("id") == "payment-securityCode"
+    assert await security_code.get_attribute("name") == "securityCode"
+    assert await security_code.get_attribute("type") == "text"
+    assert await security_code.get_attribute("autocomplete") == "cc-csc"
+    assert await security_code.get_attribute("inputmode") == "numeric"
+    assert await security_code.get_attribute("pattern") == r"\d{3,4}"
+    assert await security_code.get_attribute("required") is not None
+
+    await page.locator('[data-testid="continue-to-review"]').click()
+    await page.wait_for_function(
+      "() => document.activeElement?.getAttribute('data-testid') === 'payment-security-code'",
+    )
+    assert await security_code.evaluate("node => node.validity.valueMissing")
+    assert not await security_code.evaluate("node => node.validity.typeMismatch")
+    assert not await security_code.evaluate("node => node.validity.patternMismatch")
+    assert ((await error.text_content()) or "").strip() == "Security code is required."
+    assert await security_code.get_attribute("aria-invalid") == "true"
+    assert await security_code.get_attribute("aria-describedby") == "payment-securityCode-error"
+
+    await security_code.fill("12")
+    await page.wait_for_function(
+      """() => {
+        const securityCode = document.querySelector('[data-testid="payment-security-code"]');
+        return securityCode && !securityCode.validity.valueMissing
+          && !securityCode.validity.typeMismatch
+          && securityCode.validity.patternMismatch;
+      }"""
+    )
+    assert page.url.endswith("/checkout/payment")
+    assert not await security_code.evaluate("node => node.validity.valueMissing")
+    assert not await security_code.evaluate("node => node.validity.typeMismatch")
+    assert await security_code.evaluate("node => node.validity.patternMismatch")
+    assert ((await error.text_content()) or "").strip() == "Security code is required."
+    assert await security_code.get_attribute("aria-invalid") == "true"
+    assert await security_code.get_attribute("aria-describedby") == "payment-securityCode-error"
+
+    for test_id in VALID_PAYMENT_VALUES:
+      if test_id == "payment-security-code":
+        continue
+      assert await page.locator(
+        f'[data-testid="{test_id}"]'
+      ).get_attribute("aria-invalid") is None
+
+    await security_code.fill("123")
+    assert await security_code.evaluate("node => node.validity.valid")
+    assert await security_code.get_attribute("aria-invalid") is None
+    assert await security_code.get_attribute("aria-describedby") is None
+    assert await error.count() == 0
+
+  asyncio.run(
+    _with_checkout_page(
+      assert_wrong_security_code_error,
+      profile="checkout-co-sem-136",
     )
   )
