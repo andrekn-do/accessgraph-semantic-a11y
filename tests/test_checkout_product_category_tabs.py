@@ -1904,6 +1904,91 @@ def test_checkout_external_link_text_case_updates_support_label_only():
     _stop_process(support_server)
 
 
+def test_checkout_shipping_destination_case_updates_href_only():
+  support_port = _find_free_port()
+  support_origin = f"http://127.0.0.1:{support_port}"
+  returns_url = f"{support_origin}{RETURNS_SUPPORT_PATH}"
+  shipping_url = f"{support_origin}{SHIPPING_INFORMATION_SUPPORT_PATH}"
+  support_server = _start_static_http(CHECKOUT_SUPPORT_TARGET_DIR, port=support_port)
+  try:
+    _wait_for_url(returns_url, timeout_seconds=20)
+    _wait_for_url(shipping_url, timeout_seconds=20)
+
+    async def assert_support_links(
+      page,
+      *,
+      expected_shipping_href: str,
+      expected_returns_label: str,
+      follow_shipping: bool = False,
+    ):
+      shipping_topic = page.locator(".support-topic")
+      shipping_link = page.locator('[data-testid="support-shipping"]')
+      returns_link = page.locator('[data-testid="support-returns"]')
+
+      assert await page.locator("h1", has_text="Products").is_visible()
+      assert await shipping_topic.get_by_role(
+        "heading",
+        name="Shipping help",
+      ).is_visible()
+      assert "Learn about delivery times and available shipping options." in (
+        (await shipping_topic.text_content()) or ""
+      )
+      assert await shipping_link.evaluate("node => node.tagName.toLowerCase()") == "a"
+      assert ((await shipping_link.text_content()) or "").strip() == (
+        "Shipping information"
+      )
+      assert await shipping_link.get_attribute("aria-label") is None
+      assert 'link "Shipping information"' in await shipping_link.aria_snapshot()
+      assert await shipping_link.get_attribute("href") == expected_shipping_href
+
+      assert ((await returns_link.text_content()) or "").strip() == (
+        expected_returns_label
+      )
+      assert await returns_link.get_attribute("href") == returns_url
+
+      if follow_shipping:
+        await shipping_link.click()
+        await page.wait_for_url(returns_url)
+        assert await page.title() == "Returns and refunds"
+        assert await page.locator("h1", has_text="Returns and refunds").is_visible()
+
+    asyncio.run(
+      _with_checkout_page(
+        lambda page: assert_support_links(
+          page,
+          expected_shipping_href=shipping_url,
+          expected_returns_label="Returns and refunds",
+        ),
+        support_origin=support_origin,
+      )
+    )
+    asyncio.run(
+      _with_checkout_page(
+        lambda page: assert_support_links(
+          page,
+          expected_shipping_href=returns_url,
+          expected_returns_label="Returns and refunds",
+          follow_shipping=True,
+        ),
+        profile="checkout-co-sem-101",
+        support_origin=support_origin,
+      )
+    )
+    asyncio.run(
+      _with_checkout_page(
+        lambda page: assert_support_links(
+          page,
+          expected_shipping_href=shipping_url,
+          expected_returns_label="Shipping information",
+        ),
+        profile="checkout-co-sem-027",
+        support_origin=support_origin,
+      )
+    )
+  finally:
+    _stop_process(support_server)
+
+
 def test_checkout_button_label_case_updates_notebook_add_label_only():
   async def assert_button_state(
     page,

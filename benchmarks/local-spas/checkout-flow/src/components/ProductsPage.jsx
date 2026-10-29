@@ -1,5 +1,6 @@
 import {
   CHECKOUT_LINK_TARGETS,
+  getLinkDestinationOverride,
   getLinkTextOverride,
 } from "../benchmark/effects/linkEffects.js";
 import {
@@ -10,6 +11,7 @@ import {
   RETURNS_SUPPORT_LABEL,
   SHIPPING_INFORMATION_SUPPORT_LABEL,
   getReturnsSupportHref,
+  getSupportHref,
   getShippingInformationSupportHref,
 } from "../supportLinks.js";
 import { CartSummary } from "./CartSummary.jsx";
@@ -41,6 +43,10 @@ export function ProductsPage({
     RETURNS_SUPPORT_LABEL;
   const supportShippingLabel =
     supportCopy.shippingLabel ?? SHIPPING_INFORMATION_SUPPORT_LABEL;
+  const supportShippingDestination = getLinkDestinationOverride(
+    linkEffects,
+    CHECKOUT_LINK_TARGETS.supportShippingInformation,
+  );
 
   return (
     <div className="route-layout route-layout-with-aside">
@@ -78,7 +84,11 @@ export function ProductsPage({
             <a
               className="support-link"
               data-testid="support-shipping"
-              href={getShippingInformationSupportHref()}
+              href={
+                supportShippingDestination
+                  ? getSupportHref(supportShippingDestination)
+                  : getShippingInformationSupportHref()
+              }
             >
               {supportShippingLabel}
             </a>

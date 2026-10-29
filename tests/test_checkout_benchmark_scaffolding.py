@@ -596,6 +596,15 @@ IMPLEMENTED_DATASET_CASES = {
     },
     "product_effects": {},
   },
+  "checkout-co-sem-101": {
+    "seed_ids": ["co-sem-101"],
+    "link_effects": {
+      "linkDestinationOverrides": {
+        "checkout.support.shippingInformation": "/returns-and-refunds.html"
+      }
+    },
+    "product_effects": {},
+  },
   "checkout-co-sem-103": {
     "seed_ids": ["co-sem-103"],
     "button_effects": {
@@ -1244,6 +1253,9 @@ def test_checkout_profiles_activate_retained_fixtures_and_implemented_cases():
     "checkout.address.orderTotals"
   )
   assert payload["linkTargets"]["navigationProducts"] == "checkout.navigation.products"
+  assert payload["linkTargets"]["supportShippingInformation"] == (
+    "checkout.support.shippingInformation"
+  )
   assert payload["localLanguageTargets"]["cartShippingInformationBody"] == (
     "checkout.cart.shippingInformationBody"
   )

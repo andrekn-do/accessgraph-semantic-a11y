@@ -23,7 +23,7 @@ EXPECTED_FAMILY_COUNTS = {
   "lang-mismatch": 6,
   "language-of-parts-mismatch": 5,
   "table-header-association-mismatch": 4,
-  "link-text-mismatch": 6,
+  "link-text-mismatch": 7,
   "page-title-not-descriptive": 6,
   "widget-label-purpose-mismatch": 6,
 }
@@ -103,6 +103,7 @@ EXPECTED_VARIANT_IDS = [
   "co-sem-094",
   "co-sem-095",
   "co-sem-100",
+  "co-sem-101",
   "co-sem-103",
   "co-sem-104",
   "co-sem-107",
@@ -208,8 +209,8 @@ def test_registry_loader_returns_compatibility_shape():
   ]
   assert registry["schema_version"] == "benchmark-case-registry-v1"
   assert registry["benchmark_generation"] == "controlled-local-spas"
-  assert len(registry["variants"]) == 105
-  assert len(registry["seeded_configurations"]) == 104
+  assert len(registry["variants"]) == 106
+  assert len(registry["seeded_configurations"]) == 105
 
 
 def test_registry_manifest_stores_only_explicit_configuration_exceptions():
@@ -269,7 +270,7 @@ def test_registry_loader_synthesizes_only_ordinary_single_case_configurations():
     if configuration["configuration_id"] not in EXPLICIT_CONFIGURATION_IDS
   ]
 
-  assert len(normal_configurations) == 102
+  assert len(normal_configurations) == 103
   for configuration in normal_configurations:
     seed_ids = configuration["seed_ids"]
     assert len(seed_ids) == 1
@@ -347,12 +348,71 @@ def test_registry_loader_representative_normal_config_matches_legacy_shape():
   }
 
   assert configurations["checkout-co-sem-081"] == _normal_configuration("co-sem-081")
+  assert configurations["checkout-co-sem-101"] == _normal_configuration("co-sem-101")
   assert configurations["checkout-co-sem-080"] == _normal_configuration("co-sem-080")
   assert configurations["checkout-co-sem-075"] == _normal_configuration("co-sem-075")
   assert configurations["checkout-co-sem-074"] == _normal_configuration("co-sem-074")
   assert configurations["checkout-co-sem-064"] == _normal_configuration("co-sem-064")
   assert configurations["checkout-co-sem-062"] == _normal_configuration("co-sem-062")
   assert configurations["checkout-co-sem-036"] == _normal_configuration("co-sem-036")
+
+
+def test_co_sem_101_uses_semantic_shipping_context_and_stable_destination_path():
+  registry = load_benchmark_registry(REGISTRY)
+  variants = {
+    variant["variant_id"]: variant
+    for variant in registry["variants"]
+  }
+  variant = variants["co-sem-101"]
+  expected_candidate = variant["expected_candidate"]
+  expected_evidence = variant["expected_evidence"]
+
+  assert variant["profile"] == "checkout-co-sem-101"
+  assert variant["graph_context_needed"] == "helpful_not_required"
+  assert variant["mutation_targets"] == [
+    {
+      "mutation_property": "href",
+      "subject": "checkout.support.shippingInformation",
+    }
+  ]
+  assert expected_candidate == {
+    "candidate_type": "link-text-mismatch",
+    "selection_reason": "visible_link_with_text_destination_and_context",
+    "type": "link-text-mismatch",
+    "text": "Shipping information",
+    "accessible_name": "Shipping information",
+  }
+  assert "selector_hint" not in expected_evidence
+  assert "destination_context" not in expected_evidence
+  assert expected_evidence["attributes"] == {
+    "tag": "a",
+    "text": "Shipping information",
+    "accessible_name": "Shipping information",
+  }
+  candidate_evidence = expected_evidence["candidate_evidence"]
+  assert candidate_evidence["supporting"]["context"] == {
+    "nearby_text": "Learn about delivery times and available shipping options."
+  }
+  assert candidate_evidence["supporting"]["structure"]["nearest_heading"] == {
+    "tag": "h3",
+    "text": "Shipping help",
+  }
+  assert candidate_evidence["supporting"]["link_destination_context_v1"] == {
+    "schema_version": "link_destination_context_v1",
+    "resolved_path": "/returns-and-refunds.html",
+    "match_status": "external_or_out_of_scope",
+  }
+  serialized_recovery_contract = json.dumps(
+    {"expected_candidate": expected_candidate, "expected_evidence": expected_evidence}
+  )
+  for identity_only_value in (
+    "support-shipping",
+    "checkout.support.shippingInformation",
+    "candidate_id",
+    "selector_hint",
+    "127.0.0.1:8771",
+  ):
+    assert identity_only_value not in serialized_recovery_contract
 
 
 def test_registry_family_files_are_declared_and_type_consistent():
@@ -381,8 +441,8 @@ def test_registry_loader_is_independent_of_current_working_directory(tmp_path, m
 
   registry = load_benchmark_registry(REGISTRY)
 
-  assert len(registry["variants"]) == 105
-  assert len(registry["seeded_configurations"]) == 104
+  assert len(registry["variants"]) == 106
+  assert len(registry["seeded_configurations"]) == 105
 
 
 def test_registry_loader_rejects_family_candidate_type_mismatch(tmp_path):

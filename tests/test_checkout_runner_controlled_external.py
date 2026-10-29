@@ -247,6 +247,87 @@ def test_controlled_support_destination_capture_profile_membership_is_narrow():
   )
 
 
+def test_co_sem_101_profile_keeps_shipping_context_with_returns_path(tmp_path):
+  pytest.importorskip("playwright.async_api")
+  from scripts.benchmarks.checkout import runner as checkout_runner
+
+  _require_vite_preview()
+
+  vite_server: subprocess.Popen[str] | None = None
+  try:
+    vite_port = _find_free_port()
+    vite_server = checkout_runner._start_vite_preview(port=vite_port)
+    base_url = f"http://127.0.0.1:{vite_port}"
+    _wait_for_url(f"{base_url}/products", timeout_seconds=20)
+
+    run_dir = tmp_path / "shipping_wrong_destination"
+    manifest = asyncio.run(
+      checkout_runner._run_capture(
+        base_url=base_url,
+        run_dir=run_dir,
+        profile="checkout-co-sem-101",
+        capture_controlled_support_destination=False,
+      )
+    )
+  finally:
+    if vite_server is not None:
+      checkout_runner._stop_process(vite_server)
+
+  assert [state["focused_state_name"] for state in manifest["states"]] == [
+    "products",
+    "cart",
+    "address",
+    "payment",
+    "review",
+  ]
+  assert manifest["state_count"] == 5
+  assert manifest["transition_count"] == 4
+  products_state = _state_by_focused_name(manifest, "products")
+  assert products_state["state_id"] == "state_0000"
+  assert products_state["benchmark_state_id"] == "CO-S001"
+  assert products_state["route"] == "/products"
+
+  summary = build_semantic_candidates(
+    run_dir,
+    candidate_types=["link-text-mismatch"],
+  )
+  records = _read_jsonl(summary.output_dir / "candidates.jsonl")
+  shipping_candidate = _single(
+    record
+    for record in records
+    if record["state_id"] == products_state["state_id"]
+    and record["evidence"]["primary"]["link"]["text"]
+    == "Shipping information"
+    and record["evidence"]["supporting"]["structure"]["nearest_heading"][
+      "text"
+    ]
+    == "Shipping help"
+  )
+
+  assert shipping_candidate["candidate_id"].startswith("cand_")
+  link = shipping_candidate["evidence"]["primary"]["link"]
+  assert link["tag"] == "a"
+  assert link["text"] == "Shipping information"
+  assert link["accessible_name"] == "Shipping information"
+  assert link["aria_label"] is None
+  supporting = shipping_candidate["evidence"]["supporting"]
+  assert supporting["context"]["nearby_text"] == (
+    "Learn about delivery times and available shipping options."
+  )
+  assert supporting["structure"]["nearest_heading"]["tag"] == "h3"
+  destination = supporting["link_destination_context_v1"]
+  assert destination["resolved_path"] == "/returns-and-refunds.html"
+  assert destination["match_status"] == "external_or_out_of_scope"
+  assert "destination_state_context_v1" not in supporting
+
+  transitions = _read_json(run_dir / "transitions.json")
+  assert not any(
+    edge.get("action", {}).get("primary_trigger", {}).get("data_testid")
+    == "support-shipping"
+    for edge in transitions
+  )
+
+
 def test_co_sem_089_profile_captures_delivery_estimate_wrong_result(tmp_path):
   pytest.importorskip("playwright.async_api")
   from scripts.benchmarks.checkout import runner as checkout_runner

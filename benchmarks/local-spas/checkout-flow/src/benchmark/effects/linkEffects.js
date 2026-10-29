@@ -3,6 +3,7 @@ import { CHECKOUT_BENCHMARK_SEEDS } from "../seeds.js";
 export const CHECKOUT_LINK_TARGETS = Object.freeze({
   navigationProducts: "checkout.navigation.products",
   navigationCart: "checkout.navigation.cart",
+  supportShippingInformation: "checkout.support.shippingInformation",
   supportReturns: "checkout.support.returns",
 });
 
@@ -10,6 +11,11 @@ const LINK_DESTINATION_OVERRIDES_BY_SEED = Object.freeze({
   [CHECKOUT_BENCHMARK_SEEDS.productsNavLinkDestinationCart]: Object.freeze({
     [CHECKOUT_LINK_TARGETS.navigationProducts]: "/cart",
   }),
+  [CHECKOUT_BENCHMARK_SEEDS.supportShippingInformationDestinationReturns]:
+    Object.freeze({
+      [CHECKOUT_LINK_TARGETS.supportShippingInformation]:
+        "/returns-and-refunds.html",
+    }),
 });
 
 const LINK_TEXT_OVERRIDES_BY_SEED = Object.freeze({

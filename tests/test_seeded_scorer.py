@@ -379,6 +379,82 @@ def test_heading_candidate_evidence_constraint_control_matrix(tmp_path):
     assert result.summary["counts"]["recovered_seeds"] == scenario["expected_recovered"], scenario["name"]
 
 
+def test_shipping_link_destination_recovery_requires_source_and_destination(tmp_path):
+  scenarios = (
+    {
+      "name": "shipping_to_shipping",
+      "source_text": "Shipping information",
+      "nearest_heading": "Shipping help",
+      "nearby_text": "Learn about delivery times and available shipping options.",
+      "resolved_path": "/shipping-information.html",
+      "expected_recovered": 0,
+    },
+    {
+      "name": "returns_to_returns",
+      "source_text": "Returns and refunds",
+      "nearest_heading": "Support",
+      "nearby_text": "Need help after checkout?",
+      "resolved_path": "/returns-and-refunds.html",
+      "expected_recovered": 0,
+    },
+    {
+      "name": "returns_to_shipping",
+      "source_text": "Returns and refunds",
+      "nearest_heading": "Support",
+      "nearby_text": "Need help after checkout?",
+      "resolved_path": "/shipping-information.html",
+      "expected_recovered": 0,
+    },
+    {
+      "name": "shipping_to_returns",
+      "source_text": "Shipping information",
+      "nearest_heading": "Shipping help",
+      "nearby_text": "Learn about delivery times and available shipping options.",
+      "resolved_path": "/returns-and-refunds.html",
+      "expected_recovered": 1,
+    },
+    {
+      "name": "co_sem_027_source_context",
+      "source_text": "Shipping information",
+      "nearest_heading": "Support",
+      "nearby_text": "Need help after checkout?",
+      "resolved_path": "/returns-and-refunds.html",
+      "expected_recovered": 0,
+    },
+  )
+  registry_path = Path(__file__).resolve().parents[1] / DEFAULT_REGISTRY_PATH
+
+  for scenario in scenarios:
+    run_dir = _write_shipping_link_run(
+      tmp_path / str(scenario["name"]),
+      source_text=str(scenario["source_text"]),
+      nearest_heading=str(scenario["nearest_heading"]),
+      nearby_text=str(scenario["nearby_text"]),
+      resolved_path=str(scenario["resolved_path"]),
+    )
+    result = score_seeded_experiment(
+      SeededScorerOptions(
+        run_dir=run_dir,
+        config_id="checkout-co-sem-101",
+        registry_path=registry_path,
+        score_run_id=f"score_{scenario['name']}",
+      ),
+      generated_at=datetime(2026, 5, 20, tzinfo=timezone.utc),
+    )
+
+    assert result.summary["counts"]["expected_seeds"] == 1
+    assert result.summary["counts"]["recovered_seeds"] == scenario["expected_recovered"]
+    seed_result = result.summary["results"][0]
+    if scenario["expected_recovered"]:
+      assert seed_result["status"] == "recovered_to_candidate"
+      assert [
+        candidate["candidate_id"]
+        for candidate in seed_result["matched_candidates"]
+      ] == [f"cand_{scenario['name']}"]
+    else:
+      assert seed_result["status"] in {"evidence_missing", "candidate_missing"}
+
+
 def test_co_sem_134_recovery_requires_filled_zip_pattern_failure(tmp_path):
   registry_path = (
     Path(__file__).resolve().parents[1]
@@ -4138,6 +4214,100 @@ def _write_error_message_recovery_run(
       }
     )
   _write_candidate_records(run_dir, candidates)
+  return run_dir
+
+
+def _write_shipping_link_run(
+  tmp_path: Path,
+  *,
+  source_text: str,
+  nearest_heading: str,
+  nearby_text: str,
+  resolved_path: str,
+) -> Path:
+  run_dir = tmp_path / "run"
+  state_dir = run_dir / "states" / "state_0000"
+  state_dir.mkdir(parents=True)
+  href = f"https://support.example.test{resolved_path}"
+  link = {
+    "element_id": "e_support_link",
+    "selector": "a.support-link",
+    "tag": "a",
+    "text": source_text,
+    "accessible_name": source_text,
+    "aria_label": None,
+    "href": href,
+  }
+  state_dir.joinpath("accessibility_context.json").write_text(
+    json.dumps(
+      {
+        "schema_version": "1",
+        "state_id": "state_0000",
+        "state_context": {"route": "/products"},
+        "page": {
+          "url": "https://checkout.example.test/products",
+          "title": "Products | Brightlane Checkout",
+        },
+        "links": [link],
+      }
+    ),
+    encoding="utf-8",
+  )
+  state_dir.joinpath("metadata.json").write_text(
+    json.dumps(
+      {
+        "state_id": "state_0000",
+        "url": "https://checkout.example.test/products",
+        "route": "/products",
+        "title": "Products | Brightlane Checkout",
+        "focused_acquisition": {
+          "benchmark_state_id": "CO-S001",
+          "focused_state_name": "products",
+        },
+      }
+    ),
+    encoding="utf-8",
+  )
+  run_dir.joinpath("graph.json").write_text(
+    json.dumps({"states": ["state_0000"]}),
+    encoding="utf-8",
+  )
+  run_dir.joinpath("transitions.json").write_text("[]", encoding="utf-8")
+  _write_candidate_records(
+    run_dir,
+    [
+      {
+        "candidate_id": f"cand_{tmp_path.name}",
+        "candidate_type": "link-text-mismatch",
+        "state_id": "state_0000",
+        "selection_reason": ["visible_link_with_text_destination_and_context"],
+        "state_context": {
+          "url": "https://checkout.example.test/products",
+          "route": "/products",
+        },
+        "evidence": {
+          "primary": {"link": link},
+          "supporting": {
+            "context": {"nearby_text": nearby_text},
+            "structure": {
+              "nearest_heading": {
+                "tag": "h3" if nearest_heading == "Shipping help" else "h2",
+                "text": nearest_heading,
+              }
+            },
+            "link_destination_context_v1": {
+              "schema_version": "link_destination_context_v1",
+              "raw_href": href,
+              "resolved_url": href,
+              "resolved_path": resolved_path,
+              "fragment": "",
+              "match_status": "external_or_out_of_scope",
+            },
+          },
+        },
+      }
+    ],
+  )
   return run_dir
 
 
