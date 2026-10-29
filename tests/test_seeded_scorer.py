@@ -455,6 +455,107 @@ def test_shipping_link_destination_recovery_requires_source_and_destination(tmp_
       assert seed_result["status"] in {"evidence_missing", "candidate_missing"}
 
 
+def test_opaque_shipping_link_recovery_requires_captured_returns_destination(tmp_path):
+  scenarios = (
+    {
+      "name": "clean_shipping_destination",
+      "source_text": "Shipping information",
+      "nearest_heading": "Shipping help",
+      "nearby_text": "Learn about delivery times and available shipping options.",
+      "resolved_path": "/shipping-information.html",
+      "destination_path": "/shipping-information.html",
+      "destination_title": "Shipping information",
+      "destination_heading": "Shipping information",
+      "expected_recovered": 0,
+    },
+    {
+      "name": "co_sem_101_explicit_returns_path",
+      "source_text": "Shipping information",
+      "nearest_heading": "Shipping help",
+      "nearby_text": "Learn about delivery times and available shipping options.",
+      "resolved_path": "/returns-and-refunds.html",
+      "expected_recovered": 0,
+    },
+    {
+      "name": "co_sem_102_source_only",
+      "source_text": "Shipping information",
+      "nearest_heading": "Shipping help",
+      "nearby_text": "Learn about delivery times and available shipping options.",
+      "resolved_path": "/resource.html",
+      "expected_recovered": 0,
+    },
+    {
+      "name": "opaque_shipping_destination",
+      "source_text": "Shipping information",
+      "nearest_heading": "Shipping help",
+      "nearby_text": "Learn about delivery times and available shipping options.",
+      "resolved_path": "/resource.html",
+      "destination_path": "/shipping-information.html",
+      "destination_title": "Shipping information",
+      "destination_heading": "Shipping information",
+      "expected_recovered": 0,
+    },
+    {
+      "name": "wrong_source_returns_destination",
+      "source_text": "Returns and refunds",
+      "nearest_heading": "Support",
+      "nearby_text": "Need help after checkout?",
+      "resolved_path": "/resource.html",
+      "destination_path": "/returns-and-refunds.html",
+      "destination_title": "Returns and refunds",
+      "destination_heading": "Returns and refunds",
+      "expected_recovered": 0,
+    },
+    {
+      "name": "opaque_shipping_to_returns",
+      "source_text": "Shipping information",
+      "nearest_heading": "Shipping help",
+      "nearby_text": "Learn about delivery times and available shipping options.",
+      "resolved_path": "/resource.html",
+      "destination_path": "/returns-and-refunds.html",
+      "destination_title": "Returns and refunds",
+      "destination_heading": "Returns and refunds",
+      "expected_recovered": 1,
+    },
+    {
+      "name": "co_sem_027_source_context",
+      "source_text": "Shipping information",
+      "nearest_heading": "Support",
+      "nearby_text": "Need help after checkout?",
+      "resolved_path": "/resource.html",
+      "destination_path": "/returns-and-refunds.html",
+      "destination_title": "Returns and refunds",
+      "destination_heading": "Returns and refunds",
+      "expected_recovered": 0,
+    },
+  )
+  registry_path = Path(__file__).resolve().parents[1] / DEFAULT_REGISTRY_PATH
+
+  for scenario in scenarios:
+    run_dir = _write_shipping_link_run(
+      tmp_path / str(scenario["name"]),
+      source_text=str(scenario["source_text"]),
+      nearest_heading=str(scenario["nearest_heading"]),
+      nearby_text=str(scenario["nearby_text"]),
+      resolved_path=str(scenario["resolved_path"]),
+      destination_path=scenario.get("destination_path"),
+      destination_title=scenario.get("destination_title"),
+      destination_heading=scenario.get("destination_heading"),
+    )
+    result = score_seeded_experiment(
+      SeededScorerOptions(
+        run_dir=run_dir,
+        config_id="checkout-co-sem-102",
+        registry_path=registry_path,
+        score_run_id=f"score_{scenario['name']}",
+      ),
+      generated_at=datetime(2026, 5, 20, tzinfo=timezone.utc),
+    )
+
+    assert result.summary["counts"]["expected_seeds"] == 1
+    assert result.summary["counts"]["recovered_seeds"] == scenario["expected_recovered"], scenario["name"]
+
+
 def test_co_sem_134_recovery_requires_filled_zip_pattern_failure(tmp_path):
   registry_path = (
     Path(__file__).resolve().parents[1]
@@ -4224,6 +4325,9 @@ def _write_shipping_link_run(
   nearest_heading: str,
   nearby_text: str,
   resolved_path: str,
+  destination_path: str | None = None,
+  destination_title: str | None = None,
+  destination_heading: str | None = None,
 ) -> Path:
   run_dir = tmp_path / "run"
   state_dir = run_dir / "states" / "state_0000"
@@ -4238,6 +4342,46 @@ def _write_shipping_link_run(
     "aria_label": None,
     "href": href,
   }
+  supporting: dict[str, object] = {
+    "context": {"nearby_text": nearby_text},
+    "structure": {
+      "nearest_heading": {
+        "tag": "h3" if nearest_heading == "Shipping help" else "h2",
+        "text": nearest_heading,
+      }
+    },
+    "link_destination_context_v1": {
+      "schema_version": "link_destination_context_v1",
+      "raw_href": href,
+      "resolved_url": href,
+      "resolved_path": resolved_path,
+      "fragment": "",
+      "match_status": "external_or_out_of_scope",
+    },
+  }
+  if destination_path and destination_title and destination_heading:
+    supporting["destination_state_context_v1"] = {
+      "schema_version": "destination_state_context_v1",
+      "source_state_id": "state_0000",
+      "match_basis": ["data_testid"],
+      "match_count": 1,
+      "destinations": [
+        {
+          "target_state_id": "state_0001",
+          "target_url": f"https://support.example.test{destination_path}",
+          "target_route": destination_path,
+          "target_title": destination_title,
+          "target_primary_headings": [
+            {
+              "level": 1,
+              "tag": "h1",
+              "text": destination_heading,
+              "accessible_name": destination_heading,
+            }
+          ],
+        }
+      ],
+    }
   state_dir.joinpath("accessibility_context.json").write_text(
     json.dumps(
       {
@@ -4287,23 +4431,7 @@ def _write_shipping_link_run(
         },
         "evidence": {
           "primary": {"link": link},
-          "supporting": {
-            "context": {"nearby_text": nearby_text},
-            "structure": {
-              "nearest_heading": {
-                "tag": "h3" if nearest_heading == "Shipping help" else "h2",
-                "text": nearest_heading,
-              }
-            },
-            "link_destination_context_v1": {
-              "schema_version": "link_destination_context_v1",
-              "raw_href": href,
-              "resolved_url": href,
-              "resolved_path": resolved_path,
-              "fragment": "",
-              "match_status": "external_or_out_of_scope",
-            },
-          },
+          "supporting": supporting,
         },
       }
     ],

@@ -605,6 +605,15 @@ IMPLEMENTED_DATASET_CASES = {
     },
     "product_effects": {},
   },
+  "checkout-co-sem-102": {
+    "seed_ids": ["co-sem-102"],
+    "link_effects": {
+      "linkDestinationOverrides": {
+        "checkout.support.shippingInformation": "/resource.html"
+      }
+    },
+    "product_effects": {},
+  },
   "checkout-co-sem-103": {
     "seed_ids": ["co-sem-103"],
     "button_effects": {

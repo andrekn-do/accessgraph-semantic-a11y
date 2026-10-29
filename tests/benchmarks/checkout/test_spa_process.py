@@ -104,5 +104,6 @@ def test_stop_process_terminates_running_process():
 
 def test_controlled_support_destination_profile_membership_is_narrow():
   assert spa_process.requires_controlled_support_destination("checkout-co-sem-027")
+  assert spa_process.requires_controlled_support_destination("checkout-co-sem-102")
   assert not spa_process.requires_controlled_support_destination("checkout-co-sem-052")
   assert not spa_process.requires_controlled_support_destination(None)

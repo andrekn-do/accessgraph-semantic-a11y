@@ -16,6 +16,10 @@ const LINK_DESTINATION_OVERRIDES_BY_SEED = Object.freeze({
       [CHECKOUT_LINK_TARGETS.supportShippingInformation]:
         "/returns-and-refunds.html",
     }),
+  [CHECKOUT_BENCHMARK_SEEDS.supportShippingInformationDestinationResource]:
+    Object.freeze({
+      [CHECKOUT_LINK_TARGETS.supportShippingInformation]: "/resource.html",
+    }),
 });
 
 const LINK_TEXT_OVERRIDES_BY_SEED = Object.freeze({

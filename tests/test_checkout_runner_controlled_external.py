@@ -230,12 +230,159 @@ def test_co_sem_027_profile_captures_controlled_support_destination(tmp_path):
   )
 
 
+def test_co_sem_102_requires_opaque_shipping_activation_context(tmp_path):
+  pytest.importorskip("playwright.async_api")
+  from scripts.benchmarks.checkout import runner as checkout_runner
+
+  _require_vite_preview()
+  if not _port_available(
+    checkout_runner.CONTROLLED_SUPPORT_HOST,
+    checkout_runner.CONTROLLED_SUPPORT_PORT,
+  ):
+    pytest.skip(
+      "Controlled support test requires 127.0.0.1:8771 to be available."
+    )
+
+  support_server: subprocess.Popen[str] | None = None
+  vite_server: subprocess.Popen[str] | None = None
+  try:
+    support_server = checkout_runner._start_controlled_support_server()
+    vite_port = _find_free_port()
+    vite_server = checkout_runner._start_vite_preview(port=vite_port)
+    base_url = f"http://127.0.0.1:{vite_port}"
+
+    checkout_runner._wait_for_url(
+      checkout_runner.CONTROLLED_SUPPORT_RESOURCE_URL,
+      timeout_seconds=20,
+    )
+    _wait_for_url(f"{base_url}/products", timeout_seconds=20)
+
+    source_only_run = tmp_path / "source_only"
+    source_only_manifest = asyncio.run(
+      checkout_runner._run_capture(
+        base_url=base_url,
+        run_dir=source_only_run,
+        profile="checkout-co-sem-102",
+        capture_controlled_support_destination=False,
+      )
+    )
+    destination_run = tmp_path / "destination_capture"
+    destination_manifest = asyncio.run(
+      checkout_runner._run_capture(
+        base_url=base_url,
+        run_dir=destination_run,
+        profile="checkout-co-sem-102",
+        capture_controlled_support_destination=True,
+      )
+    )
+  finally:
+    if vite_server is not None:
+      checkout_runner._stop_process(vite_server)
+    if support_server is not None:
+      checkout_runner._stop_process(support_server)
+
+  assert source_only_manifest["state_count"] == 5
+  assert source_only_manifest["transition_count"] == 4
+  assert destination_manifest["state_count"] == 6
+  assert destination_manifest["transition_count"] == 5
+
+  source_products = _state_by_focused_name(source_only_manifest, "products")
+  destination_products = _state_by_focused_name(destination_manifest, "products")
+  destination_state = _state_by_focused_name(
+    destination_manifest,
+    checkout_runner.CONTROLLED_SUPPORT_DESTINATION_FOCUSED_STATE,
+  )
+  transitions = _read_json(destination_run / "transitions.json")
+  support_edge = _single(
+    edge
+    for edge in transitions
+    if edge["from"] == destination_products["state_id"]
+    and edge["to"] == destination_state["state_id"]
+  )
+  trigger = support_edge["action"]["primary_trigger"]
+  assert trigger["selector"] == checkout_runner.CONTROLLED_SUPPORT_SHIPPING_LINK_SELECTOR
+  assert trigger["data_testid"] == "support-shipping"
+  assert trigger["href"] == checkout_runner.CONTROLLED_SUPPORT_RESOURCE_URL
+  assert trigger["text"] == "Shipping information"
+  assert trigger["accessible_name"] == "Shipping information"
+  destination_metadata = _read_json(
+    destination_run
+    / "states"
+    / destination_state["state_id"]
+    / "metadata.json"
+  )
+  assert destination_metadata["url"] == checkout_runner.CONTROLLED_SUPPORT_RETURNS_URL
+  assert destination_metadata["title"] == "Returns and refunds"
+
+  registry_path = REPO_ROOT / "benchmarks" / "registry" / "benchmark-case-registry.json"
+  scored_runs = []
+  for run_dir, state_id, expected_recovered in (
+    (source_only_run, source_products["state_id"], 0),
+    (destination_run, destination_products["state_id"], 1),
+  ):
+    summary = build_semantic_candidates(run_dir)
+    records = _read_jsonl(summary.output_dir / "candidates.jsonl")
+    shipping_candidate = _single(
+      record
+      for record in records
+      if record["state_id"] == state_id
+      and record["candidate_type"] == "link-text-mismatch"
+      and record["evidence"]["primary"]["link"]["text"]
+      == "Shipping information"
+      and record["evidence"]["supporting"]["structure"]["nearest_heading"][
+        "text"
+      ]
+      == "Shipping help"
+    )
+    supporting = shipping_candidate["evidence"]["supporting"]
+    assert supporting["context"]["nearby_text"] == (
+      "Learn about delivery times and available shipping options."
+    )
+    assert supporting["link_destination_context_v1"]["resolved_path"] == (
+      checkout_runner.CONTROLLED_SUPPORT_RESOURCE_PATH
+    )
+    if expected_recovered:
+      destination_context = supporting["destination_state_context_v1"]
+      assert destination_context["source_state_id"] == state_id
+      assert destination_context["match_basis"] == ["data_testid"]
+      assert destination_context["match_count"] == 1
+      captured = destination_context["destinations"][0]
+      assert captured["target_title"] == "Returns and refunds"
+      assert captured["target_route"] == checkout_runner.CONTROLLED_SUPPORT_RETURNS_PATH
+      assert captured["target_primary_headings"][0]["text"] == (
+        "Returns and refunds"
+      )
+      assert captured["trigger"]["data_testid"] == "support-shipping"
+      assert captured["trigger"]["href"] == (
+        checkout_runner.CONTROLLED_SUPPORT_RESOURCE_URL
+      )
+    else:
+      assert "destination_state_context_v1" not in supporting
+
+    score_result = score_seeded_experiment(
+      SeededScorerOptions(
+        run_dir=run_dir,
+        config_id="checkout-co-sem-102",
+        registry_path=registry_path,
+        score_run_id=f"score_{run_dir.name}",
+      )
+    )
+    assert score_result.summary["counts"]["recovered_seeds"] == expected_recovered
+    scored_runs.append((shipping_candidate["candidate_id"], expected_recovered))
+
+  assert scored_runs[0][1] == 0
+  assert scored_runs[1][1] == 1
+
+
 def test_controlled_support_destination_capture_profile_membership_is_narrow():
   pytest.importorskip("playwright.async_api")
   from scripts.benchmarks.checkout import runner as checkout_runner
 
   assert checkout_runner._requires_controlled_support_destination_capture(
     "checkout-co-sem-027"
+  )
+  assert checkout_runner._requires_controlled_support_destination_capture(
+    "checkout-co-sem-102"
   )
   for case_number in range(20, 27):
     assert not checkout_runner._requires_controlled_support_destination_capture(

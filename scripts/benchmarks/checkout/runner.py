@@ -25,6 +25,8 @@ from scripts.benchmarks.checkout.spa_process import (
   CONTROLLED_SUPPORT_HOST,
   CONTROLLED_SUPPORT_ORIGIN,
   CONTROLLED_SUPPORT_PORT,
+  CONTROLLED_SUPPORT_RESOURCE_PATH,
+  CONTROLLED_SUPPORT_RESOURCE_URL,
   CONTROLLED_SUPPORT_RETURNS_PATH,
   CONTROLLED_SUPPORT_RETURNS_URL,
   build_checkout_app as _build_app,
@@ -68,6 +70,17 @@ LANGUAGE_SWITCH_BACK_FOCUSED_STATE = "products_english_restored"
 CHECKOUT_PROFILE_GLOBAL = "__ACCESSGRAPH_CHECKOUT_PROFILE__"
 CHECKOUT_SUPPORT_ORIGIN_GLOBAL = "__ACCESSGRAPH_CHECKOUT_SUPPORT_ORIGIN__"
 CONTROLLED_SUPPORT_LINK_SELECTOR = '[data-testid="support-returns"]'
+CONTROLLED_SUPPORT_SHIPPING_LINK_SELECTOR = '[data-testid="support-shipping"]'
+CONTROLLED_SUPPORT_CAPTURE_BY_PROFILE = {
+  "checkout-co-sem-027": {
+    "link_selector": CONTROLLED_SUPPORT_LINK_SELECTOR,
+    "source_url": CONTROLLED_SUPPORT_RETURNS_URL,
+  },
+  "checkout-co-sem-102": {
+    "link_selector": CONTROLLED_SUPPORT_SHIPPING_LINK_SELECTOR,
+    "source_url": CONTROLLED_SUPPORT_RESOURCE_URL,
+  },
+}
 CONTROLLED_SUPPORT_DESTINATION_BENCHMARK_STATE_ID = "CO-S008"
 CONTROLLED_SUPPORT_DESTINATION_FOCUSED_STATE = "controlled_support_destination"
 DELIVERY_ESTIMATE_EXPANDED_PROFILE = "checkout-co-sem-068"
@@ -1103,22 +1116,29 @@ async def _capture_controlled_support_destination(
   recorder: FocusedRunRecorder,
   *,
   base_url: str,
+  profile: str | None,
 ) -> None:
+  capture_spec = CONTROLLED_SUPPORT_CAPTURE_BY_PROFILE.get(
+    profile,
+    CONTROLLED_SUPPORT_CAPTURE_BY_PROFILE["checkout-co-sem-027"],
+  )
+  link_selector = capture_spec["link_selector"]
+  source_url = capture_spec["source_url"]
   await page.goto(f"{base_url}/products", wait_until="networkidle")
   await _assert_products_workflow_ready(page)
   await _assert_attribute(
     page,
-    CONTROLLED_SUPPORT_LINK_SELECTOR,
+    link_selector,
     "href",
-    CONTROLLED_SUPPORT_RETURNS_URL,
+    source_url,
     "Controlled support link should point at the fixed support origin",
   )
 
   support_trigger = await _capture_click_trigger(
     page,
-    CONTROLLED_SUPPORT_LINK_SELECTOR,
+    link_selector,
   )
-  await page.locator(CONTROLLED_SUPPORT_LINK_SELECTOR).click()
+  await page.locator(link_selector).click()
   await page.wait_for_url(CONTROLLED_SUPPORT_RETURNS_URL)
   await page.wait_for_load_state("networkidle")
 
@@ -1982,6 +2002,7 @@ async def _run_capture(
         page,
         recorder,
         base_url=base_url,
+        profile=profile,
       )
 
     await browser.close()

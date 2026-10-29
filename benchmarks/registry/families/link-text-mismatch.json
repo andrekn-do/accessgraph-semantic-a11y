@@ -451,6 +451,99 @@
         }
       ],
       "validation_approach": "Run ordinary Checkout co-sem-101 acquisition, inspect the Shipping information candidate in the Products source state, and recover it from exact Shipping source semantics plus the stable resolved Returns and refunds path without requiring destination-state capture."
+    },
+    {
+      "why_semantic": "The Shipping help heading, delivery and shipping context, link text, and accessible name consistently identify Shipping information, while activation of the purpose-opaque resource target reaches a captured destination whose title and primary heading identify Returns and refunds.",
+      "expected_state": {
+        "benchmark_state_ids": [
+          "CO-S001"
+        ],
+        "routes": [
+          "/products"
+        ]
+      },
+      "candidate_type": "link-text-mismatch",
+      "mutation_targets": [
+        {
+          "mutation_property": "href",
+          "subject": "checkout.support.shippingInformation"
+        }
+      ],
+      "variant_id": "co-sem-102",
+      "seeded_behavior": "On the Products route, keep the Shipping help context and Shipping information link text and accessible name unchanged, point the link at the controlled purpose-opaque resource fixture, and capture its redirect to the Returns and refunds destination state.",
+      "expected_candidate": {
+        "candidate_type": "link-text-mismatch",
+        "selection_reason": "visible_link_with_text_destination_and_context",
+        "type": "link-text-mismatch",
+        "text": "Shipping information",
+        "accessible_name": "Shipping information"
+      },
+      "baseline_behavior": "The Shipping help block describes delivery times and shipping options, and its Shipping information link activates the controlled Shipping information destination.",
+      "risk_subjectivity": "low",
+      "profile": "checkout-co-sem-102",
+      "expected_human_judgment": "violation",
+      "graph_context_needed": "required",
+      "expected_evidence": {
+        "attributes": {
+          "tag": "a",
+          "text": "Shipping information",
+          "accessible_name": "Shipping information"
+        },
+        "bucket": "links",
+        "primary_evidence_key": "link",
+        "candidate_evidence": {
+          "primary": {
+            "link": {
+              "tag": "a",
+              "text": "Shipping information",
+              "accessible_name": "Shipping information"
+            }
+          },
+          "supporting": {
+            "context": {
+              "nearby_text": "Learn about delivery times and available shipping options."
+            },
+            "structure": {
+              "nearest_heading": {
+                "tag": "h3",
+                "text": "Shipping help"
+              }
+            },
+            "link_destination_context_v1": {
+              "schema_version": "link_destination_context_v1",
+              "resolved_path": "/resource.html",
+              "match_status": "external_or_out_of_scope"
+            },
+            "destination_state_context_v1": {
+              "schema_version": "destination_state_context_v1",
+              "match_count": 1,
+              "destinations": [
+                {
+                  "target_route": "/returns-and-refunds.html",
+                  "target_title": "Returns and refunds",
+                  "target_primary_headings": [
+                    {
+                      "level": 1,
+                      "tag": "h1",
+                      "text": "Returns and refunds",
+                      "accessible_name": "Returns and refunds"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      },
+      "app": "checkout-flow",
+      "workflow_state": "CO-S001 /products Products -> CO-S008 /returns-and-refunds.html Returns and refunds",
+      "wcag_wai_basis": [
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-in-context",
+          "criterion": "2.4.4 Link Purpose (In Context)"
+        }
+      ],
+      "validation_approach": "Run destination-aware Checkout co-sem-102 acquisition, verify that source-only Shipping evidence with the purpose-opaque /resource.html target does not recover, then capture the same link transition and recover only when its destination-state context contains the Returns and refunds title and primary heading."
     }
   ]
 }

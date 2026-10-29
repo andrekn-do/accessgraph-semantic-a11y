@@ -23,8 +23,13 @@ CONTROLLED_SUPPORT_RETURNS_PATH = "/returns-and-refunds.html"
 CONTROLLED_SUPPORT_RETURNS_URL = (
   f"{CONTROLLED_SUPPORT_ORIGIN}{CONTROLLED_SUPPORT_RETURNS_PATH}"
 )
+CONTROLLED_SUPPORT_RESOURCE_PATH = "/resource.html"
+CONTROLLED_SUPPORT_RESOURCE_URL = (
+  f"{CONTROLLED_SUPPORT_ORIGIN}{CONTROLLED_SUPPORT_RESOURCE_PATH}"
+)
 CONTROLLED_SUPPORT_DESTINATION_PROFILES = frozenset({
   "checkout-co-sem-027",
+  "checkout-co-sem-102",
 })
 
 
@@ -122,9 +127,13 @@ def start_vite_preview(*, port: int) -> subprocess.Popen[str]:
 
 
 def start_controlled_support_server() -> subprocess.Popen[str]:
-  fixture = CHECKOUT_PUBLIC_DIR / "returns-and-refunds.html"
-  if not fixture.exists():
-    raise FileNotFoundError(f"Controlled support fixture not found: {fixture}")
+  fixtures = (
+    CHECKOUT_PUBLIC_DIR / "returns-and-refunds.html",
+    CHECKOUT_PUBLIC_DIR / "resource.html",
+  )
+  for fixture in fixtures:
+    if not fixture.exists():
+      raise FileNotFoundError(f"Controlled support fixture not found: {fixture}")
   assert_port_available(
     host=CONTROLLED_SUPPORT_HOST,
     port=CONTROLLED_SUPPORT_PORT,

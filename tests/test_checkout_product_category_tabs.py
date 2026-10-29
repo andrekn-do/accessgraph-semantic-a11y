@@ -21,6 +21,7 @@ CHECKOUT_PROFILE_GLOBAL = "__ACCESSGRAPH_CHECKOUT_PROFILE__"
 CHECKOUT_SUPPORT_ORIGIN_GLOBAL = "__ACCESSGRAPH_CHECKOUT_SUPPORT_ORIGIN__"
 RETURNS_SUPPORT_PATH = "/returns-and-refunds.html"
 SHIPPING_INFORMATION_SUPPORT_PATH = "/shipping-information.html"
+OPAQUE_SUPPORT_RESOURCE_PATH = "/resource.html"
 DESK_LAMP_BASELINE_ALT = "Desk lamp with adjustable brass shade"
 DESK_LAMP_SPANISH_ALT = "Lámpara de escritorio con pantalla de latón ajustable"
 DESK_LAMP_IMAGE_ALT_CASES = {
@@ -1909,10 +1910,12 @@ def test_checkout_shipping_destination_case_updates_href_only():
   support_origin = f"http://127.0.0.1:{support_port}"
   returns_url = f"{support_origin}{RETURNS_SUPPORT_PATH}"
   shipping_url = f"{support_origin}{SHIPPING_INFORMATION_SUPPORT_PATH}"
+  opaque_resource_url = f"{support_origin}{OPAQUE_SUPPORT_RESOURCE_PATH}"
   support_server = _start_static_http(CHECKOUT_SUPPORT_TARGET_DIR, port=support_port)
   try:
     _wait_for_url(returns_url, timeout_seconds=20)
     _wait_for_url(shipping_url, timeout_seconds=20)
+    _wait_for_url(opaque_resource_url, timeout_seconds=20)
 
     async def assert_support_links(
       page,
@@ -1978,12 +1981,28 @@ def test_checkout_shipping_destination_case_updates_href_only():
       _with_checkout_page(
         lambda page: assert_support_links(
           page,
+          expected_shipping_href=opaque_resource_url,
+          expected_returns_label="Returns and refunds",
+          follow_shipping=True,
+        ),
+        profile="checkout-co-sem-102",
+        support_origin=support_origin,
+      )
+    )
+    asyncio.run(
+      _with_checkout_page(
+        lambda page: assert_support_links(
+          page,
           expected_shipping_href=shipping_url,
           expected_returns_label="Shipping information",
         ),
         profile="checkout-co-sem-027",
         support_origin=support_origin,
       )
+    )
+    assert not any(
+      semantic_hint in OPAQUE_SUPPORT_RESOURCE_PATH.lower()
+      for semantic_hint in ("returns", "refund", "shipping", "delivery", "exchange")
     )
   finally:
     _stop_process(support_server)
