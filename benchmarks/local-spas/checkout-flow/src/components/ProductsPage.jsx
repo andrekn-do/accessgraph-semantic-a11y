@@ -8,7 +8,9 @@ import {
 } from "../benchmark/effects/localLanguageEffects.js";
 import {
   RETURNS_SUPPORT_LABEL,
+  SHIPPING_INFORMATION_SUPPORT_LABEL,
   getReturnsSupportHref,
+  getShippingInformationSupportHref,
 } from "../supportLinks.js";
 import { CartSummary } from "./CartSummary.jsx";
 import { ProductList } from "./ProductList.jsx";
@@ -37,6 +39,8 @@ export function ProductsPage({
     getLinkTextOverride(linkEffects, CHECKOUT_LINK_TARGETS.supportReturns) ??
     supportCopy.returnsLabel ??
     RETURNS_SUPPORT_LABEL;
+  const supportShippingLabel =
+    supportCopy.shippingLabel ?? SHIPPING_INFORMATION_SUPPORT_LABEL;
 
   return (
     <div className="route-layout route-layout-with-aside">
@@ -65,6 +69,20 @@ export function ProductsPage({
         <section className="support-links" aria-labelledby="support-links-heading">
           <h2 id="support-links-heading">{supportCopy.heading ?? "Support"}</h2>
           <p>{supportCopy.prompt ?? "Need help after checkout?"}</p>
+          <div className="support-topic">
+            <h3>{supportCopy.shippingHeading ?? "Shipping help"}</h3>
+            <p>
+              {supportCopy.shippingDescription ??
+                "Learn about delivery times and available shipping options."}
+            </p>
+            <a
+              className="support-link"
+              data-testid="support-shipping"
+              href={getShippingInformationSupportHref()}
+            >
+              {supportShippingLabel}
+            </a>
+          </div>
           <a
             className="support-link"
             data-testid="support-returns"

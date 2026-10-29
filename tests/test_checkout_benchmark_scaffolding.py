@@ -1420,6 +1420,7 @@ def test_checkout_subject_inventory_is_unique_and_maps_to_dom_testids():
     "checkout.products.categoryTablist",
     "checkout.products.categoryTabs.deskAccessories",
     "checkout.products.categoryTabs.officeSupplies",
+    "checkout.support.shippingInformation",
     "checkout.cart.pageHeading",
     "checkout.cart.pageSummary",
     "checkout.cart.emptyHeading",

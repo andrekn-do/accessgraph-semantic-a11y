@@ -93,6 +93,10 @@ export const PRODUCTS_COPY_BY_LANGUAGE = deepFreeze({
     support: {
       heading: "Support",
       prompt: "Need help after checkout?",
+      shippingHeading: "Shipping help",
+      shippingDescription:
+        "Learn about delivery times and available shipping options.",
+      shippingLabel: "Shipping information",
       returnsLabel: "Returns and refunds",
     },
     cart: {
@@ -275,6 +279,10 @@ export const PRODUCTS_COPY_BY_LANGUAGE = deepFreeze({
     support: {
       heading: "Ayuda",
       prompt: "¿Necesitas ayuda después de la compra?",
+      shippingHeading: "Ayuda con el envío",
+      shippingDescription:
+        "Consulta los plazos de entrega y las opciones de envío disponibles.",
+      shippingLabel: "Información de envío",
       returnsLabel: "Devoluciones y reembolsos",
     },
     cart: {

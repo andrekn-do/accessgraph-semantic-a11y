@@ -138,6 +138,11 @@ export const CHECKOUT_SUBJECTS = Object.freeze({
     "product-category-tab-office-supplies",
     "Office supplies category tab that controls the office supplies panel.",
   ),
+  supportShippingInformation: subject(
+    "checkout.support.shippingInformation",
+    "support-shipping",
+    "Support link to the controlled shipping information destination.",
+  ),
   supportReturns: subject(
     "checkout.support.returns",
     "support-returns",

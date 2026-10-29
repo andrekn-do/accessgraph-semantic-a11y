@@ -159,7 +159,8 @@ def test_co_sem_027_profile_captures_controlled_support_destination(tmp_path):
   support_candidate = _single(
     record
     for record in records
-    if record["evidence"]["primary"]["link"]["text"] == "Shipping information"
+    if record["evidence"]["primary"]["link"]["href"]
+    == checkout_runner.CONTROLLED_SUPPORT_RETURNS_URL
   )
   link = support_candidate["evidence"]["primary"]["link"]
   assert link["accessible_name"] == "Shipping information"
@@ -196,6 +197,24 @@ def test_co_sem_027_profile_captures_controlled_support_destination(tmp_path):
   parsed_target = urlparse(captured_destination["target_url"])
   assert parsed_target.netloc == "127.0.0.1:8771"
   assert parsed_target.path == checkout_runner.CONTROLLED_SUPPORT_RETURNS_PATH
+
+  clean_shipping_candidate = _single(
+    record
+    for record in records
+    if urlparse(record["evidence"]["primary"]["link"]["href"]).path
+    == "/shipping-information.html"
+  )
+  clean_shipping_link = clean_shipping_candidate["evidence"]["primary"]["link"]
+  assert clean_shipping_link["text"] == "Shipping information"
+  assert clean_shipping_link["accessible_name"] == "Shipping information"
+  clean_shipping_context = clean_shipping_candidate["evidence"]["supporting"][
+    "link_destination_context_v1"
+  ]
+  assert clean_shipping_context["resolved_path"] == "/shipping-information.html"
+  assert clean_shipping_context["match_status"] == "external_or_out_of_scope"
+  assert "destination_state_context_v1" not in clean_shipping_candidate[
+    "evidence"
+  ]["supporting"]
 
   assert [
     state["focused_state_name"]

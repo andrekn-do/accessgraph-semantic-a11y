@@ -20,6 +20,7 @@ VIEWPORT = {"width": 1280, "height": 720}
 CHECKOUT_PROFILE_GLOBAL = "__ACCESSGRAPH_CHECKOUT_PROFILE__"
 CHECKOUT_SUPPORT_ORIGIN_GLOBAL = "__ACCESSGRAPH_CHECKOUT_SUPPORT_ORIGIN__"
 RETURNS_SUPPORT_PATH = "/returns-and-refunds.html"
+SHIPPING_INFORMATION_SUPPORT_PATH = "/shipping-information.html"
 DESK_LAMP_BASELINE_ALT = "Desk lamp with adjustable brass shade"
 DESK_LAMP_SPANISH_ALT = "Lámpara de escritorio con pantalla de latón ajustable"
 DESK_LAMP_IMAGE_ALT_CASES = {
@@ -1792,20 +1793,31 @@ def test_checkout_page_title_cases_update_only_target_routes():
   )
 
 
-def test_checkout_products_exposes_controlled_returns_support_link():
+def test_checkout_products_exposes_controlled_support_links():
   support_port = _find_free_port()
   support_origin = f"http://127.0.0.1:{support_port}"
   support_url = f"{support_origin}{RETURNS_SUPPORT_PATH}"
+  shipping_url = f"{support_origin}{SHIPPING_INFORMATION_SUPPORT_PATH}"
   support_server = _start_static_http(CHECKOUT_SUPPORT_TARGET_DIR, port=support_port)
   try:
     _wait_for_url(support_url, timeout_seconds=20)
+    _wait_for_url(shipping_url, timeout_seconds=20)
 
     async def run(page):
       link = page.locator('[data-testid="support-returns"]')
+      shipping_link = page.locator('[data-testid="support-shipping"]')
       page_origin = await page.evaluate("window.location.origin")
       href = await link.get_attribute("href")
 
       assert await page.locator("h1", has_text="Products").is_visible()
+      assert await page.get_by_role("heading", name="Shipping help").is_visible()
+      assert await shipping_link.is_visible()
+      assert ((await shipping_link.text_content()) or "").strip() == (
+        "Shipping information"
+      )
+      assert await shipping_link.get_attribute("aria-label") is None
+      assert await shipping_link.get_attribute("href") == shipping_url
+      assert await page.get_by_role("link", name="Shipping information").is_visible()
       assert await link.is_visible()
       assert ((await link.text_content()) or "").strip() == "Returns and refunds"
       assert await link.get_attribute("aria-label") is None
@@ -1818,6 +1830,15 @@ def test_checkout_products_exposes_controlled_returns_support_link():
       assert await page.title() == "Cart | Brightlane Checkout"
       assert await page.locator("h1", has_text="Cart").is_visible()
       await page.get_by_role("link", name="Products").click()
+      await page.wait_for_url("**/products")
+
+      await shipping_link.click()
+      await page.wait_for_url(shipping_url)
+      assert await page.title() == "Shipping information"
+      assert await page.locator("h1", has_text="Shipping information").is_visible()
+      assert "shipping options" in ((await page.locator("main").inner_text()) or "")
+
+      await page.go_back()
       await page.wait_for_url("**/products")
 
       await link.click()
@@ -1853,7 +1874,7 @@ def test_checkout_external_link_text_case_updates_support_label_only():
       assert ((await link.text_content()) or "").strip() == expected_label
       assert await link.get_attribute("aria-label") is None
       assert await link.get_attribute("href") == support_url
-      assert await page.get_by_role("link", name=expected_label).is_visible()
+      assert f'link "{expected_label}"' in await link.aria_snapshot()
 
       await link.click()
       await page.wait_for_url(support_url)
@@ -2390,6 +2411,9 @@ def test_checkout_products_language_switch_updates_copy_and_root_lang():
     assert await page.get_by_role("button", name="English").is_visible()
     assert await page.get_by_role("button", name="Spanish").is_visible()
     assert "Support" in route_text
+    assert "Shipping help" in route_text
+    assert "Learn about delivery times and available shipping options." in route_text
+    assert "Shipping information" in route_text
     assert "Returns and refunds" in route_text
     assert "Demo checkout experience" in (
       (await page.locator(".app-footer").inner_text()) or ""
@@ -2428,6 +2452,12 @@ def test_checkout_products_language_switch_updates_copy_and_root_lang():
     assert await page.get_by_role("button", name="Inglés").is_visible()
     assert await page.get_by_role("button", name="Español").is_visible()
     assert "Ayuda" in route_text
+    assert "Ayuda con el envío" in route_text
+    assert (
+      "Consulta los plazos de entrega y las opciones de envío disponibles."
+      in route_text
+    )
+    assert "Información de envío" in route_text
     assert "Devoluciones y reembolsos" in route_text
     assert "Experiencia de compra de demostración" in (
       (await page.locator(".app-footer").inner_text()) or ""
