@@ -236,6 +236,99 @@
       "validation_approach": "Run the Checkout co-sem-088 focused acquisition through Address to Payment, inspect form-control evidence on the Payment state, build form-label-mismatch candidates, and match the Card number control candidate with id payment-cardNumber, name cardNumber, autocomplete cc-number, and label containing Street address."
     },
     {
+      "variant_id": "co-sem-107",
+      "seeded_behavior": "On the Address route, keep the Country/region native select in place with unchanged name, options, selected value, autocomplete, validation, required state, value handling, submission, and Review persistence, but change its visible label text to State while the separate State input remains correctly labelled State.",
+      "expected_candidate": {
+        "candidate_type": "form-label-mismatch",
+        "selection_reason": "form_control_with_label_and_context_evidence",
+        "type": "form-label-mismatch",
+        "tag": "select",
+        "label": "State",
+        "autocomplete": "country-name"
+      },
+      "baseline_behavior": "On the Address route, the Country/region native select uses name country, autocomplete country-name, and country options; the separate State input is labelled State, uses name state, and autocomplete address-level1.",
+      "risk_subjectivity": "low",
+      "profile": "checkout-co-sem-107",
+      "expected_human_judgment": "violation",
+      "graph_context_needed": "not_required",
+      "expected_evidence": {
+        "bucket": "form_controls",
+        "control": {
+          "name": "country"
+        },
+        "attributes": {
+          "tag": "select",
+          "autocomplete": "country-name",
+          "required": true,
+          "has_value": true
+        },
+        "primary_evidence_key": "form_control",
+        "candidate_evidence": {
+          "supporting": {
+            "form_label_context_v1": {
+              "schema_version": "form_label_context_v1",
+              "control": {
+                "tag": "select",
+                "name": "country",
+                "autocomplete": "country-name",
+                "required": true,
+                "value_state": "filled"
+              },
+              "field_purpose_evidence": {
+                "name": "country",
+                "autocomplete": "country-name"
+              },
+              "labeling": {
+                "label_sources": [
+                  {
+                    "relationship_type": "labels",
+                    "method": "for",
+                    "text_segments": [
+                      "State"
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "context": {
+          "route": "/checkout/address",
+          "document_title": "Shipping address | Brightlane Checkout",
+          "form_context": "Shipping details form.",
+          "purpose_evidence": "The mutated native select keeps name country, autocomplete country-name, a filled country value, and the United States, Canada, and Germany options while its label says State; the separate input with name state and autocomplete address-level1 also remains correctly labelled State."
+        }
+      },
+      "app": "checkout-flow",
+      "workflow_state": "CO-S003 /checkout/address Shipping address",
+      "mutation_targets": [
+        {
+          "subject": "checkout.address.country",
+          "mutation_property": "label_text"
+        }
+      ],
+      "candidate_type": "form-label-mismatch",
+      "expected_state": {
+        "benchmark_state_ids": [
+          "CO-S003"
+        ],
+        "routes": [
+          "/checkout/address"
+        ]
+      },
+      "wcag_wai_basis": [
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/headings-and-labels",
+          "criterion": "2.4.6 Headings and Labels"
+        },
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships",
+          "criterion": "1.3.1 Info and Relationships"
+        }
+      ],
+      "validation_approach": "Run the Checkout co-sem-107 focused acquisition to Address, inspect neutral form-control evidence on CO-S003, build form-label-mismatch candidates, and recover only the native select with name country, autocomplete country-name, a filled value, and an associated label source containing the exact State text segment. The selector-free expectation must reject the clean Country/region select, near-substring label segments, and the genuine State input."
+    },
+    {
       "variant_id": "co-sem-109",
       "seeded_behavior": "On the Address route, keep the City control in place with unchanged id, name, type, autocomplete, validation, value handling, required state, and focus order, but change its visible label text to State while the separate State control remains correctly labelled State.",
       "expected_candidate": {

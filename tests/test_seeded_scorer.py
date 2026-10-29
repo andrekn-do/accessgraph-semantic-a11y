@@ -1295,6 +1295,134 @@ def test_cardholder_visible_label_recovery_distinguishes_semantic_controls(tmp_p
       ] == ["cand_payment_cardholder"]
 
 
+def test_country_label_recovery_distinguishes_country_from_state_semantics(tmp_path):
+  scenarios = {
+    "clean_country": {
+      "country_label": "Country/regionRequired",
+      "country_text_segments": ["Country/region", "Required"],
+      "candidate_control": "country",
+      "include_unrelated_state_text": False,
+      "expected_status": "candidate_missing",
+    },
+    "real_state": {
+      "country_label": "Country/regionRequired",
+      "country_text_segments": ["Country/region", "Required"],
+      "candidate_control": "state",
+      "include_unrelated_state_text": False,
+      "expected_status": "candidate_missing",
+    },
+    "synthetic_filled_state": {
+      "country_label": "Country/regionRequired",
+      "country_text_segments": ["Country/region", "Required"],
+      "candidate_control": "state",
+      "state_has_value": True,
+      "include_unrelated_state_text": False,
+      "expected_status": "candidate_missing",
+    },
+    "unrelated_state_text": {
+      "country_label": "Country/regionRequired",
+      "country_text_segments": ["Country/region", "Required"],
+      "candidate_control": "country",
+      "include_unrelated_state_text": True,
+      "expected_status": "candidate_missing",
+    },
+    "country_united_states_label": {
+      "country_label": "United StatesRequired",
+      "country_text_segments": ["United States", "Required"],
+      "candidate_control": "country",
+      "include_unrelated_state_text": False,
+      "expected_status": "candidate_missing",
+    },
+    "country_state_province_label": {
+      "country_label": "State/ProvinceRequired",
+      "country_text_segments": ["State/Province", "Required"],
+      "candidate_control": "country",
+      "include_unrelated_state_text": False,
+      "expected_status": "candidate_missing",
+    },
+    "country_statement_label": {
+      "country_label": "StatementRequired",
+      "country_text_segments": ["Statement", "Required"],
+      "candidate_control": "country",
+      "include_unrelated_state_text": False,
+      "expected_status": "candidate_missing",
+    },
+    "country_country_state_label": {
+      "country_label": "Country StateRequired",
+      "country_text_segments": ["Country State", "Required"],
+      "candidate_control": "country",
+      "include_unrelated_state_text": False,
+      "expected_status": "candidate_missing",
+    },
+    "seeded_country_accessible_name_variant": {
+      "country_label": "StateRequired",
+      "country_accessible_name": "State/ProvinceRequired",
+      "country_text_segments": ["State", "Required"],
+      "candidate_control": "country",
+      "include_unrelated_state_text": False,
+      "expected_status": "recovered_to_candidate",
+    },
+    "seeded_country_compact": {
+      "country_label": "StateRequired",
+      "country_text_segments": ["State", "Required"],
+      "candidate_control": "country",
+      "include_unrelated_state_text": False,
+      "expected_status": "recovered_to_candidate",
+    },
+    "seeded_country_spaced": {
+      "country_label": "State Required",
+      "country_text_segments": ["State", "Required"],
+      "candidate_control": "country",
+      "include_unrelated_state_text": False,
+      "expected_status": "recovered_to_candidate",
+    },
+    "seeded_country_uppercase_marker": {
+      "country_label": "State REQUIRED",
+      "country_text_segments": ["State", "Required"],
+      "candidate_control": "country",
+      "include_unrelated_state_text": False,
+      "expected_status": "recovered_to_candidate",
+    },
+  }
+  registry_path = (
+    Path(__file__).resolve().parents[1]
+    / "benchmarks"
+    / "registry"
+    / "benchmark-case-registry.json"
+  )
+
+  for scenario, values in scenarios.items():
+    run_dir = _write_country_label_run(
+      tmp_path / scenario,
+      country_label=values["country_label"],
+      country_accessible_name=values.get("country_accessible_name"),
+      country_text_segments=values["country_text_segments"],
+      candidate_control=values["candidate_control"],
+      state_has_value=values.get("state_has_value", False),
+      include_unrelated_state_text=values["include_unrelated_state_text"],
+    )
+    result = score_seeded_experiment(
+      SeededScorerOptions(
+        run_dir=run_dir,
+        config_id="checkout-co-sem-107",
+        registry_path=registry_path,
+        score_run_id=f"score_{scenario}",
+      ),
+      generated_at=datetime(2026, 5, 20, tzinfo=timezone.utc),
+    )
+
+    expected_recovered = int(values["expected_status"] == "recovered_to_candidate")
+    assert result.summary["counts"]["expected_seeds"] == 1
+    assert result.summary["counts"]["recovered_seeds"] == expected_recovered
+    seed_result = result.summary["results"][0]
+    assert seed_result["status"] == values["expected_status"]
+    if expected_recovered:
+      assert [
+        candidate["candidate_id"]
+        for candidate in seed_result["matched_candidates"]
+      ] == ["cand_country"]
+
+
 def test_widget_tab_swap_recovery_rejects_clean_labels(tmp_path):
   result = _score_widget_tab_swap(
     tmp_path,
@@ -3100,6 +3228,142 @@ def _write_cardholder_label_run(
           "primary": {
             "form_control": form_controls[candidate_test_id],
           }
+        },
+      }
+    ],
+  )
+  return run_dir
+
+
+def _write_country_label_run(
+  tmp_path: Path,
+  *,
+  country_label: str,
+  country_accessible_name: str | None,
+  country_text_segments: list[str],
+  candidate_control: str,
+  state_has_value: bool,
+  include_unrelated_state_text: bool,
+) -> Path:
+  run_dir = tmp_path / "country-label-run"
+  state_dir = run_dir / "states" / "state_0000"
+  state_dir.mkdir(parents=True)
+  controls = {
+    "country": {
+      "element_id": "e_country",
+      "tag": "select",
+      "selector": "select#address-country",
+      "id": "address-country",
+      "name": "country",
+      "label": country_label,
+      "accessible_name": country_accessible_name or country_label,
+      "autocomplete": "country-name",
+      "required": True,
+      "has_value": True,
+    },
+    "state": {
+      "element_id": "e_state",
+      "tag": "input",
+      "selector": "input#address-state",
+      "id": "address-state",
+      "name": "state",
+      "label": "StateRequired",
+      "accessible_name": "StateRequired",
+      "type": "text",
+      "autocomplete": "address-level1",
+      "required": True,
+      "has_value": state_has_value,
+    },
+  }
+  text_segments = {
+    "country": country_text_segments,
+    "state": ["State", "Required"],
+  }
+  payload = {
+    "schema_version": "1",
+    "state_id": "state_0000",
+    "state_context": {"route": "/checkout/address"},
+    "page": {
+      "url": "https://example.test/checkout/address",
+      "title": "Shipping address | Brightlane Checkout",
+    },
+    "form_controls": list(controls.values()),
+  }
+  if include_unrelated_state_text:
+    payload["referenced_elements"] = [
+      {
+        "element_id": "e_unrelated_state_text",
+        "tag": "p",
+        "selector": "p#unrelated-state-text",
+        "text": "State",
+        "accessible_name": "State",
+      }
+    ]
+  state_dir.joinpath("accessibility_context.json").write_text(
+    json.dumps(payload),
+    encoding="utf-8",
+  )
+  state_dir.joinpath("metadata.json").write_text(
+    json.dumps(
+      {
+        "state_id": "state_0000",
+        "url": "https://example.test/checkout/address",
+        "route": "/checkout/address",
+        "title": "Shipping address | Brightlane Checkout",
+        "focused_acquisition": {
+          "benchmark_state_id": "CO-S003",
+          "focused_state_name": "address",
+        },
+      }
+    ),
+    encoding="utf-8",
+  )
+  run_dir.joinpath("graph.json").write_text(
+    json.dumps({"states": ["state_0000"]}),
+    encoding="utf-8",
+  )
+  run_dir.joinpath("transitions.json").write_text("[]", encoding="utf-8")
+
+  control = controls[candidate_control]
+  context_control = {
+    "tag": control["tag"],
+    "name": control["name"],
+    "autocomplete": control["autocomplete"],
+    "required": control["required"],
+    "value_state": "filled" if control["has_value"] else "empty",
+  }
+  _write_candidate_records(
+    run_dir,
+    [
+      {
+        "candidate_id": f"cand_{candidate_control}",
+        "candidate_type": "form-label-mismatch",
+        "state_id": "state_0000",
+        "state_context": {
+          "url": "https://example.test/checkout/address",
+          "route": "/checkout/address",
+        },
+        "evidence": {
+          "primary": {"form_control": control},
+          "supporting": {
+            "form_label_context_v1": {
+              "schema_version": "form_label_context_v1",
+              "control": context_control,
+              "field_purpose_evidence": {
+                "name": control["name"],
+                "autocomplete": control["autocomplete"],
+              },
+              "labeling": {
+                "label_sources": [
+                  {
+                    "relationship_type": "labels",
+                    "method": "for",
+                    "text_segments": text_segments[candidate_control],
+                  }
+                ]
+              },
+            }
+          },
         },
       }
     ],

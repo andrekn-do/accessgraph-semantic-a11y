@@ -201,6 +201,9 @@ ADDRESS_FORM_LABEL_SEEDED_CASES = {
   "checkout-co-sem-087": {
     "address-email": "Full name",
   },
+  "checkout-co-sem-107": {
+    "address-country": "State",
+  },
   "checkout-co-sem-109": {
     "address-city": "State",
   },
@@ -1156,6 +1159,24 @@ def test_checkout_form_label_cases_update_only_the_target_address_label():
     assert await state.get_attribute("autocomplete") == "address-level1"
     assert await state.get_attribute("required") == ""
     assert 'textbox "State Required"' in await state.aria_snapshot()
+
+    country = page.locator('[data-testid="address-country"]')
+    assert await country.evaluate("node => node.tagName.toLowerCase()") == "select"
+    assert await country.get_attribute("id") == "address-country"
+    assert await country.get_attribute("name") == "country"
+    assert await country.get_attribute("autocomplete") == "country-name"
+    assert await country.get_attribute("required") == ""
+    assert await country.get_attribute("aria-label") is None
+    assert (
+      f'combobox "{expected["address-country"]} Required"'
+      in await country.aria_snapshot()
+    )
+    assert await country.input_value() == "United States"
+    assert await country.locator("option").all_text_contents() == [
+      "United States",
+      "Canada",
+      "Germany",
+    ]
     assert await page.locator('[data-testid="continue-to-payment"]').is_visible()
 
   for profile in ADDRESS_FORM_LABEL_BASELINE_PROFILES:
@@ -1454,6 +1475,45 @@ def test_checkout_selected_country_persists_to_review():
     )
 
   asyncio.run(_with_checkout_page(run))
+
+
+def test_checkout_country_label_case_preserves_country_behavior_to_review():
+  async def run(page):
+    await _complete_checkout_to_address(page)
+
+    country = page.locator('[data-testid="address-country"]')
+    assert await _label_text_for_testid(page, "address-country") == "State"
+    assert 'combobox "State Required"' in await country.aria_snapshot()
+    assert await country.get_attribute("name") == "country"
+    assert await country.get_attribute("autocomplete") == "country-name"
+    assert await country.locator("option").all_text_contents() == [
+      "United States",
+      "Canada",
+      "Germany",
+    ]
+
+    state = page.locator('[data-testid="address-state"]')
+    assert await _label_text_for_testid(page, "address-state") == "State"
+    assert await state.get_attribute("name") == "state"
+    assert await state.get_attribute("autocomplete") == "address-level1"
+
+    await country.select_option(label="Germany")
+    await _fill_testid_values(page, VALID_ADDRESS_VALUES)
+    await page.locator('[data-testid="continue-to-payment"]').click()
+    await page.wait_for_url("**/checkout/payment")
+    await _fill_testid_values(page, VALID_PAYMENT_VALUES)
+    await page.locator('[data-testid="continue-to-review"]').click()
+    await page.wait_for_url("**/checkout/review")
+    assert (
+      (
+        await page.locator(
+          '[data-testid="review-shipping-country"]'
+        ).text_content()
+      )
+      or ""
+    ).strip() == "Germany"
+
+  asyncio.run(_with_checkout_page(run, profile="checkout-co-sem-107"))
 
 
 def test_checkout_page_title_cases_update_only_target_routes():

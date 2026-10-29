@@ -614,6 +614,15 @@ IMPLEMENTED_DATASET_CASES = {
     },
     "product_effects": {},
   },
+  "checkout-co-sem-107": {
+    "seed_ids": ["co-sem-107"],
+    "form_label_effects": {
+      "formLabelTextOverrides": {
+        "checkout.address.country": "State",
+      }
+    },
+    "product_effects": {},
+  },
   "checkout-co-sem-109": {
     "seed_ids": ["co-sem-109"],
     "form_label_effects": {
@@ -1571,6 +1580,83 @@ def test_registry_describes_city_labelled_as_state_case():
   }
   assert expected_evidence["attribute_contains"] == {"label": "State"}
   assert "address-state" in expected_evidence["context"]["purpose_evidence"]
+
+
+def test_registry_describes_country_select_labelled_as_state_case():
+  registry = _read_json(REGISTRY)
+  configurations = {
+    configuration["configuration_id"]: configuration
+    for configuration in registry["seeded_configurations"]
+  }
+  variants = {variant["variant_id"]: variant for variant in registry["variants"]}
+
+  variant = variants["co-sem-107"]
+  expected_evidence = variant["expected_evidence"]
+
+  assert configurations["checkout-co-sem-107"]["status"] == "implemented"
+  assert configurations["checkout-co-sem-107"]["seed_ids"] == ["co-sem-107"]
+  assert variant["profile"] == "checkout-co-sem-107"
+  assert variant["candidate_type"] == "form-label-mismatch"
+  assert variant["expected_state"] == {
+    "benchmark_state_ids": ["CO-S003"],
+    "routes": ["/checkout/address"],
+  }
+  assert variant["graph_context_needed"] == "not_required"
+  assert variant["mutation_targets"] == [
+    {
+      "subject": "checkout.address.country",
+      "mutation_property": "label_text",
+    }
+  ]
+  assert variant["expected_candidate"] == {
+    "candidate_type": "form-label-mismatch",
+    "selection_reason": "form_control_with_label_and_context_evidence",
+    "type": "form-label-mismatch",
+    "tag": "select",
+    "label": "State",
+    "autocomplete": "country-name",
+  }
+  assert "selector_hint" not in expected_evidence
+  assert expected_evidence["bucket"] == "form_controls"
+  assert expected_evidence["control"] == {"name": "country"}
+  assert expected_evidence["attributes"] == {
+    "tag": "select",
+    "autocomplete": "country-name",
+    "required": True,
+    "has_value": True,
+  }
+  assert "attribute_contains" not in expected_evidence
+  assert expected_evidence["candidate_evidence"] == {
+    "supporting": {
+      "form_label_context_v1": {
+        "schema_version": "form_label_context_v1",
+        "control": {
+          "tag": "select",
+          "name": "country",
+          "autocomplete": "country-name",
+          "required": True,
+          "value_state": "filled",
+        },
+        "field_purpose_evidence": {
+          "name": "country",
+          "autocomplete": "country-name",
+        },
+        "labeling": {
+          "label_sources": [
+            {
+              "relationship_type": "labels",
+              "method": "for",
+              "text_segments": ["State"],
+            }
+          ]
+        },
+      }
+    }
+  }
+  assert "United States" in expected_evidence["context"]["purpose_evidence"]
+  assert "address-level1" in expected_evidence["context"]["purpose_evidence"]
+  assert "co-sem-126" not in variants
+  assert "checkout-co-sem-126" not in configurations
 
 
 def test_registry_describes_cardholder_accessible_name_case():
