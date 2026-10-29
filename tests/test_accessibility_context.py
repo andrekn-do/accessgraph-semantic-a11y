@@ -729,3 +729,85 @@ def test_extract_accessibility_context_emits_relationships_without_form_value_le
     assert "Transcript text sample" in video["nearby_transcript_text"]
 
   asyncio.run(_with_chromium(run))
+
+
+def test_extract_accessibility_context_preserves_label_text_segments(tmp_path):
+  async def run(browser):
+    page = await browser.new_page()
+    try:
+      await page.set_content(
+        """
+        <!doctype html>
+        <html lang="en">
+          <head><title>Label segment evidence</title></head>
+          <body>
+            <main>
+              <h1>Label segments</h1>
+              <form>
+                <label for="adjacent"><span>State</span><span>Required</span></label>
+                <input id="adjacent" name="adjacent" required>
+
+                <label for="spaced"><span>State</span> <span>Required</span></label>
+                <input id="spaced" name="spaced" required>
+
+                <label for="direct">State <span>Required</span></label>
+                <input id="direct" name="direct" required>
+
+                <label for="uppercase"><span>State</span><span>REQUIRED</span></label>
+                <input id="uppercase" name="uppercase" required>
+
+                <label for="country"><span>Country/region</span><span>Required</span></label>
+                <select id="country" name="country" autocomplete="country-name" required>
+                  <option>United States</option>
+                  <option>Canada</option>
+                  <option>Germany</option>
+                </select>
+              </form>
+            </main>
+          </body>
+        </html>
+        """,
+        wait_until="domcontentloaded",
+      )
+
+      payload = await extract_accessibility_context(
+        page,
+        state_id="state_0000",
+        screenshot_path=tmp_path / "screenshot.png",
+      )
+    finally:
+      await page.close()
+
+    controls_by_id = {
+      control["id"]: control
+      for control in payload["form_controls"]
+    }
+    references_by_id = {
+      reference["element_id"]: reference
+      for reference in payload["referenced_elements"]
+    }
+
+    def label_reference(control_id):
+      target_id = controls_by_id[control_id]["element_id"]
+      relationship = next(
+        item
+        for item in payload["relationships"]
+        if item["type"] == "labels"
+        and item["method"] == "for"
+        and item["to_element_id"] == target_id
+      )
+      return references_by_id[relationship["from_element_id"]]
+
+    assert label_reference("adjacent")["text_segments"] == ["State", "Required"]
+    assert label_reference("spaced")["text_segments"] == ["State", "Required"]
+    assert label_reference("direct")["text_segments"] == ["State", "Required"]
+    assert label_reference("uppercase")["text_segments"] == ["State", "REQUIRED"]
+    assert label_reference("country")["text_segments"] == [
+      "Country/region",
+      "Required",
+    ]
+
+    assert label_reference("adjacent")["text"] == "StateRequired"
+    assert label_reference("spaced")["text"] == "State Required"
+
+  asyncio.run(_with_chromium(run))

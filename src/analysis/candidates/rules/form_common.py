@@ -613,7 +613,7 @@ def _relationships_for_control(state: RunState, control_id: str) -> list[dict[st
 
 
 def _compact_reference(ref: dict[str, Any], *, relationship: dict[str, object]) -> dict[str, object]:
-  return {
+  compacted: dict[str, object] = {
     "element_id": str(ref.get("element_id") or ""),
     "tag": str(ref.get("tag") or ""),
     "role": ref.get("role"),
@@ -625,6 +625,14 @@ def _compact_reference(ref: dict[str, Any], *, relationship: dict[str, object]) 
     "method": relationship.get("method"),
     "bounding_box": ref.get("bounding_box") if isinstance(ref.get("bounding_box"), dict) else {},
   }
+  text_segments = ref.get("text_segments")
+  if isinstance(text_segments, list):
+    compacted["text_segments"] = [
+      str(segment)
+      for segment in text_segments
+      if str(segment)
+    ]
+  return compacted
 
 
 def _parent_form(control: dict[str, Any], forms_by_id: dict[str, dict[str, Any]]) -> dict[str, object]:
@@ -697,8 +705,9 @@ def _dedupe_texts(values: list[object]) -> list[str]:
 
 
 def _label_sources(labels: list[dict[str, object]]) -> list[dict[str, object]]:
-  return [
-    {
+  sources: list[dict[str, object]] = []
+  for label in labels:
+    source: dict[str, object] = {
       "element_id": str(label.get("element_id") or ""),
       "selector": str(label.get("selector") or ""),
       "text": str(label.get("text") or ""),
@@ -706,8 +715,11 @@ def _label_sources(labels: list[dict[str, object]]) -> list[dict[str, object]]:
       "relationship_type": label.get("relationship_type"),
       "method": label.get("method"),
     }
-    for label in labels
-  ]
+    text_segments = label.get("text_segments")
+    if isinstance(text_segments, list):
+      source["text_segments"] = text_segments
+    sources.append(source)
+  return sources
 
 
 def _contains_normalized(*, haystack: str, needle: str) -> bool | None:

@@ -1066,6 +1066,7 @@ def test_country_select_is_ready_for_label_and_autocomplete_candidates(tmp_path)
       '<span class="required-marker">Required</span></label>'
     ),
   )
+  country_label["text_segments"] = ["Country/region", "Required"]
   country_control = _element(
     "e_country",
     tag="select",
@@ -1157,6 +1158,17 @@ def test_country_select_is_ready_for_label_and_autocomplete_candidates(tmp_path)
   ]["form_label_context_v1"]
   assert form_context["control"]["tag"] == "select"
   assert form_context["labeling"]["visible_label"] == "Country/regionRequired"
+  assert form_context["labeling"]["label_sources"] == [
+    {
+      "element_id": "e_country_label",
+      "selector": 'label[for="address-country"]',
+      "text": "Country/regionRequired",
+      "text_segments": ["Country/region", "Required"],
+      "reference_type": None,
+      "relationship_type": "labels",
+      "method": "for",
+    }
+  ]
 
   autocomplete_context = candidates_by_type["autocomplete-purpose-mismatch"][
     "evidence"

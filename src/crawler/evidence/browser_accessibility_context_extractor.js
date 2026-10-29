@@ -128,6 +128,19 @@
     scrubValueBearingFields(clone);
     return textOf(clone.innerText || clone.textContent || '');
   };
+  const labelTextSegments = (label) => {
+    const segments = [];
+    for (const node of Array.from(label.childNodes)) {
+      let segment = '';
+      if (node.nodeType === Node.TEXT_NODE) {
+        segment = textOf(node.textContent || '');
+      } else if (node.nodeType === Node.ELEMENT_NODE) {
+        segment = safeNodeText(node);
+      }
+      if (segment) segments.push(segment);
+    }
+    return segments;
+  };
   const visibleContextText = (el) => {
     if (!el) return '';
     const clone = el.cloneNode(true);
@@ -479,6 +492,10 @@
       ...baseElement(el, 'referenced'),
       reference_type: referenceType
     };
+    if (tagOf(el) === 'label') {
+      const textSegments = labelTextSegments(el);
+      if (textSegments.length) item.text_segments = textSegments;
+    }
     referencedById.set(item.element_id, item);
     return item;
   };
