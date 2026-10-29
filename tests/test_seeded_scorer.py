@@ -1423,6 +1423,105 @@ def test_country_label_recovery_distinguishes_country_from_state_semantics(tmp_p
       ] == ["cand_country"]
 
 
+def test_country_autocomplete_recovery_distinguishes_country_from_state_semantics(
+  tmp_path,
+):
+  scenarios = {
+    "clean_country": {
+      "country_autocomplete": "country-name",
+      "country_text_segments": ["Country/region", "Required"],
+      "candidate_control": "country",
+      "expected_status": "evidence_missing",
+    },
+    "real_state": {
+      "country_autocomplete": "address-level1",
+      "country_text_segments": ["Country/region", "Required"],
+      "candidate_control": "state",
+      "expected_status": "candidate_missing",
+    },
+    "synthetic_filled_state": {
+      "country_autocomplete": "address-level1",
+      "country_text_segments": ["Country/region", "Required"],
+      "candidate_control": "state",
+      "state_has_value": True,
+      "expected_status": "candidate_missing",
+    },
+    "other_address_level1_field": {
+      "country_autocomplete": "address-level1",
+      "country_text_segments": ["Country/region", "Required"],
+      "candidate_control": "city",
+      "expected_status": "candidate_missing",
+    },
+    "country_label_only": {
+      "country_autocomplete": "address-level1",
+      "country_text_segments": ["Country", "Required"],
+      "candidate_control": "country",
+      "expected_status": "candidate_missing",
+    },
+    "region_label_only": {
+      "country_autocomplete": "address-level1",
+      "country_text_segments": ["Region", "Required"],
+      "candidate_control": "country",
+      "expected_status": "candidate_missing",
+    },
+    "country_region_without_slash": {
+      "country_autocomplete": "address-level1",
+      "country_text_segments": ["Country region", "Required"],
+      "candidate_control": "country",
+      "expected_status": "candidate_missing",
+    },
+    "country_region_code": {
+      "country_autocomplete": "address-level1",
+      "country_text_segments": ["Country/region code", "Required"],
+      "candidate_control": "country",
+      "expected_status": "candidate_missing",
+    },
+    "seeded_country": {
+      "country_autocomplete": "address-level1",
+      "country_text_segments": ["Country/region", "Required"],
+      "candidate_control": "country",
+      "expected_status": "recovered_to_candidate",
+    },
+  }
+  registry_path = (
+    Path(__file__).resolve().parents[1]
+    / "benchmarks"
+    / "registry"
+    / "benchmark-case-registry.json"
+  )
+
+  for scenario, values in scenarios.items():
+    run_dir = _write_country_autocomplete_run(
+      tmp_path / scenario,
+      country_autocomplete=values["country_autocomplete"],
+      country_text_segments=values["country_text_segments"],
+      candidate_control=values["candidate_control"],
+      state_has_value=values.get("state_has_value", False),
+    )
+    result = score_seeded_experiment(
+      SeededScorerOptions(
+        run_dir=run_dir,
+        config_id="checkout-co-sem-126",
+        registry_path=registry_path,
+        score_run_id=f"score_{scenario}",
+      ),
+      generated_at=datetime(2026, 10, 29, tzinfo=timezone.utc),
+    )
+
+    expected_recovered = int(
+      values["expected_status"] == "recovered_to_candidate"
+    )
+    assert result.summary["counts"]["expected_seeds"] == 1
+    assert result.summary["counts"]["recovered_seeds"] == expected_recovered
+    seed_result = result.summary["results"][0]
+    assert seed_result["status"] == values["expected_status"]
+    if expected_recovered:
+      assert [
+        candidate["candidate_id"]
+        for candidate in seed_result["matched_candidates"]
+      ] == ["cand_country"]
+
+
 def test_widget_tab_swap_recovery_rejects_clean_labels(tmp_path):
   result = _score_widget_tab_swap(
     tmp_path,
@@ -3361,6 +3460,159 @@ def _write_country_label_run(
                     "text_segments": text_segments[candidate_control],
                   }
                 ]
+              },
+            }
+          },
+        },
+      }
+    ],
+  )
+  return run_dir
+
+
+def _write_country_autocomplete_run(
+  tmp_path: Path,
+  *,
+  country_autocomplete: str,
+  country_text_segments: list[str],
+  candidate_control: str,
+  state_has_value: bool,
+) -> Path:
+  run_dir = tmp_path / "country-autocomplete-run"
+  state_dir = run_dir / "states" / "state_0000"
+  state_dir.mkdir(parents=True)
+  country_label = "".join(country_text_segments)
+  controls = {
+    "country": {
+      "element_id": "e_country",
+      "tag": "select",
+      "selector": "select#synthetic-country",
+      "id": "synthetic-country",
+      "name": "country",
+      "label": country_label,
+      "accessible_name": country_label,
+      "autocomplete": country_autocomplete,
+      "required": True,
+      "has_value": True,
+    },
+    "state": {
+      "element_id": "e_state",
+      "tag": "input",
+      "selector": "input#synthetic-state",
+      "id": "synthetic-state",
+      "name": "state",
+      "label": "StateRequired",
+      "accessible_name": "StateRequired",
+      "type": "text",
+      "autocomplete": "address-level1",
+      "required": True,
+      "has_value": state_has_value,
+    },
+    "city": {
+      "element_id": "e_city",
+      "tag": "input",
+      "selector": "input#synthetic-city",
+      "id": "synthetic-city",
+      "name": "city",
+      "label": "CityRequired",
+      "accessible_name": "CityRequired",
+      "type": "text",
+      "autocomplete": "address-level1",
+      "required": True,
+      "has_value": True,
+    },
+  }
+  label_segments = {
+    "country": country_text_segments,
+    "state": ["State", "Required"],
+    "city": ["City", "Required"],
+  }
+  payload = {
+    "schema_version": "1",
+    "state_id": "state_0000",
+    "state_context": {"route": "/checkout/address"},
+    "page": {
+      "url": "https://example.test/checkout/address",
+      "title": "Shipping address | Brightlane Checkout",
+    },
+    "form_controls": list(controls.values()),
+  }
+  state_dir.joinpath("accessibility_context.json").write_text(
+    json.dumps(payload),
+    encoding="utf-8",
+  )
+  state_dir.joinpath("metadata.json").write_text(
+    json.dumps(
+      {
+        "state_id": "state_0000",
+        "url": "https://example.test/checkout/address",
+        "route": "/checkout/address",
+        "title": "Shipping address | Brightlane Checkout",
+        "focused_acquisition": {
+          "benchmark_state_id": "CO-S003",
+          "focused_state_name": "address",
+        },
+      }
+    ),
+    encoding="utf-8",
+  )
+  run_dir.joinpath("graph.json").write_text(
+    json.dumps({"states": ["state_0000"]}),
+    encoding="utf-8",
+  )
+  run_dir.joinpath("transitions.json").write_text("[]", encoding="utf-8")
+
+  control = controls[candidate_control]
+  autocomplete_purposes = {
+    "address-level1": ("address administrative level 1", "address"),
+    "country-name": ("country name", "address"),
+  }
+  recognized_purpose, token_category = autocomplete_purposes[
+    control["autocomplete"]
+  ]
+  _write_candidate_records(
+    run_dir,
+    [
+      {
+        "candidate_id": f"cand_{candidate_control}",
+        "candidate_type": "autocomplete-purpose-mismatch",
+        "state_id": "state_0000",
+        "state_context": {
+          "url": "https://example.test/checkout/address",
+          "route": "/checkout/address",
+        },
+        "evidence": {
+          "primary": {"form_control": control},
+          "supporting": {
+            "autocomplete_purpose_context_v1": {
+              "schema_version": "autocomplete_purpose_context_v1",
+              "control": {
+                "tag": control["tag"],
+                "name": control["name"],
+                "autocomplete": control["autocomplete"],
+                "required": control["required"],
+                "value_state": "filled" if control["has_value"] else "empty",
+              },
+              "labeling": {
+                "label_sources": [
+                  {
+                    "relationship_type": "labels",
+                    "method": "for",
+                    "text_segments": label_segments[candidate_control],
+                  }
+                ]
+              },
+              "field_purpose_evidence": {"name": control["name"]},
+              "autocomplete_evidence": {
+                "raw_value": control["autocomplete"],
+                "tokens": [control["autocomplete"]],
+                "section_tokens": [],
+                "context_tokens": [],
+                "purpose_token": control["autocomplete"],
+                "recognized_purpose": recognized_purpose,
+                "token_category": token_category,
+                "is_known_token": True,
+                "unknown_tokens": [],
               },
             }
           },

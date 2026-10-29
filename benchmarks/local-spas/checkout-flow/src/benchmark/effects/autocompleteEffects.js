@@ -19,6 +19,9 @@ const AUTOCOMPLETE_VALUE_OVERRIDES_BY_SEED = Object.freeze({
   [CHECKOUT_BENCHMARK_SEEDS.addressStateAutocompleteCity]: Object.freeze({
     [CHECKOUT_AUTOCOMPLETE_TARGETS.addressState]: "address-level2",
   }),
+  [CHECKOUT_BENCHMARK_SEEDS.addressCountryAutocompleteState]: Object.freeze({
+    [CHECKOUT_AUTOCOMPLETE_TARGETS.addressCountry]: "address-level1",
+  }),
   [CHECKOUT_BENCHMARK_SEEDS.streetAutocompleteEmail]: Object.freeze({
     [CHECKOUT_AUTOCOMPLETE_TARGETS.addressStreet]: "email",
   }),

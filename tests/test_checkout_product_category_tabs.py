@@ -100,6 +100,7 @@ AUTOCOMPLETE_TARGET_PROFILE_CASES = (
   ("checkout-co-sem-122", {"address-city": "address-level1"}),
   ("checkout-co-sem-123", {"address-state": "address-level2"}),
   ("checkout-co-sem-124", {"address-street": "billing street-address"}),
+  ("checkout-co-sem-126", {"address-country": "address-level1"}),
 )
 AUTOCOMPLETE_PAYMENT_BASELINE_PROFILES = (
   None,
@@ -1514,6 +1515,54 @@ def test_checkout_country_label_case_preserves_country_behavior_to_review():
     ).strip() == "Germany"
 
   asyncio.run(_with_checkout_page(run, profile="checkout-co-sem-107"))
+
+
+def test_checkout_country_autocomplete_case_preserves_country_behavior_to_review():
+  async def run(page):
+    await _complete_checkout_to_address(page)
+
+    country = page.locator('[data-testid="address-country"]')
+    assert await country.evaluate("node => node.tagName.toLowerCase()") == "select"
+    assert await country.get_attribute("id") == "address-country"
+    assert await country.get_attribute("name") == "country"
+    assert await country.get_attribute("autocomplete") == "address-level1"
+    assert await country.get_attribute("required") == ""
+    assert await country.get_attribute("aria-label") is None
+    assert await _label_for_matches_input_id(page, "address-country")
+    assert await _label_text_for_testid(page, "address-country") == "Country/region"
+    assert 'combobox "Country/region Required"' in await country.aria_snapshot()
+    assert await country.input_value() == "United States"
+    assert await country.locator("option").all_text_contents() == [
+      "United States",
+      "Canada",
+      "Germany",
+    ]
+
+    state = page.locator('[data-testid="address-state"]')
+    assert await state.get_attribute("id") == "address-state"
+    assert await state.get_attribute("name") == "state"
+    assert await state.get_attribute("type") == "text"
+    assert await state.get_attribute("autocomplete") == "address-level1"
+    assert await _label_text_for_testid(page, "address-state") == "State"
+    assert 'textbox "State Required"' in await state.aria_snapshot()
+
+    await country.select_option(label="Germany")
+    await _fill_testid_values(page, VALID_ADDRESS_VALUES)
+    await page.locator('[data-testid="continue-to-payment"]').click()
+    await page.wait_for_url("**/checkout/payment")
+    await _fill_testid_values(page, VALID_PAYMENT_VALUES)
+    await page.locator('[data-testid="continue-to-review"]').click()
+    await page.wait_for_url("**/checkout/review")
+    assert (
+      (
+        await page.locator(
+          '[data-testid="review-shipping-country"]'
+        ).text_content()
+      )
+      or ""
+    ).strip() == "Germany"
+
+  asyncio.run(_with_checkout_page(run, profile="checkout-co-sem-126"))
 
 
 def test_checkout_page_title_cases_update_only_target_routes():

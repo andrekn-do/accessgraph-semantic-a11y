@@ -771,6 +771,15 @@ IMPLEMENTED_DATASET_CASES = {
     },
     "product_effects": {},
   },
+  "checkout-co-sem-126": {
+    "seed_ids": ["co-sem-126"],
+    "autocomplete_effects": {
+      "autocompleteValueOverrides": {
+        "checkout.address.country": "address-level1"
+      }
+    },
+    "product_effects": {},
+  },
   "checkout-co-sem-127": {
     "seed_ids": ["co-sem-127"],
     "aria_state_effects": {
@@ -1655,8 +1664,6 @@ def test_registry_describes_country_select_labelled_as_state_case():
   }
   assert "United States" in expected_evidence["context"]["purpose_evidence"]
   assert "address-level1" in expected_evidence["context"]["purpose_evidence"]
-  assert "co-sem-126" not in variants
-  assert "checkout-co-sem-126" not in configurations
 
 
 def test_registry_describes_cardholder_accessible_name_case():
@@ -3806,6 +3813,81 @@ def test_registry_describes_expiry_autocomplete_security_code_purpose_case():
   assert "payment-security-code" in expected_evidence["context"][
     "purpose_evidence"
   ]
+
+
+def test_registry_describes_country_select_autocomplete_state_purpose_case():
+  registry = _read_json(REGISTRY)
+  configurations = {
+    configuration["configuration_id"]: configuration
+    for configuration in registry["seeded_configurations"]
+  }
+  variants = {variant["variant_id"]: variant for variant in registry["variants"]}
+
+  variant = variants["co-sem-126"]
+  expected_evidence = variant["expected_evidence"]
+  autocomplete_context = expected_evidence["candidate_evidence"]["supporting"][
+    "autocomplete_purpose_context_v1"
+  ]
+
+  assert configurations["checkout-co-sem-126"]["status"] == "implemented"
+  assert configurations["checkout-co-sem-126"]["seed_ids"] == ["co-sem-126"]
+  assert variant["profile"] == "checkout-co-sem-126"
+  assert variant["candidate_type"] == "autocomplete-purpose-mismatch"
+  assert variant["expected_state"] == {
+    "benchmark_state_ids": ["CO-S003"],
+    "routes": ["/checkout/address"],
+  }
+  assert variant["graph_context_needed"] == "not_required"
+  assert variant["mutation_targets"] == [
+    {
+      "subject": "checkout.address.country",
+      "mutation_property": "autocomplete",
+    }
+  ]
+  assert variant["expected_candidate"] == {
+    "candidate_type": "autocomplete-purpose-mismatch",
+    "selection_reason": "control_with_autocomplete_and_purpose_context",
+    "type": "autocomplete-purpose-mismatch",
+    "tag": "select",
+    "label": "Country/region",
+    "autocomplete": "address-level1",
+  }
+  assert "selector_hint" not in variant["expected_candidate"]
+  assert expected_evidence["bucket"] == "form_controls"
+  assert expected_evidence["control"] == {"name": "country"}
+  assert expected_evidence["attributes"] == {
+    "tag": "select",
+    "autocomplete": "address-level1",
+    "required": True,
+    "has_value": True,
+  }
+  assert "selector_hint" not in expected_evidence
+  assert "id" not in expected_evidence["control"]
+  assert autocomplete_context["control"] == {
+    "tag": "select",
+    "name": "country",
+    "autocomplete": "address-level1",
+    "required": True,
+    "value_state": "filled",
+  }
+  assert autocomplete_context["labeling"]["label_sources"] == [
+    {
+      "relationship_type": "labels",
+      "method": "for",
+      "text_segments": ["Country/region"],
+    }
+  ]
+  assert autocomplete_context["autocomplete_evidence"] == {
+    "raw_value": "address-level1",
+    "tokens": ["address-level1"],
+    "section_tokens": [],
+    "context_tokens": [],
+    "purpose_token": "address-level1",
+    "recognized_purpose": "address administrative level 1",
+    "token_category": "address",
+    "is_known_token": True,
+    "unknown_tokens": [],
+  }
 
 
 def test_registry_describes_zip_required_message_during_format_failure():
