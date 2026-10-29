@@ -12,6 +12,8 @@ export const PRODUCTS = [
     name: "Notebook set",
     priceCents: 1800,
     category: "Stationery",
+    imageSrc: "/notebook-set.svg",
+    imageAlt: "Three notebooks with blue, teal, and coral covers",
   },
   {
     id: "prod-cable-organizer",

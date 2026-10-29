@@ -980,6 +980,8 @@ def _node_payload() -> dict:
     const productsEffects = await import({json.dumps((CHECKOUT_SRC_ROOT / "benchmark" / "effects" / "productsEffects.js").as_uri())});
     const reviewEffects = await import({json.dumps((CHECKOUT_SRC_ROOT / "benchmark" / "effects" / "reviewEffects.js").as_uri())});
     const widgetEffects = await import({json.dumps((CHECKOUT_SRC_ROOT / "benchmark" / "effects" / "widgetEffects.js").as_uri())});
+    const fixtures = await import({json.dumps((CHECKOUT_SRC_ROOT / "data" / "fixtures.js").as_uri())});
+    const productsCopy = await import({json.dumps((CHECKOUT_SRC_ROOT / "content" / "productsCopy.js").as_uri())});
 
     const pilotActiveSeeds = profiles.getActiveSeeds(profiles.CHECKOUT_PILOT_PROFILE);
     const implementedProfileIds = {json.dumps(IMPLEMENTED_DATASET_PROFILE_IDS)};
@@ -1012,6 +1014,13 @@ def _node_payload() -> dict:
 
     console.log(JSON.stringify({{
       subjectList: subjects.CHECKOUT_SUBJECT_LIST,
+      notebookProduct: fixtures.PRODUCTS.find(
+        (product) => product.id === "prod-notebook-set"
+      ),
+      notebookProductCopy: {{
+        en: productsCopy.PRODUCTS_COPY_BY_LANGUAGE.en.products["prod-notebook-set"],
+        es: productsCopy.PRODUCTS_COPY_BY_LANGUAGE.es.products["prod-notebook-set"],
+      }},
       autocompleteTargets: autocompleteEffects.CHECKOUT_AUTOCOMPLETE_TARGETS,
       ariaStateTargets: ariaStateEffects.CHECKOUT_ARIA_STATE_TARGETS,
       buttonTargets: buttonEffects.CHECKOUT_BUTTON_TARGETS,
@@ -1451,6 +1460,7 @@ def test_checkout_subject_inventory_is_unique_and_maps_to_dom_testids():
     "checkout.cart.shippingInformationDialog",
     "checkout.cart.shippingInformationBody",
     "checkout.products.deskLamp.image",
+    "checkout.products.notebookSet.image",
     "checkout.products.deskLamp.addButton",
     "checkout.products.notebookSet.addButton",
     "checkout.address.street",
@@ -1471,6 +1481,40 @@ def test_checkout_subject_inventory_is_unique_and_maps_to_dom_testids():
   assert required_subject_ids <= set(subject_ids)
   assert all(subject_id.startswith("checkout.") for subject_id in subject_ids)
   assert all(_testid_is_represented(test_id, component_text) for test_id in test_ids)
+
+
+def test_checkout_notebook_image_baseline_uses_fixture_copy_and_generic_subject():
+  payload = _node_payload()
+  subjects = {
+    subject["id"]: subject
+    for subject in payload["subjectList"]
+  }
+
+  assert payload["notebookProduct"] == {
+    "id": "prod-notebook-set",
+    "name": "Notebook set",
+    "priceCents": 1800,
+    "category": "Stationery",
+    "imageSrc": "/notebook-set.svg",
+    "imageAlt": "Three notebooks with blue, teal, and coral covers",
+  }
+  assert payload["notebookProductCopy"]["en"]["imageAlt"] == (
+    "Three notebooks with blue, teal, and coral covers"
+  )
+  assert payload["notebookProductCopy"]["es"]["imageAlt"] == (
+    "Tres cuadernos con cubiertas de color azul, verde azulado y coral"
+  )
+  assert subjects["checkout.products.notebookSet.image"] == {
+    "id": "checkout.products.notebookSet.image",
+    "testId": "product-image-prod-notebook-set",
+    "description": "Notebook set product image in the browsing surface.",
+  }
+
+  asset = CHECKOUT_ROOT / "public" / "notebook-set.svg"
+  assert asset.exists()
+  asset_text = asset.read_text(encoding="utf-8")
+  assert "<text" not in asset_text
+  assert "co-sem" not in asset_text
 
 def test_registry_registers_retained_fixtures_and_implemented_cases():
   registry = _read_json(REGISTRY)

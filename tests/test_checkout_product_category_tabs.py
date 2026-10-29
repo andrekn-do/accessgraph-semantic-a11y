@@ -24,6 +24,10 @@ SHIPPING_INFORMATION_SUPPORT_PATH = "/shipping-information.html"
 OPAQUE_SUPPORT_RESOURCE_PATH = "/resource.html"
 DESK_LAMP_BASELINE_ALT = "Desk lamp with adjustable brass shade"
 DESK_LAMP_SPANISH_ALT = "Lámpara de escritorio con pantalla de latón ajustable"
+NOTEBOOK_SET_BASELINE_ALT = "Three notebooks with blue, teal, and coral covers"
+NOTEBOOK_SET_SPANISH_ALT = (
+  "Tres cuadernos con cubiertas de color azul, verde azulado y coral"
+)
 DESK_LAMP_IMAGE_ALT_CASES = {
   "checkout-co-sem-006": "A dog",
   "checkout-co-sem-007": "Floor lamp",
@@ -3004,10 +3008,18 @@ def test_checkout_shipping_information_dialog_local_language_case_is_scoped():
 def test_checkout_image_alt_cases_override_only_products_desk_lamp_image_alt():
   async def assert_baseline_alt(page):
     image = page.locator('[data-testid="product-image-prod-desk-lamp"]')
+    notebook_image = page.locator(
+      '[data-testid="product-image-prod-notebook-set"]'
+    )
 
     assert await image.is_visible()
     assert (await image.get_attribute("src") or "").endswith("/desk-lamp.svg")
     assert await image.get_attribute("alt") == DESK_LAMP_BASELINE_ALT
+    assert await notebook_image.is_visible()
+    assert (await notebook_image.get_attribute("src") or "").endswith(
+      "/notebook-set.svg"
+    )
+    assert await notebook_image.get_attribute("alt") == NOTEBOOK_SET_BASELINE_ALT
     assert await page.locator('[data-testid="product-prod-desk-lamp"]').is_visible()
     assert (
       (await page.locator("#product-title-prod-desk-lamp").text_content()) or ""
@@ -3016,7 +3028,6 @@ def test_checkout_image_alt_cases_override_only_products_desk_lamp_image_alt():
       (await page.locator('[data-testid="product-add-prod-desk-lamp"]').text_content())
       or ""
     ).strip() == "Add Desk lamp"
-    assert await page.locator('[data-testid="product-prod-notebook-set"] img').count() == 0
     assert await page.locator('[data-testid="product-prod-cable-organizer"] img').count() == 0
 
   async def assert_historical_fixture_still_preserves_image_alt(page):
@@ -3029,10 +3040,18 @@ def test_checkout_image_alt_cases_override_only_products_desk_lamp_image_alt():
 
   async def assert_seeded_image_alt(page, *, expected_alt: str):
     image = page.locator('[data-testid="product-image-prod-desk-lamp"]')
+    notebook_image = page.locator(
+      '[data-testid="product-image-prod-notebook-set"]'
+    )
 
     assert await image.is_visible()
     assert (await image.get_attribute("src") or "").endswith("/desk-lamp.svg")
     assert await image.get_attribute("alt") == expected_alt
+    assert await notebook_image.is_visible()
+    assert (await notebook_image.get_attribute("src") or "").endswith(
+      "/notebook-set.svg"
+    )
+    assert await notebook_image.get_attribute("alt") == NOTEBOOK_SET_BASELINE_ALT
     assert await page.locator('[data-testid="product-list"]').is_visible()
     assert await page.locator("h1", has_text="Products").is_visible()
     assert (
@@ -3042,7 +3061,6 @@ def test_checkout_image_alt_cases_override_only_products_desk_lamp_image_alt():
       (await page.locator('[data-testid="product-add-prod-desk-lamp"]').text_content())
       or ""
     ).strip() == "Add Desk lamp"
-    assert await page.locator('[data-testid="product-prod-notebook-set"] img').count() == 0
     assert await page.locator('[data-testid="product-prod-cable-organizer"] img').count() == 0
 
   for profile in (None, "checkout-clean-v1", "checkout-unknown-profile"):
@@ -3064,6 +3082,45 @@ def test_checkout_image_alt_cases_override_only_products_desk_lamp_image_alt():
         profile=profile,
       )
     )
+
+
+def test_checkout_notebook_image_localizes_and_reaches_review():
+  async def run(page):
+    desk_image = page.locator('[data-testid="product-image-prod-desk-lamp"]')
+    notebook_image = page.locator(
+      '[data-testid="product-image-prod-notebook-set"]'
+    )
+
+    assert await desk_image.is_visible()
+    assert await desk_image.get_attribute("alt") == DESK_LAMP_BASELINE_ALT
+    assert await notebook_image.is_visible()
+    assert (await notebook_image.get_attribute("src") or "").endswith(
+      "/notebook-set.svg"
+    )
+    assert await notebook_image.get_attribute("alt") == NOTEBOOK_SET_BASELINE_ALT
+
+    await page.locator('[data-testid="products-language-es"]').click()
+    assert await desk_image.get_attribute("alt") == DESK_LAMP_SPANISH_ALT
+    assert await notebook_image.get_attribute("alt") == NOTEBOOK_SET_SPANISH_ALT
+
+    await page.locator('[data-testid="products-language-en"]').click()
+    assert await notebook_image.get_attribute("alt") == NOTEBOOK_SET_BASELINE_ALT
+    await page.locator('[data-testid="product-add-prod-notebook-set"]').click()
+    await _complete_checkout_to_review(page)
+
+    review_notebook_image = page.locator(
+      '[data-testid="review-product-image-prod-notebook-set"]'
+    )
+    assert await review_notebook_image.is_visible()
+    assert (await review_notebook_image.get_attribute("src") or "").endswith(
+      "/notebook-set.svg"
+    )
+    assert await review_notebook_image.get_attribute("alt") == NOTEBOOK_SET_BASELINE_ALT
+    assert await page.locator(
+      '[data-testid="review-product-image-prod-desk-lamp"]'
+    ).get_attribute("alt") == DESK_LAMP_BASELINE_ALT
+
+  asyncio.run(_with_checkout_page(run))
 
 
 def test_checkout_root_language_case_preserves_english_products_content():
@@ -3180,6 +3237,9 @@ def test_checkout_spanish_products_content_case_keeps_english_root_lang():
     assert await page.locator('[data-testid="product-image-prod-desk-lamp"]').get_attribute(
       "alt"
     ) == DESK_LAMP_SPANISH_ALT
+    assert await page.locator(
+      '[data-testid="product-image-prod-notebook-set"]'
+    ).get_attribute("alt") == NOTEBOOK_SET_SPANISH_ALT
 
     assert await notebook_button.is_visible()
     assert await notebook_button.get_attribute("aria-label") is None

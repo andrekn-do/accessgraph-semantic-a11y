@@ -153,6 +153,11 @@ export const CHECKOUT_SUBJECTS = Object.freeze({
     "product-image-prod-desk-lamp",
     "Desk lamp product image in the browsing surface.",
   ),
+  productsNotebookSetImage: subject(
+    "checkout.products.notebookSet.image",
+    "product-image-prod-notebook-set",
+    "Notebook set product image in the browsing surface.",
+  ),
   productsDeskLampAddButton: subject(
     "checkout.products.deskLamp.addButton",
     "product-add-prod-desk-lamp",

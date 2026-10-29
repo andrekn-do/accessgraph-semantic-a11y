@@ -61,6 +61,7 @@ export const PRODUCTS_COPY_BY_LANGUAGE = deepFreeze({
       "prod-notebook-set": {
         category: "Stationery",
         name: "Notebook set",
+        imageAlt: "Three notebooks with blue, teal, and coral covers",
       },
       "prod-cable-organizer": {
         category: "Accessories",
@@ -247,6 +248,8 @@ export const PRODUCTS_COPY_BY_LANGUAGE = deepFreeze({
       "prod-notebook-set": {
         category: "Papelería",
         name: "Juego de cuadernos",
+        imageAlt:
+          "Tres cuadernos con cubiertas de color azul, verde azulado y coral",
       },
       "prod-cable-organizer": {
         category: "Accesorios",
