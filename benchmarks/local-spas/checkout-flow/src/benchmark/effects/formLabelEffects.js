@@ -14,6 +14,11 @@ const FORM_LABEL_TEXT_OVERRIDES_BY_SEED = Object.freeze({
   [CHECKOUT_BENCHMARK_SEEDS.addressCountryLabelState]: Object.freeze({
     [CHECKOUT_FORM_LABEL_TARGETS.addressCountry]: "State",
   }),
+  [CHECKOUT_BENCHMARK_SEEDS.addressDeliveryInstructionsLabelStreetAddress]:
+    Object.freeze({
+      [CHECKOUT_FORM_LABEL_TARGETS.addressDeliveryInstructions]:
+        "Street address",
+    }),
   [CHECKOUT_BENCHMARK_SEEDS.addressCityLabelState]: Object.freeze({
     [CHECKOUT_FORM_LABEL_TARGETS.addressCity]: "State",
   }),

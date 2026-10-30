@@ -1647,6 +1647,87 @@ def test_country_label_recovery_distinguishes_country_from_state_semantics(tmp_p
       ] == ["cand_country"]
 
 
+def test_delivery_instructions_label_recovery_rejects_related_form_controls(tmp_path):
+  scenarios = {
+    "clean_empty": {
+      "delivery_label": "Delivery instructions",
+      "delivery_has_value": False,
+      "candidate_control": "deliveryInstructions",
+      "expected_status": "evidence_missing",
+    },
+    "clean_filled": {
+      "delivery_label": "Delivery instructions",
+      "delivery_has_value": True,
+      "candidate_control": "deliveryInstructions",
+      "expected_status": "evidence_missing",
+    },
+    "genuine_street_address": {
+      "delivery_label": "Delivery instructions",
+      "delivery_has_value": False,
+      "candidate_control": "streetAddress",
+      "expected_status": "evidence_missing",
+    },
+    "co_sem_107_country_as_state": {
+      "delivery_label": "Delivery instructions",
+      "delivery_has_value": False,
+      "candidate_control": "country",
+      "expected_status": "evidence_missing",
+    },
+    "co_sem_109_city_as_state": {
+      "delivery_label": "Delivery instructions",
+      "delivery_has_value": False,
+      "candidate_control": "city",
+      "expected_status": "evidence_missing",
+    },
+    "co_sem_087_email_as_full_name": {
+      "delivery_label": "Delivery instructions",
+      "delivery_has_value": False,
+      "candidate_control": "email",
+      "expected_status": "evidence_missing",
+    },
+    "seeded_empty": {
+      "delivery_label": "Street address",
+      "delivery_has_value": False,
+      "candidate_control": "deliveryInstructions",
+      "expected_status": "recovered_to_candidate",
+    },
+  }
+  registry_path = (
+    Path(__file__).resolve().parents[1]
+    / "benchmarks"
+    / "registry"
+    / "benchmark-case-registry.json"
+  )
+
+  for scenario, values in scenarios.items():
+    run_dir = _write_delivery_instructions_label_run(
+      tmp_path / scenario,
+      delivery_label=values["delivery_label"],
+      delivery_has_value=values["delivery_has_value"],
+      candidate_control=values["candidate_control"],
+    )
+    result = score_seeded_experiment(
+      SeededScorerOptions(
+        run_dir=run_dir,
+        config_id="checkout-co-sem-108",
+        registry_path=registry_path,
+        score_run_id=f"score_{scenario}",
+      ),
+      generated_at=datetime(2026, 10, 30, tzinfo=timezone.utc),
+    )
+
+    expected_recovered = int(values["expected_status"] == "recovered_to_candidate")
+    assert result.summary["counts"]["expected_seeds"] == 1
+    assert result.summary["counts"]["recovered_seeds"] == expected_recovered
+    seed_result = result.summary["results"][0]
+    assert seed_result["status"] == values["expected_status"]
+    if expected_recovered:
+      assert [
+        candidate["candidate_id"]
+        for candidate in seed_result["matched_candidates"]
+      ] == ["cand_deliveryInstructions"]
+
+
 def test_country_autocomplete_recovery_distinguishes_country_from_state_semantics(
   tmp_path,
 ):
@@ -3830,6 +3911,177 @@ def _write_country_label_run(
                     "text_segments": text_segments[candidate_control],
                   }
                 ]
+              },
+            }
+          },
+        },
+      }
+    ],
+  )
+  return run_dir
+
+
+def _write_delivery_instructions_label_run(
+  tmp_path: Path,
+  *,
+  delivery_label: str,
+  delivery_has_value: bool,
+  candidate_control: str,
+) -> Path:
+  run_dir = tmp_path / "delivery-instructions-label-run"
+  state_dir = run_dir / "states" / "state_0000"
+  state_dir.mkdir(parents=True)
+  hint_text = "Optional. Add gate codes, safe-place details, or delivery notes."
+  controls = {
+    "deliveryInstructions": {
+      "element_id": "e_delivery_instructions",
+      "tag": "textarea",
+      "selector": "textarea#synthetic-delivery-instructions",
+      "id": "synthetic-delivery-instructions",
+      "name": "deliveryInstructions",
+      "label": delivery_label,
+      "accessible_name": delivery_label,
+      "aria_describedby": "synthetic-delivery-instructions-description",
+      "autocomplete": None,
+      "required": False,
+      "has_value": delivery_has_value,
+    },
+    "streetAddress": {
+      "element_id": "e_street_address",
+      "tag": "input",
+      "selector": "input#synthetic-street-address",
+      "id": "synthetic-street-address",
+      "name": "streetAddress",
+      "label": "Street addressRequired",
+      "accessible_name": "Street addressRequired",
+      "type": "text",
+      "autocomplete": "street-address",
+      "required": True,
+      "has_value": False,
+    },
+    "country": {
+      "element_id": "e_country",
+      "tag": "select",
+      "selector": "select#synthetic-country",
+      "id": "synthetic-country",
+      "name": "country",
+      "label": "StateRequired",
+      "accessible_name": "StateRequired",
+      "autocomplete": "country-name",
+      "required": True,
+      "has_value": True,
+    },
+    "city": {
+      "element_id": "e_city",
+      "tag": "input",
+      "selector": "input#synthetic-city",
+      "id": "synthetic-city",
+      "name": "city",
+      "label": "StateRequired",
+      "accessible_name": "StateRequired",
+      "type": "text",
+      "autocomplete": "address-level2",
+      "required": True,
+      "has_value": False,
+    },
+    "email": {
+      "element_id": "e_email",
+      "tag": "input",
+      "selector": "input#synthetic-email",
+      "id": "synthetic-email",
+      "name": "email",
+      "label": "Full nameRequired",
+      "accessible_name": "Full nameRequired",
+      "type": "email",
+      "autocomplete": "email",
+      "required": True,
+      "has_value": False,
+    },
+  }
+  state_dir.joinpath("accessibility_context.json").write_text(
+    json.dumps(
+      {
+        "schema_version": "1",
+        "state_id": "state_0000",
+        "state_context": {"route": "/checkout/address"},
+        "page": {
+          "url": "https://example.test/checkout/address",
+          "title": "Shipping address | Brightlane Checkout",
+        },
+        "form_controls": list(controls.values()),
+      }
+    ),
+    encoding="utf-8",
+  )
+  state_dir.joinpath("metadata.json").write_text(
+    json.dumps(
+      {
+        "state_id": "state_0000",
+        "url": "https://example.test/checkout/address",
+        "route": "/checkout/address",
+        "title": "Shipping address | Brightlane Checkout",
+        "focused_acquisition": {
+          "benchmark_state_id": "CO-S003",
+          "focused_state_name": "address",
+        },
+      }
+    ),
+    encoding="utf-8",
+  )
+  run_dir.joinpath("graph.json").write_text(
+    json.dumps({"states": ["state_0000"]}),
+    encoding="utf-8",
+  )
+  run_dir.joinpath("transitions.json").write_text("[]", encoding="utf-8")
+
+  control = controls[candidate_control]
+  descriptions = []
+  if candidate_control == "deliveryInstructions":
+    descriptions.append(
+      {
+        "text": hint_text,
+        "relationship_type": "describes",
+        "method": "aria-describedby",
+      }
+    )
+  _write_candidate_records(
+    run_dir,
+    [
+      {
+        "candidate_id": f"cand_{candidate_control}",
+        "candidate_type": "form-label-mismatch",
+        "state_id": "state_0000",
+        "state_context": {
+          "url": "https://example.test/checkout/address",
+          "route": "/checkout/address",
+        },
+        "evidence": {
+          "primary": {"form_control": control},
+          "supporting": {
+            "form_label_context_v1": {
+              "schema_version": "form_label_context_v1",
+              "control": {
+                "tag": control["tag"],
+                "name": control["name"],
+                "required": control["required"],
+                "value_state": "filled" if control["has_value"] else "empty",
+              },
+              "field_purpose_evidence": {
+                "name": control["name"],
+                "descriptions": descriptions,
+              },
+              "labeling": {
+                "visible_label": control["label"],
+                "computed_accessible_name": control["accessible_name"],
+                "label_sources": [
+                  {
+                    "relationship_type": "labels",
+                    "method": "for",
+                    "text_segments": [delivery_label]
+                    if candidate_control == "deliveryInstructions"
+                    else [control["label"]],
+                  }
+                ],
               },
             }
           },

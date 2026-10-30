@@ -1187,22 +1187,29 @@ def test_country_select_is_ready_for_label_and_autocomplete_candidates(tmp_path)
 
 
 @pytest.mark.parametrize(
-  ("value", "has_value", "expected_value_state"),
+  ("label", "value", "has_value", "expected_value_state"),
   [
-    ("", False, "empty"),
-    ("Leave package with concierge", True, "filled"),
+    ("Delivery instructions", "", False, "empty"),
+    (
+      "Delivery instructions",
+      "Leave package with concierge",
+      True,
+      "filled",
+    ),
+    ("Street address", "", False, "empty"),
   ],
 )
 def test_delivery_instructions_textarea_has_neutral_form_label_evidence(
   tmp_path,
+  label,
   value,
   has_value,
   expected_value_state,
 ):
   hint_text = "Optional. Add gate codes, safe-place details, or delivery notes."
   body_text = (
-    "Shipping address Shipping details Street address Delivery instructions "
-    f"{hint_text} Continue to payment"
+    f"Shipping address Shipping details Street address {label} {hint_text} "
+    "Continue to payment"
   )
   payload = _semantic_payload_for_page(
     state_id="state_0002",
@@ -1223,13 +1230,13 @@ def test_delivery_instructions_textarea_has_neutral_form_label_evidence(
     "e_delivery_instructions_label",
     tag="label",
     selector='label[for="address-deliveryInstructions"]',
-    text="Delivery instructions",
+    text=label,
     raw_html=(
       '<label for="address-deliveryInstructions">'
-      "<span>Delivery instructions</span></label>"
+      f"<span>{label}</span></label>"
     ),
   )
-  textarea_label["text_segments"] = ["Delivery instructions"]
+  textarea_label["text_segments"] = [label]
   textarea_hint = _element(
     "e_delivery_instructions_description",
     tag="p",
@@ -1257,8 +1264,8 @@ def test_delivery_instructions_textarea_has_neutral_form_label_evidence(
       "type": "textarea",
       "name": "deliveryInstructions",
       "id": "address-deliveryInstructions",
-      "label": "Delivery instructions",
-      "accessible_name": "Delivery instructions",
+      "label": label,
+      "accessible_name": label,
       "aria_describedby": "address-deliveryInstructions-description",
       "autocomplete": None,
       "required": False,
@@ -1269,7 +1276,7 @@ def test_delivery_instructions_textarea_has_neutral_form_label_evidence(
         "accessible_name": "Shipping details",
       },
       "context": {
-        "nearby_text": f"Street address Delivery instructions {hint_text}",
+        "nearby_text": f"Street address {label} {hint_text}",
         "parent_text": body_text,
         "section_heading": "Shipping address",
       },
@@ -1319,8 +1326,8 @@ def test_delivery_instructions_textarea_has_neutral_form_label_evidence(
   assert primary["tag"] == "textarea"
   assert primary["id"] == "address-deliveryInstructions"
   assert primary["name"] == "deliveryInstructions"
-  assert primary["label"] == "Delivery instructions"
-  assert primary["accessible_name"] == "Delivery instructions"
+  assert primary["label"] == label
+  assert primary["accessible_name"] == label
   assert primary["autocomplete"] is None
   assert primary["required"] is False
   assert primary["has_value"] is has_value
@@ -1332,8 +1339,8 @@ def test_delivery_instructions_textarea_has_neutral_form_label_evidence(
     {
       "element_id": "e_delivery_instructions_label",
       "selector": 'label[for="address-deliveryInstructions"]',
-      "text": "Delivery instructions",
-      "text_segments": ["Delivery instructions"],
+      "text": label,
+      "text_segments": [label],
       "reference_type": None,
       "relationship_type": "labels",
       "method": "for",

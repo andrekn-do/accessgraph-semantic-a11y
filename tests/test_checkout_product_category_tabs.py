@@ -211,6 +211,9 @@ ADDRESS_FORM_LABEL_SEEDED_CASES = {
   "checkout-co-sem-107": {
     "address-country": "State",
   },
+  "checkout-co-sem-108": {
+    "address-delivery-instructions": "Street address",
+  },
   "checkout-co-sem-109": {
     "address-city": "State",
   },
@@ -1127,6 +1130,7 @@ def test_checkout_form_label_cases_update_only_the_target_address_label():
       "address-state": "State",
       "address-country": "Country/region",
       "address-postal-code": "ZIP code",
+      "address-delivery-instructions": "Delivery instructions",
     }
     expected = {**baseline_labels, **expected_labels}
 
@@ -1184,6 +1188,40 @@ def test_checkout_form_label_cases_update_only_the_target_address_label():
       "Canada",
       "Germany",
     ]
+
+    delivery_instructions = page.locator(
+      '[data-testid="address-delivery-instructions"]'
+    )
+    assert await delivery_instructions.evaluate(
+      "node => node.tagName.toLowerCase()"
+    ) == "textarea"
+    assert await delivery_instructions.get_attribute("id") == (
+      "address-deliveryInstructions"
+    )
+    assert await delivery_instructions.get_attribute("name") == (
+      "deliveryInstructions"
+    )
+    assert await delivery_instructions.get_attribute("rows") == "3"
+    assert await delivery_instructions.get_attribute("required") is None
+    assert await delivery_instructions.get_attribute("aria-required") is None
+    assert await delivery_instructions.get_attribute("autocomplete") is None
+    assert await delivery_instructions.get_attribute("aria-describedby") == (
+      "address-deliveryInstructions-description"
+    )
+    assert (
+      f'textbox "{expected["address-delivery-instructions"]}"'
+      in await delivery_instructions.aria_snapshot()
+    )
+    assert (
+      (
+        await page.locator(
+          "#address-deliveryInstructions-description"
+        ).text_content()
+      )
+      or ""
+    ).strip() == (
+      "Optional. Add gate codes, safe-place details, or delivery notes."
+    )
     assert await page.locator('[data-testid="continue-to-payment"]').is_visible()
 
   for profile in ADDRESS_FORM_LABEL_BASELINE_PROFILES:
@@ -1508,6 +1546,58 @@ def test_checkout_delivery_instructions_baseline_is_optional_and_blank_is_valid(
     ).count() == 0
 
   asyncio.run(_with_checkout_page(run))
+
+
+def test_checkout_delivery_instructions_label_case_preserves_textarea_behavior():
+  async def run(page):
+    delivery_instructions = "Leave package with concierge"
+    await _complete_checkout_to_address(page)
+
+    textarea = page.locator('[data-testid="address-delivery-instructions"]')
+    street = page.locator('[data-testid="address-street"]')
+
+    assert await _label_text_for_testid(
+      page,
+      "address-delivery-instructions",
+    ) == "Street address"
+    assert await _label_for_matches_input_id(page, "address-delivery-instructions")
+    assert 'textbox "Street address"' in await textarea.aria_snapshot()
+    assert await textarea.get_attribute("id") == "address-deliveryInstructions"
+    assert await textarea.get_attribute("name") == "deliveryInstructions"
+    assert await textarea.get_attribute("rows") == "3"
+    assert await textarea.get_attribute("required") is None
+    assert await textarea.get_attribute("aria-required") is None
+    assert await textarea.get_attribute("autocomplete") is None
+    assert await textarea.get_attribute("aria-describedby") == (
+      "address-deliveryInstructions-description"
+    )
+
+    assert await _label_text_for_testid(page, "address-street") == (
+      "Street address"
+    )
+    assert await street.get_attribute("id") == "address-streetAddress"
+    assert await street.get_attribute("name") == "streetAddress"
+    assert await street.get_attribute("autocomplete") == "street-address"
+    assert await street.get_attribute("required") == ""
+    assert 'textbox "Street address Required"' in await street.aria_snapshot()
+
+    await textarea.fill(f"  {delivery_instructions}  ")
+    await _fill_testid_values(page, VALID_ADDRESS_VALUES)
+    await page.locator('[data-testid="continue-to-payment"]').click()
+    await page.wait_for_url("**/checkout/payment")
+    await _fill_testid_values(page, VALID_PAYMENT_VALUES)
+    await page.locator('[data-testid="continue-to-review"]').click()
+    await page.wait_for_url("**/checkout/review")
+
+    review_value = page.locator(
+      '[data-testid="review-shipping-delivery-instructions"]'
+    )
+    assert await page.locator("dt", has_text="Delivery instructions").is_visible()
+    assert ((await review_value.text_content()) or "").strip() == (
+      delivery_instructions
+    )
+
+  asyncio.run(_with_checkout_page(run, profile="checkout-co-sem-108"))
 
 
 def test_checkout_delivery_instructions_persist_to_review_and_back_navigation():

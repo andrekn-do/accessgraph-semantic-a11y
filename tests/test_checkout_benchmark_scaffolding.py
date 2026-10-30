@@ -650,6 +650,15 @@ IMPLEMENTED_DATASET_CASES = {
     },
     "product_effects": {},
   },
+  "checkout-co-sem-108": {
+    "seed_ids": ["co-sem-108"],
+    "form_label_effects": {
+      "formLabelTextOverrides": {
+        "checkout.address.deliveryInstructions": "Street address",
+      }
+    },
+    "product_effects": {},
+  },
   "checkout-co-sem-109": {
     "seed_ids": ["co-sem-109"],
     "form_label_effects": {
@@ -1756,6 +1765,79 @@ def test_registry_describes_country_select_labelled_as_state_case():
   }
   assert "United States" in expected_evidence["context"]["purpose_evidence"]
   assert "address-level1" in expected_evidence["context"]["purpose_evidence"]
+
+
+def test_registry_describes_delivery_instructions_labelled_as_street_address_case():
+  registry = _read_json(REGISTRY)
+  configurations = {
+    configuration["configuration_id"]: configuration
+    for configuration in registry["seeded_configurations"]
+  }
+  variants = {variant["variant_id"]: variant for variant in registry["variants"]}
+
+  variant = variants["co-sem-108"]
+  expected_evidence = variant["expected_evidence"]
+
+  assert configurations["checkout-co-sem-108"]["status"] == "implemented"
+  assert configurations["checkout-co-sem-108"]["seed_ids"] == ["co-sem-108"]
+  assert variant["profile"] == "checkout-co-sem-108"
+  assert variant["candidate_type"] == "form-label-mismatch"
+  assert variant["expected_state"] == {
+    "benchmark_state_ids": ["CO-S003"],
+    "routes": ["/checkout/address"],
+  }
+  assert variant["graph_context_needed"] == "not_required"
+  assert variant["mutation_targets"] == [
+    {
+      "subject": "checkout.address.deliveryInstructions",
+      "mutation_property": "label_text",
+    }
+  ]
+  assert variant["expected_candidate"] == {
+    "candidate_type": "form-label-mismatch",
+    "selection_reason": "form_control_with_label_and_context_evidence",
+    "type": "form-label-mismatch",
+    "tag": "textarea",
+    "label": "Street address",
+    "accessible_name": "Street address",
+  }
+  assert "selector_hint" not in expected_evidence
+  assert expected_evidence["bucket"] == "form_controls"
+  assert expected_evidence["control"] == {"name": "deliveryInstructions"}
+  assert expected_evidence["attributes"] == {
+    "tag": "textarea",
+    "required": False,
+    "accessible_name": "Street address",
+  }
+  assert "attribute_contains" not in expected_evidence
+  context = expected_evidence["candidate_evidence"]["supporting"][
+    "form_label_context_v1"
+  ]
+  assert context["control"] == {
+    "tag": "textarea",
+    "name": "deliveryInstructions",
+    "required": False,
+  }
+  assert context["labeling"] == {
+    "visible_label": "Street address",
+    "computed_accessible_name": "Street address",
+    "label_sources": [
+      {
+        "relationship_type": "labels",
+        "method": "for",
+        "text_segments": ["Street address"],
+      }
+    ],
+  }
+  descriptions = context["field_purpose_evidence"]["descriptions"]
+  assert descriptions == [
+    {
+      "text": "Optional. Add gate codes, safe-place details, or delivery notes.",
+      "relationship_type": "describes",
+      "method": "aria-describedby",
+    }
+  ]
+  assert "streetAddress" in expected_evidence["context"]["purpose_evidence"]
 
 
 def test_registry_describes_cardholder_accessible_name_case():

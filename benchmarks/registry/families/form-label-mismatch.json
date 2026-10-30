@@ -329,6 +329,104 @@
       "validation_approach": "Run the Checkout co-sem-107 focused acquisition to Address, inspect neutral form-control evidence on CO-S003, build form-label-mismatch candidates, and recover only the native select with name country, autocomplete country-name, a filled value, and an associated label source containing the exact State text segment. The selector-free expectation must reject the clean Country/region select, near-substring label segments, and the genuine State input."
     },
     {
+      "variant_id": "co-sem-108",
+      "seeded_behavior": "On the Address route, keep the optional Delivery instructions textarea in place with unchanged name, rows, hint relationship, value handling, persistence, validation, and focus order, but change its visible native label text to Street address while the genuine Street address input remains unchanged.",
+      "expected_candidate": {
+        "candidate_type": "form-label-mismatch",
+        "selection_reason": "form_control_with_label_and_context_evidence",
+        "type": "form-label-mismatch",
+        "tag": "textarea",
+        "label": "Street address",
+        "accessible_name": "Street address"
+      },
+      "baseline_behavior": "On the Address route, the optional Delivery instructions textarea is labelled Delivery instructions, uses name deliveryInstructions, and is described by the hint Optional. Add gate codes, safe-place details, or delivery notes; the separate Street address input remains correctly labelled Street address.",
+      "risk_subjectivity": "low",
+      "profile": "checkout-co-sem-108",
+      "expected_human_judgment": "violation",
+      "graph_context_needed": "not_required",
+      "expected_evidence": {
+        "bucket": "form_controls",
+        "control": {
+          "name": "deliveryInstructions"
+        },
+        "attributes": {
+          "tag": "textarea",
+          "required": false,
+          "accessible_name": "Street address"
+        },
+        "primary_evidence_key": "form_control",
+        "candidate_evidence": {
+          "supporting": {
+            "form_label_context_v1": {
+              "schema_version": "form_label_context_v1",
+              "control": {
+                "tag": "textarea",
+                "name": "deliveryInstructions",
+                "required": false
+              },
+              "field_purpose_evidence": {
+                "name": "deliveryInstructions",
+                "descriptions": [
+                  {
+                    "text": "Optional. Add gate codes, safe-place details, or delivery notes.",
+                    "relationship_type": "describes",
+                    "method": "aria-describedby"
+                  }
+                ]
+              },
+              "labeling": {
+                "visible_label": "Street address",
+                "computed_accessible_name": "Street address",
+                "label_sources": [
+                  {
+                    "relationship_type": "labels",
+                    "method": "for",
+                    "text_segments": [
+                      "Street address"
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "context": {
+          "route": "/checkout/address",
+          "document_title": "Shipping address | Brightlane Checkout",
+          "form_context": "Shipping details form.",
+          "purpose_evidence": "The mutated optional textarea keeps name deliveryInstructions and the delivery-notes hint while its native label and computed accessible name say Street address; the separate input with name streetAddress remains the genuine Street address field."
+        }
+      },
+      "app": "checkout-flow",
+      "workflow_state": "CO-S003 /checkout/address Shipping address",
+      "mutation_targets": [
+        {
+          "subject": "checkout.address.deliveryInstructions",
+          "mutation_property": "label_text"
+        }
+      ],
+      "candidate_type": "form-label-mismatch",
+      "expected_state": {
+        "benchmark_state_ids": [
+          "CO-S003"
+        ],
+        "routes": [
+          "/checkout/address"
+        ]
+      },
+      "wcag_wai_basis": [
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/headings-and-labels",
+          "criterion": "2.4.6 Headings and Labels"
+        },
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships",
+          "criterion": "1.3.1 Info and Relationships"
+        }
+      ],
+      "validation_approach": "Run the Checkout co-sem-108 focused acquisition to Address, inspect neutral form-control evidence on CO-S003, build form-label-mismatch candidates, and recover only the optional textarea with name deliveryInstructions, the delivery-notes description, and an associated native label source with the exact Street address text segment. The selector-free expectation must reject the clean textarea, the genuine Street address input, and other wrong-label form cases."
+    },
+    {
       "variant_id": "co-sem-109",
       "seeded_behavior": "On the Address route, keep the City control in place with unchanged id, name, type, autocomplete, validation, value handling, required state, and focus order, but change its visible label text to State while the separate State control remains correctly labelled State.",
       "expected_candidate": {
