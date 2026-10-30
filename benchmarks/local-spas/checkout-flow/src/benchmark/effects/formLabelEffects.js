@@ -3,6 +3,7 @@ import { CHECKOUT_BENCHMARK_SEEDS } from "../seeds.js";
 export const CHECKOUT_FORM_LABEL_TARGETS = Object.freeze({
   addressCity: "checkout.address.city",
   addressCountry: "checkout.address.country",
+  addressDeliveryInstructions: "checkout.address.deliveryInstructions",
   addressEmail: "checkout.address.email",
   paymentCardholder: "checkout.payment.cardholder",
   paymentCardNumber: "checkout.payment.cardNumber",

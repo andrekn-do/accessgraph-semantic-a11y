@@ -1260,6 +1260,9 @@ def test_checkout_profiles_activate_retained_fixtures_and_implemented_cases():
   assert payload["formLabelTargets"]["addressCountry"] == (
     "checkout.address.country"
   )
+  assert payload["formLabelTargets"]["addressDeliveryInstructions"] == (
+    "checkout.address.deliveryInstructions"
+  )
   assert payload["ariaStateTargets"]["checkoutProgressCart"] == "checkout.progress.cart"
   assert payload["ariaStateTargets"]["checkoutProgressAddress"] == (
     "checkout.progress.address"
@@ -1474,6 +1477,7 @@ def test_checkout_subject_inventory_is_unique_and_maps_to_dom_testids():
     "checkout.products.notebookSet.addButton",
     "checkout.address.street",
     "checkout.address.country",
+    "checkout.address.deliveryInstructions",
     "checkout.payment.cardholder",
     "checkout.payment.cardNumber",
     "checkout.payment.securityCode",

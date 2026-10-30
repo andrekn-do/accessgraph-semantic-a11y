@@ -474,6 +474,10 @@ p {
   min-width: 0;
 }
 
+.form-field-full-width {
+  grid-column: 1 / -1;
+}
+
 .form-field label {
   display: flex;
   align-items: baseline;
@@ -491,7 +495,8 @@ p {
 }
 
 .form-field input,
-.form-field select {
+.form-field select,
+.form-field textarea {
   width: 100%;
   min-height: 42px;
   padding: 8px 10px;
@@ -501,8 +506,19 @@ p {
   background: #ffffff;
 }
 
+.form-field textarea {
+  resize: vertical;
+}
+
+.field-description {
+  margin: 0;
+  color: #5d6870;
+  font-size: 0.9rem;
+}
+
 .form-field input[aria-invalid="true"],
-.form-field select[aria-invalid="true"] {
+.form-field select[aria-invalid="true"],
+.form-field textarea[aria-invalid="true"] {
   border-color: #b42318;
   background: #fff7f6;
 }
@@ -789,6 +805,10 @@ p {
   margin-top: 14px;
   font-style: normal;
   line-height: 1.45;
+}
+
+.review-delivery-instructions {
+  margin-top: 14px;
 }
 
 .status-region {

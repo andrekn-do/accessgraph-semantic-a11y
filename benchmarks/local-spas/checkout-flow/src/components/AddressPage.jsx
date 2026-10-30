@@ -78,6 +78,18 @@ export const ADDRESS_FIELDS = [
     formatPattern: /^\d{5}$/,
     formatError: "Enter a valid 5-digit ZIP code.",
   },
+  {
+    name: "deliveryInstructions",
+    label: "Delivery instructions",
+    testId: "address-delivery-instructions",
+    targetId: CHECKOUT_FORM_LABEL_TARGETS.addressDeliveryInstructions,
+    control: "textarea",
+    rows: 3,
+    required: false,
+    fullWidth: true,
+    description:
+      "Optional. Add gate codes, safe-place details, or delivery notes.",
+  },
 ];
 
 const INITIAL_ADDRESS_VALUES = ADDRESS_FIELDS.reduce((values, field) => {
@@ -94,11 +106,14 @@ export function AddressPage({
   autocompleteEffects,
   errorMessageEffects,
   formLabelEffects,
+  initialAddress,
   landmarkEffects,
   onStatus,
   onValidAddress,
 }) {
-  const [values, setValues] = useState(INITIAL_ADDRESS_VALUES);
+  const [values, setValues] = useState(() =>
+    getInitialAddressValues(initialAddress),
+  );
   const [errors, setErrors] = useState({});
   const [hasSubmitted, setHasSubmitted] = useState(false);
   const fieldRefs = useRef({});
@@ -186,6 +201,9 @@ export function AddressPage({
               {ADDRESS_FIELDS.map((field) => {
                 const fieldId = `address-${field.name}`;
                 const errorId = `${fieldId}-error`;
+                const descriptionId = field.description
+                  ? `${fieldId}-description`
+                  : undefined;
                 const hasFieldError = hasSubmitted && Boolean(errors[field.name]);
                 const errorText =
                   getErrorMessageTextOverride(
@@ -202,11 +220,25 @@ export function AddressPage({
                   ) ?? field.autoComplete;
 
                 return (
-                  <div className="form-field" key={field.name}>
+                  <div
+                    className={
+                      field.fullWidth
+                        ? "form-field form-field-full-width"
+                        : "form-field"
+                    }
+                    key={field.name}
+                  >
                     <label htmlFor={fieldId}>
                       <span>{labelText}</span>
-                      <span className="required-marker">Required</span>
+                      {field.required === false ? null : (
+                        <span className="required-marker">Required</span>
+                      )}
                     </label>
+                    {field.description ? (
+                      <p className="field-description" id={descriptionId}>
+                        {field.description}
+                      </p>
+                    ) : null}
                     <AddressFieldControl
                       field={field}
                       fieldId={fieldId}
@@ -216,6 +248,7 @@ export function AddressPage({
                       autoComplete={autoComplete}
                       value={values[field.name]}
                       hasFieldError={hasFieldError}
+                      descriptionId={descriptionId}
                       errorId={errorId}
                       onChange={handleChange}
                     />
@@ -258,18 +291,22 @@ function AddressFieldControl({
   autoComplete,
   value,
   hasFieldError,
+  descriptionId,
   errorId,
   onChange,
 }) {
+  const describedBy = [descriptionId, hasFieldError ? errorId : null]
+    .filter(Boolean)
+    .join(" ");
   const sharedProps = {
     id: fieldId,
     ref: inputRef,
     name: field.name,
     autoComplete,
     value,
-    required: true,
+    required: field.required === false ? undefined : true,
     "aria-invalid": hasFieldError ? "true" : undefined,
-    "aria-describedby": hasFieldError ? errorId : undefined,
+    "aria-describedby": describedBy || undefined,
     "data-testid": field.testId,
     onChange,
   };
@@ -286,6 +323,10 @@ function AddressFieldControl({
     );
   }
 
+  if (field.control === "textarea") {
+    return <textarea {...sharedProps} rows={field.rows} />;
+  }
+
   return (
     <input
       {...sharedProps}
@@ -300,7 +341,7 @@ function validateAddressFields(values) {
   return ADDRESS_FIELDS.reduce((nextErrors, field) => {
     const value = values[field.name].trim();
 
-    if (!value) {
+    if (!value && field.required !== false) {
       nextErrors[field.name] = `${field.label} is required.`;
     } else if (field.formatPattern && !field.formatPattern.test(value)) {
       nextErrors[field.name] = field.formatError;
@@ -308,6 +349,13 @@ function validateAddressFields(values) {
 
     return nextErrors;
   }, {});
+}
+
+function getInitialAddressValues(initialAddress) {
+  return ADDRESS_FIELDS.reduce((values, field) => {
+    values[field.name] = initialAddress?.[field.name] ?? values[field.name];
+    return values;
+  }, { ...INITIAL_ADDRESS_VALUES });
 }
 
 function getAddressValidationStatus(errors) {

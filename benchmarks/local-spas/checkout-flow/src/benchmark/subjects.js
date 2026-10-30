@@ -258,6 +258,11 @@ export const CHECKOUT_SUBJECTS = Object.freeze({
     "address-country",
     "Shipping country or region select.",
   ),
+  addressDeliveryInstructions: subject(
+    "checkout.address.deliveryInstructions",
+    "address-delivery-instructions",
+    "Optional delivery-instructions textarea in the Shipping details form.",
+  ),
   addressPostalCode: subject(
     "checkout.address.postalCode",
     "address-postal-code",

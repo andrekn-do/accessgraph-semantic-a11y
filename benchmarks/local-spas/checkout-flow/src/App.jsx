@@ -468,6 +468,7 @@ export default function App() {
             autocompleteEffects={autocompleteEffects}
             errorMessageEffects={errorMessageEffects}
             formLabelEffects={formLabelEffects}
+            initialAddress={submittedAddress}
             landmarkEffects={landmarkEffects}
             onStatus={setStatusMessage}
             onValidAddress={handleAddressSubmit}

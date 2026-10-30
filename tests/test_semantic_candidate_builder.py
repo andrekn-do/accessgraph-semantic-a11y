@@ -1186,6 +1186,170 @@ def test_country_select_is_ready_for_label_and_autocomplete_candidates(tmp_path)
   }
 
 
+@pytest.mark.parametrize(
+  ("value", "has_value", "expected_value_state"),
+  [
+    ("", False, "empty"),
+    ("Leave package with concierge", True, "filled"),
+  ],
+)
+def test_delivery_instructions_textarea_has_neutral_form_label_evidence(
+  tmp_path,
+  value,
+  has_value,
+  expected_value_state,
+):
+  hint_text = "Optional. Add gate codes, safe-place details, or delivery notes."
+  body_text = (
+    "Shipping address Shipping details Street address Delivery instructions "
+    f"{hint_text} Continue to payment"
+  )
+  payload = _semantic_payload_for_page(
+    state_id="state_0002",
+    url="https://example.com/checkout/address",
+    title="Shipping address | Brightlane Checkout",
+    body_text_sample=body_text,
+    heading_text="Shipping address",
+  )
+  shipping_form = _element(
+    "e_shipping_form",
+    tag="form",
+    selector='[data-testid="address-form"]',
+    text=body_text,
+    raw_html='<form data-testid="address-form"></form>',
+  )
+  shipping_form["accessible_name"] = "Shipping details"
+  textarea_label = _element(
+    "e_delivery_instructions_label",
+    tag="label",
+    selector='label[for="address-deliveryInstructions"]',
+    text="Delivery instructions",
+    raw_html=(
+      '<label for="address-deliveryInstructions">'
+      "<span>Delivery instructions</span></label>"
+    ),
+  )
+  textarea_label["text_segments"] = ["Delivery instructions"]
+  textarea_hint = _element(
+    "e_delivery_instructions_description",
+    tag="p",
+    selector="#address-deliveryInstructions-description",
+    text=hint_text,
+    raw_html=(
+      '<p id="address-deliveryInstructions-description">'
+      f"{hint_text}</p>"
+    ),
+  )
+  textarea = _element(
+    "e_delivery_instructions",
+    tag="textarea",
+    selector='[data-testid="address-delivery-instructions"]',
+    text=value,
+    raw_html=(
+      '<textarea id="address-deliveryInstructions" name="deliveryInstructions" '
+      'rows="3" aria-describedby="address-deliveryInstructions-description" '
+      f'data-testid="address-delivery-instructions">{value}</textarea>'
+    ),
+  )
+  textarea.update(
+    {
+      "kind": "form_control",
+      "type": "textarea",
+      "name": "deliveryInstructions",
+      "id": "address-deliveryInstructions",
+      "label": "Delivery instructions",
+      "accessible_name": "Delivery instructions",
+      "aria_describedby": "address-deliveryInstructions-description",
+      "autocomplete": None,
+      "required": False,
+      "has_value": has_value,
+      "parent_form": {
+        "element_id": "e_shipping_form",
+        "selector": '[data-testid="address-form"]',
+        "accessible_name": "Shipping details",
+      },
+      "context": {
+        "nearby_text": f"Street address Delivery instructions {hint_text}",
+        "parent_text": body_text,
+        "section_heading": "Shipping address",
+      },
+    }
+  )
+  payload["forms"] = [shipping_form]
+  payload["form_controls"] = [textarea]
+  payload["referenced_elements"] = [textarea_label, textarea_hint]
+  payload["relationships"] = [
+    {
+      "type": "labels",
+      "from_element_id": "e_delivery_instructions_label",
+      "to_element_id": "e_delivery_instructions",
+      "method": "for",
+    },
+    {
+      "type": "describes",
+      "from_element_id": "e_delivery_instructions_description",
+      "to_element_id": "e_delivery_instructions",
+      "method": "aria-describedby",
+    },
+    {
+      "type": "form_contains",
+      "from_element_id": "e_shipping_form",
+      "to_element_id": "e_delivery_instructions",
+      "method": "ancestor",
+    },
+  ]
+
+  run_dir = _make_run(tmp_path)
+  _write_state(run_dir, "state_0002", accessibility_context=payload)
+  metadata_path = run_dir / "states" / "state_0002" / "metadata.json"
+  metadata = _read_json(metadata_path)
+  metadata["route"] = "/checkout/address"
+  metadata_path.write_text(json.dumps(metadata), encoding="utf-8")
+  _write_graph(run_dir, ["state_0002"])
+
+  summary = build_semantic_candidates(
+    run_dir,
+    candidate_types=["form-label-mismatch"],
+  )
+  records = _read_jsonl(summary.output_dir / "candidates.jsonl")
+
+  assert summary.manifest["counts"]["total_candidates"] == 1
+  candidate = records[0]
+  primary = candidate["evidence"]["primary"]["form_control"]
+  assert primary["tag"] == "textarea"
+  assert primary["id"] == "address-deliveryInstructions"
+  assert primary["name"] == "deliveryInstructions"
+  assert primary["label"] == "Delivery instructions"
+  assert primary["accessible_name"] == "Delivery instructions"
+  assert primary["autocomplete"] is None
+  assert primary["required"] is False
+  assert primary["has_value"] is has_value
+
+  context = candidate["evidence"]["supporting"]["form_label_context_v1"]
+  assert context["control"]["tag"] == "textarea"
+  assert context["control"]["value_state"] == expected_value_state
+  assert context["labeling"]["label_sources"] == [
+    {
+      "element_id": "e_delivery_instructions_label",
+      "selector": 'label[for="address-deliveryInstructions"]',
+      "text": "Delivery instructions",
+      "text_segments": ["Delivery instructions"],
+      "reference_type": None,
+      "relationship_type": "labels",
+      "method": "for",
+    }
+  ]
+  descriptions = context["field_purpose_evidence"]["descriptions"]
+  assert len(descriptions) == 1
+  assert descriptions[0]["element_id"] == "e_delivery_instructions_description"
+  assert descriptions[0]["selector"] == (
+    "#address-deliveryInstructions-description"
+  )
+  assert descriptions[0]["text"] == hint_text
+  assert descriptions[0]["relationship_type"] == "describes"
+  assert descriptions[0]["method"] == "aria-describedby"
+
+
 def test_form_label_candidate_distinguishes_city_from_state_control(tmp_path):
   body_text = (
     "Shipping address Shipping details Full name Email Street address State "

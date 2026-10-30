@@ -83,6 +83,7 @@ export function ReviewPage({
   }
 
   const ReviewContent = reviewEffects.reviewContentElement ?? "div";
+  const deliveryInstructions = submittedAddress.deliveryInstructions?.trim();
 
   return (
     <ReviewContent
@@ -125,6 +126,16 @@ export function ReviewPage({
                 {submittedAddress.country}
               </span>
             </address>
+            {deliveryInstructions ? (
+              <dl className="summary-dl review-delivery-instructions">
+                <div>
+                  <dt>Delivery instructions</dt>
+                  <dd data-testid="review-shipping-delivery-instructions">
+                    {deliveryInstructions}
+                  </dd>
+                </div>
+              </dl>
+            ) : null}
           </section>
 
           <section
