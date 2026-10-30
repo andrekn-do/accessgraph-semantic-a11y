@@ -3084,6 +3084,46 @@ def test_checkout_image_alt_cases_override_only_products_desk_lamp_image_alt():
     )
 
 
+def test_checkout_reciprocal_product_image_alt_swap_changes_only_both_alts():
+  async def run(page):
+    desk_image = page.locator('[data-testid="product-image-prod-desk-lamp"]')
+    notebook_image = page.locator(
+      '[data-testid="product-image-prod-notebook-set"]'
+    )
+
+    assert await desk_image.is_visible()
+    assert (await desk_image.get_attribute("src") or "").endswith(
+      "/desk-lamp.svg"
+    )
+    assert await desk_image.get_attribute("alt") == NOTEBOOK_SET_BASELINE_ALT
+    assert await notebook_image.is_visible()
+    assert (await notebook_image.get_attribute("src") or "").endswith(
+      "/notebook-set.svg"
+    )
+    assert await notebook_image.get_attribute("alt") == DESK_LAMP_BASELINE_ALT
+
+    assert (
+      (await page.locator("#product-title-prod-desk-lamp").text_content()) or ""
+    ).strip() == "Desk lamp"
+    assert (
+      (await page.locator("#product-title-prod-notebook-set").text_content()) or ""
+    ).strip() == "Notebook set"
+    assert (
+      (await page.locator('[data-testid="product-add-prod-desk-lamp"]').text_content())
+      or ""
+    ).strip() == "Add Desk lamp"
+    assert (
+      (
+        await page.locator(
+          '[data-testid="product-add-prod-notebook-set"]'
+        ).text_content()
+      )
+      or ""
+    ).strip() == "Add Notebook set"
+
+  asyncio.run(_with_checkout_page(run, profile="checkout-co-sem-097"))
+
+
 def test_checkout_notebook_image_localizes_and_reaches_review():
   async def run(page):
     desk_image = page.locator('[data-testid="product-image-prod-desk-lamp"]')

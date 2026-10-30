@@ -1404,6 +1404,53 @@ def test_paired_evidence_recovery_is_clause_order_independent(tmp_path):
   } == {"cand_card_number", "cand_security_code"}
 
 
+def test_reciprocal_image_alt_swap_requires_both_mismatched_images(tmp_path):
+  scenarios = {
+    "clean": (
+      "Desk lamp with adjustable brass shade",
+      "Three notebooks with blue, teal, and coral covers",
+      0,
+    ),
+    "desk_only": (
+      "Three notebooks with blue, teal, and coral covers",
+      "Three notebooks with blue, teal, and coral covers",
+      0,
+    ),
+    "notebook_only": (
+      "Desk lamp with adjustable brass shade",
+      "Desk lamp with adjustable brass shade",
+      0,
+    ),
+    "reciprocal_swap": (
+      "Three notebooks with blue, teal, and coral covers",
+      "Desk lamp with adjustable brass shade",
+      1,
+    ),
+  }
+
+  for name, (desk_alt, notebook_alt, expected_recovered) in scenarios.items():
+    scenario_dir = tmp_path / name
+    scenario_dir.mkdir()
+    result = _score_reciprocal_image_alt_swap(
+      scenario_dir,
+      desk_alt=desk_alt,
+      notebook_alt=notebook_alt,
+      score_run_id=f"score_{name}",
+    )
+
+    assert result.summary["counts"]["expected_seeds"] == 1
+    assert result.summary["counts"]["recovered_seeds"] == expected_recovered
+    seed_result = result.summary["results"][0]
+    if expected_recovered:
+      assert seed_result["status"] == "recovered_to_candidate"
+      assert {
+        candidate["candidate_id"]
+        for candidate in seed_result["matched_candidates"]
+      } == {"cand_desk", "cand_notebook"}
+    else:
+      assert seed_result["status"] == "evidence_missing"
+
+
 def test_cardholder_visible_label_recovery_distinguishes_semantic_controls(tmp_path):
   scenarios = {
     "clean_cardholder": {
@@ -3384,6 +3431,152 @@ def _write_paired_form_label_registry(
     encoding="utf-8",
   )
   return registry_path
+
+
+def _score_reciprocal_image_alt_swap(
+  tmp_path: Path,
+  *,
+  desk_alt: str,
+  notebook_alt: str,
+  score_run_id: str,
+):
+  run_dir = tmp_path / "image-alt-run"
+  state_dir = run_dir / "states" / "state_0000"
+  state_dir.mkdir(parents=True)
+  images = [
+    {
+      "element_id": "e_desk",
+      "selector": "img#desk",
+      "src": "https://example.test/assets/desk-lamp.svg",
+      "alt": desk_alt,
+    },
+    {
+      "element_id": "e_notebook",
+      "selector": "img#notebook",
+      "src": "https://example.test/assets/notebook-set.svg",
+      "alt": notebook_alt,
+    },
+    {
+      "element_id": "e_unrelated",
+      "selector": "img#unrelated",
+      "src": "https://example.test/assets/unrelated.svg",
+      "alt": "Unrelated product",
+    },
+  ]
+  state_dir.joinpath("accessibility_context.json").write_text(
+    json.dumps(
+      {
+        "schema_version": "1",
+        "state_id": "state_0000",
+        "state_context": {"route": "/products"},
+        "page": {
+          "url": "https://example.test/products",
+          "title": "Products",
+        },
+        "images": images,
+      }
+    ),
+    encoding="utf-8",
+  )
+  state_dir.joinpath("metadata.json").write_text(
+    json.dumps(
+      {
+        "state_id": "state_0000",
+        "url": "https://example.test/products",
+        "route": "/products",
+        "title": "Products",
+        "focused_acquisition": {
+          "benchmark_state_id": "CO-S001",
+          "focused_state_name": "products",
+        },
+      }
+    ),
+    encoding="utf-8",
+  )
+  run_dir.joinpath("graph.json").write_text(
+    json.dumps({"states": ["state_0000"]}),
+    encoding="utf-8",
+  )
+  run_dir.joinpath("transitions.json").write_text("[]", encoding="utf-8")
+  _write_candidate_records(
+    run_dir,
+    [
+      _image_alt_candidate("cand_desk", images[0]),
+      _image_alt_candidate("cand_notebook", images[1]),
+      _image_alt_candidate("cand_unrelated", images[2]),
+    ],
+  )
+
+  registry_path = tmp_path / "image-alt-registry.json"
+  registry_path.write_text(
+    json.dumps(
+      {
+        "schema_version": "1",
+        "variants": [
+          {
+            "variant_id": "co-sem-097",
+            "app": "checkout-flow",
+            "candidate_type": "image-alt-not-descriptive",
+            "expected_human_judgment": "violation",
+            "expected_state": {
+              "routes": ["/products"],
+              "benchmark_state_ids": ["CO-S001"],
+            },
+            "expected_candidate": {"type": "image-alt-not-descriptive"},
+            "expected_evidence": {
+              "all_of": [
+                {
+                  "bucket": "images",
+                  "attributes": {
+                    "alt": "Three notebooks with blue, teal, and coral covers"
+                  },
+                  "attribute_contains": {"src": "/desk-lamp.svg"},
+                },
+                {
+                  "bucket": "images",
+                  "attributes": {
+                    "alt": "Desk lamp with adjustable brass shade"
+                  },
+                  "attribute_contains": {"src": "/notebook-set.svg"},
+                },
+              ]
+            },
+          }
+        ],
+        "seeded_configurations": [
+          {
+            "configuration_id": "checkout-co-sem-097",
+            "app": "checkout-flow",
+            "seed_ids": ["co-sem-097"],
+          }
+        ],
+      }
+    ),
+    encoding="utf-8",
+  )
+
+  return score_seeded_experiment(
+    SeededScorerOptions(
+      run_dir=run_dir,
+      config_id="checkout-co-sem-097",
+      registry_path=registry_path,
+      score_run_id=score_run_id,
+    ),
+    generated_at=datetime(2026, 5, 20, tzinfo=timezone.utc),
+  )
+
+
+def _image_alt_candidate(
+  candidate_id: str,
+  image: dict[str, object],
+) -> dict[str, object]:
+  return {
+    "candidate_id": candidate_id,
+    "candidate_type": "image-alt-not-descriptive",
+    "state_id": "state_0000",
+    "state_context": {"url": "https://example.test/products"},
+    "evidence": {"primary": {"image": image}},
+  }
 
 
 def _write_registry(tmp_path: Path) -> Path:

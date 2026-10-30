@@ -589,6 +589,15 @@ IMPLEMENTED_DATASET_CASES = {
     "seed_ids": ["co-sem-095"],
     "product_effects": {"imageAltOverrides": {"prod-desk-lamp": "Image"}},
   },
+  "checkout-co-sem-097": {
+    "seed_ids": ["co-sem-097"],
+    "product_effects": {
+      "imageAltOverrides": {
+        "prod-desk-lamp": "Three notebooks with blue, teal, and coral covers",
+        "prod-notebook-set": "Desk lamp with adjustable brass shade",
+      }
+    },
+  },
   "checkout-co-sem-100": {
     "seed_ids": ["co-sem-100"],
     "link_effects": {
@@ -1566,7 +1575,20 @@ def test_registry_profile_and_mutation_targets_are_consistent():
       assert variant["expected_state"]["routes"]
       assert variant["expected_candidate"]["candidate_type"] == variant["candidate_type"]
       expected_evidence = variant["expected_evidence"]
-      if expected_evidence.get("bucket") != "page":
+      all_of = expected_evidence.get("all_of")
+      if all_of:
+        for evidence_item in all_of:
+          assert evidence_item.get("bucket")
+          assert any(
+            (
+              evidence_item.get("selector_hint"),
+              evidence_item.get("attributes"),
+              evidence_item.get("attribute_contains"),
+              evidence_item.get("candidate_evidence"),
+              evidence_item.get("primary_evidence_key"),
+            )
+          )
+      elif expected_evidence.get("bucket") != "page":
         selector_hint = expected_evidence.get("selector_hint")
         if not selector_hint:
           attributes = expected_evidence.get("attributes")
@@ -3410,6 +3432,67 @@ def test_registry_describes_generic_desk_lamp_image_alt_case():
     "bucket": "images",
   }
   assert variant["graph_context_needed"] == "not_required"
+
+
+def test_registry_describes_reciprocal_product_image_alt_swap():
+  registry = _read_json(REGISTRY)
+  configurations = {
+    configuration["configuration_id"]: configuration
+    for configuration in registry["seeded_configurations"]
+  }
+  variants = {variant["variant_id"]: variant for variant in registry["variants"]}
+
+  variant = variants["co-sem-097"]
+
+  assert configurations["checkout-co-sem-097"]["status"] == "implemented"
+  assert configurations["checkout-co-sem-097"]["seed_ids"] == ["co-sem-097"]
+  assert variant["profile"] == "checkout-co-sem-097"
+  assert variant["mutation_targets"] == [
+    {
+      "mutation_property": "alt",
+      "subject": "checkout.products.deskLamp.image",
+    },
+    {
+      "mutation_property": "alt",
+      "subject": "checkout.products.notebookSet.image",
+    },
+  ]
+  assert variant["expected_candidate"] == {
+    "candidate_type": "image-alt-not-descriptive",
+    "selection_reason": "visible_image_with_text_alternative_and_context",
+    "type": "image-alt-not-descriptive",
+  }
+  assert variant["expected_evidence"] == {
+    "all_of": [
+      {
+        "bucket": "images",
+        "attributes": {
+          "alt": "Three notebooks with blue, teal, and coral covers",
+        },
+        "attribute_contains": {"src": "/desk-lamp.svg"},
+      },
+      {
+        "bucket": "images",
+        "attributes": {"alt": "Desk lamp with adjustable brass shade"},
+        "attribute_contains": {"src": "/notebook-set.svg"},
+      },
+    ]
+  }
+  serialized_contract = json.dumps(
+    {
+      "expected_candidate": variant["expected_candidate"],
+      "expected_evidence": variant["expected_evidence"],
+    }
+  )
+  for identity_only_value in (
+    "selector_hint",
+    "data-testid",
+    "candidate_id",
+    "checkout.products.deskLamp.image",
+    "checkout.products.notebookSet.image",
+    "nearest_heading",
+  ):
+    assert identity_only_value not in serialized_contract
 
 
 def test_registry_describes_wrong_purpose_products_page_title_case():

@@ -18,7 +18,7 @@ EXPECTED_FAMILY_COUNTS = {
   "error-message-mismatch": 9,
   "form-label-mismatch": 7,
   "heading-not-descriptive": 9,
-  "image-alt-not-descriptive": 6,
+  "image-alt-not-descriptive": 7,
   "landmark-purpose-mismatch": 8,
   "lang-mismatch": 6,
   "language-of-parts-mismatch": 5,
@@ -102,6 +102,7 @@ EXPECTED_VARIANT_IDS = [
   "co-sem-093",
   "co-sem-094",
   "co-sem-095",
+  "co-sem-097",
   "co-sem-100",
   "co-sem-101",
   "co-sem-102",
@@ -210,8 +211,8 @@ def test_registry_loader_returns_compatibility_shape():
   ]
   assert registry["schema_version"] == "benchmark-case-registry-v1"
   assert registry["benchmark_generation"] == "controlled-local-spas"
-  assert len(registry["variants"]) == 107
-  assert len(registry["seeded_configurations"]) == 106
+  assert len(registry["variants"]) == 108
+  assert len(registry["seeded_configurations"]) == 107
 
 
 def test_registry_manifest_stores_only_explicit_configuration_exceptions():
@@ -271,7 +272,7 @@ def test_registry_loader_synthesizes_only_ordinary_single_case_configurations():
     if configuration["configuration_id"] not in EXPLICIT_CONFIGURATION_IDS
   ]
 
-  assert len(normal_configurations) == 104
+  assert len(normal_configurations) == 105
   for configuration in normal_configurations:
     seed_ids = configuration["seed_ids"]
     assert len(seed_ids) == 1
@@ -511,8 +512,8 @@ def test_registry_loader_is_independent_of_current_working_directory(tmp_path, m
 
   registry = load_benchmark_registry(REGISTRY)
 
-  assert len(registry["variants"]) == 107
-  assert len(registry["seeded_configurations"]) == 106
+  assert len(registry["variants"]) == 108
+  assert len(registry["seeded_configurations"]) == 107
 
 
 def test_registry_loader_rejects_family_candidate_type_mismatch(tmp_path):
