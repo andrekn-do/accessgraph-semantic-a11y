@@ -6,7 +6,7 @@ Crawler artifacts remain neutral. Candidate records are hypotheses for later mod
 
 ## Scope
 
-The builder supports the current in-scope types defined by `SEMANTIC_VIOLATION_TAXONOMY.json`. See `docs/taxonomy/current-semantic-taxonomy.md` for the canonical type list and scope.
+The builder currently supports 14 of the semantic candidate types defined by `SEMANTIC_VIOLATION_TAXONOMY.json`. `video-captions-inaccurate` remains taxonomy-defined but is not actively supported because the pipeline does not acquire or judge caption/audio evidence. See `docs/taxonomy/current-semantic-taxonomy.md` for the canonical type list and scope.
 
 ## Inputs And Outputs
 

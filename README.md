@@ -10,11 +10,11 @@ Crawler artifacts stay neutral. Candidate generation proposes evidence-backed se
 
 ## Benchmark context
 
-The submitted thesis evaluation used a frozen 30-case controlled benchmark across three SPAs: Checkout (10), Booking (11), and Task Manager (9). The current post-thesis Checkout expansion contains 66 active cases, all implemented, with no Checkout cases currently planned and executable coverage for 14 of 15 taxonomy families. These extension counts do not replace the frozen thesis evaluation set; future benchmark growth can cover other SPAs and the unsupported `video-captions-inaccurate` family.
+The submitted thesis evaluation used a frozen 30-case controlled benchmark across three SPAs: Checkout (10), Booking (11), and Task Manager (9). The controlled post-thesis Checkout benchmark is frozen at 107 implemented cases, with implemented coverage across 14 of the 15 taxonomy families. The tracker contains 114 designs in total; the remaining seven are retained as 2 planned backlog items, 3 blocked redesign or decision items, and 2 rejected scope candidates. These development counts do not replace the frozen thesis evaluation set; see the controlled benchmark guide and `benchmarks/case-tracker.csv` for details.
 
 ## Benchmark SPA Explorer
 
-The local Benchmark SPA Explorer is a review tool for browsing benchmark cases and opening implemented Checkout variants with their seeded SPA profile active. It is for inspection, not semantic evaluation. When planned cases are present, they are visible but not launchable.
+The local Benchmark SPA Explorer is a review tool for browsing benchmark cases and opening implemented Checkout variants with their seeded SPA profile active. It is for inspection, not semantic evaluation. Non-implemented tracked designs (planned, blocked, or rejected) are visible but not launchable.
 
 ```powershell
 python scripts\benchmarks\serve_benchmark_explorer.py

@@ -6,13 +6,22 @@ Design the semantic case first. Implement and validate it second. A tracker case
 
 ## Current Benchmark Status
 
-The active benchmark tracker currently contains 66 Checkout-focused extension cases. All 66 are implemented/executable, and none are planned. This is not the accepted dataset; the accepted dataset manifest currently has no accepted batches.
+The controlled Checkout benchmark is frozen at 107 implemented cases. The tracker retains 114 designs in total:
 
-Difficulty labels are 28 easy and 38 hard. Evidence-state labels are 32 initial and 34 post-interaction. Implemented/executable cases currently cover 14 of the 15 final taxonomy types. `video-captions-inaccurate` is the only unsupported taxonomy family and has no active case yet.
+| Status | Count | Meaning |
+| --- | ---: | --- |
+| Implemented | 107 | Executable controlled benchmark cases. |
+| Planned | 2 | Valid future backlog outside the frozen expansion scope. |
+| Blocked | 3 | Requires redesign or a supervisor/design decision. |
+| Rejected | 2 | Deliberately excluded from benchmark scope. |
 
-`benchmarks/case-tracker.csv` is the live source of truth for active benchmark design and progress. Accepted dataset membership, when used, is represented separately by `benchmarks/dataset-manifest.json`.
+The seven non-implemented designs remain in the tracker for traceability. This is not the accepted dataset; the accepted dataset manifest currently has no accepted batches.
 
-The submitted thesis evaluation used a frozen 30-case benchmark across Checkout, Booking, and Task Manager. The current planned Checkout expansion milestone is complete at 66 implemented cases, but these tracker counts should not be read as the submitted thesis dataset size. Future expansion can cover other SPAs and video fixtures.
+Among the 107 implemented cases, difficulty labels are 28 easy and 79 hard, and evidence-state labels are 40 initial and 67 post-interaction. Implemented cases cover 14 of the 15 final taxonomy types. `video-captions-inaccurate` is the only unsupported taxonomy family and has no active case. Five implemented cases materially require graph context: `co-sem-027`, `co-sem-089`, `co-sem-102`, `co-sem-103`, and `co-sem-104`.
+
+`benchmarks/case-tracker.csv` is the authoritative source for current benchmark design and case status. Accepted dataset membership, when used, is represented separately by `benchmarks/dataset-manifest.json`.
+
+The submitted thesis evaluation used a frozen 30-case benchmark across Checkout, Booking, and Task Manager. The current development counts above should not be read as the submitted thesis dataset size. The Checkout expansion is closed; any later research extension would be a separate future decision.
 
 ## Quick Workflow
 
@@ -164,7 +173,7 @@ Start the local AccessGraph Benchmark SPA Explorer from the repository root:
 python scripts\benchmarks\serve_benchmark_explorer.py
 ```
 
-The Benchmark SPA Explorer opens a local case catalogue in the default browser. It reads tracker metadata, resolves executable registry profiles, and supports search and filters. When planned cases are present, it shows them as non-launchable. For implemented Checkout cases, use Open Variant to launch a separate headed Checkout browser with the selected benchmark profile active. Follow the displayed interaction path manually, and use Stop to close the active variant.
+The Benchmark SPA Explorer opens a local case catalogue in the default browser. It reads tracker metadata, resolves executable registry profiles, and supports search and filters. It shows non-implemented tracked designs (planned, blocked, or rejected) as non-launchable. For implemented Checkout cases, use Open Variant to launch a separate headed Checkout browser with the selected benchmark profile active. Follow the displayed interaction path manually, and use Stop to close the active variant.
 
 Press Ctrl+C in the terminal running the Explorer server to stop it.
 
