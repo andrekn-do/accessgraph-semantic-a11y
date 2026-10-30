@@ -100,6 +100,32 @@ export function ProductsPage({
           >
             {supportReturnsLabel}
           </a>
+          <section
+            className="checkout-walkthrough"
+            aria-labelledby="checkout-walkthrough-heading"
+            lang="en"
+          >
+            <h3 id="checkout-walkthrough-heading">
+              How Brightlane Checkout Works
+            </h3>
+            <p>Watch this short guide to the checkout process.</p>
+            <video
+              className="checkout-walkthrough-video"
+              src="/media/brightlane-checkout-walkthrough.mp4"
+              aria-labelledby="checkout-walkthrough-heading"
+              controls
+              preload="metadata"
+            >
+              <track
+                kind="captions"
+                src="/media/brightlane-checkout-walkthrough.en.vtt"
+                srcLang="en"
+                label="English"
+                default
+              />
+              Your browser does not support HTML video.
+            </video>
+          </section>
         </section>
       </aside>
     </div>
