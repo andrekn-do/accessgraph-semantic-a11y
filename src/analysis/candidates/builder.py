@@ -24,6 +24,7 @@ from .rules.language_of_parts_mismatch import build_language_of_parts_mismatch_c
 from .rules.link_text_mismatch import build_link_text_candidates
 from .rules.page_title_not_descriptive import build_page_title_candidates
 from .rules.table_header_association_mismatch import build_table_header_association_mismatch_candidates
+from .rules.video_captions_inaccurate import build_video_caption_candidates
 from .rules.widget_label_purpose_mismatch import build_widget_label_purpose_mismatch_candidates
 
 CandidateRule = Callable[[RunArtifacts, RunState, dict[str, object]], list[dict[str, object]]]
@@ -43,6 +44,7 @@ _RULES: dict[str, CandidateRule] = {
   "aria-state-mismatch": build_aria_state_mismatch_candidates,
   "table-header-association-mismatch": build_table_header_association_mismatch_candidates,
   "error-message-mismatch": build_error_message_mismatch_candidates,
+  "video-captions-inaccurate": build_video_caption_candidates,
 }
 
 

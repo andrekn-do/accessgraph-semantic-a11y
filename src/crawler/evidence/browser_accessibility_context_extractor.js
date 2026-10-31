@@ -1,5 +1,5 @@
 // Neutral browser-side semantic/accessibility evidence extraction only.
-({ stateId, stateContext, screenshotPath, limits, schemaVersion }) => {
+async ({ stateId, stateContext, screenshotPath, limits, schemaVersion }) => {
   const maxTextLength = limits.max_text_length;
   const textOf = (value, max = maxTextLength) => {
     const normalized = String(value || '').replace(/\s+/g, ' ').trim();
@@ -574,21 +574,106 @@
     return match ? maybeText(match.innerText || match.textContent) : null;
   };
 
+  const textTrackReadyState = (track) => {
+    const states = ['none', 'loading', 'loaded', 'error'];
+    return states[track.readyState] || 'unknown';
+  };
+  const loadTextTrackEvidence = async (trackElements) => {
+    const originalModes = new Map();
+    for (const trackElement of trackElements) {
+      const textTrack = trackElement.track;
+      if (!textTrack) continue;
+      originalModes.set(trackElement, textTrack.mode || 'disabled');
+      if (textTrack.mode === 'disabled') textTrack.mode = 'hidden';
+    }
+
+    try {
+      const timeoutMs = Number.isFinite(limits.max_media_track_wait_ms)
+        ? Math.max(0, limits.max_media_track_wait_ms)
+        : 0;
+      const deadline = performance.now() + timeoutMs;
+      while (
+        trackElements.some((track) => track.readyState === 0 || track.readyState === 1)
+        && performance.now() < deadline
+      ) {
+        await new Promise((resolve) => window.setTimeout(resolve, 50));
+      }
+
+      const evidence = new Map();
+      const cueLimit = Number.isFinite(limits.max_media_cues_per_track)
+        ? Math.max(0, limits.max_media_cues_per_track)
+        : 0;
+      for (const trackElement of trackElements) {
+        const textTrack = trackElement.track;
+        const originalMode = originalModes.get(trackElement) || (textTrack ? textTrack.mode : 'disabled');
+        const rawCues = textTrack && textTrack.cues ? Array.from(textTrack.cues) : [];
+        const readyState = textTrackReadyState(trackElement);
+        const cueStatus = readyState === 'loaded'
+          ? 'loaded'
+          : readyState === 'error'
+            ? 'error'
+            : timeoutMs > 0
+              ? 'timeout'
+              : 'unavailable';
+        evidence.set(trackElement, {
+          element_id: elementIdFor(trackElement, 'media_track'),
+          selector: selectorOf(trackElement),
+          xpath: xpathOf(trackElement),
+          kind: attr(trackElement, 'kind') || '',
+          src: attr(trackElement, 'src') || '',
+          current_src: trackElement.src || '',
+          srclang: attr(trackElement, 'srclang') || '',
+          label: attr(trackElement, 'label') || '',
+          default: !!trackElement.default,
+          mode: originalMode,
+          ready_state: readyState,
+          cue_status: cueStatus,
+          cue_count: rawCues.length,
+          cues_truncated: rawCues.length > cueLimit,
+          cues: rawCues.slice(0, cueLimit).map((cue, index) => ({
+            index,
+            start_time: Number(cue.startTime),
+            end_time: Number(cue.endTime),
+            text: textOf(cue.text)
+          }))
+        });
+      }
+      return evidence;
+    } finally {
+      for (const [trackElement, originalMode] of originalModes.entries()) {
+        if (trackElement.track) trackElement.track.mode = originalMode;
+      }
+    }
+  };
+
   const videoElements = visibleMatches('video');
+  const videoTrackElements = videoElements.flatMap((video) => Array.from(video.querySelectorAll('track')));
+  const loadedTextTrackEvidence = await loadTextTrackEvidence(videoTrackElements);
   const videos = videoElements.map((el) => {
     registerStructuralRelationshipsFor(el, { headingContext: true });
     return {
       ...baseElement(el, 'video'),
       src: el.currentSrc || attr(el, 'src') || '',
+      current_src: el.currentSrc || '',
+      source_src: attr(el, 'src') || '',
+      sources: Array.from(el.querySelectorAll('source')).map((source) => ({
+        src: attr(source, 'src') || '',
+        current_src: source.src || '',
+        type: attr(source, 'type') || '',
+        media: attr(source, 'media') || ''
+      })),
       poster: attrText(el, 'poster'),
       controls: !!el.controls,
+      preload: attr(el, 'preload') || '',
+      autoplay: !!el.autoplay,
+      muted: !!el.muted,
+      loop: !!el.loop,
+      duration: Number.isFinite(el.duration) ? Number(el.duration) : null,
+      ready_state: Number(el.readyState),
       nearby_transcript_text: nearbyTranscriptText(el),
-      tracks: Array.from(el.querySelectorAll('track')).map((track) => ({
-        kind: attr(track, 'kind') || '',
-        srclang: attr(track, 'srclang') || '',
-        label: attr(track, 'label') || '',
-        src: attr(track, 'src') || ''
-      }))
+      tracks: Array.from(el.querySelectorAll('track'))
+        .map((track) => loadedTextTrackEvidence.get(track))
+        .filter(Boolean)
     };
   });
 

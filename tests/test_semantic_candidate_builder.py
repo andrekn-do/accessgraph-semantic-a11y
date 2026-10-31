@@ -43,24 +43,6 @@ FINAL_15_TYPES = (
   "error-message-mismatch",
 )
 
-SUPPORTED_14_TYPES = (
-  "image-alt-not-descriptive",
-  "lang-mismatch",
-  "language-of-parts-mismatch",
-  "link-text-mismatch",
-  "button-label-mismatch",
-  "form-label-mismatch",
-  "widget-label-purpose-mismatch",
-  "heading-not-descriptive",
-  "landmark-purpose-mismatch",
-  "page-title-not-descriptive",
-  "autocomplete-purpose-mismatch",
-  "aria-state-mismatch",
-  "table-header-association-mismatch",
-  "error-message-mismatch",
-)
-
-
 def test_stable_candidate_id_is_deterministic_and_sorts_element_ids():
   first = stable_candidate_id(
     run_id="run_a",
@@ -80,18 +62,18 @@ def test_stable_candidate_id_is_deterministic_and_sorts_element_ids():
 
 def test_taxonomy_distinguishes_final_types_from_executable_rules():
   assert ALL_SEMANTIC_TYPES == FINAL_15_TYPES
-  assert CURRENT_REUSABLE_CANDIDATE_TYPES == SUPPORTED_14_TYPES
-  assert SUPPORTED_CANDIDATE_TYPES == SUPPORTED_14_TYPES
+  assert CURRENT_REUSABLE_CANDIDATE_TYPES == FINAL_15_TYPES
+  assert SUPPORTED_CANDIDATE_TYPES == FINAL_15_TYPES
   assert len(SEMANTIC_TAXONOMY_ENTRIES) == 15
   assert TEMPORARY_LEGACY_IMPLEMENTATION_TYPES == ()
   assert OUT_OF_SCOPE_CURRENT_SEMANTIC_TYPES == ()
-  assert UNSUPPORTED_CURRENT_PIPELINE_TYPES == ("video-captions-inaccurate",)
+  assert UNSUPPORTED_CURRENT_PIPELINE_TYPES == ()
   assert not is_temporary_legacy_implementation_type("ambiguous-heading")
 
   assert all(is_semantic_taxonomy_type(candidate_type) for candidate_type in FINAL_15_TYPES)
-  assert all(is_supported_candidate_type(candidate_type) for candidate_type in SUPPORTED_14_TYPES)
+  assert all(is_supported_candidate_type(candidate_type) for candidate_type in FINAL_15_TYPES)
   assert is_semantic_taxonomy_type("video-captions-inaccurate")
-  assert not is_supported_candidate_type("video-captions-inaccurate")
+  assert is_supported_candidate_type("video-captions-inaccurate")
 
   dropped = {*REMOVED_OLD_SEMANTIC_TYPES}
   assert {
@@ -107,8 +89,7 @@ def test_taxonomy_distinguishes_final_types_from_executable_rules():
     with pytest.raises(ValueError):
       require_supported_candidate_type(candidate_type)
     assert is_excluded_taxonomy_type(candidate_type)
-  with pytest.raises(ValueError):
-    require_supported_candidate_type("video-captions-inaccurate")
+  assert require_supported_candidate_type("video-captions-inaccurate") == "video-captions-inaccurate"
   assert not is_excluded_taxonomy_type("video-captions-inaccurate")
 
   assert all(is_excluded_taxonomy_type(candidate_type) for candidate_type in EXCLUDED_SYNTAX_TYPES)
@@ -117,7 +98,9 @@ def test_taxonomy_distinguishes_final_types_from_executable_rules():
 
 def test_builder_writes_outputs_for_current_candidate_rules(tmp_path):
   run_dir = _make_run(tmp_path)
-  _write_state(run_dir, "state_0000", accessibility_context=_semantic_payload())
+  payload = _semantic_payload()
+  payload["videos"] = [_video()]
+  _write_state(run_dir, "state_0000", accessibility_context=payload)
   _write_graph(run_dir, ["state_0000"])
 
   summary = build_semantic_candidates(run_dir)
@@ -125,13 +108,12 @@ def test_builder_writes_outputs_for_current_candidate_rules(tmp_path):
   manifest = _read_json(summary.output_dir / "manifest.json")
   assert manifest["schema_version"] == "1"
   assert manifest["taxonomy_scope"]["included_categories"] == ["semantic"]
-  assert set(manifest["taxonomy_scope"]["candidate_types"]) == set(SUPPORTED_14_TYPES)
-  assert set(manifest["counts"]["by_type"]) == set(SUPPORTED_14_TYPES)
+  assert set(manifest["taxonomy_scope"]["candidate_types"]) == set(FINAL_15_TYPES)
+  assert set(manifest["counts"]["by_type"]) == set(FINAL_15_TYPES)
 
   records = _read_jsonl(summary.output_dir / "candidates.jsonl")
   produced_types = {record["candidate_type"] for record in records}
-  assert set(SUPPORTED_14_TYPES) <= produced_types
-  assert "video-captions-inaccurate" not in produced_types
+  assert set(FINAL_15_TYPES) <= produced_types
   assert "ambiguous-heading" not in produced_types
 
 
@@ -143,6 +125,113 @@ def test_builder_rejects_unsupported_and_dropped_taxonomy_types(tmp_path):
   for candidate_type in REMOVED_OLD_SEMANTIC_TYPES + UNSUPPORTED_CURRENT_PIPELINE_TYPES:
     with pytest.raises(ValueError, match="Unsupported semantic candidate type"):
       build_semantic_candidates(run_dir, candidate_types=[candidate_type])
+
+  with pytest.raises(ValueError, match="Unsupported semantic candidate type"):
+    build_semantic_candidates(run_dir, candidate_types=["future-semantic-type"])
+
+
+def test_video_caption_candidate_packages_ordered_cues_and_reference_neutrally(tmp_path):
+  payload = _semantic_payload()
+  payload["videos"] = [_video()]
+  run_dir = _make_run(tmp_path)
+  _write_state(run_dir, "state_0000", accessibility_context=payload)
+  _write_graph(run_dir, ["state_0000"])
+
+  summary = build_semantic_candidates(
+    run_dir,
+    candidate_types=["video-captions-inaccurate"],
+  )
+  records = _read_jsonl(summary.output_dir / "candidates.jsonl")
+
+  assert summary.manifest["counts"]["total_candidates"] == 1
+  candidate = records[0]
+  primary = candidate["evidence"]["primary"]
+  assert candidate["candidate_type"] == "video-captions-inaccurate"
+  assert candidate["primary_element_ref"]["element_id"] == "e_video"
+  assert [cue["text"] for cue in primary["caption_track"]["cues"]] == [
+    "Choose products.",
+    "Review your cart.",
+  ]
+  assert primary["caption_text"] == "Choose products. Review your cart."
+  reference = candidate["evidence"]["supporting"]["reference_evidence"]
+  assert reference["available"] is True
+  assert reference["reference_kind"] == "narration_transcript"
+  assert reference["language"] == "en"
+  assert reference["source"] == "supervisor_provided"
+  assert reference["reference_transcript"].startswith("Shopping with Brightlane")
+  assert reference["transcript_path"].endswith("narration-transcript.txt")
+  assert reference["provenance_path"].endswith("provenance.txt")
+  assert not _contains_judgment_key(candidate)
+
+
+def test_video_caption_candidate_without_reference_remains_eligible(tmp_path):
+  payload = _semantic_payload()
+  payload["videos"] = [_video(src="/media/reference-free.mp4")]
+  run_dir = _make_run(tmp_path)
+  _write_state(run_dir, "state_0000", accessibility_context=payload)
+  _write_graph(run_dir, ["state_0000"])
+
+  summary = build_semantic_candidates(
+    run_dir,
+    candidate_types=["video-captions-inaccurate"],
+  )
+  records = _read_jsonl(summary.output_dir / "candidates.jsonl")
+
+  assert summary.manifest["counts"]["total_candidates"] == 1
+  assert records[0]["evidence"]["supporting"]["reference_evidence"] == {
+    "available": False
+  }
+
+
+def test_video_caption_candidate_preserves_multiple_track_identity_and_deduplicates(tmp_path):
+  english = _caption_track("e_track_en", language="en", label="English")
+  spanish = _caption_track(
+    "e_track_es",
+    language="es",
+    label="Espanol",
+    src="/media/reference-free.es.vtt",
+  )
+  payload = _semantic_payload()
+  payload["videos"] = [_video(src="/media/reference-free.mp4", tracks=[english, spanish, english])]
+  run_dir = _make_run(tmp_path)
+  _write_state(run_dir, "state_0000", accessibility_context=payload)
+  _write_graph(run_dir, ["state_0000"])
+
+  first = build_semantic_candidates(
+    run_dir,
+    candidate_types=["video-captions-inaccurate"],
+  )
+  first_records = _read_jsonl(first.output_dir / "candidates.jsonl")
+  second = build_semantic_candidates(
+    run_dir,
+    candidate_types=["video-captions-inaccurate"],
+  )
+  second_records = _read_jsonl(second.output_dir / "candidates.jsonl")
+
+  assert first.manifest["counts"]["total_candidates"] == 2
+  assert {record["candidate_id"] for record in first_records} == {
+    record["candidate_id"] for record in second_records
+  }
+  tracks = [record["evidence"]["primary"]["caption_track"] for record in first_records]
+  assert {(track["element_id"], track["srclang"], track["label"]) for track in tracks} == {
+    ("e_track_en", "en", "English"),
+    ("e_track_es", "es", "Espanol"),
+  }
+
+
+def test_video_caption_candidate_requires_loaded_nonempty_cue_text(tmp_path):
+  payload = _semantic_payload()
+  payload["videos"] = [_video(tracks=[_caption_track("e_track", cues=[])])]
+  run_dir = _make_run(tmp_path)
+  _write_state(run_dir, "state_0000", accessibility_context=payload)
+  _write_graph(run_dir, ["state_0000"])
+
+  summary = build_semantic_candidates(
+    run_dir,
+    candidate_types=["video-captions-inaccurate"],
+  )
+
+  assert summary.manifest["counts"]["total_candidates"] == 0
 
 
 def test_image_alt_candidate_requires_present_text_alternative(tmp_path):
@@ -3149,6 +3238,82 @@ def _semantic_payload() -> dict[str, object]:
     ],
     "extraction_metadata": {"status": "success", "truncated": False, "truncation": {}, "limits": {}},
   }
+
+
+def _video(
+  *,
+  src: str = "/media/brightlane-checkout-walkthrough.mp4",
+  tracks: list[dict[str, object]] | None = None,
+) -> dict[str, object]:
+  video = _element(
+    "e_video",
+    tag="video",
+    selector="video#walkthrough",
+    raw_html=(
+      '<video id="walkthrough" controls aria-label="Checkout walkthrough">'
+      '<track kind="captions" srclang="en" label="English"></video>'
+    ),
+  )
+  video.update(
+    {
+      "kind": "video",
+      "accessible_name": "Checkout walkthrough",
+      "src": src,
+      "current_src": f"https://example.com{src}",
+      "source_src": src,
+      "sources": [{"src": src, "current_src": f"https://example.com{src}", "type": "video/mp4", "media": ""}],
+      "controls": True,
+      "preload": "metadata",
+      "autoplay": False,
+      "muted": False,
+      "loop": False,
+      "duration": 27.625,
+      "ready_state": 1,
+      "nearby_transcript_text": "Checkout support video",
+      "tracks": tracks if tracks is not None else [_caption_track("e_track_en")],
+    }
+  )
+  return video
+
+
+def _caption_track(
+  element_id: str,
+  *,
+  language: str = "en",
+  label: str = "English",
+  src: str = "/media/brightlane-checkout-walkthrough.en.vtt",
+  cues: list[dict[str, object]] | None = None,
+) -> dict[str, object]:
+  resolved_cues = cues if cues is not None else [
+    {"index": 1, "start_time": 2.0, "end_time": 3.0, "text": "Review your cart."},
+    {"index": 0, "start_time": 0.0, "end_time": 1.5, "text": "Choose products."},
+  ]
+  return {
+    "element_id": element_id,
+    "selector": f"track#{element_id}",
+    "xpath": "/html[1]/body[1]/video[1]/track[1]",
+    "kind": "captions",
+    "src": src,
+    "current_src": f"https://example.com{src}",
+    "srclang": language,
+    "label": label,
+    "default": language == "en",
+    "mode": "showing" if language == "en" else "disabled",
+    "ready_state": "loaded",
+    "cue_status": "loaded",
+    "cue_count": len(resolved_cues),
+    "cues_truncated": False,
+    "cues": resolved_cues,
+  }
+
+
+def _contains_judgment_key(value: object) -> bool:
+  forbidden = {"is_inaccurate", "matches_reference", "violation", "expected_decision"}
+  if isinstance(value, dict):
+    return any(str(key).lower() in forbidden or _contains_judgment_key(child) for key, child in value.items())
+  if isinstance(value, list):
+    return any(_contains_judgment_key(item) for item in value)
+  return False
 
 
 def _element(

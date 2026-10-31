@@ -29,13 +29,20 @@ def test_prompt_guidance_matches_supported_candidate_types():
     assert set(templates.type_guidance) == set(SUPPORTED_CANDIDATE_TYPES)
     assert "heading-not-descriptive" in templates.type_guidance
     assert "ambiguous-heading" not in templates.type_guidance
-    assert "video-captions-inaccurate" not in templates.type_guidance
+    video_guidance = templates.type_guidance["video-captions-inaccurate"]
+    assert "semantic caption content" in video_guidance
+    assert "spoken narration or authoritative transcript evidence" in video_guidance
+    assert "not caption presence" in video_guidance
+    assert "timing accuracy" in video_guidance
+    assert "Choose uncertain" in video_guidance
     if prompt_version == GUIDED_HTML_SCREENSHOT_PROMPT_VERSION:
       assert "supplied WCAG/type guidance" in templates.system_template
     else:
       assert "AccessGraph currently exposes exactly these executable semantic candidate types" in templates.system_template
     assert "missing-lang-tag" not in templates.system_template
     assert "label-name-mismatch" not in templates.system_template
+    if prompt_version != GUIDED_HTML_SCREENSHOT_PROMPT_VERSION:
+      assert "- video-captions-inaccurate" in templates.system_template
 
 
 def test_build_confirmation_prompt_includes_candidate_payload_and_no_graph_in_isolated_mode():

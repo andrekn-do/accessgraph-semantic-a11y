@@ -718,15 +718,124 @@ def test_extract_accessibility_context_emits_relationships_without_form_value_le
     assert any(item["element_id"] == focus_button["element_id"] for item in payload["focus_order"])
 
     video = next(item for item in payload["videos"] if item.get("tag") == "video")
-    assert video["tracks"] == [
-      {
-        "kind": "captions",
-        "srclang": "en",
-        "label": "English captions",
-        "src": "captions.vtt",
-      }
-    ]
+    assert video["controls"] is True
+    assert video["autoplay"] is False
+    assert video["muted"] is False
+    assert video["loop"] is False
+    assert len(video["tracks"]) == 1
+    track = video["tracks"][0]
+    assert track["element_id"]
+    assert track["selector"] == "track:nth-of-type(1)"
+    assert track["kind"] == "captions"
+    assert track["srclang"] == "en"
+    assert track["label"] == "English captions"
+    assert track["src"] == "captions.vtt"
+    assert track["default"] is False
+    assert track["mode"] == "disabled"
+    assert track["cue_count"] == 0
+    assert track["cues"] == []
+    assert track["cue_status"] in {"error", "timeout"}
     assert "Transcript text sample" in video["nearby_transcript_text"]
+
+  asyncio.run(_with_chromium(run))
+
+
+def test_extract_accessibility_context_loads_ordered_video_caption_cues_and_restores_modes(tmp_path):
+  async def run(browser):
+    page = await browser.new_page()
+
+    async def route_fixture(route):
+      url = route.request.url
+      if url.endswith("/fixture"):
+        await route.fulfill(
+          content_type="text/html",
+          body="""
+            <!doctype html>
+            <html lang="en">
+              <head><title>Media evidence fixture</title></head>
+              <body>
+                <main>
+                  <h1>Support</h1>
+                  <section aria-labelledby="video-heading">
+                    <h2 id="video-heading">Checkout walkthrough</h2>
+                    <video id="walkthrough" aria-labelledby="video-heading" controls preload="metadata" muted>
+                      <source src="/video.mp4" type="video/mp4">
+                      <track id="english" kind="captions" srclang="en" label="English" src="/english.vtt" default>
+                      <track id="french" kind="captions" srclang="fr" label="Francais" src="/french.vtt">
+                    </video>
+                  </section>
+                </main>
+              </body>
+            </html>
+          """,
+        )
+      elif url.endswith("/english.vtt"):
+        await route.fulfill(
+          content_type="text/vtt",
+          body="WEBVTT\n\n00:00:00.000 --> 00:00:01.500\nFirst cue.\n\n00:00:02.000 --> 00:00:03.500\nSecond cue.\n",
+        )
+      elif url.endswith("/french.vtt"):
+        await route.fulfill(
+          content_type="text/vtt",
+          body="WEBVTT\n\n00:00:00.000 --> 00:00:01.500\nPremier repere.\n",
+        )
+      else:
+        await route.fulfill(status=200, content_type="video/mp4", body="")
+
+    try:
+      await page.route("https://media.test/**", route_fixture)
+      await page.goto("https://media.test/fixture", wait_until="domcontentloaded")
+
+      payload = await extract_accessibility_context(
+        page,
+        state_id="state_0000",
+        screenshot_path=tmp_path / "screenshot.png",
+      )
+
+      video = payload["videos"][0]
+      assert video["src"] == "https://media.test/video.mp4"
+      assert video["current_src"] == "https://media.test/video.mp4"
+      assert video["source_src"] == ""
+      assert video["sources"] == [
+        {
+          "src": "/video.mp4",
+          "current_src": "https://media.test/video.mp4",
+          "type": "video/mp4",
+          "media": "",
+        }
+      ]
+      assert video["controls"] is True
+      assert video["preload"] == "metadata"
+      assert video["muted"] is True
+      assert video["bounding_box"]["width"] > 0
+      assert video["context"]["section_heading"] == "Checkout walkthrough"
+
+      tracks = {track["srclang"]: track for track in video["tracks"]}
+      english = tracks["en"]
+      assert english["default"] is True
+      assert english["mode"] == "showing"
+      assert english["ready_state"] == "loaded"
+      assert english["cue_status"] == "loaded"
+      assert english["cue_count"] == 2
+      assert english["cues_truncated"] is False
+      assert english["cues"] == [
+        {"index": 0, "start_time": 0, "end_time": 1.5, "text": "First cue."},
+        {"index": 1, "start_time": 2, "end_time": 3.5, "text": "Second cue."},
+      ]
+
+      french = tracks["fr"]
+      assert french["default"] is False
+      assert french["mode"] == "disabled"
+      assert french["ready_state"] == "loaded"
+      assert french["cues"] == [
+        {"index": 0, "start_time": 0, "end_time": 1.5, "text": "Premier repere."}
+      ]
+      restored_modes = await page.locator("track").evaluate_all(
+        "tracks => tracks.map(track => track.track.mode)"
+      )
+      assert restored_modes == ["showing", "disabled"]
+    finally:
+      await page.close()
 
   asyncio.run(_with_chromium(run))
 

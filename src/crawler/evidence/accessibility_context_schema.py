@@ -27,6 +27,8 @@ EXTRACTION_LIMITS: dict[str, int] = {
   "max_referenced_elements_per_state": 200,
   "max_images_per_state": 100,
   "max_videos_per_state": 50,
+  "max_media_cues_per_track": 500,
+  "max_media_track_wait_ms": 1500,
   "max_links_per_state": 150,
   "max_buttons_per_state": 100,
   "max_forms_per_state": 50,

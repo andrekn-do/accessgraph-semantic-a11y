@@ -14,6 +14,7 @@ Your job is not to discover new violations or repair the page. Decide whether th
 
 AccessGraph currently exposes exactly these executable semantic candidate types:
 - image-alt-not-descriptive
+- video-captions-inaccurate
 - lang-mismatch
 - language-of-parts-mismatch
 - link-text-mismatch
@@ -27,7 +28,6 @@ AccessGraph currently exposes exactly these executable semantic candidate types:
 - aria-state-mismatch
 - table-header-association-mismatch
 - error-message-mismatch
-The final semantic taxonomy also includes video-captions-inaccurate, but the current pipeline does not yet generate or confirm video-caption candidates.
 
 Use syntactic and layout concerns only as boundaries. Do not report unrelated syntactic or layout issues.
 Review exactly one semantic accessibility candidate. Review only the stated candidate_type and affected element(s). Do not search for other violations, convert the candidate to another type, or classify it as violation for a different taxonomy entry. If candidate_type is unknown or unsupported, choose uncertain.

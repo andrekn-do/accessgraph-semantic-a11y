@@ -44,9 +44,7 @@ ALL_SEMANTIC_TYPES: tuple[str, ...] = tuple(
 )
 
 TEMPORARY_LEGACY_IMPLEMENTATION_TYPES: tuple[str, ...] = ()
-UNSUPPORTED_CURRENT_PIPELINE_TYPES: tuple[str, ...] = (
-  "video-captions-inaccurate",
-)
+UNSUPPORTED_CURRENT_PIPELINE_TYPES: tuple[str, ...] = ()
 CURRENT_REUSABLE_CANDIDATE_TYPES: tuple[str, ...] = tuple(
   candidate_type
   for candidate_type in ALL_SEMANTIC_TYPES

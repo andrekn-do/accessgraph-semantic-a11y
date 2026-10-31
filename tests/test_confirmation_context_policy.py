@@ -30,6 +30,7 @@ def test_current_types_default_to_isolated_context_except_graph_preferring_types
     "button-label-mismatch",
     "form-label-mismatch",
     "image-alt-not-descriptive",
+    "video-captions-inaccurate",
     "language-of-parts-mismatch",
     "landmark-purpose-mismatch",
     "lang-mismatch",
@@ -45,6 +46,12 @@ def test_current_types_default_to_isolated_context_except_graph_preferring_types
     assert resolution.selected_context_mode == CONTEXT_MODE_ISOLATED
     assert resolution.resolved_context_mode == CONTEXT_MODE_ISOLATED
     assert resolution.context_policy_version == ADAPTIVE_CONTEXT_POLICY_VERSION
+
+  video_resolution = resolve_confirmation_context_mode(
+    "video-captions-inaccurate",
+    CONTEXT_MODE_ADAPTIVE,
+  )
+  assert video_resolution.resolved_context_mode == CONTEXT_MODE_ISOLATED
 
 
 def test_graph_context_types_include_state_dependent_current_types():
