@@ -2,14 +2,14 @@
 
 The canonical taxonomy is `SEMANTIC_VIOLATION_TAXONOMY.json`. It defines the 15 supervisor-approved semantic accessibility problem types currently in scope.
 
-The current candidate pipeline supports 14 of these types. `video-captions-inaccurate` is taxonomy-defined, but it is not yet executable because this repository does not yet acquire, align, or judge caption/audio evidence.
+The current candidate pipeline supports all 15 canonical types. The post-thesis controlled Checkout benchmark also represents every type with at least one implemented case. Candidate capability, taxonomy definition, and benchmark-family representation remain separate concepts even though each currently covers all 15 types; this does not imply exhaustive semantic accessibility coverage.
 
 ## In-Scope Types
 
 | Type | Current support |
 | --- | --- |
 | `image-alt-not-descriptive` | Images with a present text alternative and saved visual/context evidence. Missing text alternatives remain syntax scope. |
-| `video-captions-inaccurate` | Taxonomy-defined only for now. Captions are present but do not accurately represent spoken content or meaningful audio information in the video. |
+| `video-captions-inaccurate` | Visible videos with loaded caption tracks; candidates package track metadata, bounded cue text and timing, local context, and optional authoritative narration evidence. Caption accuracy is judged later. |
 | `lang-mismatch` | Page-level language declarations compared with saved page text evidence. Missing or invalid language declarations remain syntax scope. |
 | `language-of-parts-mismatch` | Locally declared passage/component language compared with saved passage text. Missing local declarations are not candidates. |
 | `link-text-mismatch` | Link labels/names compared with href, same-page target, graph, or destination-state evidence when available. |

@@ -4,7 +4,7 @@ The `accessgraph.py judge` command runs an explicit post-crawl model-judgment st
 
 Supported providers are registered in `src/analysis/confirmation/providers/`. The `fake` provider is the default test provider. Real provider use requires explicit model/provider configuration and available credentials or local service configuration.
 
-Prompt templates live under `src/analysis/confirmation/prompts/`. They cover the current executable semantic candidate types. `video-captions-inaccurate` is part of the final taxonomy, but it is not yet executable because the repository does not yet generate video-caption candidates or evidence.
+Prompt templates live under `src/analysis/confirmation/prompts/`. They cover all 15 current executable semantic candidate types. For `video-captions-inaccurate`, text-only judgment can use caption cue text and attached authoritative narration evidence. The current controlled case does not require graph context; vision remains optional, and insufficient reference evidence may warrant an uncertain judgment.
 
 Context modes:
 

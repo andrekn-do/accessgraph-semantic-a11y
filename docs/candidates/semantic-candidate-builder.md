@@ -6,7 +6,7 @@ Crawler artifacts remain neutral. Candidate records are hypotheses for later mod
 
 ## Scope
 
-The builder currently supports 14 of the semantic candidate types defined by `SEMANTIC_VIOLATION_TAXONOMY.json`. `video-captions-inaccurate` remains taxonomy-defined but is not actively supported because the pipeline does not acquire or judge caption/audio evidence. See `docs/taxonomy/current-semantic-taxonomy.md` for the canonical type list and scope.
+The builder supports all 15 semantic candidate types defined by `SEMANTIC_VIOLATION_TAXONOMY.json`. Candidate support means the pipeline can package relevant neutral evidence for later judgment; it does not mean every candidate is a violation or that the taxonomy exhausts semantic accessibility problems. See `docs/taxonomy/current-semantic-taxonomy.md` for the canonical type list and scope.
 
 ## Inputs And Outputs
 
@@ -14,9 +14,17 @@ The input is a completed run directory containing saved graph, transition, state
 
 ## Evidence Shape
 
-Candidate rules use only saved state artifacts and neutral accessibility context. Evidence packages can include bounded facts for images, links, buttons, forms, form controls, headings, landmarks, tables, language samples, visual cues, focusables, focus traversal, referenced elements, and relationships.
+Candidate rules use only saved state artifacts and neutral accessibility context. Evidence packages can include bounded facts for images, videos, caption tracks and cues, links, buttons, forms, form controls, headings, landmarks, tables, language samples, visual cues, focusables, focus traversal, referenced elements, and relationships.
 
 Rules that need interaction meaning can use saved graph context. Candidate records may include transition or destination-state context when the run already contains it.
+
+## Video-Caption Candidates
+
+A `video-captions-inaccurate` candidate unit is one visible video plus one loaded captions track with non-empty cue text. Evidence may include video identity and local context, track metadata, bounded cue text and timing, aggregate caption text, and an optional authoritative narration reference.
+
+The browser evidence extractor captures neutral video, track, and cue facts. Offline reference enrichment may attach an authoritative narration reference by media identity and language. The candidate packages the captured and reference evidence without comparing them; confirmation or researcher review performs semantic judgment later. Accurate captions may therefore generate a candidate.
+
+Cue loading and extraction are bounded. Timing is retained as evidence, but the current controlled video benchmark targets semantic caption-content accuracy rather than synchronization. The Brightlane reference is an exact supervisor-provided narration transcript without supervisor-provided timestamps.
 
 ## Boundary
 

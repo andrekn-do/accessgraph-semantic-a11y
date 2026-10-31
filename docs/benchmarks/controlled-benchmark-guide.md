@@ -6,18 +6,23 @@ Design the semantic case first. Implement and validate it second. A tracker case
 
 ## Current Benchmark Status
 
-The controlled Checkout benchmark is frozen at 107 implemented cases. The tracker retains 114 designs in total:
+The post-thesis controlled Checkout benchmark is currently refrozen at 108 implemented cases. It was reopened only for `co-sem-139`, a video-caption case enabled by newly received supervisor-provided narration evidence that closed the final taxonomy-family gap. Future additions require a separate design decision. The tracker retains 115 designs in total:
 
 | Status | Count | Meaning |
 | --- | ---: | --- |
-| Implemented | 107 | Executable controlled benchmark cases. |
+| Implemented | 108 | Executable controlled benchmark cases. |
 | Planned | 2 | Valid future backlog outside the frozen expansion scope. |
 | Blocked | 3 | Requires redesign or a supervisor/design decision. |
 | Rejected | 2 | Deliberately excluded from benchmark scope. |
+| **Total** | **115** | All retained benchmark designs. |
 
 The seven non-implemented designs remain in the tracker for traceability. This is not the accepted dataset; the accepted dataset manifest currently has no accepted batches.
 
-Among the 107 implemented cases, difficulty labels are 28 easy and 79 hard, and evidence-state labels are 40 initial and 67 post-interaction. Implemented cases cover 14 of the 15 final taxonomy types. `video-captions-inaccurate` is the only unsupported taxonomy family and has no active case. Five implemented cases materially require graph context: `co-sem-027`, `co-sem-089`, `co-sem-102`, `co-sem-103`, and `co-sem-104`.
+Among the 108 implemented cases, difficulty labels are 28 easy and 80 hard, and evidence-state labels are 41 initial and 67 post-interaction. All 15 canonical taxonomy types have candidate-generation support and at least one implemented controlled benchmark case. This family-level representation is not exhaustive semantic accessibility coverage and does not establish precision on natural web applications.
+
+Five implemented cases materially require graph context: `co-sem-027`, `co-sem-089`, `co-sem-102`, `co-sem-103`, and `co-sem-104`. Post-interaction describes how a state is acquired; graph-context dependence describes what evidence is required for reasoning. The two labels are not equivalent.
+
+`co-sem-139` is a hard, initial-state `video-captions-inaccurate` case on Products and does not require graph context. Its seeded caption says the user moves to Cart after payment, while the authoritative narration says Review. The reference is a supervisor-provided exact narration transcript without timestamps. One controlled video-caption case provides family representation, not broad evidence about video accessibility performance. Confirm redistribution rights for the supervisor-provided MP4 before public publication.
 
 `benchmarks/case-tracker.csv` is the authoritative source for current benchmark design and case status. Accepted dataset membership, when used, is represented separately by `benchmarks/dataset-manifest.json`.
 
@@ -223,6 +228,8 @@ Useful artifacts in a generated run include:
 | `evaluation/seeded_recovery/<score_run_id>/seeded_recovery_summary.json` | Deterministic registry-to-candidate recovery result. |
 
 Recovery `1/1` means the registry expectation for the one seed in the profile recovered the intended generated candidate. It is not an LLM judgment and does not mean the case is accepted into the dataset.
+
+The `co-sem-139` video-caption case illustrates the distinction between candidate generation and violation recovery. The clean Brightlane video still produces a neutral video-caption candidate, but clean recovery against the seeded expectation is `0/1`; the seeded run recovers `1/1`. Candidate existence does not establish a violation.
 
 A practical review loop is:
 
