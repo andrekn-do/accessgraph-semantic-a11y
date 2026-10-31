@@ -16,7 +16,8 @@
     "families/table-header-association-mismatch.json",
     "families/error-message-mismatch.json",
     "families/form-label-mismatch.json",
-    "families/aria-state-mismatch.json"
+    "families/aria-state-mismatch.json",
+    "families/video-captions-inaccurate.json"
   ],
   "explicit_seeded_configurations": [
     {

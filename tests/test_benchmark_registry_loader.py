@@ -26,6 +26,7 @@ EXPECTED_FAMILY_COUNTS = {
   "link-text-mismatch": 8,
   "page-title-not-descriptive": 6,
   "widget-label-purpose-mismatch": 6,
+  "video-captions-inaccurate": 1,
 }
 
 EXPECTED_VARIANT_IDS = [
@@ -138,6 +139,7 @@ EXPECTED_VARIANT_IDS = [
   "co-sem-136",
   "co-sem-137",
   "co-sem-138",
+  "co-sem-139",
 ]
 
 EXPLICIT_CONFIGURATION_IDS = {
@@ -212,8 +214,8 @@ def test_registry_loader_returns_compatibility_shape():
   ]
   assert registry["schema_version"] == "benchmark-case-registry-v1"
   assert registry["benchmark_generation"] == "controlled-local-spas"
-  assert len(registry["variants"]) == 109
-  assert len(registry["seeded_configurations"]) == 108
+  assert len(registry["variants"]) == 110
+  assert len(registry["seeded_configurations"]) == 109
 
 
 def test_registry_manifest_stores_only_explicit_configuration_exceptions():
@@ -239,7 +241,7 @@ def test_registry_loader_preserves_variant_order_and_deterministic_configuration
   assert configuration_ids == _expected_configuration_ids()
   assert len(configuration_ids) == len(set(configuration_ids))
   assert configuration_ids[0] == "checkout-pilot-001"
-  assert configuration_ids[-1] == "checkout-co-sem-138"
+  assert configuration_ids[-1] == "checkout-co-sem-139"
 
 
 def test_registry_loader_preserves_explicit_configuration_exceptions():
@@ -273,7 +275,7 @@ def test_registry_loader_synthesizes_only_ordinary_single_case_configurations():
     if configuration["configuration_id"] not in EXPLICIT_CONFIGURATION_IDS
   ]
 
-  assert len(normal_configurations) == 106
+  assert len(normal_configurations) == 107
   for configuration in normal_configurations:
     seed_ids = configuration["seed_ids"]
     assert len(seed_ids) == 1
@@ -491,9 +493,9 @@ def test_registry_family_files_are_declared_and_type_consistent():
   manifest = _manifest()
   family_files = manifest["family_files"]
 
-  assert len(family_files) == 14
+  assert len(family_files) == 15
   assert "families/table-header-association-mismatch.json" in family_files
-  assert "families/video-captions-inaccurate.json" not in family_files
+  assert "families/video-captions-inaccurate.json" in family_files
 
   counts: dict[str, int] = {}
   for family_file in family_files:
@@ -513,8 +515,8 @@ def test_registry_loader_is_independent_of_current_working_directory(tmp_path, m
 
   registry = load_benchmark_registry(REGISTRY)
 
-  assert len(registry["variants"]) == 109
-  assert len(registry["seeded_configurations"]) == 108
+  assert len(registry["variants"]) == 110
+  assert len(registry["seeded_configurations"]) == 109
 
 
 def test_registry_loader_rejects_family_candidate_type_mismatch(tmp_path):

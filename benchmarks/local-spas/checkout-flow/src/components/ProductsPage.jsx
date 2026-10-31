@@ -8,6 +8,10 @@ import {
   getLocalLangOverride,
 } from "../benchmark/effects/localLanguageEffects.js";
 import {
+  CHECKOUT_PRODUCT_MEDIA_TARGETS,
+  getProductMediaSourceOverride,
+} from "../benchmark/effects/productsEffects.js";
+import {
   RETURNS_SUPPORT_LABEL,
   SHIPPING_INFORMATION_SUPPORT_LABEL,
   getReturnsSupportHref,
@@ -33,6 +37,11 @@ export function ProductsPage({
   const productsContent = productEffects.productsContentOverrides ?? {};
   const cartSummaryCopy = productsContent.cartSummary ?? {};
   const supportCopy = productsContent.support ?? {};
+  const walkthroughCaptionTrackSrc =
+    getProductMediaSourceOverride(
+      productEffects,
+      CHECKOUT_PRODUCT_MEDIA_TARGETS.walkthroughCaptionTrack,
+    ) ?? "/media/brightlane-checkout-walkthrough.en.vtt";
   const cartSummaryLang = getLocalLangOverride(
     localLanguageEffects,
     CHECKOUT_LOCAL_LANGUAGE_TARGETS.productsCartSummary,
@@ -117,8 +126,9 @@ export function ProductsPage({
               preload="metadata"
             >
               <track
+                data-testid="checkout-walkthrough-captions"
                 kind="captions"
-                src="/media/brightlane-checkout-walkthrough.en.vtt"
+                src={walkthroughCaptionTrackSrc}
                 srcLang="en"
                 label="English"
                 default

@@ -1,6 +1,17 @@
 import { CHECKOUT_BENCHMARK_SEEDS } from "../seeds.js";
 import { hasActiveSeed } from "../profiles.js";
 
+export const CHECKOUT_PRODUCT_MEDIA_TARGETS = Object.freeze({
+  walkthroughCaptionTrack: "checkout.products.walkthrough.captionTrack",
+});
+
+const MEDIA_SOURCE_OVERRIDES_BY_SEED = Object.freeze({
+  [CHECKOUT_BENCHMARK_SEEDS.walkthroughCaptionsCartDestination]: Object.freeze({
+    [CHECKOUT_PRODUCT_MEDIA_TARGETS.walkthroughCaptionTrack]:
+      "/media/brightlane-checkout-walkthrough.co-sem-139.en.vtt",
+  }),
+});
+
 const PRODUCT_IMAGE_ALT_OVERRIDES_BY_SEED = Object.freeze({
   [CHECKOUT_BENCHMARK_SEEDS.deskLampImageAltDog]: Object.freeze({
     "prod-desk-lamp": "A dog",
@@ -29,6 +40,7 @@ const PRODUCT_IMAGE_ALT_OVERRIDES_BY_SEED = Object.freeze({
 export function resolveProductsEffects(activeSeeds = []) {
   const effects = {};
   const imageAltOverrides = {};
+  const mediaSourceOverrides = {};
 
   if (
     hasActiveSeed(
@@ -45,11 +57,24 @@ export function resolveProductsEffects(activeSeeds = []) {
       Object.assign(imageAltOverrides, overrides);
     }
 
+    const mediaOverrides = MEDIA_SOURCE_OVERRIDES_BY_SEED[seedId];
+    if (mediaOverrides) {
+      Object.assign(mediaSourceOverrides, mediaOverrides);
+    }
   }
 
   if (Object.keys(imageAltOverrides).length > 0) {
     effects.imageAltOverrides = Object.freeze(imageAltOverrides);
   }
 
+  if (Object.keys(mediaSourceOverrides).length > 0) {
+    effects.mediaSourceOverrides = Object.freeze(mediaSourceOverrides);
+  }
+
   return Object.freeze(effects);
+}
+
+export function getProductMediaSourceOverride(productEffects, targetId) {
+  const mediaSourceOverrides = productEffects?.mediaSourceOverrides ?? {};
+  return mediaSourceOverrides[targetId] ?? undefined;
 }

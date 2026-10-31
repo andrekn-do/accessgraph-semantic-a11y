@@ -148,6 +148,11 @@ export const CHECKOUT_SUBJECTS = Object.freeze({
     "support-returns",
     "Support link to the controlled returns and refunds destination.",
   ),
+  productsWalkthroughCaptionTrack: subject(
+    "checkout.products.walkthrough.captionTrack",
+    "checkout-walkthrough-captions",
+    "English captions track for the Checkout walkthrough video.",
+  ),
   productsDeskLampImage: subject(
     "checkout.products.deskLamp.image",
     "product-image-prod-desk-lamp",

@@ -927,6 +927,15 @@ IMPLEMENTED_DATASET_CASES = {
     },
     "product_effects": {},
   },
+  "checkout-co-sem-139": {
+    "seed_ids": ["co-sem-139"],
+    "product_effects": {
+      "mediaSourceOverrides": {
+        "checkout.products.walkthrough.captionTrack":
+          "/media/brightlane-checkout-walkthrough.co-sem-139.en.vtt"
+      }
+    },
+  },
 }
 IMPLEMENTED_DATASET_PROFILE_IDS = list(IMPLEMENTED_DATASET_CASES)
 IMPLEMENTED_DATASET_SEED_IDS = [
