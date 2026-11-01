@@ -6,10 +6,14 @@ import {
 
 export const BOOKING_PROFILE_GLOBAL = "__ACCESSGRAPH_BOOKING_PROFILE__";
 export const BOOKING_CLEAN_PROFILE = "booking-clean";
+export const BOOKING_BS_SEM_112_PROFILE = "booking-bs-sem-112";
 export const BOOKING_BS_SEM_116_PROFILE = "booking-bs-sem-116";
 
 export const BOOKING_PROFILES = Object.freeze({
   [BOOKING_CLEAN_PROFILE]: Object.freeze([]),
+  [BOOKING_BS_SEM_112_PROFILE]: Object.freeze([
+    BOOKING_BENCHMARK_SEEDS.slot0900AccessibleName1300,
+  ]),
   [BOOKING_BS_SEM_116_PROFILE]: Object.freeze([
     BOOKING_BENCHMARK_SEEDS.consultationServiceNameRepairAssessment,
   ]),

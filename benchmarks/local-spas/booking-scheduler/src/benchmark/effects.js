@@ -7,6 +7,12 @@ import { BOOKING_SUBJECT_LIST, BOOKING_SUBJECTS } from "./subjects.js";
 
 export const BOOKING_EFFECTS = Object.freeze([
   Object.freeze({
+    seedId: BOOKING_BENCHMARK_SEEDS.slot0900AccessibleName1300,
+    subjectId: BOOKING_SUBJECTS.schedule.slot0900.id,
+    property: "accessibleName",
+    value: "13:00 Available",
+  }),
+  Object.freeze({
     seedId: BOOKING_BENCHMARK_SEEDS.consultationServiceNameRepairAssessment,
     subjectId: BOOKING_SUBJECTS.services.consultation.id,
     property: "serviceName",

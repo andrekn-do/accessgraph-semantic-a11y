@@ -1,4 +1,5 @@
 export const BOOKING_BENCHMARK_SEEDS = Object.freeze({
+  slot0900AccessibleName1300: "bs-sem-112",
   consultationServiceNameRepairAssessment: "bs-sem-116",
 });
 

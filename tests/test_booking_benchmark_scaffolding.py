@@ -29,16 +29,16 @@ def test_booking_subject_catalogue_is_unique_and_app_local():
   }
 
 
-def test_booking_production_catalogues_contain_bs_sem_116_profile():
+def test_booking_production_catalogues_contain_implemented_profiles():
   runtime = _scaffolding_runtime()
 
   assert runtime["production"] == {
-    "caseProfile": "booking-bs-sem-116",
+    "caseProfiles": ["booking-bs-sem-112", "booking-bs-sem-116"],
     "cleanProfile": "booking-clean",
-    "effectCount": 1,
-    "mutationProfileCount": 1,
-    "profileCount": 2,
-    "seedCount": 1,
+    "effectCount": 2,
+    "mutationProfileCount": 2,
+    "profileCount": 3,
+    "seedCount": 2,
   }
 
 
@@ -50,6 +50,19 @@ def test_booking_baseline_and_clean_profiles_resolve_no_effects():
     "empty": {"effects": {}, "seedIds": []},
     "null": {"effects": {}, "seedIds": []},
     "undefined": {"effects": {}, "seedIds": []},
+  }
+
+
+def test_booking_bs_sem_112_profile_targets_only_0900_accessible_name():
+  runtime = _scaffolding_runtime()
+
+  assert runtime["bsSem112"] == {
+    "effects": {
+      "booking.schedule.slot.0900": {
+        "accessibleName": "13:00 Available",
+      },
+    },
+    "seedIds": ["bs-sem-112"],
   }
 
 
@@ -215,6 +228,7 @@ def _scaffolding_runtime() -> dict[str, object]:
       resolveBookingEffects,
     } from "./benchmarks/local-spas/booking-scheduler/src/benchmark/effects.js";
     import {
+      BOOKING_BS_SEM_112_PROFILE,
       BOOKING_BS_SEM_116_PROFILE,
       BOOKING_CLEAN_PROFILE,
       BOOKING_PROFILE_GLOBAL,
@@ -345,7 +359,10 @@ def _scaffolding_runtime() -> dict[str, object]:
         unknown: getBookingSubject("booking.unknown")?.id ?? null,
       },
       production: {
-        caseProfile: BOOKING_BS_SEM_116_PROFILE,
+        caseProfiles: [
+          BOOKING_BS_SEM_112_PROFILE,
+          BOOKING_BS_SEM_116_PROFILE,
+        ],
         cleanProfile: BOOKING_CLEAN_PROFILE,
         profileCount: Object.keys(BOOKING_PROFILES).length,
         mutationProfileCount: Object.keys(BOOKING_PROFILES).filter(
@@ -354,6 +371,7 @@ def _scaffolding_runtime() -> dict[str, object]:
         seedCount: BOOKING_BENCHMARK_SEED_IDS.length,
         effectCount: BOOKING_EFFECTS.length,
       },
+      bsSem112: resolveProduction(BOOKING_BS_SEM_112_PROFILE),
       bsSem116: resolveProduction(BOOKING_BS_SEM_116_PROFILE),
       baseline: {
         undefined: resolveProduction(undefined),
