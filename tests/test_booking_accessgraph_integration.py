@@ -23,7 +23,11 @@ from src.crawler.crawl.entrypoint import CrawlConfig, run_crawl
 from src.crawler.evidence.accessibility_context_schema import (
   FORBIDDEN_EVIDENCE_KEYS,
 )
-from src.crawler.state.focused_run import FocusedRunRecorder, FocusedStateSpec
+from src.crawler.state.focused_run import (
+  FocusedRunRecorder,
+  FocusedStateSpec,
+  capture_focused_transition_trigger,
+)
 
 
 PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
@@ -922,6 +926,233 @@ def test_bs_sem_114_clean_and_seeded_review_link_recovery(
       )
       assert score.summary["counts"]["expected_seeds"] == 1
       assert score.summary["counts"]["recovered_seeds"] == expected_recovered
+      matched_candidates = score.summary["results"][0].get(
+        "matched_candidates",
+        [],
+      )
+      assert len(matched_candidates) == expected_recovered
+      if expected_recovered:
+        assert matched_candidates[0]["candidate_id"] == (
+          target_candidate["candidate_id"]
+        )
+
+  _run_async(booking_browser, verify())
+
+
+def test_bs_sem_115_review_link_requires_observed_wrong_destination(
+  booking_spa,
+  booking_browser,
+  tmp_path,
+):
+  async def verify():
+    _, browser = booking_browser
+    cases = (
+      ("source-only", "booking-bs-sem-115", None, None, None, 0),
+      (
+        "clean",
+        BOOKING_CLEAN_PROFILE,
+        "/schedule",
+        "Schedule appointment",
+        "BS-S002",
+        0,
+      ),
+      (
+        "seeded",
+        "booking-bs-sem-115",
+        "/services",
+        "Select service",
+        "BS-S001",
+        1,
+      ),
+    )
+
+    for (
+      label,
+      profile,
+      expected_destination,
+      expected_heading,
+      expected_destination_state,
+      expected_recovered,
+    ) in cases:
+      run_dir = tmp_path / label
+      async with open_booking_run(
+        browser,
+        base_url=booking_spa.base_url,
+        profile=profile,
+        target_state="review",
+      ) as run:
+        target = run.page.locator('[data-testid="change-appointment"]')
+        change_service = run.page.locator('[data-testid="change-service"]')
+        edit_details = run.page.locator('[data-testid="edit-details"]')
+        schedule_panel = run.page.locator(
+          '[data-testid="review-schedule-summary"]'
+        )
+
+        assert urlsplit(run.page.url).path == "/review"
+        assert await run.page.get_by_role(
+          "heading",
+          name="Review appointment",
+          level=1,
+          exact=True,
+        ).is_visible()
+        assert await schedule_panel.locator("h3").inner_text() == (
+          "Date and time"
+        )
+        assert await schedule_panel.locator(
+          '[data-testid="review-date"]'
+        ).inner_text() == "June 16, 2026"
+        assert await schedule_panel.locator(
+          '[data-testid="review-slot"]'
+        ).inner_text() == "09:00"
+
+        assert await target.inner_text() == "Change appointment"
+        assert await target.get_attribute("href") == "/schedule"
+        assert await target.aria_snapshot() == (
+          '- link "Change appointment":\n  - /url: /schedule'
+        )
+        assert await change_service.inner_text() == "Change service"
+        assert await change_service.get_attribute("href") == "/services"
+        assert await edit_details.inner_text() == "Edit details"
+        assert await edit_details.get_attribute("href") == "/details"
+
+        recorder = FocusedRunRecorder(
+          run_dir=run_dir,
+          app_name="booking-scheduler",
+          benchmark_name=f"booking-bs-sem-115-{label}",
+          source_script="tests/test_booking_accessgraph_integration.py",
+        )
+        source_record = await recorder.capture_page_state(
+          run.page,
+          FocusedStateSpec(
+            benchmark_state_id="BS-S004",
+            focused_state_name="review",
+            action_path=[
+              "select Consultation",
+              "select June 16 at 09:00",
+              "enter valid customer details",
+              "continue to Review",
+            ],
+            key_validated_selectors=[
+              '[data-testid="route-review"]',
+              '[data-testid="review-schedule-summary"]',
+              '[data-testid="change-appointment"]',
+            ],
+          ),
+        )
+
+        destination_record = None
+        if expected_destination is not None:
+          trigger = await capture_focused_transition_trigger(
+            target,
+            action_type="click",
+            selector='[data-testid="change-appointment"]',
+          )
+          await target.click()
+          await run.page.wait_for_url(f"**{expected_destination}")
+          assert urlsplit(run.page.url).path == expected_destination
+          assert await run.page.locator("h1").inner_text() == expected_heading
+
+          destination_record = await recorder.capture_page_state(
+            run.page,
+            FocusedStateSpec(
+              benchmark_state_id=expected_destination_state,
+              focused_state_name=f"{label}-destination",
+              action_path=["activate Change appointment"],
+              key_validated_selectors=[
+                (
+                  '[data-testid="route-services"]'
+                  if expected_destination == "/services"
+                  else '[data-testid="route-schedule"]'
+                )
+              ],
+              parent_focused_state_name="review",
+              transition_text="activate Change appointment",
+              transition_trigger=trigger,
+            ),
+          )
+
+        manifest = recorder.write_run_artifacts()
+
+      assert source_record.state_id == "state_0000"
+      assert source_record.route == "/review"
+      assert manifest["state_count"] == (2 if destination_record else 1)
+      assert manifest["transition_count"] == (1 if destination_record else 0)
+
+      build = build_semantic_candidates(
+        run_dir,
+        candidate_types=["link-text-mismatch"],
+      )
+      candidates = [
+        json.loads(line)
+        for line in (
+          build.output_dir / "candidates.jsonl"
+        ).read_text(encoding="utf-8").splitlines()
+        if line
+      ]
+      target_candidates = [
+        candidate
+        for candidate in candidates
+        if candidate["state_id"] == source_record.state_id
+        and candidate["evidence"]["primary"]["link"]["href"] == "/schedule"
+        and candidate["evidence"]["supporting"]["context"].get(
+          "section_heading"
+        )
+        == "Date and time"
+      ]
+      assert len(target_candidates) == 1
+      target_candidate = target_candidates[0]
+      target_link = target_candidate["evidence"]["primary"]["link"]
+      target_supporting = target_candidate["evidence"]["supporting"]
+
+      assert target_link["text"] == "Change appointment"
+      assert target_link["accessible_name"] == "Change appointment"
+      assert target_link["href"] == "/schedule"
+      assert target_supporting["link_destination_context_v1"][
+        "resolved_path"
+      ] == "/schedule"
+
+      if destination_record is None:
+        assert "destination_state_context_v1" not in target_supporting
+      else:
+        destination_context = target_supporting[
+          "destination_state_context_v1"
+        ]
+        assert destination_context["source_state_id"] == source_record.state_id
+        assert destination_context["match_basis"] == ["data_testid"]
+        assert destination_context["match_count"] == 1
+        captured_destination = destination_context["destinations"][0]
+        assert captured_destination["target_state_id"] == (
+          destination_record.state_id
+        )
+        assert captured_destination["target_route"] == expected_destination
+        assert captured_destination["target_title"] == (
+          f"{expected_heading} | Booking Scheduler Benchmark"
+        )
+        assert captured_destination["target_primary_headings"][0]["text"] == (
+          expected_heading
+        )
+        assert captured_destination["trigger"]["data_testid"] == (
+          "change-appointment"
+        )
+        assert captured_destination["trigger"]["href"] == "/schedule"
+        assert captured_destination["trigger"]["text"] == (
+          "Change appointment"
+        )
+        assert captured_destination["trigger"]["accessible_name"] == (
+          "Change appointment"
+        )
+
+      score = score_seeded_experiment(
+        SeededScorerOptions(
+          run_dir=run_dir,
+          config_id="booking-bs-sem-115",
+          registry_path=REGISTRY,
+          score_run_id=f"bs-sem-115-{label}",
+        )
+      )
+      assert score.summary["counts"]["expected_seeds"] == 1
+      assert score.summary["counts"]["recovered_seeds"] == expected_recovered
+      assert score.summary["counts"]["matched_candidates"] == expected_recovered
       matched_candidates = score.summary["results"][0].get(
         "matched_candidates",
         [],

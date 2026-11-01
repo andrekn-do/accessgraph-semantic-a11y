@@ -25,6 +25,12 @@ export const BOOKING_EFFECTS = Object.freeze([
     value: "Change appointment",
   }),
   Object.freeze({
+    seedId: BOOKING_BENCHMARK_SEEDS.reviewChangeAppointmentActivationServices,
+    subjectId: BOOKING_SUBJECTS.review.changeAppointment.id,
+    property: "activationTargetRoute",
+    value: "/services",
+  }),
+  Object.freeze({
     seedId: BOOKING_BENCHMARK_SEEDS.consultationServiceNameRepairAssessment,
     subjectId: BOOKING_SUBJECTS.services.consultation.id,
     property: "serviceName",

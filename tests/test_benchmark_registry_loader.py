@@ -23,7 +23,7 @@ EXPECTED_FAMILY_COUNTS = {
   "lang-mismatch": 6,
   "language-of-parts-mismatch": 5,
   "table-header-association-mismatch": 4,
-  "link-text-mismatch": 9,
+  "link-text-mismatch": 10,
   "page-title-not-descriptive": 6,
   "widget-label-purpose-mismatch": 6,
   "video-captions-inaccurate": 1,
@@ -33,6 +33,7 @@ EXPECTED_VARIANT_IDS = [
   "bs-sem-112",
   "bs-sem-113",
   "bs-sem-114",
+  "bs-sem-115",
   "bs-sem-116",
   "co-sem-001",
   "co-sem-002",
@@ -219,8 +220,8 @@ def test_registry_loader_returns_compatibility_shape():
   ]
   assert registry["schema_version"] == "benchmark-case-registry-v1"
   assert registry["benchmark_generation"] == "controlled-local-spas"
-  assert len(registry["variants"]) == 114
-  assert len(registry["seeded_configurations"]) == 113
+  assert len(registry["variants"]) == 115
+  assert len(registry["seeded_configurations"]) == 114
 
 
 def test_registry_manifest_stores_only_explicit_configuration_exceptions():
@@ -280,7 +281,7 @@ def test_registry_loader_synthesizes_only_ordinary_single_case_configurations():
     if configuration["configuration_id"] not in EXPLICIT_CONFIGURATION_IDS
   ]
 
-  assert len(normal_configurations) == 111
+  assert len(normal_configurations) == 112
   for configuration in normal_configurations:
     seed_ids = configuration["seed_ids"]
     assert len(seed_ids) == 1
@@ -544,6 +545,82 @@ def test_bs_sem_114_uses_booking_profile_and_service_link_context():
   }
 
 
+def test_bs_sem_115_uses_booking_profile_and_observed_destination_context():
+  registry = load_benchmark_registry(REGISTRY)
+  configurations = {
+    configuration["configuration_id"]: configuration
+    for configuration in registry["seeded_configurations"]
+  }
+  variants = {
+    variant["variant_id"]: variant
+    for variant in registry["variants"]
+  }
+
+  assert configurations["booking-bs-sem-115"] == _normal_configuration(
+    "bs-sem-115",
+    app="booking-scheduler",
+    profile="booking-bs-sem-115",
+  )
+
+  variant = variants["bs-sem-115"]
+  expected_evidence = variant["expected_evidence"]
+  candidate_evidence = expected_evidence["candidate_evidence"]
+
+  assert variant["profile"] == "booking-bs-sem-115"
+  assert variant["candidate_type"] == "link-text-mismatch"
+  assert variant["graph_context_needed"] == "required"
+  assert variant["expected_state"] == {
+    "benchmark_state_ids": ["BS-S004"],
+    "routes": ["/review"],
+  }
+  assert variant["mutation_targets"] == [
+    {
+      "subject": "booking.review.changeAppointment",
+      "mutation_property": "activationTargetRoute",
+    }
+  ]
+  assert expected_evidence["selector_hint"] == (
+    '[data-testid="change-appointment"]'
+  )
+  assert expected_evidence["attributes"] == {
+    "tag": "a",
+    "text": "Change appointment",
+    "accessible_name": "Change appointment",
+    "href": "/schedule",
+  }
+  assert candidate_evidence["primary"]["link"] == {
+    "tag": "a",
+    "text": "Change appointment",
+    "accessible_name": "Change appointment",
+    "href": "/schedule",
+  }
+  supporting = candidate_evidence["supporting"]
+  assert supporting["context"] == {"section_heading": "Date and time"}
+  assert supporting["link_destination_context_v1"] == {
+    "schema_version": "link_destination_context_v1",
+    "raw_href": "/schedule",
+    "resolved_path": "/schedule",
+  }
+  assert supporting["destination_state_context_v1"] == {
+    "schema_version": "destination_state_context_v1",
+    "match_count": 1,
+    "destinations": [
+      {
+        "target_route": "/services",
+        "target_title": "Select service | Booking Scheduler Benchmark",
+        "target_primary_headings": [
+          {
+            "level": 1,
+            "tag": "h1",
+            "text": "Select service",
+            "accessible_name": "Select service",
+          }
+        ],
+      }
+    ],
+  }
+
+
 def test_bs_sem_116_uses_booking_profile_and_structured_service_label_evidence():
   registry = load_benchmark_registry(REGISTRY)
   configurations = {
@@ -743,8 +820,8 @@ def test_registry_loader_is_independent_of_current_working_directory(tmp_path, m
 
   registry = load_benchmark_registry(REGISTRY)
 
-  assert len(registry["variants"]) == 114
-  assert len(registry["seeded_configurations"]) == 113
+  assert len(registry["variants"]) == 115
+  assert len(registry["seeded_configurations"]) == 114
 
 
 def test_registry_loader_rejects_family_candidate_type_mismatch(tmp_path):

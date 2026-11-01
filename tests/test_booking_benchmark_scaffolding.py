@@ -37,13 +37,14 @@ def test_booking_production_catalogues_contain_implemented_profiles():
       "booking-bs-sem-112",
       "booking-bs-sem-113",
       "booking-bs-sem-114",
+      "booking-bs-sem-115",
       "booking-bs-sem-116",
     ],
     "cleanProfile": "booking-clean",
-    "effectCount": 4,
-    "mutationProfileCount": 4,
-    "profileCount": 5,
-    "seedCount": 4,
+    "effectCount": 5,
+    "mutationProfileCount": 5,
+    "profileCount": 6,
+    "seedCount": 5,
   }
 
 
@@ -94,6 +95,19 @@ def test_booking_bs_sem_114_profile_targets_only_change_service_text():
       },
     },
     "seedIds": ["bs-sem-114"],
+  }
+
+
+def test_booking_bs_sem_115_profile_targets_only_change_appointment_activation():
+  runtime = _scaffolding_runtime()
+
+  assert runtime["bsSem115"] == {
+    "effects": {
+      "booking.review.changeAppointment": {
+        "activationTargetRoute": "/services",
+      },
+    },
+    "seedIds": ["bs-sem-115"],
   }
 
 
@@ -262,6 +276,7 @@ def _scaffolding_runtime() -> dict[str, object]:
       BOOKING_BS_SEM_112_PROFILE,
       BOOKING_BS_SEM_113_PROFILE,
       BOOKING_BS_SEM_114_PROFILE,
+      BOOKING_BS_SEM_115_PROFILE,
       BOOKING_BS_SEM_116_PROFILE,
       BOOKING_CLEAN_PROFILE,
       BOOKING_PROFILE_GLOBAL,
@@ -396,6 +411,7 @@ def _scaffolding_runtime() -> dict[str, object]:
           BOOKING_BS_SEM_112_PROFILE,
           BOOKING_BS_SEM_113_PROFILE,
           BOOKING_BS_SEM_114_PROFILE,
+          BOOKING_BS_SEM_115_PROFILE,
           BOOKING_BS_SEM_116_PROFILE,
         ],
         cleanProfile: BOOKING_CLEAN_PROFILE,
@@ -409,6 +425,7 @@ def _scaffolding_runtime() -> dict[str, object]:
       bsSem112: resolveProduction(BOOKING_BS_SEM_112_PROFILE),
       bsSem113: resolveProduction(BOOKING_BS_SEM_113_PROFILE),
       bsSem114: resolveProduction(BOOKING_BS_SEM_114_PROFILE),
+      bsSem115: resolveProduction(BOOKING_BS_SEM_115_PROFILE),
       bsSem116: resolveProduction(BOOKING_BS_SEM_116_PROFILE),
       baseline: {
         undefined: resolveProduction(undefined),
