@@ -16,7 +16,7 @@ EXPECTED_FAMILY_COUNTS = {
   "aria-state-mismatch": 13,
   "button-label-mismatch": 9,
   "error-message-mismatch": 9,
-  "form-label-mismatch": 8,
+  "form-label-mismatch": 9,
   "heading-not-descriptive": 9,
   "image-alt-not-descriptive": 7,
   "landmark-purpose-mismatch": 8,
@@ -30,6 +30,7 @@ EXPECTED_FAMILY_COUNTS = {
 }
 
 EXPECTED_VARIANT_IDS = [
+  "bs-sem-116",
   "co-sem-001",
   "co-sem-002",
   "co-sem-006",
@@ -197,7 +198,8 @@ def _expected_configuration_ids() -> list[str]:
         ids.append(explicit_id)
         emitted_explicit.add(explicit_id)
       continue
-    ids.append(f"checkout-{variant_id}")
+    app_prefix = "booking" if variant_id.startswith("bs-") else "checkout"
+    ids.append(f"{app_prefix}-{variant_id}")
   return ids
 
 
@@ -214,8 +216,8 @@ def test_registry_loader_returns_compatibility_shape():
   ]
   assert registry["schema_version"] == "benchmark-case-registry-v1"
   assert registry["benchmark_generation"] == "controlled-local-spas"
-  assert len(registry["variants"]) == 110
-  assert len(registry["seeded_configurations"]) == 109
+  assert len(registry["variants"]) == 111
+  assert len(registry["seeded_configurations"]) == 110
 
 
 def test_registry_manifest_stores_only_explicit_configuration_exceptions():
@@ -240,7 +242,7 @@ def test_registry_loader_preserves_variant_order_and_deterministic_configuration
   ]
   assert configuration_ids == _expected_configuration_ids()
   assert len(configuration_ids) == len(set(configuration_ids))
-  assert configuration_ids[0] == "checkout-pilot-001"
+  assert configuration_ids[0] == "booking-bs-sem-116"
   assert configuration_ids[-1] == "checkout-co-sem-139"
 
 
@@ -275,12 +277,19 @@ def test_registry_loader_synthesizes_only_ordinary_single_case_configurations():
     if configuration["configuration_id"] not in EXPLICIT_CONFIGURATION_IDS
   ]
 
-  assert len(normal_configurations) == 107
+  assert len(normal_configurations) == 108
   for configuration in normal_configurations:
     seed_ids = configuration["seed_ids"]
     assert len(seed_ids) == 1
     assert seed_ids[0] not in EXPLICIT_SEED_IDS
-    assert configuration == _normal_configuration(seed_ids[0])
+    if seed_ids[0].startswith("bs-"):
+      assert configuration == _normal_configuration(
+        seed_ids[0],
+        app="booking-scheduler",
+        profile=f"booking-{seed_ids[0]}",
+      )
+    else:
+      assert configuration == _normal_configuration(seed_ids[0])
 
 
 def test_registry_loader_derives_normal_configuration_from_variant_metadata(tmp_path):
@@ -361,6 +370,53 @@ def test_registry_loader_representative_normal_config_matches_legacy_shape():
   assert configurations["checkout-co-sem-064"] == _normal_configuration("co-sem-064")
   assert configurations["checkout-co-sem-062"] == _normal_configuration("co-sem-062")
   assert configurations["checkout-co-sem-036"] == _normal_configuration("co-sem-036")
+
+
+def test_bs_sem_116_uses_booking_profile_and_structured_service_label_evidence():
+  registry = load_benchmark_registry(REGISTRY)
+  configurations = {
+    configuration["configuration_id"]: configuration
+    for configuration in registry["seeded_configurations"]
+  }
+  variants = {
+    variant["variant_id"]: variant
+    for variant in registry["variants"]
+  }
+
+  assert configurations["booking-bs-sem-116"] == _normal_configuration(
+    "bs-sem-116",
+    app="booking-scheduler",
+    profile="booking-bs-sem-116",
+  )
+
+  variant = variants["bs-sem-116"]
+  expected_evidence = variant["expected_evidence"]
+  label_context = expected_evidence["candidate_evidence"]["supporting"][
+    "form_label_context_v1"
+  ]
+
+  assert variant["profile"] == "booking-bs-sem-116"
+  assert variant["candidate_type"] == "form-label-mismatch"
+  assert variant["graph_context_needed"] == "not_required"
+  assert variant["expected_state"] == {
+    "benchmark_state_ids": ["BS-S001"],
+    "routes": ["/services"],
+  }
+  assert variant["mutation_targets"] == [
+    {
+      "subject": "booking.services.consultation",
+      "mutation_property": "serviceName",
+    }
+  ]
+  assert expected_evidence["control"] == {
+    "id": "service-svc-consultation",
+    "name": "service",
+  }
+  assert label_context["labeling"]["label_sources"][0]["text_segments"] == [
+    "Repair assessment",
+    "30 minutes",
+    "Initial planning appointment for the benchmark fixture.",
+  ]
 
 
 def test_co_sem_101_uses_semantic_shipping_context_and_stable_destination_path():
@@ -515,8 +571,8 @@ def test_registry_loader_is_independent_of_current_working_directory(tmp_path, m
 
   registry = load_benchmark_registry(REGISTRY)
 
-  assert len(registry["variants"]) == 110
-  assert len(registry["seeded_configurations"]) == 109
+  assert len(registry["variants"]) == 111
+  assert len(registry["seeded_configurations"]) == 110
 
 
 def test_registry_loader_rejects_family_candidate_type_mismatch(tmp_path):

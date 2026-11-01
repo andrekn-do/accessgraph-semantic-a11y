@@ -29,15 +29,16 @@ def test_booking_subject_catalogue_is_unique_and_app_local():
   }
 
 
-def test_booking_production_catalogues_contain_only_clean_profile():
+def test_booking_production_catalogues_contain_bs_sem_116_profile():
   runtime = _scaffolding_runtime()
 
   assert runtime["production"] == {
+    "caseProfile": "booking-bs-sem-116",
     "cleanProfile": "booking-clean",
-    "effectCount": 0,
-    "mutationProfileCount": 0,
-    "profileCount": 1,
-    "seedCount": 0,
+    "effectCount": 1,
+    "mutationProfileCount": 1,
+    "profileCount": 2,
+    "seedCount": 1,
   }
 
 
@@ -49,6 +50,19 @@ def test_booking_baseline_and_clean_profiles_resolve_no_effects():
     "empty": {"effects": {}, "seedIds": []},
     "null": {"effects": {}, "seedIds": []},
     "undefined": {"effects": {}, "seedIds": []},
+  }
+
+
+def test_booking_bs_sem_116_profile_targets_only_consultation_service_name():
+  runtime = _scaffolding_runtime()
+
+  assert runtime["bsSem116"] == {
+    "effects": {
+      "booking.services.consultation": {
+        "serviceName": "Repair assessment",
+      },
+    },
+    "seedIds": ["bs-sem-116"],
   }
 
 
@@ -150,10 +164,14 @@ def test_booking_app_resolves_profile_and_effects_once_at_startup():
   ).read_text(encoding="utf-8")
 
 
-def test_booking_runtime_has_no_case_or_taxonomy_coupling():
+def test_booking_production_rendering_has_no_case_or_taxonomy_coupling():
+  source_paths = [
+    BOOKING_SRC / "App.jsx",
+    *BOOKING_SRC.joinpath("components").glob("*.jsx"),
+  ]
   source_text = "\n".join(
     path.read_text(encoding="utf-8")
-    for path in BOOKING_BENCHMARK_SRC.glob("*.js")
+    for path in source_paths
   )
   blocked_tokens = (
     "bs-sem-",
@@ -197,6 +215,7 @@ def _scaffolding_runtime() -> dict[str, object]:
       resolveBookingEffects,
     } from "./benchmarks/local-spas/booking-scheduler/src/benchmark/effects.js";
     import {
+      BOOKING_BS_SEM_116_PROFILE,
       BOOKING_CLEAN_PROFILE,
       BOOKING_PROFILE_GLOBAL,
       BOOKING_PROFILES,
@@ -326,6 +345,7 @@ def _scaffolding_runtime() -> dict[str, object]:
         unknown: getBookingSubject("booking.unknown")?.id ?? null,
       },
       production: {
+        caseProfile: BOOKING_BS_SEM_116_PROFILE,
         cleanProfile: BOOKING_CLEAN_PROFILE,
         profileCount: Object.keys(BOOKING_PROFILES).length,
         mutationProfileCount: Object.keys(BOOKING_PROFILES).filter(
@@ -334,6 +354,7 @@ def _scaffolding_runtime() -> dict[str, object]:
         seedCount: BOOKING_BENCHMARK_SEED_IDS.length,
         effectCount: BOOKING_EFFECTS.length,
       },
+      bsSem116: resolveProduction(BOOKING_BS_SEM_116_PROFILE),
       baseline: {
         undefined: resolveProduction(undefined),
         null: resolveProduction(null),

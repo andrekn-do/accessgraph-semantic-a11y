@@ -1,13 +1,18 @@
 import {
+  BOOKING_BENCHMARK_SEEDS,
   BOOKING_BENCHMARK_SEED_IDS,
   resolveBookingSeedIds,
 } from "./seeds.js";
 
 export const BOOKING_PROFILE_GLOBAL = "__ACCESSGRAPH_BOOKING_PROFILE__";
 export const BOOKING_CLEAN_PROFILE = "booking-clean";
+export const BOOKING_BS_SEM_116_PROFILE = "booking-bs-sem-116";
 
 export const BOOKING_PROFILES = Object.freeze({
   [BOOKING_CLEAN_PROFILE]: Object.freeze([]),
+  [BOOKING_BS_SEM_116_PROFILE]: Object.freeze([
+    BOOKING_BENCHMARK_SEEDS.consultationServiceNameRepairAssessment,
+  ]),
 });
 
 export function resolveBookingProfile(

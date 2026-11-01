@@ -1,10 +1,18 @@
 import {
+  BOOKING_BENCHMARK_SEEDS,
   BOOKING_BENCHMARK_SEED_IDS,
   resolveBookingSeedIds,
 } from "./seeds.js";
-import { BOOKING_SUBJECT_LIST } from "./subjects.js";
+import { BOOKING_SUBJECT_LIST, BOOKING_SUBJECTS } from "./subjects.js";
 
-export const BOOKING_EFFECTS = Object.freeze([]);
+export const BOOKING_EFFECTS = Object.freeze([
+  Object.freeze({
+    seedId: BOOKING_BENCHMARK_SEEDS.consultationServiceNameRepairAssessment,
+    subjectId: BOOKING_SUBJECTS.services.consultation.id,
+    property: "serviceName",
+    value: "Repair assessment",
+  }),
+]);
 
 export function resolveBookingEffects(
   seedIds,

@@ -2,6 +2,105 @@
   "candidate_type": "form-label-mismatch",
   "variants": [
     {
+      "variant_id": "bs-sem-116",
+      "seeded_behavior": "On the initial Services route, keep the Consultation radio control, native label association, value, selection behavior, 30-minute duration, and Consultation description unchanged, but change only its service-name label segment from Consultation to Repair assessment.",
+      "expected_candidate": {
+        "candidate_type": "form-label-mismatch",
+        "selection_reason": "form_control_with_label_and_context_evidence",
+        "type": "form-label-mismatch",
+        "selector_hint": "[data-testid=\"service-radio-svc-consultation\"]",
+        "label": "Repair assessment 30 minutes Initial planning appointment for the benchmark fixture."
+      },
+      "baseline_behavior": "On the initial Services route, the Consultation radio is labelled Consultation and retains its 30-minute duration and Initial planning appointment for the benchmark fixture description.",
+      "risk_subjectivity": "low",
+      "profile": "booking-bs-sem-116",
+      "expected_human_judgment": "violation",
+      "graph_context_needed": "not_required",
+      "expected_evidence": {
+        "bucket": "form_controls",
+        "selector_hint": "[data-testid=\"service-radio-svc-consultation\"]",
+        "control": {
+          "id": "service-svc-consultation",
+          "name": "service"
+        },
+        "attributes": {
+          "tag": "input",
+          "type": "radio",
+          "accessible_name": "Repair assessment30 minutesInitial planning appointment for the benchmark fixture.",
+          "label": "Repair assessment30 minutesInitial planning appointment for the benchmark fixture."
+        },
+        "primary_evidence_key": "form_control",
+        "candidate_evidence": {
+          "supporting": {
+            "form_label_context_v1": {
+              "schema_version": "form_label_context_v1",
+              "control": {
+                "tag": "input",
+                "type": "radio",
+                "name": "service",
+                "id": "service-svc-consultation"
+              },
+              "labeling": {
+                "label_sources": [
+                  {
+                    "relationship_type": "labels",
+                    "method": "for",
+                    "text_segments": [
+                      "Repair assessment",
+                      "30 minutes",
+                      "Initial planning appointment for the benchmark fixture."
+                    ]
+                  }
+                ]
+              },
+              "field_purpose_evidence": {
+                "type": "radio",
+                "name": "service",
+                "id": "service-svc-consultation",
+                "form_step_or_route_context": {
+                  "route": "/services"
+                }
+              }
+            }
+          }
+        },
+        "context": {
+          "route": "/services",
+          "document_title": "Select service | Booking Scheduler Benchmark",
+          "form_context": "Available services radio group on the initial Services route.",
+          "purpose_evidence": "The target keeps id service-svc-consultation, name service, native radio semantics, and the Consultation-specific 30-minute duration and planning-appointment description while only its service-name label segment says Repair assessment; the separate Repair assessment service remains present as a sibling option."
+        }
+      },
+      "app": "booking-scheduler",
+      "workflow_state": "BS-S001 /services Select service",
+      "mutation_targets": [
+        {
+          "subject": "booking.services.consultation",
+          "mutation_property": "serviceName"
+        }
+      ],
+      "candidate_type": "form-label-mismatch",
+      "expected_state": {
+        "benchmark_state_ids": [
+          "BS-S001"
+        ],
+        "routes": [
+          "/services"
+        ]
+      },
+      "wcag_wai_basis": [
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/headings-and-labels",
+          "criterion": "2.4.6 Headings and Labels"
+        },
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships",
+          "criterion": "1.3.1 Info and Relationships"
+        }
+      ],
+      "validation_approach": "Run the Booking bs-sem-116 focused acquisition on the initial Services state, inspect neutral form-control and structured label-source evidence, build form-label-mismatch candidates, and recover only the Consultation radio whose service-name segment says Repair assessment while its 30-minute duration, Consultation description, stable control identity, and native label association remain intact."
+    },
+    {
       "variant_id": "co-sem-086",
       "seeded_behavior": "On the Payment route, keep the Card number and Security code controls in place with unchanged ids, names, input modes, autocomplete values, validation, and focus order, but swap their visible label text so Card number is labelled Security code and Security code is labelled Card number.",
       "expected_candidate": {

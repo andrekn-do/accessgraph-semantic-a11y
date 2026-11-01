@@ -13,7 +13,12 @@ from scripts.benchmarks.booking.runner import (
   open_booking_run,
 )
 from scripts.benchmarks.booking.spa_process import open_booking_spa
+from src.analysis.candidates import build_semantic_candidates
 from src.analysis.candidates.run_reader import load_run_artifacts
+from src.analysis.evaluation.seeded_scorer import (
+  SeededScorerOptions,
+  score_seeded_experiment,
+)
 from src.crawler.crawl.entrypoint import CrawlConfig, run_crawl
 from src.crawler.evidence.accessibility_context_schema import (
   FORBIDDEN_EVIDENCE_KEYS,
@@ -22,6 +27,8 @@ from src.crawler.state.focused_run import FocusedRunRecorder, FocusedStateSpec
 
 
 PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
+REPO_ROOT = Path(__file__).resolve().parents[1]
+REGISTRY = REPO_ROOT / "benchmarks" / "registry" / "benchmark-case-registry.json"
 SEMANTIC_JUDGMENT_KEYS = {
   *(key.casefold() for key in FORBIDDEN_EVIDENCE_KEYS),
   "candidate_type",
@@ -319,5 +326,155 @@ def test_services_root_supports_bounded_autonomous_crawl(
     assert child_metadata["parent_state"] in state_ids
     assert child_metadata["action_from_parent"]
     _assert_no_semantic_outputs(run_dir)
+
+  _run_async(booking_browser, verify())
+
+
+def test_bs_sem_116_clean_and_seeded_services_recovery(
+  booking_spa,
+  booking_browser,
+  tmp_path,
+):
+  async def verify():
+    _, browser = booking_browser
+    cases = (
+      ("clean", BOOKING_CLEAN_PROFILE, "Consultation", 0),
+      ("seeded", "booking-bs-sem-116", "Repair assessment", 1),
+    )
+
+    for label, profile, expected_name, expected_recovered in cases:
+      run_dir = tmp_path / label
+      async with open_booking_run(
+        browser,
+        base_url=booking_spa.base_url,
+        profile=profile,
+        target_state="services",
+      ) as run:
+        consultation = run.page.locator(
+          '[data-testid="service-option-svc-consultation"]'
+        )
+        radio = consultation.locator('input[type="radio"]')
+        native_label = consultation.locator("label")
+
+        assert await radio.get_attribute("id") == "service-svc-consultation"
+        assert await radio.get_attribute("name") == "service"
+        assert await radio.get_attribute("value") == "svc-consultation"
+        assert await native_label.get_attribute("for") == (
+          "service-svc-consultation"
+        )
+        assert await consultation.locator(".service-name").inner_text() == (
+          expected_name
+        )
+        assert await consultation.locator(".service-duration").inner_text() == (
+          "30 minutes"
+        )
+        assert await consultation.locator(".service-description").inner_text() == (
+          "Initial planning appointment for the benchmark fixture."
+        )
+        assert await run.page.locator(
+          '[data-testid="service-option-svc-repair-assessment"] .service-name'
+        ).inner_text() == "Repair assessment"
+        assert await run.page.locator(
+          '[data-testid="service-option-svc-follow-up-call"] .service-name'
+        ).inner_text() == "Follow-up call"
+        assert await run.page.get_by_role(
+          "group",
+          name="Available services",
+          exact=True,
+        ).count() == 1
+
+        accessible_name = (
+          f"{expected_name} 30 minutes "
+          "Initial planning appointment for the benchmark fixture."
+        )
+        compact_accessible_name = (
+          f"{expected_name}30 minutes"
+          "Initial planning appointment for the benchmark fixture."
+        )
+        assert await radio.aria_snapshot() == f'- radio "{accessible_name}"'
+
+        recorder = FocusedRunRecorder(
+          run_dir=run_dir,
+          app_name="booking-scheduler",
+          benchmark_name=f"booking-bs-sem-116-{label}",
+          source_script="tests/test_booking_accessgraph_integration.py",
+        )
+        record = await recorder.capture_page_state(
+          run.page,
+          FocusedStateSpec(
+            benchmark_state_id="BS-S001",
+            focused_state_name="services",
+            action_path=["open initial Services state"],
+            key_validated_selectors=[
+              '[data-testid="route-services"]',
+              '[data-testid="service-radio-svc-consultation"]',
+            ],
+          ),
+        )
+        recorder.write_run_artifacts()
+
+        assert record.state_id == "state_0000"
+        assert record.route == "/services"
+        assert not await radio.is_checked()
+        await radio.check()
+        assert await radio.is_checked()
+        assert not await run.page.locator(
+          '[data-testid="continue-to-schedule"]'
+        ).is_disabled()
+
+      build = build_semantic_candidates(
+        run_dir,
+        candidate_types=["form-label-mismatch"],
+      )
+      candidates = [
+        json.loads(line)
+        for line in (
+          build.output_dir / "candidates.jsonl"
+        ).read_text(encoding="utf-8").splitlines()
+        if line
+      ]
+      assert len(candidates) == 3
+
+      consultation_candidates = [
+        candidate
+        for candidate in candidates
+        if candidate["evidence"]["primary"]["form_control"].get("id")
+        == "service-svc-consultation"
+      ]
+      assert len(consultation_candidates) == 1
+      candidate = consultation_candidates[0]
+      form_control = candidate["evidence"]["primary"]["form_control"]
+      label_source = candidate["evidence"]["supporting"][
+        "form_label_context_v1"
+      ]["labeling"]["label_sources"][0]
+
+      assert form_control["type"] == "radio"
+      assert form_control["name"] == "service"
+      assert form_control["accessible_name"] == compact_accessible_name
+      assert label_source["relationship_type"] == "labels"
+      assert label_source["method"] == "for"
+      assert label_source["text_segments"] == [
+        expected_name,
+        "30 minutes",
+        "Initial planning appointment for the benchmark fixture.",
+      ]
+
+      score = score_seeded_experiment(
+        SeededScorerOptions(
+          run_dir=run_dir,
+          config_id="booking-bs-sem-116",
+          registry_path=REGISTRY,
+          score_run_id=f"bs-sem-116-{label}",
+        )
+      )
+      assert score.summary["counts"]["expected_seeds"] == 1
+      assert score.summary["counts"]["recovered_seeds"] == expected_recovered
+      matched_candidates = score.summary["results"][0].get(
+        "matched_candidates",
+        [],
+      )
+      assert len(matched_candidates) == expected_recovered
+      if expected_recovered:
+        assert matched_candidates[0]["candidate_id"] == candidate["candidate_id"]
 
   _run_async(booking_browser, verify())

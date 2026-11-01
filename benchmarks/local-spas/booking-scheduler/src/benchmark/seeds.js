@@ -1,4 +1,10 @@
-export const BOOKING_BENCHMARK_SEED_IDS = Object.freeze([]);
+export const BOOKING_BENCHMARK_SEEDS = Object.freeze({
+  consultationServiceNameRepairAssessment: "bs-sem-116",
+});
+
+export const BOOKING_BENCHMARK_SEED_IDS = Object.freeze(
+  Object.values(BOOKING_BENCHMARK_SEEDS),
+);
 
 export function resolveBookingSeedIds(
   requestedSeedIds,
