@@ -2,6 +2,95 @@
   "candidate_type": "heading-not-descriptive",
   "variants": [
     {
+      "why_semantic": "The unchanged Consultation name, 30-minute duration, and Change service link establish that the first Review summary describes the selected service while its heading identifies the sibling Date and time summary.",
+      "expected_state": {
+        "benchmark_state_ids": [
+          "BS-S004"
+        ],
+        "routes": [
+          "/review"
+        ]
+      },
+      "candidate_type": "heading-not-descriptive",
+      "mutation_targets": [
+        {
+          "mutation_property": "text",
+          "subject": "booking.review.serviceHeading"
+        }
+      ],
+      "variant_id": "bs-sem-118",
+      "seeded_behavior": "On Review, change only the Service summary h3 text and natural accessible name from Service to Date and time while preserving the native heading level, Consultation name, 30-minute duration, Change service link, route, and the genuine Date and time summary.",
+      "expected_candidate": {
+        "candidate_type": "heading-not-descriptive",
+        "selection_reason": "heading_with_section_context_evidence",
+        "type": "heading-not-descriptive",
+        "selector_hint": "h3#review-service-heading",
+        "tag": "h3",
+        "level": 3,
+        "text": "Date and time",
+        "accessible_name": "Date and time"
+      },
+      "baseline_behavior": "The Review Service summary uses a native h3 whose visible text and accessible name are Service above the Consultation name, 30-minute duration, and Change service link, while the sibling schedule summary is correctly headed Date and time.",
+      "risk_subjectivity": "low",
+      "profile": "booking-bs-sem-118",
+      "expected_human_judgment": "violation",
+      "graph_context_needed": "not_required",
+      "expected_evidence": {
+        "selector_hint": "h3#review-service-heading",
+        "attributes": {
+          "tag": "h3",
+          "text": "Date and time",
+          "level": 3,
+          "accessible_name": "Date and time"
+        },
+        "bucket": "headings",
+        "primary_evidence_key": "heading",
+        "candidate_evidence": {
+          "primary": {
+            "heading": {
+              "tag": "h3",
+              "selector": "h3#review-service-heading",
+              "text": "Date and time",
+              "level": 3,
+              "accessible_name": "Date and time"
+            }
+          },
+          "supporting": {
+            "context": {
+              "nearby_text": "NameConsultationDuration30 minutes",
+              "parent_text": "Date and timeNameConsultationDuration30 minutesChange service",
+              "section_heading": "Date and time"
+            },
+            "heading_scoped_content": {
+              "schema_version": "heading_scoped_content_v1",
+              "source": "labelledby_landmark_text_sample",
+              "source_element_ref": {
+                "bucket": "landmarks",
+                "tag": "section"
+              },
+              "text_excerpt": "Date and time Name Consultation Duration 30 minutes Change service",
+              "truncated": false
+            }
+          }
+        },
+        "context": {
+          "route": "/review",
+          "document_title": "Review appointment | Booking Scheduler Benchmark",
+          "target_panel": "Service summary containing Name Consultation, Duration 30 minutes, and Change service.",
+          "sibling_panel": "The genuine Date and time summary contains Date June 16, 2026, Time 09:00, and Change appointment."
+        }
+      },
+      "app": "booking-scheduler",
+      "workflow_state": "BS-S004 /review Review appointment",
+      "wcag_wai_basis": [
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/headings-and-labels",
+          "criterion": "2.4.6 Headings and Labels"
+        }
+      ],
+      "validation_approach": "Run focused clean and booking-bs-sem-118 Review acquisition, verify the first native h3 changes from Service to Date and time while both summary panels remain otherwise unchanged, build heading-not-descriptive candidates, and recover only the seeded Service-summary heading through stable heading identity and its Consultation-specific scoped content rather than the legitimate Date and time sibling."
+    },
+    {
       "why_semantic": "Payment details is a meaningful checkout concept, but it identifies a different checkout state than the current Products route, whose surrounding content establishes product browsing through featured products, category controls, product cards, and the current cart summary.",
       "expected_state": {
         "benchmark_state_ids": [

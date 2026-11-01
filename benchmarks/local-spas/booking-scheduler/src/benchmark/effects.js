@@ -42,6 +42,12 @@ export const BOOKING_EFFECTS = Object.freeze([
     property: "ariaPressed",
     value: false,
   }),
+  Object.freeze({
+    seedId: BOOKING_BENCHMARK_SEEDS.reviewServiceHeadingDateAndTime,
+    subjectId: BOOKING_SUBJECTS.review.serviceHeading.id,
+    property: "text",
+    value: "Date and time",
+  }),
 ]);
 
 export function resolveBookingEffects(
