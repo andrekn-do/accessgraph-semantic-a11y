@@ -6,6 +6,7 @@ export const BOOKING_BENCHMARK_SEEDS = Object.freeze({
   consultationServiceNameRepairAssessment: "bs-sem-116",
   slot0900AriaPressedFalse: "bs-sem-117",
   reviewServiceHeadingDateAndTime: "bs-sem-118",
+  phoneValidationMessageSchedulePrerequisite: "bs-sem-119",
 });
 
 export const BOOKING_BENCHMARK_SEED_IDS = Object.freeze(

@@ -13,6 +13,7 @@ export const BOOKING_BS_SEM_115_PROFILE = "booking-bs-sem-115";
 export const BOOKING_BS_SEM_116_PROFILE = "booking-bs-sem-116";
 export const BOOKING_BS_SEM_117_PROFILE = "booking-bs-sem-117";
 export const BOOKING_BS_SEM_118_PROFILE = "booking-bs-sem-118";
+export const BOOKING_BS_SEM_119_PROFILE = "booking-bs-sem-119";
 
 export const BOOKING_PROFILES = Object.freeze({
   [BOOKING_CLEAN_PROFILE]: Object.freeze([]),
@@ -36,6 +37,9 @@ export const BOOKING_PROFILES = Object.freeze({
   ]),
   [BOOKING_BS_SEM_118_PROFILE]: Object.freeze([
     BOOKING_BENCHMARK_SEEDS.reviewServiceHeadingDateAndTime,
+  ]),
+  [BOOKING_BS_SEM_119_PROFILE]: Object.freeze([
+    BOOKING_BENCHMARK_SEEDS.phoneValidationMessageSchedulePrerequisite,
   ]),
 });
 

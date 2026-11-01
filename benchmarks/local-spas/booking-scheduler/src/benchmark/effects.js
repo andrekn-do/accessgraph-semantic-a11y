@@ -48,6 +48,12 @@ export const BOOKING_EFFECTS = Object.freeze([
     property: "text",
     value: "Date and time",
   }),
+  Object.freeze({
+    seedId: BOOKING_BENCHMARK_SEEDS.phoneValidationMessageSchedulePrerequisite,
+    subjectId: BOOKING_SUBJECTS.details.phone.id,
+    property: "validationMessage",
+    value: "Choose a date and available time before entering booking details.",
+  }),
 ]);
 
 export function resolveBookingEffects(
