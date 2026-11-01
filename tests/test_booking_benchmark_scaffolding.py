@@ -33,12 +33,16 @@ def test_booking_production_catalogues_contain_implemented_profiles():
   runtime = _scaffolding_runtime()
 
   assert runtime["production"] == {
-    "caseProfiles": ["booking-bs-sem-112", "booking-bs-sem-116"],
+    "caseProfiles": [
+      "booking-bs-sem-112",
+      "booking-bs-sem-113",
+      "booking-bs-sem-116",
+    ],
     "cleanProfile": "booking-clean",
-    "effectCount": 2,
-    "mutationProfileCount": 2,
-    "profileCount": 3,
-    "seedCount": 2,
+    "effectCount": 3,
+    "mutationProfileCount": 3,
+    "profileCount": 4,
+    "seedCount": 3,
   }
 
 
@@ -63,6 +67,19 @@ def test_booking_bs_sem_112_profile_targets_only_0900_accessible_name():
       },
     },
     "seedIds": ["bs-sem-112"],
+  }
+
+
+def test_booking_bs_sem_113_profile_targets_only_1400_accessible_name():
+  runtime = _scaffolding_runtime()
+
+  assert runtime["bsSem113"] == {
+    "effects": {
+      "booking.schedule.slot.1400": {
+        "accessibleName": "14:00 Available on June 16, 2026",
+      },
+    },
+    "seedIds": ["bs-sem-113"],
   }
 
 
@@ -229,6 +246,7 @@ def _scaffolding_runtime() -> dict[str, object]:
     } from "./benchmarks/local-spas/booking-scheduler/src/benchmark/effects.js";
     import {
       BOOKING_BS_SEM_112_PROFILE,
+      BOOKING_BS_SEM_113_PROFILE,
       BOOKING_BS_SEM_116_PROFILE,
       BOOKING_CLEAN_PROFILE,
       BOOKING_PROFILE_GLOBAL,
@@ -361,6 +379,7 @@ def _scaffolding_runtime() -> dict[str, object]:
       production: {
         caseProfiles: [
           BOOKING_BS_SEM_112_PROFILE,
+          BOOKING_BS_SEM_113_PROFILE,
           BOOKING_BS_SEM_116_PROFILE,
         ],
         cleanProfile: BOOKING_CLEAN_PROFILE,
@@ -372,6 +391,7 @@ def _scaffolding_runtime() -> dict[str, object]:
         effectCount: BOOKING_EFFECTS.length,
       },
       bsSem112: resolveProduction(BOOKING_BS_SEM_112_PROFILE),
+      bsSem113: resolveProduction(BOOKING_BS_SEM_113_PROFILE),
       bsSem116: resolveProduction(BOOKING_BS_SEM_116_PROFILE),
       baseline: {
         undefined: resolveProduction(undefined),

@@ -89,6 +89,93 @@
       "validation_approach": "Run focused clean and booking-bs-sem-112 acquisition through Consultation to the June 16 Schedule state, build neutral button-label-mismatch candidates, and recover only the stable 09:00 slot whose visible text remains 09:00 Available while its aria-label and computed accessible name say 13:00 Available; verify activation still selects 09:00 and the real 13:00 sibling remains unchanged."
     },
     {
+      "variant_id": "bs-sem-113",
+      "seeded_behavior": "On the June 18 Schedule state, keep the available 14:00 slot's visible text, stable identity, activation, selection result, and pressed state unchanged, but set its accessible name to 14:00 Available on June 16, 2026.",
+      "expected_candidate": {
+        "candidate_type": "button-label-mismatch",
+        "selection_reason": "visible_button_with_label_and_context_evidence",
+        "type": "button-label-mismatch",
+        "selector_hint": "[data-testid=\"slot-button-1400\"]",
+        "visible_text": "14:00 Available",
+        "accessible_name": "14:00 Available on June 16, 2026",
+        "aria_label": "14:00 Available on June 16, 2026"
+      },
+      "baseline_behavior": "On the June 18 Schedule state, the available 14:00 slot has visible text and computed accessible name 14:00 Available, and activation selects 14:00.",
+      "risk_subjectivity": "low",
+      "profile": "booking-bs-sem-113",
+      "expected_human_judgment": "violation",
+      "graph_context_needed": "not_required",
+      "expected_evidence": {
+        "bucket": "buttons",
+        "selector_hint": "[data-testid=\"slot-button-1400\"]",
+        "attributes": {
+          "tag": "button",
+          "type": "button",
+          "text": "14:00 Available",
+          "accessible_name": "14:00 Available on June 16, 2026",
+          "aria_label": "14:00 Available on June 16, 2026"
+        },
+        "primary_evidence_key": "button",
+        "candidate_evidence": {
+          "supporting": {
+            "button_action_context_v1": {
+              "schema_version": "button_action_context_v1",
+              "button": {
+                "type": "button",
+                "disabled": false
+              },
+              "labeling": {
+                "visible_text": "14:00 Available",
+                "computed_accessible_name": "14:00 Available on June 16, 2026",
+                "aria_label": "14:00 Available on June 16, 2026"
+              },
+              "local_context": {
+                "section_heading": "Available times for June 18, 2026"
+              },
+              "action_evidence": {
+                "button_type": "button",
+                "data_testid": "slot-button-1400"
+              }
+            }
+          }
+        },
+        "context": {
+          "route": "/schedule",
+          "document_title": "Schedule appointment | Booking Scheduler Benchmark",
+          "section_heading": "Available times for June 18, 2026",
+          "purpose_evidence": "The target remains the visible 14:00 Available control and activation still selects 14:00 in the current June 18 schedule, while only its computed accessible name refers to June 16."
+        }
+      },
+      "app": "booking-scheduler",
+      "workflow_state": "BS-S002 /schedule Schedule appointment",
+      "mutation_targets": [
+        {
+          "subject": "booking.schedule.slot.1400",
+          "mutation_property": "accessibleName"
+        }
+      ],
+      "candidate_type": "button-label-mismatch",
+      "expected_state": {
+        "benchmark_state_ids": [
+          "BS-S002"
+        ],
+        "routes": [
+          "/schedule"
+        ]
+      },
+      "wcag_wai_basis": [
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/headings-and-labels",
+          "criterion": "2.4.6 Headings and Labels"
+        },
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/label-in-name",
+          "criterion": "2.5.3 Label in Name"
+        }
+      ],
+      "validation_approach": "Run focused clean and booking-bs-sem-113 acquisition through Consultation to the June 18 Schedule state, build neutral button-label-mismatch candidates, and recover only the stable 14:00 slot whose visible time and activation remain 14:00 while its aria-label and computed accessible name refer to June 16; verify the June 18 heading and surrounding slots remain unchanged and a clean June 16 state does not match."
+    },
+    {
       "why_semantic": "The visible button text offers to add a product while the accessible name communicates a remove action.",
       "expected_state": {
         "benchmark_state_ids": [

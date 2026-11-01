@@ -498,6 +498,250 @@ def test_bs_sem_112_clean_and_seeded_schedule_recovery(
   _run_async(booking_browser, verify())
 
 
+def test_bs_sem_113_clean_and_seeded_schedule_recovery(
+  booking_spa,
+  booking_browser,
+  tmp_path,
+):
+  async def verify():
+    _, browser = booking_browser
+    cases = (
+      (
+        "clean",
+        BOOKING_CLEAN_PROFILE,
+        "14:00 Available",
+        None,
+        '- button "14:00 Available"',
+        '- button "14:00 Selected" [pressed]',
+        0,
+      ),
+      (
+        "seeded",
+        "booking-bs-sem-113",
+        "14:00 Available on June 16, 2026",
+        "14:00 Available on June 16, 2026",
+        '- button "14:00 Available on June 16, 2026": 14:00 Available',
+        '- button "14:00 Available on June 16, 2026" [pressed]: 14:00 Selected',
+        1,
+      ),
+    )
+
+    for (
+      label,
+      profile,
+      expected_accessible_name,
+      expected_aria_label,
+      expected_initial_snapshot,
+      expected_selected_snapshot,
+      expected_recovered,
+    ) in cases:
+      run_dir = tmp_path / label
+      async with open_booking_run(
+        browser,
+        base_url=booking_spa.base_url,
+        profile=profile,
+        target_state="schedule",
+      ) as run:
+        await run.page.locator('[data-testid="schedule-date-input"]').fill(
+          "2026-06-18"
+        )
+        slot = run.page.locator('[data-testid="slot-button-1400"]')
+        early_slot = run.page.locator('[data-testid="slot-button-0830"]')
+        late_slot = run.page.locator('[data-testid="slot-button-1600"]')
+        unavailable_slot = run.page.locator(
+          '[data-testid="slot-unavailable-1100"]'
+        )
+
+        assert await run.page.locator("#slot-list-heading").inner_text() == (
+          "Available times for June 18, 2026"
+        )
+        assert await run.page.locator(
+          '[data-testid="summary-date"]'
+        ).inner_text() == "June 18, 2026"
+        assert await slot.inner_text() == "14:00\nAvailable"
+        assert await slot.get_attribute("type") == "button"
+        assert await slot.get_attribute("aria-label") == expected_aria_label
+        assert await slot.get_attribute("aria-pressed") is None
+        assert await slot.aria_snapshot() == expected_initial_snapshot
+        assert await early_slot.aria_snapshot() == '- button "08:30 Available"'
+        assert await late_slot.aria_snapshot() == '- button "16:00 Available"'
+        assert await unavailable_slot.inner_text() == "11:00\nUnavailable"
+
+        recorder = FocusedRunRecorder(
+          run_dir=run_dir,
+          app_name="booking-scheduler",
+          benchmark_name=f"booking-bs-sem-113-{label}",
+          source_script="tests/test_booking_accessgraph_integration.py",
+        )
+        record = await recorder.capture_page_state(
+          run.page,
+          FocusedStateSpec(
+            benchmark_state_id="BS-S002",
+            focused_state_name="schedule-june-18",
+            action_path=[
+              "select Consultation",
+              "continue to Schedule",
+              "select June 18",
+            ],
+            key_validated_selectors=[
+              '[data-testid="route-schedule"]',
+              '[data-testid="slot-button-0830"]',
+              '[data-testid="slot-button-1400"]',
+              '[data-testid="slot-button-1600"]',
+            ],
+          ),
+        )
+        recorder.write_run_artifacts()
+
+        assert record.state_id == "state_0000"
+        assert record.route == "/schedule"
+        await slot.click()
+        assert await slot.inner_text() == "14:00\nSelected"
+        assert await slot.get_attribute("aria-pressed") == "true"
+        assert await slot.aria_snapshot() == expected_selected_snapshot
+        assert await run.page.locator(
+          '[data-testid="summary-date"]'
+        ).inner_text() == "June 18, 2026"
+        assert await run.page.locator(
+          '[data-testid="summary-slot"]'
+        ).inner_text() == "14:00"
+        assert await run.page.locator(
+          '[data-testid="status-region"]'
+        ).inner_text() == "14:00 selected for Consultation."
+        assert await early_slot.aria_snapshot() == '- button "08:30 Available"'
+        assert await late_slot.aria_snapshot() == '- button "16:00 Available"'
+        assert await unavailable_slot.inner_text() == "11:00\nUnavailable"
+
+      build = build_semantic_candidates(
+        run_dir,
+        candidate_types=["button-label-mismatch"],
+      )
+      candidates = [
+        json.loads(line)
+        for line in (
+          build.output_dir / "candidates.jsonl"
+        ).read_text(encoding="utf-8").splitlines()
+        if line
+      ]
+      assert len(candidates) == 3
+
+      candidates_by_testid = {
+        candidate["evidence"]["supporting"]["button_action_context_v1"][
+          "action_evidence"
+        ]["data_testid"]: candidate
+        for candidate in candidates
+      }
+      assert set(candidates_by_testid) == {
+        "slot-button-0830",
+        "slot-button-1400",
+        "slot-button-1600",
+      }
+      candidate = candidates_by_testid["slot-button-1400"]
+      button = candidate["evidence"]["primary"]["button"]
+      action_context = candidate["evidence"]["supporting"][
+        "button_action_context_v1"
+      ]
+
+      assert button["text"] == "14:00 Available"
+      assert button["accessible_name"] == expected_accessible_name
+      assert button["aria_label"] == expected_aria_label
+      assert action_context["local_context"]["section_heading"] == (
+        "Available times for June 18, 2026"
+      )
+      assert candidates_by_testid["slot-button-0830"]["evidence"]["primary"][
+        "button"
+      ]["accessible_name"] == "08:30 Available"
+      assert candidates_by_testid["slot-button-1600"]["evidence"]["primary"][
+        "button"
+      ]["accessible_name"] == "16:00 Available"
+
+      score = score_seeded_experiment(
+        SeededScorerOptions(
+          run_dir=run_dir,
+          config_id="booking-bs-sem-113",
+          registry_path=REGISTRY,
+          score_run_id=f"bs-sem-113-{label}",
+        )
+      )
+      assert score.summary["counts"]["expected_seeds"] == 1
+      assert score.summary["counts"]["recovered_seeds"] == expected_recovered
+      matched_candidates = score.summary["results"][0].get(
+        "matched_candidates",
+        [],
+      )
+      assert len(matched_candidates) == expected_recovered
+      if expected_recovered:
+        assert matched_candidates[0]["candidate_id"] == candidate["candidate_id"]
+
+    june_16_dir = tmp_path / "june-16-control"
+    async with open_booking_run(
+      browser,
+      base_url=booking_spa.base_url,
+      profile=BOOKING_CLEAN_PROFILE,
+      target_state="schedule",
+    ) as run:
+      await run.page.locator('[data-testid="schedule-date-input"]').fill(
+        "2026-06-16"
+      )
+      assert await run.page.locator("#slot-list-heading").inner_text() == (
+        "Available times for June 16, 2026"
+      )
+      assert await run.page.locator(
+        '[data-testid="slot-button-1400"]'
+      ).count() == 0
+
+      recorder = FocusedRunRecorder(
+        run_dir=june_16_dir,
+        app_name="booking-scheduler",
+        benchmark_name="booking-bs-sem-113-june-16-control",
+        source_script="tests/test_booking_accessgraph_integration.py",
+      )
+      await recorder.capture_page_state(
+        run.page,
+        FocusedStateSpec(
+          benchmark_state_id="BS-S002",
+          focused_state_name="schedule-june-16-control",
+          action_path=[
+            "select Consultation",
+            "continue to Schedule",
+            "select June 16",
+          ],
+          key_validated_selectors=[
+            '[data-testid="route-schedule"]',
+            '[data-testid="slot-button-0900"]',
+            '[data-testid="slot-button-1300"]',
+          ],
+        ),
+      )
+      recorder.write_run_artifacts()
+
+    build = build_semantic_candidates(
+      june_16_dir,
+      candidate_types=["button-label-mismatch"],
+    )
+    candidates = [
+      json.loads(line)
+      for line in (
+        build.output_dir / "candidates.jsonl"
+      ).read_text(encoding="utf-8").splitlines()
+      if line
+    ]
+    assert len(candidates) == 3
+    score = score_seeded_experiment(
+      SeededScorerOptions(
+        run_dir=june_16_dir,
+        config_id="booking-bs-sem-113",
+        registry_path=REGISTRY,
+        score_run_id="bs-sem-113-june-16-control",
+      )
+    )
+    assert score.summary["counts"]["expected_seeds"] == 1
+    assert score.summary["counts"]["recovered_seeds"] == 0
+    assert score.summary["results"][0].get("matched_candidates", []) == []
+
+  _run_async(booking_browser, verify())
+
+
 def test_bs_sem_116_clean_and_seeded_services_recovery(
   booking_spa,
   booking_browser,
