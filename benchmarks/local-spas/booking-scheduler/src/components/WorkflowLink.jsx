@@ -1,4 +1,10 @@
-export function WorkflowLink({ to, onNavigate, children, ...linkProps }) {
+export function WorkflowLink({
+  to,
+  activationTargetRoute = to,
+  onNavigate,
+  children,
+  ...linkProps
+}) {
   function handleClick(event) {
     if (
       event.defaultPrevented ||
@@ -12,7 +18,7 @@ export function WorkflowLink({ to, onNavigate, children, ...linkProps }) {
     }
 
     event.preventDefault();
-    onNavigate(to);
+    onNavigate(activationTargetRoute);
   }
 
   return (

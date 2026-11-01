@@ -52,8 +52,22 @@ export function resolveBookingEffects(
   return Object.freeze(resolvedEffects);
 }
 
-export function getBookingEffect(resolvedEffects, subjectId, property) {
-  return resolvedEffects[subjectId]?.[property];
+export function getBookingEffect(
+  resolvedEffects,
+  subjectId,
+  property,
+  cleanValue = undefined,
+) {
+  const subjectEffects = resolvedEffects?.[subjectId];
+
+  if (
+    !subjectEffects ||
+    !Object.prototype.hasOwnProperty.call(subjectEffects, property)
+  ) {
+    return cleanValue;
+  }
+
+  return subjectEffects[property];
 }
 
 function getKnownSubjectIds(subjects) {

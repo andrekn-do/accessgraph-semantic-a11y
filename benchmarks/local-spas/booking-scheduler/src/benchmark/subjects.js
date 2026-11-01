@@ -236,6 +236,11 @@ export const BOOKING_SUBJECTS = Object.freeze({
       null,
       "Review appointment details section heading.",
     ),
+    serviceHeading: subject(
+      "booking.review.serviceHeading",
+      null,
+      "Review service summary panel heading.",
+    ),
     reviewNotice: subject(
       "booking.review.notice",
       "review-only-note",
@@ -373,8 +378,21 @@ export const BOOKING_SUBJECT_BY_ID = Object.freeze(
   Object.fromEntries(BOOKING_SUBJECT_LIST.map((item) => [item.id, item])),
 );
 
+export const BOOKING_SUBJECT_BY_TEST_ID = Object.freeze(
+  Object.fromEntries(
+    BOOKING_SUBJECT_LIST.filter((item) => item.testId).map((item) => [
+      item.testId,
+      item,
+    ]),
+  ),
+);
+
 export function getBookingSubject(subjectId) {
   return BOOKING_SUBJECT_BY_ID[subjectId] ?? null;
+}
+
+export function getBookingSubjectByTestId(testId) {
+  return BOOKING_SUBJECT_BY_TEST_ID[testId] ?? null;
 }
 
 function collectSubjects(group) {

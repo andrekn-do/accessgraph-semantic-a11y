@@ -99,8 +99,6 @@ export default function App() {
   const hasSelectedBooking = hasCompleteBookingSelection(appState);
   const stepStates = getBookingProgressSteps(appState, routeId);
 
-  void benchmarkEffects;
-
   useEffect(() => {
     function handlePopState() {
       const nextPath = normalizeRoute(window.location.pathname);
@@ -327,6 +325,7 @@ export default function App() {
         hasSelectedBooking &&
         canReachReview(appState) ? (
           <ReviewPage
+            benchmarkEffects={benchmarkEffects}
             selectedService={selectedService}
             selectedDate={appState.selectedDate}
             selectedSlotTime={appState.selectedSlotTime}
@@ -337,6 +336,7 @@ export default function App() {
           />
         ) : routeId === "details" && selectedService && hasSelectedBooking ? (
           <DetailsPage
+            benchmarkEffects={benchmarkEffects}
             selectedService={selectedService}
             selectedDate={appState.selectedDate}
             selectedSlotTime={appState.selectedSlotTime}
@@ -354,6 +354,7 @@ export default function App() {
           />
         ) : routeId === "schedule" && selectedService ? (
           <SchedulePage
+            benchmarkEffects={benchmarkEffects}
             selectedService={selectedService}
             selectedDate={appState.selectedDate}
             selectedSlotTime={appState.selectedSlotTime}
@@ -366,6 +367,7 @@ export default function App() {
           />
         ) : (
           <ServiceSelectionPage
+            benchmarkEffects={benchmarkEffects}
             services={SERVICES}
             selectedService={selectedService}
             selectedServiceId={appState.selectedServiceId}

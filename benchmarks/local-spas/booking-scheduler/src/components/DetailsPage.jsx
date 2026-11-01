@@ -1,4 +1,6 @@
 import { useRef, useState } from "react";
+import { getBookingEffect } from "../benchmark/effects.js";
+import { getBookingSubjectByTestId } from "../benchmark/subjects.js";
 import {
   CUSTOMER_FIELDS,
   normalizeCustomerDetails,
@@ -12,6 +14,7 @@ import { WorkflowLink } from "./WorkflowLink.jsx";
 const REQUIRED_FIELD_STATUS = "Enter the required booking details.";
 
 export function DetailsPage({
+  benchmarkEffects = {},
   selectedService,
   selectedDate,
   selectedSlotTime,
@@ -112,6 +115,13 @@ export function DetailsPage({
               const fieldId = `details-${field.name}`;
               const errorId = `${fieldId}-error`;
               const hasFieldError = hasSubmitted && Boolean(errors[field.name]);
+              const fieldSubject = getBookingSubjectByTestId(field.testId);
+              const validationMessage = getBookingEffect(
+                benchmarkEffects,
+                fieldSubject?.id,
+                "validationMessage",
+                errors[field.name],
+              );
 
               return (
                 <div className="form-field" key={field.name}>
@@ -170,7 +180,7 @@ export function DetailsPage({
                       id={errorId}
                       data-testid={`${field.testId}-error`}
                     >
-                      {errors[field.name]}
+                      {validationMessage}
                     </p>
                   ) : null}
                 </div>

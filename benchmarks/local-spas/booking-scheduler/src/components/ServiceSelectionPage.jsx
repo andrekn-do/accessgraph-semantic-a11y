@@ -1,3 +1,5 @@
+import { getBookingEffect } from "../benchmark/effects.js";
+import { getBookingSubjectByTestId } from "../benchmark/subjects.js";
 import { BOOKING_ROUTES } from "../utils/routes.js";
 import { BookingSummary } from "./BookingSummary.jsx";
 import { ProviderDetails } from "./ProviderDetails.jsx";
@@ -5,6 +7,7 @@ import { StepProgress } from "./StepProgress.jsx";
 import { WorkflowLink } from "./WorkflowLink.jsx";
 
 export function ServiceSelectionPage({
+  benchmarkEffects = {},
   services,
   selectedService,
   selectedServiceId,
@@ -51,12 +54,20 @@ export function ServiceSelectionPage({
             {services.map((service) => {
               const inputId = `service-${service.id}`;
               const isSelected = selectedServiceId === service.id;
+              const optionTestId = `service-option-${service.id}`;
+              const serviceSubject = getBookingSubjectByTestId(optionTestId);
+              const serviceName = getBookingEffect(
+                benchmarkEffects,
+                serviceSubject?.id,
+                "serviceName",
+                service.name,
+              );
 
               return (
                 <li
                   className={isSelected ? "service-card is-selected" : "service-card"}
                   key={service.id}
-                  data-testid={`service-option-${service.id}`}
+                  data-testid={optionTestId}
                 >
                   <input
                     id={inputId}
@@ -68,7 +79,7 @@ export function ServiceSelectionPage({
                     onChange={() => onSelectService(service.id)}
                   />
                   <label htmlFor={inputId}>
-                    <span className="service-name">{service.name}</span>
+                    <span className="service-name">{serviceName}</span>
                     <span className="service-duration">{service.duration}</span>
                     <span className="service-description">
                       {service.description}

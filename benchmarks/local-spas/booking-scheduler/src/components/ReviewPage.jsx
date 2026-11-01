@@ -1,3 +1,5 @@
+import { getBookingEffect } from "../benchmark/effects.js";
+import { BOOKING_SUBJECTS } from "../benchmark/subjects.js";
 import { formatFixtureDate } from "../state/bookingStore.js";
 import { BOOKING_ROUTES } from "../utils/routes.js";
 import { BookingSummary } from "./BookingSummary.jsx";
@@ -6,6 +8,7 @@ import { StepProgress } from "./StepProgress.jsx";
 import { WorkflowLink } from "./WorkflowLink.jsx";
 
 export function ReviewPage({
+  benchmarkEffects = {},
   selectedService,
   selectedDate,
   selectedSlotTime,
@@ -15,6 +18,48 @@ export function ReviewPage({
   onConfirmBooking,
 }) {
   const hasNotes = Boolean(customerDetails.notes);
+  const serviceHeading = getBookingEffect(
+    benchmarkEffects,
+    BOOKING_SUBJECTS.review.serviceHeading.id,
+    "text",
+    "Service",
+  );
+  const changeServiceText = getBookingEffect(
+    benchmarkEffects,
+    BOOKING_SUBJECTS.review.changeService.id,
+    "text",
+    "Change service",
+  );
+  const changeServiceTarget = getBookingEffect(
+    benchmarkEffects,
+    BOOKING_SUBJECTS.review.changeService.id,
+    "activationTargetRoute",
+    BOOKING_ROUTES.services,
+  );
+  const changeAppointmentText = getBookingEffect(
+    benchmarkEffects,
+    BOOKING_SUBJECTS.review.changeAppointment.id,
+    "text",
+    "Change appointment",
+  );
+  const changeAppointmentTarget = getBookingEffect(
+    benchmarkEffects,
+    BOOKING_SUBJECTS.review.changeAppointment.id,
+    "activationTargetRoute",
+    BOOKING_ROUTES.schedule,
+  );
+  const editDetailsText = getBookingEffect(
+    benchmarkEffects,
+    BOOKING_SUBJECTS.review.editDetails.id,
+    "text",
+    "Edit details",
+  );
+  const editDetailsTarget = getBookingEffect(
+    benchmarkEffects,
+    BOOKING_SUBJECTS.review.editDetails.id,
+    "activationTargetRoute",
+    BOOKING_ROUTES.details,
+  );
 
   return (
     <div className="route-layout route-layout-with-aside">
@@ -38,7 +83,7 @@ export function ReviewPage({
             aria-labelledby="review-service-heading"
             data-testid="review-service-summary"
           >
-            <h3 id="review-service-heading">Service</h3>
+            <h3 id="review-service-heading">{serviceHeading}</h3>
             <dl>
               <div>
                 <dt>Name</dt>
@@ -55,9 +100,10 @@ export function ReviewPage({
               className="review-edit-link"
               data-testid="change-service"
               to={BOOKING_ROUTES.services}
+              activationTargetRoute={changeServiceTarget}
               onNavigate={onNavigate}
             >
-              Change service
+              {changeServiceText}
             </WorkflowLink>
           </section>
 
@@ -83,9 +129,10 @@ export function ReviewPage({
               className="review-edit-link"
               data-testid="change-appointment"
               to={BOOKING_ROUTES.schedule}
+              activationTargetRoute={changeAppointmentTarget}
               onNavigate={onNavigate}
             >
-              Change appointment
+              {changeAppointmentText}
             </WorkflowLink>
           </section>
 
@@ -127,9 +174,10 @@ export function ReviewPage({
               className="review-edit-link"
               data-testid="edit-details"
               to={BOOKING_ROUTES.details}
+              activationTargetRoute={editDetailsTarget}
               onNavigate={onNavigate}
             >
-              Edit details
+              {editDetailsText}
             </WorkflowLink>
           </section>
 

@@ -22,7 +22,9 @@ def test_booking_subject_catalogue_is_unique_and_app_local():
   assert runtime["subjectLookups"] == {
     "detailsEmail": "booking.details.email",
     "reviewCancellation": "booking.review.cancellationLink",
+    "reviewServiceHeading": "booking.review.serviceHeading",
     "schedule0900": "booking.schedule.slot.0900",
+    "schedule1400ByTestId": "booking.schedule.slot.1400",
     "unknown": None,
   }
 
@@ -207,6 +209,7 @@ def _scaffolding_runtime() -> dict[str, object]:
       BOOKING_SUBJECT_LIST,
       BOOKING_SUBJECTS,
       getBookingSubject,
+      getBookingSubjectByTestId,
     } from "./benchmarks/local-spas/booking-scheduler/src/benchmark/subjects.js";
 
     const syntheticSeedIds = Object.freeze([
@@ -314,8 +317,12 @@ def _scaffolding_runtime() -> dict[str, object]:
         detailsEmail: getBookingSubject("booking.details.email")?.id ?? null,
         reviewCancellation:
           getBookingSubject("booking.review.cancellationLink")?.id ?? null,
+        reviewServiceHeading:
+          getBookingSubject("booking.review.serviceHeading")?.id ?? null,
         schedule0900:
           getBookingSubject("booking.schedule.slot.0900")?.id ?? null,
+        schedule1400ByTestId:
+          getBookingSubjectByTestId("slot-button-1400")?.id ?? null,
         unknown: getBookingSubject("booking.unknown")?.id ?? null,
       },
       production: {

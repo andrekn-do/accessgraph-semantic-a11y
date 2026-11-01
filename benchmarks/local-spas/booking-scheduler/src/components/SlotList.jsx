@@ -1,9 +1,12 @@
+import { getBookingEffect } from "../benchmark/effects.js";
+import { getBookingSubjectByTestId } from "../benchmark/subjects.js";
 import {
   formatFixtureDate,
   formatSlotForTestId,
 } from "../state/bookingStore.js";
 
 export function SlotList({
+  benchmarkEffects = {},
   selectedDate,
   headingDate = selectedDate,
   slots,
@@ -26,6 +29,7 @@ export function SlotList({
       <ul className="slot-list">
         {slots.map((slot) => {
           const testIdTime = formatSlotForTestId(slot.time);
+          const slotTestId = `slot-button-${testIdTime}`;
 
           if (!slot.available) {
             return (
@@ -42,14 +46,27 @@ export function SlotList({
           }
 
           const isSelected = selectedSlotTime === slot.time;
+          const slotSubject = getBookingSubjectByTestId(slotTestId);
+          const accessibleName = getBookingEffect(
+            benchmarkEffects,
+            slotSubject?.id,
+            "accessibleName",
+          );
+          const ariaPressed = getBookingEffect(
+            benchmarkEffects,
+            slotSubject?.id,
+            "ariaPressed",
+            isSelected ? true : undefined,
+          );
 
           return (
             <li key={slot.time}>
               <button
                 type="button"
                 className={isSelected ? "slot-button is-selected" : "slot-button"}
-                aria-pressed={isSelected ? true : undefined}
-                data-testid={`slot-button-${testIdTime}`}
+                aria-label={accessibleName}
+                aria-pressed={ariaPressed}
+                data-testid={slotTestId}
                 onClick={() => onSelectSlot(slot.time)}
               >
                 <span className="slot-time">{slot.time}</span>

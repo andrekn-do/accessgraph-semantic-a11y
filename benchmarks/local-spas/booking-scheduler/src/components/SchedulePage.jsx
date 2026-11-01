@@ -7,6 +7,7 @@ import { StepProgress } from "./StepProgress.jsx";
 import { WorkflowLink } from "./WorkflowLink.jsx";
 
 export function SchedulePage({
+  benchmarkEffects = {},
   selectedService,
   selectedDate,
   selectedSlotTime,
@@ -76,6 +77,7 @@ export function SchedulePage({
 
         {showSlots ? (
           <SlotList
+            benchmarkEffects={benchmarkEffects}
             selectedDate={selectedDate}
             headingDate={selectedDate}
             slots={slots}
