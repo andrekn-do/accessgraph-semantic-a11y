@@ -36,13 +36,14 @@ def test_booking_production_catalogues_contain_implemented_profiles():
     "caseProfiles": [
       "booking-bs-sem-112",
       "booking-bs-sem-113",
+      "booking-bs-sem-114",
       "booking-bs-sem-116",
     ],
     "cleanProfile": "booking-clean",
-    "effectCount": 3,
-    "mutationProfileCount": 3,
-    "profileCount": 4,
-    "seedCount": 3,
+    "effectCount": 4,
+    "mutationProfileCount": 4,
+    "profileCount": 5,
+    "seedCount": 4,
   }
 
 
@@ -80,6 +81,19 @@ def test_booking_bs_sem_113_profile_targets_only_1400_accessible_name():
       },
     },
     "seedIds": ["bs-sem-113"],
+  }
+
+
+def test_booking_bs_sem_114_profile_targets_only_change_service_text():
+  runtime = _scaffolding_runtime()
+
+  assert runtime["bsSem114"] == {
+    "effects": {
+      "booking.review.changeService": {
+        "text": "Change appointment",
+      },
+    },
+    "seedIds": ["bs-sem-114"],
   }
 
 
@@ -247,6 +261,7 @@ def _scaffolding_runtime() -> dict[str, object]:
     import {
       BOOKING_BS_SEM_112_PROFILE,
       BOOKING_BS_SEM_113_PROFILE,
+      BOOKING_BS_SEM_114_PROFILE,
       BOOKING_BS_SEM_116_PROFILE,
       BOOKING_CLEAN_PROFILE,
       BOOKING_PROFILE_GLOBAL,
@@ -380,6 +395,7 @@ def _scaffolding_runtime() -> dict[str, object]:
         caseProfiles: [
           BOOKING_BS_SEM_112_PROFILE,
           BOOKING_BS_SEM_113_PROFILE,
+          BOOKING_BS_SEM_114_PROFILE,
           BOOKING_BS_SEM_116_PROFILE,
         ],
         cleanProfile: BOOKING_CLEAN_PROFILE,
@@ -392,6 +408,7 @@ def _scaffolding_runtime() -> dict[str, object]:
       },
       bsSem112: resolveProduction(BOOKING_BS_SEM_112_PROFILE),
       bsSem113: resolveProduction(BOOKING_BS_SEM_113_PROFILE),
+      bsSem114: resolveProduction(BOOKING_BS_SEM_114_PROFILE),
       bsSem116: resolveProduction(BOOKING_BS_SEM_116_PROFILE),
       baseline: {
         undefined: resolveProduction(undefined),

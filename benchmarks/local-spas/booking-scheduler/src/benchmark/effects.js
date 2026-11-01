@@ -19,6 +19,12 @@ export const BOOKING_EFFECTS = Object.freeze([
     value: "14:00 Available on June 16, 2026",
   }),
   Object.freeze({
+    seedId: BOOKING_BENCHMARK_SEEDS.reviewChangeServiceTextChangeAppointment,
+    subjectId: BOOKING_SUBJECTS.review.changeService.id,
+    property: "text",
+    value: "Change appointment",
+  }),
+  Object.freeze({
     seedId: BOOKING_BENCHMARK_SEEDS.consultationServiceNameRepairAssessment,
     subjectId: BOOKING_SUBJECTS.services.consultation.id,
     property: "serviceName",
