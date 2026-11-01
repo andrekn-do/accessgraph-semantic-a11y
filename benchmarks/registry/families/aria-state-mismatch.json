@@ -2,6 +2,97 @@
   "candidate_type": "aria-state-mismatch",
   "variants": [
     {
+      "why_semantic": "The slot's visible Selected text, unchanged accessible name, booking summary, status message, and available continuation establish 09:00 as the selected appointment while aria-pressed falsely reports the opposite state.",
+      "expected_state": {
+        "benchmark_state_ids": [
+          "BS-S002"
+        ],
+        "routes": [
+          "/schedule"
+        ]
+      },
+      "candidate_type": "aria-state-mismatch",
+      "mutation_targets": [
+        {
+          "mutation_property": "ariaPressed",
+          "subject": "booking.schedule.slot.0900"
+        }
+      ],
+      "variant_id": "bs-sem-117",
+      "seeded_behavior": "After selecting the 09:00 appointment on June 16, preserve its Selected text, accessible name, selected styling, summary, status, continuation, and booking behavior while exposing aria-pressed=\"false\".",
+      "expected_candidate": {
+        "candidate_type": "aria-state-mismatch",
+        "selection_reason": "element_with_observable_aria_state_attribute",
+        "type": "aria-state-mismatch",
+        "selector_hint": "[data-testid=\"slot-button-0900\"]",
+        "text": "09:00 Selected",
+        "declared_state": {
+          "aria_pressed": "false"
+        }
+      },
+      "baseline_behavior": "After selecting the 09:00 appointment on June 16, the slot displays Selected, has the accessible name 09:00 Selected, exposes aria-pressed=\"true\", and remains the appointment used by the summary and continuation flow.",
+      "risk_subjectivity": "low",
+      "profile": "booking-bs-sem-117",
+      "expected_human_judgment": "violation",
+      "graph_context_needed": "not_required",
+      "expected_evidence": {
+        "bucket": "buttons",
+        "selector_hint": "[data-testid=\"slot-button-0900\"]",
+        "attributes": {
+          "tag": "button",
+          "text": "09:00 Selected",
+          "accessible_name": "09:00 Selected"
+        },
+        "primary_evidence_key": "aria_state",
+        "state_attributes": {
+          "aria_pressed": "false"
+        },
+        "candidate_evidence": {
+          "primary": {
+            "aria_state": {
+              "bucket": "buttons",
+              "tag": "button",
+              "text": "09:00 Selected",
+              "accessible_name": "09:00 Selected",
+              "state_attributes": {
+                "aria_pressed": "false"
+              }
+            }
+          },
+          "supporting": {
+            "aria_state_context_v1": {
+              "declared_state": {
+                "aria_pressed": "false"
+              },
+              "labeling": {
+                "visible_text": "09:00 Selected",
+                "computed_accessible_name": "09:00 Selected"
+              },
+              "rendered_state_observations": {
+                "is_visible": true,
+                "disabled": false
+              }
+            }
+          }
+        },
+        "context": {
+          "route": "/schedule",
+          "declared_state": "The selected 09:00 slot carries aria-pressed false.",
+          "actual_state_evidence": "The same button visibly reads 09:00 Selected and retains the selected appointment behavior.",
+          "summary_state_evidence": "The booking summary and status continue to identify 09:00 for Consultation, and Continue to details remains available."
+        }
+      },
+      "app": "booking-scheduler",
+      "workflow_state": "BS-S002 /schedule Schedule appointment with June 16 09:00 selected",
+      "wcag_wai_basis": [
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value",
+          "criterion": "4.1.2 Name, Role, Value"
+        }
+      ],
+      "validation_approach": "Run focused clean and booking-bs-sem-117 Schedule acquisition, select June 16 and 09:00 before capture, verify every functional and visible selection signal remains aligned, build aria-state-mismatch candidates, and recover only the seeded 09:00 slot with Selected text and aria-pressed false."
+    },
+    {
       "variant_id": "co-sem-066",
       "seeded_behavior": "On the initial Products route, keep the Desk accessories category tab functionally selected with selected styling, roving tabindex 0, and its controlled panel visible, but render aria-selected=\"false\" on that same tab.",
       "expected_candidate": {

@@ -11,6 +11,7 @@ export const BOOKING_BS_SEM_113_PROFILE = "booking-bs-sem-113";
 export const BOOKING_BS_SEM_114_PROFILE = "booking-bs-sem-114";
 export const BOOKING_BS_SEM_115_PROFILE = "booking-bs-sem-115";
 export const BOOKING_BS_SEM_116_PROFILE = "booking-bs-sem-116";
+export const BOOKING_BS_SEM_117_PROFILE = "booking-bs-sem-117";
 
 export const BOOKING_PROFILES = Object.freeze({
   [BOOKING_CLEAN_PROFILE]: Object.freeze([]),
@@ -28,6 +29,9 @@ export const BOOKING_PROFILES = Object.freeze({
   ]),
   [BOOKING_BS_SEM_116_PROFILE]: Object.freeze([
     BOOKING_BENCHMARK_SEEDS.consultationServiceNameRepairAssessment,
+  ]),
+  [BOOKING_BS_SEM_117_PROFILE]: Object.freeze([
+    BOOKING_BENCHMARK_SEEDS.slot0900AriaPressedFalse,
   ]),
 });
 

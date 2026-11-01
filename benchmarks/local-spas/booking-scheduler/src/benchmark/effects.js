@@ -36,6 +36,12 @@ export const BOOKING_EFFECTS = Object.freeze([
     property: "serviceName",
     value: "Repair assessment",
   }),
+  Object.freeze({
+    seedId: BOOKING_BENCHMARK_SEEDS.slot0900AriaPressedFalse,
+    subjectId: BOOKING_SUBJECTS.schedule.slot0900.id,
+    property: "ariaPressed",
+    value: false,
+  }),
 ]);
 
 export function resolveBookingEffects(
