@@ -42,12 +42,13 @@ def test_booking_production_catalogues_contain_implemented_profiles():
       "booking-bs-sem-117",
       "booking-bs-sem-118",
       "booking-bs-sem-119",
+      "booking-bs-sem-135",
     ],
     "cleanProfile": "booking-clean",
-    "effectCount": 8,
-    "mutationProfileCount": 8,
-    "profileCount": 9,
-    "seedCount": 8,
+    "effectCount": 9,
+    "mutationProfileCount": 9,
+    "profileCount": 10,
+    "seedCount": 9,
   }
 
 
@@ -165,6 +166,19 @@ def test_booking_bs_sem_119_profile_targets_only_phone_validation_message():
       },
     },
     "seedIds": ["bs-sem-119"],
+  }
+
+
+def test_booking_bs_sem_135_profile_targets_only_1300_pressed_state():
+  runtime = _scaffolding_runtime()
+
+  assert runtime["bsSem135"] == {
+    "effects": {
+      "booking.schedule.slot.1300": {
+        "ariaPressed": True,
+      },
+    },
+    "seedIds": ["bs-sem-135"],
   }
 
 
@@ -325,6 +339,7 @@ def _scaffolding_runtime() -> dict[str, object]:
       BOOKING_BS_SEM_117_PROFILE,
       BOOKING_BS_SEM_118_PROFILE,
       BOOKING_BS_SEM_119_PROFILE,
+      BOOKING_BS_SEM_135_PROFILE,
       BOOKING_CLEAN_PROFILE,
       BOOKING_PROFILE_GLOBAL,
       BOOKING_PROFILES,
@@ -463,6 +478,7 @@ def _scaffolding_runtime() -> dict[str, object]:
           BOOKING_BS_SEM_117_PROFILE,
           BOOKING_BS_SEM_118_PROFILE,
           BOOKING_BS_SEM_119_PROFILE,
+          BOOKING_BS_SEM_135_PROFILE,
         ],
         cleanProfile: BOOKING_CLEAN_PROFILE,
         profileCount: Object.keys(BOOKING_PROFILES).length,
@@ -480,6 +496,7 @@ def _scaffolding_runtime() -> dict[str, object]:
       bsSem117: resolveProduction(BOOKING_BS_SEM_117_PROFILE),
       bsSem118: resolveProduction(BOOKING_BS_SEM_118_PROFILE),
       bsSem119: resolveProduction(BOOKING_BS_SEM_119_PROFILE),
+      bsSem135: resolveProduction(BOOKING_BS_SEM_135_PROFILE),
       baseline: {
         undefined: resolveProduction(undefined),
         null: resolveProduction(null),

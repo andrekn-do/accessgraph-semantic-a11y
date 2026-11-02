@@ -1502,6 +1502,205 @@ def test_bs_sem_117_selected_slot_exposes_only_seeded_false_state(
   _run_async(booking_browser, verify())
 
 
+def test_bs_sem_135_unselected_slot_exposes_only_seeded_true_state(
+  booking_spa,
+  booking_browser,
+  tmp_path,
+):
+  async def verify():
+    _, browser = booking_browser
+    cases = (
+      (
+        "clean",
+        BOOKING_CLEAN_PROFILE,
+        None,
+        '- button "13:00 Available"',
+        0,
+      ),
+      (
+        "seeded",
+        "booking-bs-sem-135",
+        "true",
+        '- button "13:00 Available" [pressed]',
+        1,
+      ),
+    )
+
+    for (
+      label,
+      profile,
+      expected_aria_pressed,
+      expected_snapshot,
+      expected_recovered,
+    ) in cases:
+      run_dir = tmp_path / label
+      async with open_booking_run(
+        browser,
+        base_url=booking_spa.base_url,
+        profile=profile,
+        target_state="schedule",
+      ) as run:
+        date_input = run.page.locator('[data-testid="schedule-date-input"]')
+        selected_slot = run.page.locator('[data-testid="slot-button-0900"]')
+        target_slot = run.page.locator('[data-testid="slot-button-1300"]')
+
+        await date_input.fill("2026-06-16")
+        await selected_slot.click()
+
+        assert urlsplit(run.page.url).path == "/schedule"
+        assert await date_input.input_value() == "2026-06-16"
+        assert await selected_slot.inner_text() == "09:00\nSelected"
+        assert await selected_slot.get_attribute("aria-pressed") == "true"
+        assert await selected_slot.get_attribute("class") == (
+          "slot-button is-selected"
+        )
+        assert await target_slot.inner_text() == "13:00\nAvailable"
+        assert await target_slot.get_attribute("aria-label") is None
+        assert await target_slot.get_attribute("aria-pressed") == (
+          expected_aria_pressed
+        )
+        assert await target_slot.get_attribute("class") == "slot-button"
+        assert await target_slot.aria_snapshot() == expected_snapshot
+        assert await run.page.locator(
+          '[data-testid="summary-slot"]'
+        ).inner_text() == "09:00"
+        assert await run.page.locator(
+          '[data-testid="status-region"]'
+        ).inner_text() == "09:00 selected for Consultation."
+        continuation = run.page.locator(
+          '[data-testid="continue-to-details"]'
+        )
+        assert await continuation.is_visible()
+        assert not await continuation.is_disabled()
+
+        recorder = FocusedRunRecorder(
+          run_dir=run_dir,
+          app_name="booking-scheduler",
+          benchmark_name=f"booking-bs-sem-135-{label}",
+          source_script="tests/test_booking_accessgraph_integration.py",
+        )
+        record = await recorder.capture_page_state(
+          run.page,
+          FocusedStateSpec(
+            benchmark_state_id="BS-S002",
+            focused_state_name="schedule-june-16-0900-selected",
+            action_path=[
+              "select Consultation",
+              "continue to Schedule",
+              "select June 16",
+              "select 09:00",
+            ],
+            key_validated_selectors=[
+              '[data-testid="route-schedule"]',
+              '[data-testid="slot-button-0900"]',
+              '[data-testid="slot-button-1300"]',
+              '[data-testid="summary-slot"]',
+              '[data-testid="continue-to-details"]',
+            ],
+          ),
+        )
+        recorder.write_run_artifacts()
+
+        assert record.state_id == "state_0000"
+        assert record.route == "/schedule"
+
+        await target_slot.click()
+        assert await target_slot.inner_text() == "13:00\nSelected"
+        assert await target_slot.get_attribute("class") == (
+          "slot-button is-selected"
+        )
+        assert await selected_slot.inner_text() == "09:00\nAvailable"
+        assert await selected_slot.get_attribute("class") == "slot-button"
+        assert await selected_slot.get_attribute("aria-pressed") is None
+        assert await run.page.locator(
+          '[data-testid="summary-slot"]'
+        ).inner_text() == "13:00"
+        assert await run.page.locator(
+          '[data-testid="status-region"]'
+        ).inner_text() == "13:00 selected for Consultation."
+        await continuation.click()
+        assert urlsplit(run.page.url).path == "/details"
+        assert await run.page.locator(
+          '[data-testid="summary-slot"]'
+        ).inner_text() == "13:00"
+
+      build = build_semantic_candidates(
+        run_dir,
+        candidate_types=["aria-state-mismatch"],
+      )
+      candidates = [
+        json.loads(line)
+        for line in (
+          build.output_dir / "candidates.jsonl"
+        ).read_text(encoding="utf-8").splitlines()
+        if line
+      ]
+      target_candidates = [
+        candidate
+        for candidate in candidates
+        if candidate["evidence"]["primary"]["aria_state"]["text"]
+        == "13:00 Available"
+      ]
+      assert len(target_candidates) == expected_recovered
+
+      if target_candidates:
+        candidate = target_candidates[0]
+        aria_state = candidate["evidence"]["primary"]["aria_state"]
+        state_context = candidate["evidence"]["supporting"][
+          "aria_state_context_v1"
+        ]
+
+        assert aria_state["bucket"] == "buttons"
+        assert aria_state["text"] == "13:00 Available"
+        assert aria_state["accessible_name"] == "13:00 Available"
+        assert aria_state["state_attributes"] == {
+          "aria_pressed": "true",
+        }
+        assert state_context["declared_state"] == {
+          "aria_pressed": "true",
+        }
+        assert state_context["labeling"]["visible_text"] == (
+          "13:00 Available"
+        )
+        assert state_context["labeling"]["computed_accessible_name"] == (
+          "13:00 Available"
+        )
+        assert state_context["rendered_state_observations"][
+          "is_visible"
+        ] is True
+        assert state_context["rendered_state_observations"][
+          "disabled"
+        ] is False
+        assert 'data-testid="slot-button-1300"' in candidate["evidence"][
+          "dom_snippets"
+        ][0]["html"]
+
+      score = score_seeded_experiment(
+        SeededScorerOptions(
+          run_dir=run_dir,
+          config_id="booking-bs-sem-135",
+          registry_path=REGISTRY,
+          score_run_id=f"bs-sem-135-{label}",
+        )
+      )
+      assert score.summary["counts"]["expected_seeds"] == 1
+      assert score.summary["counts"]["recovered_seeds"] == expected_recovered
+      assert score.summary["counts"]["matched_candidates"] == (
+        expected_recovered
+      )
+      matched_candidates = score.summary["results"][0].get(
+        "matched_candidates",
+        [],
+      )
+      assert len(matched_candidates) == expected_recovered
+      if expected_recovered:
+        assert matched_candidates[0]["candidate_id"] == (
+          target_candidates[0]["candidate_id"]
+        )
+
+  _run_async(booking_browser, verify())
+
+
 def test_bs_sem_118_review_service_heading_uses_service_scoped_content(
   booking_spa,
   booking_browser,

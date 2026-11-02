@@ -54,6 +54,12 @@ export const BOOKING_EFFECTS = Object.freeze([
     property: "validationMessage",
     value: "Choose a date and available time before entering booking details.",
   }),
+  Object.freeze({
+    seedId: BOOKING_BENCHMARK_SEEDS.slot1300AriaPressedTrue,
+    subjectId: BOOKING_SUBJECTS.schedule.slot1300.id,
+    property: "ariaPressed",
+    value: true,
+  }),
 ]);
 
 export function resolveBookingEffects(

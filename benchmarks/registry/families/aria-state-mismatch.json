@@ -93,6 +93,98 @@
       "validation_approach": "Run focused clean and booking-bs-sem-117 Schedule acquisition, select June 16 and 09:00 before capture, verify every functional and visible selection signal remains aligned, build aria-state-mismatch candidates, and recover only the seeded 09:00 slot with Selected text and aria-pressed false."
     },
     {
+      "why_semantic": "The target remains visibly and functionally unselected as 13:00 Available while the unchanged 09:00 Selected peer, booking summary, status message, and available continuation establish 09:00 as the actual appointment, yet aria-pressed falsely reports the 13:00 target as pressed.",
+      "expected_state": {
+        "benchmark_state_ids": [
+          "BS-S002"
+        ],
+        "routes": [
+          "/schedule"
+        ]
+      },
+      "candidate_type": "aria-state-mismatch",
+      "mutation_targets": [
+        {
+          "mutation_property": "ariaPressed",
+          "subject": "booking.schedule.slot.1300"
+        }
+      ],
+      "variant_id": "bs-sem-135",
+      "seeded_behavior": "After selecting the 09:00 appointment on June 16, preserve the unselected 13:00 slot's Available text, accessible name, ordinary styling, activation behavior, availability, and booking data while exposing aria-pressed=\"true\".",
+      "expected_candidate": {
+        "candidate_type": "aria-state-mismatch",
+        "selection_reason": "element_with_observable_aria_state_attribute",
+        "type": "aria-state-mismatch",
+        "selector_hint": "[data-testid=\"slot-button-1300\"]",
+        "text": "13:00 Available",
+        "declared_state": {
+          "aria_pressed": "true"
+        }
+      },
+      "baseline_behavior": "After selecting the 09:00 appointment on June 16, the 13:00 slot displays Available, has the accessible name 13:00 Available, retains ordinary unselected styling, and has no aria-pressed attribute.",
+      "risk_subjectivity": "low",
+      "profile": "booking-bs-sem-135",
+      "expected_human_judgment": "violation",
+      "graph_context_needed": "not_required",
+      "expected_evidence": {
+        "bucket": "buttons",
+        "selector_hint": "[data-testid=\"slot-button-1300\"]",
+        "attributes": {
+          "tag": "button",
+          "text": "13:00 Available",
+          "accessible_name": "13:00 Available"
+        },
+        "primary_evidence_key": "aria_state",
+        "state_attributes": {
+          "aria_pressed": "true"
+        },
+        "candidate_evidence": {
+          "primary": {
+            "aria_state": {
+              "bucket": "buttons",
+              "tag": "button",
+              "text": "13:00 Available",
+              "accessible_name": "13:00 Available",
+              "state_attributes": {
+                "aria_pressed": "true"
+              }
+            }
+          },
+          "supporting": {
+            "aria_state_context_v1": {
+              "declared_state": {
+                "aria_pressed": "true"
+              },
+              "labeling": {
+                "visible_text": "13:00 Available",
+                "computed_accessible_name": "13:00 Available"
+              },
+              "rendered_state_observations": {
+                "is_visible": true,
+                "disabled": false
+              }
+            }
+          }
+        },
+        "context": {
+          "route": "/schedule",
+          "declared_state": "The unselected 13:00 Available slot carries aria-pressed true.",
+          "actual_state_evidence": "The same button retains Available text and ordinary unselected styling.",
+          "peer_state_evidence": "The unchanged 09:00 peer visibly reads Selected and carries aria-pressed true.",
+          "summary_state_evidence": "The booking summary and status continue to identify 09:00 for Consultation, and Continue to details remains available."
+        }
+      },
+      "app": "booking-scheduler",
+      "workflow_state": "BS-S002 /schedule Schedule appointment with June 16 09:00 selected",
+      "wcag_wai_basis": [
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value",
+          "criterion": "4.1.2 Name, Role, Value"
+        }
+      ],
+      "validation_approach": "Run focused clean and booking-bs-sem-135 Schedule acquisition, select June 16 and 09:00 before capture, verify the 13:00 slot remains functionally and visibly unselected while only its declared pressed state changes, build aria-state-mismatch candidates, and recover only the seeded 13:00 slot with the unchanged selected 09:00 peer."
+    },
+    {
       "variant_id": "co-sem-066",
       "seeded_behavior": "On the initial Products route, keep the Desk accessories category tab functionally selected with selected styling, roving tabindex 0, and its controlled panel visible, but render aria-selected=\"false\" on that same tab.",
       "expected_candidate": {

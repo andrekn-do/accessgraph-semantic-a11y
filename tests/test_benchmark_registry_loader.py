@@ -13,7 +13,7 @@ REGISTRY = REPO_ROOT / "benchmarks" / "registry" / "benchmark-case-registry.json
 
 EXPECTED_FAMILY_COUNTS = {
   "autocomplete-purpose-mismatch": 11,
-  "aria-state-mismatch": 14,
+  "aria-state-mismatch": 15,
   "button-label-mismatch": 11,
   "error-message-mismatch": 10,
   "form-label-mismatch": 9,
@@ -38,6 +38,7 @@ EXPECTED_VARIANT_IDS = [
   "bs-sem-117",
   "bs-sem-118",
   "bs-sem-119",
+  "bs-sem-135",
   "co-sem-001",
   "co-sem-002",
   "co-sem-006",
@@ -223,8 +224,8 @@ def test_registry_loader_returns_compatibility_shape():
   ]
   assert registry["schema_version"] == "benchmark-case-registry-v1"
   assert registry["benchmark_generation"] == "controlled-local-spas"
-  assert len(registry["variants"]) == 118
-  assert len(registry["seeded_configurations"]) == 117
+  assert len(registry["variants"]) == 119
+  assert len(registry["seeded_configurations"]) == 118
 
 
 def test_registry_manifest_stores_only_explicit_configuration_exceptions():
@@ -284,7 +285,7 @@ def test_registry_loader_synthesizes_only_ordinary_single_case_configurations():
     if configuration["configuration_id"] not in EXPLICIT_CONFIGURATION_IDS
   ]
 
-  assert len(normal_configurations) == 115
+  assert len(normal_configurations) == 116
   for configuration in normal_configurations:
     seed_ids = configuration["seed_ids"]
     assert len(seed_ids) == 1
@@ -722,6 +723,57 @@ def test_bs_sem_117_uses_selected_slot_state_and_explicit_false_evidence():
   }
 
 
+def test_bs_sem_135_uses_unselected_slot_state_evidence():
+  registry = load_benchmark_registry(REGISTRY)
+  configurations = {
+    configuration["configuration_id"]: configuration
+    for configuration in registry["seeded_configurations"]
+  }
+  variants = {
+    variant["variant_id"]: variant
+    for variant in registry["variants"]
+  }
+
+  assert configurations["booking-bs-sem-135"] == _normal_configuration(
+    "bs-sem-135",
+    app="booking-scheduler",
+    profile="booking-bs-sem-135",
+  )
+
+  variant = variants["bs-sem-135"]
+  expected_evidence = variant["expected_evidence"]
+  candidate_evidence = expected_evidence["candidate_evidence"]
+
+  assert variant["profile"] == "booking-bs-sem-135"
+  assert variant["candidate_type"] == "aria-state-mismatch"
+  assert variant["graph_context_needed"] == "not_required"
+  assert variant["expected_state"] == {
+    "benchmark_state_ids": ["BS-S002"],
+    "routes": ["/schedule"],
+  }
+  assert variant["mutation_targets"] == [
+    {
+      "mutation_property": "ariaPressed",
+      "subject": "booking.schedule.slot.1300",
+    }
+  ]
+  assert expected_evidence["attributes"] == {
+    "tag": "button",
+    "text": "13:00 Available",
+    "accessible_name": "13:00 Available",
+  }
+  assert expected_evidence["state_attributes"] == {
+    "aria_pressed": "true",
+  }
+  assert candidate_evidence["primary"]["aria_state"] == {
+    "bucket": "buttons",
+    "tag": "button",
+    "text": "13:00 Available",
+    "accessible_name": "13:00 Available",
+    "state_attributes": {"aria_pressed": "true"},
+  }
+
+
 def test_bs_sem_118_uses_service_heading_and_scoped_panel_evidence():
   registry = load_benchmark_registry(REGISTRY)
   configurations = {
@@ -1013,8 +1065,8 @@ def test_registry_loader_is_independent_of_current_working_directory(tmp_path, m
 
   registry = load_benchmark_registry(REGISTRY)
 
-  assert len(registry["variants"]) == 118
-  assert len(registry["seeded_configurations"]) == 117
+  assert len(registry["variants"]) == 119
+  assert len(registry["seeded_configurations"]) == 118
 
 
 def test_registry_loader_rejects_family_candidate_type_mismatch(tmp_path):
