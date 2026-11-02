@@ -16,5 +16,6 @@ This directory documents the standalone AccessGraph pipeline.
 
 ## Supervisor Review
 
+- [Benchmark Progress Update - Booking Scheduler Batch](supervisor/benchmark-progress-update.md) - current corpus status, completed Booking work, validation, limitations, and next steps.
 - [Nadeen Comment Tracker](supervisor/nadeen-comment-tracker.csv) - concise supervisor feedback/progress summary.
 - [Nadeen Detailed Comments](supervisor/nadeen-comments-detailed.csv) - Nadeen's original detailed comments with current response/status.
