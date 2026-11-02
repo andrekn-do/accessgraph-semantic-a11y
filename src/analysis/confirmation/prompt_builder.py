@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 from collections.abc import Mapping
+from copy import deepcopy
 from pathlib import Path
 
 from src.analysis.candidates.taxonomy import SUPPORTED_CANDIDATE_TYPES
@@ -25,6 +26,24 @@ _ISOLATED_STATE_CONTEXT_EXCLUDED_KEYS = frozenset(
     "parent_state",
     "action_from_parent",
     "depth",
+  }
+)
+_ISOLATED_SUPPORTING_EXCLUDED_KEYS = frozenset(
+  {
+    "destination_state_context_v1",
+  }
+)
+_ISOLATED_LINK_DESTINATION_SOURCE_KEYS = (
+  "schema_version",
+  "raw_href",
+  "resolved_url",
+  "resolved_path",
+  "fragment",
+)
+_ISOLATED_BUTTON_ACTION_EXCLUDED_KEYS = frozenset(
+  {
+    "matched_outgoing_transition",
+    "result_state_context",
   }
 )
 
@@ -268,7 +287,7 @@ def _candidate_prompt_payload(bundle: ReviewBundle, *, context_mode: str) -> dic
     **({"primary_element_ref": bundle.primary_element_ref} if bundle.primary_element_ref else {}),
     "selection_reason": list(bundle.selection_reason),
     "required_context": list(bundle.required_context),
-    "evidence": bundle.evidence,
+    "evidence": _evidence_for_prompt(bundle.evidence, context_mode=context_mode),
     "state_context": _state_context_for_prompt(bundle.state_context, context_mode=context_mode),
     "artifact_refs": bundle.artifact_refs,
     "generator": bundle.generator,
@@ -277,6 +296,40 @@ def _candidate_prompt_payload(bundle: ReviewBundle, *, context_mode: str) -> dic
   if context_mode == CONTEXT_MODE_GRAPH:
     payload["graph_context"] = bundle.graph_context
   return payload
+
+
+def _evidence_for_prompt(
+  evidence: dict[str, object],
+  *,
+  context_mode: str,
+) -> dict[str, object]:
+  projected = deepcopy(evidence)
+  if context_mode == CONTEXT_MODE_GRAPH:
+    return projected
+
+  supporting = projected.get("supporting")
+  if not isinstance(supporting, dict):
+    return projected
+
+  for key in _ISOLATED_SUPPORTING_EXCLUDED_KEYS:
+    supporting.pop(key, None)
+
+  link_destination = supporting.get("link_destination_context_v1")
+  if isinstance(link_destination, Mapping):
+    supporting["link_destination_context_v1"] = {
+      key: link_destination[key]
+      for key in _ISOLATED_LINK_DESTINATION_SOURCE_KEYS
+      if key in link_destination
+    }
+
+  button_action = supporting.get("button_action_context_v1")
+  if isinstance(button_action, dict):
+    action_evidence = button_action.get("action_evidence")
+    if isinstance(action_evidence, dict):
+      for key in _ISOLATED_BUTTON_ACTION_EXCLUDED_KEYS:
+        action_evidence.pop(key, None)
+
+  return projected
 
 
 def _state_context_for_prompt(state_context: dict[str, object], *, context_mode: str) -> dict[str, object]:
