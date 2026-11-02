@@ -43,12 +43,13 @@ def test_booking_production_catalogues_contain_implemented_profiles():
       "booking-bs-sem-118",
       "booking-bs-sem-119",
       "booking-bs-sem-135",
+      "booking-bs-sem-138",
     ],
     "cleanProfile": "booking-clean",
-    "effectCount": 9,
-    "mutationProfileCount": 9,
-    "profileCount": 10,
-    "seedCount": 9,
+    "effectCount": 10,
+    "mutationProfileCount": 10,
+    "profileCount": 11,
+    "seedCount": 10,
   }
 
 
@@ -179,6 +180,19 @@ def test_booking_bs_sem_135_profile_targets_only_1300_pressed_state():
       },
     },
     "seedIds": ["bs-sem-135"],
+  }
+
+
+def test_booking_bs_sem_138_profile_targets_only_full_name_validation_message():
+  runtime = _scaffolding_runtime()
+
+  assert runtime["bsSem138"] == {
+    "effects": {
+      "booking.details.fullName": {
+        "validationMessage": "Email is required.",
+      },
+    },
+    "seedIds": ["bs-sem-138"],
   }
 
 
@@ -340,6 +354,7 @@ def _scaffolding_runtime() -> dict[str, object]:
       BOOKING_BS_SEM_118_PROFILE,
       BOOKING_BS_SEM_119_PROFILE,
       BOOKING_BS_SEM_135_PROFILE,
+      BOOKING_BS_SEM_138_PROFILE,
       BOOKING_CLEAN_PROFILE,
       BOOKING_PROFILE_GLOBAL,
       BOOKING_PROFILES,
@@ -479,6 +494,7 @@ def _scaffolding_runtime() -> dict[str, object]:
           BOOKING_BS_SEM_118_PROFILE,
           BOOKING_BS_SEM_119_PROFILE,
           BOOKING_BS_SEM_135_PROFILE,
+          BOOKING_BS_SEM_138_PROFILE,
         ],
         cleanProfile: BOOKING_CLEAN_PROFILE,
         profileCount: Object.keys(BOOKING_PROFILES).length,
@@ -497,6 +513,7 @@ def _scaffolding_runtime() -> dict[str, object]:
       bsSem118: resolveProduction(BOOKING_BS_SEM_118_PROFILE),
       bsSem119: resolveProduction(BOOKING_BS_SEM_119_PROFILE),
       bsSem135: resolveProduction(BOOKING_BS_SEM_135_PROFILE),
+      bsSem138: resolveProduction(BOOKING_BS_SEM_138_PROFILE),
       baseline: {
         undefined: resolveProduction(undefined),
         null: resolveProduction(null),

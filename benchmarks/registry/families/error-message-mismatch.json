@@ -925,6 +925,145 @@
         }
       ],
       "validation_approach": "Run the Booking bs-sem-119 focused acquisition to Details, fill Full name and Email, leave Phone empty, and submit. Capture BS-S003 after validation appears, then conjunctively match the required empty invalid Phone control and its aria-describedby-associated seeded message. Confirm clean recovery 0/1, seeded recovery 1/1, no extra matches, and ordinary progression after correcting Phone."
+    },
+    {
+      "variant_id": "bs-sem-138",
+      "seeded_behavior": "On the Booking details route, keep the Full name control empty, required, invalid, focused after submission, and associated with its existing error element while Email and Phone remain valid and progression stays blocked, but change only the associated error text from Full name is required. to Email is required.",
+      "expected_candidate": {
+        "candidate_type": "error-message-mismatch",
+        "selection_reason": "invalid_form_control_with_associated_message_evidence",
+        "type": "error-message-mismatch",
+        "selector_hint": "input#details-fullName",
+        "label": "Full name",
+        "error_text": "Email is required."
+      },
+      "baseline_behavior": "After selecting the canonical service, date, and time, submitting Booking details with Email and Phone valid but Full name empty keeps the required Full name control invalid, focuses it, blocks progression, and associates it with Full name is required.",
+      "risk_subjectivity": "low",
+      "profile": "booking-bs-sem-138",
+      "expected_human_judgment": "violation",
+      "graph_context_needed": "not_required",
+      "expected_evidence": {
+        "bucket": "form_controls",
+        "selector_hint": "input#details-fullName",
+        "all_of": [
+          {
+            "selector_hint": "input#details-fullName",
+            "control": {
+              "id": "details-fullName",
+              "name": "fullName"
+            },
+            "attributes": {
+              "type": "text",
+              "autocomplete": "name",
+              "required": true,
+              "aria_invalid": "true",
+              "aria_describedby": "details-fullName-error",
+              "invalid": true,
+              "has_value": false,
+              "native_validity": {
+                "valid": false,
+                "value_missing": true,
+                "type_mismatch": false,
+                "pattern_mismatch": false,
+                "too_long": false,
+                "too_short": false,
+                "range_underflow": false,
+                "range_overflow": false,
+                "step_mismatch": false,
+                "bad_input": false,
+                "custom_error": false
+              }
+            },
+            "attribute_contains": {
+              "label": "Full name",
+              "accessible_name": "Full name"
+            },
+            "bucket": "form_controls",
+            "primary_evidence_key": "form_control"
+          },
+          {
+            "bucket": "referenced_elements",
+            "selector_hint": "p#details-fullName-error",
+            "attributes": {
+              "text": "Email is required."
+            },
+            "primary_evidence_key": "error_message",
+            "candidate_evidence": {
+              "primary": {
+                "form_control": {
+                  "selector": "input#details-fullName",
+                  "type": "text",
+                  "name": "fullName",
+                  "id": "details-fullName",
+                  "autocomplete": "name",
+                  "required": true,
+                  "aria_invalid": "true",
+                  "aria_describedby": "details-fullName-error",
+                  "invalid": true,
+                  "has_value": false
+                },
+                "error_message": {
+                  "selector": "p#details-fullName-error",
+                  "text": "Email is required.",
+                  "relationship_type": "describes",
+                  "method": "aria-describedby"
+                }
+              },
+              "supporting": {
+                "error_message_context_v1": {
+                  "schema_version": "error_message_context_v1",
+                  "control": {
+                    "selector": "input#details-fullName",
+                    "type": "text",
+                    "name": "fullName",
+                    "id": "details-fullName",
+                    "value_state": "empty"
+                  },
+                  "validation_state_observations": {
+                    "aria_invalid": "true",
+                    "has_value": false,
+                    "value_content_recorded": false
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "context": {
+          "route": "/details",
+          "document_title": "Booking details | Booking Scheduler Benchmark",
+          "form_context": "Booking Details form after submitting with Email and Phone valid but the required Full name control empty.",
+          "purpose_evidence": "Full name keeps id details-fullName, name fullName, type text, autocomplete name, required state, empty value state, aria-invalid true, and aria-describedby details-fullName-error while its associated error text incorrectly identifies the valid Email sibling."
+        }
+      },
+      "app": "booking-scheduler",
+      "workflow_state": "BS-S003 /details Booking details with Full name required error",
+      "mutation_targets": [
+        {
+          "subject": "booking.details.fullName",
+          "mutation_property": "validationMessage"
+        }
+      ],
+      "candidate_type": "error-message-mismatch",
+      "expected_state": {
+        "benchmark_state_ids": [
+          "BS-S003"
+        ],
+        "routes": [
+          "/details"
+        ]
+      },
+      "wcag_wai_basis": [
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/error-identification",
+          "criterion": "3.3.1 Error Identification"
+        },
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions",
+          "criterion": "3.3.2 Labels or Instructions"
+        }
+      ],
+      "validation_approach": "Run the Booking bs-sem-138 focused acquisition to Details, fill Email and Phone, leave Full name empty, and submit. Capture BS-S003 after validation appears, then conjunctively match the required empty invalid Full name control and its aria-describedby-associated seeded message. Confirm clean recovery 0/1, seeded recovery 1/1, no extra matches, and ordinary progression after correcting Full name."
     }
   ]
 }

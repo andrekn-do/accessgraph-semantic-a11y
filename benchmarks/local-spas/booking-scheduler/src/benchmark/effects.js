@@ -60,6 +60,12 @@ export const BOOKING_EFFECTS = Object.freeze([
     property: "ariaPressed",
     value: true,
   }),
+  Object.freeze({
+    seedId: BOOKING_BENCHMARK_SEEDS.fullNameValidationMessageEmailRequired,
+    subjectId: BOOKING_SUBJECTS.details.fullName.id,
+    property: "validationMessage",
+    value: "Email is required.",
+  }),
 ]);
 
 export function resolveBookingEffects(
