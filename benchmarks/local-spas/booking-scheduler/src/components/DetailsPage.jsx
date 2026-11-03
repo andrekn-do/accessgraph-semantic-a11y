@@ -128,6 +128,12 @@ export function DetailsPage({
                 "validationMessage",
                 errors[field.name],
               );
+              const autocomplete = getBookingEffect(
+                benchmarkEffects,
+                fieldSubject?.id,
+                "autocomplete",
+                field.autoComplete,
+              );
 
               return (
                 <div className="form-field" key={field.name}>
@@ -164,7 +170,7 @@ export function DetailsPage({
                       }}
                       name={field.name}
                       type={field.type}
-                      autoComplete={field.autoComplete}
+                      autoComplete={autocomplete}
                       value={customerDetails[field.name]}
                       required={field.required}
                       aria-invalid={hasFieldError ? "true" : undefined}

@@ -2,6 +2,147 @@
   "candidate_type": "autocomplete-purpose-mismatch",
   "variants": [
     {
+      "variant_id": "bs-sem-151",
+      "seeded_behavior": "On the Booking Details route, keep the required Email control, native label association, email type, name, value handling, presence-only application validation, error relationships, submission, navigation, and the genuine Phone control unchanged, but change only its autocomplete value from email to the syntactically valid telephone purpose tel.",
+      "expected_candidate": {
+        "candidate_type": "autocomplete-purpose-mismatch",
+        "selection_reason": "control_with_autocomplete_and_purpose_context",
+        "type": "autocomplete-purpose-mismatch",
+        "selector_hint": "input#details-email",
+        "label": "EmailRequired",
+        "autocomplete": "tel"
+      },
+      "baseline_behavior": "On the Booking Details route, the required Email field is natively labelled Email, uses type email, name email, and autocomplete email; the separate required Phone field uses type tel, name phone, and autocomplete tel.",
+      "risk_subjectivity": "low",
+      "profile": "booking-bs-sem-151",
+      "expected_human_judgment": "violation",
+      "graph_context_needed": "not_required",
+      "expected_evidence": {
+        "bucket": "form_controls",
+        "selector_hint": "input#details-email",
+        "control": {
+          "id": "details-email",
+          "name": "email"
+        },
+        "attributes": {
+          "tag": "input",
+          "type": "email",
+          "autocomplete": "tel",
+          "required": true,
+          "accessible_name": "EmailRequired",
+          "label": "EmailRequired"
+        },
+        "primary_evidence_key": "form_control",
+        "candidate_evidence": {
+          "primary": {
+            "form_control": {
+              "selector": "input#details-email",
+              "tag": "input",
+              "type": "email",
+              "name": "email",
+              "id": "details-email",
+              "autocomplete": "tel",
+              "required": true,
+              "accessible_name": "EmailRequired",
+              "label": "EmailRequired"
+            }
+          },
+          "supporting": {
+            "autocomplete_purpose_context_v1": {
+              "schema_version": "autocomplete_purpose_context_v1",
+              "control": {
+                "selector": "input#details-email",
+                "tag": "input",
+                "type": "email",
+                "name": "email",
+                "id": "details-email",
+                "autocomplete": "tel",
+                "required": true,
+                "value_state": "empty"
+              },
+              "labeling": {
+                "visible_label": "Email REQUIRED",
+                "computed_accessible_name": "EmailRequired",
+                "label_sources": [
+                  {
+                    "relationship_type": "labels",
+                    "method": "for",
+                    "text_segments": [
+                      "Email",
+                      "Required"
+                    ]
+                  }
+                ]
+              },
+              "field_purpose_evidence": {
+                "input_type": "email",
+                "name": "email",
+                "id": "details-email",
+                "visible_label": "Email REQUIRED",
+                "computed_accessible_name": "EmailRequired",
+                "form_step_or_route_context": {
+                  "route": "/details",
+                  "section_heading": "Customer details",
+                  "title": "Booking details | Booking Scheduler Benchmark"
+                }
+              },
+              "autocomplete_evidence": {
+                "raw_value": "tel",
+                "tokens": [
+                  "tel"
+                ],
+                "section_tokens": [],
+                "context_tokens": [],
+                "purpose_token": "tel",
+                "recognized_purpose": "telephone number",
+                "token_category": "tel",
+                "is_known_token": true,
+                "unknown_tokens": []
+              }
+            }
+          }
+        },
+        "context": {
+          "route": "/details",
+          "document_title": "Booking details | Booking Scheduler Benchmark",
+          "form_context": "Customer details form containing separate Email and Phone controls.",
+          "purpose_evidence": "The target keeps selector details-email, id details-email, name email, type email, and associated Email label while its autocomplete purpose says tel; the genuine Phone control remains a separate telephone field."
+        }
+      },
+      "app": "booking-scheduler",
+      "workflow_state": "BS-S003 /details Booking details",
+      "mutation_targets": [
+        {
+          "subject": "booking.details.email",
+          "mutation_property": "autocomplete"
+        }
+      ],
+      "candidate_type": "autocomplete-purpose-mismatch",
+      "expected_state": {
+        "benchmark_state_ids": [
+          "BS-S003"
+        ],
+        "routes": [
+          "/details"
+        ]
+      },
+      "wcag_wai_basis": [
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/identify-input-purpose",
+          "criterion": "1.3.5 Identify Input Purpose"
+        },
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Techniques/html/H98.html",
+          "technique": "H98"
+        },
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Techniques/failures/F107",
+          "failure": "F107"
+        }
+      ],
+      "validation_approach": "Run focused clean and booking-bs-sem-151 acquisition through the canonical Booking flow to Details, verify only the Email autocomplete value changes from email to tel while its email identity, native label, accessible name, required validation, value handling, submission, and the genuine Phone field remain unchanged, build autocomplete-purpose candidates, and recover only the seeded Email input through its stable identity, associated label, email-purpose evidence, parsed tel token, route, and canonical state."
+    },
+    {
       "why_semantic": "The field asks for a street address, but the machine-readable autocomplete purpose says email.",
       "expected_state": {
         "benchmark_state_ids": [

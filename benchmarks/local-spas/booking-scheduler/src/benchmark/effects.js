@@ -96,6 +96,12 @@ export const BOOKING_EFFECTS = Object.freeze([
     property: "validationMessage",
     value: "Phone is optional.",
   }),
+  Object.freeze({
+    seedId: BOOKING_BENCHMARK_SEEDS.emailAutocompleteTel,
+    subjectId: BOOKING_SUBJECTS.details.email.id,
+    property: "autocomplete",
+    value: "tel",
+  }),
 ]);
 
 export function resolveBookingEffects(
