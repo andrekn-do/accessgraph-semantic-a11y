@@ -16,6 +16,7 @@ export const BOOKING_BENCHMARK_SEEDS = Object.freeze({
   phoneValidationMessageOptional: "bs-sem-140",
   emailAutocompleteTel: "bs-sem-151",
   phoneAutocompleteEmail: "bs-sem-152",
+  fullNameAutocompleteOrganizationTitle: "bs-sem-153",
 });
 
 export const BOOKING_BENCHMARK_SEED_IDS = Object.freeze(

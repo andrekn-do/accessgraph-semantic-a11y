@@ -284,6 +284,147 @@
       "validation_approach": "Run focused clean and booking-bs-sem-152 acquisition through the canonical Booking flow to Details, verify only the Phone autocomplete value changes from tel to email while its telephone identity, native label, accessible name, required validation, value handling, submission, and the genuine Email field remain unchanged, build autocomplete-purpose candidates, and recover only the seeded Phone input through its stable identity, associated label, telephone-purpose evidence, parsed email token, route, and canonical state."
     },
     {
+      "variant_id": "bs-sem-153",
+      "seeded_behavior": "On the Booking Details route, keep the required Full name control, native label association, text type, name, value handling, presence-only application validation, error relationships, submission, navigation, and the Email and Phone controls unchanged, but change only its autocomplete value from name to the syntactically valid organization-title purpose.",
+      "expected_candidate": {
+        "candidate_type": "autocomplete-purpose-mismatch",
+        "selection_reason": "control_with_autocomplete_and_purpose_context",
+        "type": "autocomplete-purpose-mismatch",
+        "selector_hint": "input#details-fullName",
+        "label": "Full nameRequired",
+        "autocomplete": "organization-title"
+      },
+      "baseline_behavior": "On the Booking Details route, the required Full name field is natively labelled Full name, uses type text, name fullName, and autocomplete name; it collects the customer's complete personal name.",
+      "risk_subjectivity": "low",
+      "profile": "booking-bs-sem-153",
+      "expected_human_judgment": "violation",
+      "graph_context_needed": "not_required",
+      "expected_evidence": {
+        "bucket": "form_controls",
+        "selector_hint": "input#details-fullName",
+        "control": {
+          "id": "details-fullName",
+          "name": "fullName"
+        },
+        "attributes": {
+          "tag": "input",
+          "type": "text",
+          "autocomplete": "organization-title",
+          "required": true,
+          "accessible_name": "Full nameRequired",
+          "label": "Full nameRequired"
+        },
+        "primary_evidence_key": "form_control",
+        "candidate_evidence": {
+          "primary": {
+            "form_control": {
+              "selector": "input#details-fullName",
+              "tag": "input",
+              "type": "text",
+              "name": "fullName",
+              "id": "details-fullName",
+              "autocomplete": "organization-title",
+              "required": true,
+              "accessible_name": "Full nameRequired",
+              "label": "Full nameRequired"
+            }
+          },
+          "supporting": {
+            "autocomplete_purpose_context_v1": {
+              "schema_version": "autocomplete_purpose_context_v1",
+              "control": {
+                "selector": "input#details-fullName",
+                "tag": "input",
+                "type": "text",
+                "name": "fullName",
+                "id": "details-fullName",
+                "autocomplete": "organization-title",
+                "required": true,
+                "value_state": "empty"
+              },
+              "labeling": {
+                "visible_label": "Full name REQUIRED",
+                "computed_accessible_name": "Full nameRequired",
+                "label_sources": [
+                  {
+                    "relationship_type": "labels",
+                    "method": "for",
+                    "text_segments": [
+                      "Full name",
+                      "Required"
+                    ]
+                  }
+                ]
+              },
+              "field_purpose_evidence": {
+                "input_type": "text",
+                "name": "fullName",
+                "id": "details-fullName",
+                "visible_label": "Full name REQUIRED",
+                "computed_accessible_name": "Full nameRequired",
+                "form_step_or_route_context": {
+                  "route": "/details",
+                  "section_heading": "Customer details",
+                  "title": "Booking details | Booking Scheduler Benchmark"
+                }
+              },
+              "autocomplete_evidence": {
+                "raw_value": "organization-title",
+                "tokens": [
+                  "organization-title"
+                ],
+                "section_tokens": [],
+                "context_tokens": [],
+                "purpose_token": "organization-title",
+                "recognized_purpose": "organization title",
+                "token_category": "organization",
+                "is_known_token": true,
+                "unknown_tokens": []
+              }
+            }
+          }
+        },
+        "context": {
+          "route": "/details",
+          "document_title": "Booking details | Booking Scheduler Benchmark",
+          "form_context": "Customer details form collecting a complete personal name plus separate Email and Phone controls.",
+          "purpose_evidence": "The target keeps selector details-fullName, id details-fullName, name fullName, type text, and associated Full name label while its autocomplete purpose says organization-title."
+        }
+      },
+      "app": "booking-scheduler",
+      "workflow_state": "BS-S003 /details Booking details",
+      "mutation_targets": [
+        {
+          "subject": "booking.details.fullName",
+          "mutation_property": "autocomplete"
+        }
+      ],
+      "candidate_type": "autocomplete-purpose-mismatch",
+      "expected_state": {
+        "benchmark_state_ids": [
+          "BS-S003"
+        ],
+        "routes": [
+          "/details"
+        ]
+      },
+      "wcag_wai_basis": [
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/identify-input-purpose",
+          "criterion": "1.3.5 Identify Input Purpose"
+        },
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Techniques/html/H98.html",
+          "technique": "H98"
+        },
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Techniques/failures/F107",
+          "failure": "F107"
+        }
+      ],
+      "validation_approach": "Run focused clean and booking-bs-sem-153 acquisition through the canonical Booking flow to Details, verify only the Full name autocomplete value changes from name to organization-title while its complete-name identity, native label, accessible name, required validation, value handling, submission, and the Email and Phone fields remain unchanged, build autocomplete-purpose candidates, and recover only the seeded Full name input through its stable identity, associated label, complete-name purpose evidence, parsed organization-title token, route, and canonical state."
+    },
+    {
       "why_semantic": "The field asks for a street address, but the machine-readable autocomplete purpose says email.",
       "expected_state": {
         "benchmark_state_ids": [
