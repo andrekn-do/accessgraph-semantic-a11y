@@ -10,6 +10,7 @@ export const BOOKING_BENCHMARK_SEEDS = Object.freeze({
   slot1300AriaPressedTrue: "bs-sem-135",
   fullNameValidationMessageEmailRequired: "bs-sem-138",
   emailValidationMessageFormatInvalid: "bs-sem-139",
+  phoneValidationMessageOptional: "bs-sem-140",
 });
 
 export const BOOKING_BENCHMARK_SEED_IDS = Object.freeze(

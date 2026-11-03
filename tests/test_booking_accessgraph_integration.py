@@ -2570,3 +2570,234 @@ def test_bs_sem_139_empty_email_required_error_uses_associated_format_message_ev
         assert matched_candidate_ids == {candidate["candidate_id"]}
 
   _run_async(booking_browser, verify())
+
+
+def test_bs_sem_140_empty_phone_required_error_uses_associated_optional_message_evidence(
+  booking_spa,
+  booking_browser,
+  tmp_path,
+):
+  async def verify():
+    _, browser = booking_browser
+    cases = (
+      ("clean", BOOKING_CLEAN_PROFILE, "Phone is required.", 0),
+      ("seeded", "booking-bs-sem-140", "Phone is optional.", 1),
+    )
+
+    for label, profile, expected_message, expected_recovered in cases:
+      run_dir = tmp_path / label
+      async with open_booking_run(
+        browser,
+        base_url=booking_spa.base_url,
+        profile=profile,
+        target_state="details",
+      ) as run:
+        full_name = run.page.locator('[data-testid="details-full-name"]')
+        email = run.page.locator('[data-testid="details-email"]')
+        phone = run.page.locator('[data-testid="details-phone"]')
+        phone_error = run.page.locator('[data-testid="details-phone-error"]')
+        submit = run.page.locator('[data-testid="details-submit"]')
+
+        assert urlsplit(run.page.url).path == "/details"
+        assert await run.page.title() == (
+          "Booking details | Booking Scheduler Benchmark"
+        )
+        await full_name.fill("Jordan Lee")
+        await email.fill("jordan.lee@example.test")
+
+        assert await phone.input_value() == ""
+        assert await phone.get_attribute("id") == "details-phone"
+        assert await phone.get_attribute("name") == "phone"
+        assert await phone.get_attribute("type") == "tel"
+        assert await phone.get_attribute("autocomplete") == "tel"
+        assert await phone.evaluate("element => element.required") is True
+        assert await phone.evaluate(
+          "element => ({"
+          " valid: element.validity.valid,"
+          " valueMissing: element.validity.valueMissing,"
+          " typeMismatch: element.validity.typeMismatch"
+          "})"
+        ) == {
+          "valid": False,
+          "valueMissing": True,
+          "typeMismatch": False,
+        }
+        assert await full_name.input_value() == "Jordan Lee"
+        assert await full_name.evaluate(
+          "element => element.validity.valid"
+        ) is True
+        assert await email.input_value() == "jordan.lee@example.test"
+        assert await email.evaluate(
+          "element => ({"
+          " valid: element.validity.valid,"
+          " valueMissing: element.validity.valueMissing,"
+          " typeMismatch: element.validity.typeMismatch"
+          "})"
+        ) == {
+          "valid": True,
+          "valueMissing": False,
+          "typeMismatch": False,
+        }
+
+        await submit.click()
+
+        assert urlsplit(run.page.url).path == "/details"
+        await run.page.wait_for_function(
+          "document.activeElement?.id === 'details-phone'"
+        )
+        assert await phone.evaluate(
+          "element => document.activeElement === element"
+        ) is True
+        assert await phone.get_attribute("aria-invalid") == "true"
+        assert await phone.get_attribute("aria-describedby") == (
+          "details-phone-error"
+        )
+        assert await phone_error.get_attribute("id") == "details-phone-error"
+        assert await phone_error.inner_text() == expected_message
+        assert await full_name.input_value() == "Jordan Lee"
+        assert await email.input_value() == "jordan.lee@example.test"
+        assert await full_name.get_attribute("aria-invalid") is None
+        assert await email.get_attribute("aria-invalid") is None
+        assert await run.page.locator(
+          '[data-testid="details-full-name-error"]'
+        ).count() == 0
+        assert await run.page.locator(
+          '[data-testid="details-email-error"]'
+        ).count() == 0
+        assert await run.page.locator(".field-error").count() == 1
+
+        recorder = FocusedRunRecorder(
+          run_dir=run_dir,
+          app_name="booking-scheduler",
+          benchmark_name=f"booking-bs-sem-140-{label}",
+          source_script="tests/test_booking_accessgraph_integration.py",
+        )
+        record = await recorder.capture_page_state(
+          run.page,
+          FocusedStateSpec(
+            benchmark_state_id="BS-S003",
+            focused_state_name="details-phone-required-error",
+            action_path=[
+              "select Consultation",
+              "select June 16 at 09:00",
+              "enter valid Full name and Email",
+              "leave Phone empty",
+              "submit Booking details",
+            ],
+            key_validated_selectors=[
+              '[data-testid="route-details"]',
+              '[data-testid="details-form"]',
+              "input#details-phone",
+              "p#details-phone-error",
+            ],
+          ),
+        )
+        recorder.write_run_artifacts()
+
+        assert record.state_id == "state_0000"
+        assert record.route == "/details"
+
+        await phone.fill("555-0134")
+        assert await phone.get_attribute("aria-invalid") is None
+        assert await phone.get_attribute("aria-describedby") is None
+        assert await phone_error.count() == 0
+        assert await run.page.locator(
+          '[data-testid="details-validation-status"]'
+        ).count() == 0
+
+        await submit.click()
+        await run.page.wait_for_url("**/review")
+        assert urlsplit(run.page.url).path == "/review"
+        assert await run.page.locator(
+          '[data-testid="review-customer-full-name"]'
+        ).inner_text() == "Jordan Lee"
+        assert await run.page.locator(
+          '[data-testid="review-customer-email"]'
+        ).inner_text() == "jordan.lee@example.test"
+        assert await run.page.locator(
+          '[data-testid="review-customer-phone"]'
+        ).inner_text() == "555-0134"
+
+      build = build_semantic_candidates(
+        run_dir,
+        candidate_types=["error-message-mismatch"],
+      )
+      candidates = [
+        json.loads(line)
+        for line in (
+          build.output_dir / "candidates.jsonl"
+        ).read_text(encoding="utf-8").splitlines()
+        if line
+      ]
+      assert len(candidates) == 1
+
+      candidate = candidates[0]
+      primary = candidate["evidence"]["primary"]
+      supporting = candidate["evidence"]["supporting"]
+      control = primary["form_control"]
+      error_message = primary["error_message"]
+      error_context = supporting["error_message_context_v1"]
+
+      assert candidate["candidate_type"] == "error-message-mismatch"
+      assert candidate["state_id"] == "state_0000"
+      assert candidate["state_context"]["url"].endswith("/details")
+      assert control["selector"] == "input#details-phone"
+      assert control["id"] == "details-phone"
+      assert control["name"] == "phone"
+      assert control["type"] == "tel"
+      assert control["autocomplete"] == "tel"
+      assert control["required"] is True
+      assert control["has_value"] is False
+      assert control["invalid"] is True
+      assert control["aria_invalid"] == "true"
+      assert control["aria_describedby"] == "details-phone-error"
+      assert "Phone" in control["label"]
+      assert "Phone" in control["accessible_name"]
+      assert control["native_validity"]["valid"] is False
+      assert control["native_validity"]["value_missing"] is True
+      assert control["native_validity"]["type_mismatch"] is False
+      assert error_message == {
+        "element_id": error_message["element_id"],
+        "selector": "p#details-phone-error",
+        "text": expected_message,
+        "relationship_type": "describes",
+        "method": "aria-describedby",
+      }
+      assert error_context["control"]["selector"] == "input#details-phone"
+      assert error_context["control"]["value_state"] == "empty"
+      assert error_context["control"]["native_validity"]["valid"] is False
+      assert error_context["control"]["native_validity"][
+        "value_missing"
+      ] is True
+      assert error_context["control"]["native_validity"][
+        "type_mismatch"
+      ] is False
+      assert error_context["associated_error_messages"] == [error_message]
+      assert supporting["parent_form"]["selector"] == "form:nth-of-type(1)"
+
+      score = score_seeded_experiment(
+        SeededScorerOptions(
+          run_dir=run_dir,
+          config_id="booking-bs-sem-140",
+          registry_path=REGISTRY,
+          score_run_id=f"bs-sem-140-{label}",
+        )
+      )
+      assert score.summary["counts"]["expected_seeds"] == 1
+      assert score.summary["counts"]["recovered_seeds"] == expected_recovered
+      assert score.summary["counts"]["matched_candidates"] == (
+        2 if expected_recovered else 0
+      )
+      matched_candidates = score.summary["results"][0].get(
+        "matched_candidates",
+        [],
+      )
+      matched_candidate_ids = {
+        match["candidate_id"]
+        for match in matched_candidates
+      }
+      assert len(matched_candidate_ids) == expected_recovered
+      if expected_recovered:
+        assert matched_candidate_ids == {candidate["candidate_id"]}
+
+  _run_async(booking_browser, verify())

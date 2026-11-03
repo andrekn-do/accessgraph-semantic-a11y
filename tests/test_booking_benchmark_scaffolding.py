@@ -45,12 +45,13 @@ def test_booking_production_catalogues_contain_implemented_profiles():
       "booking-bs-sem-135",
       "booking-bs-sem-138",
       "booking-bs-sem-139",
+      "booking-bs-sem-140",
     ],
     "cleanProfile": "booking-clean",
-    "effectCount": 11,
-    "mutationProfileCount": 11,
-    "profileCount": 12,
-    "seedCount": 11,
+    "effectCount": 12,
+    "mutationProfileCount": 12,
+    "profileCount": 13,
+    "seedCount": 12,
   }
 
 
@@ -207,6 +208,19 @@ def test_booking_bs_sem_139_profile_targets_only_email_validation_message():
       },
     },
     "seedIds": ["bs-sem-139"],
+  }
+
+
+def test_booking_bs_sem_140_profile_targets_only_phone_validation_message():
+  runtime = _scaffolding_runtime()
+
+  assert runtime["bsSem140"] == {
+    "effects": {
+      "booking.details.phone": {
+        "validationMessage": "Phone is optional.",
+      },
+    },
+    "seedIds": ["bs-sem-140"],
   }
 
 
@@ -370,6 +384,7 @@ def _scaffolding_runtime() -> dict[str, object]:
       BOOKING_BS_SEM_135_PROFILE,
       BOOKING_BS_SEM_138_PROFILE,
       BOOKING_BS_SEM_139_PROFILE,
+      BOOKING_BS_SEM_140_PROFILE,
       BOOKING_CLEAN_PROFILE,
       BOOKING_PROFILE_GLOBAL,
       BOOKING_PROFILES,
@@ -511,6 +526,7 @@ def _scaffolding_runtime() -> dict[str, object]:
           BOOKING_BS_SEM_135_PROFILE,
           BOOKING_BS_SEM_138_PROFILE,
           BOOKING_BS_SEM_139_PROFILE,
+          BOOKING_BS_SEM_140_PROFILE,
         ],
         cleanProfile: BOOKING_CLEAN_PROFILE,
         profileCount: Object.keys(BOOKING_PROFILES).length,
@@ -531,6 +547,7 @@ def _scaffolding_runtime() -> dict[str, object]:
       bsSem135: resolveProduction(BOOKING_BS_SEM_135_PROFILE),
       bsSem138: resolveProduction(BOOKING_BS_SEM_138_PROFILE),
       bsSem139: resolveProduction(BOOKING_BS_SEM_139_PROFILE),
+      bsSem140: resolveProduction(BOOKING_BS_SEM_140_PROFILE),
       baseline: {
         undefined: resolveProduction(undefined),
         null: resolveProduction(null),

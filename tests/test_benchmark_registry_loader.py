@@ -15,7 +15,7 @@ EXPECTED_FAMILY_COUNTS = {
   "autocomplete-purpose-mismatch": 11,
   "aria-state-mismatch": 15,
   "button-label-mismatch": 11,
-  "error-message-mismatch": 12,
+  "error-message-mismatch": 13,
   "form-label-mismatch": 9,
   "heading-not-descriptive": 10,
   "image-alt-not-descriptive": 7,
@@ -41,6 +41,7 @@ EXPECTED_VARIANT_IDS = [
   "bs-sem-135",
   "bs-sem-138",
   "bs-sem-139",
+  "bs-sem-140",
   "co-sem-001",
   "co-sem-002",
   "co-sem-006",
@@ -226,8 +227,8 @@ def test_registry_loader_returns_compatibility_shape():
   ]
   assert registry["schema_version"] == "benchmark-case-registry-v1"
   assert registry["benchmark_generation"] == "controlled-local-spas"
-  assert len(registry["variants"]) == 121
-  assert len(registry["seeded_configurations"]) == 120
+  assert len(registry["variants"]) == 122
+  assert len(registry["seeded_configurations"]) == 121
 
 
 def test_registry_manifest_stores_only_explicit_configuration_exceptions():
@@ -287,7 +288,7 @@ def test_registry_loader_synthesizes_only_ordinary_single_case_configurations():
     if configuration["configuration_id"] not in EXPLICIT_CONFIGURATION_IDS
   ]
 
-  assert len(normal_configurations) == 118
+  assert len(normal_configurations) == 119
   for configuration in normal_configurations:
     seed_ids = configuration["seed_ids"]
     assert len(seed_ids) == 1
@@ -1079,6 +1080,100 @@ def test_bs_sem_139_uses_empty_email_missing_value_and_associated_format_error_e
   }
 
 
+def test_bs_sem_140_uses_required_phone_and_associated_optional_error_evidence():
+  registry = load_benchmark_registry(REGISTRY)
+  configurations = {
+    configuration["configuration_id"]: configuration
+    for configuration in registry["seeded_configurations"]
+  }
+  variants = {
+    variant["variant_id"]: variant
+    for variant in registry["variants"]
+  }
+
+  assert configurations["booking-bs-sem-140"] == _normal_configuration(
+    "bs-sem-140",
+    app="booking-scheduler",
+    profile="booking-bs-sem-140",
+  )
+
+  variant = variants["bs-sem-140"]
+  expected_evidence = variant["expected_evidence"]
+  control_evidence, error_evidence = expected_evidence["all_of"]
+  assert "candidate_evidence" not in expected_evidence
+  candidate_evidence = error_evidence["candidate_evidence"]
+
+  assert variant["profile"] == "booking-bs-sem-140"
+  assert variant["candidate_type"] == "error-message-mismatch"
+  assert variant["graph_context_needed"] == "not_required"
+  assert variant["expected_state"] == {
+    "benchmark_state_ids": ["BS-S003"],
+    "routes": ["/details"],
+  }
+  assert variant["mutation_targets"] == [
+    {
+      "mutation_property": "validationMessage",
+      "subject": "booking.details.phone",
+    }
+  ]
+  assert control_evidence["primary_evidence_key"] == "form_control"
+  assert control_evidence["control"] == {
+    "id": "details-phone",
+    "name": "phone",
+  }
+  assert control_evidence["attributes"]["type"] == "tel"
+  assert control_evidence["attributes"]["autocomplete"] == "tel"
+  assert control_evidence["attributes"]["required"] is True
+  assert control_evidence["attributes"]["has_value"] is False
+  assert control_evidence["attributes"]["native_validity"] == {
+    "valid": False,
+    "value_missing": True,
+    "type_mismatch": False,
+    "pattern_mismatch": False,
+    "too_long": False,
+    "too_short": False,
+    "range_underflow": False,
+    "range_overflow": False,
+    "step_mismatch": False,
+    "bad_input": False,
+    "custom_error": False,
+  }
+  assert control_evidence["attribute_contains"] == {
+    "label": "Phone",
+    "accessible_name": "Phone",
+  }
+  assert error_evidence == {
+    "bucket": "referenced_elements",
+    "selector_hint": "p#details-phone-error",
+    "attributes": {"text": "Phone is optional."},
+    "primary_evidence_key": "error_message",
+    "candidate_evidence": candidate_evidence,
+  }
+  assert candidate_evidence["primary"]["form_control"][
+    "native_validity"
+  ] == {
+    "valid": False,
+    "value_missing": True,
+    "type_mismatch": False,
+  }
+  assert candidate_evidence["primary"]["error_message"] == {
+    "selector": "p#details-phone-error",
+    "text": "Phone is optional.",
+    "relationship_type": "describes",
+    "method": "aria-describedby",
+  }
+  error_context = candidate_evidence["supporting"][
+    "error_message_context_v1"
+  ]
+  assert error_context["control"]["selector"] == "input#details-phone"
+  assert error_context["control"]["value_state"] == "empty"
+  assert error_context["control"]["native_validity"] == {
+    "valid": False,
+    "value_missing": True,
+    "type_mismatch": False,
+  }
+
+
 def test_co_sem_101_uses_semantic_shipping_context_and_stable_destination_path():
   registry = load_benchmark_registry(REGISTRY)
   variants = {
@@ -1231,8 +1326,8 @@ def test_registry_loader_is_independent_of_current_working_directory(tmp_path, m
 
   registry = load_benchmark_registry(REGISTRY)
 
-  assert len(registry["variants"]) == 121
-  assert len(registry["seeded_configurations"]) == 120
+  assert len(registry["variants"]) == 122
+  assert len(registry["seeded_configurations"]) == 121
 
 
 def test_registry_loader_rejects_family_candidate_type_mismatch(tmp_path):

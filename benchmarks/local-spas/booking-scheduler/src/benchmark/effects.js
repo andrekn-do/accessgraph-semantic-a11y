@@ -72,6 +72,12 @@ export const BOOKING_EFFECTS = Object.freeze([
     property: "validationMessage",
     value: "Email format is invalid.",
   }),
+  Object.freeze({
+    seedId: BOOKING_BENCHMARK_SEEDS.phoneValidationMessageOptional,
+    subjectId: BOOKING_SUBJECTS.details.phone.id,
+    property: "validationMessage",
+    value: "Phone is optional.",
+  }),
 ]);
 
 export function resolveBookingEffects(

@@ -1218,6 +1218,160 @@
         }
       ],
       "validation_approach": "Run the Booking bs-sem-139 focused acquisition to Details, fill Full name and Phone, leave Email empty, and submit. Capture BS-S003 after validation appears, then conjunctively match the required empty Email control's valueMissing true and typeMismatch false state with its aria-describedby-associated seeded format message. Confirm clean recovery 0/1, seeded recovery 1/1, no extra matches, and ordinary progression after correcting Email."
+    },
+    {
+      "variant_id": "bs-sem-140",
+      "seeded_behavior": "On the Booking details route, keep the Phone control empty, required, invalid because of a missing value, focused after submission, and associated with its existing error element while Full name and Email remain valid and progression stays blocked, but change only the associated error text from Phone is required. to Phone is optional.",
+      "expected_candidate": {
+        "candidate_type": "error-message-mismatch",
+        "selection_reason": "invalid_form_control_with_associated_message_evidence",
+        "type": "error-message-mismatch",
+        "selector_hint": "input#details-phone",
+        "label": "Phone",
+        "error_text": "Phone is optional."
+      },
+      "baseline_behavior": "After selecting the canonical service, date, and time, submitting Booking details with Full name and Email valid but Phone empty keeps the required Phone control invalid because of valueMissing, focuses it, blocks progression, and associates it with Phone is required.",
+      "risk_subjectivity": "low",
+      "profile": "booking-bs-sem-140",
+      "expected_human_judgment": "violation",
+      "graph_context_needed": "not_required",
+      "expected_evidence": {
+        "bucket": "form_controls",
+        "selector_hint": "input#details-phone",
+        "all_of": [
+          {
+            "selector_hint": "input#details-phone",
+            "control": {
+              "id": "details-phone",
+              "name": "phone"
+            },
+            "attributes": {
+              "type": "tel",
+              "autocomplete": "tel",
+              "required": true,
+              "aria_invalid": "true",
+              "aria_describedby": "details-phone-error",
+              "invalid": true,
+              "has_value": false,
+              "native_validity": {
+                "valid": false,
+                "value_missing": true,
+                "type_mismatch": false,
+                "pattern_mismatch": false,
+                "too_long": false,
+                "too_short": false,
+                "range_underflow": false,
+                "range_overflow": false,
+                "step_mismatch": false,
+                "bad_input": false,
+                "custom_error": false
+              }
+            },
+            "attribute_contains": {
+              "label": "Phone",
+              "accessible_name": "Phone"
+            },
+            "bucket": "form_controls",
+            "primary_evidence_key": "form_control"
+          },
+          {
+            "bucket": "referenced_elements",
+            "selector_hint": "p#details-phone-error",
+            "attributes": {
+              "text": "Phone is optional."
+            },
+            "primary_evidence_key": "error_message",
+            "candidate_evidence": {
+              "primary": {
+                "form_control": {
+                  "selector": "input#details-phone",
+                  "type": "tel",
+                  "name": "phone",
+                  "id": "details-phone",
+                  "autocomplete": "tel",
+                  "required": true,
+                  "aria_invalid": "true",
+                  "aria_describedby": "details-phone-error",
+                  "invalid": true,
+                  "has_value": false,
+                  "native_validity": {
+                    "valid": false,
+                    "value_missing": true,
+                    "type_mismatch": false
+                  }
+                },
+                "error_message": {
+                  "selector": "p#details-phone-error",
+                  "text": "Phone is optional.",
+                  "relationship_type": "describes",
+                  "method": "aria-describedby"
+                }
+              },
+              "supporting": {
+                "error_message_context_v1": {
+                  "schema_version": "error_message_context_v1",
+                  "control": {
+                    "selector": "input#details-phone",
+                    "type": "tel",
+                    "name": "phone",
+                    "id": "details-phone",
+                    "value_state": "empty",
+                    "native_validity": {
+                      "valid": false,
+                      "value_missing": true,
+                      "type_mismatch": false
+                    }
+                  },
+                  "validation_state_observations": {
+                    "aria_invalid": "true",
+                    "native_validity": {
+                      "valid": false,
+                      "value_missing": true,
+                      "type_mismatch": false
+                    },
+                    "has_value": false,
+                    "value_content_recorded": false
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "context": {
+          "route": "/details",
+          "document_title": "Booking details | Booking Scheduler Benchmark",
+          "form_context": "Booking Details form after submitting with Full name and Email valid but the required Phone control empty.",
+          "purpose_evidence": "Phone keeps id details-phone, name phone, type tel, autocomplete tel, required state, empty value state, valueMissing true, aria-invalid true, and aria-describedby details-phone-error while its associated error text incorrectly declares the field optional."
+        }
+      },
+      "app": "booking-scheduler",
+      "workflow_state": "BS-S003 /details Booking details with Phone required error",
+      "mutation_targets": [
+        {
+          "subject": "booking.details.phone",
+          "mutation_property": "validationMessage"
+        }
+      ],
+      "candidate_type": "error-message-mismatch",
+      "expected_state": {
+        "benchmark_state_ids": [
+          "BS-S003"
+        ],
+        "routes": [
+          "/details"
+        ]
+      },
+      "wcag_wai_basis": [
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/error-identification",
+          "criterion": "3.3.1 Error Identification"
+        },
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions",
+          "criterion": "3.3.2 Labels or Instructions"
+        }
+      ],
+      "validation_approach": "Run the Booking bs-sem-140 focused acquisition to Details, fill Full name and Email, leave Phone empty, and submit. Capture BS-S003 after validation appears, then conjunctively match the required empty Phone control's missing-value state with its aria-describedby-associated seeded optionality message. Confirm clean recovery 0/1, seeded recovery 1/1, no extra matches, and ordinary progression after correcting Phone."
     }
   ]
 }
