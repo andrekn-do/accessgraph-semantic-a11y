@@ -1,3 +1,5 @@
+import { getBookingEffect } from "../benchmark/effects.js";
+import { BOOKING_SUBJECTS } from "../benchmark/subjects.js";
 import { ALTERNATE_FIXTURE_DATE, FIXTURE_DATE } from "../data/fixtures.js";
 import { formatFixtureDate } from "../state/bookingStore.js";
 import { BOOKING_ROUTES } from "../utils/routes.js";
@@ -19,6 +21,12 @@ export function SchedulePage({
   onContinueToDetails,
 }) {
   const showSlots = slots.length > 0;
+  const dateLabel = getBookingEffect(
+    benchmarkEffects,
+    BOOKING_SUBJECTS.schedule.date.id,
+    "labelText",
+    "Appointment date",
+  );
   const continueButton = selectedSlotTime ? (
     <button
       type="button"
@@ -57,7 +65,7 @@ export function SchedulePage({
         </div>
 
         <div className="date-field">
-          <label htmlFor="booking-date">Appointment date</label>
+          <label htmlFor="booking-date">{dateLabel}</label>
           <input
             id="booking-date"
             type="date"

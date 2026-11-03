@@ -55,6 +55,12 @@ export const BOOKING_EFFECTS = Object.freeze([
     value: "Choose a date and available time before entering booking details.",
   }),
   Object.freeze({
+    seedId: BOOKING_BENCHMARK_SEEDS.appointmentDateLabelTextAppointmentTime,
+    subjectId: BOOKING_SUBJECTS.schedule.date.id,
+    property: "labelText",
+    value: "Appointment time",
+  }),
+  Object.freeze({
     seedId: BOOKING_BENCHMARK_SEEDS.phoneLabelTextEmail,
     subjectId: BOOKING_SUBJECTS.details.phone.id,
     property: "labelText",

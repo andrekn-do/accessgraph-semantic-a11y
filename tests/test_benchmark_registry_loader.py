@@ -16,7 +16,7 @@ EXPECTED_FAMILY_COUNTS = {
   "aria-state-mismatch": 15,
   "button-label-mismatch": 11,
   "error-message-mismatch": 13,
-  "form-label-mismatch": 11,
+  "form-label-mismatch": 12,
   "heading-not-descriptive": 10,
   "image-alt-not-descriptive": 7,
   "landmark-purpose-mismatch": 8,
@@ -38,6 +38,7 @@ EXPECTED_VARIANT_IDS = [
   "bs-sem-117",
   "bs-sem-118",
   "bs-sem-119",
+  "bs-sem-128",
   "bs-sem-129",
   "bs-sem-130",
   "bs-sem-135",
@@ -229,8 +230,8 @@ def test_registry_loader_returns_compatibility_shape():
   ]
   assert registry["schema_version"] == "benchmark-case-registry-v1"
   assert registry["benchmark_generation"] == "controlled-local-spas"
-  assert len(registry["variants"]) == 124
-  assert len(registry["seeded_configurations"]) == 123
+  assert len(registry["variants"]) == 125
+  assert len(registry["seeded_configurations"]) == 124
 
 
 def test_registry_manifest_stores_only_explicit_configuration_exceptions():
@@ -290,7 +291,7 @@ def test_registry_loader_synthesizes_only_ordinary_single_case_configurations():
     if configuration["configuration_id"] not in EXPLICIT_CONFIGURATION_IDS
   ]
 
-  assert len(normal_configurations) == 121
+  assert len(normal_configurations) == 122
   for configuration in normal_configurations:
     seed_ids = configuration["seed_ids"]
     assert len(seed_ids) == 1
@@ -675,6 +676,97 @@ def test_bs_sem_116_uses_booking_profile_and_structured_service_label_evidence()
     "30 minutes",
     "Initial planning appointment for the benchmark fixture.",
   ]
+
+
+def test_bs_sem_128_uses_date_identity_and_native_time_label_evidence():
+  registry = load_benchmark_registry(REGISTRY)
+  configurations = {
+    configuration["configuration_id"]: configuration
+    for configuration in registry["seeded_configurations"]
+  }
+  variants = {
+    variant["variant_id"]: variant
+    for variant in registry["variants"]
+  }
+
+  assert configurations["booking-bs-sem-128"] == _normal_configuration(
+    "bs-sem-128",
+    app="booking-scheduler",
+    profile="booking-bs-sem-128",
+  )
+
+  variant = variants["bs-sem-128"]
+  expected_evidence = variant["expected_evidence"]
+  candidate_evidence = expected_evidence["candidate_evidence"]
+  form_label_context = candidate_evidence["supporting"][
+    "form_label_context_v1"
+  ]
+
+  assert variant["profile"] == "booking-bs-sem-128"
+  assert variant["candidate_type"] == "form-label-mismatch"
+  assert variant["graph_context_needed"] == "not_required"
+  assert variant["expected_state"] == {
+    "benchmark_state_ids": ["BS-S002"],
+    "routes": ["/schedule"],
+  }
+  assert variant["mutation_targets"] == [
+    {
+      "mutation_property": "labelText",
+      "subject": "booking.schedule.date",
+    }
+  ]
+  assert expected_evidence["control"] == {"id": "booking-date"}
+  assert expected_evidence["attributes"] == {
+    "tag": "input",
+    "type": "date",
+    "required": False,
+    "aria_describedby": "booking-date-help",
+    "accessible_name": "Appointment time",
+    "label": "Appointment time",
+  }
+  assert candidate_evidence["primary"]["form_control"] == {
+    "selector": "input#booking-date",
+    "tag": "input",
+    "type": "date",
+    "id": "booking-date",
+    "required": False,
+    "aria_describedby": "booking-date-help",
+    "accessible_name": "Appointment time",
+    "label": "Appointment time",
+  }
+  assert form_label_context["labeling"] == {
+    "visible_label": "Appointment time",
+    "computed_accessible_name": "Appointment time",
+    "label_sources": [
+      {
+        "relationship_type": "labels",
+        "method": "for",
+        "text_segments": ["Appointment time"],
+      }
+    ],
+    "visible_label_in_accessible_name": True,
+  }
+  assert form_label_context["field_purpose_evidence"] == {
+    "type": "date",
+    "id": "booking-date",
+    "descriptions": [
+      {
+        "selector": "p#booking-date-help",
+        "text": (
+          "Supported fixture dates: June 16, 2026 and June 18, 2026."
+        ),
+        "relationship_type": "describes",
+        "method": "aria-describedby",
+      }
+    ],
+    "form_step_or_route_context": {"route": "/schedule"},
+  }
+  assert candidate_evidence["supporting"]["structure"] == {
+    "nearest_heading": {
+      "selector": "h2#schedule-heading",
+      "text": "Choose a date and time",
+    }
+  }
 
 
 def test_bs_sem_129_uses_phone_identity_and_native_email_label_evidence():
@@ -1500,8 +1592,8 @@ def test_registry_loader_is_independent_of_current_working_directory(tmp_path, m
 
   registry = load_benchmark_registry(REGISTRY)
 
-  assert len(registry["variants"]) == 124
-  assert len(registry["seeded_configurations"]) == 123
+  assert len(registry["variants"]) == 125
+  assert len(registry["seeded_configurations"]) == 124
 
 
 def test_registry_loader_rejects_family_candidate_type_mismatch(tmp_path):

@@ -101,6 +101,133 @@
       "validation_approach": "Run the Booking bs-sem-116 focused acquisition on the initial Services state, inspect neutral form-control and structured label-source evidence, build form-label-mismatch candidates, and recover only the Consultation radio whose service-name segment says Repair assessment while its 30-minute duration, Consultation description, stable control identity, and native label association remain intact."
     },
     {
+      "variant_id": "bs-sem-128",
+      "seeded_behavior": "On the Booking Schedule route, keep the date input, native label association, date type, fixture bounds, step, selected-date state, supported-date instructions, slot loading, and navigation unchanged, but change only its native label text from Appointment date to Appointment time.",
+      "expected_candidate": {
+        "candidate_type": "form-label-mismatch",
+        "selection_reason": "form_control_with_label_and_context_evidence",
+        "type": "form-label-mismatch",
+        "selector_hint": "input#booking-date",
+        "label": "Appointment time"
+      },
+      "baseline_behavior": "On the Booking Schedule route, the date input is natively labelled Appointment date and uses type date with supported fixture-date instructions before loading separate appointment-time controls.",
+      "risk_subjectivity": "low",
+      "profile": "booking-bs-sem-128",
+      "expected_human_judgment": "violation",
+      "graph_context_needed": "not_required",
+      "expected_evidence": {
+        "bucket": "form_controls",
+        "selector_hint": "input#booking-date",
+        "control": {
+          "id": "booking-date"
+        },
+        "attributes": {
+          "tag": "input",
+          "type": "date",
+          "required": false,
+          "aria_describedby": "booking-date-help",
+          "accessible_name": "Appointment time",
+          "label": "Appointment time"
+        },
+        "primary_evidence_key": "form_control",
+        "candidate_evidence": {
+          "primary": {
+            "form_control": {
+              "selector": "input#booking-date",
+              "tag": "input",
+              "type": "date",
+              "id": "booking-date",
+              "required": false,
+              "aria_describedby": "booking-date-help",
+              "accessible_name": "Appointment time",
+              "label": "Appointment time"
+            }
+          },
+          "supporting": {
+            "form_label_context_v1": {
+              "schema_version": "form_label_context_v1",
+              "control": {
+                "selector": "input#booking-date",
+                "tag": "input",
+                "type": "date",
+                "id": "booking-date",
+                "required": false
+              },
+              "labeling": {
+                "visible_label": "Appointment time",
+                "computed_accessible_name": "Appointment time",
+                "label_sources": [
+                  {
+                    "relationship_type": "labels",
+                    "method": "for",
+                    "text_segments": [
+                      "Appointment time"
+                    ]
+                  }
+                ],
+                "visible_label_in_accessible_name": true
+              },
+              "field_purpose_evidence": {
+                "type": "date",
+                "id": "booking-date",
+                "descriptions": [
+                  {
+                    "selector": "p#booking-date-help",
+                    "text": "Supported fixture dates: June 16, 2026 and June 18, 2026.",
+                    "relationship_type": "describes",
+                    "method": "aria-describedby"
+                  }
+                ],
+                "form_step_or_route_context": {
+                  "route": "/schedule"
+                }
+              }
+            },
+            "structure": {
+              "nearest_heading": {
+                "selector": "h2#schedule-heading",
+                "text": "Choose a date and time"
+              }
+            }
+          }
+        },
+        "context": {
+          "route": "/schedule",
+          "document_title": "Schedule appointment | Booking Scheduler Benchmark",
+          "form_context": "Schedule date selection with supported fixture dates and separate appointment-time controls.",
+          "purpose_evidence": "The target remains a date input with fixture-date instructions and selected-date behavior while its native label and computed accessible name incorrectly identify appointment time."
+        }
+      },
+      "app": "booking-scheduler",
+      "workflow_state": "BS-S002 /schedule Schedule appointment",
+      "mutation_targets": [
+        {
+          "subject": "booking.schedule.date",
+          "mutation_property": "labelText"
+        }
+      ],
+      "candidate_type": "form-label-mismatch",
+      "expected_state": {
+        "benchmark_state_ids": [
+          "BS-S002"
+        ],
+        "routes": [
+          "/schedule"
+        ]
+      },
+      "wcag_wai_basis": [
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/headings-and-labels",
+          "criterion": "2.4.6 Headings and Labels"
+        },
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships",
+          "criterion": "1.3.1 Info and Relationships"
+        }
+      ],
+      "validation_approach": "Run focused clean and booking-bs-sem-128 acquisition through the canonical Booking flow to Schedule, verify only the native date label changes from Appointment date to Appointment time while the input type, fixture constraints, supported-date description, selected-date state, slot controls, and navigation remain unchanged, build form-label-mismatch candidates, and recover only the seeded date input through its stable identity, associated label source, and date-purpose evidence."
+    },
+    {
       "variant_id": "bs-sem-129",
       "seeded_behavior": "On the Booking Details route, keep the required Phone control, native label association, telephone type, autocomplete purpose, value handling, validation, submission, and navigation unchanged, but change only its native label text from Phone to Email while retaining the Required marker.",
       "expected_candidate": {

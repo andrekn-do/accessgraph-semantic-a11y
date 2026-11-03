@@ -3216,3 +3216,199 @@ def test_bs_sem_130_accessibility_needs_native_label_changes_to_phone_with_purpo
         )
 
   _run_async(booking_browser, verify())
+
+
+def test_bs_sem_128_schedule_date_native_label_changes_to_time_with_date_purpose_preserved(
+  booking_spa,
+  booking_browser,
+  tmp_path,
+):
+  async def verify():
+    _, browser = booking_browser
+    cases = (
+      ("clean", BOOKING_CLEAN_PROFILE, "Appointment date", 0),
+      ("seeded", "booking-bs-sem-128", "Appointment time", 1),
+    )
+
+    for label, profile, expected_label_text, expected_recovered in cases:
+      run_dir = tmp_path / label
+      async with open_booking_run(
+        browser,
+        base_url=booking_spa.base_url,
+        profile=profile,
+        target_state="schedule",
+      ) as run:
+        date_input = run.page.locator('[data-testid="schedule-date-input"]')
+        date_label = run.page.locator('label[for="booking-date"]')
+        date_help = run.page.locator("#booking-date-help")
+
+        assert urlsplit(run.page.url).path == "/schedule"
+        assert await run.page.title() == (
+          "Schedule appointment | Booking Scheduler Benchmark"
+        )
+        assert await date_label.inner_text() == expected_label_text
+        assert await date_label.get_attribute("for") == "booking-date"
+        assert await date_input.get_attribute("id") == "booking-date"
+        assert await date_input.get_attribute("type") == "date"
+        assert await date_input.get_attribute("name") is None
+        assert await date_input.get_attribute("min") == "2026-06-16"
+        assert await date_input.get_attribute("max") == "2026-06-18"
+        assert await date_input.get_attribute("step") == "2"
+        assert await date_input.get_attribute("aria-describedby") == (
+          "booking-date-help"
+        )
+        assert await date_input.get_attribute("aria-label") is None
+        assert await date_input.get_attribute("aria-labelledby") is None
+        assert await date_input.evaluate("element => element.required") is False
+        assert await date_input.input_value() == ""
+        assert await date_input.aria_snapshot() == (
+          f'- textbox "{expected_label_text}"'
+        )
+        assert await date_help.inner_text() == (
+          "Supported fixture dates: June 16, 2026 and June 18, 2026."
+        )
+        assert await run.page.locator(
+          '[data-testid="slot-empty-prompt"]'
+        ).inner_text() == (
+          "Choose a supported fixture date to show appointment times."
+        )
+        assert await run.page.locator('[data-testid^="slot-button-"]').count() == 0
+
+        recorder = FocusedRunRecorder(
+          run_dir=run_dir,
+          app_name="booking-scheduler",
+          benchmark_name=f"booking-bs-sem-128-{label}",
+          source_script="tests/test_booking_accessgraph_integration.py",
+        )
+        record = await recorder.capture_page_state(
+          run.page,
+          FocusedStateSpec(
+            benchmark_state_id="BS-S002",
+            focused_state_name="schedule-appointment-date-label",
+            action_path=[
+              "select Consultation",
+              "continue to Schedule",
+            ],
+            key_validated_selectors=[
+              '[data-testid="route-schedule"]',
+              'label[for="booking-date"]',
+              "input#booking-date",
+              "p#booking-date-help",
+              '[data-testid="slot-empty-prompt"]',
+            ],
+          ),
+        )
+        recorder.write_run_artifacts()
+
+        assert record.state_id == "state_0000"
+        assert record.route == "/schedule"
+
+        await date_input.fill("2026-06-16")
+        assert await date_input.input_value() == "2026-06-16"
+        assert await date_label.inner_text() == expected_label_text
+        assert await date_help.inner_text() == (
+          "Supported fixture dates: June 16, 2026 and June 18, 2026."
+        )
+        slot_0900 = run.page.locator('[data-testid="slot-button-0900"]')
+        slot_1300 = run.page.locator('[data-testid="slot-button-1300"]')
+        assert await slot_0900.aria_snapshot() == '- button "09:00 Available"'
+        assert await slot_1300.aria_snapshot() == '- button "13:00 Available"'
+        await slot_0900.click()
+        await run.page.locator('[data-testid="continue-to-details"]').click()
+        await run.page.wait_for_url("**/details")
+        await run.page.locator('[data-testid="back-to-schedule"]').click()
+        await run.page.wait_for_url("**/schedule")
+        assert await run.page.locator(
+          '[data-testid="schedule-date-input"]'
+        ).input_value() == "2026-06-16"
+        assert await run.page.locator(
+          '[data-testid="slot-button-0900"]'
+        ).get_attribute("aria-pressed") == "true"
+
+      build = build_semantic_candidates(
+        run_dir,
+        candidate_types=["form-label-mismatch"],
+      )
+      candidates = [
+        json.loads(line)
+        for line in (
+          build.output_dir / "candidates.jsonl"
+        ).read_text(encoding="utf-8").splitlines()
+        if line
+      ]
+      assert len(candidates) == 1
+
+      candidate = candidates[0]
+      control = candidate["evidence"]["primary"]["form_control"]
+      supporting = candidate["evidence"]["supporting"]
+      label_context = supporting["form_label_context_v1"]
+
+      assert candidate["candidate_type"] == "form-label-mismatch"
+      assert candidate["state_id"] == "state_0000"
+      assert candidate["state_context"]["url"].endswith("/schedule")
+      assert control["selector"] == "input#booking-date"
+      assert control["id"] == "booking-date"
+      assert control["name"] is None
+      assert control["tag"] == "input"
+      assert control["type"] == "date"
+      assert control["required"] is False
+      assert control["has_value"] is False
+      assert control["aria_label"] is None
+      assert control["aria_labelledby"] is None
+      assert control["aria_describedby"] == "booking-date-help"
+      assert control["label"] == expected_label_text
+      assert control["accessible_name"] == expected_label_text
+      assert label_context["control"]["selector"] == "input#booking-date"
+      assert label_context["control"]["type"] == "date"
+      assert label_context["control"]["value_state"] == "empty"
+      assert label_context["labeling"]["visible_label"] == expected_label_text
+      assert label_context["labeling"]["computed_accessible_name"] == (
+        expected_label_text
+      )
+      label_source = label_context["labeling"]["label_sources"][0]
+      assert label_source["relationship_type"] == "labels"
+      assert label_source["method"] == "for"
+      assert label_source["text"] == expected_label_text
+      assert label_source["text_segments"] == [expected_label_text]
+      purpose = label_context["field_purpose_evidence"]
+      assert purpose["type"] == "date"
+      assert purpose["id"] == "booking-date"
+      assert purpose["form_step_or_route_context"]["route"] == "/schedule"
+      description = purpose["descriptions"][0]
+      assert description["selector"] == "p#booking-date-help"
+      assert description["relationship_type"] == "describes"
+      assert description["method"] == "aria-describedby"
+      assert description["text"] == (
+        "Supported fixture dates: June 16, 2026 and June 18, 2026."
+      )
+      assert supporting["structure"]["nearest_heading"] == {
+        "element_id": supporting["structure"]["nearest_heading"]["element_id"],
+        "tag": "h2",
+        "text": "Choose a date and time",
+        "selector": "h2#schedule-heading",
+      }
+
+      score = score_seeded_experiment(
+        SeededScorerOptions(
+          run_dir=run_dir,
+          config_id="booking-bs-sem-128",
+          registry_path=REGISTRY,
+          score_run_id=f"bs-sem-128-{label}",
+        )
+      )
+      assert score.summary["counts"]["expected_seeds"] == 1
+      assert score.summary["counts"]["recovered_seeds"] == expected_recovered
+      assert score.summary["counts"]["matched_candidates"] == (
+        expected_recovered
+      )
+      matched_candidates = score.summary["results"][0].get(
+        "matched_candidates",
+        [],
+      )
+      assert len(matched_candidates) == expected_recovered
+      if expected_recovered:
+        assert matched_candidates[0]["candidate_id"] == (
+          candidate["candidate_id"]
+        )
+
+  _run_async(booking_browser, verify())
