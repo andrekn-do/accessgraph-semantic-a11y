@@ -102,6 +102,12 @@ export const BOOKING_EFFECTS = Object.freeze([
     property: "autocomplete",
     value: "tel",
   }),
+  Object.freeze({
+    seedId: BOOKING_BENCHMARK_SEEDS.phoneAutocompleteEmail,
+    subjectId: BOOKING_SUBJECTS.details.phone.id,
+    property: "autocomplete",
+    value: "email",
+  }),
 ]);
 
 export function resolveBookingEffects(

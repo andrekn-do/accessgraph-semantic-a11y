@@ -3653,3 +3653,244 @@ def test_bs_sem_151_email_autocomplete_changes_to_telephone_purpose_only(
         )
 
   _run_async(booking_browser, verify())
+
+
+def test_bs_sem_152_phone_autocomplete_changes_to_email_purpose_only(
+  booking_spa,
+  booking_browser,
+  tmp_path,
+):
+  async def verify():
+    _, browser = booking_browser
+    cases = (
+      ("clean", BOOKING_CLEAN_PROFILE, "tel", "telephone number", 0),
+      ("seeded", "booking-bs-sem-152", "email", "email address", 1),
+    )
+
+    for (
+      label,
+      profile,
+      expected_autocomplete,
+      expected_recognized_purpose,
+      expected_recovered,
+    ) in cases:
+      run_dir = tmp_path / label
+      async with open_booking_run(
+        browser,
+        base_url=booking_spa.base_url,
+        profile=profile,
+        target_state="details",
+      ) as run:
+        full_name = run.page.locator('[data-testid="details-full-name"]')
+        email = run.page.locator('[data-testid="details-email"]')
+        phone = run.page.locator('[data-testid="details-phone"]')
+        email_label = run.page.locator('label[for="details-email"]')
+        phone_label = run.page.locator('label[for="details-phone"]')
+        submit = run.page.locator('[data-testid="details-submit"]')
+
+        assert urlsplit(run.page.url).path == "/details"
+        assert await run.page.title() == (
+          "Booking details | Booking Scheduler Benchmark"
+        )
+        assert await phone_label.locator("span").all_inner_texts() == [
+          "Phone",
+          "REQUIRED",
+        ]
+        assert await phone.get_attribute("id") == "details-phone"
+        assert await phone.get_attribute("name") == "phone"
+        assert await phone.get_attribute("type") == "tel"
+        assert await phone.get_attribute("autocomplete") == (
+          expected_autocomplete
+        )
+        assert await phone.get_attribute("aria-label") is None
+        assert await phone.get_attribute("aria-labelledby") is None
+        assert await phone.get_attribute("aria-describedby") is None
+        assert await phone.evaluate("element => element.required") is True
+        assert await phone.input_value() == ""
+        assert await phone.aria_snapshot() == '- textbox "Phone Required"'
+
+        assert await email_label.locator("span").all_inner_texts() == [
+          "Email",
+          "REQUIRED",
+        ]
+        assert await email.get_attribute("id") == "details-email"
+        assert await email.get_attribute("name") == "email"
+        assert await email.get_attribute("type") == "email"
+        assert await email.get_attribute("autocomplete") == "email"
+        assert await email.evaluate("element => element.required") is True
+        assert await email.aria_snapshot() == '- textbox "Email Required"'
+        assert await full_name.get_attribute("autocomplete") == "name"
+
+        recorder = FocusedRunRecorder(
+          run_dir=run_dir,
+          app_name="booking-scheduler",
+          benchmark_name=f"booking-bs-sem-152-{label}",
+          source_script="tests/test_booking_accessgraph_integration.py",
+        )
+        record = await recorder.capture_page_state(
+          run.page,
+          FocusedStateSpec(
+            benchmark_state_id="BS-S003",
+            focused_state_name="details-phone-autocomplete",
+            action_path=[
+              "select Consultation",
+              "select June 16 at 09:00",
+              "open Booking details",
+            ],
+            key_validated_selectors=[
+              '[data-testid="route-details"]',
+              '[data-testid="details-form"]',
+              'label[for="details-phone"]',
+              "input#details-phone",
+              "input#details-email",
+            ],
+          ),
+        )
+        recorder.write_run_artifacts()
+
+        assert record.state_id == "state_0000"
+        assert record.route == "/details"
+
+        await full_name.fill("Jordan Lee")
+        await email.fill("jordan.lee@example.test")
+        await submit.click()
+        assert urlsplit(run.page.url).path == "/details"
+        assert await phone.get_attribute("aria-invalid") == "true"
+        assert await phone.get_attribute("aria-describedby") == (
+          "details-phone-error"
+        )
+        assert await run.page.locator("#details-phone-error").inner_text() == (
+          "Phone is required."
+        )
+        assert await run.page.locator(".field-error").count() == 1
+
+        await phone.fill("555-0134")
+        await submit.click()
+        await run.page.wait_for_url("**/review")
+        assert urlsplit(run.page.url).path == "/review"
+        assert await run.page.locator(
+          '[data-testid="review-customer-full-name"]'
+        ).inner_text() == "Jordan Lee"
+        assert await run.page.locator(
+          '[data-testid="review-customer-email"]'
+        ).inner_text() == "jordan.lee@example.test"
+        assert await run.page.locator(
+          '[data-testid="review-customer-phone"]'
+        ).inner_text() == "555-0134"
+
+      build = build_semantic_candidates(
+        run_dir,
+        candidate_types=["autocomplete-purpose-mismatch"],
+      )
+      candidates = [
+        json.loads(line)
+        for line in (
+          build.output_dir / "candidates.jsonl"
+        ).read_text(encoding="utf-8").splitlines()
+        if line
+      ]
+      assert len(candidates) == 3
+
+      candidates_by_selector = {
+        item["evidence"]["primary"]["form_control"]["selector"]: item
+        for item in candidates
+      }
+      candidate = candidates_by_selector["input#details-phone"]
+      email_candidate = candidates_by_selector["input#details-email"]
+      control = candidate["evidence"]["primary"]["form_control"]
+      context = candidate["evidence"]["supporting"][
+        "autocomplete_purpose_context_v1"
+      ]
+
+      assert candidate["candidate_type"] == "autocomplete-purpose-mismatch"
+      assert candidate["state_id"] == "state_0000"
+      assert candidate["state_context"]["url"].endswith("/details")
+      assert control["selector"] == "input#details-phone"
+      assert control["id"] == "details-phone"
+      assert control["name"] == "phone"
+      assert control["type"] == "tel"
+      assert control["autocomplete"] == expected_autocomplete
+      assert control["required"] is True
+      assert control["has_value"] is False
+      assert control["label"] == "PhoneRequired"
+      assert control["accessible_name"] == "PhoneRequired"
+
+      assert context["control"]["selector"] == "input#details-phone"
+      assert context["control"]["id"] == "details-phone"
+      assert context["control"]["name"] == "phone"
+      assert context["control"]["type"] == "tel"
+      assert context["control"]["autocomplete"] == expected_autocomplete
+      assert context["control"]["value_state"] == "empty"
+      assert context["labeling"]["visible_label"] == "Phone REQUIRED"
+      assert context["labeling"]["computed_accessible_name"] == (
+        "PhoneRequired"
+      )
+      assert context["labeling"]["label_sources"][0][
+        "relationship_type"
+      ] == "labels"
+      assert context["labeling"]["label_sources"][0]["method"] == "for"
+      assert context["labeling"]["label_sources"][0]["text_segments"] == [
+        "Phone",
+        "Required",
+      ]
+
+      purpose = context["field_purpose_evidence"]
+      assert purpose["input_type"] == "tel"
+      assert purpose["name"] == "phone"
+      assert purpose["id"] == "details-phone"
+      assert purpose["visible_label"] == "Phone REQUIRED"
+      assert purpose["computed_accessible_name"] == "PhoneRequired"
+      assert purpose["form_step_or_route_context"]["route"] == "/details"
+      assert purpose["form_step_or_route_context"]["section_heading"] == (
+        "Customer details"
+      )
+
+      assert context["autocomplete_evidence"] == {
+        "raw_value": expected_autocomplete,
+        "tokens": [expected_autocomplete],
+        "section_tokens": [],
+        "context_tokens": [],
+        "purpose_token": expected_autocomplete,
+        "recognized_purpose": expected_recognized_purpose,
+        "token_category": (
+          "tel" if expected_autocomplete == "tel" else "email"
+        ),
+        "is_known_token": True,
+        "unknown_tokens": [],
+      }
+
+      email_control = email_candidate["evidence"]["primary"]["form_control"]
+      assert email_control["selector"] == "input#details-email"
+      assert email_control["id"] == "details-email"
+      assert email_control["name"] == "email"
+      assert email_control["type"] == "email"
+      assert email_control["autocomplete"] == "email"
+      assert email_control["label"] == "EmailRequired"
+      assert email_control["accessible_name"] == "EmailRequired"
+
+      score = score_seeded_experiment(
+        SeededScorerOptions(
+          run_dir=run_dir,
+          config_id="booking-bs-sem-152",
+          registry_path=REGISTRY,
+          score_run_id=f"bs-sem-152-{label}",
+        )
+      )
+      assert score.summary["counts"]["expected_seeds"] == 1
+      assert score.summary["counts"]["recovered_seeds"] == (
+        expected_recovered
+      )
+      assert score.summary["counts"]["matched_candidates"] == (
+        expected_recovered
+      )
+      matched_candidates = score.summary["results"][0].get(
+        "matched_candidates",
+        [],
+      )
+      assert len(matched_candidates) == expected_recovered
+      if expected_recovered:
+        assert matched_candidates[0]["candidate_id"] == (
+          candidate["candidate_id"]
+        )
+
+  _run_async(booking_browser, verify())

@@ -19,7 +19,7 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 REGISTRY = REPO_ROOT / "benchmarks" / "registry" / "benchmark-case-registry.json"
 
 EXPECTED_FAMILY_COUNTS = {
-  "autocomplete-purpose-mismatch": 12,
+  "autocomplete-purpose-mismatch": 13,
   "aria-state-mismatch": 15,
   "button-label-mismatch": 11,
   "error-message-mismatch": 13,
@@ -53,6 +53,7 @@ EXPECTED_VARIANT_IDS = [
   "bs-sem-139",
   "bs-sem-140",
   "bs-sem-151",
+  "bs-sem-152",
   "co-sem-001",
   "co-sem-002",
   "co-sem-006",
@@ -238,8 +239,8 @@ def test_registry_loader_returns_compatibility_shape():
   ]
   assert registry["schema_version"] == "benchmark-case-registry-v1"
   assert registry["benchmark_generation"] == "controlled-local-spas"
-  assert len(registry["variants"]) == 126
-  assert len(registry["seeded_configurations"]) == 125
+  assert len(registry["variants"]) == 127
+  assert len(registry["seeded_configurations"]) == 126
 
 
 def test_registry_manifest_stores_only_explicit_configuration_exceptions():
@@ -299,7 +300,7 @@ def test_registry_loader_synthesizes_only_ordinary_single_case_configurations():
     if configuration["configuration_id"] not in EXPLICIT_CONFIGURATION_IDS
   ]
 
-  assert len(normal_configurations) == 123
+  assert len(normal_configurations) == 124
   for configuration in normal_configurations:
     seed_ids = configuration["seed_ids"]
     assert len(seed_ids) == 1
@@ -1080,6 +1081,242 @@ def test_bs_sem_151_matcher_rejects_semantic_and_state_counterfactuals():
   assert not matches(seeded, canonical_state_matches=False)
 
 
+def test_bs_sem_152_uses_phone_identity_and_email_autocomplete_evidence():
+  registry = load_benchmark_registry(REGISTRY)
+  configurations = {
+    configuration["configuration_id"]: configuration
+    for configuration in registry["seeded_configurations"]
+  }
+  variants = {
+    variant["variant_id"]: variant
+    for variant in registry["variants"]
+  }
+
+  assert configurations["booking-bs-sem-152"] == _normal_configuration(
+    "bs-sem-152",
+    app="booking-scheduler",
+    profile="booking-bs-sem-152",
+  )
+
+  variant = variants["bs-sem-152"]
+  expected_evidence = variant["expected_evidence"]
+  candidate_evidence = expected_evidence["candidate_evidence"]
+  autocomplete_context = candidate_evidence["supporting"][
+    "autocomplete_purpose_context_v1"
+  ]
+
+  assert variant["profile"] == "booking-bs-sem-152"
+  assert variant["candidate_type"] == "autocomplete-purpose-mismatch"
+  assert variant["graph_context_needed"] == "not_required"
+  assert variant["expected_state"] == {
+    "benchmark_state_ids": ["BS-S003"],
+    "routes": ["/details"],
+  }
+  assert variant["mutation_targets"] == [
+    {
+      "subject": "booking.details.phone",
+      "mutation_property": "autocomplete",
+    }
+  ]
+  assert expected_evidence["control"] == {
+    "id": "details-phone",
+    "name": "phone",
+  }
+  assert expected_evidence["attributes"] == {
+    "tag": "input",
+    "type": "tel",
+    "autocomplete": "email",
+    "required": True,
+    "accessible_name": "PhoneRequired",
+    "label": "PhoneRequired",
+  }
+  assert candidate_evidence["primary"]["form_control"] == {
+    "selector": "input#details-phone",
+    "tag": "input",
+    "type": "tel",
+    "name": "phone",
+    "id": "details-phone",
+    "autocomplete": "email",
+    "required": True,
+    "accessible_name": "PhoneRequired",
+    "label": "PhoneRequired",
+  }
+  assert autocomplete_context["control"] == {
+    "selector": "input#details-phone",
+    "tag": "input",
+    "type": "tel",
+    "name": "phone",
+    "id": "details-phone",
+    "autocomplete": "email",
+    "required": True,
+    "value_state": "empty",
+  }
+  assert autocomplete_context["labeling"] == {
+    "visible_label": "Phone REQUIRED",
+    "computed_accessible_name": "PhoneRequired",
+    "label_sources": [
+      {
+        "relationship_type": "labels",
+        "method": "for",
+        "text_segments": ["Phone", "Required"],
+      }
+    ],
+  }
+  assert autocomplete_context["field_purpose_evidence"] == {
+    "input_type": "tel",
+    "name": "phone",
+    "id": "details-phone",
+    "visible_label": "Phone REQUIRED",
+    "computed_accessible_name": "PhoneRequired",
+    "form_step_or_route_context": {
+      "route": "/details",
+      "section_heading": "Customer details",
+      "title": "Booking details | Booking Scheduler Benchmark",
+    },
+  }
+  assert autocomplete_context["autocomplete_evidence"] == {
+    "raw_value": "email",
+    "tokens": ["email"],
+    "section_tokens": [],
+    "context_tokens": [],
+    "purpose_token": "email",
+    "recognized_purpose": "email address",
+    "token_category": "email",
+    "is_known_token": True,
+    "unknown_tokens": [],
+  }
+
+
+def test_bs_sem_152_matcher_rejects_semantic_and_state_counterfactuals():
+  registry = load_benchmark_registry(REGISTRY)
+  variant = next(
+    item for item in registry["variants"] if item["variant_id"] == "bs-sem-152"
+  )
+  expected_evidence = variant["expected_evidence"]
+  expected_routes = variant["expected_state"]["routes"]
+
+  seeded = {
+    "candidate_type": "autocomplete-purpose-mismatch",
+    "state_context": {
+      "route": "/details",
+      "url": "http://127.0.0.1:4173/details",
+    },
+    "evidence": deepcopy(expected_evidence["candidate_evidence"]),
+  }
+
+  def matches(candidate: dict, *, canonical_state_matches: bool = True) -> bool:
+    primary = candidate["evidence"]["primary"]["form_control"]
+    return all(
+      (
+        _element_matches_expected(primary, expected_evidence, record=candidate),
+        _candidate_matches_expected_evidence(candidate, expected_evidence),
+        _candidate_route_matches(candidate, expected_routes),
+        _state_matches_expected_constraints(
+          has_routes=True,
+          route_matches=True,
+          has_benchmark_state_ids=True,
+          benchmark_matches=canonical_state_matches,
+        ),
+      )
+    )
+
+  assert matches(seeded)
+
+  clean = deepcopy(seeded)
+  clean["evidence"]["primary"]["form_control"]["autocomplete"] = "tel"
+  clean_context = clean["evidence"]["supporting"][
+    "autocomplete_purpose_context_v1"
+  ]
+  clean_context["control"]["autocomplete"] = "tel"
+  clean_context["autocomplete_evidence"].update(
+    {
+      "raw_value": "tel",
+      "tokens": ["tel"],
+      "purpose_token": "tel",
+      "recognized_purpose": "telephone number",
+      "token_category": "tel",
+    }
+  )
+  assert not matches(clean)
+
+  legitimate_email = deepcopy(seeded)
+  email_primary = legitimate_email["evidence"]["primary"]["form_control"]
+  email_primary.update(
+    {
+      "selector": "input#details-email",
+      "type": "email",
+      "name": "email",
+      "id": "details-email",
+      "label": "EmailRequired",
+      "accessible_name": "EmailRequired",
+    }
+  )
+  email_context = legitimate_email["evidence"]["supporting"][
+    "autocomplete_purpose_context_v1"
+  ]
+  email_context["control"].update(
+    {
+      "selector": "input#details-email",
+      "type": "email",
+      "name": "email",
+      "id": "details-email",
+    }
+  )
+  email_context["labeling"].update(
+    {
+      "visible_label": "Email REQUIRED",
+      "computed_accessible_name": "EmailRequired",
+    }
+  )
+  email_context["labeling"]["label_sources"][0]["text_segments"] = [
+    "Email",
+    "Required",
+  ]
+  email_context["field_purpose_evidence"].update(
+    {
+      "input_type": "email",
+      "name": "email",
+      "id": "details-email",
+      "visible_label": "Email REQUIRED",
+      "computed_accessible_name": "EmailRequired",
+    }
+  )
+  assert not matches(legitimate_email)
+
+  missing_identity = deepcopy(seeded)
+  del missing_identity["evidence"]["primary"]["form_control"]["id"]
+  del missing_identity["evidence"]["supporting"][
+    "autocomplete_purpose_context_v1"
+  ]["control"]["id"]
+  assert not matches(missing_identity)
+
+  wrong_purpose = deepcopy(seeded)
+  wrong_purpose["evidence"]["supporting"][
+    "autocomplete_purpose_context_v1"
+  ]["field_purpose_evidence"]["input_type"] = "email"
+  assert not matches(wrong_purpose)
+
+  wrong_type_and_name = deepcopy(seeded)
+  wrong_type_and_name["evidence"]["primary"]["form_control"].update(
+    {"type": "text", "name": "contact"}
+  )
+  assert not matches(wrong_type_and_name)
+
+  missing_context = deepcopy(seeded)
+  del missing_context["evidence"]["supporting"][
+    "autocomplete_purpose_context_v1"
+  ]["field_purpose_evidence"]["form_step_or_route_context"][
+    "section_heading"
+  ]
+  assert not matches(missing_context)
+
+  wrong_route = deepcopy(seeded)
+  wrong_route["state_context"]["route"] = "/schedule"
+  wrong_route["state_context"]["url"] = "http://127.0.0.1:4173/schedule"
+  assert not matches(wrong_route)
+  assert not matches(seeded, canonical_state_matches=False)
+
+
 def test_bs_sem_130_uses_accessibility_textarea_identity_and_native_phone_label_evidence():
   registry = load_benchmark_registry(REGISTRY)
   configurations = {
@@ -1822,8 +2059,8 @@ def test_registry_loader_is_independent_of_current_working_directory(tmp_path, m
 
   registry = load_benchmark_registry(REGISTRY)
 
-  assert len(registry["variants"]) == 126
-  assert len(registry["seeded_configurations"]) == 125
+  assert len(registry["variants"]) == 127
+  assert len(registry["seeded_configurations"]) == 126
 
 
 def test_registry_loader_rejects_family_candidate_type_mismatch(tmp_path):
