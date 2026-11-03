@@ -312,7 +312,7 @@ export default function App() {
         </div>
 
         {routeId === "help" ? (
-          <HelpPage />
+          <HelpPage benchmarkEffects={benchmarkEffects} />
         ) : routeId === "confirmation" && appState.confirmedBooking ? (
           <ConfirmationPage
             confirmedBooking={appState.confirmedBooking}

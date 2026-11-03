@@ -1,7 +1,15 @@
+import { getBookingEffect } from "../benchmark/effects.js";
+import { BOOKING_SUBJECTS } from "../benchmark/subjects.js";
 import { BOOKING_PROVIDER } from "../data/fixtures.js";
 import { ProviderDetails } from "./ProviderDetails.jsx";
 
-export function HelpPage() {
+export function HelpPage({ benchmarkEffects }) {
+  const cancellationPolicyLang = getBookingEffect(
+    benchmarkEffects,
+    BOOKING_SUBJECTS.help.cancellationPolicy.id,
+    "lang",
+  );
+
   return (
     <div className="route-layout help-layout" data-testid="help-content">
       <section className="help-section">
@@ -11,7 +19,10 @@ export function HelpPage() {
 
       <section className="help-section" id="cancellation">
         <h2>Cancellation policy</h2>
-        <p>
+        <p
+          data-testid="cancellation-policy-text"
+          lang={cancellationPolicyLang}
+        >
           Contact the clinic at least 24 hours before your appointment if you
           need to cancel. Late cancellations may require a new booking.
         </p>

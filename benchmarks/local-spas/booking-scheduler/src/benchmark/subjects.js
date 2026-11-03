@@ -335,6 +335,11 @@ export const BOOKING_SUBJECTS = Object.freeze({
       null,
       "Cancellation policy heading.",
     ),
+    cancellationPolicy: subject(
+      "booking.help.cancellationPolicy",
+      "cancellation-policy-text",
+      "Cancellation policy guidance paragraph.",
+    ),
     reschedulingHeading: subject(
       "booking.help.reschedulingHeading",
       null,

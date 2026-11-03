@@ -120,6 +120,12 @@ export const BOOKING_EFFECTS = Object.freeze([
     property: "autocomplete",
     value: "given-name",
   }),
+  Object.freeze({
+    seedId: BOOKING_BENCHMARK_SEEDS.cancellationPolicyLangFrench,
+    subjectId: BOOKING_SUBJECTS.help.cancellationPolicy.id,
+    property: "lang",
+    value: "fr",
+  }),
 ]);
 
 export function resolveBookingEffects(

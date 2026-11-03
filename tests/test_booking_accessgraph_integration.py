@@ -4367,3 +4367,167 @@ def test_bs_sem_154_full_name_autocomplete_changes_to_given_name_only(
     assert candidate_ids["clean"] != candidate_ids["seeded"]
 
   _run_async(booking_browser, verify())
+
+
+def test_bs_sem_155_cancellation_policy_declares_wrong_local_language(
+  booking_spa,
+  booking_browser,
+  tmp_path,
+):
+  async def verify():
+    _, browser = booking_browser
+    snapshots = {}
+    cases = (
+      ("clean", BOOKING_CLEAN_PROFILE, None, 0, 0),
+      ("seeded", "booking-bs-sem-155", "fr", 1, 1),
+    )
+    policy_text = (
+      "Contact the clinic at least 24 hours before your appointment if you "
+      "need to cancel. Late cancellations may require a new booking."
+    )
+
+    for (
+      label,
+      profile,
+      expected_lang,
+      expected_candidates,
+      expected_recovered,
+    ) in cases:
+      run_dir = tmp_path / label
+      async with open_booking_run(
+        browser,
+        base_url=booking_spa.base_url,
+        profile=profile,
+        target_state="help",
+      ) as run:
+        policy = run.page.locator(
+          '[data-testid="cancellation-policy-text"]'
+        )
+        cancellation = run.page.locator("section#cancellation")
+        rescheduling = run.page.locator("section#rescheduling")
+
+        assert urlsplit(run.page.url).path == "/help"
+        assert await run.page.title() == (
+          "Help & policies | Booking Scheduler Benchmark"
+        )
+        assert await run.page.locator("html").get_attribute("lang") == "en"
+        assert await cancellation.locator("h2").inner_text() == (
+          "Cancellation policy"
+        )
+        assert await policy.evaluate("element => element.tagName") == "P"
+        assert " ".join((await policy.inner_text()).split()) == policy_text
+        assert await policy.get_attribute("lang") == expected_lang
+        assert await rescheduling.locator("h2").inner_text() == "Rescheduling"
+        assert await rescheduling.locator("p").get_attribute("lang") is None
+        assert "Staff will help you choose" in await rescheduling.inner_text()
+
+        snapshots[label] = {
+          "html": await policy.evaluate("element => element.outerHTML"),
+          "aria": await policy.aria_snapshot(),
+        }
+
+        recorder = FocusedRunRecorder(
+          run_dir=run_dir,
+          app_name="booking-scheduler",
+          benchmark_name=f"booking-bs-sem-155-{label}",
+          source_script="tests/test_booking_accessgraph_integration.py",
+        )
+        record = await recorder.capture_page_state(
+          run.page,
+          FocusedStateSpec(
+            benchmark_state_id="",
+            focused_state_name="help-cancellation-policy-local-language",
+            action_path=["open Help and policies"],
+            key_validated_selectors=[
+              '[data-testid="route-help"]',
+              '[data-testid="help-content"]',
+              "section#cancellation > h2",
+              '[data-testid="cancellation-policy-text"]',
+              "section#rescheduling > h2",
+              "section#rescheduling > p",
+            ],
+          ),
+        )
+        recorder.write_run_artifacts()
+
+        assert record.state_id == "state_0000"
+        assert record.benchmark_state_id == ""
+        assert record.route == "/help"
+
+      _, context = _assert_neutral_state_artifacts(
+        run_dir,
+        "state_0000",
+        dom_marker='data-testid="cancellation-policy-text"',
+      )
+      policy_samples = [
+        sample
+        for sample in context["language_samples"]
+        if sample.get("context", {}).get("section_heading")
+        == "Cancellation policy"
+        and " ".join(sample.get("text", "").split()) == policy_text
+      ]
+      assert len(policy_samples) == 1
+      policy_sample = policy_samples[0]
+      assert policy_sample["tag"] == "p"
+      assert policy_sample["root_lang"] == "en"
+      assert policy_sample["local_lang"] == (expected_lang or "")
+      assert policy_sample["effective_lang"] == (expected_lang or "en")
+      assert " ".join(policy_sample["text"].split()) == policy_text
+
+      build = build_semantic_candidates(
+        run_dir,
+        candidate_types=["language-of-parts-mismatch"],
+      )
+      candidates = [
+        json.loads(line)
+        for line in (
+          build.output_dir / "candidates.jsonl"
+        ).read_text(encoding="utf-8").splitlines()
+        if line
+      ]
+      assert len(candidates) == expected_candidates
+
+      if candidates:
+        candidate = candidates[0]
+        sample = candidate["evidence"]["primary"]["language_sample"]
+        context_evidence = candidate["evidence"]["supporting"][
+          "language_of_parts_context_v1"
+        ]
+        assert candidate["state_id"] == "state_0000"
+        assert candidate["state_context"]["url"].endswith("/help")
+        assert sample["tag"] == "p"
+        assert sample["local_lang"] == "fr"
+        assert sample["root_lang"] == "en"
+        assert sample["effective_lang"] == "fr"
+        assert " ".join(sample["text"].split()) == policy_text
+        assert context_evidence["declared_language"]["local_lang"] == "fr"
+        assert context_evidence["passage_text_evidence"][
+          "strongest_marker_language_hint"
+        ] == "en"
+
+      score = score_seeded_experiment(
+        SeededScorerOptions(
+          run_dir=run_dir,
+          config_id="booking-bs-sem-155",
+          registry_path=REGISTRY,
+          score_run_id=f"bs-sem-155-{label}",
+        )
+      )
+      assert score.summary["counts"]["expected_seeds"] == 1
+      assert score.summary["counts"]["recovered_seeds"] == (
+        expected_recovered
+      )
+      assert score.summary["counts"]["matched_candidates"] == (
+        expected_recovered
+      )
+      assert len(
+        score.summary["results"][0].get("matched_candidates", [])
+      ) == expected_recovered
+
+    assert snapshots["clean"]["aria"] == snapshots["seeded"]["aria"]
+    assert snapshots["seeded"]["html"].replace(
+      ' lang="fr"',
+      "",
+    ) == snapshots["clean"]["html"]
+
+  _run_async(booking_browser, verify())

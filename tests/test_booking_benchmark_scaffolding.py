@@ -23,6 +23,7 @@ def test_booking_subject_catalogue_is_unique_and_app_local():
     "detailsEmail": "booking.details.email",
     "reviewCancellation": "booking.review.cancellationLink",
     "reviewServiceHeading": "booking.review.serviceHeading",
+    "helpCancellationPolicy": "booking.help.cancellationPolicy",
     "schedule0900": "booking.schedule.slot.0900",
     "schedule1400ByTestId": "booking.schedule.slot.1400",
     "unknown": None,
@@ -53,12 +54,13 @@ def test_booking_production_catalogues_contain_implemented_profiles():
       "booking-bs-sem-152",
       "booking-bs-sem-153",
       "booking-bs-sem-154",
+      "booking-bs-sem-155",
     ],
     "cleanProfile": "booking-clean",
-    "effectCount": 19,
-    "mutationProfileCount": 19,
-    "profileCount": 20,
-    "seedCount": 19,
+    "effectCount": 20,
+    "mutationProfileCount": 20,
+    "profileCount": 21,
+    "seedCount": 20,
   }
 
 
@@ -322,6 +324,19 @@ def test_booking_bs_sem_154_profile_targets_only_full_name_autocomplete():
   }
 
 
+def test_booking_bs_sem_155_profile_targets_only_cancellation_policy_language():
+  runtime = _scaffolding_runtime()
+
+  assert runtime["bsSem155"] == {
+    "effects": {
+      "booking.help.cancellationPolicy": {
+        "lang": "fr",
+      },
+    },
+    "seedIds": ["bs-sem-155"],
+  }
+
+
 def test_booking_profile_global_resolves_clean_and_rejects_unknown_values():
   configured = _scaffolding_runtime()["configuredGlobal"]
 
@@ -490,6 +505,7 @@ def _scaffolding_runtime() -> dict[str, object]:
       BOOKING_BS_SEM_152_PROFILE,
       BOOKING_BS_SEM_153_PROFILE,
       BOOKING_BS_SEM_154_PROFILE,
+      BOOKING_BS_SEM_155_PROFILE,
       BOOKING_CLEAN_PROFILE,
       BOOKING_PROFILE_GLOBAL,
       BOOKING_PROFILES,
@@ -612,6 +628,8 @@ def _scaffolding_runtime() -> dict[str, object]:
           getBookingSubject("booking.review.cancellationLink")?.id ?? null,
         reviewServiceHeading:
           getBookingSubject("booking.review.serviceHeading")?.id ?? null,
+        helpCancellationPolicy:
+          getBookingSubject("booking.help.cancellationPolicy")?.id ?? null,
         schedule0900:
           getBookingSubject("booking.schedule.slot.0900")?.id ?? null,
         schedule1400ByTestId:
@@ -639,6 +657,7 @@ def _scaffolding_runtime() -> dict[str, object]:
           BOOKING_BS_SEM_152_PROFILE,
           BOOKING_BS_SEM_153_PROFILE,
           BOOKING_BS_SEM_154_PROFILE,
+          BOOKING_BS_SEM_155_PROFILE,
         ],
         cleanProfile: BOOKING_CLEAN_PROFILE,
         profileCount: Object.keys(BOOKING_PROFILES).length,
@@ -667,6 +686,7 @@ def _scaffolding_runtime() -> dict[str, object]:
       bsSem152: resolveProduction(BOOKING_BS_SEM_152_PROFILE),
       bsSem153: resolveProduction(BOOKING_BS_SEM_153_PROFILE),
       bsSem154: resolveProduction(BOOKING_BS_SEM_154_PROFILE),
+      bsSem155: resolveProduction(BOOKING_BS_SEM_155_PROFILE),
       baseline: {
         undefined: resolveProduction(undefined),
         null: resolveProduction(null),

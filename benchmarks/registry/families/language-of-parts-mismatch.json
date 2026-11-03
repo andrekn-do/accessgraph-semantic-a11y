@@ -319,6 +319,67 @@
         }
       ],
       "validation_approach": "Run the Checkout co-sem-138 focused acquisition, choose Spanish, open the Shipping information dialog on Cart, inspect language_samples evidence for the dialog body in CO-S016, build language-of-parts-mismatch candidates, and match the stable dialog-body candidate."
+    },
+    {
+      "why_semantic": "The cancellation-policy paragraph is substantive English text with a valid local French language declaration while the document root remains correctly declared as English.",
+      "expected_state": {
+        "routes": [
+          "/help"
+        ]
+      },
+      "candidate_type": "language-of-parts-mismatch",
+      "mutation_targets": [
+        {
+          "mutation_property": "lang",
+          "subject": "booking.help.cancellationPolicy"
+        }
+      ],
+      "variant_id": "bs-sem-155",
+      "seeded_behavior": "Keep the Help page and cancellation-policy passage in English with document language en, but declare the cancellation-policy paragraph itself as French with lang=fr.",
+      "expected_candidate": {
+        "candidate_type": "language-of-parts-mismatch",
+        "selection_reason": "visible_passage_with_local_language_declaration",
+        "type": "language-of-parts-mismatch",
+        "local_lang": "fr",
+        "root_lang": "en",
+        "effective_lang": "fr"
+      },
+      "baseline_behavior": "The Help cancellation-policy paragraph contains substantive English instructions and inherits document language en without an explicit local lang attribute.",
+      "risk_subjectivity": "low",
+      "profile": "booking-bs-sem-155",
+      "expected_human_judgment": "violation",
+      "graph_context_needed": "not_required",
+      "expected_evidence": {
+        "attributes": {
+          "tag": "p",
+          "text": "Contact the clinic at least 24 hours before your appointment if you need to cancel. Late cancellations may require a new booking.",
+          "root_lang": "en",
+          "local_lang": "fr",
+          "effective_lang": "fr"
+        },
+        "bucket": "language_samples",
+        "primary_evidence_key": "language_sample",
+        "selector_hint": "[data-testid=\"cancellation-policy-text\"]",
+        "content_markers": {
+          "english": [
+            "Contact the clinic at least 24 hours before your appointment if you need to cancel.",
+            "Late cancellations may require a new booking."
+          ]
+        }
+      },
+      "app": "booking-scheduler",
+      "workflow_state": "/help Help and policies",
+      "wcag_wai_basis": [
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/language-of-parts",
+          "criterion": "3.1.2 Language of Parts"
+        },
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Techniques/html/H58",
+          "technique": "H58"
+        }
+      ],
+      "validation_approach": "Run equivalent clean and booking-bs-sem-155 focused acquisitions by directly opening Help, verify only the cancellation-policy paragraph gains lang=fr while its exact English text, native paragraph semantics, surrounding sections, root lang, navigation, and behavior remain unchanged, inspect language_samples evidence, build language-of-parts-mismatch candidates, and recover only the seeded cancellation-policy paragraph through its stable selector, passage text, declared local language, root language, route, and initial state."
     }
   ]
 }
