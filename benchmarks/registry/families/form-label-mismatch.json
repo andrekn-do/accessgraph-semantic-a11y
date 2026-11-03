@@ -101,6 +101,127 @@
       "validation_approach": "Run the Booking bs-sem-116 focused acquisition on the initial Services state, inspect neutral form-control and structured label-source evidence, build form-label-mismatch candidates, and recover only the Consultation radio whose service-name segment says Repair assessment while its 30-minute duration, Consultation description, stable control identity, and native label association remain intact."
     },
     {
+      "variant_id": "bs-sem-129",
+      "seeded_behavior": "On the Booking Details route, keep the required Phone control, native label association, telephone type, autocomplete purpose, value handling, validation, submission, and navigation unchanged, but change only its native label text from Phone to Email while retaining the Required marker.",
+      "expected_candidate": {
+        "candidate_type": "form-label-mismatch",
+        "selection_reason": "form_control_with_label_and_context_evidence",
+        "type": "form-label-mismatch",
+        "selector_hint": "input#details-phone",
+        "label": "Email Required",
+        "autocomplete": "tel"
+      },
+      "baseline_behavior": "On the Booking Details route, the required Phone control is natively labelled Phone Required and uses type tel, name phone, and autocomplete tel to collect the customer's telephone number.",
+      "risk_subjectivity": "low",
+      "profile": "booking-bs-sem-129",
+      "expected_human_judgment": "violation",
+      "graph_context_needed": "not_required",
+      "expected_evidence": {
+        "bucket": "form_controls",
+        "selector_hint": "input#details-phone",
+        "control": {
+          "id": "details-phone",
+          "name": "phone"
+        },
+        "attributes": {
+          "tag": "input",
+          "type": "tel",
+          "autocomplete": "tel",
+          "required": true,
+          "accessible_name": "EmailRequired",
+          "label": "EmailRequired"
+        },
+        "primary_evidence_key": "form_control",
+        "candidate_evidence": {
+          "primary": {
+            "form_control": {
+              "selector": "input#details-phone",
+              "tag": "input",
+              "type": "tel",
+              "name": "phone",
+              "id": "details-phone",
+              "autocomplete": "tel",
+              "required": true,
+              "accessible_name": "EmailRequired",
+              "label": "EmailRequired"
+            }
+          },
+          "supporting": {
+            "form_label_context_v1": {
+              "schema_version": "form_label_context_v1",
+              "control": {
+                "selector": "input#details-phone",
+                "tag": "input",
+                "type": "tel",
+                "name": "phone",
+                "id": "details-phone",
+                "autocomplete": "tel",
+                "required": true
+              },
+              "labeling": {
+                "visible_label": "Email REQUIRED",
+                "computed_accessible_name": "EmailRequired",
+                "label_sources": [
+                  {
+                    "relationship_type": "labels",
+                    "method": "for",
+                    "text_segments": [
+                      "Email",
+                      "Required"
+                    ]
+                  }
+                ],
+                "visible_label_in_accessible_name": true
+              },
+              "field_purpose_evidence": {
+                "type": "tel",
+                "name": "phone",
+                "id": "details-phone",
+                "autocomplete": "tel",
+                "form_step_or_route_context": {
+                  "route": "/details"
+                }
+              }
+            }
+          }
+        },
+        "context": {
+          "route": "/details",
+          "document_title": "Booking details | Booking Scheduler Benchmark",
+          "form_context": "Customer details form with distinct Full name, Email, Phone, Notes, and Accessibility needs controls.",
+          "purpose_evidence": "The target keeps id details-phone, name phone, type tel, autocomplete tel, required state, telephone value binding, validation, and submission behavior while its natively associated visible label and computed accessible name say Email Required; the separate genuine Email control remains present."
+        }
+      },
+      "app": "booking-scheduler",
+      "workflow_state": "BS-S003 /details Booking details",
+      "mutation_targets": [
+        {
+          "subject": "booking.details.phone",
+          "mutation_property": "labelText"
+        }
+      ],
+      "candidate_type": "form-label-mismatch",
+      "expected_state": {
+        "benchmark_state_ids": [
+          "BS-S003"
+        ],
+        "routes": [
+          "/details"
+        ]
+      },
+      "wcag_wai_basis": [
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/headings-and-labels",
+          "criterion": "2.4.6 Headings and Labels"
+        },
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships",
+          "criterion": "1.3.1 Info and Relationships"
+        }
+      ],
+      "validation_approach": "Run focused clean and booking-bs-sem-129 acquisition through the canonical Booking flow to Details, verify only the Phone label text changes from Phone to Email while the Required segment, native association, telephone attributes, validation, values, and submission remain unchanged, build form-label-mismatch candidates, and recover only the seeded Phone control through its stable identity, associated label source, and telephone-purpose evidence."
+    },
+    {
       "variant_id": "co-sem-086",
       "seeded_behavior": "On the Payment route, keep the Card number and Security code controls in place with unchanged ids, names, input modes, autocomplete values, validation, and focus order, but swap their visible label text so Card number is labelled Security code and Security code is labelled Card number.",
       "expected_candidate": {

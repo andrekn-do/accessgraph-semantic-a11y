@@ -116,6 +116,12 @@ export function DetailsPage({
               const errorId = `${fieldId}-error`;
               const hasFieldError = hasSubmitted && Boolean(errors[field.name]);
               const fieldSubject = getBookingSubjectByTestId(field.testId);
+              const labelText = getBookingEffect(
+                benchmarkEffects,
+                fieldSubject?.id,
+                "labelText",
+                field.label,
+              );
               const validationMessage = getBookingEffect(
                 benchmarkEffects,
                 fieldSubject?.id,
@@ -126,7 +132,7 @@ export function DetailsPage({
               return (
                 <div className="form-field" key={field.name}>
                   <label htmlFor={fieldId}>
-                    <span>{field.label}</span>
+                    <span>{labelText}</span>
                     {field.required ? (
                       <span className="required-marker">Required</span>
                     ) : (
