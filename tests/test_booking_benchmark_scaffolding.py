@@ -52,12 +52,13 @@ def test_booking_production_catalogues_contain_implemented_profiles():
       "booking-bs-sem-151",
       "booking-bs-sem-152",
       "booking-bs-sem-153",
+      "booking-bs-sem-154",
     ],
     "cleanProfile": "booking-clean",
-    "effectCount": 18,
-    "mutationProfileCount": 18,
-    "profileCount": 19,
-    "seedCount": 18,
+    "effectCount": 19,
+    "mutationProfileCount": 19,
+    "profileCount": 20,
+    "seedCount": 19,
   }
 
 
@@ -308,6 +309,19 @@ def test_booking_bs_sem_153_profile_targets_only_full_name_autocomplete():
   }
 
 
+def test_booking_bs_sem_154_profile_targets_only_full_name_autocomplete():
+  runtime = _scaffolding_runtime()
+
+  assert runtime["bsSem154"] == {
+    "effects": {
+      "booking.details.fullName": {
+        "autocomplete": "given-name",
+      },
+    },
+    "seedIds": ["bs-sem-154"],
+  }
+
+
 def test_booking_profile_global_resolves_clean_and_rejects_unknown_values():
   configured = _scaffolding_runtime()["configuredGlobal"]
 
@@ -475,6 +489,7 @@ def _scaffolding_runtime() -> dict[str, object]:
       BOOKING_BS_SEM_151_PROFILE,
       BOOKING_BS_SEM_152_PROFILE,
       BOOKING_BS_SEM_153_PROFILE,
+      BOOKING_BS_SEM_154_PROFILE,
       BOOKING_CLEAN_PROFILE,
       BOOKING_PROFILE_GLOBAL,
       BOOKING_PROFILES,
@@ -623,6 +638,7 @@ def _scaffolding_runtime() -> dict[str, object]:
           BOOKING_BS_SEM_151_PROFILE,
           BOOKING_BS_SEM_152_PROFILE,
           BOOKING_BS_SEM_153_PROFILE,
+          BOOKING_BS_SEM_154_PROFILE,
         ],
         cleanProfile: BOOKING_CLEAN_PROFILE,
         profileCount: Object.keys(BOOKING_PROFILES).length,
@@ -650,6 +666,7 @@ def _scaffolding_runtime() -> dict[str, object]:
       bsSem151: resolveProduction(BOOKING_BS_SEM_151_PROFILE),
       bsSem152: resolveProduction(BOOKING_BS_SEM_152_PROFILE),
       bsSem153: resolveProduction(BOOKING_BS_SEM_153_PROFILE),
+      bsSem154: resolveProduction(BOOKING_BS_SEM_154_PROFILE),
       baseline: {
         undefined: resolveProduction(undefined),
         null: resolveProduction(null),

@@ -114,6 +114,12 @@ export const BOOKING_EFFECTS = Object.freeze([
     property: "autocomplete",
     value: "organization-title",
   }),
+  Object.freeze({
+    seedId: BOOKING_BENCHMARK_SEEDS.fullNameAutocompleteGivenName,
+    subjectId: BOOKING_SUBJECTS.details.fullName.id,
+    property: "autocomplete",
+    value: "given-name",
+  }),
 ]);
 
 export function resolveBookingEffects(

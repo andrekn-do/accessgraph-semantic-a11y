@@ -4159,3 +4159,211 @@ def test_bs_sem_153_full_name_autocomplete_changes_to_organization_title_only(
         )
 
   _run_async(booking_browser, verify())
+
+
+def test_bs_sem_154_full_name_autocomplete_changes_to_given_name_only(
+  booking_spa,
+  booking_browser,
+  tmp_path,
+):
+  async def verify():
+    _, browser = booking_browser
+    snapshots = {}
+    candidate_ids = {}
+    cases = (
+      ("clean", BOOKING_CLEAN_PROFILE, "name", "full name", 0),
+      ("seeded", "booking-bs-sem-154", "given-name", "given name", 1),
+    )
+
+    for (
+      label,
+      profile,
+      expected_autocomplete,
+      expected_recognized_purpose,
+      expected_recovered,
+    ) in cases:
+      run_dir = tmp_path / label
+      async with open_booking_run(
+        browser,
+        base_url=booking_spa.base_url,
+        profile=profile,
+        target_state="details",
+      ) as run:
+        full_name = run.page.locator("input#details-fullName")
+        full_name_label = run.page.locator('label[for="details-fullName"]')
+        email = run.page.locator("input#details-email")
+        phone = run.page.locator("input#details-phone")
+        submit = run.page.locator('[data-testid="details-submit"]')
+
+        assert urlsplit(run.page.url).path == "/details"
+        assert await run.page.title() == (
+          "Booking details | Booking Scheduler Benchmark"
+        )
+        assert await full_name_label.locator("span").all_inner_texts() == [
+          "Full name",
+          "REQUIRED",
+        ]
+        assert await full_name.get_attribute("id") == "details-fullName"
+        assert await full_name.get_attribute("name") == "fullName"
+        assert await full_name.get_attribute("type") == "text"
+        assert await full_name.get_attribute("autocomplete") == (
+          expected_autocomplete
+        )
+        assert await full_name.get_attribute("aria-label") is None
+        assert await full_name.get_attribute("aria-labelledby") is None
+        assert await full_name.get_attribute("aria-describedby") is None
+        assert await full_name.evaluate("element => element.required") is True
+        assert await full_name.input_value() == ""
+        assert await email.get_attribute("autocomplete") == "email"
+        assert await phone.get_attribute("autocomplete") == "tel"
+
+        snapshots[label] = {
+          "html": await full_name.evaluate("element => element.outerHTML"),
+          "aria": await full_name.aria_snapshot(),
+        }
+        assert snapshots[label]["aria"] == '- textbox "Full name Required"'
+
+        recorder = FocusedRunRecorder(
+          run_dir=run_dir,
+          app_name="booking-scheduler",
+          benchmark_name=f"booking-bs-sem-154-{label}",
+          source_script="tests/test_booking_accessgraph_integration.py",
+        )
+        record = await recorder.capture_page_state(
+          run.page,
+          FocusedStateSpec(
+            benchmark_state_id="BS-S003",
+            focused_state_name="details-full-name-autocomplete-given-name",
+            action_path=[
+              "select Consultation",
+              "select June 16 at 09:00",
+              "open Booking details",
+            ],
+            key_validated_selectors=[
+              '[data-testid="route-details"]',
+              '[data-testid="details-form"]',
+              'label[for="details-fullName"]',
+              "input#details-fullName",
+              "input#details-email",
+              "input#details-phone",
+            ],
+          ),
+        )
+        recorder.write_run_artifacts()
+
+        assert record.state_id == "state_0000"
+        assert record.route == "/details"
+
+        await email.fill("jordan.lee@example.test")
+        await phone.fill("555-0134")
+        await submit.click()
+        assert urlsplit(run.page.url).path == "/details"
+        assert await full_name.get_attribute("aria-invalid") == "true"
+        assert await full_name.get_attribute("aria-describedby") == (
+          "details-fullName-error"
+        )
+        assert await run.page.locator(
+          "#details-fullName-error"
+        ).inner_text() == "Full name is required."
+
+        await full_name.fill("Jordan Lee")
+        await submit.click()
+        await run.page.wait_for_url("**/review")
+        assert await run.page.locator(
+          '[data-testid="review-customer-full-name"]'
+        ).inner_text() == "Jordan Lee"
+
+      build = build_semantic_candidates(
+        run_dir,
+        candidate_types=["autocomplete-purpose-mismatch"],
+      )
+      candidates = [
+        json.loads(line)
+        for line in (
+          build.output_dir / "candidates.jsonl"
+        ).read_text(encoding="utf-8").splitlines()
+        if line
+      ]
+      assert len(candidates) == 3
+
+      candidates_by_selector = {
+        item["evidence"]["primary"]["form_control"]["selector"]: item
+        for item in candidates
+      }
+      candidate = candidates_by_selector["input#details-fullName"]
+      control = candidate["evidence"]["primary"]["form_control"]
+      context = candidate["evidence"]["supporting"][
+        "autocomplete_purpose_context_v1"
+      ]
+      candidate_ids[label] = candidate["candidate_id"]
+
+      assert candidate["state_id"] == "state_0000"
+      assert candidate["state_context"]["url"].endswith("/details")
+      assert control["selector"] == "input#details-fullName"
+      assert control["id"] == "details-fullName"
+      assert control["name"] == "fullName"
+      assert control["type"] == "text"
+      assert control["autocomplete"] == expected_autocomplete
+      assert control["required"] is True
+      assert control["has_value"] is False
+      assert control["label"] == "Full nameRequired"
+      assert control["accessible_name"] == "Full nameRequired"
+      assert context["labeling"]["visible_label"] == "Full name REQUIRED"
+      assert context["labeling"]["computed_accessible_name"] == (
+        "Full nameRequired"
+      )
+      assert context["labeling"]["label_sources"][0]["method"] == "for"
+      assert context["field_purpose_evidence"]["name"] == "fullName"
+      assert context["field_purpose_evidence"]["id"] == "details-fullName"
+      assert context["field_purpose_evidence"][
+        "form_step_or_route_context"
+      ]["section_heading"] == "Customer details"
+      assert context["autocomplete_evidence"] == {
+        "raw_value": expected_autocomplete,
+        "tokens": [expected_autocomplete],
+        "section_tokens": [],
+        "context_tokens": [],
+        "purpose_token": expected_autocomplete,
+        "recognized_purpose": expected_recognized_purpose,
+        "token_category": "name",
+        "is_known_token": True,
+        "unknown_tokens": [],
+      }
+      assert candidates_by_selector["input#details-email"]["evidence"][
+        "primary"
+      ]["form_control"]["autocomplete"] == "email"
+      assert candidates_by_selector["input#details-phone"]["evidence"][
+        "primary"
+      ]["form_control"]["autocomplete"] == "tel"
+
+      score = score_seeded_experiment(
+        SeededScorerOptions(
+          run_dir=run_dir,
+          config_id="booking-bs-sem-154",
+          registry_path=REGISTRY,
+          score_run_id=f"bs-sem-154-{label}",
+        )
+      )
+      assert score.summary["counts"]["expected_seeds"] == 1
+      assert score.summary["counts"]["recovered_seeds"] == (
+        expected_recovered
+      )
+      assert score.summary["counts"]["matched_candidates"] == (
+        expected_recovered
+      )
+      matched_candidates = score.summary["results"][0].get(
+        "matched_candidates",
+        [],
+      )
+      assert len(matched_candidates) == expected_recovered
+      if expected_recovered:
+        assert matched_candidates[0]["candidate_id"] == candidate_ids[label]
+
+    assert snapshots["clean"]["aria"] == snapshots["seeded"]["aria"]
+    assert snapshots["seeded"]["html"].replace(
+      'autocomplete="given-name"',
+      'autocomplete="name"',
+    ) == snapshots["clean"]["html"]
+    assert candidate_ids["clean"] != candidate_ids["seeded"]
+
+  _run_async(booking_browser, verify())
