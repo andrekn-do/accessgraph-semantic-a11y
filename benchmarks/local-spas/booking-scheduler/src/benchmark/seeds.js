@@ -8,6 +8,7 @@ export const BOOKING_BENCHMARK_SEEDS = Object.freeze({
   reviewServiceHeadingDateAndTime: "bs-sem-118",
   phoneValidationMessageSchedulePrerequisite: "bs-sem-119",
   phoneLabelTextEmail: "bs-sem-129",
+  accessibilityNeedsLabelTextPhone: "bs-sem-130",
   slot1300AriaPressedTrue: "bs-sem-135",
   fullNameValidationMessageEmailRequired: "bs-sem-138",
   emailValidationMessageFormatInvalid: "bs-sem-139",

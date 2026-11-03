@@ -222,6 +222,132 @@
       "validation_approach": "Run focused clean and booking-bs-sem-129 acquisition through the canonical Booking flow to Details, verify only the Phone label text changes from Phone to Email while the Required segment, native association, telephone attributes, validation, values, and submission remain unchanged, build form-label-mismatch candidates, and recover only the seeded Phone control through its stable identity, associated label source, and telephone-purpose evidence."
     },
     {
+      "variant_id": "bs-sem-130",
+      "seeded_behavior": "On the Booking Details route, keep the optional Accessibility needs textarea, native label association, accessibility-specific placeholder and description, value handling, submission, and navigation unchanged, but change only its native label text from Accessibility needs to Phone while retaining the Optional marker.",
+      "expected_candidate": {
+        "candidate_type": "form-label-mismatch",
+        "selection_reason": "form_control_with_label_and_context_evidence",
+        "type": "form-label-mismatch",
+        "selector_hint": "textarea#details-accessibilityNeeds",
+        "label": "Phone Optional"
+      },
+      "baseline_behavior": "On the Booking Details route, the optional Accessibility needs textarea is natively labelled Accessibility needs Optional and is described by accessibility-specific instructions and a matching placeholder.",
+      "risk_subjectivity": "low",
+      "profile": "booking-bs-sem-130",
+      "expected_human_judgment": "violation",
+      "graph_context_needed": "not_required",
+      "expected_evidence": {
+        "bucket": "form_controls",
+        "selector_hint": "textarea#details-accessibilityNeeds",
+        "control": {
+          "id": "details-accessibilityNeeds",
+          "name": "accessibilityNeeds"
+        },
+        "attributes": {
+          "tag": "textarea",
+          "required": false,
+          "aria_describedby": "details-accessibilityNeeds-hint",
+          "placeholder": "Accessibility needs, preparation notes, or special requests",
+          "accessible_name": "PhoneOptional",
+          "label": "PhoneOptional"
+        },
+        "primary_evidence_key": "form_control",
+        "candidate_evidence": {
+          "primary": {
+            "form_control": {
+              "selector": "textarea#details-accessibilityNeeds",
+              "tag": "textarea",
+              "name": "accessibilityNeeds",
+              "id": "details-accessibilityNeeds",
+              "placeholder": "Accessibility needs, preparation notes, or special requests",
+              "required": false,
+              "aria_describedby": "details-accessibilityNeeds-hint",
+              "accessible_name": "PhoneOptional",
+              "label": "PhoneOptional"
+            }
+          },
+          "supporting": {
+            "form_label_context_v1": {
+              "schema_version": "form_label_context_v1",
+              "control": {
+                "selector": "textarea#details-accessibilityNeeds",
+                "tag": "textarea",
+                "name": "accessibilityNeeds",
+                "id": "details-accessibilityNeeds",
+                "placeholder": "Accessibility needs, preparation notes, or special requests",
+                "required": false
+              },
+              "labeling": {
+                "visible_label": "Phone OPTIONAL",
+                "computed_accessible_name": "PhoneOptional",
+                "label_sources": [
+                  {
+                    "relationship_type": "labels",
+                    "method": "for",
+                    "text_segments": [
+                      "Phone",
+                      "Optional"
+                    ]
+                  }
+                ],
+                "visible_label_in_accessible_name": true
+              },
+              "field_purpose_evidence": {
+                "name": "accessibilityNeeds",
+                "id": "details-accessibilityNeeds",
+                "placeholder": "Accessibility needs, preparation notes, or special requests",
+                "descriptions": [
+                  {
+                    "selector": "p#details-accessibilityNeeds-hint",
+                    "text": "Share accessibility needs, preparation notes, or special requests for this appointment.",
+                    "relationship_type": "describes",
+                    "method": "aria-describedby"
+                  }
+                ],
+                "form_step_or_route_context": {
+                  "route": "/details"
+                }
+              }
+            }
+          }
+        },
+        "context": {
+          "route": "/details",
+          "document_title": "Booking details | Booking Scheduler Benchmark",
+          "form_context": "Customer details form with distinct Phone and Accessibility needs controls.",
+          "purpose_evidence": "The target remains the optional accessibilityNeeds textarea with its accessibility-specific placeholder and associated helper description while its natively associated visible label and computed accessible name say Phone Optional; the separate genuine Phone input remains present."
+        }
+      },
+      "app": "booking-scheduler",
+      "workflow_state": "BS-S003 /details Booking details",
+      "mutation_targets": [
+        {
+          "subject": "booking.details.accessibilityNeeds",
+          "mutation_property": "labelText"
+        }
+      ],
+      "candidate_type": "form-label-mismatch",
+      "expected_state": {
+        "benchmark_state_ids": [
+          "BS-S003"
+        ],
+        "routes": [
+          "/details"
+        ]
+      },
+      "wcag_wai_basis": [
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/headings-and-labels",
+          "criterion": "2.4.6 Headings and Labels"
+        },
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships",
+          "criterion": "1.3.1 Info and Relationships"
+        }
+      ],
+      "validation_approach": "Run focused clean and booking-bs-sem-130 acquisition through the canonical Booking flow to Details, verify only the Accessibility needs label text changes to Phone while the Optional segment, native association, accessibility-specific placeholder and description, value storage, submission, and navigation remain unchanged, build form-label-mismatch candidates, and recover only the seeded textarea through its stable identity, associated label source, and accessibility-purpose evidence."
+    },
+    {
       "variant_id": "co-sem-086",
       "seeded_behavior": "On the Payment route, keep the Card number and Security code controls in place with unchanged ids, names, input modes, autocomplete values, validation, and focus order, but swap their visible label text so Card number is labelled Security code and Security code is labelled Card number.",
       "expected_candidate": {

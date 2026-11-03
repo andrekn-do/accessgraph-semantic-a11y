@@ -61,6 +61,12 @@ export const BOOKING_EFFECTS = Object.freeze([
     value: "Email",
   }),
   Object.freeze({
+    seedId: BOOKING_BENCHMARK_SEEDS.accessibilityNeedsLabelTextPhone,
+    subjectId: BOOKING_SUBJECTS.details.accessibilityNeeds.id,
+    property: "labelText",
+    value: "Phone",
+  }),
+  Object.freeze({
     seedId: BOOKING_BENCHMARK_SEEDS.slot1300AriaPressedTrue,
     subjectId: BOOKING_SUBJECTS.schedule.slot1300.id,
     property: "ariaPressed",

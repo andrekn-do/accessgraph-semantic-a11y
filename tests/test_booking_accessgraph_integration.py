@@ -2994,3 +2994,225 @@ def test_bs_sem_129_phone_native_label_changes_to_email_with_telephone_purpose_p
         )
 
   _run_async(booking_browser, verify())
+
+
+def test_bs_sem_130_accessibility_needs_native_label_changes_to_phone_with_purpose_preserved(
+  booking_spa,
+  booking_browser,
+  tmp_path,
+):
+  async def verify():
+    _, browser = booking_browser
+    cases = (
+      ("clean", BOOKING_CLEAN_PROFILE, "Accessibility needs", 0),
+      ("seeded", "booking-bs-sem-130", "Phone", 1),
+    )
+
+    for label, profile, expected_label_text, expected_recovered in cases:
+      run_dir = tmp_path / label
+      async with open_booking_run(
+        browser,
+        base_url=booking_spa.base_url,
+        profile=profile,
+        target_state="details",
+      ) as run:
+        full_name = run.page.locator('[data-testid="details-full-name"]')
+        email = run.page.locator('[data-testid="details-email"]')
+        phone = run.page.locator('[data-testid="details-phone"]')
+        accessibility_needs = run.page.locator(
+          '[data-testid="details-accessibility-needs"]'
+        )
+        accessibility_label = run.page.locator(
+          'label[for="details-accessibilityNeeds"]'
+        )
+        submit = run.page.locator('[data-testid="details-submit"]')
+
+        assert urlsplit(run.page.url).path == "/details"
+        assert await run.page.title() == (
+          "Booking details | Booking Scheduler Benchmark"
+        )
+        assert await accessibility_label.locator("span").all_inner_texts() == [
+          expected_label_text,
+          "OPTIONAL",
+        ]
+        assert await accessibility_needs.get_attribute("id") == (
+          "details-accessibilityNeeds"
+        )
+        assert await accessibility_needs.get_attribute("name") == (
+          "accessibilityNeeds"
+        )
+        assert await accessibility_needs.get_attribute("rows") == "4"
+        assert await accessibility_needs.get_attribute("placeholder") == (
+          "Accessibility needs, preparation notes, or special requests"
+        )
+        assert await accessibility_needs.get_attribute("aria-describedby") == (
+          "details-accessibilityNeeds-hint"
+        )
+        assert await accessibility_needs.get_attribute("aria-label") is None
+        assert await accessibility_needs.get_attribute("aria-labelledby") is None
+        assert await accessibility_needs.evaluate(
+          "element => element.required"
+        ) is False
+        assert await accessibility_needs.input_value() == ""
+        assert await accessibility_needs.aria_snapshot() == (
+          f'- textbox "{expected_label_text} Optional":\n'
+          "  - /placeholder: Accessibility needs, preparation notes, or special requests"
+        )
+        assert await run.page.locator(
+          '#details-accessibilityNeeds-hint'
+        ).inner_text() == (
+          "Share accessibility needs, preparation notes, or special requests "
+          "for this appointment."
+        )
+        assert await run.page.locator(
+          'label[for="details-phone"] span:first-child'
+        ).inner_text() == "Phone"
+        assert await phone.aria_snapshot() == '- textbox "Phone Required"'
+
+        recorder = FocusedRunRecorder(
+          run_dir=run_dir,
+          app_name="booking-scheduler",
+          benchmark_name=f"booking-bs-sem-130-{label}",
+          source_script="tests/test_booking_accessgraph_integration.py",
+        )
+        record = await recorder.capture_page_state(
+          run.page,
+          FocusedStateSpec(
+            benchmark_state_id="BS-S003",
+            focused_state_name="details-accessibility-needs-label",
+            action_path=[
+              "select Consultation",
+              "select June 16 at 09:00",
+              "open Booking details",
+            ],
+            key_validated_selectors=[
+              '[data-testid="route-details"]',
+              '[data-testid="details-form"]',
+              'label[for="details-accessibilityNeeds"]',
+              "textarea#details-accessibilityNeeds",
+              "p#details-accessibilityNeeds-hint",
+            ],
+          ),
+        )
+        recorder.write_run_artifacts()
+
+        assert record.state_id == "state_0000"
+        assert record.route == "/details"
+
+        accessibility_value = "Please allow extra time for mobility support."
+        await full_name.fill("Jordan Lee")
+        await email.fill("jordan.lee@example.test")
+        await phone.fill("555-0134")
+        await accessibility_needs.fill(accessibility_value)
+        await submit.click()
+        await run.page.wait_for_url("**/review")
+        assert urlsplit(run.page.url).path == "/review"
+        await run.page.locator('[data-testid="edit-details"]').click()
+        await run.page.wait_for_url("**/details")
+        assert await run.page.locator(
+          '[data-testid="details-accessibility-needs"]'
+        ).input_value() == accessibility_value
+        assert await run.page.locator(
+          '[data-testid="details-phone"]'
+        ).input_value() == "555-0134"
+
+      build = build_semantic_candidates(
+        run_dir,
+        candidate_types=["form-label-mismatch"],
+      )
+      candidates = [
+        json.loads(line)
+        for line in (
+          build.output_dir / "candidates.jsonl"
+        ).read_text(encoding="utf-8").splitlines()
+        if line
+      ]
+      assert len(candidates) == 5
+
+      candidate = next(
+        item
+        for item in candidates
+        if item["evidence"]["primary"]["form_control"]["selector"]
+        == "textarea#details-accessibilityNeeds"
+      )
+      control = candidate["evidence"]["primary"]["form_control"]
+      supporting = candidate["evidence"]["supporting"]
+      label_context = supporting["form_label_context_v1"]
+      expected_compact_label = f"{expected_label_text}Optional"
+      expected_visible_label = f"{expected_label_text} OPTIONAL"
+
+      assert candidate["candidate_type"] == "form-label-mismatch"
+      assert candidate["state_id"] == "state_0000"
+      assert candidate["state_context"]["url"].endswith("/details")
+      assert control["selector"] == "textarea#details-accessibilityNeeds"
+      assert control["id"] == "details-accessibilityNeeds"
+      assert control["name"] == "accessibilityNeeds"
+      assert control["tag"] == "textarea"
+      assert control["type"] == ""
+      assert control["autocomplete"] is None
+      assert control["required"] is False
+      assert control["has_value"] is False
+      assert control["aria_label"] is None
+      assert control["aria_labelledby"] is None
+      assert control["aria_describedby"] == "details-accessibilityNeeds-hint"
+      assert control["placeholder"] == (
+        "Accessibility needs, preparation notes, or special requests"
+      )
+      assert control["label"] == expected_compact_label
+      assert control["accessible_name"] == expected_compact_label
+      assert label_context["control"]["selector"] == (
+        "textarea#details-accessibilityNeeds"
+      )
+      assert label_context["control"]["value_state"] == "empty"
+      assert label_context["labeling"]["visible_label"] == (
+        expected_visible_label
+      )
+      assert label_context["labeling"]["computed_accessible_name"] == (
+        expected_compact_label
+      )
+      label_source = label_context["labeling"]["label_sources"][0]
+      assert label_source["relationship_type"] == "labels"
+      assert label_source["method"] == "for"
+      assert label_source["text"] == expected_visible_label
+      assert label_source["text_segments"] == [expected_label_text, "Optional"]
+      purpose = label_context["field_purpose_evidence"]
+      assert purpose["name"] == "accessibilityNeeds"
+      assert purpose["id"] == "details-accessibilityNeeds"
+      assert purpose["placeholder"] == (
+        "Accessibility needs, preparation notes, or special requests"
+      )
+      assert purpose["form_step_or_route_context"]["route"] == "/details"
+      description = purpose["descriptions"][0]
+      assert description["selector"] == "p#details-accessibilityNeeds-hint"
+      assert description["relationship_type"] == "describes"
+      assert description["method"] == "aria-describedby"
+      assert description["text"] == (
+        "Share accessibility needs, preparation notes, or special requests "
+        "for this appointment."
+      )
+      assert supporting["parent_form"]["selector"] == "form:nth-of-type(1)"
+
+      score = score_seeded_experiment(
+        SeededScorerOptions(
+          run_dir=run_dir,
+          config_id="booking-bs-sem-130",
+          registry_path=REGISTRY,
+          score_run_id=f"bs-sem-130-{label}",
+        )
+      )
+      assert score.summary["counts"]["expected_seeds"] == 1
+      assert score.summary["counts"]["recovered_seeds"] == expected_recovered
+      assert score.summary["counts"]["matched_candidates"] == (
+        expected_recovered
+      )
+      matched_candidates = score.summary["results"][0].get(
+        "matched_candidates",
+        [],
+      )
+      assert len(matched_candidates) == expected_recovered
+      if expected_recovered:
+        assert matched_candidates[0]["candidate_id"] == (
+          candidate["candidate_id"]
+        )
+
+  _run_async(booking_browser, verify())

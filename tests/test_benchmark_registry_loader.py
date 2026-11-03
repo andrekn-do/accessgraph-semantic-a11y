@@ -16,7 +16,7 @@ EXPECTED_FAMILY_COUNTS = {
   "aria-state-mismatch": 15,
   "button-label-mismatch": 11,
   "error-message-mismatch": 13,
-  "form-label-mismatch": 10,
+  "form-label-mismatch": 11,
   "heading-not-descriptive": 10,
   "image-alt-not-descriptive": 7,
   "landmark-purpose-mismatch": 8,
@@ -39,6 +39,7 @@ EXPECTED_VARIANT_IDS = [
   "bs-sem-118",
   "bs-sem-119",
   "bs-sem-129",
+  "bs-sem-130",
   "bs-sem-135",
   "bs-sem-138",
   "bs-sem-139",
@@ -228,8 +229,8 @@ def test_registry_loader_returns_compatibility_shape():
   ]
   assert registry["schema_version"] == "benchmark-case-registry-v1"
   assert registry["benchmark_generation"] == "controlled-local-spas"
-  assert len(registry["variants"]) == 123
-  assert len(registry["seeded_configurations"]) == 122
+  assert len(registry["variants"]) == 124
+  assert len(registry["seeded_configurations"]) == 123
 
 
 def test_registry_manifest_stores_only_explicit_configuration_exceptions():
@@ -289,7 +290,7 @@ def test_registry_loader_synthesizes_only_ordinary_single_case_configurations():
     if configuration["configuration_id"] not in EXPLICIT_CONFIGURATION_IDS
   ]
 
-  assert len(normal_configurations) == 120
+  assert len(normal_configurations) == 121
   for configuration in normal_configurations:
     seed_ids = configuration["seed_ids"]
     assert len(seed_ids) == 1
@@ -753,6 +754,97 @@ def test_bs_sem_129_uses_phone_identity_and_native_email_label_evidence():
     "name": "phone",
     "id": "details-phone",
     "autocomplete": "tel",
+    "form_step_or_route_context": {"route": "/details"},
+  }
+
+
+def test_bs_sem_130_uses_accessibility_textarea_identity_and_native_phone_label_evidence():
+  registry = load_benchmark_registry(REGISTRY)
+  configurations = {
+    configuration["configuration_id"]: configuration
+    for configuration in registry["seeded_configurations"]
+  }
+  variants = {
+    variant["variant_id"]: variant
+    for variant in registry["variants"]
+  }
+
+  assert configurations["booking-bs-sem-130"] == _normal_configuration(
+    "bs-sem-130",
+    app="booking-scheduler",
+    profile="booking-bs-sem-130",
+  )
+
+  variant = variants["bs-sem-130"]
+  expected_evidence = variant["expected_evidence"]
+  candidate_evidence = expected_evidence["candidate_evidence"]
+  form_label_context = candidate_evidence["supporting"][
+    "form_label_context_v1"
+  ]
+
+  assert variant["profile"] == "booking-bs-sem-130"
+  assert variant["candidate_type"] == "form-label-mismatch"
+  assert variant["graph_context_needed"] == "not_required"
+  assert variant["expected_state"] == {
+    "benchmark_state_ids": ["BS-S003"],
+    "routes": ["/details"],
+  }
+  assert variant["mutation_targets"] == [
+    {
+      "mutation_property": "labelText",
+      "subject": "booking.details.accessibilityNeeds",
+    }
+  ]
+  assert expected_evidence["control"] == {
+    "id": "details-accessibilityNeeds",
+    "name": "accessibilityNeeds",
+  }
+  assert expected_evidence["attributes"] == {
+    "tag": "textarea",
+    "required": False,
+    "aria_describedby": "details-accessibilityNeeds-hint",
+    "placeholder": "Accessibility needs, preparation notes, or special requests",
+    "accessible_name": "PhoneOptional",
+    "label": "PhoneOptional",
+  }
+  assert candidate_evidence["primary"]["form_control"] == {
+    "selector": "textarea#details-accessibilityNeeds",
+    "tag": "textarea",
+    "name": "accessibilityNeeds",
+    "id": "details-accessibilityNeeds",
+    "placeholder": "Accessibility needs, preparation notes, or special requests",
+    "required": False,
+    "aria_describedby": "details-accessibilityNeeds-hint",
+    "accessible_name": "PhoneOptional",
+    "label": "PhoneOptional",
+  }
+  assert form_label_context["labeling"] == {
+    "visible_label": "Phone OPTIONAL",
+    "computed_accessible_name": "PhoneOptional",
+    "label_sources": [
+      {
+        "relationship_type": "labels",
+        "method": "for",
+        "text_segments": ["Phone", "Optional"],
+      }
+    ],
+    "visible_label_in_accessible_name": True,
+  }
+  assert form_label_context["field_purpose_evidence"] == {
+    "name": "accessibilityNeeds",
+    "id": "details-accessibilityNeeds",
+    "placeholder": "Accessibility needs, preparation notes, or special requests",
+    "descriptions": [
+      {
+        "selector": "p#details-accessibilityNeeds-hint",
+        "text": (
+          "Share accessibility needs, preparation notes, or special requests "
+          "for this appointment."
+        ),
+        "relationship_type": "describes",
+        "method": "aria-describedby",
+      }
+    ],
     "form_step_or_route_context": {"route": "/details"},
   }
 
@@ -1408,8 +1500,8 @@ def test_registry_loader_is_independent_of_current_working_directory(tmp_path, m
 
   registry = load_benchmark_registry(REGISTRY)
 
-  assert len(registry["variants"]) == 123
-  assert len(registry["seeded_configurations"]) == 122
+  assert len(registry["variants"]) == 124
+  assert len(registry["seeded_configurations"]) == 123
 
 
 def test_registry_loader_rejects_family_candidate_type_mismatch(tmp_path):
