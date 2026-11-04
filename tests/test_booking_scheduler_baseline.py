@@ -16,6 +16,34 @@ BOOKING_DIR = REPO_ROOT / "benchmarks" / "local-spas" / "booking-scheduler"
 VIEWPORT = {"width": 1280, "height": 800}
 PROVIDER_NAME = "Harbor Point Clinic"
 PROVIDER_LOCATION = "24 Cedar Lane, Northbridge"
+BLOCKED_RUNTIME_MUTATION_TOKENS = (
+  "bs-sem-",
+  "co-sem-",
+  "tm-sem-",
+  "semanticVariants",
+  "activeSemanticSeeds",
+  "semanticSeed",
+)
+
+
+def _booking_runtime_source_files(src_dir: Path) -> list[Path]:
+  benchmark_dir = src_dir / "benchmark"
+  source_files = list(src_dir.rglob("*.js"))
+  source_files.extend(src_dir.rglob("*.jsx"))
+  return sorted(
+    path
+    for path in source_files
+    if benchmark_dir not in path.parents
+  )
+
+
+def _assert_no_case_specific_runtime_mutations(source_files: list[Path]) -> None:
+  for path in source_files:
+    source_text = path.read_text(encoding="utf-8")
+    for token in BLOCKED_RUNTIME_MUTATION_TOKENS:
+      assert token not in source_text, (
+        f"Blocked token {token!r} found in runtime source {path}"
+      )
 
 
 def _find_free_port() -> int:
@@ -934,28 +962,61 @@ def test_booking_confirmation_help_links_preserve_confirmed_snapshot():
 
 
 def test_booking_runtime_scaffolding_has_no_production_mutations():
-  source_files = list((BOOKING_DIR / "src").rglob("*.js"))
-  source_files.extend((BOOKING_DIR / "src").rglob("*.jsx"))
-  source_text = "\n".join(path.read_text(encoding="utf-8") for path in source_files)
-
-  blocked_tokens = (
-    "bs-sem-",
-    "co-sem-",
-    "tm-sem-",
-    "semanticVariants",
-    "activeSemanticSeeds",
-    "semanticSeed",
-  )
-  for token in blocked_tokens:
-    assert token not in source_text
-
+  src_dir = BOOKING_DIR / "src"
   benchmark_dir = BOOKING_DIR / "src" / "benchmark"
+  runtime_source_files = _booking_runtime_source_files(src_dir)
+  _assert_no_case_specific_runtime_mutations(runtime_source_files)
+
+  runtime_paths = {
+    path.relative_to(src_dir).as_posix()
+    for path in runtime_source_files
+  }
+  assert "App.jsx" in runtime_paths
+  assert "components/DetailsPage.jsx" in runtime_paths
+  assert "components/ReviewPage.jsx" in runtime_paths
+  assert not any(path.startswith("benchmark/") for path in runtime_paths)
+
   assert {path.name for path in benchmark_dir.glob("*.js")} == {
     "effects.js",
     "profiles.js",
     "seeds.js",
     "subjects.js",
   }
-  assert "__ACCESSGRAPH_BOOKING_PROFILE__" in source_text
-  assert "booking-clean" in source_text
+  benchmark_source_text = "\n".join(
+    path.read_text(encoding="utf-8")
+    for path in benchmark_dir.glob("*.js")
+  )
+  assert "bs-sem-" in benchmark_source_text
+  assert "__ACCESSGRAPH_BOOKING_PROFILE__" in benchmark_source_text
+  assert "booking-clean" in benchmark_source_text
   assert not (BOOKING_DIR / "src" / "utils" / "semanticVariants.js").exists()
+
+
+def test_booking_runtime_guard_rejects_case_specific_component_branch(tmp_path):
+  src_dir = tmp_path / "src"
+  benchmark_dir = src_dir / "benchmark"
+  component_dir = src_dir / "components"
+  benchmark_dir.mkdir(parents=True)
+  component_dir.mkdir()
+
+  (benchmark_dir / "profiles.js").write_text(
+    'export const profile = "booking-bs-sem-999";\n',
+    encoding="utf-8",
+  )
+  (src_dir / "App.jsx").write_text(
+    'export default function App() { return null; }\n',
+    encoding="utf-8",
+  )
+  component_path = component_dir / "Example.jsx"
+  component_path.write_text(
+    'if (profile === "booking-bs-sem-999") { return null; }\n',
+    encoding="utf-8",
+  )
+
+  runtime_source_files = _booking_runtime_source_files(src_dir)
+  assert benchmark_dir / "profiles.js" not in runtime_source_files
+  assert src_dir / "App.jsx" in runtime_source_files
+  assert component_path in runtime_source_files
+
+  with pytest.raises(AssertionError, match="bs-sem-"):
+    _assert_no_case_specific_runtime_mutations(runtime_source_files)
