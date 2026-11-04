@@ -89,6 +89,49 @@ def _read_json(path: Path):
   return json.loads(path.read_text(encoding="utf-8"))
 
 
+def _build_booking_candidates(run_dir: Path, candidate_type: str) -> list[dict]:
+  build = build_semantic_candidates(
+    run_dir,
+    candidate_types=[candidate_type],
+  )
+  return [
+    json.loads(line)
+    for line in (
+      build.output_dir / "candidates.jsonl"
+    ).read_text(encoding="utf-8").splitlines()
+    if line
+  ]
+
+
+def _score_booking_recovery(
+  run_dir: Path,
+  *,
+  config_id: str,
+  score_run_id: str,
+  expected_recovered: int,
+  expected_matched_entries: int,
+):
+  score = score_seeded_experiment(
+    SeededScorerOptions(
+      run_dir=run_dir,
+      config_id=config_id,
+      registry_path=REGISTRY,
+      score_run_id=score_run_id,
+    )
+  )
+  assert score.summary["counts"]["expected_seeds"] == 1
+  assert score.summary["counts"]["recovered_seeds"] == expected_recovered
+  assert score.summary["counts"]["matched_candidates"] == (
+    expected_matched_entries
+  )
+  matched_candidates = score.summary["results"][0].get(
+    "matched_candidates",
+    [],
+  )
+  assert len(matched_candidates) == expected_matched_entries
+  return score, matched_candidates
+
+
 def _json_keys(value) -> set[str]:
   if isinstance(value, dict):
     keys = {str(key).casefold() for key in value}
@@ -352,17 +395,10 @@ def test_bs_sem_159_help_page_declares_wrong_document_language(
       assert "Help & policies" in page_evidence["body_text_sample"]
       assert "Cancellation policy" in page_evidence["body_text_sample"]
 
-      build = build_semantic_candidates(
+      candidates = _build_booking_candidates(
         run_dir,
-        candidate_types=["lang-mismatch"],
+        "lang-mismatch",
       )
-      candidates = [
-        json.loads(line)
-        for line in (
-          build.output_dir / "candidates.jsonl"
-        ).read_text(encoding="utf-8").splitlines()
-        if line
-      ]
       assert len(candidates) == 1
       candidate = candidates[0]
       page = candidate["evidence"]["primary"]["page"]
@@ -383,20 +419,13 @@ def test_bs_sem_159_help_page_declares_wrong_document_language(
       assert "seed" not in json.dumps(candidate).casefold()
       assert "profile" not in json.dumps(candidate).casefold()
 
-      score = score_seeded_experiment(
-        SeededScorerOptions(
-          run_dir=run_dir,
-          config_id="booking-bs-sem-159",
-          registry_path=REGISTRY,
-          score_run_id=f"bs-sem-159-{label}",
-        )
+      _score_booking_recovery(
+        run_dir,
+        config_id="booking-bs-sem-159",
+        score_run_id=f"bs-sem-159-{label}",
+        expected_recovered=expected_recovered,
+        expected_matched_entries=expected_recovered,
       )
-      assert score.summary["counts"]["expected_seeds"] == 1
-      assert score.summary["counts"]["recovered_seeds"] == expected_recovered
-      assert score.summary["counts"]["matched_candidates"] == expected_recovered
-      assert len(
-        score.summary["results"][0].get("matched_candidates", [])
-      ) == expected_recovered
 
     assert snapshots["clean"]["aria"] == snapshots["seeded"]["aria"]
     assert snapshots["clean"]["text"] == snapshots["seeded"]["text"]
@@ -1801,17 +1830,10 @@ def test_bs_sem_135_unselected_slot_exposes_only_seeded_true_state(
           '[data-testid="summary-slot"]'
         ).inner_text() == "13:00"
 
-      build = build_semantic_candidates(
+      candidates = _build_booking_candidates(
         run_dir,
-        candidate_types=["aria-state-mismatch"],
+        "aria-state-mismatch",
       )
-      candidates = [
-        json.loads(line)
-        for line in (
-          build.output_dir / "candidates.jsonl"
-        ).read_text(encoding="utf-8").splitlines()
-        if line
-      ]
       target_candidates = [
         candidate
         for candidate in candidates
@@ -1852,24 +1874,13 @@ def test_bs_sem_135_unselected_slot_exposes_only_seeded_true_state(
           "dom_snippets"
         ][0]["html"]
 
-      score = score_seeded_experiment(
-        SeededScorerOptions(
-          run_dir=run_dir,
-          config_id="booking-bs-sem-135",
-          registry_path=REGISTRY,
-          score_run_id=f"bs-sem-135-{label}",
-        )
+      _, matched_candidates = _score_booking_recovery(
+        run_dir,
+        config_id="booking-bs-sem-135",
+        score_run_id=f"bs-sem-135-{label}",
+        expected_recovered=expected_recovered,
+        expected_matched_entries=expected_recovered,
       )
-      assert score.summary["counts"]["expected_seeds"] == 1
-      assert score.summary["counts"]["recovered_seeds"] == expected_recovered
-      assert score.summary["counts"]["matched_candidates"] == (
-        expected_recovered
-      )
-      matched_candidates = score.summary["results"][0].get(
-        "matched_candidates",
-        [],
-      )
-      assert len(matched_candidates) == expected_recovered
       if expected_recovered:
         assert matched_candidates[0]["candidate_id"] == (
           target_candidates[0]["candidate_id"]
@@ -2447,17 +2458,10 @@ def test_bs_sem_138_full_name_required_error_uses_associated_message_evidence(
           '[data-testid="review-customer-phone"]'
         ).inner_text() == "555-0134"
 
-      build = build_semantic_candidates(
+      candidates = _build_booking_candidates(
         run_dir,
-        candidate_types=["error-message-mismatch"],
+        "error-message-mismatch",
       )
-      candidates = [
-        json.loads(line)
-        for line in (
-          build.output_dir / "candidates.jsonl"
-        ).read_text(encoding="utf-8").splitlines()
-        if line
-      ]
       assert len(candidates) == 1
 
       candidate = candidates[0]
@@ -2498,22 +2502,12 @@ def test_bs_sem_138_full_name_required_error_uses_associated_message_evidence(
       assert error_context["associated_error_messages"] == [error_message]
       assert supporting["parent_form"]["selector"] == "form:nth-of-type(1)"
 
-      score = score_seeded_experiment(
-        SeededScorerOptions(
-          run_dir=run_dir,
-          config_id="booking-bs-sem-138",
-          registry_path=REGISTRY,
-          score_run_id=f"bs-sem-138-{label}",
-        )
-      )
-      assert score.summary["counts"]["expected_seeds"] == 1
-      assert score.summary["counts"]["recovered_seeds"] == expected_recovered
-      assert score.summary["counts"]["matched_candidates"] == (
-        2 if expected_recovered else 0
-      )
-      matched_candidates = score.summary["results"][0].get(
-        "matched_candidates",
-        [],
+      _, matched_candidates = _score_booking_recovery(
+        run_dir,
+        config_id="booking-bs-sem-138",
+        score_run_id=f"bs-sem-138-{label}",
+        expected_recovered=expected_recovered,
+        expected_matched_entries=(2 if expected_recovered else 0),
       )
       matched_candidate_ids = {
         match["candidate_id"]
@@ -2664,17 +2658,10 @@ def test_bs_sem_139_empty_email_required_error_uses_associated_format_message_ev
           '[data-testid="review-customer-phone"]'
         ).inner_text() == "555-0134"
 
-      build = build_semantic_candidates(
+      candidates = _build_booking_candidates(
         run_dir,
-        candidate_types=["error-message-mismatch"],
+        "error-message-mismatch",
       )
-      candidates = [
-        json.loads(line)
-        for line in (
-          build.output_dir / "candidates.jsonl"
-        ).read_text(encoding="utf-8").splitlines()
-        if line
-      ]
       assert len(candidates) == 1
 
       candidate = candidates[0]
@@ -2721,22 +2708,12 @@ def test_bs_sem_139_empty_email_required_error_uses_associated_format_message_ev
       assert error_context["associated_error_messages"] == [error_message]
       assert supporting["parent_form"]["selector"] == "form:nth-of-type(1)"
 
-      score = score_seeded_experiment(
-        SeededScorerOptions(
-          run_dir=run_dir,
-          config_id="booking-bs-sem-139",
-          registry_path=REGISTRY,
-          score_run_id=f"bs-sem-139-{label}",
-        )
-      )
-      assert score.summary["counts"]["expected_seeds"] == 1
-      assert score.summary["counts"]["recovered_seeds"] == expected_recovered
-      assert score.summary["counts"]["matched_candidates"] == (
-        2 if expected_recovered else 0
-      )
-      matched_candidates = score.summary["results"][0].get(
-        "matched_candidates",
-        [],
+      _, matched_candidates = _score_booking_recovery(
+        run_dir,
+        config_id="booking-bs-sem-139",
+        score_run_id=f"bs-sem-139-{label}",
+        expected_recovered=expected_recovered,
+        expected_matched_entries=(2 if expected_recovered else 0),
       )
       matched_candidate_ids = {
         match["candidate_id"]
@@ -2895,17 +2872,10 @@ def test_bs_sem_140_empty_phone_required_error_uses_associated_optional_message_
           '[data-testid="review-customer-phone"]'
         ).inner_text() == "555-0134"
 
-      build = build_semantic_candidates(
+      candidates = _build_booking_candidates(
         run_dir,
-        candidate_types=["error-message-mismatch"],
+        "error-message-mismatch",
       )
-      candidates = [
-        json.loads(line)
-        for line in (
-          build.output_dir / "candidates.jsonl"
-        ).read_text(encoding="utf-8").splitlines()
-        if line
-      ]
       assert len(candidates) == 1
 
       candidate = candidates[0]
@@ -2952,22 +2922,12 @@ def test_bs_sem_140_empty_phone_required_error_uses_associated_optional_message_
       assert error_context["associated_error_messages"] == [error_message]
       assert supporting["parent_form"]["selector"] == "form:nth-of-type(1)"
 
-      score = score_seeded_experiment(
-        SeededScorerOptions(
-          run_dir=run_dir,
-          config_id="booking-bs-sem-140",
-          registry_path=REGISTRY,
-          score_run_id=f"bs-sem-140-{label}",
-        )
-      )
-      assert score.summary["counts"]["expected_seeds"] == 1
-      assert score.summary["counts"]["recovered_seeds"] == expected_recovered
-      assert score.summary["counts"]["matched_candidates"] == (
-        2 if expected_recovered else 0
-      )
-      matched_candidates = score.summary["results"][0].get(
-        "matched_candidates",
-        [],
+      _, matched_candidates = _score_booking_recovery(
+        run_dir,
+        config_id="booking-bs-sem-140",
+        score_run_id=f"bs-sem-140-{label}",
+        expected_recovered=expected_recovered,
+        expected_matched_entries=(2 if expected_recovered else 0),
       )
       matched_candidate_ids = {
         match["candidate_id"]
@@ -3079,17 +3039,10 @@ def test_bs_sem_129_phone_native_label_changes_to_email_with_telephone_purpose_p
           '[data-testid="review-customer-phone"]'
         ).inner_text() == "555-0134"
 
-      build = build_semantic_candidates(
+      candidates = _build_booking_candidates(
         run_dir,
-        candidate_types=["form-label-mismatch"],
+        "form-label-mismatch",
       )
-      candidates = [
-        json.loads(line)
-        for line in (
-          build.output_dir / "candidates.jsonl"
-        ).read_text(encoding="utf-8").splitlines()
-        if line
-      ]
       assert len(candidates) == 5
 
       candidate = next(
@@ -3147,24 +3100,13 @@ def test_bs_sem_129_phone_native_label_changes_to_email_with_telephone_purpose_p
       assert purpose["form_step_or_route_context"]["route"] == "/details"
       assert supporting["parent_form"]["selector"] == "form:nth-of-type(1)"
 
-      score = score_seeded_experiment(
-        SeededScorerOptions(
-          run_dir=run_dir,
-          config_id="booking-bs-sem-129",
-          registry_path=REGISTRY,
-          score_run_id=f"bs-sem-129-{label}",
-        )
+      _, matched_candidates = _score_booking_recovery(
+        run_dir,
+        config_id="booking-bs-sem-129",
+        score_run_id=f"bs-sem-129-{label}",
+        expected_recovered=expected_recovered,
+        expected_matched_entries=expected_recovered,
       )
-      assert score.summary["counts"]["expected_seeds"] == 1
-      assert score.summary["counts"]["recovered_seeds"] == expected_recovered
-      assert score.summary["counts"]["matched_candidates"] == (
-        expected_recovered
-      )
-      matched_candidates = score.summary["results"][0].get(
-        "matched_candidates",
-        [],
-      )
-      assert len(matched_candidates) == expected_recovered
       if expected_recovered:
         assert matched_candidates[0]["candidate_id"] == (
           candidate["candidate_id"]
@@ -3293,17 +3235,10 @@ def test_bs_sem_130_accessibility_needs_native_label_changes_to_phone_with_purpo
           '[data-testid="details-phone"]'
         ).input_value() == "555-0134"
 
-      build = build_semantic_candidates(
+      candidates = _build_booking_candidates(
         run_dir,
-        candidate_types=["form-label-mismatch"],
+        "form-label-mismatch",
       )
-      candidates = [
-        json.loads(line)
-        for line in (
-          build.output_dir / "candidates.jsonl"
-        ).read_text(encoding="utf-8").splitlines()
-        if line
-      ]
       assert len(candidates) == 5
 
       candidate = next(
@@ -3369,24 +3304,13 @@ def test_bs_sem_130_accessibility_needs_native_label_changes_to_phone_with_purpo
       )
       assert supporting["parent_form"]["selector"] == "form:nth-of-type(1)"
 
-      score = score_seeded_experiment(
-        SeededScorerOptions(
-          run_dir=run_dir,
-          config_id="booking-bs-sem-130",
-          registry_path=REGISTRY,
-          score_run_id=f"bs-sem-130-{label}",
-        )
+      _, matched_candidates = _score_booking_recovery(
+        run_dir,
+        config_id="booking-bs-sem-130",
+        score_run_id=f"bs-sem-130-{label}",
+        expected_recovered=expected_recovered,
+        expected_matched_entries=expected_recovered,
       )
-      assert score.summary["counts"]["expected_seeds"] == 1
-      assert score.summary["counts"]["recovered_seeds"] == expected_recovered
-      assert score.summary["counts"]["matched_candidates"] == (
-        expected_recovered
-      )
-      matched_candidates = score.summary["results"][0].get(
-        "matched_candidates",
-        [],
-      )
-      assert len(matched_candidates) == expected_recovered
       if expected_recovered:
         assert matched_candidates[0]["candidate_id"] == (
           candidate["candidate_id"]
@@ -3502,17 +3426,10 @@ def test_bs_sem_128_schedule_date_native_label_changes_to_time_with_date_purpose
           '[data-testid="slot-button-0900"]'
         ).get_attribute("aria-pressed") == "true"
 
-      build = build_semantic_candidates(
+      candidates = _build_booking_candidates(
         run_dir,
-        candidate_types=["form-label-mismatch"],
+        "form-label-mismatch",
       )
-      candidates = [
-        json.loads(line)
-        for line in (
-          build.output_dir / "candidates.jsonl"
-        ).read_text(encoding="utf-8").splitlines()
-        if line
-      ]
       assert len(candidates) == 1
 
       candidate = candidates[0]
@@ -3565,24 +3482,13 @@ def test_bs_sem_128_schedule_date_native_label_changes_to_time_with_date_purpose
         "selector": "h2#schedule-heading",
       }
 
-      score = score_seeded_experiment(
-        SeededScorerOptions(
-          run_dir=run_dir,
-          config_id="booking-bs-sem-128",
-          registry_path=REGISTRY,
-          score_run_id=f"bs-sem-128-{label}",
-        )
+      _, matched_candidates = _score_booking_recovery(
+        run_dir,
+        config_id="booking-bs-sem-128",
+        score_run_id=f"bs-sem-128-{label}",
+        expected_recovered=expected_recovered,
+        expected_matched_entries=expected_recovered,
       )
-      assert score.summary["counts"]["expected_seeds"] == 1
-      assert score.summary["counts"]["recovered_seeds"] == expected_recovered
-      assert score.summary["counts"]["matched_candidates"] == (
-        expected_recovered
-      )
-      matched_candidates = score.summary["results"][0].get(
-        "matched_candidates",
-        [],
-      )
-      assert len(matched_candidates) == expected_recovered
       if expected_recovered:
         assert matched_candidates[0]["candidate_id"] == (
           candidate["candidate_id"]
@@ -3714,17 +3620,10 @@ def test_bs_sem_151_email_autocomplete_changes_to_telephone_purpose_only(
           '[data-testid="review-customer-phone"]'
         ).inner_text() == "555-0134"
 
-      build = build_semantic_candidates(
+      candidates = _build_booking_candidates(
         run_dir,
-        candidate_types=["autocomplete-purpose-mismatch"],
+        "autocomplete-purpose-mismatch",
       )
-      candidates = [
-        json.loads(line)
-        for line in (
-          build.output_dir / "candidates.jsonl"
-        ).read_text(encoding="utf-8").splitlines()
-        if line
-      ]
       assert len(candidates) == 3
 
       candidates_by_selector = {
@@ -3804,26 +3703,13 @@ def test_bs_sem_151_email_autocomplete_changes_to_telephone_purpose_only(
       assert phone_control["label"] == "PhoneRequired"
       assert phone_control["accessible_name"] == "PhoneRequired"
 
-      score = score_seeded_experiment(
-        SeededScorerOptions(
-          run_dir=run_dir,
-          config_id="booking-bs-sem-151",
-          registry_path=REGISTRY,
-          score_run_id=f"bs-sem-151-{label}",
-        )
+      _, matched_candidates = _score_booking_recovery(
+        run_dir,
+        config_id="booking-bs-sem-151",
+        score_run_id=f"bs-sem-151-{label}",
+        expected_recovered=expected_recovered,
+        expected_matched_entries=expected_recovered,
       )
-      assert score.summary["counts"]["expected_seeds"] == 1
-      assert score.summary["counts"]["recovered_seeds"] == (
-        expected_recovered
-      )
-      assert score.summary["counts"]["matched_candidates"] == (
-        expected_recovered
-      )
-      matched_candidates = score.summary["results"][0].get(
-        "matched_candidates",
-        [],
-      )
-      assert len(matched_candidates) == expected_recovered
       if expected_recovered:
         assert matched_candidates[0]["candidate_id"] == (
           candidate["candidate_id"]
@@ -3955,17 +3841,10 @@ def test_bs_sem_152_phone_autocomplete_changes_to_email_purpose_only(
           '[data-testid="review-customer-phone"]'
         ).inner_text() == "555-0134"
 
-      build = build_semantic_candidates(
+      candidates = _build_booking_candidates(
         run_dir,
-        candidate_types=["autocomplete-purpose-mismatch"],
+        "autocomplete-purpose-mismatch",
       )
-      candidates = [
-        json.loads(line)
-        for line in (
-          build.output_dir / "candidates.jsonl"
-        ).read_text(encoding="utf-8").splitlines()
-        if line
-      ]
       assert len(candidates) == 3
 
       candidates_by_selector = {
@@ -4045,26 +3924,13 @@ def test_bs_sem_152_phone_autocomplete_changes_to_email_purpose_only(
       assert email_control["label"] == "EmailRequired"
       assert email_control["accessible_name"] == "EmailRequired"
 
-      score = score_seeded_experiment(
-        SeededScorerOptions(
-          run_dir=run_dir,
-          config_id="booking-bs-sem-152",
-          registry_path=REGISTRY,
-          score_run_id=f"bs-sem-152-{label}",
-        )
+      _, matched_candidates = _score_booking_recovery(
+        run_dir,
+        config_id="booking-bs-sem-152",
+        score_run_id=f"bs-sem-152-{label}",
+        expected_recovered=expected_recovered,
+        expected_matched_entries=expected_recovered,
       )
-      assert score.summary["counts"]["expected_seeds"] == 1
-      assert score.summary["counts"]["recovered_seeds"] == (
-        expected_recovered
-      )
-      assert score.summary["counts"]["matched_candidates"] == (
-        expected_recovered
-      )
-      matched_candidates = score.summary["results"][0].get(
-        "matched_candidates",
-        [],
-      )
-      assert len(matched_candidates) == expected_recovered
       if expected_recovered:
         assert matched_candidates[0]["candidate_id"] == (
           candidate["candidate_id"]
@@ -4218,17 +4084,10 @@ def test_bs_sem_153_full_name_autocomplete_changes_to_organization_title_only(
           '[data-testid="review-customer-phone"]'
         ).inner_text() == "555-0134"
 
-      build = build_semantic_candidates(
+      candidates = _build_booking_candidates(
         run_dir,
-        candidate_types=["autocomplete-purpose-mismatch"],
+        "autocomplete-purpose-mismatch",
       )
-      candidates = [
-        json.loads(line)
-        for line in (
-          build.output_dir / "candidates.jsonl"
-        ).read_text(encoding="utf-8").splitlines()
-        if line
-      ]
       assert len(candidates) == 3
 
       candidates_by_selector = {
@@ -4310,26 +4169,13 @@ def test_bs_sem_153_full_name_autocomplete_changes_to_organization_title_only(
       assert phone_control["label"] == "PhoneRequired"
       assert phone_control["accessible_name"] == "PhoneRequired"
 
-      score = score_seeded_experiment(
-        SeededScorerOptions(
-          run_dir=run_dir,
-          config_id="booking-bs-sem-153",
-          registry_path=REGISTRY,
-          score_run_id=f"bs-sem-153-{label}",
-        )
+      _, matched_candidates = _score_booking_recovery(
+        run_dir,
+        config_id="booking-bs-sem-153",
+        score_run_id=f"bs-sem-153-{label}",
+        expected_recovered=expected_recovered,
+        expected_matched_entries=expected_recovered,
       )
-      assert score.summary["counts"]["expected_seeds"] == 1
-      assert score.summary["counts"]["recovered_seeds"] == (
-        expected_recovered
-      )
-      assert score.summary["counts"]["matched_candidates"] == (
-        expected_recovered
-      )
-      matched_candidates = score.summary["results"][0].get(
-        "matched_candidates",
-        [],
-      )
-      assert len(matched_candidates) == expected_recovered
       if expected_recovered:
         assert matched_candidates[0]["candidate_id"] == (
           candidate["candidate_id"]
@@ -4450,17 +4296,10 @@ def test_bs_sem_154_full_name_autocomplete_changes_to_given_name_only(
           '[data-testid="review-customer-full-name"]'
         ).inner_text() == "Jordan Lee"
 
-      build = build_semantic_candidates(
+      candidates = _build_booking_candidates(
         run_dir,
-        candidate_types=["autocomplete-purpose-mismatch"],
+        "autocomplete-purpose-mismatch",
       )
-      candidates = [
-        json.loads(line)
-        for line in (
-          build.output_dir / "candidates.jsonl"
-        ).read_text(encoding="utf-8").splitlines()
-        if line
-      ]
       assert len(candidates) == 3
 
       candidates_by_selector = {
@@ -4513,26 +4352,13 @@ def test_bs_sem_154_full_name_autocomplete_changes_to_given_name_only(
         "primary"
       ]["form_control"]["autocomplete"] == "tel"
 
-      score = score_seeded_experiment(
-        SeededScorerOptions(
-          run_dir=run_dir,
-          config_id="booking-bs-sem-154",
-          registry_path=REGISTRY,
-          score_run_id=f"bs-sem-154-{label}",
-        )
+      _, matched_candidates = _score_booking_recovery(
+        run_dir,
+        config_id="booking-bs-sem-154",
+        score_run_id=f"bs-sem-154-{label}",
+        expected_recovered=expected_recovered,
+        expected_matched_entries=expected_recovered,
       )
-      assert score.summary["counts"]["expected_seeds"] == 1
-      assert score.summary["counts"]["recovered_seeds"] == (
-        expected_recovered
-      )
-      assert score.summary["counts"]["matched_candidates"] == (
-        expected_recovered
-      )
-      matched_candidates = score.summary["results"][0].get(
-        "matched_candidates",
-        [],
-      )
-      assert len(matched_candidates) == expected_recovered
       if expected_recovered:
         assert matched_candidates[0]["candidate_id"] == candidate_ids[label]
 
@@ -4651,17 +4477,10 @@ def test_bs_sem_155_cancellation_policy_declares_wrong_local_language(
       assert policy_sample["effective_lang"] == (expected_lang or "en")
       assert " ".join(policy_sample["text"].split()) == policy_text
 
-      build = build_semantic_candidates(
+      candidates = _build_booking_candidates(
         run_dir,
-        candidate_types=["language-of-parts-mismatch"],
+        "language-of-parts-mismatch",
       )
-      candidates = [
-        json.loads(line)
-        for line in (
-          build.output_dir / "candidates.jsonl"
-        ).read_text(encoding="utf-8").splitlines()
-        if line
-      ]
       assert len(candidates) == expected_candidates
 
       if candidates:
@@ -4682,24 +4501,13 @@ def test_bs_sem_155_cancellation_policy_declares_wrong_local_language(
           "strongest_marker_language_hint"
         ] == "en"
 
-      score = score_seeded_experiment(
-        SeededScorerOptions(
-          run_dir=run_dir,
-          config_id="booking-bs-sem-155",
-          registry_path=REGISTRY,
-          score_run_id=f"bs-sem-155-{label}",
-        )
+      _score_booking_recovery(
+        run_dir,
+        config_id="booking-bs-sem-155",
+        score_run_id=f"bs-sem-155-{label}",
+        expected_recovered=expected_recovered,
+        expected_matched_entries=expected_recovered,
       )
-      assert score.summary["counts"]["expected_seeds"] == 1
-      assert score.summary["counts"]["recovered_seeds"] == (
-        expected_recovered
-      )
-      assert score.summary["counts"]["matched_candidates"] == (
-        expected_recovered
-      )
-      assert len(
-        score.summary["results"][0].get("matched_candidates", [])
-      ) == expected_recovered
 
     assert snapshots["clean"]["aria"] == snapshots["seeded"]["aria"]
     assert snapshots["seeded"]["html"].replace(
@@ -4828,17 +4636,10 @@ def test_bs_sem_156_confirmation_message_declares_wrong_local_language(
       assert message_sample["effective_lang"] == (expected_lang or "en")
       assert " ".join(message_sample["text"].split()) == message_text
 
-      build = build_semantic_candidates(
+      candidates = _build_booking_candidates(
         run_dir,
-        candidate_types=["language-of-parts-mismatch"],
+        "language-of-parts-mismatch",
       )
-      candidates = [
-        json.loads(line)
-        for line in (
-          build.output_dir / "candidates.jsonl"
-        ).read_text(encoding="utf-8").splitlines()
-        if line
-      ]
       assert len(candidates) == expected_candidates
 
       if candidates:
@@ -4859,24 +4660,13 @@ def test_bs_sem_156_confirmation_message_declares_wrong_local_language(
           "strongest_marker_language_hint"
         ] == "en"
 
-      score = score_seeded_experiment(
-        SeededScorerOptions(
-          run_dir=run_dir,
-          config_id="booking-bs-sem-156",
-          registry_path=REGISTRY,
-          score_run_id=f"bs-sem-156-{label}",
-        )
+      _score_booking_recovery(
+        run_dir,
+        config_id="booking-bs-sem-156",
+        score_run_id=f"bs-sem-156-{label}",
+        expected_recovered=expected_recovered,
+        expected_matched_entries=expected_recovered,
       )
-      assert score.summary["counts"]["expected_seeds"] == 1
-      assert score.summary["counts"]["recovered_seeds"] == (
-        expected_recovered
-      )
-      assert score.summary["counts"]["matched_candidates"] == (
-        expected_recovered
-      )
-      assert len(
-        score.summary["results"][0].get("matched_candidates", [])
-      ) == expected_recovered
 
     assert snapshots["clean"]["aria"] == snapshots["seeded"]["aria"]
     assert snapshots["clean"]["route_aria"] == snapshots["seeded"]["route_aria"]
@@ -5008,17 +4798,10 @@ def test_bs_sem_157_preparation_instructions_declare_wrong_local_language(
         "Preparing for your appointment"
       )
 
-      build = build_semantic_candidates(
+      candidates = _build_booking_candidates(
         run_dir,
-        candidate_types=["language-of-parts-mismatch"],
+        "language-of-parts-mismatch",
       )
-      candidates = [
-        json.loads(line)
-        for line in (
-          build.output_dir / "candidates.jsonl"
-        ).read_text(encoding="utf-8").splitlines()
-        if line
-      ]
       assert len(candidates) == expected_candidates
 
       if candidates:
@@ -5039,24 +4822,13 @@ def test_bs_sem_157_preparation_instructions_declare_wrong_local_language(
           "strongest_marker_language_hint"
         ] == "en"
 
-      score = score_seeded_experiment(
-        SeededScorerOptions(
-          run_dir=run_dir,
-          config_id="booking-bs-sem-157",
-          registry_path=REGISTRY,
-          score_run_id=f"bs-sem-157-{label}",
-        )
+      _score_booking_recovery(
+        run_dir,
+        config_id="booking-bs-sem-157",
+        score_run_id=f"bs-sem-157-{label}",
+        expected_recovered=expected_recovered,
+        expected_matched_entries=expected_recovered,
       )
-      assert score.summary["counts"]["expected_seeds"] == 1
-      assert score.summary["counts"]["recovered_seeds"] == (
-        expected_recovered
-      )
-      assert score.summary["counts"]["matched_candidates"] == (
-        expected_recovered
-      )
-      assert len(
-        score.summary["results"][0].get("matched_candidates", [])
-      ) == expected_recovered
 
     assert snapshots["clean"]["aria"] == snapshots["seeded"]["aria"]
     assert snapshots["clean"]["route_aria"] == snapshots["seeded"]["route_aria"]
@@ -5186,17 +4958,10 @@ def test_bs_sem_158_arrival_instructions_declare_wrong_local_language(
       assert instruction_sample["effective_lang"] == (expected_lang or "en")
       assert instruction_sample["context"]["section_heading"] == "Directions"
 
-      build = build_semantic_candidates(
+      candidates = _build_booking_candidates(
         run_dir,
-        candidate_types=["language-of-parts-mismatch"],
+        "language-of-parts-mismatch",
       )
-      candidates = [
-        json.loads(line)
-        for line in (
-          build.output_dir / "candidates.jsonl"
-        ).read_text(encoding="utf-8").splitlines()
-        if line
-      ]
       assert len(candidates) == expected_candidates
 
       if candidates:
@@ -5220,24 +4985,13 @@ def test_bs_sem_158_arrival_instructions_declare_wrong_local_language(
           "Directions"
         )
 
-      score = score_seeded_experiment(
-        SeededScorerOptions(
-          run_dir=run_dir,
-          config_id="booking-bs-sem-158",
-          registry_path=REGISTRY,
-          score_run_id=f"bs-sem-158-{label}",
-        )
+      _score_booking_recovery(
+        run_dir,
+        config_id="booking-bs-sem-158",
+        score_run_id=f"bs-sem-158-{label}",
+        expected_recovered=expected_recovered,
+        expected_matched_entries=expected_recovered,
       )
-      assert score.summary["counts"]["expected_seeds"] == 1
-      assert score.summary["counts"]["recovered_seeds"] == (
-        expected_recovered
-      )
-      assert score.summary["counts"]["matched_candidates"] == (
-        expected_recovered
-      )
-      assert len(
-        score.summary["results"][0].get("matched_candidates", [])
-      ) == expected_recovered
 
     assert snapshots["clean"]["aria"] == snapshots["seeded"]["aria"]
     assert snapshots["clean"]["route_aria"] == snapshots["seeded"]["route_aria"]
@@ -5371,17 +5125,10 @@ def test_bs_sem_160_confirmation_page_declares_wrong_document_language(
       assert "Booking confirmed" in page_evidence["body_text_sample"]
       assert "Your appointment is confirmed" in page_evidence["body_text_sample"]
 
-      build = build_semantic_candidates(
+      candidates = _build_booking_candidates(
         run_dir,
-        candidate_types=["lang-mismatch"],
+        "lang-mismatch",
       )
-      candidates = [
-        json.loads(line)
-        for line in (
-          build.output_dir / "candidates.jsonl"
-        ).read_text(encoding="utf-8").splitlines()
-        if line
-      ]
       assert len(candidates) == 1
       candidate = candidates[0]
       page = candidate["evidence"]["primary"]["page"]
@@ -5406,20 +5153,13 @@ def test_bs_sem_160_confirmation_page_declares_wrong_document_language(
       assert "seed" not in json.dumps(candidate).casefold()
       assert "profile" not in json.dumps(candidate).casefold()
 
-      score = score_seeded_experiment(
-        SeededScorerOptions(
-          run_dir=run_dir,
-          config_id="booking-bs-sem-160",
-          registry_path=REGISTRY,
-          score_run_id=f"bs-sem-160-{label}",
-        )
+      _score_booking_recovery(
+        run_dir,
+        config_id="booking-bs-sem-160",
+        score_run_id=f"bs-sem-160-{label}",
+        expected_recovered=expected_recovered,
+        expected_matched_entries=expected_recovered,
       )
-      assert score.summary["counts"]["expected_seeds"] == 1
-      assert score.summary["counts"]["recovered_seeds"] == expected_recovered
-      assert score.summary["counts"]["matched_candidates"] == expected_recovered
-      assert len(
-        score.summary["results"][0].get("matched_candidates", [])
-      ) == expected_recovered
 
     assert snapshots["clean"]["aria"] == snapshots["seeded"]["aria"]
     assert snapshots["clean"]["text"] == snapshots["seeded"]["text"]
@@ -5569,17 +5309,10 @@ def test_bs_sem_161_details_page_declares_wrong_document_language(
       assert "Booking details" in page_evidence["body_text_sample"]
       assert "Customer details" in page_evidence["body_text_sample"]
 
-      build = build_semantic_candidates(
+      candidates = _build_booking_candidates(
         run_dir,
-        candidate_types=["lang-mismatch"],
+        "lang-mismatch",
       )
-      candidates = [
-        json.loads(line)
-        for line in (
-          build.output_dir / "candidates.jsonl"
-        ).read_text(encoding="utf-8").splitlines()
-        if line
-      ]
       assert len(candidates) == 1
       candidate = candidates[0]
       page = candidate["evidence"]["primary"]["page"]
@@ -5602,20 +5335,13 @@ def test_bs_sem_161_details_page_declares_wrong_document_language(
       assert "seed" not in json.dumps(candidate).casefold()
       assert "profile" not in json.dumps(candidate).casefold()
 
-      score = score_seeded_experiment(
-        SeededScorerOptions(
-          run_dir=run_dir,
-          config_id="booking-bs-sem-161",
-          registry_path=REGISTRY,
-          score_run_id=f"bs-sem-161-{label}",
-        )
+      _score_booking_recovery(
+        run_dir,
+        config_id="booking-bs-sem-161",
+        score_run_id=f"bs-sem-161-{label}",
+        expected_recovered=expected_recovered,
+        expected_matched_entries=expected_recovered,
       )
-      assert score.summary["counts"]["expected_seeds"] == 1
-      assert score.summary["counts"]["recovered_seeds"] == expected_recovered
-      assert score.summary["counts"]["matched_candidates"] == expected_recovered
-      assert len(
-        score.summary["results"][0].get("matched_candidates", [])
-      ) == expected_recovered
 
     assert snapshots["clean"]["aria"] == snapshots["seeded"]["aria"]
     assert snapshots["clean"]["text"] == snapshots["seeded"]["text"]
@@ -5776,17 +5502,10 @@ def test_bs_sem_162_review_page_declares_wrong_document_language(
       )
       assert "Review appointment" in page_evidence["body_text_sample"]
 
-      build = build_semantic_candidates(
+      candidates = _build_booking_candidates(
         run_dir,
-        candidate_types=["lang-mismatch"],
+        "lang-mismatch",
       )
-      candidates = [
-        json.loads(line)
-        for line in (
-          build.output_dir / "candidates.jsonl"
-        ).read_text(encoding="utf-8").splitlines()
-        if line
-      ]
       assert len(candidates) == 1
       candidate = candidates[0]
       page = candidate["evidence"]["primary"]["page"]
@@ -5809,20 +5528,13 @@ def test_bs_sem_162_review_page_declares_wrong_document_language(
       assert "seed" not in json.dumps(candidate).casefold()
       assert "profile" not in json.dumps(candidate).casefold()
 
-      score = score_seeded_experiment(
-        SeededScorerOptions(
-          run_dir=run_dir,
-          config_id="booking-bs-sem-162",
-          registry_path=REGISTRY,
-          score_run_id=f"bs-sem-162-{label}",
-        )
+      _score_booking_recovery(
+        run_dir,
+        config_id="booking-bs-sem-162",
+        score_run_id=f"bs-sem-162-{label}",
+        expected_recovered=expected_recovered,
+        expected_matched_entries=expected_recovered,
       )
-      assert score.summary["counts"]["expected_seeds"] == 1
-      assert score.summary["counts"]["recovered_seeds"] == expected_recovered
-      assert score.summary["counts"]["matched_candidates"] == expected_recovered
-      assert len(
-        score.summary["results"][0].get("matched_candidates", [])
-      ) == expected_recovered
 
     assert snapshots["clean"]["aria"] == snapshots["seeded"]["aria"]
     assert snapshots["clean"]["text"] == snapshots["seeded"]["text"]
