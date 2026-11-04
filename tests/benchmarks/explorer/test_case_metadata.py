@@ -2,10 +2,12 @@ from __future__ import annotations
 
 import csv
 import json
+from collections import Counter
 
 import pytest
 
 from scripts.benchmarks import case_metadata
+from scripts.benchmarks.explorer import server
 
 
 def test_resolve_implemented_checkout_case_uses_registry_profile():
@@ -51,15 +53,52 @@ def test_resolve_planned_case_is_not_launchable(
   assert not benchmark_case.is_launchable
 
 
-def test_current_tracker_catalogue_is_fully_launchable():
-  cases = [
-    case_metadata.resolve_case(case_id)
-    for case_id in case_metadata.load_tracker_cases()
-  ]
+def test_current_tracker_catalogue_matches_registry_and_explorer_capabilities():
+  tracker_cases = case_metadata.load_tracker_cases()
+  cases = {
+    case_id: case_metadata.resolve_case(case_id)
+    for case_id in tracker_cases
+  }
+  configurations = case_metadata.load_executable_configurations()
 
-  assert len(cases) == 66
-  assert all(case.status == "implemented" for case in cases)
-  assert all(case.is_launchable for case in cases)
+  assert Counter(case.status for case in cases.values()) == Counter(
+    row["status"] for row in tracker_cases.values()
+  )
+
+  expected_executable_ids = {
+    case_id
+    for case_id, row in tracker_cases.items()
+    if row["status"] in case_metadata.LAUNCHABLE_STATUSES
+  }
+  tracked_configuration_ids = set(configurations).intersection(tracker_cases)
+  assert tracked_configuration_ids == expected_executable_ids
+  assert {
+    case_id for case_id, case in cases.items() if case.is_launchable
+  } == expected_executable_ids
+
+  expected_explorer_ids = {
+    case_id
+    for case_id in expected_executable_ids
+    if tracker_cases[case_id]["app"] == server.CHECKOUT_APP
+  }
+  actual_explorer_ids = {
+    case_id
+    for case_id, case in cases.items()
+    if server._launchability_payload(case)["launchable"]
+  }
+  assert actual_explorer_ids == expected_explorer_ids
+
+  implemented_booking_cases = [
+    case
+    for case in cases.values()
+    if case.status in case_metadata.LAUNCHABLE_STATUSES
+    and case.app == "booking-scheduler"
+  ]
+  assert implemented_booking_cases
+  assert all(
+    not server._launchability_payload(case)["launchable"]
+    for case in implemented_booking_cases
+  )
 
 
 def test_unknown_case_reports_available_ids():
