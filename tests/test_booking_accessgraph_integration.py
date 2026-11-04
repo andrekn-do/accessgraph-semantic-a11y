@@ -5447,3 +5447,206 @@ def test_bs_sem_160_confirmation_page_declares_wrong_document_language(
       assert await run.page.locator("html").get_attribute("lang") == "es"
 
   _run_async(booking_browser, verify())
+
+
+def test_bs_sem_161_details_page_declares_wrong_document_language(
+  booking_spa,
+  booking_browser,
+  tmp_path,
+):
+  async def verify():
+    _, browser = booking_browser
+    snapshots = {}
+    cases = (
+      ("clean", BOOKING_CLEAN_PROFILE, "en", 0),
+      ("seeded", "booking-bs-sem-161", "de", 1),
+    )
+
+    for label, profile, expected_lang, expected_recovered in cases:
+      run_dir = tmp_path / label
+      async with open_booking_run(
+        browser,
+        base_url=booking_spa.base_url,
+        profile=profile,
+        target_state="details",
+      ) as run:
+        route = run.page.locator('[data-testid="route-details"]')
+        form = run.page.locator('[data-testid="details-form"]')
+        full_name = run.page.locator('[data-testid="details-full-name"]')
+        email = run.page.locator('[data-testid="details-email"]')
+        phone = run.page.locator('[data-testid="details-phone"]')
+
+        assert urlsplit(run.page.url).path == "/details"
+        assert await run.page.title() == (
+          "Booking details | Booking Scheduler Benchmark"
+        )
+        assert await run.page.locator("html").get_attribute("lang") == expected_lang
+        assert await route.locator("h1").inner_text() == "Booking details"
+        assert await route.locator(".route-heading p").inner_text() == (
+          "Enter required customer details for the selected appointment."
+        )
+        assert await route.get_by_role(
+          "heading",
+          name="Customer details",
+        ).count() == 1
+        assert await route.locator("[lang]").count() == 0
+        assert await form.count() == 1
+        assert await full_name.get_attribute("id") == "details-fullName"
+        assert await full_name.get_attribute("name") == "fullName"
+        assert await full_name.get_attribute("type") == "text"
+        assert await full_name.get_attribute("autocomplete") == "name"
+        assert await email.get_attribute("type") == "email"
+        assert await email.get_attribute("autocomplete") == "email"
+        assert await phone.get_attribute("type") == "tel"
+        assert await phone.get_attribute("autocomplete") == "tel"
+        assert await run.page.get_by_test_id(
+          "booking-progress-details"
+        ).get_attribute("aria-current") == "step"
+        assert await run.page.get_by_test_id(
+          "summary-service"
+        ).inner_text() == "Consultation"
+        assert await run.page.get_by_test_id(
+          "summary-date"
+        ).inner_text() == "June 16, 2026"
+        assert await run.page.get_by_test_id("summary-slot").inner_text() == "09:00"
+
+        snapshots[label] = {
+          "html": await run.page.content(),
+          "aria": await route.aria_snapshot(),
+          "text": await route.inner_text(),
+          "links": await route.locator("a").evaluate_all(
+            "elements => elements.map(element => ({text: element.textContent, href: element.getAttribute('href')}))"
+          ),
+        }
+
+        recorder = FocusedRunRecorder(
+          run_dir=run_dir,
+          app_name="booking-scheduler",
+          benchmark_name=f"booking-bs-sem-161-{label}",
+          source_script="tests/test_booking_accessgraph_integration.py",
+        )
+        record = await recorder.capture_page_state(
+          run.page,
+          FocusedStateSpec(
+            benchmark_state_id="BS-S003",
+            focused_state_name="details-document-language",
+            action_path=[
+              "select Consultation",
+              "select June 16 2026",
+              "select 09:00",
+              "continue to details",
+            ],
+            key_validated_selectors=[
+              '[data-testid="route-details"]',
+              '[data-testid="booking-progress"]',
+              '[data-testid="details-form"]',
+              '[data-testid="details-full-name"]',
+              '[data-testid="details-email"]',
+              '[data-testid="details-phone"]',
+              '[data-testid="summary-service"]',
+              '[data-testid="summary-date"]',
+              '[data-testid="summary-slot"]',
+            ],
+          ),
+        )
+        recorder.write_run_artifacts()
+
+        assert record.state_id == "state_0000"
+        assert record.benchmark_state_id == "BS-S003"
+        assert record.route == "/details"
+
+      _, context = _assert_neutral_state_artifacts(
+        run_dir,
+        "state_0000",
+        dom_marker='data-testid="route-details"',
+      )
+      page_evidence = context["page"]
+      assert page_evidence["html_lang"] == expected_lang
+      assert page_evidence["document_lang"] == expected_lang
+      assert page_evidence["title"] == (
+        "Booking details | Booking Scheduler Benchmark"
+      )
+      assert "Booking details" in page_evidence["body_text_sample"]
+      assert "Customer details" in page_evidence["body_text_sample"]
+
+      build = build_semantic_candidates(
+        run_dir,
+        candidate_types=["lang-mismatch"],
+      )
+      candidates = [
+        json.loads(line)
+        for line in (
+          build.output_dir / "candidates.jsonl"
+        ).read_text(encoding="utf-8").splitlines()
+        if line
+      ]
+      assert len(candidates) == 1
+      candidate = candidates[0]
+      page = candidate["evidence"]["primary"]["page"]
+      context_evidence = candidate["evidence"]["supporting"][
+        "lang_mismatch_context_v1"
+      ]
+      assert candidate["state_id"] == "state_0000"
+      assert candidate["state_context"]["url"].endswith("/details")
+      assert page["html_lang"] == expected_lang
+      assert page["document_lang"] == expected_lang
+      assert page["title"] == "Booking details | Booking Scheduler Benchmark"
+      assert "Booking details" in page["body_text_sample"]
+      assert context_evidence["declared_page_language"]["route"] == "/details"
+      assert context_evidence["declared_page_language"]["html_lang"] == (
+        expected_lang
+      )
+      assert context_evidence["page_text_evidence"][
+        "strongest_marker_language_hint"
+      ] == "en"
+      assert "seed" not in json.dumps(candidate).casefold()
+      assert "profile" not in json.dumps(candidate).casefold()
+
+      score = score_seeded_experiment(
+        SeededScorerOptions(
+          run_dir=run_dir,
+          config_id="booking-bs-sem-161",
+          registry_path=REGISTRY,
+          score_run_id=f"bs-sem-161-{label}",
+        )
+      )
+      assert score.summary["counts"]["expected_seeds"] == 1
+      assert score.summary["counts"]["recovered_seeds"] == expected_recovered
+      assert score.summary["counts"]["matched_candidates"] == expected_recovered
+      assert len(
+        score.summary["results"][0].get("matched_candidates", [])
+      ) == expected_recovered
+
+    assert snapshots["clean"]["aria"] == snapshots["seeded"]["aria"]
+    assert snapshots["clean"]["text"] == snapshots["seeded"]["text"]
+    assert snapshots["clean"]["links"] == snapshots["seeded"]["links"]
+    assert snapshots["seeded"]["html"].replace(
+      '<html lang="de">',
+      '<html lang="en">',
+    ) == snapshots["clean"]["html"]
+
+    async with open_booking_run(
+      browser,
+      base_url=booking_spa.base_url,
+      profile="booking-bs-sem-161",
+      target_state="schedule",
+    ) as run:
+      assert await run.page.locator("html").get_attribute("lang") == "en"
+      await run.page.locator('[data-testid="schedule-date-input"]').fill(
+        "2026-06-16"
+      )
+      await run.page.locator('[data-testid="slot-button-0900"]').click()
+      await run.page.locator('[data-testid="continue-to-details"]').click()
+      await run.page.wait_for_url("**/details")
+      assert await run.page.locator("html").get_attribute("lang") == "de"
+      await run.page.get_by_role("link", name="Back to schedule").click()
+      await run.page.wait_for_url("**/schedule")
+      assert await run.page.locator("html").get_attribute("lang") == "en"
+      await run.page.go_back()
+      await run.page.wait_for_url("**/details")
+      assert await run.page.locator("html").get_attribute("lang") == "de"
+      await run.page.go_forward()
+      await run.page.wait_for_url("**/schedule")
+      assert await run.page.locator("html").get_attribute("lang") == "en"
+
+  _run_async(booking_browser, verify())
