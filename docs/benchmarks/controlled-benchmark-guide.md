@@ -182,9 +182,9 @@ Start the local AccessGraph Benchmark SPA Explorer from the repository root:
 python scripts\benchmarks\serve_benchmark_explorer.py
 ```
 
-The Benchmark SPA Explorer opens a local catalogue of all 166 tracked designs and supports search and filters. It can launch the 108 implemented Checkout cases in a separate headed browser. The 27 implemented Booking cases are catalogued but are not launchable through the current Checkout-only launcher; planned, blocked, and rejected designs are also non-launchable. Two executable historical pilot configurations, `co-sem-001` and `co-sem-002`, are intentionally not tracker cases.
+The Benchmark SPA Explorer opens a local catalogue of all 166 tracked designs and supports search and filters. It can launch all 135 implemented cases in a separate headed browser: 108 Checkout variants and 27 Booking Scheduler variants. Booking cases are prepared at their registry-declared route through the reusable workflow runner, including Services, Schedule, Details, Review, Confirmation, and Help. Planned, blocked, and rejected designs are non-launchable. Two executable historical pilot configurations, `co-sem-001` and `co-sem-002`, remain intentionally outside the tracker catalogue.
 
-Press Ctrl+C in the terminal running the Explorer server to stop it.
+Select a case and choose **Open Variant**. The case detail shows the manual interaction path; some post-interaction faults still require that visible action after the route is prepared. Choose **Stop** to close the active browser and SPA process. Opening another case first stops the current session so its profile and process cannot leak into the replacement. Press Ctrl+C in the terminal running the Explorer server to stop the Explorer itself.
 
 The Benchmark SPA Explorer is for manual review only. It does not capture states, generate candidates, run seeded recovery, call an LLM, edit tracker rows, or approve dataset membership. Use Checkout `validate_batch.py` for Checkout deterministic validation; Booking cases are exercised by the Booking runner and focused integration tests.
 

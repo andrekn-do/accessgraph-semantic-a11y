@@ -25,6 +25,16 @@ def test_resolve_implemented_checkout_case_uses_registry_profile():
   assert benchmark_case.is_launchable
 
 
+def test_resolve_implemented_booking_case_uses_registry_profile_and_route():
+  benchmark_case = case_metadata.resolve_case("bs-sem-162")
+
+  assert benchmark_case.app == "booking-scheduler"
+  assert benchmark_case.registry_app == "booking-scheduler"
+  assert benchmark_case.executable_profile == "booking-bs-sem-162"
+  assert benchmark_case.expected_routes == ("/review",)
+  assert benchmark_case.is_launchable
+
+
 def test_resolve_planned_case_is_not_launchable(
   tmp_path,
   planned_benchmark_case,
@@ -79,7 +89,7 @@ def test_current_tracker_catalogue_matches_registry_and_explorer_capabilities():
   expected_explorer_ids = {
     case_id
     for case_id in expected_executable_ids
-    if tracker_cases[case_id]["app"] == server.CHECKOUT_APP
+    if tracker_cases[case_id]["app"] in server.SUPPORTED_EXPLORER_APPS
   }
   actual_explorer_ids = {
     case_id
@@ -88,17 +98,28 @@ def test_current_tracker_catalogue_matches_registry_and_explorer_capabilities():
   }
   assert actual_explorer_ids == expected_explorer_ids
 
-  implemented_booking_cases = [
-    case
-    for case in cases.values()
-    if case.status in case_metadata.LAUNCHABLE_STATUSES
-    and case.app == "booking-scheduler"
-  ]
-  assert implemented_booking_cases
-  assert all(
-    not server._launchability_payload(case)["launchable"]
-    for case in implemented_booking_cases
+  assert Counter(cases[case_id].app for case_id in actual_explorer_ids) == Counter(
+    {"checkout": 108, "booking-scheduler": 27}
   )
+  assert set(configurations).difference(tracker_cases) == {
+    "co-sem-001",
+    "co-sem-002",
+  }
+
+
+@pytest.mark.parametrize(
+  ("case_id", "status"),
+  [
+    ("bs-sem-120", "planned"),
+    ("co-sem-099", "blocked"),
+    ("co-sem-098", "rejected"),
+  ],
+)
+def test_non_implemented_statuses_are_not_explorer_launchable(case_id, status):
+  benchmark_case = case_metadata.resolve_case(case_id)
+
+  assert benchmark_case.status == status
+  assert server._launchability_payload(benchmark_case)["launchable"] is False
 
 
 def test_unknown_case_reports_available_ids():

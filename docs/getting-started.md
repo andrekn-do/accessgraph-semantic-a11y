@@ -159,7 +159,7 @@ python scripts/benchmarks/inspect_case.py --help
 python scripts/benchmarks/serve_benchmark_explorer.py --port 8765
 ```
 
-The Explorer catalogue reports all 166 tracked designs. It can launch the 108 implemented Checkout cases. The 27 implemented Booking cases are catalogued but not launchable through this Checkout-only launcher. Two historical pilot configurations, `co-sem-001` and `co-sem-002`, are executable configuration fixtures but are not tracker cases.
+The Explorer catalogue reports all 166 tracked designs and can launch all 135 implemented cases: 108 Checkout and 27 Booking Scheduler variants. Select a case and choose **Open Variant**; for Booking cases the launcher follows the normal workflow to the route declared by the registry. Choose **Stop** to close the active session, or open another case to stop the current session and switch profiles. Planned, blocked, and rejected cases remain visible but cannot be launched. Two historical pilot configurations, `co-sem-001` and `co-sem-002`, remain executable configuration fixtures outside the tracker catalogue.
 
 See [Implementing benchmark cases](benchmarks/implementing-benchmark-cases.md) before changing a controlled case.
 

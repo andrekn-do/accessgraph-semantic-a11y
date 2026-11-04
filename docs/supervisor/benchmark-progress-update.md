@@ -54,7 +54,7 @@ The latest pre-push infrastructure review reported 18 combined Booking and Check
 
 The earlier stale Booking baseline guard has been repaired and independently reviewed. The duplicate SPA-process module-name collision and obsolete Explorer catalogue expectation have also been repaired in separate commits. These checks are repository-health evidence, not a new benchmark or model evaluation.
 
-The Explorer catalogue represents all 166 tracker rows. Its launcher supports 108 implemented Checkout cases. The 27 implemented Booking cases appear in metadata but are not launchable through the current Checkout-only Explorer. Two historical pilot configurations, `co-sem-001` and `co-sem-002`, are executable configuration fixtures outside the tracker.
+The Explorer catalogue represents all 166 tracker rows. Its launcher supports all 135 implemented cases: 108 Checkout cases and 27 Booking Scheduler cases. Booking deep states are prepared through the normal workflow at each case's registry-declared route. Two historical pilot configurations, `co-sem-001` and `co-sem-002`, remain executable configuration fixtures outside the tracker catalogue.
 
 ## Architecture Boundaries
 

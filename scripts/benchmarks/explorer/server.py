@@ -29,13 +29,13 @@ from scripts.benchmarks.case_metadata import (
 from scripts.benchmarks.explorer.session import (
   BenchmarkExplorerSession,
   SessionError,
+  SUPPORTED_EXPLORER_APPS,
 )
 
 
 DEFAULT_HOST = "127.0.0.1"
 DEFAULT_PORT = 8765
 STATIC_ROOT = Path(__file__).resolve().parent / "static"
-CHECKOUT_APP = "checkout"
 
 LIST_FIELDS = (
   "case_id",
@@ -291,7 +291,7 @@ def _launchability_payload(benchmark_case: BenchmarkCase) -> dict[str, Any]:
   elif benchmark_case.executable_profile is None:
     config_error = True
     launch_error = "Configuration error: executable registry configuration is missing."
-  elif benchmark_case.app != CHECKOUT_APP:
+  elif benchmark_case.app not in SUPPORTED_EXPLORER_APPS:
     launch_error = "Explorer launcher not available for this app yet."
   else:
     launchable = True
@@ -345,7 +345,7 @@ def _parse_args(argv: list[str] | None) -> argparse.Namespace:
   parser.add_argument(
     "--skip-build",
     action="store_true",
-    help="Use existing Checkout dist output when launching variants.",
+    help="Use existing SPA dist output when launching variants.",
   )
   return parser.parse_args(argv)
 

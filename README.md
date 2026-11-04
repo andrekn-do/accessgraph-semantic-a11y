@@ -58,9 +58,9 @@ Start the local catalogue from the repository root:
 python scripts\benchmarks\serve_benchmark_explorer.py
 ```
 
-The Explorer displays all 166 tracked designs. It can launch the 108 implemented Checkout variants in a separate headed browser. The 27 implemented Booking cases are catalogued but are not launchable through the Explorer yet. Non-implemented designs are visible but not launchable. The Explorer is an inspection tool; it does not capture runs, generate candidates, score recovery, call a model, or approve dataset membership.
+The Explorer displays all 166 tracked designs. It can launch all 135 implemented variants: 108 Checkout cases and 27 Booking Scheduler cases. Select a case, choose **Open Variant**, and use the displayed interaction path for manual review. Booking deep states are prepared through the normal Services-to-Confirmation workflow; **Stop** closes the active browser and server, while opening another case stops the current session before starting the next one. Planned, blocked, and rejected designs remain visible but are not launchable. The Explorer is an inspection tool; it does not capture runs, generate candidates, score recovery, call a model, or approve dataset membership.
 
-For a supervisor demonstration, search for `co-sem-052`, open the variant, and compare its tracker description with the visible Products-page navigation landmark. See the [Controlled benchmark guide](docs/benchmarks/controlled-benchmark-guide.md) for deterministic validation and artifact inspection.
+For a supervisor demonstration, search for `co-sem-052` to inspect a Checkout landmark case or `bs-sem-162` to inspect the seeded Review-page document language. See the [Controlled benchmark guide](docs/benchmarks/controlled-benchmark-guide.md) for deterministic validation and artifact inspection.
 
 ## Repository Map
 
@@ -91,7 +91,7 @@ For a supervisor demonstration, search for `co-sem-052`, open the variant, and c
 
 ## Current Limitations
 
-- Explorer launching currently supports Checkout only.
+- Explorer launching supports the implemented Checkout and Booking Scheduler corpus; the two untracked Checkout pilot configurations remain executable outside the tracker catalogue.
 - The standalone repository does not contain the historical Task Manager SPA, so that thesis application cannot be started from this checkout.
 - Candidate generation is hypothesis generation, not violation confirmation.
 - Deterministic clean `0/1` and seeded `1/1` recovery validates benchmark plumbing, not LLM detection accuracy or general precision/recall.

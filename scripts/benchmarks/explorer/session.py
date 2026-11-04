@@ -3,12 +3,14 @@ from __future__ import annotations
 import asyncio
 import json
 import threading
-from collections.abc import Awaitable, Callable
+from collections.abc import Awaitable, Callable, Mapping
 from dataclasses import dataclass
 
 from playwright.async_api import Page, async_playwright
 
 from scripts.benchmarks.case_metadata import BenchmarkCase, CaseConfigurationError
+from scripts.benchmarks.booking.runner import open_booking_run
+from scripts.benchmarks.booking.spa_process import open_booking_spa
 from scripts.benchmarks.checkout.spa_process import (
   CONTROLLED_SUPPORT_ORIGIN,
   CONTROLLED_SUPPORT_RETURNS_URL,
@@ -23,10 +25,20 @@ from scripts.benchmarks.checkout.spa_process import (
 
 
 CHECKOUT_APP = "checkout"
+BOOKING_APP = "booking-scheduler"
+SUPPORTED_EXPLORER_APPS = frozenset({CHECKOUT_APP, BOOKING_APP})
 CHECKOUT_INITIAL_ROUTE = "/products"
 CHECKOUT_PROFILE_GLOBAL = "__ACCESSGRAPH_CHECKOUT_PROFILE__"
 CHECKOUT_SUPPORT_ORIGIN_GLOBAL = "__ACCESSGRAPH_CHECKOUT_SUPPORT_ORIGIN__"
 VIEWPORT = {"width": 1280, "height": 720}
+BOOKING_ROUTE_TO_STATE = {
+  "/services": "services",
+  "/schedule": "schedule",
+  "/details": "details",
+  "/review": "review",
+  "/confirmation": "confirmation",
+  "/help": "help",
+}
 
 SessionLogger = Callable[[str], None]
 VariantRunner = Callable[
@@ -93,10 +105,23 @@ class BenchmarkExplorerSession:
     skip_build: bool = False,
     logger: SessionLogger | None = None,
     variant_runner: VariantRunner | None = None,
+    variant_runners: Mapping[str, VariantRunner] | None = None,
   ) -> None:
+    if variant_runner is not None and variant_runners is not None:
+      raise ValueError("Use variant_runner or variant_runners, not both.")
     self._skip_build = skip_build
     self._logger = logger or (lambda message: None)
-    self._variant_runner = variant_runner or run_checkout_variant
+    if variant_runner is not None:
+      self._variant_runners = {
+        app: variant_runner for app in SUPPORTED_EXPLORER_APPS
+      }
+    else:
+      self._variant_runners = dict(
+        variant_runners or {
+          CHECKOUT_APP: run_checkout_variant,
+          BOOKING_APP: run_booking_variant,
+        }
+      )
     self._lock = threading.RLock()
     self._status = SessionStatus(state="idle")
     self._active: _ActiveSession | None = None
@@ -110,14 +135,15 @@ class BenchmarkExplorerSession:
       raise CaseNotLaunchableError(
         f"Case {benchmark_case.case_id} is not launchable."
       )
-    if benchmark_case.app != CHECKOUT_APP:
+    variant_runner = self._variant_runners.get(benchmark_case.app)
+    if variant_runner is None:
       raise UnsupportedAppError(
         f"Explorer launcher is not available for app {benchmark_case.app!r} yet."
       )
     profile = benchmark_case.executable_profile
     if profile is None:
       raise CaseConfigurationError(
-        f"Case {benchmark_case.case_id} has no executable Checkout profile."
+        f"Case {benchmark_case.case_id} has no executable benchmark profile."
       )
 
     self.stop()
@@ -143,7 +169,7 @@ class BenchmarkExplorerSession:
     def worker() -> None:
       try:
         asyncio.run(
-          self._variant_runner(
+          variant_runner(
             benchmark_case,
             self._skip_build,
             stop_event,
@@ -292,6 +318,64 @@ async def run_checkout_variant(
       stop_process(preview)
     if support_server is not None:
       stop_process(support_server)
+
+
+def booking_target_state(benchmark_case: BenchmarkCase) -> str:
+  if len(benchmark_case.expected_routes) != 1:
+    raise CaseConfigurationError(
+      f"Booking case {benchmark_case.case_id} must declare exactly one expected route."
+    )
+  route = benchmark_case.expected_routes[0]
+  target_state = BOOKING_ROUTE_TO_STATE.get(route)
+  if target_state is None:
+    supported = ", ".join(sorted(BOOKING_ROUTE_TO_STATE))
+    raise CaseConfigurationError(
+      f"Booking case {benchmark_case.case_id} uses unsupported route {route!r}; "
+      f"expected one of: {supported}."
+    )
+  return target_state
+
+
+async def run_booking_variant(
+  benchmark_case: BenchmarkCase,
+  skip_build: bool,
+  stop_event: threading.Event,
+  on_ready: Callable[[SessionStatus], None],
+  logger: SessionLogger,
+) -> None:
+  profile = benchmark_case.executable_profile
+  if profile is None:
+    raise CaseConfigurationError(
+      f"Case {benchmark_case.case_id} has no executable Booking profile."
+    )
+  target_state = booking_target_state(benchmark_case)
+
+  playwright = None
+  browser = None
+  with open_booking_spa(build=not skip_build) as spa:
+    try:
+      playwright = await async_playwright().start()
+      browser = await playwright.chromium.launch(headless=False)
+      async with open_booking_run(
+        browser,
+        base_url=spa.base_url,
+        profile=profile,
+        target_state=target_state,
+      ) as booking_run:
+        on_ready(
+          SessionStatus(
+            state="running",
+            case_id=benchmark_case.case_id,
+            profile=profile,
+            url=booking_run.page.url,
+          )
+        )
+        while not stop_event.is_set():
+          await asyncio.sleep(0.25)
+    finally:
+      await _close_browser(browser, logger)
+      if playwright is not None:
+        await playwright.stop()
 
 
 async def _close_context(context, logger: SessionLogger) -> None:

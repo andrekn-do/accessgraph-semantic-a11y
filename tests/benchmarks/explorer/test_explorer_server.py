@@ -115,6 +115,18 @@ def test_case_detail_api_returns_metadata(explorer_server):
   assert "mutation" in detail
 
 
+def test_booking_case_detail_is_launchable(explorer_server):
+  base_url, _ = explorer_server
+
+  status, data = request_json(f"{base_url}/api/cases/bs-sem-162")
+
+  assert status == 200
+  detail = data["case"]
+  assert detail["app"] == "booking-scheduler"
+  assert detail["profile"] == "booking-bs-sem-162"
+  assert detail["launchable"] is True
+
+
 def test_unknown_case_detail_returns_404(explorer_server):
   base_url, _ = explorer_server
 
@@ -191,6 +203,7 @@ def test_static_files_are_served(explorer_server):
 
   assert index_status == 200
   assert "AccessGraph Benchmark SPA Explorer" in index_html
+  assert "Checkout or Booking variants" in index_html
   assert js_status == 200
   assert "/api/cases" in app_js
 
@@ -230,23 +243,23 @@ def test_configuration_error_payload(monkeypatch):
 
 def test_unsupported_app_payload_is_not_launchable():
   benchmark_case = BenchmarkCase(
-    case_id="bs-sem-001",
+    case_id="tm-sem-001",
     violation_type="link-text-mismatch",
-    app="booking",
+    app="task-manager",
     status="implemented",
     short_description="Booking fixture",
     pattern="fixture",
     tier="hard",
     baseline="Correct baseline.",
     mutation="Incorrect mutation.",
-    why_unambiguous="Unsupported app fixture.",
+    why_unambiguous="Unavailable app fixture.",
     interaction_path="Initial state",
     evidence_state="initial",
     notes="",
     executable_configuration=ExecutableConfiguration(
-      configuration_id="booking-bs-sem-001",
-      app="booking-flow",
-      seed_ids=("bs-sem-001",),
+      configuration_id="task-manager-tm-sem-001",
+      app="task-manager",
+      seed_ids=("tm-sem-001",),
       status="implemented",
     ),
   )

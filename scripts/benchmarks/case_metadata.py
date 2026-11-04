@@ -75,6 +75,7 @@ class BenchmarkCase:
   evidence_state: str
   notes: str
   executable_configuration: ExecutableConfiguration | None = None
+  expected_routes: tuple[str, ...] = ()
 
   @property
   def executable_profile(self) -> str | None:
@@ -108,6 +109,7 @@ def resolve_case(
     raise UnknownBenchmarkCaseError(case_id, sorted(tracker_rows))
 
   configurations = load_executable_configurations(registry_path)
+  expected_routes = load_expected_case_routes(registry_path)
   executable_configuration = configurations.get(case_id)
   if executable_configuration is not None:
     _validate_tracker_registry_consistency(
@@ -131,6 +133,7 @@ def resolve_case(
     evidence_state=row["evidence_state"],
     notes=row["notes"],
     executable_configuration=executable_configuration,
+    expected_routes=expected_routes.get(case_id, ()),
   )
 
 
@@ -181,6 +184,34 @@ def load_executable_configurations(
         )
       by_case_id[seed_id] = configuration
   return by_case_id
+
+
+def load_expected_case_routes(
+  path: Path = BENCHMARK_REGISTRY,
+) -> dict[str, tuple[str, ...]]:
+  registry = _read_registry(path)
+  variants = registry.get("variants")
+  if not isinstance(variants, list):
+    return {}
+
+  routes_by_case_id: dict[str, tuple[str, ...]] = {}
+  for raw_variant in variants:
+    if not isinstance(raw_variant, dict):
+      continue
+    case_id = raw_variant.get("variant_id")
+    expected_state = raw_variant.get("expected_state")
+    if not isinstance(case_id, str) or not isinstance(expected_state, dict):
+      continue
+    raw_routes = expected_state.get("routes")
+    if not isinstance(raw_routes, list):
+      continue
+    routes = tuple(
+      route for route in raw_routes
+      if isinstance(route, str) and route.startswith("/")
+    )
+    if routes:
+      routes_by_case_id[case_id] = routes
+  return routes_by_case_id
 
 
 def _parse_configuration(data: dict[str, Any]) -> ExecutableConfiguration:

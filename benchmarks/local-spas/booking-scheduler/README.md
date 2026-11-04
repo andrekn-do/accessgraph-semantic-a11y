@@ -29,7 +29,7 @@ The focused runner activates a profile before the SPA loads by setting `window._
 Booking differs from Checkout in two practical ways:
 
 - Booking deep states depend on workflow state and are reached by the reusable Booking runner rather than treated as autonomous crawl roots.
-- Booking cases are catalogued in the Benchmark Explorer, but the Explorer launcher currently supports Checkout only.
+- All 27 implemented Booking cases can be launched from the Benchmark Explorer. The launcher injects the selected profile into an isolated browser context and uses the reusable runner to prepare the registry-declared route.
 
 ## Run Locally
 
