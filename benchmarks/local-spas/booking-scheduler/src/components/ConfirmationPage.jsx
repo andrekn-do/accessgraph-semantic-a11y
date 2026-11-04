@@ -1,3 +1,5 @@
+import { getBookingEffect } from "../benchmark/effects.js";
+import { BOOKING_SUBJECTS } from "../benchmark/subjects.js";
 import { formatFixtureDate } from "../state/bookingStore.js";
 import { BOOKING_ROUTES } from "../utils/routes.js";
 import { ProviderDetails } from "./ProviderDetails.jsx";
@@ -5,11 +7,18 @@ import { StepProgress } from "./StepProgress.jsx";
 import { WorkflowLink } from "./WorkflowLink.jsx";
 
 export function ConfirmationPage({
+  benchmarkEffects,
   confirmedBooking,
   stepStates,
   onNavigate,
   onBookAnother,
 }) {
+  const successMessageLang = getBookingEffect(
+    benchmarkEffects,
+    BOOKING_SUBJECTS.confirmation.successMessage.id,
+    "lang",
+  );
+
   return (
     <div className="route-layout">
       <section
@@ -24,7 +33,11 @@ export function ConfirmationPage({
 
         <div className="section-heading confirmation-heading">
           <h2 id="confirmation-heading">Your appointment is confirmed</h2>
-          <p className="confirmation-message" data-testid="confirmation-message">
+          <p
+            className="confirmation-message"
+            data-testid="confirmation-message"
+            lang={successMessageLang}
+          >
             Your booking is complete. A confirmation has been prepared for the
             contact details below.
           </p>

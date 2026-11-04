@@ -19,6 +19,7 @@ export const BOOKING_BENCHMARK_SEEDS = Object.freeze({
   fullNameAutocompleteOrganizationTitle: "bs-sem-153",
   fullNameAutocompleteGivenName: "bs-sem-154",
   cancellationPolicyLangFrench: "bs-sem-155",
+  confirmationSuccessMessageLangSpanish: "bs-sem-156",
 });
 
 export const BOOKING_BENCHMARK_SEED_IDS = Object.freeze(

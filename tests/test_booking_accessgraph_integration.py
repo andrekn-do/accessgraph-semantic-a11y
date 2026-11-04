@@ -4531,3 +4531,185 @@ def test_bs_sem_155_cancellation_policy_declares_wrong_local_language(
     ) == snapshots["clean"]["html"]
 
   _run_async(booking_browser, verify())
+
+
+def test_bs_sem_156_confirmation_message_declares_wrong_local_language(
+  booking_spa,
+  booking_browser,
+  tmp_path,
+):
+  async def verify():
+    _, browser = booking_browser
+    snapshots = {}
+    cases = (
+      ("clean", BOOKING_CLEAN_PROFILE, None, 0, 0),
+      ("seeded", "booking-bs-sem-156", "es", 1, 1),
+    )
+    message_text = (
+      "Your booking is complete. A confirmation has been prepared for the "
+      "contact details below."
+    )
+
+    for (
+      label,
+      profile,
+      expected_lang,
+      expected_candidates,
+      expected_recovered,
+    ) in cases:
+      run_dir = tmp_path / label
+      async with open_booking_run(
+        browser,
+        base_url=booking_spa.base_url,
+        profile=profile,
+        target_state="confirmation",
+      ) as run:
+        message = run.page.locator('[data-testid="confirmation-message"]')
+
+        assert urlsplit(run.page.url).path == "/confirmation"
+        assert await run.page.title() == (
+          "Booking confirmed | Booking Scheduler Benchmark"
+        )
+        assert await run.page.locator("html").get_attribute("lang") == "en"
+        assert await run.page.get_by_role(
+          "heading",
+          name="Your appointment is confirmed",
+        ).count() == 1
+        assert await message.evaluate("element => element.tagName") == "P"
+        assert " ".join((await message.inner_text()).split()) == message_text
+        assert await message.get_attribute("lang") == expected_lang
+        assert await run.page.locator(
+          '[data-testid="confirmation-reference"]'
+        ).inner_text() == "BKG-20260616-0900-CONSULTATION"
+        assert await run.page.locator(
+          '[data-testid="confirmation-service"]'
+        ).inner_text() == "Consultation"
+        assert await run.page.locator(
+          '[data-testid="confirmation-customer-name"]'
+        ).inner_text() == "Jordan Lee"
+
+        snapshots[label] = {
+          "html": await message.evaluate("element => element.outerHTML"),
+          "aria": await message.aria_snapshot(),
+          "page_html": await run.page.content(),
+          "route_aria": await run.page.locator(
+            '[data-testid="route-confirmation"]'
+          ).aria_snapshot(),
+        }
+
+        recorder = FocusedRunRecorder(
+          run_dir=run_dir,
+          app_name="booking-scheduler",
+          benchmark_name=f"booking-bs-sem-156-{label}",
+          source_script="tests/test_booking_accessgraph_integration.py",
+        )
+        record = await recorder.capture_page_state(
+          run.page,
+          FocusedStateSpec(
+            benchmark_state_id="",
+            focused_state_name="confirmation-message-local-language",
+            action_path=[
+              "select Consultation",
+              "select June 16 2026",
+              "select 09:00",
+              "enter valid customer details",
+              "review appointment",
+              "confirm booking",
+            ],
+            key_validated_selectors=[
+              '[data-testid="route-confirmation"]',
+              "#confirmation-heading",
+              '[data-testid="confirmation-message"]',
+              '[data-testid="confirmation-reference"]',
+              '[data-testid="confirmation-service"]',
+              '[data-testid="confirmation-customer-name"]',
+            ],
+          ),
+        )
+        recorder.write_run_artifacts()
+
+        assert record.state_id == "state_0000"
+        assert record.benchmark_state_id == ""
+        assert record.route == "/confirmation"
+
+      _, context = _assert_neutral_state_artifacts(
+        run_dir,
+        "state_0000",
+        dom_marker='data-testid="confirmation-message"',
+      )
+      message_samples = [
+        sample
+        for sample in context["language_samples"]
+        if 'data-testid="confirmation-message"' in sample.get("raw_html", "")
+        and " ".join(sample.get("text", "").split()) == message_text
+      ]
+      assert len(message_samples) == 1
+      message_sample = message_samples[0]
+      assert message_sample["tag"] == "p"
+      assert message_sample["root_lang"] == "en"
+      assert message_sample["local_lang"] == (expected_lang or "")
+      assert message_sample["effective_lang"] == (expected_lang or "en")
+      assert " ".join(message_sample["text"].split()) == message_text
+
+      build = build_semantic_candidates(
+        run_dir,
+        candidate_types=["language-of-parts-mismatch"],
+      )
+      candidates = [
+        json.loads(line)
+        for line in (
+          build.output_dir / "candidates.jsonl"
+        ).read_text(encoding="utf-8").splitlines()
+        if line
+      ]
+      assert len(candidates) == expected_candidates
+
+      if candidates:
+        candidate = candidates[0]
+        sample = candidate["evidence"]["primary"]["language_sample"]
+        context_evidence = candidate["evidence"]["supporting"][
+          "language_of_parts_context_v1"
+        ]
+        assert candidate["state_id"] == "state_0000"
+        assert candidate["state_context"]["url"].endswith("/confirmation")
+        assert sample["tag"] == "p"
+        assert sample["local_lang"] == "es"
+        assert sample["root_lang"] == "en"
+        assert sample["effective_lang"] == "es"
+        assert " ".join(sample["text"].split()) == message_text
+        assert context_evidence["declared_language"]["local_lang"] == "es"
+        assert context_evidence["passage_text_evidence"][
+          "strongest_marker_language_hint"
+        ] == "en"
+
+      score = score_seeded_experiment(
+        SeededScorerOptions(
+          run_dir=run_dir,
+          config_id="booking-bs-sem-156",
+          registry_path=REGISTRY,
+          score_run_id=f"bs-sem-156-{label}",
+        )
+      )
+      assert score.summary["counts"]["expected_seeds"] == 1
+      assert score.summary["counts"]["recovered_seeds"] == (
+        expected_recovered
+      )
+      assert score.summary["counts"]["matched_candidates"] == (
+        expected_recovered
+      )
+      assert len(
+        score.summary["results"][0].get("matched_candidates", [])
+      ) == expected_recovered
+
+    assert snapshots["clean"]["aria"] == snapshots["seeded"]["aria"]
+    assert snapshots["clean"]["route_aria"] == snapshots["seeded"]["route_aria"]
+    assert snapshots["seeded"]["html"].replace(
+      ' lang="es"',
+      "",
+    ) == snapshots["clean"]["html"]
+    assert snapshots["seeded"]["page_html"].replace(
+      ' lang="es"',
+      "",
+    ) == snapshots["clean"]["page_html"]
+
+  _run_async(booking_browser, verify())

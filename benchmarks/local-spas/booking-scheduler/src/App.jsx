@@ -315,6 +315,7 @@ export default function App() {
           <HelpPage benchmarkEffects={benchmarkEffects} />
         ) : routeId === "confirmation" && appState.confirmedBooking ? (
           <ConfirmationPage
+            benchmarkEffects={benchmarkEffects}
             confirmedBooking={appState.confirmedBooking}
             stepStates={stepStates}
             onNavigate={handleWorkflowNavigation}
