@@ -27,7 +27,7 @@ EXPECTED_FAMILY_COUNTS = {
   "heading-not-descriptive": 10,
   "image-alt-not-descriptive": 7,
   "landmark-purpose-mismatch": 8,
-  "lang-mismatch": 9,
+  "lang-mismatch": 10,
   "language-of-parts-mismatch": 9,
   "table-header-association-mismatch": 4,
   "link-text-mismatch": 10,
@@ -63,6 +63,7 @@ EXPECTED_VARIANT_IDS = [
   "bs-sem-159",
   "bs-sem-160",
   "bs-sem-161",
+  "bs-sem-162",
   "co-sem-001",
   "co-sem-002",
   "co-sem-006",
@@ -248,8 +249,8 @@ def test_registry_loader_returns_compatibility_shape():
   ]
   assert registry["schema_version"] == "benchmark-case-registry-v1"
   assert registry["benchmark_generation"] == "controlled-local-spas"
-  assert len(registry["variants"]) == 136
-  assert len(registry["seeded_configurations"]) == 135
+  assert len(registry["variants"]) == 137
+  assert len(registry["seeded_configurations"]) == 136
 
 
 def test_registry_manifest_stores_only_explicit_configuration_exceptions():
@@ -309,7 +310,7 @@ def test_registry_loader_synthesizes_only_ordinary_single_case_configurations():
     if configuration["configuration_id"] not in EXPLICIT_CONFIGURATION_IDS
   ]
 
-  assert len(normal_configurations) == 133
+  assert len(normal_configurations) == 134
   for configuration in normal_configurations:
     seed_ids = configuration["seed_ids"]
     assert len(seed_ids) == 1
@@ -2891,6 +2892,191 @@ def test_bs_sem_161_uses_details_page_language_and_english_content_evidence():
   assert matching_variant_ids == ["bs-sem-161"]
 
 
+def test_bs_sem_162_uses_review_page_language_and_english_content_evidence():
+  registry = load_benchmark_registry(REGISTRY)
+  configurations = {
+    configuration["configuration_id"]: configuration
+    for configuration in registry["seeded_configurations"]
+  }
+  variants = {
+    variant["variant_id"]: variant
+    for variant in registry["variants"]
+  }
+
+  assert configurations["booking-bs-sem-162"] == _normal_configuration(
+    "bs-sem-162",
+    app="booking-scheduler",
+    profile="booking-bs-sem-162",
+  )
+
+  variant = variants["bs-sem-162"]
+  expected_evidence = variant["expected_evidence"]
+
+  assert variant["profile"] == "booking-bs-sem-162"
+  assert variant["candidate_type"] == "lang-mismatch"
+  assert variant["graph_context_needed"] == "not_required"
+  assert variant["expected_state"] == {
+    "routes": ["/review"],
+    "benchmark_state_ids": ["BS-S004"],
+  }
+  assert variant["mutation_targets"] == [
+    {
+      "mutation_property": "lang",
+      "subject": "booking.page.review",
+    }
+  ]
+  assert expected_evidence == {
+    "attributes": {
+      "html_lang": "fr",
+      "document_lang": "fr",
+      "title": "Review appointment | Booking Scheduler Benchmark",
+    },
+    "attribute_contains": {"body_text_sample": "Review appointment"},
+    "bucket": "page",
+    "candidate_evidence": {
+      "supporting": {
+        "lang_mismatch_context_v1": {
+          "declared_page_language": {
+            "html_lang": "fr",
+            "document_lang": "fr",
+            "route": "/review",
+          },
+          "page_text_evidence": {
+            "strongest_marker_language_hint": "en",
+          },
+        },
+      },
+    },
+    "content_markers": {
+      "english": [
+        "Review appointment",
+        "Review only. No appointment has been confirmed yet",
+        "Review appointment details",
+        "Customer details",
+      ],
+    },
+  }
+
+  seeded = {
+    "candidate_type": "lang-mismatch",
+    "state_context": {
+      "route": "/review",
+      "url": "http://127.0.0.1:4173/review",
+      "benchmark_state_id": "BS-S004",
+    },
+    "evidence": {
+      "primary": {
+        "page": {
+          "url": "http://127.0.0.1:4173/review",
+          "title": "Review appointment | Booking Scheduler Benchmark",
+          "document_lang": "fr",
+          "html_lang": "fr",
+          "body_text_sample": (
+            "Review appointment Review only. No appointment has been confirmed "
+            "yet Review appointment details Customer details"
+          ),
+        },
+      },
+      "supporting": {
+        "lang_mismatch_context_v1": {
+          "declared_page_language": {
+            "html_lang": "fr",
+            "document_lang": "fr",
+            "title": "Review appointment | Booking Scheduler Benchmark",
+            "route": "/review",
+          },
+          "page_text_evidence": {
+            "strongest_marker_language_hint": "en",
+          },
+        },
+      },
+    },
+  }
+
+  def matches(candidate, candidate_variant=variant):
+    candidate_evidence = candidate_variant["expected_evidence"]
+    expected_state = candidate_variant["expected_state"]
+    candidate_routes = expected_state.get("routes", [])
+    candidate_benchmark_states = expected_state.get("benchmark_state_ids", [])
+    route_matches = _candidate_route_matches(candidate, candidate_routes)
+    benchmark_matches = (
+      candidate["state_context"].get("benchmark_state_id")
+      in candidate_benchmark_states
+    )
+    primary = candidate["evidence"]["primary"]["page"]
+    return all(
+      (
+        _element_matches_expected(
+          primary,
+          candidate_evidence,
+          record=candidate,
+        ),
+        _candidate_matches_expected_evidence(candidate, candidate_evidence),
+        route_matches,
+        _state_matches_expected_constraints(
+          has_routes=bool(candidate_routes),
+          route_matches=route_matches,
+          has_benchmark_state_ids=bool(candidate_benchmark_states),
+          benchmark_matches=benchmark_matches,
+        ),
+      )
+    )
+
+  assert matches(seeded)
+
+  clean = deepcopy(seeded)
+  clean["evidence"]["primary"]["page"].update(
+    {"document_lang": "en", "html_lang": "en"}
+  )
+  clean["evidence"]["supporting"]["lang_mismatch_context_v1"][
+    "declared_page_language"
+  ].update({"document_lang": "en", "html_lang": "en"})
+  assert not matches(clean)
+
+  genuine_french = deepcopy(seeded)
+  genuine_french["evidence"]["primary"]["page"]["body_text_sample"] = (
+    "Verifier le rendez-vous Aucun rendez-vous n'a encore ete confirme"
+  )
+  genuine_french["evidence"]["supporting"]["lang_mismatch_context_v1"][
+    "page_text_evidence"
+  ]["strongest_marker_language_hint"] = "fr"
+  assert not matches(genuine_french)
+
+  wrong_title = deepcopy(seeded)
+  wrong_title["evidence"]["primary"]["page"]["title"] = (
+    "Booking details | Booking Scheduler Benchmark"
+  )
+  assert not matches(wrong_title)
+
+  wrong_route = deepcopy(seeded)
+  wrong_route["state_context"].update(
+    {"route": "/details", "url": "http://127.0.0.1:4173/details"}
+  )
+  assert not matches(wrong_route)
+
+  wrong_state = deepcopy(seeded)
+  wrong_state["state_context"]["benchmark_state_id"] = "BS-S003"
+  assert not matches(wrong_state)
+
+  missing_hint = deepcopy(seeded)
+  missing_hint["evidence"]["supporting"]["lang_mismatch_context_v1"][
+    "page_text_evidence"
+  ].pop("strongest_marker_language_hint")
+  assert not matches(missing_hint)
+
+  missing_lang = deepcopy(seeded)
+  missing_lang["evidence"]["primary"]["page"].pop("html_lang")
+  assert not matches(missing_lang)
+
+  matching_variant_ids = [
+    candidate_variant["variant_id"]
+    for candidate_variant in variants.values()
+    if candidate_variant["candidate_type"] == "lang-mismatch"
+    and matches(seeded, candidate_variant)
+  ]
+  assert matching_variant_ids == ["bs-sem-162"]
+
+
 def test_bs_sem_130_uses_accessibility_textarea_identity_and_native_phone_label_evidence():
   registry = load_benchmark_registry(REGISTRY)
   configurations = {
@@ -3633,8 +3819,8 @@ def test_registry_loader_is_independent_of_current_working_directory(tmp_path, m
 
   registry = load_benchmark_registry(REGISTRY)
 
-  assert len(registry["variants"]) == 136
-  assert len(registry["seeded_configurations"]) == 135
+  assert len(registry["variants"]) == 137
+  assert len(registry["seeded_configurations"]) == 136
 
 
 def test_registry_loader_rejects_family_candidate_type_mismatch(tmp_path):

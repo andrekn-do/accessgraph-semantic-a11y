@@ -63,12 +63,13 @@ def test_booking_production_catalogues_contain_implemented_profiles():
       "booking-bs-sem-159",
       "booking-bs-sem-160",
       "booking-bs-sem-161",
+      "booking-bs-sem-162",
     ],
     "cleanProfile": "booking-clean",
-    "effectCount": 26,
-    "mutationProfileCount": 26,
-    "profileCount": 27,
-    "seedCount": 26,
+    "effectCount": 27,
+    "mutationProfileCount": 27,
+    "profileCount": 28,
+    "seedCount": 27,
   }
 
 
@@ -423,6 +424,19 @@ def test_booking_bs_sem_161_profile_targets_only_details_page_language():
   }
 
 
+def test_booking_bs_sem_162_profile_targets_only_review_page_language():
+  runtime = _scaffolding_runtime()
+
+  assert runtime["bsSem162"] == {
+    "effects": {
+      "booking.page.review": {
+        "lang": "fr",
+      },
+    },
+    "seedIds": ["bs-sem-162"],
+  }
+
+
 def test_booking_profile_global_resolves_clean_and_rejects_unknown_values():
   configured = _scaffolding_runtime()["configuredGlobal"]
 
@@ -598,6 +612,7 @@ def _scaffolding_runtime() -> dict[str, object]:
       BOOKING_BS_SEM_159_PROFILE,
       BOOKING_BS_SEM_160_PROFILE,
       BOOKING_BS_SEM_161_PROFILE,
+      BOOKING_BS_SEM_162_PROFILE,
       BOOKING_CLEAN_PROFILE,
       BOOKING_PROFILE_GLOBAL,
       BOOKING_PROFILES,
@@ -760,6 +775,7 @@ def _scaffolding_runtime() -> dict[str, object]:
           BOOKING_BS_SEM_159_PROFILE,
           BOOKING_BS_SEM_160_PROFILE,
           BOOKING_BS_SEM_161_PROFILE,
+          BOOKING_BS_SEM_162_PROFILE,
         ],
         cleanProfile: BOOKING_CLEAN_PROFILE,
         profileCount: Object.keys(BOOKING_PROFILES).length,
@@ -795,6 +811,7 @@ def _scaffolding_runtime() -> dict[str, object]:
       bsSem159: resolveProduction(BOOKING_BS_SEM_159_PROFILE),
       bsSem160: resolveProduction(BOOKING_BS_SEM_160_PROFILE),
       bsSem161: resolveProduction(BOOKING_BS_SEM_161_PROFILE),
+      bsSem162: resolveProduction(BOOKING_BS_SEM_162_PROFILE),
       baseline: {
         undefined: resolveProduction(undefined),
         null: resolveProduction(null),

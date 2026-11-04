@@ -596,6 +596,85 @@
         }
       ],
       "validation_approach": "Run equivalent clean and booking-bs-sem-161 focused acquisitions through the canonical workflow to BS-S003, verify only the root lang changes from en to de on Details while the title, H1, instructions, form labels, accessible names, input semantics, validation behavior, progress, appointment summary, links, local language metadata, navigation, and behavior remain unchanged, inspect page-language evidence, build lang-mismatch candidates, and recover only the seeded Details candidate through its declared root language, English page signal, route, title, and canonical benchmark state."
+    },
+    {
+      "why_semantic": "The Booking review page declares French while its review notice, appointment summary, customer details, clinic information, modification links, and confirmation action remain English, so the page language declaration conflicts with the visible page language.",
+      "expected_state": {
+        "routes": [
+          "/review"
+        ],
+        "benchmark_state_ids": [
+          "BS-S004"
+        ]
+      },
+      "candidate_type": "lang-mismatch",
+      "mutation_targets": [
+        {
+          "mutation_property": "lang",
+          "subject": "booking.page.review"
+        }
+      ],
+      "variant_id": "bs-sem-162",
+      "seeded_behavior": "Reach Review through the canonical booking workflow and keep the unconfirmed state, all content, summaries, links, actions, navigation, and behavior in English while declaring the document root language as French.",
+      "expected_candidate": {
+        "candidate_type": "lang-mismatch",
+        "selection_reason": "page_language_declaration_with_visible_text_evidence",
+        "type": "lang-mismatch",
+        "html_lang": "fr",
+        "document_lang": "fr",
+        "strongest_marker_language_hint": "en"
+      },
+      "baseline_behavior": "Review declares document language en and presents the unconfirmed appointment, customer details, clinic information, modification links, and confirmation action in English.",
+      "risk_subjectivity": "low",
+      "profile": "booking-bs-sem-162",
+      "expected_human_judgment": "violation",
+      "graph_context_needed": "not_required",
+      "expected_evidence": {
+        "attributes": {
+          "html_lang": "fr",
+          "document_lang": "fr",
+          "title": "Review appointment | Booking Scheduler Benchmark"
+        },
+        "attribute_contains": {
+          "body_text_sample": "Review appointment"
+        },
+        "bucket": "page",
+        "candidate_evidence": {
+          "supporting": {
+            "lang_mismatch_context_v1": {
+              "declared_page_language": {
+                "html_lang": "fr",
+                "document_lang": "fr",
+                "route": "/review"
+              },
+              "page_text_evidence": {
+                "strongest_marker_language_hint": "en"
+              }
+            }
+          }
+        },
+        "content_markers": {
+          "english": [
+            "Review appointment",
+            "Review only. No appointment has been confirmed yet",
+            "Review appointment details",
+            "Customer details"
+          ]
+        }
+      },
+      "app": "booking-scheduler",
+      "workflow_state": "BS-S004 /review after canonical customer details submission",
+      "wcag_wai_basis": [
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/language-of-page",
+          "criterion": "3.1.1 Language of Page"
+        },
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Techniques/html/H57",
+          "technique": "H57"
+        }
+      ],
+      "validation_approach": "Run equivalent clean and booking-bs-sem-162 focused acquisitions through the canonical workflow to BS-S004, verify only the root lang changes from en to fr on Review while the unconfirmed state, title, H1, notice, summaries, appointment and customer data, links, actions, local language metadata, navigation, and behavior remain unchanged, inspect page-language evidence, build lang-mismatch candidates, and recover only the seeded Review candidate through its declared root language, English page signal, route, title, and canonical benchmark state."
     }
   ]
 }
