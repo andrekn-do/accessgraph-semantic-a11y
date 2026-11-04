@@ -9,6 +9,11 @@ export function HelpPage({ benchmarkEffects }) {
     BOOKING_SUBJECTS.help.cancellationPolicy.id,
     "lang",
   );
+  const preparationInstructionsLang = getBookingEffect(
+    benchmarkEffects,
+    BOOKING_SUBJECTS.help.preparationInstructions.id,
+    "lang",
+  );
 
   return (
     <div className="route-layout help-layout" data-testid="help-content">
@@ -38,7 +43,10 @@ export function HelpPage({ benchmarkEffects }) {
 
       <section className="help-section" id="preparation">
         <h2>Preparing for your appointment</h2>
-        <p>
+        <p
+          data-testid="preparation-instructions-text"
+          lang={preparationInstructionsLang}
+        >
           Arrive 10 minutes early and bring any documents or notes relevant to
           the service you selected.
         </p>

@@ -350,6 +350,11 @@ export const BOOKING_SUBJECTS = Object.freeze({
       null,
       "Appointment preparation heading.",
     ),
+    preparationInstructions: subject(
+      "booking.help.preparationInstructions",
+      "preparation-instructions-text",
+      "Appointment preparation guidance paragraph.",
+    ),
     contactHeading: subject(
       "booking.help.contactHeading",
       null,

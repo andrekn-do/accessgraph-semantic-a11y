@@ -441,6 +441,67 @@
         }
       ],
       "validation_approach": "Run equivalent clean and booking-bs-sem-156 focused acquisitions through the canonical booking workflow to Confirmation, verify only the confirmation-message paragraph gains lang=es while its exact English text, native paragraph semantics, confirmed booking data, root lang, navigation, and behavior remain unchanged, inspect language_samples evidence, build language-of-parts-mismatch candidates, and recover only the seeded success-message paragraph through its stable selector, passage text, declared local language, root language, route, and post-interaction state."
+    },
+    {
+      "why_semantic": "The appointment-preparation paragraph is substantive English text with a valid local German language declaration while the document root remains correctly declared as English.",
+      "expected_state": {
+        "routes": [
+          "/help"
+        ]
+      },
+      "candidate_type": "language-of-parts-mismatch",
+      "mutation_targets": [
+        {
+          "mutation_property": "lang",
+          "subject": "booking.help.preparationInstructions"
+        }
+      ],
+      "variant_id": "bs-sem-157",
+      "seeded_behavior": "Keep the Help page and appointment-preparation instructions in English with document language en, but declare the preparation paragraph itself as German with lang=de.",
+      "expected_candidate": {
+        "candidate_type": "language-of-parts-mismatch",
+        "selection_reason": "visible_passage_with_local_language_declaration",
+        "type": "language-of-parts-mismatch",
+        "local_lang": "de",
+        "root_lang": "en",
+        "effective_lang": "de"
+      },
+      "baseline_behavior": "The Help preparation paragraph contains substantive English instructions and inherits document language en without an explicit local lang attribute.",
+      "risk_subjectivity": "low",
+      "profile": "booking-bs-sem-157",
+      "expected_human_judgment": "violation",
+      "graph_context_needed": "not_required",
+      "expected_evidence": {
+        "attributes": {
+          "tag": "p",
+          "text": "Arrive 10 minutes early and bring any documents or notes relevant to the service you selected.",
+          "root_lang": "en",
+          "local_lang": "de",
+          "effective_lang": "de"
+        },
+        "bucket": "language_samples",
+        "primary_evidence_key": "language_sample",
+        "selector_hint": "[data-testid=\"preparation-instructions-text\"]",
+        "content_markers": {
+          "english": [
+            "Arrive 10 minutes early",
+            "bring any documents or notes relevant to the service you selected."
+          ]
+        }
+      },
+      "app": "booking-scheduler",
+      "workflow_state": "/help Help and policies",
+      "wcag_wai_basis": [
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/language-of-parts",
+          "criterion": "3.1.2 Language of Parts"
+        },
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Techniques/html/H58",
+          "technique": "H58"
+        }
+      ],
+      "validation_approach": "Run equivalent clean and booking-bs-sem-157 focused acquisitions by directly opening Help, verify only the preparation-instructions paragraph gains lang=de while its exact English text, native paragraph semantics, preparation heading, surrounding sections, root lang, navigation, and behavior remain unchanged, inspect language_samples evidence, build language-of-parts-mismatch candidates, and recover only the seeded preparation paragraph through its stable selector, passage text, declared local language, root language, route, and initial state."
     }
   ]
 }
