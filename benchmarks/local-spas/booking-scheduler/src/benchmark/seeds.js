@@ -23,6 +23,7 @@ export const BOOKING_BENCHMARK_SEEDS = Object.freeze({
   preparationInstructionsLangGerman: "bs-sem-157",
   arrivalInstructionsLangItalian: "bs-sem-158",
   helpPageLangGerman: "bs-sem-159",
+  confirmationPageLangSpanish: "bs-sem-160",
 });
 
 export const BOOKING_BENCHMARK_SEED_IDS = Object.freeze(

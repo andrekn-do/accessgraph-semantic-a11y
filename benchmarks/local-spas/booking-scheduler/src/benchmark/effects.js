@@ -150,6 +150,12 @@ export const BOOKING_EFFECTS = Object.freeze([
     property: "lang",
     value: "de",
   }),
+  Object.freeze({
+    seedId: BOOKING_BENCHMARK_SEEDS.confirmationPageLangSpanish,
+    subjectId: BOOKING_SUBJECTS.page.confirmation.id,
+    property: "lang",
+    value: "es",
+  }),
 ]);
 
 export function resolveBookingEffects(
