@@ -17,7 +17,41 @@ Adaptive graph-preferring types are `page-title-not-descriptive`, `heading-not-d
 
 Saved judgments are written under `<run>/confirmations/<judgment_run_id>/`. Reports and scorers read those saved files later.
 
-## Diagnostic Notes
+## Reproducible Provider Workflow
+
+Start with the fake provider to exercise selection, prompt construction, parsing, and artifact writing without a network or model call:
+
+```powershell
+python accessgraph.py judge --run <run> --provider fake --judgment-run-id fake-check --save-prompts
+```
+
+Use `--dry-run` to build selected prompts without contacting a provider or writing judgments:
+
+```powershell
+python accessgraph.py judge --run <run> --provider openai --model <model> --candidate-type <type> --limit 5 --context-mode isolated_state --dry-run --save-prompts
+```
+
+Real providers require a model and bounded selection through `--candidate-type`, `--candidate-id`, `--candidate-id-file`, or `--limit`. For OpenAI:
+
+```powershell
+$env:OPENAI_API_KEY = "..."
+python accessgraph.py judge --run <run> --provider openai --model <model> --candidate-type <type> --limit 5 --context-mode isolated_state --judgment-run-id openai-check --save-prompts --save-raw-responses
+```
+
+For a local Ollama service:
+
+```powershell
+$env:ACCESSGRAPH_OLLAMA_BASE_URL = "http://127.0.0.1:11434/api"
+python accessgraph.py judge --run <run> --provider ollama --model <local-model> --candidate-type <type> --limit 5 --context-mode isolated_state --judgment-run-id ollama-check --save-prompts --save-raw-responses
+```
+
+`OLLAMA_BASE_URL` is also recognized, and `--base-url` overrides the service URL for one command. Use `openai-vision` or `ollama-vision` only when the selected candidates and evaluation design require image evidence.
+
+Preserve the judgment manifest, rendered prompts, parsed judgments, raw responses when enabled, provider/model name, context mode, prompt version, candidate selection, and source run. A report without those artifacts is not independently reproducible. Deterministic benchmark recovery remains a separate offline check and must not be presented as model detection.
+
+## Historical Diagnostic Summaries
+
+The smoke summaries below are historical diagnostic notes, not a reproducible final evaluation. The repository does not retain a complete, immutable artifact bundle and accepted-manifest snapshot for every number reported below. They may guide prompt calibration, but they should not be cited as independently reproduced model-performance results.
 
 ### Image-alt judgment smoke
 

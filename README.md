@@ -1,33 +1,99 @@
 # AccessGraph
 
-AccessGraph is a state-graph-based pipeline for studying semantic web accessibility in Single-Page Applications.
+AccessGraph is a research pipeline for studying semantic accessibility problems in Single-Page Applications (SPAs). It explores application states, records a state graph, extracts neutral accessibility evidence, proposes taxonomy-guided candidates, supports optional model judgment, and packages results for review and evaluation.
 
-This standalone research repository contains the AccessGraph acquisition and analysis pipeline, deterministic controlled local-SPA benchmark tooling, semantic candidate generation, model judgment support, and benchmark scoring utilities.
+The central boundary is deliberate: the crawler records observable application facts but does not decide whether a semantic accessibility violation exists. Taxonomy-aware candidate generation, model or researcher judgment, reporting, and benchmark scoring happen later over saved artifacts.
 
-The repository tracks the supervisor-approved semantic taxonomy as 15 in-scope problem types. The current candidate pipeline supports all 15 canonical types, and each type has at least one implemented controlled benchmark case. This family-level representation does not imply exhaustive semantic accessibility coverage.
+## Pipeline
 
-Crawler artifacts stay neutral. Candidate generation proposes evidence-backed semantic hypotheses; model judgment, researcher review, and benchmark scoring operate afterward over saved artifacts.
+1. **SPA crawling** discovers bounded application states through browser interactions.
+2. **State graph construction** records states, transitions, routes, and restoration metadata.
+3. **Neutral evidence extraction** stores DOM, screenshots, accessibility context, names, roles, relationships, language, and nearby content.
+4. **Candidate generation** uses the 15-type taxonomy to package evidence-backed hypotheses.
+5. **Model judgment** optionally evaluates saved candidates through a fake, Ollama, or OpenAI provider.
+6. **Reporting and evaluation** summarize judgments and score controlled benchmark recovery.
 
-## Benchmark context
+See [Project context](docs/architecture/accessgraph-project-context.md) and [Full crawl flow](docs/architecture/full-crawl-flow.md) for the architectural boundaries and artifact lifecycle.
 
-The submitted thesis evaluation used a frozen 30-case controlled benchmark across three SPAs: Checkout (10), Booking (11), and Task Manager (9). The post-thesis Checkout benchmark is currently refrozen at 108 implemented cases across all 15 taxonomy families. The tracker contains 115 designs in total; the remaining seven are retained as 2 planned backlog items, 3 blocked redesign or decision items, and 2 rejected scope candidates. The refreeze follows one narrowly justified video-caption addition enabled by newly received supervisor-provided narration evidence; future expansion requires a separate design decision. These development counts do not replace the frozen thesis evaluation set; see the controlled benchmark guide and `benchmarks/case-tracker.csv` for details.
+## Current Benchmark Corpus
 
-## Benchmark SPA Explorer
+`benchmarks/case-tracker.csv` is the authoritative design and status tracker. At this checkpoint it contains:
 
-The local Benchmark SPA Explorer is a review tool for browsing benchmark cases and opening implemented Checkout variants with their seeded SPA profile active. It is for inspection, not semantic evaluation. Non-implemented tracked designs (planned, blocked, or rejected) are visible but not launchable.
+| Scope | Implemented | Planned | Blocked | Rejected | Total |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Checkout | 108 | 2 | 3 | 2 | 115 |
+| Booking Scheduler | 27 | 24 | 0 | 0 | 51 |
+| **Current development corpus** | **135** | **26** | **3** | **2** | **166** |
+
+The 135 implemented cases comprise 28 easy and 107 hard cases; 46 expose evidence in the initial state and 89 after interaction. Planned, blocked, and rejected rows are designs, not executable cases.
+
+The submitted thesis evaluation remains a separate frozen 30-case study: 10 Checkout, 11 Booking, and 9 Task Manager cases. Current post-submission development does not rewrite those historical results. The accepted dataset manifest also remains separate and currently contains no accepted batches.
+
+## Quick Start
+
+For a fresh clone, follow [Setup and local workflow](docs/getting-started.md). The short version is:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements-dev.txt
+python -m playwright install chromium
+
+Push-Location benchmarks\local-spas\checkout-flow
+npm.cmd ci
+Pop-Location
+
+Push-Location benchmarks\local-spas\booking-scheduler
+npm.cmd ci
+Pop-Location
+```
+
+The setup guide continues with a deterministic local Checkout crawl, candidate generation, fake-provider judgment, report generation, artifact inspection, and troubleshooting.
+
+## Benchmark Explorer
+
+Start the local catalogue from the repository root:
 
 ```powershell
 python scripts\benchmarks\serve_benchmark_explorer.py
 ```
 
-See the [Controlled benchmark guide](docs/benchmarks/controlled-benchmark-guide.md) for the full workflow.
+The Explorer displays all 166 tracked designs. It can launch the 108 implemented Checkout variants in a separate headed browser. The 27 implemented Booking cases are catalogued but are not launchable through the Explorer yet. Non-implemented designs are visible but not launchable. The Explorer is an inspection tool; it does not capture runs, generate candidates, score recovery, call a model, or approve dataset membership.
 
-## Start here
+For a supervisor demonstration, search for `co-sem-052`, open the variant, and compare its tracker description with the visible Products-page navigation landmark. See the [Controlled benchmark guide](docs/benchmarks/controlled-benchmark-guide.md) for deterministic validation and artifact inspection.
 
-For the current project structure and benchmark workflow, read:
+## Repository Map
 
-1. [Project context](docs/architecture/accessgraph-project-context.md)
-2. [Current semantic taxonomy](docs/taxonomy/current-semantic-taxonomy.md)
-3. [Controlled benchmark guide](docs/benchmarks/controlled-benchmark-guide.md)
-4. [Semantic candidate builder](docs/candidates/semantic-candidate-builder.md)
-5. [Checkout benchmark SPA](benchmarks/local-spas/checkout-flow/README.md)
+| Path | Responsibility |
+| --- | --- |
+| `src/crawler/` | Browser acquisition, graph construction, restoration, and neutral evidence. |
+| `src/analysis/candidates/` | Taxonomy-guided candidate generation from completed runs. |
+| `src/analysis/confirmation/` | Prompt construction, context policy, and model-provider clients. |
+| `src/analysis/reporting/` | Static HTML, Markdown, and JSON developer reports. |
+| `src/analysis/evaluation/` | Registry loading and deterministic benchmark scoring. |
+| `benchmarks/local-spas/` | Clean Checkout and Booking applications plus opt-in benchmark profiles. |
+| `benchmarks/registry/families/` | Matcher-enforced expected evidence for implemented cases. |
+| `benchmarks/case-tracker.csv` | Authoritative case design and implementation status. |
+| `scripts/benchmarks/` | Focused acquisition, validation, inspection, and Explorer tooling. |
+| `tests/` | Unit, browser, integration, registry, and benchmark regression tests. |
+
+## Developer Guides
+
+- [Setup and local workflow](docs/getting-started.md)
+- [Implementing a controlled benchmark case](docs/benchmarks/implementing-benchmark-cases.md)
+- [Controlled benchmark lifecycle](docs/benchmarks/controlled-benchmark-guide.md)
+- [Current semantic taxonomy](docs/taxonomy/current-semantic-taxonomy.md)
+- [Semantic candidate builder](docs/candidates/semantic-candidate-builder.md)
+- [Model judgment reference](docs/confirmation/confirmation-reference.md)
+- [Developer report reference](docs/reporting/developer-report-reference.md)
+- [Checkout benchmark SPA](benchmarks/local-spas/checkout-flow/README.md)
+- [Booking Scheduler SPA](benchmarks/local-spas/booking-scheduler/README.md)
+
+## Current Limitations
+
+- Explorer launching currently supports Checkout only.
+- The standalone repository does not contain the historical Task Manager SPA, so that thesis application cannot be started from this checkout.
+- Candidate generation is hypothesis generation, not violation confirmation.
+- Deterministic clean `0/1` and seeded `1/1` recovery validates benchmark plumbing, not LLM detection accuracy or general precision/recall.
+- Historical model smoke summaries do not include all original run artifacts and are not independently reproducible experiments.
+- The supervisor-provided Brightlane walkthrough remains at `benchmarks/local-spas/checkout-flow/public/media/brightlane-checkout-walkthrough.mp4`. Its provenance is recorded, but redistribution permission is not claimed as confirmed.

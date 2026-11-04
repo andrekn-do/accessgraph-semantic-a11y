@@ -6,27 +6,25 @@ Design the semantic case first. Implement and validate it second. A tracker case
 
 ## Current Benchmark Status
 
-The post-thesis controlled Checkout benchmark is currently refrozen at 108 implemented cases. It was reopened only for `co-sem-139`, a video-caption case enabled by newly received supervisor-provided narration evidence that closed the final taxonomy-family gap. Future additions require a separate design decision. The tracker retains 115 designs in total:
+The current development tracker contains 166 designs across Checkout and Booking Scheduler:
 
-| Status | Count | Meaning |
-| --- | ---: | --- |
-| Implemented | 108 | Executable controlled benchmark cases. |
-| Planned | 2 | Valid future backlog outside the frozen expansion scope. |
-| Blocked | 3 | Requires redesign or a supervisor/design decision. |
-| Rejected | 2 | Deliberately excluded from benchmark scope. |
-| **Total** | **115** | All retained benchmark designs. |
+| Scope | Implemented | Planned | Blocked | Rejected | Total |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Checkout | 108 | 2 | 3 | 2 | 115 |
+| Booking Scheduler | 27 | 24 | 0 | 0 | 51 |
+| **Current development corpus** | **135** | **26** | **3** | **2** | **166** |
 
-The seven non-implemented designs remain in the tracker for traceability. This is not the accepted dataset; the accepted dataset manifest currently has no accepted batches.
+The 31 non-implemented designs remain in the tracker for traceability. This is not the accepted dataset; `benchmarks/dataset-manifest.json` currently has no accepted batches.
 
-Among the 108 implemented cases, difficulty labels are 28 easy and 80 hard, and evidence-state labels are 41 initial and 67 post-interaction. All 15 canonical taxonomy types have candidate-generation support and at least one implemented controlled benchmark case. This family-level representation is not exhaustive semantic accessibility coverage and does not establish precision on natural web applications.
+Among the 135 implemented cases, difficulty labels are 28 easy and 107 hard, and evidence-state labels are 46 initial and 89 post-interaction. All 15 canonical taxonomy types have candidate-generation support and at least one implemented controlled benchmark case. This family-level representation is not exhaustive semantic accessibility coverage and does not establish precision on natural web applications.
 
-Five implemented cases materially require graph context: `co-sem-027`, `co-sem-089`, `co-sem-102`, `co-sem-103`, and `co-sem-104`. Post-interaction describes how a state is acquired; graph-context dependence describes what evidence is required for reasoning. The two labels are not equivalent.
+Six implemented cases materially require graph context: `co-sem-027`, `co-sem-089`, `co-sem-102`, `co-sem-103`, `co-sem-104`, and `bs-sem-115`. Post-interaction describes how a state is acquired; graph-context dependence describes what evidence is required for reasoning. The two labels are not equivalent.
 
 `co-sem-139` is a hard, initial-state `video-captions-inaccurate` case on Products and does not require graph context. Its seeded caption says the user moves to Cart after payment, while the authoritative narration says Review. The reference is a supervisor-provided exact narration transcript without timestamps. One controlled video-caption case provides family representation, not broad evidence about video accessibility performance. Confirm redistribution rights for the supervisor-provided MP4 before public publication.
 
 `benchmarks/case-tracker.csv` is the authoritative source for current benchmark design and case status. Accepted dataset membership, when used, is represented separately by `benchmarks/dataset-manifest.json`.
 
-The submitted thesis evaluation used a frozen 30-case benchmark across Checkout, Booking, and Task Manager. The current development counts above should not be read as the submitted thesis dataset size. The Checkout expansion is closed; any later research extension would be a separate future decision.
+The submitted thesis evaluation used a frozen 30-case benchmark: 10 Checkout, 11 Booking, and 9 Task Manager cases. The current development counts above should not be read as the submitted thesis dataset size. The Checkout expansion is refrozen at 108 implemented cases; Booking contains both implemented and planned post-thesis designs. Any further scope change requires an explicit research decision.
 
 ## Quick Workflow
 
@@ -104,6 +102,8 @@ Tracker = planning, progress, diversity, and weekly memory. Registry = implement
 
 ## Implement The Case
 
+For the full implementation, evidence, recovery, and review procedure, use [Implementing Benchmark Cases](implementing-benchmark-cases.md).
+
 For an existing UI surface:
 
 1. identify or add the benchmark subject;
@@ -122,7 +122,11 @@ Common paths:
 | Checkout profiles | `benchmarks/local-spas/checkout-flow/src/benchmark/profiles.js` |
 | Checkout effects | `benchmarks/local-spas/checkout-flow/src/benchmark/effects/` |
 | Checkout components | `benchmarks/local-spas/checkout-flow/src/components/` |
-| Registry | `benchmarks/registry/benchmark-case-registry.json` |
+| Booking subjects | `benchmarks/local-spas/booking-scheduler/src/benchmark/subjects.js` |
+| Booking seeds/profiles/effects | `benchmarks/local-spas/booking-scheduler/src/benchmark/` |
+| Booking components | `benchmarks/local-spas/booking-scheduler/src/components/` |
+| Registry families | `benchmarks/registry/families/<violation-type>.json` |
+| Registry manifest | `benchmarks/registry/benchmark-case-registry.json` |
 | Checkout runner | `scripts/benchmarks/checkout/runner.py` |
 
 Reuse existing subjects and test IDs when they fit the case. Do not use seed IDs, profile IDs, violation names, or ground-truth labels as DOM/test identifiers. No seed/profile metadata should leak into captured DOM or evidence.
@@ -178,11 +182,11 @@ Start the local AccessGraph Benchmark SPA Explorer from the repository root:
 python scripts\benchmarks\serve_benchmark_explorer.py
 ```
 
-The Benchmark SPA Explorer opens a local case catalogue in the default browser. It reads tracker metadata, resolves executable registry profiles, and supports search and filters. It shows non-implemented tracked designs (planned, blocked, or rejected) as non-launchable. For implemented Checkout cases, use Open Variant to launch a separate headed Checkout browser with the selected benchmark profile active. Follow the displayed interaction path manually, and use Stop to close the active variant.
+The Benchmark SPA Explorer opens a local catalogue of all 166 tracked designs and supports search and filters. It can launch the 108 implemented Checkout cases in a separate headed browser. The 27 implemented Booking cases are catalogued but are not launchable through the current Checkout-only launcher; planned, blocked, and rejected designs are also non-launchable. Two executable historical pilot configurations, `co-sem-001` and `co-sem-002`, are intentionally not tracker cases.
 
 Press Ctrl+C in the terminal running the Explorer server to stop it.
 
-The Benchmark SPA Explorer is for manual review only. It does not capture states, generate candidates, run seeded recovery, call an LLM, edit tracker rows, or approve dataset membership. Use `validate_batch.py` for deterministic technical validation.
+The Benchmark SPA Explorer is for manual review only. It does not capture states, generate candidates, run seeded recovery, call an LLM, edit tracker rows, or approve dataset membership. Use Checkout `validate_batch.py` for Checkout deterministic validation; Booking cases are exercised by the Booking runner and focused integration tests.
 
 ## Inspect A Case Interactively
 
@@ -202,7 +206,7 @@ Fresh local setup needs the Python dependencies, the Checkout SPA dependencies, 
 python -m pip install -r requirements.txt
 python -m playwright install chromium
 cd benchmarks\local-spas\checkout-flow
-npm.cmd install
+npm.cmd ci
 cd ..\..\..
 ```
 

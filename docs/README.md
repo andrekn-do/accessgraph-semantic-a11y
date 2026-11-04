@@ -1,21 +1,29 @@
 # AccessGraph Documentation
 
-This directory documents the standalone AccessGraph pipeline.
+Start with these guides:
 
-- [Project Context](architecture/accessgraph-project-context.md)
-- [Application Configuration](architecture/app-config.md)
-- [Crawler Improvement Backlog](architecture/crawler-improvement-backlog.md)
-- [Full Crawl Flow](architecture/full-crawl-flow.md)
-- [Run Metadata](architecture/run-metadata.md)
-- [Current Semantic Taxonomy](taxonomy/current-semantic-taxonomy.md)
-- [Controlled Benchmark Guide](benchmarks/controlled-benchmark-guide.md)
-- [Checkout Benchmark SPA](../benchmarks/local-spas/checkout-flow/README.md)
-- [Semantic Candidate Builder](candidates/semantic-candidate-builder.md)
-- [Model Judgment Reference](confirmation/confirmation-reference.md)
-- [Developer Report Reference](reporting/developer-report-reference.md)
+1. [Setup and local workflow](getting-started.md) - fresh-clone installation, local crawl, candidates, fake judgment, reports, and troubleshooting.
+2. [Project context](architecture/accessgraph-project-context.md) - research objective and stage boundaries.
+3. [Full crawl flow](architecture/full-crawl-flow.md) - acquisition behavior and saved artifacts.
+4. [Implementing a benchmark case](benchmarks/implementing-benchmark-cases.md) - subjects, effects, seeds, profiles, registry evidence, acquisition, recovery, and tests.
+5. [Controlled benchmark guide](benchmarks/controlled-benchmark-guide.md) - planning, validation, review, and acceptance lifecycle.
+
+## Reference
+
+- [Application configuration](architecture/app-config.md)
+- [Run metadata](architecture/run-metadata.md)
+- [Crawler improvement backlog](architecture/crawler-improvement-backlog.md)
+- [Current semantic taxonomy](taxonomy/current-semantic-taxonomy.md)
+- [Semantic candidate builder](candidates/semantic-candidate-builder.md)
+- [Model judgment reference](confirmation/confirmation-reference.md)
+- [Developer report reference](reporting/developer-report-reference.md)
+- [Checkout benchmark SPA](../benchmarks/local-spas/checkout-flow/README.md)
+- [Booking Scheduler SPA](../benchmarks/local-spas/booking-scheduler/README.md)
 
 ## Supervisor Review
 
-- [Benchmark Progress Update - Booking Scheduler Batch](supervisor/benchmark-progress-update.md) - current corpus status, completed Booking work, validation, limitations, and next steps.
-- [Nadeen Comment Tracker](supervisor/nadeen-comment-tracker.csv) - concise supervisor feedback/progress summary.
-- [Nadeen Detailed Comments](supervisor/nadeen-comments-detailed.csv) - Nadeen's original detailed comments with current response/status.
+- [Current benchmark progress](supervisor/benchmark-progress-update.md)
+- [Nadeen comment tracker](supervisor/nadeen-comment-tracker.csv)
+- [Nadeen detailed comments](supervisor/nadeen-comments-detailed.csv)
+
+The current development tracker is separate from the submitted thesis's frozen 30-case evaluation and from accepted dataset membership in `benchmarks/dataset-manifest.json`.

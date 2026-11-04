@@ -1,28 +1,28 @@
 # AccessGraph Benchmark Progress Update
 
-Date: 2 November 2026
+Date: 4 November 2026
 
 ## Executive Summary
 
-The controlled benchmark tracker now contains 123 designs: 116 implemented, 2 planned, 3 blocked, and 2 rejected. The recently completed Booking Scheduler batch adds eight isolated, hard positive cases across six taxonomy families. Implemented family representation and candidate-generation capability remain 15/15.
+The current post-thesis development tracker contains 166 controlled benchmark designs: 135 implemented, 26 planned, 3 blocked, and 2 rejected. Checkout remains refrozen at 108 implemented cases. Booking Scheduler now contributes 27 implemented cases and 24 planned designs. Implemented family representation and candidate-generation capability remain 15/15.
 
-This is post-submission benchmark development. It does not change the submitted thesis evaluation, which remains the frozen 30-case study across Checkout, Booking, and Task Manager. The Booking batch validates controlled mutation, evidence capture, candidate generation, and offline seeded recovery; no LLM confirmation or new model-performance evaluation was run.
+This development corpus is separate from the submitted thesis evaluation, which remains the frozen 30-case study across Checkout, Booking, and Task Manager. The current repository does not contain a runnable Task Manager SPA. Deterministic candidate recovery has been verified for implemented cases; it is not an LLM detection result, and no new model-performance claim follows from these counts.
 
-## Benchmark Status
+## Current Benchmark Status
 
-| Status | Designs |
-| --- | ---: |
-| Implemented | 116 |
-| Planned | 2 |
-| Blocked | 3 |
-| Rejected | 2 |
-| **Total** | **123** |
+| Scope | Implemented | Planned | Blocked | Rejected | Total |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Checkout | 108 | 2 | 3 | 2 | 115 |
+| Booking Scheduler | 27 | 24 | 0 | 0 | 51 |
+| **Development corpus** | **135** | **26** | **3** | **2** | **166** |
 
-The implemented corpus contains 28 easy and 88 hard cases. Evidence is available in the initial state for 42 cases and after interaction for 74 cases. Evidence-state timing is separate from graph dependence: six implemented cases materially require graph context (`co-sem-027`, `co-sem-089`, `co-sem-102`, `co-sem-103`, `co-sem-104`, and `bs-sem-115`).
+The implemented corpus contains 28 easy and 107 hard cases. Evidence appears in the initial state for 46 cases and after interaction for 89 cases. Evidence timing is separate from graph dependence: six implemented cases materially require graph context (`co-sem-027`, `co-sem-089`, `co-sem-102`, `co-sem-103`, `co-sem-104`, and `bs-sem-115`).
 
-The Checkout extension remains refrozen at 108 implemented cases. The eight implemented Booking cases are a later, separate extension.
+The accepted-dataset manifest currently contains no accepted batches. Tracker status, deterministic implementation, and researcher acceptance remain distinct.
 
-## Completed Booking Scheduler Batch
+## Booking Scheduler Progress
+
+The first Booking checkpoint on 2 November 2026 comprised eight implemented cases, `bs-sem-112` through `bs-sem-119`, across six taxonomy families. The table below preserves that historical milestone; it is not the current Booking total.
 
 | Case | Taxonomy | Controlled mismatch | Evidence |
 | --- | --- | --- | --- |
@@ -37,6 +37,8 @@ The Checkout extension remains refrozen at 108 implemented cases. The eight impl
 
 All eight cases use one isolated profile and one intended mutation. They reuse the generic Booking effect system; no case-ID rendering branches were added. No negative-control benchmark cases were added in this batch.
 
+Subsequent work brought Booking to 27 implemented cases: `bs-sem-128`-`130` (form labels), `bs-sem-135` (ARIA state), `bs-sem-138`-`140` (error messages), `bs-sem-151`-`154` (autocomplete purpose), `bs-sem-155`-`158` (language of parts), and `bs-sem-159`-`162` (document language). Each case remains independently profiled and uses generic effect consumption.
+
 ## Research Significance
 
 - `bs-sem-115` demonstrates a genuinely behavior-dependent mismatch. Source-only evidence recovers 0/1, the clean transition recovers 0/1, and only the seeded incorrect transition recovers 1/1.
@@ -48,11 +50,11 @@ These results concern deterministic recovery in a controlled resource. Candidate
 
 ## Validation Status
 
-At this checkpoint, 63 focused scaffolding, registry, effect-consumption, and runner tests pass; all 10 Booking AccessGraph integration tests pass; the tracker contract passes; 13 applicable Booking baseline tests pass; and the Booking production build succeeds.
+The latest pre-push infrastructure review reported 18 combined Booking and Checkout SPA-process tests passing, 25 Benchmark Explorer tests passing, 48 registry-loader tests passing, and 845 tests collected without an error.
 
-The integration coverage demonstrates, for each Booking case, the clean baseline, intended seeded mutation, profile isolation, expected candidate evidence, clean 0/1 recovery, seeded 1/1 recovery, and no unintended recovery match. `bs-sem-115` additionally verifies source-only 0/1 and clean-transition 0/1 before the seeded transition recovers.
+The earlier stale Booking baseline guard has been repaired and independently reviewed. The duplicate SPA-process module-name collision and obsolete Explorer catalogue expectation have also been repaired in separate commits. These checks are repository-health evidence, not a new benchmark or model evaluation.
 
-Three unrelated assertions are stale rather than Booking implementation failures. One baseline assertion rejects committed `bs-sem-*` profile strings, and two Checkout-only assertions assume that the combined registry contains no Booking variants. These assumptions predate `bs-sem-119`; they should be updated in a separate shared-test maintenance change.
+The Explorer catalogue represents all 166 tracker rows. Its launcher supports 108 implemented Checkout cases. The 27 implemented Booking cases appear in metadata but are not launchable through the current Checkout-only Explorer. Two historical pilot configurations, `co-sem-001` and `co-sem-002`, are executable configuration fixtures outside the tracker.
 
 ## Architecture Boundaries
 
@@ -69,11 +71,12 @@ The crawler and evidence extraction remain semantically neutral. Benchmark-speci
 
 ## Remaining Work
 
-- Planned: `co-sem-096` and `co-sem-105`. Both remain outside the current implementation scope pending a separate decision.
-- Blocked: `co-sem-099`, `co-sem-106`, and `co-sem-115`. These require redesign or a supervisor/design decision.
-- Rejected: `co-sem-098` and `co-sem-133`. No implementation is planned.
+- Checkout planned: `co-sem-096` and `co-sem-105`.
+- Checkout blocked: `co-sem-099`, `co-sem-106`, and `co-sem-115`.
+- Checkout rejected: `co-sem-098` and `co-sem-133`.
+- Booking planned: `bs-sem-120`-`bs-sem-127`, `bs-sem-131`-`bs-sem-134`, `bs-sem-136`-`bs-sem-137`, and `bs-sem-141`-`bs-sem-150`.
 - Evaluation: report results by difficulty tier, report accessible-name variants separately, and run the current-state versus graph-context comparison.
 - Controls: add a small clean negative sample before making false-positive claims.
-- Optional maintenance: broaden baseline/seed Axe checks if time allows and update the three stale shared-test assertions separately.
+- Reproducibility: retain complete provider, model, prompt, context-mode, and judgment artifacts for any future model-backed evaluation.
 
-Recommended next step: prioritize the planned evaluation and reporting work over further benchmark expansion. Reopen planned or blocked designs only through an explicit design decision, while preserving the submitted-thesis results as a separate historical evaluation.
+Recommended next step: review the 24 planned Booking designs before implementing further cases, then prioritize the planned evaluation and reporting work. Preserve the submitted-thesis results as a separate historical checkpoint.

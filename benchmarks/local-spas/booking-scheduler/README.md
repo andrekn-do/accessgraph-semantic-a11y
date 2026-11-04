@@ -1,30 +1,41 @@
 # Booking Scheduler Local SPA
 
-Booking Scheduler is a deterministic React application used as the normal
-product baseline for future AccessGraph benchmark work. This phase contains
-only the functional booking flow; controlled case wiring is intentionally
-outside its scope.
+Booking Scheduler is a deterministic React SPA used for AccessGraph browser acquisition and controlled semantic benchmark cases. With no benchmark profile active, it is the clean application baseline. Profiles opt into one seed, and generic runtime consumers apply that seed's effects without case-ID branches in components.
 
-## Routes
+## Workflow And Routes
 
-- `/services`
-- `/schedule`
-- `/details`
-- `/review`
+The normal booking workflow is:
 
-The app preserves route guards and carries the selected service, date, time,
-and customer details through the four-step flow.
+```text
+/services -> /schedule -> /details -> /review -> /confirmation
+```
 
-## Deterministic Fixtures
+`/help` is a separate directly reachable information page. Route guards and in-memory state preserve the selected service, appointment, and customer details through the workflow. Deterministic fixtures use June 16 and June 18, 2026 with fixed available and unavailable times.
 
-The supported appointment dates are June 16 and June 18, 2026. Each exposes a
-fixed mix of available and unavailable times. Other dates show guidance to
-choose a supported fixture date.
+## Benchmark Architecture
+
+| Concept | Path | Responsibility |
+| --- | --- | --- |
+| Subjects | `src/benchmark/subjects.js` | Stable semantic target IDs and test IDs. |
+| Seeds | `src/benchmark/seeds.js` | Stable `bs-sem-*` seed IDs. |
+| Profiles | `src/benchmark/profiles.js` | Clean and independent single-seed `booking-bs-sem-*` profiles. |
+| Effects | `src/benchmark/effects.js` | Generic effect resolution by subject and property. |
+| Consumers | `src/App.jsx`, `src/components/` | Apply resolved effects while retaining clean fallback behavior. |
+| Focused runner | `scripts/benchmarks/booking/runner.py` | Reaches Services, Schedule, Details, Review, Confirmation, or Help through valid interactions. |
+| Registry | `benchmarks/registry/families/*.json` | Offline expected evidence and recovery matching. |
+
+The focused runner activates a profile before the SPA loads by setting `window.__ACCESSGRAPH_BOOKING_PROFILE__`. `booking-clean` activates no seeds. Implemented case profiles contain exactly one seed. This profile global is test/runner configuration and is not written into captured semantic evidence.
+
+Booking differs from Checkout in two practical ways:
+
+- Booking deep states depend on workflow state and are reached by the reusable Booking runner rather than treated as autonomous crawl roots.
+- Booking cases are catalogued in the Benchmark Explorer, but the Explorer launcher currently supports Checkout only.
 
 ## Run Locally
 
+From this directory:
+
 ```powershell
-cd benchmarks/local-spas/booking-scheduler
 npm.cmd ci
 npm.cmd run dev
 ```
@@ -35,4 +46,19 @@ Build the standalone SPA with:
 npm.cmd run build
 ```
 
-Build output and installed dependencies remain local and are ignored by Git.
+Installed dependencies and build output are ignored by Git.
+
+## Tests
+
+From the repository root:
+
+```powershell
+python -m pytest -q tests\test_booking_scheduler_baseline.py
+python -m pytest -q tests\test_booking_effect_consumption.py
+python -m pytest -q tests\test_booking_benchmark_scaffolding.py
+python -m pytest -q tests\test_booking_accessgraph_integration.py
+```
+
+The integration suite compares clean and seeded browser artifacts, checks profile isolation and case-specific semantics, generates candidates, and verifies deterministic recovery. It does not call an LLM.
+
+See [Implementing a benchmark case](../../../docs/benchmarks/implementing-benchmark-cases.md) before extending the catalogue.

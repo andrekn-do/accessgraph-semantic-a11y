@@ -38,7 +38,7 @@ No profile, an unknown profile, and `checkout-clean-v1` activate no seeds. The d
 From `benchmarks/local-spas/checkout-flow/`:
 
 ```powershell
-npm.cmd install
+npm.cmd ci
 npm.cmd run build
 ```
 
