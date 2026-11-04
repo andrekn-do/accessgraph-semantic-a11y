@@ -28,7 +28,7 @@ EXPECTED_FAMILY_COUNTS = {
   "image-alt-not-descriptive": 7,
   "landmark-purpose-mismatch": 8,
   "lang-mismatch": 6,
-  "language-of-parts-mismatch": 8,
+  "language-of-parts-mismatch": 9,
   "table-header-association-mismatch": 4,
   "link-text-mismatch": 10,
   "page-title-not-descriptive": 6,
@@ -59,6 +59,7 @@ EXPECTED_VARIANT_IDS = [
   "bs-sem-155",
   "bs-sem-156",
   "bs-sem-157",
+  "bs-sem-158",
   "co-sem-001",
   "co-sem-002",
   "co-sem-006",
@@ -244,8 +245,8 @@ def test_registry_loader_returns_compatibility_shape():
   ]
   assert registry["schema_version"] == "benchmark-case-registry-v1"
   assert registry["benchmark_generation"] == "controlled-local-spas"
-  assert len(registry["variants"]) == 132
-  assert len(registry["seeded_configurations"]) == 131
+  assert len(registry["variants"]) == 133
+  assert len(registry["seeded_configurations"]) == 132
 
 
 def test_registry_manifest_stores_only_explicit_configuration_exceptions():
@@ -305,7 +306,7 @@ def test_registry_loader_synthesizes_only_ordinary_single_case_configurations():
     if configuration["configuration_id"] not in EXPLICIT_CONFIGURATION_IDS
   ]
 
-  assert len(normal_configurations) == 129
+  assert len(normal_configurations) == 130
   for configuration in normal_configurations:
     seed_ids = configuration["seed_ids"]
     assert len(seed_ids) == 1
@@ -2206,6 +2207,159 @@ def test_bs_sem_157_uses_preparation_instructions_language_and_route_evidence():
   assert matching_variant_ids == ["bs-sem-157"]
 
 
+def test_bs_sem_158_uses_arrival_instructions_language_and_route_evidence():
+  registry = load_benchmark_registry(REGISTRY)
+  configurations = {
+    configuration["configuration_id"]: configuration
+    for configuration in registry["seeded_configurations"]
+  }
+  variants = {
+    variant["variant_id"]: variant
+    for variant in registry["variants"]
+  }
+
+  assert configurations["booking-bs-sem-158"] == _normal_configuration(
+    "bs-sem-158",
+    app="booking-scheduler",
+    profile="booking-bs-sem-158",
+  )
+
+  variant = variants["bs-sem-158"]
+  expected_evidence = variant["expected_evidence"]
+  expected_routes = variant["expected_state"]["routes"]
+
+  assert variant["profile"] == "booking-bs-sem-158"
+  assert variant["candidate_type"] == "language-of-parts-mismatch"
+  assert variant["graph_context_needed"] == "not_required"
+  assert variant["expected_state"] == {"routes": ["/help"]}
+  assert variant["mutation_targets"] == [
+    {
+      "mutation_property": "lang",
+      "subject": "booking.help.arrivalInstructions",
+    }
+  ]
+  assert expected_evidence == {
+    "attributes": {
+      "tag": "p",
+      "text": (
+        "Use the Cedar Lane entrance and check in at reception on the "
+        "ground floor."
+      ),
+      "root_lang": "en",
+      "local_lang": "it",
+      "effective_lang": "it",
+    },
+    "bucket": "language_samples",
+    "primary_evidence_key": "language_sample",
+    "selector_hint": '[data-testid="arrival-instructions-text"]',
+    "content_markers": {
+      "english": [
+        "Use the Cedar Lane entrance",
+        "check in at reception on the ground floor.",
+      ],
+    },
+  }
+
+  seeded = {
+    "candidate_type": "language-of-parts-mismatch",
+    "state_context": {
+      "route": "/help",
+      "url": "http://127.0.0.1:4173/help",
+    },
+    "evidence": {
+      "primary": {
+        "language_sample": {
+          "selector": '[data-testid="arrival-instructions-text"]',
+          "tag": "p",
+          "text": (
+            "Use the Cedar Lane entrance and check in at reception on the "
+            "ground floor."
+          ),
+          "root_lang": "en",
+          "local_lang": "it",
+          "effective_lang": "it",
+        },
+      },
+    },
+  }
+
+  def matches(candidate):
+    primary = candidate["evidence"]["primary"]["language_sample"]
+    return all(
+      (
+        _element_matches_expected(primary, expected_evidence, record=candidate),
+        _candidate_matches_expected_evidence(candidate, expected_evidence),
+        _candidate_route_matches(candidate, expected_routes),
+        _state_matches_expected_constraints(
+          has_routes=True,
+          route_matches=True,
+          has_benchmark_state_ids=False,
+          benchmark_matches=False,
+        ),
+      )
+    )
+
+  assert matches(seeded)
+
+  clean = deepcopy(seeded)
+  clean["evidence"]["primary"]["language_sample"].update(
+    {"local_lang": "", "effective_lang": "en"}
+  )
+  assert not matches(clean)
+
+  wrong_target = deepcopy(seeded)
+  wrong_target["evidence"]["primary"]["language_sample"]["selector"] = (
+    '[data-testid="preparation-instructions-text"]'
+  )
+  assert not matches(wrong_target)
+
+  legitimate_italian = deepcopy(seeded)
+  legitimate_italian["evidence"]["primary"]["language_sample"]["text"] = (
+    "Usa l'ingresso di Cedar Lane e registrati alla reception al piano terra."
+  )
+  assert not matches(legitimate_italian)
+
+  wrong_root = deepcopy(seeded)
+  wrong_root["evidence"]["primary"]["language_sample"]["root_lang"] = "de"
+  assert not matches(wrong_root)
+
+  wrong_route = deepcopy(seeded)
+  wrong_route["state_context"].update(
+    {"route": "/confirmation", "url": "http://127.0.0.1:4173/confirmation"}
+  )
+  assert not matches(wrong_route)
+
+  missing_text = deepcopy(seeded)
+  missing_text["evidence"]["primary"]["language_sample"].pop("text")
+  assert not matches(missing_text)
+
+  missing_local_lang = deepcopy(seeded)
+  missing_local_lang["evidence"]["primary"]["language_sample"].pop("local_lang")
+  assert not matches(missing_local_lang)
+
+  matching_variant_ids = []
+  primary = seeded["evidence"]["primary"]["language_sample"]
+  for candidate_variant in variants.values():
+    if candidate_variant["candidate_type"] != "language-of-parts-mismatch":
+      continue
+    candidate_evidence = candidate_variant["expected_evidence"]
+    candidate_routes = candidate_variant["expected_state"].get("routes", [])
+    if all(
+      (
+        _element_matches_expected(
+          primary,
+          candidate_evidence,
+          record=seeded,
+        ),
+        _candidate_matches_expected_evidence(seeded, candidate_evidence),
+        _candidate_route_matches(seeded, candidate_routes),
+      )
+    ):
+      matching_variant_ids.append(candidate_variant["variant_id"])
+
+  assert matching_variant_ids == ["bs-sem-158"]
+
+
 def test_bs_sem_130_uses_accessibility_textarea_identity_and_native_phone_label_evidence():
   registry = load_benchmark_registry(REGISTRY)
   configurations = {
@@ -2948,8 +3102,8 @@ def test_registry_loader_is_independent_of_current_working_directory(tmp_path, m
 
   registry = load_benchmark_registry(REGISTRY)
 
-  assert len(registry["variants"]) == 132
-  assert len(registry["seeded_configurations"]) == 131
+  assert len(registry["variants"]) == 133
+  assert len(registry["seeded_configurations"]) == 132
 
 
 def test_registry_loader_rejects_family_candidate_type_mismatch(tmp_path):

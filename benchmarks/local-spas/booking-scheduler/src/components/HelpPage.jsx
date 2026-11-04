@@ -14,6 +14,11 @@ export function HelpPage({ benchmarkEffects }) {
     BOOKING_SUBJECTS.help.preparationInstructions.id,
     "lang",
   );
+  const arrivalInstructionsLang = getBookingEffect(
+    benchmarkEffects,
+    BOOKING_SUBJECTS.help.arrivalInstructions.id,
+    "lang",
+  );
 
   return (
     <div className="route-layout help-layout" data-testid="help-content">
@@ -73,7 +78,12 @@ export function HelpPage({ benchmarkEffects }) {
           <br />
           {BOOKING_PROVIDER.address}
         </p>
-        <p>{BOOKING_PROVIDER.arrivalNote}</p>
+        <p
+          data-testid="arrival-instructions-text"
+          lang={arrivalInstructionsLang}
+        >
+          {BOOKING_PROVIDER.arrivalNote}
+        </p>
       </section>
     </div>
   );

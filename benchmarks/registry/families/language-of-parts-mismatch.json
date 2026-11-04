@@ -502,6 +502,67 @@
         }
       ],
       "validation_approach": "Run equivalent clean and booking-bs-sem-157 focused acquisitions by directly opening Help, verify only the preparation-instructions paragraph gains lang=de while its exact English text, native paragraph semantics, preparation heading, surrounding sections, root lang, navigation, and behavior remain unchanged, inspect language_samples evidence, build language-of-parts-mismatch candidates, and recover only the seeded preparation paragraph through its stable selector, passage text, declared local language, root language, route, and initial state."
+    },
+    {
+      "why_semantic": "The clinic-arrival paragraph is substantive English wayfinding text with a local Italian language declaration while the document root remains correctly declared as English.",
+      "expected_state": {
+        "routes": [
+          "/help"
+        ]
+      },
+      "candidate_type": "language-of-parts-mismatch",
+      "mutation_targets": [
+        {
+          "mutation_property": "lang",
+          "subject": "booking.help.arrivalInstructions"
+        }
+      ],
+      "variant_id": "bs-sem-158",
+      "seeded_behavior": "Keep the Help page and clinic-arrival instructions in English with document language en, but declare the arrival paragraph itself as Italian with lang=it.",
+      "expected_candidate": {
+        "candidate_type": "language-of-parts-mismatch",
+        "selection_reason": "visible_passage_with_local_language_declaration",
+        "type": "language-of-parts-mismatch",
+        "local_lang": "it",
+        "root_lang": "en",
+        "effective_lang": "it"
+      },
+      "baseline_behavior": "The Help directions paragraph contains substantive English arrival instructions and inherits document language en without an explicit local lang attribute.",
+      "risk_subjectivity": "low",
+      "profile": "booking-bs-sem-158",
+      "expected_human_judgment": "violation",
+      "graph_context_needed": "not_required",
+      "expected_evidence": {
+        "attributes": {
+          "tag": "p",
+          "text": "Use the Cedar Lane entrance and check in at reception on the ground floor.",
+          "root_lang": "en",
+          "local_lang": "it",
+          "effective_lang": "it"
+        },
+        "bucket": "language_samples",
+        "primary_evidence_key": "language_sample",
+        "selector_hint": "[data-testid=\"arrival-instructions-text\"]",
+        "content_markers": {
+          "english": [
+            "Use the Cedar Lane entrance",
+            "check in at reception on the ground floor."
+          ]
+        }
+      },
+      "app": "booking-scheduler",
+      "workflow_state": "/help Help and policies",
+      "wcag_wai_basis": [
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/language-of-parts",
+          "criterion": "3.1.2 Language of Parts"
+        },
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Techniques/html/H58",
+          "technique": "H58"
+        }
+      ],
+      "validation_approach": "Run equivalent clean and booking-bs-sem-158 focused acquisitions by directly opening Help, verify only the arrival-instructions paragraph gains lang=it while its exact English text, native paragraph semantics, Directions heading, clinic address, surrounding sections, root lang, navigation, and behavior remain unchanged, inspect language_samples evidence, build language-of-parts-mismatch candidates, and recover only the seeded arrival paragraph through its stable selector, passage text, declared local language, root language, route, and initial state."
     }
   ]
 }

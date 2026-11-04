@@ -4893,3 +4893,184 @@ def test_bs_sem_157_preparation_instructions_declare_wrong_local_language(
     ) == snapshots["clean"]["page_html"]
 
   _run_async(booking_browser, verify())
+
+
+def test_bs_sem_158_arrival_instructions_declare_wrong_local_language(
+  booking_spa,
+  booking_browser,
+  tmp_path,
+):
+  async def verify():
+    _, browser = booking_browser
+    snapshots = {}
+    cases = (
+      ("clean", BOOKING_CLEAN_PROFILE, None, 0, 0),
+      ("seeded", "booking-bs-sem-158", "it", 1, 1),
+    )
+    instructions_text = (
+      "Use the Cedar Lane entrance and check in at reception on the ground "
+      "floor."
+    )
+
+    for (
+      label,
+      profile,
+      expected_lang,
+      expected_candidates,
+      expected_recovered,
+    ) in cases:
+      run_dir = tmp_path / label
+      async with open_booking_run(
+        browser,
+        base_url=booking_spa.base_url,
+        profile=profile,
+        target_state="help",
+      ) as run:
+        instructions = run.page.locator(
+          '[data-testid="arrival-instructions-text"]'
+        )
+        directions = run.page.locator("section#directions")
+        preparation = run.page.locator("section#preparation")
+
+        assert urlsplit(run.page.url).path == "/help"
+        assert await run.page.title() == (
+          "Help & policies | Booking Scheduler Benchmark"
+        )
+        assert await run.page.locator("html").get_attribute("lang") == "en"
+        assert await directions.locator("h2").inner_text() == "Directions"
+        assert await directions.locator("strong").inner_text() == (
+          "Harbor Point Clinic"
+        )
+        assert "24 Cedar Lane, Northbridge" in await directions.inner_text()
+        assert await instructions.evaluate("element => element.tagName") == "P"
+        assert " ".join((await instructions.inner_text()).split()) == (
+          instructions_text
+        )
+        assert await instructions.get_attribute("lang") == expected_lang
+        assert await preparation.locator(
+          '[data-testid="preparation-instructions-text"]'
+        ).get_attribute("lang") is None
+
+        snapshots[label] = {
+          "html": await instructions.evaluate("element => element.outerHTML"),
+          "aria": await instructions.aria_snapshot(),
+          "page_html": await run.page.content(),
+          "route_aria": await run.page.locator(
+            '[data-testid="route-help"]'
+          ).aria_snapshot(),
+        }
+
+        recorder = FocusedRunRecorder(
+          run_dir=run_dir,
+          app_name="booking-scheduler",
+          benchmark_name=f"booking-bs-sem-158-{label}",
+          source_script="tests/test_booking_accessgraph_integration.py",
+        )
+        record = await recorder.capture_page_state(
+          run.page,
+          FocusedStateSpec(
+            benchmark_state_id="",
+            focused_state_name="help-arrival-instructions-local-language",
+            action_path=["open Help and policies"],
+            key_validated_selectors=[
+              '[data-testid="route-help"]',
+              '[data-testid="help-content"]',
+              "section#directions > h2",
+              "section#directions > p:first-of-type",
+              '[data-testid="arrival-instructions-text"]',
+              "section#preparation > h2",
+              '[data-testid="preparation-instructions-text"]',
+            ],
+          ),
+        )
+        recorder.write_run_artifacts()
+
+        assert record.state_id == "state_0000"
+        assert record.benchmark_state_id == ""
+        assert record.route == "/help"
+
+      _, context = _assert_neutral_state_artifacts(
+        run_dir,
+        "state_0000",
+        dom_marker='data-testid="arrival-instructions-text"',
+      )
+      instruction_samples = [
+        sample
+        for sample in context["language_samples"]
+        if 'data-testid="arrival-instructions-text"'
+        in sample.get("raw_html", "")
+        and " ".join(sample.get("text", "").split()) == instructions_text
+      ]
+      assert len(instruction_samples) == 1
+      instruction_sample = instruction_samples[0]
+      assert instruction_sample["tag"] == "p"
+      assert instruction_sample["root_lang"] == "en"
+      assert instruction_sample["local_lang"] == (expected_lang or "")
+      assert instruction_sample["effective_lang"] == (expected_lang or "en")
+      assert instruction_sample["context"]["section_heading"] == "Directions"
+
+      build = build_semantic_candidates(
+        run_dir,
+        candidate_types=["language-of-parts-mismatch"],
+      )
+      candidates = [
+        json.loads(line)
+        for line in (
+          build.output_dir / "candidates.jsonl"
+        ).read_text(encoding="utf-8").splitlines()
+        if line
+      ]
+      assert len(candidates) == expected_candidates
+
+      if candidates:
+        candidate = candidates[0]
+        sample = candidate["evidence"]["primary"]["language_sample"]
+        context_evidence = candidate["evidence"]["supporting"][
+          "language_of_parts_context_v1"
+        ]
+        assert candidate["state_id"] == "state_0000"
+        assert candidate["state_context"]["url"].endswith("/help")
+        assert sample["tag"] == "p"
+        assert sample["local_lang"] == "it"
+        assert sample["root_lang"] == "en"
+        assert sample["effective_lang"] == "it"
+        assert " ".join(sample["text"].split()) == instructions_text
+        assert context_evidence["declared_language"]["local_lang"] == "it"
+        assert context_evidence["passage_text_evidence"][
+          "strongest_marker_language_hint"
+        ] == "en"
+        assert context_evidence["local_context"]["section_heading"] == (
+          "Directions"
+        )
+
+      score = score_seeded_experiment(
+        SeededScorerOptions(
+          run_dir=run_dir,
+          config_id="booking-bs-sem-158",
+          registry_path=REGISTRY,
+          score_run_id=f"bs-sem-158-{label}",
+        )
+      )
+      assert score.summary["counts"]["expected_seeds"] == 1
+      assert score.summary["counts"]["recovered_seeds"] == (
+        expected_recovered
+      )
+      assert score.summary["counts"]["matched_candidates"] == (
+        expected_recovered
+      )
+      assert len(
+        score.summary["results"][0].get("matched_candidates", [])
+      ) == expected_recovered
+
+    assert snapshots["clean"]["aria"] == snapshots["seeded"]["aria"]
+    assert snapshots["clean"]["route_aria"] == snapshots["seeded"]["route_aria"]
+    assert snapshots["seeded"]["html"].replace(
+      ' lang="it"',
+      "",
+    ) == snapshots["clean"]["html"]
+    assert snapshots["seeded"]["page_html"].replace(
+      ' lang="it"',
+      "",
+    ) == snapshots["clean"]["page_html"]
+
+  _run_async(booking_browser, verify())

@@ -365,6 +365,11 @@ export const BOOKING_SUBJECTS = Object.freeze({
       null,
       "Clinic directions heading.",
     ),
+    arrivalInstructions: subject(
+      "booking.help.arrivalInstructions",
+      "arrival-instructions-text",
+      "Clinic arrival guidance paragraph.",
+    ),
   }),
   status: Object.freeze({
     message: subject(
