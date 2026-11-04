@@ -246,6 +246,183 @@ def test_prepared_review_supports_neutral_focused_acquisition(
   _run_async(booking_browser, verify())
 
 
+def test_bs_sem_159_help_page_declares_wrong_document_language(
+  booking_spa,
+  booking_browser,
+  tmp_path,
+):
+  async def verify():
+    _, browser = booking_browser
+    snapshots = {}
+    cases = (
+      ("clean", BOOKING_CLEAN_PROFILE, "en", 0),
+      ("seeded", "booking-bs-sem-159", "de", 1),
+    )
+
+    for label, profile, expected_lang, expected_recovered in cases:
+      run_dir = tmp_path / label
+      async with open_booking_run(
+        browser,
+        base_url=booking_spa.base_url,
+        profile=profile,
+        target_state="help",
+      ) as run:
+        route = run.page.locator('[data-testid="route-help"]')
+        help_content = run.page.locator('[data-testid="help-content"]')
+        local_language_targets = (
+          '[data-testid="cancellation-policy-text"], '
+          '[data-testid="preparation-instructions-text"], '
+          '[data-testid="arrival-instructions-text"]'
+        )
+
+        assert urlsplit(run.page.url).path == "/help"
+        assert await run.page.title() == (
+          "Help & policies | Booking Scheduler Benchmark"
+        )
+        assert await route.locator("h1").inner_text() == "Help & policies"
+        assert await run.page.locator("html").get_attribute("lang") == expected_lang
+        assert await help_content.locator("h2").all_inner_texts() == [
+          "Clinic information",
+          "Cancellation policy",
+          "Rescheduling",
+          "Preparing for your appointment",
+          "Contact",
+          "Directions",
+        ]
+        assert "Contact the clinic at least 24 hours" in await help_content.inner_text()
+        assert "Arrive 10 minutes early" in await help_content.inner_text()
+        assert "Use the Cedar Lane entrance" in await help_content.inner_text()
+        assert await run.page.locator(local_language_targets).count() == 3
+        for index in range(3):
+          assert (
+            await run.page.locator(local_language_targets).nth(index).get_attribute("lang")
+            is None
+          )
+
+        snapshots[label] = {
+          "html": await run.page.content(),
+          "aria": await route.aria_snapshot(),
+          "text": await help_content.inner_text(),
+          "links": await route.locator("a").evaluate_all(
+            "elements => elements.map(element => ({text: element.textContent, href: element.getAttribute('href')}))"
+          ),
+        }
+
+        recorder = FocusedRunRecorder(
+          run_dir=run_dir,
+          app_name="booking-scheduler",
+          benchmark_name=f"booking-bs-sem-159-{label}",
+          source_script="tests/test_booking_accessgraph_integration.py",
+        )
+        record = await recorder.capture_page_state(
+          run.page,
+          FocusedStateSpec(
+            benchmark_state_id="",
+            focused_state_name="help-document-language",
+            action_path=["open Help and policies"],
+            key_validated_selectors=[
+              '[data-testid="route-help"]',
+              '[data-testid="help-content"]',
+              "section#cancellation > h2",
+              '[data-testid="cancellation-policy-text"]',
+              "section#preparation > h2",
+              '[data-testid="preparation-instructions-text"]',
+              "section#directions > h2",
+              '[data-testid="arrival-instructions-text"]',
+            ],
+          ),
+        )
+        recorder.write_run_artifacts()
+
+        assert record.state_id == "state_0000"
+        assert record.benchmark_state_id == ""
+        assert record.route == "/help"
+
+      _, context = _assert_neutral_state_artifacts(
+        run_dir,
+        "state_0000",
+        dom_marker='data-testid="route-help"',
+      )
+      page_evidence = context["page"]
+      assert page_evidence["html_lang"] == expected_lang
+      assert page_evidence["document_lang"] == expected_lang
+      assert page_evidence["title"] == (
+        "Help & policies | Booking Scheduler Benchmark"
+      )
+      assert "Help & policies" in page_evidence["body_text_sample"]
+      assert "Cancellation policy" in page_evidence["body_text_sample"]
+
+      build = build_semantic_candidates(
+        run_dir,
+        candidate_types=["lang-mismatch"],
+      )
+      candidates = [
+        json.loads(line)
+        for line in (
+          build.output_dir / "candidates.jsonl"
+        ).read_text(encoding="utf-8").splitlines()
+        if line
+      ]
+      assert len(candidates) == 1
+      candidate = candidates[0]
+      page = candidate["evidence"]["primary"]["page"]
+      context_evidence = candidate["evidence"]["supporting"][
+        "lang_mismatch_context_v1"
+      ]
+      assert candidate["state_id"] == "state_0000"
+      assert candidate["state_context"]["url"].endswith("/help")
+      assert page["html_lang"] == expected_lang
+      assert page["document_lang"] == expected_lang
+      assert page["title"] == "Help & policies | Booking Scheduler Benchmark"
+      assert "Help & policies" in page["body_text_sample"]
+      assert context_evidence["declared_page_language"]["route"] == "/help"
+      assert context_evidence["declared_page_language"]["html_lang"] == expected_lang
+      assert context_evidence["page_text_evidence"][
+        "strongest_marker_language_hint"
+      ] == "en"
+      assert "seed" not in json.dumps(candidate).casefold()
+      assert "profile" not in json.dumps(candidate).casefold()
+
+      score = score_seeded_experiment(
+        SeededScorerOptions(
+          run_dir=run_dir,
+          config_id="booking-bs-sem-159",
+          registry_path=REGISTRY,
+          score_run_id=f"bs-sem-159-{label}",
+        )
+      )
+      assert score.summary["counts"]["expected_seeds"] == 1
+      assert score.summary["counts"]["recovered_seeds"] == expected_recovered
+      assert score.summary["counts"]["matched_candidates"] == expected_recovered
+      assert len(
+        score.summary["results"][0].get("matched_candidates", [])
+      ) == expected_recovered
+
+    assert snapshots["clean"]["aria"] == snapshots["seeded"]["aria"]
+    assert snapshots["clean"]["text"] == snapshots["seeded"]["text"]
+    assert snapshots["clean"]["links"] == snapshots["seeded"]["links"]
+    assert snapshots["seeded"]["html"].replace(
+      '<html lang="de">',
+      '<html lang="en">',
+    ) == snapshots["clean"]["html"]
+
+    async with open_booking_run(
+      browser,
+      base_url=booking_spa.base_url,
+      profile="booking-bs-sem-159",
+      target_state="services",
+    ) as run:
+      assert await run.page.locator("html").get_attribute("lang") == "en"
+      await run.page.get_by_role("link", name="Help & policies").click()
+      await run.page.wait_for_url("**/help")
+      assert await run.page.locator("html").get_attribute("lang") == "de"
+      await run.page.go_back()
+      await run.page.wait_for_url("**/services")
+      assert await run.page.locator("html").get_attribute("lang") == "en"
+
+  _run_async(booking_browser, verify())
+
+
 def test_services_root_supports_bounded_autonomous_crawl(
   booking_spa,
   booking_browser,

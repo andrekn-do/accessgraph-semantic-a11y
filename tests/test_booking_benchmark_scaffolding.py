@@ -60,12 +60,13 @@ def test_booking_production_catalogues_contain_implemented_profiles():
       "booking-bs-sem-156",
       "booking-bs-sem-157",
       "booking-bs-sem-158",
+      "booking-bs-sem-159",
     ],
     "cleanProfile": "booking-clean",
-    "effectCount": 23,
-    "mutationProfileCount": 23,
-    "profileCount": 24,
-    "seedCount": 23,
+    "effectCount": 24,
+    "mutationProfileCount": 24,
+    "profileCount": 25,
+    "seedCount": 24,
   }
 
 
@@ -381,6 +382,19 @@ def test_booking_bs_sem_158_profile_targets_only_arrival_instructions_language()
   }
 
 
+def test_booking_bs_sem_159_profile_targets_only_help_page_language():
+  runtime = _scaffolding_runtime()
+
+  assert runtime["bsSem159"] == {
+    "effects": {
+      "booking.page.help": {
+        "lang": "de",
+      },
+    },
+    "seedIds": ["bs-sem-159"],
+  }
+
+
 def test_booking_profile_global_resolves_clean_and_rejects_unknown_values():
   configured = _scaffolding_runtime()["configuredGlobal"]
 
@@ -553,6 +567,7 @@ def _scaffolding_runtime() -> dict[str, object]:
       BOOKING_BS_SEM_156_PROFILE,
       BOOKING_BS_SEM_157_PROFILE,
       BOOKING_BS_SEM_158_PROFILE,
+      BOOKING_BS_SEM_159_PROFILE,
       BOOKING_CLEAN_PROFILE,
       BOOKING_PROFILE_GLOBAL,
       BOOKING_PROFILES,
@@ -712,6 +727,7 @@ def _scaffolding_runtime() -> dict[str, object]:
           BOOKING_BS_SEM_156_PROFILE,
           BOOKING_BS_SEM_157_PROFILE,
           BOOKING_BS_SEM_158_PROFILE,
+          BOOKING_BS_SEM_159_PROFILE,
         ],
         cleanProfile: BOOKING_CLEAN_PROFILE,
         profileCount: Object.keys(BOOKING_PROFILES).length,
@@ -744,6 +760,7 @@ def _scaffolding_runtime() -> dict[str, object]:
       bsSem156: resolveProduction(BOOKING_BS_SEM_156_PROFILE),
       bsSem157: resolveProduction(BOOKING_BS_SEM_157_PROFILE),
       bsSem158: resolveProduction(BOOKING_BS_SEM_158_PROFILE),
+      bsSem159: resolveProduction(BOOKING_BS_SEM_159_PROFILE),
       baseline: {
         undefined: resolveProduction(undefined),
         null: resolveProduction(null),

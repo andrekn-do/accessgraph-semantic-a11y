@@ -363,6 +363,82 @@
         }
       ],
       "validation_approach": "Run the Checkout co-sem-137 focused acquisition through correct English CO-S001 and Spanish CO-S007 states, activate English, inspect the final English CO-S020 page-language evidence, build lang-mismatch candidates, and require English content with the stale Spanish root declaration. Initial English, intermediate Spanish, clean final English, co-sem-015, and co-sem-130 controls must not recover."
+    },
+    {
+      "why_semantic": "The Help page declares German while its substantive policy, preparation, and clinic-arrival content remains English, so the page language declaration conflicts with the visible page language.",
+      "expected_state": {
+        "routes": [
+          "/help"
+        ]
+      },
+      "candidate_type": "lang-mismatch",
+      "mutation_targets": [
+        {
+          "mutation_property": "lang",
+          "subject": "booking.page.help"
+        }
+      ],
+      "variant_id": "bs-sem-159",
+      "seeded_behavior": "Directly open Help with all English content, title, headings, links, and behavior unchanged while declaring the document root language as German.",
+      "expected_candidate": {
+        "candidate_type": "lang-mismatch",
+        "selection_reason": "page_language_declaration_with_visible_text_evidence",
+        "type": "lang-mismatch",
+        "html_lang": "de",
+        "document_lang": "de",
+        "strongest_marker_language_hint": "en"
+      },
+      "baseline_behavior": "Help declares document language en and presents substantive English policy and instructional content.",
+      "risk_subjectivity": "low",
+      "profile": "booking-bs-sem-159",
+      "expected_human_judgment": "violation",
+      "graph_context_needed": "not_required",
+      "expected_evidence": {
+        "attributes": {
+          "html_lang": "de",
+          "document_lang": "de",
+          "title": "Help & policies | Booking Scheduler Benchmark"
+        },
+        "attribute_contains": {
+          "body_text_sample": "Help & policies"
+        },
+        "bucket": "page",
+        "candidate_evidence": {
+          "supporting": {
+            "lang_mismatch_context_v1": {
+              "declared_page_language": {
+                "html_lang": "de",
+                "document_lang": "de",
+                "route": "/help"
+              },
+              "page_text_evidence": {
+                "strongest_marker_language_hint": "en"
+              }
+            }
+          }
+        },
+        "content_markers": {
+          "english": [
+            "Help & policies",
+            "Cancellation and rescheduling",
+            "Preparing for your appointment",
+            "Directions"
+          ]
+        }
+      },
+      "app": "booking-scheduler",
+      "workflow_state": "initial /help",
+      "wcag_wai_basis": [
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/language-of-page",
+          "criterion": "3.1.1 Language of Page"
+        },
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Techniques/html/H57",
+          "technique": "H57"
+        }
+      ],
+      "validation_approach": "Run equivalent clean and booking-bs-sem-159 focused acquisitions by directly opening Help, verify only the root lang changes from en to de while all English content, title, headings, links, local language metadata, navigation, and behavior remain unchanged, inspect page-language evidence, build lang-mismatch candidates, and recover only the seeded Help candidate through its declared root language, English page signal, route, title, and initial state."
     }
   ]
 }

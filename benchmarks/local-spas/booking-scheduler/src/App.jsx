@@ -1,6 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { resolveBookingEffects } from "./benchmark/effects.js";
+import {
+  getBookingEffect,
+  resolveBookingEffects,
+} from "./benchmark/effects.js";
 import { resolveBookingProfile } from "./benchmark/profiles.js";
+import { BOOKING_SUBJECTS } from "./benchmark/subjects.js";
 import { AppHeader } from "./components/AppHeader.jsx";
 import { ConfirmationPage } from "./components/ConfirmationPage.jsx";
 import { DetailsPage } from "./components/DetailsPage.jsx";
@@ -88,6 +92,12 @@ export default function App() {
   const routeId = getRouteId(appState.currentPath);
   const pageTitle = getPageTitle(routeId);
   const documentTitle = `${pageTitle} | Booking Scheduler Benchmark`;
+  const documentLanguage = getBookingEffect(
+    benchmarkEffects,
+    BOOKING_SUBJECTS.page[routeId].id,
+    "lang",
+    "en",
+  );
   const selectedService = useMemo(
     () => getServiceById(appState.selectedServiceId),
     [appState.selectedServiceId],
@@ -136,7 +146,7 @@ export default function App() {
 
   useEffect(() => {
     document.title = documentTitle;
-    document.documentElement.lang = "en";
+    document.documentElement.lang = documentLanguage;
 
     if (!hasMountedRef.current) {
       hasMountedRef.current = true;
@@ -146,7 +156,7 @@ export default function App() {
     window.setTimeout(() => {
       routeHeadingRef.current?.focus({ preventScroll: true });
     }, 0);
-  }, [documentTitle]);
+  }, [documentLanguage, documentTitle]);
 
   function navigateTo(path, { replace = false, statusMessage = "" } = {}) {
     const { nextPath, historyPath, fragment } = getNavigationTarget(path);
