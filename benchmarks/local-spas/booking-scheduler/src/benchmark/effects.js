@@ -55,6 +55,12 @@ export const BOOKING_EFFECTS = Object.freeze([
     value: "Choose a date and available time before entering booking details.",
   }),
   Object.freeze({
+    seedId: BOOKING_BENCHMARK_SEEDS.reviewCancellationLinkHrefRescheduling,
+    subjectId: BOOKING_SUBJECTS.review.cancellationLink.id,
+    property: "href",
+    value: "/help#rescheduling",
+  }),
+  Object.freeze({
     seedId: BOOKING_BENCHMARK_SEEDS.appointmentDateLabelTextAppointmentTime,
     subjectId: BOOKING_SUBJECTS.schedule.date.id,
     property: "labelText",

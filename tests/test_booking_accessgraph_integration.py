@@ -1372,6 +1372,206 @@ def test_bs_sem_115_review_link_requires_observed_wrong_destination(
   _run_async(booking_browser, verify())
 
 
+def test_bs_sem_120_cancellation_link_uses_only_seeded_rescheduling_fragment(
+  booking_spa,
+  booking_browser,
+  tmp_path,
+):
+  async def verify():
+    _, browser = booking_browser
+    cases = (
+      (
+        "clean",
+        BOOKING_CLEAN_PROFILE,
+        "/help#cancellation",
+        "cancellation",
+        "Cancellation policy",
+        0,
+      ),
+      (
+        "seeded",
+        "booking-bs-sem-120",
+        "/help#rescheduling",
+        "rescheduling",
+        "Rescheduling",
+        1,
+      ),
+    )
+    normalized_target_dom = {}
+    normalized_provider_snapshots = {}
+
+    for (
+      label,
+      profile,
+      expected_href,
+      expected_fragment,
+      expected_destination_heading,
+      expected_recovered,
+    ) in cases:
+      run_dir = tmp_path / label
+      async with open_booking_run(
+        browser,
+        base_url=booking_spa.base_url,
+        profile=profile,
+        target_state="review",
+      ) as run:
+        target = run.page.locator('[data-testid="cancellation-policy-link"]')
+        sibling = run.page.locator('[data-testid="rescheduling-help-link"]')
+        provider_panel = run.page.locator(
+          '[data-testid="review-provider-summary"]'
+        )
+
+        assert urlsplit(run.page.url).path == "/review"
+        assert await run.page.get_by_role(
+          "heading",
+          name="Review appointment",
+          level=1,
+          exact=True,
+        ).is_visible()
+        assert await provider_panel.locator("h3").inner_text() == (
+          "Clinic and location"
+        )
+        assert await provider_panel.locator(
+          '[data-testid="review-provider-name"]'
+        ).inner_text() == "Harbor Point Clinic"
+
+        assert await target.inner_text() == "Cancellation policy"
+        assert await target.get_attribute("href") == expected_href
+        assert await target.aria_snapshot() == (
+          '- link "Cancellation policy":\n'
+          f'  - /url: {expected_href}'
+        )
+        assert await sibling.inner_text() == "Rescheduling help"
+        assert await sibling.get_attribute("href") == "/help#rescheduling"
+        assert await sibling.aria_snapshot() == (
+          '- link "Rescheduling help":\n'
+          '  - /url: /help#rescheduling'
+        )
+
+        target_dom = await target.evaluate("element => element.outerHTML")
+        normalized_target_dom[label] = target_dom.replace(
+          expected_href,
+          "<TARGET-HREF>",
+        )
+        provider_snapshot = await provider_panel.aria_snapshot()
+        normalized_provider_snapshots[label] = provider_snapshot.replace(
+          expected_href,
+          "<TARGET-HREF>",
+          1,
+        )
+
+        recorder = FocusedRunRecorder(
+          run_dir=run_dir,
+          app_name="booking-scheduler",
+          benchmark_name=f"booking-bs-sem-120-{label}",
+          source_script="tests/test_booking_accessgraph_integration.py",
+        )
+        record = await recorder.capture_page_state(
+          run.page,
+          FocusedStateSpec(
+            benchmark_state_id="BS-S004",
+            focused_state_name="review",
+            action_path=[
+              "select Consultation",
+              "select June 16 at 09:00",
+              "enter valid customer details",
+              "continue to Review",
+            ],
+            key_validated_selectors=[
+              '[data-testid="route-review"]',
+              '[data-testid="review-provider-summary"]',
+              '[data-testid="cancellation-policy-link"]',
+              '[data-testid="rescheduling-help-link"]',
+            ],
+          ),
+        )
+        recorder.write_run_artifacts()
+
+        assert record.state_id == "state_0000"
+        assert record.route == "/review"
+
+        await target.click()
+        await run.page.wait_for_url(f"**{expected_href}")
+        destination_url = urlsplit(run.page.url)
+        assert destination_url.path == "/help"
+        assert destination_url.fragment == expected_fragment
+        assert await run.page.locator(
+          f"section#{expected_fragment} h2"
+        ).inner_text() == expected_destination_heading
+
+      candidates = _build_booking_candidates(run_dir, "link-text-mismatch")
+      assert len(candidates) == 9
+      target_candidates = [
+        candidate
+        for candidate in candidates
+        if candidate["evidence"]["primary"]["link"]["text"]
+        == "Cancellation policy"
+        and candidate["evidence"]["supporting"]["context"].get(
+          "section_heading"
+        )
+        == "Clinic and location"
+      ]
+      assert len(target_candidates) == 1
+      target_candidate = target_candidates[0]
+      target_link = target_candidate["evidence"]["primary"]["link"]
+      target_supporting = target_candidate["evidence"]["supporting"]
+
+      assert target_link["text"] == "Cancellation policy"
+      assert target_link["accessible_name"] == "Cancellation policy"
+      assert target_link["href"] == expected_href
+      assert target_supporting["context"]["section_heading"] == (
+        "Clinic and location"
+      )
+      nearest_heading = target_supporting["structure"]["nearest_heading"]
+      assert {
+        key: nearest_heading[key]
+        for key in ("selector", "tag", "text")
+      } == {
+        "selector": "h3#review-provider-heading",
+        "tag": "h3",
+        "text": "Clinic and location",
+      }
+      destination_context = target_supporting["link_destination_context_v1"]
+      assert destination_context["raw_href"] == expected_href
+      assert destination_context["resolved_path"] == "/help"
+      assert destination_context["fragment"] == expected_fragment
+
+      sibling_candidates = [
+        candidate
+        for candidate in candidates
+        if candidate["evidence"]["primary"]["link"]["text"]
+        == "Rescheduling help"
+        and candidate["evidence"]["supporting"]["context"].get(
+          "section_heading"
+        )
+        == "Clinic and location"
+      ]
+      assert len(sibling_candidates) == 1
+      sibling_link = sibling_candidates[0]["evidence"]["primary"]["link"]
+      assert sibling_link["text"] == "Rescheduling help"
+      assert sibling_link["accessible_name"] == "Rescheduling help"
+      assert sibling_link["href"] == "/help#rescheduling"
+
+      _, matched_candidates = _score_booking_recovery(
+        run_dir,
+        config_id="booking-bs-sem-120",
+        score_run_id=f"bs-sem-120-{label}",
+        expected_recovered=expected_recovered,
+        expected_matched_entries=expected_recovered,
+      )
+      if expected_recovered:
+        assert matched_candidates[0]["candidate_id"] == (
+          target_candidate["candidate_id"]
+        )
+
+    assert normalized_target_dom["clean"] == normalized_target_dom["seeded"]
+    assert normalized_provider_snapshots["clean"] == (
+      normalized_provider_snapshots["seeded"]
+    )
+
+  _run_async(booking_browser, verify())
+
+
 def test_bs_sem_116_clean_and_seeded_services_recovery(
   booking_spa,
   booking_browser,

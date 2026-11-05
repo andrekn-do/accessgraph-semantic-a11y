@@ -30,7 +30,7 @@ EXPECTED_FAMILY_COUNTS = {
   "lang-mismatch": 10,
   "language-of-parts-mismatch": 9,
   "table-header-association-mismatch": 4,
-  "link-text-mismatch": 10,
+  "link-text-mismatch": 11,
   "page-title-not-descriptive": 6,
   "widget-label-purpose-mismatch": 6,
   "video-captions-inaccurate": 1,
@@ -45,6 +45,7 @@ EXPECTED_VARIANT_IDS = [
   "bs-sem-117",
   "bs-sem-118",
   "bs-sem-119",
+  "bs-sem-120",
   "bs-sem-128",
   "bs-sem-129",
   "bs-sem-130",
@@ -249,8 +250,8 @@ def test_registry_loader_returns_compatibility_shape():
   ]
   assert registry["schema_version"] == "benchmark-case-registry-v1"
   assert registry["benchmark_generation"] == "controlled-local-spas"
-  assert len(registry["variants"]) == 137
-  assert len(registry["seeded_configurations"]) == 136
+  assert len(registry["variants"]) == 138
+  assert len(registry["seeded_configurations"]) == 137
 
 
 def test_registry_manifest_stores_only_explicit_configuration_exceptions():
@@ -310,7 +311,7 @@ def test_registry_loader_synthesizes_only_ordinary_single_case_configurations():
     if configuration["configuration_id"] not in EXPLICIT_CONFIGURATION_IDS
   ]
 
-  assert len(normal_configurations) == 134
+  assert len(normal_configurations) == 135
   for configuration in normal_configurations:
     seed_ids = configuration["seed_ids"]
     assert len(seed_ids) == 1
@@ -648,6 +649,147 @@ def test_bs_sem_115_uses_booking_profile_and_observed_destination_context():
       }
     ],
   }
+
+
+def test_bs_sem_120_uses_cancellation_identity_and_rescheduling_fragment():
+  registry = load_benchmark_registry(REGISTRY)
+  configurations = {
+    configuration["configuration_id"]: configuration
+    for configuration in registry["seeded_configurations"]
+  }
+  variants = {
+    variant["variant_id"]: variant
+    for variant in registry["variants"]
+  }
+
+  assert configurations["booking-bs-sem-120"] == _normal_configuration(
+    "bs-sem-120",
+    app="booking-scheduler",
+    profile="booking-bs-sem-120",
+  )
+
+  variant = variants["bs-sem-120"]
+  expected_evidence = variant["expected_evidence"]
+  candidate_evidence = expected_evidence["candidate_evidence"]
+
+  assert variant["profile"] == "booking-bs-sem-120"
+  assert variant["candidate_type"] == "link-text-mismatch"
+  assert variant["graph_context_needed"] == "helpful_not_required"
+  assert variant["expected_state"] == {
+    "benchmark_state_ids": ["BS-S004"],
+    "routes": ["/review"],
+  }
+  assert variant["mutation_targets"] == [
+    {
+      "subject": "booking.review.cancellationLink",
+      "mutation_property": "href",
+    }
+  ]
+  assert expected_evidence["selector_hint"] == (
+    '[data-testid="cancellation-policy-link"]'
+  )
+  assert expected_evidence["attributes"] == {
+    "tag": "a",
+    "text": "Cancellation policy",
+    "accessible_name": "Cancellation policy",
+    "href": "/help#rescheduling",
+  }
+  assert candidate_evidence["primary"]["link"] == {
+    "tag": "a",
+    "text": "Cancellation policy",
+    "accessible_name": "Cancellation policy",
+    "href": "/help#rescheduling",
+  }
+  supporting = candidate_evidence["supporting"]
+  assert supporting["context"] == {"section_heading": "Clinic and location"}
+  assert supporting["structure"]["nearest_heading"] == {
+    "selector": "h3#review-provider-heading",
+    "tag": "h3",
+    "text": "Clinic and location",
+  }
+  assert supporting["link_destination_context_v1"] == {
+    "schema_version": "link_destination_context_v1",
+    "raw_href": "/help#rescheduling",
+    "resolved_path": "/help",
+    "fragment": "rescheduling",
+  }
+
+
+def test_bs_sem_120_matcher_rejects_destination_and_state_counterfactuals():
+  registry = load_benchmark_registry(REGISTRY)
+  variant = next(
+    item for item in registry["variants"] if item["variant_id"] == "bs-sem-120"
+  )
+  expected_evidence = variant["expected_evidence"]
+  expected_routes = variant["expected_state"]["routes"]
+  seeded = {
+    "candidate_type": "link-text-mismatch",
+    "state_context": {
+      "route": "/review",
+      "url": "http://127.0.0.1:4174/review",
+    },
+    "evidence": deepcopy(expected_evidence["candidate_evidence"]),
+  }
+  seeded["evidence"]["primary"]["link"]["selector"] = (
+    '[data-testid="cancellation-policy-link"]'
+  )
+
+  def matches(candidate: dict, *, canonical_state_matches: bool = True) -> bool:
+    primary = candidate["evidence"]["primary"]["link"]
+    return all(
+      (
+        candidate["candidate_type"] == variant["candidate_type"],
+        _element_matches_expected(primary, expected_evidence, record=candidate),
+        _candidate_matches_expected_evidence(candidate, expected_evidence),
+        _candidate_route_matches(candidate, expected_routes),
+        _state_matches_expected_constraints(
+          has_routes=True,
+          route_matches=True,
+          has_benchmark_state_ids=True,
+          benchmark_matches=canonical_state_matches,
+        ),
+      )
+    )
+
+  assert matches(seeded)
+
+  clean = deepcopy(seeded)
+  clean["evidence"]["primary"]["link"]["href"] = "/help#cancellation"
+  clean_destination = clean["evidence"]["supporting"][
+    "link_destination_context_v1"
+  ]
+  clean_destination["raw_href"] = "/help#cancellation"
+  clean_destination["fragment"] = "cancellation"
+  assert not matches(clean)
+
+  legitimate_rescheduling_link = deepcopy(seeded)
+  sibling = legitimate_rescheduling_link["evidence"]["primary"]["link"]
+  sibling.update(
+    {
+      "selector": '[data-testid="rescheduling-help-link"]',
+      "text": "Rescheduling help",
+      "accessible_name": "Rescheduling help",
+    }
+  )
+  assert not matches(legitimate_rescheduling_link)
+
+  missing_fragment = deepcopy(seeded)
+  del missing_fragment["evidence"]["supporting"][
+    "link_destination_context_v1"
+  ]["fragment"]
+  assert not matches(missing_fragment)
+
+  wrong_context = deepcopy(seeded)
+  wrong_context["evidence"]["supporting"]["context"]["section_heading"] = (
+    "Date and time"
+  )
+  assert not matches(wrong_context)
+
+  wrong_route = deepcopy(seeded)
+  wrong_route["state_context"]["route"] = "/confirmation"
+  wrong_route["state_context"]["url"] = "http://127.0.0.1:4174/confirmation"
+  assert not matches(wrong_route)
+  assert not matches(seeded, canonical_state_matches=False)
 
 
 def test_bs_sem_116_uses_booking_profile_and_structured_service_label_evidence():
@@ -3819,8 +3961,8 @@ def test_registry_loader_is_independent_of_current_working_directory(tmp_path, m
 
   registry = load_benchmark_registry(REGISTRY)
 
-  assert len(registry["variants"]) == 137
-  assert len(registry["seeded_configurations"]) == 136
+  assert len(registry["variants"]) == 138
+  assert len(registry["seeded_configurations"]) == 137
 
 
 def test_registry_loader_rejects_family_candidate_type_mismatch(tmp_path):

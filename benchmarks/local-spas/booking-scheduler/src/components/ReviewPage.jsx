@@ -60,6 +60,12 @@ export function ReviewPage({
     "activationTargetRoute",
     BOOKING_ROUTES.details,
   );
+  const cancellationLinkHref = getBookingEffect(
+    benchmarkEffects,
+    BOOKING_SUBJECTS.review.cancellationLink.id,
+    "href",
+    `${BOOKING_ROUTES.help}#cancellation`,
+  );
 
   return (
     <div className="route-layout route-layout-with-aside">
@@ -192,7 +198,7 @@ export function ReviewPage({
               <li>
                 <WorkflowLink
                   data-testid="cancellation-policy-link"
-                  to={`${BOOKING_ROUTES.help}#cancellation`}
+                  to={cancellationLinkHref}
                   onNavigate={onNavigate}
                 >
                   Cancellation policy
