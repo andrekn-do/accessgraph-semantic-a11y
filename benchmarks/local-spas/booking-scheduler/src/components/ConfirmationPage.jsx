@@ -18,6 +18,12 @@ export function ConfirmationPage({
     BOOKING_SUBJECTS.confirmation.successMessage.id,
     "lang",
   );
+  const directionsLinkText = getBookingEffect(
+    benchmarkEffects,
+    BOOKING_SUBJECTS.confirmation.directionsLink.id,
+    "text",
+    "Directions",
+  );
 
   return (
     <div className="route-layout">
@@ -122,7 +128,7 @@ export function ConfirmationPage({
                   to={`${BOOKING_ROUTES.help}#directions`}
                   onNavigate={onNavigate}
                 >
-                  Directions
+                  {directionsLinkText}
                 </WorkflowLink>
               </li>
               <li>

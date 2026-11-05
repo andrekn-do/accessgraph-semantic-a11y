@@ -30,7 +30,7 @@ EXPECTED_FAMILY_COUNTS = {
   "lang-mismatch": 10,
   "language-of-parts-mismatch": 9,
   "table-header-association-mismatch": 4,
-  "link-text-mismatch": 12,
+  "link-text-mismatch": 13,
   "page-title-not-descriptive": 6,
   "widget-label-purpose-mismatch": 6,
   "video-captions-inaccurate": 1,
@@ -47,6 +47,7 @@ EXPECTED_VARIANT_IDS = [
   "bs-sem-119",
   "bs-sem-120",
   "bs-sem-121",
+  "bs-sem-122",
   "bs-sem-128",
   "bs-sem-129",
   "bs-sem-130",
@@ -251,8 +252,8 @@ def test_registry_loader_returns_compatibility_shape():
   ]
   assert registry["schema_version"] == "benchmark-case-registry-v1"
   assert registry["benchmark_generation"] == "controlled-local-spas"
-  assert len(registry["variants"]) == 139
-  assert len(registry["seeded_configurations"]) == 138
+  assert len(registry["variants"]) == 140
+  assert len(registry["seeded_configurations"]) == 139
 
 
 def test_registry_manifest_stores_only_explicit_configuration_exceptions():
@@ -312,7 +313,7 @@ def test_registry_loader_synthesizes_only_ordinary_single_case_configurations():
     if configuration["configuration_id"] not in EXPLICIT_CONFIGURATION_IDS
   ]
 
-  assert len(normal_configurations) == 136
+  assert len(normal_configurations) == 137
   for configuration in normal_configurations:
     seed_ids = configuration["seed_ids"]
     assert len(seed_ids) == 1
@@ -924,6 +925,134 @@ def test_bs_sem_121_matcher_rejects_identity_and_state_counterfactuals():
   wrong_route["state_context"]["url"] = "http://127.0.0.1:4174/confirmation"
   assert not matches(wrong_route)
   assert not matches(seeded, canonical_state_matches=False)
+
+
+def test_bs_sem_122_uses_directions_identity_and_fragment_context():
+  registry = load_benchmark_registry(REGISTRY)
+  configurations = {
+    configuration["configuration_id"]: configuration
+    for configuration in registry["seeded_configurations"]
+  }
+  variants = {
+    variant["variant_id"]: variant
+    for variant in registry["variants"]
+  }
+
+  assert configurations["booking-bs-sem-122"] == _normal_configuration(
+    "bs-sem-122",
+    app="booking-scheduler",
+    profile="booking-bs-sem-122",
+  )
+
+  variant = variants["bs-sem-122"]
+  expected_evidence = variant["expected_evidence"]
+  candidate_evidence = expected_evidence["candidate_evidence"]
+
+  assert variant["profile"] == "booking-bs-sem-122"
+  assert variant["candidate_type"] == "link-text-mismatch"
+  assert variant["graph_context_needed"] == "helpful_not_required"
+  assert variant["expected_state"] == {"routes": ["/confirmation"]}
+  assert variant["mutation_targets"] == [
+    {
+      "subject": "booking.confirmation.directionsLink",
+      "mutation_property": "text",
+    }
+  ]
+  assert expected_evidence["selector_hint"] == '[data-testid="directions-link"]'
+  assert expected_evidence["attributes"] == {
+    "tag": "a",
+    "text": "Contact clinic",
+    "accessible_name": "Contact clinic",
+    "href": "/help#directions",
+  }
+  assert candidate_evidence["primary"]["link"] == {
+    "tag": "a",
+    "text": "Contact clinic",
+    "accessible_name": "Contact clinic",
+    "href": "/help#directions",
+  }
+  assert candidate_evidence["supporting"]["context"] == {
+    "section_heading": "Clinic and location",
+  }
+  assert candidate_evidence["supporting"]["structure"]["nearest_heading"] == {
+    "selector": "h3#confirmation-provider-heading",
+    "tag": "h3",
+    "text": "Clinic and location",
+  }
+  assert candidate_evidence["supporting"][
+    "link_destination_context_v1"
+  ] == {
+    "schema_version": "link_destination_context_v1",
+    "raw_href": "/help#directions",
+    "resolved_path": "/help",
+    "fragment": "directions",
+  }
+
+
+def test_bs_sem_122_matcher_rejects_sibling_and_route_counterfactuals():
+  registry = load_benchmark_registry(REGISTRY)
+  variant = next(
+    item for item in registry["variants"] if item["variant_id"] == "bs-sem-122"
+  )
+  expected_evidence = variant["expected_evidence"]
+  expected_routes = variant["expected_state"]["routes"]
+  seeded = {
+    "candidate_type": "link-text-mismatch",
+    "state_context": {
+      "route": "/confirmation",
+      "url": "http://127.0.0.1:4174/confirmation",
+    },
+    "evidence": deepcopy(expected_evidence["candidate_evidence"]),
+  }
+  seeded["evidence"]["primary"]["link"]["selector"] = (
+    '[data-testid="directions-link"]'
+  )
+
+  def matches(candidate: dict) -> bool:
+    primary = candidate["evidence"]["primary"]["link"]
+    return all(
+      (
+        candidate["candidate_type"] == variant["candidate_type"],
+        _element_matches_expected(primary, expected_evidence, record=candidate),
+        _candidate_matches_expected_evidence(candidate, expected_evidence),
+        _candidate_route_matches(candidate, expected_routes),
+      )
+    )
+
+  assert matches(seeded)
+
+  clean = deepcopy(seeded)
+  clean["evidence"]["primary"]["link"]["text"] = "Directions"
+  clean["evidence"]["primary"]["link"]["accessible_name"] = "Directions"
+  assert not matches(clean)
+
+  genuine_contact = deepcopy(seeded)
+  contact_link = genuine_contact["evidence"]["primary"]["link"]
+  contact_link["selector"] = '[data-testid="contact-clinic-link"]'
+  contact_link["href"] = "/help#contact"
+  contact_context = genuine_contact["evidence"]["supporting"][
+    "link_destination_context_v1"
+  ]
+  contact_context["raw_href"] = "/help#contact"
+  contact_context["fragment"] = "contact"
+  assert not matches(genuine_contact)
+
+  missing_fragment = deepcopy(seeded)
+  del missing_fragment["evidence"]["supporting"][
+    "link_destination_context_v1"
+  ]["fragment"]
+  assert not matches(missing_fragment)
+
+  wrong_context = deepcopy(seeded)
+  wrong_context["evidence"]["supporting"]["context"]["section_heading"] = (
+    "Contact details"
+  )
+  assert not matches(wrong_context)
+
+  wrong_route = deepcopy(seeded)
+  wrong_route["state_context"]["route"] = "/review"
+  wrong_route["state_context"]["url"] = "http://127.0.0.1:4174/review"
+  assert not matches(wrong_route)
 
 
 def test_bs_sem_116_uses_booking_profile_and_structured_service_label_evidence():
@@ -4095,8 +4224,8 @@ def test_registry_loader_is_independent_of_current_working_directory(tmp_path, m
 
   registry = load_benchmark_registry(REGISTRY)
 
-  assert len(registry["variants"]) == 139
-  assert len(registry["seeded_configurations"]) == 138
+  assert len(registry["variants"]) == 140
+  assert len(registry["seeded_configurations"]) == 139
 
 
 def test_registry_loader_rejects_family_candidate_type_mismatch(tmp_path):

@@ -99,7 +99,7 @@ def test_current_tracker_catalogue_matches_registry_and_explorer_capabilities():
   assert actual_explorer_ids == expected_explorer_ids
 
   assert Counter(cases[case_id].app for case_id in actual_explorer_ids) == Counter(
-    {"checkout": 108, "booking-scheduler": 29}
+    {"checkout": 108, "booking-scheduler": 30}
   )
   assert set(configurations).difference(tracker_cases) == {
     "co-sem-001",
@@ -110,7 +110,7 @@ def test_current_tracker_catalogue_matches_registry_and_explorer_capabilities():
 @pytest.mark.parametrize(
   ("case_id", "status"),
   [
-    ("bs-sem-122", "planned"),
+    ("bs-sem-123", "planned"),
     ("co-sem-099", "blocked"),
     ("co-sem-098", "rejected"),
   ],
