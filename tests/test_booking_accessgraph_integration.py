@@ -1572,6 +1572,186 @@ def test_bs_sem_120_cancellation_link_uses_only_seeded_rescheduling_fragment(
   _run_async(booking_browser, verify())
 
 
+def test_bs_sem_121_change_service_uses_only_seeded_accessible_name(
+  booking_spa,
+  booking_browser,
+  tmp_path,
+):
+  async def verify():
+    _, browser = booking_browser
+    cases = (
+      ("clean", BOOKING_CLEAN_PROFILE, "Change service", 0),
+      (
+        "seeded",
+        "booking-bs-sem-121",
+        "Change service and cancel booking",
+        1,
+      ),
+    )
+    normalized_target_dom = {}
+
+    for label, profile, expected_accessible_name, expected_recovered in cases:
+      run_dir = tmp_path / label
+      async with open_booking_run(
+        browser,
+        base_url=booking_spa.base_url,
+        profile=profile,
+        target_state="review",
+      ) as run:
+        target = run.page.locator('[data-testid="change-service"]')
+        sibling = run.page.locator('[data-testid="change-appointment"]')
+        edit_details = run.page.locator('[data-testid="edit-details"]')
+        service_panel = run.page.locator(
+          '[data-testid="review-service-summary"]'
+        )
+
+        assert urlsplit(run.page.url).path == "/review"
+        assert await run.page.get_by_role(
+          "heading",
+          name="Review appointment",
+          level=1,
+          exact=True,
+        ).is_visible()
+        assert await service_panel.locator("h3").inner_text() == "Service"
+        assert await service_panel.locator(
+          '[data-testid="review-service-name"]'
+        ).inner_text() == "Consultation"
+        assert await service_panel.locator(
+          '[data-testid="review-service-duration"]'
+        ).inner_text() == "30 minutes"
+
+        assert await target.inner_text() == "Change service"
+        assert await target.get_attribute("href") == "/services"
+        assert await target.get_attribute("aria-label") == (
+          None if label == "clean" else expected_accessible_name
+        )
+        expected_target_snapshot = (
+          f'- link "{expected_accessible_name}":\n  - /url: /services'
+        )
+        if label == "seeded":
+          expected_target_snapshot += "\n  - text: Change service"
+        assert await target.aria_snapshot() == expected_target_snapshot
+        assert await sibling.inner_text() == "Change appointment"
+        assert await sibling.get_attribute("href") == "/schedule"
+        assert await sibling.aria_snapshot() == (
+          '- link "Change appointment":\n  - /url: /schedule'
+        )
+        assert await edit_details.inner_text() == "Edit details"
+        assert await edit_details.get_attribute("href") == "/details"
+        assert await edit_details.aria_snapshot() == (
+          '- link "Edit details":\n  - /url: /details'
+        )
+
+        target_dom = await target.evaluate("element => element.outerHTML")
+        normalized_target_dom[label] = target_dom.replace(
+          ' aria-label="Change service and cancel booking"',
+          "",
+        )
+        recorder = FocusedRunRecorder(
+          run_dir=run_dir,
+          app_name="booking-scheduler",
+          benchmark_name=f"booking-bs-sem-121-{label}",
+          source_script="tests/test_booking_accessgraph_integration.py",
+        )
+        record = await recorder.capture_page_state(
+          run.page,
+          FocusedStateSpec(
+            benchmark_state_id="BS-S004",
+            focused_state_name="review",
+            action_path=[
+              "select Consultation",
+              "select June 16 at 09:00",
+              "enter valid customer details",
+              "continue to Review",
+            ],
+            key_validated_selectors=[
+              '[data-testid="route-review"]',
+              '[data-testid="review-service-summary"]',
+              '[data-testid="change-service"]',
+              '[data-testid="change-appointment"]',
+            ],
+          ),
+        )
+        recorder.write_run_artifacts()
+
+        assert record.state_id == "state_0000"
+        assert record.route == "/review"
+
+        await target.click()
+        await run.page.wait_for_url("**/services")
+        assert urlsplit(run.page.url).path == "/services"
+        assert await run.page.locator("h1").inner_text() == "Select service"
+
+      candidates = _build_booking_candidates(run_dir, "link-text-mismatch")
+      assert len(candidates) == 9
+      target_candidates = [
+        candidate
+        for candidate in candidates
+        if candidate["evidence"]["primary"]["link"]["href"] == "/services"
+        and candidate["evidence"]["supporting"]["context"].get(
+          "section_heading"
+        )
+        == "Service"
+      ]
+      assert len(target_candidates) == 1
+      target_candidate = target_candidates[0]
+      target_link = target_candidate["evidence"]["primary"]["link"]
+      target_supporting = target_candidate["evidence"]["supporting"]
+
+      assert target_link["text"] == "Change service"
+      assert target_link["accessible_name"] == expected_accessible_name
+      assert target_link["href"] == "/services"
+      assert target_supporting["context"]["nearby_text"] == (
+        "NameConsultationDuration30 minutes"
+      )
+      assert target_supporting["context"]["section_heading"] == "Service"
+      nearest_heading = target_supporting["structure"]["nearest_heading"]
+      assert {
+        key: nearest_heading[key]
+        for key in ("selector", "tag", "text")
+      } == {
+        "selector": "h3#review-service-heading",
+        "tag": "h3",
+        "text": "Service",
+      }
+      destination_context = target_supporting["link_destination_context_v1"]
+      assert destination_context["schema_version"] == (
+        "link_destination_context_v1"
+      )
+      assert destination_context["raw_href"] == "/services"
+      assert destination_context["resolved_path"] == "/services"
+
+      sibling_candidates = [
+        candidate
+        for candidate in candidates
+        if candidate["evidence"]["primary"]["link"]["href"] == "/schedule"
+        and candidate["evidence"]["supporting"]["context"].get(
+          "section_heading"
+        )
+        == "Date and time"
+      ]
+      assert len(sibling_candidates) == 1
+      sibling_link = sibling_candidates[0]["evidence"]["primary"]["link"]
+      assert sibling_link["text"] == "Change appointment"
+      assert sibling_link["accessible_name"] == "Change appointment"
+
+      _, matched_candidates = _score_booking_recovery(
+        run_dir,
+        config_id="booking-bs-sem-121",
+        score_run_id=f"bs-sem-121-{label}",
+        expected_recovered=expected_recovered,
+        expected_matched_entries=expected_recovered,
+      )
+      if expected_recovered:
+        assert matched_candidates[0]["candidate_id"] == (
+          target_candidate["candidate_id"]
+        )
+
+    assert normalized_target_dom["clean"] == normalized_target_dom["seeded"]
+
+  _run_async(booking_browser, verify())
+
+
 def test_bs_sem_116_clean_and_seeded_services_recovery(
   booking_spa,
   booking_browser,

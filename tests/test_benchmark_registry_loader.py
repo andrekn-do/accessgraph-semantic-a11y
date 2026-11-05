@@ -30,7 +30,7 @@ EXPECTED_FAMILY_COUNTS = {
   "lang-mismatch": 10,
   "language-of-parts-mismatch": 9,
   "table-header-association-mismatch": 4,
-  "link-text-mismatch": 11,
+  "link-text-mismatch": 12,
   "page-title-not-descriptive": 6,
   "widget-label-purpose-mismatch": 6,
   "video-captions-inaccurate": 1,
@@ -46,6 +46,7 @@ EXPECTED_VARIANT_IDS = [
   "bs-sem-118",
   "bs-sem-119",
   "bs-sem-120",
+  "bs-sem-121",
   "bs-sem-128",
   "bs-sem-129",
   "bs-sem-130",
@@ -250,8 +251,8 @@ def test_registry_loader_returns_compatibility_shape():
   ]
   assert registry["schema_version"] == "benchmark-case-registry-v1"
   assert registry["benchmark_generation"] == "controlled-local-spas"
-  assert len(registry["variants"]) == 138
-  assert len(registry["seeded_configurations"]) == 137
+  assert len(registry["variants"]) == 139
+  assert len(registry["seeded_configurations"]) == 138
 
 
 def test_registry_manifest_stores_only_explicit_configuration_exceptions():
@@ -311,7 +312,7 @@ def test_registry_loader_synthesizes_only_ordinary_single_case_configurations():
     if configuration["configuration_id"] not in EXPLICIT_CONFIGURATION_IDS
   ]
 
-  assert len(normal_configurations) == 135
+  assert len(normal_configurations) == 136
   for configuration in normal_configurations:
     seed_ids = configuration["seed_ids"]
     assert len(seed_ids) == 1
@@ -778,6 +779,139 @@ def test_bs_sem_120_matcher_rejects_destination_and_state_counterfactuals():
     "link_destination_context_v1"
   ]["fragment"]
   assert not matches(missing_fragment)
+
+  wrong_context = deepcopy(seeded)
+  wrong_context["evidence"]["supporting"]["context"]["section_heading"] = (
+    "Date and time"
+  )
+  assert not matches(wrong_context)
+
+  wrong_route = deepcopy(seeded)
+  wrong_route["state_context"]["route"] = "/confirmation"
+  wrong_route["state_context"]["url"] = "http://127.0.0.1:4174/confirmation"
+  assert not matches(wrong_route)
+  assert not matches(seeded, canonical_state_matches=False)
+
+
+def test_bs_sem_121_uses_change_service_identity_and_accessible_name():
+  registry = load_benchmark_registry(REGISTRY)
+  configurations = {
+    configuration["configuration_id"]: configuration
+    for configuration in registry["seeded_configurations"]
+  }
+  variants = {
+    variant["variant_id"]: variant
+    for variant in registry["variants"]
+  }
+
+  assert configurations["booking-bs-sem-121"] == _normal_configuration(
+    "bs-sem-121",
+    app="booking-scheduler",
+    profile="booking-bs-sem-121",
+  )
+
+  variant = variants["bs-sem-121"]
+  expected_evidence = variant["expected_evidence"]
+  candidate_evidence = expected_evidence["candidate_evidence"]
+
+  assert variant["profile"] == "booking-bs-sem-121"
+  assert variant["candidate_type"] == "link-text-mismatch"
+  assert variant["graph_context_needed"] == "not_required"
+  assert variant["expected_state"] == {
+    "benchmark_state_ids": ["BS-S004"],
+    "routes": ["/review"],
+  }
+  assert variant["mutation_targets"] == [
+    {
+      "subject": "booking.review.changeService",
+      "mutation_property": "accessibleName",
+    }
+  ]
+  assert expected_evidence["selector_hint"] == '[data-testid="change-service"]'
+  assert expected_evidence["attributes"] == {
+    "tag": "a",
+    "text": "Change service",
+    "accessible_name": "Change service and cancel booking",
+    "href": "/services",
+  }
+  assert candidate_evidence["primary"]["link"] == {
+    "tag": "a",
+    "text": "Change service",
+    "accessible_name": "Change service and cancel booking",
+    "href": "/services",
+  }
+  assert candidate_evidence["supporting"]["context"] == {
+    "nearby_text": "NameConsultationDuration30 minutes",
+    "section_heading": "Service",
+  }
+  assert candidate_evidence["supporting"]["structure"]["nearest_heading"] == {
+    "selector": "h3#review-service-heading",
+    "tag": "h3",
+    "text": "Service",
+  }
+  assert candidate_evidence["supporting"][
+    "link_destination_context_v1"
+  ] == {
+    "schema_version": "link_destination_context_v1",
+    "raw_href": "/services",
+    "resolved_path": "/services",
+  }
+
+
+def test_bs_sem_121_matcher_rejects_identity_and_state_counterfactuals():
+  registry = load_benchmark_registry(REGISTRY)
+  variant = next(
+    item for item in registry["variants"] if item["variant_id"] == "bs-sem-121"
+  )
+  expected_evidence = variant["expected_evidence"]
+  expected_routes = variant["expected_state"]["routes"]
+  seeded = {
+    "candidate_type": "link-text-mismatch",
+    "state_context": {
+      "route": "/review",
+      "url": "http://127.0.0.1:4174/review",
+    },
+    "evidence": deepcopy(expected_evidence["candidate_evidence"]),
+  }
+  seeded["evidence"]["primary"]["link"]["selector"] = (
+    '[data-testid="change-service"]'
+  )
+
+  def matches(candidate: dict, *, canonical_state_matches: bool = True) -> bool:
+    primary = candidate["evidence"]["primary"]["link"]
+    return all(
+      (
+        candidate["candidate_type"] == variant["candidate_type"],
+        _element_matches_expected(primary, expected_evidence, record=candidate),
+        _candidate_matches_expected_evidence(candidate, expected_evidence),
+        _candidate_route_matches(candidate, expected_routes),
+        _state_matches_expected_constraints(
+          has_routes=True,
+          route_matches=True,
+          has_benchmark_state_ids=True,
+          benchmark_matches=canonical_state_matches,
+        ),
+      )
+    )
+
+  assert matches(seeded)
+
+  clean = deepcopy(seeded)
+  clean["evidence"]["primary"]["link"]["accessible_name"] = "Change service"
+  assert not matches(clean)
+
+  wrong_visible_text = deepcopy(seeded)
+  wrong_visible_text["evidence"]["primary"]["link"]["text"] = "Cancel booking"
+  assert not matches(wrong_visible_text)
+
+  wrong_destination = deepcopy(seeded)
+  wrong_destination["evidence"]["primary"]["link"]["href"] = "/help#cancellation"
+  destination_context = wrong_destination["evidence"]["supporting"][
+    "link_destination_context_v1"
+  ]
+  destination_context["raw_href"] = "/help#cancellation"
+  destination_context["resolved_path"] = "/help"
+  assert not matches(wrong_destination)
 
   wrong_context = deepcopy(seeded)
   wrong_context["evidence"]["supporting"]["context"]["section_heading"] = (
@@ -3961,8 +4095,8 @@ def test_registry_loader_is_independent_of_current_working_directory(tmp_path, m
 
   registry = load_benchmark_registry(REGISTRY)
 
-  assert len(registry["variants"]) == 138
-  assert len(registry["seeded_configurations"]) == 137
+  assert len(registry["variants"]) == 139
+  assert len(registry["seeded_configurations"]) == 138
 
 
 def test_registry_loader_rejects_family_candidate_type_mismatch(tmp_path):

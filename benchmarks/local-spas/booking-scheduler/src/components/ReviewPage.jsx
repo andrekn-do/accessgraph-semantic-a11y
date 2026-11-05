@@ -36,6 +36,12 @@ export function ReviewPage({
     "activationTargetRoute",
     BOOKING_ROUTES.services,
   );
+  const changeServiceAccessibleName = getBookingEffect(
+    benchmarkEffects,
+    BOOKING_SUBJECTS.review.changeService.id,
+    "accessibleName",
+    null,
+  );
   const changeAppointmentText = getBookingEffect(
     benchmarkEffects,
     BOOKING_SUBJECTS.review.changeAppointment.id,
@@ -107,6 +113,7 @@ export function ReviewPage({
               data-testid="change-service"
               to={BOOKING_ROUTES.services}
               activationTargetRoute={changeServiceTarget}
+              aria-label={changeServiceAccessibleName ?? undefined}
               onNavigate={onNavigate}
             >
               {changeServiceText}

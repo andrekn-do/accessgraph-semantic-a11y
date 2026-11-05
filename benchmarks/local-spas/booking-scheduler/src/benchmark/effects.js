@@ -61,6 +61,13 @@ export const BOOKING_EFFECTS = Object.freeze([
     value: "/help#rescheduling",
   }),
   Object.freeze({
+    seedId:
+      BOOKING_BENCHMARK_SEEDS.reviewChangeServiceAccessibleNameCancellation,
+    subjectId: BOOKING_SUBJECTS.review.changeService.id,
+    property: "accessibleName",
+    value: "Change service and cancel booking",
+  }),
+  Object.freeze({
     seedId: BOOKING_BENCHMARK_SEEDS.appointmentDateLabelTextAppointmentTime,
     subjectId: BOOKING_SUBJECTS.schedule.date.id,
     property: "labelText",
