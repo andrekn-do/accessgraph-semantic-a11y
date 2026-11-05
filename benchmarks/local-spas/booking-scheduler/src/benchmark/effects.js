@@ -74,6 +74,12 @@ export const BOOKING_EFFECTS = Object.freeze([
     value: "Contact clinic",
   }),
   Object.freeze({
+    seedId: BOOKING_BENCHMARK_SEEDS.detailsContinueAccessibleNameConfirmsNow,
+    subjectId: BOOKING_SUBJECTS.details.continueButton.id,
+    property: "accessibleName",
+    value: "Continue to review; this action also confirms the booking now",
+  }),
+  Object.freeze({
     seedId: BOOKING_BENCHMARK_SEEDS.appointmentDateLabelTextAppointmentTime,
     subjectId: BOOKING_SUBJECTS.schedule.date.id,
     property: "labelText",

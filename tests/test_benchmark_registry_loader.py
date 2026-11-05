@@ -8,6 +8,7 @@ import pytest
 
 from src.analysis.evaluation.benchmark_registry import load_benchmark_registry
 from src.analysis.evaluation.seeded_scorer import (
+  _candidate_matches_expected_destination,
   _candidate_matches_expected_evidence,
   _candidate_route_matches,
   _element_matches_expected,
@@ -21,7 +22,7 @@ REGISTRY = REPO_ROOT / "benchmarks" / "registry" / "benchmark-case-registry.json
 EXPECTED_FAMILY_COUNTS = {
   "autocomplete-purpose-mismatch": 15,
   "aria-state-mismatch": 15,
-  "button-label-mismatch": 11,
+  "button-label-mismatch": 12,
   "error-message-mismatch": 13,
   "form-label-mismatch": 12,
   "heading-not-descriptive": 10,
@@ -48,6 +49,7 @@ EXPECTED_VARIANT_IDS = [
   "bs-sem-120",
   "bs-sem-121",
   "bs-sem-122",
+  "bs-sem-123",
   "bs-sem-128",
   "bs-sem-129",
   "bs-sem-130",
@@ -252,8 +254,8 @@ def test_registry_loader_returns_compatibility_shape():
   ]
   assert registry["schema_version"] == "benchmark-case-registry-v1"
   assert registry["benchmark_generation"] == "controlled-local-spas"
-  assert len(registry["variants"]) == 140
-  assert len(registry["seeded_configurations"]) == 139
+  assert len(registry["variants"]) == 141
+  assert len(registry["seeded_configurations"]) == 140
 
 
 def test_registry_manifest_stores_only_explicit_configuration_exceptions():
@@ -313,7 +315,7 @@ def test_registry_loader_synthesizes_only_ordinary_single_case_configurations():
     if configuration["configuration_id"] not in EXPLICIT_CONFIGURATION_IDS
   ]
 
-  assert len(normal_configurations) == 137
+  assert len(normal_configurations) == 138
   for configuration in normal_configurations:
     seed_ids = configuration["seed_ids"]
     assert len(seed_ids) == 1
@@ -1053,6 +1055,189 @@ def test_bs_sem_122_matcher_rejects_sibling_and_route_counterfactuals():
   wrong_route["state_context"]["route"] = "/review"
   wrong_route["state_context"]["url"] = "http://127.0.0.1:4174/review"
   assert not matches(wrong_route)
+
+
+def test_bs_sem_123_uses_details_submit_and_unconfirmed_review_evidence():
+  registry = load_benchmark_registry(REGISTRY)
+  configurations = {
+    configuration["configuration_id"]: configuration
+    for configuration in registry["seeded_configurations"]
+  }
+  variant = next(
+    item for item in registry["variants"] if item["variant_id"] == "bs-sem-123"
+  )
+
+  assert configurations["booking-bs-sem-123"] == _normal_configuration(
+    "bs-sem-123",
+    app="booking-scheduler",
+    profile="booking-bs-sem-123",
+  )
+  assert variant["profile"] == "booking-bs-sem-123"
+  assert variant["candidate_type"] == "button-label-mismatch"
+  assert variant["graph_context_needed"] == "required"
+  assert variant["expected_state"] == {
+    "benchmark_state_ids": ["BS-S003"],
+    "routes": ["/details"],
+  }
+  assert variant["mutation_targets"] == [
+    {
+      "subject": "booking.details.continueButton",
+      "mutation_property": "accessibleName",
+    }
+  ]
+
+  expected_candidate = variant["expected_candidate"]
+  expected_evidence = variant["expected_evidence"]
+  candidate_evidence = expected_evidence["candidate_evidence"]
+  misleading_name = (
+    "Continue to review; this action also confirms the booking now"
+  )
+
+  assert expected_candidate["visible_text"] == "Continue to review"
+  assert expected_candidate["accessible_name"] == misleading_name
+  assert expected_candidate["aria_label"] == misleading_name
+  assert expected_candidate["destination_route"] == "/review"
+  assert expected_candidate["destination_heading"] == "Review appointment"
+  assert expected_candidate["destination_elements"] == [
+    {"bucket": "visual_cues", "text": "Confirmation Not available"},
+    {
+      "bucket": "buttons",
+      "text": "Confirm booking",
+      "accessible_name": "Confirm booking",
+    },
+  ]
+  assert expected_evidence["selector_hint"] == '[data-testid="details-submit"]'
+  assert expected_evidence["attributes"] == {
+    "tag": "button",
+    "type": "submit",
+    "text": "Continue to review",
+    "accessible_name": misleading_name,
+    "aria_label": misleading_name,
+  }
+  assert candidate_evidence["primary"]["button"] == {
+    "tag": "button",
+    "type": "submit",
+    "text": "Continue to review",
+    "accessible_name": misleading_name,
+    "aria_label": misleading_name,
+    "disabled": False,
+  }
+  action_context = candidate_evidence["supporting"][
+    "button_action_context_v1"
+  ]
+  assert action_context["local_context"]["section_heading"] == (
+    "Customer details"
+  )
+  assert action_context["action_evidence"] == {
+    "button_type": "submit",
+    "data_testid": "details-submit",
+  }
+  destination = candidate_evidence["supporting"][
+    "destination_state_context_v1"
+  ]["destinations"][0]
+  assert destination["target_route"] == "/review"
+  assert destination["target_title"] == (
+    "Review appointment | Booking Scheduler Benchmark"
+  )
+  assert destination["target_primary_headings"] == [
+    {
+      "level": 1,
+      "tag": "h1",
+      "text": "Review appointment",
+      "accessible_name": "Review appointment",
+    }
+  ]
+  assert destination["target_elements"] == [
+    {"bucket": "visual_cues", "text": "Confirmation Not available"},
+    {
+      "bucket": "buttons",
+      "text": "Confirm booking",
+      "accessible_name": "Confirm booking",
+    },
+  ]
+
+
+def test_bs_sem_123_matcher_rejects_source_and_destination_counterfactuals():
+  registry = load_benchmark_registry(REGISTRY)
+  variant = next(
+    item for item in registry["variants"] if item["variant_id"] == "bs-sem-123"
+  )
+  expected_candidate = variant["expected_candidate"]
+  expected_evidence = variant["expected_evidence"]
+  expected_routes = variant["expected_state"]["routes"]
+  seeded = {
+    "candidate_type": "button-label-mismatch",
+    "state_context": {
+      "route": "/details",
+      "url": "http://127.0.0.1:4174/details",
+      "benchmark_state_id": "BS-S003",
+    },
+    "evidence": deepcopy(expected_evidence["candidate_evidence"]),
+  }
+  seeded["evidence"]["primary"]["button"]["selector"] = (
+    '[data-testid="details-submit"]'
+  )
+
+  def matches(candidate: dict, *, canonical_state_matches: bool = True) -> bool:
+    primary = candidate["evidence"]["primary"]["button"]
+    route_matches = _candidate_route_matches(candidate, expected_routes)
+    return all(
+      (
+        candidate["candidate_type"] == variant["candidate_type"],
+        _element_matches_expected(primary, expected_evidence, record=candidate),
+        _candidate_matches_expected_evidence(candidate, expected_evidence),
+        _candidate_matches_expected_destination(candidate, expected_candidate),
+        route_matches,
+        _state_matches_expected_constraints(
+          has_routes=True,
+          route_matches=route_matches,
+          has_benchmark_state_ids=True,
+          benchmark_matches=canonical_state_matches,
+        ),
+      )
+    )
+
+  assert matches(seeded)
+
+  clean = deepcopy(seeded)
+  clean_button = clean["evidence"]["primary"]["button"]
+  clean_button["accessible_name"] = "Continue to review"
+  clean_button["aria_label"] = None
+  clean_labeling = clean["evidence"]["supporting"][
+    "button_action_context_v1"
+  ]["labeling"]
+  clean_labeling["computed_accessible_name"] = "Continue to review"
+  clean_labeling["aria_label"] = None
+  assert not matches(clean)
+
+  source_only = deepcopy(seeded)
+  del source_only["evidence"]["supporting"]["destination_state_context_v1"]
+  assert not matches(source_only)
+
+  confirmed_destination = deepcopy(seeded)
+  destination = confirmed_destination["evidence"]["supporting"][
+    "destination_state_context_v1"
+  ]["destinations"][0]
+  destination["target_elements"][0]["text"] = "Confirmation Completed"
+  assert not matches(confirmed_destination)
+
+  wrong_destination_route = deepcopy(seeded)
+  wrong_destination_route["evidence"]["supporting"][
+    "destination_state_context_v1"
+  ]["destinations"][0]["target_route"] = "/confirmation"
+  assert not matches(wrong_destination_route)
+
+  wrong_source = deepcopy(seeded)
+  wrong_source["evidence"]["supporting"]["button_action_context_v1"][
+    "action_evidence"
+  ]["data_testid"] = "confirm-booking"
+  assert not matches(wrong_source)
+
+  wrong_route = deepcopy(seeded)
+  wrong_route["state_context"]["route"] = "/review"
+  wrong_route["state_context"]["url"] = "http://127.0.0.1:4174/review"
+  assert not matches(wrong_route)
+  assert not matches(seeded, canonical_state_matches=False)
 
 
 def test_bs_sem_116_uses_booking_profile_and_structured_service_label_evidence():
@@ -4224,8 +4409,8 @@ def test_registry_loader_is_independent_of_current_working_directory(tmp_path, m
 
   registry = load_benchmark_registry(REGISTRY)
 
-  assert len(registry["variants"]) == 140
-  assert len(registry["seeded_configurations"]) == 139
+  assert len(registry["variants"]) == 141
+  assert len(registry["seeded_configurations"]) == 140
 
 
 def test_registry_loader_rejects_family_candidate_type_mismatch(tmp_path):

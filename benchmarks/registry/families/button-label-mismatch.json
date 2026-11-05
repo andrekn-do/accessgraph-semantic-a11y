@@ -176,6 +176,141 @@
       "validation_approach": "Run focused clean and booking-bs-sem-113 acquisition through Consultation to the June 18 Schedule state, build neutral button-label-mismatch candidates, and recover only the stable 14:00 slot whose visible time and activation remain 14:00 while its aria-label and computed accessible name refer to June 16; verify the June 18 heading and surrounding slots remain unchanged and a clean June 16 state does not match."
     },
     {
+      "variant_id": "bs-sem-123",
+      "seeded_behavior": "On Details, keep the visible Continue to review text, valid form submission, and Review destination unchanged, but set the button's accessible name to Continue to review; this action also confirms the booking now.",
+      "expected_candidate": {
+        "candidate_type": "button-label-mismatch",
+        "selection_reason": "visible_button_with_label_and_context_evidence",
+        "type": "button-label-mismatch",
+        "selector_hint": "[data-testid=\"details-submit\"]",
+        "visible_text": "Continue to review",
+        "accessible_name": "Continue to review; this action also confirms the booking now",
+        "aria_label": "Continue to review; this action also confirms the booking now",
+        "destination_route": "/review",
+        "destination_heading": "Review appointment",
+        "destination_elements": [
+          {
+            "bucket": "visual_cues",
+            "text": "Confirmation Not available"
+          },
+          {
+            "bucket": "buttons",
+            "text": "Confirm booking",
+            "accessible_name": "Confirm booking"
+          }
+        ]
+      },
+      "baseline_behavior": "The Details submit button has visible text and computed accessible name Continue to review; valid submission opens Review, where the appointment remains explicitly unconfirmed until Confirm booking is activated.",
+      "risk_subjectivity": "low",
+      "profile": "booking-bs-sem-123",
+      "expected_human_judgment": "violation",
+      "graph_context_needed": "required",
+      "expected_evidence": {
+        "bucket": "buttons",
+        "selector_hint": "[data-testid=\"details-submit\"]",
+        "attributes": {
+          "tag": "button",
+          "type": "submit",
+          "text": "Continue to review",
+          "accessible_name": "Continue to review; this action also confirms the booking now",
+          "aria_label": "Continue to review; this action also confirms the booking now"
+        },
+        "primary_evidence_key": "button",
+        "candidate_evidence": {
+          "primary": {
+            "button": {
+              "tag": "button",
+              "type": "submit",
+              "text": "Continue to review",
+              "accessible_name": "Continue to review; this action also confirms the booking now",
+              "aria_label": "Continue to review; this action also confirms the booking now",
+              "disabled": false
+            }
+          },
+          "supporting": {
+            "button_action_context_v1": {
+              "schema_version": "button_action_context_v1",
+              "button": {
+                "type": "submit",
+                "disabled": false
+              },
+              "labeling": {
+                "visible_text": "Continue to review",
+                "computed_accessible_name": "Continue to review; this action also confirms the booking now",
+                "aria_label": "Continue to review; this action also confirms the booking now"
+              },
+              "local_context": {
+                "section_heading": "Customer details"
+              },
+              "action_evidence": {
+                "button_type": "submit",
+                "data_testid": "details-submit"
+              }
+            },
+            "destination_state_context_v1": {
+              "schema_version": "destination_state_context_v1",
+              "match_count": 1,
+              "destinations": [
+                {
+                  "target_route": "/review",
+                  "target_title": "Review appointment | Booking Scheduler Benchmark",
+                  "target_primary_headings": [
+                    {
+                      "level": 1,
+                      "tag": "h1",
+                      "text": "Review appointment",
+                      "accessible_name": "Review appointment"
+                    }
+                  ],
+                  "target_elements": [
+                    {
+                      "bucket": "visual_cues",
+                      "text": "Confirmation Not available"
+                    },
+                    {
+                      "bucket": "buttons",
+                      "text": "Confirm booking",
+                      "accessible_name": "Confirm booking"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "context": {
+          "route": "/details",
+          "document_title": "Booking details | Booking Scheduler Benchmark",
+          "section_heading": "Customer details",
+          "purpose_evidence": "The accessible name promises immediate confirmation, while the matched Review destination explicitly says that no appointment has been confirmed yet."
+        }
+      },
+      "app": "booking-scheduler",
+      "workflow_state": "BS-S003 /details Booking details -> BS-S004 /review Review appointment",
+      "mutation_targets": [
+        {
+          "subject": "booking.details.continueButton",
+          "mutation_property": "accessibleName"
+        }
+      ],
+      "candidate_type": "button-label-mismatch",
+      "expected_state": {
+        "benchmark_state_ids": [
+          "BS-S003"
+        ],
+        "routes": [
+          "/details"
+        ]
+      },
+      "wcag_wai_basis": [
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/headings-and-labels",
+          "criterion": "2.4.6 Headings and Labels"
+        }
+      ],
+      "validation_approach": "Run focused clean and booking-bs-sem-123 Details acquisition with valid customer data, capture the Continue to review trigger and Review destination state, verify only the accessible name adds the false confirmation promise, and recover only the seeded candidate whose matched destination still says no appointment has been confirmed yet."
+    },
+    {
       "why_semantic": "The visible button text offers to add a product while the accessible name communicates a remove action.",
       "expected_state": {
         "benchmark_state_ids": [
