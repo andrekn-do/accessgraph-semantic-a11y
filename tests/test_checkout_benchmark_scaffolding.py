@@ -1552,8 +1552,13 @@ def test_registry_registers_retained_fixtures_and_implemented_cases():
   configurations = {
     configuration["configuration_id"]: configuration
     for configuration in registry["seeded_configurations"]
+    if configuration["app"] == "checkout-flow"
   }
-  variants = {variant["variant_id"]: variant for variant in registry["variants"]}
+  variants = {
+    variant["variant_id"]: variant
+    for variant in registry["variants"]
+    if variant["app"] == "checkout-flow"
+  }
 
   assert registry["schema_version"] == "benchmark-case-registry-v1"
   assert registry["benchmark_generation"] == "controlled-local-spas"
@@ -1575,13 +1580,21 @@ def test_registry_profile_and_mutation_targets_are_consistent():
   registry = _read_json(REGISTRY)
   subjects = {subject["id"] for subject in payload["subjectList"]}
   runtime_seed_ids = set(payload["seedIds"])
-  variants = {variant["variant_id"]: variant for variant in registry["variants"]}
+  variants = {
+    variant["variant_id"]: variant
+    for variant in registry["variants"]
+    if variant["app"] == "checkout-flow"
+  }
   configurations = {
     configuration["configuration_id"]: configuration
     for configuration in registry["seeded_configurations"]
+    if configuration["app"] == "checkout-flow"
   }
 
   assert set(variants) == runtime_seed_ids
+  assert set(configurations) == (
+    set(payload["profileMap"]) - {payload["cleanProfileId"]}
+  )
 
   for profile_id, config in configurations.items():
     assert config["seed_ids"] == payload["profileMap"][profile_id]
