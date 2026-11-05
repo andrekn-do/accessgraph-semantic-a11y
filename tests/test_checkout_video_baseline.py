@@ -1,10 +1,11 @@
 from __future__ import annotations
 
 import asyncio
+import os
 import re
+import signal
 import socket
 import subprocess
-import sys
 import time
 from contextlib import closing
 from pathlib import Path
@@ -21,7 +22,10 @@ VTT_PATH = MEDIA_DIR / "brightlane-checkout-walkthrough.en.vtt"
 REFERENCE_DIR = REPO_ROOT / "benchmarks" / "reference" / "brightlane-checkout"
 TRANSCRIPT_PATH = REFERENCE_DIR / "narration-transcript.txt"
 PROVENANCE_PATH = REFERENCE_DIR / "provenance.txt"
+VITE_PATH = CHECKOUT_DIR / "node_modules" / "vite" / "bin" / "vite.js"
 VIDEO_DURATION_SECONDS = 27.625
+SHUTDOWN_TIMEOUT_SECONDS = 5
+PROCESS_GROUP_POLL_INTERVAL_SECONDS = 0.05
 EXPECTED_TITLE = "How Brightlane Checkout Works"
 EXPECTED_CLAIM = "Exact narration transcript"
 EXPECTED_NARRATION = (
@@ -85,12 +89,18 @@ def _wait_for_url(url: str, *, timeout_seconds: float) -> None:
 
 
 def _start_vite_dev(*, port: int) -> subprocess.Popen[str]:
+  if not VITE_PATH.is_file():
+    pytest.fail(f"Checkout Vite executable is unavailable: {VITE_PATH}")
+
+  process_group_options = (
+    {"creationflags": subprocess.CREATE_NEW_PROCESS_GROUP}
+    if os.name == "nt"
+    else {"start_new_session": True}
+  )
   return subprocess.Popen(
     [
-      "npm.cmd",
-      "run",
-      "dev",
-      "--",
+      "node",
+      str(VITE_PATH),
       "--host",
       "127.0.0.1",
       "--port",
@@ -99,19 +109,139 @@ def _start_vite_dev(*, port: int) -> subprocess.Popen[str]:
     ],
     cwd=CHECKOUT_DIR,
     text=True,
-    stdout=subprocess.PIPE,
-    stderr=subprocess.PIPE,
+    stdout=subprocess.DEVNULL,
+    stderr=subprocess.DEVNULL,
+    **process_group_options,
   )
 
 
-def _stop_process(process: subprocess.Popen[str]) -> None:
-  if process.poll() is not None:
-    return
-  process.terminate()
+def _wait_for_process_exit(process: subprocess.Popen[str]) -> None:
   try:
-    process.wait(timeout=5)
+    process.wait(timeout=SHUTDOWN_TIMEOUT_SECONDS)
   except subprocess.TimeoutExpired:
     process.kill()
+    process.wait(timeout=SHUTDOWN_TIMEOUT_SECONDS)
+
+
+def _stop_windows_process_tree(process: subprocess.Popen[str]) -> None:
+  try:
+    result = subprocess.run(
+      ["taskkill.exe", "/PID", str(process.pid), "/T", "/F"],
+      text=True,
+      capture_output=True,
+      timeout=SHUTDOWN_TIMEOUT_SECONDS,
+      check=False,
+    )
+  except subprocess.TimeoutExpired as exc:
+    _wait_for_process_exit(process)
+    raise RuntimeError(
+      f"Timed out while stopping Checkout Vite process tree {process.pid}."
+    ) from exc
+
+  if result.returncode != 0 and process.poll() is None:
+    _wait_for_process_exit(process)
+    raise RuntimeError(
+      "Could not stop Checkout Vite process tree "
+      f"{process.pid}: {result.stderr.strip() or result.stdout.strip()}"
+    )
+  _wait_for_process_exit(process)
+
+
+def _stop_posix_process_group(process: subprocess.Popen[str]) -> None:
+  process_group_id = process.pid
+
+  def process_group_exists() -> bool:
+    try:
+      os.killpg(process_group_id, 0)
+    except ProcessLookupError:
+      return False
+    except PermissionError:
+      return True
+    return True
+
+  def wait_for_process_group_exit() -> bool:
+    deadline = time.monotonic() + SHUTDOWN_TIMEOUT_SECONDS
+    while True:
+      process.poll()
+      if not process_group_exists():
+        return True
+      if time.monotonic() >= deadline:
+        return False
+      time.sleep(PROCESS_GROUP_POLL_INTERVAL_SECONDS)
+
+  if not process_group_exists():
+    process.poll()
+    return
+
+  try:
+    os.killpg(process_group_id, signal.SIGTERM)
+  except ProcessLookupError:
+    process.poll()
+    return
+
+  if not wait_for_process_group_exit():
+    try:
+      os.killpg(process_group_id, signal.SIGKILL)
+    except ProcessLookupError:
+      pass
+    if not wait_for_process_group_exit():
+      raise RuntimeError(
+        f"Checkout Vite process group {process_group_id} did not stop."
+      )
+
+  process.poll()
+
+
+def _stop_process(process: subprocess.Popen[str]) -> None:
+  if os.name == "nt":
+    if process.poll() is None:
+      _stop_windows_process_tree(process)
+    return
+  _stop_posix_process_group(process)
+
+
+async def _cleanup_test_resources(
+  *,
+  context,
+  browser,
+  manager,
+  server: subprocess.Popen[str],
+  primary_error: BaseException | None,
+) -> None:
+  cleanup_errors: list[tuple[str, BaseException]] = []
+  async_operations = (
+    ("Playwright context cleanup failed", context, "close"),
+    ("Playwright browser cleanup failed", browser, "close"),
+    ("Playwright manager cleanup failed", manager, "stop"),
+  )
+  for message, resource, method_name in async_operations:
+    if resource is None:
+      continue
+    try:
+      await asyncio.wait_for(
+        getattr(resource, method_name)(),
+        timeout=SHUTDOWN_TIMEOUT_SECONDS,
+      )
+    except BaseException as exc:
+      cleanup_errors.append((message, exc))
+
+  try:
+    _stop_process(server)
+  except BaseException as exc:
+    cleanup_errors.append(("Checkout Vite cleanup failed", exc))
+
+  if not cleanup_errors:
+    return
+  if primary_error is not None:
+    for message, error in cleanup_errors:
+      primary_error.add_note(f"{message}: {error}")
+    return
+
+  first_message, first_error = cleanup_errors[0]
+  first_error.add_note(first_message)
+  for message, error in cleanup_errors[1:]:
+    first_error.add_note(f"{message}: {error}")
+  raise first_error
 
 
 def test_walkthrough_reference_and_provenance_are_exact() -> None:
@@ -158,6 +288,7 @@ def test_walkthrough_video_is_an_accessible_products_support_feature() -> None:
     manager = None
     browser = None
     context = None
+    primary_error: BaseException | None = None
     try:
       base_url = f"http://127.0.0.1:{port}"
       _wait_for_url(base_url, timeout_seconds=20)
@@ -229,13 +360,16 @@ def test_walkthrough_video_is_an_accessible_products_support_feature() -> None:
       assert await page.get_by_role("tab", name="Desk accessories").is_visible()
       assert await page.get_by_role("link", name="Shipping information").is_visible()
       assert VIDEO_PATH.is_file()
+    except BaseException as exc:
+      primary_error = exc
+      raise
     finally:
-      if context is not None:
-        await context.close()
-      if browser is not None:
-        await browser.close()
-      if manager is not None:
-        await manager.stop()
-      _stop_process(server)
+      await _cleanup_test_resources(
+        context=context,
+        browser=browser,
+        manager=manager,
+        server=server,
+        primary_error=primary_error,
+      )
 
   asyncio.run(run())
