@@ -68,6 +68,12 @@ export const FINANCE_EFFECTS = Object.freeze([
     property: "resultView",
     value: "monthly",
   }),
+  Object.freeze({
+    seedId: FINANCE_BENCHMARK_SEEDS.spendingChartAltTravelLargest,
+    subjectId: FINANCE_SUBJECTS.accounts.spendingChart.id,
+    property: "alt",
+    value: "Spending by category; Travel is the largest share at 40 percent.",
+  }),
 ]);
 
 export function resolveFinanceEffects(
