@@ -326,6 +326,12 @@ export const FINANCE_EFFECTS = Object.freeze([
     property: "loadMode",
     value: "replace",
   }),
+  Object.freeze({
+    seedId: FINANCE_BENCHMARK_SEEDS.resetFiltersKeepsCategory,
+    subjectId: FINANCE_SUBJECTS.transactions.resetFilters.id,
+    property: "keepsCategory",
+    value: true,
+  }),
 ]);
 
 export function resolveFinanceEffects(

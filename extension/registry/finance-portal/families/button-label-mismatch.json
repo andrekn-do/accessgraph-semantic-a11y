@@ -321,6 +321,87 @@
       "validation_approach": "Capture the /profile source state for clean and finance-portal-fp-sem-058, activate Send code by SMS, capture the observed result as a transition, build candidates and require the source element together with the observed result; a source-only run must not match."
     },
     {
+      "variant_id": "fp-sem-059",
+      "candidate_type": "button-label-mismatch",
+      "app": "finance-portal",
+      "profile": "finance-portal-fp-sem-059",
+      "workflow_state": "FP-S002 /transactions Everyday account transactions",
+      "baseline_behavior": "With search coffee and category Groceries set, Reset filters clears both and shows all transactions (Filters reset. Showing 30 transactions.).",
+      "seeded_behavior": "Keep the Reset filters label unchanged, but activating it clears only the search text and keeps the Groceries filter (Filters reset. Showing 6 transactions.).",
+      "expected_candidate": {
+        "candidate_type": "button-label-mismatch",
+        "type": "button-label-mismatch",
+        "selector_hint": "[data-testid=\"reset-filters\"]",
+        "destination_route": "/transactions"
+      },
+      "risk_subjectivity": "low",
+      "expected_human_judgment": "violation",
+      "graph_context_needed": "required",
+      "expected_state": {
+        "benchmark_state_ids": [
+          "FP-S002"
+        ],
+        "routes": [
+          "/transactions"
+        ]
+      },
+      "mutation_targets": [
+        {
+          "subject": "finance.transactions.resetFilters",
+          "mutation_property": "activation_result"
+        }
+      ],
+      "expected_evidence": {
+        "bucket": "buttons",
+        "primary_evidence_key": "button",
+        "selector_hint": "[data-testid=\"reset-filters\"]",
+        "attributes": {
+          "text": "Reset filters",
+          "accessible_name": "Reset filters"
+        },
+        "candidate_evidence": {
+          "primary": {
+            "button": {
+              "text": "Reset filters",
+              "accessible_name": "Reset filters"
+            }
+          },
+          "supporting": {
+            "button_action_context_v1": {
+              "action_evidence": {
+                "matched_outgoing_transition": {
+                  "match_basis": [
+                    "data_testid"
+                  ],
+                  "trigger": {
+                    "data_testid": "reset-filters"
+                  }
+                },
+                "result_state_context": {
+                  "route": "/transactions",
+                  "status_texts": [
+                    "Filters reset. Showing 6 transactions."
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "context": {
+          "route": "/transactions",
+          "source_filters": "search coffee; category Groceries (Filters applied. Showing 6 transactions.)",
+          "purpose_evidence": "Only the observed result shows the list still filtered to the 6 Groceries transactions after a reset."
+        }
+      },
+      "wcag_wai_basis": [
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value",
+          "criterion": "4.1.2 Name, Role, Value"
+        }
+      ],
+      "validation_approach": "Capture the /transactions source state for clean and finance-portal-fp-sem-059, search coffee, apply the Groceries category filter, then activate Reset filters, capture the observed result as a transition, build candidates and require the source element together with the observed result; a source-only run must not match."
+    },
+    {
       "variant_id": "fp-sem-060",
       "candidate_type": "button-label-mismatch",
       "app": "finance-portal",

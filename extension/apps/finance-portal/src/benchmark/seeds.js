@@ -49,6 +49,7 @@ export const FINANCE_BENCHMARK_SEEDS = Object.freeze({
   repeatRentPrefillsGym: "fp-sem-060",
   renameActionOpensCloseDialog: "fp-sem-062",
   showMoreStatementsReplacesList: "fp-sem-061",
+  resetFiltersKeepsCategory: "fp-sem-059",
 });
 
 export const FINANCE_BENCHMARK_SEED_IDS = Object.freeze(
