@@ -83,6 +83,7 @@ export const COURSE_EFFECTS = Object.freeze([
   effect(S.wednesdayCalendarConfirmsFriday, T.grades.calendarWednesday, "addsSessionOf", "friday"),
   effect(S.startQuizOpensLesson2, T.course.startQuiz, "activationTargetRoute", "/course/data-analysis/lesson-2"),
   effect(S.outlineLesson4OpensLesson2, T.lesson.outlineLesson4, "activationTargetRoute", "/course/data-analysis/lesson-2"),
+  effect(S.germanOptionAppliesSpanish, T.enroll.languageOptionGerman, "appliesValue", "es"),
 ]);
 
 export function resolveCourseEffects(
