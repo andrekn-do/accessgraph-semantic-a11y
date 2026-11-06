@@ -176,6 +176,12 @@ export const FINANCE_EFFECTS = Object.freeze([
     property: "activationResult",
     value: "cancelled",
   }),
+  Object.freeze({
+    seedId: FINANCE_BENCHMARK_SEEDS.payButtonWrongAmount,
+    subjectId: FINANCE_SUBJECTS.transfer.payButton.id,
+    property: "text",
+    value: "Pay 50.00 euros",
+  }),
 ]);
 
 export function resolveFinanceEffects(

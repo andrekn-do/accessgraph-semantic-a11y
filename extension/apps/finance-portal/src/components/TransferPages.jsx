@@ -355,11 +355,12 @@ export function TransferPage({ benchmarkEffects, draft, onDraftChange, onValid }
 
 export function TransferReviewPage({ benchmarkEffects, draft, onChange, onConfirm }) {
   const amountText = `${formatEuros(parseAmount(draft.amount) ?? 0)} euros`;
+  const totalText = `${formatEuros((parseAmount(draft.amount) ?? 0) + (draft.speed === "instant" ? 0.5 : 0))} euros`;
   const payLabel = getFinanceEffect(
     benchmarkEffects,
     S.payButton.id,
     "text",
-    `Pay ${amountText}`,
+    `Pay ${totalText}`,
   );
   const international = draft.recipientType === "international";
 
@@ -381,6 +382,10 @@ export function TransferReviewPage({ benchmarkEffects, draft, onChange, onConfir
         ) : null}
       </dl>
       <div className="actions">
+        <p className="total" data-testid="total-to-pay">
+          Total to pay: {totalText}
+          {draft.speed === "instant" ? " (including the 0.50 euro instant fee)" : ""}
+        </p>
         <button type="button" className="primary" onClick={onConfirm} data-testid={S.payButton.testId}>
           {payLabel}
         </button>
