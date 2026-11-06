@@ -50,6 +50,12 @@ export const FINANCE_EFFECTS = Object.freeze([
     property: "columnHeaderId",
     value: "col-category",
   }),
+  Object.freeze({
+    seedId: FINANCE_BENCHMARK_SEEDS.showFiltersRevealsExportPanel,
+    subjectId: FINANCE_SUBJECTS.transactions.showFilters.id,
+    property: "controlsPanel",
+    value: "export-panel",
+  }),
 ]);
 
 export function resolveFinanceEffects(

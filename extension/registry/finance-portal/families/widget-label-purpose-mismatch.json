@@ -1,0 +1,83 @@
+{
+  "candidate_type": "widget-label-purpose-mismatch",
+  "variants": [
+    {
+      "variant_id": "fp-sem-010",
+      "candidate_type": "widget-label-purpose-mismatch",
+      "app": "finance-portal",
+      "profile": "finance-portal-fp-sem-010",
+      "workflow_state": "FP-S002 /transactions Everyday account transactions",
+      "baseline_behavior": "Activating Show filters expands it and reveals the filters panel (date range and category).",
+      "seeded_behavior": "Keep the Show filters label and expanded state, but activating it reveals the Export options panel (CSV, PDF) instead of the filters.",
+      "expected_candidate": {
+        "candidate_type": "widget-label-purpose-mismatch",
+        "selection_reason": "interactive_widget_with_label_role_or_state_evidence",
+        "type": "widget-label-purpose-mismatch",
+        "selector_hint": "[data-testid=\"show-filters\"]",
+        "accessible_name": "Show filters"
+      },
+      "risk_subjectivity": "low",
+      "expected_human_judgment": "violation",
+      "graph_context_needed": "not_required",
+      "expected_state": {
+        "benchmark_state_ids": [
+          "FP-S002"
+        ],
+        "routes": [
+          "/transactions"
+        ]
+      },
+      "mutation_targets": [
+        {
+          "subject": "finance.transactions.showFilters",
+          "mutation_property": "controlled_panel"
+        }
+      ],
+      "expected_evidence": {
+        "bucket": "buttons",
+        "primary_evidence_key": "widget",
+        "selector_hint": "[data-testid=\"show-filters\"]",
+        "attributes": {
+          "accessible_name": "Show filters"
+        },
+        "candidate_evidence": {
+          "primary": {
+            "widget": {
+              "accessible_name": "Show filters",
+              "aria_controls": "export-panel",
+              "aria_expanded": "true"
+            }
+          },
+          "supporting": {
+            "widget_label_purpose_context_v1": {
+              "controlled_or_revealed_content": [
+                {
+                  "relationship_type": "controls",
+                  "selector": "div#export-panel",
+                  "text_excerpt": "Export options Export the completed transactions of the everyday account. Export as CSVExport as PDF",
+                  "visible": true
+                }
+              ]
+            }
+          }
+        },
+        "context": {
+          "route": "/transactions",
+          "interaction": "activate Show filters",
+          "purpose_evidence": "The disclosure labelled Show filters controls and reveals export actions, not filters."
+        }
+      },
+      "wcag_wai_basis": [
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value",
+          "criterion": "4.1.2 Name, Role, Value"
+        },
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions",
+          "criterion": "3.3.2 Labels or Instructions"
+        }
+      ],
+      "validation_approach": "Reach /transactions (activate Show filters) for clean and finance-portal-fp-sem-010, build widget-label-purpose candidates, and require the Show filters widget whose controlled content is the seeded result."
+    }
+  ]
+}
