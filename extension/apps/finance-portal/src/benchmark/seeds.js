@@ -5,6 +5,7 @@ export const FINANCE_BENCHMARK_SEEDS = Object.freeze({
   savingsFebruaryOutHeadersJanuary: "fp-sem-004",
   everydayMarchInHeadersMoneyOut: "fp-sem-005",
   amountCellsRowHeadersPreviousOrder: "fp-sem-007",
+  amountCellsColumnHeaderCategory: "fp-sem-008",
 });
 
 export const FINANCE_BENCHMARK_SEED_IDS = Object.freeze(

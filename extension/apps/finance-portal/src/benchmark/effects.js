@@ -44,6 +44,12 @@ export const FINANCE_EFFECTS = Object.freeze([
     property: "rowHeaderSource",
     value: "previousOrder",
   }),
+  Object.freeze({
+    seedId: FINANCE_BENCHMARK_SEEDS.amountCellsColumnHeaderCategory,
+    subjectId: FINANCE_SUBJECTS.transactions.amountCells.id,
+    property: "columnHeaderId",
+    value: "col-category",
+  }),
 ]);
 
 export function resolveFinanceEffects(
