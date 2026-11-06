@@ -218,6 +218,12 @@ export const FINANCE_EFFECTS = Object.freeze([
     property: "internationalLabel",
     value: "Account number",
   }),
+  Object.freeze({
+    seedId: FINANCE_BENCHMARK_SEEDS.amountAboveBalanceMinimumMessage,
+    subjectId: FINANCE_SUBJECTS.transfer.amount.id,
+    property: "validationMessage",
+    value: "Amount must be at least 1.00 euro.",
+  }),
 ]);
 
 export function resolveFinanceEffects(

@@ -1,0 +1,98 @@
+{
+  "candidate_type": "error-message-mismatch",
+  "variants": [
+    {
+      "variant_id": "fp-sem-038",
+      "candidate_type": "error-message-mismatch",
+      "app": "finance-portal",
+      "profile": "finance-portal-fp-sem-038",
+      "workflow_state": "FP-S003 /transfer Send a transfer",
+      "baseline_behavior": "Amount 900 with 600.00 euros available shows: Amount cannot be more than your available balance (600.00 euros).",
+      "seeded_behavior": "Keep the invalid state, the error placement and association unchanged, but the message reads: Amount must be at least 1.00 euro.",
+      "expected_candidate": {
+        "candidate_type": "error-message-mismatch",
+        "selection_reason": "invalid_form_control_with_associated_message_evidence",
+        "type": "error-message-mismatch"
+      },
+      "risk_subjectivity": "low",
+      "expected_human_judgment": "violation",
+      "graph_context_needed": "not_required",
+      "expected_state": {
+        "benchmark_state_ids": [
+          "FP-S003"
+        ],
+        "routes": [
+          "/transfer"
+        ]
+      },
+      "mutation_targets": [
+        {
+          "subject": "finance.transfer.amount",
+          "mutation_property": "validation_message"
+        }
+      ],
+      "expected_evidence": {
+        "bucket": "form_controls",
+        "primary_evidence_key": "form_control",
+        "selector_hint": "[data-testid=\"amount\"]",
+        "control": {
+          "id": "amount"
+        },
+        "attributes": {
+          "aria_invalid": "true",
+          "aria_describedby": "amount-hint amount-error",
+          "accessible_name": "Amount"
+        },
+        "candidate_evidence": {
+          "primary": {
+            "form_control": {
+              "id": "amount",
+              "aria_invalid": "true",
+              "accessible_name": "Amount"
+            }
+          },
+          "supporting": {
+            "error_message_context_v1": {
+              "associated_error_messages": [
+                {
+                  "selector": "p#amount-hint",
+                  "text": "In euros, up to your available balance"
+                },
+                {
+                  "selector": "p#amount-error",
+                  "text": "Error: Amount must be at least 1.00 euro."
+                }
+              ],
+              "validation_state_observations": {
+                "aria_invalid": "true",
+                "has_value": true,
+                "native_validity": {
+                  "valid": false,
+                  "range_overflow": true,
+                  "range_underflow": false
+                }
+              }
+            }
+          }
+        },
+        "context": {
+          "route": "/transfer",
+          "entered_amount": "900",
+          "available_balance": "600.00 euros (shown in the From account option)",
+          "purpose_evidence": "900 is above the maximum (the available balance), not below the 1.00 euro minimum."
+        }
+      },
+      "wcag_wai_basis": [
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/error-identification",
+          "criterion": "3.3.1 Error Identification"
+        },
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/error-suggestion",
+          "criterion": "3.3.3 Error Suggestion"
+        }
+      ],
+      "validation_approach": "On Transfer (FP-S003), enter recipient Jordan Weber, account 12345678 and amount 900, then select Review transfer for clean and finance-portal-fp-sem-038, build error-message candidates and require the invalid control with the seeded associated message."
+    }
+  ]
+}

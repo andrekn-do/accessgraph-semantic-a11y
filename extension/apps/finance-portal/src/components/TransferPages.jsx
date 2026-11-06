@@ -290,7 +290,10 @@ export function TransferPage({ benchmarkEffects, draft, onDraftChange, onValid }
           <div className="amount-row">
             <input
               id="amount"
-              type="text"
+              type="number"
+              min="1"
+              max={getAccount(draft.fromAccount).balance}
+              step="0.01"
               inputMode="decimal"
               autoComplete={effect(S.amount, "autocomplete", "transaction-amount")}
               value={draft.amount}
