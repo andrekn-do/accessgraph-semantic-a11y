@@ -50,6 +50,7 @@ export const FINANCE_BENCHMARK_SEEDS = Object.freeze({
   renameActionOpensCloseDialog: "fp-sem-062",
   showMoreStatementsReplacesList: "fp-sem-061",
   resetFiltersKeepsCategory: "fp-sem-059",
+  partnerLinkOpensAccounts: "fp-sem-057",
 });
 
 export const FINANCE_BENCHMARK_SEED_IDS = Object.freeze(

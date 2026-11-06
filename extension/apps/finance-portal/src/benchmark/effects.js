@@ -332,6 +332,12 @@ export const FINANCE_EFFECTS = Object.freeze([
     property: "keepsCategory",
     value: true,
   }),
+  Object.freeze({
+    seedId: FINANCE_BENCHMARK_SEEDS.partnerLinkOpensAccounts,
+    subjectId: FINANCE_SUBJECTS.help.insurancePartnerLink.id,
+    property: "activationTarget",
+    value: "/accounts",
+  }),
 ]);
 
 export function resolveFinanceEffects(
