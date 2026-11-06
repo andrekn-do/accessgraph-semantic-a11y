@@ -98,6 +98,12 @@ export const FINANCE_EFFECTS = Object.freeze([
     property: "title",
     value: "Savings account transactions | Fennick Bank",
   }),
+  Object.freeze({
+    seedId: FINANCE_BENCHMARK_SEEDS.notFoundTitleAccountsOverview,
+    subjectId: FINANCE_SUBJECTS.page.notFound.id,
+    property: "title",
+    value: "Accounts overview | Fennick Bank",
+  }),
 ]);
 
 export function resolveFinanceEffects(

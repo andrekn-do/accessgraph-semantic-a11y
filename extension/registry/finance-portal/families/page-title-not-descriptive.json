@@ -138,6 +138,75 @@
         }
       ],
       "validation_approach": "Reach /transactions (open Transactions for the everyday account) for clean and finance-portal-fp-sem-017, build page-title candidates and require the seeded title together with the unchanged h1 'Everyday account transactions'."
+    },
+    {
+      "variant_id": "fp-sem-018",
+      "candidate_type": "page-title-not-descriptive",
+      "app": "finance-portal",
+      "profile": "finance-portal-fp-sem-018",
+      "workflow_state": "FP-S009 /no-such-page Page not found",
+      "baseline_behavior": "Unknown URLs show a Page not found page titled 'Page not found | Fennick Bank'.",
+      "seeded_behavior": "Keep the error content and the link home unchanged, but title the page 'Accounts overview | Fennick Bank'.",
+      "expected_candidate": {
+        "candidate_type": "page-title-not-descriptive",
+        "selection_reason": "page_title_with_route_and_content_context",
+        "type": "page-title-not-descriptive",
+        "title": "Accounts overview | Fennick Bank"
+      },
+      "risk_subjectivity": "low",
+      "expected_human_judgment": "violation",
+      "graph_context_needed": "not_required",
+      "expected_state": {
+        "benchmark_state_ids": [
+          "FP-S009"
+        ],
+        "routes": [
+          "/no-such-page"
+        ]
+      },
+      "mutation_targets": [
+        {
+          "subject": "finance.page.notFound",
+          "mutation_property": "document_title"
+        }
+      ],
+      "expected_evidence": {
+        "bucket": "page",
+        "primary_evidence_key": "page",
+        "attributes": {
+          "title": "Accounts overview | Fennick Bank"
+        },
+        "candidate_evidence": {
+          "primary": {
+            "page": {
+              "title": "Accounts overview | Fennick Bank"
+            }
+          },
+          "supporting": {
+            "route": "/no-such-page",
+            "headings": [
+              {
+                "level": 1,
+                "text": "Page not found"
+              }
+            ]
+          }
+        },
+        "context": {
+          "route": "/no-such-page",
+          "interaction": "open the unknown URL /no-such-page",
+          "clean_title": "Page not found | Fennick Bank",
+          "visible_h1": "Page not found",
+          "purpose_evidence": "The content is an error page with a link back to the accounts overview."
+        }
+      },
+      "wcag_wai_basis": [
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/page-titled",
+          "criterion": "2.4.2 Page Titled"
+        }
+      ],
+      "validation_approach": "Reach /no-such-page (open the unknown URL /no-such-page) for clean and finance-portal-fp-sem-018, build page-title candidates and require the seeded title together with the unchanged h1 'Page not found'."
     }
   ]
 }
