@@ -58,6 +58,7 @@ export const COURSE_BENCHMARK_SEEDS = Object.freeze({
   statisticsCardLinkOpensVisualDesign: "cp-sem-061",
   previousLessonOpensFollowing: "cp-sem-062",
   jumpToFeesOpensHelp: "cp-sem-063",
+  designFilterShowsDataCourses: "cp-sem-064",
 });
 
 export const COURSE_BENCHMARK_SEED_IDS = Object.freeze(

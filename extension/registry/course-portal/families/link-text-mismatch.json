@@ -360,6 +360,86 @@
     }
    ],
    "validation_approach": "Acquire the Data Analysis Basics course page, then Jump to fees activated through real UI actions with the clean and cp-sem-063 profiles, compare the artifacts, build the link-text-mismatch candidates, and require the decisive matcher-evaluated evidence of this variant: clean 0/1, seeded 1/1, no extra matches."
+  },
+  {
+   "variant_id": "cp-sem-064",
+   "candidate_type": "link-text-mismatch",
+   "seeded_behavior": "Activating the category link Design courses lists the Data courses (Data Analysis Basics, Statistics for Research); text and href are unchanged and the list has no category heading.",
+   "expected_candidate": {
+    "candidate_type": "link-text-mismatch",
+    "type": "link-text-mismatch",
+    "selection_reason": "visible_link_with_text_destination_and_context",
+    "destination_route": "/catalog",
+    "destination_elements": [
+     {
+      "bucket": "links",
+      "text": "View Statistics for Research"
+     }
+    ]
+   },
+   "baseline_behavior": "The category link Design courses filters the catalogue list to Design courses.",
+   "why_semantic": "The resulting list contains only Data courses, contradicting the activated filter.",
+   "risk_subjectivity": "low",
+   "profile": "course-portal-cp-sem-064",
+   "expected_human_judgment": "violation",
+   "graph_context_needed": "required",
+   "expected_state": {
+    "routes": [
+     "/catalog"
+    ]
+   },
+   "mutation_targets": [
+    {
+     "subject": "course.catalog.category.design",
+     "mutation_property": "activation_target"
+    }
+   ],
+   "expected_evidence": {
+    "bucket": "links",
+    "primary_evidence_key": "link",
+    "selector_hint": "[data-testid=\"category-link-design\"]",
+    "attributes": {
+     "tag": "a",
+     "text": "Design courses",
+     "href": "/catalog?category=design"
+    },
+    "candidate_evidence": {
+     "supporting": {
+      "destination_state_context_v1": {
+       "match_basis": [
+        "data_testid"
+       ],
+       "destinations": [
+        {
+         "target_route": "/catalog",
+         "trigger": {
+          "data_testid": "category-link-design"
+         },
+         "target_elements": [
+          {
+           "bucket": "links",
+           "text": "View Statistics for Research"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "context": {
+     "route": "/catalog",
+     "interaction": "activate Design courses"
+    }
+   },
+   "app": "course-portal",
+   "workflow_state": "/catalog Catalogue, then the Design courses category link activated",
+   "wcag_wai_basis": [
+    {
+     "url": "https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-in-context",
+     "criterion": "2.4.4 Link Purpose (In Context)"
+    }
+   ],
+   "validation_approach": "Acquire the Catalogue, then the Design courses category link activated through real UI actions with the clean and cp-sem-064 profiles, compare the artifacts, build the link-text-mismatch candidates, and require the decisive matcher-evaluated evidence of this variant: clean 0/1, seeded 1/1, no extra matches."
   }
  ]
 }
