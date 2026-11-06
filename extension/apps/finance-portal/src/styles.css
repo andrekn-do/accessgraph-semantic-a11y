@@ -338,3 +338,17 @@ input[aria-invalid="true"] {
   color: var(--muted);
   padding: 1rem;
 }
+
+.segmented {
+  display: inline-flex;
+  gap: 0;
+}
+
+.segmented [role="radio"] {
+  border-radius: 0;
+}
+
+.segmented [role="radio"][aria-checked="true"] {
+  background: var(--brand);
+  color: #fff;
+}

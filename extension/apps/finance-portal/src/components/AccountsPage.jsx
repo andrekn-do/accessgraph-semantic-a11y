@@ -6,6 +6,11 @@ import { AppLink } from "./AppLink.jsx";
 
 const S = FINANCE_SUBJECTS.accounts;
 
+const VIEW_OPTIONS = [
+  ["monthly", "Monthly"],
+  ["yearly", "Yearly"],
+];
+
 const CARD_RESULTS = {
   frozen: {
     status: "Card frozen",
@@ -95,26 +100,34 @@ export function AccountsPage({ benchmarkEffects, onNavigate }) {
 
       <section id="spending" aria-labelledby="spending-heading">
         <h2 id="spending-heading" data-testid={S.spendingHeading.testId}>{spendingHeading}</h2>
-        <fieldset className="view-switch">
-          <legend>View</legend>
-          {[
-            ["monthly", "Monthly"],
-            ["yearly", "Yearly"],
-          ].map(([value, label]) => (
-            <label key={value}>
-              <input
-                type="radio"
-                name="spending-view"
-                value={value}
-                checked={view === value}
-                onChange={() => setView(value)}
+        <div className="view-switch">
+          <span id="view-switch-label">View</span>
+          {/* Segmented control: a custom radio group with roving focus. */}
+          <div role="radiogroup" aria-labelledby="view-switch-label" className="segmented">
+            {VIEW_OPTIONS.map(([value, label], index) => (
+              <button
+                key={value}
+                type="button"
+                role="radio"
+                aria-checked={view === value}
+                tabIndex={view === value ? 0 : -1}
                 aria-controls="spending-chart"
+                onClick={() => setView(value)}
+                onKeyDown={(event) => {
+                  const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[event.key];
+                  if (!step) return;
+                  event.preventDefault();
+                  const next = VIEW_OPTIONS[(index + step + VIEW_OPTIONS.length) % VIEW_OPTIONS.length][0];
+                  setView(next);
+                  event.currentTarget.parentElement.querySelector(`[data-testid="view-${next}"]`)?.focus();
+                }}
                 data-testid={`view-${value}`}
-              />
-              {label}
-            </label>
-          ))}
-        </fieldset>
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+        </div>
         <figure id="spending-chart" className="chart" data-testid="spending-chart">
           <img
             src={spending.image}

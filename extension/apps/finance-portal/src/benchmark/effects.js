@@ -62,6 +62,12 @@ export const FINANCE_EFFECTS = Object.freeze([
     property: "menuItems",
     value: Object.freeze(["Freeze card", "Report card lost", "Order new card"]),
   }),
+  Object.freeze({
+    seedId: FINANCE_BENCHMARK_SEEDS.yearlyViewShowsMonthlyChart,
+    subjectId: FINANCE_SUBJECTS.accounts.viewYearly.id,
+    property: "resultView",
+    value: "monthly",
+  }),
 ]);
 
 export function resolveFinanceEffects(

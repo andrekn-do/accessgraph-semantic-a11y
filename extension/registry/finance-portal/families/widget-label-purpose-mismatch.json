@@ -157,6 +157,85 @@
         }
       ],
       "validation_approach": "Reach /statements (open the Download statement menu) for clean and finance-portal-fp-sem-011, build widget-label-purpose candidates, and require the Download statement widget whose controlled content is the seeded result."
+    },
+    {
+      "variant_id": "fp-sem-012",
+      "candidate_type": "widget-label-purpose-mismatch",
+      "app": "finance-portal",
+      "profile": "finance-portal-fp-sem-012",
+      "workflow_state": "FP-S001 /accounts Accounts overview",
+      "baseline_behavior": "Selecting Yearly in the View segmented control (Monthly | Yearly) shows the yearly spending chart captioned This year.",
+      "seeded_behavior": "Keep the View options, their checked states and the chart markup unchanged, but selecting Yearly keeps showing the monthly chart captioned This month.",
+      "expected_candidate": {
+        "candidate_type": "widget-label-purpose-mismatch",
+        "selection_reason": "interactive_widget_with_label_role_or_state_evidence",
+        "type": "widget-label-purpose-mismatch",
+        "selector_hint": "[data-testid=\"view-yearly\"]",
+        "accessible_name": "Yearly"
+      },
+      "risk_subjectivity": "low",
+      "expected_human_judgment": "violation",
+      "graph_context_needed": "not_required",
+      "expected_state": {
+        "benchmark_state_ids": [
+          "FP-S001"
+        ],
+        "routes": [
+          "/accounts"
+        ]
+      },
+      "mutation_targets": [
+        {
+          "subject": "finance.accounts.viewYearly",
+          "mutation_property": "result_view"
+        }
+      ],
+      "expected_evidence": {
+        "bucket": "buttons",
+        "primary_evidence_key": "widget",
+        "selector_hint": "[data-testid=\"view-yearly\"]",
+        "attributes": {
+          "accessible_name": "Yearly"
+        },
+        "candidate_evidence": {
+          "primary": {
+            "widget": {
+              "accessible_name": "Yearly",
+              "role": "radio",
+              "aria_checked": "true",
+              "aria_controls": "spending-chart"
+            }
+          },
+          "supporting": {
+            "widget_label_purpose_context_v1": {
+              "controlled_or_revealed_content": [
+                {
+                  "relationship_type": "controls",
+                  "selector": "figure#spending-chart",
+                  "text_excerpt": "This month Groceries: 40 percent Transport: 20 percent Eating out: 15 percent Utilities: 15 percent Travel: 10 percent",
+                  "visible": true
+                }
+              ]
+            }
+          }
+        },
+        "context": {
+          "route": "/accounts",
+          "interaction": "select Yearly in the View segmented control",
+          "purpose_evidence": "The checked option says Yearly while the chart it controls shows the This month data."
+        }
+      },
+      "wcag_wai_basis": [
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value",
+          "criterion": "4.1.2 Name, Role, Value"
+        },
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions",
+          "criterion": "3.3.2 Labels or Instructions"
+        }
+      ],
+      "validation_approach": "Reach /accounts (select Yearly in the View segmented control) for clean and finance-portal-fp-sem-012, build widget-label-purpose candidates, and require the Yearly widget whose controlled content is the seeded result."
     }
   ]
 }
