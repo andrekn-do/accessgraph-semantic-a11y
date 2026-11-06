@@ -438,6 +438,144 @@
       "validation_approach": "Run equivalent clean and booking-bs-sem-124 Review acquisitions, capture activation of Confirm booking, verify clean activation creates a confirmation reference and opens Confirmation, verify seeded activation instead opens Details with Confirmation unavailable and no confirmation reference, and recover only the seeded source candidate through its observed destination."
     },
     {
+      "variant_id": "bs-sem-125",
+      "seeded_behavior": "On Confirmation, keep the Book another appointment button's type, reset behavior, and surrounding confirmed-booking content unchanged, but change its visible text and computed accessible name to View appointment.",
+      "expected_candidate": {
+        "candidate_type": "button-label-mismatch",
+        "selection_reason": "visible_button_with_label_and_context_evidence",
+        "type": "button-label-mismatch",
+        "selector_hint": "[data-testid=\"book-another-appointment\"]",
+        "visible_text": "View appointment",
+        "accessible_name": "View appointment",
+        "destination_route": "/services",
+        "destination_heading": "Select service",
+        "destination_elements": [
+          {
+            "bucket": "visual_cues",
+            "text": "Service Current step"
+          },
+          {
+            "bucket": "visual_cues",
+            "text": "Confirmation Not available"
+          },
+          {
+            "bucket": "landmarks",
+            "text": "Booking summary Service No service selected Duration Not selected Date No date selected Time No time selected",
+            "accessible_name": "Booking summary"
+          }
+        ]
+      },
+      "baseline_behavior": "The Confirmation button has visible text and computed accessible name Book another appointment; activation clears the completed booking draft and returns to an empty Services workflow.",
+      "risk_subjectivity": "low",
+      "profile": "booking-bs-sem-125",
+      "expected_human_judgment": "violation",
+      "graph_context_needed": "required",
+      "expected_evidence": {
+        "bucket": "buttons",
+        "selector_hint": "[data-testid=\"book-another-appointment\"]",
+        "attributes": {
+          "tag": "button",
+          "type": "button",
+          "text": "View appointment",
+          "accessible_name": "View appointment"
+        },
+        "primary_evidence_key": "button",
+        "candidate_evidence": {
+          "primary": {
+            "button": {
+              "tag": "button",
+              "type": "button",
+              "text": "View appointment",
+              "accessible_name": "View appointment",
+              "disabled": false
+            }
+          },
+          "supporting": {
+            "button_action_context_v1": {
+              "schema_version": "button_action_context_v1",
+              "button": {
+                "type": "button",
+                "disabled": false
+              },
+              "labeling": {
+                "visible_text": "View appointment",
+                "computed_accessible_name": "View appointment"
+              },
+              "local_context": {
+                "nearest_landmark": {
+                  "tag": "section",
+                  "accessible_name": "Your appointment is confirmed"
+                }
+              },
+              "action_evidence": {
+                "button_type": "button",
+                "data_testid": "book-another-appointment"
+              }
+            },
+            "destination_state_context_v1": {
+              "schema_version": "destination_state_context_v1",
+              "match_count": 1,
+              "destinations": [
+                {
+                  "target_route": "/services",
+                  "target_title": "Select service | Booking Scheduler Benchmark",
+                  "target_primary_headings": [
+                    {
+                      "level": 1,
+                      "tag": "h1",
+                      "text": "Select service",
+                      "accessible_name": "Select service"
+                    }
+                  ],
+                  "target_elements": [
+                    {
+                      "bucket": "visual_cues",
+                      "text": "Service Current step"
+                    },
+                    {
+                      "bucket": "visual_cues",
+                      "text": "Confirmation Not available"
+                    },
+                    {
+                      "bucket": "landmarks",
+                      "text": "Booking summary Service No service selected Duration Not selected Date No date selected Time No time selected",
+                      "accessible_name": "Booking summary"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "context": {
+          "route": "/confirmation",
+          "document_title": "Booking confirmed | Booking Scheduler Benchmark",
+          "purpose_evidence": "The source is a completed appointment, while the matched Services destination is a reset workflow with no selected service, date, or time."
+        }
+      },
+      "app": "booking-scheduler",
+      "workflow_state": "/confirmation Booking confirmed -> BS-S001 /services Select service",
+      "mutation_targets": [
+        {
+          "subject": "booking.confirmation.bookAnother",
+          "mutation_property": "text"
+        }
+      ],
+      "candidate_type": "button-label-mismatch",
+      "expected_state": {
+        "routes": [
+          "/confirmation"
+        ]
+      },
+      "wcag_wai_basis": [
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/headings-and-labels",
+          "criterion": "2.4.6 Headings and Labels"
+        }
+      ],
+      "validation_approach": "Run equivalent clean and booking-bs-sem-125 Confirmation acquisitions, capture activation of the completion button, verify only its text and computed accessible name change to View appointment, verify both activations reset the booking and open empty Services, and recover only the seeded source candidate through the observed reset destination."
+    },
+    {
       "why_semantic": "The visible button text offers to add a product while the accessible name communicates a remove action.",
       "expected_state": {
         "benchmark_state_ids": [

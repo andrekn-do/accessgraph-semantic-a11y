@@ -24,6 +24,12 @@ export function ConfirmationPage({
     "text",
     "Directions",
   );
+  const bookAnotherText = getBookingEffect(
+    benchmarkEffects,
+    BOOKING_SUBJECTS.confirmation.bookAnother.id,
+    "text",
+    "Book another appointment",
+  );
 
   return (
     <div className="route-layout">
@@ -150,7 +156,7 @@ export function ConfirmationPage({
           data-testid="book-another-appointment"
           onClick={onBookAnother}
         >
-          Book another appointment
+          {bookAnotherText}
         </button>
       </section>
     </div>
