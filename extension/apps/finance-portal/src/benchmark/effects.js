@@ -80,6 +80,12 @@ export const FINANCE_EFFECTS = Object.freeze([
     property: "alt",
     value: "Map showing the branch at Marktplatz 3",
   }),
+  Object.freeze({
+    seedId: FINANCE_BENCHMARK_SEEDS.failedStatusIconAltCompleted,
+    subjectId: FINANCE_SUBJECTS.transactions.failedIcon.id,
+    property: "alt",
+    value: "Completed",
+  }),
 ]);
 
 export function resolveFinanceEffects(
