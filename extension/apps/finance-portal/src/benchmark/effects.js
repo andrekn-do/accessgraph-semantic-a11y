@@ -152,6 +152,12 @@ export const FINANCE_EFFECTS = Object.freeze([
     property: "lang",
     value: "en",
   }),
+  Object.freeze({
+    seedId: FINANCE_BENCHMARK_SEEDS.marchStatementLinkAprilFile,
+    subjectId: FINANCE_SUBJECTS.statements.marchDownload.id,
+    property: "href",
+    value: "/statements/2026-04.pdf",
+  }),
 ]);
 
 export function resolveFinanceEffects(
