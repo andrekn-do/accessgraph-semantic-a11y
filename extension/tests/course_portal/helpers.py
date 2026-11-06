@@ -43,6 +43,7 @@ __all__ = [
   "check_single_fault",
   "course_browser",
   "course_spa",
+  "cue_texts",
   "open_course_portal_run",
   "registry_variant",
   "resolve_profile",
@@ -134,6 +135,10 @@ async def capture_transition(page, run_dir: Path, *, source_name: str, source_se
   )
   recorder.write_run_artifacts()
   return source, destination
+
+
+async def cue_texts(page) -> list[str]:
+  return await page.evaluate("() => Array.from(document.querySelector('video track').track.cues).map((cue) => cue.text)")
 
 
 def build_candidates(run_dir: Path, candidate_type: str) -> list[dict]:

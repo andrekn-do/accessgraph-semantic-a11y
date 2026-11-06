@@ -1,4 +1,11 @@
 export const COURSE_BENCHMARK_SEEDS = Object.freeze({
+  lesson1CaptionRegionCountThree: "cp-sem-001",
+  lesson1CaptionAxisNegationDropped: "cp-sem-002",
+  lesson1CaptionDeadlineMonday: "cp-sem-003",
+  lesson1CaptionTallestBarSouth: "cp-sem-004",
+  lesson2CaptionMedianDefinitionMean: "cp-sem-005",
+  lesson2CaptionOutlierConditionDropped: "cp-sem-006",
+  playerCaptionsKeptAfterLessonChange: "cp-sem-007",
 });
 
 export const COURSE_BENCHMARK_SEED_IDS = Object.freeze(

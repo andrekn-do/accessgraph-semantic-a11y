@@ -11,6 +11,13 @@ const S = COURSE_BENCHMARK_SEEDS;
 
 export const COURSE_PROFILES = Object.freeze({
   [COURSE_CLEAN_PROFILE]: Object.freeze([]),
+  "course-portal-cp-sem-001": Object.freeze([S.lesson1CaptionRegionCountThree]),
+  "course-portal-cp-sem-002": Object.freeze([S.lesson1CaptionAxisNegationDropped]),
+  "course-portal-cp-sem-003": Object.freeze([S.lesson1CaptionDeadlineMonday]),
+  "course-portal-cp-sem-004": Object.freeze([S.lesson1CaptionTallestBarSouth]),
+  "course-portal-cp-sem-005": Object.freeze([S.lesson2CaptionMedianDefinitionMean]),
+  "course-portal-cp-sem-006": Object.freeze([S.lesson2CaptionOutlierConditionDropped]),
+  "course-portal-cp-sem-007": Object.freeze([S.playerCaptionsKeptAfterLessonChange]),
 });
 
 export function resolveCourseProfile(
@@ -42,5 +49,3 @@ export function getConfiguredCourseProfileId() {
 
   return window[COURSE_PROFILE_GLOBAL];
 }
-
-void S;

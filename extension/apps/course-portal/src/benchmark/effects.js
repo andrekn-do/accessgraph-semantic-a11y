@@ -14,6 +14,13 @@ function effect(seedId, subject, property, value) {
 }
 
 export const COURSE_EFFECTS = Object.freeze([
+  effect(S.lesson1CaptionRegionCountThree, T.lesson.lesson1CaptionTrack, "src", "/media/captions/lesson-1.en.r1.vtt"),
+  effect(S.lesson1CaptionAxisNegationDropped, T.lesson.lesson1CaptionTrack, "src", "/media/captions/lesson-1.en.r2.vtt"),
+  effect(S.lesson1CaptionDeadlineMonday, T.lesson.lesson1CaptionTrack, "src", "/media/captions/lesson-1.en.r3.vtt"),
+  effect(S.lesson1CaptionTallestBarSouth, T.lesson.lesson1CaptionTrack, "src", "/media/captions/lesson-1.en.r4.vtt"),
+  effect(S.lesson2CaptionMedianDefinitionMean, T.lesson.lesson2CaptionTrack, "src", "/media/captions/lesson-2.en.r1.vtt"),
+  effect(S.lesson2CaptionOutlierConditionDropped, T.lesson.lesson2CaptionTrack, "src", "/media/captions/lesson-2.en.r2.vtt"),
+  effect(S.playerCaptionsKeptAfterLessonChange, T.lesson.player, "captionsFollowLesson", false),
 ]);
 
 export function resolveCourseEffects(
@@ -87,7 +94,3 @@ function validateEffect(item, index, knownSeeds, knownSubjects) {
     throw new Error(`Unknown course portal subject: ${item.subjectId}`);
   }
 }
-
-void S;
-void T;
-void effect;

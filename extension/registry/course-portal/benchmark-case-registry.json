@@ -1,0 +1,15 @@
+{
+ "description": "Controlled benchmark recovery registry for implemented Course Portal (Halden Academy) extension cases.",
+ "schema_version": "benchmark-case-registry-v1",
+ "benchmark_generation": "controlled-local-spas-extension",
+ "family_files": [
+  "families/video-captions-inaccurate.json"
+ ],
+ "explicit_seeded_configurations": [],
+ "notes": [
+  "Runtime profile membership is owned by extension/apps/course-portal/src/benchmark/profiles.js, not this registry.",
+  "Single-case seeded configurations are synthesized by the student's registry loader from each variant's profile.",
+  "The clean runtime profile course-portal-clean is intentionally not listed as a scoreable seeded configuration.",
+  "Ground-truth fields are for scoring/evaluation only and must stay out of crawler input, runtime behavior, and model prompts."
+ ]
+}
