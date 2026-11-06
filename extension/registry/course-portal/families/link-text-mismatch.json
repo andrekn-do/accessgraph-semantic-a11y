@@ -153,6 +153,75 @@
     }
    ],
    "validation_approach": "Acquire the Data Analysis Basics course page (initial state) through real UI actions with the clean and cp-sem-036 profiles, compare the artifacts, build the link-text-mismatch candidates, and require the decisive matcher-evaluated evidence of this variant: clean 0/1, seeded 1/1, no extra matches."
+  },
+  {
+   "variant_id": "cp-sem-061",
+   "candidate_type": "link-text-mismatch",
+   "seeded_behavior": "Activating View Statistics for Research on the Statistics card opens the Visual Design Foundations course page; text, accessible name and href are unchanged.",
+   "expected_candidate": {
+    "candidate_type": "link-text-mismatch",
+    "type": "link-text-mismatch",
+    "selection_reason": "visible_link_with_text_destination_and_context",
+    "destination_route": "/course/visual-design",
+    "destination_heading": "Visual Design Foundations"
+   },
+   "baseline_behavior": "View Statistics for Research on the Statistics for Research card opens /course/statistics.",
+   "why_semantic": "The source card is Statistics for Research; the resulting page is another course.",
+   "risk_subjectivity": "low",
+   "profile": "course-portal-cp-sem-061",
+   "expected_human_judgment": "violation",
+   "graph_context_needed": "required",
+   "expected_state": {
+    "routes": [
+     "/catalog"
+    ]
+   },
+   "mutation_targets": [
+    {
+     "subject": "course.catalog.card.statistics.link",
+     "mutation_property": "activation_target"
+    }
+   ],
+   "expected_evidence": {
+    "bucket": "links",
+    "primary_evidence_key": "link",
+    "selector_hint": "[data-testid=\"course-link-statistics\"]",
+    "attributes": {
+     "tag": "a",
+     "text": "View Statistics for Research",
+     "href": "/course/statistics"
+    },
+    "candidate_evidence": {
+     "supporting": {
+      "destination_state_context_v1": {
+       "match_basis": [
+        "data_testid"
+       ],
+       "destinations": [
+        {
+         "target_route": "/course/visual-design",
+         "trigger": {
+          "data_testid": "course-link-statistics"
+         }
+        }
+       ]
+      }
+     }
+    },
+    "context": {
+     "route": "/catalog",
+     "interaction": "activate View Statistics for Research"
+    }
+   },
+   "app": "course-portal",
+   "workflow_state": "/catalog Catalogue, then View Statistics for Research activated",
+   "wcag_wai_basis": [
+    {
+     "url": "https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-in-context",
+     "criterion": "2.4.4 Link Purpose (In Context)"
+    }
+   ],
+   "validation_approach": "Acquire the Catalogue, then View Statistics for Research activated through real UI actions with the clean and cp-sem-061 profiles, compare the artifacts, build the link-text-mismatch candidates, and require the decisive matcher-evaluated evidence of this variant: clean 0/1, seeded 1/1, no extra matches."
   }
  ]
 }
