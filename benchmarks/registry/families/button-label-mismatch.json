@@ -311,6 +311,133 @@
       "validation_approach": "Run focused clean and booking-bs-sem-123 Details acquisition with valid customer data, capture the Continue to review trigger and Review destination state, verify only the accessible name adds the false confirmation promise, and recover only the seeded candidate whose matched destination still says no appointment has been confirmed yet."
     },
     {
+      "variant_id": "bs-sem-124",
+      "seeded_behavior": "On Review, keep the Confirm booking button's visible text, accessible name, type, and surrounding summary unchanged, but route activation to Details before confirmation so no confirmed-booking snapshot is created.",
+      "expected_candidate": {
+        "candidate_type": "button-label-mismatch",
+        "selection_reason": "visible_button_with_label_and_context_evidence",
+        "type": "button-label-mismatch",
+        "selector_hint": "[data-testid=\"confirm-booking\"]",
+        "visible_text": "Confirm booking",
+        "accessible_name": "Confirm booking",
+        "destination_route": "/details",
+        "destination_heading": "Booking details",
+        "destination_elements": [
+          {
+            "bucket": "visual_cues",
+            "text": "Confirmation Not available"
+          },
+          {
+            "bucket": "buttons",
+            "text": "Continue to review",
+            "accessible_name": "Continue to review"
+          }
+        ]
+      },
+      "baseline_behavior": "The Review button has visible text and computed accessible name Confirm booking; activation creates the confirmed-booking snapshot and opens Confirmation.",
+      "risk_subjectivity": "low",
+      "profile": "booking-bs-sem-124",
+      "expected_human_judgment": "violation",
+      "graph_context_needed": "required",
+      "expected_evidence": {
+        "bucket": "buttons",
+        "selector_hint": "[data-testid=\"confirm-booking\"]",
+        "attributes": {
+          "tag": "button",
+          "type": "button",
+          "text": "Confirm booking",
+          "accessible_name": "Confirm booking"
+        },
+        "primary_evidence_key": "button",
+        "candidate_evidence": {
+          "primary": {
+            "button": {
+              "tag": "button",
+              "type": "button",
+              "text": "Confirm booking",
+              "accessible_name": "Confirm booking",
+              "disabled": false
+            }
+          },
+          "supporting": {
+            "button_action_context_v1": {
+              "schema_version": "button_action_context_v1",
+              "button": {
+                "type": "button",
+                "disabled": false
+              },
+              "labeling": {
+                "visible_text": "Confirm booking",
+                "computed_accessible_name": "Confirm booking"
+              },
+              "action_evidence": {
+                "button_type": "button",
+                "data_testid": "confirm-booking"
+              }
+            },
+            "destination_state_context_v1": {
+              "schema_version": "destination_state_context_v1",
+              "match_count": 1,
+              "destinations": [
+                {
+                  "target_route": "/details",
+                  "target_title": "Booking details | Booking Scheduler Benchmark",
+                  "target_primary_headings": [
+                    {
+                      "level": 1,
+                      "tag": "h1",
+                      "text": "Booking details",
+                      "accessible_name": "Booking details"
+                    }
+                  ],
+                  "target_elements": [
+                    {
+                      "bucket": "visual_cues",
+                      "text": "Confirmation Not available"
+                    },
+                    {
+                      "bucket": "buttons",
+                      "text": "Continue to review",
+                      "accessible_name": "Continue to review"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "context": {
+          "route": "/review",
+          "document_title": "Review appointment | Booking Scheduler Benchmark",
+          "purpose_evidence": "The source button promises confirmation, while the matched Details destination still exposes Continue to review and marks Confirmation unavailable."
+        }
+      },
+      "app": "booking-scheduler",
+      "workflow_state": "BS-S004 /review Review appointment -> BS-S003 /details Booking details",
+      "mutation_targets": [
+        {
+          "subject": "booking.review.confirmButton",
+          "mutation_property": "activationTargetRoute"
+        }
+      ],
+      "candidate_type": "button-label-mismatch",
+      "expected_state": {
+        "benchmark_state_ids": [
+          "BS-S004"
+        ],
+        "routes": [
+          "/review"
+        ]
+      },
+      "wcag_wai_basis": [
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/headings-and-labels",
+          "criterion": "2.4.6 Headings and Labels"
+        }
+      ],
+      "validation_approach": "Run equivalent clean and booking-bs-sem-124 Review acquisitions, capture activation of Confirm booking, verify clean activation creates a confirmation reference and opens Confirmation, verify seeded activation instead opens Details with Confirmation unavailable and no confirmation reference, and recover only the seeded source candidate through its observed destination."
+    },
+    {
       "why_semantic": "The visible button text offers to add a product while the accessible name communicates a remove action.",
       "expected_state": {
         "benchmark_state_ids": [

@@ -72,6 +72,21 @@ export function ReviewPage({
     "href",
     `${BOOKING_ROUTES.help}#cancellation`,
   );
+  const confirmActivationTarget = getBookingEffect(
+    benchmarkEffects,
+    BOOKING_SUBJECTS.review.confirmButton.id,
+    "activationTargetRoute",
+    null,
+  );
+
+  function handleConfirmActivation() {
+    if (confirmActivationTarget) {
+      onNavigate(confirmActivationTarget);
+      return;
+    }
+
+    onConfirmBooking();
+  }
 
   return (
     <div className="route-layout route-layout-with-aside">
@@ -228,7 +243,7 @@ export function ReviewPage({
           type="button"
           className="primary-action review-confirm-action"
           data-testid="confirm-booking"
-          onClick={onConfirmBooking}
+          onClick={handleConfirmActivation}
         >
           Confirm booking
         </button>

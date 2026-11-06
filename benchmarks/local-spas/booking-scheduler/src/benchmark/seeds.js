@@ -11,6 +11,7 @@ export const BOOKING_BENCHMARK_SEEDS = Object.freeze({
   reviewChangeServiceAccessibleNameCancellation: "bs-sem-121",
   confirmationDirectionsTextContactClinic: "bs-sem-122",
   detailsContinueAccessibleNameConfirmsNow: "bs-sem-123",
+  reviewConfirmActivationDetails: "bs-sem-124",
   appointmentDateLabelTextAppointmentTime: "bs-sem-128",
   phoneLabelTextEmail: "bs-sem-129",
   accessibilityNeedsLabelTextPhone: "bs-sem-130",

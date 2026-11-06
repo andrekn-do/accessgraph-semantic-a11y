@@ -18,6 +18,7 @@ export const BOOKING_BS_SEM_120_PROFILE = "booking-bs-sem-120";
 export const BOOKING_BS_SEM_121_PROFILE = "booking-bs-sem-121";
 export const BOOKING_BS_SEM_122_PROFILE = "booking-bs-sem-122";
 export const BOOKING_BS_SEM_123_PROFILE = "booking-bs-sem-123";
+export const BOOKING_BS_SEM_124_PROFILE = "booking-bs-sem-124";
 export const BOOKING_BS_SEM_128_PROFILE = "booking-bs-sem-128";
 export const BOOKING_BS_SEM_129_PROFILE = "booking-bs-sem-129";
 export const BOOKING_BS_SEM_130_PROFILE = "booking-bs-sem-130";
@@ -75,6 +76,9 @@ export const BOOKING_PROFILES = Object.freeze({
   ]),
   [BOOKING_BS_SEM_123_PROFILE]: Object.freeze([
     BOOKING_BENCHMARK_SEEDS.detailsContinueAccessibleNameConfirmsNow,
+  ]),
+  [BOOKING_BS_SEM_124_PROFILE]: Object.freeze([
+    BOOKING_BENCHMARK_SEEDS.reviewConfirmActivationDetails,
   ]),
   [BOOKING_BS_SEM_128_PROFILE]: Object.freeze([
     BOOKING_BENCHMARK_SEEDS.appointmentDateLabelTextAppointmentTime,

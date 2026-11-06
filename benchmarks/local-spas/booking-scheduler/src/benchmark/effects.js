@@ -80,6 +80,12 @@ export const BOOKING_EFFECTS = Object.freeze([
     value: "Continue to review; this action also confirms the booking now",
   }),
   Object.freeze({
+    seedId: BOOKING_BENCHMARK_SEEDS.reviewConfirmActivationDetails,
+    subjectId: BOOKING_SUBJECTS.review.confirmButton.id,
+    property: "activationTargetRoute",
+    value: "/details",
+  }),
+  Object.freeze({
     seedId: BOOKING_BENCHMARK_SEEDS.appointmentDateLabelTextAppointmentTime,
     subjectId: BOOKING_SUBJECTS.schedule.date.id,
     property: "labelText",
