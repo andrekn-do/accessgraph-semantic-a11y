@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import { useCourseEffect } from "../benchmark/effects.js";
 import { COURSE_SUBJECTS } from "../benchmark/subjects.js";
-import { COURSE_LANGUAGES, ENROLLED_EMAIL, MONTHS } from "../data/content.js";
+import { COURSES, COURSE_LANGUAGES, ENROLLED_EMAIL, MONTHS } from "../data/content.js";
 
 const E = COURSE_SUBJECTS.enroll;
 const OPTION_SUBJECTS = { en: E.languageOptionEnglish, es: E.languageOptionSpanish, de: E.languageOptionGerman };
@@ -37,6 +37,11 @@ export function EnrollPage({ onNavigate }) {
   });
   const [errors, setErrors] = useState({});
   const [submittedName, setSubmittedName] = useState("");
+  const [step, setStep] = useState(1);
+  const [saveStatus, setSaveStatus] = useState("");
+  const [chosenCourse, setChosenCourse] = useState("");
+  const [courseError, setCourseError] = useState("");
+  const saveAdvances = useCourseEffect(E.saveAndContinue, "advances", true);
 
   function update(field, value) {
     setValues((current) => ({ ...current, [field]: value }));
@@ -60,11 +65,25 @@ export function EnrollPage({ onNavigate }) {
     setErrors(nextErrors);
     const firstInvalid = FIELD_ORDER.find((field) => nextErrors[field]);
     if (firstInvalid) {
-      setSubmittedName("");
+      setSaveStatus("");
       window.setTimeout(() => document.getElementById(FIELD_IDS[firstInvalid])?.focus(), 0);
       return;
     }
-    setSubmittedName(values.fullName.trim());
+    setSaveStatus("Details saved.");
+    if (saveAdvances) {
+      setStep(2);
+    }
+  }
+
+  function handleCourseSubmit(event) {
+    event.preventDefault();
+    const course = COURSES.find((item) => item.id === chosenCourse);
+    if (!course) {
+      setCourseError("Choose a course to enroll in.");
+      return;
+    }
+    setCourseError("");
+    setSubmittedName(`${values.fullName.trim()}|${course.title}`);
   }
 
   function describedBy(...ids) {
@@ -76,6 +95,18 @@ export function EnrollPage({ onNavigate }) {
     <>
       <h1 tabIndex={-1}>Enroll in a course</h1>
       <p className="lead">Enrollment is free. All fields are required except your date of birth.</p>
+      <p role="status" className="inline-status" data-testid="enroll-status">{saveStatus}</p>
+      {step === 2 ? (
+        <CourseChoice
+          chosenCourse={chosenCourse}
+          onChoose={setChosenCourse}
+          error={courseError}
+          onSubmit={handleCourseSubmit}
+          submitted={submittedName}
+        />
+      ) : (
+      <>
+      <h2 id="enroll-step-heading">Step 1 of 2: Your details</h2>
       <form
         aria-label={formName}
         className="enroll-form"
@@ -219,11 +250,43 @@ export function EnrollPage({ onNavigate }) {
           ) : null}
         </div>
 
-        <button type="submit" data-testid="enroll-submit">Enroll</button>
+        <button type="submit" data-testid={E.saveAndContinue.testId}>Save and continue</button>
       </form>
-      {submittedName ? (
+      </>
+      )}
+    </>
+  );
+}
+
+function CourseChoice({ chosenCourse, onChoose, error, onSubmit, submitted }) {
+  const [name, courseTitle] = submitted ? submitted.split("|") : ["", ""];
+  return (
+    <>
+      <h2 id="enroll-step-heading">Step 2 of 2: Course choice</h2>
+      <form aria-label="Course choice" className="enroll-form" noValidate onSubmit={onSubmit}>
+        <fieldset className="field">
+          <legend>Choose a course</legend>
+          {COURSES.map((course) => (
+            <div key={course.id}>
+              <input
+                type="radio"
+                id={`choose-${course.id}`}
+                name="course"
+                value={course.id}
+                checked={chosenCourse === course.id}
+                aria-describedby={error ? "course-choice-error" : undefined}
+                onChange={() => onChoose(course.id)}
+              />
+              <label htmlFor={`choose-${course.id}`} lang={course.titleLang}>{course.title}</label>
+            </div>
+          ))}
+          {error ? <p id="course-choice-error" className="field-error">{error}</p> : null}
+        </fieldset>
+        <button type="submit" data-testid="enroll-confirm">Enroll</button>
+      </form>
+      {submitted ? (
         <p className="success" data-testid="enroll-success">
-          Thank you, {submittedName}. Your enrollment request was received.
+          Thank you, {name}. Your enrollment request for {courseTitle} was received.
         </p>
       ) : null}
     </>
@@ -244,6 +307,11 @@ function LanguageListbox({ value, onChange }) {
   const selectionFollowsChoice = useCourseEffect(E.languageListbox, "selectionFollowsChoice", true);
   const initialValue = useRef(value);
   const ariaSelectedCode = selectionFollowsChoice ? value : initialValue.current;
+  const appliedValues = {
+    en: useCourseEffect(OPTION_SUBJECTS.en, "appliesValue", "en"),
+    es: useCourseEffect(OPTION_SUBJECTS.es, "appliesValue", "es"),
+    de: useCourseEffect(OPTION_SUBJECTS.de, "appliesValue", "de"),
+  };
 
   function openList() {
     setActiveCode(value);
@@ -270,7 +338,7 @@ function LanguageListbox({ value, onChange }) {
       setActiveCode(COURSE_LANGUAGES[nextIndex].code);
     } else if (event.key === "Enter" || event.key === " ") {
       event.preventDefault();
-      choose(activeCode);
+      choose(appliedValues[activeCode]);
     } else if (event.key === "Escape") {
       event.preventDefault();
       closeList();
@@ -315,7 +383,7 @@ function LanguageListbox({ value, onChange }) {
             className={[item.code === activeCode ? "active-option" : "", item.code === value ? "chosen-option" : ""]
               .filter(Boolean)
               .join(" ") || undefined}
-            onClick={() => choose(item.code)}
+            onClick={() => choose(appliedValues[item.code])}
           >
             {item.label}
           </li>

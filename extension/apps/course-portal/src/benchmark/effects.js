@@ -73,6 +73,18 @@ export const COURSE_EFFECTS = Object.freeze([
   effect(S.finalExamRowBoundToMidterm, T.grades.finalExamRow, "rowHeaderId", "grade-row-midterm"),
   effect(S.sessionsHeadingAssignmentDeadlines, T.grades.sessionsHeading, "text", "Assignment deadlines"),
   effect(S.introSayingDeclaredSpanish, T.spanish.introEnglishSaying, "lang", "es"),
+  effect(S.statisticsCardLinkOpensVisualDesign, T.catalog.cardLinkStatistics, "activationTargetRoute", "/course/visual-design"),
+  effect(S.previousLessonOpensFollowing, T.lesson.previousLesson, "opens", "following"),
+  effect(S.jumpToFeesOpensHelp, T.course.jumpToFees, "activationTargetRoute", "/help"),
+  effect(S.designFilterShowsDataCourses, T.catalog.categoryDesign, "activationTargetRoute", "/catalog?category=data"),
+  effect(S.homeLinkOpensHelp, T.shell.homeLink, "activationTargetRoute", "/help"),
+  effect(S.saveAndContinueStaysOnStep1, T.enroll.saveAndContinue, "advances", false),
+  effect(S.expandAllCollapses, T.lesson.syllabusExpandAll, "action", "collapse"),
+  effect(S.wednesdayCalendarConfirmsFriday, T.grades.calendarWednesday, "addsSessionOf", "friday"),
+  effect(S.startQuizOpensLesson2, T.course.startQuiz, "activationTargetRoute", "/course/data-analysis/lesson-2"),
+  effect(S.outlineLesson4OpensLesson2, T.lesson.outlineLesson4, "activationTargetRoute", "/course/data-analysis/lesson-2"),
+  effect(S.germanOptionAppliesSpanish, T.enroll.languageOptionGerman, "appliesValue", "es"),
+  effect(S.shareCopyLinkEmails, T.course.shareCopyLink, "resultMessage", "Link emailed to you."),
 ]);
 
 export function resolveCourseEffects(

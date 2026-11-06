@@ -97,6 +97,14 @@ function LessonTwoNotes() {
 
 function SyllabusAccordion() {
   const [openPanels, setOpenPanels] = useState({});
+  const [syllabusStatus, setSyllabusStatus] = useState("");
+  const expandAllAction = useCourseEffect(L.syllabusExpandAll, "action", "expand");
+
+  function expandAll() {
+    const open = expandAllAction === "expand";
+    setOpenPanels(Object.fromEntries(SYLLABUS_MODULES.map((module) => [module.number, open])));
+    setSyllabusStatus(open ? "All syllabus modules expanded." : "All syllabus modules collapsed.");
+  }
   const controlled = [
     useCourseEffect(MODULE_SUBJECTS[0], "controlsPanel", 1),
     useCourseEffect(MODULE_SUBJECTS[1], "controlsPanel", 2),
@@ -106,6 +114,10 @@ function SyllabusAccordion() {
   return (
     <section aria-labelledby="syllabus-heading" className="syllabus">
       <h2 id="syllabus-heading">Syllabus</h2>
+      <button type="button" data-testid={L.syllabusExpandAll.testId} onClick={expandAll}>
+        Expand all
+      </button>
+      <p role="status" className="inline-status" data-testid="syllabus-status">{syllabusStatus}</p>
       {SYLLABUS_MODULES.map((module, index) => {
         const panelNumber = controlled[index];
         const expanded = Boolean(openPanels[panelNumber]);
@@ -118,9 +130,10 @@ function SyllabusAccordion() {
                 aria-expanded={expanded}
                 aria-controls={`syllabus-panel-${panelNumber}`}
                 data-testid={MODULE_SUBJECTS[index].testId}
-                onClick={() =>
-                  setOpenPanels((current) => ({ ...current, [panelNumber]: !current[panelNumber] }))
-                }
+                onClick={() => {
+                  setSyllabusStatus("");
+                  setOpenPanels((current) => ({ ...current, [panelNumber]: !current[panelNumber] }));
+                }}
               >
                 {module.title}
               </button>
@@ -144,6 +157,12 @@ function SyllabusAccordion() {
 function CourseOutline({ currentLesson, onNavigate }) {
   const itemRefs = useRef([]);
   const selectedLesson = useCourseEffect(L.outline, "selectedLesson", currentLesson);
+  const targets = [
+    useCourseEffect(OUTLINE_SUBJECTS[0], "activationTargetRoute", LESSONS[0].path),
+    useCourseEffect(OUTLINE_SUBJECTS[1], "activationTargetRoute", LESSONS[1].path),
+    useCourseEffect(OUTLINE_SUBJECTS[2], "activationTargetRoute", LESSONS[2].path),
+    useCourseEffect(OUTLINE_SUBJECTS[3], "activationTargetRoute", LESSONS[3].path),
+  ];
   const names = [
     useCourseEffect(OUTLINE_SUBJECTS[0], "accessibleName", undefined),
     useCourseEffect(OUTLINE_SUBJECTS[1], "accessibleName", undefined),
@@ -158,7 +177,7 @@ function CourseOutline({ currentLesson, onNavigate }) {
       itemRefs.current[(index + delta + LESSONS.length) % LESSONS.length]?.focus();
     } else if (event.key === "Enter") {
       event.preventDefault();
-      onNavigate(LESSONS[index].path);
+      onNavigate(targets[index]);
     }
   }
 
@@ -178,7 +197,7 @@ function CourseOutline({ currentLesson, onNavigate }) {
             aria-label={names[index]}
             tabIndex={lesson.number === currentLesson ? 0 : -1}
             data-testid={OUTLINE_SUBJECTS[index].testId}
-            onClick={() => onNavigate(lesson.path)}
+            onClick={() => onNavigate(targets[index])}
             onKeyDown={(event) => handleKeyDown(event, index)}
           >
             {lessonLabel(lesson)}
@@ -192,12 +211,18 @@ function CourseOutline({ currentLesson, onNavigate }) {
 function LessonNavigation({ lessonNumber, onNavigate }) {
   const navName = useCourseEffect(L.lessonNavigation, "accessibleName", "Lesson navigation");
   const nextDisabled = useCourseEffect(L.nextLesson, "ariaDisabled", undefined);
+  const previousOpens = useCourseEffect(L.previousLesson, "opens", "previous");
   const previous = LESSONS[lessonNumber - 2];
   const next = LESSONS[lessonNumber];
   return (
     <nav aria-label={navName} className="lesson-nav" data-testid={L.lessonNavigation.testId}>
       {previous ? (
-        <AppLink to={previous.path} onNavigate={onNavigate} data-testid={L.previousLesson.testId}>
+        <AppLink
+          to={previous.path}
+          activationTarget={previousOpens === "following" && next ? next.path : previous.path}
+          onNavigate={onNavigate}
+          data-testid={L.previousLesson.testId}
+        >
           Previous lesson
         </AppLink>
       ) : (

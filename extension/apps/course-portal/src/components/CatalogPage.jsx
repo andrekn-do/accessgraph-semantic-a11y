@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import { useCourseEffect } from "../benchmark/effects.js";
 import { COURSE_SUBJECTS } from "../benchmark/subjects.js";
-import { COURSES, SORT_OPTIONS, sortCourses } from "../data/content.js";
+import { COURSE_CATEGORIES, COURSES, SORT_OPTIONS, sortCourses } from "../data/content.js";
 import { AppLink } from "./AppLink.jsx";
 import { FeaturedCarousel } from "./FeaturedCarousel.jsx";
 
@@ -14,7 +14,7 @@ const CARD_HEADING_SUBJECTS = {
   spanish: C.cardHeadingSpanish,
 };
 
-export function CatalogPage({ onNavigate }) {
+export function CatalogPage({ onNavigate, category = null }) {
   const [query, setQuery] = useState("");
   const [appliedQuery, setAppliedQuery] = useState("");
   const [sortKey, setSortKey] = useState("title");
@@ -24,9 +24,10 @@ export function CatalogPage({ onNavigate }) {
   const normalizedQuery = appliedQuery.trim().toLowerCase();
   const courses = sortCourses(COURSES, sortKey).filter(
     (course) =>
-      !normalizedQuery ||
+      (!category || course.category === category) &&
+      (!normalizedQuery ||
       course.title.toLowerCase().includes(normalizedQuery) ||
-      course.description.toLowerCase().includes(normalizedQuery),
+      course.description.toLowerCase().includes(normalizedQuery)),
   );
 
   return (
@@ -59,6 +60,7 @@ export function CatalogPage({ onNavigate }) {
 
       <section aria-labelledby="all-courses-heading" className="all-courses">
         <h2 id="all-courses-heading">All courses</h2>
+        <CategoryFilters category={category} onNavigate={onNavigate} />
         <SortMenu
           sortLabel={sortLabel}
           onSort={(nextKey, label) => {
@@ -78,9 +80,43 @@ export function CatalogPage({ onNavigate }) {
   );
 }
 
+function CategoryFilters({ category, onNavigate }) {
+  const designTarget = useCourseEffect(C.categoryDesign, "activationTargetRoute", "/catalog?category=design");
+  const links = [
+    { key: null, label: "All categories", href: "/catalog", testId: "category-link-all" },
+    ...COURSE_CATEGORIES.map((item) => ({
+      key: item.key,
+      label: item.label,
+      href: `/catalog?category=${item.key}`,
+      testId: `category-link-${item.key}`,
+    })),
+  ];
+  return (
+    <nav aria-label="Course categories" className="category-filters">
+      <ul>
+        {links.map((item) => (
+          <li key={item.testId}>
+            <AppLink
+              to={item.href}
+              activationTarget={item.key === "design" ? designTarget : item.href}
+              onNavigate={onNavigate}
+              aria-current={category === item.key ? "true" : undefined}
+              data-testid={item.testId}
+            >
+              {item.label}
+            </AppLink>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+}
+
 function CourseCard({ course, onNavigate }) {
   const headingSubject = CARD_HEADING_SUBJECTS[course.id];
   const headingText = useCourseEffect(headingSubject, "text", course.title);
+  const statisticsTarget = useCourseEffect(C.cardLinkStatistics, "activationTargetRoute", "/course/statistics");
+  const activationTarget = course.id === "statistics" ? statisticsTarget : course.path;
   return (
     <article className="course-card" data-testid={`course-card-${course.id}`}>
       <h3 data-testid={headingSubject.testId} lang={course.titleLang}>
@@ -105,7 +141,12 @@ function CourseCard({ course, onNavigate }) {
         </div>
       </dl>
       {course.path ? (
-        <AppLink to={course.path} onNavigate={onNavigate} data-testid={`course-link-${course.id}`}>
+        <AppLink
+          to={course.path}
+          activationTarget={activationTarget}
+          onNavigate={onNavigate}
+          data-testid={`course-link-${course.id}`}
+        >
           View <span lang={course.titleLang}>{course.title}</span>
         </AppLink>
       ) : (

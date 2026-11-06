@@ -16,7 +16,9 @@ import { HelpPage } from "./components/HelpPage.jsx";
 import { LessonPage } from "./components/LessonPage.jsx";
 import { MyCoursesPage } from "./components/MyCoursesPage.jsx";
 import { SpanishCoursePage, SpanishIntroPage } from "./components/SpanishPages.jsx";
+import { QuizPage } from "./components/QuizPage.jsx";
 import { StatisticsCoursePage } from "./components/StatisticsCoursePage.jsx";
+import { VisualDesignCoursePage } from "./components/VisualDesignCoursePage.jsx";
 import { GRADEBOOK, LESSONS, SITE_NAME, lessonLabel } from "./data/content.js";
 
 const P = COURSE_SUBJECTS.page;
@@ -29,7 +31,9 @@ const ROUTES = Object.freeze({
   "/course/data-analysis/lesson-2": { id: "lesson-2", subject: P.lesson2, title: lessonLabel(LESSONS[1]), lesson: 2 },
   "/course/data-analysis/lesson-3": { id: "lesson-3", subject: P.lesson3, title: lessonLabel(LESSONS[2]), lesson: 3 },
   "/course/data-analysis/lesson-4": { id: "lesson-4", subject: P.lesson4, title: lessonLabel(LESSONS[3]), lesson: 4 },
+  "/course/data-analysis/quiz-1": { id: "quiz-1", subject: P.quiz1, title: "Module 1 quiz" },
   "/course/statistics": { id: "course-statistics", subject: P.statistics, title: "Statistics for Research" },
+  "/course/visual-design": { id: "course-visual-design", subject: P.visualDesign, title: "Visual Design Foundations" },
   "/course/spanish": { id: "course-spanish", subject: P.spanish, title: "Conversational Spanish" },
   "/course/spanish/intro": { id: "course-spanish-intro", subject: P.spanishIntro, title: "Introducción al curso", lang: "es" },
   "/grades": { id: "grades", subject: P.grades, title: "Grades" },
@@ -62,6 +66,7 @@ function getInitialPath() {
 
 export default function App() {
   const [path, setPath] = useState(getInitialPath);
+  const [search, setSearch] = useState(() => window.location.search);
   const [term, setTerm] = useState("autumn");
   const [enrolledCourseIds, setEnrolledCourseIds] = useState(["data-analysis", "statistics"]);
   const [completedLessons, setCompletedLessons] = useState([]);
@@ -79,6 +84,7 @@ export default function App() {
   useEffect(() => {
     function handlePopState() {
       setPath(normalizePath(window.location.pathname));
+      setSearch(window.location.search);
       setStatusMessage("");
     }
     window.addEventListener("popstate", handlePopState);
@@ -104,10 +110,13 @@ export default function App() {
   }, [path]);
 
   function navigate(nextPath, { status = "" } = {}) {
-    const [pathPart, fragment = ""] = nextPath.split("#");
+    const [beforeFragment, fragment = ""] = nextPath.split("#");
+    const [pathPart, query = ""] = beforeFragment.split("?");
     const normalized = normalizePath(pathPart);
-    window.history.pushState({}, "", fragment ? `${normalized}#${fragment}` : normalized);
+    const searchPart = query ? `?${query}` : "";
+    window.history.pushState({}, "", `${normalized}${searchPart}${fragment ? `#${fragment}` : ""}`);
     setPath(normalized);
+    setSearch(searchPart);
     setStatusMessage(status);
     if (fragment) {
       window.setTimeout(() => document.getElementById(fragment)?.scrollIntoView({ block: "start" }), 0);
@@ -132,7 +141,7 @@ export default function App() {
         <SkipLink />
         <header className="site-header" lang={chromeLang}>
           <p className="site-name">
-            <AppLink to="/catalog" onNavigate={navigate}>{SITE_NAME}</AppLink>
+            <HomeLink onNavigate={navigate} />
           </p>
           <nav aria-label="Main" className="main-nav">
             <ul>
@@ -155,6 +164,7 @@ export default function App() {
           <div data-testid={route.subject.testId} className={`route route-${route.id}`}>
             {renderRoute(route, {
               navigate,
+              search,
               term,
               setTerm,
               enrolledCourseIds,
@@ -174,6 +184,22 @@ export default function App() {
         </footer>
       </div>
     </CourseEffectsContext.Provider>
+  );
+}
+
+function HomeLink({ onNavigate }) {
+  const subject = COURSE_SUBJECTS.shell.homeLink;
+  const target = useCourseEffect(subject, "activationTargetRoute", "/catalog");
+  return (
+    <AppLink
+      to="/catalog"
+      activationTarget={target}
+      onNavigate={onNavigate}
+      aria-label={`${SITE_NAME} home`}
+      data-testid={subject.testId}
+    >
+      {SITE_NAME}
+    </AppLink>
   );
 }
 
@@ -200,7 +226,7 @@ function renderRoute(route, props) {
   const { navigate } = props;
   switch (route.id) {
     case "catalog":
-      return <CatalogPage onNavigate={navigate} />;
+      return <CatalogPage onNavigate={navigate} category={new URLSearchParams(props.search).get("category")} />;
     case "my-courses":
       return <MyCoursesPage onNavigate={navigate} enrolledCourseIds={props.enrolledCourseIds} />;
     case "course-data-analysis":
@@ -225,6 +251,10 @@ function renderRoute(route, props) {
       );
     case "course-statistics":
       return <StatisticsCoursePage onNavigate={navigate} />;
+    case "course-visual-design":
+      return <VisualDesignCoursePage onNavigate={navigate} />;
+    case "quiz-1":
+      return <QuizPage onNavigate={navigate} />;
     case "course-spanish":
       return <SpanishCoursePage onNavigate={navigate} />;
     case "course-spanish-intro":

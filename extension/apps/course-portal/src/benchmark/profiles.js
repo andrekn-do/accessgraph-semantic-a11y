@@ -67,6 +67,18 @@ export const COURSE_PROFILES = Object.freeze({
   "course-portal-cp-sem-058": Object.freeze([S.finalExamRowBoundToMidterm]),
   "course-portal-cp-sem-059": Object.freeze([S.sessionsHeadingAssignmentDeadlines]),
   "course-portal-cp-sem-060": Object.freeze([S.introSayingDeclaredSpanish]),
+  "course-portal-cp-sem-061": Object.freeze([S.statisticsCardLinkOpensVisualDesign]),
+  "course-portal-cp-sem-062": Object.freeze([S.previousLessonOpensFollowing]),
+  "course-portal-cp-sem-063": Object.freeze([S.jumpToFeesOpensHelp]),
+  "course-portal-cp-sem-064": Object.freeze([S.designFilterShowsDataCourses]),
+  "course-portal-cp-sem-065": Object.freeze([S.homeLinkOpensHelp]),
+  "course-portal-cp-sem-066": Object.freeze([S.saveAndContinueStaysOnStep1]),
+  "course-portal-cp-sem-067": Object.freeze([S.expandAllCollapses]),
+  "course-portal-cp-sem-068": Object.freeze([S.wednesdayCalendarConfirmsFriday]),
+  "course-portal-cp-sem-069": Object.freeze([S.startQuizOpensLesson2]),
+  "course-portal-cp-sem-070": Object.freeze([S.outlineLesson4OpensLesson2]),
+  "course-portal-cp-sem-071": Object.freeze([S.germanOptionAppliesSpanish]),
+  "course-portal-cp-sem-072": Object.freeze([S.shareCopyLinkEmails]),
 });
 
 export function resolveCourseProfile(
