@@ -1,0 +1,93 @@
+import {
+  FINANCE_BENCHMARK_SEEDS,
+  FINANCE_BENCHMARK_SEED_IDS,
+  resolveFinanceSeedIds,
+} from "./seeds.js";
+import { FINANCE_SUBJECT_LIST, FINANCE_SUBJECTS } from "./subjects.js";
+
+// Each effect is {seedId, subjectId, property, value}. Components resolve the
+// effect for their subject and otherwise render the clean value.
+export const FINANCE_EFFECTS = Object.freeze([]);
+
+export function resolveFinanceEffects(
+  seedIds,
+  effects = FINANCE_EFFECTS,
+  subjects = FINANCE_SUBJECT_LIST,
+  knownSeedIds = FINANCE_BENCHMARK_SEED_IDS,
+) {
+  const activeSeedIds = resolveFinanceSeedIds(seedIds, knownSeedIds);
+  const knownSeeds = new Set(knownSeedIds);
+  const knownSubjects = new Set(subjects.map((item) => item.id));
+
+  effects.forEach((effect, index) =>
+    validateEffect(effect, index, knownSeeds, knownSubjects),
+  );
+
+  const activeSeeds = new Set(activeSeedIds);
+  const resolvedEffects = {};
+  const claimedProperties = new Set();
+
+  for (const effect of effects) {
+    if (!activeSeeds.has(effect.seedId)) {
+      continue;
+    }
+
+    const claimKey = `${effect.subjectId}\u0000${effect.property}`;
+    if (claimedProperties.has(claimKey)) {
+      throw new Error(
+        `Duplicate Finance effect for ${effect.subjectId}.${effect.property}`,
+      );
+    }
+
+    claimedProperties.add(claimKey);
+    resolvedEffects[effect.subjectId] ??= {};
+    resolvedEffects[effect.subjectId][effect.property] = effect.value;
+  }
+
+  for (const subjectEffects of Object.values(resolvedEffects)) {
+    Object.freeze(subjectEffects);
+  }
+
+  return Object.freeze(resolvedEffects);
+}
+
+export function getFinanceEffect(
+  resolvedEffects,
+  subjectId,
+  property,
+  cleanValue = undefined,
+) {
+  const subjectEffects = resolvedEffects?.[subjectId];
+
+  if (
+    !subjectEffects ||
+    !Object.prototype.hasOwnProperty.call(subjectEffects, property)
+  ) {
+    return cleanValue;
+  }
+
+  return subjectEffects[property];
+}
+
+function validateEffect(effect, index, knownSeeds, knownSubjects) {
+  if (!effect || typeof effect !== "object" || Array.isArray(effect)) {
+    throw new Error(`Finance effect at index ${index} must be an object.`);
+  }
+  for (const field of ["seedId", "subjectId", "property"]) {
+    if (typeof effect[field] !== "string" || effect[field].length === 0) {
+      throw new Error(`Finance effect at index ${index} has invalid ${field}.`);
+    }
+  }
+  if (effect.value === undefined) {
+    throw new Error(`Finance effect at index ${index} has undefined value.`);
+  }
+  if (!knownSeeds.has(effect.seedId)) {
+    throw new Error(`Unknown Finance benchmark seed: ${effect.seedId}`);
+  }
+  if (!knownSubjects.has(effect.subjectId)) {
+    throw new Error(`Unknown Finance subject: ${effect.subjectId}`);
+  }
+}
+
+// Re-exported for catalogue tests.
+export { FINANCE_BENCHMARK_SEEDS, FINANCE_SUBJECTS };

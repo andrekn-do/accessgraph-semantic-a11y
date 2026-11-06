@@ -1,0 +1,183 @@
+"""Shared helpers for Finance Portal focused tests.
+
+Each case test keeps its semantic assertions explicit; these helpers only wrap
+the student's pipeline (focused recorder, candidate builder, seeded scorer)
+and the coordinator's clean-vs-seeded check.
+"""
+from __future__ import annotations
+
+import asyncio
+import json
+from pathlib import Path
+
+import pytest
+
+from extension.scripts.finance_portal.runner import (
+  BENCHMARK_STATE_IDS,
+  FINANCE_CLEAN_PROFILE,
+  open_finance_run,
+)
+from src.analysis.candidates import build_semantic_candidates
+from src.analysis.evaluation.benchmark_registry import load_benchmark_registry
+from src.analysis.evaluation.seeded_scorer import SeededScorerOptions, score_seeded_experiment
+from src.crawler.state.focused_run import (
+  FocusedRunRecorder,
+  FocusedStateSpec,
+  capture_focused_transition_trigger,
+)
+
+REPO_ROOT = Path(__file__).resolve().parents[3]
+APP_DIR = REPO_ROOT / "extension" / "apps" / "finance-portal"
+REGISTRY = REPO_ROOT / "extension" / "registry" / "finance-portal" / "benchmark-case-registry.json"
+TRACKER = REPO_ROOT / "extension" / "benchmarks" / "case-tracker-extension.csv"
+CLEAN = FINANCE_CLEAN_PROFILE
+APP_NAME = "finance-portal"
+
+
+def profile_for(case_id: str) -> str:
+  return f"finance-portal-{case_id}"
+
+
+def run_async(browser_fixture, coroutine):
+  loop, _ = browser_fixture
+  return loop.run_until_complete(coroutine)
+
+
+def read_app_source(relative: str) -> str:
+  return (APP_DIR / "src" / relative).read_text(encoding="utf-8")
+
+
+def registry_variant(case_id: str) -> dict:
+  registry = load_benchmark_registry(REGISTRY)
+  matches = [variant for variant in registry["variants"] if variant["variant_id"] == case_id]
+  assert len(matches) == 1, f"expected one registry variant for {case_id}"
+  return matches[0]
+
+
+def assert_registered(case_id: str, subject_id: str, prop: str) -> None:
+  """Seed, single-seed profile and effect wiring are declared in the SPA catalogue."""
+  seeds = read_app_source("benchmark/seeds.js")
+  effects = read_app_source("benchmark/effects.js")
+  subjects = read_app_source("benchmark/subjects.js")
+  assert seeds.count(f'"{case_id}"') == 1
+  assert f'"{subject_id}"' in subjects
+  assert effects.count(f'property: "{prop}"') >= 1
+  variant = registry_variant(case_id)
+  assert variant["profile"] == profile_for(case_id)
+  assert variant["app"] == APP_NAME
+
+
+async def capture(
+  page,
+  run_dir: Path,
+  *,
+  label: str,
+  state: str,
+  focused_state_name: str,
+  action_path: list[str],
+  selectors: list[str] | None = None,
+  recorder: FocusedRunRecorder | None = None,
+  parent: str | None = None,
+  transition_text: str | None = None,
+  trigger: dict | None = None,
+):
+  """Capture the current page as one focused state; returns (recorder, record)."""
+  recorder = recorder or FocusedRunRecorder(
+    run_dir=run_dir,
+    app_name=APP_NAME,
+    benchmark_name=f"finance-portal-{label}",
+    source_script="extension/tests/finance_portal",
+  )
+  record = await recorder.capture_page_state(
+    page,
+    FocusedStateSpec(
+      benchmark_state_id=BENCHMARK_STATE_IDS[state],
+      focused_state_name=focused_state_name,
+      action_path=action_path,
+      key_validated_selectors=selectors or [],
+      parent_focused_state_name=parent,
+      transition_text=transition_text,
+      transition_trigger=trigger or {},
+    ),
+  )
+  return recorder, record
+
+
+async def trigger_for(locator, selector: str) -> dict:
+  return await capture_focused_transition_trigger(locator, action_type="click", selector=selector)
+
+
+def build_candidates(run_dir: Path, candidate_type: str) -> list[dict]:
+  build = build_semantic_candidates(run_dir, candidate_types=[candidate_type])
+  lines = (build.output_dir / "candidates.jsonl").read_text(encoding="utf-8").splitlines()
+  candidates = [json.loads(line) for line in lines if line]
+  text = json.dumps(candidates).casefold()
+  assert "finance-portal-clean" not in text and "finance-portal-fp" not in text and "fp-sem" not in text
+  return candidates
+
+
+def score(run_dir: Path, case_id: str, label: str) -> tuple[int, int]:
+  """Run the student's seeded scorer; returns (recovered seeds, matched entries)."""
+  result = score_seeded_experiment(
+    SeededScorerOptions(
+      run_dir=run_dir,
+      config_id=profile_for(case_id),
+      registry_path=REGISTRY,
+      score_run_id=f"{case_id}-{label}",
+    )
+  )
+  counts = result.summary["counts"]
+  assert counts["expected_seeds"] == 1
+  return counts["recovered_seeds"], counts["matched_candidates"]
+
+
+def check_single_fault(clean_dir: Path, seeded_dir: Path, state: str, *, scope=(), allow=(), selectors=()):
+  from extension.tools.check_case import check_pair
+
+  report = check_pair(
+    clean_dir, seeded_dir, state, scope_testids=tuple(scope), allow=tuple(allow), scope_selectors=tuple(selectors)
+  )
+  assert report["pass"], json.dumps(
+    {key: value for key, value in report.items() if key != "pass"}, indent=1, default=str
+  )[:4000]
+  return report
+
+
+def tracker_row(case_id: str) -> dict:
+  import csv
+
+  with TRACKER.open(encoding="utf-8", newline="") as handle:
+    rows = [row for row in csv.DictReader(handle) if row["case_id"] == case_id]
+  assert len(rows) == 1
+  return rows[0]
+
+
+def make_browser_fixture():
+  @pytest.fixture(scope="module")
+  def finance_browser():
+    playwright = pytest.importorskip("playwright.async_api")
+    loop = asyncio.new_event_loop()
+    manager = loop.run_until_complete(playwright.async_playwright().start())
+    browser = loop.run_until_complete(manager.chromium.launch(headless=True))
+    try:
+      yield loop, browser
+    finally:
+      loop.run_until_complete(browser.close())
+      loop.run_until_complete(manager.stop())
+      loop.close()
+
+  return finance_browser
+
+
+__all__ = [
+  "CLEAN",
+  "build_candidates",
+  "capture",
+  "check_single_fault",
+  "open_finance_run",
+  "profile_for",
+  "registry_variant",
+  "run_async",
+  "score",
+  "trigger_for",
+]
