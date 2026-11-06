@@ -122,6 +122,12 @@ export const FINANCE_EFFECTS = Object.freeze([
     property: "accessibleName",
     value: "Main",
   }),
+  Object.freeze({
+    seedId: FINANCE_BENCHMARK_SEEDS.transactionsMainNamedAccountSettings,
+    subjectId: FINANCE_SUBJECTS.transactions.main.id,
+    property: "accessibleName",
+    value: "Account settings",
+  }),
 ]);
 
 export function resolveFinanceEffects(
