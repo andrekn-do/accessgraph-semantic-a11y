@@ -12,31 +12,33 @@ git diff --name-status main...dataset-extension   # every line starts with A
 
 | | Course portal | Finance portal | Total |
 | --- | ---: | ---: | ---: |
-| Designs (approved by the researcher) | 54 | 46 | 100 |
-| Implemented | 50 | 36 | **86** |
+| Designs (approved by the researcher) | 60 | 54 | 114 |
+| Implemented | 56 | 44 | **100** |
 | Left `planned` (pipeline cannot support them yet, or axe flags them) | 4 | 10 | 14 |
 
-Implemented cases: 18 easy and 68 hard; 58 visible on load and 28 after interaction; 6 need graph context (`cp-sem-014`, `cp-sem-039`, `fp-sem-027` to `fp-sem-030`).
+The first 100 designs left 14 that the pipeline cannot evaluate; 14 replacement designs (`cp-sem-055` to `060`, `fp-sem-047` to `054`, notes "replacement design") were approved and implemented, so 100 cases are implemented.
 
-With your 135 implemented cases, the development corpus becomes 221 implemented cases in four apps, and every type now has at least 11 cases in at least two apps:
+Implemented cases: 18 easy and 82 hard; 66 visible on load and 34 after interaction; 6 need graph context (`cp-sem-014`, `cp-sem-039`, `fp-sem-027` to `fp-sem-030`).
+
+With your 135 implemented cases, the development corpus becomes 235 implemented cases in four apps, and every type now has at least 11 cases in at least two apps:
 
 | Type | Yours | New | Total |
 | --- | ---: | ---: | ---: |
-| aria-state-mismatch | 15 | 1 | 16 |
+| aria-state-mismatch | 15 | 6 | 21 |
 | autocomplete-purpose-mismatch | 14 | 4 | 18 |
 | button-label-mismatch | 10 | 6 | 16 |
-| error-message-mismatch | 13 | 4 | 17 |
-| form-label-mismatch | 12 | 4 | 16 |
-| heading-not-descriptive | 10 | 6 | 16 |
-| image-alt-not-descriptive | 7 | 8 | 15 |
-| landmark-purpose-mismatch | 8 | 6 | 14 |
+| error-message-mismatch | 13 | 5 | 18 |
+| form-label-mismatch | 12 | 5 | 17 |
+| heading-not-descriptive | 10 | 7 | 17 |
+| image-alt-not-descriptive | 7 | 9 | 16 |
+| landmark-purpose-mismatch | 8 | 7 | 15 |
 | lang-mismatch | 10 | 3 | 13 |
-| language-of-parts-mismatch | 9 | 5 | 14 |
+| language-of-parts-mismatch | 9 | 6 | 15 |
 | link-text-mismatch | 10 | 6 | 16 |
 | page-title-not-descriptive | 6 | 8 | 14 |
-| table-header-association-mismatch | 4 | 7 | 11 |
+| table-header-association-mismatch | 4 | 9 | 13 |
 | video-captions-inaccurate | 1 | 10 | 11 |
-| widget-label-purpose-mismatch | 6 | 8 | 14 |
+| widget-label-purpose-mismatch | 6 | 9 | 15 |
 
 None of the new cases is `accepted`; acceptance stays with the researcher review, as in your process.
 
@@ -64,9 +66,14 @@ Architecture, IDs and registry schema follow your Booking Scheduler and your imp
 
 1. **Finance-portal clean-app details added partly so evidence exists.** All are ordinary accessible patterns and the researcher accepted them as normal functionality; flag any you disagree with: the spending View switch is a custom segmented radio group (`fp-sem-012`); the review step shows "Total to pay" next to the Pay button (`fp-sem-031`); the amount stepper announces each change in a status message (`fp-sem-030`); the amount field has native `min`/`max` (`fp-sem-038`).
 2. **`cp-sem-013`** (Module 2 accordion header opens the Module 3 panel): after activation, Module 3's own header also reports `aria-expanded=true`, which is true because its panel is open. The single-fault check therefore scopes both modules after activation.
-3. **Commit granularity.** Finance-portal cases are one commit each (videos 001 to 003 share one). Course-portal cases were committed per type batch; each case still has its own test file.
-4. **New files outside `extension/`:** three narration references in `benchmarks/reference/ext-*/`, because `src/analysis/candidates/media_references.py` only reads that folder. They match only the new video paths and do not affect the Brightlane video.
-5. **Videos** are narrated with Piper TTS (voice `en_US-ljspeech-high`, trained on the public-domain LJ Speech dataset), so the script is the exact transcript and the files can be redistributed. Regenerate with `extension/tools/make_media.py`.
+3. **Commit granularity.** Finance-portal cases are one commit each (videos 001 to 003 share one). Course-portal cases 001 to 054 were committed per type batch (each case still has its own test file); the replacement cases 055 to 060 are one commit each, after one commit with their clean-app additions.
+4. **Replacement cases, worth a look:**
+   - `cp-sem-057` (listbox keeps English selected after choosing German): the captured state reopens the listbox after choosing German, because the extractor records options only while the list is open; the variant needs both the stale `aria-selected` on English and the button showing German.
+   - `cp-sem-055`, `cp-sem-057`, `fp-sem-047`: the selected styling comes from CSS classes rather than `[aria-selected]`/`[aria-checked]` selectors, so the visual state stays correct while the planted ARIA state is stale.
+   - `fp-sem-048`: a focused state `transactions-page-2` (FP-S010) was added, because page 1 and page 2 differ only in the URL query; the link's `aria-current` is matched in the `visual_cues` evidence bucket, the only place it is recorded.
+   - `fp-sem-052`: Change password now validates on submit (native `minlength=12` and a number pattern, associated error, `aria-invalid`); the hint reads "Use at least 12 characters, including a number."
+5. **New files outside `extension/`:** three narration references in `benchmarks/reference/ext-*/`, because `src/analysis/candidates/media_references.py` only reads that folder. They match only the new video paths and do not affect the Brightlane video.
+6. **Videos** are narrated with Piper TTS (voice `en_US-ljspeech-high`, trained on the public-domain LJ Speech dataset), so the script is the exact transcript and the files can be redistributed. Regenerate with `extension/tools/make_media.py`.
 
 ## Cases left planned (reason in the tracker `notes`)
 
@@ -99,6 +106,6 @@ Your pipeline was not modified to make any case pass. These rows are ready to im
 
 Run on macOS, Python 3.10.16, on 6 November 2026:
 
-- Extension tests: `ACCESSGRAPH_EXTENSION_TESTS=1 python -m pytest extension/tests` → **179 passed** (103 course portal, 76 finance portal).
+- Extension tests: `ACCESSGRAPH_EXTENSION_TESTS=1 python -m pytest extension/tests` → **207 passed** (115 course portal, 92 finance portal).
 - Your full suite (`python -m pytest`) on `main` before any extension work: 853 passed, 5 failed, 1 skipped (859 tests).
-- Your full suite on this branch: the same 859 tests with an identical outcome for every test, including the same 5 failures, which already fail on `main` on macOS: `test_co_sem_139_profile_preserves_video_and_track_metadata`, `test_open_booking_spa_preserves_body_error_when_cleanup_fails`, `test_readiness_timeout_remains_primary_when_shutdown_also_fails`, `test_runner_preserves_setup_error_when_context_cleanup_fails`, `test_uncertain_graph_policy_marks_adaptive_isolated_types_eligible`.
+- Your full suite on this branch (after all 100 cases): the same 859 tests with an identical outcome for every test, including the same 5 failures, which already fail on `main` on macOS: `test_co_sem_139_profile_preserves_video_and_track_metadata`, `test_open_booking_spa_preserves_body_error_when_cleanup_fails`, `test_readiness_timeout_remains_primary_when_shutdown_also_fails`, `test_runner_preserves_setup_error_when_context_cleanup_fails`, `test_uncertain_graph_policy_marks_adaptive_isolated_types_eligible`.
