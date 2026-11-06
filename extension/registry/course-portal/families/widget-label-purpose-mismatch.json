@@ -323,6 +323,79 @@
     }
    ],
    "validation_approach": "Acquire the Catalogue page (initial state) through real UI actions with the clean and cp-sem-017 profiles, compare the artifacts, build the widget-label-purpose-mismatch candidates, and require the decisive matcher-evaluated evidence of this variant: clean 0/1, seeded 1/1, no extra matches."
+  },
+  {
+   "variant_id": "cp-sem-070",
+   "candidate_type": "widget-label-purpose-mismatch",
+   "seeded_behavior": "Activating the course outline item Lesson 4: Correlation opens the Lesson 2 page; the item name is unchanged.",
+   "expected_candidate": {
+    "candidate_type": "widget-label-purpose-mismatch",
+    "type": "widget-label-purpose-mismatch",
+    "selection_reason": "interactive_widget_with_label_role_or_state_evidence",
+    "destination_route": "/course/data-analysis/lesson-2",
+    "destination_heading": "Lesson 2: Mean and median"
+   },
+   "baseline_behavior": "Activating the course outline item Lesson 4 opens the Lesson 4 page.",
+   "why_semantic": "The activated item names Lesson 4; the result is Lesson 2.",
+   "risk_subjectivity": "low",
+   "profile": "course-portal-cp-sem-070",
+   "expected_human_judgment": "violation",
+   "graph_context_needed": "required",
+   "expected_state": {
+    "routes": [
+     "/course/data-analysis/lesson-1"
+    ]
+   },
+   "mutation_targets": [
+    {
+     "subject": "course.lesson.outline.lesson4",
+     "mutation_property": "activation_target"
+    }
+   ],
+   "expected_evidence": {
+    "bucket": "visual_cues",
+    "primary_evidence_key": "widget",
+    "selector_hint": "[data-testid=\"outline-item-4\"]",
+    "attributes": {
+     "tag": "li",
+     "role": "treeitem",
+     "text": "Lesson 4: Correlation"
+    },
+    "candidate_evidence": {
+     "supporting": {
+      "destination_state_context_v1": {
+       "match_basis": [
+        "data_testid"
+       ],
+       "destinations": [
+        {
+         "target_route": "/course/data-analysis/lesson-2",
+         "trigger": {
+          "data_testid": "outline-item-4"
+         }
+        }
+       ]
+      }
+     }
+    },
+    "context": {
+     "route": "/course/data-analysis/lesson-1",
+     "interaction": "activate outline item Lesson 4"
+    }
+   },
+   "app": "course-portal",
+   "workflow_state": "/course/data-analysis/lesson-1 Lesson 1, then the outline item Lesson 4 activated",
+   "wcag_wai_basis": [
+    {
+     "url": "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value",
+     "criterion": "4.1.2 Name, Role, Value"
+    },
+    {
+     "url": "https://www.w3.org/WAI/WCAG22/Understanding/label-in-name",
+     "criterion": "2.5.3 Label in Name"
+    }
+   ],
+   "validation_approach": "Acquire the Lesson 1, then the outline item Lesson 4 activated through real UI actions with the clean and cp-sem-070 profiles, compare the artifacts, build the widget-label-purpose-mismatch candidates, and require the decisive matcher-evaluated evidence of this variant: clean 0/1, seeded 1/1, no extra matches."
   }
  ]
 }
