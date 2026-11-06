@@ -7,7 +7,26 @@ import { FINANCE_SUBJECT_LIST, FINANCE_SUBJECTS } from "./subjects.js";
 
 // Each effect is {seedId, subjectId, property, value}. Components resolve the
 // effect for their subject and otherwise render the clean value.
-export const FINANCE_EFFECTS = Object.freeze([]);
+export const FINANCE_EFFECTS = Object.freeze([
+  Object.freeze({
+    seedId: FINANCE_BENCHMARK_SEEDS.tutorialCaptionLargeTransferConsequence,
+    subjectId: FINANCE_SUBJECTS.help.tutorialCaptions.id,
+    property: "trackSrc",
+    value: "/media/transfer-tutorial.en.rev-a.vtt",
+  }),
+  Object.freeze({
+    seedId: FINANCE_BENCHMARK_SEEDS.tutorialCaptionWrongButton,
+    subjectId: FINANCE_SUBJECTS.help.tutorialCaptions.id,
+    property: "trackSrc",
+    value: "/media/transfer-tutorial.en.rev-b.vtt",
+  }),
+  Object.freeze({
+    seedId: FINANCE_BENCHMARK_SEEDS.tutorialCaptionStepOrderInverted,
+    subjectId: FINANCE_SUBJECTS.help.tutorialCaptions.id,
+    property: "trackSrc",
+    value: "/media/transfer-tutorial.en.rev-c.vtt",
+  }),
+]);
 
 export function resolveFinanceEffects(
   seedIds,

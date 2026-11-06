@@ -1,4 +1,8 @@
-export const FINANCE_BENCHMARK_SEEDS = Object.freeze({});
+export const FINANCE_BENCHMARK_SEEDS = Object.freeze({
+  tutorialCaptionLargeTransferConsequence: "fp-sem-001",
+  tutorialCaptionWrongButton: "fp-sem-002",
+  tutorialCaptionStepOrderInverted: "fp-sem-003",
+});
 
 export const FINANCE_BENCHMARK_SEED_IDS = Object.freeze(
   Object.values(FINANCE_BENCHMARK_SEEDS),

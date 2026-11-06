@@ -103,6 +103,37 @@ async def capture(
   return recorder, record
 
 
+async def acquire(
+  finance_browser,
+  base_url: str,
+  run_dir: Path,
+  *,
+  profile: str,
+  state: str,
+  focused_state_name: str,
+  action_path: list[str],
+  interact=None,
+  inspect=None,
+):
+  """Reach `state`, run the real UI `interact` steps, inspect, then capture one state."""
+  _, browser = finance_browser
+  async with open_finance_run(browser, base_url=base_url, profile=profile, target_state=state) as run:
+    if interact is not None:
+      await interact(run.page)
+    observed = await inspect(run.page) if inspect is not None else None
+    recorder, record = await capture(
+      run.page,
+      run_dir,
+      label=f"{focused_state_name}-{profile}",
+      state=state,
+      focused_state_name=focused_state_name,
+      action_path=action_path,
+    )
+    recorder.write_run_artifacts()
+  assert record.state_id == "state_0000"
+  return observed
+
+
 async def trigger_for(locator, selector: str) -> dict:
   return await capture_focused_transition_trigger(locator, action_type="click", selector=selector)
 
