@@ -170,6 +170,12 @@ export const FINANCE_EFFECTS = Object.freeze([
     property: "activationTarget",
     value: "/transactions?account=everyday&page=2",
   }),
+  Object.freeze({
+    seedId: FINANCE_BENCHMARK_SEEDS.freezeCardCancelsCard,
+    subjectId: FINANCE_SUBJECTS.accounts.freezeCard.id,
+    property: "activationResult",
+    value: "cancelled",
+  }),
 ]);
 
 export function resolveFinanceEffects(
