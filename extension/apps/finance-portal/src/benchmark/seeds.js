@@ -12,6 +12,7 @@ export const FINANCE_BENCHMARK_SEEDS = Object.freeze({
   spendingChartAltTravelLargest: "fp-sem-013",
   branchMapAltMarktplatz: "fp-sem-014",
   failedStatusIconAltCompleted: "fp-sem-015",
+  transferSentTitleFailed: "fp-sem-016",
 });
 
 export const FINANCE_BENCHMARK_SEED_IDS = Object.freeze(

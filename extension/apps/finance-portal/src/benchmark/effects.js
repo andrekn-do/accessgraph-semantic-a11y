@@ -86,6 +86,12 @@ export const FINANCE_EFFECTS = Object.freeze([
     property: "alt",
     value: "Completed",
   }),
+  Object.freeze({
+    seedId: FINANCE_BENCHMARK_SEEDS.transferSentTitleFailed,
+    subjectId: FINANCE_SUBJECTS.page.transferSent.id,
+    property: "title",
+    value: "Transfer failed | Fennick Bank",
+  }),
 ]);
 
 export function resolveFinanceEffects(
