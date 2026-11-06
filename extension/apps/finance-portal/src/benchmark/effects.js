@@ -134,6 +134,12 @@ export const FINANCE_EFFECTS = Object.freeze([
     property: "accessibleName",
     value: "Security notices",
   }),
+  Object.freeze({
+    seedId: FINANCE_BENCHMARK_SEEDS.arabicNoticeLangPersian,
+    subjectId: FINANCE_SUBJECTS.help.arabicNotice.id,
+    property: "lang",
+    value: "fa",
+  }),
 ]);
 
 export function resolveFinanceEffects(

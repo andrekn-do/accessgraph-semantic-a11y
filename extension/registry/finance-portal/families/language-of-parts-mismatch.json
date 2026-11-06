@@ -1,0 +1,68 @@
+{
+  "candidate_type": "language-of-parts-mismatch",
+  "variants": [
+    {
+      "variant_id": "fp-sem-023",
+      "candidate_type": "language-of-parts-mismatch",
+      "app": "finance-portal",
+      "profile": "finance-portal-fp-sem-023",
+      "workflow_state": "FP-S008 /help Help and support",
+      "baseline_behavior": "On Help, the Arabic support notice paragraph has lang ar and dir rtl.",
+      "seeded_behavior": "Keep the Arabic text and dir rtl unchanged, but declare the paragraph lang fa (Persian).",
+      "expected_candidate": {
+        "candidate_type": "language-of-parts-mismatch",
+        "type": "language-of-parts-mismatch"
+      },
+      "risk_subjectivity": "low",
+      "expected_human_judgment": "violation",
+      "graph_context_needed": "not_required",
+      "expected_state": {
+        "benchmark_state_ids": [
+          "FP-S008"
+        ],
+        "routes": [
+          "/help"
+        ]
+      },
+      "mutation_targets": [
+        {
+          "subject": "finance.help.arabicNotice",
+          "mutation_property": "lang"
+        }
+      ],
+      "expected_evidence": {
+        "bucket": "language_samples",
+        "primary_evidence_key": "language_sample",
+        "selector_hint": "[data-testid=\"arabic-support-notice\"]",
+        "attributes": {
+          "tag": "p",
+          "text": "يمكنكم التحدث مع فريق خدمة العملاء باللغة العربية من الاثنين إلى الجمعة، من الساعة التاسعة صباحاً حتى الساعة الخامسة مساءً.",
+          "root_lang": "en",
+          "local_lang": "fa",
+          "effective_lang": "fa"
+        },
+        "candidate_evidence": {
+          "primary": {
+            "language_sample": {
+              "text": "يمكنكم التحدث مع فريق خدمة العملاء باللغة العربية من الاثنين إلى الجمعة، من الساعة التاسعة صباحاً حتى الساعة الخامسة مساءً.",
+              "local_lang": "fa",
+              "root_lang": "en"
+            }
+          }
+        },
+        "context": {
+          "route": "/help",
+          "passage_language": "Arabic (ar), dir rtl",
+          "purpose_evidence": "The notice is Arabic; Persian (fa) shares the script but is a different language."
+        }
+      },
+      "wcag_wai_basis": [
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/language-of-parts",
+          "criterion": "3.1.2 Language of Parts"
+        }
+      ],
+      "validation_approach": "Capture Help (FP-S008) for clean and finance-portal-fp-sem-023, build language-of-parts candidates and require the unchanged passage text with the seeded local lang."
+    }
+  ]
+}
