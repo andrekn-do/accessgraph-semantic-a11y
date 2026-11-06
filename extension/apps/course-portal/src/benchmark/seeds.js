@@ -62,6 +62,7 @@ export const COURSE_BENCHMARK_SEEDS = Object.freeze({
   homeLinkOpensHelp: "cp-sem-065",
   saveAndContinueStaysOnStep1: "cp-sem-066",
   expandAllCollapses: "cp-sem-067",
+  wednesdayCalendarConfirmsFriday: "cp-sem-068",
 });
 
 export const COURSE_BENCHMARK_SEED_IDS = Object.freeze(

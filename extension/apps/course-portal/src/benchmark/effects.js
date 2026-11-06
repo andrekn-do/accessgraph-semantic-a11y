@@ -80,6 +80,7 @@ export const COURSE_EFFECTS = Object.freeze([
   effect(S.homeLinkOpensHelp, T.shell.homeLink, "activationTargetRoute", "/help"),
   effect(S.saveAndContinueStaysOnStep1, T.enroll.saveAndContinue, "advances", false),
   effect(S.expandAllCollapses, T.lesson.syllabusExpandAll, "action", "collapse"),
+  effect(S.wednesdayCalendarConfirmsFriday, T.grades.calendarWednesday, "addsSessionOf", "friday"),
 ]);
 
 export function resolveCourseEffects(

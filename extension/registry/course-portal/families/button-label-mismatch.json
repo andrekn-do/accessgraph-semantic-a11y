@@ -343,6 +343,76 @@
     }
    ],
    "validation_approach": "Acquire the Lesson 1 with Module 1 expanded, then Expand all activated through real UI actions with the clean and cp-sem-067 profiles, compare the artifacts, build the button-label-mismatch candidates, and require the decisive matcher-evaluated evidence of this variant: clean 0/1, seeded 1/1, no extra matches."
+  },
+  {
+   "variant_id": "cp-sem-068",
+   "candidate_type": "button-label-mismatch",
+   "seeded_behavior": "Activating Add Wednesday session to calendar confirms: Friday session added to your calendar; the button is unchanged.",
+   "expected_candidate": {
+    "candidate_type": "button-label-mismatch",
+    "type": "button-label-mismatch",
+    "selection_reason": "visible_button_with_label_and_context_evidence",
+    "destination_route": "/grades"
+   },
+   "baseline_behavior": "Add Wednesday session to calendar confirms: Wednesday office hours added to your calendar.",
+   "why_semantic": "The activated button belongs to Wednesday; the result names Friday.",
+   "risk_subjectivity": "low",
+   "profile": "course-portal-cp-sem-068",
+   "expected_human_judgment": "violation",
+   "graph_context_needed": "required",
+   "expected_state": {
+    "routes": [
+     "/grades"
+    ]
+   },
+   "mutation_targets": [
+    {
+     "subject": "course.grades.calendar.wednesday",
+     "mutation_property": "activation_action"
+    }
+   ],
+   "expected_evidence": {
+    "bucket": "buttons",
+    "primary_evidence_key": "button",
+    "selector_hint": "[data-testid=\"calendar-add-wednesday\"]",
+    "attributes": {
+     "tag": "button",
+     "text": "Add Wednesday session to calendar"
+    },
+    "candidate_evidence": {
+     "supporting": {
+      "destination_state_context_v1": {
+       "match_basis": [
+        "data_testid"
+       ],
+       "destinations": [
+        {
+         "target_route": "/grades",
+         "trigger": {
+          "data_testid": "calendar-add-wednesday"
+         },
+         "target_status_texts": [
+          "Friday session added to your calendar."
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "context": {
+     "route": "/grades",
+     "interaction": "activate Add Wednesday session to calendar"
+    }
+   },
+   "app": "course-portal",
+   "workflow_state": "/grades Grades page, then Add Wednesday session to calendar activated",
+   "wcag_wai_basis": [
+    {
+     "url": "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value",
+     "criterion": "4.1.2 Name, Role, Value"
+    }
+   ],
+   "validation_approach": "Acquire the Grades page, then Add Wednesday session to calendar activated through real UI actions with the clean and cp-sem-068 profiles, compare the artifacts, build the button-label-mismatch candidates, and require the decisive matcher-evaluated evidence of this variant: clean 0/1, seeded 1/1, no extra matches."
   }
  ]
 }
