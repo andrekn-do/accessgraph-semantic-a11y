@@ -6,6 +6,9 @@ export const COURSE_BENCHMARK_SEEDS = Object.freeze({
   lesson2CaptionMedianDefinitionMean: "cp-sem-005",
   lesson2CaptionOutlierConditionDropped: "cp-sem-006",
   playerCaptionsKeptAfterLessonChange: "cp-sem-007",
+  quiz1ScoreHeadersAddDueDate: "cp-sem-008",
+  scoreWeightHeaderIdsSwapped: "cp-sem-011",
+  wednesdayAfternoonSessionHeadersMorning: "cp-sem-012",
 });
 
 export const COURSE_BENCHMARK_SEED_IDS = Object.freeze(

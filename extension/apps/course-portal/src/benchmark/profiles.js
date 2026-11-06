@@ -18,6 +18,9 @@ export const COURSE_PROFILES = Object.freeze({
   "course-portal-cp-sem-005": Object.freeze([S.lesson2CaptionMedianDefinitionMean]),
   "course-portal-cp-sem-006": Object.freeze([S.lesson2CaptionOutlierConditionDropped]),
   "course-portal-cp-sem-007": Object.freeze([S.playerCaptionsKeptAfterLessonChange]),
+  "course-portal-cp-sem-008": Object.freeze([S.quiz1ScoreHeadersAddDueDate]),
+  "course-portal-cp-sem-011": Object.freeze([S.scoreWeightHeaderIdsSwapped]),
+  "course-portal-cp-sem-012": Object.freeze([S.wednesdayAfternoonSessionHeadersMorning]),
 });
 
 export function resolveCourseProfile(
