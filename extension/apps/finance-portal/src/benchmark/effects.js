@@ -308,6 +308,12 @@ export const FINANCE_EFFECTS = Object.freeze([
     property: "activationTarget",
     value: "/profile",
   }),
+  Object.freeze({
+    seedId: FINANCE_BENCHMARK_SEEDS.repeatRentPrefillsGym,
+    subjectId: FINANCE_SUBJECTS.transactions.repeatRent.id,
+    property: "repeatedPayment",
+    value: "gym",
+  }),
 ]);
 
 export function resolveFinanceEffects(

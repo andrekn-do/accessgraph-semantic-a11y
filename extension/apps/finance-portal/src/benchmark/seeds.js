@@ -46,6 +46,7 @@ export const FINANCE_BENCHMARK_SEEDS = Object.freeze({
   sendCodeSmsSendsEmail: "fp-sem-058",
   paperlessSwitchTogglesMarketing: "fp-sem-063",
   sectionsStatementsLinkOpensProfile: "fp-sem-055",
+  repeatRentPrefillsGym: "fp-sem-060",
 });
 
 export const FINANCE_BENCHMARK_SEED_IDS = Object.freeze(
