@@ -38,6 +38,15 @@ export const COURSE_PROFILES = Object.freeze({
   "course-portal-cp-sem-027": Object.freeze([S.courseSearchLandmarkNewsletter]),
   "course-portal-cp-sem-028": Object.freeze([S.enrollFormLandmarkPayment]),
   "course-portal-cp-sem-029": Object.freeze([S.videoRegionNamedCourseReviews]),
+  "course-portal-cp-sem-031": Object.freeze([S.exampleSentenceLangPortuguese]),
+  "course-portal-cp-sem-032": Object.freeze([S.vocabLibraryLanguagesSwapped]),
+  "course-portal-cp-sem-033": Object.freeze([S.lessonTranscriptLangSpanish]),
+  "course-portal-cp-sem-034": Object.freeze([S.skipLinkTargetsFooter]),
+  "course-portal-cp-sem-035": Object.freeze([S.emailSupportLinkPhoneScheme]),
+  "course-portal-cp-sem-036": Object.freeze([S.tocAssessmentTargetsSchedule]),
+  "course-portal-cp-sem-037": Object.freeze([S.muteButtonNamedFullscreen]),
+  "course-portal-cp-sem-038": Object.freeze([S.carouselArrowNamesSwapped]),
+  "course-portal-cp-sem-039": Object.freeze([S.leaveDialogCancelLeavesCourse]),
 });
 
 export function resolveCourseProfile(

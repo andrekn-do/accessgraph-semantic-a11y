@@ -3,8 +3,11 @@
  "schema_version": "benchmark-case-registry-v1",
  "benchmark_generation": "controlled-local-spas-extension",
  "family_files": [
+  "families/button-label-mismatch.json",
   "families/image-alt-not-descriptive.json",
   "families/landmark-purpose-mismatch.json",
+  "families/language-of-parts-mismatch.json",
+  "families/link-text-mismatch.json",
   "families/page-title-not-descriptive.json",
   "families/table-header-association-mismatch.json",
   "families/video-captions-inaccurate.json",

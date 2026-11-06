@@ -44,6 +44,7 @@ __all__ = [
   "course_browser",
   "course_spa",
   "cue_texts",
+  "fill_enrollment",
   "open_course_portal_run",
   "registry_variant",
   "resolve_profile",
@@ -137,6 +138,16 @@ async def capture_transition(page, run_dir: Path, *, source_name: str, source_se
   return source, destination
 
 
+async def fill_enrollment(page, *, full_name="Maya Ortiz", email="maya.ortiz@example.com", student_id="20261234",
+                          agree=True) -> None:
+  """Fill the enrollment form through its labelled controls (no submit)."""
+  await page.locator('[data-testid="enroll-full-name"]').fill(full_name)
+  await page.locator('[data-testid="enroll-email"]').fill(email)
+  await page.locator('[data-testid="enroll-student-id"]').fill(student_id)
+  if agree:
+    await page.locator('[data-testid="enroll-code-of-conduct"]').check()
+
+
 async def cue_texts(page) -> list[str]:
   return await page.evaluate("() => Array.from(document.querySelector('video track').track.cues).map((cue) => cue.text)")
 
@@ -151,17 +162,21 @@ def build_candidates(run_dir: Path, candidate_type: str) -> list[dict]:
   return candidates
 
 
-def score(run_dir: Path, *, config_id: str, label: str, expected: int) -> list[dict]:
-  """Run the student's seeded scorer and assert expected/recovered/matched counts."""
+def score(run_dir: Path, *, config_id: str, label: str, expected: int, matched_entries: int | None = None) -> list[dict]:
+  """Run the student's seeded scorer and assert expected/recovered/matched counts.
+
+  matched_entries defaults to the recovered count; all_of variants match one entry per evidence item.
+  """
+  entries = expected if matched_entries is None else matched_entries
   result = score_seeded_experiment(
     SeededScorerOptions(run_dir=run_dir, config_id=config_id, registry_path=REGISTRY, score_run_id=f"{config_id}-{label}")
   )
   counts = result.summary["counts"]
   assert counts["expected_seeds"] == 1
   assert counts["recovered_seeds"] == expected
-  assert counts["matched_candidates"] == expected
+  assert counts["matched_candidates"] == entries
   matched = result.summary["results"][0].get("matched_candidates", [])
-  assert len(matched) == expected
+  assert len(matched) == entries
   return matched
 
 

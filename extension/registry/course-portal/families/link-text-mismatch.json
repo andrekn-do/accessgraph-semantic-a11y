@@ -1,0 +1,158 @@
+{
+ "candidate_type": "link-text-mismatch",
+ "variants": [
+  {
+   "variant_id": "cp-sem-034",
+   "candidate_type": "link-text-mismatch",
+   "seeded_behavior": "The Skip to main content link points to #site-footer; its text is unchanged.",
+   "expected_candidate": {
+    "candidate_type": "link-text-mismatch",
+    "type": "link-text-mismatch",
+    "selection_reason": "visible_link_with_text_destination_and_context"
+   },
+   "baseline_behavior": "The Skip to main content link points to #main-content.",
+   "why_semantic": "The target is the site footer, not the main content.",
+   "risk_subjectivity": "low",
+   "profile": "course-portal-cp-sem-034",
+   "expected_human_judgment": "violation",
+   "graph_context_needed": "not_required",
+   "expected_state": {
+    "routes": [
+     "/catalog"
+    ]
+   },
+   "mutation_targets": [
+    {
+     "subject": "course.shell.skipLink",
+     "mutation_property": "href"
+    }
+   ],
+   "expected_evidence": {
+    "bucket": "links",
+    "primary_evidence_key": "link",
+    "selector_hint": "[data-testid=\"skip-link\"]",
+    "attributes": {
+     "tag": "a",
+     "text": "Skip to main content",
+     "accessible_name": "Skip to main content",
+     "href": "#site-footer"
+    },
+    "context": {
+     "route": "/catalog",
+     "target": "footer#site-footer"
+    }
+   },
+   "app": "course-portal",
+   "workflow_state": "/catalog Catalogue page (initial state)",
+   "wcag_wai_basis": [
+    {
+     "url": "https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-in-context",
+     "criterion": "2.4.4 Link Purpose (In Context)"
+    }
+   ],
+   "validation_approach": "Acquire the Catalogue page (initial state) through real UI actions with the clean and cp-sem-034 profiles, compare the artifacts, build the link-text-mismatch candidates, and require the decisive matcher-evaluated evidence of this variant: clean 0/1, seeded 1/1, no extra matches."
+  },
+  {
+   "variant_id": "cp-sem-035",
+   "candidate_type": "link-text-mismatch",
+   "seeded_behavior": "The Email support link uses tel:+497115550100; its text is unchanged.",
+   "expected_candidate": {
+    "candidate_type": "link-text-mismatch",
+    "type": "link-text-mismatch",
+    "selection_reason": "visible_link_with_text_destination_and_context"
+   },
+   "baseline_behavior": "The Email support link uses mailto:support@halden.example.",
+   "why_semantic": "The link text promises email while the destination starts a phone call.",
+   "risk_subjectivity": "low",
+   "profile": "course-portal-cp-sem-035",
+   "expected_human_judgment": "violation",
+   "graph_context_needed": "not_required",
+   "expected_state": {
+    "routes": [
+     "/help"
+    ]
+   },
+   "mutation_targets": [
+    {
+     "subject": "course.help.emailSupport",
+     "mutation_property": "href"
+    }
+   ],
+   "expected_evidence": {
+    "bucket": "links",
+    "primary_evidence_key": "link",
+    "selector_hint": "[data-testid=\"email-support\"]",
+    "attributes": {
+     "tag": "a",
+     "text": "Email support",
+     "accessible_name": "Email support",
+     "href": "tel:+497115550100"
+    },
+    "context": {
+     "route": "/help",
+     "section": "Contact support"
+    }
+   },
+   "app": "course-portal",
+   "workflow_state": "/help Help page (initial state)",
+   "wcag_wai_basis": [
+    {
+     "url": "https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-in-context",
+     "criterion": "2.4.4 Link Purpose (In Context)"
+    }
+   ],
+   "validation_approach": "Acquire the Help page (initial state) through real UI actions with the clean and cp-sem-035 profiles, compare the artifacts, build the link-text-mismatch candidates, and require the decisive matcher-evaluated evidence of this variant: clean 0/1, seeded 1/1, no extra matches."
+  },
+  {
+   "variant_id": "cp-sem-036",
+   "candidate_type": "link-text-mismatch",
+   "seeded_behavior": "The on-page contents link Assessment criteria points to #schedule.",
+   "expected_candidate": {
+    "candidate_type": "link-text-mismatch",
+    "type": "link-text-mismatch",
+    "selection_reason": "visible_link_with_text_destination_and_context"
+   },
+   "baseline_behavior": "The on-page contents link Assessment criteria points to #assessment.",
+   "why_semantic": "The target section's heading is Course schedule.",
+   "risk_subjectivity": "low",
+   "profile": "course-portal-cp-sem-036",
+   "expected_human_judgment": "violation",
+   "graph_context_needed": "not_required",
+   "expected_state": {
+    "routes": [
+     "/course/data-analysis"
+    ]
+   },
+   "mutation_targets": [
+    {
+     "subject": "course.dataAnalysis.toc.assessment",
+     "mutation_property": "href"
+    }
+   ],
+   "expected_evidence": {
+    "bucket": "links",
+    "primary_evidence_key": "link",
+    "selector_hint": "[data-testid=\"toc-assessment\"]",
+    "attributes": {
+     "tag": "a",
+     "text": "Assessment criteria",
+     "accessible_name": "Assessment criteria",
+     "href": "#schedule"
+    },
+    "context": {
+     "route": "/course/data-analysis",
+     "target_heading": "Course schedule"
+    }
+   },
+   "app": "course-portal",
+   "workflow_state": "/course/data-analysis Data Analysis Basics course page (initial state)",
+   "wcag_wai_basis": [
+    {
+     "url": "https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-in-context",
+     "criterion": "2.4.4 Link Purpose (In Context)"
+    }
+   ],
+   "validation_approach": "Acquire the Data Analysis Basics course page (initial state) through real UI actions with the clean and cp-sem-036 profiles, compare the artifacts, build the link-text-mismatch candidates, and require the decisive matcher-evaluated evidence of this variant: clean 0/1, seeded 1/1, no extra matches."
+  }
+ ]
+}

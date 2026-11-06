@@ -26,6 +26,15 @@ export const COURSE_BENCHMARK_SEEDS = Object.freeze({
   courseSearchLandmarkNewsletter: "cp-sem-027",
   enrollFormLandmarkPayment: "cp-sem-028",
   videoRegionNamedCourseReviews: "cp-sem-029",
+  exampleSentenceLangPortuguese: "cp-sem-031",
+  vocabLibraryLanguagesSwapped: "cp-sem-032",
+  lessonTranscriptLangSpanish: "cp-sem-033",
+  skipLinkTargetsFooter: "cp-sem-034",
+  emailSupportLinkPhoneScheme: "cp-sem-035",
+  tocAssessmentTargetsSchedule: "cp-sem-036",
+  muteButtonNamedFullscreen: "cp-sem-037",
+  carouselArrowNamesSwapped: "cp-sem-038",
+  leaveDialogCancelLeavesCourse: "cp-sem-039",
 });
 
 export const COURSE_BENCHMARK_SEED_IDS = Object.freeze(

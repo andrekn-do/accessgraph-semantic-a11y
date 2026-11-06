@@ -42,6 +42,17 @@ export const COURSE_EFFECTS = Object.freeze([
   effect(S.courseSearchLandmarkNewsletter, T.catalog.search, "accessibleName", "Newsletter sign-up"),
   effect(S.enrollFormLandmarkPayment, T.enroll.form, "accessibleName", "Payment details"),
   effect(S.videoRegionNamedCourseReviews, T.lesson.videoRegion, "accessibleName", "Course reviews"),
+  effect(S.exampleSentenceLangPortuguese, T.spanish.exampleSentence, "lang", "pt"),
+  effect(S.vocabLibraryLanguagesSwapped, T.spanish.vocabLibraryTerm, "lang", "en"),
+  effect(S.vocabLibraryLanguagesSwapped, T.spanish.vocabLibraryGloss, "lang", "es"),
+  effect(S.lessonTranscriptLangSpanish, T.lesson.transcript, "lang", "es"),
+  effect(S.skipLinkTargetsFooter, T.shell.skipLink, "href", "#site-footer"),
+  effect(S.emailSupportLinkPhoneScheme, T.help.emailSupport, "href", "tel:+497115550100"),
+  effect(S.tocAssessmentTargetsSchedule, T.course.tocAssessment, "href", "#schedule"),
+  effect(S.muteButtonNamedFullscreen, T.lesson.muteButton, "accessibleName", "Fullscreen"),
+  effect(S.carouselArrowNamesSwapped, T.catalog.carouselPrevious, "accessibleName", "Next slide"),
+  effect(S.carouselArrowNamesSwapped, T.catalog.carouselNext, "accessibleName", "Previous slide"),
+  effect(S.leaveDialogCancelLeavesCourse, T.course.leaveDialogCancel, "activationAction", "leave"),
 ]);
 
 export function resolveCourseEffects(
