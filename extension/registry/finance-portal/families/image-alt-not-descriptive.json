@@ -212,6 +212,75 @@
         }
       ],
       "validation_approach": "Capture /transactions (FP-S002) for clean and finance-portal-fp-sem-015, build image-alt candidates and require the /images/status-failed.svg image with the seeded alt text and its unchanged visible context."
+    },
+    {
+      "variant_id": "fp-sem-054",
+      "candidate_type": "image-alt-not-descriptive",
+      "app": "finance-portal",
+      "profile": "finance-portal-fp-sem-054",
+      "workflow_state": "FP-S001 /accounts Accounts overview",
+      "baseline_behavior": "The Income by month bar chart (bars labelled 2,400, 2,400 and 2,831) has alt 'Income by month; March is highest at 2,831 euros.'",
+      "seeded_behavior": "Keep the chart image and caption unchanged, but the alt says March is highest at 2,400 euros.",
+      "expected_candidate": {
+        "candidate_type": "image-alt-not-descriptive",
+        "type": "image-alt-not-descriptive",
+        "selector_hint": "[data-testid=\"income-chart-image\"]",
+        "alt": "Income by month; March is highest at 2,400 euros."
+      },
+      "risk_subjectivity": "low",
+      "expected_human_judgment": "violation",
+      "graph_context_needed": "not_required",
+      "expected_state": {
+        "benchmark_state_ids": [
+          "FP-S001"
+        ],
+        "routes": [
+          "/accounts"
+        ]
+      },
+      "mutation_targets": [
+        {
+          "subject": "finance.accounts.incomeChart",
+          "mutation_property": "alt"
+        }
+      ],
+      "expected_evidence": {
+        "bucket": "images",
+        "primary_evidence_key": "image",
+        "selector_hint": "[data-testid=\"income-chart-image\"]",
+        "attributes": {
+          "alt": "Income by month; March is highest at 2,400 euros."
+        },
+        "attribute_contains": {
+          "src": "/images/income-by-month.svg"
+        },
+        "candidate_evidence": {
+          "primary": {
+            "image": {
+              "alt": "Income by month; March is highest at 2,400 euros."
+            }
+          },
+          "supporting": {
+            "image_alt_context_v1": {
+              "local_context": {
+                "nearby_text": "January to March 2026",
+                "section_heading": "Income by month"
+              }
+            }
+          }
+        },
+        "context": {
+          "route": "/accounts",
+          "purpose_evidence": "The March bar is labelled 2,831; 2,400 is the January and February value."
+        }
+      },
+      "wcag_wai_basis": [
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/non-text-content",
+          "criterion": "1.1.1 Non-text Content"
+        }
+      ],
+      "validation_approach": "Reach /accounts (open Accounts) for clean and finance-portal-fp-sem-054, build image-alt-not-descriptive candidates and require the target with the seeded evidence."
     }
   ]
 }

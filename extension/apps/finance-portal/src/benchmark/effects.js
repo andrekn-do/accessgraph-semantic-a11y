@@ -242,6 +242,54 @@ export const FINANCE_EFFECTS = Object.freeze([
     property: "autocomplete",
     value: "tel",
   }),
+  Object.freeze({
+    seedId: FINANCE_BENCHMARK_SEEDS.viewSwitchCheckedStaysMonthly,
+    subjectId: FINANCE_SUBJECTS.accounts.viewSwitch.id,
+    property: "ariaCheckedSource",
+    value: "initialSelection",
+  }),
+  Object.freeze({
+    seedId: FINANCE_BENCHMARK_SEEDS.paginationCurrentStaysPageOne,
+    subjectId: FINANCE_SUBJECTS.transactions.pagination.id,
+    property: "currentPageSource",
+    value: "firstPage",
+  }),
+  Object.freeze({
+    seedId: FINANCE_BENCHMARK_SEEDS.everydayJanuaryInHeadersCorner,
+    subjectId: FINANCE_SUBJECTS.statements.everydayJanuaryIn.id,
+    property: "headerIds",
+    value: "h-everyday h-jan h-account",
+  }),
+  Object.freeze({
+    seedId: FINANCE_BENCHMARK_SEEDS.paginationNamedStatementMonths,
+    subjectId: FINANCE_SUBJECTS.transactions.pagination.id,
+    property: "accessibleName",
+    value: "Statement months",
+  }),
+  Object.freeze({
+    seedId: FINANCE_BENCHMARK_SEEDS.transactionSearchLabelRecipientIban,
+    subjectId: FINANCE_SUBJECTS.transactions.searchInput.id,
+    property: "labelText",
+    value: "Recipient IBAN",
+  }),
+  Object.freeze({
+    seedId: FINANCE_BENCHMARK_SEEDS.newPasswordLengthErrorMissingNumber,
+    subjectId: FINANCE_SUBJECTS.profile.newPassword.id,
+    property: "validationMessage",
+    value: "Include at least one number.",
+  }),
+  Object.freeze({
+    seedId: FINANCE_BENCHMARK_SEEDS.pdfMenuItemNamedPrintStatement,
+    subjectId: FINANCE_SUBJECTS.statements.pdfMenuItem.id,
+    property: "accessibleName",
+    value: "Print statement",
+  }),
+  Object.freeze({
+    seedId: FINANCE_BENCHMARK_SEEDS.incomeChartAltWrongMarchValue,
+    subjectId: FINANCE_SUBJECTS.accounts.incomeChart.id,
+    property: "alt",
+    value: "Income by month; March is highest at 2,400 euros.",
+  }),
 ]);
 
 export function resolveFinanceEffects(

@@ -35,6 +35,14 @@ export const FINANCE_BENCHMARK_SEEDS = Object.freeze({
   amountAutocompleteCurrency: "fp-sem-044",
   newPasswordAutocompleteCurrent: "fp-sem-045",
   oneTimeCodeAutocompleteTel: "fp-sem-046",
+  viewSwitchCheckedStaysMonthly: "fp-sem-047",
+  paginationCurrentStaysPageOne: "fp-sem-048",
+  everydayJanuaryInHeadersCorner: "fp-sem-049",
+  paginationNamedStatementMonths: "fp-sem-050",
+  transactionSearchLabelRecipientIban: "fp-sem-051",
+  newPasswordLengthErrorMissingNumber: "fp-sem-052",
+  pdfMenuItemNamedPrintStatement: "fp-sem-053",
+  incomeChartAltWrongMarchValue: "fp-sem-054",
 });
 
 export const FINANCE_BENCHMARK_SEED_IDS = Object.freeze(

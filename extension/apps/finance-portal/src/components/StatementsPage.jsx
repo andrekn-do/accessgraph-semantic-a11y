@@ -13,10 +13,16 @@ const SUMMARY_ROWS = [
   ["savings", "Savings account"],
 ];
 const CELL_SUBJECTS = {
+  "everyday-jan-in": S.everydayJanuaryIn,
   "everyday-mar-in": S.everydayMarchIn,
   "savings-feb-out": S.savingsFebruaryOut,
 };
 const CLEAN_MENU_ITEMS = ["PDF", "CSV"];
+// Download formats offered by the menu: accessible name, test ID and file.
+const MENU_FORMATS = {
+  PDF: { name: "Download as PDF", testId: "download-menu-pdf", file: "/statements/2026-04.pdf" },
+  CSV: { name: "Download as CSV", testId: "download-menu-csv", file: "/statements/2026-04.csv" },
+};
 
 export function StatementsPage({ benchmarkEffects }) {
   const effect = (subject, property, cleanValue) =>
@@ -98,13 +104,16 @@ export function StatementsPage({ benchmarkEffects }) {
 
       <section aria-labelledby="latest-heading">
         <h2 id="latest-heading">Latest statement: April 2026</h2>
-        <DownloadMenu items={effect(S.downloadMenu, "menuItems", CLEAN_MENU_ITEMS)} />
+        <DownloadMenu
+          items={effect(S.downloadMenu, "menuItems", CLEAN_MENU_ITEMS)}
+          pdfItemName={effect(S.pdfMenuItem, "accessibleName", MENU_FORMATS.PDF.name)}
+        />
       </section>
     </div>
   );
 }
 
-function DownloadMenu({ items }) {
+function DownloadMenu({ items, pdfItemName }) {
   const [open, setOpen] = useState(false);
   const [status, setStatus] = useState("");
   const buttonRef = useRef(null);
@@ -131,7 +140,16 @@ function DownloadMenu({ items }) {
   }
 
   function choose(item) {
-    setStatus(`${item} selected for the April 2026 statement.`);
+    const format = MENU_FORMATS[item];
+    if (format) {
+      const link = document.createElement("a");
+      link.href = format.file;
+      link.download = format.file.split("/").pop();
+      link.click();
+      setStatus(`Downloading the April 2026 statement as ${item}.`);
+    } else {
+      setStatus(`${item} selected for the April 2026 statement.`);
+    }
     closeMenu();
   }
 
@@ -191,6 +209,8 @@ function DownloadMenu({ items }) {
           <li
             key={item}
             role="menuitem"
+            aria-label={item === "PDF" ? pdfItemName : MENU_FORMATS[item]?.name}
+            data-testid={MENU_FORMATS[item]?.testId}
             tabIndex={-1}
             ref={(node) => {
               itemRefs.current[index] = node;

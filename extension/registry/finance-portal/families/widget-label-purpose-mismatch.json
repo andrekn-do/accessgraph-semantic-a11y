@@ -236,6 +236,81 @@
         }
       ],
       "validation_approach": "Reach /accounts (select Yearly in the View segmented control) for clean and finance-portal-fp-sem-012, build widget-label-purpose candidates, and require the Yearly widget whose controlled content is the seeded result."
+    },
+    {
+      "variant_id": "fp-sem-053",
+      "candidate_type": "widget-label-purpose-mismatch",
+      "app": "finance-portal",
+      "profile": "finance-portal-fp-sem-053",
+      "workflow_state": "FP-S006 /statements Statements",
+      "baseline_behavior": "The open Download statement menu offers PDF and CSV items whose accessible names are Download as PDF and Download as CSV.",
+      "seeded_behavior": "Keep the visible text PDF and the download behaviour unchanged, but the PDF item's accessible name becomes Print statement.",
+      "expected_candidate": {
+        "candidate_type": "widget-label-purpose-mismatch",
+        "type": "widget-label-purpose-mismatch",
+        "selection_reason": "interactive_widget_with_label_role_or_state_evidence",
+        "selector_hint": "[data-testid=\"download-menu-pdf\"]"
+      },
+      "risk_subjectivity": "low",
+      "expected_human_judgment": "violation",
+      "graph_context_needed": "not_required",
+      "expected_state": {
+        "benchmark_state_ids": [
+          "FP-S006"
+        ],
+        "routes": [
+          "/statements"
+        ]
+      },
+      "mutation_targets": [
+        {
+          "subject": "finance.statements.pdfMenuItem",
+          "mutation_property": "accessible_name"
+        }
+      ],
+      "expected_evidence": {
+        "bucket": "visual_cues",
+        "primary_evidence_key": "widget",
+        "selector_hint": "[data-testid=\"download-menu-pdf\"]",
+        "attributes": {
+          "tag": "li",
+          "role": "menuitem",
+          "text": "PDF",
+          "accessible_name": "Print statement"
+        },
+        "candidate_evidence": {
+          "primary": {
+            "widget": {
+              "role": "menuitem",
+              "text": "PDF",
+              "accessible_name": "Print statement",
+              "aria_label": "Print statement"
+            }
+          },
+          "supporting": {
+            "context": {
+              "section_heading": "Latest statement: April 2026"
+            },
+            "widget_label_purpose_context_v1": {
+              "labeling": {
+                "visible_text": "PDF",
+                "computed_accessible_name": "Print statement"
+              }
+            }
+          }
+        },
+        "context": {
+          "route": "/statements",
+          "purpose_evidence": "The item sits in the Download statement menu next to Download as CSV and downloads the PDF; the menu offers no printing."
+        }
+      },
+      "wcag_wai_basis": [
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/label-in-name",
+          "criterion": "2.5.3 Label in Name"
+        }
+      ],
+      "validation_approach": "Reach /statements (open the Download statement menu) for clean and finance-portal-fp-sem-053, build widget-label-purpose-mismatch candidates and require the target with the seeded evidence."
     }
   ]
 }

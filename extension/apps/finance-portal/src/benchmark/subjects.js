@@ -22,7 +22,9 @@ export const FINANCE_SUBJECTS = Object.freeze({
     offersRegion: subject("finance.accounts.offersRegion", "offers-region", "Region with cashback and savings offers."),
     spendingHeading: subject("finance.accounts.spendingHeading", "spending-heading", "Spending by category section heading."),
     incomeHeading: subject("finance.accounts.incomeHeading", "income-heading", "Income by month section heading."),
+    incomeChart: subject("finance.accounts.incomeChart", "income-chart-image", "Income by month bar chart image."),
     spendingChart: subject("finance.accounts.spendingChart", "spending-chart-image", "Spending by category pie chart image."),
+    viewSwitch: subject("finance.accounts.viewSwitch", "view-switch", "Spending chart View segmented control (radio group)."),
     viewYearly: subject("finance.accounts.viewYearly", "view-yearly", "Yearly option of the spending chart view radio group."),
     savingsProgress: subject("finance.accounts.savingsProgress", "savings-goal-progress", "Savings goal progress bar."),
     freezeCard: subject("finance.accounts.freezeCard", "freeze-card", "Freeze card button."),
@@ -36,8 +38,10 @@ export const FINANCE_SUBJECTS = Object.freeze({
     loadingRegion: subject("finance.transactions.loadingRegion", "transactions-region", "Region that loads the completed transactions."),
     failedIcon: subject("finance.transactions.failedIcon", "failed-status-icon", "Status icon of the failed transaction."),
     completedHeading: subject("finance.transactions.completedHeading", "completed-heading", "Completed transactions section heading."),
+    searchInput: subject("finance.transactions.searchInput", "transaction-search-input", "Transaction search field."),
     searchResultsHeading: subject("finance.transactions.searchResultsHeading", "search-results-heading", "Search results heading."),
     showFilters: subject("finance.transactions.showFilters", "show-filters", "Show filters disclosure button."),
+    pagination: subject("finance.transactions.pagination", "pagination", "Transactions pagination navigation."),
     pageThreeLink: subject("finance.transactions.pageThreeLink", "pagination-page-3", "Pagination link to page 3."),
   }),
   transfer: Object.freeze({
@@ -51,9 +55,11 @@ export const FINANCE_SUBJECTS = Object.freeze({
   statements: Object.freeze({
     summaryTable: subject("finance.statements.summaryTable", "statement-summary-table", "Statement summary table."),
     savingsFebruaryOut: subject("finance.statements.savingsFebruaryOut", "summary-savings-feb-out", "Savings account February money-out cell."),
+    everydayJanuaryIn: subject("finance.statements.everydayJanuaryIn", "summary-everyday-jan-in", "Everyday account January money-in cell."),
     everydayMarchIn: subject("finance.statements.everydayMarchIn", "summary-everyday-mar-in", "Everyday account March money-in cell."),
     columnGroups: subject("finance.statements.columnGroups", null, "Statement summary month column groups."),
     marchDownload: subject("finance.statements.marchDownload", "download-2026-03", "March 2026 statement download link."),
+    pdfMenuItem: subject("finance.statements.pdfMenuItem", "download-menu-pdf", "PDF item of the Download statement menu."),
     downloadMenu: subject("finance.statements.downloadMenu", "download-statement-menu-button", "Download statement menu button."),
   }),
   profile: Object.freeze({

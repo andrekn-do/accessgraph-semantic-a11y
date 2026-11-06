@@ -104,6 +104,10 @@ export function TransactionsPage({ benchmarkEffects, onNavigate, accountId, sear
     );
   }
 
+  // Page exposed as current in the pagination. Clean: the page being shown.
+  const currentPageMarked =
+    effect(S.pagination, "currentPageSource", "shownPage") === "firstPage" ? 1 : page;
+
   function pageHref(pageNumber) {
     return `/transactions?account=${accountId}&page=${pageNumber}`;
   }
@@ -151,7 +155,9 @@ export function TransactionsPage({ benchmarkEffects, onNavigate, accountId, sear
         }}
         data-testid="transaction-search"
       >
-        <label htmlFor="transaction-search-input">Search transactions</label>
+        <label htmlFor="transaction-search-input" data-testid="transaction-search-label">
+          {effect(S.searchInput, "labelText", "Search transactions")}
+        </label>
         <input
           id="transaction-search-input"
           type="search"
@@ -343,7 +349,11 @@ export function TransactionsPage({ benchmarkEffects, onNavigate, accountId, sear
               Showing transactions {firstShown} to {lastShown} of {filteredRows.length}
             </p>
             {pageCount > 1 ? (
-              <nav aria-label="Pagination" className="pagination" data-testid="pagination">
+              <nav
+                aria-label={effect(S.pagination, "accessibleName", "Pagination")}
+                className="pagination"
+                data-testid={S.pagination.testId}
+              >
                 <ul>
                   {Array.from({ length: pageCount }, (_, index) => index + 1).map((pageNumber) => (
                     <li key={pageNumber}>
@@ -355,7 +365,7 @@ export function TransactionsPage({ benchmarkEffects, onNavigate, accountId, sear
                             : pageHref(pageNumber)
                         }
                         onNavigate={onNavigate}
-                        aria-current={pageNumber === page ? "page" : undefined}
+                        aria-current={pageNumber === currentPageMarked ? "page" : undefined}
                         data-testid={`pagination-page-${pageNumber}`}
                       >
                         Page {pageNumber}
