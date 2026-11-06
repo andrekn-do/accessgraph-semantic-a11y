@@ -62,7 +62,7 @@ Architecture, IDs and registry schema follow your Booking Scheduler and your imp
 
 ## Points for your decision
 
-1. **Finance-portal clean-app details added partly so evidence exists.** All are ordinary accessible patterns, but please confirm you are happy with them as normal functionality: the spending View switch is a custom segmented radio group (`fp-sem-012`); the review step shows "Total to pay" next to the Pay button (`fp-sem-031`); the amount stepper announces each change in a status message (`fp-sem-030`); the amount field has native `min`/`max` (`fp-sem-038`).
+1. **Finance-portal clean-app details added partly so evidence exists.** All are ordinary accessible patterns and the researcher accepted them as normal functionality; flag any you disagree with: the spending View switch is a custom segmented radio group (`fp-sem-012`); the review step shows "Total to pay" next to the Pay button (`fp-sem-031`); the amount stepper announces each change in a status message (`fp-sem-030`); the amount field has native `min`/`max` (`fp-sem-038`).
 2. **`cp-sem-013`** (Module 2 accordion header opens the Module 3 panel): after activation, Module 3's own header also reports `aria-expanded=true`, which is true because its panel is open. The single-fault check therefore scopes both modules after activation.
 3. **Commit granularity.** Finance-portal cases are one commit each (videos 001 to 003 share one). Course-portal cases were committed per type batch; each case still has its own test file.
 4. **New files outside `extension/`:** three narration references in `benchmarks/reference/ext-*/`, because `src/analysis/candidates/media_references.py` only reads that folder. They match only the new video paths and do not affect the Brightlane video.
