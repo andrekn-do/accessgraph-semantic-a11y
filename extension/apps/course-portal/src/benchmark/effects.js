@@ -30,6 +30,18 @@ export const COURSE_EFFECTS = Object.freeze([
   effect(S.languageOptionSpanishNamedPortuguese, T.enroll.languageOptionSpanish, "accessibleName", "Portuguese"),
   effect(S.outlineLesson2NamedLesson4, T.lesson.outlineLesson2, "accessibleName", "Lesson 4: Correlation"),
   effect(S.carouselTab2NamedStatistics, T.catalog.carouselTab2, "accessibleName", "Slide 2 of 3: Statistics for Research"),
+  effect(S.studyHoursChartAltTrendReversed, T.lesson.studyHoursChart, "alt", "Weekly study hours fall from 8 to 2 over six weeks."),
+  effect(S.instructorPortraitAltDanielWeber, T.course.portrait, "alt", "Portrait of Daniel Weber"),
+  effect(S.statisticsBannerAltDataAnalysis, T.statistics.banner, "alt", "Data Analysis Basics course banner"),
+  effect(S.processDiagramAltReversed, T.lesson.processDiagram, "alt", "Process: Analyze, then Clean, then Collect."),
+  effect(S.helpScreenshotAltGradebook, T.help.screenshot, "alt", "Screenshot of the gradebook"),
+  effect(S.statisticsPageTitleDataAnalysis, T.page.statistics, "title", "Data Analysis Basics | Halden Academy"),
+  effect(S.lesson2PageKeepsPreviousTitle, T.page.lesson2, "declaresTitle", false),
+  effect(S.springTermTitleAutumn, T.grades.termSpring, "title", "Grades - Autumn term | Halden Academy"),
+  effect(S.helpPageTitleNotFound, T.page.help, "title", "Page not found | Halden Academy"),
+  effect(S.courseSearchLandmarkNewsletter, T.catalog.search, "accessibleName", "Newsletter sign-up"),
+  effect(S.enrollFormLandmarkPayment, T.enroll.form, "accessibleName", "Payment details"),
+  effect(S.videoRegionNamedCourseReviews, T.lesson.videoRegion, "accessibleName", "Course reviews"),
 ]);
 
 export function resolveCourseEffects(

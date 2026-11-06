@@ -14,6 +14,18 @@ export const COURSE_BENCHMARK_SEEDS = Object.freeze({
   languageOptionSpanishNamedPortuguese: "cp-sem-015",
   outlineLesson2NamedLesson4: "cp-sem-016",
   carouselTab2NamedStatistics: "cp-sem-017",
+  studyHoursChartAltTrendReversed: "cp-sem-018",
+  instructorPortraitAltDanielWeber: "cp-sem-019",
+  statisticsBannerAltDataAnalysis: "cp-sem-020",
+  processDiagramAltReversed: "cp-sem-021",
+  helpScreenshotAltGradebook: "cp-sem-022",
+  statisticsPageTitleDataAnalysis: "cp-sem-023",
+  lesson2PageKeepsPreviousTitle: "cp-sem-024",
+  springTermTitleAutumn: "cp-sem-025",
+  helpPageTitleNotFound: "cp-sem-026",
+  courseSearchLandmarkNewsletter: "cp-sem-027",
+  enrollFormLandmarkPayment: "cp-sem-028",
+  videoRegionNamedCourseReviews: "cp-sem-029",
 });
 
 export const COURSE_BENCHMARK_SEED_IDS = Object.freeze(

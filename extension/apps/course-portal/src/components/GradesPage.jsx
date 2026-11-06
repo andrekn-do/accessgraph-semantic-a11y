@@ -61,6 +61,7 @@ export function GradesPage({ term, onTermChange }) {
         aria-labelledby={`term-tab-${term}`}
         className="gradebook-panel"
       >
+        <h2>{GRADEBOOK[term].label} grades</h2>
         <Gradebook term={term} />
       </div>
       <LiveSessions />

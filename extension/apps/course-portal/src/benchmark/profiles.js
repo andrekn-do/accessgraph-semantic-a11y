@@ -26,6 +26,18 @@ export const COURSE_PROFILES = Object.freeze({
   "course-portal-cp-sem-015": Object.freeze([S.languageOptionSpanishNamedPortuguese]),
   "course-portal-cp-sem-016": Object.freeze([S.outlineLesson2NamedLesson4]),
   "course-portal-cp-sem-017": Object.freeze([S.carouselTab2NamedStatistics]),
+  "course-portal-cp-sem-018": Object.freeze([S.studyHoursChartAltTrendReversed]),
+  "course-portal-cp-sem-019": Object.freeze([S.instructorPortraitAltDanielWeber]),
+  "course-portal-cp-sem-020": Object.freeze([S.statisticsBannerAltDataAnalysis]),
+  "course-portal-cp-sem-021": Object.freeze([S.processDiagramAltReversed]),
+  "course-portal-cp-sem-022": Object.freeze([S.helpScreenshotAltGradebook]),
+  "course-portal-cp-sem-023": Object.freeze([S.statisticsPageTitleDataAnalysis]),
+  "course-portal-cp-sem-024": Object.freeze([S.lesson2PageKeepsPreviousTitle]),
+  "course-portal-cp-sem-025": Object.freeze([S.springTermTitleAutumn]),
+  "course-portal-cp-sem-026": Object.freeze([S.helpPageTitleNotFound]),
+  "course-portal-cp-sem-027": Object.freeze([S.courseSearchLandmarkNewsletter]),
+  "course-portal-cp-sem-028": Object.freeze([S.enrollFormLandmarkPayment]),
+  "course-portal-cp-sem-029": Object.freeze([S.videoRegionNamedCourseReviews]),
 });
 
 export function resolveCourseProfile(
