@@ -67,6 +67,8 @@ export const FINANCE_SUBJECTS = Object.freeze({
     languageDeutsch: subject("finance.profile.languageDeutsch", "letters-language-de-label", "Deutsch autonym in the letters language picker."),
     displayLanguage: subject("finance.profile.displayLanguage", "display-language-form", "Display language preference form."),
     newPassword: subject("finance.profile.newPassword", "new-password", "New password field."),
+    sendCodeSms: subject("finance.profile.sendCodeSms", "send-code-sms", "Send code by SMS button in two-step verification."),
+    paperlessSwitch: subject("finance.profile.paperlessSwitch", "paperless-switch", "Paperless statements switch."),
     oneTimeCode: subject("finance.profile.oneTimeCode", "one-time-code", "Two-step verification one-time code field."),
   }),
   help: Object.freeze({

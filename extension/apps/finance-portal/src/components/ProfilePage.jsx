@@ -42,7 +42,15 @@ const TEXT = {
     strengthLevels: ["not entered", "weak", "fair", "strong"],
     changePassword: "Change password",
     twoStepHeading: "Two-step verification",
-    twoStepIntro: "We sent a 6-digit code by SMS to your phone number ending 0134.",
+    twoStepIntro: "We send a 6-digit code to your phone number ending 21.",
+    sendCode: "Send code by SMS",
+    codeSentSms: "Code sent by SMS to the phone ending 21.",
+    codeSentEmail: "Code sent to your email address.",
+    deliveryHeading: "Statement delivery",
+    paperless: "Paperless statements",
+    marketing: "Marketing emails",
+    settingOn: (name) => `${name} on`,
+    settingOff: (name) => `${name} off`,
     oneTimeCode: "One-time code",
     oneTimeCodeHint: "Enter the 6 digits from the SMS.",
     verify: "Verify code",
@@ -72,7 +80,15 @@ const TEXT = {
     strengthLevels: ["nicht eingegeben", "schwach", "mittel", "stark"],
     changePassword: "Passwort ändern",
     twoStepHeading: "Zwei-Schritt-Verifizierung",
-    twoStepIntro: "Wir haben einen 6-stelligen Code per SMS an Ihre Telefonnummer mit der Endung 0134 gesendet.",
+    twoStepIntro: "Wir senden einen 6-stelligen Code an Ihre Telefonnummer mit der Endung 21.",
+    sendCode: "Code per SMS senden",
+    codeSentSms: "Code per SMS an das Telefon mit der Endung 21 gesendet.",
+    codeSentEmail: "Code an Ihre E-Mail-Adresse gesendet.",
+    deliveryHeading: "Zustellung von Kontoauszügen",
+    paperless: "Papierlose Kontoauszüge",
+    marketing: "Werbe-E-Mails",
+    settingOn: (name) => `${name} an`,
+    settingOff: (name) => `${name} aus`,
     oneTimeCode: "Einmalcode",
     oneTimeCodeHint: "Geben Sie die 6 Ziffern aus der SMS ein.",
     verify: "Code bestätigen",
@@ -104,6 +120,10 @@ export function ProfilePage({ benchmarkEffects, displayLanguage, onSaveDisplayLa
   const effect = (subject, property, cleanValue) =>
     getFinanceEffect(benchmarkEffects, subject.id, property, cleanValue);
   const [passwordErrors, setPasswordErrors] = useState({});
+  const [codeStatus, setCodeStatus] = useState("");
+  const [paperless, setPaperless] = useState(false);
+  const [marketing, setMarketing] = useState(false);
+  const [deliveryStatus, setDeliveryStatus] = useState("");
   const [passwordStatus, setPasswordStatus] = useState("");
   const strength = passwordStrength(newPassword);
 
@@ -272,6 +292,18 @@ export function ProfilePage({ benchmarkEffects, displayLanguage, onSaveDisplayLa
       <section aria-labelledby="two-step-heading">
         <h2 id="two-step-heading">{t.twoStepHeading}</h2>
         <p>{t.twoStepIntro}</p>
+        <button
+          type="button"
+          onClick={() =>
+            setCodeStatus(
+              effect(S.sendCodeSms, "deliveryChannel", "sms") === "email" ? t.codeSentEmail : t.codeSentSms,
+            )
+          }
+          data-testid={S.sendCodeSms.testId}
+        >
+          {t.sendCode}
+        </button>
+        <p role="status" data-testid="code-status">{codeStatus}</p>
         <form onSubmit={(event) => event.preventDefault()} data-testid="two-step-form">
           <div className="field">
             <label htmlFor="one-time-code">{t.oneTimeCode}</label>
@@ -292,6 +324,33 @@ export function ProfilePage({ benchmarkEffects, displayLanguage, onSaveDisplayLa
           <button type="submit">{t.verify}</button>
         </form>
       </section>
+
+      <section aria-labelledby="delivery-heading">
+        <h2 id="delivery-heading">{t.deliveryHeading}</h2>
+        <button
+          type="button"
+          role="switch"
+          aria-checked={paperless}
+          onClick={() => {
+            const target = effect(S.paperlessSwitch, "toggledSetting", "paperless");
+            if (target === "marketing") {
+              setMarketing(true);
+              setDeliveryStatus(t.settingOn(t.marketing));
+              return;
+            }
+            setDeliveryStatus(paperless ? t.settingOff(t.paperless) : t.settingOn(t.paperless));
+            setPaperless(!paperless);
+          }}
+          data-testid={S.paperlessSwitch.testId}
+        >
+          {t.paperless}
+        </button>
+        <p className="hint" data-testid="marketing-setting">
+          {marketing ? t.settingOn(t.marketing) : t.settingOff(t.marketing)}
+        </p>
+        <p role="status" data-testid="delivery-status">{deliveryStatus}</p>
+      </section>
+
     </div>
   );
 }
