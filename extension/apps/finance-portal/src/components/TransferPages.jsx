@@ -88,6 +88,7 @@ export function TransferPage({ benchmarkEffects, draft, onDraftChange, onValid }
   const [submitted, setSubmitted] = useState(false);
   const summaryRef = useRef(null);
   const [focusSummary, setFocusSummary] = useState(0);
+  const [amountStatus, setAmountStatus] = useState("");
 
   const effect = (subject, property, cleanValue) =>
     getFinanceEffect(benchmarkEffects, subject.id, property, cleanValue);
@@ -125,6 +126,8 @@ export function TransferPage({ benchmarkEffects, draft, onDraftChange, onValid }
     const current = parseAmount(draft.amount) ?? 0;
     const nextValue = Math.max(0, current + delta);
     update("amount", Number.isInteger(nextValue) ? String(nextValue) : nextValue.toFixed(2));
+    // The stepper buttons keep focus, so the new value is announced in a status message.
+    setAmountStatus(`Amount changed from ${formatEuros(current)} to ${formatEuros(nextValue)} euros.`);
   }
 
   function handleSubmit(event) {
@@ -315,6 +318,7 @@ export function TransferPage({ benchmarkEffects, draft, onDraftChange, onValid }
               Increase amount by 10 euros
             </button>
           </div>
+          <p role="status" className="hint" data-testid="amount-status">{amountStatus}</p>
         </div>
 
         <fieldset className="field radios">

@@ -182,6 +182,12 @@ export const FINANCE_EFFECTS = Object.freeze([
     property: "text",
     value: "Pay 50.00 euros",
   }),
+  Object.freeze({
+    seedId: FINANCE_BENCHMARK_SEEDS.increaseAmountDecreases,
+    subjectId: FINANCE_SUBJECTS.transfer.increaseAmount.id,
+    property: "stepDelta",
+    value: -10,
+  }),
 ]);
 
 export function resolveFinanceEffects(
