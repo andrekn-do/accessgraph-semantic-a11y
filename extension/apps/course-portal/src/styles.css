@@ -294,7 +294,7 @@ select:focus-visible,
   padding: 2px 4px;
 }
 
-.outline [role="treeitem"][aria-selected="true"] {
+.outline .current-lesson {
   font-weight: 700;
 }
 
@@ -385,8 +385,12 @@ select:focus-visible,
   background: #e3ebfa;
 }
 
-.listbox-field [role="option"][aria-selected="true"] {
+.listbox-field .chosen-option {
   font-weight: 700;
+}
+
+.listbox-field .chosen-option::after {
+  content: " \2713";
 }
 
 .status-region:empty {

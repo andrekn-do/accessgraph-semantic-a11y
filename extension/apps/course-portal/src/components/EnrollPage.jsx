@@ -241,6 +241,9 @@ function LanguageListbox({ value, onChange }) {
     de: useCourseEffect(OPTION_SUBJECTS.de, "accessibleName", undefined),
   };
   const selected = COURSE_LANGUAGES.find((item) => item.code === value) ?? COURSE_LANGUAGES[0];
+  const selectionFollowsChoice = useCourseEffect(E.languageListbox, "selectionFollowsChoice", true);
+  const initialValue = useRef(value);
+  const ariaSelectedCode = selectionFollowsChoice ? value : initialValue.current;
 
   function openList() {
     setActiveCode(value);
@@ -298,6 +301,7 @@ function LanguageListbox({ value, onChange }) {
         aria-activedescendant={open ? `course-language-${activeCode}` : undefined}
         tabIndex={-1}
         hidden={!open}
+        data-testid={E.languageListbox.testId}
         onKeyDown={handleKeyDown}
       >
         {COURSE_LANGUAGES.map((item) => (
@@ -305,10 +309,12 @@ function LanguageListbox({ value, onChange }) {
             key={item.code}
             id={`course-language-${item.code}`}
             role="option"
-            aria-selected={item.code === value}
+            aria-selected={item.code === ariaSelectedCode}
             aria-label={optionNames[item.code]}
             data-testid={OPTION_SUBJECTS[item.code].testId}
-            className={item.code === activeCode ? "active-option" : undefined}
+            className={[item.code === activeCode ? "active-option" : "", item.code === value ? "chosen-option" : ""]
+              .filter(Boolean)
+              .join(" ") || undefined}
             onClick={() => choose(item.code)}
           >
             {item.label}

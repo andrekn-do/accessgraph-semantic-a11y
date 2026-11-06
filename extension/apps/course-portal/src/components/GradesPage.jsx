@@ -75,10 +75,12 @@ function Gradebook({ term }) {
   const scoreHeaderId = useCourseEffect(G.scoreHeader, "id", "grade-col-score");
   const weightHeaderId = useCourseEffect(G.weightHeader, "id", "grade-col-weight");
   const totalRowHeaderId = useCourseEffect(G.totalRow, "rowHeaderId", "grade-row-total");
+  const finalRowHeaderId = useCourseEffect(G.finalExamRow, "rowHeaderId", "grade-row-final");
   const headerIdFor = { score: scoreHeaderId, weight: weightHeaderId, due: "grade-col-due", status: "grade-col-status" };
 
   function cellHeaders(rowKey, columnKey) {
-    const clean = [`grade-row-${rowKey}`, `grade-col-${columnKey}`];
+    const rowHeaderId = rowKey === "final" ? finalRowHeaderId : `grade-row-${rowKey}`;
+    const clean = [rowHeaderId, `grade-col-${columnKey}`];
     const subject = CELL_SUBJECTS[`${rowKey}:${columnKey}`];
     return (subject ? getCourseEffect(effects, subject, "headerIds", clean) : clean).join(" ");
   }
@@ -103,7 +105,7 @@ function Gradebook({ term }) {
       </thead>
       <tbody>
         {book.rows.map((row) => (
-          <tr key={row.key}>
+          <tr key={row.key} data-testid={`gradebook-row-${row.key}`}>
             <th id={`grade-row-${row.key}`} scope="row">{row.label}</th>
             {COLUMNS.map((column) => (
               <td
@@ -137,6 +139,7 @@ function Gradebook({ term }) {
 
 function LiveSessions() {
   const effects = useContext(CourseEffectsContext);
+  const sessionsHeading = useCourseEffect(G.sessionsHeading, "text", "Live sessions");
   function cellHeaders(rowKey, columnKey) {
     const clean = [`sessions-row-${rowKey}`, `sessions-col-${columnKey}`];
     const subject = CELL_SUBJECTS[`${rowKey}:${columnKey}`];
@@ -144,7 +147,7 @@ function LiveSessions() {
   }
   return (
     <section aria-labelledby="sessions-heading" className="sessions">
-      <h2 id="sessions-heading">Live sessions</h2>
+      <h2 id="sessions-heading" data-testid={G.sessionsHeading.testId}>{sessionsHeading}</h2>
       <table className="data-table" data-testid="sessions-table">
         <caption>Weekly live sessions for Data Analysis Basics</caption>
         <thead>

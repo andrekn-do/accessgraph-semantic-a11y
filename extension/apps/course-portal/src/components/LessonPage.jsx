@@ -143,6 +143,7 @@ function SyllabusAccordion() {
 
 function CourseOutline({ currentLesson, onNavigate }) {
   const itemRefs = useRef([]);
+  const selectedLesson = useCourseEffect(L.outline, "selectedLesson", currentLesson);
   const names = [
     useCourseEffect(OUTLINE_SUBJECTS[0], "accessibleName", undefined),
     useCourseEffect(OUTLINE_SUBJECTS[1], "accessibleName", undefined),
@@ -164,7 +165,7 @@ function CourseOutline({ currentLesson, onNavigate }) {
   return (
     <section aria-labelledby="outline-heading" className="outline">
       <h2 id="outline-heading">Course outline</h2>
-      <ul role="tree" aria-labelledby="outline-heading">
+      <ul role="tree" aria-labelledby="outline-heading" data-testid={L.outline.testId}>
         {LESSONS.map((lesson, index) => (
           <li
             key={lesson.number}
@@ -172,7 +173,8 @@ function CourseOutline({ currentLesson, onNavigate }) {
               itemRefs.current[index] = node;
             }}
             role="treeitem"
-            aria-selected={lesson.number === currentLesson}
+            aria-selected={lesson.number === selectedLesson}
+            className={lesson.number === currentLesson ? "current-lesson" : undefined}
             aria-label={names[index]}
             tabIndex={lesson.number === currentLesson ? 0 : -1}
             data-testid={OUTLINE_SUBJECTS[index].testId}

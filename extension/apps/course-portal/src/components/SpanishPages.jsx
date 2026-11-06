@@ -61,6 +61,7 @@ export function SpanishCoursePage({ onNavigate }) {
 }
 
 export function SpanishIntroPage({ onNavigate }) {
+  const sayingLang = useCourseEffect(T.introEnglishSaying, "lang", "en");
   return (
     <>
       <h1 tabIndex={-1}>Introducción al curso</h1>
@@ -71,6 +72,10 @@ export function SpanishIntroPage({ onNavigate }) {
       <p>
         Cada semana hay una clase en directo y ejercicios cortos. Si tienes preguntas, escribe a tu profesora, Carmen
         Ruiz.
+      </p>
+      <p>
+        Como dice un refrán inglés, <q lang={sayingLang} data-testid={T.introEnglishSaying.testId}>Practice makes perfect</q>:
+        practica un poco cada día.
       </p>
       <p>
         <AppLink to="/course/spanish" onNavigate={onNavigate}>Volver a la página del curso</AppLink>

@@ -122,6 +122,7 @@ function SortMenu({ sortLabel, onSort }) {
   const newestKey = useCourseEffect(C.sortNewest, "sortKey", "newest");
   const ratingKey = useCourseEffect(C.sortRating, "sortKey", "rating");
   const titleKey = useCourseEffect(C.sortTitle, "sortKey", "title");
+  const ariaExpanded = useCourseEffect(C.sortButton, "ariaExpanded", open);
   const resolvedKeys = { newest: newestKey, rating: ratingKey, title: titleKey };
 
   function openMenu() {
@@ -164,7 +165,7 @@ function SortMenu({ sortLabel, onSort }) {
         id="sort-menu-button"
         data-testid={C.sortButton.testId}
         aria-haspopup="menu"
-        aria-expanded={open}
+        aria-expanded={ariaExpanded}
         aria-controls="sort-menu"
         onClick={() => (open ? closeMenu() : openMenu())}
       >
