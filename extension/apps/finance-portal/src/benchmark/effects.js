@@ -200,6 +200,12 @@ export const FINANCE_EFFECTS = Object.freeze([
     property: "text",
     value: "Spending by category",
   }),
+  Object.freeze({
+    seedId: FINANCE_BENCHMARK_SEEDS.searchResultsHeadingEmptyState,
+    subjectId: FINANCE_SUBJECTS.transactions.searchResultsHeading.id,
+    property: "text",
+    value: "No transactions found",
+  }),
 ]);
 
 export function resolveFinanceEffects(
