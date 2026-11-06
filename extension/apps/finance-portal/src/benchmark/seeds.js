@@ -35,6 +35,7 @@ export const FINANCE_BENCHMARK_SEEDS = Object.freeze({
   amountAutocompleteCurrency: "fp-sem-044",
   newPasswordAutocompleteCurrent: "fp-sem-045",
   oneTimeCodeAutocompleteTel: "fp-sem-046",
+  viewSwitchCheckedStaysMonthly: "fp-sem-047",
 });
 
 export const FINANCE_BENCHMARK_SEED_IDS = Object.freeze(

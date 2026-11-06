@@ -348,7 +348,7 @@ input[aria-invalid="true"] {
   border-radius: 0;
 }
 
-.segmented [role="radio"][aria-checked="true"] {
+.segmented .is-selected {
   background: var(--brand);
   color: #fff;
 }

@@ -40,6 +40,11 @@ export function AccountsPage({ benchmarkEffects, onNavigate }) {
   // The view shown for each selected option; clean behavior shows the selected view.
   const yearlyResultView = effect(S.viewYearly, "resultView", "yearly");
   const shownView = view === "yearly" ? yearlyResultView : view;
+  // Which option is exposed as checked. Clean: the current selection.
+  const checkedView =
+    effect(S.viewSwitch, "ariaCheckedSource", "currentSelection") === "initialSelection"
+      ? "monthly"
+      : view;
   const spending = SPENDING_VIEWS[shownView];
   const spendingAlt = shownView === "monthly"
     ? effect(S.spendingChart, "alt", spending.alt)
@@ -103,13 +108,19 @@ export function AccountsPage({ benchmarkEffects, onNavigate }) {
         <div className="view-switch">
           <span id="view-switch-label">View</span>
           {/* Segmented control: a custom radio group with roving focus. */}
-          <div role="radiogroup" aria-labelledby="view-switch-label" className="segmented">
+          <div
+            role="radiogroup"
+            aria-labelledby="view-switch-label"
+            className="segmented"
+            data-testid={S.viewSwitch.testId}
+          >
             {VIEW_OPTIONS.map(([value, label], index) => (
               <button
                 key={value}
                 type="button"
                 role="radio"
-                aria-checked={view === value}
+                aria-checked={checkedView === value}
+                className={view === value ? "is-selected" : undefined}
                 tabIndex={view === value ? 0 : -1}
                 aria-controls="spending-chart"
                 onClick={() => setView(value)}

@@ -242,6 +242,12 @@ export const FINANCE_EFFECTS = Object.freeze([
     property: "autocomplete",
     value: "tel",
   }),
+  Object.freeze({
+    seedId: FINANCE_BENCHMARK_SEEDS.viewSwitchCheckedStaysMonthly,
+    subjectId: FINANCE_SUBJECTS.accounts.viewSwitch.id,
+    property: "ariaCheckedSource",
+    value: "initialSelection",
+  }),
 ]);
 
 export function resolveFinanceEffects(

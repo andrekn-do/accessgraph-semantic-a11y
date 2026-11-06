@@ -23,6 +23,7 @@ export const FINANCE_SUBJECTS = Object.freeze({
     spendingHeading: subject("finance.accounts.spendingHeading", "spending-heading", "Spending by category section heading."),
     incomeHeading: subject("finance.accounts.incomeHeading", "income-heading", "Income by month section heading."),
     spendingChart: subject("finance.accounts.spendingChart", "spending-chart-image", "Spending by category pie chart image."),
+    viewSwitch: subject("finance.accounts.viewSwitch", "view-switch", "Spending chart View segmented control (radio group)."),
     viewYearly: subject("finance.accounts.viewYearly", "view-yearly", "Yearly option of the spending chart view radio group."),
     savingsProgress: subject("finance.accounts.savingsProgress", "savings-goal-progress", "Savings goal progress bar."),
     freezeCard: subject("finance.accounts.freezeCard", "freeze-card", "Freeze card button."),
