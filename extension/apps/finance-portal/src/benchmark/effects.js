@@ -32,6 +32,12 @@ export const FINANCE_EFFECTS = Object.freeze([
     property: "headerIds",
     value: "h-savings h-jan h-feb-out",
   }),
+  Object.freeze({
+    seedId: FINANCE_BENCHMARK_SEEDS.everydayMarchInHeadersMoneyOut,
+    subjectId: FINANCE_SUBJECTS.statements.everydayMarchIn.id,
+    property: "headerIds",
+    value: "h-everyday h-mar h-mar-out",
+  }),
 ]);
 
 export function resolveFinanceEffects(

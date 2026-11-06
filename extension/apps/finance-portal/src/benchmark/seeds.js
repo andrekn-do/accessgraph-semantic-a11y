@@ -3,6 +3,7 @@ export const FINANCE_BENCHMARK_SEEDS = Object.freeze({
   tutorialCaptionWrongButton: "fp-sem-002",
   tutorialCaptionStepOrderInverted: "fp-sem-003",
   savingsFebruaryOutHeadersJanuary: "fp-sem-004",
+  everydayMarchInHeadersMoneyOut: "fp-sem-005",
 });
 
 export const FINANCE_BENCHMARK_SEED_IDS = Object.freeze(
