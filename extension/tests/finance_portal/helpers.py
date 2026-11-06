@@ -162,6 +162,30 @@ def score(run_dir: Path, case_id: str, label: str) -> tuple[int, int]:
   return counts["recovered_seeds"], counts["matched_candidates"]
 
 
+def score_counterfactual(run_dir: Path, case_id: str, label: str, scratch: Path, mutate) -> tuple[int, int]:
+  """Score with a copy of the registry in which `mutate(variant)` alters this case's expectation."""
+  import shutil
+
+  root = scratch / f"registry-{label}"
+  shutil.copytree(REGISTRY.parent, root)
+  family = root / "families" / f"{registry_variant(case_id)['candidate_type']}.json"
+  data = json.loads(family.read_text(encoding="utf-8"))
+  for variant in data["variants"]:
+    if variant["variant_id"] == case_id:
+      mutate(variant)
+  family.write_text(json.dumps(data), encoding="utf-8")
+  result = score_seeded_experiment(
+    SeededScorerOptions(
+      run_dir=run_dir,
+      config_id=profile_for(case_id),
+      registry_path=root / REGISTRY.name,
+      score_run_id=f"{case_id}-{label}",
+    )
+  )
+  counts = result.summary["counts"]
+  return counts["recovered_seeds"], counts["matched_candidates"]
+
+
 def check_single_fault(clean_dir: Path, seeded_dir: Path, state: str, *, scope=(), allow=(), selectors=()):
   from extension.tools.check_case import check_pair
 

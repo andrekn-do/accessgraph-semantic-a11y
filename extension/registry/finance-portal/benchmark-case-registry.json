@@ -3,6 +3,7 @@
   "schema_version": "benchmark-case-registry-v1",
   "benchmark_generation": "controlled-local-spas-extension",
   "family_files": [
+    "families/table-header-association-mismatch.json",
     "families/video-captions-inaccurate.json"
   ],
   "explicit_seeded_configurations": [],

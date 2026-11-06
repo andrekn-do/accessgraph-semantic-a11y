@@ -26,6 +26,12 @@ export const FINANCE_EFFECTS = Object.freeze([
     property: "trackSrc",
     value: "/media/transfer-tutorial.en.rev-c.vtt",
   }),
+  Object.freeze({
+    seedId: FINANCE_BENCHMARK_SEEDS.savingsFebruaryOutHeadersJanuary,
+    subjectId: FINANCE_SUBJECTS.statements.savingsFebruaryOut.id,
+    property: "headerIds",
+    value: "h-savings h-jan h-feb-out",
+  }),
 ]);
 
 export function resolveFinanceEffects(
