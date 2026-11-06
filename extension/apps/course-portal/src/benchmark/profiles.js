@@ -1,0 +1,46 @@
+import {
+  COURSE_BENCHMARK_SEEDS,
+  COURSE_BENCHMARK_SEED_IDS,
+  resolveCourseSeedIds,
+} from "./seeds.js";
+
+export const COURSE_PROFILE_GLOBAL = "__ACCESSGRAPH_COURSE_PORTAL_PROFILE__";
+export const COURSE_CLEAN_PROFILE = "course-portal-clean";
+
+const S = COURSE_BENCHMARK_SEEDS;
+
+export const COURSE_PROFILES = Object.freeze({
+  [COURSE_CLEAN_PROFILE]: Object.freeze([]),
+});
+
+export function resolveCourseProfile(
+  profileId = getConfiguredCourseProfileId(),
+  profiles = COURSE_PROFILES,
+  knownSeedIds = COURSE_BENCHMARK_SEED_IDS,
+) {
+  if (profileId === null || profileId === undefined || profileId === "") {
+    return Object.freeze([]);
+  }
+
+  if (
+    typeof profileId !== "string" ||
+    !Object.prototype.hasOwnProperty.call(profiles, profileId)
+  ) {
+    throw new Error(`Unknown course portal benchmark profile: ${String(profileId)}`);
+  }
+
+  return resolveCourseSeedIds(profiles[profileId], knownSeedIds);
+}
+
+export function getConfiguredCourseProfileId() {
+  if (
+    typeof window === "undefined" ||
+    typeof window[COURSE_PROFILE_GLOBAL] !== "string"
+  ) {
+    return "";
+  }
+
+  return window[COURSE_PROFILE_GLOBAL];
+}
+
+void S;

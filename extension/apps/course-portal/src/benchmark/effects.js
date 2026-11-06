@@ -1,0 +1,93 @@
+import { createContext, useContext } from "react";
+import {
+  COURSE_BENCHMARK_SEEDS,
+  COURSE_BENCHMARK_SEED_IDS,
+  resolveCourseSeedIds,
+} from "./seeds.js";
+import { COURSE_SUBJECT_LIST, COURSE_SUBJECTS } from "./subjects.js";
+
+const S = COURSE_BENCHMARK_SEEDS;
+const T = COURSE_SUBJECTS;
+
+function effect(seedId, subject, property, value) {
+  return Object.freeze({ seedId, subjectId: subject.id, property, value });
+}
+
+export const COURSE_EFFECTS = Object.freeze([
+]);
+
+export function resolveCourseEffects(
+  seedIds,
+  effects = COURSE_EFFECTS,
+  subjects = COURSE_SUBJECT_LIST,
+  knownSeedIds = COURSE_BENCHMARK_SEED_IDS,
+) {
+  const activeSeedIds = resolveCourseSeedIds(seedIds, knownSeedIds);
+  const knownSeeds = new Set(knownSeedIds);
+  const knownSubjects = new Set(subjects.map((item) => item.id));
+
+  effects.forEach((item, index) => validateEffect(item, index, knownSeeds, knownSubjects));
+
+  const activeSeeds = new Set(activeSeedIds);
+  const resolvedEffects = {};
+  const claimedProperties = new Set();
+
+  for (const item of effects) {
+    if (!activeSeeds.has(item.seedId)) {
+      continue;
+    }
+
+    const claimKey = `${item.subjectId}\u0000${item.property}`;
+    if (claimedProperties.has(claimKey)) {
+      throw new Error(`Duplicate course portal effect for ${item.subjectId}.${item.property}`);
+    }
+
+    claimedProperties.add(claimKey);
+    resolvedEffects[item.subjectId] ??= {};
+    resolvedEffects[item.subjectId][item.property] = item.value;
+  }
+
+  for (const subjectEffects of Object.values(resolvedEffects)) {
+    Object.freeze(subjectEffects);
+  }
+
+  return Object.freeze(resolvedEffects);
+}
+
+export function getCourseEffect(resolvedEffects, subject, property, cleanValue = undefined) {
+  const subjectEffects = resolvedEffects?.[subject.id];
+  if (!subjectEffects || !Object.prototype.hasOwnProperty.call(subjectEffects, property)) {
+    return cleanValue;
+  }
+  return subjectEffects[property];
+}
+
+export const CourseEffectsContext = createContext(Object.freeze({}));
+
+export function useCourseEffect(subject, property, cleanValue = undefined) {
+  return getCourseEffect(useContext(CourseEffectsContext), subject, property, cleanValue);
+}
+
+function validateEffect(item, index, knownSeeds, knownSubjects) {
+  if (!item || typeof item !== "object") {
+    throw new Error(`Course portal effect at index ${index} must be an object.`);
+  }
+  for (const field of ["seedId", "subjectId", "property"]) {
+    if (typeof item[field] !== "string" || item[field].length === 0) {
+      throw new Error(`Course portal effect at index ${index} has invalid ${field}.`);
+    }
+  }
+  if (item.value === undefined) {
+    throw new Error(`Course portal effect at index ${index} has undefined value.`);
+  }
+  if (!knownSeeds.has(item.seedId)) {
+    throw new Error(`Unknown course portal benchmark seed: ${item.seedId}`);
+  }
+  if (!knownSubjects.has(item.subjectId)) {
+    throw new Error(`Unknown course portal subject: ${item.subjectId}`);
+  }
+}
+
+void S;
+void T;
+void effect;
