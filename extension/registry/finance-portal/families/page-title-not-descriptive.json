@@ -207,6 +207,75 @@
         }
       ],
       "validation_approach": "Reach /no-such-page (open the unknown URL /no-such-page) for clean and finance-portal-fp-sem-018, build page-title candidates and require the seeded title together with the unchanged h1 'Page not found'."
+    },
+    {
+      "variant_id": "fp-sem-019",
+      "candidate_type": "page-title-not-descriptive",
+      "app": "finance-portal",
+      "profile": "finance-portal-fp-sem-019",
+      "workflow_state": "FP-S003 /transfer Send a transfer",
+      "baseline_behavior": "The transfer page is titled 'Send a transfer | Fennick Bank'; every route has a page-specific title.",
+      "seeded_behavior": "Keep the transfer form unchanged, but title the page only 'Fennick Bank'.",
+      "expected_candidate": {
+        "candidate_type": "page-title-not-descriptive",
+        "selection_reason": "page_title_with_route_and_content_context",
+        "type": "page-title-not-descriptive",
+        "title": "Fennick Bank"
+      },
+      "risk_subjectivity": "low",
+      "expected_human_judgment": "violation",
+      "graph_context_needed": "not_required",
+      "expected_state": {
+        "benchmark_state_ids": [
+          "FP-S003"
+        ],
+        "routes": [
+          "/transfer"
+        ]
+      },
+      "mutation_targets": [
+        {
+          "subject": "finance.page.transfer",
+          "mutation_property": "document_title"
+        }
+      ],
+      "expected_evidence": {
+        "bucket": "page",
+        "primary_evidence_key": "page",
+        "attributes": {
+          "title": "Fennick Bank"
+        },
+        "candidate_evidence": {
+          "primary": {
+            "page": {
+              "title": "Fennick Bank"
+            }
+          },
+          "supporting": {
+            "route": "/transfer",
+            "headings": [
+              {
+                "level": 1,
+                "text": "Send a transfer"
+              }
+            ]
+          }
+        },
+        "context": {
+          "route": "/transfer",
+          "interaction": "open Transfer",
+          "clean_title": "Send a transfer | Fennick Bank",
+          "visible_h1": "Send a transfer",
+          "purpose_evidence": "All other pages name their purpose; this title gives no page purpose."
+        }
+      },
+      "wcag_wai_basis": [
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/page-titled",
+          "criterion": "2.4.2 Page Titled"
+        }
+      ],
+      "validation_approach": "Reach /transfer (open Transfer) for clean and finance-portal-fp-sem-019, build page-title candidates and require the seeded title together with the unchanged h1 'Send a transfer'."
     }
   ]
 }

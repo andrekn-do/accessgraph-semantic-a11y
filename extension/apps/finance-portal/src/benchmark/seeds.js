@@ -15,6 +15,7 @@ export const FINANCE_BENCHMARK_SEEDS = Object.freeze({
   transferSentTitleFailed: "fp-sem-016",
   everydayTransactionsTitleSavings: "fp-sem-017",
   notFoundTitleAccountsOverview: "fp-sem-018",
+  transferTitleSiteNameOnly: "fp-sem-019",
 });
 
 export const FINANCE_BENCHMARK_SEED_IDS = Object.freeze(

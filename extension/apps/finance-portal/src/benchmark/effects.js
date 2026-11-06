@@ -104,6 +104,12 @@ export const FINANCE_EFFECTS = Object.freeze([
     property: "title",
     value: "Accounts overview | Fennick Bank",
   }),
+  Object.freeze({
+    seedId: FINANCE_BENCHMARK_SEEDS.transferTitleSiteNameOnly,
+    subjectId: FINANCE_SUBJECTS.page.transfer.id,
+    property: "title",
+    value: "Fennick Bank",
+  }),
 ]);
 
 export function resolveFinanceEffects(
