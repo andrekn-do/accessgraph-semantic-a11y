@@ -236,6 +236,12 @@ export const FINANCE_EFFECTS = Object.freeze([
     property: "autocomplete",
     value: "current-password",
   }),
+  Object.freeze({
+    seedId: FINANCE_BENCHMARK_SEEDS.oneTimeCodeAutocompleteTel,
+    subjectId: FINANCE_SUBJECTS.profile.oneTimeCode.id,
+    property: "autocomplete",
+    value: "tel",
+  }),
 ]);
 
 export function resolveFinanceEffects(
