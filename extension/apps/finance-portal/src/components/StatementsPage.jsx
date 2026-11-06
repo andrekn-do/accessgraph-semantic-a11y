@@ -102,6 +102,8 @@ export function StatementsPage({ benchmarkEffects }) {
         </ul>
       </section>
 
+      <SavingsStatements loadMode={effect(S.showMoreStatements, "loadMode", "append")} />
+
       <section aria-labelledby="latest-heading">
         <h2 id="latest-heading">Latest statement: April 2026</h2>
         <DownloadMenu
@@ -229,5 +231,51 @@ function DownloadMenu({ items, pdfItemName }) {
       </ul>
       <p role="status" data-testid="download-status">{status}</p>
     </div>
+  );
+}
+
+const SAVINGS_RECENT = [
+  ["2026-01", "January 2026"],
+  ["2026-02", "February 2026"],
+  ["2026-03", "March 2026"],
+];
+const SAVINGS_OLDER = [
+  ["2025-10", "October 2025"],
+  ["2025-11", "November 2025"],
+  ["2025-12", "December 2025"],
+];
+
+function SavingsStatements({ loadMode }) {
+  const [months, setMonths] = useState(SAVINGS_RECENT);
+  const [loadedOlder, setLoadedOlder] = useState(false);
+  const [status, setStatus] = useState("");
+
+  function showMore() {
+    const next = loadMode === "replace" ? SAVINGS_OLDER : [...SAVINGS_RECENT, ...SAVINGS_OLDER];
+    setMonths(next);
+    setLoadedOlder(true);
+    const sorted = [...next].sort((a, b) => (a[0] < b[0] ? -1 : 1));
+    setStatus(
+      `Showing ${next.length} savings statements, ${sorted[0][1]} to ${sorted[sorted.length - 1][1]}.`,
+    );
+  }
+
+  return (
+    <section aria-labelledby="savings-statements-heading" data-testid="savings-statements">
+      <h2 id="savings-statements-heading">Savings account statements</h2>
+      <ul className="savings-list" data-testid="savings-statement-list">
+        {months.map(([key, label]) => (
+          <li key={key}>
+            <a href={`/statements/savings-${key}.pdf`}>Download {label} savings statement (PDF)</a>
+          </li>
+        ))}
+      </ul>
+      {loadedOlder ? null : (
+        <button type="button" onClick={showMore} data-testid="show-more-statements">
+          Show more statements
+        </button>
+      )}
+      <p role="status" data-testid="savings-statements-status">{status}</p>
+    </section>
   );
 }
