@@ -128,6 +128,12 @@ export const FINANCE_EFFECTS = Object.freeze([
     property: "accessibleName",
     value: "Account settings",
   }),
+  Object.freeze({
+    seedId: FINANCE_BENCHMARK_SEEDS.offersRegionNamedSecurityNotices,
+    subjectId: FINANCE_SUBJECTS.accounts.offersRegion.id,
+    property: "accessibleName",
+    value: "Security notices",
+  }),
 ]);
 
 export function resolveFinanceEffects(

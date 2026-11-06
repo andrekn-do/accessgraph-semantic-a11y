@@ -191,6 +191,17 @@ def score_counterfactual(run_dir: Path, case_id: str, label: str, scratch: Path,
   return counts["recovered_seeds"], counts["matched_candidates"]
 
 
+def saved_dom(run_dir: Path, state_id: str = "state_0000") -> str:
+  return (run_dir / "states" / state_id / "dom.html").read_text(encoding="utf-8")
+
+
+def assert_dom_differs_only_by(clean_dir: Path, seeded_dir: Path, clean_fragment: str, seeded_fragment: str) -> None:
+  """Saved DOMs are identical once the single seeded fragment is replaced by its clean value."""
+  clean_dom, seeded_dom = saved_dom(clean_dir), saved_dom(seeded_dir)
+  assert seeded_dom.count(seeded_fragment) == 1, seeded_fragment
+  assert seeded_dom.replace(seeded_fragment, clean_fragment) == clean_dom
+
+
 def check_single_fault(clean_dir: Path, seeded_dir: Path, state: str, *, scope=(), allow=(), selectors=()):
   from extension.tools.check_case import check_pair
 
