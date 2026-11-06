@@ -74,6 +74,12 @@ export const FINANCE_EFFECTS = Object.freeze([
     property: "alt",
     value: "Spending by category; Travel is the largest share at 40 percent.",
   }),
+  Object.freeze({
+    seedId: FINANCE_BENCHMARK_SEEDS.branchMapAltMarktplatz,
+    subjectId: FINANCE_SUBJECTS.help.branchMap.id,
+    property: "alt",
+    value: "Map showing the branch at Marktplatz 3",
+  }),
 ]);
 
 export function resolveFinanceEffects(

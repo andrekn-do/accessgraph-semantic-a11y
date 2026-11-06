@@ -72,6 +72,76 @@
         }
       ],
       "validation_approach": "Capture /accounts (FP-S001) for clean and finance-portal-fp-sem-013, build image-alt candidates and require the /images/spending-month.svg image with the seeded alt text and its unchanged visible context."
+    },
+    {
+      "variant_id": "fp-sem-014",
+      "candidate_type": "image-alt-not-descriptive",
+      "app": "finance-portal",
+      "profile": "finance-portal-fp-sem-014",
+      "workflow_state": "FP-S008 /help Help and support",
+      "baseline_behavior": "The branch map, whose marker is labelled Königstraße 10, has alt 'Map showing the branch at Königstraße 10'.",
+      "seeded_behavior": "Keep the map image and the visible address unchanged, but the alt names Marktplatz 3.",
+      "expected_candidate": {
+        "candidate_type": "image-alt-not-descriptive",
+        "type": "image-alt-not-descriptive",
+        "selector_hint": "[data-testid=\"branch-map-image\"]",
+        "alt": "Map showing the branch at Marktplatz 3"
+      },
+      "risk_subjectivity": "low",
+      "expected_human_judgment": "violation",
+      "graph_context_needed": "not_required",
+      "expected_state": {
+        "benchmark_state_ids": [
+          "FP-S008"
+        ],
+        "routes": [
+          "/help"
+        ]
+      },
+      "mutation_targets": [
+        {
+          "subject": "finance.help.branchMap",
+          "mutation_property": "alt"
+        }
+      ],
+      "expected_evidence": {
+        "bucket": "images",
+        "primary_evidence_key": "image",
+        "selector_hint": "[data-testid=\"branch-map-image\"]",
+        "attributes": {
+          "alt": "Map showing the branch at Marktplatz 3"
+        },
+        "attribute_contains": {
+          "src": "/images/branch-map.svg"
+        },
+        "candidate_evidence": {
+          "primary": {
+            "image": {
+              "alt": "Map showing the branch at Marktplatz 3",
+              "accessible_name": "Map showing the branch at Marktplatz 3"
+            }
+          },
+          "supporting": {
+            "image_alt_context_v1": {
+              "local_context": {
+                "section_heading": "Visit a branch"
+              }
+            }
+          }
+        },
+        "context": {
+          "route": "/help",
+          "image": "/images/branch-map.svg",
+          "purpose_evidence": "The marker label and the visible address next to the map both say Königstraße 10."
+        }
+      },
+      "wcag_wai_basis": [
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/non-text-content",
+          "criterion": "1.1.1 Non-text Content"
+        }
+      ],
+      "validation_approach": "Capture /help (FP-S008) for clean and finance-portal-fp-sem-014, build image-alt candidates and require the /images/branch-map.svg image with the seeded alt text and its unchanged visible context."
     }
   ]
 }
