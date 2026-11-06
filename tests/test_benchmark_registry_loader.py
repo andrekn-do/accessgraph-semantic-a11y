@@ -25,7 +25,7 @@ EXPECTED_FAMILY_COUNTS = {
   "button-label-mismatch": 16,
   "error-message-mismatch": 13,
   "form-label-mismatch": 12,
-  "heading-not-descriptive": 10,
+  "heading-not-descriptive": 11,
   "image-alt-not-descriptive": 7,
   "landmark-purpose-mismatch": 8,
   "lang-mismatch": 10,
@@ -57,6 +57,7 @@ EXPECTED_VARIANT_IDS = [
   "bs-sem-128",
   "bs-sem-129",
   "bs-sem-130",
+  "bs-sem-131",
   "bs-sem-135",
   "bs-sem-138",
   "bs-sem-139",
@@ -258,8 +259,8 @@ def test_registry_loader_returns_compatibility_shape():
   ]
   assert registry["schema_version"] == "benchmark-case-registry-v1"
   assert registry["benchmark_generation"] == "controlled-local-spas"
-  assert len(registry["variants"]) == 145
-  assert len(registry["seeded_configurations"]) == 144
+  assert len(registry["variants"]) == 146
+  assert len(registry["seeded_configurations"]) == 145
 
 
 def test_registry_manifest_stores_only_explicit_configuration_exceptions():
@@ -319,7 +320,7 @@ def test_registry_loader_synthesizes_only_ordinary_single_case_configurations():
     if configuration["configuration_id"] not in EXPLICIT_CONFIGURATION_IDS
   ]
 
-  assert len(normal_configurations) == 142
+  assert len(normal_configurations) == 143
   for configuration in normal_configurations:
     seed_ids = configuration["seed_ids"]
     assert len(seed_ids) == 1
@@ -4607,6 +4608,187 @@ def test_bs_sem_118_uses_service_heading_and_scoped_panel_evidence():
   }
 
 
+def test_bs_sem_131_uses_services_heading_and_structured_page_evidence():
+  registry = load_benchmark_registry(REGISTRY)
+  configurations = {
+    configuration["configuration_id"]: configuration
+    for configuration in registry["seeded_configurations"]
+  }
+  variant = next(
+    item for item in registry["variants"] if item["variant_id"] == "bs-sem-131"
+  )
+
+  assert configurations["booking-bs-sem-131"] == _normal_configuration(
+    "bs-sem-131",
+    app="booking-scheduler",
+    profile="booking-bs-sem-131",
+  )
+  assert variant["profile"] == "booking-bs-sem-131"
+  assert variant["candidate_type"] == "heading-not-descriptive"
+  assert variant["graph_context_needed"] == "not_required"
+  assert variant["expected_state"] == {
+    "benchmark_state_ids": ["BS-S001"],
+    "routes": ["/services"],
+  }
+  assert variant["mutation_targets"] == [
+    {
+      "subject": "booking.page.services",
+      "mutation_property": "text",
+    }
+  ]
+
+  expected_evidence = variant["expected_evidence"]
+  candidate_evidence = expected_evidence["candidate_evidence"]
+  assert expected_evidence["selector_hint"] == "h1:nth-of-type(1)"
+  assert expected_evidence["attributes"] == {
+    "tag": "h1",
+    "text": "Enter customer details",
+    "level": 1,
+    "accessible_name": "Enter customer details",
+  }
+  assert candidate_evidence["primary"]["heading"] == {
+    "tag": "h1",
+    "selector": "h1:nth-of-type(1)",
+    "text": "Enter customer details",
+    "level": 1,
+    "accessible_name": "Enter customer details",
+  }
+  supporting = candidate_evidence["supporting"]
+  assert supporting["page"] == {
+    "title": "Select service | Booking Scheduler Benchmark",
+  }
+  assert supporting["heading_outline"]["window"] == [
+    {
+      "position": "current",
+      "level": 1,
+      "tag": "h1",
+      "text": "Enter customer details",
+      "accessible_name": "Enter customer details",
+    },
+    {
+      "position": "next",
+      "level": 2,
+      "tag": "h2",
+      "text": "Booking progress",
+      "accessible_name": "Booking progress",
+    },
+  ]
+  heading_scope = supporting["heading_scope"]
+  assert set(heading_scope) == {
+    "schema_version",
+    "strategy",
+    "content_counts",
+    "sampled_items",
+  }
+  assert heading_scope["content_counts"] == {
+    "buttons": 1,
+    "form_controls": 3,
+    "labels": 3,
+    "legends": 1,
+  }
+  assert {item["text"] for item in heading_scope["sampled_items"]} == {
+    "Choose one deterministic service fixture before scheduling.",
+    "Service Current step",
+    "Schedule Not available",
+    "Details Not available",
+    "Review Not available",
+    "Confirmation Not available",
+    "Select one deterministic fixture service before scheduling.",
+  }
+
+
+def test_bs_sem_131_matcher_rejects_heading_purpose_and_state_counterfactuals():
+  registry = load_benchmark_registry(REGISTRY)
+  variant = next(
+    item for item in registry["variants"] if item["variant_id"] == "bs-sem-131"
+  )
+  expected_evidence = variant["expected_evidence"]
+  expected_routes = variant["expected_state"]["routes"]
+  seeded = {
+    "candidate_type": "heading-not-descriptive",
+    "state_context": {
+      "route": "/services",
+      "url": "http://127.0.0.1:4174/services",
+    },
+    "evidence": deepcopy(expected_evidence["candidate_evidence"]),
+  }
+
+  def matches(
+    candidate: dict,
+    *,
+    canonical_state_matches: bool = True,
+  ) -> bool:
+    primary = candidate["evidence"]["primary"]["heading"]
+    route_matches = _candidate_route_matches(candidate, expected_routes)
+    return all(
+      (
+        candidate["candidate_type"] == variant["candidate_type"],
+        _element_matches_expected(primary, expected_evidence, record=candidate),
+        _candidate_matches_expected_evidence(candidate, expected_evidence),
+        _candidate_matches_expected_destination(
+          candidate,
+          variant["expected_candidate"],
+        ),
+        _state_matches_expected_constraints(
+          has_routes=True,
+          route_matches=route_matches,
+          has_benchmark_state_ids=True,
+          benchmark_matches=canonical_state_matches,
+        ),
+      )
+    )
+
+  assert matches(seeded)
+
+  clean_heading = deepcopy(seeded)
+  clean_primary = clean_heading["evidence"]["primary"]["heading"]
+  clean_primary["text"] = "Select service"
+  clean_primary["accessible_name"] = "Select service"
+  assert not matches(clean_heading)
+
+  wrong_title = deepcopy(seeded)
+  wrong_title["evidence"]["supporting"]["page"]["title"] = (
+    "Booking details | Booking Scheduler Benchmark"
+  )
+  assert not matches(wrong_title)
+
+  missing_scope = deepcopy(seeded)
+  del missing_scope["evidence"]["supporting"]["heading_scope"]
+  assert not matches(missing_scope)
+
+  details_current = deepcopy(seeded)
+  sampled_items = details_current["evidence"]["supporting"][
+    "heading_scope"
+  ]["sampled_items"]
+  sampled_items[1]["text"] = "Service Completed"
+  sampled_items[3]["text"] = "Details Current step"
+  assert not matches(details_current)
+
+  customer_form = deepcopy(seeded)
+  customer_form["evidence"]["supporting"]["heading_scope"][
+    "content_counts"
+  ]["form_controls"] = 5
+  assert not matches(customer_form)
+
+  missing_service_controls = deepcopy(seeded)
+  missing_service_controls["evidence"]["supporting"]["heading_scope"][
+    "content_counts"
+  ]["legends"] = 0
+  assert not matches(missing_service_controls)
+
+  wrong_target = deepcopy(seeded)
+  wrong_target["evidence"]["primary"]["heading"]["selector"] = (
+    "h2#service-selection-heading"
+  )
+  assert not matches(wrong_target)
+
+  wrong_route = deepcopy(seeded)
+  wrong_route["state_context"]["route"] = "/details"
+  wrong_route["state_context"]["url"] = "http://127.0.0.1:4174/details"
+  assert not matches(wrong_route)
+  assert not matches(seeded, canonical_state_matches=False)
+
+
 def test_bs_sem_119_uses_phone_control_and_associated_error_evidence():
   registry = load_benchmark_registry(REGISTRY)
   configurations = {
@@ -5087,8 +5269,8 @@ def test_registry_loader_is_independent_of_current_working_directory(tmp_path, m
 
   registry = load_benchmark_registry(REGISTRY)
 
-  assert len(registry["variants"]) == 145
-  assert len(registry["seeded_configurations"]) == 144
+  assert len(registry["variants"]) == 146
+  assert len(registry["seeded_configurations"]) == 145
 
 
 def test_registry_loader_rejects_family_candidate_type_mismatch(tmp_path):

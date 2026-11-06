@@ -56,6 +56,7 @@ def test_booking_production_catalogues_contain_implemented_profiles():
       "booking-bs-sem-128",
       "booking-bs-sem-129",
       "booking-bs-sem-130",
+      "booking-bs-sem-131",
       "booking-bs-sem-135",
       "booking-bs-sem-138",
       "booking-bs-sem-139",
@@ -74,10 +75,10 @@ def test_booking_production_catalogues_contain_implemented_profiles():
       "booking-bs-sem-162",
     ],
     "cleanProfile": "booking-clean",
-    "effectCount": 35,
-    "mutationProfileCount": 35,
-    "profileCount": 36,
-    "seedCount": 35,
+    "effectCount": 36,
+    "mutationProfileCount": 36,
+    "profileCount": 37,
+    "seedCount": 36,
   }
 
 
@@ -340,6 +341,19 @@ def test_booking_bs_sem_130_profile_targets_only_accessibility_needs_label_text(
       },
     },
     "seedIds": ["bs-sem-130"],
+  }
+
+
+def test_booking_bs_sem_131_profile_targets_only_services_page_heading_text():
+  runtime = _scaffolding_runtime()
+
+  assert runtime["bsSem131"] == {
+    "effects": {
+      "booking.page.services": {
+        "text": "Enter customer details",
+      },
+    },
+    "seedIds": ["bs-sem-131"],
   }
 
 
@@ -719,6 +733,7 @@ def _scaffolding_runtime() -> dict[str, object]:
       BOOKING_BS_SEM_128_PROFILE,
       BOOKING_BS_SEM_129_PROFILE,
       BOOKING_BS_SEM_130_PROFILE,
+      BOOKING_BS_SEM_131_PROFILE,
       BOOKING_BS_SEM_135_PROFILE,
       BOOKING_BS_SEM_138_PROFILE,
       BOOKING_BS_SEM_139_PROFILE,
@@ -890,6 +905,7 @@ def _scaffolding_runtime() -> dict[str, object]:
           BOOKING_BS_SEM_128_PROFILE,
           BOOKING_BS_SEM_129_PROFILE,
           BOOKING_BS_SEM_130_PROFILE,
+          BOOKING_BS_SEM_131_PROFILE,
           BOOKING_BS_SEM_135_PROFILE,
           BOOKING_BS_SEM_138_PROFILE,
           BOOKING_BS_SEM_139_PROFILE,
@@ -934,6 +950,7 @@ def _scaffolding_runtime() -> dict[str, object]:
       bsSem128: resolveProduction(BOOKING_BS_SEM_128_PROFILE),
       bsSem129: resolveProduction(BOOKING_BS_SEM_129_PROFILE),
       bsSem130: resolveProduction(BOOKING_BS_SEM_130_PROFILE),
+      bsSem131: resolveProduction(BOOKING_BS_SEM_131_PROFILE),
       bsSem135: resolveProduction(BOOKING_BS_SEM_135_PROFILE),
       bsSem138: resolveProduction(BOOKING_BS_SEM_138_PROFILE),
       bsSem139: resolveProduction(BOOKING_BS_SEM_139_PROFILE),

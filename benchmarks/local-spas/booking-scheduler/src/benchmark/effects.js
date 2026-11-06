@@ -122,6 +122,12 @@ export const BOOKING_EFFECTS = Object.freeze([
     value: "Phone",
   }),
   Object.freeze({
+    seedId: BOOKING_BENCHMARK_SEEDS.servicesPageHeadingCustomerDetails,
+    subjectId: BOOKING_SUBJECTS.page.services.id,
+    property: "text",
+    value: "Enter customer details",
+  }),
+  Object.freeze({
     seedId: BOOKING_BENCHMARK_SEEDS.slot1300AriaPressedTrue,
     subjectId: BOOKING_SUBJECTS.schedule.slot1300.id,
     property: "ariaPressed",

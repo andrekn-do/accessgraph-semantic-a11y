@@ -91,6 +91,148 @@
       "validation_approach": "Run focused clean and booking-bs-sem-118 Review acquisition, verify the first native h3 changes from Service to Date and time while both summary panels remain otherwise unchanged, build heading-not-descriptive candidates, and recover only the seeded Service-summary heading through stable heading identity and its Consultation-specific scoped content rather than the legitimate Date and time sibling."
     },
     {
+      "variant_id": "bs-sem-131",
+      "seeded_behavior": "On the initial Services route, keep the native h1 element, level, route, document title, service controls, progress, and behavior unchanged, but change only its visible text and natural accessible name from Select service to Enter customer details.",
+      "expected_candidate": {
+        "candidate_type": "heading-not-descriptive",
+        "selection_reason": "heading_with_section_context_evidence",
+        "type": "heading-not-descriptive",
+        "selector_hint": "h1:nth-of-type(1)",
+        "tag": "h1",
+        "level": 1,
+        "text": "Enter customer details",
+        "accessible_name": "Enter customer details"
+      },
+      "baseline_behavior": "The initial Services route exposes a native h1 with visible text and computed accessible name Select service, matching the Select service document title, current Service progress step, and service-selection controls.",
+      "risk_subjectivity": "low",
+      "profile": "booking-bs-sem-131",
+      "expected_human_judgment": "violation",
+      "graph_context_needed": "not_required",
+      "expected_evidence": {
+        "selector_hint": "h1:nth-of-type(1)",
+        "attributes": {
+          "tag": "h1",
+          "text": "Enter customer details",
+          "level": 1,
+          "accessible_name": "Enter customer details"
+        },
+        "bucket": "headings",
+        "primary_evidence_key": "heading",
+        "candidate_evidence": {
+          "primary": {
+            "heading": {
+              "tag": "h1",
+              "selector": "h1:nth-of-type(1)",
+              "text": "Enter customer details",
+              "level": 1,
+              "accessible_name": "Enter customer details"
+            }
+          },
+          "supporting": {
+            "page": {
+              "title": "Select service | Booking Scheduler Benchmark"
+            },
+            "heading_outline": {
+              "schema_version": "heading_outline_v1",
+              "normalized_text_duplicate_count": 1,
+              "window": [
+                {
+                  "position": "current",
+                  "level": 1,
+                  "tag": "h1",
+                  "text": "Enter customer details",
+                  "accessible_name": "Enter customer details"
+                },
+                {
+                  "position": "next",
+                  "level": 2,
+                  "tag": "h2",
+                  "text": "Booking progress",
+                  "accessible_name": "Booking progress"
+                }
+              ]
+            },
+            "heading_scope": {
+              "schema_version": "heading_scope_v1",
+              "strategy": "within_nearest_scope_root_until_next_same_or_higher_heading",
+              "content_counts": {
+                "buttons": 1,
+                "form_controls": 3,
+                "labels": 3,
+                "legends": 1
+              },
+              "sampled_items": [
+                {
+                  "kind": "paragraph",
+                  "tag": "p",
+                  "text": "Choose one deterministic service fixture before scheduling."
+                },
+                {
+                  "kind": "list_item",
+                  "tag": "li",
+                  "text": "Service Current step"
+                },
+                {
+                  "kind": "list_item",
+                  "tag": "li",
+                  "text": "Schedule Not available"
+                },
+                {
+                  "kind": "list_item",
+                  "tag": "li",
+                  "text": "Details Not available"
+                },
+                {
+                  "kind": "list_item",
+                  "tag": "li",
+                  "text": "Review Not available"
+                },
+                {
+                  "kind": "list_item",
+                  "tag": "li",
+                  "text": "Confirmation Not available"
+                },
+                {
+                  "kind": "paragraph",
+                  "tag": "p",
+                  "text": "Select one deterministic fixture service before scheduling."
+                }
+              ]
+            }
+          }
+        },
+        "context": {
+          "route": "/services",
+          "document_title": "Select service | Booking Scheduler Benchmark",
+          "page_purpose_evidence": "The Service progress item is current, Schedule and later steps are unavailable, and the page contains service radio controls plus a disabled Continue to schedule button rather than customer-details fields."
+        }
+      },
+      "app": "booking-scheduler",
+      "workflow_state": "BS-S001 /services Select service",
+      "mutation_targets": [
+        {
+          "subject": "booking.page.services",
+          "mutation_property": "text"
+        }
+      ],
+      "candidate_type": "heading-not-descriptive",
+      "expected_state": {
+        "benchmark_state_ids": [
+          "BS-S001"
+        ],
+        "routes": [
+          "/services"
+        ]
+      },
+      "wcag_wai_basis": [
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/headings-and-labels",
+          "criterion": "2.4.6 Headings and Labels"
+        }
+      ],
+      "validation_approach": "Run equivalent clean and booking-bs-sem-131 initial Services acquisitions, verify only the h1 text and computed accessible name change while the document title, service controls, progress, and behavior remain unchanged, and recover only the seeded Services h1 from state-local evidence."
+    },
+    {
       "why_semantic": "Payment details is a meaningful checkout concept, but it identifies a different checkout state than the current Products route, whose surrounding content establishes product browsing through featured products, category controls, product cards, and the current cart summary.",
       "expected_state": {
         "benchmark_state_ids": [

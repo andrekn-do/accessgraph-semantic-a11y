@@ -92,6 +92,12 @@ export default function App() {
   const routeId = getRouteId(appState.currentPath);
   const pageTitle = getPageTitle(routeId);
   const documentTitle = `${pageTitle} | Booking Scheduler Benchmark`;
+  const routeHeadingText = getBookingEffect(
+    benchmarkEffects,
+    BOOKING_SUBJECTS.page[routeId].id,
+    "text",
+    pageTitle,
+  );
   const documentLanguage = getBookingEffect(
     benchmarkEffects,
     BOOKING_SUBJECTS.page[routeId].id,
@@ -316,7 +322,7 @@ export default function App() {
       <main className="main-content" data-testid={`route-${routeId}`}>
         <div className="route-heading">
           <h1 ref={routeHeadingRef} tabIndex="-1">
-            {pageTitle}
+            {routeHeadingText}
           </h1>
           <p>{getRouteSummary(routeId)}</p>
         </div>
