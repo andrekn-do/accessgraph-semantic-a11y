@@ -1,0 +1,87 @@
+{
+  "candidate_type": "form-label-mismatch",
+  "variants": [
+    {
+      "variant_id": "fp-sem-037",
+      "candidate_type": "form-label-mismatch",
+      "app": "finance-portal",
+      "profile": "finance-portal-fp-sem-037",
+      "workflow_state": "FP-S003 /transfer Send a transfer",
+      "baseline_behavior": "On Transfer, selecting International relabels the recipient field IBAN and switches its hint and pattern to IBAN.",
+      "seeded_behavior": "After selecting International, the hint and pattern switch to IBAN but the label stays Account number.",
+      "expected_candidate": {
+        "candidate_type": "form-label-mismatch",
+        "selection_reason": "form_control_with_label_and_context_evidence",
+        "type": "form-label-mismatch"
+      },
+      "risk_subjectivity": "low",
+      "expected_human_judgment": "violation",
+      "graph_context_needed": "not_required",
+      "expected_state": {
+        "benchmark_state_ids": [
+          "FP-S003"
+        ],
+        "routes": [
+          "/transfer"
+        ]
+      },
+      "mutation_targets": [
+        {
+          "subject": "finance.transfer.recipientAccount",
+          "mutation_property": "label_text_after_switch"
+        }
+      ],
+      "expected_evidence": {
+        "bucket": "form_controls",
+        "primary_evidence_key": "form_control",
+        "selector_hint": "[data-testid=\"recipient-account\"]",
+        "control": {
+          "id": "recipient-account"
+        },
+        "attributes": {
+          "accessible_name": "Account number",
+          "label": "Account number"
+        },
+        "candidate_evidence": {
+          "primary": {
+            "form_control": {
+              "id": "recipient-account",
+              "accessible_name": "Account number"
+            }
+          },
+          "supporting": {
+            "descriptions": [
+              {
+                "text": "Starts with a 2-letter country code, for example DE89 3704 0044 0532 0130 00"
+              }
+            ],
+            "form_label_context_v1": {
+              "control": {
+                "html": "<input id=\"recipient-account\" inputmode=\"text\" pattern=\"[A-Z]{2}[0-9]{2}[A-Z0-9 ]{11,30}\" autocomplete=\"off\" spellcheck=\"false\" aria-describedby=\"recipient-account-hint\" data-testid=\"recipient-account\" type=\"text\" style=\"\">"
+              },
+              "labeling": {
+                "visible_label": "Account number"
+              }
+            }
+          }
+        },
+        "context": {
+          "route": "/transfer",
+          "interaction": "select recipient type International",
+          "purpose_evidence": "The field now expects an IBAN, as its hint and pattern show, but is labelled Account number."
+        }
+      },
+      "wcag_wai_basis": [
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions",
+          "criterion": "3.3.2 Labels or Instructions"
+        },
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships",
+          "criterion": "1.3.1 Info and Relationships"
+        }
+      ],
+      "validation_approach": "Reach Transfer (FP-S003) for clean and finance-portal-fp-sem-037, build form-label candidates and require the target control with the seeded label evidence."
+    }
+  ]
+}

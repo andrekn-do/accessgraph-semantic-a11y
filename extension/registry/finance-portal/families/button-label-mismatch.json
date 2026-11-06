@@ -1,0 +1,244 @@
+{
+  "candidate_type": "button-label-mismatch",
+  "variants": [
+    {
+      "variant_id": "fp-sem-029",
+      "candidate_type": "button-label-mismatch",
+      "app": "finance-portal",
+      "profile": "finance-portal-fp-sem-029",
+      "workflow_state": "FP-S001 /accounts Accounts overview",
+      "baseline_behavior": "On Accounts, Freeze card temporarily freezes the debit card: the result shows Card frozen with Unfreeze card available.",
+      "seeded_behavior": "Keep the Freeze card label unchanged, but activating it shows Card cancelled and that a replacement card has been ordered.",
+      "expected_candidate": {
+        "candidate_type": "button-label-mismatch",
+        "type": "button-label-mismatch",
+        "selector_hint": "[data-testid=\"freeze-card\"]",
+        "destination_route": "/accounts"
+      },
+      "risk_subjectivity": "low",
+      "expected_human_judgment": "violation",
+      "graph_context_needed": "required",
+      "expected_state": {
+        "benchmark_state_ids": [
+          "FP-S001"
+        ],
+        "routes": [
+          "/accounts"
+        ]
+      },
+      "mutation_targets": [
+        {
+          "subject": "finance.accounts.freezeCard",
+          "mutation_property": "activation_result"
+        }
+      ],
+      "expected_evidence": {
+        "bucket": "buttons",
+        "primary_evidence_key": "button",
+        "selector_hint": "[data-testid=\"freeze-card\"]",
+        "attributes": {
+          "text": "Freeze card",
+          "accessible_name": "Freeze card"
+        },
+        "candidate_evidence": {
+          "primary": {
+            "button": {
+              "text": "Freeze card",
+              "accessible_name": "Freeze card"
+            }
+          },
+          "supporting": {
+            "button_action_context_v1": {
+              "action_evidence": {
+                "matched_outgoing_transition": {
+                  "match_basis": [
+                    "data_testid"
+                  ],
+                  "trigger": {
+                    "data_testid": "freeze-card"
+                  }
+                },
+                "result_state_context": {
+                  "route": "/accounts",
+                  "status_texts": [
+                    "Card cancelled"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "context": {
+          "route": "/accounts",
+          "observed_result": "Card cancelled, a replacement card has been ordered.",
+          "purpose_evidence": "Freezing is reversible; the observed result is an irreversible cancellation."
+        }
+      },
+      "wcag_wai_basis": [
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value",
+          "criterion": "4.1.2 Name, Role, Value"
+        },
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/headings-and-labels",
+          "criterion": "2.4.6 Headings and Labels"
+        }
+      ],
+      "validation_approach": "Reach /accounts (FP-S001) for clean and finance-portal-fp-sem-029, activate the button and capture the result state as a transition, build button-label candidates and require the seeded button evidence."
+    },
+    {
+      "variant_id": "fp-sem-030",
+      "candidate_type": "button-label-mismatch",
+      "app": "finance-portal",
+      "profile": "finance-portal-fp-sem-030",
+      "workflow_state": "FP-S003 /transfer Send a transfer",
+      "baseline_behavior": "On Transfer with amount 50, Increase amount by 10 euros raises the amount to 60 and announces 'Amount changed from 50.00 to 60.00 euros.'",
+      "seeded_behavior": "Keep the button label unchanged, but activating it lowers the amount from 50 to 40 (announced as 'Amount changed from 50.00 to 40.00 euros.').",
+      "expected_candidate": {
+        "candidate_type": "button-label-mismatch",
+        "type": "button-label-mismatch",
+        "selector_hint": "[data-testid=\"increase-amount\"]",
+        "destination_route": "/transfer"
+      },
+      "risk_subjectivity": "low",
+      "expected_human_judgment": "violation",
+      "graph_context_needed": "required",
+      "expected_state": {
+        "benchmark_state_ids": [
+          "FP-S003"
+        ],
+        "routes": [
+          "/transfer"
+        ]
+      },
+      "mutation_targets": [
+        {
+          "subject": "finance.transfer.increaseAmount",
+          "mutation_property": "activation_result"
+        }
+      ],
+      "expected_evidence": {
+        "bucket": "buttons",
+        "primary_evidence_key": "button",
+        "selector_hint": "[data-testid=\"increase-amount\"]",
+        "attributes": {
+          "text": "Increase amount by 10 euros",
+          "accessible_name": "Increase amount by 10 euros"
+        },
+        "candidate_evidence": {
+          "primary": {
+            "button": {
+              "text": "Increase amount by 10 euros"
+            }
+          },
+          "supporting": {
+            "button_action_context_v1": {
+              "action_evidence": {
+                "matched_outgoing_transition": {
+                  "match_basis": [
+                    "data_testid"
+                  ],
+                  "trigger": {
+                    "data_testid": "increase-amount"
+                  }
+                },
+                "result_state_context": {
+                  "route": "/transfer",
+                  "status_texts": [
+                    "Amount changed from 50.00 to 40.00 euros."
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "context": {
+          "route": "/transfer",
+          "interaction": "enter amount 50, activate Increase amount by 10 euros",
+          "purpose_evidence": "The observed result lowers the amount from 50.00 to 40.00 euros."
+        }
+      },
+      "wcag_wai_basis": [
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value",
+          "criterion": "4.1.2 Name, Role, Value"
+        },
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/headings-and-labels",
+          "criterion": "2.4.6 Headings and Labels"
+        }
+      ],
+      "validation_approach": "Reach /transfer (FP-S003) for clean and finance-portal-fp-sem-030, activate the button and capture the result state as a transition, build button-label candidates and require the seeded button evidence."
+    },
+    {
+      "variant_id": "fp-sem-031",
+      "candidate_type": "button-label-mismatch",
+      "app": "finance-portal",
+      "profile": "finance-portal-fp-sem-031",
+      "workflow_state": "FP-S004 /transfer/review Review your transfer",
+      "baseline_behavior": "After entering 500 and selecting Review transfer, the review step shows Amount 500.00 euros, Total to pay: 500.00 euros and the button Pay 500.00 euros.",
+      "seeded_behavior": "Keep the review summary and total unchanged, but the button text becomes Pay 50.00 euros.",
+      "expected_candidate": {
+        "candidate_type": "button-label-mismatch",
+        "type": "button-label-mismatch",
+        "selector_hint": "[data-testid=\"pay-button\"]"
+      },
+      "risk_subjectivity": "low",
+      "expected_human_judgment": "violation",
+      "graph_context_needed": "not_required",
+      "expected_state": {
+        "benchmark_state_ids": [
+          "FP-S004"
+        ],
+        "routes": [
+          "/transfer/review"
+        ]
+      },
+      "mutation_targets": [
+        {
+          "subject": "finance.transfer.payButton",
+          "mutation_property": "text"
+        }
+      ],
+      "expected_evidence": {
+        "bucket": "buttons",
+        "primary_evidence_key": "button",
+        "selector_hint": "[data-testid=\"pay-button\"]",
+        "attributes": {
+          "text": "Pay 50.00 euros",
+          "accessible_name": "Pay 50.00 euros"
+        },
+        "candidate_evidence": {
+          "primary": {
+            "button": {
+              "text": "Pay 50.00 euros",
+              "accessible_name": "Pay 50.00 euros"
+            }
+          },
+          "supporting": {
+            "context": {
+              "nearby_text": "Total to pay: 500.00 euros Change details",
+              "section_heading": "Review your transfer"
+            }
+          }
+        },
+        "context": {
+          "route": "/transfer/review",
+          "interaction": "enter recipient Jordan Weber, account 12345678, amount 500, Review transfer",
+          "purpose_evidence": "The review summary and the total right next to the button say 500.00 euros."
+        }
+      },
+      "wcag_wai_basis": [
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value",
+          "criterion": "4.1.2 Name, Role, Value"
+        },
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/headings-and-labels",
+          "criterion": "2.4.6 Headings and Labels"
+        }
+      ],
+      "validation_approach": "Reach /transfer/review (FP-S004) for clean and finance-portal-fp-sem-031, build button-label candidates and require the seeded button evidence."
+    }
+  ]
+}
