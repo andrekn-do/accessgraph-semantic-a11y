@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { getFinanceEffect } from "../benchmark/effects.js";
 import { FINANCE_SUBJECTS } from "../benchmark/subjects.js";
 import { ACCOUNTS, SPENDING_VIEWS, formatEuros } from "../data/fixtures.js";
@@ -97,6 +97,7 @@ export function AccountsPage({ benchmarkEffects, onNavigate }) {
             </li>
           ))}
         </ul>
+        <AccountActions renameOpensDialog={effect(S.renameAction, "opensDialog", "rename")} />
       </section>
 
       <section aria-label={offersName} className="offers" data-testid={S.offersRegion.testId}>
@@ -224,6 +225,91 @@ export function AccountsPage({ benchmarkEffects, onNavigate }) {
           </div>
         )}
       </section>
+    </div>
+  );
+}
+
+function AccountActions({ renameOpensDialog }) {
+  const [open, setOpen] = useState(false);
+  const [dialog, setDialog] = useState(null);
+  const [status, setStatus] = useState("");
+  const buttonRef = useRef(null);
+  const firstItemRef = useRef(null);
+  const dialogRef = useRef(null);
+
+  useEffect(() => {
+    if (open) firstItemRef.current?.focus();
+  }, [open]);
+
+  useEffect(() => {
+    if (dialog) dialogRef.current?.querySelector("input, button")?.focus();
+  }, [dialog]);
+
+  function choose(nextDialog) {
+    setOpen(false);
+    setDialog(nextDialog);
+  }
+
+  function closeDialog(message = "") {
+    setDialog(null);
+    setStatus(message);
+    buttonRef.current?.focus();
+  }
+
+  function itemProps(nextDialog, testId) {
+    return {
+      role: "menuitem",
+      tabIndex: -1,
+      onClick: () => choose(nextDialog),
+      onKeyDown: (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          choose(nextDialog);
+        } else if (event.key === "Escape") {
+          setOpen(false);
+          buttonRef.current?.focus();
+        }
+      },
+      "data-testid": testId,
+    };
+  }
+
+  return (
+    <div className="menu-wrapper" data-testid="account-actions">
+      <button
+        type="button"
+        ref={buttonRef}
+        id="account-actions-button"
+        aria-haspopup="menu"
+        aria-expanded={open}
+        aria-controls="account-actions-menu"
+        onClick={() => setOpen((value) => !value)}
+        data-testid="account-actions-button"
+      >
+        More actions
+      </button>
+      <ul id="account-actions-menu" role="menu" aria-labelledby="account-actions-button" hidden={!open}>
+        <li ref={firstItemRef} {...itemProps(renameOpensDialog, "action-rename")}>Rename account</li>
+        <li {...itemProps("close", "action-close")}>Close account</li>
+      </ul>
+      {dialog === "rename" ? (
+        <div role="dialog" aria-modal="true" aria-labelledby="rename-title" ref={dialogRef} className="dialog" data-testid="rename-dialog">
+          <h2 id="rename-title">Rename account</h2>
+          <label htmlFor="account-name">Account name</label>
+          <input id="account-name" type="text" defaultValue="Everyday account" />
+          <button type="button" onClick={() => closeDialog("Account name saved.")}>Save name</button>
+          <button type="button" onClick={() => closeDialog()}>Cancel</button>
+        </div>
+      ) : null}
+      {dialog === "close" ? (
+        <div role="dialog" aria-modal="true" aria-labelledby="close-title" ref={dialogRef} className="dialog" data-testid="close-dialog">
+          <h2 id="close-title">Close account?</h2>
+          <p>Closing your Everyday account is permanent. Move your money first.</p>
+          <button type="button" onClick={() => closeDialog("Account closure requested.")}>Close account</button>
+          <button type="button" onClick={() => closeDialog()}>Cancel</button>
+        </div>
+      ) : null}
+      <p role="status" data-testid="account-actions-status">{status}</p>
     </div>
   );
 }
