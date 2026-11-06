@@ -41,6 +41,7 @@ export const FINANCE_BENCHMARK_SEEDS = Object.freeze({
   paginationNamedStatementMonths: "fp-sem-050",
   transactionSearchLabelRecipientIban: "fp-sem-051",
   newPasswordLengthErrorMissingNumber: "fp-sem-052",
+  pdfMenuItemNamedPrintStatement: "fp-sem-053",
 });
 
 export const FINANCE_BENCHMARK_SEED_IDS = Object.freeze(

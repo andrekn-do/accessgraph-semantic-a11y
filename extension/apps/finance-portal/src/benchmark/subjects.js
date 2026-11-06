@@ -58,6 +58,7 @@ export const FINANCE_SUBJECTS = Object.freeze({
     everydayMarchIn: subject("finance.statements.everydayMarchIn", "summary-everyday-mar-in", "Everyday account March money-in cell."),
     columnGroups: subject("finance.statements.columnGroups", null, "Statement summary month column groups."),
     marchDownload: subject("finance.statements.marchDownload", "download-2026-03", "March 2026 statement download link."),
+    pdfMenuItem: subject("finance.statements.pdfMenuItem", "download-menu-pdf", "PDF item of the Download statement menu."),
     downloadMenu: subject("finance.statements.downloadMenu", "download-statement-menu-button", "Download statement menu button."),
   }),
   profile: Object.freeze({

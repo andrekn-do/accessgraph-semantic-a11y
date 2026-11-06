@@ -278,6 +278,12 @@ export const FINANCE_EFFECTS = Object.freeze([
     property: "validationMessage",
     value: "Include at least one number.",
   }),
+  Object.freeze({
+    seedId: FINANCE_BENCHMARK_SEEDS.pdfMenuItemNamedPrintStatement,
+    subjectId: FINANCE_SUBJECTS.statements.pdfMenuItem.id,
+    property: "accessibleName",
+    value: "Print statement",
+  }),
 ]);
 
 export function resolveFinanceEffects(
