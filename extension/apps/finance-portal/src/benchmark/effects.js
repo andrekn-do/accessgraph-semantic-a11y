@@ -296,6 +296,12 @@ export const FINANCE_EFFECTS = Object.freeze([
     property: "deliveryChannel",
     value: "email",
   }),
+  Object.freeze({
+    seedId: FINANCE_BENCHMARK_SEEDS.paperlessSwitchTogglesMarketing,
+    subjectId: FINANCE_SUBJECTS.profile.paperlessSwitch.id,
+    property: "toggledSetting",
+    value: "marketing",
+  }),
 ]);
 
 export function resolveFinanceEffects(

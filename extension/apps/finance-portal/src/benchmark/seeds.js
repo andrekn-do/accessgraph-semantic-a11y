@@ -44,6 +44,7 @@ export const FINANCE_BENCHMARK_SEEDS = Object.freeze({
   pdfMenuItemNamedPrintStatement: "fp-sem-053",
   incomeChartAltWrongMarchValue: "fp-sem-054",
   sendCodeSmsSendsEmail: "fp-sem-058",
+  paperlessSwitchTogglesMarketing: "fp-sem-063",
 });
 
 export const FINANCE_BENCHMARK_SEED_IDS = Object.freeze(

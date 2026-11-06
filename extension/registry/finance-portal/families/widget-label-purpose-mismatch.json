@@ -311,6 +311,85 @@
         }
       ],
       "validation_approach": "Reach /statements (open the Download statement menu) for clean and finance-portal-fp-sem-053, build widget-label-purpose-mismatch candidates and require the target with the seeded evidence."
+    },
+    {
+      "variant_id": "fp-sem-063",
+      "candidate_type": "widget-label-purpose-mismatch",
+      "app": "finance-portal",
+      "profile": "finance-portal-fp-sem-063",
+      "workflow_state": "FP-S007 /profile Profile and settings",
+      "baseline_behavior": "The switch Paperless statements turns paperless statements on (status: Paperless statements on).",
+      "seeded_behavior": "Keep the switch name and its unchecked state unchanged, but activating it shows Marketing emails on.",
+      "expected_candidate": {
+        "candidate_type": "widget-label-purpose-mismatch",
+        "type": "widget-label-purpose-mismatch",
+        "selector_hint": "[data-testid=\"paperless-switch\"]",
+        "destination_route": "/profile"
+      },
+      "risk_subjectivity": "low",
+      "expected_human_judgment": "violation",
+      "graph_context_needed": "required",
+      "expected_state": {
+        "benchmark_state_ids": [
+          "FP-S007"
+        ],
+        "routes": [
+          "/profile"
+        ]
+      },
+      "mutation_targets": [
+        {
+          "subject": "finance.profile.paperlessSwitch",
+          "mutation_property": "activation_result"
+        }
+      ],
+      "expected_evidence": {
+        "bucket": "buttons",
+        "primary_evidence_key": "widget",
+        "selector_hint": "[data-testid=\"paperless-switch\"]",
+        "attributes": {
+          "accessible_name": "Paperless statements"
+        },
+        "candidate_evidence": {
+          "primary": {
+            "widget": {
+              "role": "switch",
+              "accessible_name": "Paperless statements",
+              "aria_checked": "false"
+            }
+          },
+          "supporting": {
+            "destination_state_context_v1": {
+              "match_basis": [
+                "data_testid"
+              ],
+              "destinations": [
+                {
+                  "target_route": "/profile",
+                  "target_status_texts": [
+                    "Marketing emails on"
+                  ],
+                  "trigger": {
+                    "data_testid": "paperless-switch",
+                    "role": "switch"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "context": {
+          "route": "/profile",
+          "purpose_evidence": "Only the observed result shows that the switch changed marketing emails, not paperless statements."
+        }
+      },
+      "wcag_wai_basis": [
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value",
+          "criterion": "4.1.2 Name, Role, Value"
+        }
+      ],
+      "validation_approach": "Capture the /profile source state for clean and finance-portal-fp-sem-063, toggle the Paperless statements switch, capture the observed result as a transition, build candidates and require the source element together with the observed result; a source-only run must not match."
     }
   ]
 }
