@@ -14,6 +14,7 @@ const NAV_ITEMS = [
 const SECTION_FOR_ROUTE = {
   transferReview: "transfer",
   transferSent: "transfer",
+  transactionDetails: "transactions",
 };
 
 export function AppHeader({ benchmarkEffects, routeId, displayLanguage, onNavigate }) {

@@ -38,6 +38,7 @@ BENCHMARK_STATE_IDS = {
   "help": "FP-S008",
   "not-found": "FP-S009",
   "transactions-page-2": "FP-S010",
+  "transaction-details": "FP-S011",
   # Pages outside the app, reached only by following an external link.
   "external-partner": "FP-X001",
 }

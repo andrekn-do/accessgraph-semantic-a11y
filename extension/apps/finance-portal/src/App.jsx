@@ -15,7 +15,8 @@ import {
   TransferSentPage,
   createEmptyTransferDraft,
 } from "./components/TransferPages.jsx";
-import { BANK_NAME, formatEuros, getAccount } from "./data/fixtures.js";
+import { BANK_NAME, formatEuros, getAccount, getPendingTransaction } from "./data/fixtures.js";
+import { TransactionDetailsPage } from "./components/TransactionDetailsPage.jsx";
 
 const ROUTE_IDS = {
   "/accounts": "accounts",
@@ -26,6 +27,7 @@ const ROUTE_IDS = {
   "/statements": "statements",
   "/profile": "profile",
   "/help": "help",
+  "/transaction-details": "transactionDetails",
 };
 
 const MAIN_LABELS = {
@@ -37,6 +39,7 @@ const MAIN_LABELS = {
   statements: "Statements",
   profile: "Profile",
   help: "Help",
+  transactionDetails: "Transactions",
   notFound: "Page not found",
 };
 
@@ -79,7 +82,7 @@ export default function App() {
   const accountId = getAccount(searchParams.get("account"))
     ? searchParams.get("account")
     : "everyday";
-  const pageTitle = getPageTitle(routeId, accountId, displayLanguage);
+  const pageTitle = getPageTitle(routeId, accountId, displayLanguage, searchParams);
   const documentTitle = getFinanceEffect(
     benchmarkEffects,
     FINANCE_SUBJECTS.page[routeId].id,
@@ -222,6 +225,8 @@ export default function App() {
               displayLanguage={displayLanguage}
               onSaveDisplayLanguage={handleSaveDisplayLanguage}
             />
+          ) : routeId === "transactionDetails" ? (
+            <TransactionDetailsPage {...pageProps} transactionId={searchParams.get("id")} />
           ) : routeId === "help" ? (
             <HelpPage {...pageProps} />
           ) : (
@@ -240,7 +245,7 @@ export default function App() {
   );
 }
 
-function getPageTitle(routeId, accountId, displayLanguage) {
+function getPageTitle(routeId, accountId, displayLanguage, searchParams) {
   switch (routeId) {
     case "accounts":
       return "Accounts overview";
@@ -256,6 +261,10 @@ function getPageTitle(routeId, accountId, displayLanguage) {
       return "Statements";
     case "profile":
       return displayLanguage === "de" ? "Profil und Einstellungen" : "Profile and settings";
+    case "transactionDetails":
+      return getPendingTransaction(searchParams.get("id"))
+        ? `${getPendingTransaction(searchParams.get("id")).description}, transaction details`
+        : "Transaction details";
     case "help":
       return "Help and support";
     default:

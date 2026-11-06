@@ -70,11 +70,15 @@ export const COMPLETED_TRANSACTIONS = Object.freeze({
 
 export const PENDING_TRANSACTIONS = Object.freeze({
   everyday: Object.freeze([
-    tx("p02", "2026-03-31", "Online shop Nordlicht", "Shopping", -42.99),
-    tx("p01", "2026-03-31", "Parking Altstadt", "Transport", -6),
+    tx("p02", "2026-03-31", "Coffee Corner", "Eating out", -4.5),
+    tx("p01", "2026-03-30", "Bakery Lane", "Groceries", -6.2),
   ]),
   savings: Object.freeze([]),
 });
+
+export function getPendingTransaction(transactionId) {
+  return Object.values(PENDING_TRANSACTIONS).flat().find((row) => row.id === transactionId) ?? null;
+}
 
 export const FAILED_TRANSACTIONS = Object.freeze({
   everyday: Object.freeze([

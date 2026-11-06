@@ -288,8 +288,23 @@ export function TransactionsPage({ benchmarkEffects, onNavigate, onRepeatTransfe
             {PENDING_TRANSACTIONS[accountId].map((row) => (
               <li key={row.id}>
                 <img src="/images/status-pending.svg" alt="Pending" width="20" height="20" />
-                <span>{formatDate(row.date)}</span> <span>{row.description}</span>{" "}
-                <span className="amount">{formatSignedAmount(row.amount)}</span>
+                <span id={`pending-${row.id}`}>
+                  <span>{formatDate(row.date)}</span> <span>{row.description}</span>{" "}
+                  <span className="amount">{formatSignedAmount(row.amount)}</span>
+                </span>
+                <AppLink
+                  to={`/transaction-details?id=${row.id}`}
+                  activationTarget={
+                    row.id === "p02"
+                      ? effect(S.coffeeCornerDetails, "activationTarget", `/transaction-details?id=${row.id}`)
+                      : `/transaction-details?id=${row.id}`
+                  }
+                  onNavigate={onNavigate}
+                  aria-describedby={`pending-${row.id}`}
+                  data-testid={`details-${row.id}`}
+                >
+                  View details
+                </AppLink>
               </li>
             ))}
           </ul>
