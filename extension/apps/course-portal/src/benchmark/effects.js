@@ -25,6 +25,11 @@ export const COURSE_EFFECTS = Object.freeze([
   effect(S.scoreWeightHeaderIdsSwapped, T.grades.scoreHeader, "id", "grade-col-weight"),
   effect(S.scoreWeightHeaderIdsSwapped, T.grades.weightHeader, "id", "grade-col-score"),
   effect(S.wednesdayAfternoonSessionHeadersMorning, T.grades.sessionWednesdayAfternoon, "headerIds", ["sessions-row-wednesday", "sessions-col-morning"]),
+  effect(S.syllabusModule2ControlsModule3Panel, T.lesson.syllabusModule2, "controlsPanel", 3),
+  effect(S.sortNewestOrdersByRating, T.catalog.sortNewest, "sortKey", "rating"),
+  effect(S.languageOptionSpanishNamedPortuguese, T.enroll.languageOptionSpanish, "accessibleName", "Portuguese"),
+  effect(S.outlineLesson2NamedLesson4, T.lesson.outlineLesson2, "accessibleName", "Lesson 4: Correlation"),
+  effect(S.carouselTab2NamedStatistics, T.catalog.carouselTab2, "accessibleName", "Slide 2 of 3: Statistics for Research"),
 ]);
 
 export function resolveCourseEffects(

@@ -4,7 +4,8 @@
  "benchmark_generation": "controlled-local-spas-extension",
  "family_files": [
   "families/table-header-association-mismatch.json",
-  "families/video-captions-inaccurate.json"
+  "families/video-captions-inaccurate.json",
+  "families/widget-label-purpose-mismatch.json"
  ],
  "explicit_seeded_configurations": [],
  "notes": [

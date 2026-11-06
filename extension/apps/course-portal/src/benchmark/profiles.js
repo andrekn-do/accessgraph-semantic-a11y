@@ -21,6 +21,11 @@ export const COURSE_PROFILES = Object.freeze({
   "course-portal-cp-sem-008": Object.freeze([S.quiz1ScoreHeadersAddDueDate]),
   "course-portal-cp-sem-011": Object.freeze([S.scoreWeightHeaderIdsSwapped]),
   "course-portal-cp-sem-012": Object.freeze([S.wednesdayAfternoonSessionHeadersMorning]),
+  "course-portal-cp-sem-013": Object.freeze([S.syllabusModule2ControlsModule3Panel]),
+  "course-portal-cp-sem-014": Object.freeze([S.sortNewestOrdersByRating]),
+  "course-portal-cp-sem-015": Object.freeze([S.languageOptionSpanishNamedPortuguese]),
+  "course-portal-cp-sem-016": Object.freeze([S.outlineLesson2NamedLesson4]),
+  "course-portal-cp-sem-017": Object.freeze([S.carouselTab2NamedStatistics]),
 });
 
 export function resolveCourseProfile(

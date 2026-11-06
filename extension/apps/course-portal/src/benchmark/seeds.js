@@ -9,6 +9,11 @@ export const COURSE_BENCHMARK_SEEDS = Object.freeze({
   quiz1ScoreHeadersAddDueDate: "cp-sem-008",
   scoreWeightHeaderIdsSwapped: "cp-sem-011",
   wednesdayAfternoonSessionHeadersMorning: "cp-sem-012",
+  syllabusModule2ControlsModule3Panel: "cp-sem-013",
+  sortNewestOrdersByRating: "cp-sem-014",
+  languageOptionSpanishNamedPortuguese: "cp-sem-015",
+  outlineLesson2NamedLesson4: "cp-sem-016",
+  carouselTab2NamedStatistics: "cp-sem-017",
 });
 
 export const COURSE_BENCHMARK_SEED_IDS = Object.freeze(
