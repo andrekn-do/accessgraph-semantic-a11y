@@ -284,6 +284,12 @@ export const FINANCE_EFFECTS = Object.freeze([
     property: "accessibleName",
     value: "Print statement",
   }),
+  Object.freeze({
+    seedId: FINANCE_BENCHMARK_SEEDS.incomeChartAltWrongMarchValue,
+    subjectId: FINANCE_SUBJECTS.accounts.incomeChart.id,
+    property: "alt",
+    value: "Income by month; March is highest at 2,400 euros.",
+  }),
 ]);
 
 export function resolveFinanceEffects(

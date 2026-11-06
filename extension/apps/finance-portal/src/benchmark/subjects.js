@@ -22,6 +22,7 @@ export const FINANCE_SUBJECTS = Object.freeze({
     offersRegion: subject("finance.accounts.offersRegion", "offers-region", "Region with cashback and savings offers."),
     spendingHeading: subject("finance.accounts.spendingHeading", "spending-heading", "Spending by category section heading."),
     incomeHeading: subject("finance.accounts.incomeHeading", "income-heading", "Income by month section heading."),
+    incomeChart: subject("finance.accounts.incomeChart", "income-chart-image", "Income by month bar chart image."),
     spendingChart: subject("finance.accounts.spendingChart", "spending-chart-image", "Spending by category pie chart image."),
     viewSwitch: subject("finance.accounts.viewSwitch", "view-switch", "Spending chart View segmented control (radio group)."),
     viewYearly: subject("finance.accounts.viewYearly", "view-yearly", "Yearly option of the spending chart view radio group."),

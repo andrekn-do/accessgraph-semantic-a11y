@@ -161,10 +161,10 @@ export function AccountsPage({ benchmarkEffects, onNavigate }) {
         <figure className="chart">
           <img
             src="/images/income-by-month.svg"
-            alt="Bar chart of income by month: January 2,400 euros, February 2,400 euros, March 2,831 euros."
+            alt={effect(S.incomeChart, "alt", "Income by month; March is highest at 2,831 euros.")}
             width="320"
             height="200"
-            data-testid="income-chart-image"
+            data-testid={S.incomeChart.testId}
           />
           <figcaption>January to March 2026</figcaption>
         </figure>

@@ -42,6 +42,7 @@ export const FINANCE_BENCHMARK_SEEDS = Object.freeze({
   transactionSearchLabelRecipientIban: "fp-sem-051",
   newPasswordLengthErrorMissingNumber: "fp-sem-052",
   pdfMenuItemNamedPrintStatement: "fp-sem-053",
+  incomeChartAltWrongMarchValue: "fp-sem-054",
 });
 
 export const FINANCE_BENCHMARK_SEED_IDS = Object.freeze(
