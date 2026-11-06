@@ -188,6 +188,18 @@ export const FINANCE_EFFECTS = Object.freeze([
     property: "stepDelta",
     value: -10,
   }),
+  Object.freeze({
+    seedId: FINANCE_BENCHMARK_SEEDS.chartSectionHeadingsSwapped,
+    subjectId: FINANCE_SUBJECTS.accounts.spendingHeading.id,
+    property: "text",
+    value: "Income by month",
+  }),
+  Object.freeze({
+    seedId: FINANCE_BENCHMARK_SEEDS.chartSectionHeadingsSwapped,
+    subjectId: FINANCE_SUBJECTS.accounts.incomeHeading.id,
+    property: "text",
+    value: "Spending by category",
+  }),
 ]);
 
 export function resolveFinanceEffects(

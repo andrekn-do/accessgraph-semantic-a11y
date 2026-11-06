@@ -27,6 +27,7 @@ export const FINANCE_BENCHMARK_SEEDS = Object.freeze({
   freezeCardCancelsCard: "fp-sem-029",
   payButtonWrongAmount: "fp-sem-031",
   increaseAmountDecreases: "fp-sem-030",
+  chartSectionHeadingsSwapped: "fp-sem-032",
 });
 
 export const FINANCE_BENCHMARK_SEED_IDS = Object.freeze(
