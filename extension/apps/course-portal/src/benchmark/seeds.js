@@ -50,6 +50,7 @@ export const COURSE_BENCHMARK_SEEDS = Object.freeze({
   selectAllMixedDeclaredChecked: "cp-sem-052",
   birthDayAutocompleteMonth: "cp-sem-054",
   outlineSelectionOnLesson3: "cp-sem-055",
+  sortButtonExpandedStaysFalse: "cp-sem-056",
 });
 
 export const COURSE_BENCHMARK_SEED_IDS = Object.freeze(
