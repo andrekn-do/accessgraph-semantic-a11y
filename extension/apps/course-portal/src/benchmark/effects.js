@@ -53,6 +53,20 @@ export const COURSE_EFFECTS = Object.freeze([
   effect(S.carouselArrowNamesSwapped, T.catalog.carouselPrevious, "accessibleName", "Next slide"),
   effect(S.carouselArrowNamesSwapped, T.catalog.carouselNext, "accessibleName", "Previous slide"),
   effect(S.leaveDialogCancelLeavesCourse, T.course.leaveDialogCancel, "activationAction", "leave"),
+  effect(S.leaveDialogHeadingCourseCompleted, T.course.leaveDialogHeading, "text", "Course completed"),
+  effect(S.statisticsCardHeadingVisualDesign, T.catalog.cardHeadingStatistics, "text", "Visual Design Foundations"),
+  effect(S.progressHeadingIgnoresCompletion, T.lesson.progressHeading, "tracksCompletion", false),
+  effect(S.deadlineFaqHeadingPasswordReset, T.help.faqDeadlineHeading, "text", "How do I reset my password?"),
+  effect(S.helpPageKeepsPreviousLanguage, T.page.help, "declaresLanguage", false),
+  effect(S.spanishCoursePageLangSpanish, T.page.spanish, "lang", "es"),
+  effect(S.codeOfConductLabelNewsletter, T.enroll.codeOfConduct, "labelText", "Subscribe to the newsletter"),
+  effect(S.studentIdLabelledByEmailHint, T.enroll.studentId, "labelledBy", "email-hint"),
+  effect(S.exerciseUploadLabelProfilePhoto, T.lesson.exerciseUpload, "labelText", "Upload profile photo"),
+  effect(S.emailDuplicateMessagePasswordLength, T.enroll.email, "duplicateMessage", "Password must be at least 8 characters."),
+  effect(S.studentIdMessageSixLetters, T.enroll.studentId, "formatMessage", "Student ID must be 6 letters."),
+  effect(S.emailFormatMessageLooksGood, T.enroll.email, "formatMessage", "Looks good!"),
+  effect(S.selectAllMixedDeclaredChecked, T.course.selectAllDownloads, "ariaChecked", "true"),
+  effect(S.birthDayAutocompleteMonth, T.enroll.birthDay, "autocomplete", "bday-month"),
 ]);
 
 export function resolveCourseEffects(

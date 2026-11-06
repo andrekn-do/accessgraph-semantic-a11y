@@ -35,6 +35,20 @@ export const COURSE_BENCHMARK_SEEDS = Object.freeze({
   muteButtonNamedFullscreen: "cp-sem-037",
   carouselArrowNamesSwapped: "cp-sem-038",
   leaveDialogCancelLeavesCourse: "cp-sem-039",
+  leaveDialogHeadingCourseCompleted: "cp-sem-040",
+  statisticsCardHeadingVisualDesign: "cp-sem-041",
+  progressHeadingIgnoresCompletion: "cp-sem-042",
+  deadlineFaqHeadingPasswordReset: "cp-sem-043",
+  helpPageKeepsPreviousLanguage: "cp-sem-044",
+  spanishCoursePageLangSpanish: "cp-sem-045",
+  codeOfConductLabelNewsletter: "cp-sem-046",
+  studentIdLabelledByEmailHint: "cp-sem-047",
+  exerciseUploadLabelProfilePhoto: "cp-sem-048",
+  emailDuplicateMessagePasswordLength: "cp-sem-049",
+  studentIdMessageSixLetters: "cp-sem-050",
+  emailFormatMessageLooksGood: "cp-sem-051",
+  selectAllMixedDeclaredChecked: "cp-sem-052",
+  birthDayAutocompleteMonth: "cp-sem-054",
 });
 
 export const COURSE_BENCHMARK_SEED_IDS = Object.freeze(

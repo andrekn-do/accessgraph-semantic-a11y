@@ -261,7 +261,7 @@ function ChartExercise() {
           setMessage(input?.files?.length ? "Exercise uploaded." : "Choose a file to upload.");
         }}
       >
-        <label htmlFor="exercise-file">{labelText}</label>
+        <label htmlFor="exercise-file" data-testid="exercise-upload-label">{labelText}</label>
         <input
           id="exercise-file"
           name="exercise-file"

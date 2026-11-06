@@ -47,6 +47,20 @@ export const COURSE_PROFILES = Object.freeze({
   "course-portal-cp-sem-037": Object.freeze([S.muteButtonNamedFullscreen]),
   "course-portal-cp-sem-038": Object.freeze([S.carouselArrowNamesSwapped]),
   "course-portal-cp-sem-039": Object.freeze([S.leaveDialogCancelLeavesCourse]),
+  "course-portal-cp-sem-040": Object.freeze([S.leaveDialogHeadingCourseCompleted]),
+  "course-portal-cp-sem-041": Object.freeze([S.statisticsCardHeadingVisualDesign]),
+  "course-portal-cp-sem-042": Object.freeze([S.progressHeadingIgnoresCompletion]),
+  "course-portal-cp-sem-043": Object.freeze([S.deadlineFaqHeadingPasswordReset]),
+  "course-portal-cp-sem-044": Object.freeze([S.helpPageKeepsPreviousLanguage]),
+  "course-portal-cp-sem-045": Object.freeze([S.spanishCoursePageLangSpanish]),
+  "course-portal-cp-sem-046": Object.freeze([S.codeOfConductLabelNewsletter]),
+  "course-portal-cp-sem-047": Object.freeze([S.studentIdLabelledByEmailHint]),
+  "course-portal-cp-sem-048": Object.freeze([S.exerciseUploadLabelProfilePhoto]),
+  "course-portal-cp-sem-049": Object.freeze([S.emailDuplicateMessagePasswordLength]),
+  "course-portal-cp-sem-050": Object.freeze([S.studentIdMessageSixLetters]),
+  "course-portal-cp-sem-051": Object.freeze([S.emailFormatMessageLooksGood]),
+  "course-portal-cp-sem-052": Object.freeze([S.selectAllMixedDeclaredChecked]),
+  "course-portal-cp-sem-054": Object.freeze([S.birthDayAutocompleteMonth]),
 });
 
 export function resolveCourseProfile(

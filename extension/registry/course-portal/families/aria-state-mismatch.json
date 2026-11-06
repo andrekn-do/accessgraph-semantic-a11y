@@ -1,0 +1,57 @@
+{
+ "candidate_type": "aria-state-mismatch",
+ "variants": [
+  {
+   "variant_id": "cp-sem-052",
+   "candidate_type": "aria-state-mismatch",
+   "seeded_behavior": "With 2 of 4 lessons selected for offline download, the Select all checkbox declares aria-checked true; its visual mixed state is unchanged.",
+   "expected_candidate": {
+    "candidate_type": "aria-state-mismatch",
+    "type": "aria-state-mismatch",
+    "selection_reason": "element_with_observable_aria_state_attribute"
+   },
+   "baseline_behavior": "With 2 of 4 lessons selected, Select all shows the mixed state and declares aria-checked mixed.",
+   "why_semantic": "Only 2 of the 4 lesson checkboxes are checked, as the visible summary also says.",
+   "risk_subjectivity": "low",
+   "profile": "course-portal-cp-sem-052",
+   "expected_human_judgment": "violation",
+   "graph_context_needed": "not_required",
+   "expected_state": {
+    "routes": [
+     "/course/data-analysis"
+    ]
+   },
+   "mutation_targets": [
+    {
+     "subject": "course.dataAnalysis.downloads.selectAll",
+     "mutation_property": "aria_checked"
+    }
+   ],
+   "expected_evidence": {
+    "bucket": "form_controls",
+    "primary_evidence_key": "aria_state",
+    "selector_hint": "[data-testid=\"download-select-all\"]",
+    "attributes": {
+     "role": "checkbox",
+     "text": "Select all lessons"
+    },
+    "state_attributes": {
+     "aria_checked": "true"
+    },
+    "context": {
+     "route": "/course/data-analysis",
+     "summary": "2 of 4 lessons selected for download."
+    }
+   },
+   "app": "course-portal",
+   "workflow_state": "/course/data-analysis Data Analysis Basics course page (initial state)",
+   "wcag_wai_basis": [
+    {
+     "url": "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value",
+     "criterion": "4.1.2 Name, Role, Value"
+    }
+   ],
+   "validation_approach": "Acquire the Data Analysis Basics course page (initial state) through real UI actions with the clean and cp-sem-052 profiles, compare the artifacts, build the aria-state-mismatch candidates, and require the decisive matcher-evaluated evidence of this variant: clean 0/1, seeded 1/1, no extra matches."
+  }
+ ]
+}
