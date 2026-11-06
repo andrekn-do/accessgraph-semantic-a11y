@@ -15,7 +15,7 @@ import {
   TransferSentPage,
   createEmptyTransferDraft,
 } from "./components/TransferPages.jsx";
-import { BANK_NAME, getAccount } from "./data/fixtures.js";
+import { BANK_NAME, formatEuros, getAccount } from "./data/fixtures.js";
 
 const ROUTE_IDS = {
   "/accounts": "accounts",
@@ -64,6 +64,7 @@ export default function App() {
   const [documentLang, setDocumentLang] = useState("en");
   const [transferDraft, setTransferDraft] = useState(createEmptyTransferDraft);
   const [transferStage, setTransferStage] = useState("form");
+  const [transferNotice, setTransferNotice] = useState("");
   const hasMountedRef = useRef(false);
 
   let routeId = ROUTE_IDS[location.path] ?? "notFound";
@@ -172,11 +173,26 @@ export default function App() {
               {...pageProps}
               accountId={accountId}
               searchParams={searchParams}
+              onRepeatTransfer={(payment) => {
+                setTransferDraft({
+                  ...createEmptyTransferDraft(),
+                  recipientName: payment.payee,
+                  recipientAccount: payment.account,
+                  amount: payment.amount,
+                  reference: payment.label,
+                });
+                setTransferNotice(
+                  `Repeating your transfer to ${payment.payee} (${payment.label}): ${formatEuros(Number(payment.amount))} euros.`,
+                );
+                setTransferStage("form");
+                navigateTo("/transfer");
+              }}
             />
           ) : routeId === "transfer" ? (
             <TransferPage
               {...pageProps}
               draft={transferDraft}
+              notice={transferNotice}
               onDraftChange={setTransferDraft}
               onValid={() => {
                 setTransferStage("review");

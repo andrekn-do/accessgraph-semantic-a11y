@@ -83,7 +83,7 @@ const FIELD_IDS = {
   amount: "amount",
 };
 
-export function TransferPage({ benchmarkEffects, draft, onDraftChange, onValid }) {
+export function TransferPage({ benchmarkEffects, draft, notice = "", onDraftChange, onValid }) {
   const [errors, setErrors] = useState({});
   const [submitted, setSubmitted] = useState(false);
   const summaryRef = useRef(null);
@@ -163,6 +163,9 @@ export function TransferPage({ benchmarkEffects, draft, onDraftChange, onValid }
   return (
     <div className="page transfer-page">
       <h1 tabIndex={-1}>Send a transfer</h1>
+      {notice ? (
+        <p role="status" className="notice" data-testid="transfer-notice">{notice}</p>
+      ) : null}
 
       {errorFields.length ? (
         <div

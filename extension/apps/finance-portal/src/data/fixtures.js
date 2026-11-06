@@ -83,6 +83,15 @@ export const FAILED_TRANSACTIONS = Object.freeze({
   savings: Object.freeze([]),
 });
 
+export const REGULAR_PAYMENTS = Object.freeze([
+  Object.freeze({ id: "rent", label: "Rent", payee: "Lindenhof", account: "40011223", amount: "820" }),
+  Object.freeze({ id: "gym", label: "Gym membership", payee: "Kraftwerk", account: "55667788", amount: "29" }),
+]);
+
+export function getRegularPayment(paymentId) {
+  return REGULAR_PAYMENTS.find((payment) => payment.id === paymentId) ?? null;
+}
+
 export const TRANSACTIONS_PER_PAGE = 10;
 export const SIMULATED_LOAD_MS = 300;
 

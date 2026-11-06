@@ -6,6 +6,8 @@ import {
   COMPLETED_TRANSACTIONS,
   FAILED_TRANSACTIONS,
   PENDING_TRANSACTIONS,
+  REGULAR_PAYMENTS,
+  getRegularPayment,
   SIMULATED_LOAD_MS,
   TRANSACTIONS_PER_PAGE,
   formatDate,
@@ -31,7 +33,7 @@ function sortRows(rows, sort) {
   });
 }
 
-export function TransactionsPage({ benchmarkEffects, onNavigate, accountId, searchParams }) {
+export function TransactionsPage({ benchmarkEffects, onNavigate, onRepeatTransfer, accountId, searchParams }) {
   const account = getAccount(accountId);
   const allRows = COMPLETED_TRANSACTIONS[accountId];
   const pageCount = Math.max(1, Math.ceil(allRows.length / TRANSACTIONS_PER_PAGE));
@@ -282,6 +284,37 @@ export function TransactionsPage({ benchmarkEffects, onNavigate, accountId, sear
                 <span>{formatDate(row.date)}</span> <span>{row.description}</span>{" "}
                 <span className="amount">{formatSignedAmount(row.amount)}</span>
                 <p className="status-note">Payment failed. No money left your account.</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+
+      {accountId === "everyday" ? (
+        <section aria-labelledby="regular-heading" data-testid="regular-payments">
+          <h2 id="regular-heading">Regular payments</h2>
+          <ul className="status-list">
+            {REGULAR_PAYMENTS.map((payment) => (
+              <li key={payment.id}>
+                <span id={`regular-${payment.id}`}>
+                  {payment.label}: {payment.payee}, {formatEuros(Number(payment.amount))} euros
+                </span>
+                <button
+                  type="button"
+                  aria-describedby={`regular-${payment.id}`}
+                  onClick={() =>
+                    onRepeatTransfer(
+                      getRegularPayment(
+                        payment.id === "rent"
+                          ? effect(S.repeatRent, "repeatedPayment", payment.id)
+                          : payment.id,
+                      ),
+                    )
+                  }
+                  data-testid={`repeat-${payment.id}`}
+                >
+                  Repeat this transfer
+                </button>
               </li>
             ))}
           </ul>
