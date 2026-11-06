@@ -239,6 +239,86 @@
         }
       ],
       "validation_approach": "Reach /transfer/review (FP-S004) for clean and finance-portal-fp-sem-031, build button-label candidates and require the seeded button evidence."
+    },
+    {
+      "variant_id": "fp-sem-058",
+      "candidate_type": "button-label-mismatch",
+      "app": "finance-portal",
+      "profile": "finance-portal-fp-sem-058",
+      "workflow_state": "FP-S007 /profile Profile and settings",
+      "baseline_behavior": "In Two-step verification, Send code by SMS shows: Code sent by SMS to the phone ending 21.",
+      "seeded_behavior": "Keep the Send code by SMS label unchanged, but activating it shows: Code sent to your email address.",
+      "expected_candidate": {
+        "candidate_type": "button-label-mismatch",
+        "type": "button-label-mismatch",
+        "selector_hint": "[data-testid=\"send-code-sms\"]",
+        "destination_route": "/profile"
+      },
+      "risk_subjectivity": "low",
+      "expected_human_judgment": "violation",
+      "graph_context_needed": "required",
+      "expected_state": {
+        "benchmark_state_ids": [
+          "FP-S007"
+        ],
+        "routes": [
+          "/profile"
+        ]
+      },
+      "mutation_targets": [
+        {
+          "subject": "finance.profile.sendCodeSms",
+          "mutation_property": "activation_result"
+        }
+      ],
+      "expected_evidence": {
+        "bucket": "buttons",
+        "primary_evidence_key": "button",
+        "selector_hint": "[data-testid=\"send-code-sms\"]",
+        "attributes": {
+          "text": "Send code by SMS",
+          "accessible_name": "Send code by SMS"
+        },
+        "candidate_evidence": {
+          "primary": {
+            "button": {
+              "text": "Send code by SMS",
+              "accessible_name": "Send code by SMS"
+            }
+          },
+          "supporting": {
+            "button_action_context_v1": {
+              "action_evidence": {
+                "matched_outgoing_transition": {
+                  "match_basis": [
+                    "data_testid"
+                  ],
+                  "trigger": {
+                    "data_testid": "send-code-sms"
+                  }
+                },
+                "result_state_context": {
+                  "route": "/profile",
+                  "status_texts": [
+                    "Code sent to your email address."
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "context": {
+          "route": "/profile",
+          "purpose_evidence": "Only the observed result shows the code went to email, a different channel than the label names."
+        }
+      },
+      "wcag_wai_basis": [
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value",
+          "criterion": "4.1.2 Name, Role, Value"
+        }
+      ],
+      "validation_approach": "Capture the /profile source state for clean and finance-portal-fp-sem-058, activate Send code by SMS, capture the observed result as a transition, build candidates and require the source element together with the observed result; a source-only run must not match."
     }
   ]
 }

@@ -290,6 +290,12 @@ export const FINANCE_EFFECTS = Object.freeze([
     property: "alt",
     value: "Income by month; March is highest at 2,400 euros.",
   }),
+  Object.freeze({
+    seedId: FINANCE_BENCHMARK_SEEDS.sendCodeSmsSendsEmail,
+    subjectId: FINANCE_SUBJECTS.profile.sendCodeSms.id,
+    property: "deliveryChannel",
+    value: "email",
+  }),
 ]);
 
 export function resolveFinanceEffects(
