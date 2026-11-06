@@ -400,6 +400,87 @@
         }
       ],
       "validation_approach": "Capture the /transactions source state for clean and finance-portal-fp-sem-060, activate Repeat this transfer on the Rent regular payment, capture the observed result as a transition, build candidates and require the source element together with the observed result; a source-only run must not match."
+    },
+    {
+      "variant_id": "fp-sem-061",
+      "candidate_type": "button-label-mismatch",
+      "app": "finance-portal",
+      "profile": "finance-portal-fp-sem-061",
+      "workflow_state": "FP-S006 /statements Statements",
+      "baseline_behavior": "Savings account statements shows January to March 2026; Show more statements appends October to December 2025 below them (6 statements).",
+      "seeded_behavior": "Keep the button label unchanged, but activating it replaces the three shown statements with October to December 2025.",
+      "expected_candidate": {
+        "candidate_type": "button-label-mismatch",
+        "type": "button-label-mismatch",
+        "selector_hint": "[data-testid=\"show-more-statements\"]",
+        "destination_route": "/statements"
+      },
+      "risk_subjectivity": "low",
+      "expected_human_judgment": "violation",
+      "graph_context_needed": "required",
+      "expected_state": {
+        "benchmark_state_ids": [
+          "FP-S006"
+        ],
+        "routes": [
+          "/statements"
+        ]
+      },
+      "mutation_targets": [
+        {
+          "subject": "finance.statements.showMoreStatements",
+          "mutation_property": "activation_result"
+        }
+      ],
+      "expected_evidence": {
+        "bucket": "buttons",
+        "primary_evidence_key": "button",
+        "selector_hint": "[data-testid=\"show-more-statements\"]",
+        "attributes": {
+          "text": "Show more statements",
+          "accessible_name": "Show more statements"
+        },
+        "candidate_evidence": {
+          "primary": {
+            "button": {
+              "text": "Show more statements",
+              "accessible_name": "Show more statements"
+            }
+          },
+          "supporting": {
+            "button_action_context_v1": {
+              "action_evidence": {
+                "matched_outgoing_transition": {
+                  "match_basis": [
+                    "data_testid"
+                  ],
+                  "trigger": {
+                    "data_testid": "show-more-statements"
+                  }
+                },
+                "result_state_context": {
+                  "route": "/statements",
+                  "status_texts": [
+                    "Showing 3 savings statements, October 2025 to December 2025."
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "context": {
+          "route": "/statements",
+          "before": "January to March 2026 shown",
+          "purpose_evidence": "Only the observed result shows that nothing was added: the three statements were replaced."
+        }
+      },
+      "wcag_wai_basis": [
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value",
+          "criterion": "4.1.2 Name, Role, Value"
+        }
+      ],
+      "validation_approach": "Capture the /statements source state for clean and finance-portal-fp-sem-061, activate Show more statements, capture the observed result as a transition, build candidates and require the source element together with the observed result; a source-only run must not match."
     }
   ]
 }

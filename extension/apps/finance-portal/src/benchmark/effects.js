@@ -320,6 +320,12 @@ export const FINANCE_EFFECTS = Object.freeze([
     property: "opensDialog",
     value: "close",
   }),
+  Object.freeze({
+    seedId: FINANCE_BENCHMARK_SEEDS.showMoreStatementsReplacesList,
+    subjectId: FINANCE_SUBJECTS.statements.showMoreStatements.id,
+    property: "loadMode",
+    value: "replace",
+  }),
 ]);
 
 export function resolveFinanceEffects(
