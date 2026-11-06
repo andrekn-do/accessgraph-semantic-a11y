@@ -481,6 +481,81 @@
     }
    ],
    "validation_approach": "Acquire the Enroll page with Preferred course language open, then German chosen through real UI actions with the clean and cp-sem-071 profiles, compare the artifacts, build the widget-label-purpose-mismatch candidates, and require the decisive matcher-evaluated evidence of this variant: clean 0/1, seeded 1/1, no extra matches."
+  },
+  {
+   "variant_id": "cp-sem-072",
+   "candidate_type": "widget-label-purpose-mismatch",
+   "seeded_behavior": "Activating the Share menu item Copy link reports Link emailed to you; the item name is unchanged.",
+   "expected_candidate": {
+    "candidate_type": "widget-label-purpose-mismatch",
+    "type": "widget-label-purpose-mismatch",
+    "selection_reason": "interactive_widget_with_label_role_or_state_evidence",
+    "destination_route": "/course/data-analysis"
+   },
+   "baseline_behavior": "The Share menu item Copy link reports: Link copied.",
+   "why_semantic": "The result is a different action (emailing) than the item names (copying).",
+   "risk_subjectivity": "low",
+   "profile": "course-portal-cp-sem-072",
+   "expected_human_judgment": "violation",
+   "graph_context_needed": "required",
+   "expected_state": {
+    "routes": [
+     "/course/data-analysis"
+    ]
+   },
+   "mutation_targets": [
+    {
+     "subject": "course.dataAnalysis.share.copyLink",
+     "mutation_property": "result_action"
+    }
+   ],
+   "expected_evidence": {
+    "bucket": "visual_cues",
+    "primary_evidence_key": "widget",
+    "selector_hint": "[data-testid=\"share-copy-link\"]",
+    "attributes": {
+     "tag": "li",
+     "role": "menuitem",
+     "text": "Copy link"
+    },
+    "candidate_evidence": {
+     "supporting": {
+      "destination_state_context_v1": {
+       "match_basis": [
+        "data_testid"
+       ],
+       "destinations": [
+        {
+         "target_route": "/course/data-analysis",
+         "trigger": {
+          "data_testid": "share-copy-link"
+         },
+         "target_status_texts": [
+          "Link emailed to you."
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "context": {
+     "route": "/course/data-analysis",
+     "interaction": "activate Copy link"
+    }
+   },
+   "app": "course-portal",
+   "workflow_state": "/course/data-analysis Data Analysis Basics course page with the Share menu open, then Copy link activated",
+   "wcag_wai_basis": [
+    {
+     "url": "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value",
+     "criterion": "4.1.2 Name, Role, Value"
+    },
+    {
+     "url": "https://www.w3.org/WAI/WCAG22/Understanding/label-in-name",
+     "criterion": "2.5.3 Label in Name"
+    }
+   ],
+   "validation_approach": "Acquire the Data Analysis Basics course page with the Share menu open, then Copy link activated through real UI actions with the clean and cp-sem-072 profiles, compare the artifacts, build the widget-label-purpose-mismatch candidates, and require the decisive matcher-evaluated evidence of this variant: clean 0/1, seeded 1/1, no extra matches."
   }
  ]
 }
