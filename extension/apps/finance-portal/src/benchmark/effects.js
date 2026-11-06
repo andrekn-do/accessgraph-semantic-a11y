@@ -38,6 +38,12 @@ export const FINANCE_EFFECTS = Object.freeze([
     property: "headerIds",
     value: "h-everyday h-mar h-mar-out",
   }),
+  Object.freeze({
+    seedId: FINANCE_BENCHMARK_SEEDS.amountCellsRowHeadersPreviousOrder,
+    subjectId: FINANCE_SUBJECTS.transactions.amountCells.id,
+    property: "rowHeaderSource",
+    value: "previousOrder",
+  }),
 ]);
 
 export function resolveFinanceEffects(

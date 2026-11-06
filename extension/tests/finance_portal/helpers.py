@@ -148,7 +148,12 @@ def build_candidates(run_dir: Path, candidate_type: str) -> list[dict]:
 
 
 def score(run_dir: Path, case_id: str, label: str) -> tuple[int, int]:
-  """Run the student's seeded scorer; returns (recovered seeds, matched entries)."""
+  """Run the student's seeded scorer; returns (recovered seeds, matched entries).
+
+  Candidates of the case's type are (re)built first, so every run is scored on
+  the production candidate builder output.
+  """
+  build_candidates(run_dir, registry_variant(case_id)["candidate_type"])
   result = score_seeded_experiment(
     SeededScorerOptions(
       run_dir=run_dir,

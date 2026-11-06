@@ -4,6 +4,7 @@ export const FINANCE_BENCHMARK_SEEDS = Object.freeze({
   tutorialCaptionStepOrderInverted: "fp-sem-003",
   savingsFebruaryOutHeadersJanuary: "fp-sem-004",
   everydayMarchInHeadersMoneyOut: "fp-sem-005",
+  amountCellsRowHeadersPreviousOrder: "fp-sem-007",
 });
 
 export const FINANCE_BENCHMARK_SEED_IDS = Object.freeze(
