@@ -7,6 +7,7 @@ export const FINANCE_BENCHMARK_SEEDS = Object.freeze({
   amountCellsRowHeadersPreviousOrder: "fp-sem-007",
   amountCellsColumnHeaderCategory: "fp-sem-008",
   showFiltersRevealsExportPanel: "fp-sem-010",
+  downloadStatementMenuCardActions: "fp-sem-011",
 });
 
 export const FINANCE_BENCHMARK_SEED_IDS = Object.freeze(

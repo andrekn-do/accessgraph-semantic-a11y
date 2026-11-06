@@ -56,6 +56,12 @@ export const FINANCE_EFFECTS = Object.freeze([
     property: "controlsPanel",
     value: "export-panel",
   }),
+  Object.freeze({
+    seedId: FINANCE_BENCHMARK_SEEDS.downloadStatementMenuCardActions,
+    subjectId: FINANCE_SUBJECTS.statements.downloadMenu.id,
+    property: "menuItems",
+    value: Object.freeze(["Freeze card", "Report card lost", "Order new card"]),
+  }),
 ]);
 
 export function resolveFinanceEffects(

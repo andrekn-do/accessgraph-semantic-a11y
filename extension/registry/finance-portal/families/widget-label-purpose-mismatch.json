@@ -78,6 +78,85 @@
         }
       ],
       "validation_approach": "Reach /transactions (activate Show filters) for clean and finance-portal-fp-sem-010, build widget-label-purpose candidates, and require the Show filters widget whose controlled content is the seeded result."
+    },
+    {
+      "variant_id": "fp-sem-011",
+      "candidate_type": "widget-label-purpose-mismatch",
+      "app": "finance-portal",
+      "profile": "finance-portal-fp-sem-011",
+      "workflow_state": "FP-S006 /statements Statements",
+      "baseline_behavior": "Opening the Download statement menu button shows the menu items PDF and CSV for the April 2026 statement.",
+      "seeded_behavior": "Keep the Download statement label, popup semantics and expanded state, but the opened menu offers Freeze card, Report card lost and Order new card.",
+      "expected_candidate": {
+        "candidate_type": "widget-label-purpose-mismatch",
+        "selection_reason": "interactive_widget_with_label_role_or_state_evidence",
+        "type": "widget-label-purpose-mismatch",
+        "selector_hint": "[data-testid=\"download-statement-menu-button\"]",
+        "accessible_name": "Download statement"
+      },
+      "risk_subjectivity": "low",
+      "expected_human_judgment": "violation",
+      "graph_context_needed": "not_required",
+      "expected_state": {
+        "benchmark_state_ids": [
+          "FP-S006"
+        ],
+        "routes": [
+          "/statements"
+        ]
+      },
+      "mutation_targets": [
+        {
+          "subject": "finance.statements.downloadMenu",
+          "mutation_property": "menu_items"
+        }
+      ],
+      "expected_evidence": {
+        "bucket": "buttons",
+        "primary_evidence_key": "widget",
+        "selector_hint": "[data-testid=\"download-statement-menu-button\"]",
+        "attributes": {
+          "accessible_name": "Download statement"
+        },
+        "candidate_evidence": {
+          "primary": {
+            "widget": {
+              "accessible_name": "Download statement",
+              "aria_controls": "download-statement-menu",
+              "aria_expanded": "true"
+            }
+          },
+          "supporting": {
+            "widget_label_purpose_context_v1": {
+              "controlled_or_revealed_content": [
+                {
+                  "relationship_type": "controls",
+                  "role": "menu",
+                  "selector": "ul#download-statement-menu",
+                  "text_excerpt": "Freeze card Report card lost Order new card",
+                  "visible": true
+                }
+              ]
+            }
+          }
+        },
+        "context": {
+          "route": "/statements",
+          "interaction": "open the Download statement menu",
+          "purpose_evidence": "The menu button labelled Download statement opens card-management actions, not statement downloads."
+        }
+      },
+      "wcag_wai_basis": [
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value",
+          "criterion": "4.1.2 Name, Role, Value"
+        },
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions",
+          "criterion": "3.3.2 Labels or Instructions"
+        }
+      ],
+      "validation_approach": "Reach /statements (open the Download statement menu) for clean and finance-portal-fp-sem-011, build widget-label-purpose candidates, and require the Download statement widget whose controlled content is the seeded result."
     }
   ]
 }
