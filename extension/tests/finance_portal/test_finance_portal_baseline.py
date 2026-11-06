@@ -1,11 +1,20 @@
 """Clean Finance Portal baseline: routes, titles, landmarks and profile scaffolding."""
 from __future__ import annotations
 
+import csv
 import json
 import re
 
 from extension.scripts.finance_portal.runner import FINANCE_PROFILE_GLOBAL, open_finance_run
-from extension.tests.finance_portal.helpers import APP_DIR, CLEAN, read_app_source, run_async
+from extension.tests.finance_portal.helpers import (
+  APP_DIR,
+  CLEAN,
+  REGISTRY,
+  TRACKER,
+  read_app_source,
+  run_async,
+)
+from src.analysis.evaluation.benchmark_registry import load_benchmark_registry
 
 ROUTES = (
   ("accounts", "/accounts", "Accounts overview", "Accounts overview | Fennick Bank"),
@@ -29,6 +38,28 @@ def test_profiles_are_single_seed_and_not_leaked_into_markup():
     source = path.read_text(encoding="utf-8")
     assert not re.search(r"fp-sem-\d+|finance-portal-fp", source), path.name
   assert "fp-sem" not in (APP_DIR / "src" / "App.jsx").read_text(encoding="utf-8")
+
+
+def test_seed_catalogue_registry_and_tracker_agree():
+  seeds = sorted(re.findall(r'"(fp-sem-\d{3})"', read_app_source("benchmark/seeds.js")))
+  assert len(seeds) == len(set(seeds))
+  registry = load_benchmark_registry(REGISTRY)
+  variants = {variant["variant_id"]: variant for variant in registry["variants"]}
+  configurations = {item["configuration_id"]: item["seed_ids"] for item in registry["seeded_configurations"]}
+  with TRACKER.open(encoding="utf-8", newline="") as handle:
+    rows = [row for row in csv.DictReader(handle) if row["app"] == "finance-portal"]
+  implemented = sorted(row["case_id"] for row in rows if row["status"] == "implemented")
+  assert seeds == sorted(variants) == implemented
+  for case_id, variant in variants.items():
+    row = next(row for row in rows if row["case_id"] == case_id)
+    assert variant["candidate_type"] == row["violation_type"]
+    assert variant["app"] == "finance-portal"
+    assert configurations[f"finance-portal-{case_id}"] == [case_id]
+    graph = "graph-context: required" in row["notes"]
+    assert variant["graph_context_needed"] == ("required" if graph else "not_required")
+  for row in rows:
+    if row["status"] == "planned":
+      assert "dropped:" in row["notes"]
 
 
 def test_clean_routes_have_specific_titles_and_semantics(finance_spa, finance_browser):
