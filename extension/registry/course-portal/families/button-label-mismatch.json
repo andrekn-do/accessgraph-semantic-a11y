@@ -202,6 +202,77 @@
     }
    ],
    "validation_approach": "Acquire the Data Analysis Basics course page with the Leave course dialog open, then Cancel activated through real UI actions with the clean and cp-sem-039 profiles, compare the artifacts, build the button-label-mismatch candidates, and require the decisive matcher-evaluated evidence of this variant: clean 0/1, seeded 1/1, no extra matches."
+  },
+  {
+   "variant_id": "cp-sem-066",
+   "candidate_type": "button-label-mismatch",
+   "seeded_behavior": "Activating Save and continue on enrollment step 1 shows Details saved but stays on step 1; the label is unchanged.",
+   "expected_candidate": {
+    "candidate_type": "button-label-mismatch",
+    "type": "button-label-mismatch",
+    "selection_reason": "visible_button_with_label_and_context_evidence",
+    "destination_route": "/enroll",
+    "destination_heading": "Step 1 of 2: Your details"
+   },
+   "baseline_behavior": "Save and continue on enrollment step 1 saves the details and moves to step 2 (Course choice).",
+   "why_semantic": "The label promises two actions; the resulting state performed only the first.",
+   "risk_subjectivity": "low",
+   "profile": "course-portal-cp-sem-066",
+   "expected_human_judgment": "violation",
+   "graph_context_needed": "required",
+   "expected_state": {
+    "routes": [
+     "/enroll"
+    ]
+   },
+   "mutation_targets": [
+    {
+     "subject": "course.enroll.saveAndContinue",
+     "mutation_property": "activation_action"
+    }
+   ],
+   "expected_evidence": {
+    "bucket": "buttons",
+    "primary_evidence_key": "button",
+    "selector_hint": "[data-testid=\"enroll-submit\"]",
+    "attributes": {
+     "tag": "button",
+     "text": "Save and continue"
+    },
+    "candidate_evidence": {
+     "supporting": {
+      "destination_state_context_v1": {
+       "match_basis": [
+        "data_testid"
+       ],
+       "destinations": [
+        {
+         "target_route": "/enroll",
+         "trigger": {
+          "data_testid": "enroll-submit"
+         },
+         "target_status_texts": [
+          "Details saved."
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "context": {
+     "route": "/enroll",
+     "interaction": "activate Save and continue"
+    }
+   },
+   "app": "course-portal",
+   "workflow_state": "/enroll Enroll step 1 with valid details, then Save and continue activated",
+   "wcag_wai_basis": [
+    {
+     "url": "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value",
+     "criterion": "4.1.2 Name, Role, Value"
+    }
+   ],
+   "validation_approach": "Acquire the Enroll step 1 with valid details, then Save and continue activated through real UI actions with the clean and cp-sem-066 profiles, compare the artifacts, build the button-label-mismatch candidates, and require the decisive matcher-evaluated evidence of this variant: clean 0/1, seeded 1/1, no extra matches."
   }
  ]
 }
