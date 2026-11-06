@@ -164,6 +164,12 @@ export const FINANCE_EFFECTS = Object.freeze([
     property: "activationTarget",
     value: "/statements",
   }),
+  Object.freeze({
+    seedId: FINANCE_BENCHMARK_SEEDS.paginationPageThreeLoadsPageTwo,
+    subjectId: FINANCE_SUBJECTS.transactions.pageThreeLink.id,
+    property: "activationTarget",
+    value: "/transactions?account=everyday&page=2",
+  }),
 ]);
 
 export function resolveFinanceEffects(

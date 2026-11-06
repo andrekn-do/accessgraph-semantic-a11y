@@ -23,6 +23,7 @@ export const FINANCE_BENCHMARK_SEEDS = Object.freeze({
   bilingualNoticeLangsSwapped: "fp-sem-025",
   marchStatementLinkAprilFile: "fp-sem-026",
   breadcrumbAccountsOpensStatements: "fp-sem-027",
+  paginationPageThreeLoadsPageTwo: "fp-sem-028",
 });
 
 export const FINANCE_BENCHMARK_SEED_IDS = Object.freeze(
