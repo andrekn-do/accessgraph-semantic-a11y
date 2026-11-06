@@ -314,6 +314,12 @@ export const FINANCE_EFFECTS = Object.freeze([
     property: "repeatedPayment",
     value: "gym",
   }),
+  Object.freeze({
+    seedId: FINANCE_BENCHMARK_SEEDS.renameActionOpensCloseDialog,
+    subjectId: FINANCE_SUBJECTS.accounts.renameAction.id,
+    property: "opensDialog",
+    value: "close",
+  }),
 ]);
 
 export function resolveFinanceEffects(

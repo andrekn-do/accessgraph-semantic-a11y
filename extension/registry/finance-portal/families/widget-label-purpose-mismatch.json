@@ -313,6 +313,97 @@
       "validation_approach": "Reach /statements (open the Download statement menu) for clean and finance-portal-fp-sem-053, build widget-label-purpose-mismatch candidates and require the target with the seeded evidence."
     },
     {
+      "variant_id": "fp-sem-062",
+      "candidate_type": "widget-label-purpose-mismatch",
+      "app": "finance-portal",
+      "profile": "finance-portal-fp-sem-062",
+      "workflow_state": "FP-S001 /accounts Accounts overview",
+      "baseline_behavior": "On Accounts, the More actions menu item Rename account opens the Rename account dialog (Account name field, Save name).",
+      "seeded_behavior": "Keep the menu and the item name unchanged, but activating Rename account opens the Close account? dialog.",
+      "expected_candidate": {
+        "candidate_type": "widget-label-purpose-mismatch",
+        "type": "widget-label-purpose-mismatch",
+        "selector_hint": "[data-testid=\"action-rename\"]",
+        "destination_route": "/accounts",
+        "destination_elements": [
+          {
+            "bucket": "buttons",
+            "text": "Close account"
+          }
+        ]
+      },
+      "risk_subjectivity": "low",
+      "expected_human_judgment": "violation",
+      "graph_context_needed": "required",
+      "expected_state": {
+        "benchmark_state_ids": [
+          "FP-S001"
+        ],
+        "routes": [
+          "/accounts"
+        ]
+      },
+      "mutation_targets": [
+        {
+          "subject": "finance.accounts.renameAction",
+          "mutation_property": "activation_result"
+        }
+      ],
+      "expected_evidence": {
+        "bucket": "visual_cues",
+        "primary_evidence_key": "widget",
+        "selector_hint": "[data-testid=\"action-rename\"]",
+        "attributes": {
+          "tag": "li",
+          "role": "menuitem",
+          "text": "Rename account"
+        },
+        "candidate_evidence": {
+          "primary": {
+            "widget": {
+              "role": "menuitem",
+              "text": "Rename account",
+              "accessible_name": "Rename account"
+            }
+          },
+          "supporting": {
+            "destination_state_context_v1": {
+              "match_basis": [
+                "data_testid"
+              ],
+              "destinations": [
+                {
+                  "target_route": "/accounts",
+                  "trigger": {
+                    "data_testid": "action-rename",
+                    "text": "Rename account",
+                    "role": "menuitem"
+                  },
+                  "target_elements": [
+                    {
+                      "bucket": "buttons",
+                      "text": "Close account"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "context": {
+          "route": "/accounts",
+          "purpose_evidence": "Only the observed result shows a Close account? dialog instead of renaming."
+        }
+      },
+      "wcag_wai_basis": [
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value",
+          "criterion": "4.1.2 Name, Role, Value"
+        }
+      ],
+      "validation_approach": "Capture the /accounts source state for clean and finance-portal-fp-sem-062, open More actions and activate Rename account, capture the observed result as a transition, build candidates and require the source element together with the observed result; a source-only run must not match."
+    },
+    {
       "variant_id": "fp-sem-063",
       "candidate_type": "widget-label-purpose-mismatch",
       "app": "finance-portal",
