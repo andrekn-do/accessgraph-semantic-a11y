@@ -4,6 +4,7 @@
   "benchmark_generation": "controlled-local-spas-extension",
   "family_files": [
     "families/image-alt-not-descriptive.json",
+    "families/landmark-purpose-mismatch.json",
     "families/page-title-not-descriptive.json",
     "families/table-header-association-mismatch.json",
     "families/video-captions-inaccurate.json",

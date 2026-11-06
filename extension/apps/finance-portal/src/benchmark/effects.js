@@ -110,6 +110,18 @@ export const FINANCE_EFFECTS = Object.freeze([
     property: "title",
     value: "Fennick Bank",
   }),
+  Object.freeze({
+    seedId: FINANCE_BENCHMARK_SEEDS.navigationNamesSwapped,
+    subjectId: FINANCE_SUBJECTS.navigation.primary.id,
+    property: "accessibleName",
+    value: "Account sections",
+  }),
+  Object.freeze({
+    seedId: FINANCE_BENCHMARK_SEEDS.navigationNamesSwapped,
+    subjectId: FINANCE_SUBJECTS.navigation.accountSections.id,
+    property: "accessibleName",
+    value: "Main",
+  }),
 ]);
 
 export function resolveFinanceEffects(
