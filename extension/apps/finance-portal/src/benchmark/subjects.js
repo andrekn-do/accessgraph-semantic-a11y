@@ -53,6 +53,7 @@ export const FINANCE_SUBJECTS = Object.freeze({
   statements: Object.freeze({
     summaryTable: subject("finance.statements.summaryTable", "statement-summary-table", "Statement summary table."),
     savingsFebruaryOut: subject("finance.statements.savingsFebruaryOut", "summary-savings-feb-out", "Savings account February money-out cell."),
+    everydayJanuaryIn: subject("finance.statements.everydayJanuaryIn", "summary-everyday-jan-in", "Everyday account January money-in cell."),
     everydayMarchIn: subject("finance.statements.everydayMarchIn", "summary-everyday-mar-in", "Everyday account March money-in cell."),
     columnGroups: subject("finance.statements.columnGroups", null, "Statement summary month column groups."),
     marchDownload: subject("finance.statements.marchDownload", "download-2026-03", "March 2026 statement download link."),

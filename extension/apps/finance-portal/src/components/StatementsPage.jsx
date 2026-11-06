@@ -13,6 +13,7 @@ const SUMMARY_ROWS = [
   ["savings", "Savings account"],
 ];
 const CELL_SUBJECTS = {
+  "everyday-jan-in": S.everydayJanuaryIn,
   "everyday-mar-in": S.everydayMarchIn,
   "savings-feb-out": S.savingsFebruaryOut,
 };

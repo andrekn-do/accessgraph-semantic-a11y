@@ -254,6 +254,12 @@ export const FINANCE_EFFECTS = Object.freeze([
     property: "currentPageSource",
     value: "firstPage",
   }),
+  Object.freeze({
+    seedId: FINANCE_BENCHMARK_SEEDS.everydayJanuaryInHeadersCorner,
+    subjectId: FINANCE_SUBJECTS.statements.everydayJanuaryIn.id,
+    property: "headerIds",
+    value: "h-everyday h-jan h-account",
+  }),
 ]);
 
 export function resolveFinanceEffects(
