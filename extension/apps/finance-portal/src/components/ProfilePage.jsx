@@ -31,7 +31,13 @@ const TEXT = {
     passwordHeading: "Change password",
     currentPassword: "Current password",
     newPassword: "New password",
-    newPasswordHint: "Use at least 12 characters.",
+    newPasswordHint: "Use at least 12 characters, including a number.",
+    errorPrefix: "Error:",
+    currentPasswordMissing: "Enter your current password",
+    newPasswordMissing: "Enter a new password",
+    newPasswordTooShort: "Use at least 12 characters.",
+    newPasswordNoNumber: "Include at least one number.",
+    passwordChanged: "Password changed.",
     strength: "Password strength",
     strengthLevels: ["not entered", "weak", "fair", "strong"],
     changePassword: "Change password",
@@ -55,7 +61,13 @@ const TEXT = {
     passwordHeading: "Passwort ändern",
     currentPassword: "Aktuelles Passwort",
     newPassword: "Neues Passwort",
-    newPasswordHint: "Verwenden Sie mindestens 12 Zeichen.",
+    newPasswordHint: "Verwenden Sie mindestens 12 Zeichen, darunter eine Zahl.",
+    errorPrefix: "Fehler:",
+    currentPasswordMissing: "Geben Sie Ihr aktuelles Passwort ein",
+    newPasswordMissing: "Geben Sie ein neues Passwort ein",
+    newPasswordTooShort: "Verwenden Sie mindestens 12 Zeichen.",
+    newPasswordNoNumber: "Fügen Sie mindestens eine Zahl hinzu.",
+    passwordChanged: "Passwort geändert.",
     strength: "Passwortstärke",
     strengthLevels: ["nicht eingegeben", "schwach", "mittel", "stark"],
     changePassword: "Passwort ändern",
@@ -91,7 +103,32 @@ export function ProfilePage({ benchmarkEffects, displayLanguage, onSaveDisplayLa
 
   const effect = (subject, property, cleanValue) =>
     getFinanceEffect(benchmarkEffects, subject.id, property, cleanValue);
+  const [passwordErrors, setPasswordErrors] = useState({});
+  const [passwordStatus, setPasswordStatus] = useState("");
   const strength = passwordStrength(newPassword);
+
+  function handleChangePassword(event) {
+    event.preventDefault();
+    const errors = {};
+    if (!currentPassword) {
+      errors.current = t.currentPasswordMissing;
+    }
+    if (!newPassword) {
+      errors.new = t.newPasswordMissing;
+    } else if (newPassword.length < 12) {
+      errors.new = t.newPasswordTooShort;
+    } else if (!/[0-9]/.test(newPassword)) {
+      errors.new = t.newPasswordNoNumber;
+    }
+    setPasswordErrors(errors);
+    if (Object.keys(errors).length) {
+      setPasswordStatus("");
+      return;
+    }
+    setPasswordStatus(t.passwordChanged);
+    setCurrentPassword("");
+    setNewPassword("");
+  }
   const limitText = `${formatLimit(limit, displayLanguage)} ${t.euros}`;
 
   return (
@@ -176,28 +213,48 @@ export function ProfilePage({ benchmarkEffects, displayLanguage, onSaveDisplayLa
 
       <section aria-labelledby="password-heading">
         <h2 id="password-heading">{t.passwordHeading}</h2>
-        <form onSubmit={(event) => event.preventDefault()} data-testid="password-form">
+        <form noValidate onSubmit={handleChangePassword} data-testid="password-form">
           <div className="field">
             <label htmlFor="current-password">{t.currentPassword}</label>
+            {passwordErrors.current ? (
+              <p id="current-password-error" className="error-message" data-testid="current-password-error">
+                <span className="visually-hidden">{t.errorPrefix} </span>{passwordErrors.current}
+              </p>
+            ) : null}
             <input
               id="current-password"
               type="password"
               autoComplete="current-password"
               value={currentPassword}
               onChange={(event) => setCurrentPassword(event.target.value)}
+              aria-invalid={passwordErrors.current ? "true" : undefined}
+              aria-describedby={passwordErrors.current ? "current-password-error" : undefined}
               data-testid="current-password"
             />
           </div>
           <div className="field">
             <label htmlFor="new-password">{t.newPassword}</label>
             <p id="new-password-hint" className="hint">{t.newPasswordHint}</p>
+            {passwordErrors.new ? (
+              <p id="new-password-error" className="error-message" data-testid="new-password-error">
+                <span className="visually-hidden">{t.errorPrefix} </span>
+                {effect(S.newPassword, "validationMessage", passwordErrors.new)}
+              </p>
+            ) : null}
             <input
               id="new-password"
               type="password"
+              minLength={12}
+              pattern=".*[0-9].*"
               autoComplete={effect(S.newPassword, "autocomplete", "new-password")}
               value={newPassword}
               onChange={(event) => setNewPassword(event.target.value)}
-              aria-describedby="new-password-hint new-password-strength"
+              aria-invalid={passwordErrors.new ? "true" : undefined}
+              aria-describedby={
+                passwordErrors.new
+                  ? "new-password-hint new-password-error new-password-strength"
+                  : "new-password-hint new-password-strength"
+              }
               data-testid={S.newPassword.testId}
             />
             <div className="strength-meter" aria-hidden="true">
@@ -207,7 +264,8 @@ export function ProfilePage({ benchmarkEffects, displayLanguage, onSaveDisplayLa
               {t.strength}: {t.strengthLevels[strength]}
             </p>
           </div>
-          <button type="submit">{t.changePassword}</button>
+          <button type="submit" data-testid="change-password">{t.changePassword}</button>
+          <p role="status" data-testid="password-status">{passwordStatus}</p>
         </form>
       </section>
 

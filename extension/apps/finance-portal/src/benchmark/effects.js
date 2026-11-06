@@ -272,6 +272,12 @@ export const FINANCE_EFFECTS = Object.freeze([
     property: "labelText",
     value: "Recipient IBAN",
   }),
+  Object.freeze({
+    seedId: FINANCE_BENCHMARK_SEEDS.newPasswordLengthErrorMissingNumber,
+    subjectId: FINANCE_SUBJECTS.profile.newPassword.id,
+    property: "validationMessage",
+    value: "Include at least one number.",
+  }),
 ]);
 
 export function resolveFinanceEffects(
