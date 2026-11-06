@@ -67,6 +67,7 @@ export const COURSE_EFFECTS = Object.freeze([
   effect(S.emailFormatMessageLooksGood, T.enroll.email, "formatMessage", "Looks good!"),
   effect(S.selectAllMixedDeclaredChecked, T.course.selectAllDownloads, "ariaChecked", "true"),
   effect(S.birthDayAutocompleteMonth, T.enroll.birthDay, "autocomplete", "bday-month"),
+  effect(S.outlineSelectionOnLesson3, T.lesson.outline, "selectedLesson", 3),
 ]);
 
 export function resolveCourseEffects(

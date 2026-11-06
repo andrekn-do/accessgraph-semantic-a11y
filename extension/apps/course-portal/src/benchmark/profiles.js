@@ -61,6 +61,7 @@ export const COURSE_PROFILES = Object.freeze({
   "course-portal-cp-sem-051": Object.freeze([S.emailFormatMessageLooksGood]),
   "course-portal-cp-sem-052": Object.freeze([S.selectAllMixedDeclaredChecked]),
   "course-portal-cp-sem-054": Object.freeze([S.birthDayAutocompleteMonth]),
+  "course-portal-cp-sem-055": Object.freeze([S.outlineSelectionOnLesson3]),
 });
 
 export function resolveCourseProfile(

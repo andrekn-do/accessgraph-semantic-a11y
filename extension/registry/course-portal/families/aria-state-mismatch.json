@@ -52,6 +52,59 @@
     }
    ],
    "validation_approach": "Acquire the Data Analysis Basics course page (initial state) through real UI actions with the clean and cp-sem-052 profiles, compare the artifacts, build the aria-state-mismatch candidates, and require the decisive matcher-evaluated evidence of this variant: clean 0/1, seeded 1/1, no extra matches."
+  },
+  {
+   "variant_id": "cp-sem-055",
+   "candidate_type": "aria-state-mismatch",
+   "seeded_behavior": "On the Lesson 1 page the course outline tree declares aria-selected true on the Lesson 3 item (and false on Lesson 1); current-lesson styling, focus order and page content are unchanged.",
+   "expected_candidate": {
+    "candidate_type": "aria-state-mismatch",
+    "type": "aria-state-mismatch",
+    "selection_reason": "element_with_observable_aria_state_attribute"
+   },
+   "baseline_behavior": "On the Lesson 1 page the course outline tree item Lesson 1 has aria-selected true and current-lesson styling; the others are false.",
+   "why_semantic": "The page, h1, breadcrumb and highlighted outline item are Lesson 1; Lesson 3 is not open.",
+   "risk_subjectivity": "low",
+   "profile": "course-portal-cp-sem-055",
+   "expected_human_judgment": "violation",
+   "graph_context_needed": "not_required",
+   "expected_state": {
+    "routes": [
+     "/course/data-analysis/lesson-1"
+    ]
+   },
+   "mutation_targets": [
+    {
+     "subject": "course.lesson.outline",
+     "mutation_property": "selected_item"
+    }
+   ],
+   "expected_evidence": {
+    "bucket": "visual_cues",
+    "primary_evidence_key": "aria_state",
+    "selector_hint": "[data-testid=\"outline-item-3\"]",
+    "attributes": {
+     "role": "treeitem",
+     "text": "Lesson 3: Building charts"
+    },
+    "state_attributes": {
+     "aria_selected": "true"
+    },
+    "context": {
+     "route": "/course/data-analysis/lesson-1",
+     "h1": "Lesson 1: Reading bar charts",
+     "highlighted_item": "Lesson 1: Reading bar charts"
+    }
+   },
+   "app": "course-portal",
+   "workflow_state": "/course/data-analysis/lesson-1 Lesson 1 page (initial state)",
+   "wcag_wai_basis": [
+    {
+     "url": "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value",
+     "criterion": "4.1.2 Name, Role, Value"
+    }
+   ],
+   "validation_approach": "Acquire the Lesson 1 page (initial state) through real UI actions with the clean and cp-sem-055 profiles, compare the artifacts, build the aria-state-mismatch candidates, and require the decisive matcher-evaluated evidence of this variant: clean 0/1, seeded 1/1, no extra matches."
   }
  ]
 }
