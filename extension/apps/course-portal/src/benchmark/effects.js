@@ -74,6 +74,7 @@ export const COURSE_EFFECTS = Object.freeze([
   effect(S.sessionsHeadingAssignmentDeadlines, T.grades.sessionsHeading, "text", "Assignment deadlines"),
   effect(S.introSayingDeclaredSpanish, T.spanish.introEnglishSaying, "lang", "es"),
   effect(S.statisticsCardLinkOpensVisualDesign, T.catalog.cardLinkStatistics, "activationTargetRoute", "/course/visual-design"),
+  effect(S.previousLessonOpensFollowing, T.lesson.previousLesson, "opens", "following"),
 ]);
 
 export function resolveCourseEffects(

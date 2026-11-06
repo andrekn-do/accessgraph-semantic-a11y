@@ -56,6 +56,7 @@ export const COURSE_BENCHMARK_SEEDS = Object.freeze({
   sessionsHeadingAssignmentDeadlines: "cp-sem-059",
   introSayingDeclaredSpanish: "cp-sem-060",
   statisticsCardLinkOpensVisualDesign: "cp-sem-061",
+  previousLessonOpensFollowing: "cp-sem-062",
 });
 
 export const COURSE_BENCHMARK_SEED_IDS = Object.freeze(

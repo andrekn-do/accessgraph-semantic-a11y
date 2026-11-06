@@ -222,6 +222,75 @@
     }
    ],
    "validation_approach": "Acquire the Catalogue, then View Statistics for Research activated through real UI actions with the clean and cp-sem-061 profiles, compare the artifacts, build the link-text-mismatch candidates, and require the decisive matcher-evaluated evidence of this variant: clean 0/1, seeded 1/1, no extra matches."
+  },
+  {
+   "variant_id": "cp-sem-062",
+   "candidate_type": "link-text-mismatch",
+   "seeded_behavior": "Activating Previous lesson on Lesson 2 opens Lesson 3; text and href are unchanged.",
+   "expected_candidate": {
+    "candidate_type": "link-text-mismatch",
+    "type": "link-text-mismatch",
+    "selection_reason": "visible_link_with_text_destination_and_context",
+    "destination_route": "/course/data-analysis/lesson-3",
+    "destination_heading": "Lesson 3: Building charts"
+   },
+   "baseline_behavior": "Previous lesson on the Lesson 2 page opens Lesson 1.",
+   "why_semantic": "Previous from Lesson 2 must be Lesson 1; the result is the following lesson.",
+   "risk_subjectivity": "low",
+   "profile": "course-portal-cp-sem-062",
+   "expected_human_judgment": "violation",
+   "graph_context_needed": "required",
+   "expected_state": {
+    "routes": [
+     "/course/data-analysis/lesson-2"
+    ]
+   },
+   "mutation_targets": [
+    {
+     "subject": "course.lesson.previousLink",
+     "mutation_property": "activation_target"
+    }
+   ],
+   "expected_evidence": {
+    "bucket": "links",
+    "primary_evidence_key": "link",
+    "selector_hint": "[data-testid=\"previous-lesson\"]",
+    "attributes": {
+     "tag": "a",
+     "text": "Previous lesson",
+     "href": "/course/data-analysis/lesson-1"
+    },
+    "candidate_evidence": {
+     "supporting": {
+      "destination_state_context_v1": {
+       "match_basis": [
+        "data_testid"
+       ],
+       "destinations": [
+        {
+         "target_route": "/course/data-analysis/lesson-3",
+         "trigger": {
+          "data_testid": "previous-lesson"
+         }
+        }
+       ]
+      }
+     }
+    },
+    "context": {
+     "route": "/course/data-analysis/lesson-2",
+     "interaction": "activate Previous lesson"
+    }
+   },
+   "app": "course-portal",
+   "workflow_state": "/course/data-analysis/lesson-2 Lesson 2, then Previous lesson activated",
+   "wcag_wai_basis": [
+    {
+     "url": "https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-in-context",
+     "criterion": "2.4.4 Link Purpose (In Context)"
+    }
+   ],
+   "validation_approach": "Acquire the Lesson 2, then Previous lesson activated through real UI actions with the clean and cp-sem-062 profiles, compare the artifacts, build the link-text-mismatch candidates, and require the decisive matcher-evaluated evidence of this variant: clean 0/1, seeded 1/1, no extra matches."
   }
  ]
 }
