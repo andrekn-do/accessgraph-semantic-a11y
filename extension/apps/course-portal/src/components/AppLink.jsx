@@ -1,4 +1,4 @@
-export function AppLink({ to, onNavigate, children, ...linkProps }) {
+export function AppLink({ to, activationTarget = to, onNavigate, children, ...linkProps }) {
   function handleClick(event) {
     if (
       event.defaultPrevented ||
@@ -11,7 +11,7 @@ export function AppLink({ to, onNavigate, children, ...linkProps }) {
       return;
     }
     event.preventDefault();
-    onNavigate(to);
+    onNavigate(activationTarget);
   }
 
   return (

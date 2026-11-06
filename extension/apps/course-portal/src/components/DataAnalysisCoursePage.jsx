@@ -16,6 +16,8 @@ export function DataAnalysisCoursePage({ onNavigate, enrolled, onLeave }) {
   const portraitAlt = useCourseEffect(T.portrait, "alt", "Portrait of Maya Ortiz");
   const assessmentHref = useCourseEffect(T.tocAssessment, "href", "#assessment");
   const scheduleHref = useCourseEffect(T.tocSchedule, "href", "#schedule");
+  const feesTarget = useCourseEffect(T.jumpToFees, "activationTargetRoute", null);
+  const quizTarget = useCourseEffect(T.startQuiz, "activationTargetRoute", "/course/data-analysis/quiz-1");
   const [dialogOpen, setDialogOpen] = useState(false);
   const leaveButtonRef = useRef(null);
 
@@ -40,6 +42,21 @@ export function DataAnalysisCoursePage({ onNavigate, enrolled, onLeave }) {
       <p className="lead">
         Read charts, summarise data and build your first analysis in four short lessons. Starts 7 September 2026.
       </p>
+      <p>
+        <a
+          href="#fees"
+          data-testid={T.jumpToFees.testId}
+          onClick={(event) => {
+            if (feesTarget) {
+              event.preventDefault();
+              onNavigate(feesTarget);
+            }
+          }}
+        >
+          Jump to fees
+        </a>
+      </p>
+      <ShareMenu />
 
       <figure className="instructor">
         <img
@@ -81,8 +98,18 @@ export function DataAnalysisCoursePage({ onNavigate, enrolled, onLeave }) {
         </ul>
       </section>
 
+      <section id="fees" aria-labelledby="fees-heading">
+        <h2 id="fees-heading">Fees</h2>
+        <p>Data Analysis Basics is free for enrolled Halden Academy students. The optional certificate costs 40 euros.</p>
+      </section>
+
       <section aria-labelledby="lessons-heading">
         <h2 id="lessons-heading">Lessons</h2>
+        <p>
+          <button type="button" data-testid={T.startQuiz.testId} onClick={() => onNavigate(quizTarget)}>
+            Start quiz
+          </button>
+        </p>
         <ol className="lesson-links">
           {LESSONS.map((lesson) => (
             <li key={lesson.number}>
@@ -116,6 +143,82 @@ export function DataAnalysisCoursePage({ onNavigate, enrolled, onLeave }) {
 
       {dialogOpen ? <LeaveCourseDialog onCancel={closeDialog} onLeave={onLeave} /> : null}
     </>
+  );
+}
+
+function ShareMenu() {
+  const [open, setOpen] = useState(false);
+  const [message, setMessage] = useState("");
+  const buttonRef = useRef(null);
+  const itemRefs = useRef([]);
+  const copyMessage = useCourseEffect(T.shareCopyLink, "resultMessage", "Link copied.");
+  const items = [
+    { key: "copy", label: "Copy link", testId: T.shareCopyLink.testId, message: copyMessage },
+    { key: "email", label: "Email link", testId: "share-email-link", message: "Link emailed to you." },
+  ];
+
+  function close() {
+    setOpen(false);
+    buttonRef.current?.focus();
+  }
+
+  function choose(item) {
+    setMessage(item.message);
+    close();
+  }
+
+  return (
+    <div className="share-menu">
+      <button
+        ref={buttonRef}
+        type="button"
+        id="share-button"
+        aria-haspopup="menu"
+        aria-expanded={open}
+        aria-controls="share-menu"
+        data-testid="share-button"
+        onClick={() => {
+          if (open) {
+            close();
+            return;
+          }
+          setMessage("");
+          setOpen(true);
+          window.setTimeout(() => itemRefs.current[0]?.focus(), 0);
+        }}
+      >
+        Share
+      </button>
+      <ul role="menu" id="share-menu" aria-labelledby="share-button" hidden={!open}>
+        {items.map((item, index) => (
+          <li
+            key={item.key}
+            role="menuitem"
+            tabIndex={-1}
+            data-testid={item.testId}
+            ref={(node) => {
+              itemRefs.current[index] = node;
+            }}
+            onClick={() => choose(item)}
+            onKeyDown={(event) => {
+              if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                choose(item);
+              } else if (event.key === "Escape") {
+                event.preventDefault();
+                close();
+              } else if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+                event.preventDefault();
+                itemRefs.current[(index + 1) % items.length]?.focus();
+              }
+            }}
+          >
+            {item.label}
+          </li>
+        ))}
+      </ul>
+      <p role="status" className="inline-status" data-testid="share-status">{message}</p>
+    </div>
   );
 }
 

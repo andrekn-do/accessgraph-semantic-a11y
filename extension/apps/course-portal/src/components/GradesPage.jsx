@@ -1,7 +1,13 @@
-import { useContext, useRef } from "react";
+import { useContext, useRef, useState } from "react";
 import { CourseEffectsContext, getCourseEffect, useCourseEffect } from "../benchmark/effects.js";
 import { COURSE_SUBJECTS } from "../benchmark/subjects.js";
 import { GRADEBOOK, LIVE_SESSIONS } from "../data/content.js";
+
+const CALENDAR_MESSAGES = {
+  monday: "Monday lecture and lab added to your calendar.",
+  wednesday: "Wednesday office hours added to your calendar.",
+  friday: "Friday session added to your calendar.",
+};
 
 const G = COURSE_SUBJECTS.grades;
 const TERMS = ["autumn", "spring"];
@@ -140,6 +146,8 @@ function Gradebook({ term }) {
 function LiveSessions() {
   const effects = useContext(CourseEffectsContext);
   const sessionsHeading = useCourseEffect(G.sessionsHeading, "text", "Live sessions");
+  const wednesdayAdds = useCourseEffect(G.calendarWednesday, "addsSessionOf", "wednesday");
+  const [calendarMessage, setCalendarMessage] = useState("");
   function cellHeaders(rowKey, columnKey) {
     const clean = [`sessions-row-${rowKey}`, `sessions-col-${columnKey}`];
     const subject = CELL_SUBJECTS[`${rowKey}:${columnKey}`];
@@ -174,6 +182,20 @@ function LiveSessions() {
           ))}
         </tbody>
       </table>
+      <ul className="calendar-actions">
+        {LIVE_SESSIONS.map((row) => (
+          <li key={row.key}>
+            <button
+              type="button"
+              data-testid={`calendar-add-${row.key}`}
+              onClick={() => setCalendarMessage(CALENDAR_MESSAGES[row.key === "wednesday" ? wednesdayAdds : row.key])}
+            >
+              Add {row.day} session to calendar
+            </button>
+          </li>
+        ))}
+      </ul>
+      <p role="status" className="inline-status" data-testid="calendar-status">{calendarMessage}</p>
     </section>
   );
 }

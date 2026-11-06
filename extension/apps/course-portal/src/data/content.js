@@ -3,6 +3,7 @@ export const SITE_NAME = "Halden Academy";
 export const COURSES = Object.freeze([
   Object.freeze({
     id: "data-analysis",
+    category: "data",
     title: "Data Analysis Basics",
     path: "/course/data-analysis",
     thumbnail: "/images/thumb-data-analysis.svg",
@@ -14,8 +15,9 @@ export const COURSES = Object.freeze([
   }),
   Object.freeze({
     id: "visual-design",
+    category: "design",
     title: "Visual Design Foundations",
-    path: null,
+    path: "/course/visual-design",
     thumbnail: "/images/thumb-visual-design.svg",
     description: "Learn layout, colour and typography basics for clear visual communication.",
     instructor: "Lena Fischer",
@@ -25,6 +27,7 @@ export const COURSES = Object.freeze([
   }),
   Object.freeze({
     id: "statistics",
+    category: "data",
     title: "Statistics for Research",
     path: "/course/statistics",
     thumbnail: "/images/thumb-statistics.svg",
@@ -36,6 +39,7 @@ export const COURSES = Object.freeze([
   }),
   Object.freeze({
     id: "spanish",
+    category: "languages",
     title: "Español conversacional A1",
     titleLang: "es",
     path: "/course/spanish",
@@ -46,6 +50,12 @@ export const COURSES = Object.freeze([
     startLabel: "2 November 2026",
     rating: 4.4,
   }),
+]);
+
+export const COURSE_CATEGORIES = Object.freeze([
+  Object.freeze({ key: "data", label: "Data courses" }),
+  Object.freeze({ key: "design", label: "Design courses" }),
+  Object.freeze({ key: "languages", label: "Language courses" }),
 ]);
 
 export const SORT_OPTIONS = Object.freeze([
