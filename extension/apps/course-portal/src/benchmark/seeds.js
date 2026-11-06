@@ -59,6 +59,7 @@ export const COURSE_BENCHMARK_SEEDS = Object.freeze({
   previousLessonOpensFollowing: "cp-sem-062",
   jumpToFeesOpensHelp: "cp-sem-063",
   designFilterShowsDataCourses: "cp-sem-064",
+  homeLinkOpensHelp: "cp-sem-065",
 });
 
 export const COURSE_BENCHMARK_SEED_IDS = Object.freeze(

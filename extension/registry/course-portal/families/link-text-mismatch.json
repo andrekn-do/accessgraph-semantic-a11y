@@ -440,6 +440,76 @@
     }
    ],
    "validation_approach": "Acquire the Catalogue, then the Design courses category link activated through real UI actions with the clean and cp-sem-064 profiles, compare the artifacts, build the link-text-mismatch candidates, and require the decisive matcher-evaluated evidence of this variant: clean 0/1, seeded 1/1, no extra matches."
+  },
+  {
+   "variant_id": "cp-sem-065",
+   "candidate_type": "link-text-mismatch",
+   "seeded_behavior": "Activating the logo link Halden Academy home opens the Help page; accessible name and href are unchanged.",
+   "expected_candidate": {
+    "candidate_type": "link-text-mismatch",
+    "type": "link-text-mismatch",
+    "selection_reason": "visible_link_with_text_destination_and_context",
+    "destination_route": "/help",
+    "destination_heading": "Help"
+   },
+   "baseline_behavior": "The logo link Halden Academy home opens the catalogue (home).",
+   "why_semantic": "Home is the catalogue; the result is the Help page.",
+   "risk_subjectivity": "low",
+   "profile": "course-portal-cp-sem-065",
+   "expected_human_judgment": "violation",
+   "graph_context_needed": "required",
+   "expected_state": {
+    "routes": [
+     "/course/data-analysis"
+    ]
+   },
+   "mutation_targets": [
+    {
+     "subject": "course.shell.homeLink",
+     "mutation_property": "activation_target"
+    }
+   ],
+   "expected_evidence": {
+    "bucket": "links",
+    "primary_evidence_key": "link",
+    "selector_hint": "[data-testid=\"home-link\"]",
+    "attributes": {
+     "tag": "a",
+     "text": "Halden Academy",
+     "accessible_name": "Halden Academy home",
+     "href": "/catalog"
+    },
+    "candidate_evidence": {
+     "supporting": {
+      "destination_state_context_v1": {
+       "match_basis": [
+        "data_testid"
+       ],
+       "destinations": [
+        {
+         "target_route": "/help",
+         "trigger": {
+          "data_testid": "home-link"
+         }
+        }
+       ]
+      }
+     }
+    },
+    "context": {
+     "route": "/course/data-analysis",
+     "interaction": "activate Halden Academy home"
+    }
+   },
+   "app": "course-portal",
+   "workflow_state": "/course/data-analysis Data Analysis Basics course page, then the logo link activated",
+   "wcag_wai_basis": [
+    {
+     "url": "https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-in-context",
+     "criterion": "2.4.4 Link Purpose (In Context)"
+    }
+   ],
+   "validation_approach": "Acquire the Data Analysis Basics course page, then the logo link activated through real UI actions with the clean and cp-sem-065 profiles, compare the artifacts, build the link-text-mismatch candidates, and require the decisive matcher-evaluated evidence of this variant: clean 0/1, seeded 1/1, no extra matches."
   }
  ]
 }
