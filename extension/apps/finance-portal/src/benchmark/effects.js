@@ -92,6 +92,12 @@ export const FINANCE_EFFECTS = Object.freeze([
     property: "title",
     value: "Transfer failed | Fennick Bank",
   }),
+  Object.freeze({
+    seedId: FINANCE_BENCHMARK_SEEDS.everydayTransactionsTitleSavings,
+    subjectId: FINANCE_SUBJECTS.page.transactions.id,
+    property: "title",
+    value: "Savings account transactions | Fennick Bank",
+  }),
 ]);
 
 export function resolveFinanceEffects(
