@@ -170,6 +170,56 @@
     }
    ],
    "validation_approach": "Acquire the Lesson 1 page after activating Show transcript through real UI actions with the clean and cp-sem-033 profiles, compare the artifacts, build the language-of-parts-mismatch candidates, and require the decisive matcher-evaluated evidence of this variant: clean 0/1, seeded 1/1, no extra matches."
+  },
+  {
+   "variant_id": "cp-sem-060",
+   "candidate_type": "language-of-parts-mismatch",
+   "seeded_behavior": "The English saying Practice makes perfect quoted on the Spanish introduction page is declared lang es; the page stays lang es.",
+   "expected_candidate": {
+    "candidate_type": "language-of-parts-mismatch",
+    "type": "language-of-parts-mismatch",
+    "selection_reason": "visible_passage_with_local_language_declaration"
+   },
+   "baseline_behavior": "The Spanish-language introduction page (lang es) quotes the English saying Practice makes perfect, marked lang en.",
+   "why_semantic": "The quote is English inside an otherwise Spanish page.",
+   "risk_subjectivity": "low",
+   "profile": "course-portal-cp-sem-060",
+   "expected_human_judgment": "violation",
+   "graph_context_needed": "not_required",
+   "expected_state": {
+    "routes": [
+     "/course/spanish/intro"
+    ]
+   },
+   "mutation_targets": [
+    {
+     "subject": "course.spanish.intro.englishSaying",
+     "mutation_property": "lang"
+    }
+   ],
+   "expected_evidence": {
+    "bucket": "language_samples",
+    "primary_evidence_key": "language_sample",
+    "selector_hint": "[data-testid=\"english-saying\"]",
+    "attributes": {
+     "tag": "q",
+     "text": "Practice makes perfect",
+     "local_lang": "es"
+    },
+    "context": {
+     "route": "/course/spanish/intro",
+     "page_lang": "es"
+    }
+   },
+   "app": "course-portal",
+   "workflow_state": "/course/spanish/intro Spanish course introduction page (initial state)",
+   "wcag_wai_basis": [
+    {
+     "url": "https://www.w3.org/WAI/WCAG22/Understanding/language-of-parts",
+     "criterion": "3.1.2 Language of Parts"
+    }
+   ],
+   "validation_approach": "Acquire the Spanish course introduction page (initial state) through real UI actions with the clean and cp-sem-060 profiles, compare the artifacts, build the language-of-parts-mismatch candidates, and require the decisive matcher-evaluated evidence of this variant: clean 0/1, seeded 1/1, no extra matches."
   }
  ]
 }

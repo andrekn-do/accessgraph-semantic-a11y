@@ -66,6 +66,7 @@ export const COURSE_PROFILES = Object.freeze({
   "course-portal-cp-sem-057": Object.freeze([S.languageSelectionStaysEnglish]),
   "course-portal-cp-sem-058": Object.freeze([S.finalExamRowBoundToMidterm]),
   "course-portal-cp-sem-059": Object.freeze([S.sessionsHeadingAssignmentDeadlines]),
+  "course-portal-cp-sem-060": Object.freeze([S.introSayingDeclaredSpanish]),
 });
 
 export function resolveCourseProfile(

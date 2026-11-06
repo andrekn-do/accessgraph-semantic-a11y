@@ -54,6 +54,7 @@ export const COURSE_BENCHMARK_SEEDS = Object.freeze({
   languageSelectionStaysEnglish: "cp-sem-057",
   finalExamRowBoundToMidterm: "cp-sem-058",
   sessionsHeadingAssignmentDeadlines: "cp-sem-059",
+  introSayingDeclaredSpanish: "cp-sem-060",
 });
 
 export const COURSE_BENCHMARK_SEED_IDS = Object.freeze(
