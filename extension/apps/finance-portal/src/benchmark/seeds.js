@@ -29,6 +29,7 @@ export const FINANCE_BENCHMARK_SEEDS = Object.freeze({
   increaseAmountDecreases: "fp-sem-030",
   chartSectionHeadingsSwapped: "fp-sem-032",
   searchResultsHeadingEmptyState: "fp-sem-034",
+  savedDisplayLanguageDeclaredGerman: "fp-sem-035",
 });
 
 export const FINANCE_BENCHMARK_SEED_IDS = Object.freeze(

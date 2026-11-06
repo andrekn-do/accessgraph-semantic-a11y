@@ -206,6 +206,12 @@ export const FINANCE_EFFECTS = Object.freeze([
     property: "text",
     value: "No transactions found",
   }),
+  Object.freeze({
+    seedId: FINANCE_BENCHMARK_SEEDS.savedDisplayLanguageDeclaredGerman,
+    subjectId: FINANCE_SUBJECTS.profile.displayLanguage.id,
+    property: "appliedLang",
+    value: "de",
+  }),
 ]);
 
 export function resolveFinanceEffects(

@@ -214,7 +214,11 @@ export default function App() {
         </div>
       </main>
       <footer className="app-footer">
-        <p>Fennick Bank is a fictional bank used for accessibility research.</p>
+        <p>
+          {displayLanguage === "de"
+            ? "Fennick Bank ist eine fiktive Bank für die Forschung zur Barrierefreiheit."
+            : "Fennick Bank is a fictional bank used for accessibility research."}
+        </p>
       </footer>
     </div>
   );
