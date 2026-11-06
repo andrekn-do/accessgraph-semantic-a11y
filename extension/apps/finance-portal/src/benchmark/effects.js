@@ -224,6 +224,12 @@ export const FINANCE_EFFECTS = Object.freeze([
     property: "validationMessage",
     value: "Amount must be at least 1.00 euro.",
   }),
+  Object.freeze({
+    seedId: FINANCE_BENCHMARK_SEEDS.amountAutocompleteCurrency,
+    subjectId: FINANCE_SUBJECTS.transfer.amount.id,
+    property: "autocomplete",
+    value: "transaction-currency",
+  }),
 ]);
 
 export function resolveFinanceEffects(

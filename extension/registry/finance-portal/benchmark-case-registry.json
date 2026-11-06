@@ -3,6 +3,7 @@
   "schema_version": "benchmark-case-registry-v1",
   "benchmark_generation": "controlled-local-spas-extension",
   "family_files": [
+    "families/autocomplete-purpose-mismatch.json",
     "families/button-label-mismatch.json",
     "families/error-message-mismatch.json",
     "families/form-label-mismatch.json",

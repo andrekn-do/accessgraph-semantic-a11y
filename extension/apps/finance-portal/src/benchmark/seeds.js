@@ -32,6 +32,7 @@ export const FINANCE_BENCHMARK_SEEDS = Object.freeze({
   savedDisplayLanguageDeclaredGerman: "fp-sem-035",
   recipientAccountLabelStaleAfterInternational: "fp-sem-037",
   amountAboveBalanceMinimumMessage: "fp-sem-038",
+  amountAutocompleteCurrency: "fp-sem-044",
 });
 
 export const FINANCE_BENCHMARK_SEED_IDS = Object.freeze(
