@@ -2981,6 +2981,283 @@ def test_bs_sem_126_services_continue_label_skips_schedule_step(
   _run_async(booking_browser, verify())
 
 
+def test_bs_sem_127_schedule_continue_label_prematurely_claims_confirmation(
+  booking_spa,
+  booking_browser,
+  tmp_path,
+):
+  async def verify():
+    _, browser = booking_browser
+    cases = (
+      (
+        "clean",
+        BOOKING_CLEAN_PROFILE,
+        "Continue to details",
+        0,
+      ),
+      (
+        "seeded",
+        "booking-bs-sem-127",
+        "Confirm booking",
+        1,
+      ),
+    )
+    source_dom = {}
+    source_snapshots = {}
+    destination_dom = {}
+    destination_snapshots = {}
+
+    for label, profile, expected_text, expected_recovered in cases:
+      run_dir = tmp_path / label
+      async with open_booking_run(
+        browser,
+        base_url=booking_spa.base_url,
+        profile=profile,
+        target_state="schedule",
+      ) as run:
+        schedule_route = run.page.locator('[data-testid="route-schedule"]')
+        date_input = run.page.locator('[data-testid="schedule-date-input"]')
+        slot = run.page.locator('[data-testid="slot-button-0900"]')
+
+        assert urlsplit(run.page.url).path == "/schedule"
+        await date_input.fill("2026-06-16")
+        await slot.click()
+        target = run.page.locator('[data-testid="continue-to-details"]')
+
+        assert await date_input.input_value() == "2026-06-16"
+        assert await slot.get_attribute("aria-pressed") == "true"
+        assert await slot.aria_snapshot() == '- button "09:00 Selected" [pressed]'
+        assert await target.inner_text() == expected_text
+        assert await target.get_attribute("type") == "button"
+        assert await target.get_attribute("aria-label") is None
+        assert await target.aria_snapshot() == f'- button "{expected_text}"'
+        assert not await target.is_disabled()
+        assert await run.page.locator(
+          '[data-testid="summary-service"]'
+        ).inner_text() == "Consultation"
+        assert await run.page.locator(
+          '[data-testid="summary-date"]'
+        ).inner_text() == "June 16, 2026"
+        assert await run.page.locator(
+          '[data-testid="summary-slot"]'
+        ).inner_text() == "09:00"
+        assert await run.page.locator(
+          '[data-testid="booking-progress-schedule"]'
+        ).inner_text() == "Schedule\nCurrent step"
+        assert await run.page.locator(
+          '[data-testid="booking-progress-details"]'
+        ).inner_text() == "Details\nAvailable"
+        assert await run.page.locator(
+          '[data-testid="booking-progress-review"]'
+        ).inner_text() == "Review\nNot available"
+        assert await run.page.locator(
+          '[data-testid="booking-progress-confirmation"]'
+        ).inner_text() == "Confirmation\nNot available"
+        assert await run.page.locator(
+          '[data-testid="slot-button-1300"]'
+        ).inner_text() == "13:00\nAvailable"
+        source_dom[label] = await schedule_route.evaluate(
+          "element => element.outerHTML"
+        )
+        source_snapshots[label] = await schedule_route.aria_snapshot()
+
+        recorder = FocusedRunRecorder(
+          run_dir=run_dir,
+          app_name="booking-scheduler",
+          benchmark_name=f"booking-bs-sem-127-{label}",
+          source_script="tests/test_booking_accessgraph_integration.py",
+        )
+        source_record = await recorder.capture_page_state(
+          run.page,
+          FocusedStateSpec(
+            benchmark_state_id="BS-S002",
+            focused_state_name="schedule-canonical-appointment-selected",
+            action_path=[
+              "select Consultation",
+              "continue to Schedule",
+              "select June 16, 2026",
+              "select 09:00",
+            ],
+            key_validated_selectors=[
+              '[data-testid="route-schedule"]',
+              '[data-testid="schedule-date-input"]',
+              '[data-testid="slot-button-0900"]',
+              '[data-testid="continue-to-details"]',
+              '[data-testid="booking-progress"]',
+              '[data-testid="booking-summary"]',
+            ],
+          ),
+        )
+        trigger = await capture_focused_transition_trigger(
+          target,
+          action_type="click",
+          selector='[data-testid="continue-to-details"]',
+        )
+
+        await target.click()
+        await run.page.wait_for_url("**/details")
+        details_route = run.page.locator('[data-testid="route-details"]')
+
+        assert urlsplit(run.page.url).path == "/details"
+        assert await run.page.title() == (
+          "Booking details | Booking Scheduler Benchmark"
+        )
+        assert await details_route.locator("h1").inner_text() == (
+          "Booking details"
+        )
+        assert await run.page.locator(
+          '[data-testid="details-full-name"]'
+        ).input_value() == ""
+        assert await run.page.locator(
+          '[data-testid="details-email"]'
+        ).input_value() == ""
+        assert await run.page.locator(
+          '[data-testid="summary-service"]'
+        ).inner_text() == "Consultation"
+        assert await run.page.locator(
+          '[data-testid="summary-date"]'
+        ).inner_text() == "June 16, 2026"
+        assert await run.page.locator(
+          '[data-testid="summary-slot"]'
+        ).inner_text() == "09:00"
+        assert await run.page.locator(
+          '[data-testid="booking-progress-details"]'
+        ).inner_text() == "Details\nCurrent step"
+        assert await run.page.locator(
+          '[data-testid="booking-progress-review"]'
+        ).inner_text() == "Review\nNot available"
+        assert await run.page.locator(
+          '[data-testid="booking-progress-confirmation"]'
+        ).inner_text() == "Confirmation\nNot available"
+        assert await run.page.locator(
+          '[data-testid="confirmation-reference"]'
+        ).count() == 0
+        destination_dom[label] = await details_route.evaluate(
+          "element => element.outerHTML"
+        )
+        destination_snapshots[label] = await details_route.aria_snapshot()
+
+        destination_record = await recorder.capture_page_state(
+          run.page,
+          FocusedStateSpec(
+            benchmark_state_id="BS-S003",
+            focused_state_name=f"details-destination-{label}",
+            action_path=[f"activate {expected_text}"],
+            key_validated_selectors=[
+              '[data-testid="route-details"]',
+              '[data-testid="details-form"]',
+              '[data-testid="booking-progress"]',
+              '[data-testid="booking-summary"]',
+            ],
+            parent_focused_state_name=(
+              "schedule-canonical-appointment-selected"
+            ),
+            transition_text=f"activate {expected_text}",
+            transition_trigger=trigger,
+          ),
+        )
+        manifest = recorder.write_run_artifacts()
+
+      assert source_record.state_id == "state_0000"
+      assert source_record.benchmark_state_id == "BS-S002"
+      assert source_record.route == "/schedule"
+      assert destination_record.state_id == "state_0001"
+      assert destination_record.benchmark_state_id == "BS-S003"
+      assert destination_record.route == "/details"
+      assert manifest["state_count"] == 2
+      assert manifest["transition_count"] == 1
+
+      candidates = _build_booking_candidates(run_dir, "button-label-mismatch")
+      target_candidates = [
+        candidate
+        for candidate in candidates
+        if candidate["state_id"] == source_record.state_id
+        and candidate["evidence"]["supporting"][
+          "button_action_context_v1"
+        ]["action_evidence"].get("data_testid")
+        == "continue-to-details"
+      ]
+      assert len(target_candidates) == 1
+      target_candidate = target_candidates[0]
+      target_button = target_candidate["evidence"]["primary"]["button"]
+      target_supporting = target_candidate["evidence"]["supporting"]
+
+      assert target_candidate["state_context"]["url"].endswith("/schedule")
+      assert target_button["text"] == expected_text
+      assert target_button["accessible_name"] == expected_text
+      assert target_button["aria_label"] is None
+      assert target_button["type"] == "button"
+      assert target_button["disabled"] is False
+      action_context = target_supporting["button_action_context_v1"]
+      assert action_context["labeling"]["visible_text"] == expected_text
+      assert action_context["labeling"]["computed_accessible_name"] == (
+        expected_text
+      )
+      assert action_context["action_evidence"]["data_testid"] == (
+        "continue-to-details"
+      )
+      nearest_landmark = action_context["local_context"]["nearest_landmark"]
+      assert nearest_landmark["tag"] == "section"
+      assert nearest_landmark["accessible_name"] == "Choose a date and time"
+      parent_text = action_context["local_context"]["parent_text"]
+      assert "ScheduleCurrent step" in parent_text
+      assert "DetailsAvailable" in parent_text
+      assert "ReviewNot available" in parent_text
+      assert "ConfirmationNot available" in parent_text
+      assert "Available times for June 16, 2026" in parent_text
+      assert "09:00Selected" in parent_text
+
+      destination_context = target_supporting[
+        "destination_state_context_v1"
+      ]
+      assert destination_context["source_state_id"] == source_record.state_id
+      assert destination_context["match_basis"] == ["data_testid"]
+      assert destination_context["match_count"] == 1
+      captured_destination = destination_context["destinations"][0]
+      assert captured_destination["target_state_id"] == (
+        destination_record.state_id
+      )
+      assert captured_destination["target_route"] == "/details"
+      assert captured_destination["target_primary_headings"][0]["text"] == (
+        "Booking details"
+      )
+      assert captured_destination["trigger"]["data_testid"] == (
+        "continue-to-details"
+      )
+      assert captured_destination["trigger"]["text"] == expected_text
+      assert captured_destination["trigger"]["accessible_name"] == (
+        expected_text
+      )
+
+      _, matched_candidates = _score_booking_recovery(
+        run_dir,
+        config_id="booking-bs-sem-127",
+        score_run_id=f"bs-sem-127-{label}",
+        expected_recovered=expected_recovered,
+        expected_matched_entries=expected_recovered,
+      )
+      if expected_recovered:
+        assert matched_candidates[0]["candidate_id"] == (
+          target_candidate["candidate_id"]
+        )
+
+    assert source_dom["clean"].replace(
+      "Continue to details",
+      "TARGET_LABEL",
+    ) == source_dom["seeded"].replace("Confirm booking", "TARGET_LABEL")
+    assert source_snapshots["clean"].replace(
+      "Continue to details",
+      "TARGET_LABEL",
+    ) == source_snapshots["seeded"].replace(
+      "Confirm booking",
+      "TARGET_LABEL",
+    )
+    assert destination_dom["clean"] == destination_dom["seeded"]
+    assert destination_snapshots["clean"] == destination_snapshots["seeded"]
+
+  _run_async(booking_browser, verify())
+
+
 def test_bs_sem_116_clean_and_seeded_services_recovery(
   booking_spa,
   booking_browser,

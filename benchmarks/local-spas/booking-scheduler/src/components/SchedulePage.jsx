@@ -27,6 +27,12 @@ export function SchedulePage({
     "labelText",
     "Appointment date",
   );
+  const continueButtonText = getBookingEffect(
+    benchmarkEffects,
+    BOOKING_SUBJECTS.schedule.continueButton.id,
+    "text",
+    "Continue to details",
+  );
   const continueButton = selectedSlotTime ? (
     <button
       type="button"
@@ -34,7 +40,7 @@ export function SchedulePage({
       data-testid="continue-to-details"
       onClick={onContinueToDetails}
     >
-      Continue to details
+      {continueButtonText}
     </button>
   ) : null;
 
