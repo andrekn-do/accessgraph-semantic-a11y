@@ -248,6 +248,12 @@ export const FINANCE_EFFECTS = Object.freeze([
     property: "ariaCheckedSource",
     value: "initialSelection",
   }),
+  Object.freeze({
+    seedId: FINANCE_BENCHMARK_SEEDS.paginationCurrentStaysPageOne,
+    subjectId: FINANCE_SUBJECTS.transactions.pagination.id,
+    property: "currentPageSource",
+    value: "firstPage",
+  }),
 ]);
 
 export function resolveFinanceEffects(

@@ -39,6 +39,7 @@ export const FINANCE_SUBJECTS = Object.freeze({
     completedHeading: subject("finance.transactions.completedHeading", "completed-heading", "Completed transactions section heading."),
     searchResultsHeading: subject("finance.transactions.searchResultsHeading", "search-results-heading", "Search results heading."),
     showFilters: subject("finance.transactions.showFilters", "show-filters", "Show filters disclosure button."),
+    pagination: subject("finance.transactions.pagination", "pagination", "Transactions pagination navigation."),
     pageThreeLink: subject("finance.transactions.pageThreeLink", "pagination-page-3", "Pagination link to page 3."),
   }),
   transfer: Object.freeze({

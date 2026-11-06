@@ -37,6 +37,7 @@ BENCHMARK_STATE_IDS = {
   "profile": "FP-S007",
   "help": "FP-S008",
   "not-found": "FP-S009",
+  "transactions-page-2": "FP-S010",
 }
 
 
@@ -92,6 +93,16 @@ async def reach_transactions(page: Page, base_url: str) -> None:
   await page.wait_for_url("**/transactions?account=everyday")
   await _expect_h1(page, "Everyday account transactions")
   await wait_for_transactions_loaded(page)
+
+
+async def reach_transactions_page_2(page: Page, base_url: str) -> None:
+  await reach_transactions(page, base_url)
+  await page.locator('[data-testid="pagination-page-2"]').click()
+  await page.wait_for_url("**/transactions?account=everyday&page=2")
+  await wait_for_transactions_loaded(page)
+  actual = (await page.locator('[data-testid="transactions-range"]').inner_text()).strip()
+  if actual != "Showing transactions 11 to 20 of 30":
+    raise AssertionError(f"Unexpected transactions range {actual!r}")
 
 
 async def reach_transfer(page: Page, base_url: str) -> None:
@@ -157,6 +168,7 @@ async def reach_not_found(page: Page, base_url: str) -> None:
 STATE_SETUP: dict[str, Callable[[Page, str], Awaitable[None]]] = {
   "accounts": reach_accounts,
   "transactions": reach_transactions,
+  "transactions-page-2": reach_transactions_page_2,
   "transfer": reach_transfer,
   "transfer-review": reach_transfer_review,
   "transfer-sent": reach_transfer_sent,
