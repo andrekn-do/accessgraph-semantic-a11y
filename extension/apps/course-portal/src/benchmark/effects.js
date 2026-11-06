@@ -71,6 +71,7 @@ export const COURSE_EFFECTS = Object.freeze([
   effect(S.sortButtonExpandedStaysFalse, T.catalog.sortButton, "ariaExpanded", false),
   effect(S.languageSelectionStaysEnglish, T.enroll.languageListbox, "selectionFollowsChoice", false),
   effect(S.finalExamRowBoundToMidterm, T.grades.finalExamRow, "rowHeaderId", "grade-row-midterm"),
+  effect(S.sessionsHeadingAssignmentDeadlines, T.grades.sessionsHeading, "text", "Assignment deadlines"),
 ]);
 
 export function resolveCourseEffects(
