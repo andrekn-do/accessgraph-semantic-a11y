@@ -63,6 +63,99 @@
         }
       ],
       "validation_approach": "Capture Help (FP-S008) for clean and finance-portal-fp-sem-023, build language-of-parts candidates and require the unchanged passage text with the seeded local lang."
+    },
+    {
+      "variant_id": "fp-sem-025",
+      "candidate_type": "language-of-parts-mismatch",
+      "app": "finance-portal",
+      "profile": "finance-portal-fp-sem-025",
+      "workflow_state": "FP-S008 /help Help and support",
+      "baseline_behavior": "On Help, the bilingual opening-hours notice has an English paragraph (lang en) followed by a French paragraph (lang fr).",
+      "seeded_behavior": "Keep both paragraph texts unchanged, but swap their lang attributes: the English paragraph is declared fr and the French paragraph en.",
+      "expected_candidate": {
+        "candidate_type": "language-of-parts-mismatch",
+        "type": "language-of-parts-mismatch"
+      },
+      "risk_subjectivity": "low",
+      "expected_human_judgment": "violation",
+      "graph_context_needed": "not_required",
+      "expected_state": {
+        "benchmark_state_ids": [
+          "FP-S008"
+        ],
+        "routes": [
+          "/help"
+        ]
+      },
+      "mutation_targets": [
+        {
+          "subject": "finance.help.englishNotice",
+          "mutation_property": "lang"
+        },
+        {
+          "subject": "finance.help.frenchNotice",
+          "mutation_property": "lang"
+        }
+      ],
+      "expected_evidence": {
+        "bucket": "language_samples",
+        "primary_evidence_key": "language_sample",
+        "all_of": [
+          {
+            "bucket": "language_samples",
+            "primary_evidence_key": "language_sample",
+            "selector_hint": "[data-testid=\"notice-en\"]",
+            "attributes": {
+              "tag": "p",
+              "text": "From 1 April 2026, our branches are open from 9:00 to 17:00 on weekdays and are closed on Saturdays.",
+              "root_lang": "en",
+              "local_lang": "fr",
+              "effective_lang": "fr"
+            },
+            "candidate_evidence": {
+              "primary": {
+                "language_sample": {
+                  "text": "From 1 April 2026, our branches are open from 9:00 to 17:00 on weekdays and are closed on Saturdays.",
+                  "local_lang": "fr",
+                  "root_lang": "en"
+                }
+              }
+            }
+          },
+          {
+            "bucket": "language_samples",
+            "primary_evidence_key": "language_sample",
+            "selector_hint": "[data-testid=\"notice-fr\"]",
+            "attributes": {
+              "tag": "p",
+              "text": "À partir du 1er avril 2026, nos agences sont ouvertes de 9 h à 17 h en semaine et sont fermées le samedi.",
+              "root_lang": "en",
+              "local_lang": "en",
+              "effective_lang": "en"
+            },
+            "candidate_evidence": {
+              "primary": {
+                "language_sample": {
+                  "text": "À partir du 1er avril 2026, nos agences sont ouvertes de 9 h à 17 h en semaine et sont fermées le samedi.",
+                  "local_lang": "en",
+                  "root_lang": "en"
+                }
+              }
+            }
+          }
+        ],
+        "context": {
+          "route": "/help",
+          "purpose_evidence": "Each paragraph is clearly in the other language than the one declared."
+        }
+      },
+      "wcag_wai_basis": [
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/language-of-parts",
+          "criterion": "3.1.2 Language of Parts"
+        }
+      ],
+      "validation_approach": "Capture Help (FP-S008) for clean and finance-portal-fp-sem-025, build language-of-parts candidates and require the unchanged passage text with the seeded local lang."
     }
   ]
 }
