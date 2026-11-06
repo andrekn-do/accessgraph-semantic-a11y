@@ -12,21 +12,21 @@ git diff --name-status main...dataset-extension   # every line starts with A
 
 | | Course portal | Finance portal | Total |
 | --- | ---: | ---: | ---: |
-| Designs (approved by the researcher) | 60 | 54 | 114 |
-| Implemented | 56 | 44 | **100** |
-| Left `planned` (pipeline cannot support them yet, or axe flags them) | 4 | 10 | 14 |
+| Designs (approved by the researcher) | 76 | 68 | 144 |
+| Implemented | 68 | 53 | **121** |
+| Left `planned` (pipeline cannot support them yet, axe flags them, or design error) | 8 | 15 | 23 |
 
-The first 100 designs left 14 that the pipeline cannot evaluate; 14 replacement designs (`cp-sem-055` to `060`, `fp-sem-047` to `054`, notes "replacement design") were approved and implemented, so 100 cases are implemented.
+The designs came in three rounds: 100 original designs; 14 replacement designs (`cp-sem-055` to `060`, `fp-sem-047` to `054`, notes "replacement design") for originals the pipeline cannot evaluate; and 30 graph-dependent designs (`cp-sem-061` to `076`, `fp-sem-055` to `068`, notes "graph top-up"), of which 21 are implemented.
 
-Implemented cases: 18 easy and 82 hard; 66 visible on load and 34 after interaction; 6 need graph context (`cp-sem-014`, `cp-sem-039`, `fp-sem-027` to `fp-sem-030`).
+Implemented cases: 18 easy and 103 hard; 66 visible on load and 55 after interaction; 27 need graph context (`cp-sem-014`, `cp-sem-039`, `cp-sem-061` to `072`, `fp-sem-027` to `030`, `fp-sem-055` to `063`). With your 6, the corpus has 33 graph-dependent cases.
 
-With your 135 implemented cases, the development corpus becomes 235 implemented cases in four apps, and every type now has at least 11 cases in at least two apps:
+With your 135 implemented cases, the development corpus becomes 256 implemented cases in four apps, and every type now has at least 11 cases in at least two apps:
 
 | Type | Yours | New | Total |
 | --- | ---: | ---: | ---: |
 | aria-state-mismatch | 15 | 6 | 21 |
 | autocomplete-purpose-mismatch | 14 | 4 | 18 |
-| button-label-mismatch | 10 | 6 | 16 |
+| button-label-mismatch | 10 | 14 | 24 |
 | error-message-mismatch | 13 | 5 | 18 |
 | form-label-mismatch | 12 | 5 | 17 |
 | heading-not-descriptive | 10 | 7 | 17 |
@@ -34,11 +34,11 @@ With your 135 implemented cases, the development corpus becomes 235 implemented 
 | landmark-purpose-mismatch | 8 | 7 | 15 |
 | lang-mismatch | 10 | 3 | 13 |
 | language-of-parts-mismatch | 9 | 6 | 15 |
-| link-text-mismatch | 10 | 6 | 16 |
+| link-text-mismatch | 10 | 14 | 24 |
 | page-title-not-descriptive | 6 | 8 | 14 |
 | table-header-association-mismatch | 4 | 9 | 13 |
 | video-captions-inaccurate | 1 | 10 | 11 |
-| widget-label-purpose-mismatch | 6 | 9 | 15 |
+| widget-label-purpose-mismatch | 6 | 14 | 20 |
 
 None of the new cases is `accepted`; acceptance stays with the researcher review, as in your process.
 
@@ -74,6 +74,11 @@ Architecture, IDs and registry schema follow your Booking Scheduler and your imp
    - `fp-sem-052`: Change password now validates on submit (native `minlength=12` and a number pattern, associated error, `aria-invalid`); the hint reads "Use at least 12 characters, including a number."
 5. **New files outside `extension/`:** three narration references in `benchmarks/reference/ext-*/`, because `src/analysis/candidates/media_references.py` only reads that folder. They match only the new video paths and do not affect the Brightlane video.
 6. **Videos** are narrated with Piper TTS (voice `en_US-ljspeech-high`, trained on the public-domain LJ Speech dataset), so the script is the exact transcript and the files can be redistributed. Regenerate with `extension/tools/make_media.py`.
+7. **Graph cases (`cp-sem-061` to `072`, `fp-sem-055` to `063`), worth a look:**
+   - Each variant only matches the observed result after the action (destination route and heading, destination elements, or a status message), and each test also proves that a source-only run recovers `0/1` and that the source state is identical in clean and seeded runs.
+   - `cp-sem-067`, `cp-sem-068`, `cp-sem-072`: the decisive evidence is the result's status message (for example "All syllabus modules collapsed."), because the matcher can require an element's presence but not its absence.
+   - Clean-app additions for this batch: course portal: Visual Design course page, Module 1 quiz page and Start quiz button, Fees section with Jump to fees, Share menu, catalogue category filter links, Expand all, Add to calendar buttons below the Live sessions table, enrollment split into "Your details" (Save and continue) and "Course choice" (Enroll); finance portal: Send code by SMS and Paperless statements switch on Profile, Regular payments with Repeat this transfer, Reset filters, a transaction details page (focused state FP-S011), More actions menu with Rename/Close account dialogs, Show more statements, an insurance-partner link on Help (stubbed locally in tests, no network), focused state FP-X001.
+   - Two earlier finance-portal cases were adjusted (our own files only, design fields unchanged): pending items renamed to Coffee Corner and Bakery Lane, and the `fp-sem-020` variant and test updated because the Account sections navigation gained a Statements link.
 
 ## Cases left planned (reason in the tracker `notes`)
 
@@ -90,6 +95,8 @@ Architecture, IDs and registry schema follow your Booking Scheduler and your imp
 | fp-sem-036 | Fieldset legends are not captured as the radio group's label. |
 | fp-sem-039 | Error-message evidence only covers `aria-describedby`, not error-summary links. |
 | fp-sem-040 to 043 | aria-state rule only evaluates aria-current, expanded, selected, checked and pressed (not aria-sort, aria-valuenow, aria-invalid, aria-busy). |
+| cp-sem-073 to 076, fp-sem-065 to 068 | Graph designs for headings and page titles: the incoming action and previous state are only in the candidate's `graph_context`, which the seeded scorer does not evaluate, so no variant can require the transition. |
+| fp-sem-064 | Design error: its dates (8 Feb to 9 Mar 2026) contradict the app's fixtures (1 to 31 Mar 2026). |
 
 Your pipeline was not modified to make any case pass. These rows are ready to implement if you extend the pipeline later.
 
@@ -104,8 +111,8 @@ Your pipeline was not modified to make any case pass. These rows are ready to im
 
 ## Test results on this branch
 
-Run on macOS, Python 3.10.16, on 6 November 2026:
+Run on macOS, Python 3.10.16, on 7 November 2026:
 
-- Extension tests: `ACCESSGRAPH_EXTENSION_TESTS=1 python -m pytest extension/tests` → **207 passed** (115 course portal, 92 finance portal).
+- Extension tests: `ACCESSGRAPH_EXTENSION_TESTS=1 python -m pytest extension/tests` → **249 passed** (139 course portal, 110 finance portal).
 - Your full suite (`python -m pytest`) on `main` before any extension work: 853 passed, 5 failed, 1 skipped (859 tests).
-- Your full suite on this branch (after all 100 cases): the same 859 tests with an identical outcome for every test, including the same 5 failures, which already fail on `main` on macOS: `test_co_sem_139_profile_preserves_video_and_track_metadata`, `test_open_booking_spa_preserves_body_error_when_cleanup_fails`, `test_readiness_timeout_remains_primary_when_shutdown_also_fails`, `test_runner_preserves_setup_error_when_context_cleanup_fails`, `test_uncertain_graph_policy_marks_adaptive_isolated_types_eligible`.
+- Your full suite on this branch (after all 121 cases): the same 859 tests with an identical outcome for every test, including the same 5 failures, which already fail on `main` on macOS: `test_co_sem_139_profile_preserves_video_and_track_metadata`, `test_open_booking_spa_preserves_body_error_when_cleanup_fails`, `test_readiness_timeout_remains_primary_when_shutdown_also_fails`, `test_runner_preserves_setup_error_when_context_cleanup_fails`, `test_uncertain_graph_policy_marks_adaptive_isolated_types_eligible`.
