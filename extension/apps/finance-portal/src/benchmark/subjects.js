@@ -37,6 +37,7 @@ export const FINANCE_SUBJECTS = Object.freeze({
     loadingRegion: subject("finance.transactions.loadingRegion", "transactions-region", "Region that loads the completed transactions."),
     failedIcon: subject("finance.transactions.failedIcon", "failed-status-icon", "Status icon of the failed transaction."),
     completedHeading: subject("finance.transactions.completedHeading", "completed-heading", "Completed transactions section heading."),
+    searchInput: subject("finance.transactions.searchInput", "transaction-search-input", "Transaction search field."),
     searchResultsHeading: subject("finance.transactions.searchResultsHeading", "search-results-heading", "Search results heading."),
     showFilters: subject("finance.transactions.showFilters", "show-filters", "Show filters disclosure button."),
     pagination: subject("finance.transactions.pagination", "pagination", "Transactions pagination navigation."),

@@ -266,6 +266,12 @@ export const FINANCE_EFFECTS = Object.freeze([
     property: "accessibleName",
     value: "Statement months",
   }),
+  Object.freeze({
+    seedId: FINANCE_BENCHMARK_SEEDS.transactionSearchLabelRecipientIban,
+    subjectId: FINANCE_SUBJECTS.transactions.searchInput.id,
+    property: "labelText",
+    value: "Recipient IBAN",
+  }),
 ]);
 
 export function resolveFinanceEffects(

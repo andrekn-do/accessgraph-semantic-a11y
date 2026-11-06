@@ -155,7 +155,9 @@ export function TransactionsPage({ benchmarkEffects, onNavigate, accountId, sear
         }}
         data-testid="transaction-search"
       >
-        <label htmlFor="transaction-search-input">Search transactions</label>
+        <label htmlFor="transaction-search-input" data-testid="transaction-search-label">
+          {effect(S.searchInput, "labelText", "Search transactions")}
+        </label>
         <input
           id="transaction-search-input"
           type="search"
