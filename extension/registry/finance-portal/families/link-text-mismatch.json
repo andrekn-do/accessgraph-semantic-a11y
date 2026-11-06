@@ -65,6 +65,91 @@
         }
       ],
       "validation_approach": "Capture /statements (FP-S006) for clean and finance-portal-fp-sem-026, build link-text candidates and require the seeded link evidence."
+    },
+    {
+      "variant_id": "fp-sem-027",
+      "candidate_type": "link-text-mismatch",
+      "app": "finance-portal",
+      "profile": "finance-portal-fp-sem-027",
+      "workflow_state": "FP-S002 /transactions Everyday account transactions",
+      "baseline_behavior": "On Transactions, the breadcrumb Accounts > Transactions starts with an Accounts link (href /accounts) that opens the accounts overview.",
+      "seeded_behavior": "Keep the breadcrumb text and href /accounts unchanged, but activating Accounts opens the Statements page.",
+      "expected_candidate": {
+        "candidate_type": "link-text-mismatch",
+        "selection_reason": "visible_link_with_text_destination_and_context",
+        "type": "link-text-mismatch",
+        "selector_hint": "[data-testid=\"breadcrumb-accounts\"]",
+        "destination_route": "/statements",
+        "destination_heading": "Statements"
+      },
+      "risk_subjectivity": "low",
+      "expected_human_judgment": "violation",
+      "graph_context_needed": "required",
+      "expected_state": {
+        "benchmark_state_ids": [
+          "FP-S002"
+        ],
+        "routes": [
+          "/transactions"
+        ]
+      },
+      "mutation_targets": [
+        {
+          "subject": "finance.transactions.breadcrumbAccounts",
+          "mutation_property": "activation_destination"
+        }
+      ],
+      "expected_evidence": {
+        "bucket": "links",
+        "primary_evidence_key": "link",
+        "selector_hint": "[data-testid=\"breadcrumb-accounts\"]",
+        "attributes": {
+          "text": "Accounts",
+          "href": "/accounts"
+        },
+        "candidate_evidence": {
+          "primary": {
+            "link": {
+              "text": "Accounts",
+              "href": "/accounts"
+            }
+          },
+          "supporting": {
+            "link_destination_context_v1": {
+              "resolved_path": "/accounts"
+            },
+            "destination_state_context_v1": {
+              "match_basis": [
+                "data_testid"
+              ],
+              "destinations": [
+                {
+                  "target_route": "/statements",
+                  "target_title": "Statements | Fennick Bank",
+                  "trigger": {
+                    "data_testid": "breadcrumb-accounts",
+                    "href": "/accounts",
+                    "text": "Accounts"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "context": {
+          "route": "/transactions",
+          "breadcrumb": "Accounts > Transactions",
+          "observed_destination": "/statements (Statements)",
+          "purpose_evidence": "Only the observed transition shows that the Accounts ancestor link opens Statements; text and href say Accounts."
+        }
+      },
+      "wcag_wai_basis": [
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-in-context",
+          "criterion": "2.4.4 Link Purpose (In Context)"
+        }
+      ],
+      "validation_approach": "Capture /transactions (FP-S002) for clean and finance-portal-fp-sem-027, activate the link, capture the observed destination as a transition, build link-text candidates and require the seeded link evidence."
     }
   ]
 }

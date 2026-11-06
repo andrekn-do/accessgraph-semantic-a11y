@@ -134,6 +134,53 @@ async def acquire(
   return observed
 
 
+async def acquire_transition(
+  finance_browser,
+  base_url: str,
+  run_dir: Path,
+  *,
+  profile: str,
+  state: str,
+  source_name: str,
+  trigger_testid: str,
+  transition_text: str,
+  destination_state: str | None,
+  settle=None,
+  inspect=None,
+  interact=None,
+):
+  """Capture a source state, activate one element, and capture the observed destination.
+
+  With destination_state=None only the source state is captured (source-only control).
+  Returns (manifest, inspect result on the destination).
+  """
+  _, browser = finance_browser
+  async with open_finance_run(browser, base_url=base_url, profile=profile, target_state=state) as run:
+    if interact is not None:
+      await interact(run.page)
+    recorder, source = await capture(
+      run.page, run_dir, label=f"{source_name}-{profile}", state=state,
+      focused_state_name=source_name, action_path=[f"open {state}"],
+    )
+    observed = None
+    if destination_state is not None:
+      selector = f'[data-testid="{trigger_testid}"]'
+      target = run.page.locator(selector)
+      trigger = await trigger_for(target, selector)
+      await target.click()
+      if settle is not None:
+        await settle(run.page)
+      observed = await inspect(run.page) if inspect is not None else None
+      await capture(
+        run.page, run_dir, label=f"{source_name}-{profile}", state=destination_state,
+        focused_state_name=f"{source_name}-destination", action_path=[transition_text],
+        recorder=recorder, parent=source_name, transition_text=transition_text, trigger=trigger,
+      )
+    manifest = recorder.write_run_artifacts()
+  assert source.state_id == "state_0000"
+  return manifest, observed
+
+
 async def trigger_for(locator, selector: str) -> dict:
   return await capture_focused_transition_trigger(locator, action_type="click", selector=selector)
 

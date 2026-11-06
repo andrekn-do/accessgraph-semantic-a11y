@@ -158,6 +158,12 @@ export const FINANCE_EFFECTS = Object.freeze([
     property: "href",
     value: "/statements/2026-04.pdf",
   }),
+  Object.freeze({
+    seedId: FINANCE_BENCHMARK_SEEDS.breadcrumbAccountsOpensStatements,
+    subjectId: FINANCE_SUBJECTS.transactions.breadcrumbAccounts.id,
+    property: "activationTarget",
+    value: "/statements",
+  }),
 ]);
 
 export function resolveFinanceEffects(
