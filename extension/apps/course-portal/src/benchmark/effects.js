@@ -81,6 +81,7 @@ export const COURSE_EFFECTS = Object.freeze([
   effect(S.saveAndContinueStaysOnStep1, T.enroll.saveAndContinue, "advances", false),
   effect(S.expandAllCollapses, T.lesson.syllabusExpandAll, "action", "collapse"),
   effect(S.wednesdayCalendarConfirmsFriday, T.grades.calendarWednesday, "addsSessionOf", "friday"),
+  effect(S.startQuizOpensLesson2, T.course.startQuiz, "activationTargetRoute", "/course/data-analysis/lesson-2"),
 ]);
 
 export function resolveCourseEffects(

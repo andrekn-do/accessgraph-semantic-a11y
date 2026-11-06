@@ -75,6 +75,7 @@ export const COURSE_PROFILES = Object.freeze({
   "course-portal-cp-sem-066": Object.freeze([S.saveAndContinueStaysOnStep1]),
   "course-portal-cp-sem-067": Object.freeze([S.expandAllCollapses]),
   "course-portal-cp-sem-068": Object.freeze([S.wednesdayCalendarConfirmsFriday]),
+  "course-portal-cp-sem-069": Object.freeze([S.startQuizOpensLesson2]),
 });
 
 export function resolveCourseProfile(

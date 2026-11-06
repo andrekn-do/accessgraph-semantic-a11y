@@ -413,6 +413,74 @@
     }
    ],
    "validation_approach": "Acquire the Grades page, then Add Wednesday session to calendar activated through real UI actions with the clean and cp-sem-068 profiles, compare the artifacts, build the button-label-mismatch candidates, and require the decisive matcher-evaluated evidence of this variant: clean 0/1, seeded 1/1, no extra matches."
+  },
+  {
+   "variant_id": "cp-sem-069",
+   "candidate_type": "button-label-mismatch",
+   "seeded_behavior": "Activating Start quiz on the course page opens the Lesson 2 video page; the label is unchanged.",
+   "expected_candidate": {
+    "candidate_type": "button-label-mismatch",
+    "type": "button-label-mismatch",
+    "selection_reason": "visible_button_with_label_and_context_evidence",
+    "destination_route": "/course/data-analysis/lesson-2",
+    "destination_heading": "Lesson 2: Mean and median"
+   },
+   "baseline_behavior": "Start quiz on the course page opens the Module 1 quiz.",
+   "why_semantic": "The result is a lesson video page, not a quiz.",
+   "risk_subjectivity": "low",
+   "profile": "course-portal-cp-sem-069",
+   "expected_human_judgment": "violation",
+   "graph_context_needed": "required",
+   "expected_state": {
+    "routes": [
+     "/course/data-analysis"
+    ]
+   },
+   "mutation_targets": [
+    {
+     "subject": "course.dataAnalysis.startQuiz",
+     "mutation_property": "activation_target"
+    }
+   ],
+   "expected_evidence": {
+    "bucket": "buttons",
+    "primary_evidence_key": "button",
+    "selector_hint": "[data-testid=\"start-quiz\"]",
+    "attributes": {
+     "tag": "button",
+     "text": "Start quiz"
+    },
+    "candidate_evidence": {
+     "supporting": {
+      "destination_state_context_v1": {
+       "match_basis": [
+        "data_testid"
+       ],
+       "destinations": [
+        {
+         "target_route": "/course/data-analysis/lesson-2",
+         "trigger": {
+          "data_testid": "start-quiz"
+         }
+        }
+       ]
+      }
+     }
+    },
+    "context": {
+     "route": "/course/data-analysis",
+     "interaction": "activate Start quiz"
+    }
+   },
+   "app": "course-portal",
+   "workflow_state": "/course/data-analysis Data Analysis Basics course page, then Start quiz activated",
+   "wcag_wai_basis": [
+    {
+     "url": "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value",
+     "criterion": "4.1.2 Name, Role, Value"
+    }
+   ],
+   "validation_approach": "Acquire the Data Analysis Basics course page, then Start quiz activated through real UI actions with the clean and cp-sem-069 profiles, compare the artifacts, build the button-label-mismatch candidates, and require the decisive matcher-evaluated evidence of this variant: clean 0/1, seeded 1/1, no extra matches."
   }
  ]
 }
