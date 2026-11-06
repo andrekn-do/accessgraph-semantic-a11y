@@ -33,6 +33,7 @@ export const FINANCE_BENCHMARK_SEEDS = Object.freeze({
   recipientAccountLabelStaleAfterInternational: "fp-sem-037",
   amountAboveBalanceMinimumMessage: "fp-sem-038",
   amountAutocompleteCurrency: "fp-sem-044",
+  newPasswordAutocompleteCurrent: "fp-sem-045",
 });
 
 export const FINANCE_BENCHMARK_SEED_IDS = Object.freeze(

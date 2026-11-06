@@ -230,6 +230,12 @@ export const FINANCE_EFFECTS = Object.freeze([
     property: "autocomplete",
     value: "transaction-currency",
   }),
+  Object.freeze({
+    seedId: FINANCE_BENCHMARK_SEEDS.newPasswordAutocompleteCurrent,
+    subjectId: FINANCE_SUBJECTS.profile.newPassword.id,
+    property: "autocomplete",
+    value: "current-password",
+  }),
 ]);
 
 export function resolveFinanceEffects(
