@@ -43,6 +43,7 @@ export const FINANCE_SUBJECTS = Object.freeze({
     searchInput: subject("finance.transactions.searchInput", "transaction-search-input", "Transaction search field."),
     searchResultsHeading: subject("finance.transactions.searchResultsHeading", "search-results-heading", "Search results heading."),
     showFilters: subject("finance.transactions.showFilters", "show-filters", "Show filters disclosure button."),
+    resetFilters: subject("finance.transactions.resetFilters", "reset-filters", "Reset filters button in the transaction filters."),
     repeatRent: subject("finance.transactions.repeatRent", "repeat-rent", "Repeat this transfer button of the Rent regular payment."),
     pagination: subject("finance.transactions.pagination", "pagination", "Transactions pagination navigation."),
     pageThreeLink: subject("finance.transactions.pageThreeLink", "pagination-page-3", "Pagination link to page 3."),

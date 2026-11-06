@@ -49,6 +49,7 @@ export function TransactionsPage({ benchmarkEffects, onNavigate, onRepeatTransfe
   const [queryDraft, setQueryDraft] = useState("");
   const [query, setQuery] = useState("");
   const [exportStatus, setExportStatus] = useState("");
+  const [filterStatus, setFilterStatus] = useState("");
 
   const effect = (subject, property, cleanValue) =>
     getFinanceEffect(benchmarkEffects, subject.id, property, cleanValue);
@@ -96,6 +97,31 @@ export function TransactionsPage({ benchmarkEffects, onNavigate, onRepeatTransfe
       return effect(S.dateHeader, "ariaSort", sort.direction);
     }
     return sort.direction;
+  }
+
+  function countFor(nextFilters) {
+    return allRows.filter(
+      (row) =>
+        (!nextFilters.category || row.category === nextFilters.category) &&
+        (!nextFilters.from || row.date >= nextFilters.from) &&
+        (!nextFilters.to || row.date <= nextFilters.to),
+    ).length;
+  }
+
+  function applyFilters() {
+    setFilters(filterDraft);
+    setFilterStatus(`Filters applied. Showing ${countFor(filterDraft)} transactions.`);
+  }
+
+  function resetFilters() {
+    // Reset clears the search and every filter. Clean behavior keeps nothing.
+    const keepsCategory = effect(S.resetFilters, "keepsCategory", false);
+    const next = { from: "", to: "", category: keepsCategory ? filters.category : "" };
+    setQuery("");
+    setQueryDraft("");
+    setFilterDraft(next);
+    setFilters(next);
+    setFilterStatus(`Filters reset. Showing ${countFor(next)} transactions.`);
   }
 
   function toggleSort(key) {
@@ -242,7 +268,9 @@ export function TransactionsPage({ benchmarkEffects, onNavigate, onRepeatTransfe
             ))}
           </select>
         </div>
-        <button type="button" onClick={() => setFilters(filterDraft)}>Apply filters</button>
+        <button type="button" onClick={applyFilters} data-testid="apply-filters">Apply filters</button>
+        <button type="button" onClick={resetFilters} data-testid={S.resetFilters.testId}>Reset filters</button>
+        <p role="status" data-testid="filter-status">{filterStatus}</p>
       </div>
 
       <div id="export-panel" className="panel" hidden={!panelOpen["export-panel"]} data-testid="export-panel">
