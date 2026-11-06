@@ -260,6 +260,12 @@ export const FINANCE_EFFECTS = Object.freeze([
     property: "headerIds",
     value: "h-everyday h-jan h-account",
   }),
+  Object.freeze({
+    seedId: FINANCE_BENCHMARK_SEEDS.paginationNamedStatementMonths,
+    subjectId: FINANCE_SUBJECTS.transactions.pagination.id,
+    property: "accessibleName",
+    value: "Statement months",
+  }),
 ]);
 
 export function resolveFinanceEffects(

@@ -38,6 +38,7 @@ export const FINANCE_BENCHMARK_SEEDS = Object.freeze({
   viewSwitchCheckedStaysMonthly: "fp-sem-047",
   paginationCurrentStaysPageOne: "fp-sem-048",
   everydayJanuaryInHeadersCorner: "fp-sem-049",
+  paginationNamedStatementMonths: "fp-sem-050",
 });
 
 export const FINANCE_BENCHMARK_SEED_IDS = Object.freeze(
