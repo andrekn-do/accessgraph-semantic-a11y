@@ -19,6 +19,7 @@ export const FINANCE_SUBJECTS = Object.freeze({
     accountSections: subject("finance.navigation.accountSections", "account-sections-navigation", "Accounts overview sub-navigation landmark."),
   }),
   accounts: Object.freeze({
+    sectionsStatementsLink: subject("finance.accounts.sectionsStatementsLink", "sections-statements", "Statements link in the Account sections navigation."),
     offersRegion: subject("finance.accounts.offersRegion", "offers-region", "Region with cashback and savings offers."),
     spendingHeading: subject("finance.accounts.spendingHeading", "spending-heading", "Spending by category section heading."),
     incomeHeading: subject("finance.accounts.incomeHeading", "income-heading", "Income by month section heading."),

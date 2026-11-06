@@ -302,6 +302,12 @@ export const FINANCE_EFFECTS = Object.freeze([
     property: "toggledSetting",
     value: "marketing",
   }),
+  Object.freeze({
+    seedId: FINANCE_BENCHMARK_SEEDS.sectionsStatementsLinkOpensProfile,
+    subjectId: FINANCE_SUBJECTS.accounts.sectionsStatementsLink.id,
+    property: "activationTarget",
+    value: "/profile",
+  }),
 ]);
 
 export function resolveFinanceEffects(

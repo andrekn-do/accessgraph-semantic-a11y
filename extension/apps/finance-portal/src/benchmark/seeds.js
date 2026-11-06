@@ -45,6 +45,7 @@ export const FINANCE_BENCHMARK_SEEDS = Object.freeze({
   incomeChartAltWrongMarchValue: "fp-sem-054",
   sendCodeSmsSendsEmail: "fp-sem-058",
   paperlessSwitchTogglesMarketing: "fp-sem-063",
+  sectionsStatementsLinkOpensProfile: "fp-sem-055",
 });
 
 export const FINANCE_BENCHMARK_SEED_IDS = Object.freeze(

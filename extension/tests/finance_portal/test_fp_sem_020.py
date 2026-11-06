@@ -38,7 +38,7 @@ def test_fp_sem_020_only_seeded_swapped_pair_is_recovered(finance_spa, finance_b
     ))
 
   primary = "Accounts Transactions Transfer Statements Profile Help"
-  sections = "Your accounts Spending Income Savings goal Card"
+  sections = "Your accounts Spending Income Savings goal Card Statements"
   assert seen["clean"] == [["Main", primary], ["Account sections", sections]]
   assert seen["seeded"] == [["Account sections", primary], ["Main", sections]]
 

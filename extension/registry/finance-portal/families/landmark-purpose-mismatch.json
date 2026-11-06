@@ -64,7 +64,7 @@
             "selector_hint": "[data-testid=\"account-sections-navigation\"]",
             "attributes": {
               "tag": "nav",
-              "text": "Your accounts Spending Income Savings goal Card",
+              "text": "Your accounts Spending Income Savings goal Card Statements",
               "accessible_name": "Main",
               "aria_label": "Main"
             },
@@ -72,7 +72,7 @@
               "primary": {
                 "landmark": {
                   "tag": "nav",
-                  "text": "Your accounts Spending Income Savings goal Card",
+                  "text": "Your accounts Spending Income Savings goal Card Statements",
                   "accessible_name": "Main"
                 }
               }
@@ -83,7 +83,7 @@
           "route": "/accounts",
           "document_title": "Accounts overview | Fennick Bank",
           "primary_links": "Accounts Transactions Transfer Statements Profile Help",
-          "section_links": "Your accounts Spending Income Savings goal Card",
+          "section_links": "Your accounts Spending Income Savings goal Card Statements",
           "purpose_evidence": "Each navigation name describes the other navigation's links."
         }
       },

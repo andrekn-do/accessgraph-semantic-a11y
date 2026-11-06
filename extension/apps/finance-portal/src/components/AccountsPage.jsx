@@ -67,6 +67,16 @@ export function AccountsPage({ benchmarkEffects, onNavigate }) {
           <li><a href="#income">Income</a></li>
           <li><a href="#savings-goal">Savings goal</a></li>
           <li><a href="#card">Card</a></li>
+          <li>
+            <AppLink
+              to="/statements"
+              activationTarget={effect(S.sectionsStatementsLink, "activationTarget", "/statements")}
+              onNavigate={onNavigate}
+              data-testid={S.sectionsStatementsLink.testId}
+            >
+              Statements
+            </AppLink>
+          </li>
         </ul>
       </nav>
 
