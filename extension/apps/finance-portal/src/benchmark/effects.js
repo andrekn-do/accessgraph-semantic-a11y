@@ -212,6 +212,12 @@ export const FINANCE_EFFECTS = Object.freeze([
     property: "appliedLang",
     value: "de",
   }),
+  Object.freeze({
+    seedId: FINANCE_BENCHMARK_SEEDS.recipientAccountLabelStaleAfterInternational,
+    subjectId: FINANCE_SUBJECTS.transfer.recipientAccount.id,
+    property: "internationalLabel",
+    value: "Account number",
+  }),
 ]);
 
 export function resolveFinanceEffects(

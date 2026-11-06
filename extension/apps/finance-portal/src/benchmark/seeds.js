@@ -30,6 +30,7 @@ export const FINANCE_BENCHMARK_SEEDS = Object.freeze({
   chartSectionHeadingsSwapped: "fp-sem-032",
   searchResultsHeadingEmptyState: "fp-sem-034",
   savedDisplayLanguageDeclaredGerman: "fp-sem-035",
+  recipientAccountLabelStaleAfterInternational: "fp-sem-037",
 });
 
 export const FINANCE_BENCHMARK_SEED_IDS = Object.freeze(
