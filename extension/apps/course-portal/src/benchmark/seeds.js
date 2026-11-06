@@ -51,6 +51,7 @@ export const COURSE_BENCHMARK_SEEDS = Object.freeze({
   birthDayAutocompleteMonth: "cp-sem-054",
   outlineSelectionOnLesson3: "cp-sem-055",
   sortButtonExpandedStaysFalse: "cp-sem-056",
+  languageSelectionStaysEnglish: "cp-sem-057",
 });
 
 export const COURSE_BENCHMARK_SEED_IDS = Object.freeze(

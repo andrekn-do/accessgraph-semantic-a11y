@@ -63,6 +63,7 @@ export const COURSE_PROFILES = Object.freeze({
   "course-portal-cp-sem-054": Object.freeze([S.birthDayAutocompleteMonth]),
   "course-portal-cp-sem-055": Object.freeze([S.outlineSelectionOnLesson3]),
   "course-portal-cp-sem-056": Object.freeze([S.sortButtonExpandedStaysFalse]),
+  "course-portal-cp-sem-057": Object.freeze([S.languageSelectionStaysEnglish]),
 });
 
 export function resolveCourseProfile(

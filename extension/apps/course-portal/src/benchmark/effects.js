@@ -69,6 +69,7 @@ export const COURSE_EFFECTS = Object.freeze([
   effect(S.birthDayAutocompleteMonth, T.enroll.birthDay, "autocomplete", "bday-month"),
   effect(S.outlineSelectionOnLesson3, T.lesson.outline, "selectedLesson", 3),
   effect(S.sortButtonExpandedStaysFalse, T.catalog.sortButton, "ariaExpanded", false),
+  effect(S.languageSelectionStaysEnglish, T.enroll.languageListbox, "selectionFollowsChoice", false),
 ]);
 
 export function resolveCourseEffects(

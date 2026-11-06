@@ -171,6 +171,75 @@
     }
    ],
    "validation_approach": "Acquire the Catalogue after activating the Sort courses menu button through real UI actions with the clean and cp-sem-056 profiles, compare the artifacts, build the aria-state-mismatch candidates, and require the decisive matcher-evaluated evidence of this variant: clean 0/1, seeded 1/1, no extra matches."
+  },
+  {
+   "variant_id": "cp-sem-057",
+   "candidate_type": "aria-state-mismatch",
+   "seeded_behavior": "After choosing German the button and the checkmark show German but aria-selected true stays on the English option.",
+   "expected_candidate": {
+    "candidate_type": "aria-state-mismatch",
+    "type": "aria-state-mismatch",
+    "selection_reason": "element_with_observable_aria_state_attribute"
+   },
+   "baseline_behavior": "Choosing German in Preferred course language moves aria-selected true to German and the button shows German.",
+   "why_semantic": "The visible selection (button text and checkmark) and the submitted value are German.",
+   "risk_subjectivity": "low",
+   "profile": "course-portal-cp-sem-057",
+   "expected_human_judgment": "violation",
+   "graph_context_needed": "not_required",
+   "expected_state": {
+    "routes": [
+     "/enroll"
+    ]
+   },
+   "mutation_targets": [
+    {
+     "subject": "course.enroll.languageListbox",
+     "mutation_property": "selection_follows_choice"
+    }
+   ],
+   "expected_evidence": {
+    "all_of": [
+     {
+      "bucket": "visual_cues",
+      "primary_evidence_key": "aria_state",
+      "selector_hint": "[data-testid=\"language-option-en\"]",
+      "attributes": {
+       "role": "option",
+       "text": "English"
+      },
+      "state_attributes": {
+       "aria_selected": "true"
+      }
+     },
+     {
+      "bucket": "buttons",
+      "primary_evidence_key": "aria_state",
+      "selector_hint": "[data-testid=\"course-language-button\"]",
+      "attributes": {
+       "tag": "button",
+       "text": "German"
+      },
+      "state_attributes": {
+       "aria_expanded": "true"
+      }
+     }
+    ],
+    "context": {
+     "route": "/enroll",
+     "interaction": "open Preferred course language, choose German, reopen",
+     "purpose_evidence": "The listbox button shows German while the English option declares aria-selected true."
+    }
+   },
+   "app": "course-portal",
+   "workflow_state": "/enroll Enroll page after choosing German in Preferred course language and reopening the listbox",
+   "wcag_wai_basis": [
+    {
+     "url": "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value",
+     "criterion": "4.1.2 Name, Role, Value"
+    }
+   ],
+   "validation_approach": "Acquire the Enroll page after choosing German in Preferred course language and reopening the listbox through real UI actions with the clean and cp-sem-057 profiles, compare the artifacts, build the aria-state-mismatch candidates, and require the decisive matcher-evaluated evidence of this variant: clean 0/1, seeded 1/1, no extra matches."
   }
  ]
 }
