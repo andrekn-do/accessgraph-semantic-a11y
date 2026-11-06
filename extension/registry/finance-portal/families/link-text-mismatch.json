@@ -327,6 +327,87 @@
       "validation_approach": "Capture the /accounts source state for clean and finance-portal-fp-sem-055, activate Statements in the Account sections navigation, capture the observed result as a transition, build candidates and require the source element together with the observed result; a source-only run must not match."
     },
     {
+      "variant_id": "fp-sem-056",
+      "candidate_type": "link-text-mismatch",
+      "app": "finance-portal",
+      "profile": "finance-portal-fp-sem-056",
+      "workflow_state": "FP-S002 /transactions Everyday account transactions",
+      "baseline_behavior": "In Pending transactions, the row link View details for Coffee Corner (href ?id=p02) opens the Coffee Corner transaction's detail view.",
+      "seeded_behavior": "Keep the link text, description and href unchanged, but activating it opens the Bakery Lane transaction's detail view.",
+      "expected_candidate": {
+        "candidate_type": "link-text-mismatch",
+        "type": "link-text-mismatch",
+        "selection_reason": "visible_link_with_text_destination_and_context",
+        "selector_hint": "[data-testid=\"details-p02\"]",
+        "destination_route": "/transaction-details",
+        "destination_heading": "Bakery Lane"
+      },
+      "risk_subjectivity": "low",
+      "expected_human_judgment": "violation",
+      "graph_context_needed": "required",
+      "expected_state": {
+        "benchmark_state_ids": [
+          "FP-S002"
+        ],
+        "routes": [
+          "/transactions"
+        ]
+      },
+      "mutation_targets": [
+        {
+          "subject": "finance.transactions.coffeeCornerDetails",
+          "mutation_property": "activation_result"
+        }
+      ],
+      "expected_evidence": {
+        "bucket": "links",
+        "primary_evidence_key": "link",
+        "selector_hint": "[data-testid=\"details-p02\"]",
+        "attributes": {
+          "text": "View details",
+          "href": "/transaction-details?id=p02"
+        },
+        "candidate_evidence": {
+          "primary": {
+            "link": {
+              "text": "View details",
+              "href": "/transaction-details?id=p02"
+            }
+          },
+          "supporting": {
+            "destination_state_context_v1": {
+              "match_basis": [
+                "data_testid"
+              ],
+              "destinations": [
+                {
+                  "target_route": "/transaction-details",
+                  "target_title": "Bakery Lane, transaction details | Fennick Bank",
+                  "trigger": {
+                    "data_testid": "details-p02",
+                    "href": "/transaction-details?id=p02",
+                    "text": "View details"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "context": {
+          "route": "/transactions",
+          "row": "31 March 2026 Coffee Corner -4.50",
+          "purpose_evidence": "Only the observed detail view shows another merchant (Bakery Lane), amount and date."
+        }
+      },
+      "wcag_wai_basis": [
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-in-context",
+          "criterion": "2.4.4 Link Purpose (In Context)"
+        }
+      ],
+      "validation_approach": "Capture the /transactions source state for clean and finance-portal-fp-sem-056, activate View details for the Coffee Corner transaction, capture the observed result as a transition, build candidates and require the source element together with the observed result; a source-only run must not match."
+    },
+    {
       "variant_id": "fp-sem-057",
       "candidate_type": "link-text-mismatch",
       "app": "finance-portal",

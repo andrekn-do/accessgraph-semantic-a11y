@@ -338,6 +338,12 @@ export const FINANCE_EFFECTS = Object.freeze([
     property: "activationTarget",
     value: "/accounts",
   }),
+  Object.freeze({
+    seedId: FINANCE_BENCHMARK_SEEDS.coffeeCornerDetailsOpensBakeryLane,
+    subjectId: FINANCE_SUBJECTS.transactions.coffeeCornerDetails.id,
+    property: "activationTarget",
+    value: "/transaction-details?id=p01",
+  }),
 ]);
 
 export function resolveFinanceEffects(

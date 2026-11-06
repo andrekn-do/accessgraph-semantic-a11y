@@ -51,6 +51,7 @@ export const FINANCE_BENCHMARK_SEEDS = Object.freeze({
   showMoreStatementsReplacesList: "fp-sem-061",
   resetFiltersKeepsCategory: "fp-sem-059",
   partnerLinkOpensAccounts: "fp-sem-057",
+  coffeeCornerDetailsOpensBakeryLane: "fp-sem-056",
 });
 
 export const FINANCE_BENCHMARK_SEED_IDS = Object.freeze(
