@@ -576,6 +576,99 @@
       "validation_approach": "Run equivalent clean and booking-bs-sem-125 Confirmation acquisitions, capture activation of the completion button, verify only its text and computed accessible name change to View appointment, verify both activations reset the booking and open empty Services, and recover only the seeded source candidate through the observed reset destination."
     },
     {
+      "variant_id": "bs-sem-126",
+      "seeded_behavior": "After selecting Consultation on Services, keep the enabled continuation button's type, identity, and activation unchanged, but change its visible text and computed accessible name from Continue to schedule to Continue to details.",
+      "expected_candidate": {
+        "candidate_type": "button-label-mismatch",
+        "selection_reason": "visible_button_with_label_and_context_evidence",
+        "type": "button-label-mismatch",
+        "selector_hint": "[data-testid=\"continue-to-schedule\"]",
+        "visible_text": "Continue to details",
+        "accessible_name": "Continue to details"
+      },
+      "baseline_behavior": "After selecting Consultation on Services, the enabled continuation button has visible text and computed accessible name Continue to schedule, and activation opens the Schedule step.",
+      "risk_subjectivity": "low",
+      "profile": "booking-bs-sem-126",
+      "expected_human_judgment": "violation",
+      "graph_context_needed": "helpful_not_required",
+      "expected_evidence": {
+        "bucket": "buttons",
+        "selector_hint": "[data-testid=\"continue-to-schedule\"]",
+        "attributes": {
+          "tag": "button",
+          "type": "button",
+          "text": "Continue to details",
+          "accessible_name": "Continue to details"
+        },
+        "primary_evidence_key": "button",
+        "candidate_evidence": {
+          "primary": {
+            "button": {
+              "tag": "button",
+              "type": "button",
+              "text": "Continue to details",
+              "accessible_name": "Continue to details",
+              "disabled": false
+            }
+          },
+          "supporting": {
+            "button_action_context_v1": {
+              "schema_version": "button_action_context_v1",
+              "button": {
+                "type": "button",
+                "disabled": false
+              },
+              "labeling": {
+                "visible_text": "Continue to details",
+                "computed_accessible_name": "Continue to details"
+              },
+              "local_context": {
+                "section_heading": "Booking progress",
+                "parent_text": "Booking progressServiceCurrent stepScheduleAvailableDetailsNot availableReviewNot availableConfirmationNot availableChoose a serviceSelect one deterministic fixture service before scheduling.Appointment locationClinicHarbor Point ClinicLocation24 Cedar Lane, NorthbridgePreparation informationAvailable servicesConsultation30 minutesInitial planning appointment for the benchmark fixture.Repair assessment45 minutesAssessment appointment with a longer fixed duration.Follow-up call15 minutesShort fol",
+                "nearest_landmark": {
+                  "tag": "section",
+                  "accessible_name": "Choose a service"
+                }
+              },
+              "action_evidence": {
+                "button_type": "button",
+                "data_testid": "continue-to-schedule"
+              }
+            }
+          }
+        },
+        "context": {
+          "route": "/services",
+          "document_title": "Select service | Booking Scheduler Benchmark",
+          "purpose_evidence": "Consultation is selected, the ordered progress identifies Schedule as the immediate next step, and activation opens the saved Schedule state rather than Details."
+        }
+      },
+      "app": "booking-scheduler",
+      "workflow_state": "BS-S001 /services Select service -> BS-S002 /schedule Schedule appointment",
+      "mutation_targets": [
+        {
+          "subject": "booking.services.continueButton",
+          "mutation_property": "text"
+        }
+      ],
+      "candidate_type": "button-label-mismatch",
+      "expected_state": {
+        "benchmark_state_ids": [
+          "BS-S001"
+        ],
+        "routes": [
+          "/services"
+        ]
+      },
+      "wcag_wai_basis": [
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/headings-and-labels",
+          "criterion": "2.4.6 Headings and Labels"
+        }
+      ],
+      "validation_approach": "Run equivalent clean and booking-bs-sem-126 Services acquisitions after selecting Consultation, verify only the continuation button text and computed accessible name change, capture its unchanged transition to BS-S002 /schedule, and recover only the seeded source candidate from state-local evidence."
+    },
+    {
       "why_semantic": "The visible button text offers to add a product while the accessible name communicates a remove action.",
       "expected_state": {
         "benchmark_state_ids": [

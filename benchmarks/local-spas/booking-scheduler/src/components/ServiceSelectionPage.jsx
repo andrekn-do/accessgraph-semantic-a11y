@@ -18,6 +18,16 @@ export function ServiceSelectionPage({
   onSelectService,
   onContinue,
 }) {
+  const continueButtonSubject = getBookingSubjectByTestId(
+    "continue-to-schedule",
+  );
+  const continueButtonText = getBookingEffect(
+    benchmarkEffects,
+    continueButtonSubject?.id,
+    "text",
+    "Continue to schedule",
+  );
+
   return (
     <div className="route-layout route-layout-with-aside">
       <section
@@ -98,7 +108,7 @@ export function ServiceSelectionPage({
           data-testid="continue-to-schedule"
           onClick={onContinue}
         >
-          Continue to schedule
+          {continueButtonText}
         </button>
       </section>
 

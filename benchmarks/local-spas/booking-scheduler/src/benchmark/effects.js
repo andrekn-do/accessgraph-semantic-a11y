@@ -92,6 +92,12 @@ export const BOOKING_EFFECTS = Object.freeze([
     value: "View appointment",
   }),
   Object.freeze({
+    seedId: BOOKING_BENCHMARK_SEEDS.servicesContinueTextDetails,
+    subjectId: BOOKING_SUBJECTS.services.continueButton.id,
+    property: "text",
+    value: "Continue to details",
+  }),
+  Object.freeze({
     seedId: BOOKING_BENCHMARK_SEEDS.appointmentDateLabelTextAppointmentTime,
     subjectId: BOOKING_SUBJECTS.schedule.date.id,
     property: "labelText",

@@ -22,7 +22,7 @@ REGISTRY = REPO_ROOT / "benchmarks" / "registry" / "benchmark-case-registry.json
 EXPECTED_FAMILY_COUNTS = {
   "autocomplete-purpose-mismatch": 15,
   "aria-state-mismatch": 15,
-  "button-label-mismatch": 14,
+  "button-label-mismatch": 15,
   "error-message-mismatch": 13,
   "form-label-mismatch": 12,
   "heading-not-descriptive": 10,
@@ -52,6 +52,7 @@ EXPECTED_VARIANT_IDS = [
   "bs-sem-123",
   "bs-sem-124",
   "bs-sem-125",
+  "bs-sem-126",
   "bs-sem-128",
   "bs-sem-129",
   "bs-sem-130",
@@ -256,8 +257,8 @@ def test_registry_loader_returns_compatibility_shape():
   ]
   assert registry["schema_version"] == "benchmark-case-registry-v1"
   assert registry["benchmark_generation"] == "controlled-local-spas"
-  assert len(registry["variants"]) == 143
-  assert len(registry["seeded_configurations"]) == 142
+  assert len(registry["variants"]) == 144
+  assert len(registry["seeded_configurations"]) == 143
 
 
 def test_registry_manifest_stores_only_explicit_configuration_exceptions():
@@ -317,7 +318,7 @@ def test_registry_loader_synthesizes_only_ordinary_single_case_configurations():
     if configuration["configuration_id"] not in EXPLICIT_CONFIGURATION_IDS
   ]
 
-  assert len(normal_configurations) == 140
+  assert len(normal_configurations) == 141
   for configuration in normal_configurations:
     seed_ids = configuration["seed_ids"]
     assert len(seed_ids) == 1
@@ -1561,6 +1562,190 @@ def test_bs_sem_125_matcher_rejects_label_and_reset_counterfactuals():
   wrong_route["state_context"]["route"] = "/services"
   wrong_route["state_context"]["url"] = "http://127.0.0.1:4174/services"
   assert not matches(wrong_route)
+
+
+def test_bs_sem_126_uses_services_continue_button_and_state_local_evidence():
+  registry = load_benchmark_registry(REGISTRY)
+  configurations = {
+    configuration["configuration_id"]: configuration
+    for configuration in registry["seeded_configurations"]
+  }
+  variant = next(
+    item for item in registry["variants"] if item["variant_id"] == "bs-sem-126"
+  )
+
+  assert configurations["booking-bs-sem-126"] == _normal_configuration(
+    "bs-sem-126",
+    app="booking-scheduler",
+    profile="booking-bs-sem-126",
+  )
+  assert variant["profile"] == "booking-bs-sem-126"
+  assert variant["candidate_type"] == "button-label-mismatch"
+  assert variant["graph_context_needed"] == "helpful_not_required"
+  assert variant["expected_state"] == {
+    "benchmark_state_ids": ["BS-S001"],
+    "routes": ["/services"],
+  }
+  assert variant["mutation_targets"] == [
+    {
+      "subject": "booking.services.continueButton",
+      "mutation_property": "text",
+    }
+  ]
+
+  expected_candidate = variant["expected_candidate"]
+  expected_evidence = variant["expected_evidence"]
+  candidate_evidence = expected_evidence["candidate_evidence"]
+
+  assert expected_candidate["visible_text"] == "Continue to details"
+  assert expected_candidate["accessible_name"] == "Continue to details"
+  assert "destination_route" not in expected_candidate
+  assert expected_evidence["selector_hint"] == (
+    '[data-testid="continue-to-schedule"]'
+  )
+  assert candidate_evidence["primary"]["button"] == {
+    "tag": "button",
+    "type": "button",
+    "text": "Continue to details",
+    "accessible_name": "Continue to details",
+    "disabled": False,
+  }
+  action_context = candidate_evidence["supporting"][
+    "button_action_context_v1"
+  ]
+  assert action_context["action_evidence"] == {
+    "button_type": "button",
+    "data_testid": "continue-to-schedule",
+  }
+  assert action_context["local_context"]["nearest_landmark"] == {
+    "tag": "section",
+    "accessible_name": "Choose a service",
+  }
+  assert action_context["local_context"]["section_heading"] == (
+    "Booking progress"
+  )
+  assert action_context["local_context"]["parent_text"] == (
+    "Booking progressServiceCurrent stepScheduleAvailableDetailsNot availableReviewNot availableConfirmationNot availableChoose a serviceSelect one deterministic fixture service before scheduling.Appointment locationClinicHarbor Point ClinicLocation24 Cedar Lane, NorthbridgePreparation informationAvailable servicesConsultation30 minutesInitial planning appointment for the benchmark fixture.Repair assessment45 minutesAssessment appointment with a longer fixed duration.Follow-up call15 minutesShort fol"
+  )
+
+
+def test_bs_sem_126_matcher_rejects_label_state_and_identity_counterfactuals():
+  registry = load_benchmark_registry(REGISTRY)
+  variant = next(
+    item for item in registry["variants"] if item["variant_id"] == "bs-sem-126"
+  )
+  expected_evidence = variant["expected_evidence"]
+  expected_routes = variant["expected_state"]["routes"]
+  seeded = {
+    "candidate_type": "button-label-mismatch",
+    "state_context": {
+      "route": "/services",
+      "url": "http://127.0.0.1:4174/services",
+    },
+    "evidence": deepcopy(expected_evidence["candidate_evidence"]),
+  }
+  seeded["evidence"]["primary"]["button"]["selector"] = (
+    '[data-testid="continue-to-schedule"]'
+  )
+
+  def matches(
+    candidate: dict,
+    *,
+    canonical_state_matches: bool = True,
+  ) -> bool:
+    primary = candidate["evidence"]["primary"]["button"]
+    route_matches = _candidate_route_matches(candidate, expected_routes)
+    return all(
+      (
+        candidate["candidate_type"] == variant["candidate_type"],
+        _element_matches_expected(primary, expected_evidence, record=candidate),
+        _candidate_matches_expected_evidence(candidate, expected_evidence),
+        _candidate_matches_expected_destination(
+          candidate,
+          variant["expected_candidate"],
+        ),
+        _state_matches_expected_constraints(
+          has_routes=True,
+          route_matches=route_matches,
+          has_benchmark_state_ids=True,
+          benchmark_matches=canonical_state_matches,
+        ),
+      )
+    )
+
+  assert matches(seeded)
+
+  clean_label = deepcopy(seeded)
+  clean_button = clean_label["evidence"]["primary"]["button"]
+  clean_button["text"] = "Continue to schedule"
+  clean_button["accessible_name"] = "Continue to schedule"
+  assert not matches(clean_label)
+
+  no_selection = deepcopy(seeded)
+  no_selection["evidence"]["primary"]["button"]["disabled"] = True
+  assert not matches(no_selection)
+
+  wrong_target = deepcopy(seeded)
+  wrong_target["evidence"]["supporting"]["button_action_context_v1"][
+    "action_evidence"
+  ]["data_testid"] = "continue-to-details"
+  assert not matches(wrong_target)
+
+  wrong_context = deepcopy(seeded)
+  wrong_context["evidence"]["supporting"]["button_action_context_v1"][
+    "local_context"
+  ]["nearest_landmark"]["accessible_name"] = "Enter your details"
+  assert not matches(wrong_context)
+
+  wrong_progress = deepcopy(seeded)
+  wrong_progress["evidence"]["supporting"]["button_action_context_v1"][
+    "local_context"
+  ]["section_heading"] = "Customer details"
+  assert not matches(wrong_progress)
+
+  missing_ordered_progress = deepcopy(seeded)
+  del missing_ordered_progress["evidence"]["supporting"][
+    "button_action_context_v1"
+  ]["local_context"]["parent_text"]
+  assert not matches(missing_ordered_progress)
+
+  schedule_unavailable = deepcopy(seeded)
+  schedule_context = schedule_unavailable["evidence"]["supporting"][
+    "button_action_context_v1"
+  ]["local_context"]
+  schedule_context["parent_text"] = schedule_context["parent_text"].replace(
+    "ScheduleAvailable",
+    "ScheduleNot available",
+  )
+  assert not matches(schedule_unavailable)
+
+  details_available = deepcopy(seeded)
+  details_context = details_available["evidence"]["supporting"][
+    "button_action_context_v1"
+  ]["local_context"]
+  details_context["parent_text"] = details_context["parent_text"].replace(
+    "DetailsNot available",
+    "DetailsAvailable",
+  )
+  assert not matches(details_available)
+
+  contradictory_progress = deepcopy(seeded)
+  contradictory_context = contradictory_progress["evidence"]["supporting"][
+    "button_action_context_v1"
+  ]["local_context"]
+  contradictory_context["parent_text"] = contradictory_context[
+    "parent_text"
+  ].replace(
+    "ServiceCurrent stepScheduleAvailableDetailsNot available",
+    "ServiceCompletedScheduleNot availableDetailsCurrent step",
+  )
+  assert not matches(contradictory_progress)
+
+  wrong_route = deepcopy(seeded)
+  wrong_route["state_context"]["route"] = "/details"
+  wrong_route["state_context"]["url"] = "http://127.0.0.1:4174/details"
+  assert not matches(wrong_route)
+  assert not matches(seeded, canonical_state_matches=False)
 
 
 def test_bs_sem_116_uses_booking_profile_and_structured_service_label_evidence():
@@ -4732,8 +4917,8 @@ def test_registry_loader_is_independent_of_current_working_directory(tmp_path, m
 
   registry = load_benchmark_registry(REGISTRY)
 
-  assert len(registry["variants"]) == 143
-  assert len(registry["seeded_configurations"]) == 142
+  assert len(registry["variants"]) == 144
+  assert len(registry["seeded_configurations"]) == 143
 
 
 def test_registry_loader_rejects_family_candidate_type_mismatch(tmp_path):

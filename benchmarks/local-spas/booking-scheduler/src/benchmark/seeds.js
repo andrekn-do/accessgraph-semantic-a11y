@@ -13,6 +13,7 @@ export const BOOKING_BENCHMARK_SEEDS = Object.freeze({
   detailsContinueAccessibleNameConfirmsNow: "bs-sem-123",
   reviewConfirmActivationDetails: "bs-sem-124",
   confirmationBookAnotherTextViewAppointment: "bs-sem-125",
+  servicesContinueTextDetails: "bs-sem-126",
   appointmentDateLabelTextAppointmentTime: "bs-sem-128",
   phoneLabelTextEmail: "bs-sem-129",
   accessibilityNeedsLabelTextPhone: "bs-sem-130",
