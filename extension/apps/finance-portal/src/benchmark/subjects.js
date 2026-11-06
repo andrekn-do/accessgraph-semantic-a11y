@@ -78,6 +78,7 @@ export const FINANCE_SUBJECTS = Object.freeze({
   }),
   help: Object.freeze({
     tutorialCaptions: subject("finance.help.tutorialCaptions", "transfer-tutorial-video", "Transfer tutorial video English captions track."),
+    insurancePartnerLink: subject("finance.help.insurancePartnerLink", "insurance-partner-link", "External insurance partner link on Help."),
     branchMap: subject("finance.help.branchMap", "branch-map-image", "Branch map image."),
     arabicNotice: subject("finance.help.arabicNotice", "arabic-support-notice", "Arabic support notice."),
     englishNotice: subject("finance.help.englishNotice", "notice-en", "English paragraph of the bilingual notice."),

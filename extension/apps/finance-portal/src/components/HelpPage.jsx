@@ -3,7 +3,9 @@ import { FINANCE_SUBJECTS } from "../benchmark/subjects.js";
 
 const S = FINANCE_SUBJECTS.help;
 
-export function HelpPage({ benchmarkEffects }) {
+const INSURANCE_PARTNER_URL = "https://insurance.fennick-partner.example/";
+
+export function HelpPage({ benchmarkEffects, onNavigate }) {
   const effect = (subject, property, cleanValue) =>
     getFinanceEffect(benchmarkEffects, subject.id, property, cleanValue);
 
@@ -71,6 +73,27 @@ export function HelpPage({ benchmarkEffects }) {
         <p lang={effect(S.frenchNotice, "lang", "fr")} data-testid={S.frenchNotice.testId}>
           À partir du 1er avril 2026, nos agences sont ouvertes de 9 h à 17 h en
           semaine et sont fermées le samedi.
+        </p>
+      </section>
+
+      <section aria-labelledby="insurance-heading">
+        <h2 id="insurance-heading">Insurance</h2>
+        <p>Travel and home insurance for Fennick customers is provided by our partner.</p>
+        <p>
+          <a
+            href={INSURANCE_PARTNER_URL}
+            onClick={(event) => {
+              // Clean behavior: a normal external link. A configured in-app target overrides it.
+              const inAppTarget = effect(S.insurancePartnerLink, "activationTarget", null);
+              if (inAppTarget) {
+                event.preventDefault();
+                onNavigate(inAppTarget);
+              }
+            }}
+            data-testid={S.insurancePartnerLink.testId}
+          >
+            Visit our insurance partner (opens partner site)
+          </a>
         </p>
       </section>
 
