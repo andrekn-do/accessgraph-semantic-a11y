@@ -61,6 +61,7 @@ export const COURSE_BENCHMARK_SEEDS = Object.freeze({
   designFilterShowsDataCourses: "cp-sem-064",
   homeLinkOpensHelp: "cp-sem-065",
   saveAndContinueStaysOnStep1: "cp-sem-066",
+  expandAllCollapses: "cp-sem-067",
 });
 
 export const COURSE_BENCHMARK_SEED_IDS = Object.freeze(

@@ -273,6 +273,76 @@
     }
    ],
    "validation_approach": "Acquire the Enroll step 1 with valid details, then Save and continue activated through real UI actions with the clean and cp-sem-066 profiles, compare the artifacts, build the button-label-mismatch candidates, and require the decisive matcher-evaluated evidence of this variant: clean 0/1, seeded 1/1, no extra matches."
+  },
+  {
+   "variant_id": "cp-sem-067",
+   "candidate_type": "button-label-mismatch",
+   "seeded_behavior": "With Module 1 open, activating Expand all closes all syllabus modules; the label is unchanged.",
+   "expected_candidate": {
+    "candidate_type": "button-label-mismatch",
+    "type": "button-label-mismatch",
+    "selection_reason": "visible_button_with_label_and_context_evidence",
+    "destination_route": "/course/data-analysis/lesson-1"
+   },
+   "baseline_behavior": "With Module 1 open, Expand all opens all three syllabus modules.",
+   "why_semantic": "Before: one module open; after: none open and the result is announced as collapsed, the opposite of the label.",
+   "risk_subjectivity": "low",
+   "profile": "course-portal-cp-sem-067",
+   "expected_human_judgment": "violation",
+   "graph_context_needed": "required",
+   "expected_state": {
+    "routes": [
+     "/course/data-analysis/lesson-1"
+    ]
+   },
+   "mutation_targets": [
+    {
+     "subject": "course.lesson.syllabus.expandAll",
+     "mutation_property": "activation_action"
+    }
+   ],
+   "expected_evidence": {
+    "bucket": "buttons",
+    "primary_evidence_key": "button",
+    "selector_hint": "[data-testid=\"syllabus-expand-all\"]",
+    "attributes": {
+     "tag": "button",
+     "text": "Expand all"
+    },
+    "candidate_evidence": {
+     "supporting": {
+      "destination_state_context_v1": {
+       "match_basis": [
+        "data_testid"
+       ],
+       "destinations": [
+        {
+         "target_route": "/course/data-analysis/lesson-1",
+         "trigger": {
+          "data_testid": "syllabus-expand-all"
+         },
+         "target_status_texts": [
+          "All syllabus modules collapsed."
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "context": {
+     "route": "/course/data-analysis/lesson-1",
+     "interaction": "activate Expand all"
+    }
+   },
+   "app": "course-portal",
+   "workflow_state": "/course/data-analysis/lesson-1 Lesson 1 with Module 1 expanded, then Expand all activated",
+   "wcag_wai_basis": [
+    {
+     "url": "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value",
+     "criterion": "4.1.2 Name, Role, Value"
+    }
+   ],
+   "validation_approach": "Acquire the Lesson 1 with Module 1 expanded, then Expand all activated through real UI actions with the clean and cp-sem-067 profiles, compare the artifacts, build the button-label-mismatch candidates, and require the decisive matcher-evaluated evidence of this variant: clean 0/1, seeded 1/1, no extra matches."
   }
  ]
 }

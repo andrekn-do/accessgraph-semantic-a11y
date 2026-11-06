@@ -79,6 +79,7 @@ export const COURSE_EFFECTS = Object.freeze([
   effect(S.designFilterShowsDataCourses, T.catalog.categoryDesign, "activationTargetRoute", "/catalog?category=data"),
   effect(S.homeLinkOpensHelp, T.shell.homeLink, "activationTargetRoute", "/help"),
   effect(S.saveAndContinueStaysOnStep1, T.enroll.saveAndContinue, "advances", false),
+  effect(S.expandAllCollapses, T.lesson.syllabusExpandAll, "action", "collapse"),
 ]);
 
 export function resolveCourseEffects(
