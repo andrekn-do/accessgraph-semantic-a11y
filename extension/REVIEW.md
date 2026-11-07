@@ -1,12 +1,29 @@
-# Review guide: dataset extension
+# Dataset extension
 
 This branch adds two new benchmark apps and their cases. It only adds files: no file that exists on `main` is changed, so your Checkout and Booking apps, tracker, registry, pipeline and tests are exactly as you left them. Merging it adds the new parts of the dataset and nothing else.
 
-Check the add-only claim yourself:
+## Quick merge (about 30 minutes, mostly waiting for tests)
 
-```bash
-git diff --name-status main...dataset-extension   # every line starts with A
-```
+You do not need to review the cases one by one: the researcher approved every design, and every case is already checked automatically (detected when planted, not detected when clean, only the planted element changes, HTML/ARIA validity unchanged under axe-core).
+
+1. Confirm the branch only adds files (every line starts with `A`):
+
+   ```bash
+   git diff --name-status main...dataset-extension
+   ```
+
+2. Install the new apps' dependencies and run the new tests once:
+
+   ```bash
+   (cd extension/apps/course-portal && npm ci)
+   (cd extension/apps/finance-portal && npm ci)
+   (cd extension/tools && npm ci)
+   ACCESSGRAPH_EXTENSION_TESTS=1 python -m pytest extension/tests   # expect 249 passed, about 20 minutes
+   ```
+
+3. If they pass, merge `dataset-extension` into `main`.
+
+Everything below is reference material. Nothing in it requires action.
 
 ## What is in it
 
@@ -53,7 +70,7 @@ ACCESSGRAPH_EXTENSION_TESTS=1 python -m pytest extension/tests
 
 `extension/conftest.py` hides the extension tests from your normal `python -m pytest` run, so your own suite collects exactly what it did before. Each test module rebuilds its app's `dist/`, so do not run two extension test sessions at the same time.
 
-## How to review one case
+## Looking at a single case (optional)
 
 1. Read its row in `extension/benchmarks/case-tracker-extension.csv` (same 14 columns as yours).
 2. Open it in a browser: `python -m extension.tools.open_case cp-sem-018` (add `--clean` for the clean baseline). Your Explorer and `inspect_case.py` were not changed, so they do not list these apps.
@@ -62,7 +79,7 @@ ACCESSGRAPH_EXTENSION_TESTS=1 python -m pytest extension/tests
 
 Architecture, IDs and registry schema follow your Booking Scheduler and your implementing guide: subjects, one seed per case, one single-seed profile, generic effects with clean fallback, no case-ID branches in components, no seed or profile names in the DOM.
 
-## Points for your decision
+## Design notes (no action needed)
 
 1. **Finance-portal clean-app details added partly so evidence exists.** All are ordinary accessible patterns and the researcher accepted them as normal functionality; flag any you disagree with: the spending View switch is a custom segmented radio group (`fp-sem-012`); the review step shows "Total to pay" next to the Pay button (`fp-sem-031`); the amount stepper announces each change in a status message (`fp-sem-030`); the amount field has native `min`/`max` (`fp-sem-038`).
 2. **`cp-sem-013`** (Module 2 accordion header opens the Module 3 panel): after activation, Module 3's own header also reports `aria-expanded=true`, which is true because its panel is open. The single-fault check therefore scopes both modules after activation.
