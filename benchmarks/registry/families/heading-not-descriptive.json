@@ -233,6 +233,107 @@
       "validation_approach": "Run equivalent clean and booking-bs-sem-131 initial Services acquisitions, verify only the h1 text and computed accessible name change while the document title, service controls, progress, and behavior remain unchanged, and recover only the seeded Services h1 from state-local evidence."
     },
     {
+      "variant_id": "bs-sem-132",
+      "seeded_behavior": "After selecting Consultation and opening Schedule with June 16, 2026 selected, keep the native slot-list h2 element, heading level, ID, labelled section, date input, Booking summary, time-slot controls, route, and behavior unchanged, but change only the h2 visible text and natural accessible name from Available times for June 16, 2026 to Available times for June 18, 2026.",
+      "expected_candidate": {
+        "candidate_type": "heading-not-descriptive",
+        "selection_reason": "heading_with_section_context_evidence",
+        "type": "heading-not-descriptive",
+        "selector_hint": "h2#slot-list-heading",
+        "tag": "h2",
+        "level": 2,
+        "text": "Available times for June 18, 2026",
+        "accessible_name": "Available times for June 18, 2026"
+      },
+      "baseline_behavior": "With June 16, 2026 selected on Schedule, the native slot-list h2 reads Available times for June 16, 2026 and agrees with the adjacent Booking summary date while naming the time-slot section.",
+      "risk_subjectivity": "low",
+      "profile": "booking-bs-sem-132",
+      "expected_human_judgment": "violation",
+      "graph_context_needed": "not_required",
+      "expected_evidence": {
+        "selector_hint": "h2#slot-list-heading",
+        "attributes": {
+          "tag": "h2",
+          "text": "Available times for June 18, 2026",
+          "level": 2,
+          "accessible_name": "Available times for June 18, 2026"
+        },
+        "bucket": "headings",
+        "primary_evidence_key": "heading",
+        "candidate_evidence": {
+          "primary": {
+            "heading": {
+              "tag": "h2",
+              "selector": "h2#slot-list-heading",
+              "text": "Available times for June 18, 2026",
+              "level": 2,
+              "accessible_name": "Available times for June 18, 2026"
+            }
+          },
+          "supporting": {
+            "page": {
+              "title": "Schedule appointment | Booking Scheduler Benchmark"
+            },
+            "related_heading_context": {
+              "schema_version": "related_heading_context_v1",
+              "items": [
+                {
+                  "relation": "next_in_outline",
+                  "heading": {
+                    "tag": "h2",
+                    "selector": "h2#booking-summary-heading",
+                    "text": "Booking summary",
+                    "level": 2,
+                    "accessible_name": "Booking summary"
+                  },
+                  "scoped_content": {
+                    "schema_version": "heading_scoped_content_v1",
+                    "source": "labelledby_landmark_text_sample",
+                    "source_element_ref": {
+                      "bucket": "landmarks",
+                      "selector": "section:nth-of-type(1)",
+                      "tag": "section"
+                    },
+                    "text_excerpt": "Booking summary Service Consultation Duration 30 minutes Date June 16, 2026 Time No time selected",
+                    "truncated": false
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "context": {
+          "route": "/schedule",
+          "document_title": "Schedule appointment | Booking Scheduler Benchmark",
+          "page_purpose_evidence": "The adjacent explicitly labelled Booking summary records Date June 16, 2026 while the slot-list h2 reports June 18, so the contradiction is available from the saved Schedule state without a graph transition."
+        }
+      },
+      "app": "booking-scheduler",
+      "workflow_state": "BS-S002 /schedule selected date June 16, 2026",
+      "mutation_targets": [
+        {
+          "subject": "booking.schedule.slotList",
+          "mutation_property": "text"
+        }
+      ],
+      "candidate_type": "heading-not-descriptive",
+      "expected_state": {
+        "benchmark_state_ids": [
+          "BS-S002"
+        ],
+        "routes": [
+          "/schedule"
+        ]
+      },
+      "wcag_wai_basis": [
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/headings-and-labels",
+          "criterion": "2.4.6 Headings and Labels"
+        }
+      ],
+      "validation_approach": "Run equivalent clean and booking-bs-sem-132 Schedule acquisitions after selecting Consultation and June 16, verify only the slot-list h2 text and natural accessible name change, and recover only the seeded h2 through its stable identity plus the adjacent explicitly labelled Booking summary retaining Date June 16, 2026."
+    },
+    {
       "why_semantic": "Payment details is a meaningful checkout concept, but it identifies a different checkout state than the current Products route, whose surrounding content establishes product browsing through featured products, category controls, product cards, and the current cart summary.",
       "expected_state": {
         "benchmark_state_ids": [

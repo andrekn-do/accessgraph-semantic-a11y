@@ -128,6 +128,12 @@ export const BOOKING_EFFECTS = Object.freeze([
     value: "Enter customer details",
   }),
   Object.freeze({
+    seedId: BOOKING_BENCHMARK_SEEDS.slotListHeadingJune18,
+    subjectId: BOOKING_SUBJECTS.schedule.slotList.id,
+    property: "text",
+    value: "Available times for June 18, 2026",
+  }),
+  Object.freeze({
     seedId: BOOKING_BENCHMARK_SEEDS.slot1300AriaPressedTrue,
     subjectId: BOOKING_SUBJECTS.schedule.slot1300.id,
     property: "ariaPressed",

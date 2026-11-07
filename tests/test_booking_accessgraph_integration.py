@@ -3474,6 +3474,206 @@ def test_bs_sem_131_services_heading_misstates_customer_details_purpose(
   _run_async(booking_browser, verify())
 
 
+def test_bs_sem_132_slot_heading_conflicts_with_selected_date_summary(
+  booking_spa,
+  booking_browser,
+  tmp_path,
+):
+  async def verify():
+    _, browser = booking_browser
+    cases = (
+      (
+        "clean",
+        BOOKING_CLEAN_PROFILE,
+        "Available times for June 16, 2026",
+        0,
+      ),
+      (
+        "seeded",
+        "booking-bs-sem-132",
+        "Available times for June 18, 2026",
+        1,
+      ),
+    )
+    source_dom = {}
+    source_snapshots = {}
+
+    for label, profile, expected_heading, expected_recovered in cases:
+      run_dir = tmp_path / label
+      async with open_booking_run(
+        browser,
+        base_url=booking_spa.base_url,
+        profile=profile,
+        target_state="schedule",
+      ) as run:
+        schedule_route = run.page.locator('[data-testid="route-schedule"]')
+        date_input = run.page.locator('[data-testid="schedule-date-input"]')
+        target = run.page.locator("h2#slot-list-heading")
+        slot_section = run.page.locator('[data-testid="slot-list"]')
+        slot = run.page.locator('[data-testid="slot-button-0900"]')
+
+        assert urlsplit(run.page.url).path == "/schedule"
+        await date_input.fill("2026-06-16")
+
+        assert await run.page.title() == (
+          "Schedule appointment | Booking Scheduler Benchmark"
+        )
+        assert await date_input.input_value() == "2026-06-16"
+        assert await target.evaluate("element => element.tagName") == "H2"
+        assert await target.inner_text() == expected_heading
+        assert await target.get_attribute("aria-label") is None
+        assert await target.aria_snapshot() == (
+          f'- heading "{expected_heading}" [level=2]'
+        )
+        assert (await slot_section.aria_snapshot()).startswith(
+          f'- region "{expected_heading}":\n'
+        )
+        assert await run.page.locator(
+          '[data-testid="summary-service"]'
+        ).inner_text() == "Consultation"
+        assert await run.page.locator(
+          '[data-testid="summary-date"]'
+        ).inner_text() == "June 16, 2026"
+        assert await run.page.locator(
+          '[data-testid="summary-slot"]'
+        ).inner_text() == "No time selected"
+        assert await run.page.locator(
+          '[data-testid="booking-progress-schedule"]'
+        ).inner_text() == "Schedule\nCurrent step"
+        assert await run.page.locator(
+          '[data-testid="booking-progress-details"]'
+        ).inner_text() == "Details\nNot available"
+        assert await run.page.locator(
+          '[data-testid="slot-list"] button'
+        ).count() == 3
+        assert await run.page.locator(
+          '[data-testid="slot-unavailable-1030"]'
+        ).inner_text() == "10:30\nUnavailable"
+        assert await slot.get_attribute("aria-pressed") is None
+        assert await run.page.locator(
+          '[data-testid="continue-to-details"]'
+        ).count() == 0
+        source_dom[label] = await schedule_route.evaluate(
+          "element => element.outerHTML"
+        )
+        source_snapshots[label] = await schedule_route.aria_snapshot()
+
+        recorder = FocusedRunRecorder(
+          run_dir=run_dir,
+          app_name="booking-scheduler",
+          benchmark_name=f"booking-bs-sem-132-{label}",
+          source_script="tests/test_booking_accessgraph_integration.py",
+        )
+        record = await recorder.capture_page_state(
+          run.page,
+          FocusedStateSpec(
+            benchmark_state_id="BS-S002",
+            focused_state_name="schedule-june-16-no-time-selected",
+            action_path=[
+              "select Consultation",
+              "continue to Schedule",
+              "select June 16, 2026",
+            ],
+            key_validated_selectors=[
+              '[data-testid="route-schedule"]',
+              '[data-testid="schedule-date-input"]',
+              '[data-testid="slot-list"]',
+              '[data-testid="booking-summary"]',
+              '[data-testid="booking-progress"]',
+            ],
+          ),
+        )
+        manifest = recorder.write_run_artifacts()
+
+        await slot.click()
+        assert await slot.get_attribute("aria-pressed") == "true"
+        assert await run.page.locator(
+          '[data-testid="summary-slot"]'
+        ).inner_text() == "09:00"
+        assert await run.page.locator(
+          '[data-testid="continue-to-details"]'
+        ).inner_text() == "Continue to details"
+        assert await target.inner_text() == expected_heading
+
+      assert record.state_id == "state_0000"
+      assert record.benchmark_state_id == "BS-S002"
+      assert record.route == "/schedule"
+      assert manifest["state_count"] == 1
+      assert manifest["transition_count"] == 0
+
+      candidates = _build_booking_candidates(run_dir, "heading-not-descriptive")
+      assert len(candidates) == 5
+      target_candidates = [
+        candidate
+        for candidate in candidates
+        if candidate["evidence"]["primary"]["heading"]["selector"]
+        == "h2#slot-list-heading"
+      ]
+      assert len(target_candidates) == 1
+      target_candidate = target_candidates[0]
+      target_heading = target_candidate["evidence"]["primary"]["heading"]
+      target_supporting = target_candidate["evidence"]["supporting"]
+
+      assert target_candidate["state_context"]["url"].endswith("/schedule")
+      assert target_heading["tag"] == "h2"
+      assert target_heading["level"] == 2
+      assert target_heading["text"] == expected_heading
+      assert target_heading["accessible_name"] == expected_heading
+      related = target_supporting["related_heading_context"]
+      assert related["schema_version"] == "related_heading_context_v1"
+      summary_items = [
+        item
+        for item in related["items"]
+        if item["relation"] == "next_in_outline"
+        and item["heading"]["selector"] == "h2#booking-summary-heading"
+      ]
+      assert len(summary_items) == 1
+      summary_item = summary_items[0]
+      assert summary_item["heading"]["text"] == "Booking summary"
+      scoped = summary_item["scoped_content"]
+      assert scoped["source"] == "labelledby_landmark_text_sample"
+      assert scoped["source_element_ref"]["bucket"] == "landmarks"
+      assert scoped["source_element_ref"]["selector"] == (
+        "section:nth-of-type(1)"
+      )
+      assert scoped["text_excerpt"] == (
+        "Booking summary Service Consultation Duration 30 minutes "
+        "Date June 16, 2026 Time No time selected"
+      )
+      assert scoped["truncated"] is False
+
+      _, matched_candidates = _score_booking_recovery(
+        run_dir,
+        config_id="booking-bs-sem-132",
+        score_run_id=f"bs-sem-132-{label}",
+        expected_recovered=expected_recovered,
+        expected_matched_entries=expected_recovered,
+      )
+      if expected_recovered:
+        assert matched_candidates[0]["candidate_id"] == (
+          target_candidate["candidate_id"]
+        )
+
+    assert source_dom["clean"].replace(
+      "Available times for June 16, 2026",
+      "TARGET_HEADING",
+      1,
+    ) == source_dom["seeded"].replace(
+      "Available times for June 18, 2026",
+      "TARGET_HEADING",
+      1,
+    )
+    assert source_snapshots["clean"].replace(
+      "Available times for June 16, 2026",
+      "TARGET_HEADING",
+    ) == source_snapshots["seeded"].replace(
+      "Available times for June 18, 2026",
+      "TARGET_HEADING",
+    )
+
+  _run_async(booking_browser, verify())
+
+
 def test_bs_sem_116_clean_and_seeded_services_recovery(
   booking_spa,
   booking_browser,

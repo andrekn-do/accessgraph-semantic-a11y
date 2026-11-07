@@ -25,7 +25,7 @@ EXPECTED_FAMILY_COUNTS = {
   "button-label-mismatch": 16,
   "error-message-mismatch": 13,
   "form-label-mismatch": 12,
-  "heading-not-descriptive": 11,
+  "heading-not-descriptive": 12,
   "image-alt-not-descriptive": 7,
   "landmark-purpose-mismatch": 8,
   "lang-mismatch": 10,
@@ -58,6 +58,7 @@ EXPECTED_VARIANT_IDS = [
   "bs-sem-129",
   "bs-sem-130",
   "bs-sem-131",
+  "bs-sem-132",
   "bs-sem-135",
   "bs-sem-138",
   "bs-sem-139",
@@ -259,8 +260,8 @@ def test_registry_loader_returns_compatibility_shape():
   ]
   assert registry["schema_version"] == "benchmark-case-registry-v1"
   assert registry["benchmark_generation"] == "controlled-local-spas"
-  assert len(registry["variants"]) == 146
-  assert len(registry["seeded_configurations"]) == 145
+  assert len(registry["variants"]) == 147
+  assert len(registry["seeded_configurations"]) == 146
 
 
 def test_registry_manifest_stores_only_explicit_configuration_exceptions():
@@ -320,7 +321,7 @@ def test_registry_loader_synthesizes_only_ordinary_single_case_configurations():
     if configuration["configuration_id"] not in EXPLICIT_CONFIGURATION_IDS
   ]
 
-  assert len(normal_configurations) == 143
+  assert len(normal_configurations) == 144
   for configuration in normal_configurations:
     seed_ids = configuration["seed_ids"]
     assert len(seed_ids) == 1
@@ -4789,6 +4790,191 @@ def test_bs_sem_131_matcher_rejects_heading_purpose_and_state_counterfactuals():
   assert not matches(seeded, canonical_state_matches=False)
 
 
+def test_bs_sem_132_uses_slot_heading_and_related_booking_summary_evidence():
+  registry = load_benchmark_registry(REGISTRY)
+  configurations = {
+    configuration["configuration_id"]: configuration
+    for configuration in registry["seeded_configurations"]
+  }
+  variant = next(
+    item for item in registry["variants"] if item["variant_id"] == "bs-sem-132"
+  )
+
+  assert configurations["booking-bs-sem-132"] == _normal_configuration(
+    "bs-sem-132",
+    app="booking-scheduler",
+    profile="booking-bs-sem-132",
+  )
+  assert variant["profile"] == "booking-bs-sem-132"
+  assert variant["candidate_type"] == "heading-not-descriptive"
+  assert variant["graph_context_needed"] == "not_required"
+  assert variant["expected_state"] == {
+    "benchmark_state_ids": ["BS-S002"],
+    "routes": ["/schedule"],
+  }
+  assert variant["mutation_targets"] == [
+    {
+      "subject": "booking.schedule.slotList",
+      "mutation_property": "text",
+    }
+  ]
+
+  expected_evidence = variant["expected_evidence"]
+  assert expected_evidence["selector_hint"] == "h2#slot-list-heading"
+  assert expected_evidence["attributes"] == {
+    "tag": "h2",
+    "text": "Available times for June 18, 2026",
+    "level": 2,
+    "accessible_name": "Available times for June 18, 2026",
+  }
+  candidate_evidence = expected_evidence["candidate_evidence"]
+  assert candidate_evidence["primary"]["heading"] == {
+    "tag": "h2",
+    "selector": "h2#slot-list-heading",
+    "text": "Available times for June 18, 2026",
+    "level": 2,
+    "accessible_name": "Available times for June 18, 2026",
+  }
+  related = candidate_evidence["supporting"]["related_heading_context"]
+  assert related["schema_version"] == "related_heading_context_v1"
+  assert related["items"] == [
+    {
+      "relation": "next_in_outline",
+      "heading": {
+        "tag": "h2",
+        "selector": "h2#booking-summary-heading",
+        "text": "Booking summary",
+        "level": 2,
+        "accessible_name": "Booking summary",
+      },
+      "scoped_content": {
+        "schema_version": "heading_scoped_content_v1",
+        "source": "labelledby_landmark_text_sample",
+        "source_element_ref": {
+          "bucket": "landmarks",
+          "selector": "section:nth-of-type(1)",
+          "tag": "section",
+        },
+        "text_excerpt": (
+          "Booking summary Service Consultation Duration 30 minutes "
+          "Date June 16, 2026 Time No time selected"
+        ),
+        "truncated": False,
+      },
+    }
+  ]
+
+
+def test_bs_sem_132_matcher_rejects_date_context_and_state_counterfactuals():
+  registry = load_benchmark_registry(REGISTRY)
+  variant = next(
+    item for item in registry["variants"] if item["variant_id"] == "bs-sem-132"
+  )
+  expected_evidence = variant["expected_evidence"]
+  expected_routes = variant["expected_state"]["routes"]
+  seeded = {
+    "candidate_type": "heading-not-descriptive",
+    "state_context": {
+      "route": "/schedule",
+      "url": "http://127.0.0.1:4174/schedule",
+    },
+    "evidence": deepcopy(expected_evidence["candidate_evidence"]),
+  }
+
+  def matches(
+    candidate: dict,
+    *,
+    canonical_state_matches: bool = True,
+  ) -> bool:
+    primary = candidate["evidence"]["primary"]["heading"]
+    route_matches = _candidate_route_matches(candidate, expected_routes)
+    return all(
+      (
+        candidate["candidate_type"] == variant["candidate_type"],
+        _element_matches_expected(primary, expected_evidence, record=candidate),
+        _candidate_matches_expected_evidence(candidate, expected_evidence),
+        _candidate_matches_expected_destination(
+          candidate,
+          variant["expected_candidate"],
+        ),
+        _state_matches_expected_constraints(
+          has_routes=True,
+          route_matches=route_matches,
+          has_benchmark_state_ids=True,
+          benchmark_matches=canonical_state_matches,
+        ),
+      )
+    )
+
+  def related_item(candidate: dict) -> dict:
+    return candidate["evidence"]["supporting"][
+      "related_heading_context"
+    ]["items"][0]
+
+  assert matches(seeded)
+
+  clean_heading = deepcopy(seeded)
+  clean_primary = clean_heading["evidence"]["primary"]["heading"]
+  clean_primary["text"] = "Available times for June 16, 2026"
+  clean_primary["accessible_name"] = "Available times for June 16, 2026"
+  assert not matches(clean_heading)
+
+  matching_summary = deepcopy(seeded)
+  related_item(matching_summary)["scoped_content"]["text_excerpt"] = (
+    "Booking summary Service Consultation Duration 30 minutes "
+    "Date June 18, 2026 Time No time selected"
+  )
+  assert not matches(matching_summary)
+
+  missing_context = deepcopy(seeded)
+  del missing_context["evidence"]["supporting"]["related_heading_context"]
+  assert not matches(missing_context)
+
+  missing_date = deepcopy(seeded)
+  related_item(missing_date)["scoped_content"]["text_excerpt"] = (
+    "Booking summary Service Consultation Duration 30 minutes "
+    "Time No time selected"
+  )
+  assert not matches(missing_date)
+
+  wrong_date = deepcopy(seeded)
+  related_item(wrong_date)["scoped_content"]["text_excerpt"] = (
+    "Booking summary Service Consultation Duration 30 minutes "
+    "Date June 17, 2026 Time No time selected"
+  )
+  assert not matches(wrong_date)
+
+  wrong_heading = deepcopy(seeded)
+  related_item(wrong_heading)["heading"]["text"] = "Choose a time"
+  assert not matches(wrong_heading)
+
+  wrong_relation = deepcopy(seeded)
+  related_item(wrong_relation)["relation"] = "previous_in_outline"
+  assert not matches(wrong_relation)
+
+  unrelated_date = deepcopy(missing_date)
+  unrelated_date["evidence"]["supporting"]["body_text"] = (
+    "Selected date June 16, 2026"
+  )
+  assert not matches(unrelated_date)
+
+  wrong_target = deepcopy(seeded)
+  wrong_target["evidence"]["primary"]["heading"]["selector"] = (
+    "h2#booking-summary-heading"
+  )
+  assert not matches(wrong_target)
+
+  wrong_level = deepcopy(seeded)
+  wrong_level["evidence"]["primary"]["heading"]["level"] = 3
+  assert not matches(wrong_level)
+
+  wrong_route = deepcopy(seeded)
+  wrong_route["state_context"]["route"] = "/details"
+  wrong_route["state_context"]["url"] = "http://127.0.0.1:4174/details"
+  assert not matches(wrong_route)
+  assert not matches(seeded, canonical_state_matches=False)
+
+
 def test_bs_sem_119_uses_phone_control_and_associated_error_evidence():
   registry = load_benchmark_registry(REGISTRY)
   configurations = {
@@ -5269,8 +5455,8 @@ def test_registry_loader_is_independent_of_current_working_directory(tmp_path, m
 
   registry = load_benchmark_registry(REGISTRY)
 
-  assert len(registry["variants"]) == 146
-  assert len(registry["seeded_configurations"]) == 145
+  assert len(registry["variants"]) == 147
+  assert len(registry["seeded_configurations"]) == 146
 
 
 def test_registry_loader_rejects_family_candidate_type_mismatch(tmp_path):
