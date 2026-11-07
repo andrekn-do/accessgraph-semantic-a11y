@@ -492,6 +492,237 @@ def test_heading_candidate_distinguishes_payment_section_heading_from_field_labe
   ]
 
 
+@pytest.mark.parametrize(
+  ("relationship_repetitions", "landmark_repetitions"),
+  [(1, 1), (2, 1), (1, 2)],
+)
+def test_heading_candidate_exposes_bounded_context_for_labeled_adjacent_heading(
+  tmp_path,
+  relationship_repetitions,
+  landmark_repetitions,
+):
+  payload = _semantic_payload()
+  slot_heading = _element(
+    "e_slot_heading",
+    tag="h2",
+    selector="h2#slot-list-heading",
+    text="Available times",
+  )
+  slot_heading["level"] = 2
+  summary_heading = _element(
+    "e_summary_heading",
+    tag="h2",
+    selector="h2#booking-summary-heading",
+    text="Booking summary",
+  )
+  summary_heading["level"] = 2
+  summary_text = "  Booking summary\n" + "selected date context " * 20
+  summary_landmark = _element(
+    "e_summary_landmark",
+    tag="section",
+    selector='section[aria-labelledby="booking-summary-heading"]',
+    text="Booking summary",
+  )
+  summary_landmark.update(
+    {
+      "kind": "landmark",
+      "aria_labelledby": "booking-summary-heading",
+      "text_sample": summary_text,
+    }
+  )
+  payload["headings"] = [slot_heading, summary_heading]
+  payload["landmarks"] = [
+    dict(summary_landmark)
+    for _ in range(landmark_repetitions)
+  ]
+  labelledby_relationship = {
+    "type": "labelledby",
+    "from_element_id": "e_summary_heading",
+    "to_element_id": "e_summary_landmark",
+    "method": "aria-labelledby",
+  }
+  payload["relationships"] = [
+    dict(labelledby_relationship)
+    for _ in range(relationship_repetitions)
+  ]
+  run_dir = _make_run(tmp_path)
+  _write_state(run_dir, "state_0000", accessibility_context=payload)
+  _write_graph(run_dir, ["state_0000"])
+
+  summary = build_semantic_candidates(
+    run_dir,
+    candidate_types=["heading-not-descriptive"],
+  )
+  records = _read_jsonl(summary.output_dir / "candidates.jsonl")
+  candidate = next(
+    record
+    for record in records
+    if record["evidence"]["primary"]["heading"]["selector"] == "h2#slot-list-heading"
+  )
+
+  assert summary.manifest["counts"]["total_candidates"] == 2
+  assert candidate["candidate_id"] == stable_candidate_id(
+    run_id=run_dir.name,
+    state_id="state_0000",
+    candidate_type="heading-not-descriptive",
+    element_ids=["e_slot_heading"],
+  )
+  assert candidate["evidence"]["primary"]["heading"]["text"] == "Available times"
+  related = candidate["evidence"]["supporting"]["related_heading_context"]
+  assert related["schema_version"] == "related_heading_context_v1"
+  assert related["items"] == [
+    {
+      "relation": "next_in_outline",
+      "heading": {
+        "element_id": "e_summary_heading",
+        "tag": "h2",
+        "role": None,
+        "selector": "h2#booking-summary-heading",
+        "text": "Booking summary",
+        "level": 2,
+        "accessible_name": "Booking summary",
+      },
+      "scoped_content": {
+        "schema_version": "heading_scoped_content_v1",
+        "source": "labelledby_landmark_text_sample",
+        "source_element_ref": {
+          "bucket": "landmarks",
+          "element_id": "e_summary_landmark",
+          "selector": 'section[aria-labelledby="booking-summary-heading"]',
+          "tag": "section",
+        },
+        "text_excerpt": " ".join(summary_text.split())[:240],
+        "truncated": True,
+      },
+    }
+  ]
+
+
+@pytest.mark.parametrize(
+  "scope_kind",
+  [
+    "unassociated",
+    "empty",
+    "missing",
+    "nearest_method",
+    "missing_method",
+    "ambiguous",
+    "missing_identity",
+    "malformed_identity",
+    "duplicate_conflicting_text",
+    "duplicate_conflicting_scope",
+    "duplicate_conflicting_text_reversed",
+  ],
+)
+def test_heading_candidate_omits_unreliable_adjacent_heading_context(tmp_path, scope_kind):
+  payload = _semantic_payload()
+  current_heading = _element(
+    "e_current_heading",
+    tag="h2",
+    selector="h2#current-heading",
+    text="Current section",
+  )
+  current_heading["level"] = 2
+  neighbor_heading = _element(
+    "e_neighbor_heading",
+    tag="h2",
+    selector="h2#neighbor-heading",
+    text="Neighbor section",
+  )
+  neighbor_heading["level"] = 2
+  neighbor_landmark = _element(
+    "e_neighbor_landmark",
+    tag="section",
+    selector='section[aria-labelledby="neighbor-heading"]',
+    text="Neighbor section",
+  )
+  neighbor_landmark.update(
+    {
+      "kind": "landmark",
+      "text_sample": "" if scope_kind == "empty" else "Neighbor section content",
+    }
+  )
+  other_landmark = _element(
+    "e_other_landmark",
+    tag="section",
+    selector='section[aria-labelledby="neighbor-heading"]:nth-of-type(2)',
+    text="Other neighbor section",
+  )
+  other_landmark.update(
+    {
+      "kind": "landmark",
+      "text_sample": "Other neighbor section content",
+    }
+  )
+  conflicting_landmark = dict(neighbor_landmark)
+  if scope_kind in {
+    "duplicate_conflicting_text",
+    "duplicate_conflicting_text_reversed",
+  }:
+    conflicting_landmark["text_sample"] = "Conflicting neighbor section content"
+  elif scope_kind == "duplicate_conflicting_scope":
+    conflicting_landmark["selector"] = 'aside[aria-labelledby="neighbor-heading"]'
+
+  if scope_kind == "missing_identity":
+    neighbor_landmark["element_id"] = ""
+  elif scope_kind == "malformed_identity":
+    neighbor_landmark["element_id"] = 42
+
+  payload["headings"] = [current_heading, neighbor_heading]
+  if scope_kind == "ambiguous":
+    payload["landmarks"] = [neighbor_landmark, other_landmark]
+  elif scope_kind == "duplicate_conflicting_text_reversed":
+    payload["landmarks"] = [conflicting_landmark, neighbor_landmark]
+  elif scope_kind in {
+    "duplicate_conflicting_text",
+    "duplicate_conflicting_scope",
+  }:
+    payload["landmarks"] = [neighbor_landmark, conflicting_landmark]
+  else:
+    payload["landmarks"] = [neighbor_landmark]
+  if scope_kind == "unassociated":
+    payload["relationships"] = []
+  else:
+    relationship = {
+      "type": "labelledby",
+      "from_element_id": "e_neighbor_heading",
+      "to_element_id": (
+        "e_missing_landmark" if scope_kind == "missing" else "e_neighbor_landmark"
+      ),
+    }
+    if scope_kind != "missing_method":
+      relationship["method"] = (
+        "nearest" if scope_kind == "nearest_method" else "aria-labelledby"
+      )
+    payload["relationships"] = [relationship]
+    if scope_kind == "ambiguous":
+      payload["relationships"].append(
+        {
+          "type": "labelledby",
+          "from_element_id": "e_neighbor_heading",
+          "to_element_id": "e_other_landmark",
+          "method": "aria-labelledby",
+        }
+      )
+  run_dir = _make_run(tmp_path)
+  _write_state(run_dir, "state_0000", accessibility_context=payload)
+  _write_graph(run_dir, ["state_0000"])
+
+  summary = build_semantic_candidates(
+    run_dir,
+    candidate_types=["heading-not-descriptive"],
+  )
+  records = _read_jsonl(summary.output_dir / "candidates.jsonl")
+  candidate = next(
+    record
+    for record in records
+    if record["evidence"]["primary"]["heading"]["selector"] == "h2#current-heading"
+  )
+
+  assert summary.manifest["counts"]["total_candidates"] == 2
+  assert "related_heading_context" not in candidate["evidence"]["supporting"]
+
+
 def test_page_title_candidate_preserves_payment_context_for_premature_review_title(
   tmp_path,
 ):

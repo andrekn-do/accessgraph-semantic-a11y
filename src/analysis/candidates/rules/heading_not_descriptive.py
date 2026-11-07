@@ -18,11 +18,14 @@ CANDIDATE_TYPE = "heading-not-descriptive"
 HEADING_OUTLINE_SCHEMA_VERSION = "heading_outline_v1"
 HEADING_SCOPE_SCHEMA_VERSION = "heading_scope_v1"
 HEADING_SCOPED_CONTENT_SCHEMA_VERSION = "heading_scoped_content_v1"
+RELATED_HEADING_CONTEXT_SCHEMA_VERSION = "related_heading_context_v1"
 TRANSITION_HEADING_CONTEXT_SCHEMA_VERSION = "transition_heading_context_v1"
 HEADING_SCOPE_TEXT_LIMIT = 500
 HEADING_SCOPED_CONTENT_TEXT_LIMIT = 700
+RELATED_HEADING_SCOPED_CONTENT_TEXT_LIMIT = 240
 HEADING_SCOPE_ITEM_LIMIT = 8
 HEADING_SCOPE_ITEM_TEXT_LIMIT = 160
+RELATED_HEADING_CONTEXT_LIMIT = 2
 TRANSITION_HEADING_SCOPE_TEXT_LIMIT = 240
 TRANSITION_HEADING_OUTLINE_LIMIT = 3
 
@@ -62,6 +65,13 @@ def build_heading_not_descriptive_candidates(
     heading_scoped_content = _build_heading_scoped_content(state, heading)
     if heading_scoped_content:
       supporting["heading_scoped_content"] = heading_scoped_content
+    related_heading_context = _build_related_heading_context(
+      state,
+      outline_headings,
+      heading,
+    )
+    if related_heading_context:
+      supporting["related_heading_context"] = related_heading_context
     candidate_graph_context = dict(graph_context)
     transition_heading_context = _build_transition_heading_context(
       states_by_id=states_by_id,
@@ -170,6 +180,58 @@ def _compact_outline_heading(heading: dict[str, Any], *, position: str) -> dict[
   if accessible_name:
     item["accessible_name"] = accessible_name
   return item
+
+
+def _build_related_heading_context(
+  state: RunState,
+  headings: list[dict[str, Any]],
+  current_heading: dict[str, Any],
+) -> dict[str, object] | None:
+  current_index = _heading_index(headings, current_heading)
+  if current_index < 0:
+    return None
+
+  neighbors: list[tuple[str, dict[str, Any]]] = []
+  if current_index > 0:
+    neighbors.append(("previous_in_outline", headings[current_index - 1]))
+  if current_index + 1 < len(headings):
+    neighbors.append(("next_in_outline", headings[current_index + 1]))
+
+  items: list[dict[str, object]] = []
+  for relation, neighbor in neighbors[:RELATED_HEADING_CONTEXT_LIMIT]:
+    scoped_content = _build_related_heading_scoped_content(
+      state,
+      neighbor,
+    )
+    if not scoped_content or not _scoped_content_extends_heading(scoped_content, neighbor):
+      continue
+    items.append(
+      {
+        "relation": relation,
+        "heading": _compact_heading(neighbor),
+        "scoped_content": scoped_content,
+      }
+    )
+
+  if not items:
+    return None
+  return {
+    "schema_version": RELATED_HEADING_CONTEXT_SCHEMA_VERSION,
+    "items": items,
+  }
+
+
+def _scoped_content_extends_heading(
+  scoped_content: dict[str, object],
+  heading: dict[str, Any],
+) -> bool:
+  scoped_text = _normalized_heading_text(scoped_content.get("text_excerpt"))
+  heading_names = {
+    _normalized_heading_text(heading.get("text")),
+    _normalized_heading_text(heading.get("accessible_name")),
+  }
+  heading_names.discard("")
+  return bool(scoped_text and scoped_text not in heading_names)
 
 
 def _normalized_heading_text(value: object) -> str:
@@ -443,7 +505,12 @@ def _compact_heading_scope_item(item: dict[str, Any]) -> dict[str, object]:
   return compact
 
 
-def _build_heading_scoped_content(state: RunState, heading: dict[str, Any]) -> dict[str, object] | None:
+def _build_heading_scoped_content(
+  state: RunState,
+  heading: dict[str, Any],
+  *,
+  max_length: int = HEADING_SCOPED_CONTENT_TEXT_LIMIT,
+) -> dict[str, object] | None:
   heading_id = str(heading.get("element_id") or "")
   if not heading_id:
     return None
@@ -455,10 +522,42 @@ def _build_heading_scoped_content(state: RunState, heading: dict[str, Any]) -> d
   if not landmark:
     return None
 
+  return _scoped_content_from_landmark(
+    landmark,
+    source=source,
+    max_length=max_length,
+  )
+
+
+def _build_related_heading_scoped_content(
+  state: RunState,
+  heading: dict[str, Any],
+) -> dict[str, object] | None:
+  heading_id = str(heading.get("element_id") or "")
+  if not heading_id:
+    return None
+
+  landmark = _unique_explicit_labelledby_landmark_for_heading(state, heading_id)
+  if not landmark:
+    return None
+
+  return _scoped_content_from_landmark(
+    landmark,
+    source="labelledby_landmark_text_sample",
+    max_length=RELATED_HEADING_SCOPED_CONTENT_TEXT_LIMIT,
+  )
+
+
+def _scoped_content_from_landmark(
+  landmark: dict[str, Any],
+  *,
+  source: str,
+  max_length: int,
+) -> dict[str, object] | None:
   text = landmark.get("text_sample") or landmark.get("text")
   text_excerpt, truncated = _truncated_text_with_flag(
     text,
-    max_length=HEADING_SCOPED_CONTENT_TEXT_LIMIT,
+    max_length=max_length,
   )
   if not text_excerpt:
     return None
@@ -469,6 +568,61 @@ def _build_heading_scoped_content(state: RunState, heading: dict[str, Any]) -> d
     "source_element_ref": _scoped_content_source_ref(landmark),
     "text_excerpt": text_excerpt,
     "truncated": truncated,
+  }
+
+
+def _unique_explicit_labelledby_landmark_for_heading(
+  state: RunState,
+  heading_id: str,
+) -> dict[str, Any] | None:
+  landmarks_by_id = _strict_unique_landmarks_by_id(evidence_items(state, "landmarks"))
+  resolved: dict[str, dict[str, Any]] = {}
+  for relationship in evidence_items(state, "relationships"):
+    if not isinstance(relationship, dict):
+      continue
+    if str(relationship.get("type") or "") != "labelledby":
+      continue
+    if str(relationship.get("method") or "") != "aria-labelledby":
+      continue
+    if str(relationship.get("from_element_id") or "") != heading_id:
+      continue
+    target_id = str(relationship.get("to_element_id") or "")
+    landmark = landmarks_by_id.get(target_id)
+    if not landmark:
+      continue
+    landmark_id = str(landmark.get("element_id") or "")
+    if landmark_id:
+      resolved[landmark_id] = landmark
+
+  if len(resolved) != 1:
+    return None
+  return next(iter(resolved.values()))
+
+
+def _strict_unique_landmarks_by_id(
+  landmarks: list[dict[str, Any]],
+) -> dict[str, dict[str, Any]]:
+  unique: dict[str, dict[str, Any]] = {}
+  conflicting_ids: set[str] = set()
+  for landmark in landmarks:
+    if not isinstance(landmark, dict):
+      continue
+    raw_element_id = landmark.get("element_id")
+    if not isinstance(raw_element_id, str):
+      continue
+    element_id = raw_element_id.strip()
+    if not element_id or element_id != raw_element_id:
+      continue
+    existing = unique.get(element_id)
+    if existing is None:
+      unique[element_id] = landmark
+    elif existing != landmark:
+      conflicting_ids.add(element_id)
+
+  return {
+    element_id: landmark
+    for element_id, landmark in unique.items()
+    if element_id not in conflicting_ids
   }
 
 
