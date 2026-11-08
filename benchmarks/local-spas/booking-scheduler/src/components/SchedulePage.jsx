@@ -48,6 +48,7 @@ export function SchedulePage({
     <div className="route-layout route-layout-with-aside">
       <section className="schedule-section" aria-labelledby="schedule-heading">
         <StepProgress
+          benchmarkEffects={benchmarkEffects}
           currentStep="schedule"
           stepStates={stepStates}
           onNavigate={onNavigate}

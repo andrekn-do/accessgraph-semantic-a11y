@@ -152,6 +152,12 @@ export const BOOKING_EFFECTS = Object.freeze([
     value: true,
   }),
   Object.freeze({
+    seedId: BOOKING_BENCHMARK_SEEDS.scheduleProgressAriaCurrentFalse,
+    subjectId: BOOKING_SUBJECTS.progress.schedule.id,
+    property: "ariaCurrent",
+    value: "false",
+  }),
+  Object.freeze({
     seedId: BOOKING_BENCHMARK_SEEDS.fullNameValidationMessageEmailRequired,
     subjectId: BOOKING_SUBJECTS.details.fullName.id,
     property: "validationMessage",
