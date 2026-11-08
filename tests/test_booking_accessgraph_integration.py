@@ -3886,6 +3886,196 @@ def test_bs_sem_133_review_heading_prematurely_claims_confirmation(
   _run_async(booking_browser, verify())
 
 
+def test_bs_sem_134_directions_heading_misstates_contact_information(
+  booking_spa,
+  booking_browser,
+  tmp_path,
+):
+  async def verify():
+    _, browser = booking_browser
+    cases = (
+      ("clean", BOOKING_CLEAN_PROFILE, "Directions", 0),
+      ("seeded", "booking-bs-sem-134", "Email and phone", 1),
+    )
+    snapshots = {}
+
+    for label, profile, expected_heading, expected_recovered in cases:
+      run_dir = tmp_path / label
+      async with open_booking_run(
+        browser,
+        base_url=booking_spa.base_url,
+        profile=profile,
+        target_state="help",
+      ) as run:
+        route = run.page.locator('[data-testid="route-help"]')
+        help_content = run.page.locator('[data-testid="help-content"]')
+        directions = run.page.locator("section#directions")
+        target = directions.locator(":scope > h2")
+        contact = run.page.locator("section#contact")
+
+        assert urlsplit(run.page.url).path == "/help"
+        assert await run.page.title() == (
+          "Help & policies | Booking Scheduler Benchmark"
+        )
+        assert await target.evaluate("element => element.tagName") == "H2"
+        assert await target.inner_text() == expected_heading
+        assert await target.get_attribute("aria-label") is None
+        assert await target.aria_snapshot() == (
+          f'- heading "{expected_heading}" [level=2]'
+        )
+        assert await contact.locator(":scope > h2").inner_text() == "Contact"
+        assert "appointments@harborpoint.example" in await contact.inner_text()
+        assert "555-0168" in await contact.inner_text()
+        assert "Harbor Point Clinic" in await directions.inner_text()
+        assert "24 Cedar Lane, Northbridge" in await directions.inner_text()
+        assert (
+          "Use the Cedar Lane entrance and check in at reception on the ground "
+          "floor."
+        ) in await directions.inner_text()
+        assert await help_content.locator("h2").all_inner_texts() == [
+          "Clinic information",
+          "Cancellation policy",
+          "Rescheduling",
+          "Preparing for your appointment",
+          "Contact",
+          expected_heading,
+        ]
+
+        snapshots[label] = {
+          "dom": await route.evaluate("element => element.outerHTML"),
+          "aria": await route.aria_snapshot(),
+          "links": await route.locator("a").evaluate_all(
+            "elements => elements.map(element => ({"
+            "text: element.textContent, href: element.getAttribute('href')"
+            "}))"
+          ),
+        }
+
+        recorder = FocusedRunRecorder(
+          run_dir=run_dir,
+          app_name="booking-scheduler",
+          benchmark_name=f"booking-bs-sem-134-{label}",
+          source_script="tests/test_booking_accessgraph_integration.py",
+        )
+        record = await recorder.capture_page_state(
+          run.page,
+          FocusedStateSpec(
+            benchmark_state_id="",
+            focused_state_name="help-directions-heading",
+            action_path=["open Help and policies"],
+            key_validated_selectors=[
+              '[data-testid="route-help"]',
+              '[data-testid="help-content"]',
+              "section#contact > h2",
+              "section#contact .contact-details",
+              "section#directions > h2",
+              '[data-testid="arrival-instructions-text"]',
+            ],
+          ),
+        )
+        manifest = recorder.write_run_artifacts()
+
+      assert record.state_id == "state_0000"
+      assert record.benchmark_state_id == ""
+      assert record.route == "/help"
+      assert manifest["state_count"] == 1
+      assert manifest["transition_count"] == 0
+
+      candidates = _build_booking_candidates(run_dir, "heading-not-descriptive")
+      assert len(candidates) == 7
+      target_candidates = [
+        candidate
+        for candidate in candidates
+        if candidate["evidence"]["supporting"]["structure"][
+          "nearest_landmark"
+        ]["selector"]
+        == "section#directions"
+      ]
+      assert len(target_candidates) == 1
+      target_candidate = target_candidates[0]
+      target_heading = target_candidate["evidence"]["primary"]["heading"]
+      supporting = target_candidate["evidence"]["supporting"]
+
+      assert target_candidate["state_context"]["url"].endswith("/help")
+      assert target_heading["tag"] == "h2"
+      assert target_heading["level"] == 2
+      assert target_heading["text"] == expected_heading
+      assert target_heading["accessible_name"] == expected_heading
+      assert supporting["page"]["title"] == (
+        "Help & policies | Booking Scheduler Benchmark"
+      )
+      assert supporting["structure"]["parent_tag"] == "section"
+      assert supporting["structure"]["nearest_landmark"]["selector"] == (
+        "section#directions"
+      )
+      assert [item["text"] for item in supporting["heading_outline"]["window"]] == [
+        "Contact",
+        expected_heading,
+      ]
+      heading_scope = supporting["heading_scope"]
+      assert heading_scope["content_counts"]["paragraphs"] == 2
+      assert heading_scope["content_counts"]["buttons"] == 0
+      assert heading_scope["content_counts"]["links"] == 0
+      assert heading_scope["content_counts"]["form_controls"] == 0
+      assert [item["text"] for item in heading_scope["sampled_items"]] == [
+        "Harbor Point Clinic 24 Cedar Lane, Northbridge",
+        (
+          "Use the Cedar Lane entrance and check in at reception on the ground "
+          "floor."
+        ),
+      ]
+      assert supporting["heading_scoped_content"]["source_element_ref"][
+        "selector"
+      ] == "section#directions"
+
+      contact_candidates = [
+        candidate
+        for candidate in candidates
+        if candidate["evidence"]["supporting"]["structure"][
+          "nearest_landmark"
+        ]["selector"]
+        == "section#contact"
+      ]
+      assert len(contact_candidates) == 1
+      contact_candidate = contact_candidates[0]
+      assert contact_candidate["evidence"]["primary"]["heading"]["text"] == "Contact"
+      contact_scope = contact_candidate["evidence"]["supporting"][
+        "heading_scoped_content"
+      ]["text_excerpt"]
+      assert "appointments@harborpoint.example" in contact_scope
+      assert "555-0168" in contact_scope
+
+      _, matched_candidates = _score_booking_recovery(
+        run_dir,
+        config_id="booking-bs-sem-134",
+        score_run_id=f"bs-sem-134-{label}",
+        expected_recovered=expected_recovered,
+        expected_matched_entries=expected_recovered,
+      )
+      if expected_recovered:
+        assert matched_candidates[0]["candidate_id"] == (
+          target_candidate["candidate_id"]
+        )
+
+    assert snapshots["clean"]["dom"].replace(
+      "Directions",
+      "TARGET_HEADING",
+    ) == snapshots["seeded"]["dom"].replace(
+      "Email and phone",
+      "TARGET_HEADING",
+    )
+    assert snapshots["clean"]["aria"].replace(
+      "Directions",
+      "TARGET_HEADING",
+    ) == snapshots["seeded"]["aria"].replace(
+      "Email and phone",
+      "TARGET_HEADING",
+    )
+    assert snapshots["clean"]["links"] == snapshots["seeded"]["links"]
+
+  _run_async(booking_browser, verify())
+
+
 def test_bs_sem_116_clean_and_seeded_services_recovery(
   booking_spa,
   booking_browser,

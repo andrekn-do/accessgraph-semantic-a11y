@@ -21,6 +21,7 @@ export const BOOKING_BENCHMARK_SEEDS = Object.freeze({
   servicesPageHeadingCustomerDetails: "bs-sem-131",
   slotListHeadingJune18: "bs-sem-132",
   reviewHeadingConfirmed: "bs-sem-133",
+  directionsHeadingEmailAndPhone: "bs-sem-134",
   slot1300AriaPressedTrue: "bs-sem-135",
   fullNameValidationMessageEmailRequired: "bs-sem-138",
   emailValidationMessageFormatInvalid: "bs-sem-139",

@@ -25,7 +25,7 @@ EXPECTED_FAMILY_COUNTS = {
   "button-label-mismatch": 16,
   "error-message-mismatch": 13,
   "form-label-mismatch": 12,
-  "heading-not-descriptive": 13,
+  "heading-not-descriptive": 14,
   "image-alt-not-descriptive": 7,
   "landmark-purpose-mismatch": 8,
   "lang-mismatch": 10,
@@ -60,6 +60,7 @@ EXPECTED_VARIANT_IDS = [
   "bs-sem-131",
   "bs-sem-132",
   "bs-sem-133",
+  "bs-sem-134",
   "bs-sem-135",
   "bs-sem-138",
   "bs-sem-139",
@@ -261,8 +262,8 @@ def test_registry_loader_returns_compatibility_shape():
   ]
   assert registry["schema_version"] == "benchmark-case-registry-v1"
   assert registry["benchmark_generation"] == "controlled-local-spas"
-  assert len(registry["variants"]) == 148
-  assert len(registry["seeded_configurations"]) == 147
+  assert len(registry["variants"]) == 149
+  assert len(registry["seeded_configurations"]) == 148
 
 
 def test_registry_manifest_stores_only_explicit_configuration_exceptions():
@@ -322,7 +323,7 @@ def test_registry_loader_synthesizes_only_ordinary_single_case_configurations():
     if configuration["configuration_id"] not in EXPLICIT_CONFIGURATION_IDS
   ]
 
-  assert len(normal_configurations) == 145
+  assert len(normal_configurations) == 146
   for configuration in normal_configurations:
     seed_ids = configuration["seed_ids"]
     assert len(seed_ids) == 1
@@ -5152,6 +5153,184 @@ def test_bs_sem_133_matcher_rejects_confirmation_and_state_counterfactuals():
   assert not matches(seeded, canonical_state_matches=False)
 
 
+def test_bs_sem_134_uses_directions_heading_and_scoped_location_evidence():
+  registry = load_benchmark_registry(REGISTRY)
+  configurations = {
+    configuration["configuration_id"]: configuration
+    for configuration in registry["seeded_configurations"]
+  }
+  variant = next(
+    item for item in registry["variants"] if item["variant_id"] == "bs-sem-134"
+  )
+
+  assert configurations["booking-bs-sem-134"] == _normal_configuration(
+    "bs-sem-134",
+    app="booking-scheduler",
+    profile="booking-bs-sem-134",
+  )
+  assert variant["profile"] == "booking-bs-sem-134"
+  assert variant["candidate_type"] == "heading-not-descriptive"
+  assert variant["graph_context_needed"] == "not_required"
+  assert variant["expected_state"] == {"routes": ["/help"]}
+  assert variant["mutation_targets"] == [
+    {
+      "subject": "booking.help.directionsHeading",
+      "mutation_property": "text",
+    }
+  ]
+
+  expected_evidence = variant["expected_evidence"]
+  assert expected_evidence["attributes"] == {
+    "tag": "h2",
+    "text": "Email and phone",
+    "level": 2,
+    "accessible_name": "Email and phone",
+  }
+  supporting = expected_evidence["candidate_evidence"]["supporting"]
+  assert supporting["structure"] == {
+    "parent_tag": "section",
+    "nearest_landmark": {
+      "tag": "section",
+      "selector": "section#directions",
+    },
+  }
+  assert supporting["heading_outline"]["window"] == [
+    {
+      "position": "previous",
+      "level": 2,
+      "tag": "h2",
+      "text": "Contact",
+      "accessible_name": "Contact",
+    },
+    {
+      "position": "current",
+      "level": 2,
+      "tag": "h2",
+      "text": "Email and phone",
+      "accessible_name": "Email and phone",
+    },
+  ]
+  assert supporting["heading_scope"]["sampled_items"] == [
+    {
+      "kind": "paragraph",
+      "tag": "p",
+      "text": "Harbor Point Clinic 24 Cedar Lane, Northbridge",
+    },
+    {
+      "kind": "paragraph",
+      "tag": "p",
+      "text": (
+        "Use the Cedar Lane entrance and check in at reception on the ground "
+        "floor."
+      ),
+    },
+  ]
+
+
+def test_bs_sem_134_matcher_rejects_scope_identity_and_route_counterfactuals():
+  registry = load_benchmark_registry(REGISTRY)
+  variant = next(
+    item for item in registry["variants"] if item["variant_id"] == "bs-sem-134"
+  )
+  expected_evidence = variant["expected_evidence"]
+  expected_routes = variant["expected_state"]["routes"]
+  seeded = {
+    "candidate_type": "heading-not-descriptive",
+    "state_context": {
+      "route": "/help",
+      "url": "http://127.0.0.1:4174/help",
+    },
+    "evidence": deepcopy(expected_evidence["candidate_evidence"]),
+  }
+
+  def matches(candidate: dict) -> bool:
+    primary = candidate["evidence"]["primary"]["heading"]
+    route_matches = _candidate_route_matches(candidate, expected_routes)
+    return all(
+      (
+        candidate["candidate_type"] == variant["candidate_type"],
+        _element_matches_expected(primary, expected_evidence, record=candidate),
+        _candidate_matches_expected_evidence(candidate, expected_evidence),
+        _candidate_matches_expected_destination(
+          candidate,
+          variant["expected_candidate"],
+        ),
+        _state_matches_expected_constraints(
+          has_routes=True,
+          route_matches=route_matches,
+          has_benchmark_state_ids=False,
+          benchmark_matches=False,
+        ),
+      )
+    )
+
+  def scope(candidate: dict) -> dict:
+    return candidate["evidence"]["supporting"]["heading_scope"]
+
+  assert matches(seeded)
+
+  clean_heading = deepcopy(seeded)
+  clean_primary = clean_heading["evidence"]["primary"]["heading"]
+  clean_primary["text"] = "Directions"
+  clean_primary["accessible_name"] = "Directions"
+  assert not matches(clean_heading)
+
+  missing_scope = deepcopy(seeded)
+  del missing_scope["evidence"]["supporting"]["heading_scope"]
+  assert not matches(missing_scope)
+
+  missing_location = deepcopy(seeded)
+  scope(missing_location)["sampled_items"] = scope(missing_location)[
+    "sampled_items"
+  ][1:]
+  assert not matches(missing_location)
+
+  missing_arrival = deepcopy(seeded)
+  scope(missing_arrival)["sampled_items"] = scope(missing_arrival)[
+    "sampled_items"
+  ][:1]
+  assert not matches(missing_arrival)
+
+  contact_content = deepcopy(seeded)
+  contact_content["evidence"]["supporting"]["structure"]["nearest_landmark"][
+    "selector"
+  ] = "section#contact"
+  scope(contact_content)["sampled_items"] = [
+    {
+      "kind": "definition",
+      "tag": "dd",
+      "text": "appointments@harborpoint.example",
+    },
+    {
+      "kind": "definition",
+      "tag": "dd",
+      "text": "555-0168",
+    },
+  ]
+  assert not matches(contact_content)
+
+  wrong_sibling = deepcopy(seeded)
+  wrong_sibling["evidence"]["supporting"]["heading_outline"]["window"][0][
+    "text"
+  ] = "Preparing for your appointment"
+  assert not matches(wrong_sibling)
+
+  wrong_title = deepcopy(seeded)
+  wrong_title["evidence"]["supporting"]["page"]["title"] = (
+    "Contact | Booking Scheduler Benchmark"
+  )
+  assert not matches(wrong_title)
+
+  wrong_level = deepcopy(seeded)
+  wrong_level["evidence"]["primary"]["heading"]["level"] = 3
+  assert not matches(wrong_level)
+
+  wrong_route = deepcopy(seeded)
+  wrong_route["state_context"]["route"] = "/confirmation"
+  wrong_route["state_context"]["url"] = "http://127.0.0.1:4174/confirmation"
+  assert not matches(wrong_route)
+
+
 def test_bs_sem_119_uses_phone_control_and_associated_error_evidence():
   registry = load_benchmark_registry(REGISTRY)
   configurations = {
@@ -5632,8 +5811,8 @@ def test_registry_loader_is_independent_of_current_working_directory(tmp_path, m
 
   registry = load_benchmark_registry(REGISTRY)
 
-  assert len(registry["variants"]) == 148
-  assert len(registry["seeded_configurations"]) == 147
+  assert len(registry["variants"]) == 149
+  assert len(registry["seeded_configurations"]) == 148
 
 
 def test_registry_loader_rejects_family_candidate_type_mismatch(tmp_path):

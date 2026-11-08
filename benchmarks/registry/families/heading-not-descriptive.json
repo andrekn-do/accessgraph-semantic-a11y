@@ -452,6 +452,128 @@
       "validation_approach": "Run equivalent clean and booking-bs-sem-133 Review acquisitions, verify only the review-section h2 text and its naturally derived names change, retain the unconfirmed notice and Confirm booking action, and recover only the seeded h2 from its stable identity and structured unconfirmed Review scope."
     },
     {
+      "variant_id": "bs-sem-134",
+      "seeded_behavior": "On the Help route, keep the native Directions h2 element, heading level, parent section ID, clinic address, arrival guidance, genuine Contact sibling, route, links, and behavior unchanged, but change only the Directions h2 visible text and natural accessible name from Directions to Email and phone.",
+      "expected_candidate": {
+        "candidate_type": "heading-not-descriptive",
+        "selection_reason": "heading_with_section_context_evidence",
+        "type": "heading-not-descriptive",
+        "selector_hint": "h2:nth-of-type(1)",
+        "tag": "h2",
+        "level": 2,
+        "text": "Email and phone",
+        "accessible_name": "Email and phone"
+      },
+      "baseline_behavior": "The Help route exposes a native h2 named Directions above the clinic address and Cedar Lane arrival guidance, while the preceding genuine Contact section contains the clinic email and telephone details.",
+      "risk_subjectivity": "low",
+      "profile": "booking-bs-sem-134",
+      "expected_human_judgment": "violation",
+      "graph_context_needed": "not_required",
+      "expected_evidence": {
+        "selector_hint": "h2:nth-of-type(1)",
+        "attributes": {
+          "tag": "h2",
+          "text": "Email and phone",
+          "level": 2,
+          "accessible_name": "Email and phone"
+        },
+        "bucket": "headings",
+        "primary_evidence_key": "heading",
+        "candidate_evidence": {
+          "primary": {
+            "heading": {
+              "tag": "h2",
+              "selector": "h2:nth-of-type(1)",
+              "text": "Email and phone",
+              "level": 2,
+              "accessible_name": "Email and phone"
+            }
+          },
+          "supporting": {
+            "page": {
+              "title": "Help & policies | Booking Scheduler Benchmark"
+            },
+            "structure": {
+              "parent_tag": "section",
+              "nearest_landmark": {
+                "tag": "section",
+                "selector": "section#directions"
+              }
+            },
+            "heading_outline": {
+              "schema_version": "heading_outline_v1",
+              "state_heading_count": 7,
+              "normalized_text_duplicate_count": 1,
+              "window": [
+                {
+                  "position": "previous",
+                  "level": 2,
+                  "tag": "h2",
+                  "text": "Contact",
+                  "accessible_name": "Contact"
+                },
+                {
+                  "position": "current",
+                  "level": 2,
+                  "tag": "h2",
+                  "text": "Email and phone",
+                  "accessible_name": "Email and phone"
+                }
+              ]
+            },
+            "heading_scope": {
+              "schema_version": "heading_scope_v1",
+              "strategy": "within_nearest_scope_root_until_next_same_or_higher_heading",
+              "content_counts": {
+                "paragraphs": 2,
+                "buttons": 0,
+                "links": 0,
+                "form_controls": 0
+              },
+              "sampled_items": [
+                {
+                  "kind": "paragraph",
+                  "tag": "p",
+                  "text": "Harbor Point Clinic 24 Cedar Lane, Northbridge"
+                },
+                {
+                  "kind": "paragraph",
+                  "tag": "p",
+                  "text": "Use the Cedar Lane entrance and check in at reception on the ground floor."
+                }
+              ]
+            }
+          }
+        },
+        "context": {
+          "route": "/help",
+          "document_title": "Help & policies | Booking Scheduler Benchmark",
+          "page_purpose_evidence": "The target heading's own bounded Directions scope contains only the clinic location and arrival guidance, while the immediately preceding genuine Contact heading remains distinct."
+        }
+      },
+      "app": "booking-scheduler",
+      "workflow_state": "/help initial Help and policies content",
+      "mutation_targets": [
+        {
+          "subject": "booking.help.directionsHeading",
+          "mutation_property": "text"
+        }
+      ],
+      "candidate_type": "heading-not-descriptive",
+      "expected_state": {
+        "routes": [
+          "/help"
+        ]
+      },
+      "wcag_wai_basis": [
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/headings-and-labels",
+          "criterion": "2.4.6 Headings and Labels"
+        }
+      ],
+      "validation_approach": "Run equivalent clean and booking-bs-sem-134 direct Help acquisitions, verify only the Directions h2 text and natural accessible name change, retain the address, arrival guidance, and genuine Contact sibling, and recover only the seeded Directions-section h2 through its stable section identity and structured scoped content."
+    },
+    {
       "why_semantic": "Payment details is a meaningful checkout concept, but it identifies a different checkout state than the current Products route, whose surrounding content establishes product browsing through featured products, category controls, product cards, and the current cart summary.",
       "expected_state": {
         "benchmark_state_ids": [

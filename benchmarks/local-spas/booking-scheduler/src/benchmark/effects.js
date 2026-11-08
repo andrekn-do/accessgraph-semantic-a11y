@@ -140,6 +140,12 @@ export const BOOKING_EFFECTS = Object.freeze([
     value: "Your appointment is confirmed",
   }),
   Object.freeze({
+    seedId: BOOKING_BENCHMARK_SEEDS.directionsHeadingEmailAndPhone,
+    subjectId: BOOKING_SUBJECTS.help.directionsHeading.id,
+    property: "text",
+    value: "Email and phone",
+  }),
+  Object.freeze({
     seedId: BOOKING_BENCHMARK_SEEDS.slot1300AriaPressedTrue,
     subjectId: BOOKING_SUBJECTS.schedule.slot1300.id,
     property: "ariaPressed",
