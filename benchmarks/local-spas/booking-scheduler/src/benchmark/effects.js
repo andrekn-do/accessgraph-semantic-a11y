@@ -134,6 +134,12 @@ export const BOOKING_EFFECTS = Object.freeze([
     value: "Available times for June 18, 2026",
   }),
   Object.freeze({
+    seedId: BOOKING_BENCHMARK_SEEDS.reviewHeadingConfirmed,
+    subjectId: BOOKING_SUBJECTS.review.heading.id,
+    property: "text",
+    value: "Your appointment is confirmed",
+  }),
+  Object.freeze({
     seedId: BOOKING_BENCHMARK_SEEDS.slot1300AriaPressedTrue,
     subjectId: BOOKING_SUBJECTS.schedule.slot1300.id,
     property: "ariaPressed",

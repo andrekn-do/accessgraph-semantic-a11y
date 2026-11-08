@@ -334,6 +334,124 @@
       "validation_approach": "Run equivalent clean and booking-bs-sem-132 Schedule acquisitions after selecting Consultation and June 16, verify only the slot-list h2 text and natural accessible name change, and recover only the seeded h2 through its stable identity plus the adjacent explicitly labelled Booking summary retaining Date June 16, 2026."
     },
     {
+      "variant_id": "bs-sem-133",
+      "seeded_behavior": "On the unconfirmed Review route, keep the native review-section h2 element, heading level, ID, labelled section, review-only notice, appointment summaries, Confirm booking action, route, and behavior unchanged, but change only the h2 visible text and natural accessible name from Review appointment details to Your appointment is confirmed.",
+      "expected_candidate": {
+        "candidate_type": "heading-not-descriptive",
+        "selection_reason": "heading_with_section_context_evidence",
+        "type": "heading-not-descriptive",
+        "selector_hint": "h2#review-heading",
+        "tag": "h2",
+        "level": 2,
+        "text": "Your appointment is confirmed",
+        "accessible_name": "Your appointment is confirmed"
+      },
+      "baseline_behavior": "Before confirmation, the Review route exposes a native h2 named Review appointment details above an explicit notice that no appointment has been confirmed and a separate Confirm booking action.",
+      "risk_subjectivity": "low",
+      "profile": "booking-bs-sem-133",
+      "expected_human_judgment": "violation",
+      "graph_context_needed": "not_required",
+      "expected_evidence": {
+        "selector_hint": "h2#review-heading",
+        "attributes": {
+          "tag": "h2",
+          "text": "Your appointment is confirmed",
+          "level": 2,
+          "accessible_name": "Your appointment is confirmed"
+        },
+        "bucket": "headings",
+        "primary_evidence_key": "heading",
+        "candidate_evidence": {
+          "primary": {
+            "heading": {
+              "tag": "h2",
+              "selector": "h2#review-heading",
+              "text": "Your appointment is confirmed",
+              "level": 2,
+              "accessible_name": "Your appointment is confirmed"
+            }
+          },
+          "supporting": {
+            "page": {
+              "title": "Review appointment | Booking Scheduler Benchmark"
+            },
+            "heading_outline": {
+              "schema_version": "heading_outline_v1",
+              "normalized_text_duplicate_count": 1,
+              "window": [
+                {
+                  "position": "previous",
+                  "level": 2,
+                  "tag": "h2",
+                  "text": "Booking progress",
+                  "accessible_name": "Booking progress"
+                },
+                {
+                  "position": "current",
+                  "level": 2,
+                  "tag": "h2",
+                  "text": "Your appointment is confirmed",
+                  "accessible_name": "Your appointment is confirmed"
+                },
+                {
+                  "position": "next",
+                  "level": 3,
+                  "tag": "h3",
+                  "text": "Service",
+                  "accessible_name": "Service"
+                }
+              ]
+            },
+            "heading_scope": {
+              "schema_version": "heading_scope_v1",
+              "strategy": "within_nearest_scope_root_until_next_same_or_higher_heading",
+              "content_counts": {
+                "paragraphs": 1,
+                "buttons": 1,
+                "form_controls": 0
+              },
+              "sampled_items": [
+                {
+                  "kind": "paragraph",
+                  "tag": "p",
+                  "text": "Review only. No appointment has been confirmed yet."
+                }
+              ]
+            }
+          }
+        },
+        "context": {
+          "route": "/review",
+          "document_title": "Review appointment | Booking Scheduler Benchmark",
+          "page_purpose_evidence": "The target heading's own bounded scope explicitly states that no appointment has been confirmed yet and still contains the separate confirmation action, directly contradicting the seeded completion claim."
+        }
+      },
+      "app": "booking-scheduler",
+      "workflow_state": "BS-S004 /review unconfirmed appointment review",
+      "mutation_targets": [
+        {
+          "subject": "booking.review.heading",
+          "mutation_property": "text"
+        }
+      ],
+      "candidate_type": "heading-not-descriptive",
+      "expected_state": {
+        "benchmark_state_ids": [
+          "BS-S004"
+        ],
+        "routes": [
+          "/review"
+        ]
+      },
+      "wcag_wai_basis": [
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/headings-and-labels",
+          "criterion": "2.4.6 Headings and Labels"
+        }
+      ],
+      "validation_approach": "Run equivalent clean and booking-bs-sem-133 Review acquisitions, verify only the review-section h2 text and its naturally derived names change, retain the unconfirmed notice and Confirm booking action, and recover only the seeded h2 from its stable identity and structured unconfirmed Review scope."
+    },
+    {
       "why_semantic": "Payment details is a meaningful checkout concept, but it identifies a different checkout state than the current Products route, whose surrounding content establishes product browsing through featured products, category controls, product cards, and the current cart summary.",
       "expected_state": {
         "benchmark_state_ids": [

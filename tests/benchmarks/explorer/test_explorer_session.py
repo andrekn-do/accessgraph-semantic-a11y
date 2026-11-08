@@ -98,6 +98,7 @@ def test_session_dispatches_checkout_and_booking_cases_to_app_runners():
     ("bs-sem-112", "schedule"),
     ("bs-sem-132", "schedule"),
     ("bs-sem-151", "details"),
+    ("bs-sem-133", "review"),
     ("bs-sem-162", "review"),
     ("bs-sem-160", "confirmation"),
     ("bs-sem-155", "help"),
@@ -118,7 +119,7 @@ def test_all_implemented_booking_cases_have_supported_functional_states():
     and row["status"] in LAUNCHABLE_STATUSES
   ]
 
-  assert len(booking_case_ids) == 37
+  assert len(booking_case_ids) == 38
   assert {
     booking_target_state(resolve_case(case_id))
     for case_id in booking_case_ids

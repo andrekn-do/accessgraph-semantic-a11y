@@ -18,6 +18,12 @@ export function ReviewPage({
   onConfirmBooking,
 }) {
   const hasNotes = Boolean(customerDetails.notes);
+  const reviewHeading = getBookingEffect(
+    benchmarkEffects,
+    BOOKING_SUBJECTS.review.heading.id,
+    "text",
+    "Review appointment details",
+  );
   const serviceHeading = getBookingEffect(
     benchmarkEffects,
     BOOKING_SUBJECTS.review.serviceHeading.id,
@@ -98,7 +104,7 @@ export function ReviewPage({
         />
 
         <div className="section-heading">
-          <h2 id="review-heading">Review appointment details</h2>
+          <h2 id="review-heading">{reviewHeading}</h2>
           <p data-testid="review-only-note">
             Review only. No appointment has been confirmed yet.
           </p>
