@@ -98,6 +98,7 @@ export function ReviewPage({
     <div className="route-layout route-layout-with-aside">
       <section className="review-section" aria-labelledby="review-heading">
         <StepProgress
+          benchmarkEffects={benchmarkEffects}
           currentStep="review"
           stepStates={stepStates}
           onNavigate={onNavigate}

@@ -4835,6 +4835,283 @@ def test_bs_sem_136_schedule_current_step_exposes_only_seeded_false_state(
   _run_async(booking_browser, verify())
 
 
+def test_bs_sem_137_unavailable_confirmation_exposes_only_seeded_current_state(
+  booking_spa,
+  booking_browser,
+  tmp_path,
+):
+  async def verify():
+    _, browser = booking_browser
+    cases = (
+      ("clean", BOOKING_CLEAN_PROFILE, None, 0, 0),
+      ("seeded", "booking-bs-sem-137", "step", 1, 1),
+    )
+    source_dom = {}
+    source_snapshots = {}
+
+    for (
+      label,
+      profile,
+      expected_confirmation_current,
+      expected_target_count,
+      expected_recovered,
+    ) in cases:
+      run_dir = tmp_path / label
+      async with open_booking_run(
+        browser,
+        base_url=booking_spa.base_url,
+        profile=profile,
+        target_state="review",
+      ) as run:
+        route = run.page.locator('[data-testid="route-review"]')
+        services_step = run.page.locator(
+          '[data-testid="booking-progress-services"]'
+        )
+        schedule_step = run.page.locator(
+          '[data-testid="booking-progress-schedule"]'
+        )
+        details_step = run.page.locator(
+          '[data-testid="booking-progress-details"]'
+        )
+        review_step = run.page.locator(
+          '[data-testid="booking-progress-review"]'
+        )
+        target = run.page.locator(
+          '[data-testid="booking-progress-confirmation"]'
+        )
+        confirm_button = run.page.locator('[data-testid="confirm-booking"]')
+
+        assert urlsplit(run.page.url).path == "/review"
+        assert await run.page.title() == (
+          "Review appointment | Booking Scheduler Benchmark"
+        )
+        assert await route.locator("h1").inner_text() == "Review appointment"
+        assert await target.evaluate("element => element.tagName") == "LI"
+        assert await target.inner_text() == "Confirmation\nNot available"
+        assert await target.get_attribute("aria-current") == (
+          expected_confirmation_current
+        )
+        assert await target.get_attribute("data-state") == "unavailable"
+        assert await target.get_attribute("class") == (
+          "progress-step is-unavailable"
+        )
+        assert await target.locator("a").count() == 0
+        assert await target.evaluate(
+          "element => getComputedStyle(element).backgroundColor"
+        ) == "rgb(242, 244, 243)"
+
+        assert await services_step.inner_text() == "Service\nCompleted"
+        assert await services_step.get_attribute("data-state") == "completed"
+        assert await services_step.get_attribute("aria-current") is None
+        assert await schedule_step.inner_text() == "Schedule\nCompleted"
+        assert await schedule_step.get_attribute("data-state") == "completed"
+        assert await schedule_step.get_attribute("aria-current") is None
+        assert await details_step.inner_text() == "Details\nCompleted"
+        assert await details_step.get_attribute("data-state") == "completed"
+        assert await details_step.get_attribute("aria-current") is None
+        assert await review_step.inner_text() == "Review\nCurrent step"
+        assert await review_step.get_attribute("data-state") == "current"
+        assert await review_step.get_attribute("aria-current") == "step"
+        assert await review_step.get_attribute("class") == (
+          "progress-step is-current"
+        )
+        assert await review_step.evaluate(
+          "element => getComputedStyle(element).backgroundColor"
+        ) == "rgb(233, 244, 243)"
+        assert await run.page.locator(
+          '[data-testid="review-only-note"]'
+        ).inner_text() == "Review only. No appointment has been confirmed yet."
+        assert await confirm_button.inner_text() == "Confirm booking"
+        assert await confirm_button.get_attribute("aria-label") is None
+        assert await run.page.locator(
+          '[data-testid="confirmation-reference"]'
+        ).count() == 0
+        assert await run.page.locator(
+          '[data-testid="review-service-name"]'
+        ).inner_text() == "Consultation"
+        assert await run.page.locator(
+          '[data-testid="review-date"]'
+        ).inner_text() == "June 16, 2026"
+        assert await run.page.locator(
+          '[data-testid="review-slot"]'
+        ).inner_text() == "09:00"
+
+        source_dom[label] = await route.evaluate(
+          "element => element.outerHTML"
+        )
+        source_snapshots[label] = await route.aria_snapshot()
+
+        recorder = FocusedRunRecorder(
+          run_dir=run_dir,
+          app_name="booking-scheduler",
+          benchmark_name=f"booking-bs-sem-137-{label}",
+          source_script="tests/test_booking_accessgraph_integration.py",
+        )
+        record = await recorder.capture_page_state(
+          run.page,
+          FocusedStateSpec(
+            benchmark_state_id="BS-S004",
+            focused_state_name="review-before-confirmation",
+            action_path=[
+              "select Consultation",
+              "select June 16 at 09:00",
+              "enter valid customer details",
+              "activate Continue to review",
+            ],
+            key_validated_selectors=[
+              '[data-testid="route-review"]',
+              '[data-testid="booking-progress"]',
+              '[data-testid="booking-progress-review"]',
+              '[data-testid="booking-progress-confirmation"]',
+              '[data-testid="review-only-note"]',
+              '[data-testid="confirm-booking"]',
+            ],
+          ),
+        )
+        manifest = recorder.write_run_artifacts()
+
+        await run.page.locator('[data-testid="edit-details"]').click()
+        await run.page.wait_for_url("**/details")
+        assert urlsplit(run.page.url).path == "/details"
+        assert await run.page.locator(
+          '[data-testid="booking-progress-confirmation"]'
+        ).get_attribute("aria-current") is None
+        assert await run.page.locator(
+          '[data-testid="booking-progress-details"]'
+        ).get_attribute("aria-current") == "step"
+        assert await run.page.locator(
+          '[data-testid="details-full-name"]'
+        ).input_value() == "Jordan Lee"
+        assert await run.page.locator(
+          '[data-testid="details-email"]'
+        ).input_value() == "jordan.lee@example.test"
+        assert await run.page.locator(
+          '[data-testid="details-phone"]'
+        ).input_value() == "555-0134"
+
+        await run.page.locator('[data-testid="details-submit"]').click()
+        await run.page.wait_for_url("**/review")
+        assert await run.page.locator(
+          '[data-testid="booking-progress-review"]'
+        ).get_attribute("aria-current") == "step"
+        assert await run.page.locator(
+          '[data-testid="booking-progress-confirmation"]'
+        ).get_attribute("aria-current") == expected_confirmation_current
+        assert await run.page.locator(
+          '[data-testid="confirmation-reference"]'
+        ).count() == 0
+
+      assert record.state_id == "state_0000"
+      assert record.route == "/review"
+      assert record.benchmark_state_id == "BS-S004"
+      assert manifest["state_count"] == 1
+      assert manifest["transition_count"] == 0
+
+      candidates = _build_booking_candidates(run_dir, "aria-state-mismatch")
+      target_candidates = [
+        candidate
+        for candidate in candidates
+        if candidate["state_id"] == record.state_id
+        and candidate["evidence"]["primary"]["aria_state"]["text"]
+        == "Confirmation Not available"
+      ]
+      assert len(target_candidates) == expected_target_count
+
+      if target_candidates:
+        target_candidate = target_candidates[0]
+        primary = target_candidate["evidence"]["primary"]["aria_state"]
+        supporting = target_candidate["evidence"]["supporting"]
+        aria_context = supporting["aria_state_context_v1"]
+
+        assert target_candidate["state_context"]["url"].endswith("/review")
+        assert primary["bucket"] == "visual_cues"
+        assert primary["tag"] == "li"
+        assert primary["text"] == "Confirmation Not available"
+        assert primary["accessible_name"] == "Confirmation Not available"
+        assert primary["state_attributes"] == {"aria_current": "step"}
+        assert supporting["page"]["title"] == (
+          "Review appointment | Booking Scheduler Benchmark"
+        )
+        assert supporting["structure"]["parent_tag"] == "ol"
+        assert supporting["structure"]["nearest_landmark"][
+          "accessible_name"
+        ] == "Booking progress"
+        assert aria_context["declared_state"] == {"aria_current": "step"}
+        assert aria_context["labeling"] == {
+          "visible_text": "Confirmation Not available",
+          "computed_accessible_name": "Confirmation Not available",
+          "aria_label": "",
+          "title": "",
+        }
+        assert aria_context["rendered_state_observations"][
+          "computed_style"
+        ]["background_color"] == "rgb(242, 244, 243)"
+        current_context = aria_context["current_item_context"]
+        assert [heading["text"] for heading in current_context["headings"]][
+          :2
+        ] == ["Review appointment", "Booking progress"]
+        visual_peers = [
+          peer
+          for peer in current_context["peer_items"]
+          if peer["bucket"] == "visual_cues"
+        ]
+        assert [peer["text"] for peer in visual_peers] == [
+          "Service Completed",
+          "Schedule Completed",
+        ]
+        assert aria_context["local_context"]["nearby_text"] == (
+          "ReviewCurrent step"
+        )
+        assert aria_context["local_context"]["parent_text"] == (
+          "ServiceCompletedScheduleCompletedDetailsCompleted"
+          "ReviewCurrent stepConfirmationNot available"
+        )
+        target_html = target_candidate["evidence"]["dom_snippets"][0]["html"]
+        assert 'class="progress-step is-unavailable"' in target_html
+        assert 'aria-current="step"' in target_html
+        assert 'data-state="unavailable"' in target_html
+        assert 'data-testid="booking-progress-confirmation"' in target_html
+
+      _, matched_candidates = _score_booking_recovery(
+        run_dir,
+        config_id="booking-bs-sem-137",
+        score_run_id=f"bs-sem-137-{label}",
+        expected_recovered=expected_recovered,
+        expected_matched_entries=expected_recovered,
+      )
+      if expected_recovered:
+        assert matched_candidates[0]["candidate_id"] == (
+          target_candidates[0]["candidate_id"]
+        )
+        _score_booking_recovery(
+          run_dir,
+          config_id="booking-bs-sem-136",
+          score_run_id="bs-sem-137-cross-bs-sem-136",
+          expected_recovered=0,
+          expected_matched_entries=0,
+        )
+
+    seeded_confirmation = (
+      'class="progress-step is-unavailable" aria-current="step" '
+      'data-state="unavailable" '
+      'data-testid="booking-progress-confirmation"'
+    )
+    clean_confirmation = (
+      'class="progress-step is-unavailable" data-state="unavailable" '
+      'data-testid="booking-progress-confirmation"'
+    )
+    assert source_dom["clean"] == source_dom["seeded"].replace(
+      seeded_confirmation,
+      clean_confirmation,
+    )
+    assert source_snapshots["clean"] == source_snapshots["seeded"].replace(
+      ' "Confirmation Not available" [current=step]',
+      ' "Confirmation Not available"',
+    )
+
+  _run_async(booking_browser, verify())
+
+
 def test_bs_sem_118_review_service_heading_uses_service_scoped_content(
   booking_spa,
   booking_browser,

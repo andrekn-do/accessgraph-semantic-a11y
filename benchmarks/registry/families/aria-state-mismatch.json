@@ -362,6 +362,170 @@
       "validation_approach": "Run equivalent clean and booking-bs-sem-136 Schedule acquisitions after selecting Consultation, verify only the Schedule progress item's aria-current changes from step to false, retain data-state=current, current styling, Current step text, route, heading, peers, and behavior, and recover only the seeded Schedule progress candidate from its structured current-item context."
     },
     {
+      "why_semantic": "The Confirmation progress item visibly says Not available and retains unavailable styling while the Review peer remains the active workflow step, so aria-current=step falsely identifies Confirmation as current.",
+      "expected_state": {
+        "benchmark_state_ids": [
+          "BS-S004"
+        ],
+        "routes": [
+          "/review"
+        ]
+      },
+      "candidate_type": "aria-state-mismatch",
+      "mutation_targets": [
+        {
+          "mutation_property": "ariaCurrent",
+          "subject": "booking.progress.confirmation"
+        }
+      ],
+      "variant_id": "bs-sem-137",
+      "seeded_behavior": "After completing the workflow to Review, keep Review as the visible and functional current step and Confirmation unavailable with its Not available text, unavailable styling, route, page content, confirmation action, and behavior unchanged, but expose aria-current=\"step\" on Confirmation.",
+      "expected_candidate": {
+        "candidate_type": "aria-state-mismatch",
+        "selection_reason": "element_with_observable_aria_state_attribute",
+        "type": "aria-state-mismatch",
+        "selector_hint": "[data-testid=\"booking-progress-confirmation\"]",
+        "text": "Confirmation Not available",
+        "declared_state": {
+          "aria_current": "step"
+        }
+      },
+      "baseline_behavior": "After completing the workflow to Review, Review has aria-current=\"step\" and visible Current step text while Confirmation remains unavailable with no aria-current declaration.",
+      "risk_subjectivity": "low",
+      "profile": "booking-bs-sem-137",
+      "expected_human_judgment": "violation",
+      "graph_context_needed": "not_required",
+      "expected_evidence": {
+        "bucket": "visual_cues",
+        "selector_hint": "[data-testid=\"booking-progress-confirmation\"]",
+        "attributes": {
+          "tag": "li",
+          "text": "Confirmation Not available",
+          "accessible_name": "Confirmation Not available"
+        },
+        "primary_evidence_key": "aria_state",
+        "state_attributes": {
+          "aria_current": "step"
+        },
+        "candidate_evidence": {
+          "primary": {
+            "aria_state": {
+              "bucket": "visual_cues",
+              "tag": "li",
+              "text": "Confirmation Not available",
+              "accessible_name": "Confirmation Not available",
+              "state_attributes": {
+                "aria_current": "step"
+              }
+            }
+          },
+          "supporting": {
+            "page": {
+              "title": "Review appointment | Booking Scheduler Benchmark"
+            },
+            "structure": {
+              "parent_tag": "ol",
+              "nearest_landmark": {
+                "tag": "nav",
+                "accessible_name": "Booking progress"
+              },
+              "nearest_heading": {
+                "tag": "h2",
+                "text": "Booking progress"
+              }
+            },
+            "aria_state_context_v1": {
+              "declared_state": {
+                "aria_current": "step"
+              },
+              "associated_element": {
+                "bucket": "visual_cues",
+                "tag": "li",
+                "text": "Confirmation Not available",
+                "accessible_name": "Confirmation Not available",
+                "state_attributes": {
+                  "aria_current": "step"
+                }
+              },
+              "labeling": {
+                "visible_text": "Confirmation Not available",
+                "computed_accessible_name": "Confirmation Not available"
+              },
+              "rendered_state_observations": {
+                "is_visible": true,
+                "disabled": false,
+                "computed_style": {
+                  "background_color": "rgb(242, 244, 243)"
+                }
+              },
+              "current_item_context": {
+                "page": {
+                  "title": "Review appointment | Booking Scheduler Benchmark"
+                },
+                "headings": [
+                  {
+                    "tag": "h1",
+                    "level": 1,
+                    "text": "Review appointment"
+                  },
+                  {
+                    "tag": "h2",
+                    "level": 2,
+                    "text": "Booking progress"
+                  }
+                ],
+                "current_item": {
+                  "tag": "li",
+                  "text": "Confirmation Not available",
+                  "accessible_name": "Confirmation Not available",
+                  "state_attributes": {
+                    "aria_current": "step"
+                  }
+                },
+                "peer_items": [
+                  {
+                    "bucket": "visual_cues",
+                    "tag": "li",
+                    "text": "Service Completed",
+                    "accessible_name": "Service Completed",
+                    "state_attributes": {}
+                  },
+                  {
+                    "bucket": "visual_cues",
+                    "tag": "li",
+                    "text": "Schedule Completed",
+                    "accessible_name": "Schedule Completed",
+                    "state_attributes": {}
+                  }
+                ]
+              },
+              "local_context": {
+                "nearby_text": "ReviewCurrent step",
+                "parent_text": "ServiceCompletedScheduleCompletedDetailsCompletedReviewCurrent stepConfirmationNot available",
+                "section_heading": "Booking progress"
+              }
+            }
+          }
+        },
+        "context": {
+          "route": "/review",
+          "document_title": "Review appointment | Booking Scheduler Benchmark",
+          "declared_state": "The unavailable Confirmation progress item explicitly carries aria-current step.",
+          "actual_state_evidence": "Confirmation remains labelled Not available with unavailable styling while Review remains labelled Current step.",
+          "peer_progress_evidence": "Service, Schedule, and Details are completed; Review is the genuine current step; Confirmation is not yet available."
+        }
+      },
+      "app": "booking-scheduler",
+      "workflow_state": "BS-S004 /review Review appointment before confirmation",
+      "wcag_wai_basis": [
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value",
+          "criterion": "4.1.2 Name, Role, Value"
+        }
+      ],
+      "validation_approach": "Run equivalent clean and booking-bs-sem-137 Review acquisitions, verify only the unavailable Confirmation progress item's aria-current changes from absent to step, retain Review's correct current declaration, progress text and styling, review-only content, Confirm booking action, route, and behavior, and recover only the seeded Confirmation progress candidate from its structured current-item and peer context."
+    },
+    {
       "variant_id": "co-sem-066",
       "seeded_behavior": "On the initial Products route, keep the Desk accessories category tab functionally selected with selected styling, roving tabindex 0, and its controlled panel visible, but render aria-selected=\"false\" on that same tab.",
       "expected_candidate": {
