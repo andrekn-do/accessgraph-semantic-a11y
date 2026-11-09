@@ -315,6 +315,7 @@ export default function App() {
   return (
     <div className="app-shell" data-testid="booking-scheduler-app">
       <AppHeader
+        benchmarkEffects={benchmarkEffects}
         currentPath={appState.currentPath}
         onNavigate={handleWorkflowNavigation}
       />

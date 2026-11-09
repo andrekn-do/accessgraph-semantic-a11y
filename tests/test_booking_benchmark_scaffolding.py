@@ -21,6 +21,7 @@ def test_booking_subject_catalogue_is_unique_and_app_local():
   assert runtime["allSubjectsBookingLocal"] is True
   assert runtime["subjectLookups"] == {
     "detailsEmail": "booking.details.email",
+    "generalNavigation": "booking.navigation.general",
     "reviewCancellation": "booking.review.cancellationLink",
     "reviewServiceHeading": "booking.review.serviceHeading",
     "helpCancellationPolicy": "booking.help.cancellationPolicy",
@@ -66,6 +67,7 @@ def test_booking_production_catalogues_contain_implemented_profiles():
       "booking-bs-sem-138",
       "booking-bs-sem-139",
       "booking-bs-sem-140",
+      "booking-bs-sem-141",
       "booking-bs-sem-151",
       "booking-bs-sem-152",
       "booking-bs-sem-153",
@@ -80,10 +82,10 @@ def test_booking_production_catalogues_contain_implemented_profiles():
       "booking-bs-sem-162",
     ],
     "cleanProfile": "booking-clean",
-    "effectCount": 41,
-    "mutationProfileCount": 41,
-    "profileCount": 42,
-    "seedCount": 41,
+    "effectCount": 42,
+    "mutationProfileCount": 42,
+    "profileCount": 43,
+    "seedCount": 42,
   }
 
 
@@ -479,6 +481,19 @@ def test_booking_bs_sem_140_profile_targets_only_phone_validation_message():
   }
 
 
+def test_booking_bs_sem_141_profile_targets_only_general_navigation_name():
+  runtime = _scaffolding_runtime()
+
+  assert runtime["bsSem141"] == {
+    "effects": {
+      "booking.navigation.general": {
+        "accessibleName": "Booking progress",
+      },
+    },
+    "seedIds": ["bs-sem-141"],
+  }
+
+
 def test_booking_bs_sem_151_profile_targets_only_email_autocomplete():
   runtime = _scaffolding_runtime()
 
@@ -813,6 +828,7 @@ def _scaffolding_runtime() -> dict[str, object]:
       BOOKING_BS_SEM_138_PROFILE,
       BOOKING_BS_SEM_139_PROFILE,
       BOOKING_BS_SEM_140_PROFILE,
+      BOOKING_BS_SEM_141_PROFILE,
       BOOKING_BS_SEM_151_PROFILE,
       BOOKING_BS_SEM_152_PROFILE,
       BOOKING_BS_SEM_153_PROFILE,
@@ -943,6 +959,8 @@ def _scaffolding_runtime() -> dict[str, object]:
       ),
       subjectLookups: {
         detailsEmail: getBookingSubject("booking.details.email")?.id ?? null,
+        generalNavigation:
+          getBookingSubjectByTestId("general-navigation")?.id ?? null,
         reviewCancellation:
           getBookingSubject("booking.review.cancellationLink")?.id ?? null,
         reviewServiceHeading:
@@ -990,6 +1008,7 @@ def _scaffolding_runtime() -> dict[str, object]:
           BOOKING_BS_SEM_138_PROFILE,
           BOOKING_BS_SEM_139_PROFILE,
           BOOKING_BS_SEM_140_PROFILE,
+          BOOKING_BS_SEM_141_PROFILE,
           BOOKING_BS_SEM_151_PROFILE,
           BOOKING_BS_SEM_152_PROFILE,
           BOOKING_BS_SEM_153_PROFILE,
@@ -1040,6 +1059,7 @@ def _scaffolding_runtime() -> dict[str, object]:
       bsSem138: resolveProduction(BOOKING_BS_SEM_138_PROFILE),
       bsSem139: resolveProduction(BOOKING_BS_SEM_139_PROFILE),
       bsSem140: resolveProduction(BOOKING_BS_SEM_140_PROFILE),
+      bsSem141: resolveProduction(BOOKING_BS_SEM_141_PROFILE),
       bsSem151: resolveProduction(BOOKING_BS_SEM_151_PROFILE),
       bsSem152: resolveProduction(BOOKING_BS_SEM_152_PROFILE),
       bsSem153: resolveProduction(BOOKING_BS_SEM_153_PROFILE),

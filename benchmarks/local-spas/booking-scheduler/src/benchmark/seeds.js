@@ -28,6 +28,7 @@ export const BOOKING_BENCHMARK_SEEDS = Object.freeze({
   fullNameValidationMessageEmailRequired: "bs-sem-138",
   emailValidationMessageFormatInvalid: "bs-sem-139",
   phoneValidationMessageOptional: "bs-sem-140",
+  generalNavigationAccessibleNameBookingProgress: "bs-sem-141",
   emailAutocompleteTel: "bs-sem-151",
   phoneAutocompleteEmail: "bs-sem-152",
   fullNameAutocompleteOrganizationTitle: "bs-sem-153",

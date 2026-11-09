@@ -36,6 +36,11 @@ export const BOOKING_SUBJECTS = Object.freeze({
     ),
   }),
   navigation: Object.freeze({
+    general: subject(
+      "booking.navigation.general",
+      "general-navigation",
+      "General application navigation landmark.",
+    ),
     help: subject(
       "booking.navigation.help",
       null,

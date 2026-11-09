@@ -35,6 +35,7 @@ export const BOOKING_BS_SEM_137_PROFILE = "booking-bs-sem-137";
 export const BOOKING_BS_SEM_138_PROFILE = "booking-bs-sem-138";
 export const BOOKING_BS_SEM_139_PROFILE = "booking-bs-sem-139";
 export const BOOKING_BS_SEM_140_PROFILE = "booking-bs-sem-140";
+export const BOOKING_BS_SEM_141_PROFILE = "booking-bs-sem-141";
 export const BOOKING_BS_SEM_151_PROFILE = "booking-bs-sem-151";
 export const BOOKING_BS_SEM_152_PROFILE = "booking-bs-sem-152";
 export const BOOKING_BS_SEM_153_PROFILE = "booking-bs-sem-153";
@@ -136,6 +137,9 @@ export const BOOKING_PROFILES = Object.freeze({
   ]),
   [BOOKING_BS_SEM_140_PROFILE]: Object.freeze([
     BOOKING_BENCHMARK_SEEDS.phoneValidationMessageOptional,
+  ]),
+  [BOOKING_BS_SEM_141_PROFILE]: Object.freeze([
+    BOOKING_BENCHMARK_SEEDS.generalNavigationAccessibleNameBookingProgress,
   ]),
   [BOOKING_BS_SEM_151_PROFILE]: Object.freeze([
     BOOKING_BENCHMARK_SEEDS.emailAutocompleteTel,

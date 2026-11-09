@@ -531,6 +531,111 @@
         }
       ],
       "validation_approach": "Run the Checkout co-sem-118 focused acquisition, navigate through the real UI to Shipping address, inspect landmark evidence on CO-S003, and match only the address-totals aside by its stable test ID, complementary role, Shipping details accessible name, and contained Cart summary/order-total text. Confirm the clean totals landmark, the genuine Shipping details form region, and the co-sem-117 progress-landmark case do not satisfy the expectation."
+    },
+    {
+      "variant_id": "bs-sem-141",
+      "seeded_behavior": "On the initial Services route, keep the header general-navigation landmark as a native nav containing only the unchanged Help & policies link, but change its aria-label and computed accessible name from General navigation to Booking progress. Keep the separate Booking progress navigation, workflow steps, current-step semantics, and all behavior unchanged.",
+      "expected_candidate": {
+        "candidate_type": "landmark-purpose-mismatch",
+        "selection_reason": "visible_landmark_with_role_and_context_evidence",
+        "type": "landmark-purpose-mismatch",
+        "selector_hint": "[data-testid=\"general-navigation\"]",
+        "tag": "nav",
+        "accessible_name": "Booking progress",
+        "aria_label": "Booking progress"
+      },
+      "baseline_behavior": "On the initial Services route, the header general-navigation landmark is named General navigation and contains the Help & policies application link, while a separate navigation named Booking progress contains the booking workflow steps.",
+      "risk_subjectivity": "low",
+      "profile": "booking-bs-sem-141",
+      "expected_human_judgment": "violation",
+      "graph_context_needed": "helpful_not_required",
+      "expected_evidence": {
+        "selector_hint": "[data-testid=\"general-navigation\"]",
+        "attributes": {
+          "tag": "nav",
+          "text": "Help & policies",
+          "accessible_name": "Booking progress",
+          "aria_label": "Booking progress"
+        },
+        "bucket": "landmarks",
+        "primary_evidence_key": "landmark",
+        "candidate_evidence": {
+          "primary": {
+            "landmark": {
+              "tag": "nav",
+              "text": "Help & policies",
+              "text_sample": "Help & policies",
+              "accessible_name": "Booking progress",
+              "aria_label": "Booking progress"
+            }
+          },
+          "supporting": {
+            "page": {
+              "title": "Select service | Booking Scheduler Benchmark"
+            },
+            "landmark_identity_v1": {
+              "schema_version": "landmark_identity_v1",
+              "tag": "nav",
+              "possible_exposed_role": "navigation",
+              "accessible_name": "Booking progress",
+              "label_source": "aria-label",
+              "aria_label": "Booking progress"
+            },
+            "landmark_scoped_content_v1": {
+              "schema_version": "landmark_scoped_content_v1",
+              "label_text": "Booking progress",
+              "contained_content_excerpt": "Help & policies",
+              "contained_links": [
+                {
+                  "kind": "link",
+                  "bucket": "links",
+                  "tag": "a",
+                  "text": "Help & policies"
+                }
+              ],
+              "content_counts": {
+                "links": 1
+              }
+            }
+          }
+        },
+        "context": {
+          "route": "/services",
+          "document_title": "Select service | Booking Scheduler Benchmark",
+          "implicit_role": "navigation",
+          "contained_links": "Help & policies link href /help.",
+          "neighboring_progress_landmark": "A separate navigation named Booking progress contains Service Current step, Schedule Available, Details Not available, Review Not available, and Confirmation Not available.",
+          "actual_purpose": "General application navigation"
+        }
+      },
+      "app": "booking-scheduler",
+      "workflow_state": "BS-S001 /services Select service",
+      "mutation_targets": [
+        {
+          "subject": "booking.navigation.general",
+          "mutation_property": "accessibleName"
+        }
+      ],
+      "candidate_type": "landmark-purpose-mismatch",
+      "expected_state": {
+        "benchmark_state_ids": [
+          "BS-S001"
+        ],
+        "routes": [
+          "/services"
+        ]
+      },
+      "wcag_wai_basis": [
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships",
+          "criterion": "1.3.1 Info and Relationships"
+        },
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value",
+          "criterion": "4.1.2 Name, Role, Value"
+        }
+      ],
+      "validation_approach": "Run equivalent clean and booking-bs-sem-141 initial Services acquisitions, verify only the header general-navigation landmark name changes from General navigation to Booking progress, retain its native nav role, stable identity, scoped Help & policies link, route, title, sibling Booking progress navigation, workflow state, and behavior, and recover only the seeded general-navigation candidate."
     }
   ]
 }

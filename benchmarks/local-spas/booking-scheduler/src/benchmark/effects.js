@@ -182,6 +182,12 @@ export const BOOKING_EFFECTS = Object.freeze([
     value: "Phone is optional.",
   }),
   Object.freeze({
+    seedId: BOOKING_BENCHMARK_SEEDS.generalNavigationAccessibleNameBookingProgress,
+    subjectId: BOOKING_SUBJECTS.navigation.general.id,
+    property: "accessibleName",
+    value: "Booking progress",
+  }),
+  Object.freeze({
     seedId: BOOKING_BENCHMARK_SEEDS.emailAutocompleteTel,
     subjectId: BOOKING_SUBJECTS.details.email.id,
     property: "autocomplete",

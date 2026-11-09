@@ -6163,6 +6163,192 @@ def test_bs_sem_140_empty_phone_required_error_uses_associated_optional_message_
   _run_async(booking_browser, verify())
 
 
+def test_bs_sem_141_general_navigation_copies_booking_progress_name_only(
+  booking_spa,
+  booking_browser,
+  tmp_path,
+):
+  async def verify():
+    _, browser = booking_browser
+    cases = (
+      ("clean", BOOKING_CLEAN_PROFILE, "General navigation", 0),
+      ("seeded", "booking-bs-sem-141", "Booking progress", 1),
+    )
+    target_dom = {}
+    target_snapshots = {}
+
+    for label, profile, expected_name, expected_recovered in cases:
+      run_dir = tmp_path / label
+      async with open_booking_run(
+        browser,
+        base_url=booking_spa.base_url,
+        profile=profile,
+        target_state="services",
+      ) as run:
+        services_route = run.page.locator('[data-testid="route-services"]')
+        target = run.page.locator('[data-testid="general-navigation"]')
+        help_link = target.get_by_role("link", name="Help & policies")
+        progress = run.page.locator('[data-testid="booking-progress"]')
+
+        assert urlsplit(run.page.url).path == "/services"
+        assert await run.page.title() == (
+          "Select service | Booking Scheduler Benchmark"
+        )
+        assert await services_route.locator("h1").inner_text() == "Select service"
+        assert await target.evaluate("element => element.tagName") == "NAV"
+        assert await target.get_attribute("aria-label") == expected_name
+        assert await target.inner_text() == "Help & policies"
+        assert await target.get_attribute("role") is None
+        assert await target.locator("a").count() == 1
+        assert await help_link.get_attribute("href") == "/help"
+        assert await help_link.get_attribute("aria-current") is None
+        assert await target.aria_snapshot() == (
+          f'- navigation "{expected_name}":\n'
+          '  - link "Help & policies":\n'
+          '    - /url: /help'
+        )
+
+        assert await progress.get_attribute("aria-label") == "Booking progress"
+        assert await progress.get_by_role(
+          "heading",
+          name="Booking progress",
+        ).count() == 1
+        assert await progress.locator(
+          '[data-testid="booking-progress-services"]'
+        ).inner_text() == "Service\nCurrent step"
+        assert await progress.locator(
+          '[data-testid="booking-progress-schedule"]'
+        ).inner_text() == "Schedule\nNot available"
+        assert await progress.locator(
+          '[data-testid="booking-progress-details"]'
+        ).inner_text() == "Details\nNot available"
+
+        target_dom[label] = await target.evaluate("element => element.outerHTML")
+        target_snapshots[label] = await target.aria_snapshot()
+
+        recorder = FocusedRunRecorder(
+          run_dir=run_dir,
+          app_name="booking-scheduler",
+          benchmark_name=f"booking-bs-sem-141-{label}",
+          source_script="tests/test_booking_accessgraph_integration.py",
+        )
+        record = await recorder.capture_page_state(
+          run.page,
+          FocusedStateSpec(
+            benchmark_state_id="BS-S001",
+            focused_state_name="services-initial",
+            action_path=[],
+            key_validated_selectors=[
+              '[data-testid="route-services"]',
+              '[data-testid="general-navigation"]',
+              '[data-testid="booking-progress"]',
+              '[data-testid="service-radio-group"]',
+            ],
+          ),
+        )
+        manifest = recorder.write_run_artifacts()
+
+        await help_link.click()
+        await run.page.wait_for_url("**/help")
+        assert urlsplit(run.page.url).path == "/help"
+        assert await run.page.locator(
+          '[data-testid="route-help"] h1'
+        ).inner_text() == "Help & policies"
+        assert await run.page.locator(
+          '[data-testid="general-navigation"]'
+        ).get_attribute("aria-label") == expected_name
+        assert await run.page.get_by_role(
+          "link",
+          name="Help & policies",
+        ).get_attribute("aria-current") == "page"
+
+      assert record.state_id == "state_0000"
+      assert record.route == "/services"
+      assert record.benchmark_state_id == "BS-S001"
+      assert manifest["state_count"] == 1
+      assert manifest["transition_count"] == 0
+
+      candidates = _build_booking_candidates(
+        run_dir,
+        "landmark-purpose-mismatch",
+      )
+      target_candidates = [
+        candidate
+        for candidate in candidates
+        if candidate["evidence"]["primary"]["landmark"]["text"]
+        == "Help & policies"
+      ]
+      assert len(target_candidates) == 1
+      target_candidate = target_candidates[0]
+      target_landmark = target_candidate["evidence"]["primary"]["landmark"]
+      supporting = target_candidate["evidence"]["supporting"]
+      identity = supporting["landmark_identity_v1"]
+      scoped = supporting["landmark_scoped_content_v1"]
+
+      assert target_candidate["state_context"]["url"].endswith("/services")
+      assert target_landmark["tag"] == "nav"
+      assert target_landmark["role"] is None
+      assert target_landmark["text"] == "Help & policies"
+      assert target_landmark["text_sample"] == "Help & policies"
+      assert target_landmark["accessible_name"] == expected_name
+      assert target_landmark["aria_label"] == expected_name
+      assert supporting["page"]["title"] == (
+        "Select service | Booking Scheduler Benchmark"
+      )
+      assert identity["possible_exposed_role"] == "navigation"
+      assert identity["label_source"] == "aria-label"
+      assert identity["accessible_name"] == expected_name
+      assert scoped["label_text"] == expected_name
+      assert scoped["contained_content_excerpt"] == "Help & policies"
+      assert scoped["content_counts"] == {"links": 1}
+      assert [item["text"] for item in scoped["contained_links"]] == [
+        "Help & policies"
+      ]
+
+      progress_candidates = [
+        candidate
+        for candidate in candidates
+        if candidate["evidence"]["primary"]["landmark"]["tag"] == "nav"
+        and candidate["evidence"]["primary"]["landmark"]["text"].startswith(
+          "Booking progress Service Current step"
+        )
+      ]
+      assert len(progress_candidates) == 1
+      progress_landmark = progress_candidates[0]["evidence"]["primary"][
+        "landmark"
+      ]
+      assert progress_landmark["accessible_name"] == "Booking progress"
+      assert "Service Current step" in progress_landmark["text_sample"]
+
+      _, matched_candidates = _score_booking_recovery(
+        run_dir,
+        config_id="booking-bs-sem-141",
+        score_run_id=f"bs-sem-141-{label}",
+        expected_recovered=expected_recovered,
+        expected_matched_entries=expected_recovered,
+      )
+      if expected_recovered:
+        assert matched_candidates[0]["candidate_id"] == (
+          target_candidate["candidate_id"]
+        )
+
+    assert target_dom["clean"] == target_dom["seeded"].replace(
+      'aria-label="Booking progress"',
+      'aria-label="General navigation"',
+    )
+    assert target_snapshots["clean"] == target_snapshots["seeded"].replace(
+      'navigation "Booking progress"',
+      'navigation "General navigation"',
+    )
+    assert (
+      tmp_path / "clean" / "states" / "state_0000" / "screenshot.png"
+    ).read_bytes() == (
+      tmp_path / "seeded" / "states" / "state_0000" / "screenshot.png"
+    ).read_bytes()
+
+  _run_async(booking_browser, verify())
+
+
 def test_bs_sem_129_phone_native_label_changes_to_email_with_telephone_purpose_preserved(
   booking_spa,
   booking_browser,
