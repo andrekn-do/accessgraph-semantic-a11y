@@ -1,0 +1,104 @@
+{
+  "state_id": "state_0000",
+  "url": "http://127.0.0.1:64254/course/data-analysis/lesson-1",
+  "depth": 0,
+  "parent_state": null,
+  "action_from_parent": null,
+  "route": "/course/data-analysis/lesson-1",
+  "title": "Lesson 1: Reading bar charts | Halden Academy",
+  "html_hash": "ec4bae61cf583b8fe8a39b74d105dab206b33956b8a69af17a09a4a731c228b7",
+  "dom_identity_hash": "beba2d271f253f66c979f83ad28955c8f804397d4c7caf6b37d05115c4427e0c",
+  "html": "dom.html",
+  "screenshot": "screenshot.png",
+  "screenshot_mode": "full_page",
+  "aria_snapshot": {
+    "status": "ok",
+    "path": "aria_snapshot.json"
+  },
+  "accessibility_context": "accessibility_context.json",
+  "screenshot_tiles": [],
+  "coordinate_space": {
+    "schema_version": "coordinate_space_v1",
+    "bounding_boxes": {
+      "units": "css_pixels",
+      "origin": "viewport",
+      "source": "Element.getBoundingClientRect",
+      "captured_with": "accessibility_context"
+    },
+    "screenshot": {
+      "units": "image_pixels",
+      "mode": "full_page",
+      "image": {
+        "status": "ok",
+        "width": 1280,
+        "height": 2262,
+        "mode": "RGB"
+      }
+    },
+    "screenshot_capture": {
+      "viewport": {
+        "width": 1280,
+        "height": 900,
+        "client_width": 1280,
+        "client_height": 900
+      },
+      "device_pixel_ratio": 1,
+      "scroll_offset": {
+        "x": 0,
+        "y": 0
+      },
+      "document": {
+        "scroll_width": 1280,
+        "scroll_height": 2262
+      },
+      "captured_at_utc": "2026-11-11T17:00:27.471798Z",
+      "status": "ok"
+    },
+    "evidence_capture": {
+      "viewport": {
+        "width": 1280,
+        "height": 900,
+        "client_width": 1280,
+        "client_height": 900
+      },
+      "device_pixel_ratio": 1,
+      "scroll_offset": {
+        "x": 0,
+        "y": 1362
+      },
+      "document": {
+        "scroll_width": 1280,
+        "scroll_height": 2262
+      },
+      "captured_at_utc": "2026-11-11T17:00:27.794324Z",
+      "status": "ok"
+    },
+    "capture_order": [
+      "dom_snapshot",
+      "screenshot_coordinate_metrics",
+      "primary_screenshot",
+      "tile_screenshots",
+      "aria_snapshot",
+      "accessibility_context",
+      "evidence_coordinate_metrics"
+    ],
+    "transform_note": "Bounding boxes use viewport-relative CSS pixels. Full-page screenshot coordinates require scroll-offset and image-scale handling; viewport screenshots require image-to-viewport scaling.",
+    "warnings": []
+  },
+  "focused_acquisition": {
+    "schema_version": "1",
+    "method": "focused_scripted",
+    "app_name": "course-portal",
+    "benchmark_name": "clean-reference-course-cp-sem-070-seeded-lesson-2",
+    "benchmark_state_id": "CP-S004",
+    "focused_state_name": "course-cp-sem-070-seeded-lesson-2-source",
+    "action_path": [
+      "open lesson-1"
+    ],
+    "active_test_id": null,
+    "key_validated_selectors": [
+      "[data-testid=\"outline-item-2\"]"
+    ],
+    "source_script": "extension/tools/capture_graph_references.py"
+  }
+}

@@ -12,7 +12,10 @@ from typing import Any
 from urllib.parse import urlparse
 
 from src.analysis.candidates.run_reader import load_run_artifacts
-from src.analysis.evaluation.benchmark_registry import load_benchmark_registry
+from src.analysis.evaluation.benchmark_registry import (
+  BENCHMARK_STATE_IDS_BY_ROUTE_KEY,
+  load_benchmark_registry,
+)
 from src.analysis.evaluation.reader import load_confirmation_runs
 
 SCHEMA_VERSION = "1"
@@ -1916,7 +1919,32 @@ def _resolve_config(registry: dict[str, Any], config_id: str) -> tuple[dict[str,
   missing = [seed_id for seed_id in seed_ids if seed_id not in variants_by_id]
   if missing:
     raise ValueError(f"Seeded configuration references unknown seed ids: {', '.join(missing)}")
-  return config, tuple(variants_by_id[seed_id] for seed_id in seed_ids)
+  state_ids_by_route = registry.get(BENCHMARK_STATE_IDS_BY_ROUTE_KEY)
+  return config, tuple(
+    _seed_with_registry_state_identity(variants_by_id[seed_id], state_ids_by_route)
+    for seed_id in seed_ids
+  )
+
+
+def _seed_with_registry_state_identity(
+  seed: dict[str, Any],
+  raw_state_ids_by_route: object,
+) -> dict[str, Any]:
+  if not isinstance(raw_state_ids_by_route, dict) or not raw_state_ids_by_route:
+    return seed
+  expected_state = seed.get("expected_state")
+  if not isinstance(expected_state, dict):
+    return seed
+  routes = _string_list(expected_state.get("routes"))
+  if not routes or _string_list(expected_state.get("benchmark_state_ids")):
+    return seed
+  benchmark_state_ids = list(dict.fromkeys(str(raw_state_ids_by_route[route]) for route in routes))
+  resolved_seed = dict(seed)
+  resolved_seed["expected_state"] = {
+    **expected_state,
+    "benchmark_state_ids": benchmark_state_ids,
+  }
+  return resolved_seed
 
 
 def _load_candidates(path: Path) -> tuple[CandidateRecord, ...]:

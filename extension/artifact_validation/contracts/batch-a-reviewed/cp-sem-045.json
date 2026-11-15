@@ -1,0 +1,66 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "cp-sem-045",
+  "application": "course-portal",
+  "profile": "course-portal-cp-sem-045",
+  "effects": [
+    {
+      "seed_id": "cp-sem-045",
+      "subject_id": "course.page.spanish",
+      "property": "lang",
+      "value": "es"
+    }
+  ],
+  "mutation_targets": [
+    "course-document"
+  ],
+  "states": [
+    {
+      "label": "spanish",
+      "clean_state": "state_0000",
+      "seeded_state": "state_0000",
+      "expected_route": "/course/spanish",
+      "expected_canonical_state": "CP-S007",
+      "dom_differences": [
+        {
+          "path": "testid:course-document",
+          "kind": "attribute",
+          "field": "lang",
+          "clean": "en",
+          "seeded": "es"
+        }
+      ],
+      "ax_replacements": []
+    }
+  ],
+  "transition": null,
+  "draft_review": {
+    "status": "review-pending",
+    "derived_from": {
+      "authoritative_profile": "course-portal-cp-sem-045",
+      "clean_run": ".validation-artifacts\\cp045-target-fix\\test_cp_sem_045_clean_and_seed0\\clean",
+      "clean_state": "state_0000"
+    },
+    "seeded_artifact_consulted": false,
+    "ax_review_required": false,
+    "unsupported_effects": [],
+    "expected_changes_derived_before_seeded_comparison": true,
+    "unresolved_expectations": [],
+    "manual_decisions": [
+      "The authoritative mutation is not expected to change the clean AX representation."
+    ],
+    "validation_disposition": "target-identity-corrected-pending-independent-review",
+    "post_validation_finding": {
+      "classification": "unexpected-benchmark-mutation-or-subject-identity-mismatch",
+      "expected_transformation_rewritten": true,
+      "initial_sha256": "569c5b2079fc24bbdd74405564dc3499c036250b4388e2c64f73b91b9da661cf",
+      "initial_contract_copy": ".validation-artifacts/batch-a-reports/cp-sem-045-initial-contract.json",
+      "resolution": "The existing generic validationTargetTestId metadata now identifies the unique document root while testId continues to identify the Spanish route.",
+      "authoritative_evidence": [
+        "Tracker baseline and mutation specify document lang en to es.",
+        "Runtime writes route language effects to document.documentElement.lang.",
+        "Registry evidence requires html_lang and document_lang es on /course/spanish."
+      ]
+    }
+  }
+}

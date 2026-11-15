@@ -1,0 +1,25 @@
+{
+  "schema_version": "artifact-isolation-batch-result-v1",
+  "batch": "C-group-5",
+  "review_status": "review-pending",
+  "case_count": 5,
+  "status_counts": {"PASS": 1, "FAIL": 0, "INSUFFICIENT_EVIDENCE": 4, "NOT_APPLICABLE": 0},
+  "cases": {"fp-sem-058": "INSUFFICIENT_EVIDENCE", "fp-sem-059": "INSUFFICIENT_EVIDENCE", "fp-sem-061": "INSUFFICIENT_EVIDENCE", "fp-sem-062": "PASS", "fp-sem-063": "INSUFFICIENT_EVIDENCE"},
+  "recovery": {
+    "fp-sem-058": {"clean": "0/1", "seeded": "1/1", "source_only": "0/1"},
+    "fp-sem-059": {"clean": "0/1", "seeded": "1/1", "source_only": "0/1"},
+    "fp-sem-061": {"clean": "0/1", "seeded": "1/1", "source_only": "0/1"},
+    "fp-sem-062": {"clean": "0/1", "seeded": "1/1", "source_only": "0/1"},
+    "fp-sem-063": {"clean": "0/1", "seeded": "1/1", "source_only": "0/1"}
+  },
+  "destination_reference_counts": {"PASS": 2, "FAIL": 0, "INSUFFICIENT_EVIDENCE": 8},
+  "insufficient_evidence": {
+    "fp-sem-058": "No clean workflow reproduces the email confirmation from the SMS-labelled action.",
+    "fp-sem-059": "The clean Groceries workflow reproduces the six rows but not the seeded reset-status destination exactly.",
+    "fp-sem-061": "No clean workflow replaces the recent statements with the older-only list.",
+    "fp-sem-063": "No clean workflow enables marketing while preserving the unchecked paperless switch through that switch action."
+  },
+  "reference_root": ".validation-artifacts/clean-references-batch-c-group-5-v3",
+  "artifact_root": ".validation-artifacts/pytest-group5",
+  "validator_reports": ".validation-artifacts/batch-c-group-5-reports-final"
+}

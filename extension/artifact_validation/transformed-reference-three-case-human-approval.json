@@ -1,0 +1,74 @@
+{
+  "schema_version": "transformed-clean-reference-human-authorization-v1",
+  "decision_date": "2026-11-13",
+  "decision_source": "explicit-user-decisions-in-this-conversation",
+  "decision_scope": "The user approved only the three previously reviewed transformation recipes, pinned natural clean-source evidence, and exact DOM/AX consequences listed below.",
+  "authentication_statement": "This record truthfully reports the user decisions supplied in the task. It does not claim a cryptographic signature, authenticated reviewer identity, message identifier, or external audit reference.",
+  "technical_review": {
+    "signoff_packet": "transformed-reference-three-case-authorization-review.json",
+    "signoff_packet_sha256": "e95262fde8ce70748d78720090b7d366dbb960d50d06d242d4df194b7758833e",
+    "packet_review_marker": "ACCESSGRAPH_EXTENSION_THREE_TRANSFORMED_REFERENCES_SIGNOFF_PENDING",
+    "final_independent_review_marker": "ACCESSGRAPH_EXTENSION_THREE_TRANSFORMED_REFERENCES_FINAL_SIGNOFF_READY",
+    "finding_counts": {"critical": 0, "major": 0, "minor": 0},
+    "relationship_to_human_decision": "The Codex technical reviews established evidence readiness; the approval decisions recorded here were explicitly supplied by the user and were not inferred by Codex."
+  },
+  "approval_record": {
+    "path": "transformed-reference-three-case-approval.json",
+    "approval_id": "accessgraph-extension-three-transformed-references-2026-11-13",
+    "sha256": "aa5284b70b1acb49c7c2711b5d10ccf9d4c07f2dcd42944ba4083640c2bef2e7",
+    "review_status": "independently-reviewed",
+    "review_marker": "ACCESSGRAPH_EXTENSION_THREE_HUMAN_APPROVALS_ACTIVATED"
+  },
+  "historical_pending_record": {
+    "path": "transformed-reference-three-case-approval-pending.json",
+    "sha256": "92fb53ee36e62c78306d25e92228e96eeb13f99049e25a3ddabbd248070ff8a3"
+  },
+  "requirements": {
+    "path": "transformed-reference-three-case-requirements.json",
+    "sha256": "4316d8013884f5b36e72190c039bf4d7a24b3e853ebd4521a3816960f1644513"
+  },
+  "review_evidence": {
+    "package_root": "review-evidence/transformed-reference-three-case",
+    "package_manifest_sha256": "57dc27cce4f2ff6ad7caf27c1b47a96eec2591def8440323f0196b2316648429",
+    "clean_reference_root_sha256": "96e63026076a584ad4cabcd437c30d197227e9924e0e2b4394eb33c0bc6a7435"
+  },
+  "decisions": [
+    {
+      "case_id": "cp-sem-014",
+      "decision": "approved",
+      "transformation_id": "proposal-cp-sem-014-sorted-newest-label",
+      "approved_change": "Replace 'Sorted by: Highest rated' with 'Sorted by: Newest first' while preserving Statistics-first ordering and all unrelated DOM/AX evidence.",
+      "source_reference_id": "proposal-cp-sem-014-highest-rated",
+      "source_tree_sha256": "f83628fc58c7992b62da06dcd293d1089dbad081a4d17fa7e877f624b8655a6f",
+      "recipe_sha256": "0a2474e292adb9c14962773c90b2a2a1e0422324d0cba667f1b78277b17ca984",
+      "derived_dom_sha256": "aa31097b36e5e8b0edf533f82c70c4e1ee6a26e27b7c84b2bbd40f726fb019fb",
+      "derived_ax_sha256": "cc2653f51ce830b3112c1454fef26ee5354ff3e568ddd721be179622f3daf3f4",
+      "derived_reference_digest": "dc6d154c00afd3c948b09c1953d57770a3f51baa8b368e2c4a8e72cc1ccbdbcd"
+    },
+    {
+      "case_id": "cp-sem-067",
+      "decision": "approved",
+      "transformation_id": "proposal-cp-sem-067-collapse-status",
+      "approved_change": "Insert 'All syllabus modules collapsed.' into the approved status element and corresponding AX location while preserving all panel states and content.",
+      "source_reference_id": "proposal-cp-sem-067-all-collapsed",
+      "source_tree_sha256": "63a23de42a271e19e5644d9730351d58e4a831d6cc60afb655fc69e706489c03",
+      "recipe_sha256": "ef0381ed512e728eeeb2f76d0db127bcd455334b7ff34a839a809ee1c834069d",
+      "derived_dom_sha256": "58544bb94609a2e782a19a7ade5d0363a99f66d0f4cfb8ca755afee9e7d4e3a0",
+      "derived_ax_sha256": "65aa8e2d5db8c2519ff62d10d4bd7f2433186ea906e1a5d57c7123e6d73e5f2b",
+      "derived_reference_digest": "ef75b7cda526b9481791e8d94934efbcdb3bbb5efb9ed5e5fc9d6d40bcbc2a21"
+    },
+    {
+      "case_id": "fp-sem-059",
+      "decision": "approved",
+      "transformation_id": "proposal-fp-sem-059-reset-status",
+      "approved_change": "Replace 'Filters applied. Showing 6 transactions.' with 'Filters reset. Showing 6 transactions.' while preserving filters, transactions, and all unrelated DOM/AX content.",
+      "source_reference_id": "proposal-fp-sem-059-groceries-applied",
+      "source_tree_sha256": "7449b196c516ed295761f08a8acf3cb8dfa25b027bdc35c4f5effcca2f962ea1",
+      "recipe_sha256": "e4754150ebf8d39ad4c8da103b5bb6e207934d0a8179788b9ba7afd40fdbc97c",
+      "derived_dom_sha256": "f63223af007209c00f561c94f26566bd126021531114295813d00a3624a7f078",
+      "derived_ax_sha256": "590fa2418107a1068b695b18be8a543bb63f682fc9c7b840a007d008eeb38cbc",
+      "derived_reference_digest": "56c62714f0e4ec2abfef3a6da9751eef860a58f09e84463b02d4e6769fc0ca06"
+    }
+  ],
+  "excluded_cases": "No other transformation or exceptional case is authorized by this record."
+}

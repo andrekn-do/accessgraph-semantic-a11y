@@ -1,0 +1,176 @@
+{
+    "schema_version":  "artifact-contract-inventory-v1",
+    "description":  "Exact uncontracted implemented graph-dependent cases after partial Batch C Group 4 promotion; two additional Group 4 contracts remain review-pending with insufficient evidence.",
+    "summary":  {
+                    "case_count":  5,
+                    "completed_contract_count":  114,
+                    "authored_contract_count":  116,
+                    "reviewed_contract_count":  114,
+                    "review_pending_contract_count":  2,
+                    "by_application":  {
+                                           "finance-portal":  5
+                                       },
+                    "by_taxonomy":  {
+                                        "button-label-mismatch":  3,
+                                        "widget-label-purpose-mismatch":  2
+                                    },
+                    "by_graph_dependency":  {
+                                                "graph-dependent":  5
+                                            },
+                    "by_draft_classification":  {
+                                                    "manual-authoring":  5
+                                                }
+                },
+    "cases":  [
+                  {
+                      "case_id":  "fp-sem-058",
+                      "application":  "finance-portal",
+                      "taxonomy":  "button-label-mismatch",
+                      "effect_properties":  [
+                                                "deliveryChannel"
+                                            ],
+                      "effect_classes":  [
+                                             "behavioral-or-structural"
+                                         ],
+                      "effect_count":  1,
+                      "affected_subjects":  [
+                                                "finance.profile.sendCodeSms"
+                                            ],
+                      "affected_subject_count":  1,
+                      "graph_dependency":  "graph-dependent",
+                      "stable_targets":  [
+                                             "send-code-sms"
+                                         ],
+                      "stable_target_available":  true,
+                      "unresolved_subjects":  [
+
+                                              ],
+                      "required_dom_transformations":  [
+                                                           "behavioral-or-structural"
+                                                       ],
+                      "required_ax_review":  false,
+                      "destination_invariants":  "required",
+                      "draft_classification":  "manual-authoring"
+                  },
+                  {
+                      "case_id":  "fp-sem-059",
+                      "application":  "finance-portal",
+                      "taxonomy":  "button-label-mismatch",
+                      "effect_properties":  [
+                                                "keepsCategory"
+                                            ],
+                      "effect_classes":  [
+                                             "behavioral-or-structural"
+                                         ],
+                      "effect_count":  1,
+                      "affected_subjects":  [
+                                                "finance.transactions.resetFilters"
+                                            ],
+                      "affected_subject_count":  1,
+                      "graph_dependency":  "graph-dependent",
+                      "stable_targets":  [
+                                             "reset-filters"
+                                         ],
+                      "stable_target_available":  true,
+                      "unresolved_subjects":  [
+
+                                              ],
+                      "required_dom_transformations":  [
+                                                           "behavioral-or-structural"
+                                                       ],
+                      "required_ax_review":  false,
+                      "destination_invariants":  "required",
+                      "draft_classification":  "manual-authoring"
+                  },
+                  {
+                      "case_id":  "fp-sem-061",
+                      "application":  "finance-portal",
+                      "taxonomy":  "button-label-mismatch",
+                      "effect_properties":  [
+                                                "loadMode"
+                                            ],
+                      "effect_classes":  [
+                                             "behavioral-or-structural"
+                                         ],
+                      "effect_count":  1,
+                      "affected_subjects":  [
+                                                "finance.statements.showMoreStatements"
+                                            ],
+                      "affected_subject_count":  1,
+                      "graph_dependency":  "graph-dependent",
+                      "stable_targets":  [
+                                             "show-more-statements"
+                                         ],
+                      "stable_target_available":  true,
+                      "unresolved_subjects":  [
+
+                                              ],
+                      "required_dom_transformations":  [
+                                                           "behavioral-or-structural"
+                                                       ],
+                      "required_ax_review":  false,
+                      "destination_invariants":  "required",
+                      "draft_classification":  "manual-authoring"
+                  },
+                  {
+                      "case_id":  "fp-sem-062",
+                      "application":  "finance-portal",
+                      "taxonomy":  "widget-label-purpose-mismatch",
+                      "effect_properties":  [
+                                                "opensDialog"
+                                            ],
+                      "effect_classes":  [
+                                             "behavioral-or-structural"
+                                         ],
+                      "effect_count":  1,
+                      "affected_subjects":  [
+                                                "finance.accounts.renameAction"
+                                            ],
+                      "affected_subject_count":  1,
+                      "graph_dependency":  "graph-dependent",
+                      "stable_targets":  [
+                                             "action-rename"
+                                         ],
+                      "stable_target_available":  true,
+                      "unresolved_subjects":  [
+
+                                              ],
+                      "required_dom_transformations":  [
+                                                           "behavioral-or-structural"
+                                                       ],
+                      "required_ax_review":  false,
+                      "destination_invariants":  "required",
+                      "draft_classification":  "manual-authoring"
+                  },
+                  {
+                      "case_id":  "fp-sem-063",
+                      "application":  "finance-portal",
+                      "taxonomy":  "widget-label-purpose-mismatch",
+                      "effect_properties":  [
+                                                "toggledSetting"
+                                            ],
+                      "effect_classes":  [
+                                             "behavioral-or-structural"
+                                         ],
+                      "effect_count":  1,
+                      "affected_subjects":  [
+                                                "finance.profile.paperlessSwitch"
+                                            ],
+                      "affected_subject_count":  1,
+                      "graph_dependency":  "graph-dependent",
+                      "stable_targets":  [
+                                             "paperless-switch"
+                                         ],
+                      "stable_target_available":  true,
+                      "unresolved_subjects":  [
+
+                                              ],
+                      "required_dom_transformations":  [
+                                                           "behavioral-or-structural"
+                                                       ],
+                      "required_ax_review":  false,
+                      "destination_invariants":  "required",
+                      "draft_classification":  "manual-authoring"
+                  }
+              ]
+}

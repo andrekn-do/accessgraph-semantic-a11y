@@ -1,0 +1,100 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "fp-sem-008",
+  "application": "finance-portal",
+  "profile": "finance-portal-fp-sem-008",
+  "effects": [
+    {
+      "seed_id": "fp-sem-008",
+      "subject_id": "finance.transactions.amountCells",
+      "property": "columnHeaderId",
+      "value": "col-category"
+    }
+  ],
+  "mutation_targets": [
+    "transactions-table"
+  ],
+  "states": [
+    {
+      "label": "transactions",
+      "clean_state": "transactions",
+      "seeded_state": "transactions",
+      "expected_route": "/transactions",
+      "expected_canonical_state": "FP-S002",
+      "dom_differences": [
+        {
+          "path": "testid:amount-e21",
+          "kind": "attribute",
+          "field": "headers",
+          "clean": "row-e21 col-amount",
+          "seeded": "row-e21 col-category"
+        },
+        {
+          "path": "testid:amount-e22",
+          "kind": "attribute",
+          "field": "headers",
+          "clean": "row-e22 col-amount",
+          "seeded": "row-e22 col-category"
+        },
+        {
+          "path": "testid:amount-e23",
+          "kind": "attribute",
+          "field": "headers",
+          "clean": "row-e23 col-amount",
+          "seeded": "row-e23 col-category"
+        },
+        {
+          "path": "testid:amount-e24",
+          "kind": "attribute",
+          "field": "headers",
+          "clean": "row-e24 col-amount",
+          "seeded": "row-e24 col-category"
+        },
+        {
+          "path": "testid:amount-e25",
+          "kind": "attribute",
+          "field": "headers",
+          "clean": "row-e25 col-amount",
+          "seeded": "row-e25 col-category"
+        },
+        {
+          "path": "testid:amount-e26",
+          "kind": "attribute",
+          "field": "headers",
+          "clean": "row-e26 col-amount",
+          "seeded": "row-e26 col-category"
+        },
+        {
+          "path": "testid:amount-e27",
+          "kind": "attribute",
+          "field": "headers",
+          "clean": "row-e27 col-amount",
+          "seeded": "row-e27 col-category"
+        },
+        {
+          "path": "testid:amount-e28",
+          "kind": "attribute",
+          "field": "headers",
+          "clean": "row-e28 col-amount",
+          "seeded": "row-e28 col-category"
+        },
+        {
+          "path": "testid:amount-e29",
+          "kind": "attribute",
+          "field": "headers",
+          "clean": "row-e29 col-amount",
+          "seeded": "row-e29 col-category"
+        },
+        {
+          "path": "testid:amount-e30",
+          "kind": "attribute",
+          "field": "headers",
+          "clean": "row-e30 col-amount",
+          "seeded": "row-e30 col-category"
+        }
+      ],
+      "ax_replacements": []
+    }
+  ],
+  "transition": null
+}

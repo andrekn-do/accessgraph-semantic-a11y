@@ -1,0 +1,5 @@
+{
+  "schema_version": "artifact-isolation-cohort-v1",
+  "description": "Three independently reviewed graph cases authorized to use exact transformed clean references.",
+  "case_ids": ["cp-sem-014", "cp-sem-067", "fp-sem-059"]
+}

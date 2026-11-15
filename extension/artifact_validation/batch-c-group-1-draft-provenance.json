@@ -1,0 +1,50 @@
+{
+  "schema_version": "artifact-contract-provenance-v1",
+  "batch": "C-group-1",
+  "clean_first": true,
+  "clean_first_scope": "Contract expectations were re-derived from the approved design, authoritative effect metadata, clean evidence, and independent clean workflows before this Group 1 validation run.",
+  "prior_planning_seeded_artifacts_reviewed": true,
+  "case_count": 4,
+  "contracts": [
+    {
+      "case_id": "cp-sem-065",
+      "contract": "extension/artifact_validation/contracts/batch-c-group-1-reviewed/cp-sem-065.json",
+      "initial_sha256": "6a28878f8f92ec4adb2d7a0dd13b052c5762df53d68d86bd7cbefa5711ac309f",
+      "current_sha256": "6a28878f8f92ec4adb2d7a0dd13b052c5762df53d68d86bd7cbefa5711ac309f",
+      "initial_contract_copy": ".validation-artifacts/batch-c-group-1-initial-contracts/cp-sem-065.json",
+      "seeded_artifact_consulted_before_digest": true,
+      "seeded_values_copied": false,
+      "revisions": []
+    },
+    {
+      "case_id": "fp-sem-030",
+      "contract": "extension/artifact_validation/contracts/batch-c-group-1-reviewed/fp-sem-030.json",
+      "initial_sha256": "40e8fa23bbaf6da62c03896d4552af69ed3a5cbee99350319a9dcb4ee933593c",
+      "current_sha256": "40e8fa23bbaf6da62c03896d4552af69ed3a5cbee99350319a9dcb4ee933593c",
+      "initial_contract_copy": ".validation-artifacts/batch-c-group-1-initial-contracts/fp-sem-030.json",
+      "seeded_artifact_consulted_before_digest": true,
+      "seeded_values_copied": false,
+      "revisions": []
+    },
+    {
+      "case_id": "cp-sem-039",
+      "contract": "extension/artifact_validation/contracts/batch-c-group-1-reviewed/cp-sem-039.json",
+      "initial_sha256": "69be834e47bdc9778be793cb04b23a473e59a264c1e4fc5c1673ff85462a1775",
+      "current_sha256": "69be834e47bdc9778be793cb04b23a473e59a264c1e4fc5c1673ff85462a1775",
+      "initial_contract_copy": ".validation-artifacts/batch-c-group-1-initial-contracts/cp-sem-039.json",
+      "seeded_artifact_consulted_before_digest": true,
+      "seeded_values_copied": false,
+      "revisions": []
+    },
+    {
+      "case_id": "fp-sem-029",
+      "contract": "extension/artifact_validation/contracts/batch-c-group-1-reviewed/fp-sem-029.json",
+      "initial_sha256": "e92033122f69bec3236dd916a10851324cbdfc10d6ec625334a3ff919f5fda08",
+      "current_sha256": "e92033122f69bec3236dd916a10851324cbdfc10d6ec625334a3ff919f5fda08",
+      "initial_contract_copy": ".validation-artifacts/batch-c-group-1-initial-contracts/fp-sem-029.json",
+      "seeded_artifact_consulted_before_digest": true,
+      "seeded_values_copied": false,
+      "revisions": []
+    }
+  ]
+}

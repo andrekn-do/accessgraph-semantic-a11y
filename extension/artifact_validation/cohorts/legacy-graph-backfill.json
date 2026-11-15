@@ -1,0 +1,12 @@
+{
+  "schema_version": "artifact-contract-cohort-v1",
+  "cohort": "legacy-graph-backfill",
+  "case_ids": [
+    "fp-sem-028",
+    "cp-sem-061",
+    "fp-sem-027",
+    "cp-sem-065",
+    "fp-sem-030",
+    "cp-sem-039"
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "cp-sem-068",
+  "application": "course-portal",
+  "profile": "course-portal-cp-sem-068",
+  "effects": [{"seed_id": "cp-sem-068", "subject_id": "course.grades.calendar.wednesday", "property": "addsSessionOf", "value": "friday"}],
+  "mutation_targets": ["calendar-add-wednesday"],
+  "states": [{"label": "source", "clean_state": "source", "seeded_state": "source", "expected_route": "/grades", "expected_canonical_state": "CP-S009", "dom_differences": [], "ax_replacements": []}],
+  "transition": {
+    "source_clean_state": "source",
+    "source_seeded_state": "source",
+    "clean": {"destination_state": "result", "expected_route": "/grades", "expected_canonical_state": "CP-S009", "expected_url": "/grades", "trigger": {"data_testid": "calendar-add-wednesday", "text": "Add Wednesday session to calendar", "accessible_name": "Add Wednesday session to calendar"}},
+    "seeded": {"destination_state": "result", "expected_route": "/grades", "expected_canonical_state": "CP-S009", "expected_url": "/grades", "trigger": {"data_testid": "calendar-add-wednesday", "text": "Add Wednesday session to calendar", "accessible_name": "Add Wednesday session to calendar"}},
+    "destinations_equivalent": false,
+    "destination_comparison_label": null,
+    "clean_invariant": {"state": "result", "dom_facts": [{"path": "testid:calendar-status>#text[0]", "field": "text", "value": "Wednesday office hours added to your calendar."}], "ax_fragments": ["    - status: Wednesday office hours added to your calendar."]},
+    "seeded_invariant": {"state": "result", "dom_facts": [{"path": "testid:calendar-status>#text[0]", "field": "text", "value": "Friday session added to your calendar."}], "ax_fragments": ["    - status: Friday session added to your calendar."]}
+  },
+  "draft_review": {
+    "status": "review-pending",
+    "authoritative_effect": "addsSessionOf=friday",
+    "independent_clean_reference": ".validation-artifacts/clean-references/course-cp-sem-068-seeded-friday",
+    "expectations_derived_from": ["approved tracker design", "single active profile, seed, effect, and subject", "clean Wednesday action", "clean Friday action as the independent alternative reference"],
+    "seeded_artifact_consulted_before_digest": true,
+    "seeded_values_copied": false,
+    "strategy": "independent_clean_reference"
+  }
+}

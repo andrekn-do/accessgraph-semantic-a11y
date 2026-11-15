@@ -26,6 +26,7 @@ def test_uncertain_graph_policy_marks_adaptive_isolated_types_eligible():
     "button-label-mismatch",
     "form-label-mismatch",
     "image-alt-not-descriptive",
+    "video-captions-inaccurate",
     "language-of-parts-mismatch",
     "landmark-purpose-mismatch",
     "lang-mismatch",

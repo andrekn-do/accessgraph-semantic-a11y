@@ -1,0 +1,16 @@
+{
+  "schema_version": "artifact-isolation-batch-result-v1",
+  "batch": "C-group-5-insufficient",
+  "review_status": "review-pending",
+  "source_review_verdict": "PASS_WITH_EXCEPTIONS",
+  "case_count": 4,
+  "status_counts": {"PASS": 0, "FAIL": 0, "INSUFFICIENT_EVIDENCE": 4, "NOT_APPLICABLE": 0},
+  "cases": {"fp-sem-058": "INSUFFICIENT_EVIDENCE", "fp-sem-059": "INSUFFICIENT_EVIDENCE", "fp-sem-061": "INSUFFICIENT_EVIDENCE", "fp-sem-063": "INSUFFICIENT_EVIDENCE"},
+  "reasons": {
+    "fp-sem-058": "No clean workflow reproduces the email confirmation from the SMS-labelled action.",
+    "fp-sem-059": "The clean Groceries workflow reproduces the six rows but not the seeded reset-status destination exactly.",
+    "fp-sem-061": "No clean workflow replaces the recent statements with the older-only list.",
+    "fp-sem-063": "No clean workflow enables marketing while preserving the unchecked paperless switch through that switch action."
+  },
+  "historical_full_batch_results": "batch-c-group-5-results.json"
+}

@@ -1,0 +1,29 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "cp-sem-072",
+  "application": "course-portal",
+  "profile": "course-portal-cp-sem-072",
+  "effects": [{"seed_id": "cp-sem-072", "subject_id": "course.dataAnalysis.share.copyLink", "property": "resultMessage", "value": "Link emailed to you."}],
+  "mutation_targets": ["share-copy-link"],
+  "states": [{"label": "source", "clean_state": "source", "seeded_state": "source", "expected_route": "/course/data-analysis", "expected_canonical_state": "CP-S003", "dom_differences": [], "ax_replacements": []}],
+  "transition": {
+    "source_clean_state": "source",
+    "source_seeded_state": "source",
+    "clean": {"destination_state": "result", "expected_route": "/course/data-analysis", "expected_canonical_state": "CP-S003", "expected_url": "/course/data-analysis", "trigger": {"data_testid": "share-copy-link", "text": "Copy link", "accessible_name": "Copy link"}},
+    "seeded": {"destination_state": "result", "expected_route": "/course/data-analysis", "expected_canonical_state": "CP-S003", "expected_url": "/course/data-analysis", "trigger": {"data_testid": "share-copy-link", "text": "Copy link", "accessible_name": "Copy link"}},
+    "destinations_equivalent": false,
+    "destination_comparison_label": null,
+    "clean_invariant": {"state": "result", "dom_facts": [{"path": "testid:share-status>#text[0]", "field": "text", "value": "Link copied."}], "ax_fragments": ["  - status: Link copied."]},
+    "seeded_invariant": {"state": "result", "dom_facts": [{"path": "testid:share-status>#text[0]", "field": "text", "value": "Link emailed to you."}], "ax_fragments": ["  - status: Link emailed to you."]}
+  },
+  "draft_review": {
+    "status": "review-pending",
+    "authoritative_effect": "resultMessage=Link emailed to you.",
+    "independent_clean_reference": ".validation-artifacts/clean-references/course-cp-sem-072-seeded-email",
+    "expectations_derived_from": ["approved tracker design", "single active profile, seed, effect, and subject", "clean Copy link action", "clean Email link action as the independent alternative reference"],
+    "seeded_artifact_consulted_before_digest": true,
+    "seeded_values_copied": false,
+    "strategy": "independent_clean_reference",
+    "observable_limit": "The captured status proves the UI-reported outcome; clipboard or email delivery side effects are not independently observable."
+  }
+}

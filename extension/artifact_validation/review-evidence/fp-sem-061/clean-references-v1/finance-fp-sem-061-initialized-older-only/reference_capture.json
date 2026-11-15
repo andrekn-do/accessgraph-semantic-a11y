@@ -1,0 +1,47 @@
+{
+  "schema_version": "clean-graph-reference-capture-v2",
+  "reference_id": "finance-fp-sem-061-initialized-older-only",
+  "case_id": "fp-sem-061",
+  "application": "finance-portal",
+  "profile": "finance-portal-clean",
+  "source": {
+    "focused_state": "accounts",
+    "route": "/accounts",
+    "canonical_state": "FP-S001"
+  },
+  "destination": {
+    "focused_state": "statements-destination",
+    "route": "/statements",
+    "canonical_state": "FP-S006",
+    "url": "/statements"
+  },
+  "trigger": {
+    "data_testid": "nav-statements",
+    "text": "Statements",
+    "action_text": "activate Statements in primary navigation"
+  },
+  "seeded_mutations_activated": false,
+  "clean_state_initialization": {
+    "requested": {
+      "route": "/statements",
+      "statements": {
+        "savingsView": "older-only"
+      }
+    },
+    "normalized": {
+      "route": "/statements",
+      "statements": {
+        "savingsView": "older-only"
+      }
+    },
+    "sha256": "a4da90b78eab5c9faec1c8a6d01bfa06650271cae0133b587bc43622749d8306",
+    "application_source_revision": {
+      "repository_head": "08453a874196475638a29bbfc075d399a0f1a98a",
+      "source_root": "extension/apps/finance-portal",
+      "file_count": 23,
+      "sha256": "0da9554417789484086baea2c173e4853740d2aa34ec7ab19f44f76c08d064c5"
+    },
+    "applied_route": "/statements",
+    "applied_canonical_state": "FP-S006"
+  }
+}

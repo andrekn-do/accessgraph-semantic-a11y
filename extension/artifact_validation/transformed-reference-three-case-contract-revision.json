@@ -1,0 +1,35 @@
+{
+  "schema_version": "artifact-contract-revision-v1",
+  "case_id": "cp-sem-014",
+  "review_status": "independently-reviewed",
+  "original_contract": "contracts/pilot-reviewed/cp-sem-014.json",
+  "original_sha256": "c6ba2b08844d3486595be2f24a1823cae7c0f1f12f0008dbe24f76b0aaabc3ca",
+  "active_contract": "contracts/transformed-reference-reviewed/cp-sem-014.json",
+  "active_sha256": "4357f7d5d6b625abcafc365681b1d2e14e1cfdfb7ca1d77b6b3a1109535f56a5",
+  "revised_contract": "contracts/transformed-reference-reviewed/cp-sem-014.json",
+  "revised_sha256": "4357f7d5d6b625abcafc365681b1d2e14e1cfdfb7ca1d77b6b3a1109535f56a5",
+  "changes": [
+    "Removed only draft_review.independent_clean_reference because the authoritative strategy is now transformed_clean_reference."
+  ],
+  "expectation_changes": false,
+  "justification": "This proposed metadata-only revision would be needed only if transformed_clean_reference receives formal independent authorization. The original reviewed contract remains the sole active contract; this pending revision changes no effect, target, state, transition, DOM expectation, or AX expectation.",
+  "production_selection": "independently-reviewed-revision",
+  "source_review_status": "independently-reviewed",
+  "source_review_marker": "ACCESSGRAPH_EXTENSION_CP_SEM_014_REVISION_REVIEW_READY",
+  "independent_review_verdict": "REVISION_APPROVED_FOR_ACTIVATION",
+  "review_history": [
+    {
+      "review_status": "pending-independent-review",
+      "contract": "contracts/transformed-reference-review-pending/cp-sem-014.json",
+      "sha256": "4357f7d5d6b625abcafc365681b1d2e14e1cfdfb7ca1d77b6b3a1109535f56a5",
+      "review_marker": "ACCESSGRAPH_EXTENSION_FOUR_TRANSFORMED_PROPOSALS_REVIEW_PENDING"
+    },
+    {
+      "review_status": "independently-reviewed",
+      "contract": "contracts/transformed-reference-reviewed/cp-sem-014.json",
+      "sha256": "4357f7d5d6b625abcafc365681b1d2e14e1cfdfb7ca1d77b6b3a1109535f56a5",
+      "review_marker": "ACCESSGRAPH_EXTENSION_CP_SEM_014_REVISION_REVIEW_READY",
+      "verdict": "REVISION_APPROVED_FOR_ACTIVATION"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "schema_version": "clean-graph-reference-capture-v1",
+  "reference_id": "finance-page-2",
+  "case_id": "fp-sem-028",
+  "application": "finance-portal",
+  "profile": "finance-portal-clean",
+  "source": {
+    "focused_state": "transactions",
+    "route": "/transactions",
+    "canonical_state": "FP-S002"
+  },
+  "destination": {
+    "focused_state": "transactions-destination",
+    "route": "/transactions",
+    "canonical_state": "FP-S002"
+  },
+  "trigger": {
+    "data_testid": "pagination-page-2",
+    "href": "/transactions?account=everyday&page=2",
+    "text": "Page 2",
+    "action_text": "activate Page 2"
+  },
+  "seeded_mutations_activated": false
+}

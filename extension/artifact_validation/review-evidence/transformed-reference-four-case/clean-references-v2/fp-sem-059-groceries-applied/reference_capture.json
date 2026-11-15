@@ -1,0 +1,24 @@
+{
+  "schema_version": "clean-graph-reference-capture-v1",
+  "reference_id": "proposal-fp-sem-059-groceries-applied",
+  "case_id": "fp-sem-059",
+  "application": "finance-portal",
+  "profile": "finance-portal-clean",
+  "source": {
+    "focused_state": "transactions-groceries-draft",
+    "route": "/transactions",
+    "canonical_state": "FP-S002"
+  },
+  "destination": {
+    "focused_state": "transactions-groceries-applied",
+    "route": "/transactions",
+    "canonical_state": "FP-S002",
+    "url": "/transactions?account=everyday"
+  },
+  "trigger": {
+    "data_testid": "apply-filters",
+    "text": "Apply filters",
+    "action_text": "activate Apply filters"
+  },
+  "seeded_mutations_activated": false
+}

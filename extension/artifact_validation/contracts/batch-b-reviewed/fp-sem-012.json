@@ -1,0 +1,129 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "fp-sem-012",
+  "application": "finance-portal",
+  "profile": "finance-portal-fp-sem-012",
+  "effects": [
+    {
+      "seed_id": "fp-sem-012",
+      "subject_id": "finance.accounts.viewYearly",
+      "property": "resultView",
+      "value": "monthly"
+    }
+  ],
+  "mutation_targets": [
+    "spending-chart-caption",
+    "spending-chart-image",
+    "spending-legend"
+  ],
+  "states": [
+    {
+      "label": "accounts-yearly-view",
+      "clean_state": "state_0000",
+      "seeded_state": "state_0000",
+      "expected_route": "/accounts",
+      "expected_canonical_state": "FP-S001",
+      "dom_differences": [
+        {
+          "path": "testid:spending-chart-caption>#text[0]",
+          "kind": "text",
+          "field": "value",
+          "clean": "This year",
+          "seeded": "This month"
+        },
+        {
+          "path": "testid:spending-chart-image",
+          "kind": "attribute",
+          "field": "alt",
+          "clean": "Spending by category this year; Groceries is the largest share at 35 percent.",
+          "seeded": "Spending by category; Groceries is the largest share at 40 percent."
+        },
+        {
+          "path": "testid:spending-chart-image",
+          "kind": "attribute",
+          "field": "src",
+          "clean": "/images/spending-year.svg",
+          "seeded": "/images/spending-month.svg"
+        },
+        {
+          "path": "testid:spending-legend>li[0]>#text[0]",
+          "kind": "text",
+          "field": "value",
+          "clean": "Groceries: 35 percent",
+          "seeded": "Groceries: 40 percent"
+        },
+        {
+          "path": "testid:spending-legend>li[2]>#text[0]",
+          "kind": "text",
+          "field": "value",
+          "clean": "Travel: 20 percent",
+          "seeded": "Eating out: 15 percent"
+        },
+        {
+          "path": "testid:spending-legend>li[4]>#text[0]",
+          "kind": "text",
+          "field": "value",
+          "clean": "Eating out: 10 percent",
+          "seeded": "Travel: 10 percent"
+        }
+      ],
+      "ax_replacements": [
+        {
+          "clean": "    - figure \"This year\":",
+          "seeded": "    - figure \"This month\":"
+        },
+        {
+          "clean": "      - img \"Spending by category this year; Groceries is the largest share at 35 percent.\"",
+          "seeded": "      - img \"Spending by category; Groceries is the largest share at 40 percent.\""
+        },
+        {
+          "clean": "      - text: This year",
+          "seeded": "      - text: This month"
+        },
+        {
+          "clean": "        - listitem: \"Groceries: 35 percent\"",
+          "seeded": "        - listitem: \"Groceries: 40 percent\""
+        },
+        {
+          "clean": "        - listitem: \"Travel: 20 percent\"",
+          "seeded": "        - listitem: \"Eating out: 15 percent\""
+        },
+        {
+          "clean": "        - listitem: \"Eating out: 10 percent\"",
+          "seeded": "        - listitem: \"Travel: 10 percent\""
+        }
+      ]
+    }
+  ],
+  "transition": null,
+  "draft_review": {
+    "status": "review-pending",
+    "derived_from": {
+      "authoritative_profile": "finance-portal-fp-sem-012",
+      "clean_run": ".validation-artifacts\\pytest\\test_fp_sem_012_only_seeded_vi0\\clean",
+      "clean_state": "state_0000"
+    },
+    "seeded_artifact_consulted": false,
+    "ax_review_required": false,
+    "unsupported_effects": [],
+    "expected_changes_derived_before_seeded_comparison": true,
+    "unresolved_expectations": [],
+    "manual_decisions": [
+      "Expected transformations were derived from the authoritative seed/effect, runtime consumer, focused test design, and clean DOM/AX evidence before seeded comparison."
+    ],
+    "post_validation_revision": {
+      "reason": "Represent all monthly-result AX consequences and complete the DOM expectation from the authoritative monthly result data.",
+      "expectation_semantics_changed": false,
+      "seeded_values_copied": false,
+      "basis": "Authoritative effect, runtime consumer, focused test design, and preserved clean evidence; the first validator report exposed representation incompleteness.",
+      "initial_sha256": "01e472ab5d8504564a66da74d5fea71193242347a21cb006bd26f68f27c58468",
+      "initial_contract_copy": ".validation-artifacts/batch-b-initial-contracts/fp-sem-012.json"
+    },
+    "multi_target_revision": {
+      "reason": "Declare the exact caption, chart image, and legend boundaries changed by the approved resultView effect.",
+      "expectation_semantics_changed": false,
+      "seeded_values_copied": false,
+      "basis": "Approved effect value, runtime view-selection logic, preserved clean DOM/AX evidence, and independently reviewed multi-target provenance design."
+    }
+  }
+}

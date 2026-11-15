@@ -1,0 +1,24 @@
+{
+  "schema_version": "clean-graph-reference-capture-v1",
+  "reference_id": "proposal-fp-sem-058-sms-confirmation",
+  "case_id": "fp-sem-058",
+  "application": "finance-portal",
+  "profile": "finance-portal-clean",
+  "source": {
+    "focused_state": "profile-sms-source",
+    "route": "/profile",
+    "canonical_state": "FP-S007"
+  },
+  "destination": {
+    "focused_state": "profile-sms-confirmation",
+    "route": "/profile",
+    "canonical_state": "FP-S007",
+    "url": "/profile"
+  },
+  "trigger": {
+    "data_testid": "send-code-sms",
+    "text": "Send code by SMS",
+    "action_text": "activate Send code by SMS"
+  },
+  "seeded_mutations_activated": false
+}

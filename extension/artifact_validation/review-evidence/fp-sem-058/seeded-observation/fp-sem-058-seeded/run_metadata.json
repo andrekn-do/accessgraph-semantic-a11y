@@ -1,0 +1,32 @@
+{
+  "schema_version": "1",
+  "generated_at_utc": "2026-11-12T11:46:34.949653+00:00",
+  "run_id": "seeded",
+  "run_dir": "D:\\Thesis\\worktrees\\accessgraph-extension-validation\\.validation-artifacts\\pytest-group5\\test_fp_sem_058_only_observed_0\\seeded",
+  "generator": "focused_scripted_state_normalizer",
+  "acquisition_method": "focused_scripted",
+  "app_name": "finance-portal",
+  "benchmark_name": "finance-portal-profile-finance-portal-fp-sem-058",
+  "source_script": "extension/tests/finance_portal",
+  "source_assertion_run_dir": null,
+  "ordinary_crawler_policy_changed": false,
+  "semantic_judgments_included": false,
+  "state_count": 2,
+  "transition_count": 1,
+  "states": [
+    {
+      "state_id": "state_0000",
+      "benchmark_state_id": "FP-S007",
+      "focused_state_name": "profile",
+      "route": "/profile",
+      "parent_state_id": null
+    },
+    {
+      "state_id": "state_0001",
+      "benchmark_state_id": "FP-S007",
+      "focused_state_name": "profile-destination",
+      "route": "/profile",
+      "parent_state_id": "state_0000"
+    }
+  ]
+}

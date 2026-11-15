@@ -1,0 +1,24 @@
+{
+  "schema_version": "clean-graph-reference-capture-v1",
+  "reference_id": "course-cp-sem-070-seeded-lesson-2",
+  "case_id": "cp-sem-070",
+  "application": "course-portal",
+  "profile": "course-portal-clean",
+  "source": {
+    "focused_state": "course-cp-sem-070-seeded-lesson-2-source",
+    "route": "/course/data-analysis/lesson-1",
+    "canonical_state": "CP-S004"
+  },
+  "destination": {
+    "focused_state": "course-cp-sem-070-seeded-lesson-2-destination",
+    "route": "/course/data-analysis/lesson-2",
+    "canonical_state": "CP-S005",
+    "url": "/course/data-analysis/lesson-2"
+  },
+  "trigger": {
+    "data_testid": "outline-item-2",
+    "text": "Lesson 2: Mean and median",
+    "action_text": "activate Lesson 2: Mean and median"
+  },
+  "seeded_mutations_activated": false
+}

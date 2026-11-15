@@ -1,0 +1,25 @@
+{
+  "schema_version": "clean-graph-reference-capture-v1",
+  "reference_id": "finance-fp-sem-057-seeded-accounts",
+  "case_id": "fp-sem-057",
+  "application": "finance-portal",
+  "profile": "finance-portal-clean",
+  "source": {
+    "focused_state": "help-clean-accounts-source",
+    "route": "/help",
+    "canonical_state": "FP-S008"
+  },
+  "destination": {
+    "focused_state": "result",
+    "route": "/accounts",
+    "canonical_state": "FP-S001",
+    "url": "/accounts"
+  },
+  "trigger": {
+    "data_testid": "nav-accounts",
+    "href": "/accounts",
+    "text": "Accounts",
+    "action_text": "activate Accounts in primary navigation"
+  },
+  "seeded_mutations_activated": false
+}

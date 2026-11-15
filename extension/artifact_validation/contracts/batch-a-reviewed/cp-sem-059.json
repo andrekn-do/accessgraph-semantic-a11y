@@ -1,0 +1,58 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "cp-sem-059",
+  "application": "course-portal",
+  "profile": "course-portal-cp-sem-059",
+  "effects": [
+    {
+      "seed_id": "cp-sem-059",
+      "subject_id": "course.grades.sessionsHeading",
+      "property": "text",
+      "value": "Assignment deadlines"
+    }
+  ],
+  "mutation_targets": [
+    "sessions-heading"
+  ],
+  "states": [
+    {
+      "label": "grades",
+      "clean_state": "state_0000",
+      "seeded_state": "state_0000",
+      "expected_route": "/grades",
+      "expected_canonical_state": "CP-S009",
+      "dom_differences": [
+        {
+          "path": "testid:sessions-heading>#text[0]",
+          "kind": "text",
+          "field": "value",
+          "clean": "Live sessions",
+          "seeded": "Assignment deadlines"
+        }
+      ],
+      "ax_replacements": [
+        {
+          "clean": "  - region \"Live sessions\":\n    - heading \"Live sessions\" [level=2]",
+          "seeded": "  - region \"Assignment deadlines\":\n    - heading \"Assignment deadlines\" [level=2]"
+        }
+      ]
+    }
+  ],
+  "transition": null,
+  "draft_review": {
+    "status": "review-pending",
+    "derived_from": {
+      "authoritative_profile": "course-portal-cp-sem-059",
+      "clean_run": ".validation-artifacts\\pytest-course-state-full\\test_cp_sem_059_clean_and_seed0\\clean",
+      "clean_state": "state_0000"
+    },
+    "seeded_artifact_consulted": false,
+    "ax_review_required": true,
+    "unsupported_effects": [],
+    "expected_changes_derived_before_seeded_comparison": true,
+    "unresolved_expectations": [],
+    "manual_decisions": [
+      "Exact AX replacements were derived from clean AX and authoritative effect semantics."
+    ]
+  }
+}

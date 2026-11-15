@@ -1,0 +1,14 @@
+{
+  "schema_version": "artifact-isolation-manifest-v1",
+  "description": "The independently reviewed Batch C Group 5 Finance account-dialog contract.",
+  "cases": [
+    {
+      "case_id": "fp-sem-062",
+      "contract": "contracts/batch-c-group-5-reviewed/fp-sem-062.json",
+      "clean_run": "pytest-group5/test_fp_sem_062_only_observed_0/clean",
+      "seeded_run": "pytest-group5/test_fp_sem_062_only_observed_0/seeded",
+      "graph_reference": "finance-fp-sem-062-seeded-close",
+      "destination_references": {"clean": "finance-fp-sem-062-clean-rename", "seeded": "finance-fp-sem-062-seeded-close"}
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "cp-sem-038",
+  "application": "course-portal",
+  "profile": "course-portal-cp-sem-038",
+  "effects": [
+    {
+      "seed_id": "cp-sem-038",
+      "subject_id": "course.catalog.carouselPrevious",
+      "property": "accessibleName",
+      "value": "Next slide"
+    },
+    {
+      "seed_id": "cp-sem-038",
+      "subject_id": "course.catalog.carouselNext",
+      "property": "accessibleName",
+      "value": "Previous slide"
+    }
+  ],
+  "mutation_targets": [
+    "carousel-next",
+    "carousel-previous"
+  ],
+  "states": [
+    {
+      "label": "catalog",
+      "clean_state": "state_0000",
+      "seeded_state": "state_0000",
+      "expected_route": "/catalog",
+      "expected_canonical_state": "CP-S001",
+      "dom_differences": [
+        {
+          "path": "testid:carousel-previous",
+          "kind": "attribute",
+          "field": "aria-label",
+          "clean": "Previous slide",
+          "seeded": "Next slide"
+        },
+        {
+          "path": "testid:carousel-next",
+          "kind": "attribute",
+          "field": "aria-label",
+          "clean": "Next slide",
+          "seeded": "Previous slide"
+        }
+      ],
+      "ax_replacements": [
+        {
+          "clean": "    - button \"Previous slide\"\n    - tablist \"Featured course slides\":\n      - 'tab \"Slide 1 of 3: Data Analysis Basics\" [selected]': \"1\"\n      - 'tab \"Slide 2 of 3: Visual Design Foundations\"': \"2\"\n      - 'tab \"Slide 3 of 3: Statistics for Research\"': \"3\"\n    - button \"Next slide\"",
+          "seeded": "    - button \"Next slide\"\n    - tablist \"Featured course slides\":\n      - 'tab \"Slide 1 of 3: Data Analysis Basics\" [selected]': \"1\"\n      - 'tab \"Slide 2 of 3: Visual Design Foundations\"': \"2\"\n      - 'tab \"Slide 3 of 3: Statistics for Research\"': \"3\"\n    - button \"Previous slide\""
+        }
+      ]
+    }
+  ],
+  "transition": null,
+  "draft_review": {
+    "status": "review-pending",
+    "derived_from": {
+      "authoritative_profile": "course-portal-cp-sem-038",
+      "clean_run": ".validation-artifacts\\pytest-course-state-full\\test_cp_sem_038_clean_and_seed0\\clean",
+      "clean_state": "state_0000"
+    },
+    "seeded_artifact_consulted": false,
+    "ax_review_required": true,
+    "unsupported_effects": [],
+    "expected_changes_derived_before_seeded_comparison": true,
+    "unresolved_expectations": [],
+    "manual_decisions": [
+      "The two authoritative accessible-name swaps are represented as one exact clean AX block so sequential replacement cannot create false ambiguity."
+    ],
+    "post_validation_revision": {
+      "reason": "The initial validator run reported replacement ambiguity after the first of two correct swapped-name replacements created a duplicate fragment.",
+      "expectation_semantics_changed": false,
+      "seeded_values_copied": false,
+      "basis": "Authoritative effects plus the pre-existing clean AX block.",
+      "initial_sha256": "855afe159e7a260081aa18a9d25c14694a0de8a393002f43db4bf56ffcda7d01",
+      "initial_contract_copy": ".validation-artifacts/batch-a-reports/cp-sem-038-initial-contract.json"
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "schema_version": "transformed-clean-reference-mechanical-results-v1",
+  "validation_date": "2026-11-13",
+  "review_status": "pending-independent-review",
+  "official_current_policy": false,
+  "manifest": "transformed-reference-three-case-manifest.json",
+  "approval": "transformed-reference-three-case-approval.json",
+  "proposed_approval_record_sha256": "92fb53ee36e62c78306d25e92228e96eeb13f99049e25a3ddabbd248070ff8a3",
+  "status_counts": {"PASS": 3, "FAIL": 0, "INSUFFICIENT_EVIDENCE": 0},
+  "cases": [
+    {
+      "case_id": "cp-sem-014",
+      "status": "PASS",
+      "clean_reference": "course-newest-first",
+      "clean_capture_sha256": "dd7f4d1fd1ecb912561096810391504045be9d3429cea98ac446d2cc14992e9b",
+      "transformation_id": "proposal-cp-sem-014-sorted-newest-label",
+      "derived_dom_sha256": "aa31097b36e5e8b0edf533f82c70c4e1ee6a26e27b7c84b2bbd40f726fb019fb",
+      "derived_ax_sha256": "cc2653f51ce830b3112c1454fef26ee5354ff3e568ddd721be179622f3daf3f4",
+      "derived_reference_digest": "dc6d154c00afd3c948b09c1953d57770a3f51baa8b368e2c4a8e72cc1ccbdbcd",
+      "validation_report_sha256": "407ff171ecc3fbb0312df9f52f8650d7ee12d707584e6072fd62a72edaaee8cb"
+    },
+    {
+      "case_id": "cp-sem-067",
+      "status": "PASS",
+      "clean_reference": "course-cp-sem-067-clean-expanded",
+      "clean_capture_sha256": "b89b175b9d3cad0302126c906026bf3d8ea3ef4189c0a9efc8120ad0cf62b5ab",
+      "transformation_id": "proposal-cp-sem-067-collapse-status",
+      "derived_dom_sha256": "58544bb94609a2e782a19a7ade5d0363a99f66d0f4cfb8ca755afee9e7d4e3a0",
+      "derived_ax_sha256": "65aa8e2d5db8c2519ff62d10d4bd7f2433186ea906e1a5d57c7123e6d73e5f2b",
+      "derived_reference_digest": "ef75b7cda526b9481791e8d94934efbcdb3bbb5efb9ed5e5fc9d6d40bcbc2a21",
+      "validation_report_sha256": "ef0b7700bdc4deadca63b9fd46dfbf0c6cbcd07919651fd928eafba2ea2090c0"
+    },
+    {
+      "case_id": "fp-sem-059",
+      "status": "PASS",
+      "clean_reference": "finance-fp-sem-059-clean-reset",
+      "clean_capture_sha256": "a9f90391a1cc25c8c421521b648b6312bd4463062b8aefa40908ecca8fed3cb1",
+      "transformation_id": "proposal-fp-sem-059-reset-status",
+      "derived_dom_sha256": "f63223af007209c00f561c94f26566bd126021531114295813d00a3624a7f078",
+      "derived_ax_sha256": "590fa2418107a1068b695b18be8a543bb63f682fc9c7b840a007d008eeb38cbc",
+      "derived_reference_digest": "56c62714f0e4ec2abfef3a6da9751eef860a58f09e84463b02d4e6769fc0ca06",
+      "validation_report_sha256": "2fb9cc7d5150011d9e71fcafca6ba0b1a03d2b198c58cea291982723ed088f35"
+    }
+  ],
+  "remaining_insufficient_evidence": ["fp-sem-058", "cp-sem-066", "fp-sem-029", "fp-sem-061", "fp-sem-063"]
+}

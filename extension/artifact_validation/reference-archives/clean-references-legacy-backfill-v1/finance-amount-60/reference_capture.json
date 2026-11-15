@@ -1,0 +1,23 @@
+{
+  "schema_version": "clean-graph-reference-capture-v1",
+  "reference_id": "finance-amount-60",
+  "case_id": "fp-sem-030",
+  "application": "finance-portal",
+  "profile": "finance-portal-clean",
+  "source": {
+    "focused_state": "transfer-amount-50-reference-source",
+    "route": "/transfer",
+    "canonical_state": "FP-S003"
+  },
+  "destination": {
+    "focused_state": "transfer-amount-60-reference",
+    "route": "/transfer",
+    "canonical_state": "FP-S003"
+  },
+  "trigger": {
+    "data_testid": "increase-amount",
+    "text": "Increase amount by 10 euros",
+    "action_text": "increase amount"
+  },
+  "seeded_mutations_activated": false
+}

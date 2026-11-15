@@ -1,0 +1,68 @@
+{
+  "schema_version": "graph-validation-requirements-v1",
+  "cases": [
+    {
+      "case_id": "cp-sem-014",
+      "application": "course-portal",
+      "destination_relation": "different",
+      "strategy": "transformed_clean_reference",
+      "source": {
+        "clean_state": "catalog-sort-open",
+        "seeded_state": "catalog-sort-open",
+        "route": "/catalog",
+        "canonical_state": "CP-S001"
+      },
+      "clean_destination": {
+        "state": "catalog-sorted",
+        "route": "/catalog",
+        "canonical_state": "CP-S001",
+        "trigger": {"data_testid": "sort-option-newest", "text": "Newest first"}
+      },
+      "seeded_destination": {
+        "state": "catalog-sorted",
+        "route": "/catalog",
+        "canonical_state": "CP-S001",
+        "trigger": {"data_testid": "sort-option-newest", "text": "Newest first"}
+      },
+      "inventory_membership": "contracted",
+      "destination_references": {"clean": "course-newest-first", "seeded": "proposal-cp-sem-014-sorted-newest-label"},
+      "transformed_references": {"seeded": "proposal-cp-sem-014-sorted-newest-label"},
+      "transformed_approval": {
+        "approval_id": "accessgraph-extension-three-transformed-references-2026-11-13",
+        "approval_record_sha256": "92fb53ee36e62c78306d25e92228e96eeb13f99049e25a3ddabbd248070ff8a3"
+      }
+    },
+    {
+      "case_id": "cp-sem-067",
+      "application": "course-portal",
+      "destination_relation": "different",
+      "strategy": "transformed_clean_reference",
+      "source": {"clean_state": "source", "seeded_state": "source", "route": "/course/data-analysis/lesson-1", "canonical_state": "CP-S004"},
+      "clean_destination": {"state": "result", "route": "/course/data-analysis/lesson-1", "canonical_state": "CP-S004", "url": "/course/data-analysis/lesson-1", "trigger": {"data_testid": "syllabus-expand-all", "text": "Expand all", "accessible_name": "Expand all"}},
+      "seeded_destination": {"state": "result", "route": "/course/data-analysis/lesson-1", "canonical_state": "CP-S004", "url": "/course/data-analysis/lesson-1", "trigger": {"data_testid": "syllabus-expand-all", "text": "Expand all", "accessible_name": "Expand all"}},
+      "inventory_membership": "contracted",
+      "destination_references": {"clean": "course-cp-sem-067-clean-expanded", "seeded": "proposal-cp-sem-067-collapse-status"},
+      "transformed_references": {"seeded": "proposal-cp-sem-067-collapse-status"},
+      "transformed_approval": {
+        "approval_id": "accessgraph-extension-three-transformed-references-2026-11-13",
+        "approval_record_sha256": "92fb53ee36e62c78306d25e92228e96eeb13f99049e25a3ddabbd248070ff8a3"
+      }
+    },
+    {
+      "case_id": "fp-sem-059",
+      "application": "finance-portal",
+      "destination_relation": "different",
+      "strategy": "transformed_clean_reference",
+      "source": {"clean_state": "transactions-filtered", "seeded_state": "transactions-filtered", "route": "/transactions", "canonical_state": "FP-S002"},
+      "clean_destination": {"state": "transactions-filtered-destination", "route": "/transactions", "canonical_state": "FP-S002", "url": "/transactions?account=everyday", "trigger": {"data_testid": "reset-filters", "text": "Reset filters", "accessible_name": "Reset filters"}},
+      "seeded_destination": {"state": "transactions-filtered-destination", "route": "/transactions", "canonical_state": "FP-S002", "url": "/transactions?account=everyday", "trigger": {"data_testid": "reset-filters", "text": "Reset filters", "accessible_name": "Reset filters"}},
+      "inventory_membership": "contracted",
+      "destination_references": {"clean": "finance-fp-sem-059-clean-reset", "seeded": "proposal-fp-sem-059-reset-status"},
+      "transformed_references": {"seeded": "proposal-fp-sem-059-reset-status"},
+      "transformed_approval": {
+        "approval_id": "accessgraph-extension-three-transformed-references-2026-11-13",
+        "approval_record_sha256": "92fb53ee36e62c78306d25e92228e96eeb13f99049e25a3ddabbd248070ff8a3"
+      }
+    }
+  ]
+}

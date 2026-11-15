@@ -1,0 +1,30 @@
+{
+  "schema_version": "artifact-contract-review-v1",
+  "cohort": "batch-c-group-4-reviewed",
+  "verdict": "PASS",
+  "source_review_verdict": "PASS_WITH_EXCEPTIONS",
+  "findings": [],
+  "contract_count": 3,
+  "contract_directory": "contracts/batch-c-group-4-reviewed",
+  "manifest": "batch-c-group-4-reviewed-manifest.json",
+  "expected_cohort": "cohorts/batch-c-group-4-reviewed.json",
+  "reviewed_results": "batch-c-group-4-reviewed-results.json",
+  "full_batch_manifest": "batch-c-group-4-manifest.json",
+  "full_batch_results": "batch-c-group-4-results.json",
+  "insufficient_manifest": "batch-c-group-4-insufficient-manifest.json",
+  "insufficient_cohort": "cohorts/batch-c-group-4-insufficient.json",
+  "insufficient_results": "batch-c-group-4-insufficient-results.json",
+  "clean_first_provenance": "batch-c-group-4-draft-provenance.json",
+  "review_completed_on": "2026-11-12",
+  "validation_policy": "exact destination DOM/AX isolation against independent clean references",
+  "completion_marker": "ACCESSGRAPH_EXTENSION_BATCH_C_GROUP_4_REVIEW_READY",
+  "reviewed_contracts": [
+    {"case_id": "cp-sem-068", "sha256": "731a4b9ec7965f33265c5b858524e1e30d2c293bc198914f238cb799e2c205ad"},
+    {"case_id": "cp-sem-071", "sha256": "6afe3729745ff239663e1df64f86c42e12c00761257d132797860e2d84f75cc2"},
+    {"case_id": "cp-sem-072", "sha256": "6ff75c167040c2a9333a88b97b6d5e3d258a8d05f5bf89644c49dce44499c12c"}
+  ],
+  "exceptions": [
+    {"case_id": "cp-sem-066", "status": "INSUFFICIENT_EVIDENCE", "contract": "contracts/batch-c-group-4-review-pending/cp-sem-066.json"},
+    {"case_id": "cp-sem-067", "status": "INSUFFICIENT_EVIDENCE", "contract": "contracts/batch-c-group-4-review-pending/cp-sem-067.json"}
+  ]
+}

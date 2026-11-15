@@ -1,0 +1,25 @@
+{
+  "schema_version": "clean-graph-reference-capture-v1",
+  "reference_id": "finance-fp-sem-055-clean-statements",
+  "case_id": "fp-sem-055",
+  "application": "finance-portal",
+  "profile": "finance-portal-clean",
+  "source": {
+    "focused_state": "accounts-clean-statements-source",
+    "route": "/accounts",
+    "canonical_state": "FP-S001"
+  },
+  "destination": {
+    "focused_state": "result",
+    "route": "/statements",
+    "canonical_state": "FP-S006",
+    "url": "/statements"
+  },
+  "trigger": {
+    "data_testid": "sections-statements",
+    "href": "/statements",
+    "text": "Statements",
+    "action_text": "activate Statements in Account sections"
+  },
+  "seeded_mutations_activated": false
+}

@@ -88,6 +88,50 @@ def test_scores_seeded_case_from_temp_registry(tmp_path):
   assert seed_result["matched_candidates"][0]["candidate_id"] == "cand_button"
 
 
+def test_registry_route_state_map_is_enforced_by_production_scoring(tmp_path):
+  run_dir = _write_run(tmp_path)
+  _write_candidate_records(
+    run_dir,
+    [
+      {
+        "candidate_id": "cand_button",
+        "candidate_type": "button-label-mismatch",
+        "state_id": "state_0000",
+        "state_context": {"url": "https://example.test/checkout/review", "route": "/checkout/review"},
+        "evidence": {
+          "primary": {
+            "button": {
+              "element_id": "e_button",
+              "selector": "button#place-order",
+              "text": "Place order",
+              "accessible_name": "Place order",
+            }
+          }
+        },
+      }
+    ],
+  )
+
+  def score_with_state_id(state_id: str, score_run_id: str):
+    registry = json.loads(_write_registry(tmp_path).read_text(encoding="utf-8"))
+    del registry["variants"][0]["expected_state"]["benchmark_state_ids"]
+    registry["benchmark_state_ids_by_route"] = {"/checkout/review": state_id}
+    registry_path = tmp_path / f"{score_run_id}-registry.json"
+    registry_path.write_text(json.dumps(registry), encoding="utf-8")
+    return score_seeded_experiment(
+      SeededScorerOptions(
+        run_dir=run_dir,
+        config_id="checkout-pilot",
+        registry_path=registry_path,
+        score_run_id=score_run_id,
+      ),
+      generated_at=datetime(2026, 11, 9, tzinfo=timezone.utc),
+    )
+
+  assert score_with_state_id("CO-S004", "mapped_state_match").summary["counts"]["recovered_seeds"] == 1
+  assert score_with_state_id("CO-S999", "mapped_state_mismatch").summary["counts"]["recovered_seeds"] == 0
+
+
 def test_legacy_single_expected_evidence_non_match_does_not_recover(tmp_path):
   run_dir = _write_run(tmp_path)
   registry_path = _write_registry(tmp_path)

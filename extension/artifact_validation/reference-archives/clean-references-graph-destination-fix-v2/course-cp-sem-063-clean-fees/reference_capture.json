@@ -1,0 +1,25 @@
+{
+  "schema_version": "clean-graph-reference-capture-v1",
+  "reference_id": "course-cp-sem-063-clean-fees",
+  "case_id": "cp-sem-063",
+  "application": "course-portal",
+  "profile": "course-portal-clean",
+  "source": {
+    "focused_state": "course-cp-sem-063-clean-fees-source",
+    "route": "/course/data-analysis",
+    "canonical_state": "CP-S003"
+  },
+  "destination": {
+    "focused_state": "course-cp-sem-063-clean-fees-destination",
+    "route": "/course/data-analysis",
+    "canonical_state": "CP-S003",
+    "url": "/course/data-analysis#fees"
+  },
+  "trigger": {
+    "data_testid": "jump-to-fees",
+    "href": "#fees",
+    "text": "Jump to fees",
+    "action_text": "activate Jump to fees"
+  },
+  "seeded_mutations_activated": false
+}

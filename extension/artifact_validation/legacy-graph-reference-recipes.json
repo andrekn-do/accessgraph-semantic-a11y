@@ -1,0 +1,1237 @@
+{
+  "schema_version": "clean-graph-reference-recipes-v1",
+  "description": "Exact destination references for the reviewed legacy graph backfill; separate from historical recipes.",
+  "recipes": [
+    {
+      "reference_id": "course-newest-first",
+      "case_id": "cp-sem-014",
+      "application": "course-portal",
+      "clean_profile": "course-portal-clean",
+      "contract": "contracts/pilot-reviewed/cp-sem-014.json",
+      "contract_invariant": "clean",
+      "source_invariant": {
+        "dom_facts": [
+          {
+            "path": "testid:route-catalog>h1[0]>#text[0]",
+            "field": "text",
+            "value": "Course catalogue"
+          }
+        ],
+        "ax_fragments": [
+          "  - heading \"Course catalogue\" [level=1]"
+        ]
+      },
+      "reference_invariant": {
+        "dom_facts": [
+          {
+            "path": "testid:route-catalog>section[1]>div[0]>p[0]>#text[0]",
+            "field": "text",
+            "value": "Sorted by: Newest first"
+          },
+          {
+            "path": "testid:course-card-spanish",
+            "field": "parent",
+            "value": "testid:route-catalog>section[1]>ul[0]>li[0]"
+          }
+        ],
+        "ax_fragments": [
+          "    - paragraph: \"Sorted by: Newest first\"",
+          "          - heading \"Español conversacional A1\" [level=3]"
+        ]
+      },
+      "contract_binding": {
+        "dom_fact_paths": [
+          "testid:route-catalog>section[1]>div[0]>p[0]>#text[0]"
+        ],
+        "ax_fragments": [
+          "    - paragraph: \"Sorted by: Newest first\""
+        ]
+      },
+      "output_subdir": "course-newest-first",
+      "source": {
+        "runner_state": "catalog",
+        "focused_state": "catalog-sort-open",
+        "route": "/catalog",
+        "canonical_state": "CP-S001",
+        "h1": "Course catalogue",
+        "action_path": [
+          "open catalog",
+          "open Sort courses"
+        ],
+        "pre_actions": [
+          {
+            "type": "click",
+            "data_testid": "sort-menu-button"
+          }
+        ]
+      },
+      "trigger": {
+        "data_testid": "sort-option-newest",
+        "text": "Newest first",
+        "action_text": "activate Newest first"
+      },
+      "destination": {
+        "runner_state": "catalog",
+        "focused_state": "catalog-newest-first",
+        "route": "/catalog",
+        "canonical_state": "CP-S001",
+        "h1": "Course catalogue",
+        "waits": [
+          {
+            "type": "selector_state",
+            "selector": "#sort-menu",
+            "state": "hidden"
+          }
+        ],
+        "dom_assertions": [
+          {
+            "selector": ".sort-summary",
+            "text": "Sorted by: Newest first"
+          },
+          {
+            "selector": ".course-list > li:first-child > [data-testid=\"course-card-spanish\"]",
+            "count": 1
+          }
+        ]
+      },
+      "requires_contract_declaration": false
+    },
+    {
+      "reference_id": "course-newest-label-rating-order",
+      "case_id": "cp-sem-014",
+      "application": "course-portal",
+      "clean_profile": "course-portal-clean",
+      "contract": "contracts/pilot-reviewed/cp-sem-014.json",
+      "contract_invariant": "seeded",
+      "source_invariant": {
+        "dom_facts": [
+          {
+            "path": "testid:route-catalog>h1[0]>#text[0]",
+            "field": "text",
+            "value": "Course catalogue"
+          }
+        ],
+        "ax_fragments": [
+          "  - heading \"Course catalogue\" [level=1]"
+        ]
+      },
+      "reference_invariant": {
+        "dom_facts": [
+          {
+            "path": "testid:route-catalog>section[1]>div[0]>p[0]>#text[0]",
+            "field": "text",
+            "value": "Sorted by: Newest first"
+          },
+          {
+            "path": "testid:course-card-statistics",
+            "field": "parent",
+            "value": "testid:route-catalog>section[1]>ul[0]>li[0]"
+          }
+        ],
+        "ax_fragments": [
+          "    - paragraph: \"Sorted by: Newest first\"",
+          "          - heading \"Statistics for Research\" [level=3]"
+        ]
+      },
+      "contract_binding": {
+        "dom_fact_paths": [
+          "testid:route-catalog>section[1]>div[0]>p[0]>#text[0]"
+        ],
+        "ax_fragments": [
+          "    - paragraph: \"Sorted by: Newest first\""
+        ]
+      },
+      "output_subdir": "course-newest-label-rating-order",
+      "source": {
+        "runner_state": "catalog",
+        "focused_state": "catalog-sort-open",
+        "route": "/catalog",
+        "canonical_state": "CP-S001",
+        "h1": "Course catalogue",
+        "action_path": [
+          "open catalog",
+          "open Sort courses"
+        ],
+        "pre_actions": [
+          {
+            "type": "click",
+            "data_testid": "sort-menu-button"
+          }
+        ]
+      },
+      "trigger": {
+        "data_testid": "sort-option-newest",
+        "text": "Newest first",
+        "action_text": "activate Newest first"
+      },
+      "destination": {
+        "runner_state": "catalog",
+        "focused_state": "catalog-newest-label-rating-order",
+        "route": "/catalog",
+        "canonical_state": "CP-S001",
+        "h1": "Course catalogue",
+        "waits": [
+          {
+            "type": "selector_state",
+            "selector": "#sort-menu",
+            "state": "hidden"
+          }
+        ],
+        "dom_assertions": [
+          {
+            "selector": ".sort-summary",
+            "text": "Sorted by: Newest first"
+          },
+          {
+            "selector": ".course-list > li:first-child > [data-testid=\"course-card-statistics\"]",
+            "count": 1
+          }
+        ]
+      },
+      "requires_contract_declaration": false
+    },
+    {
+      "reference_id": "finance-page-3",
+      "case_id": "fp-sem-028",
+      "application": "finance-portal",
+      "clean_profile": "finance-portal-clean",
+      "contract": "contracts/pilot-reviewed/fp-sem-028.json",
+      "contract_invariant": "clean",
+      "source_invariant": {
+        "dom_facts": [
+          {
+            "path": "testid:route-transactions>div[0]>h1[0]>#text[0]",
+            "field": "text",
+            "value": "Everyday account transactions"
+          }
+        ],
+        "ax_fragments": [
+          "  - heading \"Everyday account transactions\" [level=1]"
+        ]
+      },
+      "reference_invariant": {
+        "dom_facts": [
+          {
+            "path": "testid:transactions-range>#text[0]",
+            "field": "text",
+            "value": "Showing transactions 21 to 30 of 30"
+          },
+          {
+            "path": "testid:pagination-page-3",
+            "field": "attribute:aria-current",
+            "value": "page"
+          }
+        ],
+        "ax_fragments": [
+          "    - table \"Everyday account, completed transactions 21 to 30 of 30\":"
+        ]
+      },
+      "contract_binding": {
+        "dom_fact_paths": [
+          "testid:transactions-range>#text[0]"
+        ],
+        "ax_fragments": [
+          "    - table \"Everyday account, completed transactions 21 to 30 of 30\":"
+        ]
+      },
+      "output_subdir": "finance-page-3",
+      "source": {
+        "runner_state": "transactions",
+        "focused_state": "transactions",
+        "route": "/transactions",
+        "canonical_state": "FP-S002",
+        "h1": "Everyday account transactions",
+        "action_path": [
+          "open transactions"
+        ]
+      },
+      "trigger": {
+        "data_testid": "pagination-page-3",
+        "text": "Page 3",
+        "action_text": "activate Page 3"
+      },
+      "destination": {
+        "runner_state": "transactions",
+        "focused_state": "transactions-page-3-reference",
+        "route": "/transactions",
+        "canonical_state": "FP-S002",
+        "h1": "Everyday account transactions",
+        "waits": [
+          {
+            "type": "url_contains",
+            "value": "page=3"
+          },
+          {
+            "type": "selector_state",
+            "selector": "[data-testid=\"transactions-loading\"]",
+            "state": "detached"
+          }
+        ],
+        "dom_assertions": [
+          {
+            "selector": "[data-testid=\"transactions-range\"]",
+            "text": "Showing transactions 21 to 30 of 30"
+          },
+          {
+            "selector": "[data-testid=\"pagination-page-3\"]",
+            "attribute": "aria-current",
+            "value": "page"
+          }
+        ]
+      },
+      "requires_contract_declaration": false
+    },
+    {
+      "reference_id": "finance-page-2",
+      "case_id": "fp-sem-028",
+      "application": "finance-portal",
+      "clean_profile": "finance-portal-clean",
+      "contract": "contracts/pilot-reviewed/fp-sem-028.json",
+      "contract_invariant": "seeded",
+      "source_invariant": {
+        "dom_facts": [
+          {
+            "path": "testid:route-transactions>div[0]>h1[0]>#text[0]",
+            "field": "text",
+            "value": "Everyday account transactions"
+          }
+        ],
+        "ax_fragments": [
+          "  - heading \"Everyday account transactions\" [level=1]"
+        ]
+      },
+      "reference_invariant": {
+        "dom_facts": [
+          {
+            "path": "testid:transactions-range>#text[0]",
+            "field": "text",
+            "value": "Showing transactions 11 to 20 of 30"
+          },
+          {
+            "path": "testid:pagination-page-2",
+            "field": "attribute:aria-current",
+            "value": "page"
+          }
+        ],
+        "ax_fragments": [
+          "  - heading \"Everyday account transactions\" [level=1]",
+          "    - table \"Everyday account, completed transactions 11 to 20 of 30\":"
+        ]
+      },
+      "contract_binding": {
+        "dom_fact_paths": [
+          "testid:transactions-range>#text[0]",
+          "testid:pagination-page-2"
+        ],
+        "ax_fragments": [
+          "    - table \"Everyday account, completed transactions 11 to 20 of 30\":"
+        ]
+      },
+      "output_subdir": "finance-page-2",
+      "source": {
+        "runner_state": "transactions",
+        "focused_state": "transactions",
+        "route": "/transactions",
+        "canonical_state": "FP-S002",
+        "h1": "Everyday account transactions",
+        "action_path": [
+          "open transactions"
+        ]
+      },
+      "trigger": {
+        "data_testid": "pagination-page-2",
+        "href": "/transactions?account=everyday&page=2",
+        "text": "Page 2",
+        "action_text": "activate Page 2"
+      },
+      "destination": {
+        "runner_state": "transactions",
+        "focused_state": "transactions-destination",
+        "route": "/transactions",
+        "canonical_state": "FP-S002",
+        "h1": "Everyday account transactions",
+        "waits": [
+          {
+            "type": "url_contains",
+            "value": "page=2"
+          },
+          {
+            "type": "selector_state",
+            "selector": "[data-testid=\"transactions-loading\"]",
+            "state": "detached"
+          }
+        ],
+        "dom_assertions": [
+          {
+            "selector": "[data-testid=\"transactions-range\"]",
+            "text": "Showing transactions 11 to 20 of 30"
+          },
+          {
+            "selector": "[data-testid=\"pagination-page-2\"]",
+            "attribute": "aria-current",
+            "value": "page"
+          }
+        ]
+      },
+      "requires_contract_declaration": false
+    },
+    {
+      "reference_id": "course-cp-sem-061-clean-statistics",
+      "case_id": "cp-sem-061",
+      "application": "course-portal",
+      "clean_profile": "course-portal-clean",
+      "contract": "contracts/approved/cp-sem-061.json",
+      "contract_invariant": "clean",
+      "requires_contract_declaration": false,
+      "source_invariant": {
+        "dom_facts": [
+          {
+            "path": "testid:route-catalog>h1[0]>#text[0]",
+            "field": "text",
+            "value": "Course catalogue"
+          }
+        ],
+        "ax_fragments": [
+          "  - heading \"Course catalogue\" [level=1]"
+        ]
+      },
+      "reference_invariant": {
+        "dom_facts": [
+          {
+            "path": "testid:route-course-statistics",
+            "field": "exists",
+            "value": true
+          }
+        ],
+        "ax_fragments": [
+          "  - heading \"Statistics for Research\" [level=1]"
+        ]
+      },
+      "contract_binding": {
+        "dom_fact_paths": [
+          "testid:route-course-statistics"
+        ],
+        "ax_fragments": [
+          "  - heading \"Statistics for Research\" [level=1]"
+        ]
+      },
+      "output_subdir": "course-cp-sem-061-clean-statistics",
+      "source": {
+        "runner_state": "catalog",
+        "focused_state": "catalog-reference-source",
+        "route": "/catalog",
+        "canonical_state": "CP-S001",
+        "h1": "Course catalogue",
+        "action_path": [
+          "open catalog"
+        ]
+      },
+      "trigger": {
+        "data_testid": "course-link-statistics",
+        "text": "View Statistics for Research",
+        "action_text": "open Statistics for Research"
+      },
+      "destination": {
+        "focused_state": "statistics-course-reference",
+        "route": "/course/statistics",
+        "canonical_state": "CP-S006",
+        "h1": "Statistics for Research",
+        "waits": [
+          {
+            "type": "url_contains",
+            "value": "/course/statistics"
+          }
+        ],
+        "dom_assertions": [
+          {
+            "selector": "[data-testid=\"route-course-statistics\"]",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "reference_id": "course-cp-sem-061-seeded-visual-design",
+      "case_id": "cp-sem-061",
+      "application": "course-portal",
+      "clean_profile": "course-portal-clean",
+      "contract": "contracts/approved/cp-sem-061.json",
+      "contract_invariant": "seeded",
+      "requires_contract_declaration": false,
+      "source_invariant": {
+        "dom_facts": [
+          {
+            "path": "testid:route-catalog>h1[0]>#text[0]",
+            "field": "text",
+            "value": "Course catalogue"
+          }
+        ],
+        "ax_fragments": [
+          "  - heading \"Course catalogue\" [level=1]"
+        ]
+      },
+      "reference_invariant": {
+        "dom_facts": [
+          {
+            "path": "testid:route-course-visual-design",
+            "field": "exists",
+            "value": true
+          }
+        ],
+        "ax_fragments": [
+          "  - heading \"Visual Design Foundations\" [level=1]"
+        ]
+      },
+      "contract_binding": {
+        "dom_fact_paths": [
+          "testid:route-course-visual-design"
+        ],
+        "ax_fragments": [
+          "  - heading \"Visual Design Foundations\" [level=1]"
+        ]
+      },
+      "output_subdir": "course-cp-sem-061-seeded-visual-design",
+      "source": {
+        "runner_state": "catalog",
+        "focused_state": "catalog-reference-source",
+        "route": "/catalog",
+        "canonical_state": "CP-S001",
+        "h1": "Course catalogue",
+        "action_path": [
+          "open catalog"
+        ]
+      },
+      "trigger": {
+        "data_testid": "course-link-visual-design",
+        "text": "View Visual Design Foundations",
+        "action_text": "open Visual Design Foundations"
+      },
+      "destination": {
+        "focused_state": "visual-design-course-reference",
+        "route": "/course/visual-design",
+        "canonical_state": null,
+        "h1": "Visual Design Foundations",
+        "waits": [
+          {
+            "type": "url_contains",
+            "value": "/course/visual-design"
+          }
+        ],
+        "dom_assertions": [
+          {
+            "selector": "[data-testid=\"route-course-visual-design\"]",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "reference_id": "finance-fp-sem-027-clean-accounts",
+      "case_id": "fp-sem-027",
+      "application": "finance-portal",
+      "clean_profile": "finance-portal-clean",
+      "contract": "contracts/approved/fp-sem-027.json",
+      "contract_invariant": "clean",
+      "requires_contract_declaration": false,
+      "source_invariant": {
+        "dom_facts": [
+          {
+            "path": "testid:route-transactions>div[0]>h1[0]>#text[0]",
+            "field": "text",
+            "value": "Everyday account transactions"
+          }
+        ],
+        "ax_fragments": [
+          "  - heading \"Everyday account transactions\" [level=1]"
+        ]
+      },
+      "reference_invariant": {
+        "dom_facts": [
+          {
+            "path": "testid:route-accounts",
+            "field": "exists",
+            "value": true
+          }
+        ],
+        "ax_fragments": [
+          "  - heading \"Accounts overview\" [level=1]"
+        ]
+      },
+      "contract_binding": {
+        "dom_fact_paths": [
+          "testid:route-accounts"
+        ],
+        "ax_fragments": [
+          "  - heading \"Accounts overview\" [level=1]"
+        ]
+      },
+      "output_subdir": "finance-fp-sem-027-clean-accounts",
+      "source": {
+        "runner_state": "transactions",
+        "focused_state": "transactions-reference-source",
+        "route": "/transactions",
+        "canonical_state": "FP-S002",
+        "h1": "Everyday account transactions",
+        "action_path": [
+          "open transactions"
+        ]
+      },
+      "trigger": {
+        "data_testid": "breadcrumb-accounts",
+        "text": "Accounts",
+        "action_text": "open Accounts"
+      },
+      "destination": {
+        "focused_state": "accounts-reference",
+        "route": "/accounts",
+        "canonical_state": "FP-S001",
+        "h1": "Accounts overview",
+        "waits": [
+          {
+            "type": "url_contains",
+            "value": "/accounts"
+          }
+        ],
+        "dom_assertions": [
+          {
+            "selector": "[data-testid=\"route-accounts\"]",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "reference_id": "finance-fp-sem-027-seeded-statements",
+      "case_id": "fp-sem-027",
+      "application": "finance-portal",
+      "clean_profile": "finance-portal-clean",
+      "contract": "contracts/approved/fp-sem-027.json",
+      "contract_invariant": "seeded",
+      "requires_contract_declaration": false,
+      "source_invariant": {
+        "dom_facts": [
+          {
+            "path": "testid:route-transactions>div[0]>h1[0]>#text[0]",
+            "field": "text",
+            "value": "Everyday account transactions"
+          }
+        ],
+        "ax_fragments": [
+          "  - heading \"Everyday account transactions\" [level=1]"
+        ]
+      },
+      "reference_invariant": {
+        "dom_facts": [
+          {
+            "path": "testid:route-statements",
+            "field": "exists",
+            "value": true
+          }
+        ],
+        "ax_fragments": [
+          "  - heading \"Statements\" [level=1]"
+        ]
+      },
+      "contract_binding": {
+        "dom_fact_paths": [
+          "testid:route-statements"
+        ],
+        "ax_fragments": [
+          "  - heading \"Statements\" [level=1]"
+        ]
+      },
+      "output_subdir": "finance-fp-sem-027-seeded-statements",
+      "source": {
+        "runner_state": "transactions",
+        "focused_state": "transactions-reference-source",
+        "route": "/transactions",
+        "canonical_state": "FP-S002",
+        "h1": "Everyday account transactions",
+        "action_path": [
+          "open transactions"
+        ]
+      },
+      "trigger": {
+        "data_testid": "nav-statements",
+        "text": "Statements",
+        "action_text": "open Statements"
+      },
+      "destination": {
+        "focused_state": "statements-reference",
+        "route": "/statements",
+        "canonical_state": "FP-S006",
+        "h1": "Statements",
+        "waits": [
+          {
+            "type": "url_contains",
+            "value": "/statements"
+          }
+        ],
+        "dom_assertions": [
+          {
+            "selector": "[data-testid=\"route-statements\"]",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "reference_id": "course-cp-sem-065-clean-catalog",
+      "case_id": "cp-sem-065",
+      "application": "course-portal",
+      "clean_profile": "course-portal-clean",
+      "contract": "contracts/batch-c-group-1-reviewed/cp-sem-065.json",
+      "contract_invariant": "clean",
+      "requires_contract_declaration": false,
+      "source_invariant": {
+        "dom_facts": [
+          {
+            "path": "testid:route-course-data-analysis>h1[0]>#text[0]",
+            "field": "text",
+            "value": "Data Analysis Basics"
+          }
+        ],
+        "ax_fragments": [
+          "  - heading \"Data Analysis Basics\" [level=1]"
+        ]
+      },
+      "reference_invariant": {
+        "dom_facts": [
+          {
+            "path": "testid:route-catalog",
+            "field": "exists",
+            "value": true
+          },
+          {
+            "path": "testid:route-catalog>p[0]>#text[0]",
+            "field": "text",
+            "value": "Browse the courses Halden Academy offers this year."
+          }
+        ],
+        "ax_fragments": [
+          "  - heading \"Course catalogue\" [level=1]\n  - paragraph: Browse the courses Halden Academy offers this year."
+        ]
+      },
+      "contract_binding": {
+        "dom_fact_paths": [
+          "testid:route-catalog"
+        ],
+        "ax_fragments": [
+          "  - heading \"Course catalogue\" [level=1]\n  - paragraph: Browse the courses Halden Academy offers this year."
+        ]
+      },
+      "output_subdir": "course-cp-sem-065-clean-catalog",
+      "source": {
+        "runner_state": "course",
+        "focused_state": "course-reference-source",
+        "route": "/course/data-analysis",
+        "canonical_state": "CP-S003",
+        "h1": "Data Analysis Basics",
+        "action_path": [
+          "open Data Analysis Basics"
+        ]
+      },
+      "trigger": {
+        "data_testid": "home-link",
+        "text": "Halden Academy",
+        "action_text": "open catalogue home"
+      },
+      "destination": {
+        "focused_state": "catalog-home-reference",
+        "route": "/catalog",
+        "canonical_state": "CP-S001",
+        "h1": "Course catalogue",
+        "waits": [
+          {
+            "type": "url_contains",
+            "value": "/catalog"
+          }
+        ],
+        "dom_assertions": [
+          {
+            "selector": "[data-testid=\"route-catalog\"]",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "reference_id": "course-cp-sem-065-seeded-help",
+      "case_id": "cp-sem-065",
+      "application": "course-portal",
+      "clean_profile": "course-portal-clean",
+      "contract": "contracts/batch-c-group-1-reviewed/cp-sem-065.json",
+      "contract_invariant": "seeded",
+      "requires_contract_declaration": false,
+      "source_invariant": {
+        "dom_facts": [
+          {
+            "path": "testid:route-course-data-analysis>h1[0]>#text[0]",
+            "field": "text",
+            "value": "Data Analysis Basics"
+          }
+        ],
+        "ax_fragments": [
+          "  - heading \"Data Analysis Basics\" [level=1]"
+        ]
+      },
+      "reference_invariant": {
+        "dom_facts": [
+          {
+            "path": "testid:route-help",
+            "field": "exists",
+            "value": true
+          },
+          {
+            "path": "testid:route-help>p[0]>#text[0]",
+            "field": "text",
+            "value": "Answers to common questions about courses, enrollment and support."
+          }
+        ],
+        "ax_fragments": [
+          "  - heading \"Help\" [level=1]\n  - paragraph: Answers to common questions about courses, enrollment and support."
+        ]
+      },
+      "contract_binding": {
+        "dom_fact_paths": [
+          "testid:route-help"
+        ],
+        "ax_fragments": [
+          "  - heading \"Help\" [level=1]\n  - paragraph: Answers to common questions about courses, enrollment and support."
+        ]
+      },
+      "output_subdir": "course-cp-sem-065-seeded-help",
+      "source": {
+        "runner_state": "course",
+        "focused_state": "course-reference-source",
+        "route": "/course/data-analysis",
+        "canonical_state": "CP-S003",
+        "h1": "Data Analysis Basics",
+        "action_path": [
+          "open Data Analysis Basics"
+        ]
+      },
+      "trigger": {
+        "selector": ".main-nav a[href=\"/help\"]",
+        "text": "Help",
+        "action_text": "open Help"
+      },
+      "destination": {
+        "focused_state": "help-reference",
+        "route": "/help",
+        "canonical_state": "CP-S011",
+        "h1": "Help",
+        "waits": [
+          {
+            "type": "url_contains",
+            "value": "/help"
+          }
+        ],
+        "dom_assertions": [
+          {
+            "selector": "[data-testid=\"route-help\"]",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "reference_id": "finance-amount-60",
+      "case_id": "fp-sem-030",
+      "application": "finance-portal",
+      "clean_profile": "finance-portal-clean",
+      "contract": "contracts/batch-c-group-1-reviewed/fp-sem-030.json",
+      "contract_invariant": "clean",
+      "source_invariant": {
+        "dom_facts": [
+          {
+            "path": "testid:amount",
+            "field": "attribute:value",
+            "value": "50"
+          }
+        ],
+        "ax_fragments": [
+          "  - spinbutton \"Amount\": \"50\""
+        ]
+      },
+      "reference_invariant": {
+        "dom_facts": [
+          {
+            "path": "testid:amount",
+            "field": "attribute:value",
+            "value": "60"
+          },
+          {
+            "path": "testid:amount-status>#text[0]",
+            "field": "text",
+            "value": "Amount changed from 50.00 to 60.00 euros."
+          }
+        ],
+        "ax_fragments": [
+          "  - spinbutton \"Amount\": \"60\"",
+          "  - status: Amount changed from 50.00 to 60.00 euros."
+        ]
+      },
+      "contract_binding": {
+        "dom_fact_paths": [
+          "testid:amount"
+        ],
+        "ax_fragments": [
+          "  - spinbutton \"Amount\": \"60\""
+        ]
+      },
+      "output_subdir": "finance-amount-60",
+      "source": {
+        "runner_state": "transfer",
+        "focused_state": "transfer-amount-50-reference-source",
+        "route": "/transfer",
+        "canonical_state": "FP-S003",
+        "h1": "Send a transfer",
+        "action_path": [
+          "open transfer",
+          "set amount to 50 euros"
+        ],
+        "pre_actions": [
+          {
+            "type": "fill",
+            "data_testid": "amount",
+            "value": "50"
+          }
+        ]
+      },
+      "trigger": {
+        "data_testid": "increase-amount",
+        "text": "Increase amount by 10 euros",
+        "action_text": "increase amount"
+      },
+      "destination": {
+        "runner_state": "transfer",
+        "focused_state": "transfer-amount-60-reference",
+        "route": "/transfer",
+        "canonical_state": "FP-S003",
+        "h1": "Send a transfer",
+        "dom_assertions": [
+          {
+            "selector": "[data-testid=\"amount\"]",
+            "attribute": "value",
+            "value": "60"
+          },
+          {
+            "selector": "[data-testid=\"amount-status\"]",
+            "text": "Amount changed from 50.00 to 60.00 euros."
+          }
+        ]
+      },
+      "requires_contract_declaration": false
+    },
+    {
+      "reference_id": "finance-amount-40",
+      "case_id": "fp-sem-030",
+      "application": "finance-portal",
+      "clean_profile": "finance-portal-clean",
+      "contract": "contracts/batch-c-group-1-reviewed/fp-sem-030.json",
+      "contract_invariant": "seeded",
+      "source_invariant": {
+        "dom_facts": [
+          {
+            "path": "testid:amount",
+            "field": "attribute:value",
+            "value": "50"
+          }
+        ],
+        "ax_fragments": [
+          "  - spinbutton \"Amount\": \"50\""
+        ]
+      },
+      "reference_invariant": {
+        "dom_facts": [
+          {
+            "path": "testid:amount",
+            "field": "attribute:value",
+            "value": "40"
+          },
+          {
+            "path": "testid:amount-status>#text[0]",
+            "field": "text",
+            "value": "Amount changed from 50.00 to 40.00 euros."
+          }
+        ],
+        "ax_fragments": [
+          "  - spinbutton \"Amount\": \"40\"",
+          "  - status: Amount changed from 50.00 to 40.00 euros."
+        ]
+      },
+      "contract_binding": {
+        "dom_fact_paths": [
+          "testid:amount",
+          "testid:amount-status>#text[0]"
+        ],
+        "ax_fragments": [
+          "  - spinbutton \"Amount\": \"40\"",
+          "  - status: Amount changed from 50.00 to 40.00 euros."
+        ]
+      },
+      "output_subdir": "finance-amount-40",
+      "source": {
+        "runner_state": "transfer",
+        "focused_state": "transfer-amount-50-reference-source",
+        "route": "/transfer",
+        "canonical_state": "FP-S003",
+        "h1": "Send a transfer",
+        "action_path": [
+          "open transfer",
+          "set amount to 50 euros"
+        ],
+        "pre_actions": [
+          {
+            "type": "fill",
+            "data_testid": "amount",
+            "value": "50"
+          }
+        ]
+      },
+      "trigger": {
+        "data_testid": "decrease-amount",
+        "text": "Decrease amount by 10 euros",
+        "action_text": "activate Decrease amount by 10 euros"
+      },
+      "destination": {
+        "runner_state": "transfer",
+        "focused_state": "transfer-amount-40-reference",
+        "route": "/transfer",
+        "canonical_state": "FP-S003",
+        "h1": "Send a transfer",
+        "dom_assertions": [
+          {
+            "selector": "[data-testid=\"amount\"]",
+            "attribute": "value",
+            "value": "40"
+          },
+          {
+            "selector": "[data-testid=\"amount-status\"]",
+            "text": "Amount changed from 50.00 to 40.00 euros."
+          }
+        ]
+      },
+      "requires_contract_declaration": false
+    },
+    {
+      "reference_id": "course-leave-cancelled",
+      "case_id": "cp-sem-039",
+      "application": "course-portal",
+      "clean_profile": "course-portal-clean",
+      "contract": "contracts/batch-c-group-1-reviewed/cp-sem-039.json",
+      "contract_invariant": "clean",
+      "source_invariant": {
+        "dom_facts": [
+          {
+            "path": "testid:leave-dialog",
+            "field": "exists",
+            "value": true
+          },
+          {
+            "path": "testid:leave-dialog-heading>#text[0]",
+            "field": "text",
+            "value": "Leave this course?"
+          }
+        ],
+        "ax_fragments": [
+          "  - dialog \"Leave this course?\":\n    - heading \"Leave this course?\" [level=2]\n    - paragraph: You will lose access to the lessons, grades and offline downloads of Data Analysis Basics.\n    - button \"Leave\"\n    - button \"Cancel\""
+        ]
+      },
+      "reference_invariant": {
+        "dom_facts": [
+          {
+            "path": "testid:route-course-data-analysis",
+            "field": "exists",
+            "value": true
+          },
+          {
+            "path": "testid:leave-course",
+            "field": "exists",
+            "value": true
+          }
+        ],
+        "ax_fragments": [
+          "  - heading \"Data Analysis Basics\" [level=1]",
+          "  - region \"Your enrollment\":\n    - heading \"Your enrollment\" [level=2]\n    - paragraph: You are enrolled in this course.\n    - button \"Leave course\""
+        ]
+      },
+      "contract_binding": {
+        "dom_fact_paths": [
+          "testid:route-course-data-analysis"
+        ],
+        "ax_fragments": [
+          "  - heading \"Data Analysis Basics\" [level=1]"
+        ]
+      },
+      "output_subdir": "course-leave-cancelled",
+      "source": {
+        "runner_state": "course",
+        "focused_state": "leave-confirm-reference-source",
+        "route": "/course/data-analysis",
+        "canonical_state": "CP-S003",
+        "h1": "Data Analysis Basics",
+        "action_path": [
+          "open Data Analysis Basics",
+          "open Leave course dialog"
+        ],
+        "pre_actions": [
+          {
+            "type": "click",
+            "data_testid": "leave-course"
+          }
+        ]
+      },
+      "trigger": {
+        "data_testid": "leave-dialog-cancel",
+        "text": "Cancel",
+        "action_text": "cancel Leave course dialog"
+      },
+      "destination": {
+        "runner_state": "my-courses",
+        "focused_state": "leave-cancel-reference-destination",
+        "route": "/course/data-analysis",
+        "canonical_state": "CP-S003",
+        "h1": "Data Analysis Basics",
+        "waits": [
+          {
+            "type": "selector_state",
+            "selector": "[data-testid=\"leave-dialog\"]",
+            "state": "detached"
+          }
+        ],
+        "dom_assertions": [
+          {
+            "selector": "[data-testid=\"route-course-data-analysis\"]",
+            "count": 1
+          },
+          {
+            "selector": "[data-testid=\"leave-course\"]",
+            "count": 1
+          }
+        ]
+      },
+      "requires_contract_declaration": false
+    },
+    {
+      "reference_id": "course-leave-confirmed",
+      "case_id": "cp-sem-039",
+      "application": "course-portal",
+      "clean_profile": "course-portal-clean",
+      "contract": "contracts/batch-c-group-1-reviewed/cp-sem-039.json",
+      "contract_invariant": "seeded",
+      "source_invariant": {
+        "dom_facts": [
+          {
+            "path": "testid:leave-dialog",
+            "field": "exists",
+            "value": true
+          },
+          {
+            "path": "testid:leave-dialog-heading>#text[0]",
+            "field": "text",
+            "value": "Leave this course?"
+          }
+        ],
+        "ax_fragments": [
+          "  - dialog \"Leave this course?\":\n    - heading \"Leave this course?\" [level=2]\n    - paragraph: You will lose access to the lessons, grades and offline downloads of Data Analysis Basics.\n    - button \"Leave\"\n    - button \"Cancel\""
+        ]
+      },
+      "reference_invariant": {
+        "dom_facts": [
+          {
+            "path": "testid:route-my-courses",
+            "field": "exists",
+            "value": true
+          },
+          {
+            "path": "testid:enrolled-course-statistics",
+            "field": "exists",
+            "value": true
+          },
+          {
+            "path": "testid:status-region>#text[0]",
+            "field": "text",
+            "value": "You left Data Analysis Basics."
+          }
+        ],
+        "ax_fragments": [
+          "  - heading \"My courses\" [level=1]",
+          "  - region \"Enrolled courses\":\n    - heading \"Enrolled courses\" [level=2]\n    - list:\n      - listitem:\n        - link \"Statistics for Research\":\n          - /url: /course/statistics\n        - text: (starts 17 August 2026)\n- status: You left Data Analysis Basics."
+        ]
+      },
+      "contract_binding": {
+        "dom_fact_paths": [
+          "testid:route-my-courses",
+          "testid:enrolled-course-statistics",
+          "testid:status-region>#text[0]"
+        ],
+        "ax_fragments": [
+          "  - heading \"My courses\" [level=1]",
+          "  - region \"Enrolled courses\":\n    - heading \"Enrolled courses\" [level=2]\n    - list:\n      - listitem:\n        - link \"Statistics for Research\":\n          - /url: /course/statistics\n        - text: (starts 17 August 2026)\n- status: You left Data Analysis Basics."
+        ]
+      },
+      "output_subdir": "course-leave-confirmed",
+      "source": {
+        "runner_state": "course",
+        "focused_state": "leave-confirm-reference-source",
+        "route": "/course/data-analysis",
+        "canonical_state": "CP-S003",
+        "h1": "Data Analysis Basics",
+        "action_path": [
+          "open Data Analysis Basics",
+          "open Leave course dialog"
+        ],
+        "pre_actions": [
+          {
+            "type": "click",
+            "data_testid": "leave-course"
+          }
+        ]
+      },
+      "trigger": {
+        "data_testid": "leave-dialog-confirm",
+        "text": "Leave",
+        "action_text": "activate Leave"
+      },
+      "destination": {
+        "runner_state": "my-courses",
+        "focused_state": "leave-confirm-reference-destination",
+        "route": "/my-courses",
+        "canonical_state": "CP-S002",
+        "h1": "My courses",
+        "waits": [
+          {
+            "type": "url_contains",
+            "value": "/my-courses"
+          },
+          {
+            "type": "selector_state",
+            "selector": "[data-testid=\"leave-dialog\"]",
+            "state": "detached"
+          }
+        ],
+        "dom_assertions": [
+          {
+            "selector": "[data-testid=\"route-my-courses\"]",
+            "count": 1
+          },
+          {
+            "selector": "[data-testid=\"enrolled-course-data-analysis\"]",
+            "count": 0
+          },
+          {
+            "selector": "[data-testid=\"enrolled-course-statistics\"]",
+            "count": 1
+          },
+          {
+            "selector": "[data-testid=\"status-region\"]",
+            "text": "You left Data Analysis Basics."
+          }
+        ]
+      },
+      "requires_contract_declaration": false
+    }
+  ]
+}

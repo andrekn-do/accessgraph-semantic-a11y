@@ -1,0 +1,38 @@
+{
+  "schema_version": "artifact-isolation-pilot-results-v1",
+  "case_count": 15,
+  "status_counts": {
+    "PASS": 15,
+    "FAIL": 0,
+    "INSUFFICIENT_EVIDENCE": 0
+  },
+  "cases": {
+    "cp-sem-001": "PASS",
+    "cp-sem-014": "PASS",
+    "cp-sem-015": "PASS",
+    "cp-sem-019": "PASS",
+    "cp-sem-031": "PASS",
+    "cp-sem-040": "PASS",
+    "cp-sem-052": "PASS",
+    "cp-sem-054": "PASS",
+    "fp-sem-014": "PASS",
+    "fp-sem-020": "PASS",
+    "fp-sem-023": "PASS",
+    "fp-sem-028": "PASS",
+    "fp-sem-032": "PASS",
+    "fp-sem-044": "PASS",
+    "fp-sem-054": "PASS"
+  },
+  "review": {
+    "expectations_derived_before_seeded_comparison": true,
+    "independent_clean_graph_references": [
+      ".validation-artifacts/clean-references/course-highest-rated",
+      ".validation-artifacts/clean-references/finance-page-2"
+    ],
+    "initial_contract_findings": [
+      "cp-sem-015 required the AX serialization to retain visible option text beneath its changed accessible name.",
+      "fp-sem-020 and fp-sem-032 required uniquely scoped AX blocks so value swaps were not ambiguous."
+    ],
+    "final_insufficient_evidence": []
+  }
+}

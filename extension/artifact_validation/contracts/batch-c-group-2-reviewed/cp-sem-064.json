@@ -1,0 +1,126 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "cp-sem-064",
+  "application": "course-portal",
+  "profile": "course-portal-cp-sem-064",
+  "effects": [
+    {
+      "seed_id": "cp-sem-064",
+      "subject_id": "course.catalog.category.design",
+      "property": "activationTargetRoute",
+      "value": "/catalog?category=data"
+    }
+  ],
+  "mutation_targets": [
+    "category-link-design"
+  ],
+  "states": [
+    {
+      "label": "source",
+      "clean_state": "source",
+      "seeded_state": "source",
+      "expected_route": "/catalog",
+      "expected_canonical_state": "CP-S001",
+      "dom_differences": [],
+      "ax_replacements": []
+    }
+  ],
+  "transition": {
+    "source_clean_state": "source",
+    "source_seeded_state": "source",
+    "clean": {
+      "destination_state": "result",
+      "expected_route": "/catalog",
+      "expected_canonical_state": "CP-S001",
+      "trigger": {
+        "data_testid": "category-link-design",
+        "href": "/catalog?category=design",
+        "text": "Design courses",
+        "accessible_name": "Design courses"
+      },
+      "expected_url": "/catalog?category=design"
+    },
+    "seeded": {
+      "destination_state": "result",
+      "expected_route": "/catalog",
+      "expected_canonical_state": "CP-S001",
+      "trigger": {
+        "data_testid": "category-link-design",
+        "href": "/catalog?category=design",
+        "text": "Design courses",
+        "accessible_name": "Design courses"
+      },
+      "expected_url": "/catalog?category=data"
+    },
+    "destinations_equivalent": false,
+    "destination_comparison_label": null,
+    "clean_invariant": {
+      "state": "result",
+      "dom_facts": [
+        {
+          "path": "testid:route-catalog",
+          "field": "exists",
+          "value": true
+        },
+        {
+          "path": "testid:category-link-design",
+          "field": "attribute:aria-current",
+          "value": "true"
+        },
+        {
+          "path": "testid:course-card-heading-visual-design>#text[0]",
+          "field": "text",
+          "value": "Visual Design Foundations"
+        }
+      ],
+      "ax_fragments": [
+        "  - region \"All courses\":\n    - heading \"All courses\" [level=2]",
+        "          - heading \"Visual Design Foundations\" [level=3]\n          - paragraph: Learn layout, colour and typography basics for clear visual communication."
+      ]
+    },
+    "seeded_invariant": {
+      "state": "result",
+      "dom_facts": [
+        {
+          "path": "testid:route-catalog",
+          "field": "exists",
+          "value": true
+        },
+        {
+          "path": "testid:category-link-data",
+          "field": "attribute:aria-current",
+          "value": "true"
+        },
+        {
+          "path": "testid:course-card-heading-data-analysis>#text[0]",
+          "field": "text",
+          "value": "Data Analysis Basics"
+        },
+        {
+          "path": "testid:course-card-heading-statistics>#text[0]",
+          "field": "text",
+          "value": "Statistics for Research"
+        }
+      ],
+      "ax_fragments": [
+        "          - heading \"Data Analysis Basics\" [level=3]\n          - paragraph: Read charts, summarise data and build your first analysis in four short lessons.",
+        "          - heading \"Statistics for Research\" [level=3]\n          - paragraph: Design studies, test hypotheses and report statistical results with confidence."
+      ]
+    }
+  },
+  "draft_review": {
+    "status": "review-pending",
+    "authoritative_effect": "activationTargetRoute=/catalog?category=data",
+    "independent_clean_reference": ".validation-artifacts/clean-references/course-category-data",
+    "expectations_derived_from": [
+      "approved tracker design",
+      "single active profile, seed, effect, and subject",
+      "clean all-categories source evidence",
+      "clean Data courses filter workflow and catalogue definitions"
+    ],
+    "seeded_values_copied": false,
+    "manual_decisions": [
+      "The independent reference binds the exact Data category control to the Data Analysis and Statistics card set; the clean Design outcome remains independently constrained."
+    ]
+  }
+}

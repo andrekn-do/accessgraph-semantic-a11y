@@ -2,9 +2,16 @@
 
 Date: 4 November 2026
 
+This document is a historical checkpoint. Its 135-case figures describe the
+repository on that date and are not the current post-extension inventory. See
+the root README for current totals.
+
 ## Executive Summary
 
-The current post-thesis development tracker contains 166 controlled benchmark designs: 135 implemented, 26 planned, 3 blocked, and 2 rejected. Checkout remains refrozen at 108 implemented cases. Booking Scheduler now contributes 27 implemented cases and 24 planned designs. Implemented family representation and candidate-generation capability remain 15/15.
+At this historical checkpoint, the post-thesis development tracker contained
+166 controlled benchmark designs: 135 implemented, 26 planned, 3 blocked, and
+2 rejected. Checkout was refrozen at 108 implemented cases, while Booking
+Scheduler contributed 27 implemented cases and 24 planned designs.
 
 This development corpus is separate from the submitted thesis evaluation, which remains the frozen 30-case study across Checkout, Booking, and Task Manager. The current repository does not contain a runnable Task Manager SPA. Deterministic candidate recovery has been verified for implemented cases; it is not an LLM detection result, and no new model-performance claim follows from these counts.
 

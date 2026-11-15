@@ -1,0 +1,58 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "fp-sem-034",
+  "application": "finance-portal",
+  "profile": "finance-portal-fp-sem-034",
+  "effects": [
+    {
+      "seed_id": "fp-sem-034",
+      "subject_id": "finance.transactions.searchResultsHeading",
+      "property": "text",
+      "value": "No transactions found"
+    }
+  ],
+  "mutation_targets": [
+    "search-results-heading"
+  ],
+  "states": [
+    {
+      "label": "transactions-search-coffee",
+      "clean_state": "state_0000",
+      "seeded_state": "state_0000",
+      "expected_route": "/transactions",
+      "expected_canonical_state": "FP-S002",
+      "dom_differences": [
+        {
+          "path": "testid:search-results-heading>#text[0]",
+          "kind": "text",
+          "field": "value",
+          "clean": "3 transactions found",
+          "seeded": "No transactions found"
+        }
+      ],
+      "ax_replacements": [
+        {
+          "clean": "  - region \"3 transactions found\":\n    - heading \"3 transactions found\" [level=2]",
+          "seeded": "  - region \"No transactions found\":\n    - heading \"No transactions found\" [level=2]"
+        }
+      ]
+    }
+  ],
+  "transition": null,
+  "draft_review": {
+    "status": "review-pending",
+    "derived_from": {
+      "authoritative_profile": "finance-portal-fp-sem-034",
+      "clean_run": ".validation-artifacts\\pytest\\test_fp_sem_034_only_seeded_re0\\clean",
+      "clean_state": "state_0000"
+    },
+    "seeded_artifact_consulted": false,
+    "ax_review_required": true,
+    "unsupported_effects": [],
+    "expected_changes_derived_before_seeded_comparison": true,
+    "unresolved_expectations": [],
+    "manual_decisions": [
+      "Exact AX replacements were derived from clean AX and authoritative effect semantics."
+    ]
+  }
+}

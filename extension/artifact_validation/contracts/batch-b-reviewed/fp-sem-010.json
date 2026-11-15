@@ -1,0 +1,88 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "fp-sem-010",
+  "application": "finance-portal",
+  "profile": "finance-portal-fp-sem-010",
+  "effects": [
+    {
+      "seed_id": "fp-sem-010",
+      "subject_id": "finance.transactions.showFilters",
+      "property": "controlsPanel",
+      "value": "export-panel"
+    }
+  ],
+  "mutation_targets": [
+    "export-panel",
+    "filters-panel",
+    "show-filters"
+  ],
+  "states": [
+    {
+      "label": "transactions-filters-open",
+      "clean_state": "state_0000",
+      "seeded_state": "state_0000",
+      "expected_route": "/transactions",
+      "expected_canonical_state": "FP-S002",
+      "dom_differences": [
+        {
+          "path": "testid:show-filters",
+          "kind": "attribute",
+          "field": "aria-controls",
+          "clean": "filters-panel",
+          "seeded": "export-panel"
+        },
+        {
+          "path": "testid:filters-panel",
+          "kind": "attribute",
+          "field": "hidden",
+          "clean": null,
+          "seeded": ""
+        },
+        {
+          "path": "testid:export-panel",
+          "kind": "attribute",
+          "field": "hidden",
+          "clean": "",
+          "seeded": null
+        }
+      ],
+      "ax_replacements": [
+        {
+          "clean": "  - heading \"Filters\" [level=2]\n  - text: From date\n  - textbox \"From date\"\n  - text: To date\n  - textbox \"To date\"\n  - text: Category\n  - combobox \"Category\":\n    - option \"All categories\" [selected]\n    - option \"Eating out\"\n    - option \"Entertainment\"\n    - option \"Groceries\"\n    - option \"Health\"\n    - option \"Housing\"\n    - option \"Income\"\n    - option \"Savings\"\n    - option \"Shopping\"\n    - option \"Transfer\"\n    - option \"Transport\"\n    - option \"Travel\"\n    - option \"Utilities\"\n  - button \"Apply filters\"\n  - button \"Reset filters\"",
+          "seeded": "  - heading \"Export options\" [level=2]\n  - paragraph: Export the completed transactions of the everyday account.\n  - button \"Export as CSV\"\n  - button \"Export as PDF\""
+        }
+      ]
+    }
+  ],
+  "transition": null,
+  "draft_review": {
+    "status": "review-pending",
+    "derived_from": {
+      "authoritative_profile": "finance-portal-fp-sem-010",
+      "clean_run": ".validation-artifacts\\pytest\\test_fp_sem_010_only_seeded_re0\\clean",
+      "clean_state": "state_0000"
+    },
+    "seeded_artifact_consulted": false,
+    "ax_review_required": false,
+    "unsupported_effects": [],
+    "expected_changes_derived_before_seeded_comparison": true,
+    "unresolved_expectations": [],
+    "manual_decisions": [
+      "Expected transformations were derived from the authoritative seed/effect, runtime consumer, focused test design, and clean DOM/AX evidence before seeded comparison."
+    ],
+    "post_validation_revision": {
+      "reason": "Represent the controlled-panel swap as one exact AX panel block while preserving the unresolved sibling-scope limitation.",
+      "expectation_semantics_changed": false,
+      "seeded_values_copied": false,
+      "basis": "Authoritative effect, runtime consumer, focused test design, and preserved clean evidence; the first validator report exposed representation incompleteness.",
+      "initial_sha256": "c6d3c5be6beb882e2ac1b65996473a6c91a4abdab0d9c5710300d2f1f39781b9",
+      "initial_contract_copy": ".validation-artifacts/batch-b-initial-contracts/fp-sem-010.json"
+    },
+    "multi_target_revision": {
+      "reason": "Declare the exact controller, filters panel, and export panel boundaries authorized by the approved compound controlsPanel effect.",
+      "expectation_semantics_changed": false,
+      "seeded_values_copied": false,
+      "basis": "Approved effect value, runtime panel-selection logic, preserved clean DOM/AX evidence, and independently reviewed multi-target provenance design."
+    }
+  }
+}

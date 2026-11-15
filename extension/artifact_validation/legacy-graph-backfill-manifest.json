@@ -1,0 +1,69 @@
+{
+  "schema_version": "artifact-isolation-manifest-v1",
+  "description": "Executable exact destination-isolation validation for six reviewed legacy graph contracts; cp-sem-014 remains explicit insufficient evidence.",
+  "cases": [
+    {
+      "case_id": "fp-sem-028",
+      "contract": "contracts/pilot-reviewed/fp-sem-028.json",
+      "clean_run": "legacy-backfill-pytest/test_fp_sem_028_only_observed_0/clean",
+      "seeded_run": "legacy-backfill-pytest/test_fp_sem_028_only_observed_0/seeded",
+      "destination_references": {
+        "clean": "finance-page-3",
+        "seeded": "finance-page-2"
+      },
+      "graph_reference": "finance-page-2"
+    },
+    {
+      "case_id": "cp-sem-061",
+      "contract": "contracts/approved/cp-sem-061.json",
+      "clean_run": "legacy-backfill-pytest/test_cp_sem_061_requires_obser0/clean",
+      "seeded_run": "legacy-backfill-pytest/test_cp_sem_061_requires_obser0/seeded",
+      "destination_references": {
+        "clean": "course-cp-sem-061-clean-statistics",
+        "seeded": "course-cp-sem-061-seeded-visual-design"
+      }
+    },
+    {
+      "case_id": "fp-sem-027",
+      "contract": "contracts/approved/fp-sem-027.json",
+      "clean_run": "legacy-backfill-pytest/test_fp_sem_027_only_observed_0/clean",
+      "seeded_run": "legacy-backfill-pytest/test_fp_sem_027_only_observed_0/seeded",
+      "destination_references": {
+        "clean": "finance-fp-sem-027-clean-accounts",
+        "seeded": "finance-fp-sem-027-seeded-statements"
+      }
+    },
+    {
+      "case_id": "cp-sem-065",
+      "contract": "contracts/batch-c-group-1-reviewed/cp-sem-065.json",
+      "clean_run": "legacy-backfill-pytest/test_cp_sem_065_requires_obser0/clean",
+      "seeded_run": "legacy-backfill-pytest/test_cp_sem_065_requires_obser0/seeded",
+      "destination_references": {
+        "clean": "course-cp-sem-065-clean-catalog",
+        "seeded": "course-cp-sem-065-seeded-help"
+      }
+    },
+    {
+      "case_id": "fp-sem-030",
+      "contract": "contracts/batch-c-group-1-reviewed/fp-sem-030.json",
+      "clean_run": "legacy-backfill-pytest/test_fp_sem_030_only_observed_0/clean",
+      "seeded_run": "legacy-backfill-pytest/test_fp_sem_030_only_observed_0/seeded",
+      "destination_references": {
+        "clean": "finance-amount-60",
+        "seeded": "finance-amount-40"
+      },
+      "graph_reference": "finance-amount-40"
+    },
+    {
+      "case_id": "cp-sem-039",
+      "contract": "contracts/batch-c-group-1-reviewed/cp-sem-039.json",
+      "clean_run": "legacy-backfill-pytest/test_cp_sem_039_requires_obser0/clean",
+      "seeded_run": "legacy-backfill-pytest/test_cp_sem_039_requires_obser0/seeded",
+      "destination_references": {
+        "clean": "course-leave-cancelled",
+        "seeded": "course-leave-confirmed"
+      },
+      "graph_reference": "course-leave-confirmed"
+    }
+  ]
+}

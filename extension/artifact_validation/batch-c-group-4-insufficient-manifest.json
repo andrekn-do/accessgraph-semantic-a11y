@@ -1,0 +1,18 @@
+{
+  "schema_version": "artifact-isolation-manifest-v1",
+  "description": "Two Batch C Group 4 contracts retained with insufficient destination evidence.",
+  "cases": [
+    {
+      "case_id": "cp-sem-066",
+      "contract": "contracts/batch-c-group-4-review-pending/cp-sem-066.json",
+      "clean_run": "pytest-group4/test_cp_sem_066_requires_obser0/clean",
+      "seeded_run": "pytest-group4/test_cp_sem_066_requires_obser0/seeded"
+    },
+    {
+      "case_id": "cp-sem-067",
+      "contract": "contracts/batch-c-group-4-review-pending/cp-sem-067.json",
+      "clean_run": "pytest-group4/test_cp_sem_067_requires_obser0/clean",
+      "seeded_run": "pytest-group4/test_cp_sem_067_requires_obser0/seeded"
+    }
+  ]
+}

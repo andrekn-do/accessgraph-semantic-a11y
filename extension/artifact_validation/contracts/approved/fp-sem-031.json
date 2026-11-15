@@ -1,0 +1,42 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "fp-sem-031",
+  "application": "finance-portal",
+  "profile": "finance-portal-fp-sem-031",
+  "effects": [
+    {
+      "seed_id": "fp-sem-031",
+      "subject_id": "finance.transfer.payButton",
+      "property": "text",
+      "value": "Pay 50.00 euros"
+    }
+  ],
+  "mutation_targets": [
+    "pay-button"
+  ],
+  "states": [
+    {
+      "label": "source",
+      "clean_state": "transfer-review",
+      "seeded_state": "transfer-review",
+      "expected_route": "/transfer/review",
+      "expected_canonical_state": "FP-S004",
+      "dom_differences": [
+        {
+          "path": "testid:pay-button>#text[0]",
+          "kind": "text",
+          "field": "value",
+          "clean": "Pay 500.00 euros",
+          "seeded": "Pay 50.00 euros"
+        }
+      ],
+      "ax_replacements": [
+        {
+          "clean": "  - button \"Pay 500.00 euros\"",
+          "seeded": "  - button \"Pay 50.00 euros\""
+        }
+      ]
+    }
+  ],
+  "transition": null
+}

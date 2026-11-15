@@ -1,0 +1,14 @@
+{
+  "schema_version": "artifact-isolation-batch-result-v1",
+  "batch": "C-group-4-insufficient",
+  "review_status": "review-pending",
+  "source_review_verdict": "PASS_WITH_EXCEPTIONS",
+  "case_count": 2,
+  "status_counts": {"PASS": 0, "FAIL": 0, "INSUFFICIENT_EVIDENCE": 2, "NOT_APPLICABLE": 0},
+  "cases": {"cp-sem-066": "INSUFFICIENT_EVIDENCE", "cp-sem-067": "INSUFFICIENT_EVIDENCE"},
+  "reasons": {
+    "cp-sem-066": "No clean workflow reproduces the valid-details Details saved state while remaining on Step 1.",
+    "cp-sem-067": "No clean workflow reproduces the All syllabus modules collapsed status as the result of Expand all."
+  },
+  "historical_full_batch_results": "batch-c-group-4-results.json"
+}

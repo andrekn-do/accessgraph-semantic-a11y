@@ -1,0 +1,365 @@
+{
+  "schema_version": "clean-graph-reference-recipes-v1",
+  "description": "Independent clean-side destination references paired with the three reviewed transformed seeded references.",
+  "recipes": [
+    {
+      "reference_id": "course-newest-first",
+      "case_id": "cp-sem-014",
+      "application": "course-portal",
+      "clean_profile": "course-portal-clean",
+      "contract": "contracts/pilot-reviewed/cp-sem-014.json",
+      "contract_invariant": "clean",
+      "source_invariant": {
+        "dom_facts": [
+          {
+            "path": "testid:route-catalog>h1[0]>#text[0]",
+            "field": "text",
+            "value": "Course catalogue"
+          }
+        ],
+        "ax_fragments": [
+          "  - heading \"Course catalogue\" [level=1]"
+        ]
+      },
+      "reference_invariant": {
+        "dom_facts": [
+          {
+            "path": "testid:route-catalog>section[1]>div[0]>p[0]>#text[0]",
+            "field": "text",
+            "value": "Sorted by: Newest first"
+          },
+          {
+            "path": "testid:course-card-spanish",
+            "field": "parent",
+            "value": "testid:route-catalog>section[1]>ul[0]>li[0]"
+          }
+        ],
+        "ax_fragments": [
+          "    - paragraph: \"Sorted by: Newest first\"",
+          "          - heading \"Español conversacional A1\" [level=3]"
+        ]
+      },
+      "contract_binding": {
+        "dom_fact_paths": [
+          "testid:route-catalog>section[1]>div[0]>p[0]>#text[0]"
+        ],
+        "ax_fragments": [
+          "    - paragraph: \"Sorted by: Newest first\""
+        ]
+      },
+      "output_subdir": "course-newest-first",
+      "source": {
+        "runner_state": "catalog",
+        "focused_state": "catalog-sort-open",
+        "route": "/catalog",
+        "canonical_state": "CP-S001",
+        "h1": "Course catalogue",
+        "action_path": [
+          "open catalog",
+          "open Sort courses"
+        ],
+        "pre_actions": [
+          {
+            "type": "click",
+            "data_testid": "sort-menu-button"
+          }
+        ]
+      },
+      "trigger": {
+        "data_testid": "sort-option-newest",
+        "text": "Newest first",
+        "action_text": "activate Newest first"
+      },
+      "destination": {
+        "runner_state": "catalog",
+        "focused_state": "catalog-sorted",
+        "route": "/catalog",
+        "canonical_state": "CP-S001",
+        "h1": "Course catalogue",
+        "waits": [
+          {
+            "type": "selector_state",
+            "selector": "#sort-menu",
+            "state": "hidden"
+          }
+        ],
+        "dom_assertions": [
+          {
+            "selector": ".sort-summary",
+            "text": "Sorted by: Newest first"
+          },
+          {
+            "selector": ".course-list > li:first-child > [data-testid=\"course-card-spanish\"]",
+            "count": 1
+          }
+        ]
+      },
+      "requires_contract_declaration": false
+    },
+    {
+      "reference_id": "course-cp-sem-067-clean-expanded",
+      "case_id": "cp-sem-067",
+      "application": "course-portal",
+      "clean_profile": "course-portal-clean",
+      "contract": "contracts/batch-c-group-4-review-pending/cp-sem-067.json",
+      "contract_invariant": "clean",
+      "source_invariant": {
+        "dom_facts": [
+          {
+            "path": "testid:syllabus-header-1",
+            "field": "attribute:aria-expanded",
+            "value": "true"
+          },
+          {
+            "path": "testid:syllabus-header-2",
+            "field": "attribute:aria-expanded",
+            "value": "false"
+          }
+        ],
+        "ax_fragments": [
+          "      - 'button \"Module 1: Reading charts\" [expanded]'",
+          "      - 'button \"Module 2: Mean and median\"'"
+        ]
+      },
+      "reference_invariant": {
+        "dom_facts": [
+          {
+            "path": "testid:syllabus-status>#text[0]",
+            "field": "text",
+            "value": "All syllabus modules expanded."
+          },
+          {
+            "path": "testid:syllabus-header-1",
+            "field": "attribute:aria-expanded",
+            "value": "true"
+          },
+          {
+            "path": "testid:syllabus-header-2",
+            "field": "attribute:aria-expanded",
+            "value": "true"
+          },
+          {
+            "path": "testid:syllabus-header-3",
+            "field": "attribute:aria-expanded",
+            "value": "true"
+          }
+        ],
+        "ax_fragments": [
+          "    - status: All syllabus modules expanded.",
+          "      - 'button \"Module 1: Reading charts\" [expanded]'",
+          "      - 'button \"Module 2: Mean and median\" [expanded]'",
+          "      - 'button \"Module 3: Building charts\" [expanded]'"
+        ]
+      },
+      "contract_binding": {
+        "dom_fact_paths": [
+          "testid:syllabus-status>#text[0]",
+          "testid:syllabus-header-1",
+          "testid:syllabus-header-2",
+          "testid:syllabus-header-3"
+        ],
+        "ax_fragments": [
+          "    - status: All syllabus modules expanded.",
+          "      - 'button \"Module 1: Reading charts\" [expanded]'",
+          "      - 'button \"Module 2: Mean and median\" [expanded]'",
+          "      - 'button \"Module 3: Building charts\" [expanded]'"
+        ]
+      },
+      "output_subdir": "course-cp-sem-067-clean-expanded",
+      "source": {
+        "runner_state": "lesson-1",
+        "focused_state": "source",
+        "route": "/course/data-analysis/lesson-1",
+        "canonical_state": "CP-S004",
+        "h1": "Lesson 1: Reading bar charts",
+        "action_path": [
+          "open lesson 1",
+          "expand Module 1"
+        ],
+        "pre_actions": [
+          {
+            "type": "click",
+            "data_testid": "syllabus-header-1",
+            "expect": {
+              "data_testid": "syllabus-header-1",
+              "attribute": {
+                "name": "aria-expanded",
+                "value": "true"
+              }
+            }
+          }
+        ]
+      },
+      "trigger": {
+        "data_testid": "syllabus-expand-all",
+        "text": "Expand all",
+        "action_text": "activate Expand all"
+      },
+      "destination": {
+        "runner_state": "lesson-1",
+        "focused_state": "result",
+        "route": "/course/data-analysis/lesson-1",
+        "canonical_state": "CP-S004",
+        "h1": "Lesson 1: Reading bar charts",
+        "url": "/course/data-analysis/lesson-1",
+        "dom_assertions": [
+          {
+            "selector": "[data-testid=\"syllabus-status\"]",
+            "text": "All syllabus modules expanded."
+          },
+          {
+            "selector": "[data-testid=\"syllabus-header-1\"][aria-expanded=\"true\"]",
+            "count": 1
+          },
+          {
+            "selector": "[data-testid=\"syllabus-header-2\"][aria-expanded=\"true\"]",
+            "count": 1
+          },
+          {
+            "selector": "[data-testid=\"syllabus-header-3\"][aria-expanded=\"true\"]",
+            "count": 1
+          },
+          {
+            "selector": "[data-testid^=\"syllabus-panel-\"]:not([hidden])",
+            "count": 3
+          }
+        ]
+      },
+      "requires_contract_declaration": false
+    },
+    {
+      "reference_id": "finance-fp-sem-059-clean-reset",
+      "case_id": "fp-sem-059",
+      "application": "finance-portal",
+      "clean_profile": "finance-portal-clean",
+      "contract": "contracts/batch-c-group-5-review-pending/fp-sem-059.json",
+      "contract_invariant": "clean",
+      "source_invariant": {
+        "dom_facts": [
+          {
+            "path": "testid:filter-status>#text[0]",
+            "field": "text",
+            "value": "Filters applied. Showing 6 transactions."
+          }
+        ],
+        "ax_fragments": [
+          "  - status: Filters applied. Showing 6 transactions."
+        ]
+      },
+      "reference_invariant": {
+        "dom_facts": [
+          {
+            "path": "testid:filter-status>#text[0]",
+            "field": "text",
+            "value": "Filters reset. Showing 30 transactions."
+          },
+          {
+            "path": "testid:transactions-range>#text[0]",
+            "field": "text",
+            "value": "Showing transactions 1 to 10 of 30"
+          }
+        ],
+        "ax_fragments": [
+          "  - status: Filters reset. Showing 30 transactions.",
+          "      - caption: Everyday account, completed transactions 1 to 10 of 30"
+        ]
+      },
+      "contract_binding": {
+        "dom_fact_paths": [
+          "testid:filter-status>#text[0]",
+          "testid:transactions-range>#text[0]"
+        ],
+        "ax_fragments": [
+          "  - status: Filters reset. Showing 30 transactions.",
+          "      - caption: Everyday account, completed transactions 1 to 10 of 30"
+        ]
+      },
+      "output_subdir": "finance-fp-sem-059-clean-reset",
+      "source": {
+        "runner_state": "transactions",
+        "focused_state": "transactions-filtered",
+        "route": "/transactions",
+        "canonical_state": "FP-S002",
+        "h1": "Everyday account transactions",
+        "action_path": [
+          "search coffee",
+          "open filters",
+          "select Groceries",
+          "apply filters"
+        ],
+        "pre_actions": [
+          {
+            "type": "fill",
+            "selector": "#transaction-search-input",
+            "value": "coffee"
+          },
+          {
+            "type": "click",
+            "selector": "[data-testid=\"transaction-search\"] button[type=\"submit\"]",
+            "expect": {
+              "data_testid": "search-results",
+              "visible": true
+            }
+          },
+          {
+            "type": "click",
+            "data_testid": "show-filters",
+            "expect": {
+              "data_testid": "filters-panel",
+              "visible": true
+            }
+          },
+          {
+            "type": "select_option",
+            "selector": "#filter-category",
+            "value": "Groceries"
+          },
+          {
+            "type": "click",
+            "data_testid": "apply-filters",
+            "expect": {
+              "data_testid": "filter-status",
+              "text": "Filters applied. Showing 6 transactions."
+            }
+          }
+        ]
+      },
+      "trigger": {
+        "data_testid": "reset-filters",
+        "text": "Reset filters",
+        "action_text": "activate Reset filters"
+      },
+      "destination": {
+        "runner_state": "transactions",
+        "focused_state": "transactions-filtered-destination",
+        "route": "/transactions",
+        "canonical_state": "FP-S002",
+        "h1": "Everyday account transactions",
+        "url": "/transactions?account=everyday",
+        "dom_assertions": [
+          {
+            "selector": "[data-testid=\"filter-status\"]",
+            "text": "Filters reset. Showing 30 transactions."
+          },
+          {
+            "selector": "[data-testid=\"transactions-range\"]",
+            "text": "Showing transactions 1 to 10 of 30"
+          },
+          {
+            "selector": "#filter-category option:checked",
+            "text": "All categories"
+          },
+          {
+            "selector": "[data-testid=\"search-results\"]",
+            "count": 0
+          },
+          {
+            "selector": "[data-testid^=\"transaction-row-\"]",
+            "count": 10
+          }
+        ]
+      },
+      "requires_contract_declaration": false
+    }
+  ]
+}

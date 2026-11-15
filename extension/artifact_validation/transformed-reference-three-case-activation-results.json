@@ -1,0 +1,51 @@
+{
+  "schema_version": "transformed-clean-reference-activation-results-v1",
+  "recorded_date": "2026-11-13",
+  "approval_record": {
+    "path": "transformed-reference-three-case-approval.json",
+    "sha256": "aa5284b70b1acb49c7c2711b5d10ccf9d4c07f2dcd42944ba4083640c2bef2e7"
+  },
+  "human_approval": "transformed-reference-three-case-human-approval.json",
+  "validation": {
+    "command": "python -m extension.tools.current_policy_validation --output-root .validation-artifacts\\current-policy-validation-cp-sem-014-activated-20261113-01",
+    "result_file": ".validation-artifacts/current-policy-validation-cp-sem-014-activated-20261113-01/results.json",
+    "case_count": 121,
+    "executed_case_count": 120,
+    "status_counts": {
+      "PASS": 116,
+      "FAIL": 0,
+      "INSUFFICIENT_EVIDENCE": 5,
+      "NOT_APPLICABLE": 0
+    }
+  },
+  "authorized_case_results": {
+    "cp-sem-014": {
+      "status": "PASS",
+      "authorization_status": "approved-and-active",
+      "active_contract": "contracts/transformed-reference-reviewed/cp-sem-014.json",
+      "active_contract_sha256": "4357f7d5d6b625abcafc365681b1d2e14e1cfdfb7ca1d77b6b3a1109535f56a5",
+      "historical_contract": "contracts/pilot-reviewed/cp-sem-014.json",
+      "historical_contract_sha256": "c6ba2b08844d3486595be2f24a1823cae7c0f1f12f0008dbe24f76b0aaabc3ca",
+      "transformation_id": "proposal-cp-sem-014-sorted-newest-label",
+      "reference_digest": "dc6d154c00afd3c948b09c1953d57770a3f51baa8b368e2c4a8e72cc1ccbdbcd"
+    },
+    "cp-sem-067": {
+      "status": "PASS",
+      "transformation_id": "proposal-cp-sem-067-collapse-status",
+      "reference_digest": "ef75b7cda526b9481791e8d94934efbcdb3bbb5efb9ed5e5fc9d6d40bcbc2a21"
+    },
+    "fp-sem-059": {
+      "status": "PASS",
+      "transformation_id": "proposal-fp-sem-059-reset-status",
+      "reference_digest": "56c62714f0e4ec2abfef3a6da9751eef860a58f09e84463b02d4e6769fc0ca06"
+    }
+  },
+  "remaining_insufficient_evidence": [
+    "cp-sem-066",
+    "fp-sem-029",
+    "fp-sem-058",
+    "fp-sem-061",
+    "fp-sem-063"
+  ],
+  "verdict": "PASS"
+}

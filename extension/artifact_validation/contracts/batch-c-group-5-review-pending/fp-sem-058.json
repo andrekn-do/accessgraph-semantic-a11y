@@ -1,0 +1,28 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "fp-sem-058",
+  "application": "finance-portal",
+  "profile": "finance-portal-fp-sem-058",
+  "effects": [{"seed_id": "fp-sem-058", "subject_id": "finance.profile.sendCodeSms", "property": "deliveryChannel", "value": "email"}],
+  "mutation_targets": ["send-code-sms"],
+  "states": [{"label": "source", "clean_state": "profile", "seeded_state": "profile", "expected_route": "/profile", "expected_canonical_state": "FP-S007", "dom_differences": [], "ax_replacements": []}],
+  "transition": {
+    "source_clean_state": "profile",
+    "source_seeded_state": "profile",
+    "clean": {"destination_state": "profile-destination", "expected_route": "/profile", "expected_canonical_state": "FP-S007", "expected_url": "/profile", "trigger": {"data_testid": "send-code-sms", "text": "Send code by SMS", "accessible_name": "Send code by SMS"}},
+    "seeded": {"destination_state": "profile-destination", "expected_route": "/profile", "expected_canonical_state": "FP-S007", "expected_url": "/profile", "trigger": {"data_testid": "send-code-sms", "text": "Send code by SMS", "accessible_name": "Send code by SMS"}},
+    "destinations_equivalent": false,
+    "destination_comparison_label": null,
+    "clean_invariant": {"state": "profile-destination", "dom_facts": [{"path": "testid:code-status>#text[0]", "field": "text", "value": "Code sent by SMS to the phone ending 21."}], "ax_fragments": ["    - status: Code sent by SMS to the phone ending 21."]},
+    "seeded_invariant": {"state": "profile-destination", "dom_facts": [{"path": "testid:code-status>#text[0]", "field": "text", "value": "Code sent to your email address."}], "ax_fragments": ["    - status: Code sent to your email address."]}
+  },
+  "draft_review": {
+    "status": "review-pending",
+    "authoritative_effect": "deliveryChannel=email",
+    "expectations_derived_from": ["approved tracker design", "single active profile, seed, effect, and subject", "clean Profile source behavior", "authoritative SMS and email confirmation copy"],
+    "seeded_artifact_consulted_before_digest": true,
+    "seeded_values_copied": false,
+    "strategy": "paired_transition_invariants",
+    "reference_limitation": "No ordinary clean Profile action sends an email confirmation from the Send code by SMS control; exact clean-profile reproduction of the seeded destination is unavailable."
+  }
+}

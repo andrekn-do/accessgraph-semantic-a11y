@@ -1,0 +1,60 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "fp-sem-048",
+  "application": "finance-portal",
+  "profile": "finance-portal-fp-sem-048",
+  "effects": [
+    {
+      "seed_id": "fp-sem-048",
+      "subject_id": "finance.transactions.pagination",
+      "property": "currentPageSource",
+      "value": "firstPage"
+    }
+  ],
+  "mutation_targets": [
+    "pagination"
+  ],
+  "states": [
+    {
+      "label": "transactions-page-2",
+      "clean_state": "state_0000",
+      "seeded_state": "state_0000",
+      "expected_route": "/transactions",
+      "expected_canonical_state": "FP-S010",
+      "dom_differences": [
+        {
+          "path": "testid:pagination-page-1",
+          "kind": "attribute",
+          "field": "aria-current",
+          "clean": null,
+          "seeded": "page"
+        },
+        {
+          "path": "testid:pagination-page-2",
+          "kind": "attribute",
+          "field": "aria-current",
+          "clean": "page",
+          "seeded": null
+        }
+      ],
+      "ax_replacements": []
+    }
+  ],
+  "transition": null,
+  "draft_review": {
+    "status": "review-pending",
+    "derived_from": {
+      "authoritative_profile": "finance-portal-fp-sem-048",
+      "clean_run": ".validation-artifacts\\pytest\\test_fp_sem_048_only_seeded_st0\\clean",
+      "clean_state": "state_0000"
+    },
+    "seeded_artifact_consulted": false,
+    "ax_review_required": false,
+    "unsupported_effects": [],
+    "expected_changes_derived_before_seeded_comparison": true,
+    "unresolved_expectations": [],
+    "manual_decisions": [
+      "Expected transformations were derived from the authoritative seed/effect, runtime consumer, focused test design, and clean DOM/AX evidence before seeded comparison."
+    ]
+  }
+}

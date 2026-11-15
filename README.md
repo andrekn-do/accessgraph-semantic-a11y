@@ -17,17 +17,29 @@ See [Project context](docs/architecture/accessgraph-project-context.md) and [Ful
 
 ## Current Benchmark Corpus
 
-`benchmarks/case-tracker.csv` is the authoritative design and status tracker. At this checkpoint it contains:
+The repository has two authoritative trackers: `benchmarks/case-tracker.csv` for
+Checkout and Booking Scheduler, and
+`extension/benchmarks/case-tracker-extension.csv` for Course Portal and Finance
+Portal. Together they contain:
 
 | Scope | Implemented | Planned | Blocked | Rejected | Total |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Checkout | 108 | 2 | 3 | 2 | 115 |
-| Booking Scheduler | 27 | 24 | 0 | 0 | 51 |
-| **Current development corpus** | **135** | **26** | **3** | **2** | **166** |
+| Booking Scheduler | 42 | 9 | 0 | 0 | 51 |
+| Course Portal | 68 | 8 | 0 | 0 | 76 |
+| Finance Portal | 53 | 15 | 0 | 0 | 68 |
+| **Current development corpus** | **271** | **34** | **3** | **2** | **310** |
 
-The 135 implemented cases comprise 28 easy and 107 hard cases; 46 expose evidence in the initial state and 89 after interaction. Planned, blocked, and rejected rows are designs, not executable cases.
+Planned, blocked, and rejected rows are designs, not executable cases. Two
+legacy Checkout pilot variants remain runnable fixtures outside the tracker and
+are not additional implemented cases.
 
-The submitted thesis evaluation remains a separate frozen 30-case study: 10 Checkout, 11 Booking, and 9 Task Manager cases. Current post-submission development does not rewrite those historical results. The accepted dataset manifest also remains separate and currently contains no accepted batches.
+The broader project therefore covers five benchmark applications: Checkout,
+Booking Scheduler, Task Manager, Course Portal, and Finance Portal. The
+submitted thesis evaluation remains a separate frozen 30-case study: 10
+Checkout, 11 Booking, and 9 Task Manager cases. Task Manager is historical and
+is not included in the 310-row development trackers or runnable from this
+checkout. Post-submission development does not rewrite the thesis results.
 
 ## Quick Start
 
@@ -46,6 +58,10 @@ Pop-Location
 Push-Location benchmarks\local-spas\booking-scheduler
 npm.cmd ci
 Pop-Location
+
+npm.cmd ci --prefix extension\apps\course-portal
+npm.cmd ci --prefix extension\apps\finance-portal
+npm.cmd ci --prefix extension\tools
 ```
 
 The setup guide continues with a deterministic local Checkout crawl, candidate generation, fake-provider judgment, report generation, artifact inspection, and troubleshooting.
@@ -58,7 +74,13 @@ Start the local catalogue from the repository root:
 python scripts\benchmarks\serve_benchmark_explorer.py
 ```
 
-The Explorer displays all 166 tracked designs. It can launch all 135 implemented variants: 108 Checkout cases and 27 Booking Scheduler cases. Select a case, choose **Open Variant**, and use the displayed interaction path for manual review. Booking deep states are prepared through the normal Services-to-Confirmation workflow; **Stop** closes the active browser and server, while opening another case stops the current session before starting the next one. Planned, blocked, and rejected designs remain visible but are not launchable. The Explorer is an inspection tool; it does not capture runs, generate candidates, score recovery, call a model, or approve dataset membership.
+The Explorer displays the 166 base-tracker designs and can launch its 150
+implemented variants: 108 Checkout and 42 Booking Scheduler cases. Course and
+Finance cases use the extension runners and `extension.tools.open_case`; they
+are not silently folded into the base Explorer. Select a base case, choose
+**Open Variant**, and use the displayed interaction path for manual review.
+The Explorer is an inspection tool; it does not capture runs, generate
+candidates, score recovery, call a model, or approve dataset membership.
 
 For a supervisor demonstration, search for `co-sem-052` to inspect a Checkout landmark case or `bs-sem-162` to inspect the seeded Review-page document language. See the [Controlled benchmark guide](docs/benchmarks/controlled-benchmark-guide.md) for deterministic validation and artifact inspection.
 
@@ -74,6 +96,8 @@ For a supervisor demonstration, search for `co-sem-052` to inspect a Checkout la
 | `benchmarks/local-spas/` | Clean Checkout and Booking applications plus opt-in benchmark profiles. |
 | `benchmarks/registry/families/` | Matcher-enforced expected evidence for implemented cases. |
 | `benchmarks/case-tracker.csv` | Authoritative case design and implementation status. |
+| `extension/` | Course and Finance apps, tracker, registries, tests, and validation tooling. |
+| `extension/artifact_validation/` | Reviewed isolation contracts, provenance, approvals, and permanent references. |
 | `scripts/benchmarks/` | Focused acquisition, validation, inspection, and Explorer tooling. |
 | `tests/` | Unit, browser, integration, registry, and benchmark regression tests. |
 
@@ -88,10 +112,32 @@ For a supervisor demonstration, search for `co-sem-052` to inspect a Checkout la
 - [Developer report reference](docs/reporting/developer-report-reference.md)
 - [Checkout benchmark SPA](benchmarks/local-spas/checkout-flow/README.md)
 - [Booking Scheduler SPA](benchmarks/local-spas/booking-scheduler/README.md)
+- [Dataset extension](extension/README.md)
+- [Artifact-isolation validation](extension/artifact_validation/README.md)
+- [Risk-based semantic review](extension/docs/semantic-quality-review.md)
+
+## Reproduce The Validated Integration
+
+On Windows, use a fresh short `--basetemp` path for each full run. The longer
+worktree-local path exceeded Windows path limits in 24 tests; the complete
+short-path rerun passed without skipping tests.
+
+```powershell
+$env:ACCESSGRAPH_EXTENSION_TESTS = "1"
+python -m pytest extension/tests --basetemp C:\t\agr-ext-full-20261115 -q -ra
+python -m pytest tests --basetemp C:\t\agr-original-full-20261115 -q -ra
+python -m extension.tools.current_policy_validation `
+  --output-root .validation-artifacts\current-policy-reproduction
+```
+
+The verified results are 495 extension tests, 942 original tests, and artifact
+isolation of 119 PASS, zero FAIL, and two `INSUFFICIENT_EVIDENCE` cases. Choose
+new output and basetemp directories when repeating the commands.
 
 ## Current Limitations
 
-- Explorer launching supports the implemented Checkout and Booking Scheduler corpus; the two untracked Checkout pilot configurations remain executable outside the tracker catalogue.
+- Explorer launching covers the base Checkout and Booking Scheduler corpus;
+  extension apps use their own runners and inspection tool.
 - The standalone repository does not contain the historical Task Manager SPA, so that thesis application cannot be started from this checkout.
 - Candidate generation is hypothesis generation, not violation confirmation.
 - Deterministic clean `0/1` and seeded `1/1` recovery validates benchmark plumbing, not LLM detection accuracy or general precision/recall.

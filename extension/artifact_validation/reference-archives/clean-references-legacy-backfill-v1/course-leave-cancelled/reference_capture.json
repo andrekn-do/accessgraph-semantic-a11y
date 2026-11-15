@@ -1,0 +1,23 @@
+{
+  "schema_version": "clean-graph-reference-capture-v1",
+  "reference_id": "course-leave-cancelled",
+  "case_id": "cp-sem-039",
+  "application": "course-portal",
+  "profile": "course-portal-clean",
+  "source": {
+    "focused_state": "leave-confirm-reference-source",
+    "route": "/course/data-analysis",
+    "canonical_state": "CP-S003"
+  },
+  "destination": {
+    "focused_state": "leave-cancel-reference-destination",
+    "route": "/course/data-analysis",
+    "canonical_state": "CP-S003"
+  },
+  "trigger": {
+    "data_testid": "leave-dialog-cancel",
+    "text": "Cancel",
+    "action_text": "cancel Leave course dialog"
+  },
+  "seeded_mutations_activated": false
+}

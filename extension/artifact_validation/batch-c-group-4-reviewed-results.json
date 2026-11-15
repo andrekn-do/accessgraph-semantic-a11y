@@ -1,0 +1,11 @@
+{
+  "schema_version": "artifact-isolation-batch-result-v1",
+  "batch": "C-group-4-reviewed",
+  "review_status": "reviewed",
+  "source_review_verdict": "PASS_WITH_EXCEPTIONS",
+  "case_count": 3,
+  "status_counts": {"PASS": 3, "FAIL": 0, "INSUFFICIENT_EVIDENCE": 0, "NOT_APPLICABLE": 0},
+  "cases": {"cp-sem-068": "PASS", "cp-sem-071": "PASS", "cp-sem-072": "PASS"},
+  "destination_reference_counts": {"PASS": 6, "FAIL": 0, "INSUFFICIENT_EVIDENCE": 0},
+  "historical_full_batch_results": "batch-c-group-4-results.json"
+}

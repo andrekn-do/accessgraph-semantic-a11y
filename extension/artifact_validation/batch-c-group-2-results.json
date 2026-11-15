@@ -1,0 +1,78 @@
+{
+  "schema_version": "artifact-isolation-batch-results-v1",
+  "batch": "C-group-2",
+  "case_count": 5,
+  "status_counts": {
+    "PASS": 5,
+    "FAIL": 0,
+    "INSUFFICIENT_EVIDENCE": 0,
+    "NOT_APPLICABLE": 0
+  },
+  "cases": {
+    "cp-sem-062": "PASS",
+    "cp-sem-063": "PASS",
+    "cp-sem-064": "PASS",
+    "cp-sem-069": "PASS",
+    "cp-sem-070": "PASS"
+  },
+  "strategies": {
+    "independent_clean_destination_references": [
+      "cp-sem-062",
+      "cp-sem-063",
+      "cp-sem-064",
+      "cp-sem-069",
+      "cp-sem-070"
+    ]
+  },
+  "review": {
+    "status": "reviewed",
+    "group_authoring_rederived_from_clean_evidence": true,
+    "prior_planning_seeded_artifacts_reviewed": true,
+    "seeded_values_copied": false,
+    "independent_clean_graph_references": [
+      ".validation-artifacts/clean-references-graph-destination-fix-v2/course-cp-sem-062-clean-lesson-1",
+      ".validation-artifacts/clean-references-graph-destination-fix-v2/course-cp-sem-062-seeded-lesson-3",
+      ".validation-artifacts/clean-references-graph-destination-fix-v2/course-cp-sem-063-clean-fees",
+      ".validation-artifacts/clean-references-graph-destination-fix-v2/course-cp-sem-063-seeded-help",
+      ".validation-artifacts/clean-references-graph-destination-fix-v2/course-cp-sem-064-clean-design",
+      ".validation-artifacts/clean-references-graph-destination-fix-v2/course-category-data",
+      ".validation-artifacts/clean-references-graph-destination-fix-v2/course-cp-sem-069-clean-quiz",
+      ".validation-artifacts/clean-references-graph-destination-fix-v2/course-cp-sem-069-seeded-lesson-2",
+      ".validation-artifacts/clean-references-graph-destination-fix-v2/course-cp-sem-070-clean-lesson-4",
+      ".validation-artifacts/clean-references-graph-destination-fix-v2/course-cp-sem-070-seeded-lesson-2"
+    ],
+    "destination_isolation_policy": {
+      "identity": "exact route, canonical-state presence/value, and approved path/query/fragment",
+      "outcome": "approved destination DOM and AX invariants",
+      "complete_isolation": "ordered destination DOM and AX equality against an independently acquired clean reference",
+      "allowed_destination_differences": []
+    },
+    "prior_policy_result": {
+      "PASS": 5,
+      "limitation": "Positive destination invariants did not establish complete DOM/AX isolation."
+    },
+    "corrected_policy_result": {
+      "PASS": 5,
+      "FAIL": 0,
+      "INSUFFICIENT_EVIDENCE": 0
+    },
+    "initial_validation": {
+      "PASS": 0,
+      "FAIL": 5,
+      "reason": "Destination AX invariants used semantically correct text with indentation and quote wrappers that did not match the saved Playwright ARIA serialization."
+    },
+    "contract_revisions": [
+      "cp-sem-062",
+      "cp-sem-063",
+      "cp-sem-064",
+      "cp-sem-069",
+      "cp-sem-070"
+    ],
+    "final_insufficient_evidence": [],
+    "verdict": "PASS",
+    "findings": [],
+    "review_completed_on": "2026-11-11",
+    "completion_marker": "ACCESSGRAPH_EXTENSION_GRAPH_DESTINATION_ISOLATION_REVIEW_READY",
+    "corrected_destination_isolation_policy_used": true
+  }
+}

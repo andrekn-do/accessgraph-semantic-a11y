@@ -1,0 +1,43 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "cp-sem-066",
+  "application": "course-portal",
+  "profile": "course-portal-cp-sem-066",
+  "effects": [{"seed_id": "cp-sem-066", "subject_id": "course.enroll.saveAndContinue", "property": "advances", "value": false}],
+  "mutation_targets": ["enroll-submit"],
+  "states": [{"label": "source", "clean_state": "source", "seeded_state": "source", "expected_route": "/enroll", "expected_canonical_state": "CP-S010", "dom_differences": [], "ax_replacements": []}],
+  "transition": {
+    "source_clean_state": "source",
+    "source_seeded_state": "source",
+    "clean": {"destination_state": "result", "expected_route": "/enroll", "expected_canonical_state": "CP-S010", "expected_url": "/enroll", "trigger": {"data_testid": "enroll-submit", "text": "Save and continue", "accessible_name": "Save and continue"}},
+    "seeded": {"destination_state": "result", "expected_route": "/enroll", "expected_canonical_state": "CP-S010", "expected_url": "/enroll", "trigger": {"data_testid": "enroll-submit", "text": "Save and continue", "accessible_name": "Save and continue"}},
+    "destinations_equivalent": false,
+    "destination_comparison_label": null,
+    "clean_invariant": {
+      "state": "result",
+      "dom_facts": [
+        {"path": "testid:enroll-status>#text[0]", "field": "text", "value": "Details saved."},
+        {"path": "id:enroll-step-heading>#text[0]", "field": "text", "value": "Step 2 of 2: Course choice"}
+      ],
+      "ax_fragments": ["  - status: Details saved.", "  - 'heading \"Step 2 of 2: Course choice\" [level=2]'", "  - form \"Course choice\":" ]
+    },
+    "seeded_invariant": {
+      "state": "result",
+      "dom_facts": [
+        {"path": "testid:enroll-status>#text[0]", "field": "text", "value": "Details saved."},
+        {"path": "id:enroll-step-heading>#text[0]", "field": "text", "value": "Step 1 of 2: Your details"},
+        {"path": "testid:enroll-form", "field": "exists", "value": true}
+      ],
+      "ax_fragments": ["  - status: Details saved.", "  - 'heading \"Step 1 of 2: Your details\" [level=2]'", "  - form \"Enrollment details\":" ]
+    }
+  },
+  "draft_review": {
+    "status": "review-pending",
+    "authoritative_effect": "advances=false",
+    "expectations_derived_from": ["approved tracker design", "single active profile, seed, effect, and subject", "clean valid-details enrollment workflow", "authoritative Step 1 and Step 2 content"],
+    "seeded_artifact_consulted_before_digest": true,
+    "seeded_values_copied": false,
+    "strategy": "paired_transition_invariants",
+    "reference_limitation": "No clean workflow produces the valid-details success status while remaining on Step 1; exact seeded-destination isolation is therefore unavailable."
+  }
+}

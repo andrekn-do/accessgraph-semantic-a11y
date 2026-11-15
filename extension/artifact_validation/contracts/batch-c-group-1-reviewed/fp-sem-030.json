@@ -1,0 +1,18 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "fp-sem-030",
+  "application": "finance-portal",
+  "profile": "finance-portal-fp-sem-030",
+  "effects": [{"seed_id": "fp-sem-030", "subject_id": "finance.transfer.increaseAmount", "property": "stepDelta", "value": -10}],
+  "mutation_targets": ["increase-amount"],
+  "states": [{"label": "transfer-amount-50", "clean_state": "transfer-amount-50", "seeded_state": "transfer-amount-50", "expected_route": "/transfer", "expected_canonical_state": "FP-S003", "dom_differences": [], "ax_replacements": []}],
+  "transition": {
+    "source_clean_state": "transfer-amount-50", "source_seeded_state": "transfer-amount-50",
+    "clean": {"destination_state": "transfer-amount-50-destination", "expected_route": "/transfer", "expected_canonical_state": "FP-S003", "trigger": {"data_testid": "increase-amount", "text": "Increase amount by 10 euros", "accessible_name": "Increase amount by 10 euros"}},
+    "seeded": {"destination_state": "transfer-amount-50-destination", "expected_route": "/transfer", "expected_canonical_state": "FP-S003", "trigger": {"data_testid": "increase-amount", "text": "Increase amount by 10 euros", "accessible_name": "Increase amount by 10 euros"}},
+    "destinations_equivalent": false, "destination_comparison_label": null,
+    "clean_invariant": {"state": "transfer-amount-50-destination", "dom_facts": [{"path": "testid:amount", "field": "attribute:value", "value": "60"}, {"path": "testid:amount-status>#text[0]", "field": "text", "value": "Amount changed from 50.00 to 60.00 euros."}], "ax_fragments": ["  - spinbutton \"Amount\": \"60\"", "  - status: Amount changed from 50.00 to 60.00 euros."]},
+    "seeded_invariant": {"state": "transfer-amount-50-destination", "dom_facts": [{"path": "testid:amount", "field": "attribute:value", "value": "40"}, {"path": "testid:amount-status>#text[0]", "field": "text", "value": "Amount changed from 50.00 to 40.00 euros."}], "ax_fragments": ["  - spinbutton \"Amount\": \"40\"", "  - status: Amount changed from 50.00 to 40.00 euros."]}
+  },
+  "draft_review": {"status": "review-pending", "authoritative_effect": "stepDelta=-10", "independent_clean_reference": ".validation-artifacts/clean-references/finance-amount-40", "expectations_derived_from": ["approved tracker design", "single active profile, seed, effect, and subject", "clean amount-50 source evidence", "clean decrease-amount control"], "seeded_values_copied": false, "manual_decisions": ["The amount 40 and its complete status are bound to an independent clean decrease transition, not accepted as an isolated number."]}
+}

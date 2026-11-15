@@ -1,0 +1,66 @@
+{
+  "schema_version": "artifact-contract-provenance-v1",
+  "batch": "C-group-4",
+  "clean_first": true,
+  "clean_first_scope": "Contracts were authored from tracker design, authoritative effect metadata, clean workflow behavior, and legitimate alternate clean actions before fresh Group 4 seeded validation.",
+  "prior_planning_seeded_artifacts_reviewed": true,
+  "case_count": 5,
+  "contracts": [
+    {
+      "case_id": "cp-sem-066",
+      "contract": "extension/artifact_validation/contracts/batch-c-group-4-review-pending/cp-sem-066.json",
+      "initial_sha256": "841e618d62a8ef6c7e78c89ede7d55bce0b87bb6cfcbd8a7b7560a3d7fe744be",
+      "current_sha256": "841e618d62a8ef6c7e78c89ede7d55bce0b87bb6cfcbd8a7b7560a3d7fe744be",
+      "initial_contract_copy": ".validation-artifacts/batch-c-group-4-initial-contracts/cp-sem-066.json",
+      "seeded_artifact_consulted_before_digest": true,
+      "seeded_values_copied": false,
+      "revisions": [],
+      "reference_status": "INSUFFICIENT_EVIDENCE",
+      "reference_reason": "No clean workflow creates Details saved while valid enrollment details remain on Step 1."
+    },
+    {
+      "case_id": "cp-sem-067",
+      "contract": "extension/artifact_validation/contracts/batch-c-group-4-review-pending/cp-sem-067.json",
+      "initial_sha256": "6abb58a65b262b74315e8ed5e523df50d7e089cd8b9796572b60c401979dfdb3",
+      "current_sha256": "6abb58a65b262b74315e8ed5e523df50d7e089cd8b9796572b60c401979dfdb3",
+      "initial_contract_copy": ".validation-artifacts/batch-c-group-4-initial-contracts/cp-sem-067.json",
+      "seeded_artifact_consulted_before_digest": true,
+      "seeded_values_copied": false,
+      "revisions": [],
+      "reference_status": "INSUFFICIENT_EVIDENCE",
+      "reference_reason": "Clean controls can collapse all panels but cannot produce the effect-specific All syllabus modules collapsed status from Expand all."
+    },
+    {
+      "case_id": "cp-sem-068",
+      "contract": "extension/artifact_validation/contracts/batch-c-group-4-reviewed/cp-sem-068.json",
+      "initial_sha256": "9f7d445fb14919d285c9543b18fc08964844de5ba5a010361586a594acaa24c3",
+      "current_sha256": "731a4b9ec7965f33265c5b858524e1e30d2c293bc198914f238cb799e2c205ad",
+      "initial_contract_copy": ".validation-artifacts/batch-c-group-4-initial-contracts/cp-sem-068.json",
+      "seeded_artifact_consulted_before_digest": true,
+      "seeded_values_copied": false,
+      "revisions": [{"revision": 1, "previous_sha256": "9f7d445fb14919d285c9543b18fc08964844de5ba5a010361586a594acaa24c3", "revised_sha256": "731a4b9ec7965f33265c5b858524e1e30d2c293bc198914f238cb799e2c205ad", "reason": "Align the ICR declaration with the frozen graph-reference contract path convention.", "authoritative_basis": "The frozen loader requires .validation-artifacts/clean-references/<output_subdir>; destination expectations are unchanged.", "seeded_values_copied": false}]
+    },
+    {
+      "case_id": "cp-sem-071",
+      "contract": "extension/artifact_validation/contracts/batch-c-group-4-reviewed/cp-sem-071.json",
+      "initial_sha256": "e4e660cf19b76de8e1cff646377a493af3e1390d34351d072858132d5d4ea7a4",
+      "current_sha256": "6afe3729745ff239663e1df64f86c42e12c00761257d132797860e2d84f75cc2",
+      "initial_contract_copy": ".validation-artifacts/batch-c-group-4-initial-contracts/cp-sem-071.json",
+      "seeded_artifact_consulted_before_digest": true,
+      "seeded_values_copied": false,
+      "revisions": [{"revision": 1, "previous_sha256": "e4e660cf19b76de8e1cff646377a493af3e1390d34351d072858132d5d4ea7a4", "revised_sha256": "6afe3729745ff239663e1df64f86c42e12c00761257d132797860e2d84f75cc2", "reason": "Align the ICR declaration with the frozen graph-reference contract path convention.", "authoritative_basis": "The frozen loader requires .validation-artifacts/clean-references/<output_subdir>; destination expectations are unchanged.", "seeded_values_copied": false}]
+    },
+    {
+      "case_id": "cp-sem-072",
+      "contract": "extension/artifact_validation/contracts/batch-c-group-4-reviewed/cp-sem-072.json",
+      "initial_sha256": "687d905f29ed245557d83d5a8429348da8035197cd90709117c1db5ce7fb9895",
+      "current_sha256": "6ff75c167040c2a9333a88b97b6d5e3d258a8d05f5bf89644c49dce44499c12c",
+      "initial_contract_copy": ".validation-artifacts/batch-c-group-4-initial-contracts/cp-sem-072.json",
+      "seeded_artifact_consulted_before_digest": true,
+      "seeded_values_copied": false,
+      "revisions": [{"revision": 1, "previous_sha256": "687d905f29ed245557d83d5a8429348da8035197cd90709117c1db5ce7fb9895", "revised_sha256": "6ff75c167040c2a9333a88b97b6d5e3d258a8d05f5bf89644c49dce44499c12c", "reason": "Align the ICR declaration with the frozen graph-reference contract path convention.", "authoritative_basis": "The frozen loader requires .validation-artifacts/clean-references/<output_subdir>; destination expectations are unchanged.", "seeded_values_copied": false}],
+      "observable_limit": "The UI status is observable; clipboard and email-delivery side effects are not independently observable."
+    }
+  ],
+  "reference_root": ".validation-artifacts/clean-references-batch-c-group-4-v1"
+}

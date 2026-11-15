@@ -1,0 +1,34 @@
+{
+  "schema_version": "clean-graph-reference-capture-v1",
+  "reference_id": "finance-fp-sem-057-clean-partner",
+  "case_id": "fp-sem-057",
+  "application": "finance-portal",
+  "profile": "finance-portal-clean",
+  "source": {
+    "focused_state": "help-clean-partner-source",
+    "route": "/help",
+    "canonical_state": "FP-S008"
+  },
+  "destination": {
+    "focused_state": "result",
+    "route": "/",
+    "canonical_state": "FP-X001",
+    "url": "https://insurance.fennick-partner.example/"
+  },
+  "trigger": {
+    "data_testid": "insurance-partner-link",
+    "href": "https://insurance.fennick-partner.example/",
+    "text": "Visit our insurance partner (opens partner site)",
+    "action_text": "activate insurance partner link"
+  },
+  "seeded_mutations_activated": false,
+  "offline_https_response": {
+    "url": "https://insurance.fennick-partner.example/",
+    "fixture": "fixtures/finance-insurance-partner.html",
+    "content_type": "text/html",
+    "sha256": "8818d333bed31d7fef16a794e55a20d2b6602d40ace9cfe0944251b46358cdfb",
+    "request_count": 1,
+    "unexpected_request_count": 0,
+    "fulfilled_locally": true
+  }
+}

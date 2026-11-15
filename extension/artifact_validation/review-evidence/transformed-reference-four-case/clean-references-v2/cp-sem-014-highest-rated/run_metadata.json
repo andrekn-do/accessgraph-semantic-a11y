@@ -1,0 +1,32 @@
+{
+  "schema_version": "1",
+  "generated_at_utc": "2026-11-12T21:43:58.935272+00:00",
+  "run_id": "cp-sem-014-highest-rated",
+  "run_dir": "D:\\Thesis\\worktrees\\accessgraph-extension-validation\\.validation-artifacts\\transformed-proposals\\clean-references-v2\\cp-sem-014-highest-rated",
+  "generator": "focused_scripted_state_normalizer",
+  "acquisition_method": "focused_scripted",
+  "app_name": "course-portal",
+  "benchmark_name": "clean-reference-proposal-cp-sem-014-highest-rated",
+  "source_script": "extension/tools/capture_graph_references.py",
+  "source_assertion_run_dir": null,
+  "ordinary_crawler_policy_changed": false,
+  "semantic_judgments_included": false,
+  "state_count": 2,
+  "transition_count": 1,
+  "states": [
+    {
+      "state_id": "state_0000",
+      "benchmark_state_id": "CP-S001",
+      "focused_state_name": "catalog-sort-open",
+      "route": "/catalog",
+      "parent_state_id": null
+    },
+    {
+      "state_id": "state_0001",
+      "benchmark_state_id": "CP-S001",
+      "focused_state_name": "catalog-highest-rated",
+      "route": "/catalog",
+      "parent_state_id": "state_0000"
+    }
+  ]
+}

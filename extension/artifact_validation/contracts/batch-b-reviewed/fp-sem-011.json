@@ -1,0 +1,173 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "fp-sem-011",
+  "application": "finance-portal",
+  "profile": "finance-portal-fp-sem-011",
+  "effects": [
+    {
+      "seed_id": "fp-sem-011",
+      "subject_id": "finance.statements.downloadMenu",
+      "property": "menuItems",
+      "value": [
+        "Freeze card",
+        "Report card lost",
+        "Order new card"
+      ]
+    }
+  ],
+  "mutation_targets": [
+    "download-statement-menu"
+  ],
+  "states": [
+    {
+      "label": "statements-download-menu-open",
+      "clean_state": "state_0000",
+      "seeded_state": "state_0000",
+      "expected_route": "/statements",
+      "expected_canonical_state": "FP-S006",
+      "dom_differences": [
+        {
+          "path": "testid:download-menu-csv",
+          "kind": "element",
+          "field": "presence",
+          "clean": {
+            "type": "element",
+            "tag": "li",
+            "attributes": {
+              "aria-label": "Download as CSV",
+              "data-testid": "download-menu-csv",
+              "role": "menuitem",
+              "tabindex": "-1"
+            },
+            "children": [
+              {
+                "type": "text",
+                "value": "CSV"
+              }
+            ]
+          },
+          "seeded": null
+        },
+        {
+          "path": "testid:download-menu-pdf",
+          "kind": "element",
+          "field": "presence",
+          "clean": {
+            "type": "element",
+            "tag": "li",
+            "attributes": {
+              "aria-label": "Download as PDF",
+              "data-testid": "download-menu-pdf",
+              "role": "menuitem",
+              "tabindex": "-1"
+            },
+            "children": [
+              {
+                "type": "text",
+                "value": "PDF"
+              }
+            ]
+          },
+          "seeded": null
+        },
+        {
+          "path": "testid:download-statement-menu>li[0]",
+          "kind": "element",
+          "field": "presence",
+          "clean": null,
+          "seeded": {
+            "type": "element",
+            "tag": "li",
+            "attributes": {
+              "role": "menuitem",
+              "tabindex": "-1"
+            },
+            "children": [
+              {
+                "type": "text",
+                "value": "Freeze card"
+              }
+            ]
+          }
+        },
+        {
+          "path": "testid:download-statement-menu>li[1]",
+          "kind": "element",
+          "field": "presence",
+          "clean": null,
+          "seeded": {
+            "type": "element",
+            "tag": "li",
+            "attributes": {
+              "role": "menuitem",
+              "tabindex": "-1"
+            },
+            "children": [
+              {
+                "type": "text",
+                "value": "Report card lost"
+              }
+            ]
+          }
+        },
+        {
+          "path": "testid:download-statement-menu>li[2]",
+          "kind": "element",
+          "field": "presence",
+          "clean": null,
+          "seeded": {
+            "type": "element",
+            "tag": "li",
+            "attributes": {
+              "role": "menuitem",
+              "tabindex": "-1"
+            },
+            "children": [
+              {
+                "type": "text",
+                "value": "Order new card"
+              }
+            ]
+          }
+        }
+      ],
+      "ax_replacements": [
+        {
+          "clean": "      - menuitem \"Download as PDF\": PDF\n      - menuitem \"Download as CSV\": CSV",
+          "seeded": "      - menuitem \"Freeze card\"\n      - menuitem \"Report card lost\"\n      - menuitem \"Order new card\""
+        }
+      ]
+    }
+  ],
+  "transition": null,
+  "draft_review": {
+    "status": "review-pending",
+    "derived_from": {
+      "authoritative_profile": "finance-portal-fp-sem-011",
+      "clean_run": ".validation-artifacts\\pytest\\test_fp_sem_011_only_seeded_me0\\clean",
+      "clean_state": "state_0000"
+    },
+    "seeded_artifact_consulted": false,
+    "ax_review_required": false,
+    "unsupported_effects": [],
+    "expected_changes_derived_before_seeded_comparison": true,
+    "unresolved_expectations": [],
+    "manual_decisions": [
+      "Expected transformations were derived from the authoritative seed/effect, runtime consumer, focused test design, and clean DOM/AX evidence before seeded comparison."
+    ],
+    "post_validation_revision": {
+      "reason": "Represent the authoritative replacement menu items as one exact AX block while preserving the unresolved sibling-scope limitation.",
+      "expectation_semantics_changed": false,
+      "seeded_values_copied": false,
+      "basis": "Authoritative effect, runtime consumer, focused test design, and preserved clean evidence; the first validator report exposed representation incompleteness.",
+      "initial_sha256": "0d968740fed69991824d9c1324c22523f07aa5782f2b60569ee48e7e417e09d1",
+      "initial_contract_copy": ".validation-artifacts/batch-b-initial-contracts/fp-sem-011.json"
+    },
+    "multi_target_revision": {
+      "reason": "Authorize the exact menu boundary and represent both removed format items plus all three inserted card-action items.",
+      "expectation_semantics_changed": false,
+      "seeded_values_copied": false,
+      "basis": "The approved menuItems effect replaces [PDF, CSV] with [Freeze card, Report card lost, Order new card]; runtime list rendering and preserved clean evidence establish two removals and three insertions before seeded comparison."
+    }
+  }
+}

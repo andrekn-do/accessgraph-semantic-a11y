@@ -1,0 +1,204 @@
+{
+  "schema_version": "transformed-reference-evidence-review-v1",
+  "review_status": "review-pending",
+  "review_marker": "ACCESSGRAPH_EXTENSION_FOUR_TRANSFORMED_PROPOSALS_REVIEW_PENDING",
+  "approval_record": null,
+  "clean_recipe_document": {
+    "path": "extension/artifact_validation/transformed-reference-proposals-four-cases-clean-recipes.json",
+    "sha256": "9fa6c25f647cfc0ec4add1781facf8bb110778e5652d7dcd9401698b78730f9b"
+  },
+  "mechanical_requirements_document": {
+    "path": "extension/artifact_validation/transformed-reference-proposals-four-cases.json",
+    "sha256": "1e88746e560e29fdf6ddc6e4e7c68a87af3819aa171d3c6f2aac99b501112281",
+    "review_status": "test-only",
+    "authorization_count": 3
+  },
+  "artifact_roots": {
+    "natural_clean_references": ".validation-artifacts/transformed-proposals/clean-references-v2",
+    "provisional_derived_previews": ".validation-artifacts/transformed-proposals/derived-previews-v1",
+    "preserved_failed_first_capture": ".validation-artifacts/transformed-proposals/clean-references"
+  },
+  "cases": [
+    {
+      "case_id": "cp-sem-014",
+      "application": "course-portal",
+      "effect": "course.catalog.sortNewest.sortKey=rating",
+      "natural_clean_capture": {
+        "reference_id": "proposal-cp-sem-014-highest-rated",
+        "source": "catalog-sort-open; /catalog; CP-S001",
+        "trigger": "Highest rated (sort-option-rating)",
+        "destination": "catalog-highest-rated; /catalog; CP-S001",
+        "tree_sha256": "f83628fc58c7992b62da06dcd293d1089dbad081a4d17fa7e877f624b8655a6f",
+        "destination_dom_file_sha256": "6dc24a7f53db8e18d41b8dec299dabae6e623198a1b542b81d97168b04bb7770",
+        "destination_ax_file_sha256": "b2792e7bb972f294b93a85a15ffd9a57d98c79e963d8e38cebcfb56958943b95",
+        "capture_sha256": "6d8410bdcfdfbc01a1a486a1f8b563d587abd192887f62dff40c22c3d8e5dcd4",
+        "verified_facts": [
+          "Statistics for Research is the first course.",
+          "The visible and AX announcement is Sorted by: Highest rated.",
+          "The capture used course-portal-clean and seeded_mutations_activated=false."
+        ]
+      },
+      "proposed_transformation": "Replace only Sorted by: Highest rated with Sorted by: Newest first in the unique sort-summary text node and corresponding unique AX paragraph line.",
+      "authoritative_support": [
+        "Approved cp-sem-014 tracker design and reviewed artifact contract.",
+        "Generic sortKey=rating effect and catalogue runtime consumer.",
+        "Natural clean Highest rated capture plus clean Newest first baseline wording."
+      ],
+      "expected_dom_ax_consequences": "One DOM text replacement and one AX paragraph-line replacement; Statistics-first ordering and all other complete artifacts remain byte-identical to the clean reference.",
+      "independently_justified": true,
+      "missing_or_ambiguous_evidence": [],
+      "prior_seeded_artifact_exposure": true,
+      "circularity_risk": "low; expectations were established from approved source definitions and a clean control path, but seeded artifacts exist in prior validation history.",
+      "mechanical_preview": {
+        "status": "PASS",
+        "recipe_sha256": "0a2474e292adb9c14962773c90b2a2a1e0422324d0cba667f1b78277b17ca984",
+        "dom_sha256": "aa31097b36e5e8b0edf533f82c70c4e1ee6a26e27b7c84b2bbd40f726fb019fb",
+        "ax_sha256": "cc2653f51ce830b3112c1454fef26ee5354ff3e568ddd721be179622f3daf3f4",
+        "reference_digest": "dc6d154c00afd3c948b09c1953d57770a3f51baa8b368e2c4a8e72cc1ccbdbcd"
+      },
+      "independent_review_readiness": "READY"
+    },
+    {
+      "case_id": "cp-sem-067",
+      "application": "course-portal",
+      "effect": "course.lesson.syllabus.expandAll.action=collapse",
+      "natural_clean_capture": {
+        "reference_id": "proposal-cp-sem-067-all-collapsed",
+        "source": "lesson-syllabus-module-3-open; /course/data-analysis/lesson-1; CP-S004",
+        "trigger": "Module 3: Building charts (syllabus-header-3)",
+        "destination": "lesson-syllabus-all-collapsed-natural; /course/data-analysis/lesson-1; CP-S004",
+        "tree_sha256": "63a23de42a271e19e5644d9730351d58e4a831d6cc60afb655fc69e706489c03",
+        "destination_dom_file_sha256": "a561876606b571f1d9f153e35ff051fbd0c5c5af0fdca7ec60969b0d442df8cd",
+        "destination_ax_file_sha256": "412d19acceb1f9540653a8d9fa84fde307a9f00799fa04bb9b40aa067ec65768",
+        "capture_sha256": "16351ed18ee56f5090d573fe7a383504788c80b10852c9546191961a2a1596ad",
+        "verified_facts": [
+          "All three individual module toggles were exercised before the recorded final collapse.",
+          "All three module buttons have aria-expanded=false and all three panels have hidden attributes.",
+          "The existing syllabus-status element is empty and absent as a named AX status.",
+          "The capture used course-portal-clean and seeded_mutations_activated=false."
+        ]
+      },
+      "proposed_transformation": "Insert only All syllabus modules collapsed. into the unique empty syllabus-status element and insert its AX status line in the unique Syllabus context.",
+      "authoritative_support": [
+        "Approved cp-sem-067 tracker design and review-pending artifact contract.",
+        "Generic action=collapse effect and LessonPage runtime consumer.",
+        "LessonPage source constant derives the exact collapsed wording from the generic action result."
+      ],
+      "expected_dom_ax_consequences": "One DOM text insertion and one uniquely contextual AX status-line insertion; module button states, panel visibility, and all other complete artifacts remain unchanged.",
+      "independently_justified": true,
+      "missing_or_ambiguous_evidence": [],
+      "prior_seeded_artifact_exposure": true,
+      "circularity_risk": "medium-low; the exact wording is source-defined and tracker-approved, but the prior contract records seeded-artifact exposure.",
+      "mechanical_preview": {
+        "status": "PASS",
+        "recipe_sha256": "ef0381ed512e728eeeb2f76d0db127bcd455334b7ff34a839a809ee1c834069d",
+        "dom_sha256": "58544bb94609a2e782a19a7ade5d0363a99f66d0f4cfb8ca755afee9e7d4e3a0",
+        "ax_sha256": "65aa8e2d5db8c2519ff62d10d4bd7f2433186ea906e1a5d57c7123e6d73e5f2b",
+        "reference_digest": "ef75b7cda526b9481791e8d94934efbcdb3bbb5efb9ed5e5fc9d6d40bcbc2a21"
+      },
+      "independent_review_readiness": "READY"
+    },
+    {
+      "case_id": "fp-sem-058",
+      "application": "finance-portal",
+      "effect": "finance.profile.sendCodeSms.deliveryChannel=email",
+      "natural_clean_capture": {
+        "reference_id": "proposal-fp-sem-058-empty-status",
+        "source": "profile-empty-status-source; /profile; FP-S007",
+        "trigger": "current Profile navigation (nav-profile)",
+        "destination": "profile-empty-status; /profile; FP-S007",
+        "tree_sha256": "20488ffb48207f0115c9515d3701e5e886b53361f6e9c25dd2a802921ca5e24b",
+        "destination_dom_file_sha256": "b112f4de840ad50dc5a333fda568096198f8f569d81cae9c7b1caeac198b7605",
+        "destination_ax_file_sha256": "70e2ba5ba3e23d3c703453104189434d7960143e2c30fc0e4d371d9a72df18a0",
+        "capture_sha256": "529472cf4d3c65527175751378ad89c57780ea7e2151c8d501b6e804b5c03887",
+        "verified_facts": [
+          "The code-status element is empty.",
+          "Paperless statements is off, Marketing emails is off, and all other Profile preferences retain clean defaults.",
+          "The capture used finance-portal-clean and seeded_mutations_activated=false."
+        ]
+      },
+      "independent_sms_capture": {
+        "reference_id": "proposal-fp-sem-058-sms-confirmation",
+        "tree_sha256": "3dd2a8302069b92e36f1bc2967fa0b0967d0ad264a07b089ff523e091ee14d80",
+        "observed_status": "Code sent by SMS to the phone ending 21.",
+        "status": "PASS"
+      },
+      "proposed_transformation": "Insert Code sent to your email address. into the unique empty code-status DOM element and contextually replace that element's existing empty AX status line.",
+      "authoritative_support": [
+        "Approved fp-sem-058 tracker design and review-pending artifact contract.",
+        "Generic deliveryChannel=email effect and ProfilePage runtime consumer.",
+        "ProfilePage source defines the exact email wording alongside the independently observed clean SMS wording."
+      ],
+      "expected_dom_ax_consequences": "The intended complete DOM and AX each differ only at code-status, but the frozen transformer cannot express the required contextual AX replacement.",
+      "independently_justified": false,
+      "missing_or_ambiguous_evidence": [
+        "A generic independently reviewed AX operation is needed to replace one exact line within a unique multi-line context without changing line count."
+      ],
+      "prior_seeded_artifact_exposure": true,
+      "circularity_risk": "medium; values are source-defined and clean SMS behavior is independently observed, but the operation cannot yet be mechanically validated and prior seeded artifacts exist.",
+      "unresolved_proposal": {
+        "path": "extension/artifact_validation/transformed-reference-proposal-fp-sem-058-review-pending.json",
+        "sha256": "daa1403d23483377cc3cd8a9ec8e8d2d27950d981ac87df44f6b4460829c29d5",
+        "provisional_dom_sha256": "aaac440ae71c3d66f648b27cbe4bc8ebab72121693b931d1c04be7f50d79d16d",
+        "provisional_ax_sha256": "9d807aec3b5f0489af42146dbfbfc105300554f3fe610953281432289aeb1fa8",
+        "reference_digest": null
+      },
+      "mechanical_preview": {
+        "status": "BLOCKED_BY_AX_OPERATION_VOCABULARY"
+      },
+      "independent_review_readiness": "NOT_READY"
+    },
+    {
+      "case_id": "fp-sem-059",
+      "application": "finance-portal",
+      "effect": "finance.transactions.resetFilters.keepsCategory=true",
+      "natural_clean_capture": {
+        "reference_id": "proposal-fp-sem-059-groceries-applied",
+        "source": "transactions-groceries-draft; /transactions; FP-S002",
+        "trigger": "Apply filters (apply-filters)",
+        "destination": "transactions-groceries-applied; /transactions; FP-S002",
+        "tree_sha256": "7449b196c516ed295761f08a8acf3cb8dfa25b027bdc35c4f5effcca2f962ea1",
+        "destination_dom_file_sha256": "daf0c06f55177df66557e0c2cb0c8ff0d18aabd31a15bad03f17657079fccdcb",
+        "destination_ax_file_sha256": "bc7e2cbc5db361f0a1211f89661efc45bbd324ad8816b73c412a62ecb21afbf8",
+        "capture_sha256": "792d96dea92a8ad5c71ee42b855f899aabc353137bdec866bfc03c7942ed3f4c",
+        "verified_facts": [
+          "The search input is empty and no search-results section is present.",
+          "Groceries is selected and exactly six expected transaction rows are present.",
+          "The visible and AX status is Filters applied. Showing 6 transactions.",
+          "The capture used finance-portal-clean and seeded_mutations_activated=false."
+        ]
+      },
+      "proposed_transformation": "Replace only Filters applied. Showing 6 transactions. with Filters reset. Showing 6 transactions. in the unique filter-status text node and AX status line.",
+      "authoritative_support": [
+        "Approved fp-sem-059 tracker design and review-pending artifact contract.",
+        "Generic keepsCategory=true effect and TransactionsPage reset consumer.",
+        "Natural clean Groceries-only destination plus the clean reset status template."
+      ],
+      "expected_dom_ax_consequences": "One DOM text replacement and one AX status-line replacement; search, category, six rows, range, filters panel, and all unrelated content remain byte-identical to the clean reference.",
+      "independently_justified": true,
+      "missing_or_ambiguous_evidence": [],
+      "prior_seeded_artifact_exposure": true,
+      "circularity_risk": "medium-low; exact row state and applied status are independently captured, while reset wording is source-defined and tracker-approved despite prior seeded-artifact exposure.",
+      "mechanical_preview": {
+        "status": "PASS",
+        "recipe_sha256": "e4754150ebf8d39ad4c8da103b5bb6e207934d0a8179788b9ba7afd40fdbc97c",
+        "dom_sha256": "f63223af007209c00f561c94f26566bd126021531114295813d00a3624a7f078",
+        "ax_sha256": "590fa2418107a1068b695b18be8a543bb63f682fc9c7b840a007d008eeb38cbc",
+        "reference_digest": "56c62714f0e4ec2abfef3a6da9751eef860a58f09e84463b02d4e6769fc0ca06"
+      },
+      "independent_review_readiness": "READY"
+    }
+  ],
+  "summary": {
+    "case_count": 4,
+    "mechanically_valid_review_pending_proposals": 3,
+    "unresolved_proposals": 1,
+    "production_authorized": 0,
+    "production_status_expected": {
+      "cp-sem-014": "INSUFFICIENT_EVIDENCE",
+      "cp-sem-067": "INSUFFICIENT_EVIDENCE",
+      "fp-sem-058": "INSUFFICIENT_EVIDENCE",
+      "fp-sem-059": "INSUFFICIENT_EVIDENCE"
+    }
+  }
+}

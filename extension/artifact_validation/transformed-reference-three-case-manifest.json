@@ -1,0 +1,9 @@
+{
+  "schema_version": "artifact-isolation-manifest-v1",
+  "description": "Focused validation manifest for the three independently authorized transformed references; current-policy selection remains in the authoritative cohort manifests.",
+  "cases": [
+    {"case_id": "cp-sem-014", "contract": "contracts/transformed-reference-reviewed/cp-sem-014.json", "clean_run": "legacy-backfill-pytest/test_cp_sem_014_requires_obser0/clean", "seeded_run": "legacy-backfill-pytest/test_cp_sem_014_requires_obser0/seeded", "destination_references": {"clean": "course-newest-first", "seeded": "proposal-cp-sem-014-sorted-newest-label"}, "transformed_references": {"seeded": "proposal-cp-sem-014-sorted-newest-label"}},
+    {"case_id": "cp-sem-067", "contract": "contracts/batch-c-group-4-review-pending/cp-sem-067.json", "clean_run": "pytest-group4/test_cp_sem_067_requires_obser0/clean", "seeded_run": "pytest-group4/test_cp_sem_067_requires_obser0/seeded", "destination_references": {"clean": "course-cp-sem-067-clean-expanded", "seeded": "proposal-cp-sem-067-collapse-status"}, "transformed_references": {"seeded": "proposal-cp-sem-067-collapse-status"}},
+    {"case_id": "fp-sem-059", "contract": "contracts/batch-c-group-5-review-pending/fp-sem-059.json", "clean_run": "pytest-group5/test_fp_sem_059_only_observed_0/clean", "seeded_run": "pytest-group5/test_fp_sem_059_only_observed_0/seeded", "destination_references": {"clean": "finance-fp-sem-059-clean-reset", "seeded": "proposal-fp-sem-059-reset-status"}, "transformed_references": {"seeded": "proposal-fp-sem-059-reset-status"}}
+  ]
+}

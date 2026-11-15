@@ -1,0 +1,82 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "cp-sem-058",
+  "application": "course-portal",
+  "profile": "course-portal-cp-sem-058",
+  "effects": [
+    {
+      "seed_id": "cp-sem-058",
+      "subject_id": "course.grades.finalExamRow",
+      "property": "rowHeaderId",
+      "value": "grade-row-midterm"
+    }
+  ],
+  "mutation_targets": [
+    "gradebook-row-final"
+  ],
+  "states": [
+    {
+      "label": "grades",
+      "clean_state": "state_0000",
+      "seeded_state": "state_0000",
+      "expected_route": "/grades",
+      "expected_canonical_state": "CP-S009",
+      "dom_differences": [
+        {
+          "path": "testid:grade-cell-final-score",
+          "kind": "attribute",
+          "field": "headers",
+          "clean": "grade-row-final grade-col-score",
+          "seeded": "grade-row-midterm grade-col-score"
+        },
+        {
+          "path": "testid:grade-cell-final-weight",
+          "kind": "attribute",
+          "field": "headers",
+          "clean": "grade-row-final grade-col-weight",
+          "seeded": "grade-row-midterm grade-col-weight"
+        },
+        {
+          "path": "testid:grade-cell-final-due",
+          "kind": "attribute",
+          "field": "headers",
+          "clean": "grade-row-final grade-col-due",
+          "seeded": "grade-row-midterm grade-col-due"
+        },
+        {
+          "path": "testid:grade-cell-final-status",
+          "kind": "attribute",
+          "field": "headers",
+          "clean": "grade-row-final grade-col-status",
+          "seeded": "grade-row-midterm grade-col-status"
+        }
+      ],
+      "ax_replacements": []
+    }
+  ],
+  "transition": null,
+  "draft_review": {
+    "status": "review-pending",
+    "derived_from": {
+      "authoritative_profile": "course-portal-cp-sem-058",
+      "clean_run": ".validation-artifacts\\pytest-course-state-full\\test_cp_sem_058_clean_and_seed0\\clean",
+      "clean_state": "state_0000"
+    },
+    "seeded_artifact_consulted": false,
+    "ax_review_required": false,
+    "unsupported_effects": [],
+    "expected_changes_derived_before_seeded_comparison": true,
+    "unresolved_expectations": [],
+    "manual_decisions": [
+      "Expected transformations were derived from the authoritative seed/effect, runtime consumer, focused test design, and clean DOM/AX evidence before seeded comparison."
+    ],
+    "post_validation_revision": {
+      "reason": "Address the four final-row cells by their stable test IDs; parser identity keys replace ancestor-derived paths.",
+      "expectation_semantics_changed": false,
+      "seeded_values_copied": false,
+      "basis": "Authoritative effect, runtime consumer, focused test design, and preserved clean evidence; the first validator report exposed representation incompleteness.",
+      "initial_sha256": "a2a3d87a7f77714dcdb972fff80270c447486174c06299acba267214a454067a",
+      "initial_contract_copy": ".validation-artifacts/batch-b-initial-contracts/cp-sem-058.json"
+    }
+  }
+}

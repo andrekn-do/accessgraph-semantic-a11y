@@ -1,0 +1,118 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "cp-sem-063",
+  "application": "course-portal",
+  "profile": "course-portal-cp-sem-063",
+  "effects": [
+    {
+      "seed_id": "cp-sem-063",
+      "subject_id": "course.dataAnalysis.jumpToFees",
+      "property": "activationTargetRoute",
+      "value": "/help"
+    }
+  ],
+  "mutation_targets": [
+    "jump-to-fees"
+  ],
+  "states": [
+    {
+      "label": "source",
+      "clean_state": "source",
+      "seeded_state": "source",
+      "expected_route": "/course/data-analysis",
+      "expected_canonical_state": "CP-S003",
+      "dom_differences": [],
+      "ax_replacements": []
+    }
+  ],
+  "transition": {
+    "source_clean_state": "source",
+    "source_seeded_state": "source",
+    "clean": {
+      "destination_state": "result",
+      "expected_route": "/course/data-analysis",
+      "expected_canonical_state": "CP-S003",
+      "trigger": {
+        "data_testid": "jump-to-fees",
+        "href": "#fees",
+        "text": "Jump to fees",
+        "accessible_name": "Jump to fees"
+      },
+      "expected_url": "/course/data-analysis#fees"
+    },
+    "seeded": {
+      "destination_state": "result",
+      "expected_route": "/help",
+      "expected_canonical_state": "CP-S011",
+      "trigger": {
+        "data_testid": "jump-to-fees",
+        "href": "#fees",
+        "text": "Jump to fees",
+        "accessible_name": "Jump to fees"
+      },
+      "expected_url": "/help"
+    },
+    "destinations_equivalent": false,
+    "destination_comparison_label": null,
+    "clean_invariant": {
+      "state": "result",
+      "dom_facts": [
+        {
+          "path": "testid:route-course-data-analysis",
+          "field": "exists",
+          "value": true
+        },
+        {
+          "path": "id:fees-heading>#text[0]",
+          "field": "text",
+          "value": "Fees"
+        },
+        {
+          "path": "id:fees>p[0]>#text[0]",
+          "field": "text",
+          "value": "Data Analysis Basics is free for enrolled Halden Academy students. The optional certificate costs 40 euros."
+        }
+      ],
+      "ax_fragments": [
+        "  - region \"Fees\":\n    - heading \"Fees\" [level=2]\n    - paragraph: Data Analysis Basics is free for enrolled Halden Academy students. The optional certificate costs 40 euros."
+      ]
+    },
+    "seeded_invariant": {
+      "state": "result",
+      "dom_facts": [
+        {
+          "path": "testid:route-help",
+          "field": "exists",
+          "value": true
+        },
+        {
+          "path": "testid:route-help>h1[0]>#text[0]",
+          "field": "text",
+          "value": "Help"
+        },
+        {
+          "path": "testid:route-help>p[0]>#text[0]",
+          "field": "text",
+          "value": "Answers to common questions about courses, enrollment and support."
+        }
+      ],
+      "ax_fragments": [
+        "  - heading \"Help\" [level=1]\n  - paragraph: Answers to common questions about courses, enrollment and support."
+      ]
+    }
+  },
+  "draft_review": {
+    "status": "review-pending",
+    "authoritative_effect": "activationTargetRoute=/help",
+    "expectations_derived_from": [
+      "approved tracker design",
+      "single active profile, seed, effect, and subject",
+      "clean same-page Fees transition",
+      "authoritative clean Help page definition"
+    ],
+    "seeded_values_copied": false,
+    "manual_decisions": [
+      "The clean invariant identifies the exact Fees region and certificate price, not only the unchanged course route."
+    ]
+  }
+}

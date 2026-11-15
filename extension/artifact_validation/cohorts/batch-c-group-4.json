@@ -1,0 +1,5 @@
+{
+  "schema_version": "artifact-isolation-cohort-v1",
+  "description": "Authoritative five-case Batch C Group 4 inventory: three reviewed contracts and two insufficient-evidence contracts pending further review.",
+  "case_ids": ["cp-sem-066", "cp-sem-067", "cp-sem-068", "cp-sem-071", "cp-sem-072"]
+}

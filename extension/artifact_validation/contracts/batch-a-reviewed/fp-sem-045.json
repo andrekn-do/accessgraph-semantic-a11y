@@ -1,0 +1,53 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "fp-sem-045",
+  "application": "finance-portal",
+  "profile": "finance-portal-fp-sem-045",
+  "effects": [
+    {
+      "seed_id": "fp-sem-045",
+      "subject_id": "finance.profile.newPassword",
+      "property": "autocomplete",
+      "value": "current-password"
+    }
+  ],
+  "mutation_targets": [
+    "new-password"
+  ],
+  "states": [
+    {
+      "label": "profile",
+      "clean_state": "state_0000",
+      "seeded_state": "state_0000",
+      "expected_route": "/profile",
+      "expected_canonical_state": "FP-S007",
+      "dom_differences": [
+        {
+          "path": "testid:new-password",
+          "kind": "attribute",
+          "field": "autocomplete",
+          "clean": "new-password",
+          "seeded": "current-password"
+        }
+      ],
+      "ax_replacements": []
+    }
+  ],
+  "transition": null,
+  "draft_review": {
+    "status": "review-pending",
+    "derived_from": {
+      "authoritative_profile": "finance-portal-fp-sem-045",
+      "clean_run": ".validation-artifacts\\pytest\\test_fp_sem_045_only_seeded_ne0\\clean",
+      "clean_state": "state_0000"
+    },
+    "seeded_artifact_consulted": false,
+    "ax_review_required": false,
+    "unsupported_effects": [],
+    "expected_changes_derived_before_seeded_comparison": true,
+    "unresolved_expectations": [],
+    "manual_decisions": [
+      "The authoritative mutation is not expected to change the clean AX representation."
+    ]
+  }
+}

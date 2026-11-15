@@ -1,0 +1,115 @@
+{
+  "state_id": "state_0001",
+  "url": "http://127.0.0.1:64254/course/data-analysis/lesson-3",
+  "depth": 1,
+  "parent_state": "state_0000",
+  "action_from_parent": {
+    "type": "focused_script_step",
+    "text": "activate Next lesson",
+    "primary_trigger": {
+      "type": "click",
+      "selector": "[data-testid=\"next-lesson\"]",
+      "data_testid": "next-lesson",
+      "dom_path": "main#main-content>div>nav:nth-of-type(2)>a:nth-of-type(2)",
+      "href": "/course/data-analysis/lesson-3",
+      "text": "Next lesson",
+      "accessible_name": "Next lesson",
+      "tag_name": "a"
+    }
+  },
+  "route": "/course/data-analysis/lesson-3",
+  "title": "Lesson 3: Building charts | Halden Academy",
+  "html_hash": "efd062b8698af89ab3e9d3e884c9c4f58c902514bd9280e369cce95c8c51c870",
+  "dom_identity_hash": "045d0f251edad70af657f022680ab7ffc7bf49e4a1d9b6236ac776158c69ebbd",
+  "html": "dom.html",
+  "screenshot": "screenshot.png",
+  "screenshot_mode": "full_page",
+  "aria_snapshot": {
+    "status": "ok",
+    "path": "aria_snapshot.json"
+  },
+  "accessibility_context": "accessibility_context.json",
+  "screenshot_tiles": [],
+  "coordinate_space": {
+    "schema_version": "coordinate_space_v1",
+    "bounding_boxes": {
+      "units": "css_pixels",
+      "origin": "viewport",
+      "source": "Element.getBoundingClientRect",
+      "captured_with": "accessibility_context"
+    },
+    "screenshot": {
+      "units": "image_pixels",
+      "mode": "full_page",
+      "image": {
+        "status": "ok",
+        "width": 1280,
+        "height": 1021,
+        "mode": "RGB"
+      }
+    },
+    "screenshot_capture": {
+      "viewport": {
+        "width": 1280,
+        "height": 900,
+        "client_width": 1280,
+        "client_height": 900
+      },
+      "device_pixel_ratio": 1,
+      "scroll_offset": {
+        "x": 0,
+        "y": 0
+      },
+      "document": {
+        "scroll_width": 1280,
+        "scroll_height": 1021
+      },
+      "captured_at_utc": "2026-11-11T17:00:22.023732Z",
+      "status": "ok"
+    },
+    "evidence_capture": {
+      "viewport": {
+        "width": 1280,
+        "height": 900,
+        "client_width": 1280,
+        "client_height": 900
+      },
+      "device_pixel_ratio": 1,
+      "scroll_offset": {
+        "x": 0,
+        "y": 3
+      },
+      "document": {
+        "scroll_width": 1280,
+        "scroll_height": 1021
+      },
+      "captured_at_utc": "2026-11-11T17:00:22.209089Z",
+      "status": "ok"
+    },
+    "capture_order": [
+      "dom_snapshot",
+      "screenshot_coordinate_metrics",
+      "primary_screenshot",
+      "tile_screenshots",
+      "aria_snapshot",
+      "accessibility_context",
+      "evidence_coordinate_metrics"
+    ],
+    "transform_note": "Bounding boxes use viewport-relative CSS pixels. Full-page screenshot coordinates require scroll-offset and image-scale handling; viewport screenshots require image-to-viewport scaling.",
+    "warnings": []
+  },
+  "focused_acquisition": {
+    "schema_version": "1",
+    "method": "focused_scripted",
+    "app_name": "course-portal",
+    "benchmark_name": "clean-reference-course-cp-sem-062-seeded-lesson-3",
+    "benchmark_state_id": "",
+    "focused_state_name": "course-cp-sem-062-seeded-lesson-3-destination",
+    "action_path": [
+      "activate Next lesson"
+    ],
+    "active_test_id": null,
+    "key_validated_selectors": [],
+    "source_script": "extension/tools/capture_graph_references.py"
+  }
+}

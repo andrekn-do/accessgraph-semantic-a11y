@@ -1,0 +1,36 @@
+{
+  "schema_version": "transformed-clean-reference-approval-v1",
+  "approval_id": "accessgraph-extension-three-transformed-references-2026-11-13",
+  "review_status": "pending-independent-review",
+  "review_marker": "ACCESSGRAPH_EXTENSION_THREE_TRANSFORMED_REFERENCES_SIGNOFF_PENDING",
+  "requirements_sha256": "4316d8013884f5b36e72190c039bf4d7a24b3e853ebd4521a3816960f1644513",
+  "authorizations": [
+    {
+      "transformation_id": "proposal-cp-sem-014-sorted-newest-label",
+      "case_id": "cp-sem-014",
+      "application": "course-portal",
+      "contract_invariant": "seeded",
+      "source_reference_id": "proposal-cp-sem-014-highest-rated",
+      "source_tree_sha256": "f83628fc58c7992b62da06dcd293d1089dbad081a4d17fa7e877f624b8655a6f",
+      "recipe_sha256": "0a2474e292adb9c14962773c90b2a2a1e0422324d0cba667f1b78277b17ca984"
+    },
+    {
+      "transformation_id": "proposal-cp-sem-067-collapse-status",
+      "case_id": "cp-sem-067",
+      "application": "course-portal",
+      "contract_invariant": "seeded",
+      "source_reference_id": "proposal-cp-sem-067-all-collapsed",
+      "source_tree_sha256": "63a23de42a271e19e5644d9730351d58e4a831d6cc60afb655fc69e706489c03",
+      "recipe_sha256": "ef0381ed512e728eeeb2f76d0db127bcd455334b7ff34a839a809ee1c834069d"
+    },
+    {
+      "transformation_id": "proposal-fp-sem-059-reset-status",
+      "case_id": "fp-sem-059",
+      "application": "finance-portal",
+      "contract_invariant": "seeded",
+      "source_reference_id": "proposal-fp-sem-059-groceries-applied",
+      "source_tree_sha256": "7449b196c516ed295761f08a8acf3cb8dfa25b027bdc35c4f5effcca2f962ea1",
+      "recipe_sha256": "e4754150ebf8d39ad4c8da103b5bb6e207934d0a8179788b9ba7afd40fdbc97c"
+    }
+  ]
+}

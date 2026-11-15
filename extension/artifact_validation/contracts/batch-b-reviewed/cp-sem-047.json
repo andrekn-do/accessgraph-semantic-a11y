@@ -1,0 +1,66 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "cp-sem-047",
+  "application": "course-portal",
+  "profile": "course-portal-cp-sem-047",
+  "effects": [
+    {
+      "seed_id": "cp-sem-047",
+      "subject_id": "course.enroll.studentId",
+      "property": "labelledBy",
+      "value": "email-hint"
+    }
+  ],
+  "mutation_targets": [
+    "enroll-student-id"
+  ],
+  "states": [
+    {
+      "label": "enroll",
+      "clean_state": "state_0000",
+      "seeded_state": "state_0000",
+      "expected_route": "/enroll",
+      "expected_canonical_state": "CP-S010",
+      "dom_differences": [
+        {
+          "path": "testid:enroll-student-id",
+          "kind": "attribute",
+          "field": "aria-labelledby",
+          "clean": null,
+          "seeded": "email-hint"
+        }
+      ],
+      "ax_replacements": [
+        {
+          "clean": "    - textbox \"Student ID\"",
+          "seeded": "    - textbox \"We will send your confirmation to this address.\""
+        }
+      ]
+    }
+  ],
+  "transition": null,
+  "draft_review": {
+    "status": "review-pending",
+    "derived_from": {
+      "authoritative_profile": "course-portal-cp-sem-047",
+      "clean_run": ".validation-artifacts\\pytest-course-state-full\\test_cp_sem_047_clean_and_seed0\\clean",
+      "clean_state": "state_0000"
+    },
+    "seeded_artifact_consulted": false,
+    "ax_review_required": true,
+    "unsupported_effects": [],
+    "expected_changes_derived_before_seeded_comparison": true,
+    "unresolved_expectations": [],
+    "manual_decisions": [
+      "Expected transformations were derived from the authoritative seed/effect, runtime consumer, focused test design, and clean DOM/AX evidence before seeded comparison."
+    ],
+    "post_validation_revision": {
+      "reason": "Limit the AX replacement to the textbox computed name; aria-labelledby does not replace the visible Student ID label text.",
+      "expectation_semantics_changed": false,
+      "seeded_values_copied": false,
+      "basis": "Authoritative effect, runtime consumer, focused test design, and preserved clean evidence; the first validator report exposed representation incompleteness.",
+      "initial_sha256": "6d0a421e54bdb7827e9e22bcd980cd462bd1e6b89268e4c107704563a7a4ede8",
+      "initial_contract_copy": ".validation-artifacts/batch-b-initial-contracts/cp-sem-047.json"
+    }
+  }
+}

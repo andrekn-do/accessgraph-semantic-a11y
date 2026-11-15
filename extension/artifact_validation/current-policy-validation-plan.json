@@ -1,0 +1,136 @@
+{
+  "schema_version": "artifact-current-policy-validation-plan-v1",
+  "active_manifests": [
+    "approved-manifest.json",
+    "pilot-manifest.json",
+    "batch-a-manifest.json",
+    "batch-b-manifest.json",
+    "batch-c-group-1-manifest.json",
+    "batch-c-group-2-manifest.json",
+    "batch-c-group-3-manifest.json",
+    "batch-c-group-4-manifest.json",
+    "batch-c-group-5-manifest.json"
+  ],
+  "preclassified_insufficient_evidence": [
+    {
+      "case_id": "fp-sem-029",
+      "authority": "legacy-graph-reference-backfill.json",
+      "reason": "No independently reproducible exact clean destination establishes the seeded cancelled-card and replacement-order state."
+    }
+  ],
+  "reference_sources": [
+    {
+      "artifact_root": "extension/artifact_validation/reference-archives/clean-references-legacy-backfill-v1",
+      "recipe_file": "extension/artifact_validation/legacy-graph-reference-recipes.json",
+      "references": {
+        "course-cp-sem-061-clean-statistics": "473851131eb8299e984db79673cac62f9d97c1952703c597957bb7ded5bd9b1f",
+        "course-cp-sem-061-seeded-visual-design": "b42e0b0a654301efa318a2a09bc79c262f6f7d24aaa58c613c784c13bee5a452",
+        "course-cp-sem-065-clean-catalog": "15600603ccef3e59c9a6ab9803719c1995c4abcbeacac0102dedca1c7f1a4d46",
+        "course-cp-sem-065-seeded-help": "2a6225aa6e5721947e5d70cd882f28489fab6ddd6245e3dc51f2520c4dbb052c",
+        "course-newest-first": "a05a608721fc99be75b8b6c0af98ad3add9c8ffc3bf198d7f85465d25289e03d",
+        "course-leave-cancelled": "23a86949ee6fad901150e1010004811abfa02c8c2c1e6ebf723778987c25ffb2",
+        "course-leave-confirmed": "cf912087dfffad15c081f9126f87995584019751bf74b5e6d1d02d2f332e5048",
+        "finance-amount-40": "2e9c784e5f54025f2c769bb2dceb40e5af3230fb7b3bba6c56e2fed01ab319b1",
+        "finance-amount-60": "df1bd5291abf370098d829953b947ec393406068a1a95f7d3c192a942ae8d195",
+        "finance-fp-sem-027-clean-accounts": "4695a2c70876240959ef6a0aac7e71f8b02f048e5966d02c384800800e33a7c4",
+        "finance-fp-sem-027-seeded-statements": "1aaf479cdcccc0041f79fac9e77c1a9d55802fb03217be5b937010b67861b3ff",
+        "finance-page-2": "d33735f05831559ce4d15f5b5e2fe87a9df33b85ff65b2e39593dedc2dc36df1",
+        "finance-page-3": "18d7bbaa5ff44fe41c508cc4fc606f9c3a0bf1aaf7ad8362621cd3ee0a03a0bb"
+      }
+    },
+    {
+      "artifact_root": "extension/artifact_validation/reference-archives/clean-references-graph-destination-fix-v2",
+      "recipe_file": "extension/artifact_validation/graph-reference-recipes.json",
+      "references": {
+        "course-category-data": "34193f97bf7d70c6419454400560f2bfeaa18ea69a3b334ff709aaa0d60a9f59",
+        "course-cp-sem-062-clean-lesson-1": "4b1db40bc68dd08b80452a1789147a7f59e4424552f048ff10995d2358764f6a",
+        "course-cp-sem-062-seeded-lesson-3": "b9c563a43be8c625e5b197d6e398fda656965d428ad047dce1f94e61d4507e37",
+        "course-cp-sem-063-clean-fees": "6283957a973c0eb390107c6ce04699d163ec2a9cf01cd33c00d70a168034cfc4",
+        "course-cp-sem-063-seeded-help": "ce1155e79edf4eede1ac5edbd87ce2900e46ee2121b0312156b96891e01710cb",
+        "course-cp-sem-064-clean-design": "a9595d473edd82a093450e215a38a923c85707ced0a6d71c1e1d42f16475360f",
+        "course-cp-sem-069-clean-quiz": "d252b8f59ab160f79a795634dab67ed68e33a992adf3faf21205298f290fbeb3",
+        "course-cp-sem-069-seeded-lesson-2": "0e6eb33ed56f89d199986656f640b54bd026a77c8508131991c8f850eb901dee",
+        "course-cp-sem-070-clean-lesson-4": "e7a2525daa20f58ea70997883ad633181f524b01ad901f4794be310309bf4904",
+        "course-cp-sem-070-seeded-lesson-2": "ab0624e103e203cdf6dbf3d7ad13e09f9fcf4fc2104468c306b390aed61279ca"
+      }
+    },
+    {
+      "artifact_root": "extension/artifact_validation/reference-archives/clean-references-batch-c-group-3-v1",
+      "recipe_file": "extension/artifact_validation/batch-c-group-3-graph-reference-recipes.json",
+      "references": {
+        "finance-fp-sem-055-clean-statements": "0c525149e59fee86fcc0bcc0efb20607b3484f3ac2f0c19bce25da3be7cbbfea",
+        "finance-fp-sem-055-seeded-profile": "6ee87ff1467bc54ab762091e0becebba9f0a7de3a3a1c6f8fdcf08c48348119d",
+        "finance-fp-sem-056-clean-coffee": "7ce6381e254c647295d486b1c19104b707b07e8bde25405695a7a91cfaaada07",
+        "finance-fp-sem-056-seeded-bakery": "4c2bfbd318b8a65dcd8340fffd8744490dab9c8943645c2d4503f94d1bd6afea",
+        "finance-fp-sem-057-clean-partner": "84d3a3bbaf3fc065f9520d87a3c423ec0bfc9f42dc5c7bcf470a49999adb4584",
+        "finance-fp-sem-057-seeded-accounts": "9aa9b8f179b7ae87487734d1a73a4fd6486a5abb0f187370146ff5d1ca4488d0",
+        "finance-fp-sem-060-clean-rent": "b325e510c32df63f6d66bc7ee39c3580d87da0b3666b48525111fed3ab296b0a",
+        "finance-fp-sem-060-seeded-gym": "c5b00bf72539c5e0096d3558ddba84ef15f3917c12bf08ca49b12a674f144ea7"
+      }
+    },
+    {
+      "artifact_root": "extension/artifact_validation/reference-archives/clean-references-batch-c-group-4-v1",
+      "recipe_file": "extension/artifact_validation/batch-c-group-4-graph-reference-recipes.json",
+      "references": {
+        "course-cp-sem-068-clean-wednesday": "00aa417532c01fd6e8f5c1707946d51a6957e393ce776e0cbf972ca712164eaf",
+        "course-cp-sem-068-seeded-friday": "85c4997cbcacb7bfd4df00c0678ca25b258a4c7d410f3062556971e3a33db09f",
+        "course-cp-sem-071-clean-german": "88ddd3fff00765bb5200955138b619258f1ee655e8264b11812cc53d5cbaba48",
+        "course-cp-sem-071-seeded-spanish": "c39da9ab098e317aba0aff59d1234349a95170a4929b9ceb775c5dbd83c9c262",
+        "course-cp-sem-072-clean-copy": "065ec8772c819f22506f70d9d2e7465e05b8b8aa2efd9c7fa10b70ce530deed6",
+        "course-cp-sem-072-seeded-email": "d55ca7808e031a0ea9cbb0b9f14663abeabc1ac1bea85a36e1331d0042eafa45"
+      }
+    },
+    {
+      "artifact_root": "extension/artifact_validation/reference-archives/clean-references-batch-c-group-5-v3",
+      "recipe_file": "extension/artifact_validation/batch-c-group-5-graph-reference-recipes.json",
+      "references": {
+        "finance-fp-sem-062-clean-rename": "619a5dde017c74a71e33dc020c2656bcbc642c3c1a10f9b30b1a298a51f68bf0",
+        "finance-fp-sem-062-seeded-close": "6cea75a855f419adf08e68d340dc6fb0c5a970bec2da9b9e77c1efe9eab5e31e"
+      }
+    },
+    {
+      "artifact_root": "extension/artifact_validation/review-evidence/fp-sem-061/clean-references-v1",
+      "recipe_file": "extension/artifact_validation/fp-sem-061-initialized-reference-recipes.json",
+      "authorization": {
+        "record": "extension/artifact_validation/fp-sem-061-initialized-reference-human-approval.json",
+        "sha256": "229ff5386221d0afaf18c693b69eac47382cee9ac89644de397ef6819b7676a2"
+      },
+      "references": {
+        "finance-fp-sem-061-natural-six": "4078e5a02b7b0bcc819f340e8b453402109fa10613e5ba7ae6bede318603d3ec",
+        "finance-fp-sem-061-initialized-older-only": "fdbce30b5e361b38e6c5d9f620a5d16b0b6116083d36cb7f864cb52277c42bde"
+      }
+    },
+    {
+      "artifact_root": "extension/artifact_validation/review-evidence/cp-sem-066/clean-references-v1",
+      "recipe_file": "extension/artifact_validation/cp-sem-066-initialized-reference-recipes.json",
+      "authorization": {
+        "record": "extension/artifact_validation/cp-sem-066-initialized-reference-human-approval.json",
+        "sha256": "8540260b21ff5b7b56d9302b840e4b26e4fa79de30d71e35e144c38e6d2c0a84"
+      },
+      "references": {
+        "course-cp-sem-066-natural-step2": "d248c7f214acb1c9070f7344d137c32555ff1fd1490db393bb5f0392ae9279f8",
+        "course-cp-sem-066-initialized-step1-saved": "18adf19568251f276dd27f1625c6f7d26e6876053aaa6d5a52a592ca329e31a3"
+      }
+    },
+    {
+      "artifact_root": "extension/artifact_validation/reference-archives/transformed-approved/clean-destination-references-v1",
+      "recipe_file": "extension/artifact_validation/transformed-reference-three-case-clean-recipes.json",
+      "references": {
+        "course-cp-sem-067-clean-expanded": "3ae0974105c056ab68fb24aba757c35dcf61137fa27b712925e2595969dfac08",
+        "finance-fp-sem-059-clean-reset": "f19e2722f6e3c1983247a84e774512315bfaa3362bb459712390c477a0df8955"
+      }
+    },
+    {
+      "artifact_root": "extension/artifact_validation/review-evidence/fp-sem-058/clean-destination-references-v1",
+      "recipe_file": "extension/artifact_validation/fp-sem-058-clean-destination-recipes.json",
+      "references": {
+        "proposal-fp-sem-058-sms-confirmation": "3dd2a8302069b92e36f1bc2967fa0b0967d0ad264a07b089ff523e091ee14d80"
+      }
+    }
+  ],
+  "transformed_references": {
+    "requirements": "extension/artifact_validation/transformed-reference-four-case-requirements.json",
+    "approval": "extension/artifact_validation/transformed-reference-four-case-approval.json",
+    "source_root": "extension/artifact_validation/review-evidence/transformed-reference-four-case/clean-references-v2"
+  }
+}

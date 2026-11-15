@@ -1,0 +1,108 @@
+{
+  "schema_version": "artifact-isolation-manifest-v1",
+  "description": "Fifteen reviewed scaling pilots derived from authoritative mutations and clean evidence before seeded comparison.",
+  "cases": [
+    {
+      "case_id": "cp-sem-001",
+      "contract": "contracts/pilot-reviewed/cp-sem-001.json",
+      "clean_run": "pilot-pytest/test_cp_sem_001_clean_and_seed0/clean",
+      "seeded_run": "pilot-pytest/test_cp_sem_001_clean_and_seed0/seeded"
+    },
+    {
+      "case_id": "cp-sem-014",
+      "contract": "contracts/transformed-reference-reviewed/cp-sem-014.json",
+      "clean_run": "legacy-backfill-pytest/test_cp_sem_014_requires_obser0/clean",
+      "seeded_run": "legacy-backfill-pytest/test_cp_sem_014_requires_obser0/seeded",
+      "destination_references": {
+        "clean": "course-newest-first",
+        "seeded": "proposal-cp-sem-014-sorted-newest-label"
+      },
+      "transformed_references": {
+        "seeded": "proposal-cp-sem-014-sorted-newest-label"
+      }
+    },
+    {
+      "case_id": "cp-sem-015",
+      "contract": "contracts/pilot-reviewed/cp-sem-015.json",
+      "clean_run": "pilot-pytest/test_cp_sem_015_clean_and_seed0/clean",
+      "seeded_run": "pilot-pytest/test_cp_sem_015_clean_and_seed0/seeded"
+    },
+    {
+      "case_id": "cp-sem-019",
+      "contract": "contracts/pilot-reviewed/cp-sem-019.json",
+      "clean_run": "pilot-pytest/test_cp_sem_019_clean_and_seed0/clean",
+      "seeded_run": "pilot-pytest/test_cp_sem_019_clean_and_seed0/seeded"
+    },
+    {
+      "case_id": "cp-sem-031",
+      "contract": "contracts/pilot-reviewed/cp-sem-031.json",
+      "clean_run": "pilot-pytest/test_cp_sem_031_clean_and_seed0/clean",
+      "seeded_run": "pilot-pytest/test_cp_sem_031_clean_and_seed0/seeded"
+    },
+    {
+      "case_id": "cp-sem-040",
+      "contract": "contracts/pilot-reviewed/cp-sem-040.json",
+      "clean_run": "pilot-pytest/test_cp_sem_040_clean_and_seed0/clean",
+      "seeded_run": "pilot-pytest/test_cp_sem_040_clean_and_seed0/seeded"
+    },
+    {
+      "case_id": "cp-sem-052",
+      "contract": "contracts/pilot-reviewed/cp-sem-052.json",
+      "clean_run": "pilot-pytest/test_cp_sem_052_clean_and_seed0/clean",
+      "seeded_run": "pilot-pytest/test_cp_sem_052_clean_and_seed0/seeded"
+    },
+    {
+      "case_id": "cp-sem-054",
+      "contract": "contracts/pilot-reviewed/cp-sem-054.json",
+      "clean_run": "pilot-pytest/test_cp_sem_054_clean_and_seed0/clean",
+      "seeded_run": "pilot-pytest/test_cp_sem_054_clean_and_seed0/seeded"
+    },
+    {
+      "case_id": "fp-sem-014",
+      "contract": "contracts/pilot-reviewed/fp-sem-014.json",
+      "clean_run": "pilot-pytest/test_fp_sem_014_only_seeded_ma0/clean",
+      "seeded_run": "pilot-pytest/test_fp_sem_014_only_seeded_ma0/seeded"
+    },
+    {
+      "case_id": "fp-sem-020",
+      "contract": "contracts/pilot-reviewed/fp-sem-020.json",
+      "clean_run": "pilot-pytest/test_fp_sem_020_only_seeded_sw0/clean",
+      "seeded_run": "pilot-pytest/test_fp_sem_020_only_seeded_sw0/seeded"
+    },
+    {
+      "case_id": "fp-sem-023",
+      "contract": "contracts/pilot-reviewed/fp-sem-023.json",
+      "clean_run": "pilot-pytest/test_fp_sem_023_only_seeded_la0/clean",
+      "seeded_run": "pilot-pytest/test_fp_sem_023_only_seeded_la0/seeded"
+    },
+    {
+      "case_id": "fp-sem-028",
+      "contract": "contracts/pilot-reviewed/fp-sem-028.json",
+      "clean_run": "legacy-backfill-pytest/test_fp_sem_028_only_observed_0/clean",
+      "seeded_run": "legacy-backfill-pytest/test_fp_sem_028_only_observed_0/seeded",
+      "graph_reference": "finance-page-2",
+      "destination_references": {
+        "clean": "finance-page-3",
+        "seeded": "finance-page-2"
+      }
+    },
+    {
+      "case_id": "fp-sem-032",
+      "contract": "contracts/pilot-reviewed/fp-sem-032.json",
+      "clean_run": "pilot-pytest/test_fp_sem_032_only_seeded_sw0/clean",
+      "seeded_run": "pilot-pytest/test_fp_sem_032_only_seeded_sw0/seeded"
+    },
+    {
+      "case_id": "fp-sem-044",
+      "contract": "contracts/pilot-reviewed/fp-sem-044.json",
+      "clean_run": "pilot-pytest/test_fp_sem_044_only_seeded_am0/clean",
+      "seeded_run": "pilot-pytest/test_fp_sem_044_only_seeded_am0/seeded"
+    },
+    {
+      "case_id": "fp-sem-054",
+      "contract": "contracts/pilot-reviewed/fp-sem-054.json",
+      "clean_run": "pilot-pytest/test_fp_sem_054_only_seeded_ch0/clean",
+      "seeded_run": "pilot-pytest/test_fp_sem_054_only_seeded_ch0/seeded"
+    }
+  ]
+}

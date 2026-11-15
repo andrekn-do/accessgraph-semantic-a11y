@@ -1,0 +1,148 @@
+{
+  "schema_version": "clean-graph-reference-recipes-v1",
+  "description": "Review-pending clean-profile references for the natural six-statement result and the initialized older-only Statements result used to assess fp-sem-061.",
+  "recipes": [
+    {
+      "reference_id": "finance-fp-sem-061-natural-six",
+      "case_id": "fp-sem-061",
+      "application": "finance-portal",
+      "clean_profile": "finance-portal-clean",
+      "contract": "contracts/batch-c-group-5-review-pending/fp-sem-061.json",
+      "contract_invariant": "clean",
+      "requires_contract_declaration": false,
+      "source_invariant": {
+        "dom_facts": [
+          {"path": "testid:show-more-statements", "field": "exists", "value": true}
+        ],
+        "ax_fragments": [
+          "  - heading \"Statements\" [level=1]",
+          "    - button \"Show more statements\""
+        ]
+      },
+      "reference_invariant": {
+        "state": "statements-destination",
+        "dom_facts": [
+          {"path": "testid:savings-statements-status>#text[0]", "field": "text", "value": "Showing 6 savings statements, October 2025 to March 2026."}
+        ],
+        "ax_fragments": [
+          "    - status: Showing 6 savings statements, October 2025 to March 2026.",
+          "        - link \"Download January 2026 savings statement (PDF)\":",
+          "        - link \"Download December 2025 savings statement (PDF)\":"
+        ]
+      },
+      "contract_binding": {
+        "dom_fact_paths": ["testid:savings-statements-status>#text[0]"],
+        "ax_fragments": [
+          "    - status: Showing 6 savings statements, October 2025 to March 2026.",
+          "        - link \"Download January 2026 savings statement (PDF)\":",
+          "        - link \"Download December 2025 savings statement (PDF)\":"
+        ]
+      },
+      "output_subdir": "finance-fp-sem-061-natural-six",
+      "source": {
+        "runner_state": "statements",
+        "focused_state": "statements",
+        "route": "/statements",
+        "canonical_state": "FP-S006",
+        "h1": "Statements",
+        "action_path": ["open statements"]
+      },
+      "trigger": {
+        "data_testid": "show-more-statements",
+        "text": "Show more statements",
+        "action_text": "activate Show more statements"
+      },
+      "destination": {
+        "focused_state": "statements-destination",
+        "route": "/statements",
+        "url": "/statements",
+        "canonical_state": "FP-S006",
+        "h1": "Statements",
+        "waits": [
+          {"type": "selector_state", "selector": "[data-testid=\"show-more-statements\"]", "state": "detached"}
+        ],
+        "dom_assertions": [
+          {"selector": "[data-testid=\"savings-statement-list\"] a", "count": 6},
+          {"selector": "[data-testid=\"savings-statement-list\"] li:nth-child(1) a", "text": "Download January 2026 savings statement (PDF)", "attribute": "href", "value": "/statements/savings-2026-01.pdf"},
+          {"selector": "[data-testid=\"savings-statement-list\"] li:nth-child(4) a", "text": "Download October 2025 savings statement (PDF)", "attribute": "href", "value": "/statements/savings-2025-10.pdf"},
+          {"selector": "[data-testid=\"savings-statement-list\"] li:nth-child(5) a", "text": "Download November 2025 savings statement (PDF)", "attribute": "href", "value": "/statements/savings-2025-11.pdf"},
+          {"selector": "[data-testid=\"savings-statement-list\"] li:nth-child(6) a", "text": "Download December 2025 savings statement (PDF)", "attribute": "href", "value": "/statements/savings-2025-12.pdf"},
+          {"selector": "[data-testid=\"savings-statements-status\"]", "text": "Showing 6 savings statements, October 2025 to March 2026."},
+          {"selector": "[data-testid=\"show-more-statements\"]", "count": 0}
+        ]
+      }
+    },
+    {
+      "reference_id": "finance-fp-sem-061-initialized-older-only",
+      "case_id": "fp-sem-061",
+      "application": "finance-portal",
+      "clean_profile": "finance-portal-clean",
+      "initial_state": {
+        "route": "/statements",
+        "statements": {"savingsView": "older-only"}
+      },
+      "contract": "contracts/batch-c-group-5-review-pending/fp-sem-061.json",
+      "contract_invariant": "seeded",
+      "requires_contract_declaration": false,
+      "source_invariant": {
+        "dom_facts": [
+          {"path": "testid:route-accounts", "field": "exists", "value": true}
+        ],
+        "ax_fragments": [
+          "  - heading \"Accounts overview\" [level=1]"
+        ]
+      },
+      "reference_invariant": {
+        "state": "statements-destination",
+        "dom_facts": [
+          {"path": "testid:savings-statements-status>#text[0]", "field": "text", "value": "Showing 3 savings statements, October 2025 to December 2025."}
+        ],
+        "ax_fragments": [
+          "    - status: Showing 3 savings statements, October 2025 to December 2025.",
+          "        - link \"Download October 2025 savings statement (PDF)\":",
+          "        - link \"Download December 2025 savings statement (PDF)\":"
+        ]
+      },
+      "contract_binding": {
+        "dom_fact_paths": ["testid:savings-statements-status>#text[0]"],
+        "ax_fragments": [
+          "    - status: Showing 3 savings statements, October 2025 to December 2025.",
+          "        - link \"Download October 2025 savings statement (PDF)\":",
+          "        - link \"Download December 2025 savings statement (PDF)\":"
+        ]
+      },
+      "output_subdir": "finance-fp-sem-061-initialized-older-only",
+      "source": {
+        "runner_state": "accounts",
+        "focused_state": "accounts",
+        "route": "/accounts",
+        "canonical_state": "FP-S001",
+        "h1": "Accounts overview",
+        "action_path": ["open accounts"]
+      },
+      "trigger": {
+        "data_testid": "nav-statements",
+        "text": "Statements",
+        "action_text": "activate Statements in primary navigation"
+      },
+      "destination": {
+        "focused_state": "statements-destination",
+        "route": "/statements",
+        "url": "/statements",
+        "canonical_state": "FP-S006",
+        "h1": "Statements",
+        "waits": [
+          {"type": "selector_state", "selector": "[data-testid=\"savings-statements\"]", "state": "visible"}
+        ],
+        "dom_assertions": [
+          {"selector": "[data-testid=\"savings-statement-list\"] a", "count": 3},
+          {"selector": "[data-testid=\"savings-statement-list\"] li:nth-child(1) a", "text": "Download October 2025 savings statement (PDF)", "attribute": "href", "value": "/statements/savings-2025-10.pdf"},
+          {"selector": "[data-testid=\"savings-statement-list\"] li:nth-child(2) a", "text": "Download November 2025 savings statement (PDF)", "attribute": "href", "value": "/statements/savings-2025-11.pdf"},
+          {"selector": "[data-testid=\"savings-statement-list\"] li:nth-child(3) a", "text": "Download December 2025 savings statement (PDF)", "attribute": "href", "value": "/statements/savings-2025-12.pdf"},
+          {"selector": "[data-testid=\"savings-statements-status\"]", "text": "Showing 3 savings statements, October 2025 to December 2025."},
+          {"selector": "[data-testid=\"show-more-statements\"]", "count": 0}
+        ]
+      }
+    }
+  ]
+}

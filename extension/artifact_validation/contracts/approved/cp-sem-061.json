@@ -1,0 +1,78 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "cp-sem-061",
+  "application": "course-portal",
+  "profile": "course-portal-cp-sem-061",
+  "effects": [
+    {
+      "seed_id": "cp-sem-061",
+      "subject_id": "course.catalog.card.statistics.link",
+      "property": "activationTargetRoute",
+      "value": "/course/visual-design"
+    }
+  ],
+  "mutation_targets": [
+    "course-link-statistics"
+  ],
+  "states": [
+    {
+      "label": "source",
+      "clean_state": "source",
+      "seeded_state": "source",
+      "expected_route": "/catalog",
+      "expected_canonical_state": "CP-S001",
+      "dom_differences": [],
+      "ax_replacements": []
+    }
+  ],
+  "transition": {
+    "source_clean_state": "source",
+    "source_seeded_state": "source",
+    "clean": {
+      "destination_state": "result",
+      "expected_route": "/course/statistics",
+      "expected_canonical_state": "CP-S006",
+      "trigger": {
+        "data_testid": "course-link-statistics",
+        "href": "/course/statistics"
+      }
+    },
+    "seeded": {
+      "destination_state": "result",
+      "expected_route": "/course/visual-design",
+      "expected_canonical_state": null,
+      "trigger": {
+        "data_testid": "course-link-statistics",
+        "href": "/course/statistics"
+      }
+    },
+    "destinations_equivalent": false,
+    "destination_comparison_label": null,
+    "clean_invariant": {
+      "state": "result",
+      "dom_facts": [
+        {
+          "path": "testid:route-course-statistics",
+          "field": "exists",
+          "value": true
+        }
+      ],
+      "ax_fragments": [
+        "  - heading \"Statistics for Research\" [level=1]"
+      ]
+    },
+    "seeded_invariant": {
+      "state": "result",
+      "dom_facts": [
+        {
+          "path": "testid:route-course-visual-design",
+          "field": "exists",
+          "value": true
+        }
+      ],
+      "ax_fragments": [
+        "  - heading \"Visual Design Foundations\" [level=1]"
+      ]
+    }
+  }
+}

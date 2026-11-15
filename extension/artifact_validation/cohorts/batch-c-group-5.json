@@ -1,0 +1,5 @@
+{
+  "schema_version": "artifact-isolation-cohort-v1",
+  "description": "Final five Finance graph-dependent cases in Batch C Group 5; all contracts remain review-pending.",
+  "case_ids": ["fp-sem-058", "fp-sem-059", "fp-sem-061", "fp-sem-062", "fp-sem-063"]
+}

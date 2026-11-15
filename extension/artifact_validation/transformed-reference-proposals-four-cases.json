@@ -1,0 +1,275 @@
+{
+  "schema_version": "transformed-clean-reference-requirements-v1",
+  "review_status": "test-only",
+  "review_marker": "ACCESSGRAPH_EXTENSION_FOUR_TRANSFORMED_PROPOSALS_REVIEW_PENDING",
+  "authorizations": [
+    {
+      "transformation_id": "proposal-cp-sem-014-sorted-newest-label",
+      "recipe_version": 1,
+      "case_id": "cp-sem-014",
+      "application": "course-portal",
+      "contract_invariant": "seeded",
+      "output_subdir": "cp-sem-014-sorted-newest-label",
+      "source_reference": {
+        "reference_id": "proposal-cp-sem-014-highest-rated",
+        "run_subdir": "cp-sem-014-highest-rated",
+        "destination_state": "catalog-highest-rated",
+        "tree_sha256": "f83628fc58c7992b62da06dcd293d1089dbad081a4d17fa7e877f624b8655a6f",
+        "clean_profile": "course-portal-clean",
+        "seeded_mutations_activated": false
+      },
+      "source_association": {
+        "source": {
+          "focused_state": "catalog-sort-open",
+          "route": "/catalog",
+          "canonical_state": "CP-S001"
+        },
+        "trigger": {
+          "data_testid": "sort-option-rating",
+          "text": "Highest rated",
+          "action_text": "activate Highest rated"
+        },
+        "destination": {
+          "focused_state": "catalog-highest-rated",
+          "route": "/catalog",
+          "canonical_state": "CP-S001"
+        }
+      },
+      "target_association": {
+        "source": {
+          "focused_state": "catalog-sort-open",
+          "route": "/catalog",
+          "canonical_state": "CP-S001"
+        },
+        "trigger": {
+          "data_testid": "sort-option-newest",
+          "text": "Newest first"
+        },
+        "destination": {
+          "focused_state": "catalog-sorted",
+          "route": "/catalog",
+          "canonical_state": "CP-S001"
+        }
+      },
+      "consequences": [
+        {
+          "consequence_id": "sort-announcement-text",
+          "dom": {
+            "operation": "replace_text",
+            "target_path": "testid:route-catalog>section[1]>div[0]>p[0]>#text[0]",
+            "before": "Sorted by: Highest rated",
+            "after": "Sorted by: Newest first"
+          },
+          "accessibility": {
+            "mode": "transform",
+            "association": {
+              "basis": "independent_review",
+              "dom_target_path": "testid:route-catalog>section[1]>div[0]>p[0]>#text[0]",
+              "reviewed_context": "Review-pending proposal: the paragraph's accessible text is the exact accessibility consequence of replacing its sole text node."
+            },
+            "operations": [
+              {
+                "operation": "replace_line",
+                "before": "    - paragraph: \"Sorted by: Highest rated\"",
+                "after": "    - paragraph: \"Sorted by: Newest first\""
+              }
+            ]
+          }
+        }
+      ],
+      "authoritative_evidence": [
+        "The approved cp-sem-014 tracker and reviewed contract define sortKey=rating for the unchanged Newest first control.",
+        "A clean Highest rated activation independently establishes the complete Statistics-first destination and the source announcement Sorted by: Highest rated.",
+        "The clean Newest first baseline and approved contract establish the exact announcement wording Sorted by: Newest first."
+      ],
+      "expected": {
+        "dom_sha256": "aa31097b36e5e8b0edf533f82c70c4e1ee6a26e27b7c84b2bbd40f726fb019fb",
+        "ax_sha256": "cc2653f51ce830b3112c1454fef26ee5354ff3e568ddd721be179622f3daf3f4",
+        "reference_digest": "dc6d154c00afd3c948b09c1953d57770a3f51baa8b368e2c4a8e72cc1ccbdbcd"
+      }
+    },
+    {
+      "transformation_id": "proposal-cp-sem-067-collapse-status",
+      "recipe_version": 1,
+      "case_id": "cp-sem-067",
+      "application": "course-portal",
+      "contract_invariant": "seeded",
+      "output_subdir": "cp-sem-067-collapse-status",
+      "source_reference": {
+        "reference_id": "proposal-cp-sem-067-all-collapsed",
+        "run_subdir": "cp-sem-067-all-collapsed",
+        "destination_state": "lesson-syllabus-all-collapsed-natural",
+        "tree_sha256": "63a23de42a271e19e5644d9730351d58e4a831d6cc60afb655fc69e706489c03",
+        "clean_profile": "course-portal-clean",
+        "seeded_mutations_activated": false
+      },
+      "source_association": {
+        "source": {
+          "focused_state": "lesson-syllabus-module-3-open",
+          "route": "/course/data-analysis/lesson-1",
+          "canonical_state": "CP-S004"
+        },
+        "trigger": {
+          "data_testid": "syllabus-header-3",
+          "text": "Module 3: Building charts",
+          "action_text": "collapse Module 3"
+        },
+        "destination": {
+          "focused_state": "lesson-syllabus-all-collapsed-natural",
+          "route": "/course/data-analysis/lesson-1",
+          "canonical_state": "CP-S004",
+          "url": "/course/data-analysis/lesson-1"
+        }
+      },
+      "target_association": {
+        "source": {
+          "focused_state": "source",
+          "route": "/course/data-analysis/lesson-1",
+          "canonical_state": "CP-S004"
+        },
+        "trigger": {
+          "data_testid": "syllabus-expand-all",
+          "text": "Expand all",
+          "accessible_name": "Expand all"
+        },
+        "destination": {
+          "focused_state": "result",
+          "route": "/course/data-analysis/lesson-1",
+          "canonical_state": "CP-S004",
+          "url": "/course/data-analysis/lesson-1"
+        }
+      },
+      "consequences": [
+        {
+          "consequence_id": "collapse-status-text",
+          "dom": {
+            "operation": "insert_text",
+            "target_path": "testid:syllabus-status",
+            "before": null,
+            "after": "All syllabus modules collapsed."
+          },
+          "accessibility": {
+            "mode": "transform",
+            "association": {
+              "basis": "independent_review",
+              "dom_target_path": "testid:syllabus-status",
+              "reviewed_context": "Review-pending proposal: inserting text into the existing role=status element exposes one status line between Expand all and the first module heading."
+            },
+            "operations": [
+              {
+                "operation": "insert_line",
+                "before": [
+                  "    - button \"Expand all\"",
+                  "    - 'heading \"Module 1: Reading charts\" [level=3]':"
+                ],
+                "after": [
+                  "    - button \"Expand all\"",
+                  "    - status: All syllabus modules collapsed.",
+                  "    - 'heading \"Module 1: Reading charts\" [level=3]':"
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "authoritative_evidence": [
+        "The approved cp-sem-067 tracker and review-pending contract define action=collapse for course.lesson.syllabus.expandAll.",
+        "The clean LessonPage runtime consumer derives the exact collapsed status string from the generic action value and uses an existing role=status element.",
+        "Individual clean module toggles independently establish the complete all-collapsed DOM and accessibility state while leaving the status element empty."
+      ],
+      "expected": {
+        "dom_sha256": "58544bb94609a2e782a19a7ade5d0363a99f66d0f4cfb8ca755afee9e7d4e3a0",
+        "ax_sha256": "65aa8e2d5db8c2519ff62d10d4bd7f2433186ea906e1a5d57c7123e6d73e5f2b",
+        "reference_digest": "ef75b7cda526b9481791e8d94934efbcdb3bbb5efb9ed5e5fc9d6d40bcbc2a21"
+      }
+    },
+    {
+      "transformation_id": "proposal-fp-sem-059-reset-status",
+      "recipe_version": 1,
+      "case_id": "fp-sem-059",
+      "application": "finance-portal",
+      "contract_invariant": "seeded",
+      "output_subdir": "fp-sem-059-reset-status",
+      "source_reference": {
+        "reference_id": "proposal-fp-sem-059-groceries-applied",
+        "run_subdir": "fp-sem-059-groceries-applied",
+        "destination_state": "transactions-groceries-applied",
+        "tree_sha256": "7449b196c516ed295761f08a8acf3cb8dfa25b027bdc35c4f5effcca2f962ea1",
+        "clean_profile": "finance-portal-clean",
+        "seeded_mutations_activated": false
+      },
+      "source_association": {
+        "source": {
+          "focused_state": "transactions-groceries-draft",
+          "route": "/transactions",
+          "canonical_state": "FP-S002"
+        },
+        "trigger": {
+          "data_testid": "apply-filters",
+          "text": "Apply filters",
+          "action_text": "activate Apply filters"
+        },
+        "destination": {
+          "focused_state": "transactions-groceries-applied",
+          "route": "/transactions",
+          "canonical_state": "FP-S002",
+          "url": "/transactions?account=everyday"
+        }
+      },
+      "target_association": {
+        "source": {
+          "focused_state": "transactions-filtered",
+          "route": "/transactions",
+          "canonical_state": "FP-S002"
+        },
+        "trigger": {
+          "data_testid": "reset-filters",
+          "text": "Reset filters",
+          "accessible_name": "Reset filters"
+        },
+        "destination": {
+          "focused_state": "transactions-filtered-destination",
+          "route": "/transactions",
+          "canonical_state": "FP-S002",
+          "url": "/transactions?account=everyday"
+        }
+      },
+      "consequences": [
+        {
+          "consequence_id": "filter-reset-status-text",
+          "dom": {
+            "operation": "replace_text",
+            "target_path": "testid:filter-status>#text[0]",
+            "before": "Filters applied. Showing 6 transactions.",
+            "after": "Filters reset. Showing 6 transactions."
+          },
+          "accessibility": {
+            "mode": "transform",
+            "association": {
+              "basis": "independent_review",
+              "dom_target_path": "testid:filter-status>#text[0]",
+              "reviewed_context": "Review-pending proposal: the live status AX line is the exact accessibility consequence of replacing its sole DOM text node."
+            },
+            "operations": [
+              {
+                "operation": "replace_line",
+                "before": "  - status: Filters applied. Showing 6 transactions.",
+                "after": "  - status: Filters reset. Showing 6 transactions."
+              }
+            ]
+          }
+        }
+      ],
+      "authoritative_evidence": [
+        "The approved fp-sem-059 tracker and review-pending contract define keepsCategory=true for finance.transactions.resetFilters.",
+        "A clean Groceries-only Apply filters action independently establishes the complete six-row destination with empty search and the exact applied-status wording.",
+        "The clean reset implementation and approved contract establish the exact reset-status wording while the authorized effect preserves the Groceries category."
+      ],
+      "expected": {
+        "dom_sha256": "f63223af007209c00f561c94f26566bd126021531114295813d00a3624a7f078",
+        "ax_sha256": "590fa2418107a1068b695b18be8a543bb63f682fc9c7b840a007d008eeb38cbc",
+        "reference_digest": "56c62714f0e4ec2abfef3a6da9751eef860a58f09e84463b02d4e6769fc0ca06"
+      }
+    }
+  ]
+}

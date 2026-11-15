@@ -1,0 +1,18 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "cp-sem-065",
+  "application": "course-portal",
+  "profile": "course-portal-cp-sem-065",
+  "effects": [{"seed_id": "cp-sem-065", "subject_id": "course.shell.homeLink", "property": "activationTargetRoute", "value": "/help"}],
+  "mutation_targets": ["home-link"],
+  "states": [{"label": "source", "clean_state": "source", "seeded_state": "source", "expected_route": "/course/data-analysis", "expected_canonical_state": "CP-S003", "dom_differences": [], "ax_replacements": []}],
+  "transition": {
+    "source_clean_state": "source", "source_seeded_state": "source",
+    "clean": {"destination_state": "result", "expected_route": "/catalog", "expected_canonical_state": "CP-S001", "trigger": {"data_testid": "home-link", "href": "/catalog", "text": "Halden Academy", "accessible_name": "Halden Academy home"}},
+    "seeded": {"destination_state": "result", "expected_route": "/help", "expected_canonical_state": "CP-S011", "trigger": {"data_testid": "home-link", "href": "/catalog", "text": "Halden Academy", "accessible_name": "Halden Academy home"}},
+    "destinations_equivalent": false, "destination_comparison_label": null,
+    "clean_invariant": {"state": "result", "dom_facts": [{"path": "testid:route-catalog", "field": "exists", "value": true}, {"path": "testid:route-catalog>p[0]>#text[0]", "field": "text", "value": "Browse the courses Halden Academy offers this year."}], "ax_fragments": ["  - heading \"Course catalogue\" [level=1]\n  - paragraph: Browse the courses Halden Academy offers this year."]},
+    "seeded_invariant": {"state": "result", "dom_facts": [{"path": "testid:route-help", "field": "exists", "value": true}, {"path": "testid:route-help>p[0]>#text[0]", "field": "text", "value": "Answers to common questions about courses, enrollment and support."}], "ax_fragments": ["  - heading \"Help\" [level=1]\n  - paragraph: Answers to common questions about courses, enrollment and support."]}
+  },
+  "draft_review": {"status": "review-pending", "authoritative_effect": "activationTargetRoute=/help", "expectations_derived_from": ["approved tracker design", "single active profile, seed, effect, and subject", "clean source evidence", "clean Catalogue and Help page definitions"], "seeded_values_copied": false, "manual_decisions": ["Paired transition invariants bind the unchanged home link to independently defined Catalogue and Help page identities."]}
+}

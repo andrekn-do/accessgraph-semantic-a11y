@@ -1,0 +1,23 @@
+{
+  "schema_version": "clean-graph-reference-capture-v1",
+  "reference_id": "course-cp-sem-061-seeded-visual-design",
+  "case_id": "cp-sem-061",
+  "application": "course-portal",
+  "profile": "course-portal-clean",
+  "source": {
+    "focused_state": "catalog-reference-source",
+    "route": "/catalog",
+    "canonical_state": "CP-S001"
+  },
+  "destination": {
+    "focused_state": "visual-design-course-reference",
+    "route": "/course/visual-design",
+    "canonical_state": null
+  },
+  "trigger": {
+    "data_testid": "course-link-visual-design",
+    "text": "View Visual Design Foundations",
+    "action_text": "open Visual Design Foundations"
+  },
+  "seeded_mutations_activated": false
+}

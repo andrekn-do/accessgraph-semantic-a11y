@@ -33,6 +33,9 @@ Install each maintained SPA from its lockfile:
 ```powershell
 npm.cmd ci --prefix benchmarks/local-spas/checkout-flow
 npm.cmd ci --prefix benchmarks/local-spas/booking-scheduler
+npm.cmd ci --prefix extension/apps/course-portal
+npm.cmd ci --prefix extension/apps/finance-portal
+npm.cmd ci --prefix extension/tools
 ```
 
 The repository does not currently contain a runnable Task Manager SPA. Task Manager appears in the submitted-thesis history, but there is no local package or startup command to reproduce it from this checkout.
@@ -159,7 +162,12 @@ python scripts/benchmarks/inspect_case.py --help
 python scripts/benchmarks/serve_benchmark_explorer.py --port 8765
 ```
 
-The Explorer catalogue reports all 166 tracked designs and can launch all 135 implemented cases: 108 Checkout and 27 Booking Scheduler variants. Select a case and choose **Open Variant**; for Booking cases the launcher follows the normal workflow to the route declared by the registry. Choose **Stop** to close the active session, or open another case to stop the current session and switch profiles. Planned, blocked, and rejected cases remain visible but cannot be launched. Two historical pilot configurations, `co-sem-001` and `co-sem-002`, remain executable configuration fixtures outside the tracker catalogue.
+The Explorer catalogue reports the 166 base-tracker designs and can launch all
+150 implemented base cases: 108 Checkout and 42 Booking Scheduler variants.
+Course and Finance cases are listed in the extension tracker and use
+`python -m extension.tools.open_case <case-id>` rather than the base Explorer.
+Two historical pilot configurations, `co-sem-001` and `co-sem-002`, remain
+executable fixtures outside the tracker catalogue.
 
 See [Implementing benchmark cases](benchmarks/implementing-benchmark-cases.md) before changing a controlled case.
 
@@ -175,6 +183,24 @@ python -m pytest --collect-only -q
 ```
 
 Browser-backed tests require Playwright Chromium and installed SPA dependencies. Model-backed confirmation is not required for ordinary unit, registry, crawler, or deterministic recovery tests.
+
+### Reproduce the validated full suites
+
+Use fresh short basetemp directories on Windows. A worktree-local basetemp
+caused 24 path-length failures; no tests were skipped in the successful rerun.
+
+```powershell
+$env:ACCESSGRAPH_EXTENSION_TESTS = "1"
+python -m pytest extension/tests --basetemp C:\t\agr-ext-full-20261115 -q -ra
+python -m pytest tests --basetemp C:\t\agr-original-full-20261115 -q -ra
+python -m extension.tools.current_policy_validation `
+  --output-root .validation-artifacts\current-policy-reproduction
+```
+
+These commands require the three locked npm installs above and Playwright
+Chromium. The current-policy command reads permanent digest-pinned references
+from `extension/artifact_validation/reference-archives/` and writes only to the
+fresh ignored output root.
 
 ## Troubleshooting
 

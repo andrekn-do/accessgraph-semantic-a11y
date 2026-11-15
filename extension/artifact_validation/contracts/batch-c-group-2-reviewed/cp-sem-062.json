@@ -1,0 +1,115 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "cp-sem-062",
+  "application": "course-portal",
+  "profile": "course-portal-cp-sem-062",
+  "effects": [
+    {
+      "seed_id": "cp-sem-062",
+      "subject_id": "course.lesson.previousLink",
+      "property": "opens",
+      "value": "following"
+    }
+  ],
+  "mutation_targets": [
+    "previous-lesson"
+  ],
+  "states": [
+    {
+      "label": "source",
+      "clean_state": "source",
+      "seeded_state": "source",
+      "expected_route": "/course/data-analysis/lesson-2",
+      "expected_canonical_state": "CP-S005",
+      "dom_differences": [],
+      "ax_replacements": []
+    }
+  ],
+  "transition": {
+    "source_clean_state": "source",
+    "source_seeded_state": "source",
+    "clean": {
+      "destination_state": "result",
+      "expected_route": "/course/data-analysis/lesson-1",
+      "expected_canonical_state": "CP-S004",
+      "trigger": {
+        "data_testid": "previous-lesson",
+        "href": "/course/data-analysis/lesson-1",
+        "text": "Previous lesson",
+        "accessible_name": "Previous lesson"
+      },
+      "expected_url": "/course/data-analysis/lesson-1"
+    },
+    "seeded": {
+      "destination_state": "result",
+      "expected_route": "/course/data-analysis/lesson-3",
+      "expected_canonical_state": null,
+      "trigger": {
+        "data_testid": "previous-lesson",
+        "href": "/course/data-analysis/lesson-1",
+        "text": "Previous lesson",
+        "accessible_name": "Previous lesson"
+      },
+      "expected_url": "/course/data-analysis/lesson-3"
+    },
+    "destinations_equivalent": false,
+    "destination_comparison_label": null,
+    "clean_invariant": {
+      "state": "result",
+      "dom_facts": [
+        {
+          "path": "testid:route-lesson-1",
+          "field": "exists",
+          "value": true
+        },
+        {
+          "path": "testid:route-lesson-1>h1[0]>#text[0]",
+          "field": "text",
+          "value": "Lesson 1: Reading bar charts"
+        }
+      ],
+      "ax_fragments": [
+        "  - 'heading \"Lesson 1: Reading bar charts\" [level=1]'",
+        "  - region \"Lesson notes\":\n    - heading \"Lesson notes\" [level=2]\n    - paragraph: \"Bar charts compare values across categories. The example in the video compares sales across four regions: North, South, East and West.\""
+      ]
+    },
+    "seeded_invariant": {
+      "state": "result",
+      "dom_facts": [
+        {
+          "path": "testid:route-lesson-3",
+          "field": "exists",
+          "value": true
+        },
+        {
+          "path": "testid:route-lesson-3>h1[0]>#text[0]",
+          "field": "text",
+          "value": "Lesson 3: Building charts"
+        },
+        {
+          "path": "testid:route-lesson-3>p[0]>#text[0]",
+          "field": "text",
+          "value": "This lesson opens on 28 September 2026."
+        }
+      ],
+      "ax_fragments": [
+        "  - 'heading \"Lesson 3: Building charts\" [level=1]'",
+        "  - paragraph: This lesson opens on 28 September 2026."
+      ]
+    }
+  },
+  "draft_review": {
+    "status": "review-pending",
+    "authoritative_effect": "opens=following",
+    "expectations_derived_from": [
+      "approved tracker design",
+      "single active profile, seed, effect, and subject",
+      "clean Lesson 2 source and Lesson 1 transition",
+      "authoritative clean Lesson 3 page definition"
+    ],
+    "seeded_values_copied": false,
+    "manual_decisions": [
+      "Lesson 3 intentionally has no canonical state ID; exact route, heading, opening date, and AX evidence establish its identity."
+    ]
+  }
+}

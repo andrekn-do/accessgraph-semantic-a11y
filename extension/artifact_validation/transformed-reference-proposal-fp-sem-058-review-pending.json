@@ -1,0 +1,108 @@
+{
+  "schema_version": "transformed-clean-reference-unresolved-proposal-v1",
+  "review_status": "review-pending",
+  "approval_created": false,
+  "case_id": "fp-sem-058",
+  "application": "finance-portal",
+  "approved_effect": {
+    "seed_id": "fp-sem-058",
+    "subject_id": "finance.profile.sendCodeSms",
+    "property": "deliveryChannel",
+    "value": "email"
+  },
+  "natural_clean_reference": {
+    "reference_id": "proposal-fp-sem-058-empty-status",
+    "run_subdir": "fp-sem-058-empty-status",
+    "destination_state": "profile-empty-status",
+    "tree_sha256": "20488ffb48207f0115c9515d3701e5e886b53361f6e9c25dd2a802921ca5e24b",
+    "destination_dom_file_sha256": "b112f4de840ad50dc5a333fda568096198f8f569d81cae9c7b1caeac198b7605",
+    "destination_ax_file_sha256": "70e2ba5ba3e23d3c703453104189434d7960143e2c30fc0e4d371d9a72df18a0",
+    "capture_sha256": "529472cf4d3c65527175751378ad89c57780ea7e2151c8d501b6e804b5c03887",
+    "clean_profile": "finance-portal-clean",
+    "seeded_mutations_activated": false,
+    "source": {
+      "focused_state": "profile-empty-status-source",
+      "route": "/profile",
+      "canonical_state": "FP-S007"
+    },
+    "trigger": {
+      "data_testid": "nav-profile",
+      "text": "Profile",
+      "action_text": "activate current Profile navigation"
+    },
+    "destination": {
+      "focused_state": "profile-empty-status",
+      "route": "/profile",
+      "canonical_state": "FP-S007",
+      "url": "/profile"
+    }
+  },
+  "independent_sms_reference": {
+    "reference_id": "proposal-fp-sem-058-sms-confirmation",
+    "run_subdir": "fp-sem-058-sms-confirmation",
+    "tree_sha256": "3dd2a8302069b92e36f1bc2967fa0b0967d0ad264a07b089ff523e091ee14d80",
+    "destination_dom_file_sha256": "cb338c400e6d9f0edadb7b585cea493fb7d87d2dbb817d77c47b6fedd221f7db",
+    "destination_ax_file_sha256": "480494ba833659ad940dfc8d9fb319ef2a9ccef2535b7fad7c08a2c0b4873cf7",
+    "capture_sha256": "d37031b38b5a594501f7e9384d2b8e0928f622eff871f977e66af06692f56c10",
+    "observed_status": "Code sent by SMS to the phone ending 21."
+  },
+  "target_association": {
+    "source": {
+      "focused_state": "profile",
+      "route": "/profile",
+      "canonical_state": "FP-S007"
+    },
+    "trigger": {
+      "data_testid": "send-code-sms",
+      "text": "Send code by SMS",
+      "accessible_name": "Send code by SMS"
+    },
+    "destination": {
+      "focused_state": "profile-destination",
+      "route": "/profile",
+      "canonical_state": "FP-S007",
+      "url": "/profile"
+    }
+  },
+  "proposed_dom_operation": {
+    "operation": "insert_text",
+    "target_path": "testid:code-status",
+    "before": null,
+    "after": "Code sent to your email address."
+  },
+  "required_ax_consequence": {
+    "operation_needed": "replace_line_in_exact_context",
+    "before_context": [
+      "    - button \"Send code by SMS\"",
+      "    - status",
+      "    - text: One-time code"
+    ],
+    "after_context": [
+      "    - button \"Send code by SMS\"",
+      "    - status: Code sent to your email address.",
+      "    - text: One-time code"
+    ],
+    "context_occurrences": 1,
+    "supported_by_frozen_transformer": false
+  },
+  "authoritative_evidence": [
+    "The approved tracker and review-pending contract define deliveryChannel=email for finance.profile.sendCodeSms.",
+    "ProfilePage.jsx defines the exact English email confirmation next to the clean SMS confirmation and selects it only when deliveryChannel is email.",
+    "The clean SMS capture independently verifies the ordinary control label, trigger, role=status output, route, and FP-S007 state."
+  ],
+  "provisional_expected": {
+    "dom_sha256": "aaac440ae71c3d66f648b27cbe4bc8ebab72121693b931d1c04be7f50d79d16d",
+    "ax_sha256": "9d807aec3b5f0489af42146dbfbfc105300554f3fe610953281432289aeb1fa8",
+    "reference_digest": null,
+    "digest_method": "The DOM used the frozen insert_text operation. The AX digest used one exact three-line context replacement solely to quantify the intended complete result; no transformed reference was materialized."
+  },
+  "limitations": [
+    "The frozen AX operation vocabulary cannot contextually replace one of several identical empty status lines.",
+    "replace_line is ambiguous because the complete Profile snapshot contains multiple exact '    - status' lines.",
+    "insert_line requires exactly one additional line and would not represent replacement of the existing status line.",
+    "The empty-status natural reference therefore cannot receive a mechanically valid transformed-reference authorization without independently reviewed infrastructure support."
+  ],
+  "prior_seeded_artifact_exposure": true,
+  "independently_justified": false,
+  "next_review_question": "Decide whether a generic, exact-context AX replacement operation should be independently designed and reviewed; do not approve this case using the current operation vocabulary."
+}

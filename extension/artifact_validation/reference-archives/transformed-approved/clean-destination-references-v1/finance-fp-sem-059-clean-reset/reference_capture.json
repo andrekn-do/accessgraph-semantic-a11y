@@ -1,0 +1,24 @@
+{
+  "schema_version": "clean-graph-reference-capture-v1",
+  "reference_id": "finance-fp-sem-059-clean-reset",
+  "case_id": "fp-sem-059",
+  "application": "finance-portal",
+  "profile": "finance-portal-clean",
+  "source": {
+    "focused_state": "transactions-filtered",
+    "route": "/transactions",
+    "canonical_state": "FP-S002"
+  },
+  "destination": {
+    "focused_state": "transactions-filtered-destination",
+    "route": "/transactions",
+    "canonical_state": "FP-S002",
+    "url": "/transactions?account=everyday"
+  },
+  "trigger": {
+    "data_testid": "reset-filters",
+    "text": "Reset filters",
+    "action_text": "activate Reset filters"
+  },
+  "seeded_mutations_activated": false
+}

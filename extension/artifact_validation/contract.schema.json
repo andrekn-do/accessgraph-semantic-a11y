@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://accessgraph.local/schemas/artifact-isolation-contract-v1.json",
+  "title": "AccessGraph artifact-isolation contract",
+  "type": "object",
+  "required": ["case_id", "application", "profile", "effects", "mutation_targets", "states"],
+  "properties": {
+    "schema_version": {"const": "artifact-isolation-contract-v1"},
+    "case_id": {"type": "string", "pattern": "^(cp|fp)-sem-[0-9]{3}$"},
+    "application": {"enum": ["course-portal", "finance-portal"]},
+    "profile": {"type": "string"},
+    "effects": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["seed_id", "subject_id", "property", "value"],
+        "properties": {
+          "seed_id": {"type": "string"},
+          "subject_id": {"type": "string"},
+          "property": {"type": "string"},
+          "value": {}
+        },
+        "additionalProperties": false
+      }
+    },
+    "mutation_targets": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {"type": "string", "minLength": 1, "pattern": ".*\\S.*"}
+    },
+    "states": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["label", "clean_state", "seeded_state", "dom_differences", "ax_replacements"],
+        "properties": {
+          "label": {"type": "string"},
+          "clean_state": {"type": "string"},
+          "seeded_state": {"type": "string"},
+          "expected_route": {"type": ["string", "null"]},
+          "expected_canonical_state": {"type": ["string", "null"]},
+          "dom_differences": {"type": "array"},
+          "ax_replacements": {"type": "array"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "transition": {"type": ["object", "null"]},
+    "draft_review": {"type": "object"}
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,87 @@
+{
+  "schema_version": "initialized-clean-reference-human-authorization-v1",
+  "approval_id": "accessgraph-extension-cp-sem-066-initialized-reference-2026-11-14",
+  "decision_date": "2026-11-14",
+  "decision_source": "explicit-user-decision-in-this-conversation",
+  "decision_scope": "The user approved only the exact independently reviewed mutation-free initialized clean reference and supporting natural clean reference for cp-sem-066.",
+  "authentication_statement": "This record truthfully reports the explicit user decision supplied in the conversation. It does not claim a cryptographic signature, authenticated reviewer identity, precise approval time, conversation identifier, or external authentication evidence.",
+  "explicit_decision": "approve",
+  "review_status": "human-approved",
+  "technical_review": {
+    "evidence_packet": "extension/artifact_validation/cp-sem-066-initialized-reference-review-pending.json",
+    "evidence_packet_sha256": "2c8919fdb8d62b67d8352a6613a569d43dc6dc15e9a43f54ed8d414a248e6b96",
+    "independent_review_marker": "ACCESSGRAPH_EXTENSION_CP_SEM_066_INDEPENDENT_REVIEW_READY",
+    "independent_review_verdict": "READY_FOR_HUMAN_AUTHORIZATION",
+    "relationship_to_human_decision": "The independent technical review established evidence readiness. The authorization recorded here was explicitly supplied by the user and was not inferred by Codex."
+  },
+  "decision": {
+    "case_id": "cp-sem-066",
+    "application": "course-portal",
+    "decision": "approved",
+    "profile": "course-portal-clean",
+    "scope": "mutation-free React rendering of the saved enrollment details state on Step 1 for destination-state comparison",
+    "initializer": {
+      "normalized": {
+        "route": "/enroll",
+        "enroll": {
+          "detailsSaved": true
+        }
+      },
+      "sha256": "4f5425ae44669f859ba6111ffe34c30171b0ff6691c4a288cbe78036f2c91c35"
+    }
+  },
+  "recipe": {
+    "path": "extension/artifact_validation/cp-sem-066-initialized-reference-recipes.json",
+    "sha256": "470c1fed5fd50e3d809bbe17a81d515a0ab7bb232b92122e626b991cfa5caf93"
+  },
+  "references": [
+    {
+      "reference_id": "course-cp-sem-066-natural-step2",
+      "role": "clean-destination",
+      "path": "extension/artifact_validation/review-evidence/cp-sem-066/clean-references-v1/course-cp-sem-066-natural-step2",
+      "tree_sha256": "d248c7f214acb1c9070f7344d137c32555ff1fd1490db393bb5f0392ae9279f8",
+      "profile": "course-portal-clean",
+      "seeded_mutations_activated": false,
+      "source": {
+        "route": "/enroll",
+        "canonical_state": "CP-S010",
+        "trigger": "enroll-submit"
+      },
+      "destination": {
+        "route": "/enroll",
+        "canonical_state": "CP-S010"
+      }
+    },
+    {
+      "reference_id": "course-cp-sem-066-initialized-step1-saved",
+      "role": "seeded-destination",
+      "path": "extension/artifact_validation/review-evidence/cp-sem-066/clean-references-v1/course-cp-sem-066-initialized-step1-saved",
+      "tree_sha256": "18adf19568251f276dd27f1625c6f7d26e6876053aaa6d5a52a592ca329e31a3",
+      "profile": "course-portal-clean",
+      "seeded_mutations_activated": false,
+      "source": {
+        "route": "/catalog",
+        "canonical_state": "CP-S001",
+        "trigger": "nav[aria-label=\"Main\"] a[href=\"/enroll\"]"
+      },
+      "destination": {
+        "route": "/enroll",
+        "canonical_state": "CP-S010"
+      }
+    }
+  ],
+  "activation_constraints": [
+    "The initialized reference is used only for seeded destination-state comparison.",
+    "The observed seeded Step 1 Save and continue transition remains independently mandatory.",
+    "The initialized Catalogue to Enroll transition remains recorded as its actual navigation and is not represented as the Save interaction.",
+    "Canonical form values remain established through ordinary browser fill and check actions.",
+    "Complete parsed DOM and accessibility-tree equality remain mandatory.",
+    "The clean profile, exact typed initializer, mutation-disabled evidence, recipe, archive digests, and this authorization must all validate."
+  ],
+  "excluded_scope": [
+    "No benchmark mutation, contract expectation, or taxonomy decision is changed.",
+    "No other initialized state or benchmark case is authorized.",
+    "No DOM, accessibility-tree, or serialized-artifact patching is authorized.",
+    "The initialized reference does not reproduce or replace the original Save and continue interaction."
+  ]
+}

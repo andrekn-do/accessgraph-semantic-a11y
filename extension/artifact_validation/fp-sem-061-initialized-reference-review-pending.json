@@ -1,0 +1,151 @@
+{
+  "schema_version": "initialized-clean-reference-review-packet-v1",
+  "prepared_date": "2026-11-13",
+  "case_id": "fp-sem-061",
+  "application": "finance-portal",
+  "review_status": "pending-independent-review",
+  "formal_authorization_established": false,
+  "production_activation": false,
+  "review_marker": "ACCESSGRAPH_EXTENSION_FP_SEM_061_INITIALIZED_REFERENCE_READY",
+  "authoritative_semantics": {
+    "profile": "finance-portal-fp-sem-061",
+    "seed_id": "fp-sem-061",
+    "subject_id": "finance.statements.showMoreStatements",
+    "effect": {"property": "loadMode", "value": "replace"},
+    "route": "/statements",
+    "canonical_state": "FP-S006",
+    "trigger": {
+      "data_testid": "show-more-statements",
+      "text": "Show more statements"
+    },
+    "clean_result": "The recent January-March 2026 records are followed by the older October-December 2025 records.",
+    "seeded_result": "The recent records are replaced by the older October-December 2025 records.",
+    "natural_reachability": "No normal clean interaction reaches the exact older-only destination. After the clean append, the Show more control is removed; remounting the route restores the recent list."
+  },
+  "source_files": [
+    {
+      "path": "extension/apps/finance-portal/src/App.jsx",
+      "sha256": "c6917d7120b69d3e0ade3c94b55749d030dd012313f1af5916ee3ec6f707c749"
+    },
+    {
+      "path": "extension/apps/finance-portal/src/components/StatementsPage.jsx",
+      "sha256": "a83d1d3f58e497d88b19f4b4428bedcca6a6b8b58655ffdaa8cf78511addec11"
+    },
+    {
+      "path": "extension/apps/finance-portal/src/validation/cleanInitialState.js",
+      "sha256": "f895246a96f53f6328de68ea61452e01e7ad05b9792b74130084d7b350d4157d"
+    },
+    {
+      "path": "extension/apps/finance-portal/src/benchmark/effects.js",
+      "sha256": "c636dc1116d52eaf69f4bc15f389fd16c3882fb9a3fe35e564ba8d9572be1709"
+    },
+    {
+      "path": "extension/artifact_validation/contracts/batch-c-group-5-review-pending/fp-sem-061.json",
+      "sha256": "5b35f8bfef012d900343d9649d932b052deefe1787f5626ec1858cc7eab6d52c"
+    }
+  ],
+  "initializer": {
+    "transport": "window.__ACCESSGRAPH_FINANCE_PORTAL_CLEAN_INITIAL_STATE__",
+    "allowed_profile": "finance-portal-clean",
+    "requested": {
+      "route": "/statements",
+      "statements": {"savingsView": "older-only"}
+    },
+    "normalized": {
+      "route": "/statements",
+      "statements": {"savingsView": "older-only"}
+    },
+    "sha256": "a4da90b78eab5c9faec1c8a6d01bfa06650271cae0133b587bc43622749d8306",
+    "rejected_inputs": [
+      "non-object declarations",
+      "non-clean profiles",
+      "routes other than /statements",
+      "unknown top-level or Statements keys",
+      "arrays, arbitrary HTML or text",
+      "savingsView values other than older-only"
+    ],
+    "rendering_boundary": "The validated enum selects existing clean constants and the existing range formatter during normal React state initialization."
+  },
+  "application_source_revision": {
+    "repository_head": "08453a874196475638a29bbfc075d399a0f1a98a",
+    "source_root": "extension/apps/finance-portal",
+    "file_count": 23,
+    "sha256": "0da9554417789484086baea2c173e4853740d2aa34ec7ab19f44f76c08d064c5"
+  },
+  "natural_clean_provenance": {
+    "path": "extension/artifact_validation/review-evidence/fp-sem-061/clean-references-v1/finance-fp-sem-061-natural-six",
+    "tree_sha256": "4078e5a02b7b0bcc819f340e8b453402109fa10613e5ba7ae6bede318603d3ec",
+    "file_count": 14,
+    "size_bytes": 639887,
+    "profile": "finance-portal-clean",
+    "source": {"route": "/statements", "canonical_state": "FP-S006"},
+    "trigger": "activate Show more statements",
+    "destination": {
+      "statement_count": 6,
+      "status": "Showing 6 savings statements, October 2025 to March 2026.",
+      "older_records": [
+        ["October 2025", "/statements/savings-2025-10.pdf"],
+        ["November 2025", "/statements/savings-2025-11.pdf"],
+        ["December 2025", "/statements/savings-2025-12.pdf"]
+      ]
+    }
+  },
+  "initialized_clean_reference": {
+    "path": "extension/artifact_validation/review-evidence/fp-sem-061/clean-references-v1/finance-fp-sem-061-initialized-older-only",
+    "tree_sha256": "fdbce30b5e361b38e6c5d9f620a5d16b0b6116083d36cb7f864cb52277c42bde",
+    "file_count": 14,
+    "size_bytes": 699955,
+    "profile": "finance-portal-clean",
+    "seeded_mutations_activated": false,
+    "source": {"route": "/accounts", "canonical_state": "FP-S001"},
+    "trigger": "activate Statements in primary navigation",
+    "destination": {
+      "route": "/statements",
+      "canonical_state": "FP-S006",
+      "statement_count": 3,
+      "show_more_present": false,
+      "status": "Showing 3 savings statements, October 2025 to December 2025."
+    }
+  },
+  "ordinary_observations": {
+    "clean": {
+      "path": "extension/artifact_validation/review-evidence/fp-sem-061/observed-runs-v1/clean",
+      "tree_sha256": "b11e2f116275ebae48ec4bd15557ec9290b03575c3b5e353369bd53d0aed703f",
+      "file_count": 13,
+      "size_bytes": 638988
+    },
+    "seeded": {
+      "path": "extension/artifact_validation/review-evidence/fp-sem-061/observed-runs-v1/seeded",
+      "tree_sha256": "70eb056af061a860b8364b7736dd0cd3af84c57ed08737e935fd9160329ad29b",
+      "file_count": 13,
+      "size_bytes": 604207,
+      "consulted_after_initializer_and_expectations_were_pinned": true
+    }
+  },
+  "mechanical_comparison": {
+    "path": "extension/artifact_validation/review-evidence/fp-sem-061/mechanical-comparison.json",
+    "sha256": "9b495a945fbe3b4df247ac0029119cd754963dbc4424a87722af74aed0dade0f",
+    "overall_status": "PASS",
+    "clean_reference_dom": "PASS",
+    "clean_reference_ax": "PASS",
+    "seeded_reference_dom": "PASS",
+    "seeded_reference_ax": "PASS",
+    "unexpected_dom_or_ax_differences": 0
+  },
+  "recipe": {
+    "path": "extension/artifact_validation/fp-sem-061-initialized-reference-recipes.json",
+    "sha256": "71b4c5b496d4cb319cf6fb944d4abbba05902cccc6be49729d4269c1f8209ccb"
+  },
+  "known_limitations": [
+    "The older-only clean state is deterministically rendered but is not naturally reachable through the normal clean workflow.",
+    "The initialized reference remains review-pending and is not selected by current-policy manifests.",
+    "Mechanical destination equality does not replace independent semantic review or human authorization."
+  ],
+  "production_policy": {
+    "case_status": "INSUFFICIENT_EVIDENCE",
+    "active_contract_changed": false,
+    "active_manifest_changed": false,
+    "approval_record_created": false,
+    "expected_aggregate": {"PASS": 117, "FAIL": 0, "INSUFFICIENT_EVIDENCE": 4}
+  }
+}

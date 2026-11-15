@@ -1,0 +1,32 @@
+{
+  "schema_version": "1",
+  "generated_at_utc": "2026-11-11T12:07:12.623542+00:00",
+  "run_id": "finance-amount-40",
+  "run_dir": "D:\\Thesis\\worktrees\\accessgraph-extension-validation\\.validation-artifacts\\clean-references\\finance-amount-40",
+  "generator": "focused_scripted_state_normalizer",
+  "acquisition_method": "focused_scripted",
+  "app_name": "finance-portal",
+  "benchmark_name": "clean-reference-finance-amount-40",
+  "source_script": "extension/tools/capture_graph_references.py",
+  "source_assertion_run_dir": null,
+  "ordinary_crawler_policy_changed": false,
+  "semantic_judgments_included": false,
+  "state_count": 2,
+  "transition_count": 1,
+  "states": [
+    {
+      "state_id": "state_0000",
+      "benchmark_state_id": "FP-S003",
+      "focused_state_name": "transfer-amount-50-reference-source",
+      "route": "/transfer",
+      "parent_state_id": null
+    },
+    {
+      "state_id": "state_0001",
+      "benchmark_state_id": "FP-S003",
+      "focused_state_name": "transfer-amount-40-reference",
+      "route": "/transfer",
+      "parent_state_id": "state_0000"
+    }
+  ]
+}

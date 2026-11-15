@@ -1,0 +1,57 @@
+{
+  "schema_version": "artifact-isolation-manifest-v1",
+  "description": "Independently reviewed Batch C Group 2 Course navigation contracts validated under the corrected destination-isolation policy.",
+  "cases": [
+    {
+      "case_id": "cp-sem-062",
+      "contract": "contracts/batch-c-group-2-reviewed/cp-sem-062.json",
+      "clean_run": "pytest-course-state-destination-fix/test_cp_sem_062_requires_obser0/clean",
+      "seeded_run": "pytest-course-state-destination-fix/test_cp_sem_062_requires_obser0/seeded",
+      "destination_references": {
+        "clean": "course-cp-sem-062-clean-lesson-1",
+        "seeded": "course-cp-sem-062-seeded-lesson-3"
+      }
+    },
+    {
+      "case_id": "cp-sem-063",
+      "contract": "contracts/batch-c-group-2-reviewed/cp-sem-063.json",
+      "clean_run": "pytest-course-state-destination-fix/test_cp_sem_063_requires_obser0/clean",
+      "seeded_run": "pytest-course-state-destination-fix/test_cp_sem_063_requires_obser0/seeded",
+      "destination_references": {
+        "clean": "course-cp-sem-063-clean-fees",
+        "seeded": "course-cp-sem-063-seeded-help"
+      }
+    },
+    {
+      "case_id": "cp-sem-064",
+      "contract": "contracts/batch-c-group-2-reviewed/cp-sem-064.json",
+      "clean_run": "pytest-course-state-destination-fix/test_cp_sem_064_requires_obser0/clean",
+      "seeded_run": "pytest-course-state-destination-fix/test_cp_sem_064_requires_obser0/seeded",
+      "graph_reference": "course-category-data",
+      "destination_references": {
+        "clean": "course-cp-sem-064-clean-design",
+        "seeded": "course-category-data"
+      }
+    },
+    {
+      "case_id": "cp-sem-069",
+      "contract": "contracts/batch-c-group-2-reviewed/cp-sem-069.json",
+      "clean_run": "pytest-course-state-destination-fix/test_cp_sem_069_requires_obser0/clean",
+      "seeded_run": "pytest-course-state-destination-fix/test_cp_sem_069_requires_obser0/seeded",
+      "destination_references": {
+        "clean": "course-cp-sem-069-clean-quiz",
+        "seeded": "course-cp-sem-069-seeded-lesson-2"
+      }
+    },
+    {
+      "case_id": "cp-sem-070",
+      "contract": "contracts/batch-c-group-2-reviewed/cp-sem-070.json",
+      "clean_run": "pytest-course-state-destination-fix/test_cp_sem_070_requires_obser0/clean",
+      "seeded_run": "pytest-course-state-destination-fix/test_cp_sem_070_requires_obser0/seeded",
+      "destination_references": {
+        "clean": "course-cp-sem-070-clean-lesson-4",
+        "seeded": "course-cp-sem-070-seeded-lesson-2"
+      }
+    }
+  ]
+}

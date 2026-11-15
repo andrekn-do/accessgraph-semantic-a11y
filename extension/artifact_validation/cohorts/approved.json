@@ -1,0 +1,16 @@
+{
+  "schema_version": "artifact-validation-cohort-v1",
+  "description": "Ten independently approved artifact-isolation contracts.",
+  "case_ids": [
+    "cp-sem-005",
+    "cp-sem-006",
+    "cp-sem-018",
+    "cp-sem-055",
+    "cp-sem-061",
+    "fp-sem-007",
+    "fp-sem-008",
+    "fp-sem-021",
+    "fp-sem-027",
+    "fp-sem-031"
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "cp-sem-050",
+  "application": "course-portal",
+  "profile": "course-portal-cp-sem-050",
+  "effects": [
+    {
+      "seed_id": "cp-sem-050",
+      "subject_id": "course.enroll.studentId.validationMessage",
+      "property": "formatMessage",
+      "value": "Student ID must be 6 letters."
+    }
+  ],
+  "mutation_targets": [
+    "enroll-student-id-error"
+  ],
+  "states": [
+    {
+      "label": "enroll-submitted",
+      "clean_state": "state_0000",
+      "seeded_state": "state_0000",
+      "expected_route": "/enroll",
+      "expected_canonical_state": "CP-S010",
+      "dom_differences": [
+        {
+          "path": "testid:enroll-student-id-error>#text[0]",
+          "kind": "text",
+          "field": "value",
+          "clean": "Enter 8 digits, for example 20261234.",
+          "seeded": "Student ID must be 6 letters."
+        }
+      ],
+      "ax_replacements": [
+        {
+          "clean": "    - paragraph: Enter 8 digits, for example 20261234.",
+          "seeded": "    - paragraph: Student ID must be 6 letters."
+        }
+      ]
+    }
+  ],
+  "transition": null,
+  "draft_review": {
+    "status": "review-pending",
+    "derived_from": {
+      "authoritative_profile": "course-portal-cp-sem-050",
+      "clean_run": ".validation-artifacts\\pytest-course-state-full\\test_cp_sem_050_clean_and_seed0\\clean",
+      "clean_state": "state_0000"
+    },
+    "seeded_artifact_consulted": false,
+    "ax_review_required": true,
+    "unsupported_effects": [],
+    "expected_changes_derived_before_seeded_comparison": true,
+    "unresolved_expectations": [],
+    "manual_decisions": [
+      "Expected transformations were derived from the authoritative seed/effect, runtime consumer, focused test design, and clean DOM/AX evidence before seeded comparison.",
+      "Exact authoritative validation target: enroll-student-id-error."
+    ],
+    "post_validation_revision": {
+      "reason": "Replace the logical controller boundary with the exact DOM element changed by the approved generic effect, using authoritative validation-target metadata.",
+      "authoritative_basis": "Approved tracker design, active profile/seed/effect, runtime consumer, preserved clean evidence, and an exact stable target identity; no seeded value was copied.",
+      "semantic_expectations_changed": false,
+      "seeded_values_copied": false
+    }
+  }
+}

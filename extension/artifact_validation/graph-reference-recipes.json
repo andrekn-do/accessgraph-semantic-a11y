@@ -1,0 +1,1338 @@
+{
+  "schema_version": "clean-graph-reference-recipes-v1",
+  "recipes": [
+    {
+      "reference_id": "course-highest-rated",
+      "case_id": "cp-sem-014",
+      "application": "course-portal",
+      "clean_profile": "course-portal-clean",
+      "contract": "contracts/pilot-reviewed/cp-sem-014.json",
+      "contract_invariant": "seeded",
+      "source_invariant": {
+        "dom_facts": [
+          {
+            "path": "testid:route-catalog>h1[0]>#text[0]",
+            "field": "text",
+            "value": "Course catalogue"
+          }
+        ],
+        "ax_fragments": [
+          "  - heading \"Course catalogue\" [level=1]"
+        ]
+      },
+      "reference_invariant": {
+        "dom_facts": [
+          {
+            "path": "testid:route-catalog>section[1]>div[0]>p[0]>#text[0]",
+            "field": "text",
+            "value": "Sorted by: Highest rated"
+          },
+          {
+            "path": "testid:course-card-statistics",
+            "field": "parent",
+            "value": "testid:route-catalog>section[1]>ul[0]>li[0]"
+          }
+        ],
+        "ax_fragments": [
+          "  - heading \"Course catalogue\" [level=1]",
+          "    - paragraph: \"Sorted by: Highest rated\"",
+          "          - heading \"Statistics for Research\" [level=3]"
+        ]
+      },
+      "contract_binding": {
+        "dom_fact_paths": [
+          "testid:course-card-statistics"
+        ],
+        "ax_fragments": [
+          "          - heading \"Statistics for Research\" [level=3]"
+        ]
+      },
+      "output_subdir": "course-highest-rated",
+      "source": {
+        "runner_state": "catalog",
+        "focused_state": "catalog-sort-open",
+        "route": "/catalog",
+        "canonical_state": "CP-S001",
+        "h1": "Course catalogue",
+        "action_path": [
+          "open catalog",
+          "open Sort courses"
+        ],
+        "pre_actions": [
+          {
+            "type": "click",
+            "data_testid": "sort-menu-button"
+          }
+        ]
+      },
+      "trigger": {
+        "data_testid": "sort-option-rating",
+        "text": "Highest rated",
+        "action_text": "activate Highest rated"
+      },
+      "destination": {
+        "runner_state": "catalog",
+        "focused_state": "catalog-highest-rated",
+        "route": "/catalog",
+        "canonical_state": "CP-S001",
+        "h1": "Course catalogue",
+        "waits": [
+          {
+            "type": "selector_state",
+            "selector": "#sort-menu",
+            "state": "hidden"
+          }
+        ],
+        "dom_assertions": [
+          {
+            "selector": ".sort-summary",
+            "text": "Sorted by: Highest rated"
+          },
+          {
+            "selector": ".course-list > li:first-child > [data-testid=\"course-card-statistics\"]",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "reference_id": "finance-page-2",
+      "case_id": "fp-sem-028",
+      "application": "finance-portal",
+      "clean_profile": "finance-portal-clean",
+      "contract": "contracts/pilot-reviewed/fp-sem-028.json",
+      "contract_invariant": "seeded",
+      "source_invariant": {
+        "dom_facts": [
+          {
+            "path": "testid:route-transactions>div[0]>h1[0]>#text[0]",
+            "field": "text",
+            "value": "Everyday account transactions"
+          }
+        ],
+        "ax_fragments": [
+          "  - heading \"Everyday account transactions\" [level=1]"
+        ]
+      },
+      "reference_invariant": {
+        "dom_facts": [
+          {
+            "path": "testid:transactions-range>#text[0]",
+            "field": "text",
+            "value": "Showing transactions 11 to 20 of 30"
+          },
+          {
+            "path": "testid:pagination-page-2",
+            "field": "attribute:aria-current",
+            "value": "page"
+          }
+        ],
+        "ax_fragments": [
+          "  - heading \"Everyday account transactions\" [level=1]",
+          "    - table \"Everyday account, completed transactions 11 to 20 of 30\":"
+        ]
+      },
+      "contract_binding": {
+        "dom_fact_paths": [
+          "testid:transactions-range>#text[0]",
+          "testid:pagination-page-2"
+        ],
+        "ax_fragments": [
+          "    - table \"Everyday account, completed transactions 11 to 20 of 30\":"
+        ]
+      },
+      "output_subdir": "finance-page-2",
+      "source": {
+        "runner_state": "transactions",
+        "focused_state": "transactions",
+        "route": "/transactions",
+        "canonical_state": "FP-S002",
+        "h1": "Everyday account transactions",
+        "action_path": [
+          "open transactions"
+        ]
+      },
+      "trigger": {
+        "data_testid": "pagination-page-2",
+        "href": "/transactions?account=everyday&page=2",
+        "text": "Page 2",
+        "action_text": "activate Page 2"
+      },
+      "destination": {
+        "runner_state": "transactions",
+        "focused_state": "transactions-destination",
+        "route": "/transactions",
+        "canonical_state": "FP-S002",
+        "h1": "Everyday account transactions",
+        "waits": [
+          {
+            "type": "url_contains",
+            "value": "page=2"
+          },
+          {
+            "type": "selector_state",
+            "selector": "[data-testid=\"transactions-loading\"]",
+            "state": "detached"
+          }
+        ],
+        "dom_assertions": [
+          {
+            "selector": "[data-testid=\"transactions-range\"]",
+            "text": "Showing transactions 11 to 20 of 30"
+          },
+          {
+            "selector": "[data-testid=\"pagination-page-2\"]",
+            "attribute": "aria-current",
+            "value": "page"
+          }
+        ]
+      }
+    },
+    {
+      "reference_id": "finance-amount-40",
+      "case_id": "fp-sem-030",
+      "application": "finance-portal",
+      "clean_profile": "finance-portal-clean",
+      "contract": "contracts/batch-c-group-1-reviewed/fp-sem-030.json",
+      "contract_invariant": "seeded",
+      "source_invariant": {
+        "dom_facts": [
+          {
+            "path": "testid:amount",
+            "field": "attribute:value",
+            "value": "50"
+          }
+        ],
+        "ax_fragments": [
+          "  - spinbutton \"Amount\": \"50\""
+        ]
+      },
+      "reference_invariant": {
+        "dom_facts": [
+          {
+            "path": "testid:amount",
+            "field": "attribute:value",
+            "value": "40"
+          },
+          {
+            "path": "testid:amount-status>#text[0]",
+            "field": "text",
+            "value": "Amount changed from 50.00 to 40.00 euros."
+          }
+        ],
+        "ax_fragments": [
+          "  - spinbutton \"Amount\": \"40\"",
+          "  - status: Amount changed from 50.00 to 40.00 euros."
+        ]
+      },
+      "contract_binding": {
+        "dom_fact_paths": [
+          "testid:amount",
+          "testid:amount-status>#text[0]"
+        ],
+        "ax_fragments": [
+          "  - spinbutton \"Amount\": \"40\"",
+          "  - status: Amount changed from 50.00 to 40.00 euros."
+        ]
+      },
+      "output_subdir": "finance-amount-40",
+      "source": {
+        "runner_state": "transfer",
+        "focused_state": "transfer-amount-50-reference-source",
+        "route": "/transfer",
+        "canonical_state": "FP-S003",
+        "h1": "Send a transfer",
+        "action_path": [
+          "open transfer",
+          "set amount to 50 euros"
+        ],
+        "pre_actions": [
+          {
+            "type": "fill",
+            "data_testid": "amount",
+            "value": "50"
+          }
+        ]
+      },
+      "trigger": {
+        "data_testid": "decrease-amount",
+        "text": "Decrease amount by 10 euros",
+        "action_text": "activate Decrease amount by 10 euros"
+      },
+      "destination": {
+        "runner_state": "transfer",
+        "focused_state": "transfer-amount-40-reference",
+        "route": "/transfer",
+        "canonical_state": "FP-S003",
+        "h1": "Send a transfer",
+        "dom_assertions": [
+          {
+            "selector": "[data-testid=\"amount\"]",
+            "attribute": "value",
+            "value": "40"
+          },
+          {
+            "selector": "[data-testid=\"amount-status\"]",
+            "text": "Amount changed from 50.00 to 40.00 euros."
+          }
+        ]
+      }
+    },
+    {
+      "reference_id": "course-leave-confirmed",
+      "case_id": "cp-sem-039",
+      "application": "course-portal",
+      "clean_profile": "course-portal-clean",
+      "contract": "contracts/batch-c-group-1-reviewed/cp-sem-039.json",
+      "contract_invariant": "seeded",
+      "source_invariant": {
+        "dom_facts": [
+          {
+            "path": "testid:leave-dialog",
+            "field": "exists",
+            "value": true
+          },
+          {
+            "path": "testid:leave-dialog-heading>#text[0]",
+            "field": "text",
+            "value": "Leave this course?"
+          }
+        ],
+        "ax_fragments": [
+          "  - dialog \"Leave this course?\":\n    - heading \"Leave this course?\" [level=2]\n    - paragraph: You will lose access to the lessons, grades and offline downloads of Data Analysis Basics.\n    - button \"Leave\"\n    - button \"Cancel\""
+        ]
+      },
+      "reference_invariant": {
+        "dom_facts": [
+          {
+            "path": "testid:route-my-courses",
+            "field": "exists",
+            "value": true
+          },
+          {
+            "path": "testid:enrolled-course-statistics",
+            "field": "exists",
+            "value": true
+          },
+          {
+            "path": "testid:status-region>#text[0]",
+            "field": "text",
+            "value": "You left Data Analysis Basics."
+          }
+        ],
+        "ax_fragments": [
+          "  - heading \"My courses\" [level=1]",
+          "  - region \"Enrolled courses\":\n    - heading \"Enrolled courses\" [level=2]\n    - list:\n      - listitem:\n        - link \"Statistics for Research\":\n          - /url: /course/statistics\n        - text: (starts 17 August 2026)\n- status: You left Data Analysis Basics."
+        ]
+      },
+      "contract_binding": {
+        "dom_fact_paths": [
+          "testid:route-my-courses",
+          "testid:enrolled-course-statistics",
+          "testid:status-region>#text[0]"
+        ],
+        "ax_fragments": [
+          "  - heading \"My courses\" [level=1]",
+          "  - region \"Enrolled courses\":\n    - heading \"Enrolled courses\" [level=2]\n    - list:\n      - listitem:\n        - link \"Statistics for Research\":\n          - /url: /course/statistics\n        - text: (starts 17 August 2026)\n- status: You left Data Analysis Basics."
+        ]
+      },
+      "output_subdir": "course-leave-confirmed",
+      "source": {
+        "runner_state": "course",
+        "focused_state": "leave-confirm-reference-source",
+        "route": "/course/data-analysis",
+        "canonical_state": "CP-S003",
+        "h1": "Data Analysis Basics",
+        "action_path": [
+          "open Data Analysis Basics",
+          "open Leave course dialog"
+        ],
+        "pre_actions": [
+          {
+            "type": "click",
+            "data_testid": "leave-course"
+          }
+        ]
+      },
+      "trigger": {
+        "data_testid": "leave-dialog-confirm",
+        "text": "Leave",
+        "action_text": "activate Leave"
+      },
+      "destination": {
+        "runner_state": "my-courses",
+        "focused_state": "leave-confirm-reference-destination",
+        "route": "/my-courses",
+        "canonical_state": "CP-S002",
+        "h1": "My courses",
+        "waits": [
+          {
+            "type": "url_contains",
+            "value": "/my-courses"
+          },
+          {
+            "type": "selector_state",
+            "selector": "[data-testid=\"leave-dialog\"]",
+            "state": "detached"
+          }
+        ],
+        "dom_assertions": [
+          {
+            "selector": "[data-testid=\"route-my-courses\"]",
+            "count": 1
+          },
+          {
+            "selector": "[data-testid=\"enrolled-course-data-analysis\"]",
+            "count": 0
+          },
+          {
+            "selector": "[data-testid=\"enrolled-course-statistics\"]",
+            "count": 1
+          },
+          {
+            "selector": "[data-testid=\"status-region\"]",
+            "text": "You left Data Analysis Basics."
+          }
+        ]
+      }
+    },
+    {
+      "reference_id": "course-category-data",
+      "case_id": "cp-sem-064",
+      "application": "course-portal",
+      "clean_profile": "course-portal-clean",
+      "contract": "contracts/batch-c-group-2-reviewed/cp-sem-064.json",
+      "contract_invariant": "seeded",
+      "source_invariant": {
+        "dom_facts": [
+          {
+            "path": "testid:route-catalog>h1[0]>#text[0]",
+            "field": "text",
+            "value": "Course catalogue"
+          }
+        ],
+        "ax_fragments": [
+          "  - heading \"Course catalogue\" [level=1]"
+        ]
+      },
+      "reference_invariant": {
+        "dom_facts": [
+          {
+            "path": "testid:route-catalog",
+            "field": "exists",
+            "value": true
+          },
+          {
+            "path": "testid:category-link-data",
+            "field": "attribute:aria-current",
+            "value": "true"
+          },
+          {
+            "path": "testid:course-card-heading-data-analysis>#text[0]",
+            "field": "text",
+            "value": "Data Analysis Basics"
+          },
+          {
+            "path": "testid:course-card-heading-statistics>#text[0]",
+            "field": "text",
+            "value": "Statistics for Research"
+          }
+        ],
+        "ax_fragments": [
+          "          - heading \"Data Analysis Basics\" [level=3]\n          - paragraph: Read charts, summarise data and build your first analysis in four short lessons.",
+          "          - heading \"Statistics for Research\" [level=3]\n          - paragraph: Design studies, test hypotheses and report statistical results with confidence."
+        ]
+      },
+      "contract_binding": {
+        "dom_fact_paths": [
+          "testid:route-catalog",
+          "testid:category-link-data",
+          "testid:course-card-heading-data-analysis>#text[0]",
+          "testid:course-card-heading-statistics>#text[0]"
+        ],
+        "ax_fragments": [
+          "          - heading \"Data Analysis Basics\" [level=3]\n          - paragraph: Read charts, summarise data and build your first analysis in four short lessons.",
+          "          - heading \"Statistics for Research\" [level=3]\n          - paragraph: Design studies, test hypotheses and report statistical results with confidence."
+        ]
+      },
+      "output_subdir": "course-category-data",
+      "source": {
+        "runner_state": "catalog",
+        "focused_state": "category-data-reference-source",
+        "route": "/catalog",
+        "canonical_state": "CP-S001",
+        "h1": "Course catalogue",
+        "action_path": [
+          "open catalog"
+        ]
+      },
+      "trigger": {
+        "data_testid": "category-link-data",
+        "text": "Data courses",
+        "action_text": "activate Data courses",
+        "href": "/catalog?category=data"
+      },
+      "destination": {
+        "runner_state": "catalog",
+        "focused_state": "category-data-reference-destination",
+        "route": "/catalog",
+        "canonical_state": "CP-S001",
+        "h1": "Course catalogue",
+        "waits": [
+          {
+            "type": "url_contains",
+            "value": "category=data"
+          }
+        ],
+        "dom_assertions": [
+          {
+            "selector": "[data-testid=\"category-link-data\"][aria-current=\"true\"]",
+            "count": 1
+          },
+          {
+            "selector": ".course-list > li",
+            "count": 2
+          },
+          {
+            "selector": "[data-testid=\"course-card-data-analysis\"]",
+            "count": 1
+          },
+          {
+            "selector": "[data-testid=\"course-card-statistics\"]",
+            "count": 1
+          },
+          {
+            "selector": "[data-testid=\"course-card-visual-design\"]",
+            "count": 0
+          }
+        ],
+        "url": "/catalog?category=data"
+      }
+    },
+    {
+      "reference_id": "course-cp-sem-062-clean-lesson-1",
+      "case_id": "cp-sem-062",
+      "application": "course-portal",
+      "clean_profile": "course-portal-clean",
+      "contract": "contracts/batch-c-group-2-reviewed/cp-sem-062.json",
+      "contract_invariant": "clean",
+      "requires_contract_declaration": false,
+      "source_invariant": {
+        "dom_facts": [
+          {
+            "path": "testid:route-lesson-2>h1[0]>#text[0]",
+            "field": "text",
+            "value": "Lesson 2: Mean and median"
+          }
+        ],
+        "ax_fragments": [
+          "  - 'heading \"Lesson 2: Mean and median\" [level=1]'"
+        ]
+      },
+      "reference_invariant": {
+        "state": "result",
+        "dom_facts": [
+          {
+            "path": "testid:route-lesson-1",
+            "field": "exists",
+            "value": true
+          },
+          {
+            "path": "testid:route-lesson-1>h1[0]>#text[0]",
+            "field": "text",
+            "value": "Lesson 1: Reading bar charts"
+          }
+        ],
+        "ax_fragments": [
+          "  - 'heading \"Lesson 1: Reading bar charts\" [level=1]'",
+          "  - region \"Lesson notes\":\n    - heading \"Lesson notes\" [level=2]\n    - paragraph: \"Bar charts compare values across categories. The example in the video compares sales across four regions: North, South, East and West.\""
+        ]
+      },
+      "contract_binding": {
+        "dom_fact_paths": [
+          "testid:route-lesson-1",
+          "testid:route-lesson-1>h1[0]>#text[0]"
+        ],
+        "ax_fragments": [
+          "  - 'heading \"Lesson 1: Reading bar charts\" [level=1]'",
+          "  - region \"Lesson notes\":\n    - heading \"Lesson notes\" [level=2]\n    - paragraph: \"Bar charts compare values across categories. The example in the video compares sales across four regions: North, South, East and West.\""
+        ]
+      },
+      "output_subdir": "course-cp-sem-062-clean-lesson-1",
+      "source": {
+        "runner_state": "lesson-2",
+        "focused_state": "course-cp-sem-062-clean-lesson-1-source",
+        "route": "/course/data-analysis/lesson-2",
+        "canonical_state": "CP-S005",
+        "h1": "Lesson 2: Mean and median",
+        "action_path": [
+          "open lesson-2"
+        ]
+      },
+      "trigger": {
+        "data_testid": "previous-lesson",
+        "href": "/course/data-analysis/lesson-1",
+        "text": "Previous lesson",
+        "action_text": "activate Previous lesson"
+      },
+      "destination": {
+        "focused_state": "course-cp-sem-062-clean-lesson-1-destination",
+        "route": "/course/data-analysis/lesson-1",
+        "url": "/course/data-analysis/lesson-1",
+        "canonical_state": "CP-S004",
+        "h1": "Lesson 1: Reading bar charts",
+        "waits": [
+          {
+            "type": "url_contains",
+            "value": "/course/data-analysis/lesson-1"
+          }
+        ],
+        "dom_assertions": [
+          {
+            "selector": "[data-testid=\"route-lesson-1\"]",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "reference_id": "course-cp-sem-062-seeded-lesson-3",
+      "case_id": "cp-sem-062",
+      "application": "course-portal",
+      "clean_profile": "course-portal-clean",
+      "contract": "contracts/batch-c-group-2-reviewed/cp-sem-062.json",
+      "contract_invariant": "seeded",
+      "requires_contract_declaration": false,
+      "source_invariant": {
+        "dom_facts": [
+          {
+            "path": "testid:route-lesson-2>h1[0]>#text[0]",
+            "field": "text",
+            "value": "Lesson 2: Mean and median"
+          }
+        ],
+        "ax_fragments": [
+          "  - 'heading \"Lesson 2: Mean and median\" [level=1]'"
+        ]
+      },
+      "reference_invariant": {
+        "state": "result",
+        "dom_facts": [
+          {
+            "path": "testid:route-lesson-3",
+            "field": "exists",
+            "value": true
+          },
+          {
+            "path": "testid:route-lesson-3>h1[0]>#text[0]",
+            "field": "text",
+            "value": "Lesson 3: Building charts"
+          },
+          {
+            "path": "testid:route-lesson-3>p[0]>#text[0]",
+            "field": "text",
+            "value": "This lesson opens on 28 September 2026."
+          }
+        ],
+        "ax_fragments": [
+          "  - 'heading \"Lesson 3: Building charts\" [level=1]'",
+          "  - paragraph: This lesson opens on 28 September 2026."
+        ]
+      },
+      "contract_binding": {
+        "dom_fact_paths": [
+          "testid:route-lesson-3",
+          "testid:route-lesson-3>h1[0]>#text[0]",
+          "testid:route-lesson-3>p[0]>#text[0]"
+        ],
+        "ax_fragments": [
+          "  - 'heading \"Lesson 3: Building charts\" [level=1]'",
+          "  - paragraph: This lesson opens on 28 September 2026."
+        ]
+      },
+      "output_subdir": "course-cp-sem-062-seeded-lesson-3",
+      "source": {
+        "runner_state": "lesson-2",
+        "focused_state": "course-cp-sem-062-seeded-lesson-3-source",
+        "route": "/course/data-analysis/lesson-2",
+        "canonical_state": "CP-S005",
+        "h1": "Lesson 2: Mean and median",
+        "action_path": [
+          "open lesson-2"
+        ]
+      },
+      "trigger": {
+        "data_testid": "next-lesson",
+        "href": "/course/data-analysis/lesson-3",
+        "text": "Next lesson",
+        "action_text": "activate Next lesson"
+      },
+      "destination": {
+        "focused_state": "course-cp-sem-062-seeded-lesson-3-destination",
+        "route": "/course/data-analysis/lesson-3",
+        "url": "/course/data-analysis/lesson-3",
+        "canonical_state": null,
+        "h1": "Lesson 3: Building charts",
+        "waits": [
+          {
+            "type": "url_contains",
+            "value": "/course/data-analysis/lesson-3"
+          }
+        ],
+        "dom_assertions": [
+          {
+            "selector": "[data-testid=\"route-lesson-3\"]",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "reference_id": "course-cp-sem-063-clean-fees",
+      "case_id": "cp-sem-063",
+      "application": "course-portal",
+      "clean_profile": "course-portal-clean",
+      "contract": "contracts/batch-c-group-2-reviewed/cp-sem-063.json",
+      "contract_invariant": "clean",
+      "requires_contract_declaration": false,
+      "source_invariant": {
+        "dom_facts": [
+          {
+            "path": "testid:route-course-data-analysis>h1[0]>#text[0]",
+            "field": "text",
+            "value": "Data Analysis Basics"
+          }
+        ],
+        "ax_fragments": [
+          "  - heading \"Data Analysis Basics\" [level=1]"
+        ]
+      },
+      "reference_invariant": {
+        "state": "result",
+        "dom_facts": [
+          {
+            "path": "testid:route-course-data-analysis",
+            "field": "exists",
+            "value": true
+          },
+          {
+            "path": "id:fees-heading>#text[0]",
+            "field": "text",
+            "value": "Fees"
+          },
+          {
+            "path": "id:fees>p[0]>#text[0]",
+            "field": "text",
+            "value": "Data Analysis Basics is free for enrolled Halden Academy students. The optional certificate costs 40 euros."
+          }
+        ],
+        "ax_fragments": [
+          "  - region \"Fees\":\n    - heading \"Fees\" [level=2]\n    - paragraph: Data Analysis Basics is free for enrolled Halden Academy students. The optional certificate costs 40 euros."
+        ]
+      },
+      "contract_binding": {
+        "dom_fact_paths": [
+          "testid:route-course-data-analysis",
+          "id:fees-heading>#text[0]",
+          "id:fees>p[0]>#text[0]"
+        ],
+        "ax_fragments": [
+          "  - region \"Fees\":\n    - heading \"Fees\" [level=2]\n    - paragraph: Data Analysis Basics is free for enrolled Halden Academy students. The optional certificate costs 40 euros."
+        ]
+      },
+      "output_subdir": "course-cp-sem-063-clean-fees",
+      "source": {
+        "runner_state": "course",
+        "focused_state": "course-cp-sem-063-clean-fees-source",
+        "route": "/course/data-analysis",
+        "canonical_state": "CP-S003",
+        "h1": "Data Analysis Basics",
+        "action_path": [
+          "open course"
+        ]
+      },
+      "trigger": {
+        "data_testid": "jump-to-fees",
+        "href": "#fees",
+        "text": "Jump to fees",
+        "action_text": "activate Jump to fees"
+      },
+      "destination": {
+        "focused_state": "course-cp-sem-063-clean-fees-destination",
+        "route": "/course/data-analysis",
+        "url": "/course/data-analysis#fees",
+        "canonical_state": "CP-S003",
+        "h1": "Data Analysis Basics",
+        "waits": [
+          {
+            "type": "url_contains",
+            "value": "/course/data-analysis#fees"
+          }
+        ],
+        "dom_assertions": [
+          {
+            "selector": "[data-testid=\"route-course-data-analysis\"]",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "reference_id": "course-cp-sem-063-seeded-help",
+      "case_id": "cp-sem-063",
+      "application": "course-portal",
+      "clean_profile": "course-portal-clean",
+      "contract": "contracts/batch-c-group-2-reviewed/cp-sem-063.json",
+      "contract_invariant": "seeded",
+      "requires_contract_declaration": false,
+      "source_invariant": {
+        "dom_facts": [
+          {
+            "path": "testid:route-course-data-analysis>h1[0]>#text[0]",
+            "field": "text",
+            "value": "Data Analysis Basics"
+          }
+        ],
+        "ax_fragments": [
+          "  - heading \"Data Analysis Basics\" [level=1]"
+        ]
+      },
+      "reference_invariant": {
+        "state": "result",
+        "dom_facts": [
+          {
+            "path": "testid:route-help",
+            "field": "exists",
+            "value": true
+          },
+          {
+            "path": "testid:route-help>h1[0]>#text[0]",
+            "field": "text",
+            "value": "Help"
+          },
+          {
+            "path": "testid:route-help>p[0]>#text[0]",
+            "field": "text",
+            "value": "Answers to common questions about courses, enrollment and support."
+          }
+        ],
+        "ax_fragments": [
+          "  - heading \"Help\" [level=1]\n  - paragraph: Answers to common questions about courses, enrollment and support."
+        ]
+      },
+      "contract_binding": {
+        "dom_fact_paths": [
+          "testid:route-help",
+          "testid:route-help>h1[0]>#text[0]",
+          "testid:route-help>p[0]>#text[0]"
+        ],
+        "ax_fragments": [
+          "  - heading \"Help\" [level=1]\n  - paragraph: Answers to common questions about courses, enrollment and support."
+        ]
+      },
+      "output_subdir": "course-cp-sem-063-seeded-help",
+      "source": {
+        "runner_state": "course",
+        "focused_state": "course-cp-sem-063-seeded-help-source",
+        "route": "/course/data-analysis",
+        "canonical_state": "CP-S003",
+        "h1": "Data Analysis Basics",
+        "action_path": [
+          "open course"
+        ]
+      },
+      "trigger": {
+        "selector": "nav[aria-label=\"Main\"] a[href=\"/help\"]",
+        "href": "/help",
+        "text": "Help",
+        "action_text": "activate Help"
+      },
+      "destination": {
+        "focused_state": "course-cp-sem-063-seeded-help-destination",
+        "route": "/help",
+        "url": "/help",
+        "canonical_state": "CP-S011",
+        "h1": "Help",
+        "waits": [
+          {
+            "type": "url_contains",
+            "value": "/help"
+          }
+        ],
+        "dom_assertions": [
+          {
+            "selector": "[data-testid=\"route-help\"]",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "reference_id": "course-cp-sem-064-clean-design",
+      "case_id": "cp-sem-064",
+      "application": "course-portal",
+      "clean_profile": "course-portal-clean",
+      "contract": "contracts/batch-c-group-2-reviewed/cp-sem-064.json",
+      "contract_invariant": "clean",
+      "requires_contract_declaration": false,
+      "source_invariant": {
+        "dom_facts": [
+          {
+            "path": "testid:route-catalog>h1[0]>#text[0]",
+            "field": "text",
+            "value": "Course catalogue"
+          }
+        ],
+        "ax_fragments": [
+          "  - heading \"Course catalogue\" [level=1]"
+        ]
+      },
+      "reference_invariant": {
+        "state": "result",
+        "dom_facts": [
+          {
+            "path": "testid:route-catalog",
+            "field": "exists",
+            "value": true
+          },
+          {
+            "path": "testid:category-link-design",
+            "field": "attribute:aria-current",
+            "value": "true"
+          },
+          {
+            "path": "testid:course-card-heading-visual-design>#text[0]",
+            "field": "text",
+            "value": "Visual Design Foundations"
+          }
+        ],
+        "ax_fragments": [
+          "  - region \"All courses\":\n    - heading \"All courses\" [level=2]",
+          "          - heading \"Visual Design Foundations\" [level=3]\n          - paragraph: Learn layout, colour and typography basics for clear visual communication."
+        ]
+      },
+      "contract_binding": {
+        "dom_fact_paths": [
+          "testid:route-catalog",
+          "testid:category-link-design",
+          "testid:course-card-heading-visual-design>#text[0]"
+        ],
+        "ax_fragments": [
+          "  - region \"All courses\":\n    - heading \"All courses\" [level=2]",
+          "          - heading \"Visual Design Foundations\" [level=3]\n          - paragraph: Learn layout, colour and typography basics for clear visual communication."
+        ]
+      },
+      "output_subdir": "course-cp-sem-064-clean-design",
+      "source": {
+        "runner_state": "catalog",
+        "focused_state": "course-cp-sem-064-clean-design-source",
+        "route": "/catalog",
+        "canonical_state": "CP-S001",
+        "h1": "Course catalogue",
+        "action_path": [
+          "open catalog"
+        ]
+      },
+      "trigger": {
+        "data_testid": "category-link-design",
+        "href": "/catalog?category=design",
+        "text": "Design courses",
+        "action_text": "activate Design courses"
+      },
+      "destination": {
+        "focused_state": "course-cp-sem-064-clean-design-destination",
+        "route": "/catalog",
+        "url": "/catalog?category=design",
+        "canonical_state": "CP-S001",
+        "h1": "Course catalogue",
+        "waits": [
+          {
+            "type": "url_contains",
+            "value": "/catalog?category=design"
+          }
+        ],
+        "dom_assertions": [
+          {
+            "selector": "[data-testid=\"route-catalog\"]",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "reference_id": "course-cp-sem-069-clean-quiz",
+      "case_id": "cp-sem-069",
+      "application": "course-portal",
+      "clean_profile": "course-portal-clean",
+      "contract": "contracts/batch-c-group-2-reviewed/cp-sem-069.json",
+      "contract_invariant": "clean",
+      "requires_contract_declaration": false,
+      "source_invariant": {
+        "dom_facts": [
+          {
+            "path": "testid:route-course-data-analysis>h1[0]>#text[0]",
+            "field": "text",
+            "value": "Data Analysis Basics"
+          }
+        ],
+        "ax_fragments": [
+          "  - heading \"Data Analysis Basics\" [level=1]"
+        ]
+      },
+      "reference_invariant": {
+        "state": "result",
+        "dom_facts": [
+          {
+            "path": "testid:route-quiz-1",
+            "field": "exists",
+            "value": true
+          },
+          {
+            "path": "testid:route-quiz-1>h1[0]>#text[0]",
+            "field": "text",
+            "value": "Module 1 quiz"
+          },
+          {
+            "path": "testid:route-quiz-1>p[0]>#text[0]",
+            "field": "text",
+            "value": "Question 1 of 3. The quiz takes about ten minutes."
+          }
+        ],
+        "ax_fragments": [
+          "  - heading \"Module 1 quiz\" [level=1]",
+          "  - group \"Where should the vertical axis of a bar chart start?\":"
+        ]
+      },
+      "contract_binding": {
+        "dom_fact_paths": [
+          "testid:route-quiz-1",
+          "testid:route-quiz-1>h1[0]>#text[0]",
+          "testid:route-quiz-1>p[0]>#text[0]"
+        ],
+        "ax_fragments": [
+          "  - heading \"Module 1 quiz\" [level=1]",
+          "  - group \"Where should the vertical axis of a bar chart start?\":"
+        ]
+      },
+      "output_subdir": "course-cp-sem-069-clean-quiz",
+      "source": {
+        "runner_state": "course",
+        "focused_state": "course-cp-sem-069-clean-quiz-source",
+        "route": "/course/data-analysis",
+        "canonical_state": "CP-S003",
+        "h1": "Data Analysis Basics",
+        "action_path": [
+          "open course"
+        ]
+      },
+      "trigger": {
+        "data_testid": "start-quiz",
+        "text": "Start quiz",
+        "action_text": "activate Start quiz"
+      },
+      "destination": {
+        "focused_state": "course-cp-sem-069-clean-quiz-destination",
+        "route": "/course/data-analysis/quiz-1",
+        "url": "/course/data-analysis/quiz-1",
+        "canonical_state": null,
+        "h1": "Module 1 quiz",
+        "waits": [
+          {
+            "type": "url_contains",
+            "value": "/course/data-analysis/quiz-1"
+          }
+        ],
+        "dom_assertions": [
+          {
+            "selector": "[data-testid=\"route-quiz-1\"]",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "reference_id": "course-cp-sem-069-seeded-lesson-2",
+      "case_id": "cp-sem-069",
+      "application": "course-portal",
+      "clean_profile": "course-portal-clean",
+      "contract": "contracts/batch-c-group-2-reviewed/cp-sem-069.json",
+      "contract_invariant": "seeded",
+      "requires_contract_declaration": false,
+      "source_invariant": {
+        "dom_facts": [
+          {
+            "path": "testid:route-course-data-analysis>h1[0]>#text[0]",
+            "field": "text",
+            "value": "Data Analysis Basics"
+          }
+        ],
+        "ax_fragments": [
+          "  - heading \"Data Analysis Basics\" [level=1]"
+        ]
+      },
+      "reference_invariant": {
+        "state": "result",
+        "dom_facts": [
+          {
+            "path": "testid:route-lesson-2",
+            "field": "exists",
+            "value": true
+          },
+          {
+            "path": "testid:route-lesson-2>h1[0]>#text[0]",
+            "field": "text",
+            "value": "Lesson 2: Mean and median"
+          },
+          {
+            "path": "testid:lesson-video-region",
+            "field": "exists",
+            "value": true
+          }
+        ],
+        "ax_fragments": [
+          "  - 'heading \"Lesson 2: Mean and median\" [level=1]'",
+          "  - region \"Lesson video\":\n    - button \"Play\"\n    - button \"Mute\"\n    - button \"Fullscreen\"\n    - button \"Show transcript\""
+        ]
+      },
+      "contract_binding": {
+        "dom_fact_paths": [
+          "testid:route-lesson-2",
+          "testid:route-lesson-2>h1[0]>#text[0]",
+          "testid:lesson-video-region"
+        ],
+        "ax_fragments": [
+          "  - 'heading \"Lesson 2: Mean and median\" [level=1]'",
+          "  - region \"Lesson video\":\n    - button \"Play\"\n    - button \"Mute\"\n    - button \"Fullscreen\"\n    - button \"Show transcript\""
+        ]
+      },
+      "output_subdir": "course-cp-sem-069-seeded-lesson-2",
+      "source": {
+        "runner_state": "course",
+        "focused_state": "course-cp-sem-069-seeded-lesson-2-source",
+        "route": "/course/data-analysis",
+        "canonical_state": "CP-S003",
+        "h1": "Data Analysis Basics",
+        "action_path": [
+          "open course"
+        ]
+      },
+      "trigger": {
+        "selector": "main a[href=\"/course/data-analysis/lesson-2\"]",
+        "href": "/course/data-analysis/lesson-2",
+        "text": "Lesson 2: Mean and median",
+        "action_text": "activate Lesson 2: Mean and median"
+      },
+      "destination": {
+        "focused_state": "course-cp-sem-069-seeded-lesson-2-destination",
+        "route": "/course/data-analysis/lesson-2",
+        "url": "/course/data-analysis/lesson-2",
+        "canonical_state": "CP-S005",
+        "h1": "Lesson 2: Mean and median",
+        "waits": [
+          {
+            "type": "url_contains",
+            "value": "/course/data-analysis/lesson-2"
+          }
+        ],
+        "dom_assertions": [
+          {
+            "selector": "[data-testid=\"route-lesson-2\"]",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "reference_id": "course-cp-sem-070-clean-lesson-4",
+      "case_id": "cp-sem-070",
+      "application": "course-portal",
+      "clean_profile": "course-portal-clean",
+      "contract": "contracts/batch-c-group-2-reviewed/cp-sem-070.json",
+      "contract_invariant": "clean",
+      "requires_contract_declaration": false,
+      "source_invariant": {
+        "dom_facts": [
+          {
+            "path": "testid:route-lesson-1>h1[0]>#text[0]",
+            "field": "text",
+            "value": "Lesson 1: Reading bar charts"
+          }
+        ],
+        "ax_fragments": [
+          "  - 'heading \"Lesson 1: Reading bar charts\" [level=1]'"
+        ]
+      },
+      "reference_invariant": {
+        "state": "result",
+        "dom_facts": [
+          {
+            "path": "testid:route-lesson-4",
+            "field": "exists",
+            "value": true
+          },
+          {
+            "path": "testid:route-lesson-4>h1[0]>#text[0]",
+            "field": "text",
+            "value": "Lesson 4: Correlation"
+          },
+          {
+            "path": "testid:route-lesson-4>p[0]>#text[0]",
+            "field": "text",
+            "value": "This lesson opens on 1 October 2026."
+          },
+          {
+            "path": "testid:outline-item-4",
+            "field": "attribute:aria-selected",
+            "value": "true"
+          }
+        ],
+        "ax_fragments": [
+          "  - 'heading \"Lesson 4: Correlation\" [level=1]'",
+          "  - paragraph: This lesson opens on 1 October 2026.",
+          "      - 'treeitem \"Lesson 4: Correlation\" [selected]'"
+        ]
+      },
+      "contract_binding": {
+        "dom_fact_paths": [
+          "testid:route-lesson-4",
+          "testid:route-lesson-4>h1[0]>#text[0]",
+          "testid:route-lesson-4>p[0]>#text[0]",
+          "testid:outline-item-4"
+        ],
+        "ax_fragments": [
+          "  - 'heading \"Lesson 4: Correlation\" [level=1]'",
+          "  - paragraph: This lesson opens on 1 October 2026.",
+          "      - 'treeitem \"Lesson 4: Correlation\" [selected]'"
+        ]
+      },
+      "output_subdir": "course-cp-sem-070-clean-lesson-4",
+      "source": {
+        "runner_state": "lesson-1",
+        "focused_state": "course-cp-sem-070-clean-lesson-4-source",
+        "route": "/course/data-analysis/lesson-1",
+        "canonical_state": "CP-S004",
+        "h1": "Lesson 1: Reading bar charts",
+        "action_path": [
+          "open lesson-1"
+        ]
+      },
+      "trigger": {
+        "data_testid": "outline-item-4",
+        "text": "Lesson 4: Correlation",
+        "action_text": "activate Lesson 4: Correlation"
+      },
+      "destination": {
+        "focused_state": "course-cp-sem-070-clean-lesson-4-destination",
+        "route": "/course/data-analysis/lesson-4",
+        "url": "/course/data-analysis/lesson-4",
+        "canonical_state": null,
+        "h1": "Lesson 4: Correlation",
+        "waits": [
+          {
+            "type": "url_contains",
+            "value": "/course/data-analysis/lesson-4"
+          }
+        ],
+        "dom_assertions": [
+          {
+            "selector": "[data-testid=\"route-lesson-4\"]",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "reference_id": "course-cp-sem-070-seeded-lesson-2",
+      "case_id": "cp-sem-070",
+      "application": "course-portal",
+      "clean_profile": "course-portal-clean",
+      "contract": "contracts/batch-c-group-2-reviewed/cp-sem-070.json",
+      "contract_invariant": "seeded",
+      "requires_contract_declaration": false,
+      "source_invariant": {
+        "dom_facts": [
+          {
+            "path": "testid:route-lesson-1>h1[0]>#text[0]",
+            "field": "text",
+            "value": "Lesson 1: Reading bar charts"
+          }
+        ],
+        "ax_fragments": [
+          "  - 'heading \"Lesson 1: Reading bar charts\" [level=1]'"
+        ]
+      },
+      "reference_invariant": {
+        "state": "result",
+        "dom_facts": [
+          {
+            "path": "testid:route-lesson-2",
+            "field": "exists",
+            "value": true
+          },
+          {
+            "path": "testid:route-lesson-2>h1[0]>#text[0]",
+            "field": "text",
+            "value": "Lesson 2: Mean and median"
+          },
+          {
+            "path": "testid:outline-item-2",
+            "field": "attribute:aria-selected",
+            "value": "true"
+          }
+        ],
+        "ax_fragments": [
+          "  - 'heading \"Lesson 2: Mean and median\" [level=1]'",
+          "      - 'treeitem \"Lesson 2: Mean and median\" [selected]'",
+          "  - region \"Lesson video\":\n    - button \"Play\"\n    - button \"Mute\"\n    - button \"Fullscreen\"\n    - button \"Show transcript\""
+        ]
+      },
+      "contract_binding": {
+        "dom_fact_paths": [
+          "testid:route-lesson-2",
+          "testid:route-lesson-2>h1[0]>#text[0]",
+          "testid:outline-item-2"
+        ],
+        "ax_fragments": [
+          "  - 'heading \"Lesson 2: Mean and median\" [level=1]'",
+          "      - 'treeitem \"Lesson 2: Mean and median\" [selected]'",
+          "  - region \"Lesson video\":\n    - button \"Play\"\n    - button \"Mute\"\n    - button \"Fullscreen\"\n    - button \"Show transcript\""
+        ]
+      },
+      "output_subdir": "course-cp-sem-070-seeded-lesson-2",
+      "source": {
+        "runner_state": "lesson-1",
+        "focused_state": "course-cp-sem-070-seeded-lesson-2-source",
+        "route": "/course/data-analysis/lesson-1",
+        "canonical_state": "CP-S004",
+        "h1": "Lesson 1: Reading bar charts",
+        "action_path": [
+          "open lesson-1"
+        ]
+      },
+      "trigger": {
+        "data_testid": "outline-item-2",
+        "text": "Lesson 2: Mean and median",
+        "action_text": "activate Lesson 2: Mean and median"
+      },
+      "destination": {
+        "focused_state": "course-cp-sem-070-seeded-lesson-2-destination",
+        "route": "/course/data-analysis/lesson-2",
+        "url": "/course/data-analysis/lesson-2",
+        "canonical_state": "CP-S005",
+        "h1": "Lesson 2: Mean and median",
+        "waits": [
+          {
+            "type": "url_contains",
+            "value": "/course/data-analysis/lesson-2"
+          }
+        ],
+        "dom_assertions": [
+          {
+            "selector": "[data-testid=\"route-lesson-2\"]",
+            "count": 1
+          }
+        ]
+      }
+    }
+  ]
+}

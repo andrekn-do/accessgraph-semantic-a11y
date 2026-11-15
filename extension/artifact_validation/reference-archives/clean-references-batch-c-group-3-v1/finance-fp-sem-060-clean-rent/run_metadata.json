@@ -1,0 +1,32 @@
+{
+  "schema_version": "1",
+  "generated_at_utc": "2026-11-11T21:44:21.923503+00:00",
+  "run_id": "finance-fp-sem-060-clean-rent",
+  "run_dir": "D:\\Thesis\\worktrees\\accessgraph-extension-validation\\.validation-artifacts\\clean-references-batch-c-group-3-v1\\finance-fp-sem-060-clean-rent",
+  "generator": "focused_scripted_state_normalizer",
+  "acquisition_method": "focused_scripted",
+  "app_name": "finance-portal",
+  "benchmark_name": "clean-reference-finance-fp-sem-060-clean-rent",
+  "source_script": "extension/tools/capture_graph_references.py",
+  "source_assertion_run_dir": null,
+  "ordinary_crawler_policy_changed": false,
+  "semantic_judgments_included": false,
+  "state_count": 2,
+  "transition_count": 1,
+  "states": [
+    {
+      "state_id": "state_0000",
+      "benchmark_state_id": "FP-S002",
+      "focused_state_name": "transactions-clean-rent-source",
+      "route": "/transactions",
+      "parent_state_id": null
+    },
+    {
+      "state_id": "state_0001",
+      "benchmark_state_id": "FP-S003",
+      "focused_state_name": "result",
+      "route": "/transfer",
+      "parent_state_id": "state_0000"
+    }
+  ]
+}

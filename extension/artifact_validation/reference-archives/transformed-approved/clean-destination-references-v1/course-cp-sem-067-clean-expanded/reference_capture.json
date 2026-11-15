@@ -1,0 +1,24 @@
+{
+  "schema_version": "clean-graph-reference-capture-v1",
+  "reference_id": "course-cp-sem-067-clean-expanded",
+  "case_id": "cp-sem-067",
+  "application": "course-portal",
+  "profile": "course-portal-clean",
+  "source": {
+    "focused_state": "source",
+    "route": "/course/data-analysis/lesson-1",
+    "canonical_state": "CP-S004"
+  },
+  "destination": {
+    "focused_state": "result",
+    "route": "/course/data-analysis/lesson-1",
+    "canonical_state": "CP-S004",
+    "url": "/course/data-analysis/lesson-1"
+  },
+  "trigger": {
+    "data_testid": "syllabus-expand-all",
+    "text": "Expand all",
+    "action_text": "activate Expand all"
+  },
+  "seeded_mutations_activated": false
+}

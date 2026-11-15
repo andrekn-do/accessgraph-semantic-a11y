@@ -1,0 +1,28 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "fp-sem-062",
+  "application": "finance-portal",
+  "profile": "finance-portal-fp-sem-062",
+  "effects": [{"seed_id": "fp-sem-062", "subject_id": "finance.accounts.renameAction", "property": "opensDialog", "value": "close"}],
+  "mutation_targets": ["action-rename"],
+  "states": [{"label": "source", "clean_state": "accounts-more-actions-open", "seeded_state": "accounts-more-actions-open", "expected_route": "/accounts", "expected_canonical_state": "FP-S001", "dom_differences": [], "ax_replacements": []}],
+  "transition": {
+    "source_clean_state": "accounts-more-actions-open",
+    "source_seeded_state": "accounts-more-actions-open",
+    "clean": {"destination_state": "accounts-more-actions-open-destination", "expected_route": "/accounts", "expected_canonical_state": "FP-S001", "expected_url": "/accounts", "trigger": {"data_testid": "action-rename", "text": "Rename account", "accessible_name": "Rename account"}},
+    "seeded": {"destination_state": "accounts-more-actions-open-destination", "expected_route": "/accounts", "expected_canonical_state": "FP-S001", "expected_url": "/accounts", "trigger": {"data_testid": "action-rename", "text": "Rename account", "accessible_name": "Rename account"}},
+    "destinations_equivalent": false,
+    "destination_comparison_label": null,
+    "clean_invariant": {"state": "accounts-more-actions-open-destination", "dom_facts": [{"path": "testid:rename-dialog", "field": "exists", "value": true}, {"path": "id:rename-title>#text[0]", "field": "text", "value": "Rename account"}], "ax_fragments": ["    - dialog \"Rename account\":", "      - heading \"Rename account\" [level=2]", "      - button \"Save name\""]},
+    "seeded_invariant": {"state": "accounts-more-actions-open-destination", "dom_facts": [{"path": "testid:close-dialog", "field": "exists", "value": true}, {"path": "id:close-title>#text[0]", "field": "text", "value": "Close account?"}], "ax_fragments": ["    - dialog \"Close account?\":", "      - heading \"Close account?\" [level=2]", "      - paragraph: Closing your Everyday account is permanent. Move your money first.", "      - button \"Close account\""]}
+  },
+  "draft_review": {
+    "status": "review-pending",
+    "authoritative_effect": "opensDialog=close",
+    "expectations_derived_from": ["approved tracker design", "single active profile, seed, effect, and subject", "clean Rename account action", "clean Close account menu action as the independent alternative reference"],
+    "seeded_artifact_consulted_before_digest": true,
+    "seeded_values_copied": false,
+    "strategy": "independent_clean_reference",
+    "independent_clean_reference": ".validation-artifacts/clean-references/finance-fp-sem-062-seeded-close"
+  }
+}

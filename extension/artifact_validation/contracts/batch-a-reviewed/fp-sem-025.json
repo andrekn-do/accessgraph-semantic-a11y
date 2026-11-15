@@ -1,0 +1,67 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "fp-sem-025",
+  "application": "finance-portal",
+  "profile": "finance-portal-fp-sem-025",
+  "effects": [
+    {
+      "seed_id": "fp-sem-025",
+      "subject_id": "finance.help.englishNotice",
+      "property": "lang",
+      "value": "fr"
+    },
+    {
+      "seed_id": "fp-sem-025",
+      "subject_id": "finance.help.frenchNotice",
+      "property": "lang",
+      "value": "en"
+    }
+  ],
+  "mutation_targets": [
+    "notice-en",
+    "notice-fr"
+  ],
+  "states": [
+    {
+      "label": "help",
+      "clean_state": "state_0000",
+      "seeded_state": "state_0000",
+      "expected_route": "/help",
+      "expected_canonical_state": "FP-S008",
+      "dom_differences": [
+        {
+          "path": "testid:notice-en",
+          "kind": "attribute",
+          "field": "lang",
+          "clean": "en",
+          "seeded": "fr"
+        },
+        {
+          "path": "testid:notice-fr",
+          "kind": "attribute",
+          "field": "lang",
+          "clean": "fr",
+          "seeded": "en"
+        }
+      ],
+      "ax_replacements": []
+    }
+  ],
+  "transition": null,
+  "draft_review": {
+    "status": "review-pending",
+    "derived_from": {
+      "authoritative_profile": "finance-portal-fp-sem-025",
+      "clean_run": ".validation-artifacts\\pytest\\test_fp_sem_025_only_seeded_sw0\\clean",
+      "clean_state": "state_0000"
+    },
+    "seeded_artifact_consulted": false,
+    "ax_review_required": false,
+    "unsupported_effects": [],
+    "expected_changes_derived_before_seeded_comparison": true,
+    "unresolved_expectations": [],
+    "manual_decisions": [
+      "The authoritative mutation is not expected to change the clean AX representation."
+    ]
+  }
+}

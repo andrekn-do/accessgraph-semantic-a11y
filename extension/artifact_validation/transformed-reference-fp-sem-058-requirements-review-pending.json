@@ -1,0 +1,116 @@
+{
+  "schema_version": "transformed-clean-reference-requirements-v1",
+  "review_status": "review-pending",
+  "review_marker": "ACCESSGRAPH_EXTENSION_FP_SEM_058_EVIDENCE_PACKET_READY",
+  "authorizations": [
+    {
+      "transformation_id": "proposal-fp-sem-058-email-status",
+      "recipe_version": 1,
+      "case_id": "fp-sem-058",
+      "application": "finance-portal",
+      "contract_invariant": "seeded",
+      "output_subdir": "fp-sem-058-email-status",
+      "source_reference": {
+        "reference_id": "proposal-fp-sem-058-empty-status",
+        "run_subdir": "fp-sem-058-empty-status",
+        "destination_state": "profile-empty-status",
+        "tree_sha256": "20488ffb48207f0115c9515d3701e5e886b53361f6e9c25dd2a802921ca5e24b",
+        "clean_profile": "finance-portal-clean",
+        "seeded_mutations_activated": false
+      },
+      "source_association": {
+        "source": {
+          "focused_state": "profile-empty-status-source",
+          "route": "/profile",
+          "canonical_state": "FP-S007"
+        },
+        "trigger": {
+          "data_testid": "nav-profile",
+          "text": "Profile",
+          "action_text": "activate current Profile navigation"
+        },
+        "destination": {
+          "focused_state": "profile-empty-status",
+          "route": "/profile",
+          "canonical_state": "FP-S007",
+          "url": "/profile"
+        }
+      },
+      "target_association": {
+        "source": {
+          "focused_state": "profile",
+          "route": "/profile",
+          "canonical_state": "FP-S007"
+        },
+        "trigger": {
+          "data_testid": "send-code-sms",
+          "text": "Send code by SMS",
+          "accessible_name": "Send code by SMS"
+        },
+        "destination": {
+          "focused_state": "profile-destination",
+          "route": "/profile",
+          "canonical_state": "FP-S007",
+          "url": "/profile"
+        }
+      },
+      "consequences": [
+        {
+          "consequence_id": "send-code-channel-status-text",
+          "dom": {
+            "operation": "insert_text",
+            "target_path": "testid:code-status",
+            "before": null,
+            "after": "Code sent to your email address."
+          },
+          "accessibility": {
+            "mode": "transform",
+            "association": {
+              "basis": "independent_review",
+              "dom_target_path": "testid:code-status",
+              "reviewed_context": "Review-pending proposal: the unique empty status in the globally unique Two-step verification region is the AX counterpart of the visible, initially empty code-status element."
+            },
+            "operations": [
+              {
+                "operation": "replace_line_in_context",
+                "before": [
+                  "  - region \"Two-step verification\":",
+                  "    - heading \"Two-step verification\" [level=2]",
+                  "    - paragraph: We send a 6-digit code to your phone number ending 21.",
+                  "    - button \"Send code by SMS\"",
+                  "    - status",
+                  "    - text: One-time code",
+                  "    - paragraph: Enter the 6 digits from the SMS.",
+                  "    - textbox \"One-time code\"",
+                  "    - button \"Verify code\""
+                ],
+                "after": [
+                  "  - region \"Two-step verification\":",
+                  "    - heading \"Two-step verification\" [level=2]",
+                  "    - paragraph: We send a 6-digit code to your phone number ending 21.",
+                  "    - button \"Send code by SMS\"",
+                  "    - status: Code sent to your email address.",
+                  "    - text: One-time code",
+                  "    - paragraph: Enter the 6 digits from the SMS.",
+                  "    - textbox \"One-time code\"",
+                  "    - button \"Verify code\""
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "authoritative_evidence": [
+        "The approved fp-sem-058 tracker row defines an unchanged Send code by SMS control whose observed result incorrectly uses email.",
+        "The generic finance.profile.sendCodeSms deliveryChannel=email effect is consumed by ProfilePage.jsx, which independently defines the exact email confirmation text.",
+        "The archived finance-portal-clean capture establishes the empty code-status element and its unique status counterpart in the Two-step verification accessibility region with seeded mutations disabled.",
+        "The independently observed clean SMS transition establishes the unchanged button label and ordinary SMS result without supplying the proposed email text."
+      ],
+      "expected": {
+        "dom_sha256": "aaac440ae71c3d66f648b27cbe4bc8ebab72121693b931d1c04be7f50d79d16d",
+        "ax_sha256": "9d807aec3b5f0489af42146dbfbfc105300554f3fe610953281432289aeb1fa8",
+        "reference_digest": "901e539b5b4db21e83e4b0a2e57a397ae64f96cf8831453512c9875998b582bf"
+      }
+    }
+  ]
+}

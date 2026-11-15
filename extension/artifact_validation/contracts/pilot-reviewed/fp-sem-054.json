@@ -1,0 +1,57 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "fp-sem-054",
+  "application": "finance-portal",
+  "profile": "finance-portal-fp-sem-054",
+  "effects": [
+    {
+      "seed_id": "fp-sem-054",
+      "subject_id": "finance.accounts.incomeChart",
+      "property": "alt",
+      "value": "Income by month; March is highest at 2,400 euros."
+    }
+  ],
+  "mutation_targets": [
+    "income-chart-image"
+  ],
+  "states": [
+    {
+      "label": "accounts",
+      "clean_state": "state_0000",
+      "seeded_state": "state_0000",
+      "expected_route": "/accounts",
+      "expected_canonical_state": "FP-S001",
+      "dom_differences": [
+        {
+          "path": "testid:income-chart-image",
+          "kind": "attribute",
+          "field": "alt",
+          "clean": "Income by month; March is highest at 2,831 euros.",
+          "seeded": "Income by month; March is highest at 2,400 euros."
+        }
+      ],
+      "ax_replacements": [
+        {
+          "clean": "      - img \"Income by month; March is highest at 2,831 euros.\"",
+          "seeded": "      - img \"Income by month; March is highest at 2,400 euros.\""
+        }
+      ]
+    }
+  ],
+  "transition": null,
+  "draft_review": {
+    "status": "reviewed",
+    "derived_from": {
+      "authoritative_profile": "finance-portal-fp-sem-054",
+      "clean_run": ".validation-artifacts\\pilot-pytest\\test_fp_sem_054_only_seeded_ch0\\clean",
+      "clean_state": "state_0000"
+    },
+    "seeded_artifact_consulted": false,
+    "ax_review_required": true,
+    "unsupported_effects": [],
+    "expected_changes_derived_before_seeded_comparison": true,
+    "manual_decisions": [
+      "Exact AX replacements derived from clean AX and authoritative effect semantics."
+    ]
+  }
+}

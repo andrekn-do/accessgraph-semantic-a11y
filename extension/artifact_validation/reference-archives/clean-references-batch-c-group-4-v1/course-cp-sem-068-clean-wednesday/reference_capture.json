@@ -1,0 +1,24 @@
+{
+  "schema_version": "clean-graph-reference-capture-v1",
+  "reference_id": "course-cp-sem-068-clean-wednesday",
+  "case_id": "cp-sem-068",
+  "application": "course-portal",
+  "profile": "course-portal-clean",
+  "source": {
+    "focused_state": "grades-clean-wednesday-source",
+    "route": "/grades",
+    "canonical_state": "CP-S009"
+  },
+  "destination": {
+    "focused_state": "result",
+    "route": "/grades",
+    "canonical_state": "CP-S009",
+    "url": "/grades"
+  },
+  "trigger": {
+    "data_testid": "calendar-add-wednesday",
+    "text": "Add Wednesday session to calendar",
+    "action_text": "activate Add Wednesday session to calendar"
+  },
+  "seeded_mutations_activated": false
+}

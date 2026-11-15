@@ -1,0 +1,58 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "fp-sem-050",
+  "application": "finance-portal",
+  "profile": "finance-portal-fp-sem-050",
+  "effects": [
+    {
+      "seed_id": "fp-sem-050",
+      "subject_id": "finance.transactions.pagination",
+      "property": "accessibleName",
+      "value": "Statement months"
+    }
+  ],
+  "mutation_targets": [
+    "pagination"
+  ],
+  "states": [
+    {
+      "label": "transactions",
+      "clean_state": "state_0000",
+      "seeded_state": "state_0000",
+      "expected_route": "/transactions",
+      "expected_canonical_state": "FP-S002",
+      "dom_differences": [
+        {
+          "path": "testid:pagination",
+          "kind": "attribute",
+          "field": "aria-label",
+          "clean": "Pagination",
+          "seeded": "Statement months"
+        }
+      ],
+      "ax_replacements": [
+        {
+          "clean": "    - navigation \"Pagination\":",
+          "seeded": "    - navigation \"Statement months\":"
+        }
+      ]
+    }
+  ],
+  "transition": null,
+  "draft_review": {
+    "status": "review-pending",
+    "derived_from": {
+      "authoritative_profile": "finance-portal-fp-sem-050",
+      "clean_run": ".validation-artifacts\\pytest\\test_fp_sem_050_only_seeded_na0\\clean",
+      "clean_state": "state_0000"
+    },
+    "seeded_artifact_consulted": false,
+    "ax_review_required": true,
+    "unsupported_effects": [],
+    "expected_changes_derived_before_seeded_comparison": true,
+    "unresolved_expectations": [],
+    "manual_decisions": [
+      "Exact AX replacements were derived from clean AX and authoritative effect semantics."
+    ]
+  }
+}

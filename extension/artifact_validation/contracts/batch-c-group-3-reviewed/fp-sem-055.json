@@ -1,0 +1,98 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "fp-sem-055",
+  "application": "finance-portal",
+  "profile": "finance-portal-fp-sem-055",
+  "effects": [
+    {
+      "seed_id": "fp-sem-055",
+      "subject_id": "finance.accounts.sectionsStatementsLink",
+      "property": "activationTarget",
+      "value": "/profile"
+    }
+  ],
+  "mutation_targets": [
+    "sections-statements"
+  ],
+  "states": [
+    {
+      "label": "source",
+      "clean_state": "accounts",
+      "seeded_state": "accounts",
+      "expected_route": "/accounts",
+      "expected_canonical_state": "FP-S001",
+      "dom_differences": [],
+      "ax_replacements": []
+    }
+  ],
+  "transition": {
+    "source_clean_state": "accounts",
+    "source_seeded_state": "accounts",
+    "clean": {
+      "destination_state": "accounts-destination",
+      "expected_route": "/statements",
+      "expected_canonical_state": "FP-S006",
+      "expected_url": "/statements",
+      "trigger": {
+        "data_testid": "sections-statements",
+        "href": "/statements",
+        "text": "Statements",
+        "accessible_name": "Statements"
+      }
+    },
+    "seeded": {
+      "destination_state": "accounts-destination",
+      "expected_route": "/profile",
+      "expected_canonical_state": "FP-S007",
+      "expected_url": "/profile",
+      "trigger": {
+        "data_testid": "sections-statements",
+        "href": "/statements",
+        "text": "Statements",
+        "accessible_name": "Statements"
+      }
+    },
+    "destinations_equivalent": false,
+    "destination_comparison_label": null,
+    "clean_invariant": {
+      "state": "accounts-destination",
+      "dom_facts": [
+        {
+          "path": "testid:route-statements",
+          "field": "exists",
+          "value": true
+        }
+      ],
+      "ax_fragments": [
+        "  - heading \"Statements\" [level=1]",
+        "  - region \"Statement summary\":"
+      ]
+    },
+    "seeded_invariant": {
+      "state": "accounts-destination",
+      "dom_facts": [
+        {
+          "path": "testid:route-profile",
+          "field": "exists",
+          "value": true
+        }
+      ],
+      "ax_fragments": [
+        "  - heading \"Profile and settings\" [level=1]",
+        "  - region \"Daily transfer limit\":"
+      ]
+    }
+  },
+  "draft_review": {
+    "status": "review-pending",
+    "authoritative_effect": "activationTarget=/profile",
+    "expectations_derived_from": [
+      "approved tracker design",
+      "single active profile, seed, effect, and subject",
+      "clean source and independently justified clean destination behavior"
+    ],
+    "seeded_artifact_consulted_before_digest": true,
+    "seeded_values_copied": false,
+    "strategy": "paired_transition_invariants"
+  }
+}

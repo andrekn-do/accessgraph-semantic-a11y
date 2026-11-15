@@ -1,0 +1,84 @@
+{
+  "schema_version": "transformed-clean-reference-human-authorization-v1",
+  "decision_date": "2026-11-13",
+  "decision_source": "explicit-user-decision-in-this-conversation",
+  "decision_scope": "The user approved only the exact independently reviewed fp-sem-058 transformed clean reference. The three earlier approvals are carried forward unchanged and are not new decisions in this record.",
+  "authentication_statement": "This record truthfully reports the explicit user decision supplied in the task. It does not claim a cryptographic signature, authenticated reviewer identity, precise approval time, conversation identifier, or external authentication evidence.",
+  "explicit_decision": "I approve the exact independently reviewed fp-sem-058 transformed clean reference.",
+  "technical_review": {
+    "evidence_packet": "transformed-reference-fp-sem-058-evidence-review-pending.json",
+    "evidence_packet_sha256": "55c2852ad88a4c1b5840a15dafd110554e3b4275289318e17f7a8919f63fde8a",
+    "requirements_reviewed": "transformed-reference-fp-sem-058-requirements-review-pending.json",
+    "requirements_reviewed_sha256": "fc44618eeb48dbf6bbec3b059c0718f063e8105690c26a8f886281b0d33c4c45",
+    "independent_review_marker": "ACCESSGRAPH_EXTENSION_FP_SEM_058_INDEPENDENT_EVIDENCE_REVIEW_READY",
+    "independent_review_verdict": "READY_FOR_HUMAN_AUTHORIZATION",
+    "relationship_to_human_decision": "The independent technical review established evidence readiness. The authorization recorded here was explicitly supplied by the user and was not inferred by Codex."
+  },
+  "approval_record": {
+    "path": "transformed-reference-four-case-approval.json",
+    "approval_id": "accessgraph-extension-four-transformed-references-2026-11-13",
+    "sha256": "8dda8b7da871b21bbb5016e3616bfabbb8bf21b7cceadb894d5fe5bb2880f738",
+    "review_status": "independently-reviewed",
+    "review_marker": "ACCESSGRAPH_EXTENSION_FP_SEM_058_HUMAN_APPROVAL_ACTIVATED"
+  },
+  "requirements": {
+    "path": "transformed-reference-four-case-requirements.json",
+    "sha256": "f5bc7488fe2a7d80338bdba113e08e7935e754edc56c190d93935e2e307bd81e"
+  },
+  "carried_forward_approvals": {
+    "human_approval": "transformed-reference-three-case-human-approval.json",
+    "human_approval_sha256": "c56f8b62365902e1085a1fd59edabf4cb15f14b487a85d10028ea77043aaff79",
+    "approval_record": "transformed-reference-three-case-approval.json",
+    "approval_record_sha256": "aa5284b70b1acb49c7c2711b5d10ccf9d4c07f2dcd42944ba4083640c2bef2e7",
+    "requirements": "transformed-reference-three-case-requirements.json",
+    "requirements_sha256": "4316d8013884f5b36e72190c039bf4d7a24b3e853ebd4521a3816960f1644513",
+    "case_ids": [
+      "cp-sem-014",
+      "cp-sem-067",
+      "fp-sem-059"
+    ],
+    "statement": "These exact prior approvals remain authoritative and unchanged; this record does not independently reauthorize them."
+  },
+  "decision": {
+    "case_id": "fp-sem-058",
+    "decision": "approved",
+    "application": "finance-portal",
+    "transformation_id": "proposal-fp-sem-058-email-status",
+    "route": "/profile",
+    "canonical_state": "FP-S007",
+    "effect": "finance.profile.sendCodeSms",
+    "mutation_parameter": "deliveryChannel=email",
+    "transition": {
+      "source": "profile",
+      "destination": "profile-destination",
+      "trigger": "send-code-sms"
+    },
+    "approved_dom_change": {
+      "target": "testid:code-status",
+      "operation": "insert_text",
+      "text": "Code sent to your email address."
+    },
+    "approved_ax_change": {
+      "operation": "replace_line_in_context",
+      "before": "    - status",
+      "after": "    - status: Code sent to your email address.",
+      "required_context_line_count": 9
+    },
+    "source_reference_id": "proposal-fp-sem-058-empty-status",
+    "source_tree_sha256": "20488ffb48207f0115c9515d3701e5e886b53361f6e9c25dd2a802921ca5e24b",
+    "recipe_sha256": "551934d058ec061f5c1762c0ae63463454fa5b3e9c6b10cca1fed95ec5c4180a",
+    "derived_dom_sha256": "aaac440ae71c3d66f648b27cbe4bc8ebab72121693b931d1c04be7f50d79d16d",
+    "derived_raw_ax_text_sha256": "ca71a05b76cfd303ff905b5fad60f5b7e147282240fa4be31a7973f578de599c",
+    "derived_canonical_ax_sha256": "9d807aec3b5f0489af42146dbfbfc105300554f3fe610953281432289aeb1fa8",
+    "derived_reference_digest": "901e539b5b4db21e83e4b0a2e57a397ae64f96cf8831453512c9875998b582bf"
+  },
+  "clean_destination_reference": {
+    "reference_id": "proposal-fp-sem-058-sms-confirmation",
+    "tree_sha256": "3dd2a8302069b92e36f1bc2967fa0b0967d0ad264a07b089ff523e091ee14d80",
+    "profile": "finance-portal-clean",
+    "seeded_mutations_activated": false,
+    "purpose": "Independently verify the unchanged clean SMS destination for the same trigger.",
+    "recipe": "fp-sem-058-clean-destination-recipes.json"
+  },
+  "excluded_cases": "No other exceptional case or transformed reference is newly authorized by this decision."
+}

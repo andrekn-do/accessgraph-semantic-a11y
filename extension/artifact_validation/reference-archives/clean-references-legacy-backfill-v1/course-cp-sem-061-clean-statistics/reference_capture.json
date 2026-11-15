@@ -1,0 +1,23 @@
+{
+  "schema_version": "clean-graph-reference-capture-v1",
+  "reference_id": "course-cp-sem-061-clean-statistics",
+  "case_id": "cp-sem-061",
+  "application": "course-portal",
+  "profile": "course-portal-clean",
+  "source": {
+    "focused_state": "catalog-reference-source",
+    "route": "/catalog",
+    "canonical_state": "CP-S001"
+  },
+  "destination": {
+    "focused_state": "statistics-course-reference",
+    "route": "/course/statistics",
+    "canonical_state": "CP-S006"
+  },
+  "trigger": {
+    "data_testid": "course-link-statistics",
+    "text": "View Statistics for Research",
+    "action_text": "open Statistics for Research"
+  },
+  "seeded_mutations_activated": false
+}

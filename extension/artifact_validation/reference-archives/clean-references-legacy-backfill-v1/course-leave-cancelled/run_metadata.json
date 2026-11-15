@@ -1,0 +1,32 @@
+{
+  "schema_version": "1",
+  "generated_at_utc": "2026-11-11T21:02:00.672906+00:00",
+  "run_id": "course-leave-cancelled",
+  "run_dir": "D:\\Thesis\\worktrees\\accessgraph-extension-validation\\.validation-artifacts\\clean-references-legacy-backfill-v1\\course-leave-cancelled",
+  "generator": "focused_scripted_state_normalizer",
+  "acquisition_method": "focused_scripted",
+  "app_name": "course-portal",
+  "benchmark_name": "clean-reference-course-leave-cancelled",
+  "source_script": "extension/tools/capture_graph_references.py",
+  "source_assertion_run_dir": null,
+  "ordinary_crawler_policy_changed": false,
+  "semantic_judgments_included": false,
+  "state_count": 2,
+  "transition_count": 1,
+  "states": [
+    {
+      "state_id": "state_0000",
+      "benchmark_state_id": "CP-S003",
+      "focused_state_name": "leave-confirm-reference-source",
+      "route": "/course/data-analysis",
+      "parent_state_id": null
+    },
+    {
+      "state_id": "state_0001",
+      "benchmark_state_id": "CP-S003",
+      "focused_state_name": "leave-cancel-reference-destination",
+      "route": "/course/data-analysis",
+      "parent_state_id": "state_0000"
+    }
+  ]
+}

@@ -1,0 +1,1072 @@
+{
+  "schema_version": "graph-validation-requirements-v1",
+  "cases": [
+    {
+      "case_id": "cp-sem-014",
+      "application": "course-portal",
+      "destination_relation": "different",
+      "strategy": "transformed_clean_reference",
+      "source": {
+        "clean_state": "catalog-sort-open",
+        "seeded_state": "catalog-sort-open",
+        "route": "/catalog",
+        "canonical_state": "CP-S001"
+      },
+      "clean_destination": {
+        "state": "catalog-sorted",
+        "route": "/catalog",
+        "canonical_state": "CP-S001",
+        "trigger": {
+          "data_testid": "sort-option-newest",
+          "text": "Newest first"
+        }
+      },
+      "seeded_destination": {
+        "state": "catalog-sorted",
+        "route": "/catalog",
+        "canonical_state": "CP-S001",
+        "trigger": {
+          "data_testid": "sort-option-newest",
+          "text": "Newest first"
+        }
+      },
+      "inventory_membership": "contracted",
+      "destination_references": {
+        "clean": "course-newest-first",
+        "seeded": "proposal-cp-sem-014-sorted-newest-label"
+      },
+      "transformed_references": {
+        "seeded": "proposal-cp-sem-014-sorted-newest-label"
+      },
+      "transformed_approval": {
+        "approval_id": "accessgraph-extension-four-transformed-references-2026-11-13",
+        "approval_record_sha256": "8dda8b7da871b21bbb5016e3616bfabbb8bf21b7cceadb894d5fe5bb2880f738"
+      }
+    },
+    {
+      "case_id": "fp-sem-027",
+      "application": "finance-portal",
+      "destination_relation": "different",
+      "strategy": "paired_transition_invariants",
+      "source": {
+        "clean_state": "transactions",
+        "seeded_state": "transactions",
+        "route": "/transactions",
+        "canonical_state": "FP-S002"
+      },
+      "clean_destination": {
+        "state": "transactions-destination",
+        "route": "/accounts",
+        "canonical_state": "FP-S001",
+        "trigger": {
+          "data_testid": "breadcrumb-accounts",
+          "href": "/accounts"
+        }
+      },
+      "seeded_destination": {
+        "state": "transactions-destination",
+        "route": "/statements",
+        "canonical_state": "FP-S006",
+        "trigger": {
+          "data_testid": "breadcrumb-accounts",
+          "href": "/accounts"
+        }
+      },
+      "inventory_membership": "contracted",
+      "destination_references": {
+        "clean": "finance-fp-sem-027-clean-accounts",
+        "seeded": "finance-fp-sem-027-seeded-statements"
+      }
+    },
+    {
+      "case_id": "fp-sem-028",
+      "application": "finance-portal",
+      "destination_relation": "different",
+      "strategy": "independent_clean_reference",
+      "reference_id": "finance-page-2",
+      "declared_reference": ".validation-artifacts/clean-references/finance-page-2",
+      "source": {
+        "clean_state": "transactions",
+        "seeded_state": "transactions",
+        "route": "/transactions",
+        "canonical_state": "FP-S002"
+      },
+      "clean_destination": {
+        "state": "transactions-destination",
+        "route": "/transactions",
+        "canonical_state": "FP-S002",
+        "trigger": {
+          "data_testid": "pagination-page-3",
+          "href": "/transactions?account=everyday&page=3",
+          "text": "Page 3"
+        }
+      },
+      "seeded_destination": {
+        "state": "transactions-destination",
+        "route": "/transactions",
+        "canonical_state": "FP-S002",
+        "trigger": {
+          "data_testid": "pagination-page-3",
+          "href": "/transactions?account=everyday&page=3",
+          "text": "Page 3"
+        }
+      },
+      "inventory_membership": "contracted",
+      "destination_references": {
+        "clean": "finance-page-3",
+        "seeded": "finance-page-2"
+      }
+    },
+    {
+      "case_id": "cp-sem-039",
+      "application": "course-portal",
+      "destination_relation": "different",
+      "strategy": "independent_clean_reference",
+      "reference_id": "course-leave-confirmed",
+      "declared_reference": ".validation-artifacts/clean-references/course-leave-confirmed",
+      "source": {
+        "clean_state": "leave-dialog-open",
+        "seeded_state": "leave-dialog-open",
+        "route": "/course/data-analysis",
+        "canonical_state": "CP-S003"
+      },
+      "clean_destination": {
+        "state": "after-cancel",
+        "route": "/course/data-analysis",
+        "canonical_state": "CP-S003",
+        "trigger": {
+          "data_testid": "leave-dialog-cancel",
+          "text": "Cancel",
+          "accessible_name": "Cancel"
+        }
+      },
+      "seeded_destination": {
+        "state": "after-cancel",
+        "route": "/my-courses",
+        "canonical_state": "CP-S002",
+        "trigger": {
+          "data_testid": "leave-dialog-cancel",
+          "text": "Cancel",
+          "accessible_name": "Cancel"
+        }
+      },
+      "inventory_membership": "contracted",
+      "destination_references": {
+        "clean": "course-leave-cancelled",
+        "seeded": "course-leave-confirmed"
+      }
+    },
+    {
+      "case_id": "fp-sem-029",
+      "application": "finance-portal",
+      "destination_relation": "different",
+      "strategy": "review_required",
+      "inventory_membership": "contracted"
+    },
+    {
+      "case_id": "fp-sem-030",
+      "application": "finance-portal",
+      "destination_relation": "different",
+      "strategy": "independent_clean_reference",
+      "reference_id": "finance-amount-40",
+      "declared_reference": ".validation-artifacts/clean-references/finance-amount-40",
+      "source": {
+        "clean_state": "transfer-amount-50",
+        "seeded_state": "transfer-amount-50",
+        "route": "/transfer",
+        "canonical_state": "FP-S003"
+      },
+      "clean_destination": {
+        "state": "transfer-amount-50-destination",
+        "route": "/transfer",
+        "canonical_state": "FP-S003",
+        "trigger": {
+          "data_testid": "increase-amount",
+          "text": "Increase amount by 10 euros",
+          "accessible_name": "Increase amount by 10 euros"
+        }
+      },
+      "seeded_destination": {
+        "state": "transfer-amount-50-destination",
+        "route": "/transfer",
+        "canonical_state": "FP-S003",
+        "trigger": {
+          "data_testid": "increase-amount",
+          "text": "Increase amount by 10 euros",
+          "accessible_name": "Increase amount by 10 euros"
+        }
+      },
+      "inventory_membership": "contracted",
+      "destination_references": {
+        "clean": "finance-amount-60",
+        "seeded": "finance-amount-40"
+      }
+    },
+    {
+      "case_id": "cp-sem-061",
+      "application": "course-portal",
+      "destination_relation": "different",
+      "strategy": "paired_transition_invariants",
+      "source": {
+        "clean_state": "source",
+        "seeded_state": "source",
+        "route": "/catalog",
+        "canonical_state": "CP-S001"
+      },
+      "clean_destination": {
+        "state": "result",
+        "route": "/course/statistics",
+        "canonical_state": "CP-S006",
+        "trigger": {
+          "data_testid": "course-link-statistics",
+          "href": "/course/statistics"
+        }
+      },
+      "seeded_destination": {
+        "state": "result",
+        "route": "/course/visual-design",
+        "canonical_state": null,
+        "trigger": {
+          "data_testid": "course-link-statistics",
+          "href": "/course/statistics"
+        }
+      },
+      "inventory_membership": "contracted",
+      "destination_references": {
+        "clean": "course-cp-sem-061-clean-statistics",
+        "seeded": "course-cp-sem-061-seeded-visual-design"
+      }
+    },
+    {
+      "case_id": "cp-sem-062",
+      "application": "course-portal",
+      "destination_relation": "different",
+      "strategy": "paired_transition_invariants",
+      "source": {
+        "clean_state": "source",
+        "seeded_state": "source",
+        "route": "/course/data-analysis/lesson-2",
+        "canonical_state": "CP-S005"
+      },
+      "clean_destination": {
+        "state": "result",
+        "route": "/course/data-analysis/lesson-1",
+        "canonical_state": "CP-S004",
+        "trigger": {
+          "data_testid": "previous-lesson",
+          "href": "/course/data-analysis/lesson-1",
+          "text": "Previous lesson",
+          "accessible_name": "Previous lesson"
+        },
+        "url": "/course/data-analysis/lesson-1"
+      },
+      "seeded_destination": {
+        "state": "result",
+        "route": "/course/data-analysis/lesson-3",
+        "canonical_state": null,
+        "trigger": {
+          "data_testid": "previous-lesson",
+          "href": "/course/data-analysis/lesson-1",
+          "text": "Previous lesson",
+          "accessible_name": "Previous lesson"
+        },
+        "url": "/course/data-analysis/lesson-3"
+      },
+      "inventory_membership": "contracted",
+      "destination_references": {
+        "clean": "course-cp-sem-062-clean-lesson-1",
+        "seeded": "course-cp-sem-062-seeded-lesson-3"
+      }
+    },
+    {
+      "case_id": "cp-sem-063",
+      "application": "course-portal",
+      "destination_relation": "different",
+      "strategy": "paired_transition_invariants",
+      "source": {
+        "clean_state": "source",
+        "seeded_state": "source",
+        "route": "/course/data-analysis",
+        "canonical_state": "CP-S003"
+      },
+      "clean_destination": {
+        "state": "result",
+        "route": "/course/data-analysis",
+        "canonical_state": "CP-S003",
+        "trigger": {
+          "data_testid": "jump-to-fees",
+          "href": "#fees",
+          "text": "Jump to fees",
+          "accessible_name": "Jump to fees"
+        },
+        "url": "/course/data-analysis#fees"
+      },
+      "seeded_destination": {
+        "state": "result",
+        "route": "/help",
+        "canonical_state": "CP-S011",
+        "trigger": {
+          "data_testid": "jump-to-fees",
+          "href": "#fees",
+          "text": "Jump to fees",
+          "accessible_name": "Jump to fees"
+        },
+        "url": "/help"
+      },
+      "inventory_membership": "contracted",
+      "destination_references": {
+        "clean": "course-cp-sem-063-clean-fees",
+        "seeded": "course-cp-sem-063-seeded-help"
+      }
+    },
+    {
+      "case_id": "cp-sem-064",
+      "application": "course-portal",
+      "destination_relation": "different",
+      "strategy": "independent_clean_reference",
+      "reference_id": "course-category-data",
+      "declared_reference": ".validation-artifacts/clean-references/course-category-data",
+      "source": {
+        "clean_state": "source",
+        "seeded_state": "source",
+        "route": "/catalog",
+        "canonical_state": "CP-S001"
+      },
+      "clean_destination": {
+        "state": "result",
+        "route": "/catalog",
+        "canonical_state": "CP-S001",
+        "trigger": {
+          "data_testid": "category-link-design",
+          "href": "/catalog?category=design",
+          "text": "Design courses",
+          "accessible_name": "Design courses"
+        },
+        "url": "/catalog?category=design"
+      },
+      "seeded_destination": {
+        "state": "result",
+        "route": "/catalog",
+        "canonical_state": "CP-S001",
+        "trigger": {
+          "data_testid": "category-link-design",
+          "href": "/catalog?category=design",
+          "text": "Design courses",
+          "accessible_name": "Design courses"
+        },
+        "url": "/catalog?category=data"
+      },
+      "inventory_membership": "contracted",
+      "destination_references": {
+        "clean": "course-cp-sem-064-clean-design",
+        "seeded": "course-category-data"
+      }
+    },
+    {
+      "case_id": "cp-sem-065",
+      "application": "course-portal",
+      "destination_relation": "different",
+      "strategy": "paired_transition_invariants",
+      "source": {
+        "clean_state": "source",
+        "seeded_state": "source",
+        "route": "/course/data-analysis",
+        "canonical_state": "CP-S003"
+      },
+      "clean_destination": {
+        "state": "result",
+        "route": "/catalog",
+        "canonical_state": "CP-S001",
+        "trigger": {
+          "data_testid": "home-link",
+          "href": "/catalog",
+          "text": "Halden Academy",
+          "accessible_name": "Halden Academy home"
+        }
+      },
+      "seeded_destination": {
+        "state": "result",
+        "route": "/help",
+        "canonical_state": "CP-S011",
+        "trigger": {
+          "data_testid": "home-link",
+          "href": "/catalog",
+          "text": "Halden Academy",
+          "accessible_name": "Halden Academy home"
+        }
+      },
+      "inventory_membership": "contracted",
+      "destination_references": {
+        "clean": "course-cp-sem-065-clean-catalog",
+        "seeded": "course-cp-sem-065-seeded-help"
+      }
+    },
+    {
+      "case_id": "fp-sem-055",
+      "application": "finance-portal",
+      "destination_relation": "different",
+      "strategy": "paired_transition_invariants",
+      "source": {
+        "clean_state": "accounts",
+        "seeded_state": "accounts",
+        "route": "/accounts",
+        "canonical_state": "FP-S001"
+      },
+      "clean_destination": {
+        "state": "accounts-destination",
+        "route": "/statements",
+        "canonical_state": "FP-S006",
+        "trigger": {
+          "data_testid": "sections-statements",
+          "href": "/statements",
+          "text": "Statements",
+          "accessible_name": "Statements"
+        },
+        "url": "/statements"
+      },
+      "seeded_destination": {
+        "state": "accounts-destination",
+        "route": "/profile",
+        "canonical_state": "FP-S007",
+        "trigger": {
+          "data_testid": "sections-statements",
+          "href": "/statements",
+          "text": "Statements",
+          "accessible_name": "Statements"
+        },
+        "url": "/profile"
+      },
+      "inventory_membership": "contracted",
+      "destination_references": {
+        "clean": "finance-fp-sem-055-clean-statements",
+        "seeded": "finance-fp-sem-055-seeded-profile"
+      }
+    },
+    {
+      "case_id": "fp-sem-056",
+      "application": "finance-portal",
+      "destination_relation": "different",
+      "strategy": "independent_clean_reference",
+      "reference_id": "finance-fp-sem-056-seeded-bakery",
+      "declared_reference": ".validation-artifacts/clean-references/finance-fp-sem-056-seeded-bakery",
+      "source": {
+        "clean_state": "transactions",
+        "seeded_state": "transactions",
+        "route": "/transactions",
+        "canonical_state": "FP-S002"
+      },
+      "clean_destination": {
+        "state": "transactions-destination",
+        "route": "/transaction-details",
+        "canonical_state": "FP-S011",
+        "trigger": {
+          "data_testid": "details-p02",
+          "href": "/transaction-details?id=p02",
+          "text": "View details",
+          "accessible_name": "View details"
+        },
+        "url": "/transaction-details?id=p02"
+      },
+      "seeded_destination": {
+        "state": "transactions-destination",
+        "route": "/transaction-details",
+        "canonical_state": "FP-S011",
+        "trigger": {
+          "data_testid": "details-p02",
+          "href": "/transaction-details?id=p02",
+          "text": "View details",
+          "accessible_name": "View details"
+        },
+        "url": "/transaction-details?id=p01"
+      },
+      "inventory_membership": "contracted",
+      "destination_references": {
+        "clean": "finance-fp-sem-056-clean-coffee",
+        "seeded": "finance-fp-sem-056-seeded-bakery"
+      }
+    },
+    {
+      "case_id": "fp-sem-057",
+      "application": "finance-portal",
+      "destination_relation": "different",
+      "strategy": "paired_transition_invariants",
+      "source": {
+        "clean_state": "help",
+        "seeded_state": "help",
+        "route": "/help",
+        "canonical_state": "FP-S008"
+      },
+      "clean_destination": {
+        "state": "help-destination",
+        "route": "/",
+        "canonical_state": "FP-X001",
+        "trigger": {
+          "data_testid": "insurance-partner-link",
+          "href": "https://insurance.fennick-partner.example/",
+          "text": "Visit our insurance partner (opens partner site)",
+          "accessible_name": "Visit our insurance partner (opens partner site)"
+        },
+        "url": "https://insurance.fennick-partner.example/"
+      },
+      "seeded_destination": {
+        "state": "help-destination",
+        "route": "/accounts",
+        "canonical_state": "FP-S001",
+        "trigger": {
+          "data_testid": "insurance-partner-link",
+          "href": "https://insurance.fennick-partner.example/",
+          "text": "Visit our insurance partner (opens partner site)",
+          "accessible_name": "Visit our insurance partner (opens partner site)"
+        },
+        "url": "/accounts"
+      },
+      "inventory_membership": "contracted",
+      "destination_references": {
+        "clean": "finance-fp-sem-057-clean-partner",
+        "seeded": "finance-fp-sem-057-seeded-accounts"
+      }
+    },
+    {
+      "case_id": "cp-sem-066",
+      "application": "course-portal",
+      "destination_relation": "different",
+      "strategy": "paired_transition_invariants",
+      "source": {
+        "clean_state": "source",
+        "seeded_state": "source",
+        "route": "/enroll",
+        "canonical_state": "CP-S010"
+      },
+      "clean_destination": {
+        "state": "result",
+        "route": "/enroll",
+        "canonical_state": "CP-S010",
+        "url": "/enroll",
+        "trigger": {
+          "data_testid": "enroll-submit",
+          "text": "Save and continue",
+          "accessible_name": "Save and continue"
+        }
+      },
+      "seeded_destination": {
+        "state": "result",
+        "route": "/enroll",
+        "canonical_state": "CP-S010",
+        "url": "/enroll",
+        "trigger": {
+          "data_testid": "enroll-submit",
+          "text": "Save and continue",
+          "accessible_name": "Save and continue"
+        }
+      },
+      "inventory_membership": "contracted",
+      "destination_references": {
+        "clean": "course-cp-sem-066-natural-step2",
+        "seeded": "course-cp-sem-066-initialized-step1-saved"
+      },
+      "reference_approval": {
+        "approval_id": "accessgraph-extension-cp-sem-066-initialized-reference-2026-11-14",
+        "approval_record_sha256": "8540260b21ff5b7b56d9302b840e4b26e4fa79de30d71e35e144c38e6d2c0a84"
+      }
+    },
+    {
+      "case_id": "cp-sem-067",
+      "application": "course-portal",
+      "destination_relation": "different",
+      "strategy": "transformed_clean_reference",
+      "source": {
+        "clean_state": "source",
+        "seeded_state": "source",
+        "route": "/course/data-analysis/lesson-1",
+        "canonical_state": "CP-S004"
+      },
+      "clean_destination": {
+        "state": "result",
+        "route": "/course/data-analysis/lesson-1",
+        "canonical_state": "CP-S004",
+        "url": "/course/data-analysis/lesson-1",
+        "trigger": {
+          "data_testid": "syllabus-expand-all",
+          "text": "Expand all",
+          "accessible_name": "Expand all"
+        }
+      },
+      "seeded_destination": {
+        "state": "result",
+        "route": "/course/data-analysis/lesson-1",
+        "canonical_state": "CP-S004",
+        "url": "/course/data-analysis/lesson-1",
+        "trigger": {
+          "data_testid": "syllabus-expand-all",
+          "text": "Expand all",
+          "accessible_name": "Expand all"
+        }
+      },
+      "inventory_membership": "contracted",
+      "destination_references": {
+        "clean": "course-cp-sem-067-clean-expanded",
+        "seeded": "proposal-cp-sem-067-collapse-status"
+      },
+      "transformed_references": {
+        "seeded": "proposal-cp-sem-067-collapse-status"
+      },
+      "transformed_approval": {
+        "approval_id": "accessgraph-extension-four-transformed-references-2026-11-13",
+        "approval_record_sha256": "8dda8b7da871b21bbb5016e3616bfabbb8bf21b7cceadb894d5fe5bb2880f738"
+      }
+    },
+    {
+      "case_id": "cp-sem-068",
+      "application": "course-portal",
+      "destination_relation": "different",
+      "strategy": "independent_clean_reference",
+      "reference_id": "course-cp-sem-068-seeded-friday",
+      "declared_reference": ".validation-artifacts/clean-references/course-cp-sem-068-seeded-friday",
+      "source": {
+        "clean_state": "source",
+        "seeded_state": "source",
+        "route": "/grades",
+        "canonical_state": "CP-S009"
+      },
+      "clean_destination": {
+        "state": "result",
+        "route": "/grades",
+        "canonical_state": "CP-S009",
+        "url": "/grades",
+        "trigger": {
+          "data_testid": "calendar-add-wednesday",
+          "text": "Add Wednesday session to calendar",
+          "accessible_name": "Add Wednesday session to calendar"
+        }
+      },
+      "seeded_destination": {
+        "state": "result",
+        "route": "/grades",
+        "canonical_state": "CP-S009",
+        "url": "/grades",
+        "trigger": {
+          "data_testid": "calendar-add-wednesday",
+          "text": "Add Wednesday session to calendar",
+          "accessible_name": "Add Wednesday session to calendar"
+        }
+      },
+      "inventory_membership": "contracted",
+      "destination_references": {
+        "clean": "course-cp-sem-068-clean-wednesday",
+        "seeded": "course-cp-sem-068-seeded-friday"
+      }
+    },
+    {
+      "case_id": "cp-sem-069",
+      "application": "course-portal",
+      "destination_relation": "different",
+      "strategy": "paired_transition_invariants",
+      "source": {
+        "clean_state": "source",
+        "seeded_state": "source",
+        "route": "/course/data-analysis",
+        "canonical_state": "CP-S003"
+      },
+      "clean_destination": {
+        "state": "result",
+        "route": "/course/data-analysis/quiz-1",
+        "canonical_state": null,
+        "trigger": {
+          "data_testid": "start-quiz",
+          "text": "Start quiz",
+          "accessible_name": "Start quiz"
+        },
+        "url": "/course/data-analysis/quiz-1"
+      },
+      "seeded_destination": {
+        "state": "result",
+        "route": "/course/data-analysis/lesson-2",
+        "canonical_state": "CP-S005",
+        "trigger": {
+          "data_testid": "start-quiz",
+          "text": "Start quiz",
+          "accessible_name": "Start quiz"
+        },
+        "url": "/course/data-analysis/lesson-2"
+      },
+      "inventory_membership": "contracted",
+      "destination_references": {
+        "clean": "course-cp-sem-069-clean-quiz",
+        "seeded": "course-cp-sem-069-seeded-lesson-2"
+      }
+    },
+    {
+      "case_id": "fp-sem-058",
+      "application": "finance-portal",
+      "destination_relation": "different",
+      "strategy": "transformed_clean_reference",
+      "source": {
+        "clean_state": "profile",
+        "seeded_state": "profile",
+        "route": "/profile",
+        "canonical_state": "FP-S007"
+      },
+      "clean_destination": {
+        "state": "profile-destination",
+        "route": "/profile",
+        "canonical_state": "FP-S007",
+        "url": "/profile",
+        "trigger": {
+          "data_testid": "send-code-sms",
+          "text": "Send code by SMS",
+          "accessible_name": "Send code by SMS"
+        }
+      },
+      "seeded_destination": {
+        "state": "profile-destination",
+        "route": "/profile",
+        "canonical_state": "FP-S007",
+        "url": "/profile",
+        "trigger": {
+          "data_testid": "send-code-sms",
+          "text": "Send code by SMS",
+          "accessible_name": "Send code by SMS"
+        }
+      },
+      "inventory_membership": "contracted",
+      "destination_references": {
+        "clean": "proposal-fp-sem-058-sms-confirmation",
+        "seeded": "proposal-fp-sem-058-email-status"
+      },
+      "transformed_references": {
+        "seeded": "proposal-fp-sem-058-email-status"
+      },
+      "transformed_approval": {
+        "approval_id": "accessgraph-extension-four-transformed-references-2026-11-13",
+        "approval_record_sha256": "8dda8b7da871b21bbb5016e3616bfabbb8bf21b7cceadb894d5fe5bb2880f738"
+      }
+    },
+    {
+      "case_id": "fp-sem-059",
+      "application": "finance-portal",
+      "destination_relation": "different",
+      "strategy": "transformed_clean_reference",
+      "source": {
+        "clean_state": "transactions-filtered",
+        "seeded_state": "transactions-filtered",
+        "route": "/transactions",
+        "canonical_state": "FP-S002"
+      },
+      "clean_destination": {
+        "state": "transactions-filtered-destination",
+        "route": "/transactions",
+        "canonical_state": "FP-S002",
+        "url": "/transactions?account=everyday",
+        "trigger": {
+          "data_testid": "reset-filters",
+          "text": "Reset filters",
+          "accessible_name": "Reset filters"
+        }
+      },
+      "seeded_destination": {
+        "state": "transactions-filtered-destination",
+        "route": "/transactions",
+        "canonical_state": "FP-S002",
+        "url": "/transactions?account=everyday",
+        "trigger": {
+          "data_testid": "reset-filters",
+          "text": "Reset filters",
+          "accessible_name": "Reset filters"
+        }
+      },
+      "inventory_membership": "contracted",
+      "destination_references": {
+        "clean": "finance-fp-sem-059-clean-reset",
+        "seeded": "proposal-fp-sem-059-reset-status"
+      },
+      "transformed_references": {
+        "seeded": "proposal-fp-sem-059-reset-status"
+      },
+      "transformed_approval": {
+        "approval_id": "accessgraph-extension-four-transformed-references-2026-11-13",
+        "approval_record_sha256": "8dda8b7da871b21bbb5016e3616bfabbb8bf21b7cceadb894d5fe5bb2880f738"
+      }
+    },
+    {
+      "case_id": "fp-sem-060",
+      "application": "finance-portal",
+      "destination_relation": "different",
+      "strategy": "independent_clean_reference",
+      "reference_id": "finance-fp-sem-060-seeded-gym",
+      "declared_reference": ".validation-artifacts/clean-references/finance-fp-sem-060-seeded-gym",
+      "source": {
+        "clean_state": "transactions",
+        "seeded_state": "transactions",
+        "route": "/transactions",
+        "canonical_state": "FP-S002"
+      },
+      "clean_destination": {
+        "state": "transactions-destination",
+        "route": "/transfer",
+        "canonical_state": "FP-S003",
+        "trigger": {
+          "data_testid": "repeat-rent",
+          "text": "Repeat this transfer",
+          "accessible_name": "Repeat this transfer"
+        },
+        "url": "/transfer"
+      },
+      "seeded_destination": {
+        "state": "transactions-destination",
+        "route": "/transfer",
+        "canonical_state": "FP-S003",
+        "trigger": {
+          "data_testid": "repeat-rent",
+          "text": "Repeat this transfer",
+          "accessible_name": "Repeat this transfer"
+        },
+        "url": "/transfer"
+      },
+      "inventory_membership": "contracted",
+      "destination_references": {
+        "clean": "finance-fp-sem-060-clean-rent",
+        "seeded": "finance-fp-sem-060-seeded-gym"
+      }
+    },
+    {
+      "case_id": "fp-sem-061",
+      "application": "finance-portal",
+      "destination_relation": "different",
+      "strategy": "paired_transition_invariants",
+      "source": {
+        "clean_state": "statements",
+        "seeded_state": "statements",
+        "route": "/statements",
+        "canonical_state": "FP-S006"
+      },
+      "clean_destination": {
+        "state": "statements-destination",
+        "route": "/statements",
+        "canonical_state": "FP-S006",
+        "url": "/statements",
+        "trigger": {
+          "data_testid": "show-more-statements",
+          "text": "Show more statements",
+          "accessible_name": "Show more statements"
+        }
+      },
+      "seeded_destination": {
+        "state": "statements-destination",
+        "route": "/statements",
+        "canonical_state": "FP-S006",
+        "url": "/statements",
+        "trigger": {
+          "data_testid": "show-more-statements",
+          "text": "Show more statements",
+          "accessible_name": "Show more statements"
+        }
+      },
+      "inventory_membership": "contracted",
+      "destination_references": {
+        "clean": "finance-fp-sem-061-natural-six",
+        "seeded": "finance-fp-sem-061-initialized-older-only"
+      },
+      "reference_approval": {
+        "approval_id": "accessgraph-extension-fp-sem-061-initialized-reference-2026-11-13",
+        "approval_record_sha256": "229ff5386221d0afaf18c693b69eac47382cee9ac89644de397ef6819b7676a2"
+      }
+    },
+    {
+      "case_id": "cp-sem-070",
+      "application": "course-portal",
+      "destination_relation": "different",
+      "strategy": "paired_transition_invariants",
+      "source": {
+        "clean_state": "source",
+        "seeded_state": "source",
+        "route": "/course/data-analysis/lesson-1",
+        "canonical_state": "CP-S004"
+      },
+      "clean_destination": {
+        "state": "result",
+        "route": "/course/data-analysis/lesson-4",
+        "canonical_state": null,
+        "trigger": {
+          "data_testid": "outline-item-4",
+          "text": "Lesson 4: Correlation",
+          "accessible_name": "Lesson 4: Correlation"
+        },
+        "url": "/course/data-analysis/lesson-4"
+      },
+      "seeded_destination": {
+        "state": "result",
+        "route": "/course/data-analysis/lesson-2",
+        "canonical_state": "CP-S005",
+        "trigger": {
+          "data_testid": "outline-item-4",
+          "text": "Lesson 4: Correlation",
+          "accessible_name": "Lesson 4: Correlation"
+        },
+        "url": "/course/data-analysis/lesson-2"
+      },
+      "inventory_membership": "contracted",
+      "destination_references": {
+        "clean": "course-cp-sem-070-clean-lesson-4",
+        "seeded": "course-cp-sem-070-seeded-lesson-2"
+      }
+    },
+    {
+      "case_id": "cp-sem-071",
+      "application": "course-portal",
+      "destination_relation": "different",
+      "strategy": "independent_clean_reference",
+      "reference_id": "course-cp-sem-071-seeded-spanish",
+      "declared_reference": ".validation-artifacts/clean-references/course-cp-sem-071-seeded-spanish",
+      "source": {
+        "clean_state": "source",
+        "seeded_state": "source",
+        "route": "/enroll",
+        "canonical_state": "CP-S010"
+      },
+      "clean_destination": {
+        "state": "result",
+        "route": "/enroll",
+        "canonical_state": "CP-S010",
+        "url": "/enroll",
+        "trigger": {
+          "data_testid": "language-option-de",
+          "text": "German",
+          "accessible_name": "German"
+        }
+      },
+      "seeded_destination": {
+        "state": "result",
+        "route": "/enroll",
+        "canonical_state": "CP-S010",
+        "url": "/enroll",
+        "trigger": {
+          "data_testid": "language-option-de",
+          "text": "German",
+          "accessible_name": "German"
+        }
+      },
+      "inventory_membership": "contracted",
+      "destination_references": {
+        "clean": "course-cp-sem-071-clean-german",
+        "seeded": "course-cp-sem-071-seeded-spanish"
+      }
+    },
+    {
+      "case_id": "cp-sem-072",
+      "application": "course-portal",
+      "destination_relation": "different",
+      "strategy": "independent_clean_reference",
+      "reference_id": "course-cp-sem-072-seeded-email",
+      "declared_reference": ".validation-artifacts/clean-references/course-cp-sem-072-seeded-email",
+      "source": {
+        "clean_state": "source",
+        "seeded_state": "source",
+        "route": "/course/data-analysis",
+        "canonical_state": "CP-S003"
+      },
+      "clean_destination": {
+        "state": "result",
+        "route": "/course/data-analysis",
+        "canonical_state": "CP-S003",
+        "url": "/course/data-analysis",
+        "trigger": {
+          "data_testid": "share-copy-link",
+          "text": "Copy link",
+          "accessible_name": "Copy link"
+        }
+      },
+      "seeded_destination": {
+        "state": "result",
+        "route": "/course/data-analysis",
+        "canonical_state": "CP-S003",
+        "url": "/course/data-analysis",
+        "trigger": {
+          "data_testid": "share-copy-link",
+          "text": "Copy link",
+          "accessible_name": "Copy link"
+        }
+      },
+      "inventory_membership": "contracted",
+      "destination_references": {
+        "clean": "course-cp-sem-072-clean-copy",
+        "seeded": "course-cp-sem-072-seeded-email"
+      }
+    },
+    {
+      "case_id": "fp-sem-062",
+      "application": "finance-portal",
+      "destination_relation": "different",
+      "strategy": "independent_clean_reference",
+      "reference_id": "finance-fp-sem-062-seeded-close",
+      "declared_reference": ".validation-artifacts/clean-references/finance-fp-sem-062-seeded-close",
+      "source": {
+        "clean_state": "accounts-more-actions-open",
+        "seeded_state": "accounts-more-actions-open",
+        "route": "/accounts",
+        "canonical_state": "FP-S001"
+      },
+      "clean_destination": {
+        "state": "accounts-more-actions-open-destination",
+        "route": "/accounts",
+        "canonical_state": "FP-S001",
+        "url": "/accounts",
+        "trigger": {
+          "data_testid": "action-rename",
+          "text": "Rename account",
+          "accessible_name": "Rename account"
+        }
+      },
+      "seeded_destination": {
+        "state": "accounts-more-actions-open-destination",
+        "route": "/accounts",
+        "canonical_state": "FP-S001",
+        "url": "/accounts",
+        "trigger": {
+          "data_testid": "action-rename",
+          "text": "Rename account",
+          "accessible_name": "Rename account"
+        }
+      },
+      "inventory_membership": "contracted",
+      "destination_references": {
+        "clean": "finance-fp-sem-062-clean-rename",
+        "seeded": "finance-fp-sem-062-seeded-close"
+      }
+    },
+    {
+      "case_id": "fp-sem-063",
+      "application": "finance-portal",
+      "destination_relation": "different",
+      "strategy": "paired_transition_invariants",
+      "source": {
+        "clean_state": "profile",
+        "seeded_state": "profile",
+        "route": "/profile",
+        "canonical_state": "FP-S007"
+      },
+      "clean_destination": {
+        "state": "profile-destination",
+        "route": "/profile",
+        "canonical_state": "FP-S007",
+        "url": "/profile",
+        "trigger": {
+          "data_testid": "paperless-switch",
+          "text": "Paperless statements",
+          "accessible_name": "Paperless statements"
+        }
+      },
+      "seeded_destination": {
+        "state": "profile-destination",
+        "route": "/profile",
+        "canonical_state": "FP-S007",
+        "url": "/profile",
+        "trigger": {
+          "data_testid": "paperless-switch",
+          "text": "Paperless statements",
+          "accessible_name": "Paperless statements"
+        }
+      },
+      "inventory_membership": "contracted"
+    }
+  ]
+}

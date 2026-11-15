@@ -1,0 +1,42 @@
+{
+  "schema_version": "artifact-isolation-batch-results-v1",
+  "batch": "C-group-1",
+  "case_count": 4,
+  "status_counts": {
+    "PASS": 4,
+    "FAIL": 0,
+    "INSUFFICIENT_EVIDENCE": 0,
+    "NOT_APPLICABLE": 0
+  },
+  "cases": {
+    "cp-sem-065": "PASS",
+    "fp-sem-030": "PASS",
+    "cp-sem-039": "PASS",
+    "fp-sem-029": "PASS"
+  },
+  "strategies": {
+    "paired_transition_invariants": [
+      "cp-sem-065",
+      "fp-sem-029"
+    ],
+    "independent_clean_reference": [
+      "fp-sem-030",
+      "cp-sem-039"
+    ]
+  },
+  "review": {
+    "status": "reviewed",
+    "verdict": "PASS",
+    "findings": [],
+    "completion_marker": "ACCESSGRAPH_EXTENSION_BATCH_C_GROUP_1_INDEPENDENT_REVIEW_READY",
+    "group_authoring_rederived_from_clean_evidence": true,
+    "prior_planning_seeded_artifacts_reviewed": true,
+    "seeded_values_copied": false,
+    "independent_clean_graph_references": [
+      ".validation-artifacts/clean-references/finance-amount-40",
+      ".validation-artifacts/clean-references/course-leave-confirmed"
+    ],
+    "contract_revisions": [],
+    "final_insufficient_evidence": []
+  }
+}

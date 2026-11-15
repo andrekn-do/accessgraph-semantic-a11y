@@ -1,0 +1,76 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "fp-sem-038",
+  "application": "finance-portal",
+  "profile": "finance-portal-fp-sem-038",
+  "effects": [
+    {
+      "seed_id": "fp-sem-038",
+      "subject_id": "finance.transfer.amount.validationMessage",
+      "property": "validationMessage",
+      "value": "Amount must be at least 1.00 euro."
+    }
+  ],
+  "mutation_targets": [
+    "amount-error",
+    "error-summary-amount"
+  ],
+  "states": [
+    {
+      "label": "transfer-amount-error",
+      "clean_state": "state_0000",
+      "seeded_state": "state_0000",
+      "expected_route": "/transfer",
+      "expected_canonical_state": "FP-S003",
+      "dom_differences": [
+        {
+          "path": "testid:amount-error>#text[1]",
+          "kind": "text",
+          "field": "value",
+          "clean": "Amount cannot be more than your available balance (600.00 euros).",
+          "seeded": "Amount must be at least 1.00 euro."
+        },
+        {
+          "path": "testid:error-summary-amount>#text[0]",
+          "kind": "text",
+          "field": "value",
+          "clean": "Amount cannot be more than your available balance (600.00 euros).",
+          "seeded": "Amount must be at least 1.00 euro."
+        }
+      ],
+      "ax_replacements": [
+        {
+          "clean": "        - link \"Amount cannot be more than your available balance (600.00 euros).\":",
+          "seeded": "        - link \"Amount must be at least 1.00 euro.\":"
+        },
+        {
+          "clean": "  - paragraph: \"Error: Amount cannot be more than your available balance (600.00 euros).\"",
+          "seeded": "  - paragraph: \"Error: Amount must be at least 1.00 euro.\""
+        }
+      ]
+    }
+  ],
+  "transition": null,
+  "draft_review": {
+    "status": "review-pending",
+    "derived_from": {
+      "authoritative_profile": "finance-portal-fp-sem-038",
+      "clean_run": ".validation-artifacts\\pytest\\test_fp_sem_038_only_seeded_co0\\clean",
+      "clean_state": "state_0000"
+    },
+    "seeded_artifact_consulted": false,
+    "ax_review_required": true,
+    "unsupported_effects": [],
+    "expected_changes_derived_before_seeded_comparison": true,
+    "unresolved_expectations": [],
+    "manual_decisions": [
+      "Expected transformations were derived from the authoritative seed/effect, runtime consumer, focused test design, and clean DOM/AX evidence before seeded comparison."
+    ],
+    "multi_target_revision": {
+      "reason": "Use a property-specific validation-message subject and declare both exact rendered error-message boundaries, preserving the shared amount field subject for unrelated effects.",
+      "expectation_semantics_changed": false,
+      "seeded_values_copied": false,
+      "basis": "Approved effect value, property-specific runtime consumer, preserved clean DOM/AX evidence, the existing subject-alias pattern, and independently reviewed multi-target provenance design."
+    }
+  }
+}

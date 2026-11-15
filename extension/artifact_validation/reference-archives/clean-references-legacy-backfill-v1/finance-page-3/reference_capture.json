@@ -1,0 +1,23 @@
+{
+  "schema_version": "clean-graph-reference-capture-v1",
+  "reference_id": "finance-page-3",
+  "case_id": "fp-sem-028",
+  "application": "finance-portal",
+  "profile": "finance-portal-clean",
+  "source": {
+    "focused_state": "transactions",
+    "route": "/transactions",
+    "canonical_state": "FP-S002"
+  },
+  "destination": {
+    "focused_state": "transactions-page-3-reference",
+    "route": "/transactions",
+    "canonical_state": "FP-S002"
+  },
+  "trigger": {
+    "data_testid": "pagination-page-3",
+    "text": "Page 3",
+    "action_text": "activate Page 3"
+  },
+  "seeded_mutations_activated": false
+}

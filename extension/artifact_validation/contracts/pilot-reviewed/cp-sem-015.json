@@ -1,0 +1,57 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "cp-sem-015",
+  "application": "course-portal",
+  "profile": "course-portal-cp-sem-015",
+  "effects": [
+    {
+      "seed_id": "cp-sem-015",
+      "subject_id": "course.enroll.language.spanish",
+      "property": "accessibleName",
+      "value": "Portuguese"
+    }
+  ],
+  "mutation_targets": [
+    "language-option-es"
+  ],
+  "states": [
+    {
+      "label": "language-listbox-open",
+      "clean_state": "state_0000",
+      "seeded_state": "state_0000",
+      "expected_route": "/enroll",
+      "expected_canonical_state": "CP-S010",
+      "dom_differences": [
+        {
+          "path": "testid:language-option-es",
+          "kind": "attribute",
+          "field": "aria-label",
+          "clean": null,
+          "seeded": "Portuguese"
+        }
+      ],
+      "ax_replacements": [
+        {
+          "clean": "      - option \"Spanish\"",
+          "seeded": "      - option \"Portuguese\": Spanish"
+        }
+      ]
+    }
+  ],
+  "transition": null,
+  "draft_review": {
+    "status": "reviewed",
+    "derived_from": {
+      "authoritative_profile": "course-portal-cp-sem-015",
+      "clean_run": ".validation-artifacts\\pilot-pytest\\test_cp_sem_015_clean_and_seed0\\clean",
+      "clean_state": "state_0000"
+    },
+    "seeded_artifact_consulted": false,
+    "ax_review_required": true,
+    "unsupported_effects": [],
+    "expected_changes_derived_before_seeded_comparison": true,
+    "manual_decisions": [
+      "Exact AX replacements derived from clean AX and authoritative effect semantics."
+    ]
+  }
+}

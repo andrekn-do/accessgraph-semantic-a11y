@@ -1,0 +1,58 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "cp-sem-028",
+  "application": "course-portal",
+  "profile": "course-portal-cp-sem-028",
+  "effects": [
+    {
+      "seed_id": "cp-sem-028",
+      "subject_id": "course.enroll.form",
+      "property": "accessibleName",
+      "value": "Payment details"
+    }
+  ],
+  "mutation_targets": [
+    "enroll-form"
+  ],
+  "states": [
+    {
+      "label": "enroll",
+      "clean_state": "state_0000",
+      "seeded_state": "state_0000",
+      "expected_route": "/enroll",
+      "expected_canonical_state": "CP-S010",
+      "dom_differences": [
+        {
+          "path": "testid:enroll-form",
+          "kind": "attribute",
+          "field": "aria-label",
+          "clean": "Enrollment details",
+          "seeded": "Payment details"
+        }
+      ],
+      "ax_replacements": [
+        {
+          "clean": "  - form \"Enrollment details\":",
+          "seeded": "  - form \"Payment details\":"
+        }
+      ]
+    }
+  ],
+  "transition": null,
+  "draft_review": {
+    "status": "review-pending",
+    "derived_from": {
+      "authoritative_profile": "course-portal-cp-sem-028",
+      "clean_run": ".validation-artifacts\\pytest-course-state-full\\test_cp_sem_028_clean_and_seed0\\clean",
+      "clean_state": "state_0000"
+    },
+    "seeded_artifact_consulted": false,
+    "ax_review_required": true,
+    "unsupported_effects": [],
+    "expected_changes_derived_before_seeded_comparison": true,
+    "unresolved_expectations": [],
+    "manual_decisions": [
+      "Exact AX replacements were derived from clean AX and authoritative effect semantics."
+    ]
+  }
+}

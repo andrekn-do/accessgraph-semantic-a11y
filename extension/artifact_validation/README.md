@@ -1,0 +1,432 @@
+# Artifact-isolation validation
+
+This package validates that a seeded benchmark changes only the DOM,
+accessibility evidence, and graph destinations approved by a reviewed contract.
+It is independent of candidate recovery and semantic-violation scoring.
+
+Generated captures and reports stay under the ignored `.validation-artifacts/`
+directory. The validator, schemas, reviewed contracts, manifests, approvals,
+recipes, inventory, and digest-pinned permanent reference archives belong here.
+
+## Current release status
+
+All 121 implemented Course and Finance cases have one active contract selected
+through the nine manifests in `current-policy-validation-plan.json`. The fresh
+production result is 119 PASS, zero FAIL, and two
+`INSUFFICIENT_EVIDENCE`: `fp-sem-029` and `fp-sem-063`. Artifact isolation is
+separate from deterministic candidate recovery and semantic judgment.
+
+Four cases use reviewed and human-authorized transformed clean references:
+`cp-sem-014`, `cp-sem-067`, `fp-sem-058`, and `fp-sem-059`. Two cases use
+reviewed and human-authorized initialized clean destination references:
+`cp-sem-066` and `fp-sem-061`. All six pass the current production policy.
+Initialized references prove destination-state equivalence only; they do not
+claim that a mutation-free workflow naturally performs the seeded transition.
+
+## Commands
+
+Validate one reviewed contract:
+
+```powershell
+python -m extension.tools.artifact_isolation `
+  --clean-run .validation-artifacts\pytest\<case>\clean `
+  --seeded-run .validation-artifacts\pytest\<case>\seeded `
+  --contract extension\artifact_validation\contracts\approved\cp-sem-018.json
+```
+
+Validate a reviewed manifest without machine-specific absolute paths:
+
+```powershell
+python -m extension.tools.validate_artifact_contracts `
+  --manifest extension\artifact_validation\approved-manifest.json `
+  --expected-cohort extension\artifact_validation\cohorts\approved.json `
+  --artifact-root .validation-artifacts
+```
+
+The reviewed scaling pilot uses the same entry point with
+`pilot-manifest.json`, `cohorts\pilot-reviewed.json`, and the packaged graph
+recipes. Its disposable per-case reports belong under
+`.validation-artifacts`, for example `--output-dir
+.validation-artifacts\pilot-reports`.
+
+The expected cohort is deliberately supplied separately from the run manifest.
+For final full-extension validation, use the authoritative tracker directly;
+the runner selects its 121 `implemented` Course and Finance rows and rejects
+foreign applications or contradictory case-ID prefixes:
+
+```powershell
+python -m extension.tools.validate_artifact_contracts `
+  --manifest .validation-artifacts\full-manifest.json `
+  --expected-cohort extension\benchmarks\case-tracker-extension.csv `
+  --artifact-root .validation-artifacts
+```
+
+Inventory uncontracted implemented cases:
+
+```powershell
+python -m extension.tools.artifact_contracts inventory `
+  --json extension\artifact_validation\remaining-case-inventory.json
+```
+
+Draft a direct state-local contract from authoritative metadata and a clean
+capture only:
+
+```powershell
+python -m extension.tools.artifact_contracts draft `
+  --application course-portal --case-id cp-sem-019 `
+  --clean-run .validation-artifacts\pytest\test_cp_sem_019_clean_and_seed0\clean `
+  --json .validation-artifacts\drafts\cp-sem-019.json
+```
+
+Drafts are never approvals. Review DOM paths and values, author any required AX
+replacement, and inspect graph transitions independently before moving a
+contract into `contracts/approved`, `contracts/pilot-reviewed`, or a reviewed
+batch directory such as `contracts/batch-a-reviewed`,
+`contracts/batch-b-reviewed`, or `contracts/batch-c-group-1-reviewed`.
+Reviewed Group 4 contracts use `contracts/batch-c-group-4-reviewed`; evidence-
+limited Group 4 contracts remain in `contracts/batch-c-group-4-review-pending`.
+The reviewed Group 5 contract uses `contracts/batch-c-group-5-reviewed`; its
+four evidence-limited peers remain in `contracts/batch-c-group-5-review-pending`.
+
+## Remaining inventory
+
+`remaining-case-inventory.json` contains zero uncontracted cases. Six contracts
+remain physically in review-pending directories as preserved review history;
+five now execute through separately authorized exceptional-reference evidence.
+Only `fp-sem-063` remains insufficient among those six. `fp-sem-029`, whose
+reviewed contract is in Group 1, is the other current-policy insufficiency.
+Historical snapshots preserve the earlier inventories after Batch A, Batch B,
+and each Batch C group. The original 111-case classification remains covered by
+the package inventory tests and generated inventory metadata.
+
+The initial reviewed pilot contains 15 cases (8 Course, 7 Finance), including
+two graph cases and two compound two-subject mutations. `pilot-results.json`
+records the independent validator outcome. Pilot review does not remove cases
+from the 111-case inventory until those contracts receive final approval.
+
+Batch A promoted 34 independently reviewed generic contracts without changing
+their clean-first contract bytes. `batch-a-review.json` records the review
+verdict and contract digests, while `batch-a-draft-provenance.json` preserves
+the original authoring and revision history. Across the approved, pilot, and
+Batch A cohorts, 59 unique contracts are complete. The exact 62-case remainder
+is recorded in `remaining-after-batch-a.json`: 39 complex state-local cases and
+23 graph-dependent cases.
+
+Batch B promoted the remaining 39 state-local contracts after independent
+review without changing their contract bytes. `batch-b-review.json` records
+the PASS verdict and reviewed digests, while `batch-b-draft-provenance.json`
+preserves all clean-first copies and the 30-revision chain. Across the approved,
+pilot, Batch A, and Batch B cohorts, 98 unique contracts are complete. The exact
+23-case graph-dependent remainder is recorded in
+`remaining-after-batch-b.json`.
+
+Batch C Group 1 promoted four independently reviewed graph-dependent contracts
+without changing their bytes. `batch-c-group-1-review.json` records the PASS
+verdict and reviewed digests, while `batch-c-group-1-draft-provenance.json`
+preserves the clean-first authoring record and planning-exposure disclosure.
+Across the cohorts through Group 3, 111 unique contracts were reviewed. The
+exact ten-case graph-dependent remainder before Group 4 authoring is recorded
+in `remaining-after-batch-c-group-3.json`. Group 2 was reviewed under the corrected
+destination-isolation policy; two graph contracts retain their historical approvals but still require an
+independently reproducible exact destination under the current policy. The
+machine-readable current-policy summary is
+`reviewed-current-policy-status.json`. After partial Group 4 promotion the
+reviewed inventory contains 114 contracts: 112 PASS, zero FAIL, and two
+`INSUFFICIENT_EVIDENCE` (`cp-sem-014` and `fp-sem-029`).
+
+Batch C Group 3 promotes four independently reviewed Finance navigation contracts
+in `contracts/batch-c-group-3-reviewed`. `batch-c-group-3-review.json` records the
+PASS verdict and reviewed digests. Eight independently captured clean references
+establish exact destination isolation for all four cases. The clean
+`fp-sem-057` reference fulfills its source-controlled partner fixture locally
+at the exact declared HTTPS origin; provenance records the fixture digest and
+the validator enforces full absolute URL identity. The exact ten-case remainder
+before Group 4 authoring is recorded in `remaining-after-batch-c-group-3.json`.
+
+Batch C Group 4 retains an authoritative five-case inventory and historical
+results in `batch-c-group-4-results.json`. Three independently approved ICR
+contracts (`cp-sem-068`, `cp-sem-071`, and `cp-sem-072`) are in
+`contracts/batch-c-group-4-reviewed`; six clean references establish exact
+destination isolation. Two PTI contracts (`cp-sem-066` and `cp-sem-067`) remain
+in `contracts/batch-c-group-4-review-pending` with `INSUFFICIENT_EVIDENCE`
+because their effect-specific success states cannot be reproduced through a
+clean workflow. `batch-c-group-4-review.json` records the partial promotion and
+the original `PASS_WITH_EXCEPTIONS` verdict. The complete 121-case current
+policy reconciliation is in `implemented-current-policy-status.json`.
+
+Batch C Group 5 retains its authoritative five-case inventory and historical
+results in `batch-c-group-5-results.json`. The independently approved
+`fp-sem-062` contract is in `contracts/batch-c-group-5-reviewed`; exact
+clean-profile Rename and Close dialog references establish complete destination
+isolation. Four contracts remain physically in
+`contracts/batch-c-group-5-review-pending`; `fp-sem-061` now passes using its
+separately human-approved initialized clean reference, while `fp-sem-063`
+remains insufficient. `batch-c-group-5-review.json` preserves the historical
+partial-promotion result. All 121 implemented cases remain contracted: 115 in
+reviewed directories and six in review-pending directories retained for
+provenance. The current policy produces 119 PASS, zero FAIL, and two
+insufficient results. Four graph contracts use transformed-reference evidence;
+`cp-sem-066` and `fp-sem-061` use initialized-reference evidence.
+
+## Complete current-policy validation
+
+`current-policy-validation-plan.json` declares the nine active cohort manifests
+and the digest-pinned natural reference catalog. The command below derives the
+expected 121-case cohort from the authoritative tracker, rejects duplicate or
+historical active contracts, copies every required reference into a fresh
+bundle, merges its reviewed recipes, and executes the frozen validator once:
+
+```powershell
+python -m extension.tools.current_policy_validation `
+  --output-root .validation-artifacts\current-policy-validation-20261113-01
+```
+
+The output directory must not already exist. It contains the generated exact
+manifest, copied references, merged recipes, one report per case, and
+`results.json`. Every implemented case must produce an explicit `PASS`, `FAIL`,
+or `INSUFFICIENT_EVIDENCE` result. The active selection uses the independently
+reviewed metadata-only
+`contracts/transformed-reference-reviewed/cp-sem-014.json` revision. The
+original `contracts/pilot-reviewed/cp-sem-014.json` remains unchanged as
+historical evidence and is not active.
+
+## Permanent reference archives
+
+Six natural-reference bundles required by the active policy are versioned under
+`reference-archives/` instead of the disposable validation directory. They
+contain 588 evidence files totaling 30,361,671 bytes.
+`reference-archives/inventory.json` records every relative path, size, source
+bundle, policy association, and SHA-256; that inventory file has SHA-256
+`6808ee3a6e841c0169bc1493beda918daaceed3261f248a5b1dd4d4dc625a703`.
+
+`current-policy-validation-plan.json` resolves these archives through
+repository-relative paths. Full-tree hashes cover relative paths and exact file
+bytes. Embedded historical `run_dir` values, timestamps, ports, browser
+metadata, and URLs are deliberately preserved because rewriting them would
+invalidate reviewed evidence. Validation does not use an embedded absolute
+`run_dir` to locate an archive.
+
+Fresh acquisitions may differ in environmental metadata and therefore are not
+expected to reproduce the whole archived-tree digest. They independently test
+semantic reproducibility; the packaged archives preserve the exact evidence
+that was reviewed and authorized. Missing, substituted, or byte-modified
+packaged references are rejected before contract execution.
+
+## Graph policy
+
+A source-controlled requirements inventory in
+`graph-validation-requirements.json` independently classifies all 27
+implemented extension graph cases. The validator cross-checks that inventory
+against the tracker's implemented `graph-context: required` rows and the
+remaining-case inventory before reading a batch contract. Fourteen cases use
+paired recorded transition invariants, ten require independent clean
+references, and three remain `review_required`. No implemented case is
+uncontracted. A review-required case
+cannot pass until its strategy is explicitly approved in that external file.
+Contracts and batch manifests cannot remove or downgrade these requirements.
+
+A graph-dependent contract must identify source and observed destination
+states, the triggering element, routes and canonical state IDs, and whether the
+destinations are equivalent. Different destinations require independent
+clean-reference DOM facts and exact AX fragments for each destination. Do not
+derive destination invariants from seeded output. Missing transitions,
+ambiguous destinations, or missing clean-reference evidence are insufficient.
+Cases whose external strategy is `independent_clean_reference` require the
+matching contract declaration and one exact manifest recipe. Omitting the
+contract declaration, recipe, transition, or destination invariants is an
+integrity error before any contract executes. The contract and manifest cannot
+opt out of reviewed graph evidence.
+
+The two pilot references are reproducible from
+`graph-reference-recipes.json`. This command uses only the declared clean
+profiles and writes generated evidence under a configurable disposable root:
+
+```powershell
+python -m extension.tools.capture_graph_references `
+  --output-root .validation-artifacts\clean-references-reproduced `
+  --reference-id course-highest-rated `
+  --reference-id finance-page-2
+```
+
+Revalidate the pilot against those fresh references:
+
+```powershell
+python -m extension.tools.validate_artifact_contracts `
+  --manifest extension\artifact_validation\pilot-manifest.json `
+  --expected-cohort extension\artifact_validation\cohorts\pilot-reviewed.json `
+  --artifact-root .validation-artifacts `
+  --graph-reference-root .validation-artifacts\clean-references-reproduced
+```
+
+Recipe loading rejects seeded profiles, unsafe output paths, unknown targets,
+and mismatched contract identity. Validation requires the generated provenance
+record and cross-checks its recipe, case, app, clean profile, source,
+destination, trigger, and mutation flag against the captured graph and state
+metadata. Acquisition fails on unexpected source or destination routes,
+canonical states, H1s, triggers, scoped DOM facts, or approved AX invariants.
+Existing output directories are never overwritten.
+
+Recipe setup actions use a bounded Playwright vocabulary: `click`, `fill`,
+`select_option`, and `check`. Every selector must resolve uniquely; value and
+checked-state actions verify their result, and any action may declare a scoped
+post-action `expect` check. Unknown actions and arbitrary script evaluation are
+rejected.
+
+The two unresolved cases retain their exact source and transition evidence but
+lack independently reproducible complete destination evidence. `fp-sem-029`
+needs an independent product specification or mutation-free clean state for
+the cancelled-card and replacement-order result. `fp-sem-063` needs the same
+kind of evidence for the Marketing-enabled result. Neither gap is merely a
+missing transformation approval. Source-only isolation and partial destination
+invariants are never complete graph validation; any future exception strategy
+requires a separate design review.
+
+## Transformed clean references
+
+The package includes infrastructure for a separately reviewed
+`transformed_clean_reference` strategy. It is active for `cp-sem-014`,
+`cp-sem-067`, `fp-sem-058`, and `fp-sem-059`. Authoritative graph requirements
+pin the exact approval record and recipe set, while the current-policy workflow
+materializes the four derived references from source-controlled archived clean
+evidence. All four execute with those references. `cp-sem-014` uses the
+independently reviewed metadata-only contract revision; the original reviewed
+contract is preserved as historical evidence. The historical three-case
+activation was 116 PASS / 5 `INSUFFICIENT_EVIDENCE`; activating `fp-sem-058`
+produces 117 PASS / 4 `INSUFFICIENT_EVIDENCE`.
+
+The active machine authorization is
+`transformed-reference-four-case-approval.json`, with exact recipes in
+`transformed-reference-four-case-requirements.json`. The user's explicit
+November 13, 2026 `fp-sem-058` decision is recorded separately in
+`transformed-reference-fp-sem-058-human-approval.json`; it makes no claim of a
+cryptographic signature, authenticated reviewer identity, precise approval
+time, or conversation identifier. The independently reviewed evidence packet
+and review-pending requirements remain unchanged.
+
+The earlier three decisions and their machine authorization remain preserved
+byte-for-byte in `transformed-reference-three-case-human-approval.json` and
+`transformed-reference-three-case-approval.json`. The preceding pending
+approval bytes remain preserved as
+`transformed-reference-three-case-approval-pending.json`, and the earlier
+technical sign-off packet remains unchanged at
+`transformed-reference-three-case-authorization-review.json`. In particular,
+`cp-sem-014` uses
+`contracts/transformed-reference-reviewed/cp-sem-014.json`. The original
+`contracts/pilot-reviewed/cp-sem-014.json` remains byte-for-byte preserved as
+historical evidence, and the revision record preserves both review stages.
+
+The historical three-case aggregate remains recorded in
+`transformed-reference-three-case-activation-results.json`. The fresh
+`fp-sem-058` production activation is recorded in
+`transformed-reference-fp-sem-058-activation-results.json`, including the
+117 PASS / 4 insufficient aggregate and all four active transformed-reference
+results.
+
+## Initialized clean reference
+
+`fp-sem-061` uses the exact clean-profile references under
+`review-evidence/fp-sem-061/clean-references-v1`. The user's November 13, 2026
+approval is recorded in
+`fp-sem-061-initialized-reference-human-approval.json`; it pins the unchanged
+technical packet, typed initializer, recipe, natural six-statement tree, and
+initialized older-only tree. The initialized Accounts-to-Statements navigation
+is retained as its actual trace and is used only for destination-state
+comparison. The observed seeded Statements-to-Show-more transition remains
+independently mandatory. Activation results are recorded in
+`fp-sem-061-initialized-reference-activation-results.json`.
+
+`cp-sem-066` follows the same bounded destination-only model using the exact
+references, recipe, technical review, and human authorization under its
+`review-evidence/cp-sem-066/` package. Neither initialized reference fabricates
+or substitutes for the observed seeded transition.
+
+The packet also records the exact clean-reference recipe, source root,
+subdirectories, locked dependency setup, clean capture command, provenance
+check, digest-recomputation command, and conditional post-signoff
+materialization commands. The clean capture command is independently runnable
+from a fresh validation worktree and verifies that each recipe uses a clean
+profile with `seeded_mutations_activated: false`.
+
+The self-contained independent-review package is under
+`review-evidence/transformed-reference-three-case/`. Its
+`clean-references-v2/` directory contains byte-for-byte copies of only the
+three pinned historical source trees, with combined tree SHA-256
+`96e63026076a584ad4cabcd437c30d197227e9924e0e2b4394eb33c0bc6a7435`.
+`package-manifest.json` records case hashes, sizes, provenance, fresh-run
+comparisons, and the sensitive-data review. Packaging does not approve or
+activate any transformation.
+
+Whole-tree source digests authenticate the packaged historical captures but
+are not reproducible-build digests. Fresh captures preserve the deterministic
+DOM, AX, and capture-provenance files while run-specific ports, metadata,
+accessibility-context files, and screenshots change. The exact historical
+trees therefore establish archive integrity, while a fresh browser run
+separately establishes semantic reproducibility. The production builder still
+rejects the preserved historical pending approval; it accepts the finalized
+approval record and rechecks every pinned digest. The sign-off packet's
+materialization commands were conditional when that historical packet was
+reviewed and are now exercised through the active current-policy workflow. The
+packet's `documentation_revision` and
+`archive_packaging_revision` fields preserve both preceding packet digests and
+the documentation-only reasons for each change. Approval and requirements
+digests inside that historical packet remain unchanged. The packaged-evidence
+sign-off packet has SHA-256
+`e95262fde8ce70748d78720090b7d366dbb960d50d06d242d4df194b7758833e`.
+That digest is historical technical evidence; the later human-decision record
+is distinct from it.
+
+A transformed reference starts from an independently captured clean-reference
+run and a requirements document conforming to
+`transformed-reference-requirements.schema.json`. Recipe `review_status` and
+markers are descriptive only. Production loading also requires a separately
+reviewed record conforming to `transformed-reference-approval.schema.json`.
+That record pins the exact requirements-document digest, case, application,
+contract side, source-reference identity and tree digest, and per-recipe digest.
+Authoritative graph requirements additionally pin the approval record ID and
+file digest. Contracts and manifests cannot self-authorize a transformation.
+
+Selecting the reviewed approval record remains a procedural trust decision: an
+independent reviewer creates and freezes it, and the validation operator passes
+that reviewed file explicitly. Neither the recipe builder nor expected-digest
+calculation creates or updates approval records. A recipe author writing another
+file that merely says `approved` is rejected.
+
+Every semantic consequence contains one exact DOM operation and either reviewed
+AX operations explicitly associated with that DOM target or an independently
+reviewed declaration that AX is unchanged. Only four operations are supported:
+
+- replace one exact, uniquely identified DOM text node;
+- insert text into one exact, uniquely identified empty destination element;
+- replace one exact AX line;
+- insert one exact AX line within a unique, explicitly declared line context.
+
+There is no script evaluation, regular-expression replacement, attribute
+mutation, raw HTML insertion, or subtree exemption. The builder emits complete
+derived DOM and AX artifacts plus provenance marking the result as derived.
+Validation recomputes the result from the pinned natural source and feeds the
+materialized state to the unchanged exact destination comparator.
+
+After an authorization has received independent approval, materialize it under
+a disposable output root:
+
+```powershell
+python -m extension.tools.build_transformed_references `
+  --requirements path\to\approved-transformed-requirements.json `
+  --approval path\to\independent-review-approval.json `
+  --source-root .validation-artifacts\clean-references `
+  --output-root .validation-artifacts\transformed-references `
+  --transformation-id reviewed-transformation-id
+```
+
+Batch validation additionally requires the authoritative graph requirement to
+select `transformed_clean_reference`, identify each transformed contract side,
+pin the approval record, and pass the requirements, reviewed approval,
+natural-source, and transformed-output roots. The
+disposable `cp-sem-014` and `fp-sem-058` fixtures in
+`test_transformed_references.py` exercise replacement and insertion without
+changing either benchmark contract, review status, or packaged requirement.
+
+## Authoring estimate
+
+No implemented case remains uncontracted. Keep any future exception-remediation
+cohort small so each destination construction remains independently auditable.

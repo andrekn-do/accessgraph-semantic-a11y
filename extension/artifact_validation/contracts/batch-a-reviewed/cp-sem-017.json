@@ -1,0 +1,58 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "cp-sem-017",
+  "application": "course-portal",
+  "profile": "course-portal-cp-sem-017",
+  "effects": [
+    {
+      "seed_id": "cp-sem-017",
+      "subject_id": "course.catalog.carouselTab2",
+      "property": "accessibleName",
+      "value": "Slide 2 of 3: Statistics for Research"
+    }
+  ],
+  "mutation_targets": [
+    "carousel-tab-2"
+  ],
+  "states": [
+    {
+      "label": "catalog",
+      "clean_state": "state_0000",
+      "seeded_state": "state_0000",
+      "expected_route": "/catalog",
+      "expected_canonical_state": "CP-S001",
+      "dom_differences": [
+        {
+          "path": "testid:carousel-tab-2",
+          "kind": "attribute",
+          "field": "aria-label",
+          "clean": "Slide 2 of 3: Visual Design Foundations",
+          "seeded": "Slide 2 of 3: Statistics for Research"
+        }
+      ],
+      "ax_replacements": [
+        {
+          "clean": "      - 'tab \"Slide 2 of 3: Visual Design Foundations\"': \"2\"",
+          "seeded": "      - 'tab \"Slide 2 of 3: Statistics for Research\"': \"2\""
+        }
+      ]
+    }
+  ],
+  "transition": null,
+  "draft_review": {
+    "status": "review-pending",
+    "derived_from": {
+      "authoritative_profile": "course-portal-cp-sem-017",
+      "clean_run": ".validation-artifacts\\pytest-course-state-full\\test_cp_sem_017_clean_and_seed0\\clean",
+      "clean_state": "state_0000"
+    },
+    "seeded_artifact_consulted": false,
+    "ax_review_required": true,
+    "unsupported_effects": [],
+    "expected_changes_derived_before_seeded_comparison": true,
+    "unresolved_expectations": [],
+    "manual_decisions": [
+      "Exact AX replacements were derived from clean AX and authoritative effect semantics."
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "artifact-validation-cohort-v1",
+  "description": "Fifteen independently reviewed scaling-pilot contracts.",
+  "case_ids": [
+    "cp-sem-001",
+    "cp-sem-014",
+    "cp-sem-015",
+    "cp-sem-019",
+    "cp-sem-031",
+    "cp-sem-040",
+    "cp-sem-052",
+    "cp-sem-054",
+    "fp-sem-014",
+    "fp-sem-020",
+    "fp-sem-023",
+    "fp-sem-028",
+    "fp-sem-032",
+    "fp-sem-044",
+    "fp-sem-054"
+  ]
+}

@@ -1,0 +1,450 @@
+{
+  "schema_version": "artifact-contract-draft-provenance-v1",
+  "description": "Clean-first Batch A draft digests recorded before seeded artifact validation.",
+  "authoring_completed_before_seeded_validation": true,
+  "seeded_artifacts_consulted": false,
+  "draft_count": 34,
+  "all_expectations_resolved": true,
+  "contracts": [
+    {
+      "case_id": "cp-sem-002",
+      "contract": "extension/artifact_validation/contracts/batch-a-reviewed/cp-sem-002.json",
+      "sha256": "e9d2a6773ff9ea2ea393f621ad27b5e279ae80abe861d69c24e5cd6599437463",
+      "clean_run": ".validation-artifacts/pytest-course-state-full/test_cp_sem_002_clean_and_seed0/clean",
+      "expectations_resolved": true,
+      "unresolved_expectations": [],
+      "seeded_artifact_consulted": false
+    },
+    {
+      "case_id": "cp-sem-003",
+      "contract": "extension/artifact_validation/contracts/batch-a-reviewed/cp-sem-003.json",
+      "sha256": "7beb467d2af58ec9f016a49523cb021f0969c202113f73e01906efe2a5995571",
+      "clean_run": ".validation-artifacts/pytest-course-state-full/test_cp_sem_003_clean_and_seed0/clean",
+      "expectations_resolved": true,
+      "unresolved_expectations": [],
+      "seeded_artifact_consulted": false
+    },
+    {
+      "case_id": "cp-sem-004",
+      "contract": "extension/artifact_validation/contracts/batch-a-reviewed/cp-sem-004.json",
+      "sha256": "f60c1a3e6f256ef6742344d91ca8e925c1923b76d060463d731102a906830927",
+      "clean_run": ".validation-artifacts/pytest-course-state-full/test_cp_sem_004_clean_and_seed0/clean",
+      "expectations_resolved": true,
+      "unresolved_expectations": [],
+      "seeded_artifact_consulted": false
+    },
+    {
+      "case_id": "cp-sem-016",
+      "contract": "extension/artifact_validation/contracts/batch-a-reviewed/cp-sem-016.json",
+      "sha256": "3c23a13ec045495b5ed58a4d499a19366a39ef6b5d043b16ac33cdf5864ebd1d",
+      "clean_run": ".validation-artifacts/pytest-course-state-full/test_cp_sem_016_clean_and_seed0/clean",
+      "expectations_resolved": true,
+      "unresolved_expectations": [],
+      "seeded_artifact_consulted": false
+    },
+    {
+      "case_id": "cp-sem-017",
+      "contract": "extension/artifact_validation/contracts/batch-a-reviewed/cp-sem-017.json",
+      "sha256": "69c7c8f64f8522f30d053adf4fd67e99a61bb07adf0d013b6c8995de36ed40ea",
+      "clean_run": ".validation-artifacts/pytest-course-state-full/test_cp_sem_017_clean_and_seed0/clean",
+      "expectations_resolved": true,
+      "unresolved_expectations": [],
+      "seeded_artifact_consulted": false
+    },
+    {
+      "case_id": "cp-sem-020",
+      "contract": "extension/artifact_validation/contracts/batch-a-reviewed/cp-sem-020.json",
+      "sha256": "730ffd7338b2b11ee7ef17f85e4c864ba75fda82650ee1afc5759cfee5aa95c3",
+      "clean_run": ".validation-artifacts/pytest-course-state-full/test_cp_sem_020_clean_and_seed0/clean",
+      "expectations_resolved": true,
+      "unresolved_expectations": [],
+      "seeded_artifact_consulted": false
+    },
+    {
+      "case_id": "cp-sem-021",
+      "contract": "extension/artifact_validation/contracts/batch-a-reviewed/cp-sem-021.json",
+      "sha256": "4973f77fd2656fc9903350b82d7ff61f357e0cab8f3adcf977d79868cdbc592a",
+      "clean_run": ".validation-artifacts/pytest-course-state-full/test_cp_sem_021_clean_and_seed0/clean",
+      "expectations_resolved": true,
+      "unresolved_expectations": [],
+      "seeded_artifact_consulted": false
+    },
+    {
+      "case_id": "cp-sem-022",
+      "contract": "extension/artifact_validation/contracts/batch-a-reviewed/cp-sem-022.json",
+      "sha256": "52be69bb61a643fc95fa241887688e4fa3e42aee305a8c8be36b42181d6458db",
+      "clean_run": ".validation-artifacts/pytest-course-state-full/test_cp_sem_022_clean_and_seed0/clean",
+      "expectations_resolved": true,
+      "unresolved_expectations": [],
+      "seeded_artifact_consulted": false
+    },
+    {
+      "case_id": "cp-sem-027",
+      "contract": "extension/artifact_validation/contracts/batch-a-reviewed/cp-sem-027.json",
+      "sha256": "8028f1cb24f2ffafcdc2c2d9ef992d2f63abf3f09bd0eb6ab4fcd1d85d1062da",
+      "clean_run": ".validation-artifacts/pytest-course-state-full/test_cp_sem_027_clean_and_seed0/clean",
+      "expectations_resolved": true,
+      "unresolved_expectations": [],
+      "seeded_artifact_consulted": false
+    },
+    {
+      "case_id": "cp-sem-028",
+      "contract": "extension/artifact_validation/contracts/batch-a-reviewed/cp-sem-028.json",
+      "sha256": "8ef9fa086d32d365a9a3fcb1d82a0983e8490fe2f4aea7378725bc4a3b281b5a",
+      "clean_run": ".validation-artifacts/pytest-course-state-full/test_cp_sem_028_clean_and_seed0/clean",
+      "expectations_resolved": true,
+      "unresolved_expectations": [],
+      "seeded_artifact_consulted": false
+    },
+    {
+      "case_id": "cp-sem-029",
+      "contract": "extension/artifact_validation/contracts/batch-a-reviewed/cp-sem-029.json",
+      "sha256": "50e817728f3fdd575653c5ab4d1c94081b4914371be0ade04afca8e8b781f352",
+      "clean_run": ".validation-artifacts/pytest-course-state-full/test_cp_sem_029_clean_and_seed0/clean",
+      "expectations_resolved": true,
+      "unresolved_expectations": [],
+      "seeded_artifact_consulted": false
+    },
+    {
+      "case_id": "cp-sem-032",
+      "contract": "extension/artifact_validation/contracts/batch-a-reviewed/cp-sem-032.json",
+      "sha256": "378ea64ff688ac0237353d0b2a7c2ed3b71fe49169d3e774e4196b59323d676d",
+      "clean_run": ".validation-artifacts/pytest-course-state-full/test_cp_sem_032_clean_and_seed0/clean",
+      "expectations_resolved": true,
+      "unresolved_expectations": [],
+      "seeded_artifact_consulted": false
+    },
+    {
+      "case_id": "cp-sem-033",
+      "contract": "extension/artifact_validation/contracts/batch-a-reviewed/cp-sem-033.json",
+      "sha256": "71a8aa8304d58620921afe9ddf0c6abd351705c0a8a4a60f937bf95d5fb919c1",
+      "clean_run": ".validation-artifacts/pytest-course-state-full/test_cp_sem_033_clean_and_seed0/clean",
+      "expectations_resolved": true,
+      "unresolved_expectations": [],
+      "seeded_artifact_consulted": false
+    },
+    {
+      "case_id": "cp-sem-034",
+      "contract": "extension/artifact_validation/contracts/batch-a-reviewed/cp-sem-034.json",
+      "sha256": "ac905d3fa1ce79d35195ae2fc1c3133c249b6cf29545f2bc1fe109007b2aaf72",
+      "clean_run": ".validation-artifacts/pytest-course-state-full/test_cp_sem_034_clean_and_seed0/clean",
+      "expectations_resolved": true,
+      "unresolved_expectations": [],
+      "seeded_artifact_consulted": false
+    },
+    {
+      "case_id": "cp-sem-035",
+      "contract": "extension/artifact_validation/contracts/batch-a-reviewed/cp-sem-035.json",
+      "sha256": "f8ffe4158a007eb2dc72b883b3bd7878646f328856199e08f3db093246dd9df4",
+      "clean_run": ".validation-artifacts/pytest-course-state-full/test_cp_sem_035_clean_and_seed0/clean",
+      "expectations_resolved": true,
+      "unresolved_expectations": [],
+      "seeded_artifact_consulted": false
+    },
+    {
+      "case_id": "cp-sem-036",
+      "contract": "extension/artifact_validation/contracts/batch-a-reviewed/cp-sem-036.json",
+      "sha256": "cb29f3663f84ac0df9769c84962dddd03885e12d7c672cedd40cd3717410f5f5",
+      "clean_run": ".validation-artifacts/pytest-course-state-full/test_cp_sem_036_clean_and_seed0/clean",
+      "expectations_resolved": true,
+      "unresolved_expectations": [],
+      "seeded_artifact_consulted": false
+    },
+    {
+      "case_id": "cp-sem-037",
+      "contract": "extension/artifact_validation/contracts/batch-a-reviewed/cp-sem-037.json",
+      "sha256": "8f81c55169dbe2ed1f35cfff56272c031b66d99c01f0951915ed82f6ebb17bbb",
+      "clean_run": ".validation-artifacts/pytest-course-state-full/test_cp_sem_037_clean_and_seed0/clean",
+      "expectations_resolved": true,
+      "unresolved_expectations": [],
+      "seeded_artifact_consulted": false
+    },
+    {
+      "case_id": "cp-sem-038",
+      "contract": "extension/artifact_validation/contracts/batch-a-reviewed/cp-sem-038.json",
+      "sha256": "9d25a65ed737b58d05f3d8e64b3351c2c8ddf1ab9c3bf6f5da831f97c0e262d9",
+      "clean_run": ".validation-artifacts/pytest-course-state-full/test_cp_sem_038_clean_and_seed0/clean",
+      "expectations_resolved": true,
+      "unresolved_expectations": [],
+      "seeded_artifact_consulted": false,
+      "initial_sha256": "855afe159e7a260081aa18a9d25c14694a0de8a393002f43db4bf56ffcda7d01",
+      "revision_history": [
+        {
+          "stage": "after-initial-validation",
+          "reason": "Coalesced two name swaps into one exact clean AX block to avoid sequential replacement ambiguity.",
+          "expectation_semantics_changed": false,
+          "seeded_values_copied": false,
+          "initial_contract_copy": ".validation-artifacts/batch-a-reports/cp-sem-038-initial-contract.json"
+        }
+      ]
+    },
+    {
+      "case_id": "cp-sem-041",
+      "contract": "extension/artifact_validation/contracts/batch-a-reviewed/cp-sem-041.json",
+      "sha256": "4e30aeca13a3b53d85fedb0beeb6055ffb1dc80cd6523a0031e2dd114d572692",
+      "clean_run": ".validation-artifacts/pytest-course-state-full/test_cp_sem_041_clean_and_seed0/clean",
+      "expectations_resolved": true,
+      "unresolved_expectations": [],
+      "seeded_artifact_consulted": false
+    },
+    {
+      "case_id": "cp-sem-043",
+      "contract": "extension/artifact_validation/contracts/batch-a-reviewed/cp-sem-043.json",
+      "sha256": "453ecdd9330ad6a52dc286669ed215e4bec0a1f5853ab676433fb8dc29d32b41",
+      "clean_run": ".validation-artifacts/pytest-course-state-full/test_cp_sem_043_clean_and_seed0/clean",
+      "expectations_resolved": true,
+      "unresolved_expectations": [],
+      "seeded_artifact_consulted": false
+    },
+    {
+      "case_id": "cp-sem-045",
+      "contract": "extension/artifact_validation/contracts/batch-a-reviewed/cp-sem-045.json",
+      "sha256": "5c68975d4146ced48509050ec618af463ff7b7be336a297efaa472220ea86f52",
+      "clean_run": ".validation-artifacts/cp045-target-fix/test_cp_sem_045_clean_and_seed0/clean",
+      "expectations_resolved": true,
+      "unresolved_expectations": [],
+      "seeded_artifact_consulted": false,
+      "initial_sha256": "569c5b2079fc24bbdd74405564dc3499c036250b4388e2c64f73b91b9da661cf",
+      "revision_history": [
+        {
+          "stage": "after-initial-validation",
+          "reason": "Annotated the unresolved authoritative-target/runtime-target discrepancy without changing the expected transformation.",
+          "expectation_semantics_changed": false,
+          "initial_contract_copy": ".validation-artifacts/batch-a-reports/cp-sem-045-initial-contract.json"
+        },
+        {
+          "stage": "target-identity-correction",
+          "reason": "Bound the existing generic validationTargetTestId metadata to the uniquely identified document root and regenerated focused clean/seeded artifacts.",
+          "previous_sha256": "21e0ecc6cd18785e9269fb9b51264cae7d534a35f9c0848bf116a9a9c446b3aa",
+          "expectation_semantics_changed": false,
+          "expected_target_identity_changed": true,
+          "authoritative_basis": [
+            "Tracker specifies document lang en to es.",
+            "Runtime applies page lang effects to document.documentElement.lang.",
+            "Registry requires html_lang and document_lang es on /course/spanish."
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "cp-sem-056",
+      "contract": "extension/artifact_validation/contracts/batch-a-reviewed/cp-sem-056.json",
+      "sha256": "bb851d25b9653b955cc494cfb6d6ce5d33647d2d1c875c650e1b11e43c54412b",
+      "clean_run": ".validation-artifacts/pytest-course-state-full/test_cp_sem_056_clean_and_seed0/clean",
+      "expectations_resolved": true,
+      "unresolved_expectations": [],
+      "seeded_artifact_consulted": false
+    },
+    {
+      "case_id": "cp-sem-059",
+      "contract": "extension/artifact_validation/contracts/batch-a-reviewed/cp-sem-059.json",
+      "sha256": "d1775679fe8eed21a9057d4ecbf122d0c33390402920c397d344c299810feaa1",
+      "clean_run": ".validation-artifacts/pytest-course-state-full/test_cp_sem_059_clean_and_seed0/clean",
+      "expectations_resolved": true,
+      "unresolved_expectations": [],
+      "seeded_artifact_consulted": false
+    },
+    {
+      "case_id": "cp-sem-060",
+      "contract": "extension/artifact_validation/contracts/batch-a-reviewed/cp-sem-060.json",
+      "sha256": "ec2bb5463764ea8d625d41f82e6f7f31d49f1af97e7ce74f938447df86620366",
+      "clean_run": ".validation-artifacts/pytest-course-state-full/test_cp_sem_060_clean_and_seed0/clean",
+      "expectations_resolved": true,
+      "unresolved_expectations": [],
+      "seeded_artifact_consulted": false
+    },
+    {
+      "case_id": "fp-sem-013",
+      "contract": "extension/artifact_validation/contracts/batch-a-reviewed/fp-sem-013.json",
+      "sha256": "4eabe04adf488f25d26dadf0f92469efb9f728c0761304a25ec92219c2a64e97",
+      "clean_run": ".validation-artifacts/pytest/test_fp_sem_013_only_seeded_ch0/clean",
+      "expectations_resolved": true,
+      "unresolved_expectations": [],
+      "seeded_artifact_consulted": false
+    },
+    {
+      "case_id": "fp-sem-015",
+      "contract": "extension/artifact_validation/contracts/batch-a-reviewed/fp-sem-015.json",
+      "sha256": "4a4131360816af7ac7daccda76f8d541581cdcde881f9ae3291d38f8aad1866f",
+      "clean_run": ".validation-artifacts/pytest/test_fp_sem_015_only_seeded_st0/clean",
+      "expectations_resolved": true,
+      "unresolved_expectations": [],
+      "seeded_artifact_consulted": false
+    },
+    {
+      "case_id": "fp-sem-022",
+      "contract": "extension/artifact_validation/contracts/batch-a-reviewed/fp-sem-022.json",
+      "sha256": "3e4814caea6bd0c40b511df6b9a77a0ca9439bd953fcef86d214216c5f7f712f",
+      "clean_run": ".validation-artifacts/pytest/test_fp_sem_022_only_seeded_re0/clean",
+      "expectations_resolved": true,
+      "unresolved_expectations": [],
+      "seeded_artifact_consulted": false
+    },
+    {
+      "case_id": "fp-sem-025",
+      "contract": "extension/artifact_validation/contracts/batch-a-reviewed/fp-sem-025.json",
+      "sha256": "5e8764c2827f29767e07a276e6129e359185c5d4de0aefdc57aab569ccede613",
+      "clean_run": ".validation-artifacts/pytest/test_fp_sem_025_only_seeded_sw0/clean",
+      "expectations_resolved": true,
+      "unresolved_expectations": [],
+      "seeded_artifact_consulted": false
+    },
+    {
+      "case_id": "fp-sem-026",
+      "contract": "extension/artifact_validation/contracts/batch-a-reviewed/fp-sem-026.json",
+      "sha256": "bded6b5ff5631e912f90671d56296ee894ac52b7d7e6f7b7c55efd2c839cdeda",
+      "clean_run": ".validation-artifacts/pytest/test_fp_sem_026_only_seeded_do0/clean",
+      "expectations_resolved": true,
+      "unresolved_expectations": [],
+      "seeded_artifact_consulted": false
+    },
+    {
+      "case_id": "fp-sem-034",
+      "contract": "extension/artifact_validation/contracts/batch-a-reviewed/fp-sem-034.json",
+      "sha256": "96d60cdaef10f4cec681debdecb3681e64fb55e865f06b2493c153a1820a0ca1",
+      "clean_run": ".validation-artifacts/pytest/test_fp_sem_034_only_seeded_re0/clean",
+      "expectations_resolved": true,
+      "unresolved_expectations": [],
+      "seeded_artifact_consulted": false
+    },
+    {
+      "case_id": "fp-sem-045",
+      "contract": "extension/artifact_validation/contracts/batch-a-reviewed/fp-sem-045.json",
+      "sha256": "47862e9d5490950602829979796bcbd2fd237eaa18224c7e50e6b1d8327ce3b4",
+      "clean_run": ".validation-artifacts/pytest/test_fp_sem_045_only_seeded_ne0/clean",
+      "expectations_resolved": true,
+      "unresolved_expectations": [],
+      "seeded_artifact_consulted": false
+    },
+    {
+      "case_id": "fp-sem-046",
+      "contract": "extension/artifact_validation/contracts/batch-a-reviewed/fp-sem-046.json",
+      "sha256": "b659bda7274e30dfddd3f26f0538e8696c4455e9a168a8719a17f8aee31c13d1",
+      "clean_run": ".validation-artifacts/pytest/test_fp_sem_046_only_seeded_co0/clean",
+      "expectations_resolved": true,
+      "unresolved_expectations": [],
+      "seeded_artifact_consulted": false
+    },
+    {
+      "case_id": "fp-sem-050",
+      "contract": "extension/artifact_validation/contracts/batch-a-reviewed/fp-sem-050.json",
+      "sha256": "a4a7f42d6edb9c54ac0f218c32b38092440d724691271e7c96874f28bc3c52a4",
+      "clean_run": ".validation-artifacts/pytest/test_fp_sem_050_only_seeded_na0/clean",
+      "expectations_resolved": true,
+      "unresolved_expectations": [],
+      "seeded_artifact_consulted": false
+    },
+    {
+      "case_id": "fp-sem-053",
+      "contract": "extension/artifact_validation/contracts/batch-a-reviewed/fp-sem-053.json",
+      "sha256": "ad92ced0d484bb997cc116e6662be88ed8e60c7c189994cbc8093dbbd1b2d632",
+      "clean_run": ".validation-artifacts/pytest/test_fp_sem_053_only_seeded_me0/clean",
+      "expectations_resolved": true,
+      "unresolved_expectations": [],
+      "seeded_artifact_consulted": false
+    }
+  ],
+  "existing_contract_snapshot": [
+    {
+      "path": "extension/artifact_validation/contracts/approved/cp-sem-005.json",
+      "sha256": "f4cc0d47a81c5e49deaca566ca12995797677e01125e6a68941347df534a740d"
+    },
+    {
+      "path": "extension/artifact_validation/contracts/approved/cp-sem-006.json",
+      "sha256": "836e1d9cdca2521baef4dbe3b85acc10cce1687e9d670ad752cfd38b95a50280"
+    },
+    {
+      "path": "extension/artifact_validation/contracts/approved/cp-sem-018.json",
+      "sha256": "1b2953025c5e082b66c39850ed3e9baaca13e493239d0810b5b55a347c521665"
+    },
+    {
+      "path": "extension/artifact_validation/contracts/approved/cp-sem-055.json",
+      "sha256": "1a20049c10b39382a5365463ecae5e826a613ba61886ed1c078f9cc78b45a5bf"
+    },
+    {
+      "path": "extension/artifact_validation/contracts/approved/cp-sem-061.json",
+      "sha256": "b91df87fa085c3a456a1525b1f2b53e33b74b51ee03f703d00fdfacb48e900e5"
+    },
+    {
+      "path": "extension/artifact_validation/contracts/approved/fp-sem-007.json",
+      "sha256": "59da704e3874cb1e41264b2ed38d6757b701ae9cdd86fbc795eaa8ca930b793f"
+    },
+    {
+      "path": "extension/artifact_validation/contracts/approved/fp-sem-008.json",
+      "sha256": "8c8833fa67e073ea0e93a9a33ce80931ccdc400d5367b8320c7ba118703c8048"
+    },
+    {
+      "path": "extension/artifact_validation/contracts/approved/fp-sem-021.json",
+      "sha256": "ea74baf021269e71f121f1c1cedae71e47293478f10f1d937c7cd334e8994708"
+    },
+    {
+      "path": "extension/artifact_validation/contracts/approved/fp-sem-027.json",
+      "sha256": "23b2ef93fc27dc630a7e3d2fd7cf37945098fedc59c1d8752cf204b05d984b3a"
+    },
+    {
+      "path": "extension/artifact_validation/contracts/approved/fp-sem-031.json",
+      "sha256": "b95fbca67e1fd5ae9398f859207376bfef344f97e31f1825756f5e069496c0d3"
+    },
+    {
+      "path": "extension/artifact_validation/contracts/pilot-reviewed/cp-sem-001.json",
+      "sha256": "15e690637d0b4735436f627f64473c640b93973ee65c8b2004d73a2deaf30022"
+    },
+    {
+      "path": "extension/artifact_validation/contracts/pilot-reviewed/cp-sem-014.json",
+      "sha256": "c6ba2b08844d3486595be2f24a1823cae7c0f1f12f0008dbe24f76b0aaabc3ca"
+    },
+    {
+      "path": "extension/artifact_validation/contracts/pilot-reviewed/cp-sem-015.json",
+      "sha256": "dae9f2efeb1c272f46c35dd275f8b5f43048214e177bb29b969584c2596aa647"
+    },
+    {
+      "path": "extension/artifact_validation/contracts/pilot-reviewed/cp-sem-019.json",
+      "sha256": "16ec53e2a9258eb6978fa2121aa23306d768ec5abd2ac54359e20ffd55ec8c01"
+    },
+    {
+      "path": "extension/artifact_validation/contracts/pilot-reviewed/cp-sem-031.json",
+      "sha256": "d163b2c0685024c68afe5a8b418848a6beeec98922a00058ad3f935d8c91b967"
+    },
+    {
+      "path": "extension/artifact_validation/contracts/pilot-reviewed/cp-sem-040.json",
+      "sha256": "4b1fa409edd317742f99f96047b4e4b1e7005d9a6eedef9919fbc602809cb295"
+    },
+    {
+      "path": "extension/artifact_validation/contracts/pilot-reviewed/cp-sem-052.json",
+      "sha256": "a1c31818fc6cbcf575d5ca0f487ff1b9f58b4e246ff6ec00886dceb37e2cdb7d"
+    },
+    {
+      "path": "extension/artifact_validation/contracts/pilot-reviewed/cp-sem-054.json",
+      "sha256": "a38345253d6d700a608ff0ab19128cf4dd928860fcac136742a25dd5cac04011"
+    },
+    {
+      "path": "extension/artifact_validation/contracts/pilot-reviewed/fp-sem-014.json",
+      "sha256": "8d9783f1cdcb2a523c94157edc2fd0bf22f7765699249ff01d2dcaf6c14e6772"
+    },
+    {
+      "path": "extension/artifact_validation/contracts/pilot-reviewed/fp-sem-020.json",
+      "sha256": "1cd36e9dee5972cfd70700ebb3ed16b4d7f264301b7296a5b352b5ed8dbd56a9"
+    },
+    {
+      "path": "extension/artifact_validation/contracts/pilot-reviewed/fp-sem-023.json",
+      "sha256": "3c34bd430d931f70f2183a5783edef06aa6a1d89ce1cf7308cd152f1b7201a19"
+    },
+    {
+      "path": "extension/artifact_validation/contracts/pilot-reviewed/fp-sem-028.json",
+      "sha256": "b35ff2de4c0e5d86b2ad8505e3285792fdee04ace0dde2226dbc95bc47c1a4b8"
+    },
+    {
+      "path": "extension/artifact_validation/contracts/pilot-reviewed/fp-sem-032.json",
+      "sha256": "21fe599ee6cc2d490ec878afddbf3499fa0a926204a2618754ce214809c450c6"
+    },
+    {
+      "path": "extension/artifact_validation/contracts/pilot-reviewed/fp-sem-044.json",
+      "sha256": "47d3bb242e6fb69641b1463d87cf94db7571dae0cf5a4a5934b844d77cc0d19b"
+    },
+    {
+      "path": "extension/artifact_validation/contracts/pilot-reviewed/fp-sem-054.json",
+      "sha256": "f742ca201fa615eb097ce12263b8e2ed17c9af863f56178417fd20f6f7fef2d7"
+    }
+  ],
+  "contains_post_validation_revisions": true
+}

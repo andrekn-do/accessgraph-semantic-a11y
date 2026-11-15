@@ -1,0 +1,5 @@
+{
+  "schema_version": "artifact-isolation-cohort-v1",
+  "description": "The independently approved Batch C Group 5 Finance account-dialog contract.",
+  "case_ids": ["fp-sem-062"]
+}

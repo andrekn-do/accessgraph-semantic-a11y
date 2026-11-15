@@ -1,0 +1,75 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "fp-sem-032",
+  "application": "finance-portal",
+  "profile": "finance-portal-fp-sem-032",
+  "effects": [
+    {
+      "seed_id": "fp-sem-032",
+      "subject_id": "finance.accounts.spendingHeading",
+      "property": "text",
+      "value": "Income by month"
+    },
+    {
+      "seed_id": "fp-sem-032",
+      "subject_id": "finance.accounts.incomeHeading",
+      "property": "text",
+      "value": "Spending by category"
+    }
+  ],
+  "mutation_targets": [
+    "income-heading",
+    "spending-heading"
+  ],
+  "states": [
+    {
+      "label": "accounts",
+      "clean_state": "state_0000",
+      "seeded_state": "state_0000",
+      "expected_route": "/accounts",
+      "expected_canonical_state": "FP-S001",
+      "dom_differences": [
+        {
+          "path": "testid:spending-heading>#text[0]",
+          "kind": "text",
+          "field": "value",
+          "clean": "Spending by category",
+          "seeded": "Income by month"
+        },
+        {
+          "path": "testid:income-heading>#text[0]",
+          "kind": "text",
+          "field": "value",
+          "clean": "Income by month",
+          "seeded": "Spending by category"
+        }
+      ],
+      "ax_replacements": [
+        {
+          "clean": "  - region \"Spending by category\":\n    - heading \"Spending by category\" [level=2]\n    - text: View",
+          "seeded": "  - region \"Income by month\":\n    - heading \"Income by month\" [level=2]\n    - text: View"
+        },
+        {
+          "clean": "  - region \"Income by month\":\n    - heading \"Income by month\" [level=2]\n    - figure \"January to March 2026\":",
+          "seeded": "  - region \"Spending by category\":\n    - heading \"Spending by category\" [level=2]\n    - figure \"January to March 2026\":"
+        }
+      ]
+    }
+  ],
+  "transition": null,
+  "draft_review": {
+    "status": "reviewed",
+    "derived_from": {
+      "authoritative_profile": "finance-portal-fp-sem-032",
+      "clean_run": ".validation-artifacts\\pilot-pytest\\test_fp_sem_032_only_seeded_sw0\\clean",
+      "clean_state": "state_0000"
+    },
+    "seeded_artifact_consulted": false,
+    "ax_review_required": true,
+    "unsupported_effects": [],
+    "expected_changes_derived_before_seeded_comparison": true,
+    "manual_decisions": [
+      "Exact AX replacements derived from clean AX and authoritative effect semantics."
+    ]
+  }
+}

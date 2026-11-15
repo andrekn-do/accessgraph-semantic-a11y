@@ -1,0 +1,85 @@
+{
+  "schema_version": "initialized-clean-reference-human-authorization-v1",
+  "approval_id": "accessgraph-extension-fp-sem-061-initialized-reference-2026-11-13",
+  "decision_date": "2026-11-13",
+  "decision_source": "explicit-user-decision-in-this-conversation",
+  "decision_scope": "The user approved only the exact independently reviewed mutation-free initialized clean reference and supporting natural clean reference for fp-sem-061.",
+  "authentication_statement": "This record truthfully reports the explicit user decision supplied in the conversation. It does not claim a cryptographic signature, authenticated reviewer identity, precise approval time, conversation identifier, or external authentication evidence.",
+  "explicit_decision": "approve",
+  "review_status": "human-approved",
+  "technical_review": {
+    "evidence_packet": "extension/artifact_validation/fp-sem-061-initialized-reference-review-pending.json",
+    "evidence_packet_sha256": "60ce3ad573e0bfa62d7c7e15b3875f3acbcfdbe32b574103c9e32505d91e7710",
+    "independent_review_marker": "ACCESSGRAPH_EXTENSION_FP_SEM_061_INDEPENDENT_REVIEW_READY",
+    "independent_review_verdict": "READY_FOR_HUMAN_AUTHORIZATION",
+    "relationship_to_human_decision": "The independent technical review established evidence readiness. The authorization recorded here was explicitly supplied by the user and was not inferred by Codex."
+  },
+  "decision": {
+    "case_id": "fp-sem-061",
+    "application": "finance-portal",
+    "decision": "approved",
+    "profile": "finance-portal-clean",
+    "scope": "mutation-free React rendering of the older-only savings statements state for destination-state comparison",
+    "initializer": {
+      "normalized": {
+        "route": "/statements",
+        "statements": {
+          "savingsView": "older-only"
+        }
+      },
+      "sha256": "a4da90b78eab5c9faec1c8a6d01bfa06650271cae0133b587bc43622749d8306"
+    }
+  },
+  "recipe": {
+    "path": "extension/artifact_validation/fp-sem-061-initialized-reference-recipes.json",
+    "sha256": "71b4c5b496d4cb319cf6fb944d4abbba05902cccc6be49729d4269c1f8209ccb"
+  },
+  "references": [
+    {
+      "reference_id": "finance-fp-sem-061-natural-six",
+      "role": "clean-destination",
+      "path": "extension/artifact_validation/review-evidence/fp-sem-061/clean-references-v1/finance-fp-sem-061-natural-six",
+      "tree_sha256": "4078e5a02b7b0bcc819f340e8b453402109fa10613e5ba7ae6bede318603d3ec",
+      "profile": "finance-portal-clean",
+      "seeded_mutations_activated": false,
+      "source": {
+        "route": "/statements",
+        "canonical_state": "FP-S006",
+        "trigger": "show-more-statements"
+      },
+      "destination": {
+        "route": "/statements",
+        "canonical_state": "FP-S006"
+      }
+    },
+    {
+      "reference_id": "finance-fp-sem-061-initialized-older-only",
+      "role": "seeded-destination",
+      "path": "extension/artifact_validation/review-evidence/fp-sem-061/clean-references-v1/finance-fp-sem-061-initialized-older-only",
+      "tree_sha256": "fdbce30b5e361b38e6c5d9f620a5d16b0b6116083d36cb7f864cb52277c42bde",
+      "profile": "finance-portal-clean",
+      "seeded_mutations_activated": false,
+      "source": {
+        "route": "/accounts",
+        "canonical_state": "FP-S001",
+        "trigger": "nav-statements"
+      },
+      "destination": {
+        "route": "/statements",
+        "canonical_state": "FP-S006"
+      }
+    }
+  ],
+  "activation_constraints": [
+    "The initialized reference is used only for seeded destination-state comparison.",
+    "The observed seeded Statements to Show more statements transition remains independently mandatory.",
+    "The initialized Accounts to Statements transition remains recorded as its actual navigation.",
+    "Complete parsed DOM and accessibility-tree equality remain mandatory.",
+    "The clean profile, exact typed initializer, mutation-disabled evidence, recipe, archive digests, and this authorization must all validate."
+  ],
+  "excluded_scope": [
+    "No benchmark mutation, contract expectation, or taxonomy decision is changed.",
+    "No other initialized state or benchmark case is authorized.",
+    "No DOM, accessibility-tree, or serialized-artifact patching is authorized."
+  ]
+}

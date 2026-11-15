@@ -1,0 +1,10 @@
+{
+  "schema_version": "artifact-isolation-manifest-v1",
+  "description": "Four Batch C Group 5 contracts retained with insufficient destination evidence.",
+  "cases": [
+    {"case_id": "fp-sem-058", "contract": "contracts/batch-c-group-5-review-pending/fp-sem-058.json", "clean_run": "pytest-group5/test_fp_sem_058_only_observed_0/clean", "seeded_run": "pytest-group5/test_fp_sem_058_only_observed_0/seeded"},
+    {"case_id": "fp-sem-059", "contract": "contracts/batch-c-group-5-review-pending/fp-sem-059.json", "clean_run": "pytest-group5/test_fp_sem_059_only_observed_0/clean", "seeded_run": "pytest-group5/test_fp_sem_059_only_observed_0/seeded"},
+    {"case_id": "fp-sem-061", "contract": "contracts/batch-c-group-5-review-pending/fp-sem-061.json", "clean_run": "pytest-group5/test_fp_sem_061_only_observed_0/clean", "seeded_run": "pytest-group5/test_fp_sem_061_only_observed_0/seeded"},
+    {"case_id": "fp-sem-063", "contract": "contracts/batch-c-group-5-review-pending/fp-sem-063.json", "clean_run": "pytest-group5/test_fp_sem_063_only_observed_0/clean", "seeded_run": "pytest-group5/test_fp_sem_063_only_observed_0/seeded"}
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "schema_version": "transformed-reference-archived-evidence-package-v1",
+  "prepared_date": "2026-11-13",
+  "review_status": "pending-independent-review",
+  "formal_authorization_established": false,
+  "purpose": "Preserve the exact archived clean captures pinned by the three pending transformed-reference proposals for independent sign-off.",
+  "original_archive_root": ".validation-artifacts/transformed-proposals/clean-references-v2",
+  "packaged_archive_root": "extension/artifact_validation/review-evidence/transformed-reference-three-case/clean-references-v2",
+  "packaged_archive_tree_sha256": "96e63026076a584ad4cabcd437c30d197227e9924e0e2b4394eb33c0bc6a7435",
+  "source_recipe_file": "extension/artifact_validation/transformed-reference-proposals-four-cases-clean-recipes.json",
+  "requirements": {
+    "path": "extension/artifact_validation/transformed-reference-three-case-requirements.json",
+    "sha256": "4316d8013884f5b36e72190c039bf4d7a24b3e853ebd4521a3816960f1644513"
+  },
+  "proposed_approval": {
+    "path": "extension/artifact_validation/transformed-reference-three-case-approval.json",
+    "review_status": "pending-independent-review",
+    "sha256": "92fb53ee36e62c78306d25e92228e96eeb13f99049e25a3ddabbd248070ff8a3"
+  },
+  "cases": [
+    {
+      "case_id": "cp-sem-014",
+      "source_reference_id": "proposal-cp-sem-014-highest-rated",
+      "subdirectory": "cp-sem-014-highest-rated",
+      "tree_sha256": "f83628fc58c7992b62da06dcd293d1089dbad081a4d17fa7e877f624b8655a6f",
+      "file_count": 14,
+      "size_bytes": 818353,
+      "profile": "course-portal-clean",
+      "seeded_mutations_activated": false,
+      "fresh_capture_tree_sha256": "93d608f3f27506b849aa9b9b962c582d3373bec2c6cdc23a3589bc08ca737212",
+      "deterministic_semantic_files_equal": "5/5"
+    },
+    {
+      "case_id": "cp-sem-067",
+      "source_reference_id": "proposal-cp-sem-067-all-collapsed",
+      "subdirectory": "cp-sem-067-all-collapsed",
+      "tree_sha256": "63a23de42a271e19e5644d9730351d58e4a831d6cc60afb655fc69e706489c03",
+      "file_count": 14,
+      "size_bytes": 902063,
+      "profile": "course-portal-clean",
+      "seeded_mutations_activated": false,
+      "fresh_capture_tree_sha256": "e7c5a6ebff97ce9e3cd5d2a34bf602a08d42b1ba3a9db5294cb8cd699c4c1c34",
+      "deterministic_semantic_files_equal": "5/5"
+    },
+    {
+      "case_id": "fp-sem-059",
+      "source_reference_id": "proposal-fp-sem-059-groceries-applied",
+      "subdirectory": "fp-sem-059-groceries-applied",
+      "tree_sha256": "7449b196c516ed295761f08a8acf3cb8dfa25b027bdc35c4f5effcca2f962ea1",
+      "file_count": 14,
+      "size_bytes": 1051277,
+      "profile": "finance-portal-clean",
+      "seeded_mutations_activated": false,
+      "fresh_capture_tree_sha256": "7266d1c59cdf2f2b8791c3d3a88293163335de3e040bb4035dd8dd1c6e0637e9",
+      "deterministic_semantic_files_equal": "5/5"
+    }
+  ],
+  "deterministic_semantic_files": [
+    "reference_capture.json",
+    "states/state_0000/dom.html",
+    "states/state_0000/aria_snapshot.json",
+    "states/state_0001/dom.html",
+    "states/state_0001/aria_snapshot.json"
+  ],
+  "fresh_capture_differences": [
+    "graph.json",
+    "run_metadata.json",
+    "states/state_0000/accessibility_context.json",
+    "states/state_0000/metadata.json",
+    "states/state_0000/screenshot.png",
+    "states/state_0001/accessibility_context.json",
+    "states/state_0001/metadata.json",
+    "states/state_0001/screenshot.png"
+  ],
+  "integrity_statement": "Each packaged case tree is byte-for-byte identical to its original archived capture. The package does not replace the archive and does not authorize any transformation.",
+  "sensitive_data_review": {
+    "credentials_or_secrets_found": false,
+    "personal_data_found": false,
+    "known_local_environment_values": [
+      "Loopback-only URLs and ephemeral ports in graph, metadata, and accessibility-context artifacts.",
+      "The original validation-worktree path in run_metadata.json."
+    ],
+    "redistribution_assessment": "Screenshots and captured content come from the repository's fictional Course Portal and Finance Portal fixtures; no third-party or real-customer content was identified."
+  }
+}

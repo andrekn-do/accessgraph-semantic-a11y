@@ -1,0 +1,42 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "cp-sem-018",
+  "application": "course-portal",
+  "profile": "course-portal-cp-sem-018",
+  "effects": [
+    {
+      "seed_id": "cp-sem-018",
+      "subject_id": "course.lesson.studyHoursChart",
+      "property": "alt",
+      "value": "Weekly study hours fall from 8 to 2 over six weeks."
+    }
+  ],
+  "mutation_targets": [
+    "study-hours-chart"
+  ],
+  "states": [
+    {
+      "label": "source",
+      "clean_state": "lesson-1",
+      "seeded_state": "lesson-1",
+      "expected_route": "/course/data-analysis/lesson-1",
+      "expected_canonical_state": "CP-S004",
+      "dom_differences": [
+        {
+          "path": "testid:study-hours-chart",
+          "kind": "attribute",
+          "field": "alt",
+          "clean": "Weekly study hours rise from 2 to 8 over six weeks.",
+          "seeded": "Weekly study hours fall from 8 to 2 over six weeks."
+        }
+      ],
+      "ax_replacements": [
+        {
+          "clean": "      - img \"Weekly study hours rise from 2 to 8 over six weeks.\"",
+          "seeded": "      - img \"Weekly study hours fall from 8 to 2 over six weeks.\""
+        }
+      ]
+    }
+  ],
+  "transition": null
+}

@@ -1,0 +1,156 @@
+{
+  "schema_version": "transformed-clean-reference-signoff-packet-v1",
+  "prepared_date": "2026-11-13",
+  "review_status": "pending-independent-review",
+  "review_marker": "ACCESSGRAPH_EXTENSION_THREE_TRANSFORMED_REFERENCES_SIGNOFF_PENDING",
+  "formal_authorization_established": false,
+  "prior_evidence_review": {
+    "path": "transformed-reference-proposals-four-cases-review.json",
+    "review_status": "review-pending",
+    "review_marker": "ACCESSGRAPH_EXTENSION_FOUR_TRANSFORMED_PROPOSALS_REVIEW_PENDING",
+    "approval_record": null,
+    "substantive_findings": "The preserved packet mechanically validates three proposals and marks their evidence ready for independent review; it does not record final production authorization.",
+    "limitations": [
+      "All three proposals disclose prior seeded-artifact exposure.",
+      "The preserved packet has no independent approval record.",
+      "Mechanical preview PASS is not production authorization."
+    ]
+  },
+  "proposed_approval": {
+    "path": "transformed-reference-three-case-approval.json",
+    "approval_id": "accessgraph-extension-three-transformed-references-2026-11-13",
+    "review_status": "pending-independent-review",
+    "sha256": "92fb53ee36e62c78306d25e92228e96eeb13f99049e25a3ddabbd248070ff8a3"
+  },
+  "requirements": {
+    "path": "transformed-reference-three-case-requirements.json",
+    "sha256": "4316d8013884f5b36e72190c039bf4d7a24b3e853ebd4521a3816960f1644513"
+  },
+  "documentation_revision": {
+    "previous_packet_sha256": "408f41eb5c99403d0f30c6340c6cb40156f73366d5fc32a2ac0d0a169bf5ee43",
+    "reason": "Add independently verified capture, digest-recomputation, comparison, and post-signoff materialization instructions without changing any approval input, recipe, expected digest, contract, or review status."
+  },
+  "archive_packaging_revision": {
+    "previous_packet_sha256": "680562eb37c618b17e2509cbf9bf08bbfbe031142345cfca192e74db8f71027c",
+    "reason": "Package byte-for-byte copies of the three pinned historical clean-reference trees and point all archive-dependent verification at that self-contained review evidence without changing approval inputs or transformation expectations."
+  },
+  "archived_review_evidence": {
+    "package_root": "extension/artifact_validation/review-evidence/transformed-reference-three-case",
+    "clean_reference_root": "extension/artifact_validation/review-evidence/transformed-reference-three-case/clean-references-v2",
+    "clean_reference_root_sha256": "96e63026076a584ad4cabcd437c30d197227e9924e0e2b4394eb33c0bc6a7435",
+    "manifest": "extension/artifact_validation/review-evidence/transformed-reference-three-case/package-manifest.json",
+    "manifest_sha256": "57dc27cce4f2ff6ad7caf27c1b47a96eec2591def8440323f0196b2316648429",
+    "readme": "extension/artifact_validation/review-evidence/transformed-reference-three-case/README.md",
+    "readme_sha256": "eefc4dd4396efa1f4b77eda3fcac2df1c47ad7adf18d8459fc11dcfdd537d77f",
+    "file_count": 44,
+    "size_bytes": 2779408,
+    "copy_integrity": "All 42 archived evidence files are byte-for-byte identical to the original .validation-artifacts trees. The two additional files are package-only review documentation outside the hashed clean-reference root.",
+    "approval_effect": "none"
+  },
+  "reproduction": {
+    "working_directory": "repository root",
+    "natural_clean_reference_root": ".validation-artifacts/transformed-proposals/clean-references-v2",
+    "packaged_archived_reference_root": "extension/artifact_validation/review-evidence/transformed-reference-three-case/clean-references-v2",
+    "source_recipe_file": "extension/artifact_validation/transformed-reference-proposals-four-cases-clean-recipes.json",
+    "dependencies": [
+      "Python 3.12 with requirements-dev.txt installed (including Playwright 1.58.x and pytest 9.x)",
+      "Playwright Chromium installed for the active Python environment",
+      "Node.js and npm compatible with the checked-in package-lock files",
+      "Locked Course Portal and Finance Portal dependencies installed with npm ci"
+    ],
+    "setup_commands": [
+      "python -m pip install -r requirements-dev.txt",
+      "python -m playwright install chromium",
+      "npm.cmd ci --prefix extension/apps/course-portal",
+      "npm.cmd ci --prefix extension/apps/finance-portal"
+    ],
+    "environment": [
+      "Run from the repository root.",
+      "No model-provider credentials or external services are used.",
+      "ACCESSGRAPH_EXTENSION_TESTS is not required by the capture CLI; when running the related pytest suite, set it to 1.",
+      "Use a fresh output root. The capture tool builds each SPA, starts a loopback-only Vite preview, launches headless Chromium, and terminates its own process tree."
+    ],
+    "clean_capture_command": "python -m extension.tools.capture_graph_references --recipes extension/artifact_validation/transformed-reference-proposals-four-cases-clean-recipes.json --output-root .validation-artifacts/transformed-proposals/clean-references-v2-reproduced --reference-id proposal-cp-sem-014-highest-rated --reference-id proposal-cp-sem-067-all-collapsed --reference-id proposal-fp-sem-059-groceries-applied",
+    "seeded_mutation_check_command": "Get-ChildItem .validation-artifacts/transformed-proposals/clean-references-v2-reproduced -Recurse -Filter reference_capture.json | ForEach-Object { $capture = Get-Content $_.FullName -Raw | ConvertFrom-Json; if ($capture.profile -notmatch '-clean$' -or $capture.seeded_mutations_activated -ne $false) { throw \"Non-clean reference: $($_.FullName)\" } }",
+    "proposal_digest_recomputation_command": "python -c \"import json; from pathlib import Path; from extension.tools.transformed_references import compute_expected_digests,recipe_sha256; p=Path('extension/artifact_validation'); req=json.loads((p/'transformed-reference-three-case-requirements.json').read_text(encoding='utf-8')); root=p/'review-evidence/transformed-reference-three-case/clean-references-v2'; [(print(a['case_id'], recipe_sha256(a), compute_expected_digests(a, root))) for a in req['authorizations']]\"",
+    "post_signoff_materialization_commands": [
+      "python -m extension.tools.build_transformed_references --requirements extension/artifact_validation/transformed-reference-three-case-requirements.json --approval extension/artifact_validation/transformed-reference-three-case-approval.json --source-root extension/artifact_validation/review-evidence/transformed-reference-three-case/clean-references-v2 --output-root .validation-artifacts/transformed-proposals/derived-final --transformation-id proposal-cp-sem-014-sorted-newest-label",
+      "python -m extension.tools.build_transformed_references --requirements extension/artifact_validation/transformed-reference-three-case-requirements.json --approval extension/artifact_validation/transformed-reference-three-case-approval.json --source-root extension/artifact_validation/review-evidence/transformed-reference-three-case/clean-references-v2 --output-root .validation-artifacts/transformed-proposals/derived-final --transformation-id proposal-cp-sem-067-collapse-status",
+      "python -m extension.tools.build_transformed_references --requirements extension/artifact_validation/transformed-reference-three-case-requirements.json --approval extension/artifact_validation/transformed-reference-three-case-approval.json --source-root extension/artifact_validation/review-evidence/transformed-reference-three-case/clean-references-v2 --output-root .validation-artifacts/transformed-proposals/derived-final --transformation-id proposal-fp-sem-059-reset-status"
+    ],
+    "post_signoff_precondition": "The materialization commands are intentionally rejected while the packaged approval remains pending-independent-review. They become executable only after an independent reviewer records formal approval and all approval-digest pins are updated through a separately reviewed change.",
+    "comparison_procedure": [
+      "The capture command itself validates route, canonical state, trigger, contract-bound DOM facts, AX fragments, provenance, clean profile, and seeded_mutations_activated=false.",
+      "Compare reference_capture.json and both states' dom.html and aria_snapshot.json files between the reproduced subdirectory and the packaged archived subdirectory; these deterministic semantic files must be byte-identical.",
+      "Run the proposal digest recomputation command against the packaged archived root and compare every printed recipe, DOM, AX, and transformed-reference digest with this packet.",
+      "After formal approval, the builder rechecks the complete pinned source-tree digest, recomputes the transformation, verifies the expected derived digests, and writes provenance before returning success."
+    ],
+    "known_reproducibility_limitation": "A fresh capture does not reproduce the recorded whole-tree SHA-256 byte-for-byte. Dynamic loopback ports, run metadata, accessibility-context files, and screenshots differ even when deterministic DOM, AX, and capture provenance are identical. The whole-tree digest therefore authenticates the packaged historical clean-reference tree; it is not a reproducible-build digest. The package supplies those exact pinned trees for independent review and eventual post-signoff materialization, while a fresh browser run separately reproduces the deterministic semantic evidence.",
+    "aggregate_report_hash_note": "Current-policy results embed absolute output paths. Raw results.json hashes can differ across output roots; replacing only the output-root prefix produced identical normalized content in the independent aggregate review."
+  },
+  "authorizations_requiring_signoff": [
+    {
+      "case_id": "cp-sem-014",
+      "transformation_id": "proposal-cp-sem-014-sorted-newest-label",
+      "contract_invariant": "seeded",
+      "source_reference_id": "proposal-cp-sem-014-highest-rated",
+      "source_reference_subdirectory": "cp-sem-014-highest-rated",
+      "packaged_source_reference_subdirectory": "extension/artifact_validation/review-evidence/transformed-reference-three-case/clean-references-v2/cp-sem-014-highest-rated",
+      "source_recipe_file": "extension/artifact_validation/transformed-reference-proposals-four-cases-clean-recipes.json",
+      "source_tree_sha256": "f83628fc58c7992b62da06dcd293d1089dbad081a4d17fa7e877f624b8655a6f",
+      "recipe_sha256": "0a2474e292adb9c14962773c90b2a2a1e0422324d0cba667f1b78277b17ca984",
+      "expected_dom_sha256": "aa31097b36e5e8b0edf533f82c70c4e1ee6a26e27b7c84b2bbd40f726fb019fb",
+      "expected_ax_sha256": "cc2653f51ce830b3112c1454fef26ee5354ff3e568ddd721be179622f3daf3f4",
+      "expected_reference_digest": "dc6d154c00afd3c948b09c1953d57770a3f51baa8b368e2c4a8e72cc1ccbdbcd",
+      "dom_consequence": "Replace only the unique sort summary text from Sorted by: Highest rated to Sorted by: Newest first.",
+      "ax_consequence": "Replace the corresponding unique AX paragraph line.",
+      "active_contract": "contracts/pilot-reviewed/cp-sem-014.json",
+      "active_contract_sha256": "c6ba2b08844d3486595be2f24a1823cae7c0f1f12f0008dbe24f76b0aaabc3ca",
+      "pending_contract_revision": "contracts/transformed-reference-review-pending/cp-sem-014.json",
+      "pending_contract_revision_sha256": "4357f7d5d6b625abcafc365681b1d2e14e1cfdfb7ca1d77b6b3a1109535f56a5"
+    },
+    {
+      "case_id": "cp-sem-067",
+      "transformation_id": "proposal-cp-sem-067-collapse-status",
+      "contract_invariant": "seeded",
+      "source_reference_id": "proposal-cp-sem-067-all-collapsed",
+      "source_reference_subdirectory": "cp-sem-067-all-collapsed",
+      "packaged_source_reference_subdirectory": "extension/artifact_validation/review-evidence/transformed-reference-three-case/clean-references-v2/cp-sem-067-all-collapsed",
+      "source_recipe_file": "extension/artifact_validation/transformed-reference-proposals-four-cases-clean-recipes.json",
+      "source_tree_sha256": "63a23de42a271e19e5644d9730351d58e4a831d6cc60afb655fc69e706489c03",
+      "recipe_sha256": "ef0381ed512e728eeeb2f76d0db127bcd455334b7ff34a839a809ee1c834069d",
+      "expected_dom_sha256": "58544bb94609a2e782a19a7ade5d0363a99f66d0f4cfb8ca755afee9e7d4e3a0",
+      "expected_ax_sha256": "65aa8e2d5db8c2519ff62d10d4bd7f2433186ea906e1a5d57c7123e6d73e5f2b",
+      "expected_reference_digest": "ef75b7cda526b9481791e8d94934efbcdb3bbb5efb9ed5e5fc9d6d40bcbc2a21",
+      "dom_consequence": "Insert only All syllabus modules collapsed. into the unique empty syllabus status.",
+      "ax_consequence": "Insert the corresponding status line in the unique reviewed Syllabus context.",
+      "active_contract": "contracts/batch-c-group-4-review-pending/cp-sem-067.json",
+      "active_contract_sha256": "6abb58a65b262b74315e8ed5e523df50d7e089cd8b9796572b60c401979dfdb3"
+    },
+    {
+      "case_id": "fp-sem-059",
+      "transformation_id": "proposal-fp-sem-059-reset-status",
+      "contract_invariant": "seeded",
+      "source_reference_id": "proposal-fp-sem-059-groceries-applied",
+      "source_reference_subdirectory": "fp-sem-059-groceries-applied",
+      "packaged_source_reference_subdirectory": "extension/artifact_validation/review-evidence/transformed-reference-three-case/clean-references-v2/fp-sem-059-groceries-applied",
+      "source_recipe_file": "extension/artifact_validation/transformed-reference-proposals-four-cases-clean-recipes.json",
+      "source_tree_sha256": "7449b196c516ed295761f08a8acf3cb8dfa25b027bdc35c4f5effcca2f962ea1",
+      "recipe_sha256": "e4754150ebf8d39ad4c8da103b5bb6e207934d0a8179788b9ba7afd40fdbc97c",
+      "expected_dom_sha256": "f63223af007209c00f561c94f26566bd126021531114295813d00a3624a7f078",
+      "expected_ax_sha256": "590fa2418107a1068b695b18be8a543bb63f682fc9c7b840a007d008eeb38cbc",
+      "expected_reference_digest": "56c62714f0e4ec2abfef3a6da9751eef860a58f09e84463b02d4e6769fc0ca06",
+      "dom_consequence": "Replace only Filters applied. Showing 6 transactions. with Filters reset. Showing 6 transactions.",
+      "ax_consequence": "Replace the corresponding unique AX status line.",
+      "active_contract": "contracts/batch-c-group-5-review-pending/fp-sem-059.json",
+      "active_contract_sha256": "195126aaa379ceb89892551558368d47acefbc165d3ae1a0ba8ddca426ef18b9"
+    }
+  ],
+  "signoff_required": [
+    "Confirm each natural source and source-tree digest.",
+    "Confirm each exact DOM and AX consequence and recipe digest.",
+    "Confirm the proposed approval record digest after reviewing its complete contents.",
+    "Record an independent verdict without changing the requirements document.",
+    "Only after signoff, activate transformed_clean_reference in authoritative graph requirements and promotion metadata."
+  ]
+}

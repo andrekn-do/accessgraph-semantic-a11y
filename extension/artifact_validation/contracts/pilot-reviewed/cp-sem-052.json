@@ -1,0 +1,57 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "cp-sem-052",
+  "application": "course-portal",
+  "profile": "course-portal-cp-sem-052",
+  "effects": [
+    {
+      "seed_id": "cp-sem-052",
+      "subject_id": "course.dataAnalysis.downloads.selectAll",
+      "property": "ariaChecked",
+      "value": "true"
+    }
+  ],
+  "mutation_targets": [
+    "download-select-all"
+  ],
+  "states": [
+    {
+      "label": "course",
+      "clean_state": "state_0000",
+      "seeded_state": "state_0000",
+      "expected_route": "/course/data-analysis",
+      "expected_canonical_state": "CP-S003",
+      "dom_differences": [
+        {
+          "path": "testid:download-select-all",
+          "kind": "attribute",
+          "field": "aria-checked",
+          "clean": "mixed",
+          "seeded": "true"
+        }
+      ],
+      "ax_replacements": [
+        {
+          "clean": "      - checkbox \"Select all lessons\" [checked=mixed]",
+          "seeded": "      - checkbox \"Select all lessons\" [checked]"
+        }
+      ]
+    }
+  ],
+  "transition": null,
+  "draft_review": {
+    "status": "reviewed",
+    "derived_from": {
+      "authoritative_profile": "course-portal-cp-sem-052",
+      "clean_run": ".validation-artifacts\\pilot-pytest\\test_cp_sem_052_clean_and_seed0\\clean",
+      "clean_state": "state_0000"
+    },
+    "seeded_artifact_consulted": false,
+    "ax_review_required": true,
+    "unsupported_effects": [],
+    "expected_changes_derived_before_seeded_comparison": true,
+    "manual_decisions": [
+      "Exact AX replacements derived from clean AX and authoritative effect semantics."
+    ]
+  }
+}

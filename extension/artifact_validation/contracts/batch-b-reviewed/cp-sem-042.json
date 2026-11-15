@@ -1,0 +1,62 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "cp-sem-042",
+  "application": "course-portal",
+  "profile": "course-portal-cp-sem-042",
+  "effects": [
+    {
+      "seed_id": "cp-sem-042",
+      "subject_id": "course.lesson.progressHeading",
+      "property": "tracksCompletion",
+      "value": false
+    }
+  ],
+  "mutation_targets": [
+    "progress-heading"
+  ],
+  "states": [
+    {
+      "label": "lesson-1-completed",
+      "clean_state": "state_0000",
+      "seeded_state": "state_0000",
+      "expected_route": "/course/data-analysis/lesson-1",
+      "expected_canonical_state": "CP-S004",
+      "dom_differences": [
+        {
+          "path": "testid:progress-heading>#text[0]",
+          "kind": "text",
+          "field": "value",
+          "clean": "2 lessons remaining",
+          "seeded": "3 lessons remaining"
+        }
+      ],
+      "ax_replacements": [
+        {
+          "clean": "  - region \"2 lessons remaining\":",
+          "seeded": "  - region \"3 lessons remaining\":"
+        },
+        {
+          "clean": "    - heading \"2 lessons remaining\" [level=2]",
+          "seeded": "    - heading \"3 lessons remaining\" [level=2]"
+        }
+      ]
+    }
+  ],
+  "transition": null,
+  "draft_review": {
+    "status": "review-pending",
+    "derived_from": {
+      "authoritative_profile": "course-portal-cp-sem-042",
+      "clean_run": ".validation-artifacts\\pytest-course-state-full\\test_cp_sem_042_clean_and_seed0\\clean",
+      "clean_state": "state_0000"
+    },
+    "seeded_artifact_consulted": false,
+    "ax_review_required": true,
+    "unsupported_effects": [],
+    "expected_changes_derived_before_seeded_comparison": true,
+    "unresolved_expectations": [],
+    "manual_decisions": [
+      "Expected transformations were derived from the authoritative seed/effect, runtime consumer, focused test design, and clean DOM/AX evidence before seeded comparison."
+    ]
+  }
+}

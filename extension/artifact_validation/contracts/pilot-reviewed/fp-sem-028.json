@@ -1,0 +1,100 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "fp-sem-028",
+  "application": "finance-portal",
+  "profile": "finance-portal-fp-sem-028",
+  "effects": [
+    {
+      "seed_id": "fp-sem-028",
+      "subject_id": "finance.transactions.pageThreeLink",
+      "property": "activationTarget",
+      "value": "/transactions?account=everyday&page=2"
+    }
+  ],
+  "mutation_targets": [
+    "pagination-page-3"
+  ],
+  "states": [
+    {
+      "label": "source",
+      "clean_state": "transactions",
+      "seeded_state": "transactions",
+      "expected_route": "/transactions",
+      "expected_canonical_state": "FP-S002",
+      "dom_differences": [],
+      "ax_replacements": []
+    }
+  ],
+  "transition": {
+    "source_clean_state": "transactions",
+    "source_seeded_state": "transactions",
+    "clean": {
+      "destination_state": "transactions-destination",
+      "expected_route": "/transactions",
+      "expected_canonical_state": "FP-S002",
+      "trigger": {
+        "data_testid": "pagination-page-3",
+        "href": "/transactions?account=everyday&page=3",
+        "text": "Page 3"
+      }
+    },
+    "seeded": {
+      "destination_state": "transactions-destination",
+      "expected_route": "/transactions",
+      "expected_canonical_state": "FP-S002",
+      "trigger": {
+        "data_testid": "pagination-page-3",
+        "href": "/transactions?account=everyday&page=3",
+        "text": "Page 3"
+      }
+    },
+    "destinations_equivalent": false,
+    "destination_comparison_label": null,
+    "clean_invariant": {
+      "state": "transactions-destination",
+      "dom_facts": [
+        {
+          "path": "testid:transactions-range>#text[0]",
+          "field": "text",
+          "value": "Showing transactions 21 to 30 of 30"
+        },
+        {
+          "path": "testid:pagination-page-3",
+          "field": "attribute:aria-current",
+          "value": "page"
+        }
+      ],
+      "ax_fragments": [
+        "    - table \"Everyday account, completed transactions 21 to 30 of 30\":"
+      ]
+    },
+    "seeded_invariant": {
+      "state": "transactions-destination",
+      "dom_facts": [
+        {
+          "path": "testid:transactions-range>#text[0]",
+          "field": "text",
+          "value": "Showing transactions 11 to 20 of 30"
+        },
+        {
+          "path": "testid:pagination-page-2",
+          "field": "attribute:aria-current",
+          "value": "page"
+        }
+      ],
+      "ax_fragments": [
+        "    - table \"Everyday account, completed transactions 11 to 20 of 30\":"
+      ]
+    }
+  },
+  "draft_review": {
+    "status": "reviewed",
+    "expected_changes_derived_before_seeded_comparison": true,
+    "seeded_artifact_consulted_for_expectations": false,
+    "authoritative_effect": "activationTarget=/transactions?account=everyday&page=2",
+    "independent_clean_reference": ".validation-artifacts/clean-references/finance-page-2",
+    "manual_decisions": [
+      "Page 2 destination range and current-page identity were verified in an independent clean transition."
+    ]
+  }
+}

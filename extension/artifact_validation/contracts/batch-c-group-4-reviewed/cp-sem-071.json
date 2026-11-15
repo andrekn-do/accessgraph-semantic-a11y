@@ -1,0 +1,28 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "cp-sem-071",
+  "application": "course-portal",
+  "profile": "course-portal-cp-sem-071",
+  "effects": [{"seed_id": "cp-sem-071", "subject_id": "course.enroll.language.german", "property": "appliesValue", "value": "es"}],
+  "mutation_targets": ["language-option-de"],
+  "states": [{"label": "source", "clean_state": "source", "seeded_state": "source", "expected_route": "/enroll", "expected_canonical_state": "CP-S010", "dom_differences": [], "ax_replacements": []}],
+  "transition": {
+    "source_clean_state": "source",
+    "source_seeded_state": "source",
+    "clean": {"destination_state": "result", "expected_route": "/enroll", "expected_canonical_state": "CP-S010", "expected_url": "/enroll", "trigger": {"data_testid": "language-option-de", "text": "German", "accessible_name": "German"}},
+    "seeded": {"destination_state": "result", "expected_route": "/enroll", "expected_canonical_state": "CP-S010", "expected_url": "/enroll", "trigger": {"data_testid": "language-option-de", "text": "German", "accessible_name": "German"}},
+    "destinations_equivalent": false,
+    "destination_comparison_label": null,
+    "clean_invariant": {"state": "result", "dom_facts": [{"path": "testid:course-language-button>#text[0]", "field": "text", "value": "German"}, {"path": "testid:language-option-de", "field": "attribute:aria-selected", "value": "true"}], "ax_fragments": ["    - button \"Preferred course language German\": German"]},
+    "seeded_invariant": {"state": "result", "dom_facts": [{"path": "testid:course-language-button>#text[0]", "field": "text", "value": "Spanish"}, {"path": "testid:language-option-es", "field": "attribute:aria-selected", "value": "true"}], "ax_fragments": ["    - button \"Preferred course language Spanish\": Spanish"]}
+  },
+  "draft_review": {
+    "status": "review-pending",
+    "authoritative_effect": "appliesValue=es",
+    "independent_clean_reference": ".validation-artifacts/clean-references/course-cp-sem-071-seeded-spanish",
+    "expectations_derived_from": ["approved tracker design", "single active profile, seed, effect, and subject", "clean German option selection", "clean Spanish option selection as the independent alternative reference"],
+    "seeded_artifact_consulted_before_digest": true,
+    "seeded_values_copied": false,
+    "strategy": "independent_clean_reference"
+  }
+}

@@ -18,6 +18,7 @@ dist/
 # Generated AccessGraph runs and local experiment outputs
 runs/
 runs_*/
+.validation-artifacts/
 
 # Local configuration and secrets
 .env

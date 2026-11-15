@@ -1,0 +1,23 @@
+{
+  "schema_version": "clean-graph-reference-capture-v1",
+  "reference_id": "course-leave-confirmed",
+  "case_id": "cp-sem-039",
+  "application": "course-portal",
+  "profile": "course-portal-clean",
+  "source": {
+    "focused_state": "leave-confirm-reference-source",
+    "route": "/course/data-analysis",
+    "canonical_state": "CP-S003"
+  },
+  "destination": {
+    "focused_state": "leave-confirm-reference-destination",
+    "route": "/my-courses",
+    "canonical_state": "CP-S002"
+  },
+  "trigger": {
+    "data_testid": "leave-dialog-confirm",
+    "text": "Leave",
+    "action_text": "activate Leave"
+  },
+  "seeded_mutations_activated": false
+}

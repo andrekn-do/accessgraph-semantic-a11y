@@ -1,0 +1,23 @@
+{
+  "schema_version": "clean-graph-reference-capture-v1",
+  "reference_id": "proposal-cp-sem-014-highest-rated",
+  "case_id": "cp-sem-014",
+  "application": "course-portal",
+  "profile": "course-portal-clean",
+  "source": {
+    "focused_state": "catalog-sort-open",
+    "route": "/catalog",
+    "canonical_state": "CP-S001"
+  },
+  "destination": {
+    "focused_state": "catalog-highest-rated",
+    "route": "/catalog",
+    "canonical_state": "CP-S001"
+  },
+  "trigger": {
+    "data_testid": "sort-option-rating",
+    "text": "Highest rated",
+    "action_text": "activate Highest rated"
+  },
+  "seeded_mutations_activated": false
+}

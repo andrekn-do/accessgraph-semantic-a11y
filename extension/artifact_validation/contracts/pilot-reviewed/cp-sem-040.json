@@ -1,0 +1,57 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "cp-sem-040",
+  "application": "course-portal",
+  "profile": "course-portal-cp-sem-040",
+  "effects": [
+    {
+      "seed_id": "cp-sem-040",
+      "subject_id": "course.dataAnalysis.leaveDialog.heading",
+      "property": "text",
+      "value": "Course completed"
+    }
+  ],
+  "mutation_targets": [
+    "leave-dialog-heading"
+  ],
+  "states": [
+    {
+      "label": "leave-dialog-open",
+      "clean_state": "state_0000",
+      "seeded_state": "state_0000",
+      "expected_route": "/course/data-analysis",
+      "expected_canonical_state": "CP-S003",
+      "dom_differences": [
+        {
+          "path": "testid:leave-dialog-heading>#text[0]",
+          "kind": "text",
+          "field": "value",
+          "clean": "Leave this course?",
+          "seeded": "Course completed"
+        }
+      ],
+      "ax_replacements": [
+        {
+          "clean": "  - dialog \"Leave this course?\":\n    - heading \"Leave this course?\" [level=2]",
+          "seeded": "  - dialog \"Course completed\":\n    - heading \"Course completed\" [level=2]"
+        }
+      ]
+    }
+  ],
+  "transition": null,
+  "draft_review": {
+    "status": "reviewed",
+    "derived_from": {
+      "authoritative_profile": "course-portal-cp-sem-040",
+      "clean_run": ".validation-artifacts\\pilot-pytest\\test_cp_sem_040_clean_and_seed0\\clean",
+      "clean_state": "state_0000"
+    },
+    "seeded_artifact_consulted": false,
+    "ax_review_required": true,
+    "unsupported_effects": [],
+    "expected_changes_derived_before_seeded_comparison": true,
+    "manual_decisions": [
+      "Exact AX replacements derived from clean AX and authoritative effect semantics."
+    ]
+  }
+}

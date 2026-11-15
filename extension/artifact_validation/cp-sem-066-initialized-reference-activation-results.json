@@ -1,0 +1,65 @@
+{
+  "schema_version": "initialized-clean-reference-activation-results-v1",
+  "recorded_date": "2026-11-14",
+  "case_id": "cp-sem-066",
+  "human_approval": {
+    "path": "cp-sem-066-initialized-reference-human-approval.json",
+    "sha256": "8540260b21ff5b7b56d9302b840e4b26e4fa79de30d71e35e144c38e6d2c0a84"
+  },
+  "technical_review": {
+    "path": "cp-sem-066-initialized-reference-review-pending.json",
+    "sha256": "2c8919fdb8d62b67d8352a6613a569d43dc6dc15e9a43f54ed8d414a248e6b96"
+  },
+  "initialized_reference_catalog": {
+    "recipe": "cp-sem-066-initialized-reference-recipes.json",
+    "recipe_sha256": "470c1fed5fd50e3d809bbe17a81d515a0ab7bb232b92122e626b991cfa5caf93",
+    "references": {
+      "course-cp-sem-066-natural-step2": "d248c7f214acb1c9070f7344d137c32555ff1fd1490db393bb5f0392ae9279f8",
+      "course-cp-sem-066-initialized-step1-saved": "18adf19568251f276dd27f1625c6f7d26e6876053aaa6d5a52a592ca329e31a3"
+    }
+  },
+  "transition_provenance": {
+    "observed_clean_and_seeded": {
+      "source_route": "/enroll",
+      "trigger": "enroll-submit",
+      "destination_route": "/enroll"
+    },
+    "initialized_clean_reference": {
+      "source_route": "/catalog",
+      "trigger": "nav[aria-label=\"Main\"] a[href=\"/enroll\"]",
+      "destination_route": "/enroll"
+    },
+    "represented_as_same_transition": false
+  },
+  "validation": {
+    "command": "python -m extension.tools.current_policy_validation --output-root .validation-artifacts\\current-policy-cp066-activated-20261114-02",
+    "result_file": ".validation-artifacts/current-policy-cp066-activated-20261114-02/results.json",
+    "result_sha256": "e343e2e54b512f95699ba3aba09cdd58c9fa304bffc48c9d05aa94d728888d74",
+    "case_count": 121,
+    "executed_case_count": 120,
+    "status_counts": {
+      "PASS": 119,
+      "FAIL": 0,
+      "INSUFFICIENT_EVIDENCE": 2,
+      "NOT_APPLICABLE": 0
+    }
+  },
+  "activated_case": {
+    "status": "PASS",
+    "authorization_status": "human-approved-and-active",
+    "clean_reference": "course-cp-sem-066-natural-step2",
+    "seeded_reference": "course-cp-sem-066-initialized-step1-saved"
+  },
+  "existing_approved_reference_results": {
+    "cp-sem-014": "PASS",
+    "cp-sem-067": "PASS",
+    "fp-sem-058": "PASS",
+    "fp-sem-059": "PASS",
+    "fp-sem-061": "PASS"
+  },
+  "remaining_insufficient_evidence": [
+    "fp-sem-029",
+    "fp-sem-063"
+  ],
+  "verdict": "PASS"
+}

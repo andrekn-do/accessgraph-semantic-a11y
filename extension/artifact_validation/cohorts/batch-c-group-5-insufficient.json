@@ -1,0 +1,5 @@
+{
+  "schema_version": "artifact-isolation-cohort-v1",
+  "description": "Four Batch C Group 5 contracts retained for insufficient destination evidence.",
+  "case_ids": ["fp-sem-058", "fp-sem-059", "fp-sem-061", "fp-sem-063"]
+}

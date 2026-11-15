@@ -1,0 +1,99 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "fp-sem-057",
+  "application": "finance-portal",
+  "profile": "finance-portal-fp-sem-057",
+  "effects": [
+    {
+      "seed_id": "fp-sem-057",
+      "subject_id": "finance.help.insurancePartnerLink",
+      "property": "activationTarget",
+      "value": "/accounts"
+    }
+  ],
+  "mutation_targets": [
+    "insurance-partner-link"
+  ],
+  "states": [
+    {
+      "label": "source",
+      "clean_state": "help",
+      "seeded_state": "help",
+      "expected_route": "/help",
+      "expected_canonical_state": "FP-S008",
+      "dom_differences": [],
+      "ax_replacements": []
+    }
+  ],
+  "transition": {
+    "source_clean_state": "help",
+    "source_seeded_state": "help",
+    "clean": {
+      "destination_state": "help-destination",
+      "expected_route": "/",
+      "expected_canonical_state": "FP-X001",
+      "expected_url": "https://insurance.fennick-partner.example/",
+      "trigger": {
+        "data_testid": "insurance-partner-link",
+        "href": "https://insurance.fennick-partner.example/",
+        "text": "Visit our insurance partner (opens partner site)",
+        "accessible_name": "Visit our insurance partner (opens partner site)"
+      }
+    },
+    "seeded": {
+      "destination_state": "help-destination",
+      "expected_route": "/accounts",
+      "expected_canonical_state": "FP-S001",
+      "expected_url": "/accounts",
+      "trigger": {
+        "data_testid": "insurance-partner-link",
+        "href": "https://insurance.fennick-partner.example/",
+        "text": "Visit our insurance partner (opens partner site)",
+        "accessible_name": "Visit our insurance partner (opens partner site)"
+      }
+    },
+    "destinations_equivalent": false,
+    "destination_comparison_label": null,
+    "clean_invariant": {
+      "state": "help-destination",
+      "dom_facts": [
+        {
+          "path": "document>html[0]>body[0]>main[0]>h1[0]>#text[0]",
+          "field": "text",
+          "value": "Insurance partner"
+        }
+      ],
+      "ax_fragments": [
+        "- main:\n  - heading \"Insurance partner\" [level=1]",
+        "  - paragraph: Partner site (offline test stub)."
+      ]
+    },
+    "seeded_invariant": {
+      "state": "help-destination",
+      "dom_facts": [
+        {
+          "path": "testid:route-accounts",
+          "field": "exists",
+          "value": true
+        }
+      ],
+      "ax_fragments": [
+        "  - heading \"Accounts overview\" [level=1]",
+        "  - region \"Debit card\":"
+      ]
+    }
+  },
+  "draft_review": {
+    "status": "review-pending",
+    "authoritative_effect": "activationTarget=/accounts",
+    "expectations_derived_from": [
+      "approved tracker design",
+      "single active profile, seed, effect, and subject",
+      "clean source and independently justified clean destination behavior"
+    ],
+    "seeded_artifact_consulted_before_digest": true,
+    "seeded_values_copied": false,
+    "strategy": "paired_transition_invariants",
+    "external_reference": "Exact HTTPS destination captured from a clean profile through the declared offline fixture."
+  }
+}

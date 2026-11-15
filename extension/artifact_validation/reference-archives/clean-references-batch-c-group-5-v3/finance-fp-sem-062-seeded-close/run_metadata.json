@@ -1,0 +1,32 @@
+{
+  "schema_version": "1",
+  "generated_at_utc": "2026-11-12T11:46:06.834644+00:00",
+  "run_id": "finance-fp-sem-062-seeded-close",
+  "run_dir": "D:\\Thesis\\worktrees\\accessgraph-extension-validation\\.validation-artifacts\\clean-references-batch-c-group-5-v3\\finance-fp-sem-062-seeded-close",
+  "generator": "focused_scripted_state_normalizer",
+  "acquisition_method": "focused_scripted",
+  "app_name": "finance-portal",
+  "benchmark_name": "clean-reference-finance-fp-sem-062-seeded-close",
+  "source_script": "extension/tools/capture_graph_references.py",
+  "source_assertion_run_dir": null,
+  "ordinary_crawler_policy_changed": false,
+  "semantic_judgments_included": false,
+  "state_count": 2,
+  "transition_count": 1,
+  "states": [
+    {
+      "state_id": "state_0000",
+      "benchmark_state_id": "FP-S001",
+      "focused_state_name": "accounts-more-actions-open",
+      "route": "/accounts",
+      "parent_state_id": null
+    },
+    {
+      "state_id": "state_0001",
+      "benchmark_state_id": "FP-S001",
+      "focused_state_name": "accounts-more-actions-open-destination",
+      "route": "/accounts",
+      "parent_state_id": "state_0000"
+    }
+  ]
+}

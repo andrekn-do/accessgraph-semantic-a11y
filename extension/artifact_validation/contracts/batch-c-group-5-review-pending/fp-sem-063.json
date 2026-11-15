@@ -1,0 +1,28 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "fp-sem-063",
+  "application": "finance-portal",
+  "profile": "finance-portal-fp-sem-063",
+  "effects": [{"seed_id": "fp-sem-063", "subject_id": "finance.profile.paperlessSwitch", "property": "toggledSetting", "value": "marketing"}],
+  "mutation_targets": ["paperless-switch"],
+  "states": [{"label": "source", "clean_state": "profile", "seeded_state": "profile", "expected_route": "/profile", "expected_canonical_state": "FP-S007", "dom_differences": [], "ax_replacements": []}],
+  "transition": {
+    "source_clean_state": "profile",
+    "source_seeded_state": "profile",
+    "clean": {"destination_state": "profile-destination", "expected_route": "/profile", "expected_canonical_state": "FP-S007", "expected_url": "/profile", "trigger": {"data_testid": "paperless-switch", "text": "Paperless statements", "accessible_name": "Paperless statements"}},
+    "seeded": {"destination_state": "profile-destination", "expected_route": "/profile", "expected_canonical_state": "FP-S007", "expected_url": "/profile", "trigger": {"data_testid": "paperless-switch", "text": "Paperless statements", "accessible_name": "Paperless statements"}},
+    "destinations_equivalent": false,
+    "destination_comparison_label": null,
+    "clean_invariant": {"state": "profile-destination", "dom_facts": [{"path": "testid:paperless-switch", "field": "attribute:aria-checked", "value": "true"}, {"path": "testid:marketing-setting>#text[0]", "field": "text", "value": "Marketing emails off"}, {"path": "testid:delivery-status>#text[0]", "field": "text", "value": "Paperless statements on"}], "ax_fragments": ["    - switch \"Paperless statements\" [checked]", "    - paragraph: Marketing emails off", "    - status: Paperless statements on"]},
+    "seeded_invariant": {"state": "profile-destination", "dom_facts": [{"path": "testid:paperless-switch", "field": "attribute:aria-checked", "value": "false"}, {"path": "testid:marketing-setting>#text[0]", "field": "text", "value": "Marketing emails on"}, {"path": "testid:delivery-status>#text[0]", "field": "text", "value": "Marketing emails on"}], "ax_fragments": ["    - switch \"Paperless statements\"", "    - paragraph: Marketing emails on", "    - status: Marketing emails on"]}
+  },
+  "draft_review": {
+    "status": "review-pending",
+    "authoritative_effect": "toggledSetting=marketing",
+    "expectations_derived_from": ["approved tracker design", "single active profile, seed, effect, and subject", "clean Profile source behavior", "independent paperless and marketing setting state"],
+    "seeded_artifact_consulted_before_digest": true,
+    "seeded_values_copied": false,
+    "strategy": "paired_transition_invariants",
+    "reference_limitation": "No ordinary clean Profile action enables marketing email while leaving the Paperless statements switch unchanged; exact clean-profile reproduction of the seeded destination is unavailable."
+  }
+}

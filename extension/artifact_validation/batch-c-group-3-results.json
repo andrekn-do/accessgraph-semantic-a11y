@@ -1,0 +1,58 @@
+{
+  "schema_version": "artifact-isolation-batch-results-v1",
+  "batch": "C-group-3",
+  "case_count": 4,
+  "status_counts": {
+    "PASS": 4,
+    "FAIL": 0,
+    "INSUFFICIENT_EVIDENCE": 0,
+    "NOT_APPLICABLE": 0
+  },
+  "cases": {
+    "fp-sem-055": "PASS",
+    "fp-sem-056": "PASS",
+    "fp-sem-057": "PASS",
+    "fp-sem-060": "PASS"
+  },
+  "strategies": {
+    "paired_transition_invariants": [
+      "fp-sem-055",
+      "fp-sem-057"
+    ],
+    "independent_clean_reference": [
+      "fp-sem-056",
+      "fp-sem-060"
+    ]
+  },
+  "production_recovery": {
+    "fp-sem-055": {"clean": "0/1", "seeded": "1/1", "source_only": "0/1"},
+    "fp-sem-056": {"clean": "0/1", "seeded": "1/1", "source_only": "0/1"},
+    "fp-sem-057": {"clean": "0/1", "seeded": "1/1", "source_only": "0/1"},
+    "fp-sem-060": {"clean": "0/1", "seeded": "1/1", "source_only": "0/1"}
+  },
+  "destination_reference_root": ".validation-artifacts/clean-references-batch-c-group-3-v1",
+  "destination_reference_count": 8,
+  "destination_isolation": {
+    "fp-sem-055": {"clean": "PASS", "seeded": "PASS", "dom": "exact", "ax": "exact"},
+    "fp-sem-056": {"clean": "PASS", "seeded": "PASS", "dom": "exact", "ax": "exact"},
+    "fp-sem-057": {
+      "clean": "PASS",
+      "seeded": "PASS",
+      "dom": "exact",
+      "ax": "exact",
+      "clean_url": "https://insurance.fennick-partner.example/"
+    },
+    "fp-sem-060": {"clean": "PASS", "seeded": "PASS", "dom": "exact", "ax": "exact"}
+  },
+  "review": {
+    "status": "reviewed",
+    "clean_first": true,
+    "initial_contract_copies_preserved": true,
+    "prior_planning_seeded_artifacts_reviewed": true,
+    "seeded_values_copied": false,
+    "verdict": "PASS",
+    "findings": [],
+    "review_completed_on": "2026-11-12",
+    "completion_marker": "ACCESSGRAPH_EXTENSION_BATCH_C_GROUP_3_INDEPENDENT_REVIEW_READY"
+  }
+}

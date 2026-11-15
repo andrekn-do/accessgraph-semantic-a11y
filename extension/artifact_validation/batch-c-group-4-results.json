@@ -1,0 +1,29 @@
+{
+  "schema_version": "artifact-isolation-batch-result-v1",
+  "batch": "C-group-4",
+  "review_status": "review-pending",
+  "case_count": 5,
+  "status_counts": {"PASS": 3, "FAIL": 0, "INSUFFICIENT_EVIDENCE": 2, "NOT_APPLICABLE": 0},
+  "cases": {
+    "cp-sem-066": "INSUFFICIENT_EVIDENCE",
+    "cp-sem-067": "INSUFFICIENT_EVIDENCE",
+    "cp-sem-068": "PASS",
+    "cp-sem-071": "PASS",
+    "cp-sem-072": "PASS"
+  },
+  "recovery": {
+    "cp-sem-066": {"clean": "0/1", "seeded": "1/1", "source_only": "0/1"},
+    "cp-sem-067": {"clean": "0/1", "seeded": "1/1", "source_only": "0/1"},
+    "cp-sem-068": {"clean": "0/1", "seeded": "1/1", "source_only": "0/1"},
+    "cp-sem-071": {"clean": "0/1", "seeded": "1/1", "source_only": "0/1"},
+    "cp-sem-072": {"clean": "0/1", "seeded": "1/1", "source_only": "0/1"}
+  },
+  "destination_reference_counts": {"PASS": 6, "FAIL": 0, "INSUFFICIENT_EVIDENCE": 4},
+  "insufficient_evidence": {
+    "cp-sem-066": "No clean workflow reproduces the valid-details Details saved state while remaining on Step 1.",
+    "cp-sem-067": "No clean workflow reproduces the All syllabus modules collapsed status as the result of Expand all."
+  },
+  "reference_root": ".validation-artifacts/clean-references-batch-c-group-4-v1",
+  "artifact_root": ".validation-artifacts/pytest-group4",
+  "validator_reports": ".validation-artifacts/batch-c-group-4-reports-final"
+}

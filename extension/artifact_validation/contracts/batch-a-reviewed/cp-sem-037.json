@@ -1,0 +1,58 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "cp-sem-037",
+  "application": "course-portal",
+  "profile": "course-portal-cp-sem-037",
+  "effects": [
+    {
+      "seed_id": "cp-sem-037",
+      "subject_id": "course.lesson.muteButton",
+      "property": "accessibleName",
+      "value": "Fullscreen"
+    }
+  ],
+  "mutation_targets": [
+    "video-mute"
+  ],
+  "states": [
+    {
+      "label": "lesson-1",
+      "clean_state": "state_0000",
+      "seeded_state": "state_0000",
+      "expected_route": "/course/data-analysis/lesson-1",
+      "expected_canonical_state": "CP-S004",
+      "dom_differences": [
+        {
+          "path": "testid:video-mute",
+          "kind": "attribute",
+          "field": "aria-label",
+          "clean": "Mute",
+          "seeded": "Fullscreen"
+        }
+      ],
+      "ax_replacements": [
+        {
+          "clean": "    - button \"Mute\"",
+          "seeded": "    - button \"Fullscreen\""
+        }
+      ]
+    }
+  ],
+  "transition": null,
+  "draft_review": {
+    "status": "review-pending",
+    "derived_from": {
+      "authoritative_profile": "course-portal-cp-sem-037",
+      "clean_run": ".validation-artifacts\\pytest-course-state-full\\test_cp_sem_037_clean_and_seed0\\clean",
+      "clean_state": "state_0000"
+    },
+    "seeded_artifact_consulted": false,
+    "ax_review_required": true,
+    "unsupported_effects": [],
+    "expected_changes_derived_before_seeded_comparison": true,
+    "unresolved_expectations": [],
+    "manual_decisions": [
+      "Exact AX replacements were derived from clean AX and authoritative effect semantics."
+    ]
+  }
+}

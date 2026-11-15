@@ -1,0 +1,24 @@
+{
+  "schema_version": "clean-graph-reference-capture-v1",
+  "reference_id": "course-cp-sem-072-clean-copy",
+  "case_id": "cp-sem-072",
+  "application": "course-portal",
+  "profile": "course-portal-clean",
+  "source": {
+    "focused_state": "course-share-copy-source",
+    "route": "/course/data-analysis",
+    "canonical_state": "CP-S003"
+  },
+  "destination": {
+    "focused_state": "result",
+    "route": "/course/data-analysis",
+    "canonical_state": "CP-S003",
+    "url": "/course/data-analysis"
+  },
+  "trigger": {
+    "data_testid": "share-copy-link",
+    "text": "Copy link",
+    "action_text": "activate Copy link"
+  },
+  "seeded_mutations_activated": false
+}

@@ -1,0 +1,125 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "cp-sem-070",
+  "application": "course-portal",
+  "profile": "course-portal-cp-sem-070",
+  "effects": [
+    {
+      "seed_id": "cp-sem-070",
+      "subject_id": "course.lesson.outline.lesson4",
+      "property": "activationTargetRoute",
+      "value": "/course/data-analysis/lesson-2"
+    }
+  ],
+  "mutation_targets": [
+    "outline-item-4"
+  ],
+  "states": [
+    {
+      "label": "source",
+      "clean_state": "source",
+      "seeded_state": "source",
+      "expected_route": "/course/data-analysis/lesson-1",
+      "expected_canonical_state": "CP-S004",
+      "dom_differences": [],
+      "ax_replacements": []
+    }
+  ],
+  "transition": {
+    "source_clean_state": "source",
+    "source_seeded_state": "source",
+    "clean": {
+      "destination_state": "result",
+      "expected_route": "/course/data-analysis/lesson-4",
+      "expected_canonical_state": null,
+      "trigger": {
+        "data_testid": "outline-item-4",
+        "text": "Lesson 4: Correlation",
+        "accessible_name": "Lesson 4: Correlation"
+      },
+      "expected_url": "/course/data-analysis/lesson-4"
+    },
+    "seeded": {
+      "destination_state": "result",
+      "expected_route": "/course/data-analysis/lesson-2",
+      "expected_canonical_state": "CP-S005",
+      "trigger": {
+        "data_testid": "outline-item-4",
+        "text": "Lesson 4: Correlation",
+        "accessible_name": "Lesson 4: Correlation"
+      },
+      "expected_url": "/course/data-analysis/lesson-2"
+    },
+    "destinations_equivalent": false,
+    "destination_comparison_label": null,
+    "clean_invariant": {
+      "state": "result",
+      "dom_facts": [
+        {
+          "path": "testid:route-lesson-4",
+          "field": "exists",
+          "value": true
+        },
+        {
+          "path": "testid:route-lesson-4>h1[0]>#text[0]",
+          "field": "text",
+          "value": "Lesson 4: Correlation"
+        },
+        {
+          "path": "testid:route-lesson-4>p[0]>#text[0]",
+          "field": "text",
+          "value": "This lesson opens on 1 October 2026."
+        },
+        {
+          "path": "testid:outline-item-4",
+          "field": "attribute:aria-selected",
+          "value": "true"
+        }
+      ],
+      "ax_fragments": [
+        "  - 'heading \"Lesson 4: Correlation\" [level=1]'",
+        "  - paragraph: This lesson opens on 1 October 2026.",
+        "      - 'treeitem \"Lesson 4: Correlation\" [selected]'"
+      ]
+    },
+    "seeded_invariant": {
+      "state": "result",
+      "dom_facts": [
+        {
+          "path": "testid:route-lesson-2",
+          "field": "exists",
+          "value": true
+        },
+        {
+          "path": "testid:route-lesson-2>h1[0]>#text[0]",
+          "field": "text",
+          "value": "Lesson 2: Mean and median"
+        },
+        {
+          "path": "testid:outline-item-2",
+          "field": "attribute:aria-selected",
+          "value": "true"
+        }
+      ],
+      "ax_fragments": [
+        "  - 'heading \"Lesson 2: Mean and median\" [level=1]'",
+        "      - 'treeitem \"Lesson 2: Mean and median\" [selected]'",
+        "  - region \"Lesson video\":\n    - button \"Play\"\n    - button \"Mute\"\n    - button \"Fullscreen\"\n    - button \"Show transcript\""
+      ]
+    }
+  },
+  "draft_review": {
+    "status": "review-pending",
+    "authoritative_effect": "activationTargetRoute=/course/data-analysis/lesson-2",
+    "expectations_derived_from": [
+      "approved tracker design",
+      "single active profile, seed, effect, and subject",
+      "clean Lesson 1 source and Lesson 4 transition",
+      "authoritative clean Lesson 2 page definition"
+    ],
+    "seeded_values_copied": false,
+    "manual_decisions": [
+      "Lesson 4 intentionally has no canonical state ID; exact route, heading, opening date, selected outline item, and AX evidence establish its identity."
+    ]
+  }
+}

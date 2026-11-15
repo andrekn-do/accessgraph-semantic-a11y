@@ -198,6 +198,27 @@ async def _capture_primary_screenshot(page: Page, path: Path) -> ScreenshotMode:
     return "viewport_fallback"
 
 
+async def _inline_style_guard(page: Page):
+  """Remember elements whose inline-style attribute predates screenshot capture."""
+  return await page.evaluate_handle(
+    "() => new WeakSet(document.querySelectorAll('[style]'))")
+
+
+async def _restore_screenshot_inline_styles(page: Page, guard) -> None:
+  """Remove only empty inline-style attributes introduced during screenshots."""
+  try:
+    await page.evaluate(
+      """(existing) => {
+        for (const element of document.querySelectorAll('[style=""]')) {
+          if (!existing.has(element)) element.removeAttribute('style');
+        }
+      }""",
+      guard,
+    )
+  finally:
+    await guard.dispose()
+
+
 async def _capture_page_coordinate_metrics(page: Page) -> dict[str, object]:
   captured_at_utc = datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
   try:
@@ -396,9 +417,14 @@ async def capture_state_artifacts(
   _write_dom_html(paths, captured_state)
 
   screenshot_capture_metrics = await _capture_page_coordinate_metrics(page)
-  screenshot_mode = await _capture_primary_screenshot(page, paths.screenshot_path)
-  screenshot_image = _screenshot_image_metadata(paths.screenshot_path)
-  screenshot_tile_paths = await _capture_tile_screenshots(page, paths, state_id, enable_tile_screenshots)
+  inline_style_guard = await _inline_style_guard(page)
+  try:
+    screenshot_mode = await _capture_primary_screenshot(page, paths.screenshot_path)
+    screenshot_image = _screenshot_image_metadata(paths.screenshot_path)
+    screenshot_tile_paths = await _capture_tile_screenshots(
+      page, paths, state_id, enable_tile_screenshots)
+  finally:
+    await _restore_screenshot_inline_styles(page, inline_style_guard)
   aria_snapshot = await _capture_aria_snapshot(page, paths.aria_snapshot_path)
   await _write_accessibility_context(
     page,

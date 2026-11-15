@@ -1,0 +1,50 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "fp-sem-044",
+  "application": "finance-portal",
+  "profile": "finance-portal-fp-sem-044",
+  "effects": [
+    {
+      "seed_id": "fp-sem-044",
+      "subject_id": "finance.transfer.amount",
+      "property": "autocomplete",
+      "value": "transaction-currency"
+    }
+  ],
+  "mutation_targets": [
+    "amount"
+  ],
+  "states": [
+    {
+      "label": "transfer",
+      "clean_state": "state_0000",
+      "seeded_state": "state_0000",
+      "expected_route": "/transfer",
+      "expected_canonical_state": "FP-S003",
+      "dom_differences": [
+        {
+          "path": "testid:amount",
+          "kind": "attribute",
+          "field": "autocomplete",
+          "clean": "transaction-amount",
+          "seeded": "transaction-currency"
+        }
+      ],
+      "ax_replacements": []
+    }
+  ],
+  "transition": null,
+  "draft_review": {
+    "status": "reviewed",
+    "derived_from": {
+      "authoritative_profile": "finance-portal-fp-sem-044",
+      "clean_run": ".validation-artifacts\\pilot-pytest\\test_fp_sem_044_only_seeded_am0\\clean",
+      "clean_state": "state_0000"
+    },
+    "seeded_artifact_consulted": false,
+    "ax_review_required": false,
+    "unsupported_effects": [],
+    "expected_changes_derived_before_seeded_comparison": true,
+    "manual_decisions": []
+  }
+}

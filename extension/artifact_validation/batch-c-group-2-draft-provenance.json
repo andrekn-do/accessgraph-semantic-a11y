@@ -1,0 +1,145 @@
+{
+  "schema_version": "artifact-contract-provenance-v1",
+  "batch": "C-group-2",
+  "clean_first": true,
+  "clean_first_scope": "Contract expectations were re-derived from approved designs, authoritative effect metadata, clean source and destination evidence, and independent clean workflows before Group 2 seeded validation.",
+  "prior_planning_seeded_artifacts_reviewed": true,
+  "case_count": 5,
+  "contracts": [
+    {
+      "case_id": "cp-sem-062",
+      "contract": "extension/artifact_validation/contracts/batch-c-group-2-reviewed/cp-sem-062.json",
+      "initial_sha256": "a86b2c5483caa492143a4056e24c9f8ef9e3fbb760e8c2c169477df348cda472",
+      "current_sha256": "2aaa8ea108f915f95acba10ff40d605e67f68e6c9110b13af6af05085be6c5e9",
+      "initial_contract_copy": ".validation-artifacts/batch-c-group-2-initial-contracts/cp-sem-062.json",
+      "seeded_artifact_consulted_before_digest": true,
+      "seeded_values_copied": false,
+      "revisions": [
+        {
+          "revision": 1,
+          "previous_sha256": "a86b2c5483caa492143a4056e24c9f8ef9e3fbb760e8c2c169477df348cda472",
+          "revised_sha256": "af5a5a3dc753b51a40929c0e25ee84602fd9f597dd316f71afaea3b3b0639619",
+          "reason": "Align destination AX fragments with the exact saved Playwright ARIA snapshot serialization; semantic and DOM expectations are unchanged.",
+          "authoritative_basis": "Saved clean and seeded destination aria_snapshot.json artifacts identified by the approved transition contract.",
+          "seeded_values_copied": false
+        },
+        {
+          "revision": 2,
+          "previous_sha256": "af5a5a3dc753b51a40929c0e25ee84602fd9f597dd316f71afaea3b3b0639619",
+          "revised_sha256": "2aaa8ea108f915f95acba10ff40d605e67f68e6c9110b13af6af05085be6c5e9",
+          "reason": "Record the complete approved destination URL so path, query, and fragment identity are validator-enforced before exact clean-reference comparison.",
+          "authoritative_basis": "Approved tracker transition, clean browser behavior, saved graph URL evidence, and independently reproducible clean destinations; no seeded-only expectation was introduced.",
+          "seeded_values_copied": false
+        }
+      ]
+    },
+    {
+      "case_id": "cp-sem-063",
+      "contract": "extension/artifact_validation/contracts/batch-c-group-2-reviewed/cp-sem-063.json",
+      "initial_sha256": "3a7005a086cbb2a2d1494df3329cb08d15ba634618160ba8dff4f37dd35fdfde",
+      "current_sha256": "b44b78135458620fc0607b97cf174f0b81839d58e2572f94c475d289919c16f6",
+      "initial_contract_copy": ".validation-artifacts/batch-c-group-2-initial-contracts/cp-sem-063.json",
+      "seeded_artifact_consulted_before_digest": true,
+      "seeded_values_copied": false,
+      "revisions": [
+        {
+          "revision": 1,
+          "previous_sha256": "3a7005a086cbb2a2d1494df3329cb08d15ba634618160ba8dff4f37dd35fdfde",
+          "revised_sha256": "fd94e36ecbc68f4b5dd2f568da7ba25158ef3bd08358c086241cb399deb2ca5c",
+          "reason": "Align destination AX fragments with the exact saved Playwright ARIA snapshot serialization; semantic and DOM expectations are unchanged.",
+          "authoritative_basis": "Saved clean and seeded destination aria_snapshot.json artifacts identified by the approved transition contract.",
+          "seeded_values_copied": false
+        },
+        {
+          "revision": 2,
+          "previous_sha256": "fd94e36ecbc68f4b5dd2f568da7ba25158ef3bd08358c086241cb399deb2ca5c",
+          "revised_sha256": "b44b78135458620fc0607b97cf174f0b81839d58e2572f94c475d289919c16f6",
+          "reason": "Record the complete approved destination URL so path, query, and fragment identity are validator-enforced before exact clean-reference comparison.",
+          "authoritative_basis": "Approved tracker transition, clean browser behavior, saved graph URL evidence, and independently reproducible clean destinations; no seeded-only expectation was introduced.",
+          "seeded_values_copied": false
+        }
+      ]
+    },
+    {
+      "case_id": "cp-sem-064",
+      "contract": "extension/artifact_validation/contracts/batch-c-group-2-reviewed/cp-sem-064.json",
+      "initial_sha256": "e92fbc0bcba5862c17aadfd10e19bebd4374e7d37d4fee5d0920dded09a4c41b",
+      "current_sha256": "0dad4fa32592a4ca8d460882e002a5a8508e1a8a7978948355856c5b86b90ec1",
+      "initial_contract_copy": ".validation-artifacts/batch-c-group-2-initial-contracts/cp-sem-064.json",
+      "seeded_artifact_consulted_before_digest": true,
+      "seeded_values_copied": false,
+      "revisions": [
+        {
+          "revision": 1,
+          "previous_sha256": "e92fbc0bcba5862c17aadfd10e19bebd4374e7d37d4fee5d0920dded09a4c41b",
+          "revised_sha256": "151bc391bc77d5317a13e14f77536e0fbbaefdad4fda0fddaf1552d8d44631fc",
+          "reason": "Align the clean destination AX region fragment with the exact saved Playwright ARIA snapshot indentation; semantic and DOM expectations are unchanged.",
+          "authoritative_basis": "Saved clean destination aria_snapshot.json and independently captured Data-category graph reference.",
+          "seeded_values_copied": false
+        },
+        {
+          "revision": 2,
+          "previous_sha256": "151bc391bc77d5317a13e14f77536e0fbbaefdad4fda0fddaf1552d8d44631fc",
+          "revised_sha256": "0dad4fa32592a4ca8d460882e002a5a8508e1a8a7978948355856c5b86b90ec1",
+          "reason": "Record the complete approved destination URL so path, query, and fragment identity are validator-enforced before exact clean-reference comparison.",
+          "authoritative_basis": "Approved tracker transition, clean browser behavior, saved graph URL evidence, and independently reproducible clean destinations; no seeded-only expectation was introduced.",
+          "seeded_values_copied": false
+        }
+      ]
+    },
+    {
+      "case_id": "cp-sem-069",
+      "contract": "extension/artifact_validation/contracts/batch-c-group-2-reviewed/cp-sem-069.json",
+      "initial_sha256": "68503454988194c793fad8cca6118b8a4b8f76f6fceb40427d804fc8132243b9",
+      "current_sha256": "7370d4f8971040ec924676e390366d7475ccd24a1e37b6c9efc0f722e87d8cd3",
+      "initial_contract_copy": ".validation-artifacts/batch-c-group-2-initial-contracts/cp-sem-069.json",
+      "seeded_artifact_consulted_before_digest": true,
+      "seeded_values_copied": false,
+      "revisions": [
+        {
+          "revision": 1,
+          "previous_sha256": "68503454988194c793fad8cca6118b8a4b8f76f6fceb40427d804fc8132243b9",
+          "revised_sha256": "9f53b9f5e35ac2afbaaee4010196367e2e121cf22937919cd2fb238a39ce41f7",
+          "reason": "Align destination AX fragments with the exact saved Playwright ARIA snapshot serialization; semantic and DOM expectations are unchanged.",
+          "authoritative_basis": "Saved clean and seeded destination aria_snapshot.json artifacts identified by the approved transition contract.",
+          "seeded_values_copied": false
+        },
+        {
+          "revision": 2,
+          "previous_sha256": "9f53b9f5e35ac2afbaaee4010196367e2e121cf22937919cd2fb238a39ce41f7",
+          "revised_sha256": "7370d4f8971040ec924676e390366d7475ccd24a1e37b6c9efc0f722e87d8cd3",
+          "reason": "Record the complete approved destination URL so path, query, and fragment identity are validator-enforced before exact clean-reference comparison.",
+          "authoritative_basis": "Approved tracker transition, clean browser behavior, saved graph URL evidence, and independently reproducible clean destinations; no seeded-only expectation was introduced.",
+          "seeded_values_copied": false
+        }
+      ]
+    },
+    {
+      "case_id": "cp-sem-070",
+      "contract": "extension/artifact_validation/contracts/batch-c-group-2-reviewed/cp-sem-070.json",
+      "initial_sha256": "c5199c8201d0dc5b7c8b540abb17fe32ffd8634530cb6ae2b79d4e341c7693f6",
+      "current_sha256": "64fecbc5f36b979ea6718e0b36426872126f7ea3f491c1affc942fb08f3bd5f2",
+      "initial_contract_copy": ".validation-artifacts/batch-c-group-2-initial-contracts/cp-sem-070.json",
+      "seeded_artifact_consulted_before_digest": true,
+      "seeded_values_copied": false,
+      "revisions": [
+        {
+          "revision": 1,
+          "previous_sha256": "c5199c8201d0dc5b7c8b540abb17fe32ffd8634530cb6ae2b79d4e341c7693f6",
+          "revised_sha256": "b296ae98b0d32161f254426f9964efcd518c84d5f54f875f775072669d8d0145",
+          "reason": "Align destination AX fragments with the exact saved Playwright ARIA snapshot serialization; semantic and DOM expectations are unchanged.",
+          "authoritative_basis": "Saved clean and seeded destination aria_snapshot.json artifacts identified by the approved transition contract.",
+          "seeded_values_copied": false
+        },
+        {
+          "revision": 2,
+          "previous_sha256": "b296ae98b0d32161f254426f9964efcd518c84d5f54f875f775072669d8d0145",
+          "revised_sha256": "64fecbc5f36b979ea6718e0b36426872126f7ea3f491c1affc942fb08f3bd5f2",
+          "reason": "Record the complete approved destination URL so path, query, and fragment identity are validator-enforced before exact clean-reference comparison.",
+          "authoritative_basis": "Approved tracker transition, clean browser behavior, saved graph URL evidence, and independently reproducible clean destinations; no seeded-only expectation was introduced.",
+          "seeded_values_copied": false
+        }
+      ]
+    }
+  ]
+}

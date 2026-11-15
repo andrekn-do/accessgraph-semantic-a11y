@@ -1,0 +1,107 @@
+{
+  "state_id": "state_0000",
+  "url": "http://127.0.0.1:49519/transactions?account=everyday",
+  "depth": 0,
+  "parent_state": null,
+  "action_from_parent": null,
+  "route": "/transactions",
+  "title": "Everyday account transactions | Fennick Bank",
+  "html_hash": "e49bba6543aad74d9ca21bb8c71837080d6c5f8e8cd37aa90163b4b8e416e548",
+  "dom_identity_hash": "1364639ae727f48c4de7c0a8596acad5cd905629911dc094c6a9e1a910e906bc",
+  "html": "dom.html",
+  "screenshot": "screenshot.png",
+  "screenshot_mode": "full_page",
+  "aria_snapshot": {
+    "status": "ok",
+    "path": "aria_snapshot.json"
+  },
+  "accessibility_context": "accessibility_context.json",
+  "screenshot_tiles": [],
+  "coordinate_space": {
+    "schema_version": "coordinate_space_v1",
+    "bounding_boxes": {
+      "units": "css_pixels",
+      "origin": "viewport",
+      "source": "Element.getBoundingClientRect",
+      "captured_with": "accessibility_context"
+    },
+    "screenshot": {
+      "units": "image_pixels",
+      "mode": "full_page",
+      "image": {
+        "status": "ok",
+        "width": 1280,
+        "height": 2358,
+        "mode": "RGB"
+      }
+    },
+    "screenshot_capture": {
+      "viewport": {
+        "width": 1280,
+        "height": 900,
+        "client_width": 1280,
+        "client_height": 900
+      },
+      "device_pixel_ratio": 1,
+      "scroll_offset": {
+        "x": 0,
+        "y": 35
+      },
+      "document": {
+        "scroll_width": 1280,
+        "scroll_height": 2358
+      },
+      "captured_at_utc": "2026-11-13T08:42:21.598050Z",
+      "status": "ok"
+    },
+    "evidence_capture": {
+      "viewport": {
+        "width": 1280,
+        "height": 900,
+        "client_width": 1280,
+        "client_height": 900
+      },
+      "device_pixel_ratio": 1,
+      "scroll_offset": {
+        "x": 0,
+        "y": 0
+      },
+      "document": {
+        "scroll_width": 1280,
+        "scroll_height": 2360
+      },
+      "captured_at_utc": "2026-11-13T08:42:21.954204Z",
+      "status": "ok"
+    },
+    "capture_order": [
+      "dom_snapshot",
+      "screenshot_coordinate_metrics",
+      "primary_screenshot",
+      "tile_screenshots",
+      "aria_snapshot",
+      "accessibility_context",
+      "evidence_coordinate_metrics"
+    ],
+    "transform_note": "Bounding boxes use viewport-relative CSS pixels. Full-page screenshot coordinates require scroll-offset and image-scale handling; viewport screenshots require image-to-viewport scaling.",
+    "warnings": []
+  },
+  "focused_acquisition": {
+    "schema_version": "1",
+    "method": "focused_scripted",
+    "app_name": "finance-portal",
+    "benchmark_name": "clean-reference-finance-fp-sem-059-clean-reset",
+    "benchmark_state_id": "FP-S002",
+    "focused_state_name": "transactions-filtered",
+    "action_path": [
+      "search coffee",
+      "open filters",
+      "select Groceries",
+      "apply filters"
+    ],
+    "active_test_id": null,
+    "key_validated_selectors": [
+      "[data-testid=\"reset-filters\"]"
+    ],
+    "source_script": "extension/tools/capture_graph_references.py"
+  }
+}

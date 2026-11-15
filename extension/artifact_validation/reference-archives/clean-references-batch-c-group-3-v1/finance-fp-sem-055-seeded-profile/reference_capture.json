@@ -1,0 +1,25 @@
+{
+  "schema_version": "clean-graph-reference-capture-v1",
+  "reference_id": "finance-fp-sem-055-seeded-profile",
+  "case_id": "fp-sem-055",
+  "application": "finance-portal",
+  "profile": "finance-portal-clean",
+  "source": {
+    "focused_state": "accounts-clean-profile-source",
+    "route": "/accounts",
+    "canonical_state": "FP-S001"
+  },
+  "destination": {
+    "focused_state": "result",
+    "route": "/profile",
+    "canonical_state": "FP-S007",
+    "url": "/profile"
+  },
+  "trigger": {
+    "data_testid": "nav-profile",
+    "href": "/profile",
+    "text": "Profile",
+    "action_text": "activate Profile in primary navigation"
+  },
+  "seeded_mutations_activated": false
+}

@@ -1,0 +1,65 @@
+{
+  "schema_version": "initialized-clean-reference-activation-results-v1",
+  "recorded_date": "2026-11-13",
+  "case_id": "fp-sem-061",
+  "human_approval": {
+    "path": "fp-sem-061-initialized-reference-human-approval.json",
+    "sha256": "229ff5386221d0afaf18c693b69eac47382cee9ac89644de397ef6819b7676a2"
+  },
+  "technical_review": {
+    "path": "fp-sem-061-initialized-reference-review-pending.json",
+    "sha256": "60ce3ad573e0bfa62d7c7e15b3875f3acbcfdbe32b574103c9e32505d91e7710"
+  },
+  "initialized_reference_catalog": {
+    "recipe": "fp-sem-061-initialized-reference-recipes.json",
+    "recipe_sha256": "71b4c5b496d4cb319cf6fb944d4abbba05902cccc6be49729d4269c1f8209ccb",
+    "references": {
+      "finance-fp-sem-061-natural-six": "4078e5a02b7b0bcc819f340e8b453402109fa10613e5ba7ae6bede318603d3ec",
+      "finance-fp-sem-061-initialized-older-only": "fdbce30b5e361b38e6c5d9f620a5d16b0b6116083d36cb7f864cb52277c42bde"
+    }
+  },
+  "transition_provenance": {
+    "observed_clean_and_seeded": {
+      "source_route": "/statements",
+      "trigger": "show-more-statements",
+      "destination_route": "/statements"
+    },
+    "initialized_clean_reference": {
+      "source_route": "/accounts",
+      "trigger": "nav-statements",
+      "destination_route": "/statements"
+    },
+    "represented_as_same_transition": false
+  },
+  "validation": {
+    "command": "python -m extension.tools.current_policy_validation --output-root .validation-artifacts\\current-policy-fp061-activated-20261113-01",
+    "result_file": ".validation-artifacts/current-policy-fp061-activated-20261113-01/results.json",
+    "result_sha256": "ed958fa2073631f53d9b0b357f8ddba100636efb80b7ad0c760ffde4de71e838",
+    "case_count": 121,
+    "executed_case_count": 120,
+    "status_counts": {
+      "PASS": 118,
+      "FAIL": 0,
+      "INSUFFICIENT_EVIDENCE": 3,
+      "NOT_APPLICABLE": 0
+    }
+  },
+  "activated_case": {
+    "status": "PASS",
+    "authorization_status": "human-approved-and-active",
+    "clean_reference": "finance-fp-sem-061-natural-six",
+    "seeded_reference": "finance-fp-sem-061-initialized-older-only"
+  },
+  "existing_approved_reference_results": {
+    "cp-sem-014": "PASS",
+    "cp-sem-067": "PASS",
+    "fp-sem-058": "PASS",
+    "fp-sem-059": "PASS"
+  },
+  "remaining_insufficient_evidence": [
+    "cp-sem-066",
+    "fp-sem-029",
+    "fp-sem-063"
+  ],
+  "verdict": "PASS"
+}

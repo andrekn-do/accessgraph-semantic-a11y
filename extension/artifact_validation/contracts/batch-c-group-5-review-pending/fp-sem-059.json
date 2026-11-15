@@ -1,0 +1,28 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "fp-sem-059",
+  "application": "finance-portal",
+  "profile": "finance-portal-fp-sem-059",
+  "effects": [{"seed_id": "fp-sem-059", "subject_id": "finance.transactions.resetFilters", "property": "keepsCategory", "value": true}],
+  "mutation_targets": ["reset-filters"],
+  "states": [{"label": "source", "clean_state": "transactions-filtered", "seeded_state": "transactions-filtered", "expected_route": "/transactions", "expected_canonical_state": "FP-S002", "dom_differences": [], "ax_replacements": []}],
+  "transition": {
+    "source_clean_state": "transactions-filtered",
+    "source_seeded_state": "transactions-filtered",
+    "clean": {"destination_state": "transactions-filtered-destination", "expected_route": "/transactions", "expected_canonical_state": "FP-S002", "expected_url": "/transactions?account=everyday", "trigger": {"data_testid": "reset-filters", "text": "Reset filters", "accessible_name": "Reset filters"}},
+    "seeded": {"destination_state": "transactions-filtered-destination", "expected_route": "/transactions", "expected_canonical_state": "FP-S002", "expected_url": "/transactions?account=everyday", "trigger": {"data_testid": "reset-filters", "text": "Reset filters", "accessible_name": "Reset filters"}},
+    "destinations_equivalent": false,
+    "destination_comparison_label": null,
+    "clean_invariant": {"state": "transactions-filtered-destination", "dom_facts": [{"path": "testid:filter-status>#text[0]", "field": "text", "value": "Filters reset. Showing 30 transactions."}, {"path": "testid:transactions-range>#text[0]", "field": "text", "value": "Showing transactions 1 to 10 of 30"}], "ax_fragments": ["  - status: Filters reset. Showing 30 transactions.", "      - caption: Everyday account, completed transactions 1 to 10 of 30"]},
+    "seeded_invariant": {"state": "transactions-filtered-destination", "dom_facts": [{"path": "testid:filter-status>#text[0]", "field": "text", "value": "Filters reset. Showing 6 transactions."}, {"path": "testid:transactions-range>#text[0]", "field": "text", "value": "Showing transactions 1 to 6 of 6"}, {"path": "testid:transaction-row-e29", "field": "exists", "value": true}, {"path": "testid:transaction-row-e23", "field": "exists", "value": true}, {"path": "testid:transaction-row-e18", "field": "exists", "value": true}, {"path": "testid:transaction-row-e13", "field": "exists", "value": true}, {"path": "testid:transaction-row-e10", "field": "exists", "value": true}, {"path": "testid:transaction-row-e04", "field": "exists", "value": true}], "ax_fragments": ["  - status: Filters reset. Showing 6 transactions.", "      - caption: Everyday account, completed transactions 1 to 6 of 6", "        - row \"29 March 2026 Supermarket Krone Groceries -54.20 Completed\":"]}
+  },
+  "draft_review": {
+    "status": "review-pending",
+    "authoritative_effect": "keepsCategory=true",
+    "expectations_derived_from": ["approved tracker design", "single active profile, seed, effect, and subject", "clean Coffee plus Groceries source setup", "authoritative Groceries transaction fixtures"],
+    "seeded_artifact_consulted_before_digest": true,
+    "seeded_values_copied": false,
+    "strategy": "paired_transition_invariants",
+    "reference_limitation": "A clean Groceries-only workflow reproduces the six rows but reports Filters applied rather than Filters reset; it is not an exact destination reference under the frozen policy."
+  }
+}

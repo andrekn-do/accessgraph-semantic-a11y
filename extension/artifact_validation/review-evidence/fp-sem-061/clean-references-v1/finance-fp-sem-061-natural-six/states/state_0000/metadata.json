@@ -1,0 +1,104 @@
+{
+  "state_id": "state_0000",
+  "url": "http://127.0.0.1:59257/statements",
+  "depth": 0,
+  "parent_state": null,
+  "action_from_parent": null,
+  "route": "/statements",
+  "title": "Statements | Fennick Bank",
+  "html_hash": "adf9a348dbf0ce6f99c00462e26efcdc8d2d0cb44b07ee6f280594984987f3dd",
+  "dom_identity_hash": "70f3bb0c46a3519776a91cee3f023e50a13e099812caa997b4edca43e5bbb972",
+  "html": "dom.html",
+  "screenshot": "screenshot.png",
+  "screenshot_mode": "full_page",
+  "aria_snapshot": {
+    "status": "ok",
+    "path": "aria_snapshot.json"
+  },
+  "accessibility_context": "accessibility_context.json",
+  "screenshot_tiles": [],
+  "coordinate_space": {
+    "schema_version": "coordinate_space_v1",
+    "bounding_boxes": {
+      "units": "css_pixels",
+      "origin": "viewport",
+      "source": "Element.getBoundingClientRect",
+      "captured_with": "accessibility_context"
+    },
+    "screenshot": {
+      "units": "image_pixels",
+      "mode": "full_page",
+      "image": {
+        "status": "ok",
+        "width": 1280,
+        "height": 1285,
+        "mode": "RGB"
+      }
+    },
+    "screenshot_capture": {
+      "viewport": {
+        "width": 1280,
+        "height": 900,
+        "client_width": 1280,
+        "client_height": 900
+      },
+      "device_pixel_ratio": 1,
+      "scroll_offset": {
+        "x": 0,
+        "y": 0
+      },
+      "document": {
+        "scroll_width": 1280,
+        "scroll_height": 1285
+      },
+      "captured_at_utc": "2026-11-13T17:00:29.759512Z",
+      "status": "ok"
+    },
+    "evidence_capture": {
+      "viewport": {
+        "width": 1280,
+        "height": 900,
+        "client_width": 1280,
+        "client_height": 900
+      },
+      "device_pixel_ratio": 1,
+      "scroll_offset": {
+        "x": 0,
+        "y": 385
+      },
+      "document": {
+        "scroll_width": 1280,
+        "scroll_height": 1285
+      },
+      "captured_at_utc": "2026-11-13T17:00:30.156980Z",
+      "status": "ok"
+    },
+    "capture_order": [
+      "dom_snapshot",
+      "screenshot_coordinate_metrics",
+      "primary_screenshot",
+      "tile_screenshots",
+      "aria_snapshot",
+      "accessibility_context",
+      "evidence_coordinate_metrics"
+    ],
+    "transform_note": "Bounding boxes use viewport-relative CSS pixels. Full-page screenshot coordinates require scroll-offset and image-scale handling; viewport screenshots require image-to-viewport scaling.",
+    "warnings": []
+  },
+  "focused_acquisition": {
+    "schema_version": "1",
+    "method": "focused_scripted",
+    "app_name": "finance-portal",
+    "benchmark_name": "clean-reference-finance-fp-sem-061-natural-six",
+    "benchmark_state_id": "FP-S006",
+    "focused_state_name": "statements",
+    "action_path": [
+      "open statements"
+    ],
+    "active_test_id": null,
+    "key_validated_selectors": [
+      "[data-testid=\"show-more-statements\"]"
+    ],
+    "source_script": "extension/tools/capture_graph_references.py"
+  }
+}

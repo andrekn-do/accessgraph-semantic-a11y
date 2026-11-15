@@ -1,0 +1,25 @@
+{
+  "schema_version": "clean-graph-reference-capture-v1",
+  "reference_id": "course-cp-sem-062-seeded-lesson-3",
+  "case_id": "cp-sem-062",
+  "application": "course-portal",
+  "profile": "course-portal-clean",
+  "source": {
+    "focused_state": "course-cp-sem-062-seeded-lesson-3-source",
+    "route": "/course/data-analysis/lesson-2",
+    "canonical_state": "CP-S005"
+  },
+  "destination": {
+    "focused_state": "course-cp-sem-062-seeded-lesson-3-destination",
+    "route": "/course/data-analysis/lesson-3",
+    "canonical_state": null,
+    "url": "/course/data-analysis/lesson-3"
+  },
+  "trigger": {
+    "data_testid": "next-lesson",
+    "href": "/course/data-analysis/lesson-3",
+    "text": "Next lesson",
+    "action_text": "activate Next lesson"
+  },
+  "seeded_mutations_activated": false
+}

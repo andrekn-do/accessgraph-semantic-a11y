@@ -1,0 +1,60 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "fp-sem-017",
+  "application": "finance-portal",
+  "profile": "finance-portal-fp-sem-017",
+  "effects": [
+    {
+      "seed_id": "fp-sem-017",
+      "subject_id": "finance.page.transactions",
+      "property": "title",
+      "value": "Savings account transactions | Fennick Bank"
+    }
+  ],
+  "mutation_targets": [
+    "finance-document"
+  ],
+  "states": [
+    {
+      "label": "transactions",
+      "clean_state": "state_0000",
+      "seeded_state": "state_0000",
+      "expected_route": "/transactions",
+      "expected_canonical_state": "FP-S002",
+      "dom_differences": [
+        {
+          "path": "testid:finance-document>head[0]>title[0]>#text[0]",
+          "kind": "text",
+          "field": "value",
+          "clean": "Everyday account transactions | Fennick Bank",
+          "seeded": "Savings account transactions | Fennick Bank"
+        }
+      ],
+      "ax_replacements": []
+    }
+  ],
+  "transition": null,
+  "draft_review": {
+    "status": "review-pending",
+    "derived_from": {
+      "authoritative_profile": "finance-portal-fp-sem-017",
+      "clean_run": ".validation-artifacts\\batch-b-provenance-browser-rerun\\test_fp_sem_017_only_seeded_ti0\\clean",
+      "clean_state": "state_0000"
+    },
+    "seeded_artifact_consulted": false,
+    "ax_review_required": false,
+    "unsupported_effects": [],
+    "expected_changes_derived_before_seeded_comparison": true,
+    "unresolved_expectations": [],
+    "manual_decisions": [
+      "Expected transformations were derived from the authoritative seed/effect, runtime consumer, focused test design, and clean DOM/AX evidence before seeded comparison.",
+      "Exact authoritative validation target: finance-document."
+    ],
+    "post_validation_revision": {
+      "reason": "Replace the logical controller boundary with the exact DOM element changed by the approved generic effect, using authoritative validation-target metadata.",
+      "authoritative_basis": "Approved tracker design, active profile/seed/effect, runtime consumer, preserved clean evidence, and an exact stable target identity; no seeded value was copied.",
+      "semantic_expectations_changed": false,
+      "seeded_values_copied": false
+    }
+  }
+}

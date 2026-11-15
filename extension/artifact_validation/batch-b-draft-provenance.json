@@ -1,0 +1,586 @@
+{
+  "schema_version": "artifact-contract-provenance-v1",
+  "batch": "B",
+  "clean_first": true,
+  "case_count": 39,
+  "contracts": [
+    {
+      "case_id": "cp-sem-007",
+      "initial_sha256": "a09f9b28eaaa5e602d1188e781a48c7a7742f3a4d0ef7d2d948c032652877fae",
+      "current_sha256": "768285beff522f003823f152c53315f66ecfacf8193b8cab6a2308f5a9fe0e19",
+      "initial_contract_copy": ".validation-artifacts/batch-b-initial-contracts/cp-sem-007.json",
+      "seeded_artifact_consulted_before_digest": false,
+      "revisions": [
+        {
+          "revision": 1,
+          "previous_sha256": "a09f9b28eaaa5e602d1188e781a48c7a7742f3a4d0ef7d2d948c032652877fae",
+          "revised_sha256": "768285beff522f003823f152c53315f66ecfacf8193b8cab6a2308f5a9fe0e19",
+          "reason": "Replace the logical controller boundary with the exact DOM element changed by the approved generic effect, using authoritative validation-target metadata.",
+          "authoritative_basis": "Approved tracker design, active profile/seed/effect, runtime consumer, preserved clean evidence, and an exact stable target identity; no seeded value was copied.",
+          "seeded_values_copied": false
+        }
+      ]
+    },
+    {
+      "case_id": "cp-sem-008",
+      "initial_sha256": "759cc701d3eddb11a0f785168c17794f6372d61e7c32e7615e87f6e29493872d",
+      "current_sha256": "759cc701d3eddb11a0f785168c17794f6372d61e7c32e7615e87f6e29493872d",
+      "initial_contract_copy": ".validation-artifacts/batch-b-initial-contracts/cp-sem-008.json",
+      "seeded_artifact_consulted_before_digest": false,
+      "revisions": []
+    },
+    {
+      "case_id": "cp-sem-011",
+      "initial_sha256": "4bc8c38947cc5d3f894b3d18258fdef43c2fc1737e63a97be6da8aa5d1863b23",
+      "current_sha256": "4bc8c38947cc5d3f894b3d18258fdef43c2fc1737e63a97be6da8aa5d1863b23",
+      "initial_contract_copy": ".validation-artifacts/batch-b-initial-contracts/cp-sem-011.json",
+      "seeded_artifact_consulted_before_digest": false,
+      "revisions": []
+    },
+    {
+      "case_id": "cp-sem-012",
+      "initial_sha256": "7e081cdb148913a740d513d095b350a241e467c62da2426f2c40609b1fbce12d",
+      "current_sha256": "7e081cdb148913a740d513d095b350a241e467c62da2426f2c40609b1fbce12d",
+      "initial_contract_copy": ".validation-artifacts/batch-b-initial-contracts/cp-sem-012.json",
+      "seeded_artifact_consulted_before_digest": false,
+      "revisions": []
+    },
+    {
+      "case_id": "cp-sem-013",
+      "initial_sha256": "3070c916c3999ddf1e67191ea848297eb07affc9c74f361f30c7aeea41c0aa58",
+      "current_sha256": "3070c916c3999ddf1e67191ea848297eb07affc9c74f361f30c7aeea41c0aa58",
+      "initial_contract_copy": ".validation-artifacts/batch-b-initial-contracts/cp-sem-013.json",
+      "seeded_artifact_consulted_before_digest": false,
+      "revisions": []
+    },
+    {
+      "case_id": "cp-sem-023",
+      "initial_sha256": "adbb57fe17af6cd466ad9d1023626e709748d50e10330d9109e53bbc5425d5ab",
+      "current_sha256": "c3a664c54053403cdb8baf8d63d9486d864174641391e53f33db676ced5839fa",
+      "initial_contract_copy": ".validation-artifacts/batch-b-initial-contracts/cp-sem-023.json",
+      "seeded_artifact_consulted_before_digest": false,
+      "revisions": [
+        {
+          "revision": 1,
+          "previous_sha256": "adbb57fe17af6cd466ad9d1023626e709748d50e10330d9109e53bbc5425d5ab",
+          "revised_sha256": "c3a664c54053403cdb8baf8d63d9486d864174641391e53f33db676ced5839fa",
+          "reason": "Replace the logical controller boundary with the exact DOM element changed by the approved generic effect, using authoritative validation-target metadata.",
+          "authoritative_basis": "Approved tracker design, active profile/seed/effect, runtime consumer, preserved clean evidence, and an exact stable target identity; no seeded value was copied.",
+          "seeded_values_copied": false
+        }
+      ]
+    },
+    {
+      "case_id": "cp-sem-024",
+      "initial_sha256": "9c3aa035602366cee8c11c545753c7866ed47ef194a8652ec54bd5e8b1c7ac3b",
+      "current_sha256": "b8006749a4491731d272f90c88a2ba88e41e0394793032c3278fa295c67acbff",
+      "initial_contract_copy": ".validation-artifacts/batch-b-initial-contracts/cp-sem-024.json",
+      "seeded_artifact_consulted_before_digest": false,
+      "revisions": [
+        {
+          "revision": 1,
+          "previous_sha256": "9c3aa035602366cee8c11c545753c7866ed47ef194a8652ec54bd5e8b1c7ac3b",
+          "revised_sha256": "b8006749a4491731d272f90c88a2ba88e41e0394793032c3278fa295c67acbff",
+          "reason": "Replace the logical controller boundary with the exact DOM element changed by the approved generic effect, using authoritative validation-target metadata.",
+          "authoritative_basis": "Approved tracker design, active profile/seed/effect, runtime consumer, preserved clean evidence, and an exact stable target identity; no seeded value was copied.",
+          "seeded_values_copied": false
+        }
+      ]
+    },
+    {
+      "case_id": "cp-sem-025",
+      "initial_sha256": "71fdf24e9f770681d511e30da0ffa7f6d54a18292e0493699272a0d1c1884469",
+      "current_sha256": "8b1ac15d11120937bbdb4c44f7c5a91ffeb762e10ba2c039231bed8e627df6b5",
+      "initial_contract_copy": ".validation-artifacts/batch-b-initial-contracts/cp-sem-025.json",
+      "seeded_artifact_consulted_before_digest": false,
+      "revisions": [
+        {
+          "revision": 1,
+          "previous_sha256": "71fdf24e9f770681d511e30da0ffa7f6d54a18292e0493699272a0d1c1884469",
+          "revised_sha256": "8b1ac15d11120937bbdb4c44f7c5a91ffeb762e10ba2c039231bed8e627df6b5",
+          "reason": "Replace the logical controller boundary with the exact DOM element changed by the approved generic effect, using authoritative validation-target metadata.",
+          "authoritative_basis": "Approved tracker design, active profile/seed/effect, runtime consumer, preserved clean evidence, and an exact stable target identity; no seeded value was copied.",
+          "seeded_values_copied": false
+        }
+      ]
+    },
+    {
+      "case_id": "cp-sem-026",
+      "initial_sha256": "92a10b7929882fca010759579ea7f508bba32a3c47f9794fe95220c1022e54b6",
+      "current_sha256": "2375cbdf6283819b5ea41ceaa5ce57e369e5fcf623cc5bdc4e17b011f11d7286",
+      "initial_contract_copy": ".validation-artifacts/batch-b-initial-contracts/cp-sem-026.json",
+      "seeded_artifact_consulted_before_digest": false,
+      "revisions": [
+        {
+          "revision": 1,
+          "previous_sha256": "92a10b7929882fca010759579ea7f508bba32a3c47f9794fe95220c1022e54b6",
+          "revised_sha256": "2375cbdf6283819b5ea41ceaa5ce57e369e5fcf623cc5bdc4e17b011f11d7286",
+          "reason": "Replace the logical controller boundary with the exact DOM element changed by the approved generic effect, using authoritative validation-target metadata.",
+          "authoritative_basis": "Approved tracker design, active profile/seed/effect, runtime consumer, preserved clean evidence, and an exact stable target identity; no seeded value was copied.",
+          "seeded_values_copied": false
+        }
+      ]
+    },
+    {
+      "case_id": "cp-sem-042",
+      "initial_sha256": "8cf702af33cafc938a348257ded646ba13f576820fd221a2c4127e9e8205bcd8",
+      "current_sha256": "8cf702af33cafc938a348257ded646ba13f576820fd221a2c4127e9e8205bcd8",
+      "initial_contract_copy": ".validation-artifacts/batch-b-initial-contracts/cp-sem-042.json",
+      "seeded_artifact_consulted_before_digest": false,
+      "revisions": []
+    },
+    {
+      "case_id": "cp-sem-044",
+      "initial_sha256": "f7c16aafb14b43a2650fee5187991bc567399d7ea98379ac2e0a89c8ab472be2",
+      "current_sha256": "3c1058bbe94157ce562a0e61496f5c37ab7b83d723d87ab47d467015174e6be2",
+      "initial_contract_copy": ".validation-artifacts/batch-b-initial-contracts/cp-sem-044.json",
+      "seeded_artifact_consulted_before_digest": false,
+      "revisions": [
+        {
+          "revision": 1,
+          "previous_sha256": "f7c16aafb14b43a2650fee5187991bc567399d7ea98379ac2e0a89c8ab472be2",
+          "revised_sha256": "3c1058bbe94157ce562a0e61496f5c37ab7b83d723d87ab47d467015174e6be2",
+          "reason": "Replace the logical controller boundary with the exact DOM element changed by the approved generic effect, using authoritative validation-target metadata.",
+          "authoritative_basis": "Approved tracker design, active profile/seed/effect, runtime consumer, preserved clean evidence, and an exact stable target identity; no seeded value was copied.",
+          "seeded_values_copied": false
+        }
+      ]
+    },
+    {
+      "case_id": "cp-sem-046",
+      "initial_sha256": "7cc73b06646b519b1135c5488b7f9070db29c37c39f19b4a2b27d76773da2101",
+      "current_sha256": "9675f4974cb0ccf6bab5a22fd5dc7fcff3ac855d6f785c33a6f8ecb28bfda2d1",
+      "initial_contract_copy": ".validation-artifacts/batch-b-initial-contracts/cp-sem-046.json",
+      "seeded_artifact_consulted_before_digest": false,
+      "revisions": [
+        {
+          "revision": 1,
+          "previous_sha256": "7cc73b06646b519b1135c5488b7f9070db29c37c39f19b4a2b27d76773da2101",
+          "revised_sha256": "9675f4974cb0ccf6bab5a22fd5dc7fcff3ac855d6f785c33a6f8ecb28bfda2d1",
+          "reason": "Replace the logical controller boundary with the exact DOM element changed by the approved generic effect, using authoritative validation-target metadata.",
+          "authoritative_basis": "Approved tracker design, active profile/seed/effect, runtime consumer, preserved clean evidence, and an exact stable target identity; no seeded value was copied.",
+          "seeded_values_copied": false
+        }
+      ]
+    },
+    {
+      "case_id": "cp-sem-047",
+      "initial_sha256": "6d0a421e54bdb7827e9e22bcd980cd462bd1e6b89268e4c107704563a7a4ede8",
+      "current_sha256": "7eea80e3db2be533fe12bbdf3a23494472f11f7773644857baf04232eeb117ee",
+      "initial_contract_copy": ".validation-artifacts/batch-b-initial-contracts/cp-sem-047.json",
+      "seeded_artifact_consulted_before_digest": false,
+      "revisions": [
+        {
+          "revision": 1,
+          "previous_sha256": "6d0a421e54bdb7827e9e22bcd980cd462bd1e6b89268e4c107704563a7a4ede8",
+          "revised_sha256": "7eea80e3db2be533fe12bbdf3a23494472f11f7773644857baf04232eeb117ee",
+          "reason": "Limit the AX replacement to the textbox computed name; aria-labelledby does not replace the visible Student ID label text.",
+          "authoritative_basis": "Authoritative effect, runtime consumer, focused test design, and preserved clean evidence; the first validator report exposed representation incompleteness.",
+          "seeded_values_copied": false
+        }
+      ]
+    },
+    {
+      "case_id": "cp-sem-048",
+      "initial_sha256": "026718381b384f89412a58f243cc2d1b4df80ee336090486aab4f5929fb57846",
+      "current_sha256": "f7e07311989b1cce284c7b24a185a0081996b5f4cda4ca54739676da6bb8c61d",
+      "initial_contract_copy": ".validation-artifacts/batch-b-initial-contracts/cp-sem-048.json",
+      "seeded_artifact_consulted_before_digest": false,
+      "revisions": [
+        {
+          "revision": 1,
+          "previous_sha256": "026718381b384f89412a58f243cc2d1b4df80ee336090486aab4f5929fb57846",
+          "revised_sha256": "f7e07311989b1cce284c7b24a185a0081996b5f4cda4ca54739676da6bb8c61d",
+          "reason": "Replace the logical controller boundary with the exact DOM element changed by the approved generic effect, using authoritative validation-target metadata.",
+          "authoritative_basis": "Approved tracker design, active profile/seed/effect, runtime consumer, preserved clean evidence, and an exact stable target identity; no seeded value was copied.",
+          "seeded_values_copied": false
+        }
+      ]
+    },
+    {
+      "case_id": "cp-sem-049",
+      "initial_sha256": "52d926228ad0cc9646203eceaf40c115ecd6d1fa4039cf6ea36ced35972660d2",
+      "current_sha256": "c84bc793b4ae249f906db878e108529f9fb258585971ecfdaf4a0bece908544d",
+      "initial_contract_copy": ".validation-artifacts/batch-b-initial-contracts/cp-sem-049.json",
+      "seeded_artifact_consulted_before_digest": false,
+      "revisions": [
+        {
+          "revision": 1,
+          "previous_sha256": "52d926228ad0cc9646203eceaf40c115ecd6d1fa4039cf6ea36ced35972660d2",
+          "revised_sha256": "c84bc793b4ae249f906db878e108529f9fb258585971ecfdaf4a0bece908544d",
+          "reason": "Replace the logical controller boundary with the exact DOM element changed by the approved generic effect, using authoritative validation-target metadata.",
+          "authoritative_basis": "Approved tracker design, active profile/seed/effect, runtime consumer, preserved clean evidence, and an exact stable target identity; no seeded value was copied.",
+          "seeded_values_copied": false
+        }
+      ]
+    },
+    {
+      "case_id": "cp-sem-050",
+      "initial_sha256": "c0700fcf08e72e69902f765b709e1d66c46a6834908fffbf31edbeddbca05540",
+      "current_sha256": "4e46222f666eac06747e931111bf401aa5802608b3a2df79eb198790e9212659",
+      "initial_contract_copy": ".validation-artifacts/batch-b-initial-contracts/cp-sem-050.json",
+      "seeded_artifact_consulted_before_digest": false,
+      "revisions": [
+        {
+          "revision": 1,
+          "previous_sha256": "c0700fcf08e72e69902f765b709e1d66c46a6834908fffbf31edbeddbca05540",
+          "revised_sha256": "4e46222f666eac06747e931111bf401aa5802608b3a2df79eb198790e9212659",
+          "reason": "Replace the logical controller boundary with the exact DOM element changed by the approved generic effect, using authoritative validation-target metadata.",
+          "authoritative_basis": "Approved tracker design, active profile/seed/effect, runtime consumer, preserved clean evidence, and an exact stable target identity; no seeded value was copied.",
+          "seeded_values_copied": false
+        }
+      ]
+    },
+    {
+      "case_id": "cp-sem-051",
+      "initial_sha256": "48ceb26e3f7748b0fa30573487d79c8390cc05a47224b0964828c37d195637eb",
+      "current_sha256": "72c5b55ebcbcdbdc08c8ea6d40b6ff3272509b87a60c346ee3c0679427edb2ff",
+      "initial_contract_copy": ".validation-artifacts/batch-b-initial-contracts/cp-sem-051.json",
+      "seeded_artifact_consulted_before_digest": false,
+      "revisions": [
+        {
+          "revision": 1,
+          "previous_sha256": "48ceb26e3f7748b0fa30573487d79c8390cc05a47224b0964828c37d195637eb",
+          "revised_sha256": "72c5b55ebcbcdbdc08c8ea6d40b6ff3272509b87a60c346ee3c0679427edb2ff",
+          "reason": "Replace the logical controller boundary with the exact DOM element changed by the approved generic effect, using authoritative validation-target metadata.",
+          "authoritative_basis": "Approved tracker design, active profile/seed/effect, runtime consumer, preserved clean evidence, and an exact stable target identity; no seeded value was copied.",
+          "seeded_values_copied": false
+        }
+      ]
+    },
+    {
+      "case_id": "cp-sem-057",
+      "initial_sha256": "9bd6f9cf342a9ba2de9b2e5a5191795eadb2ec1c4d436f17113a43e0aa07e1d3",
+      "current_sha256": "81e1cfcbace90139d13cd7893fc2e95428cb0853ac4e094511369559c5cb6109",
+      "initial_contract_copy": ".validation-artifacts/batch-b-initial-contracts/cp-sem-057.json",
+      "seeded_artifact_consulted_before_digest": false,
+      "revisions": [
+        {
+          "revision": 1,
+          "previous_sha256": "9bd6f9cf342a9ba2de9b2e5a5191795eadb2ec1c4d436f17113a43e0aa07e1d3",
+          "revised_sha256": "81e1cfcbace90139d13cd7893fc2e95428cb0853ac4e094511369559c5cb6109",
+          "reason": "Represent the authoritative stale-selection effect in the AX selected states for English and German.",
+          "authoritative_basis": "Authoritative effect, runtime consumer, focused test design, and preserved clean evidence; the first validator report exposed representation incompleteness.",
+          "seeded_values_copied": false
+        }
+      ]
+    },
+    {
+      "case_id": "cp-sem-058",
+      "initial_sha256": "a2a3d87a7f77714dcdb972fff80270c447486174c06299acba267214a454067a",
+      "current_sha256": "0b94d7e83cf0764e35533c3f2b46d05ccdce93d3c37cca4720758d7c3c92a495",
+      "initial_contract_copy": ".validation-artifacts/batch-b-initial-contracts/cp-sem-058.json",
+      "seeded_artifact_consulted_before_digest": false,
+      "revisions": [
+        {
+          "revision": 1,
+          "previous_sha256": "a2a3d87a7f77714dcdb972fff80270c447486174c06299acba267214a454067a",
+          "revised_sha256": "0b94d7e83cf0764e35533c3f2b46d05ccdce93d3c37cca4720758d7c3c92a495",
+          "reason": "Address the four final-row cells by their stable test IDs; parser identity keys replace ancestor-derived paths.",
+          "authoritative_basis": "Authoritative effect, runtime consumer, focused test design, and preserved clean evidence; the first validator report exposed representation incompleteness.",
+          "seeded_values_copied": false
+        }
+      ]
+    },
+    {
+      "case_id": "fp-sem-001",
+      "initial_sha256": "ae5428c423045f0609c36e67917bae641b037d388d1281d35c40e2589936ac44",
+      "current_sha256": "ae5428c423045f0609c36e67917bae641b037d388d1281d35c40e2589936ac44",
+      "initial_contract_copy": ".validation-artifacts/batch-b-initial-contracts/fp-sem-001.json",
+      "seeded_artifact_consulted_before_digest": false,
+      "revisions": []
+    },
+    {
+      "case_id": "fp-sem-002",
+      "initial_sha256": "3c3be6f262b88e990344267d9341fa864e7a9f1458bc642f3997623961c9816c",
+      "current_sha256": "3c3be6f262b88e990344267d9341fa864e7a9f1458bc642f3997623961c9816c",
+      "initial_contract_copy": ".validation-artifacts/batch-b-initial-contracts/fp-sem-002.json",
+      "seeded_artifact_consulted_before_digest": false,
+      "revisions": []
+    },
+    {
+      "case_id": "fp-sem-003",
+      "initial_sha256": "f1d372c86f717997db449ffa026b8141d977864339163257aeb0633ed69e6666",
+      "current_sha256": "f1d372c86f717997db449ffa026b8141d977864339163257aeb0633ed69e6666",
+      "initial_contract_copy": ".validation-artifacts/batch-b-initial-contracts/fp-sem-003.json",
+      "seeded_artifact_consulted_before_digest": false,
+      "revisions": []
+    },
+    {
+      "case_id": "fp-sem-004",
+      "initial_sha256": "9f7f711e2d3b0dacbfe9fea66f96b8fe069f3ae01af3b6aaa546a76d90908922",
+      "current_sha256": "9f7f711e2d3b0dacbfe9fea66f96b8fe069f3ae01af3b6aaa546a76d90908922",
+      "initial_contract_copy": ".validation-artifacts/batch-b-initial-contracts/fp-sem-004.json",
+      "seeded_artifact_consulted_before_digest": false,
+      "revisions": []
+    },
+    {
+      "case_id": "fp-sem-005",
+      "initial_sha256": "dcf78df858631f69f5fcb24b3679169fe6c85605673a79d67e8e0f57d508ab95",
+      "current_sha256": "dcf78df858631f69f5fcb24b3679169fe6c85605673a79d67e8e0f57d508ab95",
+      "initial_contract_copy": ".validation-artifacts/batch-b-initial-contracts/fp-sem-005.json",
+      "seeded_artifact_consulted_before_digest": false,
+      "revisions": []
+    },
+    {
+      "case_id": "fp-sem-010",
+      "initial_sha256": "c6d3c5be6beb882e2ac1b65996473a6c91a4abdab0d9c5710300d2f1f39781b9",
+      "current_sha256": "0d029412e636c97ef26165ba2a189d3ff8a093e3761be4acec50fe136b3112ae",
+      "initial_contract_copy": ".validation-artifacts/batch-b-initial-contracts/fp-sem-010.json",
+      "seeded_artifact_consulted_before_digest": false,
+      "revisions": [
+        {
+          "revision": 1,
+          "previous_sha256": "c6d3c5be6beb882e2ac1b65996473a6c91a4abdab0d9c5710300d2f1f39781b9",
+          "revised_sha256": "5124c879e7ebe920f68c7dae54830f9823dc5f618db145f4b7e22fe056e53498",
+          "reason": "Represent the controlled-panel swap as one exact AX panel block while preserving the unresolved sibling-scope limitation.",
+          "authoritative_basis": "Authoritative effect, runtime consumer, focused test design, and preserved clean evidence; the first validator report exposed representation incompleteness.",
+          "seeded_values_copied": false
+        },
+        {
+          "revision": 2,
+          "previous_sha256": "5124c879e7ebe920f68c7dae54830f9823dc5f618db145f4b7e22fe056e53498",
+          "revised_sha256": "0d029412e636c97ef26165ba2a189d3ff8a093e3761be4acec50fe136b3112ae",
+          "reason": "Declare the exact controller, filters panel, and export panel boundaries authorized by the approved compound controlsPanel effect.",
+          "authoritative_basis": "Approved effect value, runtime panel-selection logic, preserved clean DOM/AX evidence, and independently reviewed multi-target provenance design.",
+          "seeded_values_copied": false
+        }
+      ]
+    },
+    {
+      "case_id": "fp-sem-011",
+      "initial_sha256": "0d968740fed69991824d9c1324c22523f07aa5782f2b60569ee48e7e417e09d1",
+      "current_sha256": "7cea3c58366d9a9991961c3d358ddbf444c4cc0c630cde988fabb8c724cbdc6c",
+      "initial_contract_copy": ".validation-artifacts/batch-b-initial-contracts/fp-sem-011.json",
+      "seeded_artifact_consulted_before_digest": false,
+      "revisions": [
+        {
+          "revision": 1,
+          "previous_sha256": "0d968740fed69991824d9c1324c22523f07aa5782f2b60569ee48e7e417e09d1",
+          "revised_sha256": "989e0d545f95a15b2c41788ca284d88c04608b0208a36f50e24c99699cd8936b",
+          "reason": "Represent the authoritative replacement menu items as one exact AX block while preserving the unresolved sibling-scope limitation.",
+          "authoritative_basis": "Authoritative effect, runtime consumer, focused test design, and preserved clean evidence; the first validator report exposed representation incompleteness.",
+          "seeded_values_copied": false
+        },
+        {
+          "revision": 2,
+          "previous_sha256": "989e0d545f95a15b2c41788ca284d88c04608b0208a36f50e24c99699cd8936b",
+          "revised_sha256": "7cea3c58366d9a9991961c3d358ddbf444c4cc0c630cde988fabb8c724cbdc6c",
+          "reason": "Authorize the exact menu boundary and represent both removed format items plus all three inserted card-action items.",
+          "authoritative_basis": "The approved menuItems effect replaces [PDF, CSV] with [Freeze card, Report card lost, Order new card]; runtime list rendering and preserved clean evidence independently establish two removals and three insertions.",
+          "seeded_values_copied": false
+        }
+      ]
+    },
+    {
+      "case_id": "fp-sem-012",
+      "initial_sha256": "01e472ab5d8504564a66da74d5fea71193242347a21cb006bd26f68f27c58468",
+      "current_sha256": "e4b87508155a4d6523b8433212dacfffadf9001328ec543e2e0d076234609a76",
+      "initial_contract_copy": ".validation-artifacts/batch-b-initial-contracts/fp-sem-012.json",
+      "seeded_artifact_consulted_before_digest": false,
+      "revisions": [
+        {
+          "revision": 1,
+          "previous_sha256": "01e472ab5d8504564a66da74d5fea71193242347a21cb006bd26f68f27c58468",
+          "revised_sha256": "b8fee44aacf65a0e9036eb70c026e3dc84dae68968d25dd96d1af446a7802fc7",
+          "reason": "Represent all monthly-result AX consequences and complete the DOM expectation from the authoritative monthly result data.",
+          "authoritative_basis": "Authoritative effect, runtime consumer, focused test design, and preserved clean evidence; the first validator report exposed representation incompleteness.",
+          "seeded_values_copied": false
+        },
+        {
+          "revision": 2,
+          "previous_sha256": "b8fee44aacf65a0e9036eb70c026e3dc84dae68968d25dd96d1af446a7802fc7",
+          "revised_sha256": "e4b87508155a4d6523b8433212dacfffadf9001328ec543e2e0d076234609a76",
+          "reason": "Declare the exact caption, chart image, and legend boundaries changed by the approved resultView effect.",
+          "authoritative_basis": "Approved effect value, runtime view-selection logic, preserved clean DOM/AX evidence, and independently reviewed multi-target provenance design.",
+          "seeded_values_copied": false
+        }
+      ]
+    },
+    {
+      "case_id": "fp-sem-016",
+      "initial_sha256": "1e1f934282fc2e6076b3967cbf9c9fb7995265f4f24dee6c4b07cb5ba6b9746f",
+      "current_sha256": "42239c1f61e79843fde2534aae1e6f072381c164a38e8643e5d1cac70287f2fb",
+      "initial_contract_copy": ".validation-artifacts/batch-b-initial-contracts/fp-sem-016.json",
+      "seeded_artifact_consulted_before_digest": false,
+      "revisions": [
+        {
+          "revision": 1,
+          "previous_sha256": "1e1f934282fc2e6076b3967cbf9c9fb7995265f4f24dee6c4b07cb5ba6b9746f",
+          "revised_sha256": "42239c1f61e79843fde2534aae1e6f072381c164a38e8643e5d1cac70287f2fb",
+          "reason": "Replace the logical controller boundary with the exact DOM element changed by the approved generic effect, using authoritative validation-target metadata.",
+          "authoritative_basis": "Approved tracker design, active profile/seed/effect, runtime consumer, preserved clean evidence, and an exact stable target identity; no seeded value was copied.",
+          "seeded_values_copied": false
+        }
+      ]
+    },
+    {
+      "case_id": "fp-sem-017",
+      "initial_sha256": "1a20dd747383ae77937e8a2f6c7f207593954a58132b166ed628811510cd3c06",
+      "current_sha256": "3021f8c483d5a5da245443487d67da365f562fe1e34cc0e04c954d22a1ca245d",
+      "initial_contract_copy": ".validation-artifacts/batch-b-initial-contracts/fp-sem-017.json",
+      "seeded_artifact_consulted_before_digest": false,
+      "revisions": [
+        {
+          "revision": 1,
+          "previous_sha256": "1a20dd747383ae77937e8a2f6c7f207593954a58132b166ed628811510cd3c06",
+          "revised_sha256": "3021f8c483d5a5da245443487d67da365f562fe1e34cc0e04c954d22a1ca245d",
+          "reason": "Replace the logical controller boundary with the exact DOM element changed by the approved generic effect, using authoritative validation-target metadata.",
+          "authoritative_basis": "Approved tracker design, active profile/seed/effect, runtime consumer, preserved clean evidence, and an exact stable target identity; no seeded value was copied.",
+          "seeded_values_copied": false
+        }
+      ]
+    },
+    {
+      "case_id": "fp-sem-018",
+      "initial_sha256": "bcd65194f580d6bf9f021ce163a19a4835d7a2d579e0bc32b1fb01fe4d304357",
+      "current_sha256": "dc90a41ff96e49c935b77b376b28f72b3520fedf9f068d9a187170dc6921f657",
+      "initial_contract_copy": ".validation-artifacts/batch-b-initial-contracts/fp-sem-018.json",
+      "seeded_artifact_consulted_before_digest": false,
+      "revisions": [
+        {
+          "revision": 1,
+          "previous_sha256": "bcd65194f580d6bf9f021ce163a19a4835d7a2d579e0bc32b1fb01fe4d304357",
+          "revised_sha256": "dc90a41ff96e49c935b77b376b28f72b3520fedf9f068d9a187170dc6921f657",
+          "reason": "Replace the logical controller boundary with the exact DOM element changed by the approved generic effect, using authoritative validation-target metadata.",
+          "authoritative_basis": "Approved tracker design, active profile/seed/effect, runtime consumer, preserved clean evidence, and an exact stable target identity; no seeded value was copied.",
+          "seeded_values_copied": false
+        }
+      ]
+    },
+    {
+      "case_id": "fp-sem-019",
+      "initial_sha256": "e8e9505a79c1425ae78c8ad4c31b3077d936a18a5c429cdf90fb717bdeb805e8",
+      "current_sha256": "61c77f642a41e31510c21a1e64d0867135d077aa83f7e1702e2f107d5795b458",
+      "initial_contract_copy": ".validation-artifacts/batch-b-initial-contracts/fp-sem-019.json",
+      "seeded_artifact_consulted_before_digest": false,
+      "revisions": [
+        {
+          "revision": 1,
+          "previous_sha256": "e8e9505a79c1425ae78c8ad4c31b3077d936a18a5c429cdf90fb717bdeb805e8",
+          "revised_sha256": "61c77f642a41e31510c21a1e64d0867135d077aa83f7e1702e2f107d5795b458",
+          "reason": "Replace the logical controller boundary with the exact DOM element changed by the approved generic effect, using authoritative validation-target metadata.",
+          "authoritative_basis": "Approved tracker design, active profile/seed/effect, runtime consumer, preserved clean evidence, and an exact stable target identity; no seeded value was copied.",
+          "seeded_values_copied": false
+        }
+      ]
+    },
+    {
+      "case_id": "fp-sem-035",
+      "initial_sha256": "5f1fe40abc6f6ccba6214694666ceb8c7b088ba8c41e1dae6759c1cfa347cfc4",
+      "current_sha256": "01afb7e1ee041d2fa4cae0b5c1c8f6b8eb6395b8a5c05ddfe1ab01f35ec165fc",
+      "initial_contract_copy": ".validation-artifacts/batch-b-initial-contracts/fp-sem-035.json",
+      "seeded_artifact_consulted_before_digest": false,
+      "revisions": [
+        {
+          "revision": 1,
+          "previous_sha256": "5f1fe40abc6f6ccba6214694666ceb8c7b088ba8c41e1dae6759c1cfa347cfc4",
+          "revised_sha256": "01afb7e1ee041d2fa4cae0b5c1c8f6b8eb6395b8a5c05ddfe1ab01f35ec165fc",
+          "reason": "Replace the logical controller boundary with the exact DOM element changed by the approved generic effect, using authoritative validation-target metadata.",
+          "authoritative_basis": "Approved tracker design, active profile/seed/effect, runtime consumer, preserved clean evidence, and an exact stable target identity; no seeded value was copied.",
+          "seeded_values_copied": false
+        }
+      ]
+    },
+    {
+      "case_id": "fp-sem-037",
+      "initial_sha256": "57134be4b3fc0cb28a8607c1770544b15172c35ed43b160d703960a5def1da8d",
+      "current_sha256": "f5ace6372ead6e75d3c824d10759236a74970ca4f591883e48a3ffc2f275334a",
+      "initial_contract_copy": ".validation-artifacts/batch-b-initial-contracts/fp-sem-037.json",
+      "seeded_artifact_consulted_before_digest": false,
+      "revisions": [
+        {
+          "revision": 1,
+          "previous_sha256": "57134be4b3fc0cb28a8607c1770544b15172c35ed43b160d703960a5def1da8d",
+          "revised_sha256": "f5ace6372ead6e75d3c824d10759236a74970ca4f591883e48a3ffc2f275334a",
+          "reason": "Replace the logical controller boundary with the exact DOM element changed by the approved generic effect, using authoritative validation-target metadata.",
+          "authoritative_basis": "Approved tracker design, active profile/seed/effect, runtime consumer, preserved clean evidence, and an exact stable target identity; no seeded value was copied.",
+          "seeded_values_copied": false
+        }
+      ]
+    },
+    {
+      "case_id": "fp-sem-038",
+      "initial_sha256": "7637c1786809abd8abf5111f68d3dd177c82a31f28b54fb5c291a6d7e746a110",
+      "current_sha256": "34f283580e9f3898ffd8905f21147115aafe268a6694ba7a4cf73c834dfe4c16",
+      "initial_contract_copy": ".validation-artifacts/batch-b-initial-contracts/fp-sem-038.json",
+      "seeded_artifact_consulted_before_digest": false,
+      "revisions": [
+        {
+          "revision": 1,
+          "previous_sha256": "7637c1786809abd8abf5111f68d3dd177c82a31f28b54fb5c291a6d7e746a110",
+          "revised_sha256": "0d5751e81ed74a9f25a3d9b90bd6d9ce29f5a4a988fb2ec64d9702b3e62d8758",
+          "reason": "Declare both exact rendered error-message boundaries changed by the approved validationMessage effect.",
+          "authoritative_basis": "Approved effect value, shared validation-message consumer, preserved clean DOM/AX evidence, and independently reviewed multi-target provenance design.",
+          "seeded_values_copied": false
+        },
+        {
+          "revision": 2,
+          "previous_sha256": "0d5751e81ed74a9f25a3d9b90bd6d9ce29f5a4a988fb2ec64d9702b3e62d8758",
+          "revised_sha256": "34f283580e9f3898ffd8905f21147115aafe268a6694ba7a4cf73c834dfe4c16",
+          "reason": "Use a property-specific validation-message subject so plural provenance does not redirect the unrelated amount autocomplete effect.",
+          "authoritative_basis": "The amount field is shared by validationMessage and autocomplete effects; the existing subject-alias pattern permits an exact message-specific identity without changing runtime semantics.",
+          "seeded_values_copied": false
+        }
+      ]
+    },
+    {
+      "case_id": "fp-sem-047",
+      "initial_sha256": "b0859f7bd583afcf1af2a5846cef79e3bf75d2e74ba92a34ebd1ab7d9c53f7f3",
+      "current_sha256": "b0859f7bd583afcf1af2a5846cef79e3bf75d2e74ba92a34ebd1ab7d9c53f7f3",
+      "initial_contract_copy": ".validation-artifacts/batch-b-initial-contracts/fp-sem-047.json",
+      "seeded_artifact_consulted_before_digest": false,
+      "revisions": []
+    },
+    {
+      "case_id": "fp-sem-048",
+      "initial_sha256": "751cf9f5b35612b2583f200b515338b3e05458b06cee4b6ccdaba8c08645b21f",
+      "current_sha256": "751cf9f5b35612b2583f200b515338b3e05458b06cee4b6ccdaba8c08645b21f",
+      "initial_contract_copy": ".validation-artifacts/batch-b-initial-contracts/fp-sem-048.json",
+      "seeded_artifact_consulted_before_digest": false,
+      "revisions": []
+    },
+    {
+      "case_id": "fp-sem-049",
+      "initial_sha256": "f2bdc6596e238859b5a3d1c33750fcc7f77ee581ce9f6689420f3f4bc5f87b6d",
+      "current_sha256": "f2bdc6596e238859b5a3d1c33750fcc7f77ee581ce9f6689420f3f4bc5f87b6d",
+      "initial_contract_copy": ".validation-artifacts/batch-b-initial-contracts/fp-sem-049.json",
+      "seeded_artifact_consulted_before_digest": false,
+      "revisions": []
+    },
+    {
+      "case_id": "fp-sem-051",
+      "initial_sha256": "d4023fd63e91ce7fa3a8897f481ac0f1e6c9a50b2ae05bdd603435288b2b2249",
+      "current_sha256": "d5ebfbc74fad0c74fe6e09961af727d97a5e48366ae0e7ff2f8873f9c1f3855d",
+      "initial_contract_copy": ".validation-artifacts/batch-b-initial-contracts/fp-sem-051.json",
+      "seeded_artifact_consulted_before_digest": false,
+      "revisions": [
+        {
+          "revision": 1,
+          "previous_sha256": "d4023fd63e91ce7fa3a8897f481ac0f1e6c9a50b2ae05bdd603435288b2b2249",
+          "revised_sha256": "d5ebfbc74fad0c74fe6e09961af727d97a5e48366ae0e7ff2f8873f9c1f3855d",
+          "reason": "Replace the logical controller boundary with the exact DOM element changed by the approved generic effect, using authoritative validation-target metadata.",
+          "authoritative_basis": "Approved tracker design, active profile/seed/effect, runtime consumer, preserved clean evidence, and an exact stable target identity; no seeded value was copied.",
+          "seeded_values_copied": false
+        }
+      ]
+    },
+    {
+      "case_id": "fp-sem-052",
+      "initial_sha256": "0b27cf159c8de42f244e50ee4d1a46186bf7ca62767fd1e6d15f505b2c6c8467",
+      "current_sha256": "4b2dad5b9ba058ae790406a743ee50d115d02a66cce1674447bce4c95968eff7",
+      "initial_contract_copy": ".validation-artifacts/batch-b-initial-contracts/fp-sem-052.json",
+      "seeded_artifact_consulted_before_digest": false,
+      "revisions": [
+        {
+          "revision": 1,
+          "previous_sha256": "0b27cf159c8de42f244e50ee4d1a46186bf7ca62767fd1e6d15f505b2c6c8467",
+          "revised_sha256": "4b2dad5b9ba058ae790406a743ee50d115d02a66cce1674447bce4c95968eff7",
+          "reason": "Replace the logical controller boundary with the exact DOM element changed by the approved generic effect, using authoritative validation-target metadata.",
+          "authoritative_basis": "Approved tracker design, active profile/seed/effect, runtime consumer, preserved clean evidence, and an exact stable target identity; no seeded value was copied.",
+          "seeded_values_copied": false
+        }
+      ]
+    }
+  ]
+}

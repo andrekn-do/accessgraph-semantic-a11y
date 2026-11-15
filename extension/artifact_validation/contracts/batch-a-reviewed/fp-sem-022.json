@@ -1,0 +1,58 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "fp-sem-022",
+  "application": "finance-portal",
+  "profile": "finance-portal-fp-sem-022",
+  "effects": [
+    {
+      "seed_id": "fp-sem-022",
+      "subject_id": "finance.accounts.offersRegion",
+      "property": "accessibleName",
+      "value": "Security notices"
+    }
+  ],
+  "mutation_targets": [
+    "offers-region"
+  ],
+  "states": [
+    {
+      "label": "accounts",
+      "clean_state": "state_0000",
+      "seeded_state": "state_0000",
+      "expected_route": "/accounts",
+      "expected_canonical_state": "FP-S001",
+      "dom_differences": [
+        {
+          "path": "testid:offers-region",
+          "kind": "attribute",
+          "field": "aria-label",
+          "clean": "Offers",
+          "seeded": "Security notices"
+        }
+      ],
+      "ax_replacements": [
+        {
+          "clean": "  - region \"Offers\":",
+          "seeded": "  - region \"Security notices\":"
+        }
+      ]
+    }
+  ],
+  "transition": null,
+  "draft_review": {
+    "status": "review-pending",
+    "derived_from": {
+      "authoritative_profile": "finance-portal-fp-sem-022",
+      "clean_run": ".validation-artifacts\\pytest\\test_fp_sem_022_only_seeded_re0\\clean",
+      "clean_state": "state_0000"
+    },
+    "seeded_artifact_consulted": false,
+    "ax_review_required": true,
+    "unsupported_effects": [],
+    "expected_changes_derived_before_seeded_comparison": true,
+    "unresolved_expectations": [],
+    "manual_decisions": [
+      "Exact AX replacements were derived from clean AX and authoritative effect semantics."
+    ]
+  }
+}

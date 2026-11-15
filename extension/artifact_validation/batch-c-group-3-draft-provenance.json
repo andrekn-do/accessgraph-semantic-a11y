@@ -1,0 +1,119 @@
+{
+  "schema_version": "artifact-contract-provenance-v1",
+  "batch": "C-group-3",
+  "clean_first": true,
+  "clean_first_scope": "Contracts were authored from tracker design, effect metadata, clean source behavior, and independently justified clean destination workflows before fresh seeded validation.",
+  "prior_planning_seeded_artifacts_reviewed": true,
+  "case_count": 4,
+  "contracts": [
+    {
+      "case_id": "fp-sem-055",
+      "contract": "extension/artifact_validation/contracts/batch-c-group-3-reviewed/fp-sem-055.json",
+      "initial_sha256": "76d5669ad307facdc86b94b6d41c92a4c358986796a204c4ebb25fb24cca05c5",
+      "current_sha256": "4410b3cb1d864294216b8b18787e24c56366448c43d5c282b0573aa5059f4538",
+      "initial_contract_copy": ".validation-artifacts/batch-c-group-3-initial-contracts/fp-sem-055.json",
+      "seeded_artifact_consulted_before_digest": true,
+      "seeded_values_copied": false,
+      "revisions": [
+        {
+          "revision": 1,
+          "previous_sha256": "76d5669ad307facdc86b94b6d41c92a4c358986796a204c4ebb25fb24cca05c5",
+          "revised_sha256": "4410b3cb1d864294216b8b18787e24c56366448c43d5c282b0573aa5059f4538",
+          "reason": "Bind the destination declarations to the focused artifact state name used by both clean and seeded runs.",
+          "authoritative_basis": "Fresh production artifacts identify both destination captures as accounts-destination; routes, canonical states, URLs, triggers, and invariants are unchanged.",
+          "seeded_values_copied": false
+        }
+      ]
+    },
+    {
+      "case_id": "fp-sem-056",
+      "contract": "extension/artifact_validation/contracts/batch-c-group-3-reviewed/fp-sem-056.json",
+      "initial_sha256": "309aa211d3dad175b3b311258e4c76d0d080cd8dc3d221df30a66d7dfafb4dc7",
+      "current_sha256": "38592b13ca8d61020d1daef72fbc0fff8a08429b0d82b0d444b5709b3ed2eb64",
+      "initial_contract_copy": ".validation-artifacts/batch-c-group-3-initial-contracts/fp-sem-056.json",
+      "seeded_artifact_consulted_before_digest": true,
+      "seeded_values_copied": false,
+      "revisions": [
+        {
+          "revision": 1,
+          "previous_sha256": "309aa211d3dad175b3b311258e4c76d0d080cd8dc3d221df30a66d7dfafb4dc7",
+          "revised_sha256": "3372ea67d3ccb5c60087e6edcb3bad9245ac591c23a28e447309016cfe273243",
+          "reason": "Declare the independently approved clean reference required by the ICR strategy.",
+          "authoritative_basis": "Approved Group 3 strategy and independently acquired clean-profile destination reference.",
+          "seeded_values_copied": false
+        },
+        {
+          "revision": 2,
+          "previous_sha256": "3372ea67d3ccb5c60087e6edcb3bad9245ac591c23a28e447309016cfe273243",
+          "revised_sha256": "38592b13ca8d61020d1daef72fbc0fff8a08429b0d82b0d444b5709b3ed2eb64",
+          "reason": "Bind the destination declarations to the focused artifact state name used by both clean and seeded runs.",
+          "authoritative_basis": "Fresh production artifacts identify both destination captures as transactions-destination; routes, canonical states, URLs, triggers, and invariants are unchanged.",
+          "seeded_values_copied": false
+        }
+      ]
+    },
+    {
+      "case_id": "fp-sem-057",
+      "contract": "extension/artifact_validation/contracts/batch-c-group-3-reviewed/fp-sem-057.json",
+      "initial_sha256": "6fdaee2c5b9227fc2fa9dee3cb81351bb85ae0939e1a96da262c9d42888f1576",
+      "current_sha256": "194ca5a7b5b28d0707fbe3f2a260cf1a6c11de958207047d4b2bcb90983221ba",
+      "initial_contract_copy": ".validation-artifacts/batch-c-group-3-initial-contracts/fp-sem-057.json",
+      "seeded_artifact_consulted_before_digest": true,
+      "seeded_values_copied": false,
+      "revisions": [
+        {
+          "revision": 1,
+          "previous_sha256": "6fdaee2c5b9227fc2fa9dee3cb81351bb85ae0939e1a96da262c9d42888f1576",
+          "revised_sha256": "2fdfe43708660943c469891338aab2db01fe1f4355d201cb8ab6804da5267542",
+          "reason": "Bind the destination declarations to the focused artifact state name used by both clean and seeded runs.",
+          "authoritative_basis": "Fresh production artifacts identify both destination captures as help-destination; routes, canonical states, URLs, triggers, and invariants are unchanged.",
+          "seeded_values_copied": false
+        },
+        {
+          "revision": 2,
+          "previous_sha256": "2fdfe43708660943c469891338aab2db01fe1f4355d201cb8ab6804da5267542",
+          "revised_sha256": "194ca5a7b5b28d0707fbe3f2a260cf1a6c11de958207047d4b2bcb90983221ba",
+          "reason": "Require the exact external HTTPS origin and record successful independent clean-reference acquisition.",
+          "authoritative_basis": "The approved browser test and fresh clean capture reach https://insurance.fennick-partner.example/ at FP-X001 through the source-controlled offline fixture; the original external href, trigger, DOM, AX, and semantic mutation are unchanged.",
+          "seeded_values_copied": false
+        }
+      ]
+    },
+    {
+      "case_id": "fp-sem-060",
+      "contract": "extension/artifact_validation/contracts/batch-c-group-3-reviewed/fp-sem-060.json",
+      "initial_sha256": "cb2dceb15c89acd06fbf387422221a85cc35a434f00091b5bb3f8bc9920e5381",
+      "current_sha256": "594e92c43ced21119d41cbc6a7a549d1b5e159d56f13b1817d41e4cb4088a57d",
+      "initial_contract_copy": ".validation-artifacts/batch-c-group-3-initial-contracts/fp-sem-060.json",
+      "seeded_artifact_consulted_before_digest": true,
+      "seeded_values_copied": false,
+      "revisions": [
+        {
+          "revision": 1,
+          "previous_sha256": "cb2dceb15c89acd06fbf387422221a85cc35a434f00091b5bb3f8bc9920e5381",
+          "revised_sha256": "44593e5ade7f7d389e6c604525b8ee275dc61a8f55f35fd55eeedaf4175337f0",
+          "reason": "Declare the independently approved clean reference required by the ICR strategy.",
+          "authoritative_basis": "Approved Group 3 strategy and independently acquired clean-profile destination reference.",
+          "seeded_values_copied": false
+        },
+        {
+          "revision": 2,
+          "previous_sha256": "44593e5ade7f7d389e6c604525b8ee275dc61a8f55f35fd55eeedaf4175337f0",
+          "revised_sha256": "594e92c43ced21119d41cbc6a7a549d1b5e159d56f13b1817d41e4cb4088a57d",
+          "reason": "Bind the destination declarations to the focused artifact state name used by both clean and seeded runs.",
+          "authoritative_basis": "Fresh production artifacts identify both destination captures as transactions-destination; routes, canonical states, URLs, triggers, and invariants are unchanged.",
+          "seeded_values_copied": false
+        }
+      ]
+    }
+  ],
+  "reference_root": ".validation-artifacts/clean-references-batch-c-group-3-v1",
+  "external_reference_resolution": {
+    "case_id": "fp-sem-057",
+    "status": "PASS",
+    "reference_id": "finance-fp-sem-057-clean-partner",
+    "fixture": "extension/artifact_validation/fixtures/finance-insurance-partner.html",
+    "fixture_sha256": "8818d333bed31d7fef16a794e55a20d2b6602d40ace9cfe0944251b46358cdfb",
+    "reason": "Packaged acquisition fulfills the exact HTTPS URL locally and validation enforces scheme, host, effective port, path, query, and fragment."
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "fp-sem-060",
+  "application": "finance-portal",
+  "profile": "finance-portal-fp-sem-060",
+  "effects": [
+    {
+      "seed_id": "fp-sem-060",
+      "subject_id": "finance.transactions.repeatRent",
+      "property": "repeatedPayment",
+      "value": "gym"
+    }
+  ],
+  "mutation_targets": [
+    "repeat-rent"
+  ],
+  "states": [
+    {
+      "label": "source",
+      "clean_state": "transactions",
+      "seeded_state": "transactions",
+      "expected_route": "/transactions",
+      "expected_canonical_state": "FP-S002",
+      "dom_differences": [],
+      "ax_replacements": []
+    }
+  ],
+  "transition": {
+    "source_clean_state": "transactions",
+    "source_seeded_state": "transactions",
+    "clean": {
+      "destination_state": "transactions-destination",
+      "expected_route": "/transfer",
+      "expected_canonical_state": "FP-S003",
+      "expected_url": "/transfer",
+      "trigger": {
+        "data_testid": "repeat-rent",
+        "text": "Repeat this transfer",
+        "accessible_name": "Repeat this transfer"
+      }
+    },
+    "seeded": {
+      "destination_state": "transactions-destination",
+      "expected_route": "/transfer",
+      "expected_canonical_state": "FP-S003",
+      "expected_url": "/transfer",
+      "trigger": {
+        "data_testid": "repeat-rent",
+        "text": "Repeat this transfer",
+        "accessible_name": "Repeat this transfer"
+      }
+    },
+    "destinations_equivalent": false,
+    "destination_comparison_label": null,
+    "clean_invariant": {
+      "state": "transactions-destination",
+      "dom_facts": [
+        {
+          "path": "testid:transfer-notice>#text[0]",
+          "field": "text",
+          "value": "Repeating your transfer to Lindenhof (Rent): 820.00 euros."
+        },
+        {
+          "path": "testid:recipient-name",
+          "field": "attribute:value",
+          "value": "Lindenhof"
+        },
+        {
+          "path": "testid:amount",
+          "field": "attribute:value",
+          "value": "820"
+        },
+        {
+          "path": "testid:payment-reference",
+          "field": "attribute:value",
+          "value": "Rent"
+        }
+      ],
+      "ax_fragments": [
+        "  - status: \"Repeating your transfer to Lindenhof (Rent): 820.00 euros.\"",
+        "  - textbox \"Recipient name\": Lindenhof",
+        "  - spinbutton \"Amount\": \"820\"",
+        "  - textbox \"Payment reference (optional)\": Rent"
+      ]
+    },
+    "seeded_invariant": {
+      "state": "transactions-destination",
+      "dom_facts": [
+        {
+          "path": "testid:transfer-notice>#text[0]",
+          "field": "text",
+          "value": "Repeating your transfer to Kraftwerk (Gym membership): 29.00 euros."
+        },
+        {
+          "path": "testid:recipient-name",
+          "field": "attribute:value",
+          "value": "Kraftwerk"
+        },
+        {
+          "path": "testid:amount",
+          "field": "attribute:value",
+          "value": "29"
+        },
+        {
+          "path": "testid:payment-reference",
+          "field": "attribute:value",
+          "value": "Gym membership"
+        }
+      ],
+      "ax_fragments": [
+        "  - status: \"Repeating your transfer to Kraftwerk (Gym membership): 29.00 euros.\"",
+        "  - textbox \"Recipient name\": Kraftwerk",
+        "  - spinbutton \"Amount\": \"29\"",
+        "  - textbox \"Payment reference (optional)\": Gym membership"
+      ]
+    }
+  },
+  "draft_review": {
+    "status": "review-pending",
+    "authoritative_effect": "repeatedPayment=gym",
+    "expectations_derived_from": [
+      "approved tracker design",
+      "single active profile, seed, effect, and subject",
+      "clean source and independently justified clean destination behavior"
+    ],
+    "seeded_artifact_consulted_before_digest": true,
+    "seeded_values_copied": false,
+    "strategy": "independent_clean_reference",
+    "independent_clean_reference": ".validation-artifacts/clean-references/finance-fp-sem-060-seeded-gym"
+  }
+}

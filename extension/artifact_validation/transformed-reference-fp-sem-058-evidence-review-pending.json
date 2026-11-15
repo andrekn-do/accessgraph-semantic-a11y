@@ -1,0 +1,218 @@
+{
+  "schema_version": "transformed-clean-reference-case-evidence-packet-v1",
+  "prepared_date": "2026-11-13",
+  "case_id": "fp-sem-058",
+  "application": "finance-portal",
+  "review_status": "pending-independent-review",
+  "review_marker": "ACCESSGRAPH_EXTENSION_FP_SEM_058_EVIDENCE_PACKET_READY",
+  "formal_authorization_established": false,
+  "approval_record": null,
+  "production_activation": false,
+  "infrastructure_review": {
+    "marker": "ACCESSGRAPH_EXTENSION_OUTPUT_ROLE_INDEPENDENT_REVIEW_READY",
+    "verdict": "PASS_WITH_NOTES",
+    "scope": "Generic exact-context AX replacement, output-role interpretation, hidden-target rejection, and DOM-to-AX correspondence guards."
+  },
+  "authoritative_case_semantics": {
+    "taxonomy": "button-label-mismatch",
+    "route": "/profile",
+    "canonical_state": "FP-S007",
+    "profile": "finance-portal-fp-sem-058",
+    "seed_id": "fp-sem-058",
+    "subject_id": "finance.profile.sendCodeSms",
+    "effect": {
+      "property": "deliveryChannel",
+      "value": "email"
+    },
+    "control": {
+      "data_testid": "send-code-sms",
+      "text": "Send code by SMS",
+      "accessible_name": "Send code by SMS"
+    },
+    "result_target": {
+      "data_testid": "code-status",
+      "role": "status"
+    },
+    "expected_incorrect_result": "Code sent to your email address.",
+    "source_files": [
+      {
+        "path": "extension/benchmarks/case-tracker-extension.csv",
+        "sha256": "4b7b61acb90e310d94783d118e1b9c4cadd492c8db5939f4dfcb5fe4fe4013fd"
+      },
+      {
+        "path": "extension/apps/finance-portal/src/benchmark/effects.js",
+        "sha256": "c636dc1116d52eaf69f4bc15f389fd16c3882fb9a3fe35e564ba8d9572be1709"
+      },
+      {
+        "path": "extension/apps/finance-portal/src/benchmark/subjects.js",
+        "sha256": "cb095c746311da6afcd2d9d1cf409c20e1de37d347f804f7879d2190af39574e"
+      },
+      {
+        "path": "extension/apps/finance-portal/src/benchmark/profiles.js",
+        "sha256": "47f1e8e28a4b7c751735d249e4f3fa15fe0e323d094d73eae866b8cd57e2466b"
+      },
+      {
+        "path": "extension/apps/finance-portal/src/components/ProfilePage.jsx",
+        "sha256": "5c0bd5d4fbe01a4bd7bea6fc2c5599dfcda6021f845ac57725b7918a844f8752"
+      },
+      {
+        "path": "extension/artifact_validation/contracts/batch-c-group-5-review-pending/fp-sem-058.json",
+        "sha256": "def8a7190c4acea08bf8bd55f71e6a1c79697afd250c0fbe09677d2d0da1b20d"
+      }
+    ],
+    "expectation_origin": "The email text is defined by ProfilePage.jsx and selected by the generic deliveryChannel=email effect. It was pinned before the seeded destination comparison and was not copied from seeded DOM or AX evidence."
+  },
+  "review_pending_requirements": {
+    "path": "extension/artifact_validation/transformed-reference-fp-sem-058-requirements-review-pending.json",
+    "sha256": "fc44618eeb48dbf6bbec3b059c0718f063e8105690c26a8f886281b0d33c4c45",
+    "review_status": "review-pending",
+    "transformation_id": "proposal-fp-sem-058-email-status",
+    "recipe_sha256": "551934d058ec061f5c1762c0ae63463454fa5b3e9c6b10cca1fed95ec5c4180a",
+    "production_loader_behavior": "Rejected until the requirements status and a separate digest-bound approval record complete independent review."
+  },
+  "archived_clean_source": {
+    "original_path": ".validation-artifacts/transformed-proposals/clean-references-v2/fp-sem-058-empty-status",
+    "packaged_path": "extension/artifact_validation/review-evidence/fp-sem-058/clean-references-v2/fp-sem-058-empty-status",
+    "source_recipe": {
+      "path": "extension/artifact_validation/transformed-reference-proposals-four-cases-clean-recipes.json",
+      "sha256": "9fa6c25f647cfc0ec4add1781facf8bb110778e5652d7dcd9401698b78730f9b"
+    },
+    "tree_sha256": "20488ffb48207f0115c9515d3701e5e886b53361f6e9c25dd2a802921ca5e24b",
+    "file_count": 14,
+    "size_bytes": 790672,
+    "byte_for_byte_copy_verified": true,
+    "reference_capture_sha256": "529472cf4d3c65527175751378ad89c57780ea7e2151c8d501b6e804b5c03887",
+    "destination_dom_file_sha256": "b112f4de840ad50dc5a333fda568096198f8f569d81cae9c7b1caeac198b7605",
+    "destination_ax_file_sha256": "70e2ba5ba3e23d3c703453104189434d7960143e2c30fc0e4d371d9a72df18a0",
+    "graph_sha256": "20c9e1bba07928a6c806e8246003bab3292f97f61d0d37f52b051923e0f27766",
+    "transitions_sha256": "d13ab2caf4ad649cc20ac665ddfd6fbac891facfc9cf3f672f32c7d4bc807175",
+    "destination_metadata_sha256": "ffad147b2e3073a439eaed4c6d6fe548e5efa38e43bbbe6f89338c190f8ecde7",
+    "profile": "finance-portal-clean",
+    "seeded_mutations_activated": false,
+    "source": {
+      "focused_state": "profile-empty-status-source",
+      "route": "/profile",
+      "canonical_state": "FP-S007"
+    },
+    "trigger": {
+      "data_testid": "nav-profile",
+      "text": "Profile",
+      "action_text": "activate current Profile navigation"
+    },
+    "destination": {
+      "focused_state": "profile-empty-status",
+      "route": "/profile",
+      "canonical_state": "FP-S007",
+      "url": "/profile"
+    }
+  },
+  "dom_to_ax_correspondence": {
+    "dom_target": "testid:code-status",
+    "target_initially_empty": true,
+    "target_exclusion_signals_present": false,
+    "globally_unique_dom_region": "Two-step verification",
+    "globally_unique_ax_region": "Two-step verification",
+    "semantic_dom_statuses_in_region": 1,
+    "ax_statuses_in_complete_region_subtree": 1,
+    "empty_ax_statuses_across_page": 4,
+    "total_ax_statuses_across_page": 5,
+    "context_line_count": 9,
+    "exact_context_occurrences": 1,
+    "unsupported_role_or_visibility_ambiguity": false
+  },
+  "proposed_transformation": {
+    "dom": {
+      "operation": "insert_text",
+      "target_path": "testid:code-status",
+      "before": null,
+      "after": "Code sent to your email address."
+    },
+    "accessibility": {
+      "operation": "replace_line_in_context",
+      "changed_line_before": "    - status",
+      "changed_line_after": "    - status: Code sent to your email address.",
+      "context_line_count": 9,
+      "changed_line_count": 1,
+      "line_number_dependency": false
+    }
+  },
+  "expected_derived_evidence": {
+    "normalized_dom_content_sha256": "aaac440ae71c3d66f648b27cbe4bc8ebab72121693b931d1c04be7f50d79d16d",
+    "raw_ax_text_sha256": "ca71a05b76cfd303ff905b5fad60f5b7e147282240fa4be31a7973f578de599c",
+    "canonical_ax_artifact_sha256": "9d807aec3b5f0489af42146dbfbfc105300554f3fe610953281432289aeb1fa8",
+    "transformed_reference_digest": "901e539b5b4db21e83e4b0a2e57a397ae64f96cf8831453512c9875998b582bf",
+    "digest_representation_note": "The normalized DOM digest is computed before Windows file newline translation. The raw AX digest covers only the raw AX string. The canonical AX digest covers the complete JSON object using sorted compact JSON."
+  },
+  "mechanical_preview": {
+    "status": "PASS",
+    "authorization_status": "test-only disposable envelope around the exact review-pending authorization",
+    "approval": null,
+    "path": "extension/artifact_validation/review-evidence/fp-sem-058/derived-preview/fp-sem-058-email-status",
+    "tree_sha256": "3c518fbe9d5de59a1c2308412b3ff699583b982d08ef60111da9d7fda54eacb2",
+    "file_count": 17,
+    "size_bytes": 802191,
+    "authorization_effect": "none"
+  },
+  "seeded_observation": {
+    "consulted_after_expectations_pinned": true,
+    "path": "extension/artifact_validation/review-evidence/fp-sem-058/seeded-observation/fp-sem-058-seeded",
+    "tree_sha256": "502cdb534e15186bb5b96f14e0c9c8c7f0ec4f32f5858dd907e816020541a034",
+    "file_count": 13,
+    "size_bytes": 797086,
+    "run_metadata_sha256": "dbacfdbdf2b87cad1c8d5bb2aae0ebb6eb37aa57924691f698201c2df513e1a8",
+    "graph_sha256": "e6164b3126d35989610c0258cd9aeaa885d1818ce400ac35bb5522ac579a6371",
+    "transitions_sha256": "70ceab944d609a92befbeaf04d9b81e672dc4880f9761a940dd5bc257359bcab",
+    "destination_metadata_sha256": "c434a4235368fe62f5b521883b5b52a0b37a2dd67dd5d798abf9efb29283488a",
+    "profile": "finance-portal-fp-sem-058",
+    "source": {
+      "focused_state": "profile",
+      "route": "/profile",
+      "canonical_state": "FP-S007"
+    },
+    "trigger": {
+      "data_testid": "send-code-sms",
+      "text": "Send code by SMS",
+      "accessible_name": "Send code by SMS",
+      "action_text": "activate Send code by SMS"
+    },
+    "destination": {
+      "focused_state": "profile-destination",
+      "route": "/profile",
+      "canonical_state": "FP-S007",
+      "url": "/profile"
+    }
+  },
+  "seeded_versus_derived_comparison": {
+    "parsed_complete_dom_equal": true,
+    "canonical_ax_artifact_equal": true,
+    "raw_ax_text_equal": true,
+    "unrelated_semantic_dom_differences": 0,
+    "unrelated_ax_differences": 0,
+    "dom_bytes_equal": false,
+    "dom_byte_difference_explanation": "The transformer serializes the complete parsed DOM, omitting the doctype and normalizing attribute order. Parsing both complete DOM artifacts and comparing every element, attribute, and non-whitespace text node yields equality.",
+    "seeded_dom_semantic_sha256": "b77839a79a224571859e7a5fd123a9693388f08183d660f2f29f04116846e6f4",
+    "derived_dom_semantic_sha256": "b77839a79a224571859e7a5fd123a9693388f08183d660f2f29f04116846e6f4",
+    "seeded_raw_ax_text_sha256": "ca71a05b76cfd303ff905b5fad60f5b7e147282240fa4be31a7973f578de599c",
+    "derived_raw_ax_text_sha256": "ca71a05b76cfd303ff905b5fad60f5b7e147282240fa4be31a7973f578de599c",
+    "seeded_canonical_ax_artifact_sha256": "9d807aec3b5f0489af42146dbfbfc105300554f3fe610953281432289aeb1fa8",
+    "derived_canonical_ax_artifact_sha256": "9d807aec3b5f0489af42146dbfbfc105300554f3fe610953281432289aeb1fa8"
+  },
+  "known_limitations": [
+    "The AX artifact format has no stable node selectors; correspondence is established by the reviewed unique region, unique semantic DOM status, unique AX status, and exact nine-line context.",
+    "External stylesheet computation is outside the offline validator. The archived Chromium AX snapshot exposes the unique status and the DOM has no supported exclusion marker, so this does not create ambiguity for the captured case.",
+    "The derived DOM is a normalized parser serialization rather than byte-identical browser outerHTML; complete parsed DOM equivalence is recorded separately.",
+    "The mechanical preview is generated by Codex under a disposable test-only envelope and is evidence for review, not independent authorization."
+  ],
+  "production_policy": {
+    "case_status": "INSUFFICIENT_EVIDENCE",
+    "active_contract_changed": false,
+    "active_manifest_changed": false,
+    "recognized_approval_created": false,
+    "expected_aggregate": {
+      "PASS": 116,
+      "FAIL": 0,
+      "INSUFFICIENT_EVIDENCE": 5
+    }
+  },
+  "review_request": "Independently verify the pinned clean source, authoritative email consequence, bounded DOM-to-AX correspondence, exact recipe, seeded comparison, and digest representations before any human authorization is recorded."
+}

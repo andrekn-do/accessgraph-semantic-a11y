@@ -1,0 +1,107 @@
+{
+  "schema_version": "artifact-graph-reference-backfill-v1",
+  "cases": [
+    {
+      "case_id": "cp-sem-014",
+      "destination_references": {
+        "clean": "course-newest-first",
+        "seeded": "course-newest-label-rating-order"
+      },
+      "status": "INSUFFICIENT_EVIDENCE",
+      "reason": "No ordinary clean interaction produces rating order while retaining the Newest first result summary."
+    },
+    {
+      "case_id": "fp-sem-028",
+      "destination_references": {
+        "clean": "finance-page-3",
+        "seeded": "finance-page-2"
+      }
+    },
+    {
+      "case_id": "cp-sem-061",
+      "destination_references": {
+        "clean": "course-cp-sem-061-clean-statistics",
+        "seeded": "course-cp-sem-061-seeded-visual-design"
+      }
+    },
+    {
+      "case_id": "fp-sem-027",
+      "destination_references": {
+        "clean": "finance-fp-sem-027-clean-accounts",
+        "seeded": "finance-fp-sem-027-seeded-statements"
+      }
+    },
+    {
+      "case_id": "cp-sem-065",
+      "destination_references": {
+        "clean": "course-cp-sem-065-clean-catalog",
+        "seeded": "course-cp-sem-065-seeded-help"
+      }
+    },
+    {
+      "case_id": "fp-sem-030",
+      "destination_references": {
+        "clean": "finance-amount-60",
+        "seeded": "finance-amount-40"
+      }
+    },
+    {
+      "case_id": "cp-sem-039",
+      "destination_references": {
+        "clean": "course-leave-cancelled",
+        "seeded": "course-leave-confirmed"
+      }
+    }
+  ],
+  "excluded": {
+    "case_id": "fp-sem-029",
+    "status": "INSUFFICIENT_EVIDENCE",
+    "reason": "The ordinary clean UI cannot reproduce the seeded cancelled-card and replacement-order destination."
+  },
+  "reference_root": ".validation-artifacts/clean-references-legacy-backfill-v1",
+  "reused_references": [
+    "finance-amount-40",
+    "course-leave-confirmed"
+  ],
+  "fresh_active_references": [
+    "course-newest-first",
+    "finance-page-3",
+    "finance-page-2",
+    "course-cp-sem-061-clean-statistics",
+    "course-cp-sem-061-seeded-visual-design",
+    "finance-fp-sem-027-clean-accounts",
+    "finance-fp-sem-027-seeded-statements",
+    "course-cp-sem-065-clean-catalog",
+    "course-cp-sem-065-seeded-help",
+    "finance-amount-60",
+    "course-leave-cancelled"
+  ],
+  "rejected_nonexact_evidence": [
+    {
+      "reference_id": "course-highest-rated",
+      "retained_at": ".validation-artifacts/legacy-backfill-rejected/course-highest-rated-nonexact",
+      "reason": "The clean Highest rated action changes the result summary, unlike the seeded Newest first action."
+    }
+  ],
+  "results": {
+    "cp-sem-014": "INSUFFICIENT_EVIDENCE",
+    "fp-sem-028": "PASS",
+    "cp-sem-061": "PASS",
+    "fp-sem-027": "PASS",
+    "cp-sem-065": "PASS",
+    "fp-sem-030": "PASS",
+    "cp-sem-039": "PASS",
+    "fp-sem-029": "INSUFFICIENT_EVIDENCE"
+  },
+  "recipe_file": "extension/artifact_validation/legacy-graph-reference-recipes.json",
+  "manifest": "extension/artifact_validation/legacy-graph-backfill-manifest.json",
+  "expected_cohort": "extension/artifact_validation/cohorts/legacy-graph-backfill.json",
+  "graph_requirements": "extension/artifact_validation/legacy-graph-backfill-requirements.json",
+  "executable_case_count": 6,
+  "non_executable_insufficient_evidence": [
+    {
+      "case_id": "cp-sem-014",
+      "reason": "The approved contract declares a historical seeded-side reference while exact policy requires a second seeded-side recipe; the frozen recipe schema permits only one recipe per case-side."
+    }
+  ]
+}

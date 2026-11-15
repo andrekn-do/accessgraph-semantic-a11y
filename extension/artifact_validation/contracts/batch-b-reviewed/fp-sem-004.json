@@ -1,0 +1,53 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "fp-sem-004",
+  "application": "finance-portal",
+  "profile": "finance-portal-fp-sem-004",
+  "effects": [
+    {
+      "seed_id": "fp-sem-004",
+      "subject_id": "finance.statements.savingsFebruaryOut",
+      "property": "headerIds",
+      "value": "h-savings h-jan h-feb-out"
+    }
+  ],
+  "mutation_targets": [
+    "summary-savings-feb-out"
+  ],
+  "states": [
+    {
+      "label": "statements",
+      "clean_state": "state_0000",
+      "seeded_state": "state_0000",
+      "expected_route": "/statements",
+      "expected_canonical_state": "FP-S006",
+      "dom_differences": [
+        {
+          "path": "testid:summary-savings-feb-out",
+          "kind": "attribute",
+          "field": "headers",
+          "clean": "h-savings h-feb h-feb-out",
+          "seeded": "h-savings h-jan h-feb-out"
+        }
+      ],
+      "ax_replacements": []
+    }
+  ],
+  "transition": null,
+  "draft_review": {
+    "status": "review-pending",
+    "derived_from": {
+      "authoritative_profile": "finance-portal-fp-sem-004",
+      "clean_run": ".validation-artifacts\\pytest\\test_fp_sem_004_only_seeded_he0\\clean",
+      "clean_state": "state_0000"
+    },
+    "seeded_artifact_consulted": false,
+    "ax_review_required": false,
+    "unsupported_effects": [],
+    "expected_changes_derived_before_seeded_comparison": true,
+    "unresolved_expectations": [],
+    "manual_decisions": [
+      "Expected transformations were derived from the authoritative seed/effect, runtime consumer, focused test design, and clean DOM/AX evidence before seeded comparison."
+    ]
+  }
+}

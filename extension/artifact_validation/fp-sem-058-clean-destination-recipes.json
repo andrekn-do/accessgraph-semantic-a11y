@@ -1,0 +1,77 @@
+{
+  "schema_version": "clean-graph-reference-recipes-v1",
+  "description": "Production catalog recipe for the independently captured fp-sem-058 clean SMS destination; semantic capture instructions and invariants are unchanged.",
+  "recipes": [
+    {
+      "reference_id": "proposal-fp-sem-058-sms-confirmation",
+      "case_id": "fp-sem-058",
+      "application": "finance-portal",
+      "clean_profile": "finance-portal-clean",
+      "contract": "contracts/batch-c-group-5-review-pending/fp-sem-058.json",
+      "contract_invariant": "clean",
+      "requires_contract_declaration": false,
+      "source_invariant": {
+        "dom_facts": [
+          {
+            "path": "testid:route-profile>div[0]>h1[0]>#text[0]",
+            "field": "text",
+            "value": "Profile and settings"
+          }
+        ],
+        "ax_fragments": [
+          "  - heading \"Profile and settings\" [level=1]"
+        ]
+      },
+      "reference_invariant": {
+        "dom_facts": [
+          {
+            "path": "testid:code-status>#text[0]",
+            "field": "text",
+            "value": "Code sent by SMS to the phone ending 21."
+          }
+        ],
+        "ax_fragments": [
+          "    - status: Code sent by SMS to the phone ending 21."
+        ]
+      },
+      "contract_binding": {
+        "dom_fact_paths": [
+          "testid:code-status>#text[0]"
+        ],
+        "ax_fragments": [
+          "    - status: Code sent by SMS to the phone ending 21."
+        ]
+      },
+      "output_subdir": "proposal-fp-sem-058-sms-confirmation",
+      "source": {
+        "runner_state": "profile",
+        "focused_state": "profile-sms-source",
+        "route": "/profile",
+        "canonical_state": "FP-S007",
+        "h1": "Profile and settings",
+        "url": "/profile",
+        "action_path": [
+          "open profile"
+        ]
+      },
+      "trigger": {
+        "data_testid": "send-code-sms",
+        "text": "Send code by SMS",
+        "action_text": "activate Send code by SMS"
+      },
+      "destination": {
+        "focused_state": "profile-sms-confirmation",
+        "route": "/profile",
+        "canonical_state": "FP-S007",
+        "h1": "Profile and settings",
+        "url": "/profile",
+        "dom_assertions": [
+          {
+            "selector": "[data-testid=\"code-status\"]",
+            "text": "Code sent by SMS to the phone ending 21."
+          }
+        ]
+      }
+    }
+  ]
+}

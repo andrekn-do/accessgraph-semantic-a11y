@@ -1,0 +1,53 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "cp-sem-055",
+  "application": "course-portal",
+  "profile": "course-portal-cp-sem-055",
+  "effects": [
+    {
+      "seed_id": "cp-sem-055",
+      "subject_id": "course.lesson.outline",
+      "property": "selectedLesson",
+      "value": 3
+    }
+  ],
+  "mutation_targets": [
+    "course-outline-tree"
+  ],
+  "states": [
+    {
+      "label": "source",
+      "clean_state": "lesson-1",
+      "seeded_state": "lesson-1",
+      "expected_route": "/course/data-analysis/lesson-1",
+      "expected_canonical_state": "CP-S004",
+      "dom_differences": [
+        {
+          "path": "testid:outline-item-1",
+          "kind": "attribute",
+          "field": "aria-selected",
+          "clean": "true",
+          "seeded": "false"
+        },
+        {
+          "path": "testid:outline-item-3",
+          "kind": "attribute",
+          "field": "aria-selected",
+          "clean": "false",
+          "seeded": "true"
+        }
+      ],
+      "ax_replacements": [
+        {
+          "clean": "      - 'treeitem \"Lesson 1: Reading bar charts\" [selected]'",
+          "seeded": "      - 'treeitem \"Lesson 1: Reading bar charts\"'"
+        },
+        {
+          "clean": "      - 'treeitem \"Lesson 3: Building charts\"'",
+          "seeded": "      - 'treeitem \"Lesson 3: Building charts\" [selected]'"
+        }
+      ]
+    }
+  ],
+  "transition": null
+}

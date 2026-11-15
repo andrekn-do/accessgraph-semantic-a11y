@@ -1,0 +1,6 @@
+{
+  "schema_version": "artifact-contract-inventory-v1",
+  "description": "No implemented extension case remains uncontracted after partial Batch C Group 5 promotion; six insufficient-evidence contracts remain review-pending.",
+  "summary": {"case_count": 0, "completed_contract_count": 115, "authored_contract_count": 121, "reviewed_contract_count": 115, "review_pending_contract_count": 6, "by_application": {}, "by_taxonomy": {}, "by_graph_dependency": {}, "by_draft_classification": {}},
+  "cases": []
+}

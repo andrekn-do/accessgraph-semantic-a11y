@@ -1,0 +1,31 @@
+{
+  "schema_version": "artifact-contract-review-v1",
+  "cohort": "batch-c-group-1",
+  "verdict": "PASS",
+  "findings": [],
+  "contract_count": 4,
+  "contract_directory": "contracts/batch-c-group-1-reviewed",
+  "manifest": "batch-c-group-1-manifest.json",
+  "expected_cohort": "cohorts/batch-c-group-1.json",
+  "clean_first_provenance": "batch-c-group-1-draft-provenance.json",
+  "review_completed_on": "2026-11-11",
+  "completion_marker": "ACCESSGRAPH_EXTENSION_BATCH_C_GROUP_1_INDEPENDENT_REVIEW_READY",
+  "reviewed_contracts": [
+    {
+      "case_id": "cp-sem-065",
+      "sha256": "6a28878f8f92ec4adb2d7a0dd13b052c5762df53d68d86bd7cbefa5711ac309f"
+    },
+    {
+      "case_id": "fp-sem-030",
+      "sha256": "40e8fa23bbaf6da62c03896d4552af69ed3a5cbee99350319a9dcb4ee933593c"
+    },
+    {
+      "case_id": "cp-sem-039",
+      "sha256": "69be834e47bdc9778be793cb04b23a473e59a264c1e4fc5c1673ff85462a1775"
+    },
+    {
+      "case_id": "fp-sem-029",
+      "sha256": "e92033122f69bec3236dd916a10851324cbdfc10d6ec625334a3ff919f5fda08"
+    }
+  ]
+}

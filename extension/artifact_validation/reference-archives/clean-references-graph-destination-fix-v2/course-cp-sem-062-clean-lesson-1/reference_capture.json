@@ -1,0 +1,25 @@
+{
+  "schema_version": "clean-graph-reference-capture-v1",
+  "reference_id": "course-cp-sem-062-clean-lesson-1",
+  "case_id": "cp-sem-062",
+  "application": "course-portal",
+  "profile": "course-portal-clean",
+  "source": {
+    "focused_state": "course-cp-sem-062-clean-lesson-1-source",
+    "route": "/course/data-analysis/lesson-2",
+    "canonical_state": "CP-S005"
+  },
+  "destination": {
+    "focused_state": "course-cp-sem-062-clean-lesson-1-destination",
+    "route": "/course/data-analysis/lesson-1",
+    "canonical_state": "CP-S004",
+    "url": "/course/data-analysis/lesson-1"
+  },
+  "trigger": {
+    "data_testid": "previous-lesson",
+    "href": "/course/data-analysis/lesson-1",
+    "text": "Previous lesson",
+    "action_text": "activate Previous lesson"
+  },
+  "seeded_mutations_activated": false
+}

@@ -1,0 +1,59 @@
+{
+  "schema_version": "artifact-isolation-manifest-v1",
+  "description": "Authoritative five-case Batch C Group 5 manifest: one reviewed contract and four insufficient-evidence contracts pending further review.",
+  "cases": [
+    {
+      "case_id": "fp-sem-058",
+      "contract": "contracts/batch-c-group-5-review-pending/fp-sem-058.json",
+      "clean_run": "pytest-group5/test_fp_sem_058_only_observed_0/clean",
+      "seeded_run": "pytest-group5/test_fp_sem_058_only_observed_0/seeded",
+      "destination_references": {
+        "clean": "proposal-fp-sem-058-sms-confirmation",
+        "seeded": "proposal-fp-sem-058-email-status"
+      },
+      "transformed_references": {
+        "seeded": "proposal-fp-sem-058-email-status"
+      }
+    },
+    {
+      "case_id": "fp-sem-059",
+      "contract": "contracts/batch-c-group-5-review-pending/fp-sem-059.json",
+      "clean_run": "pytest-group5/test_fp_sem_059_only_observed_0/clean",
+      "seeded_run": "pytest-group5/test_fp_sem_059_only_observed_0/seeded",
+      "destination_references": {
+        "clean": "finance-fp-sem-059-clean-reset",
+        "seeded": "proposal-fp-sem-059-reset-status"
+      },
+      "transformed_references": {
+        "seeded": "proposal-fp-sem-059-reset-status"
+      }
+    },
+    {
+      "case_id": "fp-sem-061",
+      "contract": "contracts/batch-c-group-5-review-pending/fp-sem-061.json",
+      "clean_run": "pytest-group5/test_fp_sem_061_only_observed_0/clean",
+      "seeded_run": "pytest-group5/test_fp_sem_061_only_observed_0/seeded",
+      "destination_references": {
+        "clean": "finance-fp-sem-061-natural-six",
+        "seeded": "finance-fp-sem-061-initialized-older-only"
+      }
+    },
+    {
+      "case_id": "fp-sem-062",
+      "contract": "contracts/batch-c-group-5-reviewed/fp-sem-062.json",
+      "clean_run": "pytest-group5/test_fp_sem_062_only_observed_0/clean",
+      "seeded_run": "pytest-group5/test_fp_sem_062_only_observed_0/seeded",
+      "graph_reference": "finance-fp-sem-062-seeded-close",
+      "destination_references": {
+        "clean": "finance-fp-sem-062-clean-rename",
+        "seeded": "finance-fp-sem-062-seeded-close"
+      }
+    },
+    {
+      "case_id": "fp-sem-063",
+      "contract": "contracts/batch-c-group-5-review-pending/fp-sem-063.json",
+      "clean_run": "pytest-group5/test_fp_sem_063_only_observed_0/clean",
+      "seeded_run": "pytest-group5/test_fp_sem_063_only_observed_0/seeded"
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "fp-sem-020",
+  "application": "finance-portal",
+  "profile": "finance-portal-fp-sem-020",
+  "effects": [
+    {
+      "seed_id": "fp-sem-020",
+      "subject_id": "finance.navigation.primary",
+      "property": "accessibleName",
+      "value": "Account sections"
+    },
+    {
+      "seed_id": "fp-sem-020",
+      "subject_id": "finance.navigation.accountSections",
+      "property": "accessibleName",
+      "value": "Main"
+    }
+  ],
+  "mutation_targets": [
+    "account-sections-navigation",
+    "primary-navigation"
+  ],
+  "states": [
+    {
+      "label": "accounts",
+      "clean_state": "state_0000",
+      "seeded_state": "state_0000",
+      "expected_route": "/accounts",
+      "expected_canonical_state": "FP-S001",
+      "dom_differences": [
+        {
+          "path": "testid:primary-navigation",
+          "kind": "attribute",
+          "field": "aria-label",
+          "clean": "Main",
+          "seeded": "Account sections"
+        },
+        {
+          "path": "testid:account-sections-navigation",
+          "kind": "attribute",
+          "field": "aria-label",
+          "clean": "Account sections",
+          "seeded": "Main"
+        }
+      ],
+      "ax_replacements": [
+        {
+          "clean": "  - navigation \"Main\":\n    - list:\n      - listitem:\n        - link \"Accounts\":",
+          "seeded": "  - navigation \"Account sections\":\n    - list:\n      - listitem:\n        - link \"Accounts\":"
+        },
+        {
+          "clean": "  - navigation \"Account sections\":\n    - list:\n      - listitem:\n        - link \"Your accounts\":",
+          "seeded": "  - navigation \"Main\":\n    - list:\n      - listitem:\n        - link \"Your accounts\":"
+        }
+      ]
+    }
+  ],
+  "transition": null,
+  "draft_review": {
+    "status": "reviewed",
+    "derived_from": {
+      "authoritative_profile": "finance-portal-fp-sem-020",
+      "clean_run": ".validation-artifacts\\pilot-pytest\\test_fp_sem_020_only_seeded_sw0\\clean",
+      "clean_state": "state_0000"
+    },
+    "seeded_artifact_consulted": false,
+    "ax_review_required": true,
+    "unsupported_effects": [],
+    "expected_changes_derived_before_seeded_comparison": true,
+    "manual_decisions": [
+      "Exact AX replacements derived from clean AX and authoritative effect semantics."
+    ]
+  }
+}

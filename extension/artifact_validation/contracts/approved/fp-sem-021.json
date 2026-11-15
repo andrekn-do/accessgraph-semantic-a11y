@@ -1,0 +1,42 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "fp-sem-021",
+  "application": "finance-portal",
+  "profile": "finance-portal-fp-sem-021",
+  "effects": [
+    {
+      "seed_id": "fp-sem-021",
+      "subject_id": "finance.transactions.main",
+      "property": "accessibleName",
+      "value": "Account settings"
+    }
+  ],
+  "mutation_targets": [
+    "transactions-main"
+  ],
+  "states": [
+    {
+      "label": "source",
+      "clean_state": "transactions",
+      "seeded_state": "transactions",
+      "expected_route": "/transactions",
+      "expected_canonical_state": "FP-S002",
+      "dom_differences": [
+        {
+          "path": "testid:transactions-main",
+          "kind": "attribute",
+          "field": "aria-label",
+          "clean": "Transactions",
+          "seeded": "Account settings"
+        }
+      ],
+      "ax_replacements": [
+        {
+          "clean": "- main \"Transactions\":",
+          "seeded": "- main \"Account settings\":"
+        }
+      ]
+    }
+  ],
+  "transition": null
+}

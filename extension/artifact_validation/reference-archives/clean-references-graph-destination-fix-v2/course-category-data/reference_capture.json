@@ -1,0 +1,25 @@
+{
+  "schema_version": "clean-graph-reference-capture-v1",
+  "reference_id": "course-category-data",
+  "case_id": "cp-sem-064",
+  "application": "course-portal",
+  "profile": "course-portal-clean",
+  "source": {
+    "focused_state": "category-data-reference-source",
+    "route": "/catalog",
+    "canonical_state": "CP-S001"
+  },
+  "destination": {
+    "focused_state": "category-data-reference-destination",
+    "route": "/catalog",
+    "canonical_state": "CP-S001",
+    "url": "/catalog?category=data"
+  },
+  "trigger": {
+    "data_testid": "category-link-data",
+    "text": "Data courses",
+    "action_text": "activate Data courses",
+    "href": "/catalog?category=data"
+  },
+  "seeded_mutations_activated": false
+}

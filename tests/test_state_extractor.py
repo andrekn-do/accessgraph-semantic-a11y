@@ -21,12 +21,22 @@ class FailingAriaLocator:
     raise RuntimeError("ARIA snapshot failed")
 
 
+class FakeInlineStyleGuard:
+  def __init__(self) -> None:
+    self.disposed = False
+
+  async def dispose(self) -> None:
+    self.disposed = True
+
+
 class FakePage:
   def __init__(self, *, fail_full_page: bool = False):
     self.url = "https://example.com/docs"
     self.viewport_size = {"width": 1280, "height": 720}
     self._fail_full_page = fail_full_page
     self.screenshot_calls: list[bool] = []
+    self.inline_style_guard = FakeInlineStyleGuard()
+    self.inline_style_restore_calls = 0
 
   async def content(self) -> str:
     return "<html><body><main>docs</main></body></html>"
@@ -41,7 +51,13 @@ class FakePage:
     size = (1280, 900) if full_page else (1280, 720)
     Image.new("RGB", size, color=(255, 255, 255)).save(path, format="PNG")
 
-  async def evaluate(self, _script: str, args: dict | None = None) -> dict:
+  async def evaluate_handle(self, _script: str) -> FakeInlineStyleGuard:
+    return self.inline_style_guard
+
+  async def evaluate(self, _script: str, args: object | None = None) -> object:
+    if args is self.inline_style_guard:
+      self.inline_style_restore_calls += 1
+      return None
     if args is not None:
       raise TypeError("FakePage does not support evidence extraction")
     return {
@@ -62,7 +78,9 @@ class FakeAriaFailurePage(FakePage):
 
 
 class FakeEvidencePage(FakePage):
-  async def evaluate(self, _script: str, args: dict | None = None) -> dict:
+  async def evaluate(self, _script: str, args: object | None = None) -> object:
+    if args is self.inline_style_guard:
+      return await super().evaluate(_script, args)
     if args is None:
       return await super().evaluate(_script)
     return {
@@ -113,6 +131,8 @@ def test_capture_state_artifacts_falls_back_to_viewport_screenshot(tmp_path):
 
   metadata = json.loads(artifact.metadata_path.read_text(encoding="utf-8"))
   assert page.screenshot_calls == [True, False]
+  assert page.inline_style_restore_calls == 1
+  assert page.inline_style_guard.disposed is True
   assert artifact.screenshot_path.exists()
   assert metadata["screenshot_mode"] == "viewport_fallback"
   assert artifact.html_path.name == "dom.html"

@@ -1,0 +1,5 @@
+{
+  "schema_version": "artifact-isolation-cohort-v1",
+  "description": "Four independently reviewed Batch C Group 1 graph-dependent contracts.",
+  "case_ids": ["cp-sem-065", "fp-sem-030", "cp-sem-039", "fp-sem-029"]
+}

@@ -1,0 +1,24 @@
+{
+  "schema_version": "clean-graph-reference-capture-v1",
+  "reference_id": "course-cp-sem-071-seeded-spanish",
+  "case_id": "cp-sem-071",
+  "application": "course-portal",
+  "profile": "course-portal-clean",
+  "source": {
+    "focused_state": "enroll-language-spanish-source",
+    "route": "/enroll",
+    "canonical_state": "CP-S010"
+  },
+  "destination": {
+    "focused_state": "result",
+    "route": "/enroll",
+    "canonical_state": "CP-S010",
+    "url": "/enroll"
+  },
+  "trigger": {
+    "data_testid": "language-option-es",
+    "text": "Spanish",
+    "action_text": "choose Spanish"
+  },
+  "seeded_mutations_activated": false
+}

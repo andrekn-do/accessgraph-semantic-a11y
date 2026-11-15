@@ -1,0 +1,100 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "cp-sem-014",
+  "application": "course-portal",
+  "profile": "course-portal-cp-sem-014",
+  "effects": [
+    {
+      "seed_id": "cp-sem-014",
+      "subject_id": "course.catalog.sortNewest",
+      "property": "sortKey",
+      "value": "rating"
+    }
+  ],
+  "mutation_targets": [
+    "sort-option-newest"
+  ],
+  "states": [
+    {
+      "label": "source",
+      "clean_state": "catalog-sort-open",
+      "seeded_state": "catalog-sort-open",
+      "expected_route": "/catalog",
+      "expected_canonical_state": "CP-S001",
+      "dom_differences": [],
+      "ax_replacements": []
+    }
+  ],
+  "transition": {
+    "source_clean_state": "catalog-sort-open",
+    "source_seeded_state": "catalog-sort-open",
+    "clean": {
+      "destination_state": "catalog-sorted",
+      "expected_route": "/catalog",
+      "expected_canonical_state": "CP-S001",
+      "trigger": {
+        "data_testid": "sort-option-newest",
+        "text": "Newest first"
+      }
+    },
+    "seeded": {
+      "destination_state": "catalog-sorted",
+      "expected_route": "/catalog",
+      "expected_canonical_state": "CP-S001",
+      "trigger": {
+        "data_testid": "sort-option-newest",
+        "text": "Newest first"
+      }
+    },
+    "destinations_equivalent": false,
+    "destination_comparison_label": null,
+    "clean_invariant": {
+      "state": "catalog-sorted",
+      "dom_facts": [
+        {
+          "path": "testid:route-catalog>section[1]>div[0]>p[0]>#text[0]",
+          "field": "text",
+          "value": "Sorted by: Newest first"
+        },
+        {
+          "path": "testid:course-card-spanish",
+          "field": "parent",
+          "value": "testid:route-catalog>section[1]>ul[0]>li[0]"
+        }
+      ],
+      "ax_fragments": [
+        "    - paragraph: \"Sorted by: Newest first\"",
+        "          - heading \"Español conversacional A1\" [level=3]"
+      ]
+    },
+    "seeded_invariant": {
+      "state": "catalog-sorted",
+      "dom_facts": [
+        {
+          "path": "testid:route-catalog>section[1]>div[0]>p[0]>#text[0]",
+          "field": "text",
+          "value": "Sorted by: Newest first"
+        },
+        {
+          "path": "testid:course-card-statistics",
+          "field": "parent",
+          "value": "testid:route-catalog>section[1]>ul[0]>li[0]"
+        }
+      ],
+      "ax_fragments": [
+        "    - paragraph: \"Sorted by: Newest first\"",
+        "          - heading \"Statistics for Research\" [level=3]"
+      ]
+    }
+  },
+  "draft_review": {
+    "status": "reviewed",
+    "expected_changes_derived_before_seeded_comparison": true,
+    "seeded_artifact_consulted_for_expectations": false,
+    "authoritative_effect": "sortKey=rating",
+    "independent_clean_reference": ".validation-artifacts/clean-references/course-highest-rated",
+    "manual_decisions": [
+      "Highest-rating destination order was verified with the clean Highest rated control."
+    ]
+  }
+}

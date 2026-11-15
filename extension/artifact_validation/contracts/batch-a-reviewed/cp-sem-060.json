@@ -1,0 +1,53 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "cp-sem-060",
+  "application": "course-portal",
+  "profile": "course-portal-cp-sem-060",
+  "effects": [
+    {
+      "seed_id": "cp-sem-060",
+      "subject_id": "course.spanish.intro.englishSaying",
+      "property": "lang",
+      "value": "es"
+    }
+  ],
+  "mutation_targets": [
+    "english-saying"
+  ],
+  "states": [
+    {
+      "label": "spanish-intro",
+      "clean_state": "state_0000",
+      "seeded_state": "state_0000",
+      "expected_route": "/course/spanish/intro",
+      "expected_canonical_state": "CP-S008",
+      "dom_differences": [
+        {
+          "path": "testid:english-saying",
+          "kind": "attribute",
+          "field": "lang",
+          "clean": "en",
+          "seeded": "es"
+        }
+      ],
+      "ax_replacements": []
+    }
+  ],
+  "transition": null,
+  "draft_review": {
+    "status": "review-pending",
+    "derived_from": {
+      "authoritative_profile": "course-portal-cp-sem-060",
+      "clean_run": ".validation-artifacts\\pytest-course-state-full\\test_cp_sem_060_clean_and_seed0\\clean",
+      "clean_state": "state_0000"
+    },
+    "seeded_artifact_consulted": false,
+    "ax_review_required": false,
+    "unsupported_effects": [],
+    "expected_changes_derived_before_seeded_comparison": true,
+    "unresolved_expectations": [],
+    "manual_decisions": [
+      "The authoritative mutation is not expected to change the clean AX representation."
+    ]
+  }
+}

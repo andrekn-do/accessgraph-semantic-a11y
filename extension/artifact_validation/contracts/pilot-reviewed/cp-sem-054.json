@@ -1,0 +1,50 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "cp-sem-054",
+  "application": "course-portal",
+  "profile": "course-portal-cp-sem-054",
+  "effects": [
+    {
+      "seed_id": "cp-sem-054",
+      "subject_id": "course.enroll.birthDay",
+      "property": "autocomplete",
+      "value": "bday-month"
+    }
+  ],
+  "mutation_targets": [
+    "enroll-birth-day"
+  ],
+  "states": [
+    {
+      "label": "enroll",
+      "clean_state": "state_0000",
+      "seeded_state": "state_0000",
+      "expected_route": "/enroll",
+      "expected_canonical_state": "CP-S010",
+      "dom_differences": [
+        {
+          "path": "testid:enroll-birth-day",
+          "kind": "attribute",
+          "field": "autocomplete",
+          "clean": "bday-day",
+          "seeded": "bday-month"
+        }
+      ],
+      "ax_replacements": []
+    }
+  ],
+  "transition": null,
+  "draft_review": {
+    "status": "reviewed",
+    "derived_from": {
+      "authoritative_profile": "course-portal-cp-sem-054",
+      "clean_run": ".validation-artifacts\\pilot-pytest\\test_cp_sem_054_clean_and_seed0\\clean",
+      "clean_state": "state_0000"
+    },
+    "seeded_artifact_consulted": false,
+    "ax_review_required": false,
+    "unsupported_effects": [],
+    "expected_changes_derived_before_seeded_comparison": true,
+    "manual_decisions": []
+  }
+}

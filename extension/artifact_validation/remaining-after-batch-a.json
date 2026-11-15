@@ -1,0 +1,1823 @@
+{
+  "schema_version": "artifact-contract-inventory-v1",
+  "description": "Exact implemented extension cases remaining after the 59 approved, pilot-reviewed, and Batch A reviewed contracts.",
+  "summary": {
+    "case_count": 62,
+    "completed_contract_count": 59,
+    "by_application": {
+      "course-portal": 31,
+      "finance-portal": 31
+    },
+    "by_taxonomy": {
+      "aria-state-mismatch": 3,
+      "button-label-mismatch": 11,
+      "error-message-mismatch": 5,
+      "form-label-mismatch": 5,
+      "heading-not-descriptive": 1,
+      "lang-mismatch": 2,
+      "link-text-mismatch": 7,
+      "page-title-not-descriptive": 8,
+      "table-header-association-mismatch": 7,
+      "video-captions-inaccurate": 4,
+      "widget-label-purpose-mismatch": 9
+    },
+    "by_effect_property": {
+      "action": 1,
+      "activationAction": 1,
+      "activationResult": 1,
+      "activationTarget": 3,
+      "activationTargetRoute": 5,
+      "addsSessionOf": 1,
+      "advances": 1,
+      "appliedLang": 1,
+      "appliesValue": 1,
+      "ariaCheckedSource": 1,
+      "captionsFollowLesson": 1,
+      "controlsPanel": 2,
+      "currentPageSource": 1,
+      "declaresLanguage": 1,
+      "declaresTitle": 1,
+      "deliveryChannel": 1,
+      "duplicateMessage": 1,
+      "formatMessage": 2,
+      "headerIds": 5,
+      "id": 2,
+      "internationalLabel": 1,
+      "keepsCategory": 1,
+      "labelText": 3,
+      "labelledBy": 1,
+      "loadMode": 1,
+      "menuItems": 1,
+      "opens": 1,
+      "opensDialog": 1,
+      "repeatedPayment": 1,
+      "resultMessage": 1,
+      "resultView": 1,
+      "rowHeaderId": 1,
+      "selectionFollowsChoice": 1,
+      "stepDelta": 1,
+      "title": 7,
+      "toggledSetting": 1,
+      "trackSrc": 3,
+      "tracksCompletion": 1,
+      "validationMessage": 2
+    },
+    "by_affected_subject_count": {
+      "1": 61,
+      "2": 1
+    },
+    "by_graph_dependency": {
+      "graph-dependent": 23,
+      "state-local": 39
+    },
+    "by_target_availability": {
+      "available": 62
+    },
+    "by_draft_classification": {
+      "manual-authoring": 62
+    }
+  },
+  "cases": [
+    {
+      "case_id": "cp-sem-007",
+      "application": "course-portal",
+      "taxonomy": "video-captions-inaccurate",
+      "effect_properties": [
+        "captionsFollowLesson"
+      ],
+      "effect_classes": [
+        "behavioral-or-structural"
+      ],
+      "effect_count": 1,
+      "affected_subjects": [
+        "course.lesson.player"
+      ],
+      "affected_subject_count": 1,
+      "graph_dependency": "state-local",
+      "stable_targets": [
+        "lesson-player"
+      ],
+      "stable_target_available": true,
+      "unresolved_subjects": [],
+      "required_dom_transformations": [
+        "behavioral-or-structural"
+      ],
+      "required_ax_review": false,
+      "destination_invariants": "not-applicable",
+      "draft_classification": "manual-authoring"
+    },
+    {
+      "case_id": "cp-sem-008",
+      "application": "course-portal",
+      "taxonomy": "table-header-association-mismatch",
+      "effect_properties": [
+        "headerIds"
+      ],
+      "effect_classes": [
+        "compound-table-relationship"
+      ],
+      "effect_count": 1,
+      "affected_subjects": [
+        "course.grades.quiz1.score"
+      ],
+      "affected_subject_count": 1,
+      "graph_dependency": "state-local",
+      "stable_targets": [
+        "grade-cell-quiz1-score"
+      ],
+      "stable_target_available": true,
+      "unresolved_subjects": [],
+      "required_dom_transformations": [
+        "compound-table-relationship"
+      ],
+      "required_ax_review": false,
+      "destination_invariants": "not-applicable",
+      "draft_classification": "manual-authoring"
+    },
+    {
+      "case_id": "cp-sem-011",
+      "application": "course-portal",
+      "taxonomy": "table-header-association-mismatch",
+      "effect_properties": [
+        "id",
+        "id"
+      ],
+      "effect_classes": [
+        "identity-changing-dom-attribute",
+        "identity-changing-dom-attribute"
+      ],
+      "effect_count": 2,
+      "affected_subjects": [
+        "course.grades.header.score",
+        "course.grades.header.weight"
+      ],
+      "affected_subject_count": 2,
+      "graph_dependency": "state-local",
+      "stable_targets": [
+        "grade-header-score",
+        "grade-header-weight"
+      ],
+      "stable_target_available": true,
+      "unresolved_subjects": [],
+      "required_dom_transformations": [
+        "identity-changing-dom-attribute",
+        "identity-changing-dom-attribute"
+      ],
+      "required_ax_review": false,
+      "destination_invariants": "not-applicable",
+      "draft_classification": "manual-authoring"
+    },
+    {
+      "case_id": "cp-sem-012",
+      "application": "course-portal",
+      "taxonomy": "table-header-association-mismatch",
+      "effect_properties": [
+        "headerIds"
+      ],
+      "effect_classes": [
+        "compound-table-relationship"
+      ],
+      "effect_count": 1,
+      "affected_subjects": [
+        "course.grades.sessions.wednesday.afternoon"
+      ],
+      "affected_subject_count": 1,
+      "graph_dependency": "state-local",
+      "stable_targets": [
+        "session-cell-wednesday-afternoon"
+      ],
+      "stable_target_available": true,
+      "unresolved_subjects": [],
+      "required_dom_transformations": [
+        "compound-table-relationship"
+      ],
+      "required_ax_review": false,
+      "destination_invariants": "not-applicable",
+      "draft_classification": "manual-authoring"
+    },
+    {
+      "case_id": "cp-sem-013",
+      "application": "course-portal",
+      "taxonomy": "widget-label-purpose-mismatch",
+      "effect_properties": [
+        "controlsPanel"
+      ],
+      "effect_classes": [
+        "behavioral-or-structural"
+      ],
+      "effect_count": 1,
+      "affected_subjects": [
+        "course.lesson.syllabus.module2"
+      ],
+      "affected_subject_count": 1,
+      "graph_dependency": "state-local",
+      "stable_targets": [
+        "syllabus-header-2"
+      ],
+      "stable_target_available": true,
+      "unresolved_subjects": [],
+      "required_dom_transformations": [
+        "behavioral-or-structural"
+      ],
+      "required_ax_review": false,
+      "destination_invariants": "not-applicable",
+      "draft_classification": "manual-authoring"
+    },
+    {
+      "case_id": "cp-sem-023",
+      "application": "course-portal",
+      "taxonomy": "page-title-not-descriptive",
+      "effect_properties": [
+        "title"
+      ],
+      "effect_classes": [
+        "document-title"
+      ],
+      "effect_count": 1,
+      "affected_subjects": [
+        "course.page.statistics"
+      ],
+      "affected_subject_count": 1,
+      "graph_dependency": "state-local",
+      "stable_targets": [
+        "route-course-statistics"
+      ],
+      "stable_target_available": true,
+      "unresolved_subjects": [],
+      "required_dom_transformations": [
+        "document-title"
+      ],
+      "required_ax_review": false,
+      "destination_invariants": "not-applicable",
+      "draft_classification": "manual-authoring"
+    },
+    {
+      "case_id": "cp-sem-024",
+      "application": "course-portal",
+      "taxonomy": "page-title-not-descriptive",
+      "effect_properties": [
+        "declaresTitle"
+      ],
+      "effect_classes": [
+        "behavioral-or-structural"
+      ],
+      "effect_count": 1,
+      "affected_subjects": [
+        "course.page.lesson2"
+      ],
+      "affected_subject_count": 1,
+      "graph_dependency": "state-local",
+      "stable_targets": [
+        "route-lesson-2"
+      ],
+      "stable_target_available": true,
+      "unresolved_subjects": [],
+      "required_dom_transformations": [
+        "behavioral-or-structural"
+      ],
+      "required_ax_review": false,
+      "destination_invariants": "not-applicable",
+      "draft_classification": "manual-authoring"
+    },
+    {
+      "case_id": "cp-sem-025",
+      "application": "course-portal",
+      "taxonomy": "page-title-not-descriptive",
+      "effect_properties": [
+        "title"
+      ],
+      "effect_classes": [
+        "document-title"
+      ],
+      "effect_count": 1,
+      "affected_subjects": [
+        "course.grades.term.spring"
+      ],
+      "affected_subject_count": 1,
+      "graph_dependency": "state-local",
+      "stable_targets": [
+        "term-tab-spring"
+      ],
+      "stable_target_available": true,
+      "unresolved_subjects": [],
+      "required_dom_transformations": [
+        "document-title"
+      ],
+      "required_ax_review": false,
+      "destination_invariants": "not-applicable",
+      "draft_classification": "manual-authoring"
+    },
+    {
+      "case_id": "cp-sem-026",
+      "application": "course-portal",
+      "taxonomy": "page-title-not-descriptive",
+      "effect_properties": [
+        "title"
+      ],
+      "effect_classes": [
+        "document-title"
+      ],
+      "effect_count": 1,
+      "affected_subjects": [
+        "course.page.help"
+      ],
+      "affected_subject_count": 1,
+      "graph_dependency": "state-local",
+      "stable_targets": [
+        "route-help"
+      ],
+      "stable_target_available": true,
+      "unresolved_subjects": [],
+      "required_dom_transformations": [
+        "document-title"
+      ],
+      "required_ax_review": false,
+      "destination_invariants": "not-applicable",
+      "draft_classification": "manual-authoring"
+    },
+    {
+      "case_id": "cp-sem-039",
+      "application": "course-portal",
+      "taxonomy": "button-label-mismatch",
+      "effect_properties": [
+        "activationAction"
+      ],
+      "effect_classes": [
+        "behavioral-or-structural"
+      ],
+      "effect_count": 1,
+      "affected_subjects": [
+        "course.dataAnalysis.leaveDialog.cancel"
+      ],
+      "affected_subject_count": 1,
+      "graph_dependency": "graph-dependent",
+      "stable_targets": [
+        "leave-dialog-cancel"
+      ],
+      "stable_target_available": true,
+      "unresolved_subjects": [],
+      "required_dom_transformations": [
+        "behavioral-or-structural"
+      ],
+      "required_ax_review": false,
+      "destination_invariants": "required",
+      "draft_classification": "manual-authoring"
+    },
+    {
+      "case_id": "cp-sem-042",
+      "application": "course-portal",
+      "taxonomy": "heading-not-descriptive",
+      "effect_properties": [
+        "tracksCompletion"
+      ],
+      "effect_classes": [
+        "behavioral-or-structural"
+      ],
+      "effect_count": 1,
+      "affected_subjects": [
+        "course.lesson.progressHeading"
+      ],
+      "affected_subject_count": 1,
+      "graph_dependency": "state-local",
+      "stable_targets": [
+        "progress-heading"
+      ],
+      "stable_target_available": true,
+      "unresolved_subjects": [],
+      "required_dom_transformations": [
+        "behavioral-or-structural"
+      ],
+      "required_ax_review": false,
+      "destination_invariants": "not-applicable",
+      "draft_classification": "manual-authoring"
+    },
+    {
+      "case_id": "cp-sem-044",
+      "application": "course-portal",
+      "taxonomy": "lang-mismatch",
+      "effect_properties": [
+        "declaresLanguage"
+      ],
+      "effect_classes": [
+        "behavioral-or-structural"
+      ],
+      "effect_count": 1,
+      "affected_subjects": [
+        "course.page.help"
+      ],
+      "affected_subject_count": 1,
+      "graph_dependency": "state-local",
+      "stable_targets": [
+        "route-help"
+      ],
+      "stable_target_available": true,
+      "unresolved_subjects": [],
+      "required_dom_transformations": [
+        "behavioral-or-structural"
+      ],
+      "required_ax_review": false,
+      "destination_invariants": "not-applicable",
+      "draft_classification": "manual-authoring"
+    },
+    {
+      "case_id": "cp-sem-046",
+      "application": "course-portal",
+      "taxonomy": "form-label-mismatch",
+      "effect_properties": [
+        "labelText"
+      ],
+      "effect_classes": [
+        "label-and-accessible-name"
+      ],
+      "effect_count": 1,
+      "affected_subjects": [
+        "course.enroll.codeOfConduct"
+      ],
+      "affected_subject_count": 1,
+      "graph_dependency": "state-local",
+      "stable_targets": [
+        "enroll-code-of-conduct"
+      ],
+      "stable_target_available": true,
+      "unresolved_subjects": [],
+      "required_dom_transformations": [
+        "label-and-accessible-name"
+      ],
+      "required_ax_review": false,
+      "destination_invariants": "not-applicable",
+      "draft_classification": "manual-authoring"
+    },
+    {
+      "case_id": "cp-sem-047",
+      "application": "course-portal",
+      "taxonomy": "form-label-mismatch",
+      "effect_properties": [
+        "labelledBy"
+      ],
+      "effect_classes": [
+        "accessibility-relationship"
+      ],
+      "effect_count": 1,
+      "affected_subjects": [
+        "course.enroll.studentId"
+      ],
+      "affected_subject_count": 1,
+      "graph_dependency": "state-local",
+      "stable_targets": [
+        "enroll-student-id"
+      ],
+      "stable_target_available": true,
+      "unresolved_subjects": [],
+      "required_dom_transformations": [
+        "accessibility-relationship"
+      ],
+      "required_ax_review": false,
+      "destination_invariants": "not-applicable",
+      "draft_classification": "manual-authoring"
+    },
+    {
+      "case_id": "cp-sem-048",
+      "application": "course-portal",
+      "taxonomy": "form-label-mismatch",
+      "effect_properties": [
+        "labelText"
+      ],
+      "effect_classes": [
+        "label-and-accessible-name"
+      ],
+      "effect_count": 1,
+      "affected_subjects": [
+        "course.lesson.exerciseUpload"
+      ],
+      "affected_subject_count": 1,
+      "graph_dependency": "state-local",
+      "stable_targets": [
+        "exercise-upload"
+      ],
+      "stable_target_available": true,
+      "unresolved_subjects": [],
+      "required_dom_transformations": [
+        "label-and-accessible-name"
+      ],
+      "required_ax_review": false,
+      "destination_invariants": "not-applicable",
+      "draft_classification": "manual-authoring"
+    },
+    {
+      "case_id": "cp-sem-049",
+      "application": "course-portal",
+      "taxonomy": "error-message-mismatch",
+      "effect_properties": [
+        "duplicateMessage"
+      ],
+      "effect_classes": [
+        "behavioral-or-structural"
+      ],
+      "effect_count": 1,
+      "affected_subjects": [
+        "course.enroll.email"
+      ],
+      "affected_subject_count": 1,
+      "graph_dependency": "state-local",
+      "stable_targets": [
+        "enroll-email"
+      ],
+      "stable_target_available": true,
+      "unresolved_subjects": [],
+      "required_dom_transformations": [
+        "behavioral-or-structural"
+      ],
+      "required_ax_review": false,
+      "destination_invariants": "not-applicable",
+      "draft_classification": "manual-authoring"
+    },
+    {
+      "case_id": "cp-sem-050",
+      "application": "course-portal",
+      "taxonomy": "error-message-mismatch",
+      "effect_properties": [
+        "formatMessage"
+      ],
+      "effect_classes": [
+        "behavioral-or-structural"
+      ],
+      "effect_count": 1,
+      "affected_subjects": [
+        "course.enroll.studentId"
+      ],
+      "affected_subject_count": 1,
+      "graph_dependency": "state-local",
+      "stable_targets": [
+        "enroll-student-id"
+      ],
+      "stable_target_available": true,
+      "unresolved_subjects": [],
+      "required_dom_transformations": [
+        "behavioral-or-structural"
+      ],
+      "required_ax_review": false,
+      "destination_invariants": "not-applicable",
+      "draft_classification": "manual-authoring"
+    },
+    {
+      "case_id": "cp-sem-051",
+      "application": "course-portal",
+      "taxonomy": "error-message-mismatch",
+      "effect_properties": [
+        "formatMessage"
+      ],
+      "effect_classes": [
+        "behavioral-or-structural"
+      ],
+      "effect_count": 1,
+      "affected_subjects": [
+        "course.enroll.email"
+      ],
+      "affected_subject_count": 1,
+      "graph_dependency": "state-local",
+      "stable_targets": [
+        "enroll-email"
+      ],
+      "stable_target_available": true,
+      "unresolved_subjects": [],
+      "required_dom_transformations": [
+        "behavioral-or-structural"
+      ],
+      "required_ax_review": false,
+      "destination_invariants": "not-applicable",
+      "draft_classification": "manual-authoring"
+    },
+    {
+      "case_id": "fp-sem-001",
+      "application": "finance-portal",
+      "taxonomy": "video-captions-inaccurate",
+      "effect_properties": [
+        "trackSrc"
+      ],
+      "effect_classes": [
+        "media-track-source"
+      ],
+      "effect_count": 1,
+      "affected_subjects": [
+        "finance.help.tutorialCaptions"
+      ],
+      "affected_subject_count": 1,
+      "graph_dependency": "state-local",
+      "stable_targets": [
+        "transfer-tutorial-video"
+      ],
+      "stable_target_available": true,
+      "unresolved_subjects": [],
+      "required_dom_transformations": [
+        "media-track-source"
+      ],
+      "required_ax_review": false,
+      "destination_invariants": "not-applicable",
+      "draft_classification": "manual-authoring"
+    },
+    {
+      "case_id": "fp-sem-002",
+      "application": "finance-portal",
+      "taxonomy": "video-captions-inaccurate",
+      "effect_properties": [
+        "trackSrc"
+      ],
+      "effect_classes": [
+        "media-track-source"
+      ],
+      "effect_count": 1,
+      "affected_subjects": [
+        "finance.help.tutorialCaptions"
+      ],
+      "affected_subject_count": 1,
+      "graph_dependency": "state-local",
+      "stable_targets": [
+        "transfer-tutorial-video"
+      ],
+      "stable_target_available": true,
+      "unresolved_subjects": [],
+      "required_dom_transformations": [
+        "media-track-source"
+      ],
+      "required_ax_review": false,
+      "destination_invariants": "not-applicable",
+      "draft_classification": "manual-authoring"
+    },
+    {
+      "case_id": "fp-sem-003",
+      "application": "finance-portal",
+      "taxonomy": "video-captions-inaccurate",
+      "effect_properties": [
+        "trackSrc"
+      ],
+      "effect_classes": [
+        "media-track-source"
+      ],
+      "effect_count": 1,
+      "affected_subjects": [
+        "finance.help.tutorialCaptions"
+      ],
+      "affected_subject_count": 1,
+      "graph_dependency": "state-local",
+      "stable_targets": [
+        "transfer-tutorial-video"
+      ],
+      "stable_target_available": true,
+      "unresolved_subjects": [],
+      "required_dom_transformations": [
+        "media-track-source"
+      ],
+      "required_ax_review": false,
+      "destination_invariants": "not-applicable",
+      "draft_classification": "manual-authoring"
+    },
+    {
+      "case_id": "fp-sem-004",
+      "application": "finance-portal",
+      "taxonomy": "table-header-association-mismatch",
+      "effect_properties": [
+        "headerIds"
+      ],
+      "effect_classes": [
+        "compound-table-relationship"
+      ],
+      "effect_count": 1,
+      "affected_subjects": [
+        "finance.statements.savingsFebruaryOut"
+      ],
+      "affected_subject_count": 1,
+      "graph_dependency": "state-local",
+      "stable_targets": [
+        "summary-savings-feb-out"
+      ],
+      "stable_target_available": true,
+      "unresolved_subjects": [],
+      "required_dom_transformations": [
+        "compound-table-relationship"
+      ],
+      "required_ax_review": false,
+      "destination_invariants": "not-applicable",
+      "draft_classification": "manual-authoring"
+    },
+    {
+      "case_id": "fp-sem-005",
+      "application": "finance-portal",
+      "taxonomy": "table-header-association-mismatch",
+      "effect_properties": [
+        "headerIds"
+      ],
+      "effect_classes": [
+        "compound-table-relationship"
+      ],
+      "effect_count": 1,
+      "affected_subjects": [
+        "finance.statements.everydayMarchIn"
+      ],
+      "affected_subject_count": 1,
+      "graph_dependency": "state-local",
+      "stable_targets": [
+        "summary-everyday-mar-in"
+      ],
+      "stable_target_available": true,
+      "unresolved_subjects": [],
+      "required_dom_transformations": [
+        "compound-table-relationship"
+      ],
+      "required_ax_review": false,
+      "destination_invariants": "not-applicable",
+      "draft_classification": "manual-authoring"
+    },
+    {
+      "case_id": "fp-sem-010",
+      "application": "finance-portal",
+      "taxonomy": "widget-label-purpose-mismatch",
+      "effect_properties": [
+        "controlsPanel"
+      ],
+      "effect_classes": [
+        "behavioral-or-structural"
+      ],
+      "effect_count": 1,
+      "affected_subjects": [
+        "finance.transactions.showFilters"
+      ],
+      "affected_subject_count": 1,
+      "graph_dependency": "state-local",
+      "stable_targets": [
+        "show-filters"
+      ],
+      "stable_target_available": true,
+      "unresolved_subjects": [],
+      "required_dom_transformations": [
+        "behavioral-or-structural"
+      ],
+      "required_ax_review": false,
+      "destination_invariants": "not-applicable",
+      "draft_classification": "manual-authoring"
+    },
+    {
+      "case_id": "fp-sem-011",
+      "application": "finance-portal",
+      "taxonomy": "widget-label-purpose-mismatch",
+      "effect_properties": [
+        "menuItems"
+      ],
+      "effect_classes": [
+        "behavioral-or-structural"
+      ],
+      "effect_count": 1,
+      "affected_subjects": [
+        "finance.statements.downloadMenu"
+      ],
+      "affected_subject_count": 1,
+      "graph_dependency": "state-local",
+      "stable_targets": [
+        "download-statement-menu-button"
+      ],
+      "stable_target_available": true,
+      "unresolved_subjects": [],
+      "required_dom_transformations": [
+        "behavioral-or-structural"
+      ],
+      "required_ax_review": false,
+      "destination_invariants": "not-applicable",
+      "draft_classification": "manual-authoring"
+    },
+    {
+      "case_id": "fp-sem-012",
+      "application": "finance-portal",
+      "taxonomy": "widget-label-purpose-mismatch",
+      "effect_properties": [
+        "resultView"
+      ],
+      "effect_classes": [
+        "behavioral-or-structural"
+      ],
+      "effect_count": 1,
+      "affected_subjects": [
+        "finance.accounts.viewYearly"
+      ],
+      "affected_subject_count": 1,
+      "graph_dependency": "state-local",
+      "stable_targets": [
+        "view-yearly"
+      ],
+      "stable_target_available": true,
+      "unresolved_subjects": [],
+      "required_dom_transformations": [
+        "behavioral-or-structural"
+      ],
+      "required_ax_review": false,
+      "destination_invariants": "not-applicable",
+      "draft_classification": "manual-authoring"
+    },
+    {
+      "case_id": "fp-sem-016",
+      "application": "finance-portal",
+      "taxonomy": "page-title-not-descriptive",
+      "effect_properties": [
+        "title"
+      ],
+      "effect_classes": [
+        "document-title"
+      ],
+      "effect_count": 1,
+      "affected_subjects": [
+        "finance.page.transferSent"
+      ],
+      "affected_subject_count": 1,
+      "graph_dependency": "state-local",
+      "stable_targets": [
+        "route-transfer-sent"
+      ],
+      "stable_target_available": true,
+      "unresolved_subjects": [],
+      "required_dom_transformations": [
+        "document-title"
+      ],
+      "required_ax_review": false,
+      "destination_invariants": "not-applicable",
+      "draft_classification": "manual-authoring"
+    },
+    {
+      "case_id": "fp-sem-017",
+      "application": "finance-portal",
+      "taxonomy": "page-title-not-descriptive",
+      "effect_properties": [
+        "title"
+      ],
+      "effect_classes": [
+        "document-title"
+      ],
+      "effect_count": 1,
+      "affected_subjects": [
+        "finance.page.transactions"
+      ],
+      "affected_subject_count": 1,
+      "graph_dependency": "state-local",
+      "stable_targets": [
+        "route-transactions"
+      ],
+      "stable_target_available": true,
+      "unresolved_subjects": [],
+      "required_dom_transformations": [
+        "document-title"
+      ],
+      "required_ax_review": false,
+      "destination_invariants": "not-applicable",
+      "draft_classification": "manual-authoring"
+    },
+    {
+      "case_id": "fp-sem-018",
+      "application": "finance-portal",
+      "taxonomy": "page-title-not-descriptive",
+      "effect_properties": [
+        "title"
+      ],
+      "effect_classes": [
+        "document-title"
+      ],
+      "effect_count": 1,
+      "affected_subjects": [
+        "finance.page.notFound"
+      ],
+      "affected_subject_count": 1,
+      "graph_dependency": "state-local",
+      "stable_targets": [
+        "route-not-found"
+      ],
+      "stable_target_available": true,
+      "unresolved_subjects": [],
+      "required_dom_transformations": [
+        "document-title"
+      ],
+      "required_ax_review": false,
+      "destination_invariants": "not-applicable",
+      "draft_classification": "manual-authoring"
+    },
+    {
+      "case_id": "fp-sem-019",
+      "application": "finance-portal",
+      "taxonomy": "page-title-not-descriptive",
+      "effect_properties": [
+        "title"
+      ],
+      "effect_classes": [
+        "document-title"
+      ],
+      "effect_count": 1,
+      "affected_subjects": [
+        "finance.page.transfer"
+      ],
+      "affected_subject_count": 1,
+      "graph_dependency": "state-local",
+      "stable_targets": [
+        "route-transfer"
+      ],
+      "stable_target_available": true,
+      "unresolved_subjects": [],
+      "required_dom_transformations": [
+        "document-title"
+      ],
+      "required_ax_review": false,
+      "destination_invariants": "not-applicable",
+      "draft_classification": "manual-authoring"
+    },
+    {
+      "case_id": "fp-sem-029",
+      "application": "finance-portal",
+      "taxonomy": "button-label-mismatch",
+      "effect_properties": [
+        "activationResult"
+      ],
+      "effect_classes": [
+        "behavioral-or-structural"
+      ],
+      "effect_count": 1,
+      "affected_subjects": [
+        "finance.accounts.freezeCard"
+      ],
+      "affected_subject_count": 1,
+      "graph_dependency": "graph-dependent",
+      "stable_targets": [
+        "freeze-card"
+      ],
+      "stable_target_available": true,
+      "unresolved_subjects": [],
+      "required_dom_transformations": [
+        "behavioral-or-structural"
+      ],
+      "required_ax_review": false,
+      "destination_invariants": "required",
+      "draft_classification": "manual-authoring"
+    },
+    {
+      "case_id": "fp-sem-030",
+      "application": "finance-portal",
+      "taxonomy": "button-label-mismatch",
+      "effect_properties": [
+        "stepDelta"
+      ],
+      "effect_classes": [
+        "behavioral-or-structural"
+      ],
+      "effect_count": 1,
+      "affected_subjects": [
+        "finance.transfer.increaseAmount"
+      ],
+      "affected_subject_count": 1,
+      "graph_dependency": "graph-dependent",
+      "stable_targets": [
+        "increase-amount"
+      ],
+      "stable_target_available": true,
+      "unresolved_subjects": [],
+      "required_dom_transformations": [
+        "behavioral-or-structural"
+      ],
+      "required_ax_review": false,
+      "destination_invariants": "required",
+      "draft_classification": "manual-authoring"
+    },
+    {
+      "case_id": "fp-sem-035",
+      "application": "finance-portal",
+      "taxonomy": "lang-mismatch",
+      "effect_properties": [
+        "appliedLang"
+      ],
+      "effect_classes": [
+        "behavioral-or-structural"
+      ],
+      "effect_count": 1,
+      "affected_subjects": [
+        "finance.profile.displayLanguage"
+      ],
+      "affected_subject_count": 1,
+      "graph_dependency": "state-local",
+      "stable_targets": [
+        "display-language-form"
+      ],
+      "stable_target_available": true,
+      "unresolved_subjects": [],
+      "required_dom_transformations": [
+        "behavioral-or-structural"
+      ],
+      "required_ax_review": false,
+      "destination_invariants": "not-applicable",
+      "draft_classification": "manual-authoring"
+    },
+    {
+      "case_id": "fp-sem-037",
+      "application": "finance-portal",
+      "taxonomy": "form-label-mismatch",
+      "effect_properties": [
+        "internationalLabel"
+      ],
+      "effect_classes": [
+        "behavioral-or-structural"
+      ],
+      "effect_count": 1,
+      "affected_subjects": [
+        "finance.transfer.recipientAccount"
+      ],
+      "affected_subject_count": 1,
+      "graph_dependency": "state-local",
+      "stable_targets": [
+        "recipient-account"
+      ],
+      "stable_target_available": true,
+      "unresolved_subjects": [],
+      "required_dom_transformations": [
+        "behavioral-or-structural"
+      ],
+      "required_ax_review": false,
+      "destination_invariants": "not-applicable",
+      "draft_classification": "manual-authoring"
+    },
+    {
+      "case_id": "fp-sem-038",
+      "application": "finance-portal",
+      "taxonomy": "error-message-mismatch",
+      "effect_properties": [
+        "validationMessage"
+      ],
+      "effect_classes": [
+        "behavioral-or-structural"
+      ],
+      "effect_count": 1,
+      "affected_subjects": [
+        "finance.transfer.amount"
+      ],
+      "affected_subject_count": 1,
+      "graph_dependency": "state-local",
+      "stable_targets": [
+        "amount"
+      ],
+      "stable_target_available": true,
+      "unresolved_subjects": [],
+      "required_dom_transformations": [
+        "behavioral-or-structural"
+      ],
+      "required_ax_review": false,
+      "destination_invariants": "not-applicable",
+      "draft_classification": "manual-authoring"
+    },
+    {
+      "case_id": "cp-sem-057",
+      "application": "course-portal",
+      "taxonomy": "aria-state-mismatch",
+      "effect_properties": [
+        "selectionFollowsChoice"
+      ],
+      "effect_classes": [
+        "behavioral-or-structural"
+      ],
+      "effect_count": 1,
+      "affected_subjects": [
+        "course.enroll.languageListbox"
+      ],
+      "affected_subject_count": 1,
+      "graph_dependency": "state-local",
+      "stable_targets": [
+        "course-language-listbox"
+      ],
+      "stable_target_available": true,
+      "unresolved_subjects": [],
+      "required_dom_transformations": [
+        "behavioral-or-structural"
+      ],
+      "required_ax_review": false,
+      "destination_invariants": "not-applicable",
+      "draft_classification": "manual-authoring"
+    },
+    {
+      "case_id": "cp-sem-058",
+      "application": "course-portal",
+      "taxonomy": "table-header-association-mismatch",
+      "effect_properties": [
+        "rowHeaderId"
+      ],
+      "effect_classes": [
+        "compound-table-relationship"
+      ],
+      "effect_count": 1,
+      "affected_subjects": [
+        "course.grades.finalExamRow"
+      ],
+      "affected_subject_count": 1,
+      "graph_dependency": "state-local",
+      "stable_targets": [
+        "gradebook-row-final"
+      ],
+      "stable_target_available": true,
+      "unresolved_subjects": [],
+      "required_dom_transformations": [
+        "compound-table-relationship"
+      ],
+      "required_ax_review": false,
+      "destination_invariants": "not-applicable",
+      "draft_classification": "manual-authoring"
+    },
+    {
+      "case_id": "fp-sem-047",
+      "application": "finance-portal",
+      "taxonomy": "aria-state-mismatch",
+      "effect_properties": [
+        "ariaCheckedSource"
+      ],
+      "effect_classes": [
+        "behavioral-or-structural"
+      ],
+      "effect_count": 1,
+      "affected_subjects": [
+        "finance.accounts.viewSwitch"
+      ],
+      "affected_subject_count": 1,
+      "graph_dependency": "state-local",
+      "stable_targets": [
+        "view-switch"
+      ],
+      "stable_target_available": true,
+      "unresolved_subjects": [],
+      "required_dom_transformations": [
+        "behavioral-or-structural"
+      ],
+      "required_ax_review": false,
+      "destination_invariants": "not-applicable",
+      "draft_classification": "manual-authoring"
+    },
+    {
+      "case_id": "fp-sem-048",
+      "application": "finance-portal",
+      "taxonomy": "aria-state-mismatch",
+      "effect_properties": [
+        "currentPageSource"
+      ],
+      "effect_classes": [
+        "behavioral-or-structural"
+      ],
+      "effect_count": 1,
+      "affected_subjects": [
+        "finance.transactions.pagination"
+      ],
+      "affected_subject_count": 1,
+      "graph_dependency": "state-local",
+      "stable_targets": [
+        "pagination"
+      ],
+      "stable_target_available": true,
+      "unresolved_subjects": [],
+      "required_dom_transformations": [
+        "behavioral-or-structural"
+      ],
+      "required_ax_review": false,
+      "destination_invariants": "not-applicable",
+      "draft_classification": "manual-authoring"
+    },
+    {
+      "case_id": "fp-sem-049",
+      "application": "finance-portal",
+      "taxonomy": "table-header-association-mismatch",
+      "effect_properties": [
+        "headerIds"
+      ],
+      "effect_classes": [
+        "compound-table-relationship"
+      ],
+      "effect_count": 1,
+      "affected_subjects": [
+        "finance.statements.everydayJanuaryIn"
+      ],
+      "affected_subject_count": 1,
+      "graph_dependency": "state-local",
+      "stable_targets": [
+        "summary-everyday-jan-in"
+      ],
+      "stable_target_available": true,
+      "unresolved_subjects": [],
+      "required_dom_transformations": [
+        "compound-table-relationship"
+      ],
+      "required_ax_review": false,
+      "destination_invariants": "not-applicable",
+      "draft_classification": "manual-authoring"
+    },
+    {
+      "case_id": "fp-sem-051",
+      "application": "finance-portal",
+      "taxonomy": "form-label-mismatch",
+      "effect_properties": [
+        "labelText"
+      ],
+      "effect_classes": [
+        "label-and-accessible-name"
+      ],
+      "effect_count": 1,
+      "affected_subjects": [
+        "finance.transactions.searchInput"
+      ],
+      "affected_subject_count": 1,
+      "graph_dependency": "state-local",
+      "stable_targets": [
+        "transaction-search-input"
+      ],
+      "stable_target_available": true,
+      "unresolved_subjects": [],
+      "required_dom_transformations": [
+        "label-and-accessible-name"
+      ],
+      "required_ax_review": false,
+      "destination_invariants": "not-applicable",
+      "draft_classification": "manual-authoring"
+    },
+    {
+      "case_id": "fp-sem-052",
+      "application": "finance-portal",
+      "taxonomy": "error-message-mismatch",
+      "effect_properties": [
+        "validationMessage"
+      ],
+      "effect_classes": [
+        "behavioral-or-structural"
+      ],
+      "effect_count": 1,
+      "affected_subjects": [
+        "finance.profile.newPassword"
+      ],
+      "affected_subject_count": 1,
+      "graph_dependency": "state-local",
+      "stable_targets": [
+        "new-password"
+      ],
+      "stable_target_available": true,
+      "unresolved_subjects": [],
+      "required_dom_transformations": [
+        "behavioral-or-structural"
+      ],
+      "required_ax_review": false,
+      "destination_invariants": "not-applicable",
+      "draft_classification": "manual-authoring"
+    },
+    {
+      "case_id": "cp-sem-062",
+      "application": "course-portal",
+      "taxonomy": "link-text-mismatch",
+      "effect_properties": [
+        "opens"
+      ],
+      "effect_classes": [
+        "behavioral-or-structural"
+      ],
+      "effect_count": 1,
+      "affected_subjects": [
+        "course.lesson.previousLink"
+      ],
+      "affected_subject_count": 1,
+      "graph_dependency": "graph-dependent",
+      "stable_targets": [
+        "previous-lesson"
+      ],
+      "stable_target_available": true,
+      "unresolved_subjects": [],
+      "required_dom_transformations": [
+        "behavioral-or-structural"
+      ],
+      "required_ax_review": false,
+      "destination_invariants": "required",
+      "draft_classification": "manual-authoring"
+    },
+    {
+      "case_id": "cp-sem-063",
+      "application": "course-portal",
+      "taxonomy": "link-text-mismatch",
+      "effect_properties": [
+        "activationTargetRoute"
+      ],
+      "effect_classes": [
+        "behavioral-or-structural"
+      ],
+      "effect_count": 1,
+      "affected_subjects": [
+        "course.dataAnalysis.jumpToFees"
+      ],
+      "affected_subject_count": 1,
+      "graph_dependency": "graph-dependent",
+      "stable_targets": [
+        "jump-to-fees"
+      ],
+      "stable_target_available": true,
+      "unresolved_subjects": [],
+      "required_dom_transformations": [
+        "behavioral-or-structural"
+      ],
+      "required_ax_review": false,
+      "destination_invariants": "required",
+      "draft_classification": "manual-authoring"
+    },
+    {
+      "case_id": "cp-sem-064",
+      "application": "course-portal",
+      "taxonomy": "link-text-mismatch",
+      "effect_properties": [
+        "activationTargetRoute"
+      ],
+      "effect_classes": [
+        "behavioral-or-structural"
+      ],
+      "effect_count": 1,
+      "affected_subjects": [
+        "course.catalog.category.design"
+      ],
+      "affected_subject_count": 1,
+      "graph_dependency": "graph-dependent",
+      "stable_targets": [
+        "category-link-design"
+      ],
+      "stable_target_available": true,
+      "unresolved_subjects": [],
+      "required_dom_transformations": [
+        "behavioral-or-structural"
+      ],
+      "required_ax_review": false,
+      "destination_invariants": "required",
+      "draft_classification": "manual-authoring"
+    },
+    {
+      "case_id": "cp-sem-065",
+      "application": "course-portal",
+      "taxonomy": "link-text-mismatch",
+      "effect_properties": [
+        "activationTargetRoute"
+      ],
+      "effect_classes": [
+        "behavioral-or-structural"
+      ],
+      "effect_count": 1,
+      "affected_subjects": [
+        "course.shell.homeLink"
+      ],
+      "affected_subject_count": 1,
+      "graph_dependency": "graph-dependent",
+      "stable_targets": [
+        "home-link"
+      ],
+      "stable_target_available": true,
+      "unresolved_subjects": [],
+      "required_dom_transformations": [
+        "behavioral-or-structural"
+      ],
+      "required_ax_review": false,
+      "destination_invariants": "required",
+      "draft_classification": "manual-authoring"
+    },
+    {
+      "case_id": "fp-sem-055",
+      "application": "finance-portal",
+      "taxonomy": "link-text-mismatch",
+      "effect_properties": [
+        "activationTarget"
+      ],
+      "effect_classes": [
+        "behavioral-or-structural"
+      ],
+      "effect_count": 1,
+      "affected_subjects": [
+        "finance.accounts.sectionsStatementsLink"
+      ],
+      "affected_subject_count": 1,
+      "graph_dependency": "graph-dependent",
+      "stable_targets": [
+        "sections-statements"
+      ],
+      "stable_target_available": true,
+      "unresolved_subjects": [],
+      "required_dom_transformations": [
+        "behavioral-or-structural"
+      ],
+      "required_ax_review": false,
+      "destination_invariants": "required",
+      "draft_classification": "manual-authoring"
+    },
+    {
+      "case_id": "fp-sem-056",
+      "application": "finance-portal",
+      "taxonomy": "link-text-mismatch",
+      "effect_properties": [
+        "activationTarget"
+      ],
+      "effect_classes": [
+        "behavioral-or-structural"
+      ],
+      "effect_count": 1,
+      "affected_subjects": [
+        "finance.transactions.coffeeCornerDetails"
+      ],
+      "affected_subject_count": 1,
+      "graph_dependency": "graph-dependent",
+      "stable_targets": [
+        "details-p02"
+      ],
+      "stable_target_available": true,
+      "unresolved_subjects": [],
+      "required_dom_transformations": [
+        "behavioral-or-structural"
+      ],
+      "required_ax_review": false,
+      "destination_invariants": "required",
+      "draft_classification": "manual-authoring"
+    },
+    {
+      "case_id": "fp-sem-057",
+      "application": "finance-portal",
+      "taxonomy": "link-text-mismatch",
+      "effect_properties": [
+        "activationTarget"
+      ],
+      "effect_classes": [
+        "behavioral-or-structural"
+      ],
+      "effect_count": 1,
+      "affected_subjects": [
+        "finance.help.insurancePartnerLink"
+      ],
+      "affected_subject_count": 1,
+      "graph_dependency": "graph-dependent",
+      "stable_targets": [
+        "insurance-partner-link"
+      ],
+      "stable_target_available": true,
+      "unresolved_subjects": [],
+      "required_dom_transformations": [
+        "behavioral-or-structural"
+      ],
+      "required_ax_review": false,
+      "destination_invariants": "required",
+      "draft_classification": "manual-authoring"
+    },
+    {
+      "case_id": "cp-sem-066",
+      "application": "course-portal",
+      "taxonomy": "button-label-mismatch",
+      "effect_properties": [
+        "advances"
+      ],
+      "effect_classes": [
+        "behavioral-or-structural"
+      ],
+      "effect_count": 1,
+      "affected_subjects": [
+        "course.enroll.saveAndContinue"
+      ],
+      "affected_subject_count": 1,
+      "graph_dependency": "graph-dependent",
+      "stable_targets": [
+        "enroll-submit"
+      ],
+      "stable_target_available": true,
+      "unresolved_subjects": [],
+      "required_dom_transformations": [
+        "behavioral-or-structural"
+      ],
+      "required_ax_review": false,
+      "destination_invariants": "required",
+      "draft_classification": "manual-authoring"
+    },
+    {
+      "case_id": "cp-sem-067",
+      "application": "course-portal",
+      "taxonomy": "button-label-mismatch",
+      "effect_properties": [
+        "action"
+      ],
+      "effect_classes": [
+        "behavioral-or-structural"
+      ],
+      "effect_count": 1,
+      "affected_subjects": [
+        "course.lesson.syllabus.expandAll"
+      ],
+      "affected_subject_count": 1,
+      "graph_dependency": "graph-dependent",
+      "stable_targets": [
+        "syllabus-expand-all"
+      ],
+      "stable_target_available": true,
+      "unresolved_subjects": [],
+      "required_dom_transformations": [
+        "behavioral-or-structural"
+      ],
+      "required_ax_review": false,
+      "destination_invariants": "required",
+      "draft_classification": "manual-authoring"
+    },
+    {
+      "case_id": "cp-sem-068",
+      "application": "course-portal",
+      "taxonomy": "button-label-mismatch",
+      "effect_properties": [
+        "addsSessionOf"
+      ],
+      "effect_classes": [
+        "behavioral-or-structural"
+      ],
+      "effect_count": 1,
+      "affected_subjects": [
+        "course.grades.calendar.wednesday"
+      ],
+      "affected_subject_count": 1,
+      "graph_dependency": "graph-dependent",
+      "stable_targets": [
+        "calendar-add-wednesday"
+      ],
+      "stable_target_available": true,
+      "unresolved_subjects": [],
+      "required_dom_transformations": [
+        "behavioral-or-structural"
+      ],
+      "required_ax_review": false,
+      "destination_invariants": "required",
+      "draft_classification": "manual-authoring"
+    },
+    {
+      "case_id": "cp-sem-069",
+      "application": "course-portal",
+      "taxonomy": "button-label-mismatch",
+      "effect_properties": [
+        "activationTargetRoute"
+      ],
+      "effect_classes": [
+        "behavioral-or-structural"
+      ],
+      "effect_count": 1,
+      "affected_subjects": [
+        "course.dataAnalysis.startQuiz"
+      ],
+      "affected_subject_count": 1,
+      "graph_dependency": "graph-dependent",
+      "stable_targets": [
+        "start-quiz"
+      ],
+      "stable_target_available": true,
+      "unresolved_subjects": [],
+      "required_dom_transformations": [
+        "behavioral-or-structural"
+      ],
+      "required_ax_review": false,
+      "destination_invariants": "required",
+      "draft_classification": "manual-authoring"
+    },
+    {
+      "case_id": "fp-sem-058",
+      "application": "finance-portal",
+      "taxonomy": "button-label-mismatch",
+      "effect_properties": [
+        "deliveryChannel"
+      ],
+      "effect_classes": [
+        "behavioral-or-structural"
+      ],
+      "effect_count": 1,
+      "affected_subjects": [
+        "finance.profile.sendCodeSms"
+      ],
+      "affected_subject_count": 1,
+      "graph_dependency": "graph-dependent",
+      "stable_targets": [
+        "send-code-sms"
+      ],
+      "stable_target_available": true,
+      "unresolved_subjects": [],
+      "required_dom_transformations": [
+        "behavioral-or-structural"
+      ],
+      "required_ax_review": false,
+      "destination_invariants": "required",
+      "draft_classification": "manual-authoring"
+    },
+    {
+      "case_id": "fp-sem-059",
+      "application": "finance-portal",
+      "taxonomy": "button-label-mismatch",
+      "effect_properties": [
+        "keepsCategory"
+      ],
+      "effect_classes": [
+        "behavioral-or-structural"
+      ],
+      "effect_count": 1,
+      "affected_subjects": [
+        "finance.transactions.resetFilters"
+      ],
+      "affected_subject_count": 1,
+      "graph_dependency": "graph-dependent",
+      "stable_targets": [
+        "reset-filters"
+      ],
+      "stable_target_available": true,
+      "unresolved_subjects": [],
+      "required_dom_transformations": [
+        "behavioral-or-structural"
+      ],
+      "required_ax_review": false,
+      "destination_invariants": "required",
+      "draft_classification": "manual-authoring"
+    },
+    {
+      "case_id": "fp-sem-060",
+      "application": "finance-portal",
+      "taxonomy": "button-label-mismatch",
+      "effect_properties": [
+        "repeatedPayment"
+      ],
+      "effect_classes": [
+        "behavioral-or-structural"
+      ],
+      "effect_count": 1,
+      "affected_subjects": [
+        "finance.transactions.repeatRent"
+      ],
+      "affected_subject_count": 1,
+      "graph_dependency": "graph-dependent",
+      "stable_targets": [
+        "repeat-rent"
+      ],
+      "stable_target_available": true,
+      "unresolved_subjects": [],
+      "required_dom_transformations": [
+        "behavioral-or-structural"
+      ],
+      "required_ax_review": false,
+      "destination_invariants": "required",
+      "draft_classification": "manual-authoring"
+    },
+    {
+      "case_id": "fp-sem-061",
+      "application": "finance-portal",
+      "taxonomy": "button-label-mismatch",
+      "effect_properties": [
+        "loadMode"
+      ],
+      "effect_classes": [
+        "behavioral-or-structural"
+      ],
+      "effect_count": 1,
+      "affected_subjects": [
+        "finance.statements.showMoreStatements"
+      ],
+      "affected_subject_count": 1,
+      "graph_dependency": "graph-dependent",
+      "stable_targets": [
+        "show-more-statements"
+      ],
+      "stable_target_available": true,
+      "unresolved_subjects": [],
+      "required_dom_transformations": [
+        "behavioral-or-structural"
+      ],
+      "required_ax_review": false,
+      "destination_invariants": "required",
+      "draft_classification": "manual-authoring"
+    },
+    {
+      "case_id": "cp-sem-070",
+      "application": "course-portal",
+      "taxonomy": "widget-label-purpose-mismatch",
+      "effect_properties": [
+        "activationTargetRoute"
+      ],
+      "effect_classes": [
+        "behavioral-or-structural"
+      ],
+      "effect_count": 1,
+      "affected_subjects": [
+        "course.lesson.outline.lesson4"
+      ],
+      "affected_subject_count": 1,
+      "graph_dependency": "graph-dependent",
+      "stable_targets": [
+        "outline-item-4"
+      ],
+      "stable_target_available": true,
+      "unresolved_subjects": [],
+      "required_dom_transformations": [
+        "behavioral-or-structural"
+      ],
+      "required_ax_review": false,
+      "destination_invariants": "required",
+      "draft_classification": "manual-authoring"
+    },
+    {
+      "case_id": "cp-sem-071",
+      "application": "course-portal",
+      "taxonomy": "widget-label-purpose-mismatch",
+      "effect_properties": [
+        "appliesValue"
+      ],
+      "effect_classes": [
+        "behavioral-or-structural"
+      ],
+      "effect_count": 1,
+      "affected_subjects": [
+        "course.enroll.language.german"
+      ],
+      "affected_subject_count": 1,
+      "graph_dependency": "graph-dependent",
+      "stable_targets": [
+        "language-option-de"
+      ],
+      "stable_target_available": true,
+      "unresolved_subjects": [],
+      "required_dom_transformations": [
+        "behavioral-or-structural"
+      ],
+      "required_ax_review": false,
+      "destination_invariants": "required",
+      "draft_classification": "manual-authoring"
+    },
+    {
+      "case_id": "cp-sem-072",
+      "application": "course-portal",
+      "taxonomy": "widget-label-purpose-mismatch",
+      "effect_properties": [
+        "resultMessage"
+      ],
+      "effect_classes": [
+        "behavioral-or-structural"
+      ],
+      "effect_count": 1,
+      "affected_subjects": [
+        "course.dataAnalysis.share.copyLink"
+      ],
+      "affected_subject_count": 1,
+      "graph_dependency": "graph-dependent",
+      "stable_targets": [
+        "share-copy-link"
+      ],
+      "stable_target_available": true,
+      "unresolved_subjects": [],
+      "required_dom_transformations": [
+        "behavioral-or-structural"
+      ],
+      "required_ax_review": false,
+      "destination_invariants": "required",
+      "draft_classification": "manual-authoring"
+    },
+    {
+      "case_id": "fp-sem-062",
+      "application": "finance-portal",
+      "taxonomy": "widget-label-purpose-mismatch",
+      "effect_properties": [
+        "opensDialog"
+      ],
+      "effect_classes": [
+        "behavioral-or-structural"
+      ],
+      "effect_count": 1,
+      "affected_subjects": [
+        "finance.accounts.renameAction"
+      ],
+      "affected_subject_count": 1,
+      "graph_dependency": "graph-dependent",
+      "stable_targets": [
+        "action-rename"
+      ],
+      "stable_target_available": true,
+      "unresolved_subjects": [],
+      "required_dom_transformations": [
+        "behavioral-or-structural"
+      ],
+      "required_ax_review": false,
+      "destination_invariants": "required",
+      "draft_classification": "manual-authoring"
+    },
+    {
+      "case_id": "fp-sem-063",
+      "application": "finance-portal",
+      "taxonomy": "widget-label-purpose-mismatch",
+      "effect_properties": [
+        "toggledSetting"
+      ],
+      "effect_classes": [
+        "behavioral-or-structural"
+      ],
+      "effect_count": 1,
+      "affected_subjects": [
+        "finance.profile.paperlessSwitch"
+      ],
+      "affected_subject_count": 1,
+      "graph_dependency": "graph-dependent",
+      "stable_targets": [
+        "paperless-switch"
+      ],
+      "stable_target_available": true,
+      "unresolved_subjects": [],
+      "required_dom_transformations": [
+        "behavioral-or-structural"
+      ],
+      "required_ax_review": false,
+      "destination_invariants": "required",
+      "draft_classification": "manual-authoring"
+    }
+  ]
+}

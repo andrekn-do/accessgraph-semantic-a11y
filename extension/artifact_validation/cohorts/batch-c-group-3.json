@@ -1,0 +1,10 @@
+{
+  "schema_version": "artifact-isolation-cohort-v1",
+  "description": "Four independently reviewed Batch C Group 3 Finance graph-dependent contracts.",
+  "case_ids": [
+    "fp-sem-055",
+    "fp-sem-056",
+    "fp-sem-057",
+    "fp-sem-060"
+  ]
+}

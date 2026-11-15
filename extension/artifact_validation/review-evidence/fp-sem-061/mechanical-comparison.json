@@ -1,0 +1,464 @@
+{
+  "schema_version": "fp-sem-061-initialized-reference-mechanical-review-v1",
+  "review_status": "review-pending",
+  "production_policy_activated": false,
+  "graph_reference_results": {
+    "finance-fp-sem-061-natural-six": {
+      "reference_id": "finance-fp-sem-061-natural-six",
+      "run": "D:\\Thesis\\worktrees\\accessgraph-extension-validation\\extension\\artifact_validation\\review-evidence\\fp-sem-061\\clean-references-v1\\finance-fp-sem-061-natural-six",
+      "destination_state": "statements-destination",
+      "status": "PASS",
+      "source_identity": {
+        "status": "PASS",
+        "errors": [],
+        "state_id": "state_0000",
+        "route": "/statements",
+        "canonical_state": "FP-S006"
+      },
+      "source_invariant": {
+        "status": "PASS",
+        "errors": [],
+        "state_id": "state_0000",
+        "dom_facts": [
+          {
+            "path": "testid:show-more-statements",
+            "field": "exists",
+            "value": true
+          }
+        ],
+        "ax_fragments": [
+          {
+            "fragment": "  - heading \"Statements\" [level=1]",
+            "occurrences": 1
+          },
+          {
+            "fragment": "    - button \"Show more statements\"",
+            "occurrences": 1
+          }
+        ],
+        "artifact_paths": {
+          "dom": "D:\\Thesis\\worktrees\\accessgraph-extension-validation\\extension\\artifact_validation\\review-evidence\\fp-sem-061\\clean-references-v1\\finance-fp-sem-061-natural-six\\states\\state_0000\\dom.html",
+          "ax": "D:\\Thesis\\worktrees\\accessgraph-extension-validation\\extension\\artifact_validation\\review-evidence\\fp-sem-061\\clean-references-v1\\finance-fp-sem-061-natural-six\\states\\state_0000\\aria_snapshot.json"
+        }
+      },
+      "transition": {
+        "status": "PASS",
+        "errors": [],
+        "source": "state_0000",
+        "destination": "state_0001",
+        "route": "/statements",
+        "canonical_state": "FP-S006",
+        "url": "http://127.0.0.1:59257/statements",
+        "trigger": {
+          "type": "click",
+          "selector": "[data-testid=\"show-more-statements\"]",
+          "data_testid": "show-more-statements",
+          "dom_path": "main#main-content>div>div>section:nth-of-type(3)>button",
+          "text": "Show more statements",
+          "accessible_name": "Show more statements",
+          "button_type": "button",
+          "tag_name": "button"
+        },
+        "graph": "D:\\Thesis\\worktrees\\accessgraph-extension-validation\\extension\\artifact_validation\\review-evidence\\fp-sem-061\\clean-references-v1\\finance-fp-sem-061-natural-six\\graph.json"
+      },
+      "invariant": {
+        "status": "PASS",
+        "errors": [],
+        "state_id": "state_0001",
+        "dom_facts": [
+          {
+            "path": "testid:savings-statements-status>#text[0]",
+            "field": "text",
+            "value": "Showing 6 savings statements, October 2025 to March 2026."
+          }
+        ],
+        "ax_fragments": [
+          {
+            "fragment": "    - status: Showing 6 savings statements, October 2025 to March 2026.",
+            "occurrences": 1
+          },
+          {
+            "fragment": "        - link \"Download January 2026 savings statement (PDF)\":",
+            "occurrences": 1
+          },
+          {
+            "fragment": "        - link \"Download December 2025 savings statement (PDF)\":",
+            "occurrences": 1
+          }
+        ],
+        "artifact_paths": {
+          "dom": "D:\\Thesis\\worktrees\\accessgraph-extension-validation\\extension\\artifact_validation\\review-evidence\\fp-sem-061\\clean-references-v1\\finance-fp-sem-061-natural-six\\states\\state_0001\\dom.html",
+          "ax": "D:\\Thesis\\worktrees\\accessgraph-extension-validation\\extension\\artifact_validation\\review-evidence\\fp-sem-061\\clean-references-v1\\finance-fp-sem-061-natural-six\\states\\state_0001\\aria_snapshot.json"
+        }
+      },
+      "provenance": {
+        "status": "PASS",
+        "errors": [],
+        "capture": "D:\\Thesis\\worktrees\\accessgraph-extension-validation\\extension\\artifact_validation\\review-evidence\\fp-sem-061\\clean-references-v1\\finance-fp-sem-061-natural-six\\reference_capture.json",
+        "run_metadata": "D:\\Thesis\\worktrees\\accessgraph-extension-validation\\extension\\artifact_validation\\review-evidence\\fp-sem-061\\clean-references-v1\\finance-fp-sem-061-natural-six\\run_metadata.json"
+      }
+    },
+    "finance-fp-sem-061-initialized-older-only": {
+      "reference_id": "finance-fp-sem-061-initialized-older-only",
+      "run": "D:\\Thesis\\worktrees\\accessgraph-extension-validation\\extension\\artifact_validation\\review-evidence\\fp-sem-061\\clean-references-v1\\finance-fp-sem-061-initialized-older-only",
+      "destination_state": "statements-destination",
+      "status": "PASS",
+      "source_identity": {
+        "status": "PASS",
+        "errors": [],
+        "state_id": "state_0000",
+        "route": "/accounts",
+        "canonical_state": "FP-S001"
+      },
+      "source_invariant": {
+        "status": "PASS",
+        "errors": [],
+        "state_id": "state_0000",
+        "dom_facts": [
+          {
+            "path": "testid:route-accounts",
+            "field": "exists",
+            "value": true
+          }
+        ],
+        "ax_fragments": [
+          {
+            "fragment": "  - heading \"Accounts overview\" [level=1]",
+            "occurrences": 1
+          }
+        ],
+        "artifact_paths": {
+          "dom": "D:\\Thesis\\worktrees\\accessgraph-extension-validation\\extension\\artifact_validation\\review-evidence\\fp-sem-061\\clean-references-v1\\finance-fp-sem-061-initialized-older-only\\states\\state_0000\\dom.html",
+          "ax": "D:\\Thesis\\worktrees\\accessgraph-extension-validation\\extension\\artifact_validation\\review-evidence\\fp-sem-061\\clean-references-v1\\finance-fp-sem-061-initialized-older-only\\states\\state_0000\\aria_snapshot.json"
+        }
+      },
+      "transition": {
+        "status": "PASS",
+        "errors": [],
+        "source": "state_0000",
+        "destination": "state_0001",
+        "route": "/statements",
+        "canonical_state": "FP-S006",
+        "url": "http://127.0.0.1:59257/statements",
+        "trigger": {
+          "type": "click",
+          "selector": "[data-testid=\"nav-statements\"]",
+          "data_testid": "nav-statements",
+          "dom_path": "div#root>div>header>nav>ul>li:nth-of-type(4)>a",
+          "href": "/statements",
+          "text": "Statements",
+          "accessible_name": "Statements",
+          "tag_name": "a"
+        },
+        "graph": "D:\\Thesis\\worktrees\\accessgraph-extension-validation\\extension\\artifact_validation\\review-evidence\\fp-sem-061\\clean-references-v1\\finance-fp-sem-061-initialized-older-only\\graph.json"
+      },
+      "invariant": {
+        "status": "PASS",
+        "errors": [],
+        "state_id": "state_0001",
+        "dom_facts": [
+          {
+            "path": "testid:savings-statements-status>#text[0]",
+            "field": "text",
+            "value": "Showing 3 savings statements, October 2025 to December 2025."
+          }
+        ],
+        "ax_fragments": [
+          {
+            "fragment": "    - status: Showing 3 savings statements, October 2025 to December 2025.",
+            "occurrences": 1
+          },
+          {
+            "fragment": "        - link \"Download October 2025 savings statement (PDF)\":",
+            "occurrences": 1
+          },
+          {
+            "fragment": "        - link \"Download December 2025 savings statement (PDF)\":",
+            "occurrences": 1
+          }
+        ],
+        "artifact_paths": {
+          "dom": "D:\\Thesis\\worktrees\\accessgraph-extension-validation\\extension\\artifact_validation\\review-evidence\\fp-sem-061\\clean-references-v1\\finance-fp-sem-061-initialized-older-only\\states\\state_0001\\dom.html",
+          "ax": "D:\\Thesis\\worktrees\\accessgraph-extension-validation\\extension\\artifact_validation\\review-evidence\\fp-sem-061\\clean-references-v1\\finance-fp-sem-061-initialized-older-only\\states\\state_0001\\aria_snapshot.json"
+        }
+      },
+      "provenance": {
+        "status": "PASS",
+        "errors": [],
+        "capture": "D:\\Thesis\\worktrees\\accessgraph-extension-validation\\extension\\artifact_validation\\review-evidence\\fp-sem-061\\clean-references-v1\\finance-fp-sem-061-initialized-older-only\\reference_capture.json",
+        "run_metadata": "D:\\Thesis\\worktrees\\accessgraph-extension-validation\\extension\\artifact_validation\\review-evidence\\fp-sem-061\\clean-references-v1\\finance-fp-sem-061-initialized-older-only\\run_metadata.json"
+      }
+    }
+  },
+  "artifact_isolation_result": {
+    "case_id": "fp-sem-061",
+    "application": "finance-portal",
+    "profile": "finance-portal-fp-sem-061",
+    "mutation_targets": [
+      "show-more-statements"
+    ],
+    "approved_effects": [
+      {
+        "seed_id": "fp-sem-061",
+        "subject_id": "finance.statements.showMoreStatements",
+        "property": "loadMode",
+        "value": "replace"
+      }
+    ],
+    "provenance": {
+      "status": "PASS",
+      "errors": [],
+      "profile": "finance-portal-fp-sem-061",
+      "seeds": [
+        "fp-sem-061"
+      ],
+      "effects": [
+        {
+          "property": "loadMode",
+          "seed_id": "fp-sem-061",
+          "subject_id": "finance.statements.showMoreStatements",
+          "value": "replace"
+        }
+      ],
+      "targets": [
+        "show-more-statements"
+      ],
+      "target_coverage_required": false
+    },
+    "target_coverage": {
+      "status": "PASS",
+      "reason": "singular-target compatibility; plural target accounting is not required",
+      "accounted_targets": [],
+      "missing_targets": []
+    },
+    "states_compared": [
+      {
+        "label": "source",
+        "clean_state": "statements",
+        "seeded_state": "statements",
+        "route": "/statements",
+        "canonical_state": "FP-S006",
+        "dom": {
+          "status": "PASS",
+          "actual_differences": [],
+          "unexpected_differences": [],
+          "missing_expected_differences": [],
+          "accounted_targets": []
+        },
+        "ax": {
+          "status": "PASS",
+          "replacements": [],
+          "snapshots_equal": true
+        },
+        "artifact_paths": {
+          "clean": "extension\\artifact_validation\\review-evidence\\fp-sem-061\\observed-runs-v1\\clean\\states\\state_0000",
+          "seeded": "extension\\artifact_validation\\review-evidence\\fp-sem-061\\observed-runs-v1\\seeded\\states\\state_0000",
+          "clean_dom": "extension\\artifact_validation\\review-evidence\\fp-sem-061\\observed-runs-v1\\clean\\states\\state_0000\\dom.html",
+          "seeded_dom": "extension\\artifact_validation\\review-evidence\\fp-sem-061\\observed-runs-v1\\seeded\\states\\state_0000\\dom.html",
+          "clean_ax": "extension\\artifact_validation\\review-evidence\\fp-sem-061\\observed-runs-v1\\clean\\states\\state_0000\\aria_snapshot.json",
+          "seeded_ax": "extension\\artifact_validation\\review-evidence\\fp-sem-061\\observed-runs-v1\\seeded\\states\\state_0000\\aria_snapshot.json"
+        }
+      }
+    ],
+    "dom_isolation_result": {
+      "status": "PASS",
+      "states": [
+        {
+          "label": "source",
+          "status": "PASS",
+          "actual_differences": [],
+          "unexpected_differences": [],
+          "missing_expected_differences": [],
+          "accounted_targets": []
+        }
+      ]
+    },
+    "ax_isolation_result": {
+      "status": "PASS",
+      "states": [
+        {
+          "label": "source",
+          "status": "PASS",
+          "replacements": [],
+          "snapshots_equal": true
+        }
+      ]
+    },
+    "transition": {
+      "status": "PASS",
+      "clean": {
+        "status": "PASS",
+        "errors": [],
+        "source": "state_0000",
+        "destination": "state_0001",
+        "route": "/statements",
+        "canonical_state": "FP-S006",
+        "url": "http://127.0.0.1:57197/statements",
+        "trigger": {
+          "type": "click",
+          "selector": "[data-testid=\"show-more-statements\"]",
+          "data_testid": "show-more-statements",
+          "dom_path": "main#main-content>div>div>section:nth-of-type(3)>button",
+          "text": "Show more statements",
+          "accessible_name": "Show more statements",
+          "button_type": "button",
+          "tag_name": "button"
+        },
+        "graph": "extension\\artifact_validation\\review-evidence\\fp-sem-061\\observed-runs-v1\\clean\\graph.json"
+      },
+      "seeded": {
+        "status": "PASS",
+        "errors": [],
+        "source": "state_0000",
+        "destination": "state_0001",
+        "route": "/statements",
+        "canonical_state": "FP-S006",
+        "url": "http://127.0.0.1:57197/statements",
+        "trigger": {
+          "type": "click",
+          "selector": "[data-testid=\"show-more-statements\"]",
+          "data_testid": "show-more-statements",
+          "dom_path": "main#main-content>div>div>section:nth-of-type(3)>button",
+          "text": "Show more statements",
+          "accessible_name": "Show more statements",
+          "button_type": "button",
+          "tag_name": "button"
+        },
+        "graph": "extension\\artifact_validation\\review-evidence\\fp-sem-061\\observed-runs-v1\\seeded\\graph.json"
+      }
+    },
+    "destination_isolation": {
+      "status": "PASS",
+      "equality_status": "PASS",
+      "reason": "destinations differ; outcomes use approved invariants and complete DOM/AX isolation uses independent clean references",
+      "clean": {
+        "status": "PASS",
+        "errors": [],
+        "state_id": "state_0001",
+        "dom_facts": [
+          {
+            "path": "testid:savings-statements-status>#text[0]",
+            "field": "text",
+            "value": "Showing 6 savings statements, October 2025 to March 2026."
+          }
+        ],
+        "ax_fragments": [
+          {
+            "fragment": "    - status: Showing 6 savings statements, October 2025 to March 2026.",
+            "occurrences": 1
+          },
+          {
+            "fragment": "        - link \"Download January 2026 savings statement (PDF)\":",
+            "occurrences": 1
+          },
+          {
+            "fragment": "        - link \"Download December 2025 savings statement (PDF)\":",
+            "occurrences": 1
+          }
+        ],
+        "artifact_paths": {
+          "dom": "extension\\artifact_validation\\review-evidence\\fp-sem-061\\observed-runs-v1\\clean\\states\\state_0001\\dom.html",
+          "ax": "extension\\artifact_validation\\review-evidence\\fp-sem-061\\observed-runs-v1\\clean\\states\\state_0001\\aria_snapshot.json"
+        }
+      },
+      "seeded": {
+        "status": "PASS",
+        "errors": [],
+        "state_id": "state_0001",
+        "dom_facts": [
+          {
+            "path": "testid:savings-statements-status>#text[0]",
+            "field": "text",
+            "value": "Showing 3 savings statements, October 2025 to December 2025."
+          }
+        ],
+        "ax_fragments": [
+          {
+            "fragment": "    - status: Showing 3 savings statements, October 2025 to December 2025.",
+            "occurrences": 1
+          },
+          {
+            "fragment": "        - link \"Download October 2025 savings statement (PDF)\":",
+            "occurrences": 1
+          },
+          {
+            "fragment": "        - link \"Download December 2025 savings statement (PDF)\":",
+            "occurrences": 1
+          }
+        ],
+        "artifact_paths": {
+          "dom": "extension\\artifact_validation\\review-evidence\\fp-sem-061\\observed-runs-v1\\seeded\\states\\state_0001\\dom.html",
+          "ax": "extension\\artifact_validation\\review-evidence\\fp-sem-061\\observed-runs-v1\\seeded\\states\\state_0001\\aria_snapshot.json"
+        }
+      },
+      "reference_comparison": {
+        "status": "PASS",
+        "clean": {
+          "status": "PASS",
+          "errors": [],
+          "reference_run": "extension\\artifact_validation\\review-evidence\\fp-sem-061\\clean-references-v1\\finance-fp-sem-061-natural-six",
+          "reference_state": "statements-destination",
+          "observed_state": "statements-destination",
+          "dom": {
+            "status": "PASS",
+            "actual_differences": [],
+            "unexpected_differences": [],
+            "missing_expected_differences": [],
+            "accounted_targets": []
+          },
+          "ax": {
+            "status": "PASS",
+            "replacements": [],
+            "snapshots_equal": true
+          },
+          "artifact_paths": {
+            "clean": "extension\\artifact_validation\\review-evidence\\fp-sem-061\\clean-references-v1\\finance-fp-sem-061-natural-six\\states\\state_0001",
+            "seeded": "extension\\artifact_validation\\review-evidence\\fp-sem-061\\observed-runs-v1\\clean\\states\\state_0001",
+            "clean_dom": "extension\\artifact_validation\\review-evidence\\fp-sem-061\\clean-references-v1\\finance-fp-sem-061-natural-six\\states\\state_0001\\dom.html",
+            "seeded_dom": "extension\\artifact_validation\\review-evidence\\fp-sem-061\\observed-runs-v1\\clean\\states\\state_0001\\dom.html",
+            "clean_ax": "extension\\artifact_validation\\review-evidence\\fp-sem-061\\clean-references-v1\\finance-fp-sem-061-natural-six\\states\\state_0001\\aria_snapshot.json",
+            "seeded_ax": "extension\\artifact_validation\\review-evidence\\fp-sem-061\\observed-runs-v1\\clean\\states\\state_0001\\aria_snapshot.json"
+          }
+        },
+        "seeded": {
+          "status": "PASS",
+          "errors": [],
+          "reference_run": "extension\\artifact_validation\\review-evidence\\fp-sem-061\\clean-references-v1\\finance-fp-sem-061-initialized-older-only",
+          "reference_state": "statements-destination",
+          "observed_state": "statements-destination",
+          "dom": {
+            "status": "PASS",
+            "actual_differences": [],
+            "unexpected_differences": [],
+            "missing_expected_differences": [],
+            "accounted_targets": []
+          },
+          "ax": {
+            "status": "PASS",
+            "replacements": [],
+            "snapshots_equal": true
+          },
+          "artifact_paths": {
+            "clean": "extension\\artifact_validation\\review-evidence\\fp-sem-061\\clean-references-v1\\finance-fp-sem-061-initialized-older-only\\states\\state_0001",
+            "seeded": "extension\\artifact_validation\\review-evidence\\fp-sem-061\\observed-runs-v1\\seeded\\states\\state_0001",
+            "clean_dom": "extension\\artifact_validation\\review-evidence\\fp-sem-061\\clean-references-v1\\finance-fp-sem-061-initialized-older-only\\states\\state_0001\\dom.html",
+            "seeded_dom": "extension\\artifact_validation\\review-evidence\\fp-sem-061\\observed-runs-v1\\seeded\\states\\state_0001\\dom.html",
+            "clean_ax": "extension\\artifact_validation\\review-evidence\\fp-sem-061\\clean-references-v1\\finance-fp-sem-061-initialized-older-only\\states\\state_0001\\aria_snapshot.json",
+            "seeded_ax": "extension\\artifact_validation\\review-evidence\\fp-sem-061\\observed-runs-v1\\seeded\\states\\state_0001\\aria_snapshot.json"
+          }
+        }
+      }
+    },
+    "overall_status": "PASS",
+    "unexpected_differences": [],
+    "missing_evidence": [],
+    "status_counts": {
+      "PASS": 7,
+      "FAIL": 0,
+      "INSUFFICIENT_EVIDENCE": 0,
+      "NOT_APPLICABLE": 0
+    },
+    "clean_run": "extension\\artifact_validation\\review-evidence\\fp-sem-061\\observed-runs-v1\\clean",
+    "seeded_run": "extension\\artifact_validation\\review-evidence\\fp-sem-061\\observed-runs-v1\\seeded"
+  }
+}

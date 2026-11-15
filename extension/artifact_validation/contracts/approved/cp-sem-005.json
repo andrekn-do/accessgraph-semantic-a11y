@@ -1,0 +1,37 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "cp-sem-005",
+  "application": "course-portal",
+  "profile": "course-portal-cp-sem-005",
+  "effects": [
+    {
+      "seed_id": "cp-sem-005",
+      "subject_id": "course.lesson2.captionTrack",
+      "property": "src",
+      "value": "/media/captions/lesson-2.en.r1.vtt"
+    }
+  ],
+  "mutation_targets": [
+    "lesson-caption-track"
+  ],
+  "states": [
+    {
+      "label": "lesson-2",
+      "clean_state": "lesson-2",
+      "seeded_state": "lesson-2",
+      "expected_route": "/course/data-analysis/lesson-2",
+      "expected_canonical_state": "CP-S005",
+      "dom_differences": [
+        {
+          "path": "testid:lesson-caption-track",
+          "kind": "attribute",
+          "field": "src",
+          "clean": "/media/lesson-2.en.vtt",
+          "seeded": "/media/captions/lesson-2.en.r1.vtt"
+        }
+      ],
+      "ax_replacements": []
+    }
+  ],
+  "transition": null
+}

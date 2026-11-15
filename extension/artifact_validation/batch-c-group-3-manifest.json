@@ -1,0 +1,48 @@
+{
+  "schema_version": "artifact-isolation-manifest-v1",
+  "description": "Four independently reviewed Batch C Group 3 Finance navigation contracts.",
+  "cases": [
+    {
+      "case_id": "fp-sem-055",
+      "contract": "contracts/batch-c-group-3-reviewed/fp-sem-055.json",
+      "clean_run": "pytest-group3/test_fp_sem_055_only_observed_0/clean",
+      "seeded_run": "pytest-group3/test_fp_sem_055_only_observed_0/seeded",
+      "destination_references": {
+        "clean": "finance-fp-sem-055-clean-statements",
+        "seeded": "finance-fp-sem-055-seeded-profile"
+      }
+    },
+    {
+      "case_id": "fp-sem-056",
+      "contract": "contracts/batch-c-group-3-reviewed/fp-sem-056.json",
+      "clean_run": "pytest-group3/test_fp_sem_056_only_observed_0/clean",
+      "seeded_run": "pytest-group3/test_fp_sem_056_only_observed_0/seeded",
+      "destination_references": {
+        "clean": "finance-fp-sem-056-clean-coffee",
+        "seeded": "finance-fp-sem-056-seeded-bakery"
+      },
+      "graph_reference": "finance-fp-sem-056-seeded-bakery"
+    },
+    {
+      "case_id": "fp-sem-057",
+      "contract": "contracts/batch-c-group-3-reviewed/fp-sem-057.json",
+      "clean_run": "pytest-group3/test_fp_sem_057_only_observed_0/clean",
+      "seeded_run": "pytest-group3/test_fp_sem_057_only_observed_0/seeded",
+      "destination_references": {
+        "clean": "finance-fp-sem-057-clean-partner",
+        "seeded": "finance-fp-sem-057-seeded-accounts"
+      }
+    },
+    {
+      "case_id": "fp-sem-060",
+      "contract": "contracts/batch-c-group-3-reviewed/fp-sem-060.json",
+      "clean_run": "pytest-group3/test_fp_sem_060_only_observed_0/clean",
+      "seeded_run": "pytest-group3/test_fp_sem_060_only_observed_0/seeded",
+      "destination_references": {
+        "clean": "finance-fp-sem-060-clean-rent",
+        "seeded": "finance-fp-sem-060-seeded-gym"
+      },
+      "graph_reference": "finance-fp-sem-060-seeded-gym"
+    }
+  ]
+}

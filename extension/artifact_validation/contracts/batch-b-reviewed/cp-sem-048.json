@@ -1,0 +1,69 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "cp-sem-048",
+  "application": "course-portal",
+  "profile": "course-portal-cp-sem-048",
+  "effects": [
+    {
+      "seed_id": "cp-sem-048",
+      "subject_id": "course.lesson.exerciseUpload",
+      "property": "labelText",
+      "value": "Upload profile photo"
+    }
+  ],
+  "mutation_targets": [
+    "exercise-upload-label"
+  ],
+  "states": [
+    {
+      "label": "lesson-1",
+      "clean_state": "state_0000",
+      "seeded_state": "state_0000",
+      "expected_route": "/course/data-analysis/lesson-1",
+      "expected_canonical_state": "CP-S004",
+      "dom_differences": [
+        {
+          "path": "testid:exercise-upload-label>#text[0]",
+          "kind": "text",
+          "field": "value",
+          "clean": "Upload your exercise (PDF or DOCX)",
+          "seeded": "Upload profile photo"
+        }
+      ],
+      "ax_replacements": [
+        {
+          "clean": "    - text: Upload your exercise (PDF or DOCX)",
+          "seeded": "    - text: Upload profile photo"
+        },
+        {
+          "clean": "    - button \"Upload your exercise (PDF or DOCX)\"",
+          "seeded": "    - button \"Upload profile photo\""
+        }
+      ]
+    }
+  ],
+  "transition": null,
+  "draft_review": {
+    "status": "review-pending",
+    "derived_from": {
+      "authoritative_profile": "course-portal-cp-sem-048",
+      "clean_run": ".validation-artifacts\\pytest-course-state-full\\test_cp_sem_048_clean_and_seed0\\clean",
+      "clean_state": "state_0000"
+    },
+    "seeded_artifact_consulted": false,
+    "ax_review_required": true,
+    "unsupported_effects": [],
+    "expected_changes_derived_before_seeded_comparison": true,
+    "unresolved_expectations": [],
+    "manual_decisions": [
+      "Expected transformations were derived from the authoritative seed/effect, runtime consumer, focused test design, and clean DOM/AX evidence before seeded comparison.",
+      "Exact authoritative validation target: exercise-upload-label."
+    ],
+    "post_validation_revision": {
+      "reason": "Replace the logical controller boundary with the exact DOM element changed by the approved generic effect, using authoritative validation-target metadata.",
+      "authoritative_basis": "Approved tracker design, active profile/seed/effect, runtime consumer, preserved clean evidence, and an exact stable target identity; no seeded value was copied.",
+      "semantic_expectations_changed": false,
+      "seeded_values_copied": false
+    }
+  }
+}

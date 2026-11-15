@@ -1,0 +1,56 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "cp-sem-012",
+  "application": "course-portal",
+  "profile": "course-portal-cp-sem-012",
+  "effects": [
+    {
+      "seed_id": "cp-sem-012",
+      "subject_id": "course.grades.sessions.wednesday.afternoon",
+      "property": "headerIds",
+      "value": [
+        "sessions-row-wednesday",
+        "sessions-col-morning"
+      ]
+    }
+  ],
+  "mutation_targets": [
+    "session-cell-wednesday-afternoon"
+  ],
+  "states": [
+    {
+      "label": "grades",
+      "clean_state": "state_0000",
+      "seeded_state": "state_0000",
+      "expected_route": "/grades",
+      "expected_canonical_state": "CP-S009",
+      "dom_differences": [
+        {
+          "path": "testid:session-cell-wednesday-afternoon",
+          "kind": "attribute",
+          "field": "headers",
+          "clean": "sessions-row-wednesday sessions-col-afternoon",
+          "seeded": "sessions-row-wednesday sessions-col-morning"
+        }
+      ],
+      "ax_replacements": []
+    }
+  ],
+  "transition": null,
+  "draft_review": {
+    "status": "review-pending",
+    "derived_from": {
+      "authoritative_profile": "course-portal-cp-sem-012",
+      "clean_run": ".validation-artifacts\\pytest-course-state-full\\test_cp_sem_012_clean_and_seed0\\clean",
+      "clean_state": "state_0000"
+    },
+    "seeded_artifact_consulted": false,
+    "ax_review_required": false,
+    "unsupported_effects": [],
+    "expected_changes_derived_before_seeded_comparison": true,
+    "unresolved_expectations": [],
+    "manual_decisions": [
+      "Expected transformations were derived from the authoritative seed/effect, runtime consumer, focused test design, and clean DOM/AX evidence before seeded comparison."
+    ]
+  }
+}

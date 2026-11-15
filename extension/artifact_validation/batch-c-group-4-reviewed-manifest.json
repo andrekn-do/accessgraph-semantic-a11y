@@ -1,0 +1,30 @@
+{
+  "schema_version": "artifact-isolation-manifest-v1",
+  "description": "Three independently reviewed Batch C Group 4 Course in-place workflow contracts.",
+  "cases": [
+    {
+      "case_id": "cp-sem-068",
+      "contract": "contracts/batch-c-group-4-reviewed/cp-sem-068.json",
+      "clean_run": "pytest-group4/test_cp_sem_068_requires_obser0/clean",
+      "seeded_run": "pytest-group4/test_cp_sem_068_requires_obser0/seeded",
+      "graph_reference": "course-cp-sem-068-seeded-friday",
+      "destination_references": {"clean": "course-cp-sem-068-clean-wednesday", "seeded": "course-cp-sem-068-seeded-friday"}
+    },
+    {
+      "case_id": "cp-sem-071",
+      "contract": "contracts/batch-c-group-4-reviewed/cp-sem-071.json",
+      "clean_run": "pytest-group4/test_cp_sem_071_requires_obser0/clean",
+      "seeded_run": "pytest-group4/test_cp_sem_071_requires_obser0/seeded",
+      "graph_reference": "course-cp-sem-071-seeded-spanish",
+      "destination_references": {"clean": "course-cp-sem-071-clean-german", "seeded": "course-cp-sem-071-seeded-spanish"}
+    },
+    {
+      "case_id": "cp-sem-072",
+      "contract": "contracts/batch-c-group-4-reviewed/cp-sem-072.json",
+      "clean_run": "pytest-group4/test_cp_sem_072_requires_obser0/clean",
+      "seeded_run": "pytest-group4/test_cp_sem_072_requires_obser0/seeded",
+      "graph_reference": "course-cp-sem-072-seeded-email",
+      "destination_references": {"clean": "course-cp-sem-072-clean-copy", "seeded": "course-cp-sem-072-seeded-email"}
+    }
+  ]
+}

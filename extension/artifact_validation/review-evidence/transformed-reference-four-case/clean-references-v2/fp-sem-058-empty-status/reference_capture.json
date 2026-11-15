@@ -1,0 +1,24 @@
+{
+  "schema_version": "clean-graph-reference-capture-v1",
+  "reference_id": "proposal-fp-sem-058-empty-status",
+  "case_id": "fp-sem-058",
+  "application": "finance-portal",
+  "profile": "finance-portal-clean",
+  "source": {
+    "focused_state": "profile-empty-status-source",
+    "route": "/profile",
+    "canonical_state": "FP-S007"
+  },
+  "destination": {
+    "focused_state": "profile-empty-status",
+    "route": "/profile",
+    "canonical_state": "FP-S007",
+    "url": "/profile"
+  },
+  "trigger": {
+    "data_testid": "nav-profile",
+    "text": "Profile",
+    "action_text": "activate current Profile navigation"
+  },
+  "seeded_mutations_activated": false
+}

@@ -1,0 +1,240 @@
+{
+  "schema_version": "artifact-isolation-manifest-v1",
+  "description": "Independently reviewed Batch B complex state-local contracts authored clean-first.",
+  "cases": [
+    {
+      "case_id": "cp-sem-007",
+      "contract": "contracts/batch-b-reviewed/cp-sem-007.json",
+      "clean_run": "pytest-course-state-full/test_cp_sem_007_clean_and_seed0/clean",
+      "seeded_run": "pytest-course-state-full/test_cp_sem_007_clean_and_seed0/seeded"
+    },
+    {
+      "case_id": "cp-sem-008",
+      "contract": "contracts/batch-b-reviewed/cp-sem-008.json",
+      "clean_run": "pytest-course-state-full/test_cp_sem_008_clean_and_seed0/clean",
+      "seeded_run": "pytest-course-state-full/test_cp_sem_008_clean_and_seed0/seeded"
+    },
+    {
+      "case_id": "cp-sem-011",
+      "contract": "contracts/batch-b-reviewed/cp-sem-011.json",
+      "clean_run": "pytest-course-state-full/test_cp_sem_011_clean_and_seed0/clean",
+      "seeded_run": "pytest-course-state-full/test_cp_sem_011_clean_and_seed0/seeded"
+    },
+    {
+      "case_id": "cp-sem-012",
+      "contract": "contracts/batch-b-reviewed/cp-sem-012.json",
+      "clean_run": "pytest-course-state-full/test_cp_sem_012_clean_and_seed0/clean",
+      "seeded_run": "pytest-course-state-full/test_cp_sem_012_clean_and_seed0/seeded"
+    },
+    {
+      "case_id": "cp-sem-013",
+      "contract": "contracts/batch-b-reviewed/cp-sem-013.json",
+      "clean_run": "pytest-course-state-full/test_cp_sem_013_clean_and_seed0/clean",
+      "seeded_run": "pytest-course-state-full/test_cp_sem_013_clean_and_seed0/seeded"
+    },
+    {
+      "case_id": "cp-sem-023",
+      "contract": "contracts/batch-b-reviewed/cp-sem-023.json",
+      "clean_run": "batch-b-provenance-browser-rerun/test_cp_sem_023_clean_and_seed0/clean",
+      "seeded_run": "batch-b-provenance-browser-rerun/test_cp_sem_023_clean_and_seed0/seeded"
+    },
+    {
+      "case_id": "cp-sem-024",
+      "contract": "contracts/batch-b-reviewed/cp-sem-024.json",
+      "clean_run": "batch-b-provenance-browser-rerun/test_cp_sem_024_clean_and_seed0/clean",
+      "seeded_run": "batch-b-provenance-browser-rerun/test_cp_sem_024_clean_and_seed0/seeded"
+    },
+    {
+      "case_id": "cp-sem-025",
+      "contract": "contracts/batch-b-reviewed/cp-sem-025.json",
+      "clean_run": "batch-b-provenance-browser-rerun/test_cp_sem_025_clean_and_seed0/clean",
+      "seeded_run": "batch-b-provenance-browser-rerun/test_cp_sem_025_clean_and_seed0/seeded"
+    },
+    {
+      "case_id": "cp-sem-026",
+      "contract": "contracts/batch-b-reviewed/cp-sem-026.json",
+      "clean_run": "batch-b-provenance-browser-rerun/test_cp_sem_026_clean_and_seed0/clean",
+      "seeded_run": "batch-b-provenance-browser-rerun/test_cp_sem_026_clean_and_seed0/seeded"
+    },
+    {
+      "case_id": "cp-sem-042",
+      "contract": "contracts/batch-b-reviewed/cp-sem-042.json",
+      "clean_run": "pytest-course-state-full/test_cp_sem_042_clean_and_seed0/clean",
+      "seeded_run": "pytest-course-state-full/test_cp_sem_042_clean_and_seed0/seeded"
+    },
+    {
+      "case_id": "cp-sem-044",
+      "contract": "contracts/batch-b-reviewed/cp-sem-044.json",
+      "clean_run": "batch-b-provenance-browser-rerun/test_cp_sem_044_clean_and_seed0/clean",
+      "seeded_run": "batch-b-provenance-browser-rerun/test_cp_sem_044_clean_and_seed0/seeded"
+    },
+    {
+      "case_id": "cp-sem-046",
+      "contract": "contracts/batch-b-reviewed/cp-sem-046.json",
+      "clean_run": "pytest-course-state-full/test_cp_sem_046_clean_and_seed0/clean",
+      "seeded_run": "pytest-course-state-full/test_cp_sem_046_clean_and_seed0/seeded"
+    },
+    {
+      "case_id": "cp-sem-047",
+      "contract": "contracts/batch-b-reviewed/cp-sem-047.json",
+      "clean_run": "pytest-course-state-full/test_cp_sem_047_clean_and_seed0/clean",
+      "seeded_run": "pytest-course-state-full/test_cp_sem_047_clean_and_seed0/seeded"
+    },
+    {
+      "case_id": "cp-sem-048",
+      "contract": "contracts/batch-b-reviewed/cp-sem-048.json",
+      "clean_run": "pytest-course-state-full/test_cp_sem_048_clean_and_seed0/clean",
+      "seeded_run": "pytest-course-state-full/test_cp_sem_048_clean_and_seed0/seeded"
+    },
+    {
+      "case_id": "cp-sem-049",
+      "contract": "contracts/batch-b-reviewed/cp-sem-049.json",
+      "clean_run": "pytest-course-state-full/test_cp_sem_049_clean_and_seed0/clean",
+      "seeded_run": "pytest-course-state-full/test_cp_sem_049_clean_and_seed0/seeded"
+    },
+    {
+      "case_id": "cp-sem-050",
+      "contract": "contracts/batch-b-reviewed/cp-sem-050.json",
+      "clean_run": "pytest-course-state-full/test_cp_sem_050_clean_and_seed0/clean",
+      "seeded_run": "pytest-course-state-full/test_cp_sem_050_clean_and_seed0/seeded"
+    },
+    {
+      "case_id": "cp-sem-051",
+      "contract": "contracts/batch-b-reviewed/cp-sem-051.json",
+      "clean_run": "pytest-course-state-full/test_cp_sem_051_clean_and_seed0/clean",
+      "seeded_run": "pytest-course-state-full/test_cp_sem_051_clean_and_seed0/seeded"
+    },
+    {
+      "case_id": "cp-sem-057",
+      "contract": "contracts/batch-b-reviewed/cp-sem-057.json",
+      "clean_run": "pytest-course-state-full/test_cp_sem_057_clean_and_seed0/clean",
+      "seeded_run": "pytest-course-state-full/test_cp_sem_057_clean_and_seed0/seeded"
+    },
+    {
+      "case_id": "cp-sem-058",
+      "contract": "contracts/batch-b-reviewed/cp-sem-058.json",
+      "clean_run": "pytest-course-state-full/test_cp_sem_058_clean_and_seed0/clean",
+      "seeded_run": "pytest-course-state-full/test_cp_sem_058_clean_and_seed0/seeded"
+    },
+    {
+      "case_id": "fp-sem-001",
+      "contract": "contracts/batch-b-reviewed/fp-sem-001.json",
+      "clean_run": "pytest/test_fp_sem_001_only_seeded_ca0/clean",
+      "seeded_run": "pytest/test_fp_sem_001_only_seeded_ca0/seeded"
+    },
+    {
+      "case_id": "fp-sem-002",
+      "contract": "contracts/batch-b-reviewed/fp-sem-002.json",
+      "clean_run": "pytest/test_fp_sem_002_only_seeded_ca0/clean",
+      "seeded_run": "pytest/test_fp_sem_002_only_seeded_ca0/seeded"
+    },
+    {
+      "case_id": "fp-sem-003",
+      "contract": "contracts/batch-b-reviewed/fp-sem-003.json",
+      "clean_run": "pytest/test_fp_sem_003_only_seeded_ca0/clean",
+      "seeded_run": "pytest/test_fp_sem_003_only_seeded_ca0/seeded"
+    },
+    {
+      "case_id": "fp-sem-004",
+      "contract": "contracts/batch-b-reviewed/fp-sem-004.json",
+      "clean_run": "pytest/test_fp_sem_004_only_seeded_he0/clean",
+      "seeded_run": "pytest/test_fp_sem_004_only_seeded_he0/seeded"
+    },
+    {
+      "case_id": "fp-sem-005",
+      "contract": "contracts/batch-b-reviewed/fp-sem-005.json",
+      "clean_run": "pytest/test_fp_sem_005_only_seeded_he0/clean",
+      "seeded_run": "pytest/test_fp_sem_005_only_seeded_he0/seeded"
+    },
+    {
+      "case_id": "fp-sem-010",
+      "contract": "contracts/batch-b-reviewed/fp-sem-010.json",
+      "clean_run": "pytest/test_fp_sem_010_only_seeded_re0/clean",
+      "seeded_run": "pytest/test_fp_sem_010_only_seeded_re0/seeded"
+    },
+    {
+      "case_id": "fp-sem-011",
+      "contract": "contracts/batch-b-reviewed/fp-sem-011.json",
+      "clean_run": "pytest/test_fp_sem_011_only_seeded_me0/clean",
+      "seeded_run": "pytest/test_fp_sem_011_only_seeded_me0/seeded"
+    },
+    {
+      "case_id": "fp-sem-012",
+      "contract": "contracts/batch-b-reviewed/fp-sem-012.json",
+      "clean_run": "pytest/test_fp_sem_012_only_seeded_vi0/clean",
+      "seeded_run": "pytest/test_fp_sem_012_only_seeded_vi0/seeded"
+    },
+    {
+      "case_id": "fp-sem-016",
+      "contract": "contracts/batch-b-reviewed/fp-sem-016.json",
+      "clean_run": "batch-b-provenance-browser-rerun/test_fp_sem_016_only_seeded_ti0/clean",
+      "seeded_run": "batch-b-provenance-browser-rerun/test_fp_sem_016_only_seeded_ti0/seeded"
+    },
+    {
+      "case_id": "fp-sem-017",
+      "contract": "contracts/batch-b-reviewed/fp-sem-017.json",
+      "clean_run": "batch-b-provenance-browser-rerun/test_fp_sem_017_only_seeded_ti0/clean",
+      "seeded_run": "batch-b-provenance-browser-rerun/test_fp_sem_017_only_seeded_ti0/seeded"
+    },
+    {
+      "case_id": "fp-sem-018",
+      "contract": "contracts/batch-b-reviewed/fp-sem-018.json",
+      "clean_run": "batch-b-provenance-browser-rerun/test_fp_sem_018_only_seeded_ti0/clean",
+      "seeded_run": "batch-b-provenance-browser-rerun/test_fp_sem_018_only_seeded_ti0/seeded"
+    },
+    {
+      "case_id": "fp-sem-019",
+      "contract": "contracts/batch-b-reviewed/fp-sem-019.json",
+      "clean_run": "batch-b-provenance-browser-rerun/test_fp_sem_019_only_seeded_ti0/clean",
+      "seeded_run": "batch-b-provenance-browser-rerun/test_fp_sem_019_only_seeded_ti0/seeded"
+    },
+    {
+      "case_id": "fp-sem-035",
+      "contract": "contracts/batch-b-reviewed/fp-sem-035.json",
+      "clean_run": "batch-b-provenance-browser-rerun/test_fp_sem_035_only_seeded_do0/clean",
+      "seeded_run": "batch-b-provenance-browser-rerun/test_fp_sem_035_only_seeded_do0/seeded"
+    },
+    {
+      "case_id": "fp-sem-037",
+      "contract": "contracts/batch-b-reviewed/fp-sem-037.json",
+      "clean_run": "pytest/test_fp_sem_037_only_seeded_st0/clean",
+      "seeded_run": "pytest/test_fp_sem_037_only_seeded_st0/seeded"
+    },
+    {
+      "case_id": "fp-sem-038",
+      "contract": "contracts/batch-b-reviewed/fp-sem-038.json",
+      "clean_run": "pytest/test_fp_sem_038_only_seeded_co0/clean",
+      "seeded_run": "pytest/test_fp_sem_038_only_seeded_co0/seeded"
+    },
+    {
+      "case_id": "fp-sem-047",
+      "contract": "contracts/batch-b-reviewed/fp-sem-047.json",
+      "clean_run": "pytest/test_fp_sem_047_only_seeded_st0/clean",
+      "seeded_run": "pytest/test_fp_sem_047_only_seeded_st0/seeded"
+    },
+    {
+      "case_id": "fp-sem-048",
+      "contract": "contracts/batch-b-reviewed/fp-sem-048.json",
+      "clean_run": "pytest/test_fp_sem_048_only_seeded_st0/clean",
+      "seeded_run": "pytest/test_fp_sem_048_only_seeded_st0/seeded"
+    },
+    {
+      "case_id": "fp-sem-049",
+      "contract": "contracts/batch-b-reviewed/fp-sem-049.json",
+      "clean_run": "pytest/test_fp_sem_049_only_seeded_co0/clean",
+      "seeded_run": "pytest/test_fp_sem_049_only_seeded_co0/seeded"
+    },
+    {
+      "case_id": "fp-sem-051",
+      "contract": "contracts/batch-b-reviewed/fp-sem-051.json",
+      "clean_run": "pytest/test_fp_sem_051_only_seeded_se0/clean",
+      "seeded_run": "pytest/test_fp_sem_051_only_seeded_se0/seeded"
+    },
+    {
+      "case_id": "fp-sem-052",
+      "contract": "contracts/batch-b-reviewed/fp-sem-052.json",
+      "clean_run": "pytest/test_fp_sem_052_only_seeded_ru0/clean",
+      "seeded_run": "pytest/test_fp_sem_052_only_seeded_ru0/seeded"
+    }
+  ]
+}

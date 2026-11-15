@@ -1,0 +1,77 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "cp-sem-057",
+  "application": "course-portal",
+  "profile": "course-portal-cp-sem-057",
+  "effects": [
+    {
+      "seed_id": "cp-sem-057",
+      "subject_id": "course.enroll.languageListbox",
+      "property": "selectionFollowsChoice",
+      "value": false
+    }
+  ],
+  "mutation_targets": [
+    "course-language-listbox"
+  ],
+  "states": [
+    {
+      "label": "german-chosen",
+      "clean_state": "state_0000",
+      "seeded_state": "state_0000",
+      "expected_route": "/enroll",
+      "expected_canonical_state": "CP-S010",
+      "dom_differences": [
+        {
+          "path": "testid:language-option-en",
+          "kind": "attribute",
+          "field": "aria-selected",
+          "clean": "false",
+          "seeded": "true"
+        },
+        {
+          "path": "testid:language-option-de",
+          "kind": "attribute",
+          "field": "aria-selected",
+          "clean": "true",
+          "seeded": "false"
+        }
+      ],
+      "ax_replacements": [
+        {
+          "clean": "      - option \"English\"",
+          "seeded": "      - option \"English\" [selected]"
+        },
+        {
+          "clean": "      - option \"German ✓\" [selected]",
+          "seeded": "      - option \"German ✓\""
+        }
+      ]
+    }
+  ],
+  "transition": null,
+  "draft_review": {
+    "status": "review-pending",
+    "derived_from": {
+      "authoritative_profile": "course-portal-cp-sem-057",
+      "clean_run": ".validation-artifacts\\pytest-course-state-full\\test_cp_sem_057_clean_and_seed0\\clean",
+      "clean_state": "state_0000"
+    },
+    "seeded_artifact_consulted": false,
+    "ax_review_required": false,
+    "unsupported_effects": [],
+    "expected_changes_derived_before_seeded_comparison": true,
+    "unresolved_expectations": [],
+    "manual_decisions": [
+      "Expected transformations were derived from the authoritative seed/effect, runtime consumer, focused test design, and clean DOM/AX evidence before seeded comparison."
+    ],
+    "post_validation_revision": {
+      "reason": "Represent the authoritative stale-selection effect in the AX selected states for English and German.",
+      "expectation_semantics_changed": false,
+      "seeded_values_copied": false,
+      "basis": "Authoritative effect, runtime consumer, focused test design, and preserved clean evidence; the first validator report exposed representation incompleteness.",
+      "initial_sha256": "9bd6f9cf342a9ba2de9b2e5a5191795eadb2ec1c4d436f17113a43e0aa07e1d3",
+      "initial_contract_copy": ".validation-artifacts/batch-b-initial-contracts/cp-sem-057.json"
+    }
+  }
+}

@@ -1,0 +1,218 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://accessgraph.local/schemas/transformed-clean-reference-requirements-v1.json",
+  "title": "AccessGraph transformed clean-reference requirements",
+  "type": "object",
+  "required": ["schema_version", "review_status", "review_marker", "authorizations"],
+  "properties": {
+    "schema_version": {"const": "transformed-clean-reference-requirements-v1"},
+    "review_status": {"enum": ["approved", "test-only"]},
+    "review_marker": {"type": "string", "minLength": 1},
+    "authorizations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "transformation_id", "recipe_version", "case_id", "application",
+          "contract_invariant", "output_subdir", "source_reference", "source_association",
+          "target_association", "consequences", "authoritative_evidence", "expected"
+        ],
+        "properties": {
+          "transformation_id": {"type": "string", "minLength": 1},
+          "recipe_version": {"const": 1},
+          "case_id": {"type": "string", "pattern": "^(cp|fp)-sem-[0-9]{3}$"},
+          "application": {"enum": ["course-portal", "finance-portal"]},
+          "contract_invariant": {"enum": ["clean", "seeded"]},
+          "output_subdir": {"type": "string", "minLength": 1},
+          "source_reference": {
+            "type": "object",
+            "required": [
+              "reference_id", "run_subdir", "destination_state", "tree_sha256",
+              "clean_profile", "seeded_mutations_activated"
+            ],
+            "properties": {
+              "reference_id": {"type": "string", "minLength": 1},
+              "run_subdir": {"type": "string", "minLength": 1},
+              "destination_state": {"type": "string", "minLength": 1},
+              "tree_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+              "clean_profile": {"type": "string", "minLength": 1},
+              "seeded_mutations_activated": {"const": false}
+            },
+            "additionalProperties": false
+          },
+          "source_association": {
+            "$ref": "#/$defs/association"
+          },
+          "target_association": {
+            "$ref": "#/$defs/association"
+          },
+          "consequences": {
+            "type": "array",
+            "minItems": 1,
+            "items": {"$ref": "#/$defs/consequence"}
+          },
+          "authoritative_evidence": {
+            "type": "array",
+            "minItems": 1,
+            "items": {"type": "string", "minLength": 1}
+          },
+          "expected": {
+            "type": "object",
+            "required": ["dom_sha256", "ax_sha256", "reference_digest"],
+            "properties": {
+              "dom_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+              "ax_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+              "reference_digest": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "$defs": {
+    "association": {
+            "type": "object",
+            "required": ["source", "trigger", "destination"],
+            "properties": {
+              "source": {"$ref": "#/$defs/stateIdentity"},
+              "trigger": {
+                "type": "object",
+                "minProperties": 1,
+                "additionalProperties": {"type": "string", "minLength": 1}
+              },
+              "destination": {"$ref": "#/$defs/destinationIdentity"}
+            },
+            "additionalProperties": false
+    },
+    "stateIdentity": {
+      "type": "object",
+      "required": ["focused_state", "route", "canonical_state"],
+      "properties": {
+        "focused_state": {"type": "string", "minLength": 1},
+        "route": {"type": "string", "minLength": 1},
+        "canonical_state": {"type": ["string", "null"]}
+      },
+      "additionalProperties": false
+    },
+    "destinationIdentity": {
+      "type": "object",
+      "required": ["focused_state", "route", "canonical_state"],
+      "properties": {
+        "focused_state": {"type": "string", "minLength": 1},
+        "route": {"type": "string", "minLength": 1},
+        "canonical_state": {"type": ["string", "null"]},
+        "url": {"type": "string", "minLength": 1}
+      },
+      "additionalProperties": false
+    },
+    "consequence": {
+      "type": "object",
+      "required": ["consequence_id", "dom", "accessibility"],
+      "properties": {
+        "consequence_id": {"type": "string", "minLength": 1},
+        "dom": {"$ref": "#/$defs/domTransformation"},
+        "accessibility": {
+          "oneOf": [
+            {
+              "type": "object",
+              "required": ["mode", "association", "operations"],
+              "properties": {
+                "mode": {"const": "transform"},
+                "association": {
+                  "type": "object",
+                  "required": ["basis", "dom_target_path", "reviewed_context"],
+                  "properties": {
+                    "basis": {"const": "independent_review"},
+                    "dom_target_path": {"type": "string", "minLength": 1},
+                    "reviewed_context": {"type": "string", "minLength": 1}
+                  },
+                  "additionalProperties": false
+                },
+                "operations": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {"$ref": "#/$defs/axTransformation"}
+                }
+              },
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "required": ["mode", "reviewed_justification"],
+              "properties": {
+                "mode": {"const": "unchanged"},
+                "reviewed_justification": {"type": "string", "minLength": 1}
+              },
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "domTransformation": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": ["operation", "target_path", "before", "after"],
+          "properties": {
+            "operation": {"const": "replace_text"},
+            "target_path": {"type": "string", "minLength": 1},
+            "before": {"type": "string"},
+            "after": {"type": "string"}
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": ["operation", "target_path", "before", "after"],
+          "properties": {
+            "operation": {"const": "insert_text"},
+            "target_path": {"type": "string", "minLength": 1},
+            "before": {"type": "null"},
+            "after": {"type": "string", "minLength": 1}
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "axTransformation": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": ["operation", "before", "after"],
+          "properties": {
+            "operation": {"const": "replace_line"},
+            "before": {"type": "string", "minLength": 1},
+            "after": {"type": "string", "minLength": 1}
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": ["operation", "before", "after"],
+          "properties": {
+            "operation": {"const": "replace_line_in_context"},
+            "before": {"type": "array", "minItems": 3, "items": {"type": "string", "minLength": 1}},
+            "after": {"type": "array", "minItems": 3, "items": {"type": "string", "minLength": 1}}
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": ["operation", "before", "after"],
+          "properties": {
+            "operation": {"const": "insert_line"},
+            "before": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+            "after": {"type": "array", "minItems": 2, "items": {"type": "string", "minLength": 1}}
+          },
+          "additionalProperties": false
+        }
+      ]
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,46 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "cp-sem-067",
+  "application": "course-portal",
+  "profile": "course-portal-cp-sem-067",
+  "effects": [{"seed_id": "cp-sem-067", "subject_id": "course.lesson.syllabus.expandAll", "property": "action", "value": "collapse"}],
+  "mutation_targets": ["syllabus-expand-all"],
+  "states": [{"label": "source", "clean_state": "source", "seeded_state": "source", "expected_route": "/course/data-analysis/lesson-1", "expected_canonical_state": "CP-S004", "dom_differences": [], "ax_replacements": []}],
+  "transition": {
+    "source_clean_state": "source",
+    "source_seeded_state": "source",
+    "clean": {"destination_state": "result", "expected_route": "/course/data-analysis/lesson-1", "expected_canonical_state": "CP-S004", "expected_url": "/course/data-analysis/lesson-1", "trigger": {"data_testid": "syllabus-expand-all", "text": "Expand all", "accessible_name": "Expand all"}},
+    "seeded": {"destination_state": "result", "expected_route": "/course/data-analysis/lesson-1", "expected_canonical_state": "CP-S004", "expected_url": "/course/data-analysis/lesson-1", "trigger": {"data_testid": "syllabus-expand-all", "text": "Expand all", "accessible_name": "Expand all"}},
+    "destinations_equivalent": false,
+    "destination_comparison_label": null,
+    "clean_invariant": {
+      "state": "result",
+      "dom_facts": [
+        {"path": "testid:syllabus-status>#text[0]", "field": "text", "value": "All syllabus modules expanded."},
+        {"path": "testid:syllabus-header-1", "field": "attribute:aria-expanded", "value": "true"},
+        {"path": "testid:syllabus-header-2", "field": "attribute:aria-expanded", "value": "true"},
+        {"path": "testid:syllabus-header-3", "field": "attribute:aria-expanded", "value": "true"}
+      ],
+      "ax_fragments": ["    - status: All syllabus modules expanded.", "      - 'button \"Module 1: Reading charts\" [expanded]'", "      - 'button \"Module 2: Mean and median\" [expanded]'", "      - 'button \"Module 3: Building charts\" [expanded]'" ]
+    },
+    "seeded_invariant": {
+      "state": "result",
+      "dom_facts": [
+        {"path": "testid:syllabus-status>#text[0]", "field": "text", "value": "All syllabus modules collapsed."},
+        {"path": "testid:syllabus-header-1", "field": "attribute:aria-expanded", "value": "false"},
+        {"path": "testid:syllabus-header-2", "field": "attribute:aria-expanded", "value": "false"},
+        {"path": "testid:syllabus-header-3", "field": "attribute:aria-expanded", "value": "false"}
+      ],
+      "ax_fragments": ["    - status: All syllabus modules collapsed.", "      - 'button \"Module 1: Reading charts\"'", "      - 'button \"Module 2: Mean and median\"'", "      - 'button \"Module 3: Building charts\"'" ]
+    }
+  },
+  "draft_review": {
+    "status": "review-pending",
+    "authoritative_effect": "action=collapse",
+    "expectations_derived_from": ["approved tracker design", "single active profile, seed, effect, and subject", "clean one-panel-open source workflow", "authoritative syllabus panel and status behavior"],
+    "seeded_artifact_consulted_before_digest": true,
+    "seeded_values_copied": false,
+    "strategy": "paired_transition_invariants",
+    "reference_limitation": "Clean controls can collapse all panels, but no clean workflow produces the effect-specific All syllabus modules collapsed status from Expand all; exact seeded-destination isolation is unavailable."
+  }
+}

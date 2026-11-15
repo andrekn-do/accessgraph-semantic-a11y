@@ -1,0 +1,23 @@
+{
+  "schema_version": "clean-graph-reference-capture-v1",
+  "reference_id": "finance-fp-sem-027-seeded-statements",
+  "case_id": "fp-sem-027",
+  "application": "finance-portal",
+  "profile": "finance-portal-clean",
+  "source": {
+    "focused_state": "transactions-reference-source",
+    "route": "/transactions",
+    "canonical_state": "FP-S002"
+  },
+  "destination": {
+    "focused_state": "statements-reference",
+    "route": "/statements",
+    "canonical_state": "FP-S006"
+  },
+  "trigger": {
+    "data_testid": "nav-statements",
+    "text": "Statements",
+    "action_text": "open Statements"
+  },
+  "seeded_mutations_activated": false
+}

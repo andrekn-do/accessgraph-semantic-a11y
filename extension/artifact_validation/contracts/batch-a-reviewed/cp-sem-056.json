@@ -1,0 +1,58 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "cp-sem-056",
+  "application": "course-portal",
+  "profile": "course-portal-cp-sem-056",
+  "effects": [
+    {
+      "seed_id": "cp-sem-056",
+      "subject_id": "course.catalog.sortButton",
+      "property": "ariaExpanded",
+      "value": false
+    }
+  ],
+  "mutation_targets": [
+    "sort-menu-button"
+  ],
+  "states": [
+    {
+      "label": "sort-menu-open",
+      "clean_state": "state_0000",
+      "seeded_state": "state_0000",
+      "expected_route": "/catalog",
+      "expected_canonical_state": "CP-S001",
+      "dom_differences": [
+        {
+          "path": "testid:sort-menu-button",
+          "kind": "attribute",
+          "field": "aria-expanded",
+          "clean": "true",
+          "seeded": "false"
+        }
+      ],
+      "ax_replacements": [
+        {
+          "clean": "    - button \"Sort courses\" [expanded]",
+          "seeded": "    - button \"Sort courses\""
+        }
+      ]
+    }
+  ],
+  "transition": null,
+  "draft_review": {
+    "status": "review-pending",
+    "derived_from": {
+      "authoritative_profile": "course-portal-cp-sem-056",
+      "clean_run": ".validation-artifacts\\pytest-course-state-full\\test_cp_sem_056_clean_and_seed0\\clean",
+      "clean_state": "state_0000"
+    },
+    "seeded_artifact_consulted": false,
+    "ax_review_required": true,
+    "unsupported_effects": [],
+    "expected_changes_derived_before_seeded_comparison": true,
+    "unresolved_expectations": [],
+    "manual_decisions": [
+      "Exact AX replacements were derived from clean AX and authoritative effect semantics."
+    ]
+  }
+}

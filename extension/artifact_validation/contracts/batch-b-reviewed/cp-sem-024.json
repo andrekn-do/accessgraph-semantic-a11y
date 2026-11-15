@@ -1,0 +1,60 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "cp-sem-024",
+  "application": "course-portal",
+  "profile": "course-portal-cp-sem-024",
+  "effects": [
+    {
+      "seed_id": "cp-sem-024",
+      "subject_id": "course.page.lesson2",
+      "property": "declaresTitle",
+      "value": false
+    }
+  ],
+  "mutation_targets": [
+    "course-document"
+  ],
+  "states": [
+    {
+      "label": "lesson-2",
+      "clean_state": "state_0000",
+      "seeded_state": "state_0000",
+      "expected_route": "/course/data-analysis/lesson-2",
+      "expected_canonical_state": "CP-S005",
+      "dom_differences": [
+        {
+          "path": "testid:course-document>head[0]>title[0]>#text[0]",
+          "kind": "text",
+          "field": "value",
+          "clean": "Lesson 2: Mean and median | Halden Academy",
+          "seeded": "Lesson 1: Reading bar charts | Halden Academy"
+        }
+      ],
+      "ax_replacements": []
+    }
+  ],
+  "transition": null,
+  "draft_review": {
+    "status": "review-pending",
+    "derived_from": {
+      "authoritative_profile": "course-portal-cp-sem-024",
+      "clean_run": ".validation-artifacts\\batch-b-provenance-browser-rerun\\test_cp_sem_024_clean_and_seed0\\clean",
+      "clean_state": "state_0000"
+    },
+    "seeded_artifact_consulted": false,
+    "ax_review_required": false,
+    "unsupported_effects": [],
+    "expected_changes_derived_before_seeded_comparison": true,
+    "unresolved_expectations": [],
+    "manual_decisions": [
+      "Expected transformations were derived from the authoritative seed/effect, runtime consumer, focused test design, and clean DOM/AX evidence before seeded comparison.",
+      "Exact authoritative validation target: course-document."
+    ],
+    "post_validation_revision": {
+      "reason": "Replace the logical controller boundary with the exact DOM element changed by the approved generic effect, using authoritative validation-target metadata.",
+      "authoritative_basis": "Approved tracker design, active profile/seed/effect, runtime consumer, preserved clean evidence, and an exact stable target identity; no seeded value was copied.",
+      "semantic_expectations_changed": false,
+      "seeded_values_copied": false
+    }
+  }
+}

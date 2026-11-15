@@ -1,0 +1,69 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "fp-sem-037",
+  "application": "finance-portal",
+  "profile": "finance-portal-fp-sem-037",
+  "effects": [
+    {
+      "seed_id": "fp-sem-037",
+      "subject_id": "finance.transfer.recipientAccount",
+      "property": "internationalLabel",
+      "value": "Account number"
+    }
+  ],
+  "mutation_targets": [
+    "recipient-account-label"
+  ],
+  "states": [
+    {
+      "label": "transfer-international",
+      "clean_state": "state_0000",
+      "seeded_state": "state_0000",
+      "expected_route": "/transfer",
+      "expected_canonical_state": "FP-S003",
+      "dom_differences": [
+        {
+          "path": "testid:recipient-account-label>#text[0]",
+          "kind": "text",
+          "field": "value",
+          "clean": "IBAN",
+          "seeded": "Account number"
+        }
+      ],
+      "ax_replacements": [
+        {
+          "clean": "  - text: IBAN",
+          "seeded": "  - text: Account number"
+        },
+        {
+          "clean": "  - textbox \"IBAN\"",
+          "seeded": "  - textbox \"Account number\""
+        }
+      ]
+    }
+  ],
+  "transition": null,
+  "draft_review": {
+    "status": "review-pending",
+    "derived_from": {
+      "authoritative_profile": "finance-portal-fp-sem-037",
+      "clean_run": ".validation-artifacts\\pytest\\test_fp_sem_037_only_seeded_st0\\clean",
+      "clean_state": "state_0000"
+    },
+    "seeded_artifact_consulted": false,
+    "ax_review_required": true,
+    "unsupported_effects": [],
+    "expected_changes_derived_before_seeded_comparison": true,
+    "unresolved_expectations": [],
+    "manual_decisions": [
+      "Expected transformations were derived from the authoritative seed/effect, runtime consumer, focused test design, and clean DOM/AX evidence before seeded comparison.",
+      "Exact authoritative validation target: recipient-account-label."
+    ],
+    "post_validation_revision": {
+      "reason": "Replace the logical controller boundary with the exact DOM element changed by the approved generic effect, using authoritative validation-target metadata.",
+      "authoritative_basis": "Approved tracker design, active profile/seed/effect, runtime consumer, preserved clean evidence, and an exact stable target identity; no seeded value was copied.",
+      "semantic_expectations_changed": false,
+      "seeded_values_copied": false
+    }
+  }
+}

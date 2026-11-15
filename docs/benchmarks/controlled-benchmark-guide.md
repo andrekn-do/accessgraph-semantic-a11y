@@ -6,19 +6,28 @@ Design the semantic case first. Implement and validate it second. A tracker case
 
 ## Current Benchmark Status
 
-The current development tracker contains 166 designs across Checkout and Booking Scheduler:
+The base and extension trackers contain 310 development designs:
 
 | Scope | Implemented | Planned | Blocked | Rejected | Total |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Checkout | 108 | 2 | 3 | 2 | 115 |
-| Booking Scheduler | 27 | 24 | 0 | 0 | 51 |
-| **Current development corpus** | **135** | **26** | **3** | **2** | **166** |
+| Booking Scheduler | 42 | 9 | 0 | 0 | 51 |
+| Course Portal | 68 | 8 | 0 | 0 | 76 |
+| Finance Portal | 53 | 15 | 0 | 0 | 68 |
+| **Current development corpus** | **271** | **34** | **3** | **2** | **310** |
 
-The 31 non-implemented designs remain in the tracker for traceability. This is not the accepted dataset; `benchmarks/dataset-manifest.json` currently has no accepted batches.
+The 39 non-implemented designs remain in their trackers for traceability. This
+development inventory is distinct from accepted dataset membership.
 
-Among the 135 implemented cases, difficulty labels are 28 easy and 107 hard, and evidence-state labels are 46 initial and 89 post-interaction. All 15 canonical taxonomy types have candidate-generation support and at least one implemented controlled benchmark case. This family-level representation is not exhaustive semantic accessibility coverage and does not establish precision on natural web applications.
+All 15 canonical taxonomy types have candidate-generation support and
+implemented controlled cases. Family representation is not exhaustive semantic
+accessibility coverage and does not establish precision on natural websites.
 
-Six implemented cases materially require graph context: `co-sem-027`, `co-sem-089`, `co-sem-102`, `co-sem-103`, `co-sem-104`, and `bs-sem-115`. Post-interaction describes how a state is acquired; graph-context dependence describes what evidence is required for reasoning. The two labels are not equivalent.
+Six base cases and 27 extension cases materially require graph context.
+Post-interaction describes how a state is acquired; graph-context dependence
+describes what evidence is required for reasoning. The labels are not
+equivalent. Extension requirements are machine-readable in
+`extension/artifact_validation/graph-validation-requirements.json`.
 
 `co-sem-139` is a hard, initial-state `video-captions-inaccurate` case on Products and does not require graph context. Its seeded caption says the user moves to Cart after payment, while the authoritative narration says Review. The reference is a supervisor-provided exact narration transcript without timestamps. One controlled video-caption case provides family representation, not broad evidence about video accessibility performance. Confirm redistribution rights for the supervisor-provided MP4 before public publication.
 
@@ -182,7 +191,10 @@ Start the local AccessGraph Benchmark SPA Explorer from the repository root:
 python scripts\benchmarks\serve_benchmark_explorer.py
 ```
 
-The Benchmark SPA Explorer opens a local catalogue of all 166 tracked designs and supports search and filters. It can launch all 135 implemented cases in a separate headed browser: 108 Checkout variants and 27 Booking Scheduler variants. Booking cases are prepared at their registry-declared route through the reusable workflow runner, including Services, Schedule, Details, Review, Confirmation, and Help. Planned, blocked, and rejected designs are non-launchable. Two executable historical pilot configurations, `co-sem-001` and `co-sem-002`, remain intentionally outside the tracker catalogue.
+The Benchmark SPA Explorer opens the 166-row base catalogue and can launch its
+150 implemented cases: 108 Checkout and 42 Booking Scheduler variants. Course
+and Finance cases use `extension.tools.open_case` and the extension runners.
+Two executable historical pilot configurations remain outside the catalogue.
 
 Select a case and choose **Open Variant**. The case detail shows the manual interaction path; some post-interaction faults still require that visible action after the route is prepared. Choose **Stop** to close the active browser and SPA process. Opening another case first stops the current session so its profile and process cannot leak into the replacement. Press Ctrl+C in the terminal running the Explorer server to stop the Explorer itself.
 

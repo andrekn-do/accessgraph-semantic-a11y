@@ -1,0 +1,23 @@
+{
+  "schema_version": "clean-graph-reference-capture-v1",
+  "reference_id": "course-cp-sem-065-seeded-help",
+  "case_id": "cp-sem-065",
+  "application": "course-portal",
+  "profile": "course-portal-clean",
+  "source": {
+    "focused_state": "course-reference-source",
+    "route": "/course/data-analysis",
+    "canonical_state": "CP-S003"
+  },
+  "destination": {
+    "focused_state": "help-reference",
+    "route": "/help",
+    "canonical_state": "CP-S011"
+  },
+  "trigger": {
+    "selector": ".main-nav a[href=\"/help\"]",
+    "text": "Help",
+    "action_text": "open Help"
+  },
+  "seeded_mutations_activated": false
+}

@@ -1,0 +1,74 @@
+{
+  "schema_version": "transformed-reference-case-evidence-package-v1",
+  "prepared_date": "2026-11-13",
+  "case_id": "fp-sem-058",
+  "review_status": "pending-independent-review",
+  "formal_authorization_established": false,
+  "approval_record": null,
+  "purpose": "Preserve the exact clean source, selected actual seeded observation, test-only derived preview, and digest-pinned review inputs for independent fp-sem-058 evidence review.",
+  "requirements": {
+    "path": "extension/artifact_validation/transformed-reference-fp-sem-058-requirements-review-pending.json",
+    "sha256": "fc44618eeb48dbf6bbec3b059c0718f063e8105690c26a8f886281b0d33c4c45",
+    "review_status": "review-pending",
+    "recipe_sha256": "551934d058ec061f5c1762c0ae63463454fa5b3e9c6b10cca1fed95ec5c4180a"
+  },
+  "evidence_packet": {
+    "path": "extension/artifact_validation/transformed-reference-fp-sem-058-evidence-review-pending.json",
+    "sha256": "55c2852ad88a4c1b5840a15dafd110554e3b4275289318e17f7a8919f63fde8a",
+    "review_marker": "ACCESSGRAPH_EXTENSION_FP_SEM_058_EVIDENCE_PACKET_READY"
+  },
+  "readme": {
+    "path": "extension/artifact_validation/review-evidence/fp-sem-058/README.md",
+    "sha256": "9bcbc1df1fefc6f75f6048a82dc537abeb251c9e7f10e67e7f1546c608a17ec4"
+  },
+  "source_recipe": {
+    "path": "extension/artifact_validation/transformed-reference-proposals-four-cases-clean-recipes.json",
+    "sha256": "9fa6c25f647cfc0ec4add1781facf8bb110778e5652d7dcd9401698b78730f9b"
+  },
+  "evidence_trees": [
+    {
+      "kind": "archived-clean-source",
+      "path": "extension/artifact_validation/review-evidence/fp-sem-058/clean-references-v2/fp-sem-058-empty-status",
+      "tree_sha256": "20488ffb48207f0115c9515d3701e5e886b53361f6e9c25dd2a802921ca5e24b",
+      "file_count": 14,
+      "size_bytes": 790672,
+      "profile": "finance-portal-clean",
+      "seeded_mutations_activated": false
+    },
+    {
+      "kind": "actual-seeded-observation",
+      "path": "extension/artifact_validation/review-evidence/fp-sem-058/seeded-observation/fp-sem-058-seeded",
+      "tree_sha256": "502cdb534e15186bb5b96f14e0c9c8c7f0ec4f32f5858dd907e816020541a034",
+      "file_count": 13,
+      "size_bytes": 797086,
+      "profile": "finance-portal-fp-sem-058",
+      "consulted_after_expectations_pinned": true
+    },
+    {
+      "kind": "test-only-derived-preview",
+      "path": "extension/artifact_validation/review-evidence/fp-sem-058/derived-preview/fp-sem-058-email-status",
+      "tree_sha256": "3c518fbe9d5de59a1c2308412b3ff699583b982d08ef60111da9d7fda54eacb2",
+      "file_count": 17,
+      "size_bytes": 802191,
+      "review_status": "test-only",
+      "approval": null
+    }
+  ],
+  "derived_digests": {
+    "normalized_dom_content_sha256": "aaac440ae71c3d66f648b27cbe4bc8ebab72121693b931d1c04be7f50d79d16d",
+    "raw_ax_text_sha256": "ca71a05b76cfd303ff905b5fad60f5b7e147282240fa4be31a7973f578de599c",
+    "canonical_ax_artifact_sha256": "9d807aec3b5f0489af42146dbfbfc105300554f3fe610953281432289aeb1fa8",
+    "transformed_reference_digest": "901e539b5b4db21e83e4b0a2e57a397ae64f96cf8831453512c9875998b582bf"
+  },
+  "copy_integrity": "All 14 clean capture files are byte-for-byte identical to the original archived tree. The seeded observation preserves the selected graph, transition, run metadata, and complete state artifacts. The derived preview preserves the exact test-only materialization used for comparison.",
+  "authorization_effect": "none",
+  "sensitive_data_review": {
+    "credentials_or_secrets_found": false,
+    "personal_data_found": false,
+    "known_local_environment_values": [
+      "Loopback-only URLs and ephemeral ports in graph and metadata artifacts.",
+      "The validation-worktree path in captured run metadata."
+    ],
+    "redistribution_assessment": "All captured content belongs to the repository's fictional Finance Portal fixture."
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "fp-sem-027",
+  "application": "finance-portal",
+  "profile": "finance-portal-fp-sem-027",
+  "effects": [
+    {
+      "seed_id": "fp-sem-027",
+      "subject_id": "finance.transactions.breadcrumbAccounts",
+      "property": "activationTarget",
+      "value": "/statements"
+    }
+  ],
+  "mutation_targets": [
+    "breadcrumb-accounts"
+  ],
+  "states": [
+    {
+      "label": "source",
+      "clean_state": "transactions",
+      "seeded_state": "transactions",
+      "expected_route": "/transactions",
+      "expected_canonical_state": "FP-S002",
+      "dom_differences": [],
+      "ax_replacements": []
+    }
+  ],
+  "transition": {
+    "source_clean_state": "transactions",
+    "source_seeded_state": "transactions",
+    "clean": {
+      "destination_state": "transactions-destination",
+      "expected_route": "/accounts",
+      "expected_canonical_state": "FP-S001",
+      "trigger": {
+        "data_testid": "breadcrumb-accounts",
+        "href": "/accounts"
+      }
+    },
+    "seeded": {
+      "destination_state": "transactions-destination",
+      "expected_route": "/statements",
+      "expected_canonical_state": "FP-S006",
+      "trigger": {
+        "data_testid": "breadcrumb-accounts",
+        "href": "/accounts"
+      }
+    },
+    "destinations_equivalent": false,
+    "destination_comparison_label": null,
+    "clean_invariant": {
+      "state": "transactions-destination",
+      "dom_facts": [
+        {
+          "path": "testid:route-accounts",
+          "field": "exists",
+          "value": true
+        }
+      ],
+      "ax_fragments": [
+        "  - heading \"Accounts overview\" [level=1]"
+      ]
+    },
+    "seeded_invariant": {
+      "state": "transactions-destination",
+      "dom_facts": [
+        {
+          "path": "testid:route-statements",
+          "field": "exists",
+          "value": true
+        }
+      ],
+      "ax_fragments": [
+        "  - heading \"Statements\" [level=1]"
+      ]
+    }
+  }
+}

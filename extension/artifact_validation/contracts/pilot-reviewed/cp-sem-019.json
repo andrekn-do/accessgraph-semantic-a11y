@@ -1,0 +1,57 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "cp-sem-019",
+  "application": "course-portal",
+  "profile": "course-portal-cp-sem-019",
+  "effects": [
+    {
+      "seed_id": "cp-sem-019",
+      "subject_id": "course.dataAnalysis.portrait",
+      "property": "alt",
+      "value": "Portrait of Daniel Weber"
+    }
+  ],
+  "mutation_targets": [
+    "instructor-portrait"
+  ],
+  "states": [
+    {
+      "label": "course",
+      "clean_state": "state_0000",
+      "seeded_state": "state_0000",
+      "expected_route": "/course/data-analysis",
+      "expected_canonical_state": "CP-S003",
+      "dom_differences": [
+        {
+          "path": "testid:instructor-portrait",
+          "kind": "attribute",
+          "field": "alt",
+          "clean": "Portrait of Maya Ortiz",
+          "seeded": "Portrait of Daniel Weber"
+        }
+      ],
+      "ax_replacements": [
+        {
+          "clean": "    - img \"Portrait of Maya Ortiz\"",
+          "seeded": "    - img \"Portrait of Daniel Weber\""
+        }
+      ]
+    }
+  ],
+  "transition": null,
+  "draft_review": {
+    "status": "reviewed",
+    "derived_from": {
+      "authoritative_profile": "course-portal-cp-sem-019",
+      "clean_run": ".validation-artifacts\\pilot-pytest\\test_cp_sem_019_clean_and_seed0\\clean",
+      "clean_state": "state_0000"
+    },
+    "seeded_artifact_consulted": false,
+    "ax_review_required": true,
+    "unsupported_effects": [],
+    "expected_changes_derived_before_seeded_comparison": true,
+    "manual_decisions": [
+      "Exact AX replacements derived from clean AX and authoritative effect semantics."
+    ]
+  }
+}

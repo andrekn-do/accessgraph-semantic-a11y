@@ -1,0 +1,539 @@
+{
+  "schema_version": "clean-graph-reference-recipes-v1",
+  "review_status": "review-pending",
+  "recipes": [
+    {
+      "reference_id": "proposal-cp-sem-014-highest-rated",
+      "case_id": "cp-sem-014",
+      "application": "course-portal",
+      "clean_profile": "course-portal-clean",
+      "contract": "contracts/pilot-reviewed/cp-sem-014.json",
+      "contract_invariant": "seeded",
+      "requires_contract_declaration": false,
+      "source_invariant": {
+        "dom_facts": [
+          {
+            "path": "testid:route-catalog>h1[0]>#text[0]",
+            "field": "text",
+            "value": "Course catalogue"
+          }
+        ],
+        "ax_fragments": [
+          "  - heading \"Course catalogue\" [level=1]"
+        ]
+      },
+      "reference_invariant": {
+        "dom_facts": [
+          {
+            "path": "testid:route-catalog>section[1]>div[0]>p[0]>#text[0]",
+            "field": "text",
+            "value": "Sorted by: Highest rated"
+          },
+          {
+            "path": "testid:course-card-statistics",
+            "field": "parent",
+            "value": "testid:route-catalog>section[1]>ul[0]>li[0]"
+          }
+        ],
+        "ax_fragments": [
+          "  - heading \"Course catalogue\" [level=1]",
+          "    - paragraph: \"Sorted by: Highest rated\"",
+          "          - heading \"Statistics for Research\" [level=3]"
+        ]
+      },
+      "contract_binding": {
+        "dom_fact_paths": [
+          "testid:course-card-statistics"
+        ],
+        "ax_fragments": [
+          "          - heading \"Statistics for Research\" [level=3]"
+        ]
+      },
+      "output_subdir": "cp-sem-014-highest-rated",
+      "source": {
+        "runner_state": "catalog",
+        "focused_state": "catalog-sort-open",
+        "route": "/catalog",
+        "canonical_state": "CP-S001",
+        "h1": "Course catalogue",
+        "action_path": [
+          "open catalog",
+          "open Sort courses"
+        ],
+        "pre_actions": [
+          {
+            "type": "click",
+            "data_testid": "sort-menu-button"
+          }
+        ]
+      },
+      "trigger": {
+        "data_testid": "sort-option-rating",
+        "text": "Highest rated",
+        "action_text": "activate Highest rated"
+      },
+      "destination": {
+        "focused_state": "catalog-highest-rated",
+        "route": "/catalog",
+        "canonical_state": "CP-S001",
+        "h1": "Course catalogue",
+        "waits": [
+          {
+            "type": "selector_state",
+            "selector": "#sort-menu",
+            "state": "hidden"
+          }
+        ],
+        "dom_assertions": [
+          {
+            "selector": ".sort-summary",
+            "text": "Sorted by: Highest rated"
+          },
+          {
+            "selector": ".course-list > li:first-child > [data-testid=\"course-card-statistics\"]",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "reference_id": "proposal-cp-sem-067-all-collapsed",
+      "case_id": "cp-sem-067",
+      "application": "course-portal",
+      "clean_profile": "course-portal-clean",
+      "contract": "contracts/batch-c-group-4-review-pending/cp-sem-067.json",
+      "contract_invariant": "seeded",
+      "requires_contract_declaration": false,
+      "source_invariant": {
+        "dom_facts": [
+          {
+            "path": "testid:syllabus-header-3",
+            "field": "attribute:aria-expanded",
+            "value": "true"
+          }
+        ],
+        "ax_fragments": [
+          "      - 'button \"Module 3: Building charts\" [expanded]'"
+        ]
+      },
+      "reference_invariant": {
+        "dom_facts": [
+          {
+            "path": "testid:syllabus-header-1",
+            "field": "attribute:aria-expanded",
+            "value": "false"
+          },
+          {
+            "path": "testid:syllabus-header-2",
+            "field": "attribute:aria-expanded",
+            "value": "false"
+          },
+          {
+            "path": "testid:syllabus-header-3",
+            "field": "attribute:aria-expanded",
+            "value": "false"
+          }
+        ],
+        "ax_fragments": [
+          "      - 'button \"Module 1: Reading charts\"'",
+          "      - 'button \"Module 2: Mean and median\"'",
+          "      - 'button \"Module 3: Building charts\"'"
+        ]
+      },
+      "contract_binding": {
+        "dom_fact_paths": [
+          "testid:syllabus-header-1",
+          "testid:syllabus-header-2",
+          "testid:syllabus-header-3"
+        ],
+        "ax_fragments": [
+          "      - 'button \"Module 1: Reading charts\"'",
+          "      - 'button \"Module 2: Mean and median\"'",
+          "      - 'button \"Module 3: Building charts\"'"
+        ]
+      },
+      "output_subdir": "cp-sem-067-all-collapsed",
+      "source": {
+        "runner_state": "lesson-1",
+        "focused_state": "lesson-syllabus-module-3-open",
+        "route": "/course/data-analysis/lesson-1",
+        "canonical_state": "CP-S004",
+        "h1": "Lesson 1: Reading bar charts",
+        "action_path": [
+          "open lesson 1",
+          "exercise individual syllabus module toggles",
+          "open Module 3"
+        ],
+        "pre_actions": [
+          {
+            "type": "click",
+            "data_testid": "syllabus-header-1"
+          },
+          {
+            "type": "click",
+            "data_testid": "syllabus-header-1"
+          },
+          {
+            "type": "click",
+            "data_testid": "syllabus-header-2"
+          },
+          {
+            "type": "click",
+            "data_testid": "syllabus-header-2"
+          },
+          {
+            "type": "click",
+            "data_testid": "syllabus-header-3",
+            "expect": {
+              "data_testid": "syllabus-header-3",
+              "attribute": {
+                "name": "aria-expanded",
+                "value": "true"
+              }
+            }
+          }
+        ]
+      },
+      "trigger": {
+        "data_testid": "syllabus-header-3",
+        "text": "Module 3: Building charts",
+        "action_text": "collapse Module 3"
+      },
+      "destination": {
+        "focused_state": "lesson-syllabus-all-collapsed-natural",
+        "route": "/course/data-analysis/lesson-1",
+        "canonical_state": "CP-S004",
+        "h1": "Lesson 1: Reading bar charts",
+        "url": "/course/data-analysis/lesson-1",
+        "dom_assertions": [
+          {
+            "selector": "[data-testid=\"syllabus-header-1\"]",
+            "attribute": "aria-expanded",
+            "value": "false"
+          },
+          {
+            "selector": "[data-testid=\"syllabus-header-2\"]",
+            "attribute": "aria-expanded",
+            "value": "false"
+          },
+          {
+            "selector": "[data-testid=\"syllabus-header-3\"]",
+            "attribute": "aria-expanded",
+            "value": "false"
+          },
+          {
+            "selector": "[data-testid=\"syllabus-panel-1\"]",
+            "attribute": "hidden",
+            "value": ""
+          },
+          {
+            "selector": "[data-testid=\"syllabus-panel-2\"]",
+            "attribute": "hidden",
+            "value": ""
+          },
+          {
+            "selector": "[data-testid=\"syllabus-panel-3\"]",
+            "attribute": "hidden",
+            "value": ""
+          },
+          {
+            "selector": "[data-testid=\"syllabus-status\"]",
+            "text": ""
+          }
+        ]
+      }
+    },
+    {
+      "reference_id": "proposal-fp-sem-058-empty-status",
+      "case_id": "fp-sem-058",
+      "application": "finance-portal",
+      "clean_profile": "finance-portal-clean",
+      "contract": "contracts/batch-c-group-5-review-pending/fp-sem-058.json",
+      "contract_invariant": "seeded",
+      "requires_contract_declaration": false,
+      "source_invariant": {
+        "dom_facts": [
+          {
+            "path": "testid:route-profile>div[0]>h1[0]>#text[0]",
+            "field": "text",
+            "value": "Profile and settings"
+          }
+        ],
+        "ax_fragments": [
+          "  - heading \"Profile and settings\" [level=1]"
+        ]
+      },
+      "reference_invariant": {
+        "dom_facts": [
+          {
+            "path": "testid:code-status",
+            "field": "exists",
+            "value": true
+          }
+        ],
+        "ax_fragments": [
+          "  - heading \"Profile and settings\" [level=1]",
+          "  - heading \"Two-step verification\" [level=2]"
+        ]
+      },
+      "contract_binding": {
+        "dom_fact_paths": [
+          "testid:code-status>#text[0]"
+        ],
+        "ax_fragments": [
+          "    - status: Code sent to your email address."
+        ]
+      },
+      "output_subdir": "fp-sem-058-empty-status",
+      "source": {
+        "runner_state": "profile",
+        "focused_state": "profile-empty-status-source",
+        "route": "/profile",
+        "canonical_state": "FP-S007",
+        "h1": "Profile and settings",
+        "url": "/profile",
+        "action_path": [
+          "open profile"
+        ]
+      },
+      "trigger": {
+        "data_testid": "nav-profile",
+        "text": "Profile",
+        "action_text": "activate current Profile navigation"
+      },
+      "destination": {
+        "focused_state": "profile-empty-status",
+        "route": "/profile",
+        "canonical_state": "FP-S007",
+        "h1": "Profile and settings",
+        "url": "/profile",
+        "dom_assertions": [
+          {
+            "selector": "[data-testid=\"code-status\"]",
+            "text": ""
+          },
+          {
+            "selector": "[data-testid=\"paperless-switch\"]",
+            "attribute": "aria-checked",
+            "value": "false"
+          },
+          {
+            "selector": "[data-testid=\"marketing-setting\"]",
+            "text": "Marketing emails off"
+          }
+        ]
+      }
+    },
+    {
+      "reference_id": "proposal-fp-sem-058-sms-confirmation",
+      "case_id": "fp-sem-058",
+      "application": "finance-portal",
+      "clean_profile": "finance-portal-clean",
+      "contract": "contracts/batch-c-group-5-review-pending/fp-sem-058.json",
+      "contract_invariant": "clean",
+      "requires_contract_declaration": false,
+      "source_invariant": {
+        "dom_facts": [
+          {
+            "path": "testid:route-profile>div[0]>h1[0]>#text[0]",
+            "field": "text",
+            "value": "Profile and settings"
+          }
+        ],
+        "ax_fragments": [
+          "  - heading \"Profile and settings\" [level=1]"
+        ]
+      },
+      "reference_invariant": {
+        "dom_facts": [
+          {
+            "path": "testid:code-status>#text[0]",
+            "field": "text",
+            "value": "Code sent by SMS to the phone ending 21."
+          }
+        ],
+        "ax_fragments": [
+          "    - status: Code sent by SMS to the phone ending 21."
+        ]
+      },
+      "contract_binding": {
+        "dom_fact_paths": [
+          "testid:code-status>#text[0]"
+        ],
+        "ax_fragments": [
+          "    - status: Code sent by SMS to the phone ending 21."
+        ]
+      },
+      "output_subdir": "fp-sem-058-sms-confirmation",
+      "source": {
+        "runner_state": "profile",
+        "focused_state": "profile-sms-source",
+        "route": "/profile",
+        "canonical_state": "FP-S007",
+        "h1": "Profile and settings",
+        "url": "/profile",
+        "action_path": [
+          "open profile"
+        ]
+      },
+      "trigger": {
+        "data_testid": "send-code-sms",
+        "text": "Send code by SMS",
+        "action_text": "activate Send code by SMS"
+      },
+      "destination": {
+        "focused_state": "profile-sms-confirmation",
+        "route": "/profile",
+        "canonical_state": "FP-S007",
+        "h1": "Profile and settings",
+        "url": "/profile",
+        "dom_assertions": [
+          {
+            "selector": "[data-testid=\"code-status\"]",
+            "text": "Code sent by SMS to the phone ending 21."
+          }
+        ]
+      }
+    },
+    {
+      "reference_id": "proposal-fp-sem-059-groceries-applied",
+      "case_id": "fp-sem-059",
+      "application": "finance-portal",
+      "clean_profile": "finance-portal-clean",
+      "contract": "contracts/batch-c-group-5-review-pending/fp-sem-059.json",
+      "contract_invariant": "seeded",
+      "requires_contract_declaration": false,
+      "source_invariant": {
+        "dom_facts": [
+          {
+            "path": "testid:transactions-range>#text[0]",
+            "field": "text",
+            "value": "Showing transactions 1 to 10 of 30"
+          }
+        ],
+        "ax_fragments": [
+          "      - caption: Everyday account, completed transactions 1 to 10 of 30"
+        ]
+      },
+      "reference_invariant": {
+        "dom_facts": [
+          {
+            "path": "testid:filter-status>#text[0]",
+            "field": "text",
+            "value": "Filters applied. Showing 6 transactions."
+          },
+          {
+            "path": "testid:transactions-range>#text[0]",
+            "field": "text",
+            "value": "Showing transactions 1 to 6 of 6"
+          },
+          {
+            "path": "testid:transaction-row-e29",
+            "field": "exists",
+            "value": true
+          },
+          {
+            "path": "testid:transaction-row-e23",
+            "field": "exists",
+            "value": true
+          },
+          {
+            "path": "testid:transaction-row-e18",
+            "field": "exists",
+            "value": true
+          },
+          {
+            "path": "testid:transaction-row-e13",
+            "field": "exists",
+            "value": true
+          },
+          {
+            "path": "testid:transaction-row-e10",
+            "field": "exists",
+            "value": true
+          },
+          {
+            "path": "testid:transaction-row-e04",
+            "field": "exists",
+            "value": true
+          }
+        ],
+        "ax_fragments": [
+          "  - status: Filters applied. Showing 6 transactions.",
+          "      - caption: Everyday account, completed transactions 1 to 6 of 6",
+          "        - row \"29 March 2026 Supermarket Krone Groceries -54.20 Completed\":"
+        ]
+      },
+      "contract_binding": {
+        "dom_fact_paths": [
+          "testid:transactions-range>#text[0]",
+          "testid:transaction-row-e29",
+          "testid:transaction-row-e23",
+          "testid:transaction-row-e18",
+          "testid:transaction-row-e13",
+          "testid:transaction-row-e10",
+          "testid:transaction-row-e04"
+        ],
+        "ax_fragments": [
+          "      - caption: Everyday account, completed transactions 1 to 6 of 6",
+          "        - row \"29 March 2026 Supermarket Krone Groceries -54.20 Completed\":"
+        ]
+      },
+      "output_subdir": "fp-sem-059-groceries-applied",
+      "source": {
+        "runner_state": "transactions",
+        "focused_state": "transactions-groceries-draft",
+        "route": "/transactions",
+        "canonical_state": "FP-S002",
+        "h1": "Everyday account transactions",
+        "url": "/transactions?account=everyday",
+        "action_path": [
+          "open transactions",
+          "open filters",
+          "select Groceries"
+        ],
+        "pre_actions": [
+          {
+            "type": "click",
+            "data_testid": "show-filters"
+          },
+          {
+            "type": "select_option",
+            "selector": "#filter-category",
+            "value": "Groceries",
+            "expect": {
+              "selector": "#filter-category",
+              "value": "Groceries"
+            }
+          }
+        ]
+      },
+      "trigger": {
+        "data_testid": "apply-filters",
+        "text": "Apply filters",
+        "action_text": "activate Apply filters"
+      },
+      "destination": {
+        "focused_state": "transactions-groceries-applied",
+        "route": "/transactions",
+        "canonical_state": "FP-S002",
+        "h1": "Everyday account transactions",
+        "url": "/transactions?account=everyday",
+        "dom_assertions": [
+          {
+            "selector": "[data-testid=\"filter-status\"]",
+            "text": "Filters applied. Showing 6 transactions."
+          },
+          {
+            "selector": "[data-testid=\"transactions-range\"]",
+            "text": "Showing transactions 1 to 6 of 6"
+          },
+          {
+            "selector": "[data-testid^=\"transaction-row-\"]",
+            "count": 6
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "schema_version": "clean-graph-reference-capture-v1",
+  "reference_id": "course-cp-sem-071-clean-german",
+  "case_id": "cp-sem-071",
+  "application": "course-portal",
+  "profile": "course-portal-clean",
+  "source": {
+    "focused_state": "enroll-language-german-source",
+    "route": "/enroll",
+    "canonical_state": "CP-S010"
+  },
+  "destination": {
+    "focused_state": "result",
+    "route": "/enroll",
+    "canonical_state": "CP-S010",
+    "url": "/enroll"
+  },
+  "trigger": {
+    "data_testid": "language-option-de",
+    "text": "German",
+    "action_text": "choose German"
+  },
+  "seeded_mutations_activated": false
+}

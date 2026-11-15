@@ -1,0 +1,24 @@
+{
+  "schema_version": "clean-graph-reference-capture-v1",
+  "reference_id": "proposal-cp-sem-067-all-collapsed",
+  "case_id": "cp-sem-067",
+  "application": "course-portal",
+  "profile": "course-portal-clean",
+  "source": {
+    "focused_state": "lesson-syllabus-module-3-open",
+    "route": "/course/data-analysis/lesson-1",
+    "canonical_state": "CP-S004"
+  },
+  "destination": {
+    "focused_state": "lesson-syllabus-all-collapsed-natural",
+    "route": "/course/data-analysis/lesson-1",
+    "canonical_state": "CP-S004",
+    "url": "/course/data-analysis/lesson-1"
+  },
+  "trigger": {
+    "data_testid": "syllabus-header-3",
+    "text": "Module 3: Building charts",
+    "action_text": "collapse Module 3"
+  },
+  "seeded_mutations_activated": false
+}

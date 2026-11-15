@@ -1,0 +1,167 @@
+{
+  "schema_version": "initialized-clean-reference-review-packet-v1",
+  "prepared_date": "2026-11-14",
+  "case_id": "cp-sem-066",
+  "application": "course-portal",
+  "review_status": "pending-independent-review",
+  "formal_authorization_established": false,
+  "production_activation": false,
+  "review_marker": "ACCESSGRAPH_EXTENSION_CP_SEM_066_INITIALIZED_REFERENCE_READY",
+  "authoritative_semantics": {
+    "profile": "course-portal-cp-sem-066",
+    "seed_id": "cp-sem-066",
+    "subject_id": "course.enroll.saveAndContinue",
+    "effect": {"property": "advances", "value": false},
+    "route": "/enroll",
+    "canonical_state": "CP-S010",
+    "trigger": {
+      "data_testid": "enroll-submit",
+      "text": "Save and continue"
+    },
+    "clean_result": "A successful save displays Details saved. and advances to Step 2 of 2: Course choice.",
+    "seeded_result": "A successful save displays Details saved. while the enrollment form remains on Step 1 of 2: Your details.",
+    "natural_reachability": "No ordinary clean interaction reaches the exact saved Step 1 destination. A successful clean submission always advances to Step 2."
+  },
+  "independent_clean_support": {
+    "step_1": "The ordinary clean /enroll route renders Step 1 and the enrollment fields before submission.",
+    "saved_status": "The ordinary successful clean submission emits the source-defined Details saved. status before rendering Step 2.",
+    "state_independence": "EnrollPage stores step and saveStatus in separate React state variables; only the advances effect gates setStep(2).",
+    "form_values": "Canonical values are entered with normal fill/check actions and are not transported by the initializer."
+  },
+  "source_files": [
+    {
+      "path": "extension/apps/course-portal/src/App.jsx",
+      "sha256": "b91106237f77f2fc9792943296672cf696e316e65b258b633ad9416772365fe4"
+    },
+    {
+      "path": "extension/apps/course-portal/src/components/EnrollPage.jsx",
+      "sha256": "3075fcaa62a426e8201e86272089816a2a19d2544976b9b7652b7ccdb1cb3785"
+    },
+    {
+      "path": "extension/apps/course-portal/src/validation/cleanInitialState.js",
+      "sha256": "33bce361503baa0f16b5aa50a40b56f484a5f0390cf5f7d0730bd909af9c56f1"
+    },
+    {
+      "path": "extension/apps/course-portal/src/benchmark/effects.js",
+      "sha256": "7113226a57b57b43794aa4eac9ad2395bb122a25f1b92a26b70687f016c244d5"
+    },
+    {
+      "path": "extension/apps/course-portal/src/benchmark/seeds.js",
+      "sha256": "1d6b27107b462fc21d0658285d0ebd2ebece56e17f74a576d0ccb16a1c00897d"
+    },
+    {
+      "path": "extension/apps/course-portal/src/benchmark/profiles.js",
+      "sha256": "b72a26dec2018d4dd34a713c5eb3b2566bd809e868ec83cbf3eaeab3685d243b"
+    },
+    {
+      "path": "extension/apps/course-portal/src/benchmark/subjects.js",
+      "sha256": "ad0d0eee0ef0d96284396ce9903f5cfd31cfd0f9e08d745e7f9f62a3b5831e14"
+    },
+    {
+      "path": "extension/artifact_validation/contracts/batch-c-group-4-review-pending/cp-sem-066.json",
+      "sha256": "841e618d62a8ef6c7e78c89ede7d55bce0b87bb6cfcbd8a7b7560a3d7fe744be"
+    }
+  ],
+  "initializer": {
+    "transport": "window.__ACCESSGRAPH_COURSE_PORTAL_CLEAN_INITIAL_STATE__",
+    "allowed_profile": "course-portal-clean",
+    "requested": {
+      "route": "/enroll",
+      "enroll": {"detailsSaved": true}
+    },
+    "normalized": {
+      "route": "/enroll",
+      "enroll": {"detailsSaved": true}
+    },
+    "sha256": "4f5425ae44669f859ba6111ffe34c30171b0ff6691c4a288cbe78036f2c91c35",
+    "rejected_inputs": [
+      "non-object declarations",
+      "non-clean profiles",
+      "routes other than /enroll",
+      "unknown top-level or enroll keys",
+      "arrays and arbitrary values",
+      "detailsSaved values other than boolean true"
+    ],
+    "rendering_boundary": "The declaration initializes only the existing source-defined saved-status constant. Step and field values retain their ordinary component defaults."
+  },
+  "application_source_revision": {
+    "repository_head": "08453a874196475638a29bbfc075d399a0f1a98a",
+    "source_root": "extension/apps/course-portal/src",
+    "file_count": 23,
+    "sha256": "82bb66babd658559fc0a638b663dff3a4cb828ededeb562228e7f015721b2412"
+  },
+  "natural_clean_provenance": {
+    "path": "extension/artifact_validation/review-evidence/cp-sem-066/clean-references-v1/course-cp-sem-066-natural-step2",
+    "tree_sha256": "d248c7f214acb1c9070f7344d137c32555ff1fd1490db393bb5f0392ae9279f8",
+    "file_count": 14,
+    "size_bytes": 426266,
+    "profile": "course-portal-clean",
+    "source": {"route": "/enroll", "canonical_state": "CP-S010"},
+    "trigger": "activate Save and continue",
+    "destination": {
+      "route": "/enroll",
+      "canonical_state": "CP-S010",
+      "step": "Step 2 of 2: Course choice",
+      "status": "Details saved."
+    }
+  },
+  "initialized_clean_reference": {
+    "path": "extension/artifact_validation/review-evidence/cp-sem-066/clean-references-v1/course-cp-sem-066-initialized-step1-saved",
+    "tree_sha256": "18adf19568251f276dd27f1625c6f7d26e6876053aaa6d5a52a592ca329e31a3",
+    "file_count": 14,
+    "size_bytes": 659394,
+    "profile": "course-portal-clean",
+    "seeded_mutations_activated": false,
+    "source": {"route": "/catalog", "canonical_state": "CP-S001"},
+    "trigger": "activate Enroll in main navigation",
+    "destination_actions": "Normal bounded fill/check actions establish the canonical required enrollment values.",
+    "destination": {
+      "route": "/enroll",
+      "canonical_state": "CP-S010",
+      "step": "Step 1 of 2: Your details",
+      "status": "Details saved.",
+      "course_choice_present": false
+    }
+  },
+  "ordinary_observations": {
+    "clean": {
+      "path": "extension/artifact_validation/review-evidence/cp-sem-066/observed-runs-v1/clean",
+      "tree_sha256": "2e1680036613da2ca9e839538f88fbe43a0218999c8bd01181df06697ff2b5f6",
+      "file_count": 13,
+      "size_bytes": 425264
+    },
+    "seeded": {
+      "path": "extension/artifact_validation/review-evidence/cp-sem-066/observed-runs-v1/seeded",
+      "tree_sha256": "a6a2221408129d8193a00a526772e65e1e22c2fa0db7fbd06833d9708d1be2b2",
+      "file_count": 13,
+      "size_bytes": 503861,
+      "consulted_after_initializer_and_expectations_were_pinned": true
+    }
+  },
+  "mechanical_comparison": {
+    "path": "extension/artifact_validation/review-evidence/cp-sem-066/mechanical-comparison.json",
+    "sha256": "a63ed3222055f44967b3c0e7516205fb12035ee35be75b4223ddd903da5272eb",
+    "overall_status": "PASS",
+    "clean_reference_dom": "PASS",
+    "clean_reference_ax": "PASS",
+    "seeded_reference_dom": "PASS",
+    "seeded_reference_ax": "PASS",
+    "unexpected_dom_or_ax_differences": 0
+  },
+  "recipe": {
+    "path": "extension/artifact_validation/cp-sem-066-initialized-reference-recipes.json",
+    "sha256": "470c1fed5fd50e3d809bbe17a81d515a0ab7bb232b92122e626b991cfa5caf93"
+  },
+  "known_limitations": [
+    "The saved Step 1 clean state is independently composed from source-defined state and clean observations but is not naturally reachable through the ordinary clean workflow.",
+    "The initialized reference remains review-pending and is not selected by current-policy manifests.",
+    "Mechanical destination equality does not replace independent semantic review or explicit human authorization."
+  ],
+  "production_policy": {
+    "case_status": "INSUFFICIENT_EVIDENCE",
+    "active_contract_changed": false,
+    "active_manifest_changed": false,
+    "approval_record_created": false,
+    "expected_aggregate": {"PASS": 118, "FAIL": 0, "INSUFFICIENT_EVIDENCE": 3}
+  }
+}

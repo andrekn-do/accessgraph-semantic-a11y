@@ -1,0 +1,121 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "fp-sem-056",
+  "application": "finance-portal",
+  "profile": "finance-portal-fp-sem-056",
+  "effects": [
+    {
+      "seed_id": "fp-sem-056",
+      "subject_id": "finance.transactions.coffeeCornerDetails",
+      "property": "activationTarget",
+      "value": "/transaction-details?id=p01"
+    }
+  ],
+  "mutation_targets": [
+    "details-p02"
+  ],
+  "states": [
+    {
+      "label": "source",
+      "clean_state": "transactions",
+      "seeded_state": "transactions",
+      "expected_route": "/transactions",
+      "expected_canonical_state": "FP-S002",
+      "dom_differences": [],
+      "ax_replacements": []
+    }
+  ],
+  "transition": {
+    "source_clean_state": "transactions",
+    "source_seeded_state": "transactions",
+    "clean": {
+      "destination_state": "transactions-destination",
+      "expected_route": "/transaction-details",
+      "expected_canonical_state": "FP-S011",
+      "expected_url": "/transaction-details?id=p02",
+      "trigger": {
+        "data_testid": "details-p02",
+        "href": "/transaction-details?id=p02",
+        "text": "View details",
+        "accessible_name": "View details"
+      }
+    },
+    "seeded": {
+      "destination_state": "transactions-destination",
+      "expected_route": "/transaction-details",
+      "expected_canonical_state": "FP-S011",
+      "expected_url": "/transaction-details?id=p01",
+      "trigger": {
+        "data_testid": "details-p02",
+        "href": "/transaction-details?id=p02",
+        "text": "View details",
+        "accessible_name": "View details"
+      }
+    },
+    "destinations_equivalent": false,
+    "destination_comparison_label": null,
+    "clean_invariant": {
+      "state": "transactions-destination",
+      "dom_facts": [
+        {
+          "path": "testid:transaction-details",
+          "field": "exists",
+          "value": true
+        },
+        {
+          "path": "testid:detail-date>#text[0]",
+          "field": "text",
+          "value": "31 March 2026"
+        },
+        {
+          "path": "testid:detail-amount>#text[0]",
+          "field": "text",
+          "value": "-4.50 euros"
+        }
+      ],
+      "ax_fragments": [
+        "  - heading \"Coffee Corner\" [level=1]",
+        "  - definition: 31 March 2026",
+        "  - definition: \"-4.50 euros\""
+      ]
+    },
+    "seeded_invariant": {
+      "state": "transactions-destination",
+      "dom_facts": [
+        {
+          "path": "testid:transaction-details",
+          "field": "exists",
+          "value": true
+        },
+        {
+          "path": "testid:detail-date>#text[0]",
+          "field": "text",
+          "value": "30 March 2026"
+        },
+        {
+          "path": "testid:detail-amount>#text[0]",
+          "field": "text",
+          "value": "-6.20 euros"
+        }
+      ],
+      "ax_fragments": [
+        "  - heading \"Bakery Lane\" [level=1]",
+        "  - definition: 30 March 2026",
+        "  - definition: \"-6.20 euros\""
+      ]
+    }
+  },
+  "draft_review": {
+    "status": "review-pending",
+    "authoritative_effect": "activationTarget=/transaction-details?id=p01",
+    "expectations_derived_from": [
+      "approved tracker design",
+      "single active profile, seed, effect, and subject",
+      "clean source and independently justified clean destination behavior"
+    ],
+    "seeded_artifact_consulted_before_digest": true,
+    "seeded_values_copied": false,
+    "strategy": "independent_clean_reference",
+    "independent_clean_reference": ".validation-artifacts/clean-references/finance-fp-sem-056-seeded-bakery"
+  }
+}

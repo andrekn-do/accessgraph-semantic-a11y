@@ -1,0 +1,58 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "fp-sem-026",
+  "application": "finance-portal",
+  "profile": "finance-portal-fp-sem-026",
+  "effects": [
+    {
+      "seed_id": "fp-sem-026",
+      "subject_id": "finance.statements.marchDownload",
+      "property": "href",
+      "value": "/statements/2026-04.pdf"
+    }
+  ],
+  "mutation_targets": [
+    "download-2026-03"
+  ],
+  "states": [
+    {
+      "label": "statements",
+      "clean_state": "state_0000",
+      "seeded_state": "state_0000",
+      "expected_route": "/statements",
+      "expected_canonical_state": "FP-S006",
+      "dom_differences": [
+        {
+          "path": "testid:download-2026-03",
+          "kind": "attribute",
+          "field": "href",
+          "clean": "/statements/2026-03.pdf",
+          "seeded": "/statements/2026-04.pdf"
+        }
+      ],
+      "ax_replacements": [
+        {
+          "clean": "          - /url: /statements/2026-03.pdf",
+          "seeded": "          - /url: /statements/2026-04.pdf"
+        }
+      ]
+    }
+  ],
+  "transition": null,
+  "draft_review": {
+    "status": "review-pending",
+    "derived_from": {
+      "authoritative_profile": "finance-portal-fp-sem-026",
+      "clean_run": ".validation-artifacts\\pytest\\test_fp_sem_026_only_seeded_do0\\clean",
+      "clean_state": "state_0000"
+    },
+    "seeded_artifact_consulted": false,
+    "ax_review_required": false,
+    "unsupported_effects": [],
+    "expected_changes_derived_before_seeded_comparison": true,
+    "unresolved_expectations": [],
+    "manual_decisions": [
+      "Exact AX replacements were derived from clean AX and authoritative effect semantics."
+    ]
+  }
+}

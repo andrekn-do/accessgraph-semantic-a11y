@@ -1,0 +1,63 @@
+{
+  "schema_version": "transformed-clean-reference-activation-results-v1",
+  "recorded_date": "2026-11-13",
+  "human_approval": {
+    "path": "transformed-reference-fp-sem-058-human-approval.json",
+    "sha256": "bff2ff30208d88deb05d47472bf366325d1b468ad7100f93e309ac4edf5582bb"
+  },
+  "approval_record": {
+    "path": "transformed-reference-four-case-approval.json",
+    "sha256": "8dda8b7da871b21bbb5016e3616bfabbb8bf21b7cceadb894d5fe5bb2880f738"
+  },
+  "requirements": {
+    "path": "transformed-reference-four-case-requirements.json",
+    "sha256": "f5bc7488fe2a7d80338bdba113e08e7935e754edc56c190d93935e2e307bd81e"
+  },
+  "clean_destination_catalog": {
+    "recipe": "fp-sem-058-clean-destination-recipes.json",
+    "recipe_sha256": "7c171a7e7384f0899e68f2eab14473221baf0ba8b6b976b9426f7ca928f66346",
+    "reference_id": "proposal-fp-sem-058-sms-confirmation",
+    "tree_sha256": "3dd2a8302069b92e36f1bc2967fa0b0967d0ad264a07b089ff523e091ee14d80"
+  },
+  "validation": {
+    "command": "python -m extension.tools.current_policy_validation --output-root .validation-artifacts\\current-policy-fp058-activated-20261113-03",
+    "result_file": ".validation-artifacts/current-policy-fp058-activated-20261113-03/results.json",
+    "case_count": 121,
+    "executed_case_count": 120,
+    "status_counts": {
+      "PASS": 117,
+      "FAIL": 0,
+      "INSUFFICIENT_EVIDENCE": 4,
+      "NOT_APPLICABLE": 0
+    }
+  },
+  "authorized_case_results": {
+    "cp-sem-014": {
+      "status": "PASS",
+      "transformation_id": "proposal-cp-sem-014-sorted-newest-label",
+      "reference_digest": "dc6d154c00afd3c948b09c1953d57770a3f51baa8b368e2c4a8e72cc1ccbdbcd"
+    },
+    "cp-sem-067": {
+      "status": "PASS",
+      "transformation_id": "proposal-cp-sem-067-collapse-status",
+      "reference_digest": "ef75b7cda526b9481791e8d94934efbcdb3bbb5efb9ed5e5fc9d6d40bcbc2a21"
+    },
+    "fp-sem-058": {
+      "status": "PASS",
+      "transformation_id": "proposal-fp-sem-058-email-status",
+      "reference_digest": "901e539b5b4db21e83e4b0a2e57a397ae64f96cf8831453512c9875998b582bf"
+    },
+    "fp-sem-059": {
+      "status": "PASS",
+      "transformation_id": "proposal-fp-sem-059-reset-status",
+      "reference_digest": "56c62714f0e4ec2abfef3a6da9751eef860a58f09e84463b02d4e6769fc0ca06"
+    }
+  },
+  "remaining_insufficient_evidence": [
+    "cp-sem-066",
+    "fp-sem-029",
+    "fp-sem-061",
+    "fp-sem-063"
+  ],
+  "verdict": "PASS"
+}

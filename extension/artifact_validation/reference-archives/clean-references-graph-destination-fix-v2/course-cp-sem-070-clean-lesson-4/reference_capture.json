@@ -1,0 +1,24 @@
+{
+  "schema_version": "clean-graph-reference-capture-v1",
+  "reference_id": "course-cp-sem-070-clean-lesson-4",
+  "case_id": "cp-sem-070",
+  "application": "course-portal",
+  "profile": "course-portal-clean",
+  "source": {
+    "focused_state": "course-cp-sem-070-clean-lesson-4-source",
+    "route": "/course/data-analysis/lesson-1",
+    "canonical_state": "CP-S004"
+  },
+  "destination": {
+    "focused_state": "course-cp-sem-070-clean-lesson-4-destination",
+    "route": "/course/data-analysis/lesson-4",
+    "canonical_state": null,
+    "url": "/course/data-analysis/lesson-4"
+  },
+  "trigger": {
+    "data_testid": "outline-item-4",
+    "text": "Lesson 4: Correlation",
+    "action_text": "activate Lesson 4: Correlation"
+  },
+  "seeded_mutations_activated": false
+}

@@ -1,0 +1,24 @@
+{
+  "schema_version": "clean-graph-reference-capture-v1",
+  "reference_id": "course-cp-sem-069-clean-quiz",
+  "case_id": "cp-sem-069",
+  "application": "course-portal",
+  "profile": "course-portal-clean",
+  "source": {
+    "focused_state": "course-cp-sem-069-clean-quiz-source",
+    "route": "/course/data-analysis",
+    "canonical_state": "CP-S003"
+  },
+  "destination": {
+    "focused_state": "course-cp-sem-069-clean-quiz-destination",
+    "route": "/course/data-analysis/quiz-1",
+    "canonical_state": null,
+    "url": "/course/data-analysis/quiz-1"
+  },
+  "trigger": {
+    "data_testid": "start-quiz",
+    "text": "Start quiz",
+    "action_text": "activate Start quiz"
+  },
+  "seeded_mutations_activated": false
+}

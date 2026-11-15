@@ -1,0 +1,53 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "fp-sem-002",
+  "application": "finance-portal",
+  "profile": "finance-portal-fp-sem-002",
+  "effects": [
+    {
+      "seed_id": "fp-sem-002",
+      "subject_id": "finance.help.tutorialCaptions",
+      "property": "trackSrc",
+      "value": "/media/transfer-tutorial.en.rev-b.vtt"
+    }
+  ],
+  "mutation_targets": [
+    "transfer-tutorial-video"
+  ],
+  "states": [
+    {
+      "label": "help",
+      "clean_state": "state_0000",
+      "seeded_state": "state_0000",
+      "expected_route": "/help",
+      "expected_canonical_state": "FP-S008",
+      "dom_differences": [
+        {
+          "path": "testid:transfer-tutorial-video>track[0]",
+          "kind": "attribute",
+          "field": "src",
+          "clean": "/media/transfer-tutorial.en.vtt",
+          "seeded": "/media/transfer-tutorial.en.rev-b.vtt"
+        }
+      ],
+      "ax_replacements": []
+    }
+  ],
+  "transition": null,
+  "draft_review": {
+    "status": "review-pending",
+    "derived_from": {
+      "authoritative_profile": "finance-portal-fp-sem-002",
+      "clean_run": ".validation-artifacts\\pytest\\test_fp_sem_002_only_seeded_ca0\\clean",
+      "clean_state": "state_0000"
+    },
+    "seeded_artifact_consulted": false,
+    "ax_review_required": false,
+    "unsupported_effects": [],
+    "expected_changes_derived_before_seeded_comparison": true,
+    "unresolved_expectations": [],
+    "manual_decisions": [
+      "Expected transformations were derived from the authoritative seed/effect, runtime consumer, focused test design, and clean DOM/AX evidence before seeded comparison."
+    ]
+  }
+}
