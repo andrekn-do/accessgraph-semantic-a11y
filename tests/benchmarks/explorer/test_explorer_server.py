@@ -20,18 +20,26 @@ class FakeSession:
   def __init__(self):
     self.current = SessionStatus(state="idle")
     self.opened_cases: list[str] = []
+    self.opened_modes: list[str] = []
     self.stop_count = 0
     self.shutdown_count = 0
 
   def status(self):
     return self.current
 
-  def open_case(self, benchmark_case):
+  def open_case(self, benchmark_case, *, mode="seeded"):
     self.opened_cases.append(benchmark_case.case_id)
+    self.opened_modes.append(mode)
+    profile = (
+      benchmark_case.clean_profile
+      if mode == "clean"
+      else benchmark_case.executable_profile
+    )
     self.current = SessionStatus(
       state="running",
       case_id=benchmark_case.case_id,
-      profile=benchmark_case.executable_profile,
+      profile=profile,
+      mode=mode,
       url=f"http://127.0.0.1:4000/{benchmark_case.case_id}",
     )
     return self.current
@@ -48,6 +56,7 @@ class FakeSession:
 
 @pytest.fixture
 def explorer_server(monkeypatch, planned_benchmark_case, planned_tracker_row):
+  load_benchmark_cases = server.load_benchmark_cases
   load_tracker_cases = server.load_tracker_cases
   resolve_case = server.resolve_case
 
@@ -55,6 +64,12 @@ def explorer_server(monkeypatch, planned_benchmark_case, planned_tracker_row):
     return {
       **load_tracker_cases(),
       planned_benchmark_case.case_id: planned_tracker_row,
+    }
+
+  def load_benchmark_cases_with_planned_fixture():
+    return {
+      **load_benchmark_cases(),
+      planned_benchmark_case.case_id: planned_benchmark_case,
     }
 
   def resolve_case_with_planned_fixture(case_id):
@@ -66,6 +81,11 @@ def explorer_server(monkeypatch, planned_benchmark_case, planned_tracker_row):
     server,
     "load_tracker_cases",
     load_tracker_cases_with_planned_fixture,
+  )
+  monkeypatch.setattr(
+    server,
+    "load_benchmark_cases",
+    load_benchmark_cases_with_planned_fixture,
   )
   monkeypatch.setattr(
     server,
@@ -92,6 +112,7 @@ def test_cases_api_returns_catalogue(explorer_server, planned_benchmark_case):
 
   assert status == 200
   cases = data["cases"]
+  assert len(cases) == 311
   co_sem_052 = single(case for case in cases if case["case_id"] == "co-sem-052")
   assert co_sem_052["launchable"] is True
   planned_case_id = planned_benchmark_case.case_id
@@ -127,6 +148,28 @@ def test_booking_case_detail_is_launchable(explorer_server):
   assert detail["launchable"] is True
 
 
+@pytest.mark.parametrize(
+  ("case_id", "app", "route", "state_id"),
+  [
+    ("cp-sem-001", "course-portal", "/course/data-analysis/lesson-1", "CP-S004"),
+    ("fp-sem-048", "finance-portal", "/transactions", "FP-S010"),
+  ],
+)
+def test_extension_case_detail_is_launchable(
+  explorer_server, case_id, app, route, state_id
+):
+  base_url, _ = explorer_server
+
+  status, data = request_json(f"{base_url}/api/cases/{case_id}")
+
+  assert status == 200
+  detail = data["case"]
+  assert detail["app"] == app
+  assert detail["initial_route"] == route
+  assert detail["canonical_state_id"] == state_id
+  assert detail["launchable"] is True
+
+
 def test_unknown_case_detail_returns_404(explorer_server):
   base_url, _ = explorer_server
 
@@ -149,6 +192,36 @@ def test_open_endpoint_dispatches_to_session(explorer_server):
   assert fake_session.opened_cases == ["co-sem-052"]
   assert data["session"]["state"] == "running"
   assert data["session"]["case_id"] == "co-sem-052"
+  assert data["session"]["mode"] == "seeded"
+
+
+def test_open_endpoint_dispatches_clean_mode(explorer_server):
+  base_url, fake_session = explorer_server
+
+  status, data = request_json(
+    f"{base_url}/api/session/open",
+    method="POST",
+    body={"case_id": "fp-sem-048", "mode": "clean"},
+  )
+
+  assert status == 200
+  assert fake_session.opened_cases == ["fp-sem-048"]
+  assert fake_session.opened_modes == ["clean"]
+  assert data["session"]["profile"] == "finance-portal-clean"
+
+
+def test_open_endpoint_rejects_invalid_mode(explorer_server):
+  base_url, fake_session = explorer_server
+
+  status, data = request_json(
+    f"{base_url}/api/session/open",
+    method="POST",
+    body={"case_id": "cp-sem-001", "mode": "custom"},
+  )
+
+  assert status == 400
+  assert data["error"]["code"] == "invalid_launch_mode"
+  assert fake_session.opened_cases == []
 
 
 def test_open_endpoint_rejects_planned_case(
@@ -203,9 +276,15 @@ def test_static_files_are_served(explorer_server):
 
   assert index_status == 200
   assert "AccessGraph Benchmark SPA Explorer" in index_html
-  assert "Checkout or Booking variants" in index_html
+  assert "Checkout, Booking, Course, or Finance variants" in index_html
+  assert 'name="launch-mode" value="seeded"' in index_html
+  assert 'name="launch-mode" value="clean"' in index_html
+  assert 'id="filter-app"' in index_html
+  assert 'id="filter-type"' in index_html
   assert js_status == 200
   assert "/api/cases" in app_js
+  assert "mode: state.launchMode" in app_js
+  assert 'session.state === "cleanup_pending"' in app_js
 
 
 def test_configuration_error_payload(monkeypatch):

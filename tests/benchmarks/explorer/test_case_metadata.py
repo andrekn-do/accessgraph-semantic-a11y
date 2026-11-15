@@ -35,6 +35,28 @@ def test_resolve_implemented_booking_case_uses_registry_profile_and_route():
   assert benchmark_case.is_launchable
 
 
+def test_resolve_course_case_uses_extension_registry_and_canonical_state():
+  benchmark_case = case_metadata.resolve_case("cp-sem-001")
+
+  assert benchmark_case.app == "course-portal"
+  assert benchmark_case.executable_profile == "course-portal-cp-sem-001"
+  assert benchmark_case.clean_profile == "course-portal-clean"
+  assert benchmark_case.initial_route == "/course/data-analysis/lesson-1"
+  assert benchmark_case.canonical_state_id == "CP-S004"
+  assert benchmark_case.is_launchable
+
+
+def test_resolve_finance_case_preserves_page_two_canonical_state():
+  benchmark_case = case_metadata.resolve_case("fp-sem-048")
+
+  assert benchmark_case.app == "finance-portal"
+  assert benchmark_case.executable_profile == "finance-portal-fp-sem-048"
+  assert benchmark_case.clean_profile == "finance-portal-clean"
+  assert benchmark_case.initial_route == "/transactions"
+  assert benchmark_case.canonical_state_id == "FP-S010"
+  assert benchmark_case.is_launchable
+
+
 def test_resolve_planned_case_is_not_launchable(
   tmp_path,
   planned_benchmark_case,
@@ -99,12 +121,52 @@ def test_current_tracker_catalogue_matches_registry_and_explorer_capabilities():
   assert actual_explorer_ids == expected_explorer_ids
 
   assert Counter(cases[case_id].app for case_id in actual_explorer_ids) == Counter(
-    {"checkout": 108, "booking-scheduler": 42}
+    {
+      "checkout": 108,
+      "booking-scheduler": 42,
+      "course-portal": 68,
+      "finance-portal": 53,
+    }
   )
+  assert Counter(case.status for case in cases.values()) == Counter({
+    "implemented": 271,
+    "planned": 34,
+    "blocked": 3,
+    "rejected": 2,
+  })
+  assert len(cases) == 310
   assert set(configurations).difference(tracker_cases) == {
     "co-sem-001",
     "co-sem-002",
   }
+
+
+def test_duplicate_case_ids_across_trusted_trackers_are_rejected(tmp_path):
+  paths = []
+  for name in ("first.csv", "second.csv"):
+    path = tmp_path / name
+    with path.open("w", encoding="utf-8", newline="") as handle:
+      writer = csv.DictWriter(handle, fieldnames=case_metadata.TRACKER_FIELDS)
+      writer.writeheader()
+      writer.writerow({
+        "case_id": "cp-sem-900",
+        "violation_type": "link-text-mismatch",
+        "app": "course-portal",
+        "short_description": "Duplicate fixture",
+        "pattern": "duplicate-fixture",
+        "tier": "hard",
+        "baseline": "Correct.",
+        "mutation": "Incorrect.",
+        "why_unambiguous": "Duplicate fixture.",
+        "interaction_path": "Initial state",
+        "evidence_state": "initial",
+        "status": "planned",
+        "notes": "",
+      })
+    paths.append(path)
+
+  with pytest.raises(case_metadata.CaseMetadataError, match="Duplicate benchmark case ID"):
+    case_metadata.load_tracker_cases(tracker_paths=tuple(paths))
 
 
 @pytest.mark.parametrize(

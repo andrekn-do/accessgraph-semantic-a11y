@@ -162,10 +162,18 @@ python scripts/benchmarks/inspect_case.py --help
 python scripts/benchmarks/serve_benchmark_explorer.py --port 8765
 ```
 
-The Explorer catalogue reports the 166 base-tracker designs and can launch all
-150 implemented base cases: 108 Checkout and 42 Booking Scheduler variants.
-Course and Finance cases are listed in the extension tracker and use
-`python -m extension.tools.open_case <case-id>` rather than the base Explorer.
+The Explorer catalogue reports all 310 development designs and can launch 271
+implemented cases: 108 Checkout, 42 Booking Scheduler, 68 Course Portal, and
+53 Finance Portal variants. Select **Seeded** to activate the case profile or
+**Clean** to open the same registered state with the application's explicit
+clean profile. The detail view shows the initial route, canonical state when
+available, and the manual interaction path. Only one browser/SPA session is
+active; opening another case or mode stops the previous session first.
+
+Course and Finance launch through their existing state-aware runners. Install
+their locked npm dependencies using the commands above and install Playwright
+Chromium before launching them. Task Manager remains a frozen historical
+evaluation application and is not included in the development Explorer.
 Two historical pilot configurations, `co-sem-001` and `co-sem-002`, remain
 executable fixtures outside the tracker catalogue.
 

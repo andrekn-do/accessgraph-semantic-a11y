@@ -9,7 +9,7 @@
   <body>
     <header class="app-header">
       <h1>AccessGraph Benchmark SPA Explorer</h1>
-      <p>Browse controlled benchmark cases and open implemented Checkout or Booking variants for manual review.</p>
+      <p>Browse controlled benchmark cases and open implemented Checkout, Booking, Course, or Finance variants for manual review.</p>
     </header>
 
     <main class="layout">
@@ -54,6 +54,19 @@
             <p id="case-summary" class="muted">Case details will appear here.</p>
           </div>
           <div class="actions">
+            <fieldset id="launch-mode" class="launch-mode">
+              <legend>Launch mode</legend>
+              <div class="launch-mode-options">
+                <label>
+                  <input type="radio" name="launch-mode" value="seeded" checked>
+                  <span>Seeded</span>
+                </label>
+                <label>
+                  <input type="radio" name="launch-mode" value="clean">
+                  <span>Clean</span>
+                </label>
+              </div>
+            </fieldset>
             <button id="open-variant" type="button" disabled>Open Variant</button>
             <button id="stop-variant" type="button" disabled>Stop</button>
           </div>

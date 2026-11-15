@@ -74,11 +74,17 @@ Start the local catalogue from the repository root:
 python scripts\benchmarks\serve_benchmark_explorer.py
 ```
 
-The Explorer displays the 166 base-tracker designs and can launch its 150
-implemented variants: 108 Checkout and 42 Booking Scheduler cases. Course and
-Finance cases use the extension runners and `extension.tools.open_case`; they
-are not silently folded into the base Explorer. Select a base case, choose
-**Open Variant**, and use the displayed interaction path for manual review.
+The Explorer displays all 310 development-tracker designs and can launch 271
+implemented variants across Checkout, Booking Scheduler, Course Portal, and
+Finance Portal. Select **Seeded** or **Clean**, choose **Open Variant**, and use
+the displayed initial route, canonical state, and interaction path for manual
+review. Opening another case or mode stops the active browser and SPA before
+starting its replacement. Install each SPA's locked dependencies before its
+first launch; Playwright Chromium is also required.
+
+The broader AccessGraph project has a fifth historical application, Task
+Manager. It remains part of the frozen submitted-thesis evaluation and is not
+part of this runnable development catalogue.
 The Explorer is an inspection tool; it does not capture runs, generate
 candidates, score recovery, call a model, or approve dataset membership.
 

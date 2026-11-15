@@ -156,6 +156,69 @@ button:disabled {
   justify-content: flex-end;
 }
 
+.launch-mode {
+  padding: 0;
+  margin: 0 8px 0 0;
+  border: 0;
+}
+
+.launch-mode legend {
+  margin-bottom: 3px;
+  color: #52606d;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.launch-mode-options {
+  display: flex;
+}
+
+.launch-mode label {
+  display: block;
+  position: relative;
+}
+
+.launch-mode input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.launch-mode span {
+  display: grid;
+  min-width: 72px;
+  min-height: 38px;
+  padding: 7px 10px;
+  place-items: center;
+  border: 1px solid #bcccdc;
+  background: #fff;
+}
+
+.launch-mode label:first-child span {
+  border-radius: 6px 0 0 6px;
+}
+
+.launch-mode label:last-child span {
+  border-left: 0;
+  border-radius: 0 6px 6px 0;
+}
+
+.launch-mode input:checked + span {
+  color: #fff;
+  background: #334e68;
+}
+
+.launch-mode input:focus-visible + span {
+  outline: 3px solid #f7c948;
+  outline-offset: 2px;
+}
+
+.launch-mode input:disabled + span {
+  color: #52606d;
+  background: #e4e7eb;
+}
+
 .status-line,
 .message {
   margin: 12px 0;

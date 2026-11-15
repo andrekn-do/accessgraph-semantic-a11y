@@ -23,11 +23,14 @@ from scripts.benchmarks.case_metadata import (
   CaseConfigurationError,
   CaseMetadataError,
   UnknownBenchmarkCaseError,
+  load_benchmark_cases,
   load_tracker_cases,
   resolve_case,
 )
 from scripts.benchmarks.explorer.session import (
   BenchmarkExplorerSession,
+  DEFAULT_LAUNCH_MODE,
+  LAUNCH_MODES,
   SessionError,
   SUPPORTED_EXPLORER_APPS,
 )
@@ -61,6 +64,8 @@ DETAIL_FIELDS = (
   "mutation",
   "why_unambiguous",
   "interaction_path",
+  "initial_route",
+  "canonical_state_id",
 )
 
 
@@ -152,6 +157,14 @@ class BenchmarkExplorerRequestHandler(BaseHTTPRequestHandler):
             "Request body must include case_id.",
             "missing_case_id",
           )
+        mode = body.get("mode", DEFAULT_LAUNCH_MODE)
+        if not isinstance(mode, str) or mode not in LAUNCH_MODES:
+          supported = ", ".join(sorted(LAUNCH_MODES))
+          raise ApiError(
+            HTTPStatus.BAD_REQUEST,
+            f"Unsupported launch mode {mode!r}; expected one of: {supported}.",
+            "invalid_launch_mode",
+          )
         payload = case_payload(case_id, detail=True)
         if not payload["launchable"]:
           raise ApiError(
@@ -160,7 +173,7 @@ class BenchmarkExplorerRequestHandler(BaseHTTPRequestHandler):
             "case_not_launchable",
           )
         benchmark_case = resolve_case(case_id)
-        status = self.session.open_case(benchmark_case)
+        status = self.session.open_case(benchmark_case, mode=mode)
         self._send_json({"case": payload, "session": status.to_dict()})
         return
       if parsed.path == "/api/session/stop":
@@ -235,10 +248,10 @@ class BenchmarkExplorerRequestHandler(BaseHTTPRequestHandler):
 
 
 def list_case_payloads() -> list[dict[str, Any]]:
-  tracker_rows = load_tracker_cases()
+  cases = load_benchmark_cases()
   return [
-    case_payload(case_id, detail=False)
-    for case_id in sorted(tracker_rows, key=_case_sort_key)
+    _benchmark_case_payload(cases[case_id], detail=False)
+    for case_id in sorted(cases, key=_case_sort_key)
   ]
 
 
@@ -249,11 +262,22 @@ def case_payload(case_id: str, *, detail: bool) -> dict[str, Any]:
     raise ApiError(HTTPStatus.NOT_FOUND, str(exc), "unknown_case") from exc
   except CaseConfigurationError as exc:
     return _configuration_error_payload(case_id, str(exc), detail=detail)
+  return _benchmark_case_payload(benchmark_case, detail=detail)
+
+
+def _benchmark_case_payload(
+  benchmark_case: BenchmarkCase,
+  *,
+  detail: bool,
+) -> dict[str, Any]:
   fields = DETAIL_FIELDS if detail else LIST_FIELDS
   payload = {field: getattr(benchmark_case, field) for field in fields}
   payload.update(_launchability_payload(benchmark_case))
   if detail:
     payload["profile"] = benchmark_case.executable_profile
+    payload["seeded_profile"] = benchmark_case.executable_profile
+    payload["clean_profile"] = benchmark_case.clean_profile
+    payload["launch_modes"] = sorted(LAUNCH_MODES)
   return payload
 
 
@@ -276,6 +300,9 @@ def _configuration_error_payload(
   })
   if detail:
     payload["profile"] = None
+    payload["seeded_profile"] = None
+    payload["clean_profile"] = None
+    payload["launch_modes"] = sorted(LAUNCH_MODES)
   return payload
 
 
@@ -293,6 +320,9 @@ def _launchability_payload(benchmark_case: BenchmarkCase) -> dict[str, Any]:
     launch_error = "Configuration error: executable registry configuration is missing."
   elif benchmark_case.app not in SUPPORTED_EXPLORER_APPS:
     launch_error = "Explorer launcher not available for this app yet."
+  elif benchmark_case.clean_profile is None:
+    config_error = True
+    launch_error = "Configuration error: clean application profile is missing."
   else:
     launchable = True
 

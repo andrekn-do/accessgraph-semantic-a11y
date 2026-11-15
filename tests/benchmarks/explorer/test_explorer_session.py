@@ -1,6 +1,12 @@
 from __future__ import annotations
 
 import asyncio
+import subprocess
+import sys
+import threading
+import time
+from concurrent.futures import ThreadPoolExecutor
+from dataclasses import replace
 
 import pytest
 
@@ -16,18 +22,30 @@ from scripts.benchmarks.explorer.session import (
   BenchmarkExplorerSession,
   booking_target_state,
   CaseNotLaunchableError,
+  course_target_state,
+  finance_target_state,
+  InvalidLaunchModeError,
   LaunchError,
+  profile_for_mode,
   SessionStatus,
   UnsupportedAppError,
 )
 
 
-async def _fake_runner(benchmark_case, skip_build, stop_event, on_ready, logger):
+async def _fake_runner(
+  benchmark_case,
+  profile,
+  skip_build,
+  headless,
+  stop_event,
+  on_ready,
+  logger,
+):
   on_ready(
     SessionStatus(
       state="running",
       case_id=benchmark_case.case_id,
-      profile=benchmark_case.executable_profile,
+      profile=profile,
       url=f"http://127.0.0.1:4000/{benchmark_case.case_id}",
     )
   )
@@ -49,9 +67,13 @@ def test_session_starts_and_stops_case():
 def test_session_replaces_active_case():
   stopped_cases: list[str] = []
 
-  async def fake_runner(benchmark_case, skip_build, stop_event, on_ready, logger):
+  async def fake_runner(
+    benchmark_case, profile, skip_build, headless, stop_event, on_ready, logger
+  ):
     try:
-      await _fake_runner(benchmark_case, skip_build, stop_event, on_ready, logger)
+      await _fake_runner(
+        benchmark_case, profile, skip_build, headless, stop_event, on_ready, logger
+      )
     finally:
       stopped_cases.append(benchmark_case.case_id)
 
@@ -67,28 +89,169 @@ def test_session_replaces_active_case():
   assert stopped_cases == ["co-sem-052", "co-sem-047"]
 
 
+def test_session_replaces_clean_mode_with_seeded_mode():
+  opened_profiles: list[str] = []
+
+  async def mode_runner(
+    benchmark_case, profile, skip_build, headless, stop_event, on_ready, logger
+  ):
+    opened_profiles.append(profile)
+    await _fake_runner(
+      benchmark_case, profile, skip_build, headless, stop_event, on_ready, logger
+    )
+
+  session = BenchmarkExplorerSession(skip_build=True, variant_runner=mode_runner)
+  clean = session.open_case(resolve_case("cp-sem-001"), mode="clean")
+  seeded = session.open_case(resolve_case("cp-sem-001"), mode="seeded")
+
+  assert clean.mode == "clean"
+  assert seeded.mode == "seeded"
+  assert opened_profiles == ["course-portal-clean", "course-portal-cp-sem-001"]
+  assert session.shutdown().state == "idle"
+
+
+def test_concurrent_open_requests_never_overlap_active_runners():
+  counter_lock = threading.Lock()
+  active_runners = 0
+  maximum_active_runners = 0
+
+  async def counted_runner(
+    benchmark_case, profile, skip_build, headless, stop_event, on_ready, logger
+  ):
+    nonlocal active_runners, maximum_active_runners
+    with counter_lock:
+      active_runners += 1
+      maximum_active_runners = max(maximum_active_runners, active_runners)
+    try:
+      await _fake_runner(
+        benchmark_case, profile, skip_build, headless, stop_event, on_ready, logger
+      )
+    finally:
+      with counter_lock:
+        active_runners -= 1
+
+  session = BenchmarkExplorerSession(skip_build=True, variant_runner=counted_runner)
+  with ThreadPoolExecutor(max_workers=2) as executor:
+    futures = [
+      executor.submit(session.open_case, resolve_case("cp-sem-001")),
+      executor.submit(session.open_case, resolve_case("fp-sem-001")),
+    ]
+    statuses = [future.result(timeout=10) for future in futures]
+
+  assert {status.case_id for status in statuses} <= {"cp-sem-001", "fp-sem-001"}
+  assert maximum_active_runners == 1
+  assert session.shutdown().state == "idle"
+
+
+def test_concurrent_stop_waits_for_in_progress_replacement():
+  runner_lock = threading.Lock()
+  active_runners = 0
+  maximum_active_runners = 0
+  runner_calls = 0
+  replacement_started = threading.Event()
+  allow_replacement_ready = threading.Event()
+
+  async def controlled_runner(
+    benchmark_case, profile, skip_build, headless, stop_event, on_ready, logger
+  ):
+    nonlocal active_runners, maximum_active_runners, runner_calls
+    with runner_lock:
+      runner_calls += 1
+      call = runner_calls
+      active_runners += 1
+      maximum_active_runners = max(maximum_active_runners, active_runners)
+    try:
+      if call == 2:
+        replacement_started.set()
+        while not allow_replacement_ready.is_set():
+          await asyncio.sleep(0.005)
+      await _fake_runner(
+        benchmark_case, profile, skip_build, headless, stop_event, on_ready, logger
+      )
+    finally:
+      with runner_lock:
+        active_runners -= 1
+
+  session = BenchmarkExplorerSession(
+    skip_build=True,
+    variant_runner=controlled_runner,
+  )
+  session.open_case(resolve_case("cp-sem-001"))
+
+  with ThreadPoolExecutor(max_workers=2) as executor:
+    opened = executor.submit(session.open_case, resolve_case("fp-sem-001"))
+    assert replacement_started.wait(timeout=1)
+    stopped = executor.submit(session.stop)
+    time.sleep(0.05)
+    assert not stopped.done()
+    allow_replacement_ready.set()
+    assert opened.result(timeout=2).case_id == "fp-sem-001"
+    assert stopped.result(timeout=2).state == "idle"
+
+  assert maximum_active_runners == 1
+  assert active_runners == 0
+
+
 def test_session_dispatches_checkout_and_booking_cases_to_app_runners():
   opened_apps: list[str] = []
 
-  async def app_runner(benchmark_case, skip_build, stop_event, on_ready, logger):
+  async def app_runner(
+    benchmark_case, profile, skip_build, headless, stop_event, on_ready, logger
+  ):
     opened_apps.append(benchmark_case.app)
-    await _fake_runner(benchmark_case, skip_build, stop_event, on_ready, logger)
+    await _fake_runner(
+      benchmark_case, profile, skip_build, headless, stop_event, on_ready, logger
+    )
 
   session = BenchmarkExplorerSession(
     skip_build=True,
     variant_runners={
       "checkout": app_runner,
       "booking-scheduler": app_runner,
+      "course-portal": app_runner,
+      "finance-portal": app_runner,
     },
   )
 
   session.open_case(resolve_case("co-sem-052"))
-  status = session.open_case(resolve_case("bs-sem-155"))
+  session.open_case(resolve_case("bs-sem-155"))
+  session.open_case(resolve_case("cp-sem-001"))
+  status = session.open_case(resolve_case("fp-sem-001"))
 
-  assert opened_apps == ["checkout", "booking-scheduler"]
-  assert status.case_id == "bs-sem-155"
-  assert status.profile == "booking-bs-sem-155"
+  assert opened_apps == [
+    "checkout",
+    "booking-scheduler",
+    "course-portal",
+    "finance-portal",
+  ]
+  assert status.case_id == "fp-sem-001"
+  assert status.profile == "finance-portal-fp-sem-001"
   assert session.shutdown().state == "idle"
+
+
+def test_session_switches_course_to_finance_and_back_without_overlap():
+  stopped_apps: list[str] = []
+
+  async def app_runner(
+    benchmark_case, profile, skip_build, headless, stop_event, on_ready, logger
+  ):
+    try:
+      await _fake_runner(
+        benchmark_case, profile, skip_build, headless, stop_event, on_ready, logger
+      )
+    finally:
+      stopped_apps.append(benchmark_case.app)
+
+  session = BenchmarkExplorerSession(skip_build=True, variant_runner=app_runner)
+
+  session.open_case(resolve_case("cp-sem-001"))
+  session.open_case(resolve_case("fp-sem-001"))
+  status = session.open_case(resolve_case("cp-sem-002"))
+
+  assert stopped_apps == ["course-portal", "finance-portal"]
+  assert status.case_id == "cp-sem-002"
+  assert session.shutdown().state == "idle"
+  assert stopped_apps == ["course-portal", "finance-portal", "course-portal"]
 
 
 @pytest.mark.parametrize(
@@ -128,6 +291,77 @@ def test_all_implemented_booking_cases_have_supported_functional_states():
     booking_target_state(resolve_case(case_id))
     for case_id in booking_case_ids
   } == {"services", "schedule", "details", "review", "confirmation", "help"}
+
+
+def test_all_implemented_course_cases_have_supported_functional_states():
+  case_ids = [
+    case_id
+    for case_id, row in load_tracker_cases().items()
+    if row["app"] == "course-portal"
+    and row["status"] in LAUNCHABLE_STATUSES
+  ]
+
+  assert len(case_ids) == 68
+  assert len({course_target_state(resolve_case(case_id)) for case_id in case_ids}) == 10
+
+
+def test_all_implemented_finance_cases_have_supported_canonical_states():
+  case_ids = [
+    case_id
+    for case_id, row in load_tracker_cases().items()
+    if row["app"] == "finance-portal"
+    and row["status"] in LAUNCHABLE_STATUSES
+  ]
+
+  assert len(case_ids) == 53
+  assert len({finance_target_state(resolve_case(case_id)) for case_id in case_ids}) == 10
+  assert finance_target_state(resolve_case("fp-sem-007")) == "transactions"
+  assert finance_target_state(resolve_case("fp-sem-048")) == "transactions-page-2"
+
+
+def test_course_state_resolution_rejects_conflicting_canonical_state():
+  benchmark_case = replace(
+    resolve_case("cp-sem-001"),
+    expected_state_ids=("CP-S999",),
+  )
+
+  with pytest.raises(CaseConfigurationError, match="conflicts with canonical state"):
+    course_target_state(benchmark_case)
+
+
+@pytest.mark.parametrize(
+  "benchmark_case",
+  [
+    replace(resolve_case("fp-sem-007"), expected_state_ids=()),
+    replace(resolve_case("fp-sem-048"), expected_routes=("/accounts",)),
+  ],
+)
+def test_finance_state_resolution_rejects_missing_or_conflicting_identity(
+  benchmark_case,
+):
+  with pytest.raises(CaseConfigurationError):
+    finance_target_state(benchmark_case)
+
+
+@pytest.mark.parametrize(
+  ("case_id", "clean_profile"),
+  [
+    ("co-sem-052", "checkout-clean-v1"),
+    ("bs-sem-155", "booking-clean"),
+    ("cp-sem-001", "course-portal-clean"),
+    ("fp-sem-001", "finance-portal-clean"),
+  ],
+)
+def test_profile_mode_resolves_authoritative_profiles(case_id, clean_profile):
+  benchmark_case = resolve_case(case_id)
+
+  assert profile_for_mode(benchmark_case, "seeded") == benchmark_case.executable_profile
+  assert profile_for_mode(benchmark_case, "clean") == clean_profile
+
+
+def test_invalid_launch_mode_is_rejected():
+  with pytest.raises(InvalidLaunchModeError, match="Unsupported launch mode"):
+    profile_for_mode(resolve_case("cp-sem-001"), "arbitrary-profile")
 
 
 def test_session_rejects_planned_case(planned_benchmark_case):
@@ -199,7 +433,9 @@ def test_booking_case_without_registry_route_reports_configuration_error():
 
 
 def test_session_records_launch_failure_and_can_stop_after_error():
-  async def failing_runner(benchmark_case, skip_build, stop_event, on_ready, logger):
+  async def failing_runner(
+    benchmark_case, profile, skip_build, headless, stop_event, on_ready, logger
+  ):
     raise RuntimeError("launch failed")
 
   session = BenchmarkExplorerSession(skip_build=True, variant_runner=failing_runner)
@@ -214,12 +450,224 @@ def test_session_records_launch_failure_and_can_stop_after_error():
   assert session.stop().state == "idle"
 
 
+def test_session_clears_active_reference_when_running_variant_fails():
+  allow_failure = threading.Event()
+
+  async def failing_after_ready_runner(
+    benchmark_case, profile, skip_build, headless, stop_event, on_ready, logger
+  ):
+    on_ready(
+      SessionStatus(
+        state="running",
+        case_id=benchmark_case.case_id,
+        profile=profile,
+        url="http://127.0.0.1:4000/failure",
+      )
+    )
+    while not allow_failure.is_set():
+      await asyncio.sleep(0.01)
+    raise RuntimeError("runner stopped unexpectedly")
+
+  session = BenchmarkExplorerSession(
+    skip_build=True,
+    variant_runner=failing_after_ready_runner,
+  )
+
+  assert session.open_case(resolve_case("fp-sem-001")).state == "running"
+  allow_failure.set()
+  deadline = time.monotonic() + 1
+  while session.status().state != "error" and time.monotonic() < deadline:
+    time.sleep(0.01)
+
+  assert session.status().state == "error"
+  assert session._active is None
+  assert session.stop().state == "idle"
+
+
+def test_session_startup_timeout_stops_unready_runner_and_clears_active_session():
+  async def unready_runner(
+    benchmark_case, profile, skip_build, headless, stop_event, on_ready, logger
+  ):
+    while not stop_event.is_set():
+      await asyncio.sleep(0.01)
+
+  session = BenchmarkExplorerSession(
+    skip_build=True,
+    startup_timeout=0.02,
+    shutdown_timeout=1,
+    variant_runner=unready_runner,
+  )
+
+  with pytest.raises(LaunchError, match="Timed out starting"):
+    session.open_case(resolve_case("cp-sem-001"))
+
+  assert session.status().state == "idle"
+  assert session.stop().state == "idle"
+
+
+def test_noncooperative_startup_timeout_retains_ownership_until_cleanup_finishes():
+  runner_calls = 0
+  late_ready_attempted = threading.Event()
+
+  async def noncooperative_runner(
+    benchmark_case, profile, skip_build, headless, stop_event, on_ready, logger
+  ):
+    nonlocal runner_calls
+    runner_calls += 1
+    if runner_calls == 1:
+      await asyncio.sleep(0.25)
+      on_ready(
+        SessionStatus(
+          state="running",
+          case_id=benchmark_case.case_id,
+          profile=profile,
+          url="http://127.0.0.1:4000/late-ready",
+        )
+      )
+      late_ready_attempted.set()
+      return
+    on_ready(
+      SessionStatus(
+        state="running",
+        case_id=benchmark_case.case_id,
+        profile=profile,
+        url="http://127.0.0.1:4000/recovered",
+      )
+    )
+    await asyncio.to_thread(stop_event.wait)
+
+  session = BenchmarkExplorerSession(
+    skip_build=True,
+    startup_timeout=0.01,
+    shutdown_timeout=0.01,
+    variant_runner=noncooperative_runner,
+  )
+
+  with pytest.raises(LaunchError, match="Cleanup is still in progress"):
+    session.open_case(resolve_case("fp-sem-001"))
+
+  active = session._active
+  assert active is not None
+  assert active.thread.is_alive()
+  assert active.stop_event.is_set()
+  assert session.status().state == "cleanup_pending"
+
+  with pytest.raises(LaunchError, match="Cleanup is still in progress"):
+    session.stop()
+  with pytest.raises(LaunchError, match="Cleanup is still in progress"):
+    session.stop()
+  with pytest.raises(LaunchError, match="Cleanup is still in progress"):
+    session.open_case(resolve_case("cp-sem-001"))
+  assert runner_calls == 1
+
+  assert active.done_event.wait(timeout=1)
+  active.thread.join(timeout=1)
+  assert late_ready_attempted.is_set()
+  assert not active.thread.is_alive()
+  assert session._active is None
+  assert session.status().state == "idle"
+
+  assert session.open_case(resolve_case("cp-sem-001")).state == "running"
+  assert runner_calls == 2
+  assert session.stop().state == "idle"
+
+
+def test_startup_timeout_before_resource_creation_prevents_late_creation():
+  created_resources: list[str] = []
+
+  async def delayed_creation_runner(
+    benchmark_case, profile, skip_build, headless, stop_event, on_ready, logger
+  ):
+    await asyncio.sleep(0.05)
+    if stop_event.is_set():
+      return
+    created_resources.append(benchmark_case.case_id)
+
+  session = BenchmarkExplorerSession(
+    skip_build=True,
+    startup_timeout=0.01,
+    shutdown_timeout=0.01,
+    variant_runner=delayed_creation_runner,
+  )
+
+  with pytest.raises(LaunchError, match="Cleanup is still in progress"):
+    session.open_case(resolve_case("cp-sem-001"))
+  active = session._active
+  assert active is not None
+  assert active.done_event.wait(timeout=1)
+  active.thread.join(timeout=1)
+
+  assert created_resources == []
+  assert session._active is None
+  assert session.status().state == "idle"
+
+
+def test_startup_timeout_preserves_owned_process_until_runner_cleans_it():
+  owned_process: subprocess.Popen[str] | None = None
+  owned_started = threading.Event()
+  unrelated_process = subprocess.Popen(
+    [sys.executable, "-c", "import time; time.sleep(30)"],
+    text=True,
+  )
+
+  async def process_owning_runner(
+    benchmark_case, profile, skip_build, headless, stop_event, on_ready, logger
+  ):
+    nonlocal owned_process
+    owned_process = subprocess.Popen(
+      [sys.executable, "-c", "import time; time.sleep(30)"],
+      text=True,
+    )
+    owned_started.set()
+    try:
+      await asyncio.sleep(0.25)
+    finally:
+      owned_process.terminate()
+      try:
+        owned_process.wait(timeout=2)
+      except subprocess.TimeoutExpired:
+        owned_process.kill()
+        owned_process.wait(timeout=2)
+
+  session = BenchmarkExplorerSession(
+    skip_build=True,
+    startup_timeout=0.01,
+    shutdown_timeout=0.01,
+    variant_runner=process_owning_runner,
+  )
+  try:
+    with pytest.raises(LaunchError, match="Cleanup is still in progress"):
+      session.open_case(resolve_case("fp-sem-001"))
+    assert owned_started.wait(timeout=1)
+    assert owned_process is not None and owned_process.poll() is None
+    assert unrelated_process.poll() is None
+    active = session._active
+    assert active is not None
+    assert active.done_event.wait(timeout=1)
+    active.thread.join(timeout=1)
+    assert owned_process.poll() is not None
+    assert unrelated_process.poll() is None
+    assert session._active is None
+    assert session.status().state == "idle"
+  finally:
+    if owned_process is not None and owned_process.poll() is None:
+      owned_process.kill()
+      owned_process.wait(timeout=2)
+    if unrelated_process.poll() is None:
+      unrelated_process.kill()
+      unrelated_process.wait(timeout=2)
+
+
 def test_session_passes_controlled_support_case_to_runner():
   opened_cases: list[str] = []
 
-  async def fake_runner(benchmark_case, skip_build, stop_event, on_ready, logger):
+  async def fake_runner(
+    benchmark_case, profile, skip_build, headless, stop_event, on_ready, logger
+  ):
     opened_cases.append(benchmark_case.case_id)
-    await _fake_runner(benchmark_case, skip_build, stop_event, on_ready, logger)
+    await _fake_runner(
+      benchmark_case, profile, skip_build, headless, stop_event, on_ready, logger
+    )
 
   session = BenchmarkExplorerSession(skip_build=True, variant_runner=fake_runner)
 

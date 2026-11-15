@@ -191,12 +191,22 @@ Start the local AccessGraph Benchmark SPA Explorer from the repository root:
 python scripts\benchmarks\serve_benchmark_explorer.py
 ```
 
-The Benchmark SPA Explorer opens the 166-row base catalogue and can launch its
-150 implemented cases: 108 Checkout and 42 Booking Scheduler variants. Course
-and Finance cases use `extension.tools.open_case` and the extension runners.
-Two executable historical pilot configurations remain outside the catalogue.
+The Benchmark SPA Explorer opens the 310-row development catalogue and can
+launch 271 implemented cases: 108 Checkout, 42 Booking Scheduler, 68 Course
+Portal, and 53 Finance Portal variants. Two executable historical Checkout
+pilot configurations remain outside the catalogue. The submitted-thesis Task
+Manager cases remain frozen historical evaluation data and are not launchable
+from this repository.
 
-Select a case and choose **Open Variant**. The case detail shows the manual interaction path; some post-interaction faults still require that visible action after the route is prepared. Choose **Stop** to close the active browser and SPA process. Opening another case first stops the current session so its profile and process cannot leak into the replacement. Press Ctrl+C in the terminal running the Explorer server to stop the Explorer itself.
+Select a case, choose **Seeded** or **Clean**, and then choose **Open
+Variant**. The case detail shows the registered initial route, canonical state
+where available, and manual interaction path; some post-interaction faults
+still require that visible action after the state is prepared. Choose **Stop**
+to close the active browser and SPA process. Opening another case or mode first
+stops the current session so its profile and process cannot leak into the
+replacement. Press Ctrl+C in the terminal running the Explorer server to stop
+the Explorer itself. Course and Finance require their locked npm dependencies;
+all applications require Playwright Chromium.
 
 The Benchmark SPA Explorer is for manual review only. It does not capture states, generate candidates, run seeded recovery, call an LLM, edit tracker rows, or approve dataset membership. Use Checkout `validate_batch.py` for Checkout deterministic validation; Booking cases are exercised by the Booking runner and focused integration tests.
 

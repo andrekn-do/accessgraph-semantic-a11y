@@ -3,6 +3,7 @@ const state = {
   filteredCases: [],
   selectedCase: null,
   selectedCaseId: null,
+  launchMode: "seeded",
   session: { state: "idle" },
 };
 
@@ -22,6 +23,7 @@ const elements = {
   detailFields: document.querySelector("#detail-fields"),
   caseMessage: document.querySelector("#case-message"),
   sessionStatus: document.querySelector("#session-status"),
+  launchModes: document.querySelectorAll('input[name="launch-mode"]'),
   openVariant: document.querySelector("#open-variant"),
   stopVariant: document.querySelector("#stop-variant"),
 };
@@ -47,6 +49,14 @@ function bindEvents() {
   });
   elements.openVariant.addEventListener("click", openVariant);
   elements.stopVariant.addEventListener("click", stopVariant);
+  elements.launchModes.forEach((control) => {
+    control.addEventListener("change", () => {
+      if (control.checked) {
+        state.launchMode = control.value;
+        updateActionState();
+      }
+    });
+  });
 }
 
 async function loadCases() {
@@ -176,7 +186,10 @@ function renderDetail() {
     ["Tier", item.tier],
     ["Evidence state", item.evidence_state],
     ["Pattern", item.pattern],
-    ["Profile", item.profile || "(none)"],
+    ["Seeded profile", item.seeded_profile || "(none)"],
+    ["Clean profile", item.clean_profile || "(none)"],
+    ["Initial route", item.initial_route || "(not registered)"],
+    ["Canonical state", item.canonical_state_id || "(route-defined)"],
     ["Baseline", item.baseline],
     ["Mutation", item.mutation],
     ["Why unambiguous", item.why_unambiguous],
@@ -203,17 +216,26 @@ async function openVariant() {
   state.session = {
     state: "starting",
     case_id: state.selectedCase.case_id,
-    profile: state.selectedCase.profile,
+    profile:
+      state.launchMode === "clean"
+        ? state.selectedCase.clean_profile
+        : state.selectedCase.seeded_profile,
+    mode: state.launchMode,
   };
   updateSessionStatus();
   updateActionState();
   try {
     const data = await requestJson("/api/session/open", {
       method: "POST",
-      body: JSON.stringify({ case_id: state.selectedCase.case_id }),
+      body: JSON.stringify({
+        case_id: state.selectedCase.case_id,
+        mode: state.launchMode,
+      }),
     });
     state.session = data.session;
-    setMessage("Variant running. Use the visible interaction path for manual review.");
+    setMessage(
+      `${capitalize(state.launchMode)} variant running. Use the visible interaction path for manual review.`,
+    );
   } catch (error) {
     await refreshSession();
     setMessage(error.message);
@@ -230,6 +252,7 @@ async function stopVariant() {
     state.session = data.session;
     setMessage("Variant stopped.");
   } catch (error) {
+    await refreshSession();
     setMessage(error.message);
   }
   updateSessionStatus();
@@ -250,9 +273,13 @@ async function refreshSession() {
 function updateSessionStatus() {
   const session = state.session || { state: "idle" };
   if (session.state === "running") {
-    elements.sessionStatus.textContent = `Session: running ${session.case_id} (${session.profile})`;
+    elements.sessionStatus.textContent =
+      `Session: running ${session.case_id} (${session.mode}, ${session.profile})`;
   } else if (session.state === "starting") {
     elements.sessionStatus.textContent = `Session: starting ${session.case_id}`;
+  } else if (session.state === "cleanup_pending") {
+    elements.sessionStatus.textContent = `Session: cleanup in progress for ${session.case_id}`;
+    setMessage(session.message || "Waiting for variant resources to stop.");
   } else if (session.state === "error") {
     elements.sessionStatus.textContent = `Session: error`;
     setMessage(session.message || "The variant session failed.");
@@ -264,11 +291,21 @@ function updateSessionStatus() {
 function updateActionState() {
   const item = state.selectedCase;
   const sessionState = state.session ? state.session.state : "idle";
-  const busy = sessionState === "starting";
+  const busy = ["starting", "cleanup_pending"].includes(sessionState);
   elements.openVariant.disabled = !item || !item.launchable || busy;
-  elements.stopVariant.disabled = !["starting", "running", "error"].includes(
-    sessionState,
-  );
+  elements.launchModes.forEach((control) => {
+    control.disabled = !item || !item.launchable || busy;
+  });
+  elements.stopVariant.disabled = ![
+    "starting",
+    "running",
+    "cleanup_pending",
+    "error",
+  ].includes(sessionState);
+}
+
+function capitalize(value) {
+  return value ? value[0].toUpperCase() + value.slice(1) : value;
 }
 
 function setMessage(message) {
