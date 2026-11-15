@@ -31,6 +31,10 @@ SUPPORTED_CLEAN_PROFILES = {
   "finance-portal": FINANCE_CLEAN_PROFILE,
 }
 
+APPLICATION_SOURCE_REVISION_FIELDS = {
+  "repository_head", "source_root", "file_count", "sha256",
+}
+
 
 def _canonical_json_sha256(value: Any) -> str:
   encoded = json.dumps(
@@ -73,6 +77,30 @@ def _application_source_revision(application: str) -> dict[str, Any]:
     "file_count": len(files),
     "sha256": digest.hexdigest(),
   }
+
+
+def _application_source_compatibility_errors(
+  captured: Any, current: dict[str, Any],
+) -> list[str]:
+  """Compare source content while retaining the capture HEAD as history."""
+  if not isinstance(captured, dict):
+    return ["provenance application_source_revision is missing or invalid"]
+  if set(captured) != APPLICATION_SOURCE_REVISION_FIELDS:
+    return [
+      "provenance application_source_revision must contain exactly "
+      + ", ".join(sorted(APPLICATION_SOURCE_REVISION_FIELDS))
+    ]
+  repository_head = captured["repository_head"]
+  if (not isinstance(repository_head, str) or len(repository_head) != 40
+      or any(character not in "0123456789abcdef" for character in repository_head)):
+    return ["provenance application_source_revision repository_head is invalid"]
+  errors = []
+  for field in ("source_root", "file_count", "sha256"):
+    if captured[field] != current[field]:
+      errors.append(
+        f"provenance application_source_revision {field} "
+        f"{captured[field]!r} != {current[field]!r}")
+  return errors
 
 
 class GraphReferenceError(ValueError):
@@ -364,12 +392,12 @@ def _validate_reference_provenance(run: Path, recipe: dict[str, Any]) -> dict[st
     "trigger": recipe["trigger"],
     "seeded_mutations_activated": False,
   }
+  expected_initialization = None
   if recipe.get("initial_state") is not None:
-    expected["clean_state_initialization"] = {
+    expected_initialization = {
       "requested": recipe["initial_state"],
       "normalized": recipe["initial_state"],
       "sha256": _canonical_json_sha256(recipe["initial_state"]),
-      "application_source_revision": _application_source_revision(recipe["application"]),
       "applied_route": recipe["destination"]["route"],
       "applied_canonical_state": recipe["destination"]["canonical_state"],
     }
@@ -390,6 +418,24 @@ def _validate_reference_provenance(run: Path, recipe: dict[str, Any]) -> dict[st
     f"provenance {key} {capture.get(key)!r} != {value!r}"
     for key, value in expected.items() if capture.get(key) != value
   ]
+  if expected_initialization is not None:
+    captured_initialization = capture.get("clean_state_initialization")
+    if not isinstance(captured_initialization, dict):
+      errors.append("provenance clean_state_initialization is missing or invalid")
+    else:
+      expected_keys = set(expected_initialization) | {"application_source_revision"}
+      if set(captured_initialization) != expected_keys:
+        errors.append(
+          "provenance clean_state_initialization fields are incomplete or unexpected")
+      for key, value in expected_initialization.items():
+        if captured_initialization.get(key) != value:
+          errors.append(
+            f"provenance clean_state_initialization {key} "
+            f"{captured_initialization.get(key)!r} != {value!r}")
+      errors.extend(_application_source_compatibility_errors(
+        captured_initialization.get("application_source_revision"),
+        _application_source_revision(recipe["application"]),
+      ))
   if offline_response is None and "offline_https_response" in capture:
     errors.append("provenance contains an undeclared offline HTTPS response")
   if metadata.get("app_name") != recipe["application"]:

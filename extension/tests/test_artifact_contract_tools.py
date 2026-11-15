@@ -12,6 +12,7 @@ import pytest
 
 import extension.tools.artifact_contracts as contracts
 import extension.tools.current_policy_validation as current_policy
+import extension.tools.graph_references as graph_references
 import extension.tools.validate_artifact_contracts as batch
 from extension.tools.artifact_isolation import (
   ApprovedEffect,
@@ -36,6 +37,18 @@ GROUP_2_REFERENCE_ROOT = ARCHIVE_ROOT / "clean-references-graph-destination-fix-
 GROUP_3_REFERENCE_ROOT = ARCHIVE_ROOT / "clean-references-batch-c-group-3-v1"
 GROUP_4_REFERENCE_ROOT = ARCHIVE_ROOT / "clean-references-batch-c-group-4-v1"
 GROUP_5_REFERENCE_ROOT = ARCHIVE_ROOT / "clean-references-batch-c-group-5-v3"
+INITIALIZED_REFERENCE_CASES = (
+  (
+    PACKAGE / "cp-sem-066-initialized-reference-recipes.json",
+    PACKAGE / "review-evidence" / "cp-sem-066" / "clean-references-v1",
+    "course-cp-sem-066-initialized-step1-saved",
+  ),
+  (
+    PACKAGE / "fp-sem-061-initialized-reference-recipes.json",
+    PACKAGE / "review-evidence" / "fp-sem-061" / "clean-references-v1",
+    "finance-fp-sem-061-initialized-older-only",
+  ),
+)
 
 
 def _write_clean_run(root: Path) -> Path:
@@ -953,6 +966,161 @@ def test_cp_sem_066_authorization_semantics_are_enforced(
     with pytest.raises(batch.ManifestIntegrityError, match=message):
       current_policy.prepare_reference_bundle(
         plan, manifest, tmp_path / f"cp-sem-066-{mutation}")
+
+
+@pytest.mark.parametrize("current_head", ["a" * 40, "b" * 40])
+def test_initialized_source_compatibility_depends_on_content_not_head(
+  current_head: str,
+) -> None:
+  captured = {
+    "repository_head": "a" * 40,
+    "source_root": "extension/apps/course-portal",
+    "file_count": 27,
+    "sha256": "c" * 64,
+  }
+  current = {**captured, "repository_head": current_head}
+
+  assert graph_references._application_source_compatibility_errors(
+    captured, current) == []
+
+
+@pytest.mark.parametrize(
+  ("recipe_path", "reference_root", "reference_id"),
+  INITIALIZED_REFERENCE_CASES,
+)
+def test_packaged_initialized_reference_accepts_compatible_integrated_head(
+  recipe_path: Path, reference_root: Path, reference_id: str,
+) -> None:
+  recipes = load_graph_reference_recipes(recipe_path)
+  recipe = recipes[reference_id]
+  capture = json.loads((
+    reference_root / reference_id / "reference_capture.json"
+  ).read_text(encoding="utf-8"))
+  captured_revision = capture["clean_state_initialization"][
+    "application_source_revision"]
+  current_revision = graph_references._application_source_revision(
+    recipe["application"])
+  contract_data = json.loads(recipe["_contract_path"].read_text(encoding="utf-8"))
+
+  assert captured_revision["repository_head"] == (
+    "08453a874196475638a29bbfc075d399a0f1a98a")
+  assert captured_revision["repository_head"] != current_revision["repository_head"]
+  assert {
+    key: captured_revision[key] for key in ("source_root", "file_count", "sha256")
+  } == {
+    key: current_revision[key] for key in ("source_root", "file_count", "sha256")
+  }
+  result = validate_graph_reference(
+    recipes, reference_id, reference_root, contract_from_dict(contract_data),
+    contract_data, require_contract_declaration=False)
+
+  assert result["status"] == Status.PASS.value, result
+  assert result["provenance"]["status"] == Status.PASS.value
+
+
+@pytest.mark.parametrize("field", ["source_root", "file_count", "sha256"])
+def test_initialized_reference_rejects_changed_current_application_source(
+  monkeypatch: pytest.MonkeyPatch, field: str,
+) -> None:
+  recipe_path, reference_root, reference_id = INITIALIZED_REFERENCE_CASES[0]
+  recipes = load_graph_reference_recipes(recipe_path)
+  recipe = recipes[reference_id]
+  contract_data = json.loads(recipe["_contract_path"].read_text(encoding="utf-8"))
+  current = graph_references._application_source_revision(recipe["application"])
+  changed = dict(current)
+  changed[field] = {
+    "source_root": "extension/apps/other",
+    "file_count": current["file_count"] + 1,
+    "sha256": "0" * 64,
+  }[field]
+  monkeypatch.setattr(
+    graph_references, "_application_source_revision", lambda _application: changed)
+
+  result = validate_graph_reference(
+    recipes, reference_id, reference_root, contract_from_dict(contract_data),
+    contract_data, require_contract_declaration=False)
+
+  assert result["status"] == Status.FAIL.value
+  assert any(field in error for error in result["provenance"]["errors"])
+
+
+def test_application_source_digest_covers_clean_initializer_source(
+  tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+) -> None:
+  app_root = tmp_path / "extension" / "apps" / "course-portal"
+  initializer = app_root / "src" / "validation" / "cleanInitialState.js"
+  initializer.parent.mkdir(parents=True)
+  initializer.write_text("export const state = true;\n", encoding="utf-8")
+  for name in ("index.html", "package.json", "package-lock.json", "vite.config.js"):
+    (app_root / name).write_text(f"{name}\n", encoding="utf-8")
+  monkeypatch.setattr(graph_references, "REPOSITORY_ROOT", tmp_path)
+  monkeypatch.setattr(
+    graph_references.subprocess,
+    "run",
+    lambda *_args, **_kwargs: subprocess.CompletedProcess(
+      _args[0], 0, stdout="a" * 40 + "\n"),
+  )
+  before = graph_references._application_source_revision("course-portal")
+
+  initializer.write_text("export const state = false;\n", encoding="utf-8")
+  after = graph_references._application_source_revision("course-portal")
+
+  assert before["file_count"] == after["file_count"]
+  assert before["sha256"] != after["sha256"]
+
+
+@pytest.mark.parametrize(
+  "mutation",
+  ["missing-source", "altered-source-digest", "invalid-head", "extra-source-field"],
+)
+def test_initialized_reference_rejects_untrustworthy_captured_source_provenance(
+  tmp_path: Path, mutation: str,
+) -> None:
+  recipe_path, source_root, reference_id = INITIALIZED_REFERENCE_CASES[0]
+  copied_root = tmp_path / mutation
+  shutil.copytree(source_root / reference_id, copied_root / reference_id)
+  capture_path = copied_root / reference_id / "reference_capture.json"
+  capture = json.loads(capture_path.read_text(encoding="utf-8"))
+  initialization = capture["clean_state_initialization"]
+  if mutation == "missing-source":
+    initialization.pop("application_source_revision")
+  elif mutation == "altered-source-digest":
+    initialization["application_source_revision"]["sha256"] = "0" * 64
+  elif mutation == "invalid-head":
+    initialization["application_source_revision"]["repository_head"] = "not-a-commit"
+  else:
+    initialization["application_source_revision"]["unexpected"] = True
+  capture_path.write_text(json.dumps(capture), encoding="utf-8")
+  recipes = load_graph_reference_recipes(recipe_path)
+  recipe = recipes[reference_id]
+  contract_data = json.loads(recipe["_contract_path"].read_text(encoding="utf-8"))
+
+  result = validate_graph_reference(
+    recipes, reference_id, copied_root, contract_from_dict(contract_data),
+    contract_data, require_contract_declaration=False)
+
+  assert result["status"] == Status.FAIL.value
+  assert result["provenance"]["status"] == Status.FAIL.value
+
+
+def test_current_policy_rejects_substituted_initialized_reference(
+  tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+) -> None:
+  plan = json.loads((
+    PACKAGE / "current-policy-validation-plan.json"
+  ).read_text(encoding="utf-8"))
+  manifest = current_policy.build_combined_manifest(plan)
+  tree_sha256 = current_policy.tree_sha256
+
+  def substituted(path: Path) -> str:
+    if path.name == "course-cp-sem-066-initialized-step1-saved":
+      return "0" * 64
+    return tree_sha256(path)
+
+  monkeypatch.setattr(current_policy, "tree_sha256", substituted)
+
+  with pytest.raises(batch.ManifestIntegrityError, match="reference source digest changed"):
+    current_policy.prepare_reference_bundle(plan, manifest, tmp_path / "substituted")
 
 
 def test_current_policy_plan_rejects_duplicate_active_cases() -> None:

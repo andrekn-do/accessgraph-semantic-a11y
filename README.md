@@ -142,8 +142,9 @@ new output and basetemp directories when repeating the commands.
 
 ## Current Limitations
 
-- Explorer launching covers the base Checkout and Booking Scheduler corpus;
-  extension apps use their own runners and inspection tool.
+- Explorer launching covers Checkout, Booking Scheduler, Course Portal, and
+  Finance Portal across the 310-design catalogue, including 271 implemented
+  cases.
 - The standalone repository does not contain the historical Task Manager SPA, so that thesis application cannot be started from this checkout.
 - Candidate generation is hypothesis generation, not violation confirmation.
 - Deterministic clean `0/1` and seeded `1/1` recovery validates benchmark plumbing, not LLM detection accuracy or general precision/recall.
