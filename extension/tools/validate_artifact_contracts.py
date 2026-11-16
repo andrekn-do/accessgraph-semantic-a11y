@@ -85,7 +85,11 @@ def _load_tracker_rows(path: Path) -> list[dict[str, str]]:
   return rows
 
 
-def load_expected_case_ids(path: Path) -> frozenset[str]:
+def load_expected_case_ids(
+  path: Path,
+  *,
+  applications: frozenset[str] | None = None,
+) -> frozenset[str]:
   """Load an expected cohort independently of the manifest under validation."""
   path = path.resolve(strict=True)
   if path.suffix.casefold() == ".csv":
@@ -94,11 +98,14 @@ def load_expected_case_ids(path: Path) -> frozenset[str]:
     patterns = {
       "course-portal": re.compile(r"^cp-sem-[0-9]{3}$"),
       "finance-portal": re.compile(r"^fp-sem-[0-9]{3}$"),
+      "task-manager": re.compile(r"^tm-sem-[0-9]{3}$"),
     }
     for row in rows:
       if row.get("status", "").strip() != "implemented":
         continue
       case_id, application = row["case_id"].strip(), row["app"].strip()
+      if applications is not None and application not in applications:
+        continue
       pattern = patterns.get(application)
       if pattern is None:
         raise ManifestIntegrityError(

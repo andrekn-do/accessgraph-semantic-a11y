@@ -1,4 +1,10 @@
+import {
+  isTaskManagerDevelopmentProfile,
+  resolveTaskManagerProfile,
+} from "../benchmark/profiles.js";
+
 export const SEMANTIC_PROFILE_GLOBAL = "__ACCESSGRAPH_SEMANTIC_PROFILE__";
+export const ACTIVE_SEMANTIC_SEEDS_GLOBAL = "__ACCESSGRAPH_ACTIVE_SEMANTIC_SEEDS__";
 
 export const TASK_MANAGER_SEMANTIC_VARIANTS = Object.freeze({
   deleteConfirmNameSave: "tm-sem-001-delete-confirm-name-save",
@@ -134,15 +140,48 @@ const PROFILE_SEED_IDS = Object.freeze({
 const SUPPORTED_PROFILES = new Set(Object.values(TASK_MANAGER_SEMANTIC_PROFILES));
 
 export function getActiveSemanticSeeds() {
-  const profile = getInjectedSemanticProfile();
-  return Object.freeze([...(PROFILE_SEED_IDS[profile] ?? [])]);
+  const injectedProfile = window[SEMANTIC_PROFILE_GLOBAL] ?? null;
+  if (isTaskManagerDevelopmentProfile(injectedProfile)) {
+    return publishActiveSemanticSeeds(resolveTaskManagerProfile(injectedProfile));
+  }
+  const profile = getInjectedHistoricalSemanticProfile(injectedProfile);
+  return publishActiveSemanticSeeds(PROFILE_SEED_IDS[profile] ?? []);
 }
 
 export function hasActiveSemanticSeed(activeSemanticSeeds, seedId) {
   return Array.isArray(activeSemanticSeeds) && activeSemanticSeeds.includes(seedId);
 }
 
-function getInjectedSemanticProfile() {
-  const profile = window[SEMANTIC_PROFILE_GLOBAL];
+function getInjectedHistoricalSemanticProfile(profile) {
   return SUPPORTED_PROFILES.has(profile) ? profile : null;
+}
+
+function publishActiveSemanticSeeds(seedIds) {
+  const resolved = Object.freeze([...seedIds]);
+  const existing = Object.getOwnPropertyDescriptor(
+    window,
+    ACTIVE_SEMANTIC_SEEDS_GLOBAL,
+  );
+  if (existing !== undefined) {
+    const existingValue = existing.value;
+    const equivalent =
+      existing.configurable === false &&
+      existing.writable === false &&
+      existing.enumerable === true &&
+      Array.isArray(existingValue) &&
+      Object.isFrozen(existingValue) &&
+      existingValue.length === resolved.length &&
+      existingValue.every((seedId, index) => seedId === resolved[index]);
+    if (!equivalent) {
+      throw new Error("Task Manager active seeds were already published differently.");
+    }
+    return existingValue;
+  }
+  Object.defineProperty(window, ACTIVE_SEMANTIC_SEEDS_GLOBAL, {
+    value: resolved,
+    writable: false,
+    configurable: false,
+    enumerable: true,
+  });
+  return resolved;
 }

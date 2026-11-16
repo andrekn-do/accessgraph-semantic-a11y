@@ -1,0 +1,63 @@
+export const TASK_MANAGER_BENCHMARK_SEEDS = Object.freeze({
+  createDialogSaveNameDelete: "tm-sem-101",
+});
+
+export const TASK_MANAGER_BENCHMARK_SEED_IDS = Object.freeze(
+  Object.values(TASK_MANAGER_BENCHMARK_SEEDS),
+);
+
+const HISTORICAL_SEED_ALIASES = Object.freeze({
+  "tm-sem-101-create-dialog-save-name-delete":
+    TASK_MANAGER_BENCHMARK_SEEDS.createDialogSaveNameDelete,
+});
+
+export function selectTaskManagerBenchmarkSeedIds(activeSeedIds) {
+  if (!Array.isArray(activeSeedIds)) {
+    throw new Error("Task Manager active seed list must be an array.");
+  }
+  const selected = [];
+  const seen = new Set();
+  for (const activeSeedId of activeSeedIds) {
+    const benchmarkSeedId =
+      HISTORICAL_SEED_ALIASES[activeSeedId] ?? activeSeedId;
+    if (
+      TASK_MANAGER_BENCHMARK_SEED_IDS.includes(benchmarkSeedId) &&
+      !seen.has(benchmarkSeedId)
+    ) {
+      selected.push(benchmarkSeedId);
+      seen.add(benchmarkSeedId);
+    }
+  }
+  return Object.freeze(selected);
+}
+
+export function resolveTaskManagerSeedIds(
+  requestedSeedIds,
+  knownSeedIds = TASK_MANAGER_BENCHMARK_SEED_IDS,
+) {
+  validateSeedIds(knownSeedIds, "Task Manager seed catalogue");
+  validateSeedIds(requestedSeedIds, "Task Manager profile seed list");
+  const knownSeeds = new Set(knownSeedIds);
+  for (const seedId of requestedSeedIds) {
+    if (!knownSeeds.has(seedId)) {
+      throw new Error(`Unknown Task Manager benchmark seed: ${seedId}`);
+    }
+  }
+  return Object.freeze([...requestedSeedIds]);
+}
+
+function validateSeedIds(seedIds, label) {
+  if (!Array.isArray(seedIds)) {
+    throw new Error(`${label} must be an array.`);
+  }
+  const seen = new Set();
+  for (const seedId of seedIds) {
+    if (typeof seedId !== "string" || seedId.length === 0) {
+      throw new Error(`${label} contains an invalid seed ID.`);
+    }
+    if (seen.has(seedId)) {
+      throw new Error(`${label} contains duplicate seed ID: ${seedId}`);
+    }
+    seen.add(seedId);
+  }
+}

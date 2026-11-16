@@ -129,15 +129,33 @@ def test_current_tracker_catalogue_matches_registry_and_explorer_capabilities():
     }
   )
   assert Counter(case.status for case in cases.values()) == Counter({
-    "implemented": 271,
+    "implemented": 272,
     "planned": 34,
     "blocked": 3,
     "rejected": 2,
   })
-  assert len(cases) == 310
+  assert len(cases) == 311
   assert set(configurations).difference(tracker_cases) == {
     "co-sem-001",
     "co-sem-002",
+  }
+
+
+def test_task_manager_case_is_configured_but_not_explorer_launchable():
+  benchmark_case = case_metadata.resolve_case("tm-sem-101")
+  launchability = server._launchability_payload(benchmark_case)
+
+  assert benchmark_case.status == "implemented"
+  assert benchmark_case.app == "task-manager"
+  assert benchmark_case.executable_profile == "task-manager-tm-sem-101"
+  assert benchmark_case.expected_routes == ("/tasks",)
+  assert benchmark_case.expected_state_ids == ("TM-S4",)
+  assert benchmark_case.clean_profile is None
+  assert benchmark_case.app not in server.SUPPORTED_EXPLORER_APPS
+  assert launchability == {
+    "launchable": False,
+    "launch_error": "Explorer launcher not available for this app yet.",
+    "config_error": False,
   }
 
 

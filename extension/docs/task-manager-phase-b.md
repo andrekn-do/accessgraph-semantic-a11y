@@ -1,0 +1,67 @@
+# Task Manager Phase B Benchmark Integration
+
+Phase B migrates compatible historical Task Manager cases into independent,
+single-seed development benchmark profiles. It does not add Task Manager to the
+Benchmark SPA Explorer; that remains a separate Phase C concern.
+
+## First Migrated Case
+
+`tm-sem-101` migrates historical seed
+`tm-sem-101-create-dialog-save-name-delete` as development profile
+`task-manager-tm-sem-101`.
+
+- Taxonomy: `button-label-mismatch`
+- Subject: `taskManager.createDialog.saveButton`
+- Effect: `accessibleName = "Delete task"`
+- Canonical evidence: `TM-S4` at `/tasks`
+- Clean: visible text and accessible name are `Save`
+- Seeded: visible text remains `Save`; accessible name is `Delete task`
+- Behavior: submitting valid details still creates a task
+- Graph context: not required; the dialog, submit-control identity, and
+  canonical source state establish the contradiction locally
+
+The required-title error is part of the approved `TM-S4` setup. It is captured
+as workflow context but is not the sole registry discriminator.
+
+## Compatibility And Isolation
+
+The current benchmark modules define subjects, effects, seeds, and profiles.
+Literal JavaScript `null` activates no seed, while the development profile
+activates exactly `tm-sem-101`. The historical
+`task-manager-evaluation-v1` profile still publishes its original nine seed
+IDs; the benchmark seed selector maps the historical alias to the same generic
+effect without adding a case-ID branch to `TaskDialog`.
+
+The runner accepts only the clean profile and the explicit development profile.
+It locks the selected value before application initialization and verifies the
+exact active seed list. The historical profile is exercised only through the
+separate compatibility path.
+
+## Registry And Artifact Evidence
+
+The Task Manager registry contains one implemented button-label variant. Its
+matcher requires the Task Manager application/profile, `/tasks`, `TM-S4`, the
+Create task dialog, the exact Save submit-control identity, visible `Save` text,
+and computed accessible name `Delete task`.
+
+The review-pending artifact contract compares independently acquired clean and
+seeded `TM-S4` states. It permits only:
+
+- `aria-label`: absent to `Delete task` on `create-task-dialog-save`
+- AX name: `Save` to `Delete task` while preserving visible `Save`
+
+The Task Manager contract has its own manifest and cohort. The established
+Course/Finance current-policy cohort remains 121 cases.
+
+## Migration Boundary
+
+The combined development tracker now contains 311 designs and 272 implemented
+cases. Until Phase C adds a reviewed Task Manager launch adapter, the Explorer
+continues to expose its existing four-application catalogue and must not present
+Task Manager as launchable.
+
+The five remaining compatible historical cases are `tm-sem-102`,
+`tm-sem-103`, `tm-sem-104`, `tm-sem-105`, and `tm-sem-109`. The three other
+historical cases remain outside this migration: `tm-sem-106`
+(`illogical-focus-order`), `tm-sem-107` (`incorrect-semantic-tag`), and
+`tm-sem-108` (`missing-lang-tag`).

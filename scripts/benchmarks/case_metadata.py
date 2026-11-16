@@ -24,6 +24,10 @@ FINANCE_REGISTRY = (
   REPO_ROOT / "extension" / "registry" / "finance-portal"
   / "benchmark-case-registry.json"
 )
+TASK_MANAGER_REGISTRY = (
+  REPO_ROOT / "extension" / "registry" / "task-manager"
+  / "benchmark-case-registry.json"
+)
 
 TRACKER_PATHS = (CASE_TRACKER, EXTENSION_CASE_TRACKER)
 APP_REGISTRY_PATHS = {
@@ -31,6 +35,7 @@ APP_REGISTRY_PATHS = {
   "booking-scheduler": BENCHMARK_REGISTRY,
   "course-portal": COURSE_REGISTRY,
   "finance-portal": FINANCE_REGISTRY,
+  "task-manager": TASK_MANAGER_REGISTRY,
 }
 APP_CLEAN_PROFILES = {
   "checkout": "checkout-clean-v1",

@@ -1,0 +1,91 @@
+import {
+  TASK_MANAGER_BENCHMARK_SEEDS,
+  TASK_MANAGER_BENCHMARK_SEED_IDS,
+  resolveTaskManagerSeedIds,
+  selectTaskManagerBenchmarkSeedIds,
+} from "./seeds.js";
+import {
+  TASK_MANAGER_SUBJECT_LIST,
+  TASK_MANAGER_SUBJECTS,
+} from "./subjects.js";
+
+export const TASK_MANAGER_EFFECTS = Object.freeze([
+  Object.freeze({
+    seedId: TASK_MANAGER_BENCHMARK_SEEDS.createDialogSaveNameDelete,
+    subjectId: TASK_MANAGER_SUBJECTS.createDialog.saveButton.id,
+    property: "accessibleName",
+    value: "Delete task",
+  }),
+]);
+
+export function resolveTaskManagerEffects(
+  seedIds,
+  effects = TASK_MANAGER_EFFECTS,
+  subjects = TASK_MANAGER_SUBJECT_LIST,
+  knownSeedIds = TASK_MANAGER_BENCHMARK_SEED_IDS,
+) {
+  const activeSeedIds = resolveTaskManagerSeedIds(seedIds, knownSeedIds);
+  const knownSeeds = new Set(knownSeedIds);
+  const knownSubjects = new Set(subjects.map((item) => item.id));
+  const activeSeeds = new Set(activeSeedIds);
+  const resolved = {};
+  const claims = new Set();
+
+  effects.forEach((effect, index) => {
+    validateEffect(effect, index, knownSeeds, knownSubjects);
+    if (!activeSeeds.has(effect.seedId)) {
+      return;
+    }
+    const claim = `${effect.subjectId}\u0000${effect.property}`;
+    if (claims.has(claim)) {
+      throw new Error(
+        `Duplicate Task Manager effect for ${effect.subjectId}.${effect.property}`,
+      );
+    }
+    claims.add(claim);
+    resolved[effect.subjectId] ??= {};
+    resolved[effect.subjectId][effect.property] = effect.value;
+  });
+
+  Object.values(resolved).forEach(Object.freeze);
+  return Object.freeze(resolved);
+}
+
+export function getTaskManagerEffect(
+  resolvedEffects,
+  subjectId,
+  property,
+  cleanValue = undefined,
+) {
+  const subjectEffects = resolvedEffects?.[subjectId];
+  return subjectEffects && Object.prototype.hasOwnProperty.call(subjectEffects, property)
+    ? subjectEffects[property]
+    : cleanValue;
+}
+
+function validateEffect(effect, index, knownSeeds, knownSubjects) {
+  if (!effect || typeof effect !== "object" || Array.isArray(effect)) {
+    throw new Error(`Task Manager effect at index ${index} must be an object.`);
+  }
+  for (const field of ["seedId", "subjectId", "property"]) {
+    if (typeof effect[field] !== "string" || effect[field].length === 0) {
+      throw new Error(`Task Manager effect at index ${index} has invalid ${field}.`);
+    }
+  }
+  if (effect.value === undefined) {
+    throw new Error(`Task Manager effect at index ${index} has undefined value.`);
+  }
+  if (!knownSeeds.has(effect.seedId)) {
+    throw new Error(`Unknown Task Manager benchmark seed: ${effect.seedId}`);
+  }
+  if (!knownSubjects.has(effect.subjectId)) {
+    throw new Error(`Unknown Task Manager subject: ${effect.subjectId}`);
+  }
+}
+
+export {
+  TASK_MANAGER_BENCHMARK_SEEDS,
+  TASK_MANAGER_BENCHMARK_SEED_IDS,
+  selectTaskManagerBenchmarkSeedIds,
+  TASK_MANAGER_SUBJECTS,
+};

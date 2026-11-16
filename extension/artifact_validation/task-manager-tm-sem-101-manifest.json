@@ -1,0 +1,12 @@
+{
+  "schema_version": "artifact-isolation-manifest-v1",
+  "description": "Review-pending natural clean/seeded artifact isolation for the first Task Manager development case.",
+  "cases": [
+    {
+      "case_id": "tm-sem-101",
+      "contract": "contracts/task-manager-review-pending/tm-sem-101.json",
+      "clean_run": "tm-sem-101/clean",
+      "seeded_run": "tm-sem-101/seeded"
+    }
+  ]
+}

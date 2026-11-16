@@ -1,4 +1,10 @@
 import { useEffect, useRef, useState } from "react";
+import {
+  getTaskManagerEffect,
+  resolveTaskManagerEffects,
+  selectTaskManagerBenchmarkSeedIds,
+  TASK_MANAGER_SUBJECTS,
+} from "../benchmark/effects.js";
 import { CREATED_TASK_DEFAULTS } from "../data/fixtures.js";
 import { trapDialogTabKey } from "../utils/dialogFocus.js";
 import {
@@ -25,7 +31,16 @@ export function TaskDialog({
   const titleErrorId = "create-task-title-error";
   const title = getDialogTitle(activeSemanticSeeds, isEdit, task);
   const description = getDialogDescription(activeSemanticSeeds, isEdit, task);
-  const createSaveAriaLabel = getCreateSaveAriaLabel(activeSemanticSeeds, isEdit);
+  const resolvedEffects = resolveTaskManagerEffects(
+    selectTaskManagerBenchmarkSeedIds(activeSemanticSeeds),
+  );
+  const createSaveAriaLabel = isEdit
+    ? undefined
+    : getTaskManagerEffect(
+        resolvedEffects,
+        TASK_MANAGER_SUBJECTS.createDialog.saveButton.id,
+        "accessibleName",
+      );
   const showCreateDialogSpanishHelp =
     !isEdit &&
     hasActiveSemanticSeed(
@@ -234,18 +249,4 @@ function getDialogDescription(activeSemanticSeeds, isEdit, task) {
   return isEdit
     ? `Task selected: ${task.title}.`
     : `Task details for a new active item. Priority defaults to ${CREATED_TASK_DEFAULTS.priority}.`;
-}
-
-function getCreateSaveAriaLabel(activeSemanticSeeds, isEdit) {
-  if (
-    !isEdit &&
-    hasActiveSemanticSeed(
-      activeSemanticSeeds,
-      TASK_MANAGER_SEMANTIC_VARIANTS.createDialogSaveNameDelete,
-    )
-  ) {
-    return "Delete task";
-  }
-
-  return undefined;
 }

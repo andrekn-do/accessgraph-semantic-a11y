@@ -31,6 +31,7 @@ from extension.tools.validate_artifact_contracts import (
 
 REPOSITORY_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_PLAN = ARTIFACT_VALIDATION_ROOT / "current-policy-validation-plan.json"
+CURRENT_POLICY_APPLICATIONS = frozenset({"course-portal", "finance-portal"})
 
 
 def _read_json(path: Path) -> dict[str, Any]:
@@ -112,7 +113,8 @@ def build_combined_manifest(
       seen_contracts.add(contract_path)
       entries.append(dict(item))
 
-  expected = load_expected_case_ids(tracker_path)
+  expected = load_expected_case_ids(
+    tracker_path, applications=CURRENT_POLICY_APPLICATIONS)
   actual = frozenset(seen_cases)
   if actual != expected:
     missing = sorted(expected - actual)
@@ -423,7 +425,8 @@ def run_current_policy_validation(
   manifest_path = output_root / "manifest.json"
   manifest_path.write_text(
     json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-  expected = load_expected_case_ids(DEFAULT_TRACKER)
+  expected = load_expected_case_ids(
+    DEFAULT_TRACKER, applications=CURRENT_POLICY_APPLICATIONS)
   preclassified = load_preclassified_insufficient_evidence(plan, manifest)
   executable_cases = []
   for item in manifest["cases"]:

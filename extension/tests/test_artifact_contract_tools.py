@@ -149,6 +149,35 @@ def test_inventory_keeps_the_reviewed_111_case_baseline() -> None:
   assert summary["by_target_availability"] == {"available": 111}
 
 
+def test_task_manager_authoritative_mutation_is_resolved_generically() -> None:
+  mutation = contracts._resolve_authoritative_mutation(
+    "task-manager", "task-manager-tm-sem-101", REPOSITORY_ROOT
+  )
+
+  assert mutation.profile == "task-manager-tm-sem-101"
+  assert mutation.seeds == ("tm-sem-101",)
+  assert mutation.targets == ("create-task-dialog-save",)
+  assert [
+    (effect.seed_id, effect.subject_id, effect.property, effect.value)
+    for effect in mutation.effects
+  ] == [(
+    "tm-sem-101",
+    "taskManager.createDialog.saveButton",
+    "accessibleName",
+    "Delete task",
+  )]
+
+
+def test_task_manager_extends_tracker_without_changing_current_policy_cohort() -> None:
+  tracker = REPOSITORY_ROOT / "extension/benchmarks/case-tracker-extension.csv"
+
+  assert len(batch.load_expected_case_ids(tracker)) == 122
+  assert len(batch.load_expected_case_ids(
+    tracker,
+    applications=frozenset({"course-portal", "finance-portal"}),
+  )) == 121
+
+
 def test_direct_draft_accepts_relative_clean_run_and_uses_clean_dom(
   tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
 ) -> None:
@@ -570,7 +599,9 @@ def test_expected_cohorts_are_independent_and_authoritative() -> None:
   batch_c_group_5_insufficient = batch.load_expected_case_ids(
     PACKAGE / "cohorts" / "batch-c-group-5-insufficient.json")
   implemented = batch.load_expected_case_ids(
-    REPOSITORY_ROOT / "extension" / "benchmarks" / "case-tracker-extension.csv")
+    REPOSITORY_ROOT / "extension" / "benchmarks" / "case-tracker-extension.csv",
+    applications=frozenset({"course-portal", "finance-portal"}),
+  )
 
   assert len(approved) == 10
   assert len(pilot) == 15

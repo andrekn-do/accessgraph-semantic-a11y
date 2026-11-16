@@ -31,6 +31,8 @@ from extension.tools.artifact_isolation import (
 
 
 REPOSITORY_ROOT = Path(__file__).resolve().parents[2]
+SUPPORTED_APPLICATIONS = ("course-portal", "finance-portal", "task-manager")
+LEGACY_INVENTORY_APPLICATIONS = ("course-portal", "finance-portal")
 TRACKER = REPOSITORY_ROOT / "extension" / "benchmarks" / "case-tracker-extension.csv"
 CONTRACT_ROOT = REPOSITORY_ROOT / "extension" / "artifact_validation" / "contracts"
 
@@ -66,9 +68,11 @@ def _tracker_rows() -> list[dict[str, str]]:
     return list(csv.DictReader(handle))
 
 
-def _variants() -> dict[str, dict[str, Any]]:
+def _variants(
+  applications: tuple[str, ...] = LEGACY_INVENTORY_APPLICATIONS,
+) -> dict[str, dict[str, Any]]:
   variants: dict[str, dict[str, Any]] = {}
-  for application in ("course-portal", "finance-portal"):
+  for application in applications:
     registry = load_benchmark_registry(
       REPOSITORY_ROOT / "extension" / "registry" / application
       / "benchmark-case-registry.json")
@@ -89,7 +93,11 @@ def build_inventory() -> dict[str, Any]:
   contracted = _contracted_case_ids()
   records = []
   for row in _tracker_rows():
-    if row["status"] != "implemented" or row["case_id"] in contracted:
+    if (
+      row["app"] not in LEGACY_INVENTORY_APPLICATIONS
+      or row["status"] != "implemented"
+      or row["case_id"] in contracted
+    ):
       continue
     case_id, application = row["case_id"], row["app"]
     mutation = _resolve_authoritative_mutation(
@@ -264,7 +272,7 @@ def main() -> None:
   inventory.add_argument("--json", type=Path)
   draft = subparsers.add_parser("draft")
   draft.add_argument("--application", required=True,
-                     choices=("course-portal", "finance-portal"))
+                     choices=SUPPORTED_APPLICATIONS)
   draft.add_argument("--case-id", required=True)
   draft.add_argument("--clean-run", required=True, type=Path)
   draft.add_argument("--state")

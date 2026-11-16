@@ -386,6 +386,13 @@ if (application === "course-portal") {
   seeds = profilesModule.resolveFinanceProfile(profileId);
   effects = effectsModule.FINANCE_EFFECTS;
   subjects = subjectsModule.FINANCE_SUBJECT_BY_ID;
+} else if (application === "task-manager") {
+  profilesModule = await import(profilesUrl);
+  effectsModule = await import(effectsUrl);
+  subjectsModule = await import(subjectsUrl);
+  seeds = profilesModule.resolveTaskManagerProfile(profileId);
+  effects = effectsModule.TASK_MANAGER_EFFECTS;
+  subjects = subjectsModule.TASK_MANAGER_SUBJECT_BY_ID;
 } else {
   throw new Error(`Unsupported application: ${application}`);
 }
@@ -1043,6 +1050,7 @@ def validate_case(clean_run: Path | str, seeded_run: Path | str,
             "overall_status": Status.INSUFFICIENT_EVIDENCE.value,
             "missing_evidence": ["at least one state contract is required"]}
   provenance = _check_provenance(contract, Path(__file__).resolve().parents[2])
+  capture_identity = _check_capture_identity(clean_run, seeded_run, contract)
   states = [_compare_state(clean_run, seeded_run, item, contract.mutation_targets)
             for item in contract.states]
   accounted_targets = sorted({
@@ -1151,7 +1159,7 @@ def validate_case(clean_run: Path | str, seeded_run: Path | str,
           "seeded": seeded_reference,
         })
       destination_equality_status = reference_status.value
-  required = [provenance["status"], target_coverage["status"]]
+  required = [provenance["status"], capture_identity["status"], target_coverage["status"]]
   required.extend(part[channel]["status"] for part in states for channel in ("dom", "ax"))
   if contract.transition is not None:
     required.append(transition_result["status"])
@@ -1170,13 +1178,15 @@ def validate_case(clean_run: Path | str, seeded_run: Path | str,
                                  "details": check})
   for check_name, check in (
     ("provenance", provenance),
+    ("capture_identity", capture_identity),
     ("target_coverage", target_coverage),
     ("transition", transition_result),
     ("destination", destination_result),
   ):
     if check["status"] == Status.INSUFFICIENT_EVIDENCE.value:
       missing_evidence.append({"check": check_name, "details": check})
-  individual_statuses = [provenance["status"], target_coverage["status"], transition_result["status"],
+  individual_statuses = [provenance["status"], capture_identity["status"],
+                         target_coverage["status"], transition_result["status"],
                          destination_result["status"], destination_equality_status]
   individual_statuses.extend(part[channel]["status"] for part in states for channel in ("dom", "ax"))
   status_counts = {status.value: individual_statuses.count(status.value) for status in Status}
@@ -1188,7 +1198,8 @@ def validate_case(clean_run: Path | str, seeded_run: Path | str,
       "seed_id": effect.seed_id, "subject_id": effect.subject_id,
       "property": effect.property, "value": effect.value,
     } for effect in contract.effects],
-    "provenance": provenance, "target_coverage": target_coverage,
+    "provenance": provenance, "capture_identity": capture_identity,
+    "target_coverage": target_coverage,
     "states_compared": states, "dom_isolation_result": dom_isolation,
     "ax_isolation_result": ax_isolation, "transition": transition_result,
     "destination_isolation": destination_result, "overall_status": overall.value,
@@ -1196,6 +1207,70 @@ def validate_case(clean_run: Path | str, seeded_run: Path | str,
     "status_counts": status_counts,
     "clean_run": str(clean_run), "seeded_run": str(seeded_run),
   }
+
+
+def _check_capture_identity(
+  clean_run: Path,
+  seeded_run: Path,
+  contract: IsolationContract,
+) -> dict[str, Any]:
+  if contract.application != "task-manager":
+    return _status_result(
+      Status.NOT_APPLICABLE,
+      reason="application does not publish Task Manager acquisition metadata",
+    )
+
+  observed = []
+  errors = []
+  seeded_effect_ids = list(dict.fromkeys(
+    effect.seed_id for effect in contract.effects
+  ))
+  expected = (
+    (clean_run, None, []),
+    (seeded_run, contract.profile, seeded_effect_ids),
+  )
+  for run_dir, expected_profile, expected_seeds in expected:
+    metadata_path = run_dir / "task_manager_acquisition.json"
+    try:
+      data = _read_json(metadata_path)
+      launch = data["launch"]
+      phase = data["phase"]
+      profile_global = launch["profile_global"]
+      profile = launch["profile_value"]
+      seeds = launch["active_seed_ids"]
+      locked = launch["profile_locked_before_application_initialization"]
+    except (FileNotFoundError, json.JSONDecodeError, KeyError, TypeError) as exc:
+      return _status_result(
+        Status.INSUFFICIENT_EVIDENCE,
+        errors=[f"invalid Task Manager acquisition metadata: {exc}"],
+      )
+    observed.append({
+      "phase": phase,
+      "profile_global": profile_global,
+      "profile": profile,
+      "active_seed_ids": seeds,
+      "locked": locked,
+    })
+    if phase != "task-manager-development-benchmark-acquisition":
+      errors.append(f"capture phase {phase!r} is not Task Manager development acquisition")
+    if profile_global != "__ACCESSGRAPH_SEMANTIC_PROFILE__":
+      errors.append(f"capture profile global {profile_global!r} is not authoritative")
+    if profile != expected_profile:
+      errors.append(
+        f"capture profile {profile!r} != expected profile {expected_profile!r}"
+      )
+    if seeds != expected_seeds:
+      errors.append(
+        f"capture seeds {seeds!r} != expected seeds {expected_seeds!r}"
+      )
+    if locked is not True:
+      errors.append("capture profile was not locked before application initialization")
+  return _status_result(
+    Status.FAIL if errors else Status.PASS,
+    errors=errors,
+    clean=observed[0],
+    seeded=observed[1],
+  )
 
 
 def contract_from_dict(data: dict[str, Any]) -> IsolationContract:

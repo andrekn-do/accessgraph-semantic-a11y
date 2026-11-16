@@ -26,7 +26,13 @@ from src.crawler.state.focused_run import (
 
 
 TASK_MANAGER_PROFILE_GLOBAL = "__ACCESSGRAPH_SEMANTIC_PROFILE__"
+TASK_MANAGER_ACTIVE_SEEDS_GLOBAL = "__ACCESSGRAPH_ACTIVE_SEMANTIC_SEEDS__"
 TASK_MANAGER_CLEAN_PROFILE = None
+TASK_MANAGER_TM_SEM_101_PROFILE = "task-manager-tm-sem-101"
+TASK_MANAGER_TM_SEM_101_SEED = "tm-sem-101"
+TASK_MANAGER_DEVELOPMENT_PROFILES = {
+  TASK_MANAGER_TM_SEM_101_PROFILE: (TASK_MANAGER_TM_SEM_101_SEED,),
+}
 ACTION_TIMEOUT_MS = 10_000
 VIEWPORT = {"width": 1280, "height": 900}
 CANONICAL_CREATED_TASK_TITLE = "Draft benchmark note"
@@ -57,7 +63,7 @@ class TaskManagerRunSession:
   page: Page
   context: BrowserContext
   base_url: str
-  profile: None
+  profile: str | None
   requested_state: str
   state: TaskManagerState
   reached_route: str
@@ -345,8 +351,12 @@ def _validate_state_inventory() -> None:
 _validate_state_inventory()
 
 
-async def _assert_clean_contract(page: Page) -> None:
-  clean_contract = await page.evaluate(
+async def _assert_launch_contract(
+  page: Page,
+  profile: str | None,
+  expected_seed_ids: tuple[str, ...],
+) -> tuple[str, ...]:
+  launch_contract = await page.evaluate(
     """(profileGlobal) => {
       const descriptor = Object.getOwnPropertyDescriptor(window, profileGlobal);
       return {
@@ -356,8 +366,18 @@ async def _assert_clean_contract(page: Page) -> None:
     }""",
     TASK_MANAGER_PROFILE_GLOBAL,
   )
-  if clean_contract != {"value": None, "locked": True}:
-    raise AssertionError(f"Task Manager clean profile contract changed: {clean_contract!r}")
+  if launch_contract != {"value": profile, "locked": True}:
+    raise AssertionError(f"Task Manager profile contract changed: {launch_contract!r}")
+
+  active_seed_ids = tuple(await page.evaluate(
+    "seedGlobal => [...(window[seedGlobal] ?? [])]",
+    TASK_MANAGER_ACTIVE_SEEDS_GLOBAL,
+  ))
+  if active_seed_ids != expected_seed_ids:
+    raise AssertionError(
+      f"Task Manager profile {profile!r} activated {active_seed_ids!r}; "
+      f"expected {expected_seed_ids!r}"
+    )
 
   if await page.locator('html[lang="en"]').count() != 1:
     raise AssertionError("Clean Task Manager document language must remain English")
@@ -371,6 +391,7 @@ async def _assert_clean_contract(page: Page) -> None:
     raise AssertionError("Clean Task Manager summary unexpectedly has a seeded role")
   if await page.locator('[data-testid^="task-view-"][aria-label]').count():
     raise AssertionError("Clean Task Manager panel unexpectedly has a seeded aria-label")
+  return active_seed_ids
 
 
 @asynccontextmanager
@@ -381,10 +402,14 @@ async def open_task_manager_run(
   profile: str | None = TASK_MANAGER_CLEAN_PROFILE,
   target_state: str = "all",
 ) -> AsyncIterator[TaskManagerRunSession]:
-  if profile is not TASK_MANAGER_CLEAN_PROFILE:
+  if profile is TASK_MANAGER_CLEAN_PROFILE:
+    expected_seed_ids: tuple[str, ...] = ()
+  elif isinstance(profile, str) and profile in TASK_MANAGER_DEVELOPMENT_PROFILES:
+    expected_seed_ids = TASK_MANAGER_DEVELOPMENT_PROFILES[profile]
+  else:
     raise TaskManagerRunnerError(
-      "Phase A Task Manager acquisition accepts only the null clean profile; "
-      "historical profiles are preserved in the app but are not launchable here"
+      f"Unsupported Task Manager development profile {profile!r}; expected null or "
+      f"one of {', '.join(sorted(TASK_MANAGER_DEVELOPMENT_PROFILES))}"
     )
   if target_state not in STATE_SETUP:
     raise TaskManagerRunnerError(
@@ -398,7 +423,8 @@ async def open_task_manager_run(
       script=(
         "Object.defineProperty(window, "
         + json.dumps(TASK_MANAGER_PROFILE_GLOBAL)
-        + ", {value: null, writable: false, configurable: false, enumerable: true});"
+        + f", {{value: {json.dumps(profile)}, writable: false, "
+        "configurable: false, enumerable: true});"
       )
     )
     page = await context.new_page()
@@ -410,23 +436,23 @@ async def open_task_manager_run(
       await STATE_SETUP[target_state](page, base_url)
       state = STATE_DEFINITIONS[target_state]
       await _expect_route(page, state.route)
-      await _assert_clean_contract(page)
+      active_seed_ids = await _assert_launch_contract(page, profile, expected_seed_ids)
       if page_errors:
         raise AssertionError("; ".join(page_errors))
     except Exception as exc:
       raise TaskManagerRunnerError(
-        f"Task Manager runner failed (profile=null, state={target_state!r}, "
+        f"Task Manager runner failed (profile={profile!r}, state={target_state!r}, "
         f"server_url={base_url!r}): {'; '.join(page_errors) or exc}"
       ) from exc
     yield TaskManagerRunSession(
       page=page,
       context=context,
       base_url=base_url.rstrip("/"),
-      profile=None,
+      profile=profile,
       requested_state=target_state,
       state=state,
       reached_route=urlsplit(page.url).path,
-      active_seed_ids=(),
+      active_seed_ids=active_seed_ids,
     )
   finally:
     await context.close()
@@ -438,12 +464,18 @@ async def _active_test_id(page: Page) -> str | None:
   )
 
 
-def _recorder(run_dir: Path) -> FocusedRunRecorder:
+def _recorder(run_dir: Path, profile: str | None) -> FocusedRunRecorder:
+  if profile is TASK_MANAGER_CLEAN_PROFILE:
+    benchmark_name = "Task Manager Phase A clean acquisition"
+    source_script = "extension/scripts/task_manager/capture_clean.py"
+  else:
+    benchmark_name = "Task Manager focused acquisition"
+    source_script = "extension/scripts/task_manager/runner.py"
   return FocusedRunRecorder(
     run_dir=run_dir,
     app_name="task-manager",
-    benchmark_name="Task Manager Phase A clean acquisition",
-    source_script="extension/scripts/task_manager/capture_clean.py",
+    benchmark_name=benchmark_name,
+    source_script=source_script,
   )
 
 
@@ -501,11 +533,50 @@ def _write_phase_a_metadata(
   )
 
 
+def _write_acquisition_metadata(
+  run_dir: Path,
+  session: TaskManagerRunSession,
+  *,
+  requested_states: list[str],
+  records: list[FocusedStateRecord],
+) -> None:
+  payload = {
+    "schema_version": "1",
+    "generated_at_utc": datetime.now(timezone.utc).isoformat(),
+    "phase": "task-manager-development-benchmark-acquisition",
+    "source": {
+      "repository": SOURCE_REPOSITORY,
+      "branch": SOURCE_BRANCH,
+      "revision": SOURCE_REVISION,
+      "subtree": SOURCE_SUBTREE,
+    },
+    "launch": {
+      "profile_global": TASK_MANAGER_PROFILE_GLOBAL,
+      "profile_value": session.profile,
+      "profile_locked_before_application_initialization": True,
+      "active_seed_ids": list(session.active_seed_ids),
+    },
+    "requested_states": requested_states,
+    "captured_states": [record.as_dict() for record in records],
+    "semantic_judgments_included": False,
+  }
+  (run_dir / "task_manager_acquisition.json").write_text(
+    json.dumps(payload, ensure_ascii=False, indent=2),
+    encoding="utf-8",
+  )
+  if session.profile is TASK_MANAGER_CLEAN_PROFILE:
+    _write_phase_a_metadata(
+      run_dir,
+      requested_states=requested_states,
+      records=records,
+    )
+
+
 async def capture_task_manager_state(
   session: TaskManagerRunSession,
   run_dir: Path,
 ) -> dict[str, object]:
-  recorder = _recorder(run_dir)
+  recorder = _recorder(run_dir, session.profile)
   record = await recorder.capture_page_state(
     session.page,
     _state_spec(
@@ -514,8 +585,9 @@ async def capture_task_manager_state(
     ),
   )
   manifest = recorder.write_run_artifacts()
-  _write_phase_a_metadata(
+  _write_acquisition_metadata(
     run_dir,
+    session,
     requested_states=[session.requested_state],
     records=[record],
   )
@@ -539,7 +611,7 @@ async def capture_task_manager_transition(
       f"Unsupported Task Manager transition {transition_key!r}; expected one of {sorted(allowed)!r}"
     )
 
-  recorder = _recorder(run_dir)
+  recorder = _recorder(run_dir, session.profile)
   source = await recorder.capture_page_state(
     session.page,
     _state_spec(
@@ -580,7 +652,7 @@ async def capture_task_manager_transition(
   await destination_assertion(page)
   destination = STATE_DEFINITIONS[destination_state]
   await _expect_route(page, destination.route)
-  await _assert_clean_contract(page)
+  await _assert_launch_contract(page, session.profile, session.active_seed_ids)
   destination_record = await recorder.capture_page_state(
     page,
     _state_spec(
@@ -593,8 +665,9 @@ async def capture_task_manager_transition(
     ),
   )
   manifest = recorder.write_run_artifacts()
-  _write_phase_a_metadata(
+  _write_acquisition_metadata(
     run_dir,
+    session,
     requested_states=[session.requested_state, destination_state],
     records=[source, destination_record],
   )

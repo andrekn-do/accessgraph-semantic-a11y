@@ -23,6 +23,10 @@ REPO_ROOT = Path(__file__).resolve().parents[3]
 APP_DIR = REPO_ROOT / "extension" / "apps" / "task-manager"
 PROVENANCE_PATH = APP_DIR / "import-provenance.json"
 PROFILE_MODULE = APP_DIR / "src" / "utils" / "semanticVariants.js"
+PHASE_B_ADAPTED_IMPORTED_FILES = {
+  "src/components/TaskDialog.jsx",
+  "src/utils/semanticVariants.js",
+}
 
 
 def _sha256(path: Path) -> str:
@@ -34,9 +38,20 @@ def _resolve_profile(profile: str | None) -> dict[str, object]:
 const [moduleUrl, profileJson] = process.argv.slice(1);
 globalThis.window = { __ACCESSGRAPH_SEMANTIC_PROFILE__: JSON.parse(profileJson) };
 const module = await import(moduleUrl);
+const first = module.getActiveSemanticSeeds();
+const second = module.getActiveSemanticSeeds();
+let mutationRejected = false;
+try {
+  first.push("unexpected");
+} catch {
+  mutationRejected = true;
+}
 console.log(JSON.stringify({
   profiles: Object.values(module.TASK_MANAGER_SEMANTIC_PROFILES),
-  seeds: module.getActiveSemanticSeeds(),
+  seeds: first,
+  samePublication: first === second,
+  frozen: Object.isFrozen(first),
+  mutationRejected,
 }));
 """
   result = subprocess.run(
@@ -69,31 +84,76 @@ def test_imported_source_matches_pinned_inventory() -> None:
   for entry in files:
     imported = APP_DIR / entry["path"]
     assert imported.is_file(), entry["path"]
-    assert _sha256(imported) == entry["sha256"], entry["path"]
+    if entry["path"] not in PHASE_B_ADAPTED_IMPORTED_FILES:
+      assert _sha256(imported) == entry["sha256"], entry["path"]
 
 
 def test_historical_resolver_and_phase_a_clean_contract() -> None:
   clean = _resolve_profile(None)
   unknown = _resolve_profile("task-manager-clean")
+  independent = _resolve_profile("task-manager-tm-sem-101")
   evaluation = _resolve_profile("task-manager-evaluation-v1")
 
   assert len(clean["profiles"]) == 9
   assert clean["seeds"] == []
   assert unknown["seeds"] == []
+  assert independent["seeds"] == ["tm-sem-101"]
   assert len(evaluation["seeds"]) == 9
+  assert "tm-sem-101-create-dialog-save-name-delete" in evaluation["seeds"]
+  for result in (clean, unknown, independent, evaluation):
+    assert result["samePublication"] is True
+    assert result["frozen"] is True
+    assert result["mutationRejected"] is True
   assert TASK_MANAGER_CLEAN_PROFILE is None
 
 
-def test_phase_a_runner_rejects_every_non_null_profile() -> None:
+def test_active_seed_publication_rejects_a_contradictory_second_value() -> None:
+  script = """
+const moduleUrl = process.argv[1];
+globalThis.window = { __ACCESSGRAPH_SEMANTIC_PROFILE__: null };
+const module = await import(moduleUrl);
+const first = module.getActiveSemanticSeeds();
+window.__ACCESSGRAPH_SEMANTIC_PROFILE__ = "task-manager-tm-sem-101";
+let error = null;
+try {
+  module.getActiveSemanticSeeds();
+} catch (caught) {
+  error = caught.message;
+}
+console.log(JSON.stringify({ first, error }));
+"""
+  result = subprocess.run(
+    [
+      "node",
+      "--input-type=module",
+      "-e",
+      script,
+      PROFILE_MODULE.as_uri(),
+    ],
+    cwd=APP_DIR,
+    capture_output=True,
+    text=True,
+    timeout=30,
+    check=True,
+  )
+  observed = json.loads(result.stdout)
+  assert observed == {
+    "first": [],
+    "error": "Task Manager active seeds were already published differently.",
+  }
+
+
+@pytest.mark.parametrize("profile", ["task-manager-clean", "task-manager-evaluation-v1", 101])
+def test_runner_rejects_unsupported_profiles(profile) -> None:
   async def enter_invalid_profile() -> None:
     async with open_task_manager_run(
       object(),  # type: ignore[arg-type]
       base_url="http://127.0.0.1:1",
-      profile="task-manager-clean",
+      profile=profile,
     ):
       raise AssertionError("unsupported profile was accepted")
 
-  with pytest.raises(TaskManagerRunnerError, match="only the null clean profile"):
+  with pytest.raises(TaskManagerRunnerError, match="Unsupported Task Manager development profile"):
     asyncio.run(enter_invalid_profile())
 
 
@@ -120,7 +180,7 @@ def test_development_tracker_inventory_is_unchanged() -> None:
   ):
     with tracker.open(encoding="utf-8-sig", newline="") as handle:
       rows.extend(csv.DictReader(handle))
-  assert len(rows) == 310
-  assert sum(row["status"] == "implemented" for row in rows) == 271
-  serialized = json.dumps(rows).casefold()
-  assert "task-manager" not in serialized
+  assert len(rows) == 311
+  assert sum(row["status"] == "implemented" for row in rows) == 272
+  task_rows = [row for row in rows if row["app"] == "task-manager"]
+  assert [row["case_id"] for row in task_rows] == ["tm-sem-101"]

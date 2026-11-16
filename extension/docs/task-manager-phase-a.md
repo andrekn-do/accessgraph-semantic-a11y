@@ -12,10 +12,12 @@ seeded cases are not yet part of the current controlled benchmark catalogue.
 - Source path: `benchmarks/local-spas/task-manager`
 - Imported path: `extension/apps/task-manager`
 
-The 20 imported source files are byte-identical to that subtree. Their SHA-256
-inventory is recorded in `extension/apps/task-manager/import-provenance.json`.
-The provenance file, runner, tests, and this document are migration additions,
-not modifications to the imported application.
+At the Phase A import commit, the 20 imported source files were byte-identical
+to that subtree. Their SHA-256 inventory remains recorded in
+`extension/apps/task-manager/import-provenance.json` as the historical source
+identity. Phase B subsequently adapts `TaskDialog.jsx` and
+`semanticVariants.js`; see `extension/docs/task-manager-phase-b.md`. The
+provenance record itself is unchanged.
 
 ## Install And Run
 
@@ -97,7 +99,7 @@ No candidate generation or semantic judgment is performed.
 
 ## Benchmark Boundary
 
-Phase A does not add Task Manager tracker rows, registry variants, Explorer
+Phase A did not add Task Manager tracker rows, registry variants, Explorer
 entries, independent seed profiles, or artifact-isolation contracts. The
 historical `incorrect-semantic-tag` and `missing-lang-tag` types are retired,
 and `illogical-focus-order` is outside the current development benchmark scope.
