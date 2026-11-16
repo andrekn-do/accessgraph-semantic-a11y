@@ -24,6 +24,7 @@ APP_DIR = REPO_ROOT / "extension" / "apps" / "task-manager"
 PROVENANCE_PATH = APP_DIR / "import-provenance.json"
 PROFILE_MODULE = APP_DIR / "src" / "utils" / "semanticVariants.js"
 PHASE_B_ADAPTED_IMPORTED_FILES = {
+  "src/App.jsx",
   "src/components/TaskDialog.jsx",
   "src/utils/semanticVariants.js",
 }
@@ -91,16 +92,18 @@ def test_imported_source_matches_pinned_inventory() -> None:
 def test_historical_resolver_and_phase_a_clean_contract() -> None:
   clean = _resolve_profile(None)
   unknown = _resolve_profile("task-manager-clean")
-  independent = _resolve_profile("task-manager-tm-sem-101")
+  independent_101 = _resolve_profile("task-manager-tm-sem-101")
+  independent_102 = _resolve_profile("task-manager-tm-sem-102")
   evaluation = _resolve_profile("task-manager-evaluation-v1")
 
   assert len(clean["profiles"]) == 9
   assert clean["seeds"] == []
   assert unknown["seeds"] == []
-  assert independent["seeds"] == ["tm-sem-101"]
+  assert independent_101["seeds"] == ["tm-sem-101"]
+  assert independent_102["seeds"] == ["tm-sem-102"]
   assert len(evaluation["seeds"]) == 9
   assert "tm-sem-101-create-dialog-save-name-delete" in evaluation["seeds"]
-  for result in (clean, unknown, independent, evaluation):
+  for result in (clean, unknown, independent_101, independent_102, evaluation):
     assert result["samePublication"] is True
     assert result["frozen"] is True
     assert result["mutationRejected"] is True
@@ -172,7 +175,7 @@ def test_canonical_state_inventory_preserves_shared_route_identities() -> None:
   assert STATE_DEFINITIONS["active-before-completion"].route == STATE_DEFINITIONS["active-after-completion"].route
 
 
-def test_development_tracker_inventory_is_unchanged() -> None:
+def test_development_tracker_inventory_includes_task_manager_cases() -> None:
   rows: list[dict[str, str]] = []
   for tracker in (
     REPO_ROOT / "benchmarks" / "case-tracker.csv",
@@ -180,7 +183,7 @@ def test_development_tracker_inventory_is_unchanged() -> None:
   ):
     with tracker.open(encoding="utf-8-sig", newline="") as handle:
       rows.extend(csv.DictReader(handle))
-  assert len(rows) == 311
-  assert sum(row["status"] == "implemented" for row in rows) == 272
+  assert len(rows) == 312
+  assert sum(row["status"] == "implemented" for row in rows) == 273
   task_rows = [row for row in rows if row["app"] == "task-manager"]
-  assert [row["case_id"] for row in task_rows] == ["tm-sem-101"]
+  assert [row["case_id"] for row in task_rows] == ["tm-sem-101", "tm-sem-102"]

@@ -129,34 +129,43 @@ def test_current_tracker_catalogue_matches_registry_and_explorer_capabilities():
     }
   )
   assert Counter(case.status for case in cases.values()) == Counter({
-    "implemented": 272,
+    "implemented": 273,
     "planned": 34,
     "blocked": 3,
     "rejected": 2,
   })
-  assert len(cases) == 311
+  assert len(cases) == 312
   assert set(configurations).difference(tracker_cases) == {
     "co-sem-001",
     "co-sem-002",
   }
 
 
-def test_task_manager_case_is_configured_but_not_explorer_launchable():
-  benchmark_case = case_metadata.resolve_case("tm-sem-101")
-  launchability = server._launchability_payload(benchmark_case)
-
-  assert benchmark_case.status == "implemented"
-  assert benchmark_case.app == "task-manager"
-  assert benchmark_case.executable_profile == "task-manager-tm-sem-101"
-  assert benchmark_case.expected_routes == ("/tasks",)
-  assert benchmark_case.expected_state_ids == ("TM-S4",)
-  assert benchmark_case.clean_profile is None
-  assert benchmark_case.app not in server.SUPPORTED_EXPLORER_APPS
-  assert launchability == {
-    "launchable": False,
-    "launch_error": "Explorer launcher not available for this app yet.",
-    "config_error": False,
+def test_task_manager_cases_are_configured_but_not_explorer_launchable():
+  expected = {
+    "tm-sem-101": ("task-manager-tm-sem-101", "/tasks", "TM-S4"),
+    "tm-sem-102": (
+      "task-manager-tm-sem-102",
+      "/tasks/active",
+      "TM-S10-PRE",
+    ),
   }
+  for case_id, (profile, route, state_id) in expected.items():
+    benchmark_case = case_metadata.resolve_case(case_id)
+    launchability = server._launchability_payload(benchmark_case)
+
+    assert benchmark_case.status == "implemented"
+    assert benchmark_case.app == "task-manager"
+    assert benchmark_case.executable_profile == profile
+    assert benchmark_case.expected_routes == (route,)
+    assert benchmark_case.expected_state_ids == (state_id,)
+    assert benchmark_case.clean_profile is None
+    assert benchmark_case.app not in server.SUPPORTED_EXPLORER_APPS
+    assert launchability == {
+      "launchable": False,
+      "launch_error": "Explorer launcher not available for this app yet.",
+      "config_error": False,
+    }
 
 
 def test_duplicate_case_ids_across_trusted_trackers_are_rejected(tmp_path):

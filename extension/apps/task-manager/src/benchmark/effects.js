@@ -16,6 +16,12 @@ export const TASK_MANAGER_EFFECTS = Object.freeze([
     property: "accessibleName",
     value: "Delete task",
   }),
+  Object.freeze({
+    seedId: TASK_MANAGER_BENCHMARK_SEEDS.activeFilterNameCompleted,
+    subjectId: TASK_MANAGER_SUBJECTS.filters.activeLink.id,
+    property: "accessibleName",
+    value: "Completed tasks",
+  }),
 ]);
 
 export function resolveTaskManagerEffects(

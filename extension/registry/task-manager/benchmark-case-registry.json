@@ -3,7 +3,8 @@
   "schema_version": "benchmark-case-registry-v1",
   "benchmark_generation": "controlled-local-spas-extension",
   "family_files": [
-    "families/button-label-mismatch.json"
+    "families/button-label-mismatch.json",
+    "families/link-text-mismatch.json"
   ],
   "explicit_seeded_configurations": [],
   "notes": [

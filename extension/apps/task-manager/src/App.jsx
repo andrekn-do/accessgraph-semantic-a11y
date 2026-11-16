@@ -1,5 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { INITIAL_TASKS } from "./data/fixtures.js";
+import {
+  getTaskManagerEffect,
+  resolveTaskManagerEffects,
+  selectTaskManagerBenchmarkSeedIds,
+  TASK_MANAGER_SUBJECTS,
+} from "./benchmark/effects.js";
 import { DeleteDialog } from "./components/DeleteDialog.jsx";
 import { FilterNav } from "./components/FilterNav.jsx";
 import { TaskDialog } from "./components/TaskDialog.jsx";
@@ -104,17 +110,15 @@ function getCreateTaskButtonAriaLabel(
   return undefined;
 }
 
-function getFilterLinkAriaLabels(activeSemanticSeeds, filterId, visibleTaskCount) {
-  if (
-    filterId === "active" &&
-    hasActiveSemanticSeed(
-      activeSemanticSeeds,
-      TASK_MANAGER_SEMANTIC_VARIANTS.activeFilterNameCompleted,
-    )
-  ) {
-    return { active: "Completed tasks" };
-  }
-
+function getFilterLinkAriaLabels(
+  activeSemanticSeeds,
+  filterId,
+  visibleTaskCount,
+  activeLinkAccessibleName,
+) {
+  const labels = activeLinkAccessibleName
+    ? { active: activeLinkAccessibleName }
+    : {};
   if (
     filterId === "active" &&
     visibleTaskCount === 1 &&
@@ -123,10 +127,10 @@ function getFilterLinkAriaLabels(activeSemanticSeeds, filterId, visibleTaskCount
       TASK_MANAGER_SEMANTIC_VARIANTS.completedFilterNameActive,
     )
   ) {
-    return { completed: "Active tasks" };
+    labels.completed = "Active tasks";
   }
 
-  return {};
+  return labels;
 }
 
 function getFilterLinkTabIndexes(activeSemanticSeeds, filterId, visibleTaskCount) {
@@ -435,6 +439,9 @@ export default function App() {
   const returnFocusRef = useRef(null);
 
   const filterId = getFilterId(currentPath);
+  const resolvedBenchmarkEffects = resolveTaskManagerEffects(
+    selectTaskManagerBenchmarkSeedIds(activeSemanticSeeds),
+  );
   const canToggleCompletion = filterId !== "completed";
   const counts = useMemo(() => getTaskCounts(tasks), [tasks]);
   const visibleTasks = useMemo(
@@ -470,10 +477,19 @@ export default function App() {
     filterId,
     visibleTasks.length,
   );
+  const activeFilterAccessibleName =
+    filterId === "active"
+      ? getTaskManagerEffect(
+          resolvedBenchmarkEffects,
+          TASK_MANAGER_SUBJECTS.filters.activeLink.id,
+          "accessibleName",
+        )
+      : undefined;
   const filterLinkAriaLabels = getFilterLinkAriaLabels(
     activeSemanticSeeds,
     filterId,
     visibleTasks.length,
+    activeFilterAccessibleName,
   );
   const filterLinkTabIndexes = getFilterLinkTabIndexes(
     activeSemanticSeeds,

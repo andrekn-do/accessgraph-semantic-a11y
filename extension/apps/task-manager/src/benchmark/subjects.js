@@ -10,10 +10,18 @@ export const TASK_MANAGER_SUBJECTS = Object.freeze({
       "Submit button in the Create task dialog.",
     ),
   }),
+  filters: Object.freeze({
+    activeLink: subject(
+      "taskManager.filters.activeLink",
+      "filter-active",
+      "Navigation link for the Active tasks view.",
+    ),
+  }),
 });
 
 export const TASK_MANAGER_SUBJECT_LIST = Object.freeze([
   TASK_MANAGER_SUBJECTS.createDialog.saveButton,
+  TASK_MANAGER_SUBJECTS.filters.activeLink,
 ]);
 
 export const TASK_MANAGER_SUBJECT_BY_ID = Object.freeze(

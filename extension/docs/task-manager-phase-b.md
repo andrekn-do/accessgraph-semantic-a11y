@@ -4,7 +4,7 @@ Phase B migrates compatible historical Task Manager cases into independent,
 single-seed development benchmark profiles. It does not add Task Manager to the
 Benchmark SPA Explorer; that remains a separate Phase C concern.
 
-## First Migrated Case
+## Migrated Cases
 
 `tm-sem-101` migrates historical seed
 `tm-sem-101-create-dialog-save-name-delete` as development profile
@@ -23,16 +23,30 @@ Benchmark SPA Explorer; that remains a separate Phase C concern.
 The required-title error is part of the approved `TM-S4` setup. It is captured
 as workflow context but is not the sole registry discriminator.
 
+`tm-sem-102` migrates historical seed
+`tm-sem-102-active-filter-name-completed` as development profile
+`task-manager-tm-sem-102`.
+
+- Taxonomy: `link-text-mismatch`
+- Subject: `taskManager.filters.activeLink`
+- Effect: `accessibleName = "Completed tasks"`
+- Canonical evidence: `TM-S10-PRE` at `/tasks/active`
+- Clean: visible text and accessible name are `Active`
+- Seeded: visible text remains `Active`; accessible name is `Completed tasks`
+- Behavior: the link still points to and opens `/tasks/active`
+- Graph context: not required; the current filter identity, Active-view heading,
+  and unchanged link destination establish the contradiction locally
+
 ## Compatibility And Isolation
 
 The current benchmark modules define subjects, effects, seeds, and profiles.
-Literal JavaScript `null` activates no seed, while the development profile
-activates exactly `tm-sem-101`. The historical
+Literal JavaScript `null` activates no seed, while each development profile
+activates exactly its corresponding benchmark seed. The historical
 `task-manager-evaluation-v1` profile still publishes its original nine seed
 IDs; the benchmark seed selector maps the historical alias to the same generic
-effect without adding a case-ID branch to `TaskDialog`.
+effect without adding case-ID branches to runtime components.
 
-The runner accepts only the clean profile and the explicit development profile.
+The runner accepts only the clean profile and the explicit development profiles.
 It locks the selected value before application initialization and verifies the
 exact active seed list. The historical profile is exercised only through the
 separate compatibility path.
@@ -44,24 +58,35 @@ matcher requires the Task Manager application/profile, `/tasks`, `TM-S4`, the
 Create task dialog, the exact Save submit-control identity, visible `Save` text,
 and computed accessible name `Delete task`.
 
-The review-pending artifact contract compares independently acquired clean and
-seeded `TM-S4` states. It permits only:
+The link-text variant requires `/tasks/active`, `TM-S10-PRE`, the exact current
+Active filter link, visible `Active` text, computed accessible name
+`Completed tasks`, the unchanged `/tasks/active` destination, and filter
+navigation context.
+
+The first review-pending artifact contract compares independently acquired
+clean and seeded `TM-S4` states. It permits only:
 
 - `aria-label`: absent to `Delete task` on `create-task-dialog-save`
 - AX name: `Save` to `Delete task` while preserving visible `Save`
 
-The Task Manager contract has its own manifest and cohort. The established
+The second contract compares clean and seeded `TM-S10-PRE` states. It permits
+only:
+
+- `aria-label`: absent to `Completed tasks` on `filter-active`
+- AX name: `Active` to `Completed tasks` while preserving visible `Active`
+
+Each Task Manager contract has its own manifest and cohort. The established
 Course/Finance current-policy cohort remains 121 cases.
 
 ## Migration Boundary
 
-The combined development tracker now contains 311 designs and 272 implemented
+The combined development tracker now contains 312 designs and 273 implemented
 cases. Until Phase C adds a reviewed Task Manager launch adapter, the Explorer
 continues to expose its existing four-application catalogue and must not present
 Task Manager as launchable.
 
-The five remaining compatible historical cases are `tm-sem-102`,
-`tm-sem-103`, `tm-sem-104`, `tm-sem-105`, and `tm-sem-109`. The three other
+The four remaining compatible historical cases are `tm-sem-103`, `tm-sem-104`,
+`tm-sem-105`, and `tm-sem-109`. The three other
 historical cases remain outside this migration: `tm-sem-106`
 (`illogical-focus-order`), `tm-sem-107` (`incorrect-semantic-tag`), and
 `tm-sem-108` (`missing-lang-tag`).

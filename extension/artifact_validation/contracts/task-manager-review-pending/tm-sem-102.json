@@ -1,0 +1,57 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "tm-sem-102",
+  "application": "task-manager",
+  "profile": "task-manager-tm-sem-102",
+  "effects": [
+    {
+      "seed_id": "tm-sem-102",
+      "subject_id": "taskManager.filters.activeLink",
+      "property": "accessibleName",
+      "value": "Completed tasks"
+    }
+  ],
+  "mutation_targets": [
+    "filter-active"
+  ],
+  "states": [
+    {
+      "label": "active-before-completion",
+      "clean_state": "state_0000",
+      "seeded_state": "state_0000",
+      "expected_route": "/tasks/active",
+      "expected_canonical_state": "TM-S10-PRE",
+      "dom_differences": [
+        {
+          "path": "testid:filter-active",
+          "kind": "attribute",
+          "field": "aria-label",
+          "clean": null,
+          "seeded": "Completed tasks"
+        }
+      ],
+      "ax_replacements": [
+        {
+          "clean": "      - link \"Active\":\n        - /url: /tasks/active",
+          "seeded": "      - link \"Completed tasks\":\n        - /url: /tasks/active\n        - text: Active"
+        }
+      ]
+    }
+  ],
+  "transition": null,
+  "draft_review": {
+    "status": "review-pending",
+    "derived_from": {
+      "authoritative_profile": "task-manager-tm-sem-102",
+      "clean_run": "tm-sem-102/clean",
+      "clean_state": "state_0000"
+    },
+    "seeded_artifact_consulted": true,
+    "ax_review_required": true,
+    "unsupported_effects": [],
+    "expected_changes_derived_before_seeded_comparison": true,
+    "manual_decisions": [
+      "The AX replacement records the computed-name consequence of the approved aria-label effect on the current Active filter link."
+    ]
+  }
+}

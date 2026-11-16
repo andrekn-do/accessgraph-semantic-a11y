@@ -7,6 +7,7 @@ from pathlib import Path
 from extension.scripts.task_manager.runner import (
   TASK_MANAGER_CLEAN_PROFILE,
   TASK_MANAGER_TM_SEM_101_PROFILE,
+  TASK_MANAGER_TM_SEM_102_PROFILE,
   capture_task_manager_state,
   open_task_manager_run,
 )
@@ -18,7 +19,9 @@ from src.analysis.evaluation.seeded_scorer import SeededScorerOptions, score_see
 REPO_ROOT = Path(__file__).resolve().parents[3]
 REGISTRY = REPO_ROOT / "extension" / "registry" / "task-manager" / "benchmark-case-registry.json"
 CLEAN = TASK_MANAGER_CLEAN_PROFILE
-PROFILE = TASK_MANAGER_TM_SEM_101_PROFILE
+PROFILE_101 = TASK_MANAGER_TM_SEM_101_PROFILE
+PROFILE_102 = TASK_MANAGER_TM_SEM_102_PROFILE
+PROFILE = PROFILE_101
 
 
 def run_async(browser_fixture, coroutine):
@@ -33,37 +36,57 @@ def registry_variant(case_id: str) -> dict:
   return matches[0]
 
 
-async def acquire(browser_fixture, base_url: str, run_dir: Path, *, profile, inspect=None):
+async def acquire(
+  browser_fixture,
+  base_url: str,
+  run_dir: Path,
+  *,
+  profile,
+  target_state: str = "create-validation",
+  inspect=None,
+):
   _, browser = browser_fixture
   async with open_task_manager_run(
     browser,
     base_url=base_url,
     profile=profile,
-    target_state="create-validation",
+    target_state=target_state,
   ) as run:
     observed = await inspect(run) if inspect is not None else None
     await capture_task_manager_state(run, run_dir)
   return observed
 
 
-def build_candidates(run_dir: Path) -> list[dict]:
-  build = build_semantic_candidates(run_dir, candidate_types=["button-label-mismatch"])
+def build_candidates(
+  run_dir: Path,
+  candidate_type: str = "button-label-mismatch",
+) -> list[dict]:
+  build = build_semantic_candidates(run_dir, candidate_types=[candidate_type])
   candidates = [
     json.loads(line)
     for line in (build.output_dir / "candidates.jsonl").read_text(encoding="utf-8").splitlines()
     if line
   ]
   serialized = json.dumps(candidates).casefold()
-  assert "tm-sem-101" not in serialized
-  assert "task-manager-tm-sem-101" not in serialized
+  for case_id in ("tm-sem-101", "tm-sem-102"):
+    assert case_id not in serialized
+    assert f"task-manager-{case_id}" not in serialized
   return candidates
 
 
-def score(run_dir: Path, case_id: str, label: str, *, registry_path: Path = REGISTRY):
-  build_candidates(run_dir)
+def score(
+  run_dir: Path,
+  case_id: str,
+  label: str,
+  *,
+  profile: str = PROFILE,
+  candidate_type: str = "button-label-mismatch",
+  registry_path: Path = REGISTRY,
+):
+  build_candidates(run_dir, candidate_type)
   result = score_seeded_experiment(SeededScorerOptions(
     run_dir=run_dir,
-    config_id=PROFILE,
+    config_id=profile,
     registry_path=registry_path,
     score_run_id=f"{case_id}-{label}",
   ))
@@ -78,12 +101,22 @@ def score_counterfactual(
   label: str,
   scratch: Path,
   mutate,
+  *,
+  profile: str = PROFILE,
+  candidate_type: str = "button-label-mismatch",
 ):
   root = scratch / f"registry-{label}"
   shutil.copytree(REGISTRY.parent, root)
-  family = root / "families" / "button-label-mismatch.json"
+  family = root / "families" / f"{candidate_type}.json"
   data = json.loads(family.read_text(encoding="utf-8"))
   variant = next(item for item in data["variants"] if item["variant_id"] == case_id)
   mutate(variant)
   family.write_text(json.dumps(data), encoding="utf-8")
-  return score(run_dir, case_id, label, registry_path=root / REGISTRY.name)
+  return score(
+    run_dir,
+    case_id,
+    label,
+    profile=profile,
+    candidate_type=candidate_type,
+    registry_path=root / REGISTRY.name,
+  )
