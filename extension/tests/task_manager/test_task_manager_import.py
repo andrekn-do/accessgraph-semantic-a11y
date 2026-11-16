@@ -1,0 +1,126 @@
+from __future__ import annotations
+
+import asyncio
+import csv
+import hashlib
+import json
+import subprocess
+from pathlib import Path
+
+import pytest
+
+from extension.scripts.task_manager.runner import (
+  DEFERRED_BENCHMARK_STATE_IDS,
+  STATE_DEFINITIONS,
+  STATE_SETUP,
+  TASK_MANAGER_CLEAN_PROFILE,
+  TaskManagerRunnerError,
+  open_task_manager_run,
+)
+
+
+REPO_ROOT = Path(__file__).resolve().parents[3]
+APP_DIR = REPO_ROOT / "extension" / "apps" / "task-manager"
+PROVENANCE_PATH = APP_DIR / "import-provenance.json"
+PROFILE_MODULE = APP_DIR / "src" / "utils" / "semanticVariants.js"
+
+
+def _sha256(path: Path) -> str:
+  return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def _resolve_profile(profile: str | None) -> dict[str, object]:
+  script = """
+const [moduleUrl, profileJson] = process.argv.slice(1);
+globalThis.window = { __ACCESSGRAPH_SEMANTIC_PROFILE__: JSON.parse(profileJson) };
+const module = await import(moduleUrl);
+console.log(JSON.stringify({
+  profiles: Object.values(module.TASK_MANAGER_SEMANTIC_PROFILES),
+  seeds: module.getActiveSemanticSeeds(),
+}));
+"""
+  result = subprocess.run(
+    [
+      "node",
+      "--input-type=module",
+      "-e",
+      script,
+      PROFILE_MODULE.as_uri(),
+      json.dumps(profile),
+    ],
+    cwd=APP_DIR,
+    capture_output=True,
+    text=True,
+    timeout=30,
+    check=True,
+  )
+  return json.loads(result.stdout)
+
+
+def test_imported_source_matches_pinned_inventory() -> None:
+  provenance = json.loads(PROVENANCE_PATH.read_text(encoding="utf-8"))
+  assert provenance["source_revision"] == "fe901cc26586563bbd33ccbb2a7891144cb14675"
+  assert provenance["source_subtree"] == "8b343c6e6efd0c7088372784598061ef840225f8"
+  assert provenance["imported_file_count"] == 20
+
+  files = provenance["files"]
+  assert len(files) == 20
+  assert len({entry["path"] for entry in files}) == 20
+  for entry in files:
+    imported = APP_DIR / entry["path"]
+    assert imported.is_file(), entry["path"]
+    assert _sha256(imported) == entry["sha256"], entry["path"]
+
+
+def test_historical_resolver_and_phase_a_clean_contract() -> None:
+  clean = _resolve_profile(None)
+  unknown = _resolve_profile("task-manager-clean")
+  evaluation = _resolve_profile("task-manager-evaluation-v1")
+
+  assert len(clean["profiles"]) == 9
+  assert clean["seeds"] == []
+  assert unknown["seeds"] == []
+  assert len(evaluation["seeds"]) == 9
+  assert TASK_MANAGER_CLEAN_PROFILE is None
+
+
+def test_phase_a_runner_rejects_every_non_null_profile() -> None:
+  async def enter_invalid_profile() -> None:
+    async with open_task_manager_run(
+      object(),  # type: ignore[arg-type]
+      base_url="http://127.0.0.1:1",
+      profile="task-manager-clean",
+    ):
+      raise AssertionError("unsupported profile was accepted")
+
+  with pytest.raises(TaskManagerRunnerError, match="only the null clean profile"):
+    asyncio.run(enter_invalid_profile())
+
+
+def test_canonical_state_inventory_preserves_shared_route_identities() -> None:
+  assert STATE_DEFINITIONS.keys() == STATE_SETUP.keys()
+  assert not {
+    state.benchmark_state_id for state in STATE_DEFINITIONS.values()
+  } & DEFERRED_BENCHMARK_STATE_IDS
+  assert STATE_DEFINITIONS["create-validation"].benchmark_state_id == "TM-S4"
+  assert STATE_DEFINITIONS["create-success"].benchmark_state_id == "TM-S6"
+  assert STATE_DEFINITIONS["active-before-completion"].benchmark_state_id == "TM-S10-PRE"
+  assert STATE_DEFINITIONS["active-after-completion"].benchmark_state_id == "TM-S10"
+  assert STATE_DEFINITIONS["edit-dialog"].benchmark_state_id == "TM-S7"
+  assert STATE_DEFINITIONS["edit-dialog-evaluation"].benchmark_state_id == "TM-S15"
+  assert STATE_DEFINITIONS["edit-dialog"].route == STATE_DEFINITIONS["edit-dialog-evaluation"].route
+  assert STATE_DEFINITIONS["active-before-completion"].route == STATE_DEFINITIONS["active-after-completion"].route
+
+
+def test_development_tracker_inventory_is_unchanged() -> None:
+  rows: list[dict[str, str]] = []
+  for tracker in (
+    REPO_ROOT / "benchmarks" / "case-tracker.csv",
+    REPO_ROOT / "extension" / "benchmarks" / "case-tracker-extension.csv",
+  ):
+    with tracker.open(encoding="utf-8-sig", newline="") as handle:
+      rows.extend(csv.DictReader(handle))
+  assert len(rows) == 310
+  assert sum(row["status"] == "implemented" for row in rows) == 271
+  serialized = json.dumps(rows).casefold()
+  assert "task-manager" not in serialized
