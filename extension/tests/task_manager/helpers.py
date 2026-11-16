@@ -6,9 +6,11 @@ from pathlib import Path
 
 from extension.scripts.task_manager.runner import (
   TASK_MANAGER_CLEAN_PROFILE,
+  TASK_MANAGER_TM_SEM_010_PROFILE,
   TASK_MANAGER_TM_SEM_101_PROFILE,
   TASK_MANAGER_TM_SEM_102_PROFILE,
   capture_task_manager_state,
+  capture_task_manager_transition,
   open_task_manager_run,
 )
 from src.analysis.candidates import build_semantic_candidates
@@ -19,6 +21,7 @@ from src.analysis.evaluation.seeded_scorer import SeededScorerOptions, score_see
 REPO_ROOT = Path(__file__).resolve().parents[3]
 REGISTRY = REPO_ROOT / "extension" / "registry" / "task-manager" / "benchmark-case-registry.json"
 CLEAN = TASK_MANAGER_CLEAN_PROFILE
+PROFILE_010 = TASK_MANAGER_TM_SEM_010_PROFILE
 PROFILE_101 = TASK_MANAGER_TM_SEM_101_PROFILE
 PROFILE_102 = TASK_MANAGER_TM_SEM_102_PROFILE
 PROFILE = PROFILE_101
@@ -57,6 +60,30 @@ async def acquire(
   return observed
 
 
+async def acquire_completed_empty_transition(
+  browser_fixture,
+  base_url: str,
+  run_dir: Path,
+  *,
+  profile,
+  inspect=None,
+):
+  _, browser = browser_fixture
+  async with open_task_manager_run(
+    browser,
+    base_url=base_url,
+    profile=profile,
+    target_state="delete-dialog",
+  ) as run:
+    await capture_task_manager_transition(
+      run,
+      run_dir,
+      destination_state="completed-empty",
+    )
+    observed = await inspect(run) if inspect is not None else None
+  return observed
+
+
 def build_candidates(
   run_dir: Path,
   candidate_type: str = "button-label-mismatch",
@@ -68,7 +95,7 @@ def build_candidates(
     if line
   ]
   serialized = json.dumps(candidates).casefold()
-  for case_id in ("tm-sem-101", "tm-sem-102"):
+  for case_id in ("tm-sem-010", "tm-sem-101", "tm-sem-102"):
     assert case_id not in serialized
     assert f"task-manager-{case_id}" not in serialized
   return candidates

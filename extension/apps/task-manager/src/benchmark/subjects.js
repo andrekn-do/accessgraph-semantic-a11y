@@ -17,11 +17,19 @@ export const TASK_MANAGER_SUBJECTS = Object.freeze({
       "Navigation link for the Active tasks view.",
     ),
   }),
+  completed: Object.freeze({
+    emptyIllustration: subject(
+      "taskManager.completed.emptyIllustration",
+      "empty-state-illustration",
+      "Illustration in the completed-tasks empty state.",
+    ),
+  }),
 });
 
 export const TASK_MANAGER_SUBJECT_LIST = Object.freeze([
   TASK_MANAGER_SUBJECTS.createDialog.saveButton,
   TASK_MANAGER_SUBJECTS.filters.activeLink,
+  TASK_MANAGER_SUBJECTS.completed.emptyIllustration,
 ]);
 
 export const TASK_MANAGER_SUBJECT_BY_ID = Object.freeze(

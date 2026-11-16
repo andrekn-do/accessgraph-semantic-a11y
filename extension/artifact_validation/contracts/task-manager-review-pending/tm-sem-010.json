@@ -1,0 +1,58 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "tm-sem-010",
+  "application": "task-manager",
+  "profile": "task-manager-tm-sem-010",
+  "effects": [
+    {
+      "seed_id": "tm-sem-010",
+      "subject_id": "taskManager.completed.emptyIllustration",
+      "property": "alt",
+      "value": "No active tasks illustration"
+    }
+  ],
+  "mutation_targets": [
+    "empty-state-illustration"
+  ],
+  "states": [
+    {
+      "label": "completed-empty-after-delete",
+      "clean_state": "state_0001",
+      "seeded_state": "state_0001",
+      "expected_route": "/tasks/completed",
+      "expected_canonical_state": "TM-S13",
+      "dom_differences": [
+        {
+          "path": "testid:empty-state-illustration",
+          "kind": "attribute",
+          "field": "alt",
+          "clean": "Completed tasks illustration",
+          "seeded": "No active tasks illustration"
+        }
+      ],
+      "ax_replacements": [
+        {
+          "clean": "    - img \"Completed tasks illustration\"",
+          "seeded": "    - img \"No active tasks illustration\""
+        }
+      ]
+    }
+  ],
+  "transition": null,
+  "draft_review": {
+    "status": "review-pending",
+    "derived_from": {
+      "authoritative_profile": "task-manager-tm-sem-010",
+      "clean_run": "tm-sem-010/clean",
+      "clean_state": "state_0001"
+    },
+    "seeded_artifact_consulted": true,
+    "ax_review_required": true,
+    "unsupported_effects": [],
+    "expected_changes_derived_before_seeded_comparison": true,
+    "manual_decisions": [
+      "The AX replacement is the computed-name consequence of the approved alt effect on the unchanged completed-empty illustration.",
+      "The state-local contract compares the TM-S13 destination; focused tests independently require the authentic TM-S11 to TM-S13 deletion transition in both runs."
+    ]
+  }
+}

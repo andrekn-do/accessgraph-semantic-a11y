@@ -37,6 +37,25 @@ as workflow context but is not the sole registry discriminator.
 - Graph context: not required; the current filter identity, Active-view heading,
   and unchanged link destination establish the contradiction locally
 
+`tm-sem-010` migrates historical seed
+`tm-sem-010-completed-empty-illustration-alt-calendar` as development profile
+`task-manager-tm-sem-010`.
+
+- Taxonomy: `image-alt-not-descriptive`
+- Subject: `taskManager.completed.emptyIllustration`
+- Effect: `alt = "No active tasks illustration"`
+- Canonical evidence: `TM-S13` at `/tasks/completed`
+- Clean: the illustration alt is `Completed tasks illustration`
+- Seeded: the same image source has alt `No active tasks illustration`
+- Behavior: deleting `Archive crawl notes` still reaches the completed-empty state
+- Graph context: not required; the Completed tasks heading, empty-state copy,
+  unchanged image source, route, and canonical state establish the contradiction
+  locally
+
+The historical identifier ends in `alt-calendar`, but its executable behavior
+has always produced `No active tasks illustration`. The migration preserves that
+observed behavior instead of inferring a calendar alternative from the legacy ID.
+
 ## Compatibility And Isolation
 
 The current benchmark modules define subjects, effects, seeds, and profiles.
@@ -75,12 +94,20 @@ only:
 - `aria-label`: absent to `Completed tasks` on `filter-active`
 - AX name: `Active` to `Completed tasks` while preserving visible `Active`
 
+The `tm-sem-010` contract compares the clean and seeded `TM-S13` destinations
+reached by the same deletion transition. It permits only:
+
+- `alt`: `Completed tasks illustration` to `No active tasks illustration` on
+  `empty-state-illustration`
+- AX image name: `Completed tasks illustration` to
+  `No active tasks illustration`
+
 Each Task Manager contract has its own manifest and cohort. The established
 Course/Finance current-policy cohort remains 121 cases.
 
 ## Migration Boundary
 
-The combined development tracker now contains 312 designs and 273 implemented
+The combined development tracker now contains 313 designs and 274 implemented
 cases. Until Phase C adds a reviewed Task Manager launch adapter, the Explorer
 continues to expose its existing four-application catalogue and must not present
 Task Manager as launchable.

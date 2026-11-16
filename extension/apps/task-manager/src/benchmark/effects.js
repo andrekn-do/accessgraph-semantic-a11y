@@ -22,6 +22,12 @@ export const TASK_MANAGER_EFFECTS = Object.freeze([
     property: "accessibleName",
     value: "Completed tasks",
   }),
+  Object.freeze({
+    seedId: TASK_MANAGER_BENCHMARK_SEEDS.completedEmptyIllustrationAltActive,
+    subjectId: TASK_MANAGER_SUBJECTS.completed.emptyIllustration.id,
+    property: "alt",
+    value: "No active tasks illustration",
+  }),
 ]);
 
 export function resolveTaskManagerEffects(

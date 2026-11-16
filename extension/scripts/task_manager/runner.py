@@ -1,9 +1,8 @@
 """Clean focused-acquisition runner for the imported Task Manager SPA.
 
-Phase A deliberately supports only the mutation-free launch contract. Historical
-profiles remain byte-for-byte in the imported application for provenance, but
-this runner rejects every non-null profile until benchmark integration is
-reviewed separately.
+The runner supports the mutation-free launch contract and explicitly registered
+single-seed development profiles. Historical profiles remain in the imported
+application for provenance but are rejected by this development runner.
 """
 from __future__ import annotations
 
@@ -32,9 +31,12 @@ TASK_MANAGER_TM_SEM_101_PROFILE = "task-manager-tm-sem-101"
 TASK_MANAGER_TM_SEM_101_SEED = "tm-sem-101"
 TASK_MANAGER_TM_SEM_102_PROFILE = "task-manager-tm-sem-102"
 TASK_MANAGER_TM_SEM_102_SEED = "tm-sem-102"
+TASK_MANAGER_TM_SEM_010_PROFILE = "task-manager-tm-sem-010"
+TASK_MANAGER_TM_SEM_010_SEED = "tm-sem-010"
 TASK_MANAGER_DEVELOPMENT_PROFILES = {
   TASK_MANAGER_TM_SEM_101_PROFILE: (TASK_MANAGER_TM_SEM_101_SEED,),
   TASK_MANAGER_TM_SEM_102_PROFILE: (TASK_MANAGER_TM_SEM_102_SEED,),
+  TASK_MANAGER_TM_SEM_010_PROFILE: (TASK_MANAGER_TM_SEM_010_SEED,),
 }
 ACTION_TIMEOUT_MS = 10_000
 VIEWPORT = {"width": 1280, "height": 900}

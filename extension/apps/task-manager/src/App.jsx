@@ -207,6 +207,7 @@ function getEmptyStateIllustrationAlt(
   filterId,
   visibleTaskCount,
   activeDialog,
+  benchmarkIllustrationAlt,
 ) {
   if (filterId !== "completed" || visibleTaskCount !== 0 || activeDialog) {
     return undefined;
@@ -230,13 +231,8 @@ function getEmptyStateIllustrationAlt(
     return "Shopping cart illustration";
   }
 
-  if (
-    hasActiveSemanticSeed(
-      activeSemanticSeeds,
-      TASK_MANAGER_SEMANTIC_VARIANTS.completedEmptyIllustrationAltCalendar,
-    )
-  ) {
-    return "No active tasks illustration";
+  if (benchmarkIllustrationAlt !== undefined) {
+    return benchmarkIllustrationAlt;
   }
 
   return "Completed tasks illustration";
@@ -513,6 +509,11 @@ export default function App() {
     filterId,
     visibleTasks.length,
     activeDialog,
+    getTaskManagerEffect(
+      resolvedBenchmarkEffects,
+      TASK_MANAGER_SUBJECTS.completed.emptyIllustration.id,
+      "alt",
+    ),
   );
   const emptyStateIllustrationSrc = getEmptyStateIllustrationSrc(
     activeSemanticSeeds,

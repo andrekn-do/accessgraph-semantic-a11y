@@ -4,7 +4,8 @@
   "benchmark_generation": "controlled-local-spas-extension",
   "family_files": [
     "families/button-label-mismatch.json",
-    "families/link-text-mismatch.json"
+    "families/link-text-mismatch.json",
+    "families/image-alt-not-descriptive.json"
   ],
   "explicit_seeded_configurations": [],
   "notes": [

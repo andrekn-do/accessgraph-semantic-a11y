@@ -149,12 +149,13 @@ def test_inventory_keeps_the_reviewed_111_case_baseline() -> None:
   assert summary["by_target_availability"] == {"available": 111}
 
 
-@pytest.mark.parametrize(("profile", "seed", "subject", "target", "value"), [
+@pytest.mark.parametrize(("profile", "seed", "subject", "target", "property_name", "value"), [
   (
     "task-manager-tm-sem-101",
     "tm-sem-101",
     "taskManager.createDialog.saveButton",
     "create-task-dialog-save",
+    "accessibleName",
     "Delete task",
   ),
   (
@@ -162,7 +163,16 @@ def test_inventory_keeps_the_reviewed_111_case_baseline() -> None:
     "tm-sem-102",
     "taskManager.filters.activeLink",
     "filter-active",
+    "accessibleName",
     "Completed tasks",
+  ),
+  (
+    "task-manager-tm-sem-010",
+    "tm-sem-010",
+    "taskManager.completed.emptyIllustration",
+    "empty-state-illustration",
+    "alt",
+    "No active tasks illustration",
   ),
 ])
 def test_task_manager_authoritative_mutation_is_resolved_generically(
@@ -170,6 +180,7 @@ def test_task_manager_authoritative_mutation_is_resolved_generically(
   seed: str,
   subject: str,
   target: str,
+  property_name: str,
   value: str,
 ) -> None:
   mutation = contracts._resolve_authoritative_mutation(
@@ -185,7 +196,7 @@ def test_task_manager_authoritative_mutation_is_resolved_generically(
   ] == [(
     seed,
     subject,
-    "accessibleName",
+    property_name,
     value,
   )]
 
@@ -193,7 +204,7 @@ def test_task_manager_authoritative_mutation_is_resolved_generically(
 def test_task_manager_extends_tracker_without_changing_current_policy_cohort() -> None:
   tracker = REPOSITORY_ROOT / "extension/benchmarks/case-tracker-extension.csv"
 
-  assert len(batch.load_expected_case_ids(tracker)) == 123
+  assert len(batch.load_expected_case_ids(tracker)) == 124
   assert len(batch.load_expected_case_ids(
     tracker,
     applications=frozenset({"course-portal", "finance-portal"}),
