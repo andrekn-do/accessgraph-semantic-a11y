@@ -190,12 +190,23 @@ def test_inventory_keeps_the_reviewed_111_case_baseline() -> None:
     "accessibleName",
     "Completed tasks",
   ),
+  (
+    "task-manager-tm-sem-103",
+    "tm-sem-103",
+    "taskManager.tasks.outlineSlidesPriorityIcon",
+    (
+      "task-priority-icon-task-outline-slides",
+      "task-task-outline-slides",
+    ),
+    "alt",
+    "Shopping cart illustration",
+  ),
 ])
 def test_task_manager_authoritative_mutation_is_resolved_generically(
   profile: str,
   seed: str,
   subject: str,
-  target: str,
+  target: str | tuple[str, ...],
   property_name: str,
   value: str,
 ) -> None:
@@ -205,7 +216,7 @@ def test_task_manager_authoritative_mutation_is_resolved_generically(
 
   assert mutation.profile == profile
   assert mutation.seeds == (seed,)
-  assert mutation.targets == (target,)
+  assert mutation.targets == (target if isinstance(target, tuple) else (target,))
   assert [
     (effect.seed_id, effect.subject_id, effect.property, effect.value)
     for effect in mutation.effects
@@ -220,7 +231,7 @@ def test_task_manager_authoritative_mutation_is_resolved_generically(
 def test_task_manager_extends_tracker_without_changing_current_policy_cohort() -> None:
   tracker = REPOSITORY_ROOT / "extension/benchmarks/case-tracker-extension.csv"
 
-  assert len(batch.load_expected_case_ids(tracker)) == 126
+  assert len(batch.load_expected_case_ids(tracker)) == 127
   assert len(batch.load_expected_case_ids(
     tracker,
     applications=frozenset({"course-portal", "finance-portal"}),

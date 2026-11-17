@@ -560,6 +560,7 @@ async ({ stateId, stateContext, screenshotPath, limits, schemaVersion }) => {
     registerStructuralRelationshipsFor(el, { headingContext: true });
     return {
       ...baseElement(el, 'image'),
+      data_testid: attrText(el, 'data-testid'),
       src: el.currentSrc || attr(el, 'src') || '',
       alt: attrText(el, 'alt')
     };

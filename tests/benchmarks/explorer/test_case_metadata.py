@@ -129,12 +129,12 @@ def test_current_tracker_catalogue_matches_registry_and_explorer_capabilities():
     }
   )
   assert Counter(case.status for case in cases.values()) == Counter({
-    "implemented": 276,
+    "implemented": 277,
     "planned": 34,
     "blocked": 3,
     "rejected": 2,
   })
-  assert len(cases) == 315
+  assert len(cases) == 316
   assert set(configurations).difference(tracker_cases) == {
     "co-sem-001",
     "co-sem-002",
@@ -160,6 +160,7 @@ def test_task_manager_cases_are_configured_but_not_explorer_launchable():
       "/tasks/active",
       "TM-S10-PRE",
     ),
+    "tm-sem-103": ("task-manager-tm-sem-103", "/tasks", "TM-S6"),
   }
   for case_id, (profile, route, state_id) in expected.items():
     benchmark_case = case_metadata.resolve_case(case_id)

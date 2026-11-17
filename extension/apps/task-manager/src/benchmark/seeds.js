@@ -4,6 +4,7 @@ export const TASK_MANAGER_BENCHMARK_SEEDS = Object.freeze({
   completedEmptyIllustrationAltActive: "tm-sem-010",
   allRouteDocumentLangFr: "tm-sem-107",
   activePanelNameCompleted: "tm-sem-109",
+  outlineSlidesPriorityIconAltShoppingCart: "tm-sem-103",
 });
 
 export const TASK_MANAGER_BENCHMARK_SEED_IDS = Object.freeze(
@@ -21,6 +22,8 @@ const HISTORICAL_SEED_ALIASES = Object.freeze({
     TASK_MANAGER_BENCHMARK_SEEDS.allRouteDocumentLangFr,
   "tm-sem-109-active-panel-name-completed-tasks":
     TASK_MANAGER_BENCHMARK_SEEDS.activePanelNameCompleted,
+  "tm-sem-103-task-priority-icon-alt-shopping-cart":
+    TASK_MANAGER_BENCHMARK_SEEDS.outlineSlidesPriorityIconAltShoppingCart,
 });
 
 export function selectTaskManagerBenchmarkSeedIds(activeSeedIds) {

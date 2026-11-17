@@ -197,6 +197,7 @@ def test_tm_sem_010_browser_semantics_recovery_and_artifact_isolation(
   ]
   assert len(target) == 1
   image = target[0]["evidence"]["primary"]["image"]
+  assert image["data_testid"] == "empty-state-illustration"
   assert image["accessible_name"] == "No active tasks illustration"
   assert image["src"] == clean["src"]
   assert target[0]["state_id"] == "state_0001"
@@ -207,8 +208,8 @@ def test_tm_sem_010_browser_semantics_recovery_and_artifact_isolation(
     ),
     "wrong-name": lambda variant: variant["expected_evidence"]["candidate_evidence"]
       ["primary"]["image"].update({"accessible_name": "Completed tasks illustration"}),
-    "wrong-identity": lambda variant: variant["expected_evidence"].update(
-      {"selector_hint": '[data-testid="other-illustration"]'}
+    "wrong-identity": lambda variant: variant["expected_evidence"]["attributes"].update(
+      {"data_testid": "other-illustration"}
     ),
     "wrong-source": lambda variant: variant["expected_evidence"]
       ["attribute_contains"].update({"src": "different-illustration"}),
@@ -241,6 +242,46 @@ def test_tm_sem_010_browser_semantics_recovery_and_artifact_isolation(
       profile=PROFILE_010,
       candidate_type="image-alt-not-descriptive",
     ) == (0, 0)
+
+  serialized_independent = artifact_root / "serialized-identity-removed"
+  shutil.copytree(artifact_root / "seeded", serialized_independent)
+  shutil.rmtree(serialized_independent / "candidates", ignore_errors=True)
+  shutil.rmtree(serialized_independent / "evaluation", ignore_errors=True)
+  context_path = serialized_independent / "states/state_0001/accessibility_context.json"
+  context = json.loads(context_path.read_text(encoding="utf-8"))
+  structured_image = next(
+    item for item in context["images"]
+    if item.get("data_testid") == "empty-state-illustration"
+  )
+  structured_image["raw_html"] = ""
+  context_path.write_text(json.dumps(context), encoding="utf-8")
+  assert score(
+    serialized_independent,
+    CASE,
+    "serialized-identity-removed",
+    profile=PROFILE_010,
+    candidate_type="image-alt-not-descriptive",
+  ) == (1, 1)
+
+  wrong_structured_identity = artifact_root / "wrong-structured-identity"
+  shutil.copytree(artifact_root / "seeded", wrong_structured_identity)
+  shutil.rmtree(wrong_structured_identity / "candidates", ignore_errors=True)
+  shutil.rmtree(wrong_structured_identity / "evaluation", ignore_errors=True)
+  context_path = wrong_structured_identity / "states/state_0001/accessibility_context.json"
+  context = json.loads(context_path.read_text(encoding="utf-8"))
+  structured_image = next(
+    item for item in context["images"]
+    if item.get("data_testid") == "empty-state-illustration"
+  )
+  structured_image["data_testid"] = "other-illustration"
+  context_path.write_text(json.dumps(context), encoding="utf-8")
+  assert score(
+    wrong_structured_identity,
+    CASE,
+    "wrong-structured-identity",
+    profile=PROFILE_010,
+    candidate_type="image-alt-not-descriptive",
+  ) == (0, 0)
 
   contract = contract_from_dict(json.loads(CONTRACT_PATH.read_text(encoding="utf-8")))
   report = validate_case(artifact_root / "clean", artifact_root / "seeded", contract)

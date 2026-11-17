@@ -10,6 +10,7 @@ export const TASK_MANAGER_TM_SEM_102_PROFILE = "task-manager-tm-sem-102";
 export const TASK_MANAGER_TM_SEM_010_PROFILE = "task-manager-tm-sem-010";
 export const TASK_MANAGER_TM_SEM_107_PROFILE = "task-manager-tm-sem-107";
 export const TASK_MANAGER_TM_SEM_109_PROFILE = "task-manager-tm-sem-109";
+export const TASK_MANAGER_TM_SEM_103_PROFILE = "task-manager-tm-sem-103";
 
 export const TASK_MANAGER_PROFILES = Object.freeze({
   [TASK_MANAGER_TM_SEM_101_PROFILE]: Object.freeze([
@@ -26,6 +27,9 @@ export const TASK_MANAGER_PROFILES = Object.freeze({
   ]),
   [TASK_MANAGER_TM_SEM_109_PROFILE]: Object.freeze([
     TASK_MANAGER_BENCHMARK_SEEDS.activePanelNameCompleted,
+  ]),
+  [TASK_MANAGER_TM_SEM_103_PROFILE]: Object.freeze([
+    TASK_MANAGER_BENCHMARK_SEEDS.outlineSlidesPriorityIconAltShoppingCart,
   ]),
 });
 

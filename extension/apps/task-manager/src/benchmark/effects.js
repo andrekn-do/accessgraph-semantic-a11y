@@ -40,6 +40,12 @@ export const TASK_MANAGER_EFFECTS = Object.freeze([
     property: "alt",
     value: "No active tasks illustration",
   }),
+  Object.freeze({
+    seedId: TASK_MANAGER_BENCHMARK_SEEDS.outlineSlidesPriorityIconAltShoppingCart,
+    subjectId: TASK_MANAGER_SUBJECTS.tasks.outlineSlidesPriorityIcon.id,
+    property: "alt",
+    value: "Shopping cart illustration",
+  }),
 ]);
 
 export function resolveTaskManagerEffects(

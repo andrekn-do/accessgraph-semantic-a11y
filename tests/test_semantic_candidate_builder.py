@@ -259,6 +259,7 @@ def test_image_alt_candidate_accepts_generic_non_empty_text_alternative(tmp_path
     alt="Image",
     raw_html='<img data-testid="product-image-prod-desk-lamp" src="/desk-lamp.svg" alt="Image">',
   )
+  image["data_testid"] = "product-image-prod-desk-lamp"
   image["src"] = "/desk-lamp.svg"
   image["context"] = {
     "nearby_text": "Desk lamp Adjustable brass shade",
@@ -279,9 +280,45 @@ def test_image_alt_candidate_accepts_generic_non_empty_text_alternative(tmp_path
   assert summary.manifest["counts"]["total_candidates"] == 1
   primary = records[0]["evidence"]["primary"]["image"]
   assert primary["selector"] == '[data-testid="product-image-prod-desk-lamp"]'
+  assert primary["data_testid"] == "product-image-prod-desk-lamp"
   assert primary["alt"] == "Image"
   assert primary["text_alternative_present"] is True
+  assert (
+    records[0]["evidence"]["supporting"]["image_alt_context_v1"]
+    ["target_image"]["data_testid"]
+    == "product-image-prod-desk-lamp"
+  )
   assert records[0]["evidence"]["supporting"]["context"] == image["context"]
+
+
+def test_image_alt_candidate_keeps_missing_data_testid_optional(tmp_path):
+  payload = _semantic_payload()
+  image = _element(
+    "e_image_without_testid",
+    tag="img",
+    selector="main img",
+    alt="Diagram",
+    raw_html='<img src="/diagram.svg" alt="Diagram">',
+  )
+  image["src"] = "/diagram.svg"
+  payload["images"] = [image]
+  run_dir = _make_run(tmp_path)
+  _write_state(run_dir, "state_0000", accessibility_context=payload)
+  _write_graph(run_dir, ["state_0000"])
+
+  summary = build_semantic_candidates(
+    run_dir,
+    candidate_types=["image-alt-not-descriptive"],
+  )
+  records = _read_jsonl(summary.output_dir / "candidates.jsonl")
+
+  assert summary.manifest["counts"]["total_candidates"] == 1
+  assert records[0]["evidence"]["primary"]["image"]["data_testid"] is None
+  assert (
+    records[0]["evidence"]["supporting"]["image_alt_context_v1"]
+    ["target_image"]["data_testid"]
+    is None
+  )
 
 
 def test_heading_candidate_preserves_cart_context_for_future_step_heading(tmp_path):

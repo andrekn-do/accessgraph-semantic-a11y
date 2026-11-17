@@ -37,12 +37,15 @@ TASK_MANAGER_TM_SEM_107_PROFILE = "task-manager-tm-sem-107"
 TASK_MANAGER_TM_SEM_107_SEED = "tm-sem-107"
 TASK_MANAGER_TM_SEM_109_PROFILE = "task-manager-tm-sem-109"
 TASK_MANAGER_TM_SEM_109_SEED = "tm-sem-109"
+TASK_MANAGER_TM_SEM_103_PROFILE = "task-manager-tm-sem-103"
+TASK_MANAGER_TM_SEM_103_SEED = "tm-sem-103"
 TASK_MANAGER_DEVELOPMENT_PROFILES = {
   TASK_MANAGER_TM_SEM_101_PROFILE: (TASK_MANAGER_TM_SEM_101_SEED,),
   TASK_MANAGER_TM_SEM_102_PROFILE: (TASK_MANAGER_TM_SEM_102_SEED,),
   TASK_MANAGER_TM_SEM_010_PROFILE: (TASK_MANAGER_TM_SEM_010_SEED,),
   TASK_MANAGER_TM_SEM_107_PROFILE: (TASK_MANAGER_TM_SEM_107_SEED,),
   TASK_MANAGER_TM_SEM_109_PROFILE: (TASK_MANAGER_TM_SEM_109_SEED,),
+  TASK_MANAGER_TM_SEM_103_PROFILE: (TASK_MANAGER_TM_SEM_103_SEED,),
 }
 ACTION_TIMEOUT_MS = 10_000
 VIEWPORT = {"width": 1280, "height": 900}
@@ -400,7 +403,17 @@ async def _assert_launch_contract(
     raise AssertionError(
       f"Task Manager document language must be {expected_language!r} in this state"
     )
-  if await page.locator('[data-testid^="task-priority-icon-"]').count():
+  priority_icons = page.locator('[data-testid^="task-priority-icon-"]')
+  if TASK_MANAGER_TM_SEM_103_SEED in expected_seed_ids:
+    expected_icon = page.locator(
+      '[data-testid="task-priority-icon-task-outline-slides"]'
+      '[alt="Shopping cart illustration"]'
+    )
+    if await priority_icons.count() != 1 or await expected_icon.count() != 1:
+      raise AssertionError(
+        "Task Manager priority-icon seed must render only the approved outline task image"
+      )
+  elif await priority_icons.count():
     raise AssertionError("Clean Task Manager unexpectedly rendered a seeded priority icon")
   if await page.locator('[data-testid="create-task-dialog-help"]').count():
     raise AssertionError("Clean Task Manager unexpectedly rendered seeded Spanish help")

@@ -85,6 +85,26 @@ observed behavior instead of inferring a calendar alternative from the legacy ID
 - Graph context: not required; the route, canonical state, visible heading,
   active-task count, and task contents establish the contradiction locally
 
+`tm-sem-103` migrates historical seed
+`tm-sem-103-task-priority-icon-alt-shopping-cart` as development profile
+`task-manager-tm-sem-103`.
+
+- Taxonomy: `image-alt-not-descriptive`
+- Subject: `taskManager.tasks.outlineSlidesPriorityIcon`
+- Effect: `alt = "Shopping cart illustration"`
+- Canonical evidence: `TM-S6` at `/tasks`, reached by creating a task
+- Clean: the High-priority `Prepare slide outline` task has no priority image
+- Seeded: the original plus-in-circle SVG is inserted only beside that task and
+  exposes the accessible name `Shopping cart illustration`
+- Behavior: the task, priority, controls, and creation of `Draft benchmark note`
+  remain unchanged
+- Graph context: not required; the saved state associates the image with the
+  exact task heading and `Priority: High` metadata
+
+The plus-in-circle drawing communicates priority in this task-card position;
+describing it as a shopping cart is unrelated to both the asset and its context.
+The structural insertion is part of the authoritative historical mutation.
+
 ## Compatibility And Isolation
 
 The current benchmark modules define subjects, effects, seeds, and profiles.
@@ -142,17 +162,28 @@ by activating the Active filter. It permits only:
 - `aria-label`: absent to `Completed tasks` on `task-view-active`
 - AX region name: `Active tasks` to `Completed tasks`
 
+The `tm-sem-103` contract compares clean and seeded `TM-S6` destinations reached
+through the same create-task transition. It permits only:
+
+- insertion of the exact historical `task-priority-icon-task-outline-slides`
+  image, including its SVG source, dimensions, and alternative text
+- the two deterministic sibling-position changes caused by that insertion
+- the corresponding AX image addition inside the unchanged High-priority
+  `Prepare slide outline` paragraph
+
+Existing plural validation-target metadata scopes the image and its task-card
+parent. No artifact-validator rule was added or relaxed.
+
 Each Task Manager contract has its own manifest and cohort. The established
 Course/Finance current-policy cohort remains 121 cases.
 
 ## Migration Boundary
 
-The combined development tracker now contains 315 designs and 276 implemented
+The combined development tracker now contains 316 designs and 277 implemented
 cases. Until Phase C adds a reviewed Task Manager launch adapter, the Explorer
 continues to expose its existing four-application catalogue and must not present
 Task Manager as launchable.
 
-The three remaining compatible historical cases are `tm-sem-103`, `tm-sem-104`,
-and `tm-sem-105`. The two other
-historical cases remaining outside this migration are `tm-sem-106`
-(`illogical-focus-order`) and `tm-sem-108` (`missing-lang-tag`).
+This completes the six taxonomy-compatible historical Task Manager migrations.
+The remaining historical cases stay outside this migration because their
+taxonomies are not part of the controlled development benchmark.

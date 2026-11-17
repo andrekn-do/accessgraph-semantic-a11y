@@ -226,7 +226,8 @@ def test_extract_accessibility_context_uses_refined_accessibility_context_schema
                 <tr><td headers="product">Desk lamp</td><td headers="price">EUR 39</td></tr>
               </table>
               <a href="/docs">Docs link</a>
-              <img alt="Planning board" width="20" height="20"
+              <img alt="Planning board" data-testid="planning-board-image"
+                   width="20" height="20"
                    src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==">
               <video controls width="320" height="180"></video>
             </main>
@@ -289,6 +290,7 @@ def test_extract_accessibility_context_uses_refined_accessibility_context_schema
     assert button["structure"]["nearest_landmark"]["tag"] == "form"
     assert button["context"]["section_heading"] == "Evidence heading"
     assert len(button["raw_html"]) <= EXTRACTION_LIMITS["max_text_length"]
+    assert first["images"][0]["data_testid"] == "planning-board-image"
 
     assert any(item["reference_type"] == "aria-describedby" for item in first["referenced_elements"])
     assert any(item["text"] == "Hidden button description" for item in first["referenced_elements"])

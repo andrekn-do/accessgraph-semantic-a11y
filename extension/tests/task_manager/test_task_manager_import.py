@@ -26,6 +26,8 @@ PROFILE_MODULE = APP_DIR / "src" / "utils" / "semanticVariants.js"
 PHASE_B_ADAPTED_IMPORTED_FILES = {
   "src/App.jsx",
   "src/components/TaskDialog.jsx",
+  "src/components/TaskItem.jsx",
+  "src/components/TaskList.jsx",
   "src/utils/semanticVariants.js",
 }
 
@@ -97,6 +99,7 @@ def test_historical_resolver_and_phase_a_clean_contract() -> None:
   independent_010 = _resolve_profile("task-manager-tm-sem-010")
   independent_107 = _resolve_profile("task-manager-tm-sem-107")
   independent_109 = _resolve_profile("task-manager-tm-sem-109")
+  independent_103 = _resolve_profile("task-manager-tm-sem-103")
   evaluation = _resolve_profile("task-manager-evaluation-v1")
 
   assert len(clean["profiles"]) == 9
@@ -107,11 +110,12 @@ def test_historical_resolver_and_phase_a_clean_contract() -> None:
   assert independent_010["seeds"] == ["tm-sem-010"]
   assert independent_107["seeds"] == ["tm-sem-107"]
   assert independent_109["seeds"] == ["tm-sem-109"]
+  assert independent_103["seeds"] == ["tm-sem-103"]
   assert len(evaluation["seeds"]) == 9
   assert "tm-sem-101-create-dialog-save-name-delete" in evaluation["seeds"]
   for result in (
     clean, unknown, independent_101, independent_102, independent_010,
-    independent_107, independent_109, evaluation,
+    independent_107, independent_109, independent_103, evaluation,
   ):
     assert result["samePublication"] is True
     assert result["frozen"] is True
@@ -192,9 +196,10 @@ def test_development_tracker_inventory_includes_task_manager_cases() -> None:
   ):
     with tracker.open(encoding="utf-8-sig", newline="") as handle:
       rows.extend(csv.DictReader(handle))
-  assert len(rows) == 315
-  assert sum(row["status"] == "implemented" for row in rows) == 276
+  assert len(rows) == 316
+  assert sum(row["status"] == "implemented" for row in rows) == 277
   task_rows = [row for row in rows if row["app"] == "task-manager"]
   assert [row["case_id"] for row in task_rows] == [
     "tm-sem-101", "tm-sem-102", "tm-sem-010", "tm-sem-107", "tm-sem-109",
+    "tm-sem-103",
   ]

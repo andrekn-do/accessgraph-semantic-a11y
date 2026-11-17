@@ -9,6 +9,7 @@ const PRIORITY_ICON_SRC =
 export function TaskItem({
   task,
   activeSemanticSeeds = [],
+  outlineSlidesPriorityIconAlt,
   canToggleCompletion,
   onOpenEdit,
   onOpenDelete,
@@ -17,7 +18,11 @@ export function TaskItem({
   const statusLabel = task.completed ? "Completed" : "Active";
   const checkboxLabel = getCheckboxLabel(task, canToggleCompletion);
   const titleId = `task-title-${task.id}`;
-  const priorityIconAlt = getPriorityIconAlt(activeSemanticSeeds, task);
+  const priorityIconAlt = getPriorityIconAlt(
+    activeSemanticSeeds,
+    task,
+    outlineSlidesPriorityIconAlt,
+  );
 
   return (
     <li
@@ -82,7 +87,7 @@ export function TaskItem({
   );
 }
 
-function getPriorityIconAlt(activeSemanticSeeds, task) {
+function getPriorityIconAlt(activeSemanticSeeds, task, benchmarkPriorityIconAlt) {
   if (
     task.id === "task-outline-slides" &&
     hasActiveSemanticSeed(
@@ -93,14 +98,8 @@ function getPriorityIconAlt(activeSemanticSeeds, task) {
     return "High priority";
   }
 
-  if (
-    task.id === "task-outline-slides" &&
-    hasActiveSemanticSeed(
-      activeSemanticSeeds,
-      TASK_MANAGER_SEMANTIC_VARIANTS.taskPriorityIconAltShoppingCart,
-    )
-  ) {
-    return "Shopping cart illustration";
+  if (task.id === "task-outline-slides" && benchmarkPriorityIconAlt) {
+    return benchmarkPriorityIconAlt;
   }
 
   return "";

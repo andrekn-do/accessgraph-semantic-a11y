@@ -551,6 +551,11 @@ export default function App() {
   const filterNavAriaLabel = usesSpanishCompletedEmptyState
     ? COMPLETED_EMPTY_SPANISH_COPY.filterNavLabel
     : getFilterNavAriaLabel(activeSemanticSeeds);
+  const outlineSlidesPriorityIconAlt = getTaskManagerEffect(
+    resolvedBenchmarkEffects,
+    TASK_MANAGER_SUBJECTS.tasks.outlineSlidesPriorityIcon.id,
+    "alt",
+  );
 
   useEffect(() => {
     function handlePopState() {
@@ -808,6 +813,7 @@ export default function App() {
             emptyStateIllustrationAlt={emptyStateIllustrationAlt}
             emptyStateIllustrationSrc={emptyStateIllustrationSrc}
             activeSemanticSeeds={activeSemanticSeeds}
+            outlineSlidesPriorityIconAlt={outlineSlidesPriorityIconAlt}
             canToggleCompletion={canToggleCompletion}
             onOpenEdit={(taskId, returnFocusElement) =>
               openDialog({ type: "edit", taskId }, returnFocusElement)
