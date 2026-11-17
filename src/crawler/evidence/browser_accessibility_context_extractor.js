@@ -684,7 +684,8 @@ async ({ stateId, stateContext, screenshotPath, limits, schemaVersion }) => {
     return {
       ...baseElement(el, 'link'),
       href: attr(el, 'href') || '',
-      target: attrText(el, 'target')
+      target: attrText(el, 'target'),
+      aria_current: attrText(el, 'aria-current')
     };
   });
 

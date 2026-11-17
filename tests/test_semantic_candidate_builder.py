@@ -1882,6 +1882,15 @@ def test_landmark_candidate_preserves_route_links_for_copied_progress_name(tmp_p
   )
   cart_link["href"] = "/cart"
   cart_link["aria_current"] = "page"
+  cart_link["structure"] = {
+    "nearest_landmark": {
+      "element_id": "e_route_navigation",
+      "tag": "nav",
+      "role": None,
+      "accessible_name": "Checkout progress",
+      "selector": "nav:nth-of-type(1)",
+    }
+  }
   navigation = _element(
     "e_route_navigation",
     tag="nav",
@@ -1993,6 +2002,32 @@ def test_landmark_candidate_preserves_route_links_for_copied_progress_name(tmp_p
     "Products",
     "Cart",
   ]
+  assert supporting["state_current_navigation_v1"] == {
+    "schema_version": "state_current_navigation_v1",
+    "source_bucket": "links",
+    "items": [
+      {
+        "kind": "link",
+        "element_id": "e_cart_link",
+        "tag": "a",
+        "role": None,
+        "selector": '[data-testid="nav-cart"]',
+        "text": "Cart",
+        "accessible_name": "Cart",
+        "href": "/cart",
+        "aria_current": "page",
+        "visible": True,
+        "navigation_landmark": {
+          "element_id": "e_route_navigation",
+          "tag": "nav",
+          "role": None,
+          "accessible_name": "Checkout progress",
+          "selector": "nav:nth-of-type(1)",
+        },
+      }
+    ],
+    "truncated": False,
+  }
   progress_candidates = [
     record
     for record in records

@@ -30,6 +30,13 @@ export const TASK_MANAGER_SUBJECTS = Object.freeze({
       "Navigation link for the Active tasks view.",
     ),
   }),
+  tasks: Object.freeze({
+    activePanel: subject(
+      "taskManager.tasks.activePanel",
+      "task-view-active",
+      "Named region containing the Active tasks view.",
+    ),
+  }),
   completed: Object.freeze({
     emptyIllustration: subject(
       "taskManager.completed.emptyIllustration",
@@ -43,6 +50,7 @@ export const TASK_MANAGER_SUBJECT_LIST = Object.freeze([
   TASK_MANAGER_SUBJECTS.document,
   TASK_MANAGER_SUBJECTS.createDialog.saveButton,
   TASK_MANAGER_SUBJECTS.filters.activeLink,
+  TASK_MANAGER_SUBJECTS.tasks.activePanel,
   TASK_MANAGER_SUBJECTS.completed.emptyIllustration,
 ]);
 

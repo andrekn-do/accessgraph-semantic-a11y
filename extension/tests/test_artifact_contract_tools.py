@@ -182,6 +182,14 @@ def test_inventory_keeps_the_reviewed_111_case_baseline() -> None:
     "lang",
     "fr",
   ),
+  (
+    "task-manager-tm-sem-109",
+    "tm-sem-109",
+    "taskManager.tasks.activePanel",
+    "task-view-active",
+    "accessibleName",
+    "Completed tasks",
+  ),
 ])
 def test_task_manager_authoritative_mutation_is_resolved_generically(
   profile: str,
@@ -212,7 +220,7 @@ def test_task_manager_authoritative_mutation_is_resolved_generically(
 def test_task_manager_extends_tracker_without_changing_current_policy_cohort() -> None:
   tracker = REPOSITORY_ROOT / "extension/benchmarks/case-tracker-extension.csv"
 
-  assert len(batch.load_expected_case_ids(tracker)) == 125
+  assert len(batch.load_expected_case_ids(tracker)) == 126
   assert len(batch.load_expected_case_ids(
     tracker,
     applications=frozenset({"course-portal", "finance-portal"}),

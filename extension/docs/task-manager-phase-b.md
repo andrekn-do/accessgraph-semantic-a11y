@@ -70,6 +70,21 @@ observed behavior instead of inferring a calendar alternative from the legacy ID
 - Graph context: not required; the saved destination state contains the root
   declaration, English page evidence, title, route, and canonical identity
 
+`tm-sem-109` migrates historical seed
+`tm-sem-109-active-panel-name-completed-tasks` as development profile
+`task-manager-tm-sem-109`.
+
+- Taxonomy: `landmark-purpose-mismatch`
+- Subject: `taskManager.tasks.activePanel`
+- Effect: `accessibleName = "Completed tasks"`
+- Canonical evidence: `TM-S10-PRE` at `/tasks/active`
+- Clean: the section is named `Active tasks` by its visible heading
+- Seeded: the same section is named `Completed tasks` while the heading and
+  active-task contents remain unchanged
+- Behavior: activating the Active filter still reaches the same route and task view
+- Graph context: not required; the route, canonical state, visible heading,
+  active-task count, and task contents establish the contradiction locally
+
 ## Compatibility And Isolation
 
 The current benchmark modules define subjects, effects, seeds, and profiles.
@@ -120,17 +135,24 @@ The `tm-sem-107` contract compares clean and seeded `TM-S6` destinations reached
 through the same create-task transition. It permits only the document-root
 `lang` attribute to change from `en` to `fr`; the AX snapshot is unchanged.
 
+The `tm-sem-109` contract compares clean and seeded `TM-S10-PRE` states reached
+by activating the Active filter. It permits only:
+
+- `aria-labelledby`: `task-view-heading` to absent on `task-view-active`
+- `aria-label`: absent to `Completed tasks` on `task-view-active`
+- AX region name: `Active tasks` to `Completed tasks`
+
 Each Task Manager contract has its own manifest and cohort. The established
 Course/Finance current-policy cohort remains 121 cases.
 
 ## Migration Boundary
 
-The combined development tracker now contains 314 designs and 275 implemented
+The combined development tracker now contains 315 designs and 276 implemented
 cases. Until Phase C adds a reviewed Task Manager launch adapter, the Explorer
 continues to expose its existing four-application catalogue and must not present
 Task Manager as launchable.
 
-The four remaining compatible historical cases are `tm-sem-103`, `tm-sem-104`,
-`tm-sem-105`, and `tm-sem-109`. The two other
+The three remaining compatible historical cases are `tm-sem-103`, `tm-sem-104`,
+and `tm-sem-105`. The two other
 historical cases remaining outside this migration are `tm-sem-106`
 (`illogical-focus-order`) and `tm-sem-108` (`missing-lang-tag`).

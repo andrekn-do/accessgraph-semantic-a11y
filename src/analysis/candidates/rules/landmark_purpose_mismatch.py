@@ -2,7 +2,13 @@ from __future__ import annotations
 
 from typing import Any
 
-from ..evidence_helpers import evidence_items, first_present_text, is_visible, truncate_text
+from ..evidence_helpers import (
+  current_navigation_context,
+  evidence_items,
+  first_present_text,
+  is_visible,
+  truncate_text,
+)
 from ..models import RunArtifacts, RunState
 from ..payload import build_candidate_payload
 from .structure_common import (
@@ -70,6 +76,7 @@ def build_landmark_purpose_candidates(
             "page": compact_page(state),
             "landmark_identity_v1": identity,
             "landmark_scoped_content_v1": scoped_content,
+            "state_current_navigation_v1": current_navigation_context(state),
             "context": landmark.get("context") if isinstance(landmark.get("context"), dict) else {},
             "structure": landmark.get("structure") if isinstance(landmark.get("structure"), dict) else {},
             "relationships": relationships,

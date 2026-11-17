@@ -351,7 +351,12 @@ function getTaskPanelAriaLabel(
   filterId,
   statusKind,
   activeDialog,
+  benchmarkAccessibleName,
 ) {
+  if (filterId === "active" && !activeDialog && benchmarkAccessibleName) {
+    return benchmarkAccessibleName;
+  }
+
   if (
     filterId === "active" &&
     !activeDialog &&
@@ -361,17 +366,6 @@ function getTaskPanelAriaLabel(
     )
   ) {
     return "Active tasks";
-  }
-
-  if (
-    filterId === "active" &&
-    !activeDialog &&
-    hasActiveSemanticSeed(
-      activeSemanticSeeds,
-      TASK_MANAGER_SEMANTIC_VARIANTS.activePanelNameCompletedTasks,
-    )
-  ) {
-    return "Completed tasks";
   }
 
   if (
@@ -548,6 +542,11 @@ export default function App() {
     filterId,
     statusKind,
     activeDialog,
+    getTaskManagerEffect(
+      resolvedBenchmarkEffects,
+      TASK_MANAGER_SUBJECTS.tasks.activePanel.id,
+      "accessibleName",
+    ),
   );
   const filterNavAriaLabel = usesSpanishCompletedEmptyState
     ? COMPLETED_EMPTY_SPANISH_COPY.filterNavLabel

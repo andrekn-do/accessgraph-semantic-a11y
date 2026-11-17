@@ -112,7 +112,7 @@ def test_cases_api_returns_catalogue(explorer_server, planned_benchmark_case):
 
   assert status == 200
   cases = data["cases"]
-  assert len(cases) == 315
+  assert len(cases) == 316
   co_sem_052 = single(case for case in cases if case["case_id"] == "co-sem-052")
   assert co_sem_052["launchable"] is True
   tm_sem_101 = single(case for case in cases if case["case_id"] == "tm-sem-101")
@@ -131,6 +131,10 @@ def test_cases_api_returns_catalogue(explorer_server, planned_benchmark_case):
   assert tm_sem_107["launchable"] is False
   assert tm_sem_107["config_error"] is False
   assert tm_sem_107["launch_error"] == "Explorer launcher not available for this app yet."
+  tm_sem_109 = single(case for case in cases if case["case_id"] == "tm-sem-109")
+  assert tm_sem_109["launchable"] is False
+  assert tm_sem_109["config_error"] is False
+  assert tm_sem_109["launch_error"] == "Explorer launcher not available for this app yet."
   planned_case_id = planned_benchmark_case.case_id
   planned_case = single(case for case in cases if case["case_id"] == planned_case_id)
   assert planned_case["launchable"] is False

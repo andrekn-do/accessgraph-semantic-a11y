@@ -35,11 +35,14 @@ TASK_MANAGER_TM_SEM_010_PROFILE = "task-manager-tm-sem-010"
 TASK_MANAGER_TM_SEM_010_SEED = "tm-sem-010"
 TASK_MANAGER_TM_SEM_107_PROFILE = "task-manager-tm-sem-107"
 TASK_MANAGER_TM_SEM_107_SEED = "tm-sem-107"
+TASK_MANAGER_TM_SEM_109_PROFILE = "task-manager-tm-sem-109"
+TASK_MANAGER_TM_SEM_109_SEED = "tm-sem-109"
 TASK_MANAGER_DEVELOPMENT_PROFILES = {
   TASK_MANAGER_TM_SEM_101_PROFILE: (TASK_MANAGER_TM_SEM_101_SEED,),
   TASK_MANAGER_TM_SEM_102_PROFILE: (TASK_MANAGER_TM_SEM_102_SEED,),
   TASK_MANAGER_TM_SEM_010_PROFILE: (TASK_MANAGER_TM_SEM_010_SEED,),
   TASK_MANAGER_TM_SEM_107_PROFILE: (TASK_MANAGER_TM_SEM_107_SEED,),
+  TASK_MANAGER_TM_SEM_109_PROFILE: (TASK_MANAGER_TM_SEM_109_SEED,),
 }
 ACTION_TIMEOUT_MS = 10_000
 VIEWPORT = {"width": 1280, "height": 900}
@@ -405,7 +408,20 @@ async def _assert_launch_contract(
     raise AssertionError("Clean Task Manager unexpectedly rendered a positive tabindex")
   if await page.locator('.summary-counts[role]').count():
     raise AssertionError("Clean Task Manager summary unexpectedly has a seeded role")
-  if await page.locator('[data-testid^="task-view-"][aria-label]').count():
+  seeded_active_panel_name = (
+    TASK_MANAGER_TM_SEM_109_SEED in expected_seed_ids
+    and urlsplit(page.url).path == "/tasks/active"
+    and await page.get_by_role("dialog").count() == 0
+  )
+  named_panels = page.locator('[data-testid^="task-view-"][aria-label]')
+  if seeded_active_panel_name:
+    if await named_panels.count() != 1 or await page.locator(
+      '[data-testid="task-view-active"][aria-label="Completed tasks"]'
+    ).count() != 1:
+      raise AssertionError(
+        "Task Manager active-panel seed must name only the Active tasks panel Completed tasks"
+      )
+  elif await named_panels.count():
     raise AssertionError("Clean Task Manager panel unexpectedly has a seeded aria-label")
   return active_seed_ids
 

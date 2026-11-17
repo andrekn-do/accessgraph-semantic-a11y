@@ -10,6 +10,7 @@ from extension.scripts.task_manager.runner import (
   TASK_MANAGER_TM_SEM_101_PROFILE,
   TASK_MANAGER_TM_SEM_102_PROFILE,
   TASK_MANAGER_TM_SEM_107_PROFILE,
+  TASK_MANAGER_TM_SEM_109_PROFILE,
   capture_task_manager_state,
   capture_task_manager_transition,
   open_task_manager_run,
@@ -26,6 +27,7 @@ PROFILE_010 = TASK_MANAGER_TM_SEM_010_PROFILE
 PROFILE_101 = TASK_MANAGER_TM_SEM_101_PROFILE
 PROFILE_102 = TASK_MANAGER_TM_SEM_102_PROFILE
 PROFILE_107 = TASK_MANAGER_TM_SEM_107_PROFILE
+PROFILE_109 = TASK_MANAGER_TM_SEM_109_PROFILE
 PROFILE = PROFILE_101
 
 
@@ -121,7 +123,7 @@ def build_candidates(
     if line
   ]
   serialized = json.dumps(candidates).casefold()
-  for case_id in ("tm-sem-010", "tm-sem-101", "tm-sem-102", "tm-sem-107"):
+  for case_id in ("tm-sem-010", "tm-sem-101", "tm-sem-102", "tm-sem-107", "tm-sem-109"):
     assert case_id not in serialized
     assert f"task-manager-{case_id}" not in serialized
   return candidates
