@@ -56,6 +56,20 @@ The historical identifier ends in `alt-calendar`, but its executable behavior
 has always produced `No active tasks illustration`. The migration preserves that
 observed behavior instead of inferring a calendar alternative from the legacy ID.
 
+`tm-sem-107` migrates historical seed
+`tm-sem-107-all-route-document-lang-fr` as development profile
+`task-manager-tm-sem-107`.
+
+- Taxonomy: `lang-mismatch`
+- Subject: `taskManager.document`
+- Effect: `lang = "fr"`
+- Canonical evidence: `TM-S6` at `/tasks`, reached by creating a task
+- Clean: the English Task Manager document declares `lang="en"`
+- Seeded: the same English content and workflow declare `lang="fr"`
+- Behavior: creating `Draft benchmark note` remains unchanged
+- Graph context: not required; the saved destination state contains the root
+  declaration, English page evidence, title, route, and canonical identity
+
 ## Compatibility And Isolation
 
 The current benchmark modules define subjects, effects, seeds, and profiles.
@@ -102,18 +116,21 @@ reached by the same deletion transition. It permits only:
 - AX image name: `Completed tasks illustration` to
   `No active tasks illustration`
 
+The `tm-sem-107` contract compares clean and seeded `TM-S6` destinations reached
+through the same create-task transition. It permits only the document-root
+`lang` attribute to change from `en` to `fr`; the AX snapshot is unchanged.
+
 Each Task Manager contract has its own manifest and cohort. The established
 Course/Finance current-policy cohort remains 121 cases.
 
 ## Migration Boundary
 
-The combined development tracker now contains 313 designs and 274 implemented
+The combined development tracker now contains 314 designs and 275 implemented
 cases. Until Phase C adds a reviewed Task Manager launch adapter, the Explorer
 continues to expose its existing four-application catalogue and must not present
 Task Manager as launchable.
 
 The four remaining compatible historical cases are `tm-sem-103`, `tm-sem-104`,
-`tm-sem-105`, and `tm-sem-109`. The three other
-historical cases remain outside this migration: `tm-sem-106`
-(`illogical-focus-order`), `tm-sem-107` (`incorrect-semantic-tag`), and
-`tm-sem-108` (`missing-lang-tag`).
+`tm-sem-105`, and `tm-sem-109`. The two other
+historical cases remaining outside this migration are `tm-sem-106`
+(`illogical-focus-order`) and `tm-sem-108` (`missing-lang-tag`).

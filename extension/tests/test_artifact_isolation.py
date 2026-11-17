@@ -337,6 +337,23 @@ def test_invalid_plural_subject_metadata_is_a_provenance_failure(
 
 
 @pytest.mark.parametrize(("metadata", "expected", "error_fragment"), [
+  ({"subject_exists": True, "has_validation_target_dom_path": True,
+    "validation_target_dom_path": "document>html[0]",
+    "has_validation_targets": False, "has_validation_target": False},
+   ("document>html[0]",), None),
+  ({"subject_exists": True, "has_validation_target_dom_path": True,
+    "validation_target_dom_path": "", "has_validation_targets": False,
+    "has_validation_target": False},
+   (), "nonempty string"),
+  ({"subject_exists": True, "has_validation_target_dom_path": True,
+    "validation_target_dom_path": " html[0]", "has_validation_targets": False,
+    "has_validation_target": False},
+   (), "canonical document path"),
+  ({"subject_exists": True, "has_validation_target_dom_path": True,
+    "validation_target_dom_path": "document>html[0]",
+    "has_validation_targets": False, "has_validation_target": True,
+    "validation_target": "document-root"},
+   (), "cannot both"),
   ({"subject_exists": True, "has_validation_targets": True,
     "validation_targets": ["panel", "trigger"], "has_validation_target": False},
    ("panel", "trigger"), None),
@@ -367,6 +384,20 @@ def test_subject_target_metadata_resolution_is_strict(
     assert error is None
   else:
     assert error_fragment in error
+
+
+def test_natural_dom_path_scope_does_not_authorize_its_descendants() -> None:
+  clean = "<html lang='en'><body><p>Clean</p></body></html>"
+  seeded = "<html lang='fr'><body><p>Seeded</p></body></html>"
+
+  differences, scopes, errors = artifact_isolation.compare_dom(clean, seeded)
+
+  assert errors == []
+  root_path = "document>html[0]"
+  paragraph_path = "document>html[0]>body[0]>p[0]>#text[0]"
+  assert root_path in scopes[root_path]
+  assert root_path not in scopes[paragraph_path]
+  assert {item.path for item in differences} == {root_path, paragraph_path}
 
 
 @pytest.mark.parametrize("mismatch", ["profile", "seed", "effect", "subject"])

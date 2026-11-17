@@ -11,6 +11,12 @@ import {
 
 export const TASK_MANAGER_EFFECTS = Object.freeze([
   Object.freeze({
+    seedId: TASK_MANAGER_BENCHMARK_SEEDS.allRouteDocumentLangFr,
+    subjectId: TASK_MANAGER_SUBJECTS.document.id,
+    property: "lang",
+    value: "fr",
+  }),
+  Object.freeze({
     seedId: TASK_MANAGER_BENCHMARK_SEEDS.createDialogSaveNameDelete,
     subjectId: TASK_MANAGER_SUBJECTS.createDialog.saveButton.id,
     property: "accessibleName",

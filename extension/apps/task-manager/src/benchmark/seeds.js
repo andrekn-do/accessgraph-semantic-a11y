@@ -2,6 +2,7 @@ export const TASK_MANAGER_BENCHMARK_SEEDS = Object.freeze({
   createDialogSaveNameDelete: "tm-sem-101",
   activeFilterNameCompleted: "tm-sem-102",
   completedEmptyIllustrationAltActive: "tm-sem-010",
+  allRouteDocumentLangFr: "tm-sem-107",
 });
 
 export const TASK_MANAGER_BENCHMARK_SEED_IDS = Object.freeze(
@@ -15,6 +16,8 @@ const HISTORICAL_SEED_ALIASES = Object.freeze({
     TASK_MANAGER_BENCHMARK_SEEDS.activeFilterNameCompleted,
   "tm-sem-010-completed-empty-illustration-alt-calendar":
     TASK_MANAGER_BENCHMARK_SEEDS.completedEmptyIllustrationAltActive,
+  "tm-sem-107-all-route-document-lang-fr":
+    TASK_MANAGER_BENCHMARK_SEEDS.allRouteDocumentLangFr,
 });
 
 export function selectTaskManagerBenchmarkSeedIds(activeSeedIds) {

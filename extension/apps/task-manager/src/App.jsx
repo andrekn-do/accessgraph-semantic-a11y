@@ -402,19 +402,8 @@ function getFilterNavAriaLabel(activeSemanticSeeds) {
   return "Task filters";
 }
 
-function getDocumentLanguage(activeSemanticSeeds, filterId, activeDialog) {
-  if (
-    filterId === "all" &&
-    !activeDialog &&
-    hasActiveSemanticSeed(
-      activeSemanticSeeds,
-      TASK_MANAGER_SEMANTIC_VARIANTS.allRouteDocumentLangFr,
-    )
-  ) {
-    return "fr";
-  }
-
-  return "en";
+function getDocumentLanguage(filterId, activeDialog, seededLanguage) {
+  return filterId === "all" && !activeDialog ? seededLanguage : "en";
 }
 
 function isCompletedEmptyAfterArchiveDelete(tasks) {
@@ -539,9 +528,14 @@ export default function App() {
     activeDialog,
   );
   const documentLanguage = getDocumentLanguage(
-    activeSemanticSeeds,
     filterId,
     activeDialog,
+    getTaskManagerEffect(
+      resolvedBenchmarkEffects,
+      TASK_MANAGER_SUBJECTS.document.id,
+      "lang",
+      "en",
+    ),
   );
   const taskSummaryRole = getTaskSummaryRole(
     activeSemanticSeeds,

@@ -270,14 +270,14 @@ def _index_dom(html: str) -> tuple[dict[str, _Node | _Text], list[str]]:
   def visit(node: _Node, parent_key: str, inherited_scopes: tuple[str, ...], child_index: int) -> None:
     test_id = node.attrs.get("data-testid", "").strip()
     element_id = node.attrs.get("id", "").strip()
-    scopes = inherited_scopes + ((test_id,) if test_id else ())
     if test_id:
       key = f"testid:{test_id}"
     elif element_id:
       key = f"id:{element_id}"
     else:
       key = f"{parent_key}>{node.tag}[{_element_index(node)}]"
-    node.key, node.scopes = key, scopes
+    descendant_scopes = inherited_scopes + ((test_id,) if test_id else ())
+    node.key, node.scopes = key, descendant_scopes + (key,)
     node.parent_key, node.child_index = parent_key, child_index
     if key in indexed:
       errors.append(f"ambiguous DOM identity {key!r}")
@@ -285,10 +285,10 @@ def _index_dom(html: str) -> tuple[dict[str, _Node | _Text], list[str]]:
       indexed[key] = node
     for index, child in enumerate(node.children):
       if isinstance(child, _Node):
-        visit(child, key, scopes, index)
+        visit(child, key, descendant_scopes, index)
       else:
         child.key = f"{key}>#text[{index}]"
-        child.scopes = scopes
+        child.scopes = descendant_scopes
         child.parent_key, child.child_index = key, index
         indexed[child.key] = child
 
@@ -412,6 +412,10 @@ const active = effects.filter((item) => seeds.includes(item.seedId)).map((item) 
       ? Object.prototype.hasOwnProperty.call(subject, "validationTargetTestIds")
       : false,
     validation_targets: subject?.validationTargetTestIds ?? null,
+    has_validation_target_dom_path: subject
+      ? Object.prototype.hasOwnProperty.call(subject, "validationTargetDomPath")
+      : false,
+    validation_target_dom_path: subject?.validationTargetDomPath ?? null,
     test_id: subject?.testId ?? null,
   };
 });
@@ -422,6 +426,15 @@ console.log(JSON.stringify({profile: profileId, seeds, effects: active}));
 def _resolved_subject_targets(item: dict[str, Any]) -> tuple[tuple[str, ...], str | None]:
   if not item.get("subject_exists"):
     return (), None
+  if item.get("has_validation_target_dom_path"):
+    if item.get("has_validation_target") or item.get("has_validation_targets"):
+      return (), "DOM-path and test-id validation-target metadata cannot both be declared"
+    target = item.get("validation_target_dom_path")
+    if not isinstance(target, str) or not target.strip():
+      return (), "validationTargetDomPath must be a nonempty string"
+    if target != target.strip() or not target.startswith("document>"):
+      return (), "validationTargetDomPath must be a canonical document path"
+    return (target,), None
   if item.get("has_validation_targets"):
     values = item.get("validation_targets")
     if item.get("has_validation_target"):

@@ -33,10 +33,13 @@ TASK_MANAGER_TM_SEM_102_PROFILE = "task-manager-tm-sem-102"
 TASK_MANAGER_TM_SEM_102_SEED = "tm-sem-102"
 TASK_MANAGER_TM_SEM_010_PROFILE = "task-manager-tm-sem-010"
 TASK_MANAGER_TM_SEM_010_SEED = "tm-sem-010"
+TASK_MANAGER_TM_SEM_107_PROFILE = "task-manager-tm-sem-107"
+TASK_MANAGER_TM_SEM_107_SEED = "tm-sem-107"
 TASK_MANAGER_DEVELOPMENT_PROFILES = {
   TASK_MANAGER_TM_SEM_101_PROFILE: (TASK_MANAGER_TM_SEM_101_SEED,),
   TASK_MANAGER_TM_SEM_102_PROFILE: (TASK_MANAGER_TM_SEM_102_SEED,),
   TASK_MANAGER_TM_SEM_010_PROFILE: (TASK_MANAGER_TM_SEM_010_SEED,),
+  TASK_MANAGER_TM_SEM_107_PROFILE: (TASK_MANAGER_TM_SEM_107_SEED,),
 }
 ACTION_TIMEOUT_MS = 10_000
 VIEWPORT = {"width": 1280, "height": 900}
@@ -384,8 +387,16 @@ async def _assert_launch_contract(
       f"expected {expected_seed_ids!r}"
     )
 
-  if await page.locator('html[lang="en"]').count() != 1:
-    raise AssertionError("Clean Task Manager document language must remain English")
+  seeded_root_language = (
+    TASK_MANAGER_TM_SEM_107_SEED in expected_seed_ids
+    and urlsplit(page.url).path == "/tasks"
+    and await page.get_by_role("dialog").count() == 0
+  )
+  expected_language = "fr" if seeded_root_language else "en"
+  if await page.locator(f'html[lang="{expected_language}"]').count() != 1:
+    raise AssertionError(
+      f"Task Manager document language must be {expected_language!r} in this state"
+    )
   if await page.locator('[data-testid^="task-priority-icon-"]').count():
     raise AssertionError("Clean Task Manager unexpectedly rendered a seeded priority icon")
   if await page.locator('[data-testid="create-task-dialog-help"]').count():

@@ -2,7 +2,20 @@ function subject(id, testId, description, validationTarget = testId) {
   return Object.freeze({ id, testId, description, validationTargetTestId: validationTarget });
 }
 
+function documentSubject(id, description) {
+  return Object.freeze({
+    id,
+    testId: "task-manager-app",
+    description,
+    validationTargetDomPath: "document>html[0]",
+  });
+}
+
 export const TASK_MANAGER_SUBJECTS = Object.freeze({
+  document: documentSubject(
+    "taskManager.document",
+    "Task Manager document root.",
+  ),
   createDialog: Object.freeze({
     saveButton: subject(
       "taskManager.createDialog.saveButton",
@@ -27,6 +40,7 @@ export const TASK_MANAGER_SUBJECTS = Object.freeze({
 });
 
 export const TASK_MANAGER_SUBJECT_LIST = Object.freeze([
+  TASK_MANAGER_SUBJECTS.document,
   TASK_MANAGER_SUBJECTS.createDialog.saveButton,
   TASK_MANAGER_SUBJECTS.filters.activeLink,
   TASK_MANAGER_SUBJECTS.completed.emptyIllustration,
