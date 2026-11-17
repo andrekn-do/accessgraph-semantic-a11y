@@ -6,7 +6,7 @@ Design the semantic case first. Implement and validate it second. A tracker case
 
 ## Current Benchmark Status
 
-The base and extension trackers contain 310 development designs:
+The base and extension trackers contain 316 development designs:
 
 | Scope | Implemented | Planned | Blocked | Rejected | Total |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -14,7 +14,8 @@ The base and extension trackers contain 310 development designs:
 | Booking Scheduler | 42 | 9 | 0 | 0 | 51 |
 | Course Portal | 68 | 8 | 0 | 0 | 76 |
 | Finance Portal | 53 | 15 | 0 | 0 | 68 |
-| **Current development corpus** | **271** | **34** | **3** | **2** | **310** |
+| Task Manager | 6 | 0 | 0 | 0 | 6 |
+| **Current development corpus** | **277** | **34** | **3** | **2** | **316** |
 
 The 39 non-implemented designs remain in their trackers for traceability. This
 development inventory is distinct from accepted dataset membership.
@@ -191,12 +192,12 @@ Start the local AccessGraph Benchmark SPA Explorer from the repository root:
 python scripts\benchmarks\serve_benchmark_explorer.py
 ```
 
-The Benchmark SPA Explorer opens the 310-row development catalogue and can
-launch 271 implemented cases: 108 Checkout, 42 Booking Scheduler, 68 Course
-Portal, and 53 Finance Portal variants. Two executable historical Checkout
-pilot configurations remain outside the catalogue. The submitted-thesis Task
-Manager cases remain frozen historical evaluation data and are not launchable
-from this repository.
+The Benchmark SPA Explorer opens the 316-row development catalogue and can
+launch 277 implemented cases: 108 Checkout, 42 Booking Scheduler, 68 Course
+Portal, 53 Finance Portal, and 6 Task Manager variants. Two executable
+historical Checkout pilot configurations remain outside the catalogue. The
+submitted-thesis evaluation remains frozen separately from the six migrated
+Task Manager development profiles.
 
 Select a case, choose **Seeded** or **Clean**, and then choose **Open
 Variant**. The case detail shows the registered initial route, canonical state
@@ -205,8 +206,9 @@ still require that visible action after the state is prepared. Choose **Stop**
 to close the active browser and SPA process. Opening another case or mode first
 stops the current session so its profile and process cannot leak into the
 replacement. Press Ctrl+C in the terminal running the Explorer server to stop
-the Explorer itself. Course and Finance require their locked npm dependencies;
-all applications require Playwright Chromium.
+the Explorer itself. Course, Finance, and Task Manager require their locked npm
+dependencies; all applications require Playwright Chromium. Task Manager clean
+mode uses its explicit null profile and activates no semantic seeds.
 
 The Benchmark SPA Explorer is for manual review only. It does not capture states, generate candidates, run seeded recovery, call an LLM, edit tracker rows, or approve dataset membership. Use Checkout `validate_batch.py` for Checkout deterministic validation; Booking cases are exercised by the Booking runner and focused integration tests.
 

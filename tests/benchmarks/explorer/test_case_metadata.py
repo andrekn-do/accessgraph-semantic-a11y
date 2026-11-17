@@ -41,6 +41,7 @@ def test_resolve_course_case_uses_extension_registry_and_canonical_state():
   assert benchmark_case.app == "course-portal"
   assert benchmark_case.executable_profile == "course-portal-cp-sem-001"
   assert benchmark_case.clean_profile == "course-portal-clean"
+  assert benchmark_case.clean_profile_configured is True
   assert benchmark_case.initial_route == "/course/data-analysis/lesson-1"
   assert benchmark_case.canonical_state_id == "CP-S004"
   assert benchmark_case.is_launchable
@@ -52,6 +53,7 @@ def test_resolve_finance_case_preserves_page_two_canonical_state():
   assert benchmark_case.app == "finance-portal"
   assert benchmark_case.executable_profile == "finance-portal-fp-sem-048"
   assert benchmark_case.clean_profile == "finance-portal-clean"
+  assert benchmark_case.clean_profile_configured is True
   assert benchmark_case.initial_route == "/transactions"
   assert benchmark_case.canonical_state_id == "FP-S010"
   assert benchmark_case.is_launchable
@@ -126,6 +128,7 @@ def test_current_tracker_catalogue_matches_registry_and_explorer_capabilities():
       "booking-scheduler": 42,
       "course-portal": 68,
       "finance-portal": 53,
+      "task-manager": 6,
     }
   )
   assert Counter(case.status for case in cases.values()) == Counter({
@@ -141,7 +144,7 @@ def test_current_tracker_catalogue_matches_registry_and_explorer_capabilities():
   }
 
 
-def test_task_manager_cases_are_configured_but_not_explorer_launchable():
+def test_task_manager_cases_are_configured_and_explorer_launchable():
   expected = {
     "tm-sem-101": ("task-manager-tm-sem-101", "/tasks", "TM-S4"),
     "tm-sem-102": (
@@ -172,10 +175,11 @@ def test_task_manager_cases_are_configured_but_not_explorer_launchable():
     assert benchmark_case.expected_routes == (route,)
     assert benchmark_case.expected_state_ids == (state_id,)
     assert benchmark_case.clean_profile is None
-    assert benchmark_case.app not in server.SUPPORTED_EXPLORER_APPS
+    assert benchmark_case.clean_profile_configured is True
+    assert benchmark_case.app in server.SUPPORTED_EXPLORER_APPS
     assert launchability == {
-      "launchable": False,
-      "launch_error": "Explorer launcher not available for this app yet.",
+      "launchable": True,
+      "launch_error": None,
       "config_error": False,
     }
 

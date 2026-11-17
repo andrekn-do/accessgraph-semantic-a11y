@@ -277,6 +277,7 @@ def _benchmark_case_payload(
     payload["profile"] = benchmark_case.executable_profile
     payload["seeded_profile"] = benchmark_case.executable_profile
     payload["clean_profile"] = benchmark_case.clean_profile
+    payload["clean_profile_configured"] = benchmark_case.clean_profile_configured
     payload["launch_modes"] = sorted(LAUNCH_MODES)
   return payload
 
@@ -302,6 +303,7 @@ def _configuration_error_payload(
     payload["profile"] = None
     payload["seeded_profile"] = None
     payload["clean_profile"] = None
+    payload["clean_profile_configured"] = False
     payload["launch_modes"] = sorted(LAUNCH_MODES)
   return payload
 
@@ -320,7 +322,7 @@ def _launchability_payload(benchmark_case: BenchmarkCase) -> dict[str, Any]:
     launch_error = "Configuration error: executable registry configuration is missing."
   elif benchmark_case.app not in SUPPORTED_EXPLORER_APPS:
     launch_error = "Explorer launcher not available for this app yet."
-  elif benchmark_case.clean_profile is None:
+  elif not benchmark_case.clean_profile_configured:
     config_error = True
     launch_error = "Configuration error: clean application profile is missing."
   else:

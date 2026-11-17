@@ -187,7 +187,12 @@ function renderDetail() {
     ["Evidence state", item.evidence_state],
     ["Pattern", item.pattern],
     ["Seeded profile", item.seeded_profile || "(none)"],
-    ["Clean profile", item.clean_profile || "(none)"],
+    [
+      "Clean profile",
+      item.clean_profile_configured && item.clean_profile == null
+        ? "(null / no seeds)"
+        : item.clean_profile || "(none)",
+    ],
     ["Initial route", item.initial_route || "(not registered)"],
     ["Canonical state", item.canonical_state_id || "(route-defined)"],
     ["Baseline", item.baseline],
@@ -273,8 +278,12 @@ async function refreshSession() {
 function updateSessionStatus() {
   const session = state.session || { state: "idle" };
   if (session.state === "running") {
+    const profile =
+      session.mode === "clean" && session.profile == null
+        ? "null / no seeds"
+        : session.profile;
     elements.sessionStatus.textContent =
-      `Session: running ${session.case_id} (${session.mode}, ${session.profile})`;
+      `Session: running ${session.case_id} (${session.mode}, ${profile})`;
   } else if (session.state === "starting") {
     elements.sessionStatus.textContent = `Session: starting ${session.case_id}`;
   } else if (session.state === "cleanup_pending") {

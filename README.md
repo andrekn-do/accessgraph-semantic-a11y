@@ -19,8 +19,8 @@ See [Project context](docs/architecture/accessgraph-project-context.md) and [Ful
 
 The repository has two authoritative trackers: `benchmarks/case-tracker.csv` for
 Checkout and Booking Scheduler, and
-`extension/benchmarks/case-tracker-extension.csv` for Course Portal and Finance
-Portal. Together they contain:
+`extension/benchmarks/case-tracker-extension.csv` for Course Portal, Finance
+Portal, and Task Manager. Together they contain:
 
 | Scope | Implemented | Planned | Blocked | Rejected | Total |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -28,7 +28,8 @@ Portal. Together they contain:
 | Booking Scheduler | 42 | 9 | 0 | 0 | 51 |
 | Course Portal | 68 | 8 | 0 | 0 | 76 |
 | Finance Portal | 53 | 15 | 0 | 0 | 68 |
-| **Current development corpus** | **271** | **34** | **3** | **2** | **310** |
+| Task Manager | 6 | 0 | 0 | 0 | 6 |
+| **Current development corpus** | **277** | **34** | **3** | **2** | **316** |
 
 Planned, blocked, and rejected rows are designs, not executable cases. Two
 legacy Checkout pilot variants remain runnable fixtures outside the tracker and
@@ -37,9 +38,9 @@ are not additional implemented cases.
 The broader project therefore covers five benchmark applications: Checkout,
 Booking Scheduler, Task Manager, Course Portal, and Finance Portal. The
 submitted thesis evaluation remains a separate frozen 30-case study: 10
-Checkout, 11 Booking, and 9 Task Manager cases. Task Manager is historical and
-is not included in the 310-row development trackers or runnable from this
-checkout. Post-submission development does not rewrite the thesis results.
+Checkout, 11 Booking, and 9 Task Manager cases. Six taxonomy-compatible Task
+Manager cases have separate development profiles in the current tracker; this
+does not rewrite the submitted thesis results.
 
 ## Quick Start
 
@@ -61,6 +62,7 @@ Pop-Location
 
 npm.cmd ci --prefix extension\apps\course-portal
 npm.cmd ci --prefix extension\apps\finance-portal
+npm.cmd ci --prefix extension\apps\task-manager
 npm.cmd ci --prefix extension\tools
 ```
 
@@ -74,17 +76,14 @@ Start the local catalogue from the repository root:
 python scripts\benchmarks\serve_benchmark_explorer.py
 ```
 
-The Explorer displays all 310 development-tracker designs and can launch 271
-implemented variants across Checkout, Booking Scheduler, Course Portal, and
-Finance Portal. Select **Seeded** or **Clean**, choose **Open Variant**, and use
+The Explorer displays all 316 development-tracker designs and can launch 277
+implemented variants across Checkout, Booking Scheduler, Course Portal,
+Finance Portal, and Task Manager. Select **Seeded** or **Clean**, choose **Open Variant**, and use
 the displayed initial route, canonical state, and interaction path for manual
 review. Opening another case or mode stops the active browser and SPA before
 starting its replacement. Install each SPA's locked dependencies before its
 first launch; Playwright Chromium is also required.
 
-The broader AccessGraph project has a fifth historical application, Task
-Manager. It remains part of the frozen submitted-thesis evaluation and is not
-part of this runnable development catalogue.
 The Explorer is an inspection tool; it does not capture runs, generate
 candidates, score recovery, call a model, or approve dataset membership.
 
@@ -142,10 +141,9 @@ new output and basetemp directories when repeating the commands.
 
 ## Current Limitations
 
-- Explorer launching covers Checkout, Booking Scheduler, Course Portal, and
-  Finance Portal across the 310-design catalogue, including 271 implemented
-  cases.
-- The standalone repository does not contain the historical Task Manager SPA, so that thesis application cannot be started from this checkout.
+- Explorer launching covers Checkout, Booking Scheduler, Course Portal,
+  Finance Portal, and Task Manager across the 316-design catalogue, including
+  277 implemented cases.
 - Candidate generation is hypothesis generation, not violation confirmation.
 - Deterministic clean `0/1` and seeded `1/1` recovery validates benchmark plumbing, not LLM detection accuracy or general precision/recall.
 - Historical model smoke summaries do not include all original run artifacts and are not independently reproducible experiments.

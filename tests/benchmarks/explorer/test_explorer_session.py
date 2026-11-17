@@ -28,6 +28,7 @@ from scripts.benchmarks.explorer.session import (
   LaunchError,
   profile_for_mode,
   SessionStatus,
+  task_manager_target_state,
   UnsupportedAppError,
 )
 
@@ -108,6 +109,43 @@ def test_session_replaces_clean_mode_with_seeded_mode():
   assert seeded.mode == "seeded"
   assert opened_profiles == ["course-portal-clean", "course-portal-cp-sem-001"]
   assert session.shutdown().state == "idle"
+
+
+def test_session_replaces_task_manager_clean_seeded_clean_and_other_app():
+  opened: list[tuple[str, str | None]] = []
+  stopped: list[tuple[str, str | None]] = []
+
+  async def mode_runner(
+    benchmark_case, profile, skip_build, headless, stop_event, on_ready, logger
+  ):
+    item = (benchmark_case.app, profile)
+    opened.append(item)
+    try:
+      await _fake_runner(
+        benchmark_case, profile, skip_build, headless, stop_event, on_ready, logger
+      )
+    finally:
+      stopped.append(item)
+
+  session = BenchmarkExplorerSession(skip_build=True, variant_runner=mode_runner)
+  task_case = resolve_case("tm-sem-101")
+
+  assert session.open_case(task_case, mode="clean").profile is None
+  assert session.open_case(task_case, mode="seeded").profile == (
+    "task-manager-tm-sem-101"
+  )
+  assert session.open_case(task_case, mode="clean").profile is None
+  assert session.open_case(resolve_case("cp-sem-001")).case_id == "cp-sem-001"
+
+  assert opened == [
+    ("task-manager", None),
+    ("task-manager", "task-manager-tm-sem-101"),
+    ("task-manager", None),
+    ("course-portal", "course-portal-cp-sem-001"),
+  ]
+  assert stopped == opened[:3]
+  assert session.shutdown().state == "idle"
+  assert stopped == opened
 
 
 def test_concurrent_open_requests_never_overlap_active_runners():
@@ -192,7 +230,7 @@ def test_concurrent_stop_waits_for_in_progress_replacement():
   assert active_runners == 0
 
 
-def test_session_dispatches_checkout_and_booking_cases_to_app_runners():
+def test_session_dispatches_all_supported_apps_to_app_runners():
   opened_apps: list[str] = []
 
   async def app_runner(
@@ -210,22 +248,25 @@ def test_session_dispatches_checkout_and_booking_cases_to_app_runners():
       "booking-scheduler": app_runner,
       "course-portal": app_runner,
       "finance-portal": app_runner,
+      "task-manager": app_runner,
     },
   )
 
   session.open_case(resolve_case("co-sem-052"))
   session.open_case(resolve_case("bs-sem-155"))
   session.open_case(resolve_case("cp-sem-001"))
-  status = session.open_case(resolve_case("fp-sem-001"))
+  session.open_case(resolve_case("fp-sem-001"))
+  status = session.open_case(resolve_case("tm-sem-101"))
 
   assert opened_apps == [
     "checkout",
     "booking-scheduler",
     "course-portal",
     "finance-portal",
+    "task-manager",
   ]
-  assert status.case_id == "fp-sem-001"
-  assert status.profile == "finance-portal-fp-sem-001"
+  assert status.case_id == "tm-sem-101"
+  assert status.profile == "task-manager-tm-sem-101"
   assert session.shutdown().state == "idle"
 
 
@@ -319,6 +360,26 @@ def test_all_implemented_finance_cases_have_supported_canonical_states():
   assert finance_target_state(resolve_case("fp-sem-048")) == "transactions-page-2"
 
 
+def test_all_task_manager_cases_resolve_canonical_state_not_route_alone():
+  expected = {
+    "tm-sem-101": "create-validation",
+    "tm-sem-102": "active-before-completion",
+    "tm-sem-010": "completed-empty",
+    "tm-sem-107": "create-success",
+    "tm-sem-109": "active-before-completion",
+    "tm-sem-103": "create-success",
+  }
+
+  assert {
+    case_id: task_manager_target_state(resolve_case(case_id))
+    for case_id in expected
+  } == expected
+  assert task_manager_target_state(replace(
+    resolve_case("tm-sem-102"),
+    expected_state_ids=("TM-S10",),
+  )) == "active-after-completion"
+
+
 def test_course_state_resolution_rejects_conflicting_canonical_state():
   benchmark_case = replace(
     resolve_case("cp-sem-001"),
@@ -344,12 +405,28 @@ def test_finance_state_resolution_rejects_missing_or_conflicting_identity(
 
 
 @pytest.mark.parametrize(
+  "benchmark_case",
+  [
+    replace(resolve_case("tm-sem-101"), expected_state_ids=()),
+    replace(resolve_case("tm-sem-101"), expected_state_ids=("TM-S999",)),
+    replace(resolve_case("tm-sem-101"), expected_routes=("/tasks/active",)),
+  ],
+)
+def test_task_manager_state_resolution_rejects_missing_or_conflicting_identity(
+  benchmark_case,
+):
+  with pytest.raises(CaseConfigurationError):
+    task_manager_target_state(benchmark_case)
+
+
+@pytest.mark.parametrize(
   ("case_id", "clean_profile"),
   [
     ("co-sem-052", "checkout-clean-v1"),
     ("bs-sem-155", "booking-clean"),
     ("cp-sem-001", "course-portal-clean"),
     ("fp-sem-001", "finance-portal-clean"),
+    ("tm-sem-101", None),
   ],
 )
 def test_profile_mode_resolves_authoritative_profiles(case_id, clean_profile):
@@ -359,9 +436,32 @@ def test_profile_mode_resolves_authoritative_profiles(case_id, clean_profile):
   assert profile_for_mode(benchmark_case, "clean") == clean_profile
 
 
+def test_missing_clean_profile_configuration_is_rejected():
+  benchmark_case = replace(
+    resolve_case("tm-sem-101"),
+    clean_profile_configured=False,
+  )
+
+  with pytest.raises(CaseConfigurationError, match="no clean benchmark profile"):
+    profile_for_mode(benchmark_case, "clean")
+
+
 def test_invalid_launch_mode_is_rejected():
   with pytest.raises(InvalidLaunchModeError, match="Unsupported launch mode"):
     profile_for_mode(resolve_case("cp-sem-001"), "arbitrary-profile")
+
+
+def test_clean_null_profile_remains_explicit_in_session_payload():
+  payload = SessionStatus(
+    state="running",
+    case_id="tm-sem-101",
+    profile=None,
+    mode="clean",
+    url="http://127.0.0.1:4000/tasks",
+  ).to_dict()
+
+  assert "profile" in payload
+  assert payload["profile"] is None
 
 
 def test_session_rejects_planned_case(planned_benchmark_case):
@@ -373,9 +473,9 @@ def test_session_rejects_planned_case(planned_benchmark_case):
 
 def test_session_rejects_unsupported_app():
   benchmark_case = BenchmarkCase(
-    case_id="tm-sem-001",
+    case_id="unsupported-sem-001",
     violation_type="link-text-mismatch",
-    app="task-manager",
+    app="unsupported-spa",
     status="implemented",
     short_description="Booking fixture",
     pattern="fixture",
@@ -387,11 +487,13 @@ def test_session_rejects_unsupported_app():
     evidence_state="initial",
     notes="",
     executable_configuration=ExecutableConfiguration(
-      configuration_id="task-manager-tm-sem-001",
-      app="task-manager",
-      seed_ids=("tm-sem-001",),
+      configuration_id="unsupported-sem-001",
+      app="unsupported-spa",
+      seed_ids=("unsupported-sem-001",),
       status="implemented",
     ),
+    clean_profile="unsupported-clean",
+    clean_profile_configured=True,
   )
   session = BenchmarkExplorerSession(skip_build=True, variant_runner=_fake_runner)
 

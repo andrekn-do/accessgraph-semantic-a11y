@@ -45,6 +45,28 @@ def test_extension_spa_launches_and_stops(
   _assert_server_stopped(status.url)
 
 
+def test_task_manager_seeded_and_null_clean_profiles_launch_same_state():
+  session = BenchmarkExplorerSession(skip_build=True, headless=True)
+  benchmark_case = resolve_case("tm-sem-101")
+
+  seeded = session.open_case(benchmark_case, mode="seeded")
+  assert seeded.state == "running"
+  assert seeded.profile == "task-manager-tm-sem-101"
+  assert seeded.mode == "seeded"
+  assert seeded.url is not None and seeded.url.endswith("/tasks")
+
+  clean = session.open_case(benchmark_case, mode="clean")
+  try:
+    assert clean.state == "running"
+    assert clean.profile is None
+    assert clean.mode == "clean"
+    assert clean.url is not None and clean.url.endswith("/tasks")
+  finally:
+    session.stop()
+
+  _assert_server_stopped(clean.url)
+
+
 def test_startup_timeout_retains_finance_spa_ownership_until_cleanup():
   spa_started = threading.Event()
   spa_url: list[str] = []

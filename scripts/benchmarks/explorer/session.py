@@ -20,6 +20,11 @@ from extension.scripts.finance_portal.runner import (
   open_finance_run,
 )
 from extension.scripts.finance_portal.spa_process import open_finance_spa
+from extension.scripts.task_manager.runner import (
+  STATE_DEFINITIONS as TASK_MANAGER_STATE_DEFINITIONS,
+  open_task_manager_run,
+)
+from extension.scripts.task_manager.spa_process import open_task_manager_spa
 from scripts.benchmarks.case_metadata import BenchmarkCase, CaseConfigurationError
 from scripts.benchmarks.booking.runner import open_booking_run
 from scripts.benchmarks.booking.spa_process import open_booking_spa
@@ -40,11 +45,13 @@ CHECKOUT_APP = "checkout"
 BOOKING_APP = "booking-scheduler"
 COURSE_APP = "course-portal"
 FINANCE_APP = "finance-portal"
+TASK_MANAGER_APP = "task-manager"
 SUPPORTED_EXPLORER_APPS = frozenset({
   CHECKOUT_APP,
   BOOKING_APP,
   COURSE_APP,
   FINANCE_APP,
+  TASK_MANAGER_APP,
 })
 LAUNCH_MODES = frozenset({"seeded", "clean"})
 DEFAULT_LAUNCH_MODE = "seeded"
@@ -83,12 +90,16 @@ FINANCE_TARGET_ROUTES = {
   "help": "/help",
   "not-found": "/no-such-page",
 }
+TASK_MANAGER_STATE_ID_TO_TARGET = {
+  state.benchmark_state_id: target_state
+  for target_state, state in TASK_MANAGER_STATE_DEFINITIONS.items()
+}
 
 SessionLogger = Callable[[str], None]
 VariantRunner = Callable[
   [
     BenchmarkCase,
-    str,
+    str | None,
     bool,
     bool,
     threading.Event,
@@ -129,6 +140,10 @@ def profile_for_mode(
       f"Unsupported launch mode {mode!r}; expected one of: {supported}."
     )
   if mode == "clean":
+    if not benchmark_case.clean_profile_configured:
+      raise CaseConfigurationError(
+        f"Case {benchmark_case.case_id} has no clean benchmark profile configuration."
+      )
     return benchmark_case.clean_profile
   return benchmark_case.executable_profile
 
@@ -147,7 +162,7 @@ class SessionStatus:
     data: dict[str, str | None] = {"state": self.state}
     for key in ("case_id", "profile", "mode", "url", "support_url", "message"):
       value = getattr(self, key)
-      if value is not None:
+      if value is not None or (key == "profile" and self.mode is not None):
         data[key] = value
     return data
 
@@ -155,7 +170,7 @@ class SessionStatus:
 @dataclass
 class _ActiveSession:
   case_id: str
-  profile: str
+  profile: str | None
   mode: str
   stop_event: threading.Event
   ready_event: threading.Event
@@ -194,6 +209,7 @@ class BenchmarkExplorerSession:
           BOOKING_APP: run_booking_variant,
           COURSE_APP: run_course_variant,
           FINANCE_APP: run_finance_variant,
+          TASK_MANAGER_APP: run_task_manager_variant,
         }
       )
     self._lifecycle_lock = threading.RLock()
@@ -230,7 +246,7 @@ class BenchmarkExplorerSession:
         f"Explorer launcher is not available for app {benchmark_case.app!r} yet."
       )
     profile = profile_for_mode(benchmark_case, mode)
-    if profile is None:
+    if mode == "seeded" and profile is None:
       raise CaseConfigurationError(
         f"Case {benchmark_case.case_id} has no {mode} benchmark profile."
       )
@@ -496,6 +512,27 @@ def finance_target_state(benchmark_case: BenchmarkCase) -> str:
   return target_state
 
 
+def task_manager_target_state(benchmark_case: BenchmarkCase) -> str:
+  if len(benchmark_case.expected_state_ids) != 1:
+    raise CaseConfigurationError(
+      f"Task Manager case {benchmark_case.case_id} must declare exactly one "
+      "canonical benchmark state."
+    )
+  state_id = benchmark_case.expected_state_ids[0]
+  target_state = TASK_MANAGER_STATE_ID_TO_TARGET.get(state_id)
+  if target_state is None:
+    raise CaseConfigurationError(
+      f"Task Manager case {benchmark_case.case_id} uses unsupported state {state_id!r}."
+    )
+  expected_route = TASK_MANAGER_STATE_DEFINITIONS[target_state].route
+  if benchmark_case.expected_routes != (expected_route,):
+    raise CaseConfigurationError(
+      f"Task Manager case {benchmark_case.case_id} state {state_id!r} conflicts "
+      f"with route metadata {benchmark_case.expected_routes!r}."
+    )
+  return target_state
+
+
 async def run_booking_variant(
   benchmark_case: BenchmarkCase,
   profile: str,
@@ -601,6 +638,44 @@ async def run_finance_variant(
             case_id=benchmark_case.case_id,
             profile=profile,
             url=finance_run.page.url,
+          )
+        )
+        while not stop_event.is_set():
+          await asyncio.sleep(0.25)
+    finally:
+      await _close_browser(browser, logger)
+      if playwright is not None:
+        await playwright.stop()
+
+
+async def run_task_manager_variant(
+  benchmark_case: BenchmarkCase,
+  profile: str | None,
+  skip_build: bool,
+  headless: bool,
+  stop_event: threading.Event,
+  on_ready: Callable[[SessionStatus], None],
+  logger: SessionLogger,
+) -> None:
+  target_state = task_manager_target_state(benchmark_case)
+  playwright = None
+  browser = None
+  with open_task_manager_spa(build=not skip_build) as spa:
+    try:
+      playwright = await async_playwright().start()
+      browser = await playwright.chromium.launch(headless=headless)
+      async with open_task_manager_run(
+        browser,
+        base_url=spa.base_url,
+        profile=profile,
+        target_state=target_state,
+      ) as task_manager_run:
+        on_ready(
+          SessionStatus(
+            state="running",
+            case_id=benchmark_case.case_id,
+            profile=profile,
+            url=task_manager_run.page.url,
           )
         )
         while not stop_event.is_set():

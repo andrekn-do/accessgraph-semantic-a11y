@@ -37,11 +37,12 @@ APP_REGISTRY_PATHS = {
   "finance-portal": FINANCE_REGISTRY,
   "task-manager": TASK_MANAGER_REGISTRY,
 }
-APP_CLEAN_PROFILES = {
+APP_CLEAN_PROFILES: dict[str, str | None] = {
   "checkout": "checkout-clean-v1",
   "booking-scheduler": "booking-clean",
   "course-portal": "course-portal-clean",
   "finance-portal": "finance-portal-clean",
+  "task-manager": None,
 }
 
 LAUNCHABLE_STATUSES = frozenset({"implemented", "accepted"})
@@ -112,6 +113,7 @@ class BenchmarkCase:
   notes: str
   executable_configuration: ExecutableConfiguration | None = None
   clean_profile: str | None = None
+  clean_profile_configured: bool = False
   expected_routes: tuple[str, ...] = ()
   expected_state_ids: tuple[str, ...] = ()
 
@@ -220,6 +222,7 @@ def _build_benchmark_case(
     notes=row["notes"],
     executable_configuration=executable_configuration,
     clean_profile=APP_CLEAN_PROFILES.get(row["app"]),
+    clean_profile_configured=row["app"] in APP_CLEAN_PROFILES,
     expected_routes=expected_state.routes,
     expected_state_ids=expected_state.canonical_state_ids,
   )

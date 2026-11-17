@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import threading
+from dataclasses import replace
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
@@ -115,30 +116,14 @@ def test_cases_api_returns_catalogue(explorer_server, planned_benchmark_case):
   assert len(cases) == 317
   co_sem_052 = single(case for case in cases if case["case_id"] == "co-sem-052")
   assert co_sem_052["launchable"] is True
-  tm_sem_101 = single(case for case in cases if case["case_id"] == "tm-sem-101")
-  assert tm_sem_101["launchable"] is False
-  assert tm_sem_101["config_error"] is False
-  assert tm_sem_101["launch_error"] == "Explorer launcher not available for this app yet."
-  tm_sem_102 = single(case for case in cases if case["case_id"] == "tm-sem-102")
-  assert tm_sem_102["launchable"] is False
-  assert tm_sem_102["config_error"] is False
-  assert tm_sem_102["launch_error"] == "Explorer launcher not available for this app yet."
-  tm_sem_010 = single(case for case in cases if case["case_id"] == "tm-sem-010")
-  assert tm_sem_010["launchable"] is False
-  assert tm_sem_010["config_error"] is False
-  assert tm_sem_010["launch_error"] == "Explorer launcher not available for this app yet."
-  tm_sem_107 = single(case for case in cases if case["case_id"] == "tm-sem-107")
-  assert tm_sem_107["launchable"] is False
-  assert tm_sem_107["config_error"] is False
-  assert tm_sem_107["launch_error"] == "Explorer launcher not available for this app yet."
-  tm_sem_109 = single(case for case in cases if case["case_id"] == "tm-sem-109")
-  assert tm_sem_109["launchable"] is False
-  assert tm_sem_109["config_error"] is False
-  assert tm_sem_109["launch_error"] == "Explorer launcher not available for this app yet."
-  tm_sem_103 = single(case for case in cases if case["case_id"] == "tm-sem-103")
-  assert tm_sem_103["launchable"] is False
-  assert tm_sem_103["config_error"] is False
-  assert tm_sem_103["launch_error"] == "Explorer launcher not available for this app yet."
+  for case_id in (
+    "tm-sem-101", "tm-sem-102", "tm-sem-010",
+    "tm-sem-107", "tm-sem-109", "tm-sem-103",
+  ):
+    task_manager_case = single(case for case in cases if case["case_id"] == case_id)
+    assert task_manager_case["launchable"] is True
+    assert task_manager_case["config_error"] is False
+    assert task_manager_case["launch_error"] is None
   planned_case_id = planned_benchmark_case.case_id
   planned_case = single(case for case in cases if case["case_id"] == planned_case_id)
   assert planned_case["launchable"] is False
@@ -191,6 +176,19 @@ def test_extension_case_detail_is_launchable(
   assert detail["app"] == app
   assert detail["initial_route"] == route
   assert detail["canonical_state_id"] == state_id
+  assert detail["launchable"] is True
+
+
+def test_task_manager_detail_preserves_configured_null_clean_profile(explorer_server):
+  base_url, _ = explorer_server
+
+  status, data = request_json(f"{base_url}/api/cases/tm-sem-101")
+
+  assert status == 200
+  detail = data["case"]
+  assert detail["app"] == "task-manager"
+  assert detail["clean_profile"] is None
+  assert detail["clean_profile_configured"] is True
   assert detail["launchable"] is True
 
 
@@ -300,7 +298,7 @@ def test_static_files_are_served(explorer_server):
 
   assert index_status == 200
   assert "AccessGraph Benchmark SPA Explorer" in index_html
-  assert "Checkout, Booking, Course, or Finance variants" in index_html
+  assert "Checkout, Booking, Course, Finance, or Task Manager variants" in index_html
   assert 'name="launch-mode" value="seeded"' in index_html
   assert 'name="launch-mode" value="clean"' in index_html
   assert 'id="filter-app"' in index_html
@@ -308,6 +306,7 @@ def test_static_files_are_served(explorer_server):
   assert js_status == 200
   assert "/api/cases" in app_js
   assert "mode: state.launchMode" in app_js
+  assert "null / no seeds" in app_js
   assert 'session.state === "cleanup_pending"' in app_js
 
 
@@ -346,9 +345,9 @@ def test_configuration_error_payload(monkeypatch):
 
 def test_unsupported_app_payload_is_not_launchable():
   benchmark_case = BenchmarkCase(
-    case_id="tm-sem-001",
+    case_id="unsupported-sem-001",
     violation_type="link-text-mismatch",
-    app="task-manager",
+    app="unsupported-spa",
     status="implemented",
     short_description="Booking fixture",
     pattern="fixture",
@@ -360,17 +359,34 @@ def test_unsupported_app_payload_is_not_launchable():
     evidence_state="initial",
     notes="",
     executable_configuration=ExecutableConfiguration(
-      configuration_id="task-manager-tm-sem-001",
-      app="task-manager",
-      seed_ids=("tm-sem-001",),
+      configuration_id="unsupported-sem-001",
+      app="unsupported-spa",
+      seed_ids=("unsupported-sem-001",),
       status="implemented",
     ),
+    clean_profile="unsupported-clean",
+    clean_profile_configured=True,
   )
 
   payload = server._launchability_payload(benchmark_case)
 
   assert payload["launchable"] is False
   assert payload["launch_error"] == "Explorer launcher not available for this app yet."
+
+
+def test_missing_clean_profile_configuration_is_not_launchable():
+  benchmark_case = replace(
+    server.resolve_case("tm-sem-101"),
+    clean_profile_configured=False,
+  )
+
+  payload = server._launchability_payload(benchmark_case)
+
+  assert payload == {
+    "launchable": False,
+    "launch_error": "Configuration error: clean application profile is missing.",
+    "config_error": True,
+  }
 
 
 def request_json(url, *, method="GET", body=None):
