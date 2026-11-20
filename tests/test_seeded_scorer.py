@@ -1914,6 +1914,58 @@ def test_widget_tab_swap_recovery_requires_both_reciprocal_labels(tmp_path):
   } == {"cand_desk_tab", "cand_office_tab"}
 
 
+def test_widget_controlled_content_recovery_requires_mismatch_in_target_panel(
+  tmp_path,
+):
+  scenarios = {
+    "clean": {
+      "controlled_text": (
+        "Lighting and cable tools for a tidy workspace. "
+        "Desk lamp Cable organizer"
+      ),
+      "unrelated_office_text": False,
+      "expected_recovered": 0,
+    },
+    "seeded": {
+      "controlled_text": (
+        "Everyday supplies for notes and planning. Notebook set"
+      ),
+      "unrelated_office_text": False,
+      "expected_recovered": 1,
+    },
+    "office_content_elsewhere": {
+      "controlled_text": (
+        "Lighting and cable tools for a tidy workspace. "
+        "Desk lamp Cable organizer"
+      ),
+      "unrelated_office_text": True,
+      "expected_recovered": 0,
+    },
+  }
+
+  for name, scenario in scenarios.items():
+    result = _score_widget_controlled_content(
+      tmp_path / name,
+      controlled_text=scenario["controlled_text"],
+      unrelated_office_text=scenario["unrelated_office_text"],
+      score_run_id=f"score_widget_controlled_content_{name}",
+    )
+
+    assert result.summary["counts"]["expected_seeds"] == 1
+    assert result.summary["counts"]["recovered_seeds"] == scenario[
+      "expected_recovered"
+    ]
+    seed_result = result.summary["results"][0]
+    assert len(seed_result["matched_candidates"]) == scenario[
+      "expected_recovered"
+    ]
+    if scenario["expected_recovered"]:
+      assert seed_result["status"] == "recovered_to_candidate"
+      assert seed_result["matched_candidates"][0]["candidate_id"] == (
+        "cand_desk_tab"
+      )
+
+
 def test_widget_tablist_name_recovery_rejects_clean_group_name(tmp_path):
   result = _score_widget_tablist_name(
     tmp_path,
@@ -4368,6 +4420,69 @@ def _score_widget_tab_swap(
       score_run_id=score_run_id,
     ),
     generated_at=datetime(2026, 5, 20, tzinfo=timezone.utc),
+  )
+
+
+def _score_widget_controlled_content(
+  tmp_path: Path,
+  *,
+  controlled_text: str,
+  unrelated_office_text: bool,
+  score_run_id: str,
+):
+  run_dir = _write_widget_tab_swap_run(
+    tmp_path,
+    desk_label="Desk accessories",
+    office_label="Office supplies",
+  )
+  office_text = "Everyday supplies for notes and planning. Notebook set"
+  desk_tab = _widget_tab_element(
+    element_id="e_desk_tab",
+    test_id="product-category-tab-desk-accessories",
+    label="Desk accessories",
+    controls="desk-accessories-panel",
+    selected="true",
+  )
+  candidate = _widget_tab_candidate("cand_desk_tab", desk_tab)
+  candidate["evidence"]["supporting"] = {
+    "page": {
+      "body_text_sample": office_text if unrelated_office_text else "",
+    },
+    "widget_label_purpose_context_v1": {
+      "schema_version": "widget_label_purpose_context_v1",
+      "controlled_or_revealed_content": [
+        {
+          "relationship_type": "controls",
+          "bucket": "visual_cues",
+          "element_id": "e_desk_panel",
+          "tag": "div",
+          "role": "tabpanel",
+          "selector": "div#desk-accessories-panel",
+          "text_excerpt": controlled_text,
+          "visible": True,
+        }
+      ],
+    },
+  }
+  run_dir.joinpath("candidates", "candidates.jsonl").write_text(
+    json.dumps(candidate) + "\n",
+    encoding="utf-8",
+  )
+  registry_path = (
+    Path(__file__).resolve().parents[1]
+    / "benchmarks"
+    / "registry"
+    / "benchmark-case-registry.json"
+  )
+
+  return score_seeded_experiment(
+    SeededScorerOptions(
+      run_dir=run_dir,
+      config_id="checkout-co-sem-113",
+      registry_path=registry_path,
+      score_run_id=score_run_id,
+    ),
+    generated_at=datetime(2026, 11, 18, tzinfo=timezone.utc),
   )
 
 

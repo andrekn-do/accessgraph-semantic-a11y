@@ -1,0 +1,48 @@
+{
+  "schema_version": "artifact-contract-revision-comparison-v1",
+  "case_id": "fp-sem-044",
+  "historical_contract": "extension/artifact_validation/contracts/pilot-reviewed/fp-sem-044.json",
+  "historical_sha256": "47d3bb242e6fb69641b1463d87cf94db7571dae0cf5a4a5934b844d77cc0d19b",
+  "proposed_contract": ".validation-artifacts/drafts/fp-sem-044-revision.json",
+  "proposed_sha256": "ce9d517552cb27b1a5e27d6f064c1ff0448143909ae1589a33d6988b2b08cb04",
+  "semantic_assertion_changes": [
+    {
+      "json_path": "effects[0].value",
+      "historical": "transaction-currency",
+      "proposed": "cc-exp-year"
+    },
+    {
+      "json_path": "states[0].dom_differences[0].seeded",
+      "historical": "transaction-currency",
+      "proposed": "cc-exp-year"
+    }
+  ],
+  "review_metadata_changes": {
+    "historical_status": "reviewed",
+    "proposed_status": "review-pending",
+    "reason": "The corrected contract requires a new independent decision and cannot inherit the historical approval.",
+    "fresh_clean_run": ".validation-artifacts/fp-sem-044-revision-pytest/test_fp_sem_044_only_seeded_am0/clean",
+    "seeded_artifact_consulted_for_expectations": false
+  },
+  "unchanged_semantic_fields": [
+    "schema_version",
+    "case_id",
+    "application",
+    "profile",
+    "effects[0].seed_id",
+    "effects[0].subject_id",
+    "effects[0].property",
+    "mutation_targets",
+    "states[0].label",
+    "states[0].clean_state",
+    "states[0].seeded_state",
+    "states[0].expected_route",
+    "states[0].expected_canonical_state",
+    "states[0].dom_differences[0].path",
+    "states[0].dom_differences[0].kind",
+    "states[0].dom_differences[0].field",
+    "states[0].dom_differences[0].clean",
+    "states[0].ax_replacements",
+    "transition"
+  ]
+}

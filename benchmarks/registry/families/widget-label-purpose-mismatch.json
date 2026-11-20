@@ -343,6 +343,24 @@
         },
         "bucket": "buttons",
         "primary_evidence_key": "widget",
+        "candidate_evidence": {
+          "supporting": {
+            "widget_label_purpose_context_v1": {
+              "schema_version": "widget_label_purpose_context_v1",
+              "controlled_or_revealed_content": [
+                {
+                  "relationship_type": "controls",
+                  "bucket": "visual_cues",
+                  "tag": "div",
+                  "role": "tabpanel",
+                  "selector": "div#desk-accessories-panel",
+                  "text_excerpt": "Everyday supplies for notes and planning. Notebook set",
+                  "visible": true
+                }
+              ]
+            }
+          }
+        },
         "context": {
           "controlled_panel": "desk-accessories-panel",
           "controlled_panel_content": "Everyday supplies for notes and planning.Notebook set",

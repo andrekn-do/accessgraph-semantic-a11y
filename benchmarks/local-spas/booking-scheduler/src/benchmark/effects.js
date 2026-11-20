@@ -188,16 +188,16 @@ export const BOOKING_EFFECTS = Object.freeze([
     value: "Booking progress",
   }),
   Object.freeze({
-    seedId: BOOKING_BENCHMARK_SEEDS.emailAutocompleteTel,
+    seedId: BOOKING_BENCHMARK_SEEDS.emailAutocompleteUsername,
     subjectId: BOOKING_SUBJECTS.details.email.id,
     property: "autocomplete",
-    value: "tel",
+    value: "username",
   }),
   Object.freeze({
-    seedId: BOOKING_BENCHMARK_SEEDS.phoneAutocompleteEmail,
+    seedId: BOOKING_BENCHMARK_SEEDS.phoneAutocompleteFaxTel,
     subjectId: BOOKING_SUBJECTS.details.phone.id,
     property: "autocomplete",
-    value: "email",
+    value: "fax tel",
   }),
   Object.freeze({
     seedId: BOOKING_BENCHMARK_SEEDS.fullNameAutocompleteOrganizationTitle,

@@ -1,0 +1,102 @@
+{
+  "schema_version": "artifact-review-evidence-path-map-v1",
+  "case_id": "fp-sem-044",
+  "description": "Durable resolutions for the ignored inputs pinned by the independent revision review and activation result.",
+  "source_records": [
+    "extension/artifact_validation/fp-sem-044-contract-revision-review.json",
+    "extension/artifact_validation/fp-sem-044-contract-revision-activation-results.json"
+  ],
+  "dependency_count": 11,
+  "copied_dependency_count": 10,
+  "dependency_size_bytes": 35163,
+  "copied_evidence_size_bytes": 33274,
+  "entries": [
+    {
+      "dependency": "reviewed_proposal",
+      "original_path": ".validation-artifacts/drafts/fp-sem-044-revision.json",
+      "durable_path": "extension/artifact_validation/contracts/pilot-revision-reviewed/fp-sem-044.json",
+      "expected_sha256": "ce9d517552cb27b1a5e27d6f064c1ff0448143909ae1589a33d6988b2b08cb04",
+      "size_bytes": 1889,
+      "retention": "existing-durable-file"
+    },
+    {
+      "dependency": "review_instructions",
+      "original_path": ".validation-artifacts/drafts/fp-sem-044-revision-review.md",
+      "durable_path": "extension/artifact_validation/review-evidence/fp-sem-044/review-inputs/fp-sem-044-revision-review.md",
+      "expected_sha256": "a0ad69a92493b1356bd985b04eb4d06d42a9732cf9f4eda1dc111f0a966a6a1a",
+      "size_bytes": 3694
+    },
+    {
+      "dependency": "comparison",
+      "original_path": ".validation-artifacts/drafts/fp-sem-044-revision-comparison.json",
+      "durable_path": "extension/artifact_validation/review-evidence/fp-sem-044/review-inputs/fp-sem-044-revision-comparison.json",
+      "expected_sha256": "42c0d16ac184747758f4032da048251a45eeccd030f54fe1967f3a27e3420d3c",
+      "size_bytes": 1756
+    },
+    {
+      "dependency": "provenance",
+      "original_path": ".validation-artifacts/drafts/fp-sem-044-revision-provenance.json",
+      "durable_path": "extension/artifact_validation/review-evidence/fp-sem-044/review-inputs/fp-sem-044-revision-provenance.json",
+      "expected_sha256": "87b585ef0848da6e511214764b96e95e7e95e9b9b843f2f2993cc974a63af465",
+      "size_bytes": 5632
+    },
+    {
+      "dependency": "manifest",
+      "original_path": ".validation-artifacts/drafts/fp-sem-044-revision-manifest.json",
+      "durable_path": "extension/artifact_validation/review-evidence/fp-sem-044/review-inputs/fp-sem-044-revision-manifest.json",
+      "expected_sha256": "4e3b31963111b211de2ac247370c660eb1e2ce4aa8f70600759f885cf66a6194",
+      "size_bytes": 457
+    },
+    {
+      "dependency": "cohort",
+      "original_path": ".validation-artifacts/drafts/fp-sem-044-revision-cohort.json",
+      "durable_path": "extension/artifact_validation/review-evidence/fp-sem-044/review-inputs/fp-sem-044-revision-cohort.json",
+      "expected_sha256": "a7d66dca8c1966de4f5326a02a8955a0bff3a3fe56c9bd69f974905bdf42f59d",
+      "size_bytes": 181
+    },
+    {
+      "dependency": "technical_report",
+      "original_path": ".validation-artifacts/drafts/fp-sem-044-revision-reports-v2/fp-sem-044.json",
+      "durable_path": "extension/artifact_validation/review-evidence/fp-sem-044/review-inputs/technical-report/fp-sem-044.json",
+      "expected_sha256": "e759df4cd97e8320ca0f181d8379aebeaeaf10ac01abbfd88965a7e4bbe7cf2c",
+      "size_bytes": 4337
+    },
+    {
+      "dependency": "historical_runtime_report",
+      "original_path": ".validation-artifacts/drafts/fp-sem-044-historical-contract-against-current-runtime.json",
+      "durable_path": "extension/artifact_validation/review-evidence/fp-sem-044/review-inputs/fp-sem-044-historical-contract-against-current-runtime.json",
+      "expected_sha256": "2bf2d0431bf050f5ed4cfbc05ecd55ad0fa179ea9b21896380261bd9ccf8e1d6",
+      "size_bytes": 5526
+    },
+    {
+      "dependency": "activation_clean_summary",
+      "original_path": ".validation-artifacts/fp-sem-044-activation-pytest/test_fp_sem_044_only_seeded_am0/clean/evaluation/seeded_recovery/fp-sem-044-clean/seeded_recovery_summary.json",
+      "durable_path": "extension/artifact_validation/review-evidence/fp-sem-044/activation-summaries/clean/seeded_recovery_summary.json",
+      "expected_sha256": "a1a47b82426bb30ebf91ac9e3cd6b2e3df727880e786e7393441254986ac2f99",
+      "size_bytes": 2629
+    },
+    {
+      "dependency": "activation_seeded_summary",
+      "original_path": ".validation-artifacts/fp-sem-044-activation-pytest/test_fp_sem_044_only_seeded_am0/seeded/evaluation/seeded_recovery/fp-sem-044-seeded/seeded_recovery_summary.json",
+      "durable_path": "extension/artifact_validation/review-evidence/fp-sem-044/activation-summaries/seeded/seeded_recovery_summary.json",
+      "expected_sha256": "da9f16d31228440b47677e910488c61942fa27f091be039337ff1bd43de50cb7",
+      "size_bytes": 6336
+    },
+    {
+      "dependency": "activation_currency_retarget_counterfactual_summary",
+      "original_path": ".validation-artifacts/fp-sem-044-activation-pytest/test_fp_sem_044_only_seeded_am0/seeded/evaluation/seeded_recovery/fp-sem-044-currency-select/seeded_recovery_summary.json",
+      "durable_path": "extension/artifact_validation/review-evidence/fp-sem-044/activation-summaries/currency-retarget-counterfactual/seeded_recovery_summary.json",
+      "expected_sha256": "5b95e4fa143dda481b4ae8372d1c8f4e538e48b9f37cbafe35d1f524372498e8",
+      "size_bytes": 2726
+    }
+  ],
+  "retention_assessment": {
+    "safe_for_source_control": true,
+    "contains_secrets_or_personal_identifiers": false,
+    "duplicate_files_avoided": [
+      "The reviewed proposal resolves to the existing byte-identical active reviewed contract instead of a second package copy."
+    ],
+    "historical_path_metadata": "The three activation summaries retain the digest-pinned original workspace path D:/Thesis/accessgraph-semantic-a11y; no username or hostname is present.",
+    "approval_effect": "none"
+  }
+}

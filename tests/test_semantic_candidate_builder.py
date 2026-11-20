@@ -896,7 +896,7 @@ def test_autocomplete_candidate_parses_billing_context_for_shipping_street(tmp_p
     selector='[data-testid="address-street"]',
     raw_html=(
       '<input id="address-streetAddress" name="streetAddress" type="text" '
-      'autocomplete="billing street-address" required '
+      'autocomplete="billing address-line1" required '
       'data-testid="address-street">'
     ),
   )
@@ -908,7 +908,7 @@ def test_autocomplete_candidate_parses_billing_context_for_shipping_street(tmp_p
       "id": "address-streetAddress",
       "label": "Street address",
       "accessible_name": "Street address",
-      "autocomplete": "billing street-address",
+      "autocomplete": "billing address-line1",
       "required": True,
       "parent_form": {
         "element_id": "e_shipping_form",
@@ -958,7 +958,7 @@ def test_autocomplete_candidate_parses_billing_context_for_shipping_street(tmp_p
   primary = candidate["evidence"]["primary"]["form_control"]
   assert primary["selector"] == '[data-testid="address-street"]'
   assert primary["label"] == "Street address"
-  assert primary["autocomplete"] == "billing street-address"
+  assert primary["autocomplete"] == "billing address-line1"
   context = candidate["evidence"]["supporting"][
     "autocomplete_purpose_context_v1"
   ]
@@ -972,12 +972,12 @@ def test_autocomplete_candidate_parses_billing_context_for_shipping_street(tmp_p
     "section_heading": "Shipping address",
   }
   assert context["autocomplete_evidence"] == {
-    "raw_value": "billing street-address",
-    "tokens": ["billing", "street-address"],
+    "raw_value": "billing address-line1",
+    "tokens": ["billing", "address-line1"],
     "section_tokens": [],
     "context_tokens": ["billing"],
-    "purpose_token": "street-address",
-    "recognized_purpose": "street address",
+    "purpose_token": "address-line1",
+    "recognized_purpose": "address line 1",
     "token_category": "address",
     "is_known_token": True,
     "unknown_tokens": [],
@@ -2340,6 +2340,41 @@ def test_button_candidate_includes_matched_destination_state_context(tmp_path):
   ]
   source_payload["buttons"][0]["type"] = "button"
   source_payload["links"] = []
+  category_header = {
+    "id": "col-category",
+    "element_id": "e_category_header",
+    "selector": "th#col-category",
+    "tag": "th",
+    "text": "Category",
+    "scope": "col",
+    "row_index": 0,
+    "column_index": 2,
+  }
+  source_table = _table()
+  source_table.update(
+    {
+      "raw_html": '<table data-testid="transactions-table"></table>',
+      "caption": "Filtered transactions",
+      "header_count": 1,
+      "data_cell_count": 45,
+      "headers": [category_header],
+      "data_cells": [
+        {
+          "element_id": f"e_category_{row_index}",
+          "selector": "td:nth-of-type(2)",
+          "tag": "td",
+          "text": "Groceries",
+          "header_ids": ["col-category"],
+          "headers_all_resolved": True,
+          "associated_headers": [category_header],
+          "row_index": row_index,
+          "column_index": 2,
+        }
+        for row_index in range(1, 46)
+      ],
+    }
+  )
+  source_payload["tables"] = [source_table]
   target_payload = _semantic_payload_for_page(
     state_id="state_0001",
     url="https://example.com/address",
@@ -2374,6 +2409,9 @@ def test_button_candidate_includes_matched_destination_state_context(tmp_path):
     }
   )
   target_payload["visual_cues"] = [object_a_controls, object_b_controls]
+  target_table = _table()
+  target_table["raw_html"] = '<table data-testid="destination-table"></table>'
+  target_payload["tables"] = [target_table]
   run_dir = _make_run(tmp_path)
   _write_state(run_dir, "state_0000", accessibility_context=source_payload)
   _write_state(run_dir, "state_0001", accessibility_context=target_payload)
@@ -2436,6 +2474,23 @@ def test_button_candidate_includes_matched_destination_state_context(tmp_path):
       "accessible_name": "Object B controls",
     },
   ]
+  source = supporting["source_state_context_v1"]
+  assert source["state_id"] == "state_0000"
+  assert len(source["source_elements"]) <= 40
+  source_table = next(item for item in source["source_elements"] if item["bucket"] == "tables")
+  assert source_table["data_testid"] == "transactions-table"
+  assert source_table["row_count"] == 45
+  assert source_table["data_cell_count"] == 45
+  assert len(source_table["data_cells"]) == 40
+  assert source_table["data_cells_truncated"] is True
+  assert source_table["data_cells"][0]["associated_headers"][0] == category_header
+  destination_table = next(
+    item
+    for item in destination["destinations"][0]["target_elements"]
+    if item["bucket"] == "tables"
+  )
+  assert destination_table["data_testid"] == "destination-table"
+  assert destination_table["data_cell_count"] == 2
   assert (
     supporting["button_action_context_v1"]["action_evidence"]["matched_outgoing_transition"][
       "to_state"
@@ -2569,6 +2624,7 @@ def test_button_candidate_without_reliable_transition_match_omits_destination_co
   assert len(records) == 1
   supporting = records[0]["evidence"]["supporting"]
   assert "destination_state_context_v1" not in supporting
+  assert "source_state_context_v1" not in supporting
   action_evidence = supporting["button_action_context_v1"]["action_evidence"]
   assert "matched_outgoing_transition" not in action_evidence
   assert "result_state_context" not in action_evidence

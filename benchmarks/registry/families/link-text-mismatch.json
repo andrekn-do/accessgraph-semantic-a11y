@@ -720,13 +720,51 @@
         },
         "bucket": "links",
         "primary_evidence_key": "link",
-        "destination_context": {
-          "raw_href": "http://127.0.0.1:8771/returns-and-refunds.html",
-          "match_status": "external_or_out_of_scope",
-          "target_benchmark_state_id": "CO-S008",
-          "target_route": "/returns-and-refunds.html",
-          "target_title": "Returns and refunds",
-          "target_heading": "Returns and refunds"
+        "candidate_evidence": {
+          "primary": {
+            "link": {
+              "tag": "a",
+              "text": "Shipping information",
+              "accessible_name": "Shipping information",
+              "href": "http://127.0.0.1:8771/returns-and-refunds.html"
+            }
+          },
+          "supporting": {
+            "link_destination_context_v1": {
+              "schema_version": "link_destination_context_v1",
+              "raw_href": "http://127.0.0.1:8771/returns-and-refunds.html",
+              "resolved_path": "/returns-and-refunds.html",
+              "match_status": "external_or_out_of_scope"
+            },
+            "destination_state_context_v1": {
+              "schema_version": "destination_state_context_v1",
+              "match_basis": [
+                "data_testid"
+              ],
+              "match_count": 1,
+              "destinations": [
+                {
+                  "target_route": "/returns-and-refunds.html",
+                  "target_title": "Returns and refunds",
+                  "action_type": "click",
+                  "trigger": {
+                    "data_testid": "support-returns",
+                    "href": "http://127.0.0.1:8771/returns-and-refunds.html",
+                    "text": "Shipping information",
+                    "accessible_name": "Shipping information"
+                  },
+                  "target_primary_headings": [
+                    {
+                      "level": 1,
+                      "tag": "h1",
+                      "text": "Returns and refunds",
+                      "accessible_name": "Returns and refunds"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
         }
       },
       "app": "checkout-flow",

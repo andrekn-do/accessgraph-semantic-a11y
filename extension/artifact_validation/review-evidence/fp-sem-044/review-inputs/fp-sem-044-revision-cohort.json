@@ -1,0 +1,7 @@
+{
+  "schema_version": "artifact-validation-cohort-v1",
+  "description": "Unreviewed technical-validation cohort containing only fp-sem-044.",
+  "case_ids": [
+    "fp-sem-044"
+  ]
+}

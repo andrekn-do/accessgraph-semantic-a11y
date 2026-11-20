@@ -1,0 +1,186 @@
+{
+  "case_id": "fp-sem-044",
+  "application": "finance-portal",
+  "profile": "finance-portal-fp-sem-044",
+  "mutation_targets": [
+    "amount"
+  ],
+  "approved_effects": [
+    {
+      "seed_id": "fp-sem-044",
+      "subject_id": "finance.transfer.amount",
+      "property": "autocomplete",
+      "value": "transaction-currency"
+    }
+  ],
+  "provenance": {
+    "status": "FAIL",
+    "errors": [
+      "declared effects do not match authoritative resolved effects"
+    ],
+    "profile": "finance-portal-fp-sem-044",
+    "seeds": [
+      "fp-sem-044"
+    ],
+    "effects": [
+      {
+        "property": "autocomplete",
+        "seed_id": "fp-sem-044",
+        "subject_id": "finance.transfer.amount",
+        "value": "cc-exp-year"
+      }
+    ],
+    "targets": [
+      "amount"
+    ],
+    "target_coverage_required": false
+  },
+  "capture_identity": {
+    "status": "NOT_APPLICABLE",
+    "reason": "application does not publish Task Manager acquisition metadata"
+  },
+  "target_coverage": {
+    "status": "PASS",
+    "reason": "singular-target compatibility; plural target accounting is not required",
+    "accounted_targets": [
+      "amount"
+    ],
+    "missing_targets": []
+  },
+  "states_compared": [
+    {
+      "label": "transfer",
+      "clean_state": "state_0000",
+      "seeded_state": "state_0000",
+      "route": "/transfer",
+      "canonical_state": "FP-S003",
+      "dom": {
+        "status": "FAIL",
+        "actual_differences": [
+          {
+            "path": "testid:amount",
+            "kind": "attribute",
+            "field": "autocomplete",
+            "clean": "transaction-amount",
+            "seeded": "cc-exp-year"
+          }
+        ],
+        "unexpected_differences": [
+          {
+            "clean": "transaction-amount",
+            "field": "autocomplete",
+            "kind": "attribute",
+            "path": "testid:amount",
+            "seeded": "cc-exp-year"
+          }
+        ],
+        "missing_expected_differences": [
+          {
+            "clean": "transaction-amount",
+            "field": "autocomplete",
+            "kind": "attribute",
+            "path": "testid:amount",
+            "seeded": "transaction-currency"
+          }
+        ],
+        "accounted_targets": [
+          "amount"
+        ]
+      },
+      "ax": {
+        "status": "PASS",
+        "replacements": [],
+        "snapshots_equal": true
+      },
+      "artifact_paths": {
+        "clean": ".validation-artifacts\\fp-sem-044-revision-pytest\\test_fp_sem_044_only_seeded_am0\\clean\\states\\state_0000",
+        "seeded": ".validation-artifacts\\fp-sem-044-revision-pytest\\test_fp_sem_044_only_seeded_am0\\seeded\\states\\state_0000",
+        "clean_dom": ".validation-artifacts\\fp-sem-044-revision-pytest\\test_fp_sem_044_only_seeded_am0\\clean\\states\\state_0000\\dom.html",
+        "seeded_dom": ".validation-artifacts\\fp-sem-044-revision-pytest\\test_fp_sem_044_only_seeded_am0\\seeded\\states\\state_0000\\dom.html",
+        "clean_ax": ".validation-artifacts\\fp-sem-044-revision-pytest\\test_fp_sem_044_only_seeded_am0\\clean\\states\\state_0000\\aria_snapshot.json",
+        "seeded_ax": ".validation-artifacts\\fp-sem-044-revision-pytest\\test_fp_sem_044_only_seeded_am0\\seeded\\states\\state_0000\\aria_snapshot.json"
+      }
+    }
+  ],
+  "dom_isolation_result": {
+    "status": "FAIL",
+    "states": [
+      {
+        "label": "transfer",
+        "status": "FAIL",
+        "actual_differences": [
+          {
+            "path": "testid:amount",
+            "kind": "attribute",
+            "field": "autocomplete",
+            "clean": "transaction-amount",
+            "seeded": "cc-exp-year"
+          }
+        ],
+        "unexpected_differences": [
+          {
+            "clean": "transaction-amount",
+            "field": "autocomplete",
+            "kind": "attribute",
+            "path": "testid:amount",
+            "seeded": "cc-exp-year"
+          }
+        ],
+        "missing_expected_differences": [
+          {
+            "clean": "transaction-amount",
+            "field": "autocomplete",
+            "kind": "attribute",
+            "path": "testid:amount",
+            "seeded": "transaction-currency"
+          }
+        ],
+        "accounted_targets": [
+          "amount"
+        ]
+      }
+    ]
+  },
+  "ax_isolation_result": {
+    "status": "PASS",
+    "states": [
+      {
+        "label": "transfer",
+        "status": "PASS",
+        "replacements": [],
+        "snapshots_equal": true
+      }
+    ]
+  },
+  "transition": {
+    "status": "NOT_APPLICABLE",
+    "reason": "state-local case"
+  },
+  "destination_isolation": {
+    "status": "NOT_APPLICABLE",
+    "reason": "state-local case"
+  },
+  "overall_status": "FAIL",
+  "unexpected_differences": [
+    {
+      "state": "transfer",
+      "channel": "dom",
+      "difference": {
+        "clean": "transaction-amount",
+        "field": "autocomplete",
+        "kind": "attribute",
+        "path": "testid:amount",
+        "seeded": "cc-exp-year"
+      }
+    }
+  ],
+  "missing_evidence": [],
+  "status_counts": {
+    "PASS": 2,
+    "FAIL": 2,
+    "INSUFFICIENT_EVIDENCE": 0,
+    "NOT_APPLICABLE": 4
+  },
+  "clean_run": ".validation-artifacts\\fp-sem-044-revision-pytest\\test_fp_sem_044_only_seeded_am0\\clean",
+  "seeded_run": ".validation-artifacts\\fp-sem-044-revision-pytest\\test_fp_sem_044_only_seeded_am0\\seeded"
+}

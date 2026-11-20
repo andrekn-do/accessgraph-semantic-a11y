@@ -7,15 +7,15 @@
       "app": "finance-portal",
       "profile": "finance-portal-fp-sem-044",
       "workflow_state": "FP-S003 /transfer Send a transfer",
-      "baseline_behavior": "On Transfer, the Amount input uses autocomplete transaction-amount; the currency is a separate selector with transaction-currency.",
-      "seeded_behavior": "Keep the Amount field, its label and the currency selector unchanged, but the Amount input declares autocomplete transaction-currency.",
+      "baseline_behavior": "On Transfer, the numeric Amount input uses autocomplete transaction-amount; the currency is a separate selector with transaction-currency.",
+      "seeded_behavior": "Keep the Amount field, its label, numeric behavior, validation, submission and the currency selector unchanged, but change only the Amount autocomplete value to cc-exp-year.",
       "expected_candidate": {
         "candidate_type": "autocomplete-purpose-mismatch",
         "selection_reason": "control_with_autocomplete_and_purpose_context",
         "type": "autocomplete-purpose-mismatch",
         "selector_hint": "input#amount",
         "label": "Amount",
-        "autocomplete": "transaction-currency"
+        "autocomplete": "cc-exp-year"
       },
       "risk_subjectivity": "low",
       "expected_human_judgment": "violation",
@@ -44,23 +44,59 @@
         "attributes": {
           "tag": "input",
           "type": "number",
-          "autocomplete": "transaction-currency",
+          "autocomplete": "cc-exp-year",
           "accessible_name": "Amount"
         },
         "candidate_evidence": {
           "primary": {
             "form_control": {
+              "selector": "input#amount",
+              "tag": "input",
               "id": "amount",
               "type": "number",
-              "autocomplete": "transaction-currency",
+              "autocomplete": "cc-exp-year",
               "accessible_name": "Amount"
             }
           },
           "supporting": {
             "autocomplete_purpose_context_v1": {
+              "schema_version": "autocomplete_purpose_context_v1",
               "control": {
+                "selector": "input#amount",
+                "tag": "input",
+                "type": "number",
                 "id": "amount",
-                "autocomplete": "transaction-currency"
+                "autocomplete": "cc-exp-year",
+                "value_state": "empty"
+              },
+              "labeling": {
+                "visible_label": "Amount",
+                "computed_accessible_name": "Amount"
+              },
+              "field_purpose_evidence": {
+                "visible_label": "Amount",
+                "computed_accessible_name": "Amount",
+                "input_type": "number",
+                "id": "amount",
+                "nearby_instructions": "Currency In euros, up to your available balance",
+                "form_step_or_route_context": {
+                  "route": "/transfer",
+                  "title": "Send a transfer | Fennick Bank",
+                  "section_heading": "Send a transfer"
+                }
+              },
+              "autocomplete_evidence": {
+                "raw_value": "cc-exp-year",
+                "tokens": [
+                  "cc-exp-year"
+                ],
+                "section_tokens": [],
+                "context_tokens": [],
+                "purpose_token": "cc-exp-year",
+                "recognized_purpose": "payment card expiration year",
+                "token_category": "payment",
+                "is_known_token": true,
+                "unknown_tokens": []
               }
             }
           }
@@ -68,16 +104,18 @@
         "context": {
           "route": "/transfer",
           "clean_autocomplete": "transaction-amount",
-          "purpose_evidence": "The field takes a number of euros; the currency is chosen by the separate Currency selector."
+          "purpose_evidence": "The field is labelled Amount and takes the number of euros to transfer; cc-exp-year instead identifies the expiration year of a payment instrument. The separate Currency selector remains unchanged.",
+          "standards_scope": "This is a valid-HTML semantic-purpose inconsistency. WCAG 1.3.5 applies only when the amount is information about the user; W3C explicitly notes that transaction-amount may fall outside that scope."
         }
       },
       "wcag_wai_basis": [
         {
           "url": "https://www.w3.org/WAI/WCAG22/Understanding/identify-input-purpose",
-          "criterion": "1.3.5 Identify Input Purpose"
+          "criterion": "1.3.5 Identify Input Purpose",
+          "applicability": "Conditional: the criterion is scoped to information about the user, and W3C notes that transaction-amount may not meet that scope."
         }
       ],
-      "validation_approach": "Capture /transfer (FP-S003) for clean and finance-portal-fp-sem-044, build autocomplete candidates and require input#amount with autocomplete transaction-currency."
+      "validation_approach": "Capture /transfer (FP-S003) for clean and finance-portal-fp-sem-044, verify that only input#amount changes from transaction-amount to the number-compatible cc-exp-year token, build autocomplete candidates, and require its stable Amount identity, transfer context, parsed payment-card expiration-year purpose, route and canonical state."
     },
     {
       "variant_id": "fp-sem-045",

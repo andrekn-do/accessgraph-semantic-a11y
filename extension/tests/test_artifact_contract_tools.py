@@ -876,6 +876,8 @@ def test_current_policy_plan_selects_one_active_contract_for_every_case() -> Non
   assert len(by_id) == 121
   assert by_id["cp-sem-014"]["contract"] == (
     "contracts/transformed-reference-reviewed/cp-sem-014.json")
+  assert by_id["fp-sem-044"]["contract"] == (
+    "contracts/pilot-revision-reviewed/fp-sem-044.json")
   assert by_id["cp-sem-061"]["destination_references"] == {
     "clean": "course-cp-sem-061-clean-statistics",
     "seeded": "course-cp-sem-061-seeded-visual-design",
@@ -1948,3 +1950,113 @@ def test_authoritative_absolute_url_cannot_be_downgraded_by_contract(
       REPOSITORY_ROOT / ".validation-artifacts",
       batch.load_expected_case_ids(PACKAGE / "cohorts" / "batch-c-group-3.json"),
     )
+
+
+def test_fp_sem_044_revision_preserves_historical_contract_and_review_chain() -> None:
+  historical_path = PACKAGE / "contracts" / "pilot-reviewed" / "fp-sem-044.json"
+  active_path = PACKAGE / "contracts" / "pilot-revision-reviewed" / "fp-sem-044.json"
+  review_path = PACKAGE / "fp-sem-044-contract-revision-review.json"
+  revision_path = PACKAGE / "fp-sem-044-contract-revision.json"
+  activation_path = PACKAGE / "fp-sem-044-contract-revision-activation-results.json"
+  historical = json.loads(historical_path.read_text(encoding="utf-8"))
+  active = json.loads(active_path.read_text(encoding="utf-8"))
+  review = json.loads(review_path.read_text(encoding="utf-8"))
+  revision = json.loads(revision_path.read_text(encoding="utf-8"))
+  activation = json.loads(activation_path.read_text(encoding="utf-8"))
+  pilot = json.loads((PACKAGE / "pilot-manifest.json").read_text(encoding="utf-8"))
+  pilot_entry = next(item for item in pilot["cases"] if item["case_id"] == "fp-sem-044")
+
+  assert hashlib.sha256(historical_path.read_bytes()).hexdigest() == (
+    "47d3bb242e6fb69641b1463d87cf94db7571dae0cf5a4a5934b844d77cc0d19b")
+  assert historical["effects"][0]["value"] == "transaction-currency"
+  assert historical["states"][0]["dom_differences"][0]["seeded"] == (
+    "transaction-currency")
+  assert hashlib.sha256(active_path.read_bytes()).hexdigest() == (
+    "ce9d517552cb27b1a5e27d6f064c1ff0448143909ae1589a33d6988b2b08cb04")
+  assert active["effects"][0]["value"] == "cc-exp-year"
+  assert active["states"][0]["dom_differences"][0] == {
+    "path": "testid:amount",
+    "kind": "attribute",
+    "field": "autocomplete",
+    "clean": "transaction-amount",
+    "seeded": "cc-exp-year",
+  }
+  assert pilot_entry["contract"] == (
+    "contracts/pilot-revision-reviewed/fp-sem-044.json")
+  assert hashlib.sha256(review_path.read_bytes()).hexdigest() == (
+    "83f1a11d0121a8529ca0c680c870e7482536bce465eb8fa8c672b45697de2641")
+  assert review["review_marker"] == (
+    "ACCESSGRAPH_EXTENSION_FP_SEM_044_CC_EXP_YEAR_REVISION_REVIEW_READY_5DCAB478")
+  assert review["independent_review_verdict"] == "REVISION_APPROVED_FOR_ACTIVATION"
+  assert review["activation"]["performed"] is False
+  assert revision["original_sha256"] == hashlib.sha256(
+    historical_path.read_bytes()).hexdigest()
+  assert revision["active_sha256"] == hashlib.sha256(active_path.read_bytes()).hexdigest()
+  assert revision["source_review_sha256"] == hashlib.sha256(review_path.read_bytes()).hexdigest()
+  assert revision["production_selection"] == "independently-reviewed-revision"
+  assert revision["activation_results"] == activation_path.name
+  assert activation["revision_record"]["sha256"] == hashlib.sha256(
+    revision_path.read_bytes()).hexdigest()
+  assert activation["active_contract"]["sha256"] == hashlib.sha256(
+    active_path.read_bytes()).hexdigest()
+  assert activation["independent_review"]["sha256"] == hashlib.sha256(
+    review_path.read_bytes()).hexdigest()
+  assert activation["manifest_revision"]["active_sha256"] == hashlib.sha256(
+    (PACKAGE / "pilot-manifest.json").read_bytes()).hexdigest()
+  assert activation["historical_result"]["sha256"] == hashlib.sha256(
+    (PACKAGE / "pilot-results.json").read_bytes()).hexdigest()
+  assert activation["production_recovery"]["clean"]["result"] == "0/1"
+  assert activation["production_recovery"]["seeded"]["result"] == "1/1"
+  assert activation["artifact_validation"]["status_counts"] == {
+    "PASS": 1,
+    "FAIL": 0,
+    "INSUFFICIENT_EVIDENCE": 0,
+  }
+  assert activation["activation"] == {
+    "performed": True,
+    "production_selection": "independently-reviewed-revision",
+    "historical_evidence_rewritten": False,
+  }
+  assert activation["verdict"] == "PASS"
+
+
+
+def test_fp_sem_044_review_dependencies_have_durable_digest_pinned_copies() -> None:
+  review = json.loads((
+    PACKAGE / "fp-sem-044-contract-revision-review.json"
+  ).read_text(encoding="utf-8"))
+  activation = json.loads((
+    PACKAGE / "fp-sem-044-contract-revision-activation-results.json"
+  ).read_text(encoding="utf-8"))
+  mapping = json.loads((
+    PACKAGE / "review-evidence" / "fp-sem-044" / "evidence-map.json"
+  ).read_text(encoding="utf-8"))
+
+  expected = {
+    review["reviewed_proposal"]["path"]: review["reviewed_proposal"]["sha256"],
+    **{
+      value["path"]: value["sha256"]
+      for value in review["review_inputs"].values()
+    },
+    **{
+      value["summary"]: value["sha256"]
+      for value in activation["production_recovery"].values()
+    },
+  }
+  entries = {item["original_path"]: item for item in mapping["entries"]}
+
+  assert mapping["dependency_count"] == 11
+  assert mapping["copied_dependency_count"] == 10
+  assert len(entries) == 11
+  assert set(entries) == set(expected)
+  assert mapping["dependency_size_bytes"] == sum(
+    item["size_bytes"] for item in entries.values())
+  assert entries[review["reviewed_proposal"]["path"]]["retention"] == (
+    "existing-durable-file")
+  for original_path, expected_sha256 in expected.items():
+    entry = entries[original_path]
+    durable_path = REPOSITORY_ROOT / entry["durable_path"]
+    assert durable_path.is_file()
+    assert entry["expected_sha256"] == expected_sha256
+    assert hashlib.sha256(durable_path.read_bytes()).hexdigest() == expected_sha256
+    assert durable_path.stat().st_size == entry["size_bytes"]

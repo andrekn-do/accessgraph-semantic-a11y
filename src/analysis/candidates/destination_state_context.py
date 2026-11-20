@@ -18,6 +18,9 @@ MAX_DESTINATION_STATUS_TEXTS = 5
 MAX_DESTINATION_TEXT_EXCERPT = 280
 MAX_DESTINATION_ACTION_TEXT = 160
 MAX_DESTINATION_ELEMENTS = 40
+MAX_DETAILED_TABLES = 3
+MAX_COMPACT_TABLE_CELLS = 40
+MAX_COMPACT_CELL_HEADERS = 8
 DESTINATION_ELEMENT_BUCKETS = (
   "visual_cues",
   "form_controls",
@@ -57,6 +60,7 @@ def build_destination_state_context(
   *,
   bucket: str,
   identifier_order: tuple[str, ...] = DEFAULT_DESTINATION_IDENTIFIER_ORDER,
+  include_table_details: bool = False,
 ) -> dict[str, object]:
   """Return compact target-state evidence for a matched outgoing transition.
 
@@ -94,7 +98,12 @@ def build_destination_state_context(
       "match_basis": [identifier],
       "match_count": len(destinations),
       "destinations": [
-        _destination_summary(run, edge, target_state)
+        _destination_summary(
+          run,
+          edge,
+          target_state,
+          include_table_details=include_table_details,
+        )
         for edge, target_state in destinations
       ],
     }
@@ -217,6 +226,8 @@ def _destination_summary(
   run: RunArtifacts,
   edge: dict[str, Any],
   target_state: RunState,
+  *,
+  include_table_details: bool,
 ) -> dict[str, object]:
   trigger = _trigger_for_edge(edge)
   action = edge.get("action") if isinstance(edge.get("action"), dict) else {}
@@ -235,7 +246,10 @@ def _destination_summary(
     "trigger": _compact_trigger(trigger),
     "target_primary_headings": _compact_headings(target_state),
     "target_landmarks": _compact_landmarks(target_state),
-    "target_elements": compact_destination_elements(target_state),
+    "target_elements": compact_destination_elements(
+      target_state,
+      include_table_details=include_table_details,
+    ),
     "target_status_texts": _unique_texts(
       [
         item
@@ -304,10 +318,12 @@ def compact_destination_elements(
   state: RunState,
   *,
   limit: int = MAX_DESTINATION_ELEMENTS,
+  include_table_details: bool = False,
 ) -> list[dict[str, object]]:
-  """Return a bounded, neutral view of visible destination-state elements."""
+  """Return a bounded, neutral view of visible saved-state elements."""
 
   compact: list[dict[str, object]] = []
+  detailed_tables = 0
   for bucket in DESTINATION_ELEMENT_BUCKETS:
     for element in evidence_items(state, bucket):
       if not is_visible(element):
@@ -325,6 +341,9 @@ def compact_destination_elements(
           max_length=160,
         ),
       }
+      if include_table_details and bucket == "tables" and detailed_tables < MAX_DETAILED_TABLES:
+        observation.update(_compact_table_details(element))
+        detailed_tables += 1
       compact.append(
         {
           key: value
@@ -335,6 +354,83 @@ def compact_destination_elements(
       if len(compact) >= limit:
         return compact
   return compact
+
+
+def _compact_table_details(table: dict[str, Any]) -> dict[str, object]:
+  raw_data_cells = table.get("data_cells")
+  data_cells = [
+    cell
+    for cell in raw_data_cells
+    if isinstance(cell, dict)
+  ] if isinstance(raw_data_cells, list) else []
+  row_indexes = {
+    cell.get("row_index")
+    for cell in data_cells
+    if isinstance(cell.get("row_index"), int) and cell.get("row_index", 0) > 0
+  }
+  html_attributes = saved_html_attributes(table.get("raw_html"))
+  return {
+    "data_testid": _data_testid(table, html_attributes),
+    "caption": truncate_text(table.get("caption"), max_length=160),
+    "header_count": table.get("header_count"),
+    "data_cell_count": table.get("data_cell_count"),
+    "row_count": len(row_indexes),
+    "data_cells": [
+      _compact_table_cell(cell)
+      for cell in data_cells[:MAX_COMPACT_TABLE_CELLS]
+    ],
+    "data_cells_truncated": len(data_cells) > MAX_COMPACT_TABLE_CELLS,
+  }
+
+
+def _compact_table_cell(cell: dict[str, Any]) -> dict[str, object]:
+  raw_associated_headers = cell.get("associated_headers")
+  associated_headers = [
+    header
+    for header in raw_associated_headers
+    if isinstance(header, dict)
+  ][:MAX_COMPACT_CELL_HEADERS] if isinstance(raw_associated_headers, list) else []
+  raw_header_ids = cell.get("header_ids")
+  header_ids = raw_header_ids if isinstance(raw_header_ids, list) else []
+  observation = {
+    "element_id": str(cell.get("element_id") or ""),
+    "selector": str(cell.get("selector") or ""),
+    "tag": str(cell.get("tag") or ""),
+    "role": cell.get("role"),
+    "text": truncate_text(cell.get("text"), max_length=160),
+    "row_index": cell.get("row_index"),
+    "column_index": cell.get("column_index"),
+    "header_ids": header_ids[:MAX_COMPACT_CELL_HEADERS],
+    "headers_all_resolved": cell.get("headers_all_resolved"),
+    "associated_headers": [
+      _compact_table_header(header)
+      for header in associated_headers
+    ],
+  }
+  return {
+    key: value
+    for key, value in observation.items()
+    if value not in (None, "", [], {})
+  }
+
+
+def _compact_table_header(header: dict[str, Any]) -> dict[str, object]:
+  observation = {
+    "id": str(header.get("id") or ""),
+    "element_id": str(header.get("element_id") or ""),
+    "selector": str(header.get("selector") or ""),
+    "tag": str(header.get("tag") or ""),
+    "role": header.get("role"),
+    "text": truncate_text(header.get("text"), max_length=160),
+    "scope": str(header.get("scope") or ""),
+    "row_index": header.get("row_index"),
+    "column_index": header.get("column_index"),
+  }
+  return {
+    key: value
+    for key, value in observation.items()
+    if value not in (None, "")
+  }
 
 
 def _unique_texts(items: list[dict[str, Any]], *, limit: int) -> list[str]:

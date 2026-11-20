@@ -631,7 +631,7 @@ async def _assert_address_clean_baseline(page: Page) -> None:
     page,
     '[data-testid="address-street"]',
     "autocomplete",
-    "street-address",
+    "shipping address-line1",
     "Street field autocomplete should match its purpose",
   )
   await _assert_attribute(

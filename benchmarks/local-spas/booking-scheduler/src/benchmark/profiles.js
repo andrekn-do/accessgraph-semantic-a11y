@@ -142,10 +142,10 @@ export const BOOKING_PROFILES = Object.freeze({
     BOOKING_BENCHMARK_SEEDS.generalNavigationAccessibleNameBookingProgress,
   ]),
   [BOOKING_BS_SEM_151_PROFILE]: Object.freeze([
-    BOOKING_BENCHMARK_SEEDS.emailAutocompleteTel,
+    BOOKING_BENCHMARK_SEEDS.emailAutocompleteUsername,
   ]),
   [BOOKING_BS_SEM_152_PROFILE]: Object.freeze([
-    BOOKING_BENCHMARK_SEEDS.phoneAutocompleteEmail,
+    BOOKING_BENCHMARK_SEEDS.phoneAutocompleteFaxTel,
   ]),
   [BOOKING_BS_SEM_153_PROFILE]: Object.freeze([
     BOOKING_BENCHMARK_SEEDS.fullNameAutocompleteOrganizationTitle,

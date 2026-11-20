@@ -1,10 +1,11 @@
-"""fp-sem-044: transfer amount field declares the currency purpose (autocomplete-purpose-mismatch)."""
+"""fp-sem-044: transfer amount declares payment-card expiration-year purpose."""
 from __future__ import annotations
 
 from extension.tests.finance_portal.helpers import (
   CLEAN,
   acquire,
   assert_registered,
+  build_candidates,
   check_single_fault,
   profile_for,
   registry_variant,
@@ -40,11 +41,50 @@ def test_fp_sem_044_only_seeded_amount_autocomplete_is_recovered(finance_spa, fi
     ))
 
   assert seen["clean"] == {"amount": "transaction-amount", "currency": "transaction-currency"}
-  assert seen["seeded"] == {"amount": "transaction-currency", "currency": "transaction-currency"}
+  assert seen["seeded"] == {"amount": "cc-exp-year", "currency": "transaction-currency"}
+
+  candidates = build_candidates(runs["seeded"], "autocomplete-purpose-mismatch")
+  numeric_candidates = [
+    candidate
+    for candidate in candidates
+    if candidate["evidence"]["primary"]["form_control"].get("type") == "number"
+  ]
+  assert [
+    candidate["evidence"]["primary"]["form_control"].get("id")
+    for candidate in numeric_candidates
+  ] == ["amount"]
+
+  candidate = numeric_candidates[0]
+  control = candidate["evidence"]["primary"]["form_control"]
+  context = candidate["evidence"]["supporting"]["autocomplete_purpose_context_v1"]
+  assert control["selector"] == "input#amount"
+  assert control["type"] == "number"
+  assert control["autocomplete"] == "cc-exp-year"
+  assert control["accessible_name"] == "Amount"
+  assert context["field_purpose_evidence"]["nearby_instructions"] == (
+    "Currency In euros, up to your available balance"
+  )
+  assert context["field_purpose_evidence"]["form_step_or_route_context"] == {
+    "url": f"{finance_spa.base_url}/transfer",
+    "route": "/transfer",
+    "title": "Send a transfer | Fennick Bank",
+    "section_heading": "Send a transfer",
+  }
+  assert context["autocomplete_evidence"] == {
+    "raw_value": "cc-exp-year",
+    "tokens": ["cc-exp-year"],
+    "section_tokens": [],
+    "context_tokens": [],
+    "purpose_token": "cc-exp-year",
+    "recognized_purpose": "payment card expiration year",
+    "token_category": "payment",
+    "is_known_token": True,
+    "unknown_tokens": [],
+  }
 
   assert score(runs["clean"], CASE, "clean") == (0, 0)
   assert score(runs["seeded"], CASE, "seeded") == (1, 1)
-  # Counterfactual: the Currency selector, which legitimately declares transaction-currency, does not match.
+  # Counterfactual: the legitimate Currency selector cannot satisfy the Amount evidence.
   def retarget(variant):
     evidence = variant["expected_evidence"]
     evidence.update(selector_hint="select#currency", control={"id": "currency"})

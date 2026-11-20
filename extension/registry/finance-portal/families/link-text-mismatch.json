@@ -370,24 +370,67 @@
         "candidate_evidence": {
           "primary": {
             "link": {
+              "tag": "a",
               "text": "View details",
+              "accessible_name": "View details",
+              "aria_describedby": "pending-p02",
               "href": "/transaction-details?id=p02"
             }
           },
           "supporting": {
+            "context": {
+              "nearby_text": "31 March 2026 Coffee Corner -4.50",
+              "parent_text": "31 March 2026 Coffee Corner -4.50View details",
+              "section_heading": "Pending transactions"
+            },
+            "structure": {
+              "parent_tag": "li",
+              "nearest_landmark": {
+                "tag": "section",
+                "accessible_name": "Pending transactions"
+              },
+              "nearest_heading": {
+                "tag": "h2",
+                "text": "Pending transactions"
+              }
+            },
+            "link_destination_context_v1": {
+              "schema_version": "link_destination_context_v1",
+              "raw_href": "/transaction-details?id=p02",
+              "resolved_path": "/transaction-details?id=p02"
+            },
             "destination_state_context_v1": {
+              "schema_version": "destination_state_context_v1",
               "match_basis": [
                 "data_testid"
               ],
+              "match_count": 1,
               "destinations": [
                 {
                   "target_route": "/transaction-details",
                   "target_title": "Bakery Lane, transaction details | Fennick Bank",
+                  "action_type": "click",
                   "trigger": {
                     "data_testid": "details-p02",
                     "href": "/transaction-details?id=p02",
-                    "text": "View details"
-                  }
+                    "text": "View details",
+                    "accessible_name": "View details"
+                  },
+                  "target_primary_headings": [
+                    {
+                      "level": 1,
+                      "tag": "h1",
+                      "text": "Bakery Lane",
+                      "accessible_name": "Bakery Lane"
+                    }
+                  ],
+                  "target_landmarks": [
+                    {
+                      "tag": "main",
+                      "text": "Bakery Lane Date 30 March 2026 Amount -6.20 euros Category Groceries Status Pending Back to transactions",
+                      "accessible_name": "Transactions"
+                    }
+                  ]
                 }
               ]
             }

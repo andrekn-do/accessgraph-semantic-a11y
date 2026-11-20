@@ -23,6 +23,12 @@ reviewed and human-authorized initialized clean destination references:
 Initialized references prove destination-state equivalence only; they do not
 claim that a mutation-free workflow naturally performs the seeded transition.
 
+`fp-sem-044` uses the independently reviewed corrected contract in
+`contracts/pilot-revision-reviewed/fp-sem-044.json`. The original
+`contracts/pilot-reviewed/fp-sem-044.json` and historical pilot result remain
+unchanged; `fp-sem-044-contract-revision.json` preserves both review stages and
+their digests.
+
 ## Commands
 
 Validate one reviewed contract:

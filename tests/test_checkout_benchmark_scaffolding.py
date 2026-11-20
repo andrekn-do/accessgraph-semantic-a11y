@@ -793,7 +793,7 @@ IMPLEMENTED_DATASET_CASES = {
     "seed_ids": ["co-sem-124"],
     "autocomplete_effects": {
       "autocompleteValueOverrides": {
-        "checkout.address.street": "billing street-address"
+        "checkout.address.street": "billing address-line1"
       }
     },
     "product_effects": {},
@@ -1991,6 +1991,26 @@ def test_registry_describes_correct_tab_label_with_wrong_controlled_content_case
     "accessible_name": "Desk accessories",
     "aria_controls": "desk-accessories-panel",
     "aria_selected": "true",
+  }
+  assert expected_evidence["candidate_evidence"] == {
+    "supporting": {
+      "widget_label_purpose_context_v1": {
+        "schema_version": "widget_label_purpose_context_v1",
+        "controlled_or_revealed_content": [
+          {
+            "relationship_type": "controls",
+            "bucket": "visual_cues",
+            "tag": "div",
+            "role": "tabpanel",
+            "selector": "div#desk-accessories-panel",
+            "text_excerpt": (
+              "Everyday supplies for notes and planning. Notebook set"
+            ),
+            "visible": True,
+          }
+        ],
+      }
+    }
   }
   assert expected_evidence["context"] == {
     "controlled_panel": "desk-accessories-panel",
@@ -3998,7 +4018,7 @@ def test_registry_describes_shipping_street_billing_context_case():
     "type": "autocomplete-purpose-mismatch",
     "selector_hint": '[data-testid="address-street"]',
     "label": "Street address",
-    "autocomplete": "billing street-address",
+    "autocomplete": "billing address-line1",
   }
   assert expected_evidence["bucket"] == "form_controls"
   assert expected_evidence["selector_hint"] == '[data-testid="address-street"]'
@@ -4008,7 +4028,7 @@ def test_registry_describes_shipping_street_billing_context_case():
   }
   assert expected_evidence["attributes"] == {
     "type": "text",
-    "autocomplete": "billing street-address",
+    "autocomplete": "billing address-line1",
   }
   assert expected_evidence["attribute_contains"] == {"label": "Street address"}
   assert expected_evidence["context"]["route"] == "/checkout/address"
@@ -4016,6 +4036,34 @@ def test_registry_describes_shipping_street_billing_context_case():
     "Shipping address | Brightlane Checkout"
   )
   assert expected_evidence["context"]["form_context"] == "Shipping details form."
+
+
+def test_registry_keeps_corrected_street_autocomplete_cases_distinct():
+  registry = _read_json(REGISTRY)
+  variants = {variant["variant_id"]: variant for variant in registry["variants"]}
+  email_variant = variants["co-sem-062"]
+  billing_variant = variants["co-sem-124"]
+
+  assert "shipping address-line1" in email_variant["baseline_behavior"]
+  assert "shipping address-line1" in billing_variant["baseline_behavior"]
+  assert email_variant["expected_evidence"]["attributes"] == {
+    "type": "text",
+    "autocomplete": "email",
+  }
+  assert billing_variant["expected_evidence"]["attributes"] == {
+    "type": "text",
+    "autocomplete": "billing address-line1",
+  }
+  assert email_variant["expected_evidence"]["control"] == (
+    billing_variant["expected_evidence"]["control"]
+  ) == {
+    "id": "address-streetAddress",
+    "name": "streetAddress",
+  }
+  assert email_variant["expected_state"] == billing_variant["expected_state"] == {
+    "benchmark_state_ids": ["CO-S003"],
+    "routes": ["/checkout/address"],
+  }
 
 
 def test_registry_describes_expiry_autocomplete_security_code_purpose_case():

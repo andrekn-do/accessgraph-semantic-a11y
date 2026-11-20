@@ -1,0 +1,12 @@
+{
+  "schema_version": "artifact-isolation-manifest-v1",
+  "description": "Unreviewed one-case technical validation manifest for the corrected fp-sem-044 artifact contract.",
+  "cases": [
+    {
+      "case_id": "fp-sem-044",
+      "contract": "fp-sem-044-revision.json",
+      "clean_run": "fp-sem-044-revision-pytest/test_fp_sem_044_only_seeded_am0/clean",
+      "seeded_run": "fp-sem-044-revision-pytest/test_fp_sem_044_only_seeded_am0/seeded"
+    }
+  ]
+}

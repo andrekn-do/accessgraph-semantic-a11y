@@ -94,7 +94,7 @@
     },
     {
       "case_id": "fp-sem-044",
-      "contract": "contracts/pilot-reviewed/fp-sem-044.json",
+      "contract": "contracts/pilot-revision-reviewed/fp-sem-044.json",
       "clean_run": "pilot-pytest/test_fp_sem_044_only_seeded_am0/clean",
       "seeded_run": "pilot-pytest/test_fp_sem_044_only_seeded_am0/seeded"
     },

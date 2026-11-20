@@ -3,7 +3,10 @@ from __future__ import annotations
 from html.parser import HTMLParser
 from typing import Any
 
-from ..destination_state_context import build_destination_state_context
+from ..destination_state_context import (
+  build_destination_state_context,
+  compact_destination_elements,
+)
 from ..evidence_helpers import (
   bounding_box_ref,
   dom_snippet,
@@ -18,6 +21,7 @@ from ..payload import build_candidate_payload
 
 CANDIDATE_TYPE = "button-label-mismatch"
 BUTTON_ACTION_CONTEXT_SCHEMA_VERSION = "button_action_context_v1"
+SOURCE_STATE_CONTEXT_SCHEMA_VERSION = "source_state_context_v1"
 MATCHED_TRIGGER_KEYS = (
   "type",
   "selector",
@@ -58,9 +62,27 @@ def build_button_label_candidates(
       "relationships": relationships,
       "button_action_context_v1": button_action_context,
     }
-    destination_context = build_destination_state_context(run, state, button, bucket="buttons")
+    destination_context = build_destination_state_context(
+      run,
+      state,
+      button,
+      bucket="buttons",
+      include_table_details=True,
+    )
     if destination_context:
       supporting["destination_state_context_v1"] = destination_context
+      page = state.accessibility_context.get("page")
+      page = page if isinstance(page, dict) else {}
+      supporting["source_state_context_v1"] = {
+        "schema_version": SOURCE_STATE_CONTEXT_SCHEMA_VERSION,
+        "state_id": state.state_id,
+        "route": str(state.metadata.get("route") or page.get("route") or ""),
+        "title": str(state.metadata.get("title") or page.get("title") or ""),
+        "source_elements": compact_destination_elements(
+          state,
+          include_table_details=True,
+        ),
+      }
     records.append(
       build_candidate_payload(
         run=run,

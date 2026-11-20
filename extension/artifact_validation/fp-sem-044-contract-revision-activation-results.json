@@ -1,0 +1,96 @@
+{
+  "schema_version": "artifact-contract-revision-activation-results-v1",
+  "recorded_date": "2026-11-19",
+  "case_id": "fp-sem-044",
+  "historical_contract": {
+    "path": "contracts/pilot-reviewed/fp-sem-044.json",
+    "sha256": "47d3bb242e6fb69641b1463d87cf94db7571dae0cf5a4a5934b844d77cc0d19b",
+    "preserved": true
+  },
+  "active_contract": {
+    "path": "contracts/pilot-revision-reviewed/fp-sem-044.json",
+    "sha256": "ce9d517552cb27b1a5e27d6f064c1ff0448143909ae1589a33d6988b2b08cb04",
+    "expected_autocomplete": "cc-exp-year"
+  },
+  "independent_review": {
+    "path": "fp-sem-044-contract-revision-review.json",
+    "sha256": "83f1a11d0121a8529ca0c680c870e7482536bce465eb8fa8c672b45697de2641",
+    "marker": "ACCESSGRAPH_EXTENSION_FP_SEM_044_CC_EXP_YEAR_REVISION_REVIEW_READY_5DCAB478",
+    "verdict": "REVISION_APPROVED_FOR_ACTIVATION"
+  },
+  "revision_record": {
+    "path": "fp-sem-044-contract-revision.json",
+    "sha256": "069a89bf3461abbfe897780d7d3d46da04daeb32783ae760189e610dfaf9dba7"
+  },
+  "manifest_revision": {
+    "path": "pilot-manifest.json",
+    "previous_sha256": "27912d14ff98ee362da9479e116971f37286c84bb8084a7cf6f75ac7604e1676",
+    "active_sha256": "3508c4d2652dff3b03045e4e691c340668db98dad43a17ca305d16b2a9267431",
+    "active_contract": "contracts/pilot-revision-reviewed/fp-sem-044.json"
+  },
+  "historical_result": {
+    "path": "pilot-results.json",
+    "sha256": "f44042fa25b92dcce196d48e3f9e851f00f6219d610f72184332c388ac3d4ce3",
+    "preserved": true
+  },
+  "fresh_evidence": {
+    "root": ".validation-artifacts/fp-sem-044-activation-pytest/test_fp_sem_044_only_seeded_am0",
+    "clean_tree_sha256": "cd83fffb04dd4d0e3fc1b342ec09fba135a9e4e80b924b42bc08d24ed01f36ac",
+    "seeded_tree_sha256": "33b05c782b9ed28c267d41f87c8b890df1ac1a4588b617296c9d494448c30d01",
+    "clean_dom_sha256": "12dd4249e47abb2a162d162ef9c88cd75a8a2d75ce9f4256d64e2ef0ce90091a",
+    "seeded_dom_sha256": "ba2670888660803e3fb944376cc51d6eb94466a09e468e5c74b40af76a70dad3",
+    "clean_ax_sha256": "f55c3fcc8fd8a3f9516976376fd4bcbe2420f2887bd8aa82f341475cf600598b",
+    "seeded_ax_sha256": "f55c3fcc8fd8a3f9516976376fd4bcbe2420f2887bd8aa82f341475cf600598b"
+  },
+  "production_recovery": {
+    "clean": {
+      "result": "0/1",
+      "summary": ".validation-artifacts/fp-sem-044-activation-pytest/test_fp_sem_044_only_seeded_am0/clean/evaluation/seeded_recovery/fp-sem-044-clean/seeded_recovery_summary.json",
+      "sha256": "a1a47b82426bb30ebf91ac9e3cd6b2e3df727880e786e7393441254986ac2f99"
+    },
+    "seeded": {
+      "result": "1/1",
+      "matched_entry_count": 1,
+      "summary": ".validation-artifacts/fp-sem-044-activation-pytest/test_fp_sem_044_only_seeded_am0/seeded/evaluation/seeded_recovery/fp-sem-044-seeded/seeded_recovery_summary.json",
+      "sha256": "da9f16d31228440b47677e910488c61942fa27f091be039337ff1bd43de50cb7"
+    },
+    "currency_retarget_counterfactual": {
+      "result": "0/1",
+      "summary": ".validation-artifacts/fp-sem-044-activation-pytest/test_fp_sem_044_only_seeded_am0/seeded/evaluation/seeded_recovery/fp-sem-044-currency-select/seeded_recovery_summary.json",
+      "sha256": "5b95e4fa143dda481b4ae8372d1c8f4e538e48b9f37cbafe35d1f524372498e8"
+    }
+  },
+  "artifact_validation": {
+    "command": "python -m extension.tools.validate_artifact_contracts --manifest .validation-artifacts\\fp-sem-044-activation\\manifest.json --expected-cohort .validation-artifacts\\fp-sem-044-activation\\cohort.json --artifact-root .validation-artifacts --output-dir .validation-artifacts\\fp-sem-044-activation\\reports",
+    "manifest_sha256": "d15b97f7da21868def4147b071c5d3fcfd8e302b04487ae68acbf59747454fc0",
+    "cohort_sha256": "d071ebb01e37902b4e82ccc1cd548b81382e8b08bb5678fbac27861903e2221d",
+    "report": ".validation-artifacts/fp-sem-044-activation/reports/fp-sem-044.json",
+    "report_sha256": "ef27f68c95c42efcc9501e48019a67124ab444bcb50d5833484a5adbf26953c8",
+    "status_counts": {
+      "PASS": 1,
+      "FAIL": 0,
+      "INSUFFICIENT_EVIDENCE": 0
+    }
+  },
+  "focused_tests": {
+    "finance_browser_regressions": {
+      "passed": 6,
+      "failed": 0,
+      "cases": [
+        "fp-sem-044",
+        "fp-sem-045",
+        "fp-sem-046"
+      ]
+    },
+    "activation_integrity": {
+      "passed": 3,
+      "failed": 0
+    }
+  },
+  "activation": {
+    "performed": true,
+    "production_selection": "independently-reviewed-revision",
+    "historical_evidence_rewritten": false
+  },
+  "verdict": "PASS"
+}

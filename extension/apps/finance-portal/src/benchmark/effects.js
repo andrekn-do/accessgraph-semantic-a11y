@@ -225,10 +225,10 @@ export const FINANCE_EFFECTS = Object.freeze([
     value: "Amount must be at least 1.00 euro.",
   }),
   Object.freeze({
-    seedId: FINANCE_BENCHMARK_SEEDS.amountAutocompleteCurrency,
+    seedId: FINANCE_BENCHMARK_SEEDS.amountAutocompleteCcExpYear,
     subjectId: FINANCE_SUBJECTS.transfer.amount.id,
     property: "autocomplete",
-    value: "transaction-currency",
+    value: "cc-exp-year",
   }),
   Object.freeze({
     seedId: FINANCE_BENCHMARK_SEEDS.newPasswordAutocompleteCurrent,

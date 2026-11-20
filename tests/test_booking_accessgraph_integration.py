@@ -6906,7 +6906,7 @@ def test_bs_sem_128_schedule_date_native_label_changes_to_time_with_date_purpose
   _run_async(booking_browser, verify())
 
 
-def test_bs_sem_151_email_autocomplete_changes_to_telephone_purpose_only(
+def test_bs_sem_151_contact_email_autocomplete_changes_to_username_only(
   booking_spa,
   booking_browser,
   tmp_path,
@@ -6914,8 +6914,15 @@ def test_bs_sem_151_email_autocomplete_changes_to_telephone_purpose_only(
   async def verify():
     _, browser = booking_browser
     cases = (
-      ("clean", BOOKING_CLEAN_PROFILE, "email", "email address", 0),
-      ("seeded", "booking-bs-sem-151", "tel", "telephone number", 1),
+      ("clean", BOOKING_CLEAN_PROFILE, "email", "email address", "email", 0),
+      (
+        "seeded",
+        "booking-bs-sem-151",
+        "username",
+        "username",
+        "authentication",
+        1,
+      ),
     )
 
     for (
@@ -6923,6 +6930,7 @@ def test_bs_sem_151_email_autocomplete_changes_to_telephone_purpose_only(
       profile,
       expected_autocomplete,
       expected_recognized_purpose,
+      expected_token_category,
       expected_recovered,
     ) in cases:
       run_dir = tmp_path / label
@@ -7091,14 +7099,12 @@ def test_bs_sem_151_email_autocomplete_changes_to_telephone_purpose_only(
 
       assert context["autocomplete_evidence"] == {
         "raw_value": expected_autocomplete,
-        "tokens": [expected_autocomplete],
+        "tokens": expected_autocomplete.split(),
         "section_tokens": [],
         "context_tokens": [],
         "purpose_token": expected_autocomplete,
         "recognized_purpose": expected_recognized_purpose,
-        "token_category": (
-          "email" if expected_autocomplete == "email" else "tel"
-        ),
+        "token_category": expected_token_category,
         "is_known_token": True,
         "unknown_tokens": [],
       }
@@ -7123,11 +7129,18 @@ def test_bs_sem_151_email_autocomplete_changes_to_telephone_purpose_only(
         assert matched_candidates[0]["candidate_id"] == (
           candidate["candidate_id"]
         )
+        _score_booking_recovery(
+          run_dir,
+          config_id="booking-bs-sem-152",
+          score_run_id=f"bs-sem-151-as-152-{label}",
+          expected_recovered=0,
+          expected_matched_entries=0,
+        )
 
   _run_async(booking_browser, verify())
 
 
-def test_bs_sem_152_phone_autocomplete_changes_to_email_purpose_only(
+def test_bs_sem_152_phone_autocomplete_changes_to_fax_context_only(
   booking_spa,
   booking_browser,
   tmp_path,
@@ -7135,15 +7148,15 @@ def test_bs_sem_152_phone_autocomplete_changes_to_email_purpose_only(
   async def verify():
     _, browser = booking_browser
     cases = (
-      ("clean", BOOKING_CLEAN_PROFILE, "tel", "telephone number", 0),
-      ("seeded", "booking-bs-sem-152", "email", "email address", 1),
+      ("clean", BOOKING_CLEAN_PROFILE, "tel", [], 0),
+      ("seeded", "booking-bs-sem-152", "fax tel", ["fax"], 1),
     )
 
     for (
       label,
       profile,
       expected_autocomplete,
-      expected_recognized_purpose,
+      expected_context_tokens,
       expected_recovered,
     ) in cases:
       run_dir = tmp_path / label
@@ -7312,14 +7325,12 @@ def test_bs_sem_152_phone_autocomplete_changes_to_email_purpose_only(
 
       assert context["autocomplete_evidence"] == {
         "raw_value": expected_autocomplete,
-        "tokens": [expected_autocomplete],
+        "tokens": expected_autocomplete.split(),
         "section_tokens": [],
-        "context_tokens": [],
-        "purpose_token": expected_autocomplete,
-        "recognized_purpose": expected_recognized_purpose,
-        "token_category": (
-          "tel" if expected_autocomplete == "tel" else "email"
-        ),
+        "context_tokens": expected_context_tokens,
+        "purpose_token": "tel",
+        "recognized_purpose": "telephone number",
+        "token_category": "tel",
         "is_known_token": True,
         "unknown_tokens": [],
       }
@@ -7343,6 +7354,13 @@ def test_bs_sem_152_phone_autocomplete_changes_to_email_purpose_only(
       if expected_recovered:
         assert matched_candidates[0]["candidate_id"] == (
           candidate["candidate_id"]
+        )
+        _score_booking_recovery(
+          run_dir,
+          config_id="booking-bs-sem-151",
+          score_run_id=f"bs-sem-152-as-151-{label}",
+          expected_recovered=0,
+          expected_matched_entries=0,
         )
 
   _run_async(booking_browser, verify())

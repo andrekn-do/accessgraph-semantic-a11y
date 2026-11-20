@@ -1,0 +1,64 @@
+{
+  "schema_version": "artifact-contract-revision-v1",
+  "case_id": "fp-sem-044",
+  "review_status": "independently-reviewed",
+  "original_contract": "contracts/pilot-reviewed/fp-sem-044.json",
+  "original_sha256": "47d3bb242e6fb69641b1463d87cf94db7571dae0cf5a4a5934b844d77cc0d19b",
+  "active_contract": "contracts/pilot-revision-reviewed/fp-sem-044.json",
+  "active_sha256": "ce9d517552cb27b1a5e27d6f064c1ff0448143909ae1589a33d6988b2b08cb04",
+  "revised_contract": "contracts/pilot-revision-reviewed/fp-sem-044.json",
+  "revised_sha256": "ce9d517552cb27b1a5e27d6f064c1ff0448143909ae1589a33d6988b2b08cb04",
+  "changes": [
+    "Changed the authoritative autocomplete effect value from transaction-currency to cc-exp-year.",
+    "Changed the seeded DOM autocomplete expectation from transaction-currency to cc-exp-year.",
+    "Preserved the clean transaction-amount expectation, target, route, canonical state, and unchanged AX expectation."
+  ],
+  "expectation_changes": true,
+  "justification": "The reviewed correction keeps input#amount as a numeric transfer amount while seeding the HTML-compatible but semantically contradictory cc-exp-year purpose. The separate Currency selector remains transaction-currency. The historical contract is retained unchanged because it records the earlier reviewed mutation.",
+  "production_selection": "independently-reviewed-revision",
+  "source_review_status": "independently-reviewed",
+  "source_review_marker": "ACCESSGRAPH_EXTENSION_FP_SEM_044_CC_EXP_YEAR_REVISION_REVIEW_READY_5DCAB478",
+  "source_review_record": "fp-sem-044-contract-revision-review.json",
+  "source_review_sha256": "83f1a11d0121a8529ca0c680c870e7482536bce465eb8fa8c672b45697de2641",
+  "independent_review_verdict": "REVISION_APPROVED_FOR_ACTIVATION",
+  "activation_results": "fp-sem-044-contract-revision-activation-results.json",
+  "activation_authorization": {
+    "decision_date": "2026-11-19",
+    "decision_source": "explicit-user-authorization-in-this-task",
+    "explicit_decision": "I explicitly authorize activation of the independently reviewed fp-sem-044 revision.",
+    "decision_scope": "Activate only the independently reviewed contract bytes pinned by the review marker and SHA-256 while preserving historical evidence.",
+    "authentication_statement": "This record truthfully reports the explicit user instruction. It does not claim a cryptographic signature, authenticated identity, message identifier, or external audit reference."
+  },
+  "manifest_revision": {
+    "path": "pilot-manifest.json",
+    "previous_sha256": "27912d14ff98ee362da9479e116971f37286c84bb8084a7cf6f75ac7604e1676",
+    "active_sha256": "3508c4d2652dff3b03045e4e691c340668db98dad43a17ca305d16b2a9267431",
+    "changed_entry": "fp-sem-044",
+    "previous_contract": "contracts/pilot-reviewed/fp-sem-044.json",
+    "active_contract": "contracts/pilot-revision-reviewed/fp-sem-044.json"
+  },
+  "historical_result": {
+    "path": "pilot-results.json",
+    "sha256": "f44042fa25b92dcce196d48e3f9e851f00f6219d610f72184332c388ac3d4ce3",
+    "preserved": true,
+    "scope": "Historical result for the original fifteen-case pilot; it is not rewritten as a result for the revised contract."
+  },
+  "review_history": [
+    {
+      "review_status": "pending-independent-review",
+      "contract": ".validation-artifacts/drafts/fp-sem-044-revision.json",
+      "sha256": "ce9d517552cb27b1a5e27d6f064c1ff0448143909ae1589a33d6988b2b08cb04",
+      "provenance_sha256": "87b585ef0848da6e511214764b96e95e7e95e9b9b843f2f2993cc974a63af465",
+      "technical_report_sha256": "e759df4cd97e8320ca0f181d8379aebeaeaf10ac01abbfd88965a7e4bbe7cf2c"
+    },
+    {
+      "review_status": "independently-reviewed",
+      "contract": "contracts/pilot-revision-reviewed/fp-sem-044.json",
+      "sha256": "ce9d517552cb27b1a5e27d6f064c1ff0448143909ae1589a33d6988b2b08cb04",
+      "review_record": "fp-sem-044-contract-revision-review.json",
+      "review_record_sha256": "83f1a11d0121a8529ca0c680c870e7482536bce465eb8fa8c672b45697de2641",
+      "review_marker": "ACCESSGRAPH_EXTENSION_FP_SEM_044_CC_EXP_YEAR_REVISION_REVIEW_READY_5DCAB478",
+      "verdict": "REVISION_APPROVED_FOR_ACTIVATION"
+    }
+  ]
+}

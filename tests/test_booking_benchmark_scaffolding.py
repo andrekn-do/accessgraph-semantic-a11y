@@ -500,7 +500,7 @@ def test_booking_bs_sem_151_profile_targets_only_email_autocomplete():
   assert runtime["bsSem151"] == {
     "effects": {
       "booking.details.email": {
-        "autocomplete": "tel",
+        "autocomplete": "username",
       },
     },
     "seedIds": ["bs-sem-151"],
@@ -513,7 +513,7 @@ def test_booking_bs_sem_152_profile_targets_only_phone_autocomplete():
   assert runtime["bsSem152"] == {
     "effects": {
       "booking.details.phone": {
-        "autocomplete": "email",
+        "autocomplete": "fax tel",
       },
     },
     "seedIds": ["bs-sem-152"],

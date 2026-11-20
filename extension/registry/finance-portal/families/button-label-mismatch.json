@@ -384,6 +384,197 @@
                   ]
                 }
               }
+            },
+            "source_state_context_v1": {
+              "route": "/transactions",
+              "source_elements": [
+                {
+                  "bucket": "visual_cues",
+                  "role": "status",
+                  "text": "Filters applied. Showing 6 transactions."
+                },
+                {
+                  "bucket": "tables",
+                  "data_testid": "transactions-table",
+                  "caption": "Everyday account, completed transactions 1 to 6 of 6",
+                  "data_cell_count": 24,
+                  "row_count": 6,
+                  "data_cells": [
+                    {
+                      "text": "Groceries",
+                      "row_index": 1,
+                      "column_index": 2,
+                      "associated_headers": [
+                        {
+                          "id": "col-category",
+                          "text": "Category",
+                          "scope": "col"
+                        }
+                      ]
+                    },
+                    {
+                      "text": "Groceries",
+                      "row_index": 2,
+                      "column_index": 2,
+                      "associated_headers": [
+                        {
+                          "id": "col-category",
+                          "text": "Category",
+                          "scope": "col"
+                        }
+                      ]
+                    },
+                    {
+                      "text": "Groceries",
+                      "row_index": 3,
+                      "column_index": 2,
+                      "associated_headers": [
+                        {
+                          "id": "col-category",
+                          "text": "Category",
+                          "scope": "col"
+                        }
+                      ]
+                    },
+                    {
+                      "text": "Groceries",
+                      "row_index": 4,
+                      "column_index": 2,
+                      "associated_headers": [
+                        {
+                          "id": "col-category",
+                          "text": "Category",
+                          "scope": "col"
+                        }
+                      ]
+                    },
+                    {
+                      "text": "Groceries",
+                      "row_index": 5,
+                      "column_index": 2,
+                      "associated_headers": [
+                        {
+                          "id": "col-category",
+                          "text": "Category",
+                          "scope": "col"
+                        }
+                      ]
+                    },
+                    {
+                      "text": "Groceries",
+                      "row_index": 6,
+                      "column_index": 2,
+                      "associated_headers": [
+                        {
+                          "id": "col-category",
+                          "text": "Category",
+                          "scope": "col"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "destination_state_context_v1": {
+              "match_basis": [
+                "data_testid"
+              ],
+              "destinations": [
+                {
+                  "target_route": "/transactions",
+                  "action_type": "click",
+                  "trigger": {
+                    "data_testid": "reset-filters"
+                  },
+                  "target_status_texts": [
+                    "Filters reset. Showing 6 transactions."
+                  ],
+                  "target_elements": [
+                    {
+                      "bucket": "tables",
+                      "data_testid": "transactions-table",
+                      "caption": "Everyday account, completed transactions 1 to 6 of 6",
+                      "data_cell_count": 24,
+                      "row_count": 6,
+                      "data_cells": [
+                        {
+                          "text": "Groceries",
+                          "row_index": 1,
+                          "column_index": 2,
+                          "associated_headers": [
+                            {
+                              "id": "col-category",
+                              "text": "Category",
+                              "scope": "col"
+                            }
+                          ]
+                        },
+                        {
+                          "text": "Groceries",
+                          "row_index": 2,
+                          "column_index": 2,
+                          "associated_headers": [
+                            {
+                              "id": "col-category",
+                              "text": "Category",
+                              "scope": "col"
+                            }
+                          ]
+                        },
+                        {
+                          "text": "Groceries",
+                          "row_index": 3,
+                          "column_index": 2,
+                          "associated_headers": [
+                            {
+                              "id": "col-category",
+                              "text": "Category",
+                              "scope": "col"
+                            }
+                          ]
+                        },
+                        {
+                          "text": "Groceries",
+                          "row_index": 4,
+                          "column_index": 2,
+                          "associated_headers": [
+                            {
+                              "id": "col-category",
+                              "text": "Category",
+                              "scope": "col"
+                            }
+                          ]
+                        },
+                        {
+                          "text": "Groceries",
+                          "row_index": 5,
+                          "column_index": 2,
+                          "associated_headers": [
+                            {
+                              "id": "col-category",
+                              "text": "Category",
+                              "scope": "col"
+                            }
+                          ]
+                        },
+                        {
+                          "text": "Groceries",
+                          "row_index": 6,
+                          "column_index": 2,
+                          "associated_headers": [
+                            {
+                              "id": "col-category",
+                              "text": "Category",
+                              "scope": "col"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
             }
           }
         },
@@ -546,6 +737,78 @@
                   ]
                 }
               }
+            },
+            "source_state_context_v1": {
+              "route": "/statements",
+              "source_elements": [
+                {
+                  "bucket": "landmarks",
+                  "tag": "section",
+                  "text": "Savings account statements Download January 2026 savings statement (PDF) Download February 2026 savings statement (PDF) Download March 2026 savings statement (P",
+                  "accessible_name": "Savings account statements"
+                },
+                {
+                  "bucket": "links",
+                  "tag": "a",
+                  "text": "Download January 2026 savings statement (PDF)",
+                  "accessible_name": "Download January 2026 savings statement (PDF)"
+                },
+                {
+                  "bucket": "links",
+                  "tag": "a",
+                  "text": "Download February 2026 savings statement (PDF)",
+                  "accessible_name": "Download February 2026 savings statement (PDF)"
+                },
+                {
+                  "bucket": "links",
+                  "tag": "a",
+                  "text": "Download March 2026 savings statement (PDF)",
+                  "accessible_name": "Download March 2026 savings statement (PDF)"
+                }
+              ]
+            },
+            "destination_state_context_v1": {
+              "match_basis": [
+                "data_testid"
+              ],
+              "destinations": [
+                {
+                  "target_route": "/statements",
+                  "action_type": "click",
+                  "trigger": {
+                    "data_testid": "show-more-statements"
+                  },
+                  "target_status_texts": [
+                    "Showing 3 savings statements, October 2025 to December 2025."
+                  ],
+                  "target_elements": [
+                    {
+                      "bucket": "landmarks",
+                      "tag": "section",
+                      "text": "Savings account statements Download October 2025 savings statement (PDF) Download November 2025 savings statement (PDF) Download December 2025 savings statement",
+                      "accessible_name": "Savings account statements"
+                    },
+                    {
+                      "bucket": "links",
+                      "tag": "a",
+                      "text": "Download October 2025 savings statement (PDF)",
+                      "accessible_name": "Download October 2025 savings statement (PDF)"
+                    },
+                    {
+                      "bucket": "links",
+                      "tag": "a",
+                      "text": "Download November 2025 savings statement (PDF)",
+                      "accessible_name": "Download November 2025 savings statement (PDF)"
+                    },
+                    {
+                      "bucket": "links",
+                      "tag": "a",
+                      "text": "Download December 2025 savings statement (PDF)",
+                      "accessible_name": "Download December 2025 savings statement (PDF)"
+                    }
+                  ]
+                }
+              ]
             }
           }
         },

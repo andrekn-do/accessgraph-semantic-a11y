@@ -1,0 +1,115 @@
+{
+  "schema_version": "artifact-contract-revision-proposal-v1",
+  "case_id": "fp-sem-044",
+  "application": "finance-portal",
+  "taxonomy_family": "autocomplete-purpose-mismatch",
+  "review_status": "pending-independent-review",
+  "human_approval_recorded": false,
+  "production_selection": "historical-reviewed-contract-remains-active",
+  "repository": {
+    "branch": "feature/task-manager-migration",
+    "head": "5dcab4780a44c0d515048a1548892b8f9ba93ccb",
+    "intentional_unstaged_path_count_before_package": 31
+  },
+  "historical_contract": {
+    "path": "extension/artifact_validation/contracts/pilot-reviewed/fp-sem-044.json",
+    "sha256": "47d3bb242e6fb69641b1463d87cf94db7571dae0cf5a4a5934b844d77cc0d19b",
+    "review_status": "reviewed",
+    "effect_value": "transaction-currency",
+    "dom_seeded_value": "transaction-currency",
+    "modified": false
+  },
+  "proposed_contract": {
+    "path": ".validation-artifacts/drafts/fp-sem-044-revision.json",
+    "sha256": "ce9d517552cb27b1a5e27d6f064c1ff0448143909ae1589a33d6988b2b08cb04",
+    "review_status": "review-pending",
+    "effect_value": "cc-exp-year",
+    "dom_clean_value": "transaction-amount",
+    "dom_seeded_value": "cc-exp-year",
+    "generated_with": "python -m extension.tools.artifact_contracts draft",
+    "derived_from_clean_evidence_only": true,
+    "active": false
+  },
+  "comparison": {
+    "path": ".validation-artifacts/drafts/fp-sem-044-revision-comparison.json",
+    "sha256": "42c0d16ac184747758f4032da048251a45eeccd030f54fe1967f3a27e3420d3c",
+    "semantic_assertion_change_count": 2
+  },
+  "evidence": {
+    "acquisition_command": "$env:ACCESSGRAPH_EXTENSION_TESTS='1'; python -m pytest extension/tests/finance_portal/test_fp_sem_044.py extension/tests/finance_portal/test_fp_sem_045.py extension/tests/finance_portal/test_fp_sem_046.py --basetemp .validation-artifacts/fp-sem-044-revision-pytest -q -ra",
+    "fp_sem_044_root": ".validation-artifacts/fp-sem-044-revision-pytest/test_fp_sem_044_only_seeded_am0",
+    "clean": {
+      "profile": "finance-portal-clean",
+      "tree_sha256": "bedd84523b4f45acd95c34eba0299a659271e7f5ab5f54bec94f8c44cb1b4002",
+      "file_count": 28,
+      "size_bytes": 367965,
+      "run_metadata_sha256": "1871df078da97bc255c31c791a7d82e9821f101c8017aa7550c3398a8f7613ab",
+      "dom_sha256": "12dd4249e47abb2a162d162ef9c88cd75a8a2d75ce9f4256d64e2ef0ce90091a",
+      "ax_sha256": "f55c3fcc8fd8a3f9516976376fd4bcbe2420f2887bd8aa82f341475cf600598b"
+    },
+    "seeded": {
+      "profile": "finance-portal-fp-sem-044",
+      "tree_sha256": "f59313050e8c61bab109e4d60785403b190e1e4d16b664f8fa7c602c0e921319",
+      "file_count": 31,
+      "size_bytes": 377016,
+      "run_metadata_sha256": "984d37e54af1923b692fa56b37a339ab2c37922bc7212b9ba2e99d5231f6ecf4",
+      "dom_sha256": "ba2670888660803e3fb944376cc51d6eb94466a09e468e5c74b40af76a70dad3",
+      "ax_sha256": "f55c3fcc8fd8a3f9516976376fd4bcbe2420f2887bd8aa82f341475cf600598b"
+    },
+    "ax_snapshots_equal": true
+  },
+  "source_fingerprints": [
+    {
+      "path": "extension/apps/finance-portal/src/components/TransferPages.jsx",
+      "sha256": "313bb8f69cefb56c88cb86cb39fb45b183cbe4234f8ed3013eeda7024c6c1ec3"
+    },
+    {
+      "path": "extension/apps/finance-portal/src/benchmark/seeds.js",
+      "sha256": "5589b4f6944c0c47b8fec26bea2430f6898801a6348ce6be191c3ab44f82bc59"
+    },
+    {
+      "path": "extension/apps/finance-portal/src/benchmark/effects.js",
+      "sha256": "73b459ad4746a226fda2308964c42893e60313204252aad6ace89863754b8f9d"
+    },
+    {
+      "path": "extension/registry/finance-portal/families/autocomplete-purpose-mismatch.json",
+      "sha256": "2a51e2df3d0f84bbd460fbd5576c52ea12b6f030f65cdd19259ab3f6295bf660"
+    },
+    {
+      "path": "extension/tests/finance_portal/test_fp_sem_044.py",
+      "sha256": "c18d8be0b461b094e16ae8baf1624af6a7c712a89558e23316b187fde23fb4d2"
+    },
+    {
+      "path": "extension/benchmarks/case-tracker-extension.csv",
+      "sha256": "912cee1b2d16d397c75b9c270a651783e75a5731135e8eb41c5a34d6372cad4b"
+    }
+  ],
+  "technical_validation": {
+    "manifest": ".validation-artifacts/drafts/fp-sem-044-revision-manifest.json",
+    "manifest_sha256": "4e3b31963111b211de2ac247370c660eb1e2ce4aa8f70600759f885cf66a6194",
+    "cohort": ".validation-artifacts/drafts/fp-sem-044-revision-cohort.json",
+    "cohort_sha256": "a7d66dca8c1966de4f5326a02a8955a0bff3a3fe56c9bd69f974905bdf42f59d",
+    "report": ".validation-artifacts/drafts/fp-sem-044-revision-reports-v2/fp-sem-044.json",
+    "report_sha256": "e759df4cd97e8320ca0f181d8379aebeaeaf10ac01abbfd88965a7e4bbe7cf2c",
+    "result": "PASS",
+    "case_count": 1,
+    "status_counts": {
+      "PASS": 1,
+      "FAIL": 0,
+      "INSUFFICIENT_EVIDENCE": 0
+    }
+  },
+  "historical_mismatch_check": {
+    "report": ".validation-artifacts/drafts/fp-sem-044-historical-contract-against-current-runtime.json",
+    "report_sha256": "2bf2d0431bf050f5ed4cfbc05ecd55ad0fa179ea9b21896380261bd9ccf8e1d6",
+    "result": "FAIL_EXPECTED",
+    "reason": "The historical contract expects transaction-currency while authoritative current provenance and the sole DOM difference use cc-exp-year; AX remains equal."
+  },
+  "review_boundary": {
+    "technical_validation_complete": true,
+    "independent_human_review_complete": false,
+    "approval_inherited_from_historical_contract": false,
+    "manifest_activation_authorized": false,
+    "remaining_action": "An independent reviewer must inspect the proposed contract, fresh evidence, provenance pins, and historical comparison before a source-controlled reviewed revision or active-manifest change is authorized."
+  }
+}

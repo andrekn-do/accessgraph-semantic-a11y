@@ -2144,7 +2144,7 @@ def test_bs_sem_129_uses_phone_identity_and_native_email_label_evidence():
   }
 
 
-def test_bs_sem_151_uses_email_identity_and_telephone_autocomplete_evidence():
+def test_bs_sem_151_uses_contact_email_identity_and_username_evidence():
   registry = load_benchmark_registry(REGISTRY)
   configurations = {
     configuration["configuration_id"]: configuration
@@ -2188,7 +2188,7 @@ def test_bs_sem_151_uses_email_identity_and_telephone_autocomplete_evidence():
   assert expected_evidence["attributes"] == {
     "tag": "input",
     "type": "email",
-    "autocomplete": "tel",
+    "autocomplete": "username",
     "required": True,
     "accessible_name": "EmailRequired",
     "label": "EmailRequired",
@@ -2199,7 +2199,7 @@ def test_bs_sem_151_uses_email_identity_and_telephone_autocomplete_evidence():
     "type": "email",
     "name": "email",
     "id": "details-email",
-    "autocomplete": "tel",
+    "autocomplete": "username",
     "required": True,
     "accessible_name": "EmailRequired",
     "label": "EmailRequired",
@@ -2210,7 +2210,7 @@ def test_bs_sem_151_uses_email_identity_and_telephone_autocomplete_evidence():
     "type": "email",
     "name": "email",
     "id": "details-email",
-    "autocomplete": "tel",
+    "autocomplete": "username",
     "required": True,
     "value_state": "empty",
   }
@@ -2238,13 +2238,13 @@ def test_bs_sem_151_uses_email_identity_and_telephone_autocomplete_evidence():
     },
   }
   assert autocomplete_context["autocomplete_evidence"] == {
-    "raw_value": "tel",
-    "tokens": ["tel"],
+    "raw_value": "username",
+    "tokens": ["username"],
     "section_tokens": [],
     "context_tokens": [],
-    "purpose_token": "tel",
-    "recognized_purpose": "telephone number",
-    "token_category": "tel",
+    "purpose_token": "username",
+    "recognized_purpose": "username",
+    "token_category": "authentication",
     "is_known_token": True,
     "unknown_tokens": [],
   }
@@ -2359,6 +2359,14 @@ def test_bs_sem_151_matcher_rejects_semantic_and_state_counterfactuals():
   ]["field_purpose_evidence"]["input_type"] = "tel"
   assert not matches(wrong_purpose)
 
+  authentication_context = deepcopy(seeded)
+  authentication_context["evidence"]["supporting"][
+    "autocomplete_purpose_context_v1"
+  ]["field_purpose_evidence"]["form_step_or_route_context"][
+    "section_heading"
+  ] = "Account sign in"
+  assert not matches(authentication_context)
+
   wrong_route = deepcopy(seeded)
   wrong_route["state_context"]["route"] = "/schedule"
   wrong_route["state_context"]["url"] = "http://127.0.0.1:4173/schedule"
@@ -2366,7 +2374,7 @@ def test_bs_sem_151_matcher_rejects_semantic_and_state_counterfactuals():
   assert not matches(seeded, canonical_state_matches=False)
 
 
-def test_bs_sem_152_uses_phone_identity_and_email_autocomplete_evidence():
+def test_bs_sem_152_uses_phone_identity_and_fax_context_evidence():
   registry = load_benchmark_registry(REGISTRY)
   configurations = {
     configuration["configuration_id"]: configuration
@@ -2410,7 +2418,7 @@ def test_bs_sem_152_uses_phone_identity_and_email_autocomplete_evidence():
   assert expected_evidence["attributes"] == {
     "tag": "input",
     "type": "tel",
-    "autocomplete": "email",
+    "autocomplete": "fax tel",
     "required": True,
     "accessible_name": "PhoneRequired",
     "label": "PhoneRequired",
@@ -2421,7 +2429,7 @@ def test_bs_sem_152_uses_phone_identity_and_email_autocomplete_evidence():
     "type": "tel",
     "name": "phone",
     "id": "details-phone",
-    "autocomplete": "email",
+    "autocomplete": "fax tel",
     "required": True,
     "accessible_name": "PhoneRequired",
     "label": "PhoneRequired",
@@ -2432,7 +2440,7 @@ def test_bs_sem_152_uses_phone_identity_and_email_autocomplete_evidence():
     "type": "tel",
     "name": "phone",
     "id": "details-phone",
-    "autocomplete": "email",
+    "autocomplete": "fax tel",
     "required": True,
     "value_state": "empty",
   }
@@ -2460,13 +2468,13 @@ def test_bs_sem_152_uses_phone_identity_and_email_autocomplete_evidence():
     },
   }
   assert autocomplete_context["autocomplete_evidence"] == {
-    "raw_value": "email",
-    "tokens": ["email"],
+    "raw_value": "fax tel",
+    "tokens": ["fax", "tel"],
     "section_tokens": [],
-    "context_tokens": [],
-    "purpose_token": "email",
-    "recognized_purpose": "email address",
-    "token_category": "email",
+    "context_tokens": ["fax"],
+    "purpose_token": "tel",
+    "recognized_purpose": "telephone number",
+    "token_category": "tel",
     "is_known_token": True,
     "unknown_tokens": [],
   }
@@ -2517,12 +2525,19 @@ def test_bs_sem_152_matcher_rejects_semantic_and_state_counterfactuals():
     {
       "raw_value": "tel",
       "tokens": ["tel"],
+      "context_tokens": [],
       "purpose_token": "tel",
       "recognized_purpose": "telephone number",
       "token_category": "tel",
     }
   )
   assert not matches(clean)
+
+  missing_fax_context = deepcopy(seeded)
+  missing_fax_context["evidence"]["supporting"][
+    "autocomplete_purpose_context_v1"
+  ]["autocomplete_evidence"]["context_tokens"] = []
+  assert not matches(missing_fax_context)
 
   legitimate_email = deepcopy(seeded)
   email_primary = legitimate_email["evidence"]["primary"]["form_control"]
@@ -6518,3 +6533,176 @@ def test_registry_loader_rejects_overlapping_explicit_seed_ownership(tmp_path):
 
   with pytest.raises(ValueError, match="already-owned seed ids"):
     load_benchmark_registry(manifest)
+
+
+def test_co_sem_027_requires_captured_returns_destination_context():
+  registry = load_benchmark_registry(REGISTRY)
+  variants = {
+    variant["variant_id"]: variant
+    for variant in registry["variants"]
+  }
+  variant = variants["co-sem-027"]
+  expected_evidence = variant["expected_evidence"]
+
+  assert variant["profile"] == "checkout-co-sem-027"
+  assert variant["graph_context_needed"] == "required_destination_state_evidence"
+  assert variant["expected_state"] == {
+    "benchmark_state_ids": ["CO-S001"],
+    "routes": ["/products"],
+  }
+  assert "destination_context" not in expected_evidence
+  candidate_evidence = expected_evidence["candidate_evidence"]
+  assert candidate_evidence["primary"]["link"] == {
+    "tag": "a",
+    "text": "Shipping information",
+    "accessible_name": "Shipping information",
+    "href": "http://127.0.0.1:8771/returns-and-refunds.html",
+  }
+  supporting = candidate_evidence["supporting"]
+  assert supporting["link_destination_context_v1"] == {
+    "schema_version": "link_destination_context_v1",
+    "raw_href": "http://127.0.0.1:8771/returns-and-refunds.html",
+    "resolved_path": "/returns-and-refunds.html",
+    "match_status": "external_or_out_of_scope",
+  }
+  assert supporting["destination_state_context_v1"] == {
+    "schema_version": "destination_state_context_v1",
+    "match_basis": ["data_testid"],
+    "match_count": 1,
+    "destinations": [
+      {
+        "target_route": "/returns-and-refunds.html",
+        "target_title": "Returns and refunds",
+        "action_type": "click",
+        "trigger": {
+          "data_testid": "support-returns",
+          "href": "http://127.0.0.1:8771/returns-and-refunds.html",
+          "text": "Shipping information",
+          "accessible_name": "Shipping information",
+        },
+        "target_primary_headings": [
+          {
+            "level": 1,
+            "tag": "h1",
+            "text": "Returns and refunds",
+            "accessible_name": "Returns and refunds",
+          }
+        ],
+      }
+    ],
+  }
+
+
+
+def test_co_sem_027_matcher_rejects_destination_counterfactuals():
+  registry = load_benchmark_registry(REGISTRY)
+  variant = next(
+    item for item in registry["variants"] if item["variant_id"] == "co-sem-027"
+  )
+  expected_candidate = variant["expected_candidate"]
+  expected_evidence = variant["expected_evidence"]
+  expected_routes = variant["expected_state"]["routes"]
+  seeded = {
+    "candidate_type": "link-text-mismatch",
+    "state_context": {
+      "route": "/products",
+      "url": "http://127.0.0.1:4173/products",
+      "benchmark_state_id": "CO-S001",
+    },
+    "evidence": deepcopy(expected_evidence["candidate_evidence"]),
+  }
+  seeded["evidence"]["primary"]["link"]["selector"] = (
+    '[data-testid="support-returns"]'
+  )
+
+  def matches(candidate: dict, *, canonical_state_matches: bool = True) -> bool:
+    primary = candidate["evidence"]["primary"]["link"]
+    route_matches = _candidate_route_matches(candidate, expected_routes)
+    return all(
+      (
+        candidate["candidate_type"] == variant["candidate_type"],
+        _element_matches_expected(primary, expected_evidence, record=candidate),
+        _candidate_matches_expected_evidence(candidate, expected_evidence),
+        _candidate_matches_expected_destination(candidate, expected_candidate),
+        route_matches,
+        _state_matches_expected_constraints(
+          has_routes=True,
+          route_matches=route_matches,
+          has_benchmark_state_ids=True,
+          benchmark_matches=canonical_state_matches,
+        ),
+      )
+    )
+
+  def destination(candidate: dict) -> dict:
+    return candidate["evidence"]["supporting"][
+      "destination_state_context_v1"
+    ]["destinations"][0]
+
+  assert matches(seeded)
+
+  legitimate_destination = deepcopy(seeded)
+  legitimate_target = destination(legitimate_destination)
+  legitimate_target["target_route"] = "/shipping-information.html"
+  legitimate_target["target_title"] = "Shipping information"
+  legitimate_target["target_primary_headings"][0]["text"] = (
+    "Shipping information"
+  )
+  legitimate_target["target_primary_headings"][0]["accessible_name"] = (
+    "Shipping information"
+  )
+  assert not matches(legitimate_destination)
+
+  unrelated_destination = deepcopy(seeded)
+  unrelated_target = destination(unrelated_destination)
+  unrelated_target["target_route"] = "/order-tracking.html"
+  unrelated_target["target_title"] = "Order tracking"
+  unrelated_target["target_primary_headings"][0]["text"] = "Order tracking"
+  unrelated_target["target_primary_headings"][0]["accessible_name"] = (
+    "Order tracking"
+  )
+  assert not matches(unrelated_destination)
+
+  source_only = deepcopy(seeded)
+  del source_only["evidence"]["supporting"]["destination_state_context_v1"]
+  assert not matches(source_only)
+
+  relevant_text_only = deepcopy(source_only)
+  relevant_text_only["evidence"]["supporting"]["context"] = {
+    "nearby_text": "Returns and refunds"
+  }
+  assert not matches(relevant_text_only)
+
+  other_transition = deepcopy(seeded)
+  other_trigger = destination(other_transition)["trigger"]
+  other_trigger.update(
+    {
+      "data_testid": "support-shipping",
+      "href": "http://127.0.0.1:8771/shipping-information.html",
+    }
+  )
+  assert not matches(other_transition)
+
+  descriptive_only = deepcopy(source_only)
+  descriptive_only["evidence"]["supporting"]["destination_context"] = {
+    "raw_href": "http://127.0.0.1:8771/returns-and-refunds.html",
+    "match_status": "external_or_out_of_scope",
+    "target_benchmark_state_id": "CO-S008",
+    "target_route": "/returns-and-refunds.html",
+    "target_title": "Returns and refunds",
+    "target_heading": "Returns and refunds",
+  }
+  assert not matches(descriptive_only)
+
+  clean = deepcopy(seeded)
+  clean["evidence"]["primary"]["link"]["text"] = "Returns and refunds"
+  clean["evidence"]["primary"]["link"]["accessible_name"] = (
+    "Returns and refunds"
+  )
+  assert not matches(clean)
+
+  wrong_route = deepcopy(seeded)
+  wrong_route["state_context"]["route"] = "/cart"
+  wrong_route["state_context"]["url"] = "http://127.0.0.1:4173/cart"
+  assert not matches(wrong_route)
+  assert not matches(seeded, canonical_state_matches=False)
