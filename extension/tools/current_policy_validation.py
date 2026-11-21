@@ -75,7 +75,7 @@ def _resolve_within(root: Path, value: object, label: str) -> Path:
 def build_combined_manifest(
   plan: dict[str, Any], tracker_path: Path = DEFAULT_TRACKER,
 ) -> dict[str, Any]:
-  """Combine the declared active cohort manifests and enforce exact tracker coverage."""
+  """Combine accepted cohort manifests and ensure every selected case is implemented."""
   if plan.get("schema_version") != "artifact-current-policy-validation-plan-v1":
     raise ManifestIntegrityError("unsupported current-policy validation plan")
   manifest_values = plan.get("active_manifests")
@@ -113,14 +113,14 @@ def build_combined_manifest(
       seen_contracts.add(contract_path)
       entries.append(dict(item))
 
-  expected = load_expected_case_ids(
+  implemented = load_expected_case_ids(
     tracker_path, applications=CURRENT_POLICY_APPLICATIONS)
   actual = frozenset(seen_cases)
-  if actual != expected:
-    missing = sorted(expected - actual)
-    unexpected = sorted(actual - expected)
+  unimplemented = sorted(actual - implemented)
+  if unimplemented:
     raise ManifestIntegrityError(
-      f"combined manifest contradicts tracker: missing={missing}, unexpected={unexpected}")
+      "combined manifest selects cases not implemented in the tracker: "
+      f"{unimplemented}")
   return {
     "schema_version": "artifact-isolation-manifest-v1",
     "description": (
@@ -425,8 +425,7 @@ def run_current_policy_validation(
   manifest_path = output_root / "manifest.json"
   manifest_path.write_text(
     json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-  expected = load_expected_case_ids(
-    DEFAULT_TRACKER, applications=CURRENT_POLICY_APPLICATIONS)
+  expected = frozenset(item["case_id"] for item in manifest["cases"])
   preclassified = load_preclassified_insufficient_evidence(plan, manifest)
   executable_cases = []
   for item in manifest["cases"]:

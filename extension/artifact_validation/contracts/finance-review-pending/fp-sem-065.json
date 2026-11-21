@@ -1,0 +1,61 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "fp-sem-065",
+  "application": "finance-portal",
+  "profile": "finance-portal-fp-sem-065",
+  "effects": [
+    {
+      "seed_id": "fp-sem-065",
+      "subject_id": "finance.transactions.searchResultsHeading",
+      "property": "text",
+      "value": "3 transactions found"
+    }
+  ],
+  "mutation_targets": [
+    "search-results-heading"
+  ],
+  "states": [
+    {
+      "label": "transactions-search-rent",
+      "clean_state": "state_0000",
+      "seeded_state": "state_0000",
+      "expected_route": "/transactions",
+      "expected_canonical_state": "FP-S002",
+      "dom_differences": [
+        {
+          "path": "testid:search-results-heading>#text[0]",
+          "kind": "text",
+          "field": "value",
+          "clean": "1 transaction found",
+          "seeded": "3 transactions found"
+        }
+      ],
+      "ax_replacements": [
+        {
+          "clean": "  - region \"1 transaction found\":\n    - heading \"1 transaction found\" [level=2]",
+          "seeded": "  - region \"3 transactions found\":\n    - heading \"3 transactions found\" [level=2]"
+        }
+      ]
+    }
+  ],
+  "transition": null,
+  "draft_review": {
+    "status": "review-pending",
+    "derived_from": {
+      "authoritative_profile": "finance-portal-fp-sem-065",
+      "clean_run": "fp-sem-065/clean",
+      "clean_state": "state_0000"
+    },
+    "seeded_artifact_consulted": true,
+    "ax_review_required": true,
+    "unsupported_effects": [],
+    "expected_changes_derived_before_seeded_comparison": false,
+    "unresolved_expectations": [],
+    "manual_decisions": [
+      "The existing searchResultsHeading subject and search-results-heading data-testid provide the authoritative DOM target; no component-specific branch or additional UI is introduced.",
+      "The heading text is the only DOM mutation. Its enclosing search-results section is named by aria-labelledby=search-results-heading, so the corresponding region-name replacement is an expected derived AX consequence.",
+      "The natural clean and seeded captures both execute the coffee-to-rent workflow and retain the rent query, one Rent Lindenhof row, and the Transactions matching rent caption.",
+      "Seeded evidence was consulted to verify exact isolation. This contract remains review-pending and makes no claim of clean-first provenance or independent approval."
+    ]
+  }
+}

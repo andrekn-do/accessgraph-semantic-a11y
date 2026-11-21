@@ -201,10 +201,22 @@ export const FINANCE_EFFECTS = Object.freeze([
     value: "Spending by category",
   }),
   Object.freeze({
+    seedId: FINANCE_BENCHMARK_SEEDS.completedTransactionsHeadingScheduled,
+    subjectId: FINANCE_SUBJECTS.transactions.completedHeading.id,
+    property: "text",
+    value: "Scheduled transactions",
+  }),
+  Object.freeze({
     seedId: FINANCE_BENCHMARK_SEEDS.searchResultsHeadingEmptyState,
     subjectId: FINANCE_SUBJECTS.transactions.searchResultsHeading.id,
     property: "text",
     value: "No transactions found",
+  }),
+  Object.freeze({
+    seedId: FINANCE_BENCHMARK_SEEDS.searchResultsHeadingStaleCount,
+    subjectId: FINANCE_SUBJECTS.transactions.searchResultsHeading.id,
+    property: "text",
+    value: "3 transactions found",
   }),
   Object.freeze({
     seedId: FINANCE_BENCHMARK_SEEDS.savedDisplayLanguageDeclaredGerman,

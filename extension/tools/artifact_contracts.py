@@ -82,7 +82,7 @@ def _variants(
 
 def _contracted_case_ids() -> set[str]:
   # The remaining-case inventory is measured from the ten independently
-  # approved baseline contracts. Pilot contracts remain part of that 111-case
+  # approved baseline contracts. Pilot contracts remain part of the development
   # authoring backlog until they receive the same approval.
   approved = CONTRACT_ROOT / "approved"
   return {path.stem for path in approved.glob("*.json")}

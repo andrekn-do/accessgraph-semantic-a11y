@@ -137,17 +137,17 @@ def _write_manifest_fixture(tmp_path: Path, case_ids: tuple[str, ...]) -> tuple[
   return manifest, contract_paths
 
 
-def test_inventory_keeps_the_reviewed_111_case_baseline() -> None:
+def test_inventory_tracks_the_current_development_authoring_backlog() -> None:
   summary = contracts.build_inventory()["summary"]
 
-  assert summary["case_count"] == 111
-  assert summary["by_application"] == {"course-portal": 63, "finance-portal": 48}
-  assert summary["by_graph_dependency"] == {"graph-dependent": 25, "state-local": 86}
+  assert summary["case_count"] == 113
+  assert summary["by_application"] == {"course-portal": 63, "finance-portal": 50}
+  assert summary["by_graph_dependency"] == {"graph-dependent": 25, "state-local": 88}
   assert summary["by_draft_classification"] == {
-    "generic-draft": 47,
+    "generic-draft": 49,
     "manual-authoring": 64,
   }
-  assert summary["by_target_availability"] == {"available": 111}
+  assert summary["by_target_availability"] == {"available": 113}
 
 
 @pytest.mark.parametrize(("profile", "seed", "subject", "target", "property_name", "value"), [
@@ -423,12 +423,22 @@ def test_booking_confirmation_document_title_mutation_uses_explicit_title_target
 
 def test_task_manager_extends_tracker_without_changing_current_policy_cohort() -> None:
   tracker = REPOSITORY_ROOT / "extension/benchmarks/case-tracker-extension.csv"
-
-  assert len(batch.load_expected_case_ids(tracker)) == 132
-  assert len(batch.load_expected_case_ids(
+  plan = json.loads((
+    PACKAGE / "current-policy-validation-plan.json"
+  ).read_text(encoding="utf-8"))
+  accepted = {
+    item["case_id"] for item in current_policy.build_combined_manifest(plan)["cases"]
+  }
+  implemented_course_finance = batch.load_expected_case_ids(
     tracker,
     applications=frozenset({"course-portal", "finance-portal"}),
-  )) == 121
+  )
+
+  assert len(batch.load_expected_case_ids(tracker)) == 134
+  assert len(implemented_course_finance) == 123
+  assert len(accepted) == 121
+  assert accepted < implemented_course_finance
+  assert implemented_course_finance - accepted == {"fp-sem-033", "fp-sem-065"}
 
 
 def test_direct_draft_accepts_relative_clean_run_and_uses_clean_dom(
@@ -960,7 +970,7 @@ def test_expected_cohorts_are_independent_and_authoritative() -> None:
     PACKAGE / "cohorts" / "batch-c-group-5-reviewed.json")
   batch_c_group_5_insufficient = batch.load_expected_case_ids(
     PACKAGE / "cohorts" / "batch-c-group-5-insufficient.json")
-  implemented = batch.load_expected_case_ids(
+  implemented_course_finance = batch.load_expected_case_ids(
     REPOSITORY_ROOT / "extension" / "benchmarks" / "case-tracker-extension.csv",
     applications=frozenset({"course-portal", "finance-portal"}),
   )
@@ -1003,7 +1013,7 @@ def test_expected_cohorts_are_independent_and_authoritative() -> None:
   for cohort in (approved, pilot, batch_a, batch_b, batch_c_group_1,
                  batch_c_group_2, batch_c_group_3, batch_c_group_4):
     assert cohort.isdisjoint(batch_c_group_5)
-  assert len(implemented) == 121
+  assert len(implemented_course_finance) == 123
   completed = (approved | pilot | batch_a | batch_b | batch_c_group_1
                | batch_c_group_2 | batch_c_group_3 | batch_c_group_4_reviewed
                | batch_c_group_5_reviewed)
@@ -1011,7 +1021,12 @@ def test_expected_cohorts_are_independent_and_authoritative() -> None:
 
   authored = completed | batch_c_group_4_insufficient | batch_c_group_5_insufficient
   assert len(authored) == 121
-  assert completed <= implemented
+  accepted_policy = authored
+  assert completed <= accepted_policy
+  assert accepted_policy < implemented_course_finance
+  assert implemented_course_finance - accepted_policy == {
+    "fp-sem-033", "fp-sem-065",
+  }
 
   remaining = json.loads((
     PACKAGE / "remaining-after-batch-c-group-3.json"
@@ -1022,7 +1037,7 @@ def test_expected_cohorts_are_independent_and_authoritative() -> None:
   prior_completed = completed - batch_c_group_4_reviewed - batch_c_group_5_reviewed
   assert len(prior_completed) == 111
   assert prior_completed.isdisjoint(remaining_ids)
-  assert prior_completed | remaining_ids == implemented
+  assert prior_completed | remaining_ids == accepted_policy
   assert batch_c_group_4 <= remaining_ids
 
   remaining_after_group_4 = json.loads((
@@ -1038,7 +1053,7 @@ def test_expected_cohorts_are_independent_and_authoritative() -> None:
     completed - batch_c_group_5_reviewed | batch_c_group_4_insufficient)
   assert len(authored_before_group_5) == 116
   assert authored_before_group_5.isdisjoint(group_5_ids)
-  assert authored_before_group_5 | group_5_ids == implemented
+  assert authored_before_group_5 | group_5_ids == accepted_policy
 
 
 def test_batch_c_group_5_package_tracks_all_final_finance_cases() -> None:
