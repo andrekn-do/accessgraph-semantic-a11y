@@ -39,6 +39,16 @@ TASK_MANAGER_TM_SEM_109_PROFILE = "task-manager-tm-sem-109"
 TASK_MANAGER_TM_SEM_109_SEED = "tm-sem-109"
 TASK_MANAGER_TM_SEM_103_PROFILE = "task-manager-tm-sem-103"
 TASK_MANAGER_TM_SEM_103_SEED = "tm-sem-103"
+TASK_MANAGER_TM_SEM_112_PROFILE = "task-manager-tm-sem-112"
+TASK_MANAGER_TM_SEM_112_SEED = "tm-sem-112"
+TASK_MANAGER_TM_SEM_014_PROFILE = "task-manager-tm-sem-014"
+TASK_MANAGER_TM_SEM_014_SEED = "tm-sem-014"
+TASK_MANAGER_TM_SEM_113_PROFILE = "task-manager-tm-sem-113"
+TASK_MANAGER_TM_SEM_113_SEED = "tm-sem-113"
+TASK_MANAGER_TM_SEM_005_PROFILE = "task-manager-tm-sem-005"
+TASK_MANAGER_TM_SEM_005_SEED = "tm-sem-005"
+TASK_MANAGER_TM_SEM_104_PROFILE = "task-manager-tm-sem-104"
+TASK_MANAGER_TM_SEM_104_SEED = "tm-sem-104"
 TASK_MANAGER_DEVELOPMENT_PROFILES = {
   TASK_MANAGER_TM_SEM_101_PROFILE: (TASK_MANAGER_TM_SEM_101_SEED,),
   TASK_MANAGER_TM_SEM_102_PROFILE: (TASK_MANAGER_TM_SEM_102_SEED,),
@@ -46,6 +56,11 @@ TASK_MANAGER_DEVELOPMENT_PROFILES = {
   TASK_MANAGER_TM_SEM_107_PROFILE: (TASK_MANAGER_TM_SEM_107_SEED,),
   TASK_MANAGER_TM_SEM_109_PROFILE: (TASK_MANAGER_TM_SEM_109_SEED,),
   TASK_MANAGER_TM_SEM_103_PROFILE: (TASK_MANAGER_TM_SEM_103_SEED,),
+  TASK_MANAGER_TM_SEM_112_PROFILE: (TASK_MANAGER_TM_SEM_112_SEED,),
+  TASK_MANAGER_TM_SEM_014_PROFILE: (TASK_MANAGER_TM_SEM_014_SEED,),
+  TASK_MANAGER_TM_SEM_113_PROFILE: (TASK_MANAGER_TM_SEM_113_SEED,),
+  TASK_MANAGER_TM_SEM_005_PROFILE: (TASK_MANAGER_TM_SEM_005_SEED,),
+  TASK_MANAGER_TM_SEM_104_PROFILE: (TASK_MANAGER_TM_SEM_104_SEED,),
 }
 ACTION_TIMEOUT_MS = 10_000
 VIEWPORT = {"width": 1280, "height": 900}
@@ -225,8 +240,22 @@ async def reach_create_dialog(page: Page, base_url: str) -> None:
 async def reach_create_validation(page: Page, base_url: str) -> None:
   await reach_create_dialog(page, base_url)
   await page.locator('[data-testid="create-task-dialog-save"]').click()
-  await _expect_text(page, '[data-testid="create-task-dialog-title-error"]', "Enter a task title.")
-  await _expect_focused(page, '[data-testid="create-task-dialog-title-field"]')
+  error = page.locator('[data-testid="create-task-dialog-title-error"]')
+  await error.wait_for(state="visible")
+  if not (await error.inner_text()).strip():
+    raise AssertionError("Expected the Create task title error to contain text")
+  field_selector = '[data-testid="create-task-dialog-title-field"]'
+  field = page.locator(field_selector)
+  if await field.input_value() != "":
+    raise AssertionError("Expected the invalid Create task title to remain empty")
+  for attribute in ("aria-describedby", "aria-errormessage"):
+    if await field.get_attribute(attribute) != "create-task-title-error":
+      raise AssertionError(
+        f"Expected the Create task title {attribute} association to remain intact"
+      )
+  if await field.get_attribute("aria-invalid") != "true":
+    raise AssertionError("Expected the Create task title to be marked invalid")
+  await _expect_focused(page, field_selector)
 
 
 async def _assert_create_success(page: Page) -> None:
@@ -312,7 +341,15 @@ async def reach_delete_dialog(page: Page, base_url: str) -> None:
 
 async def _assert_completed_empty(page: Page) -> None:
   await page.locator('[data-testid="delete-task-dialog"]').wait_for(state="detached")
-  await _expect_text(page, '[data-testid="empty-state-heading"]', "No completed tasks")
+  active_seed_ids = tuple(await page.evaluate(
+    f"window.{TASK_MANAGER_ACTIVE_SEEDS_GLOBAL} || []"
+  ))
+  expected_heading = (
+    "No active tasks"
+    if TASK_MANAGER_TM_SEM_005_SEED in active_seed_ids
+    else "No completed tasks"
+  )
+  await _expect_text(page, '[data-testid="empty-state-heading"]', expected_heading)
   await _expect_text(page, '[data-testid="visible-task-count"]', "0 completed tasks visible")
   await _expect_text(page, '[data-testid="status-region"]', "Archive crawl notes deleted.")
 

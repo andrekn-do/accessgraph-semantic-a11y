@@ -27,12 +27,12 @@ EXPECTED_FAMILY_COUNTS = {
   "form-label-mismatch": 12,
   "heading-not-descriptive": 14,
   "image-alt-not-descriptive": 7,
-  "landmark-purpose-mismatch": 9,
+  "landmark-purpose-mismatch": 13,
   "lang-mismatch": 10,
   "language-of-parts-mismatch": 9,
   "table-header-association-mismatch": 4,
   "link-text-mismatch": 13,
-  "page-title-not-descriptive": 6,
+  "page-title-not-descriptive": 10,
   "widget-label-purpose-mismatch": 6,
   "video-captions-inaccurate": 1,
 }
@@ -68,6 +68,14 @@ EXPECTED_VARIANT_IDS = [
   "bs-sem-139",
   "bs-sem-140",
   "bs-sem-141",
+  "bs-sem-142",
+  "bs-sem-143",
+  "bs-sem-144",
+  "bs-sem-145",
+  "bs-sem-147",
+  "bs-sem-148",
+  "bs-sem-149",
+  "bs-sem-150",
   "bs-sem-151",
   "bs-sem-152",
   "bs-sem-153",
@@ -265,8 +273,8 @@ def test_registry_loader_returns_compatibility_shape():
   ]
   assert registry["schema_version"] == "benchmark-case-registry-v1"
   assert registry["benchmark_generation"] == "controlled-local-spas"
-  assert len(registry["variants"]) == 152
-  assert len(registry["seeded_configurations"]) == 151
+  assert len(registry["variants"]) == 160
+  assert len(registry["seeded_configurations"]) == 159
 
 
 def test_registry_manifest_stores_only_explicit_configuration_exceptions():
@@ -326,7 +334,7 @@ def test_registry_loader_synthesizes_only_ordinary_single_case_configurations():
     if configuration["configuration_id"] not in EXPLICIT_CONFIGURATION_IDS
   ]
 
-  assert len(normal_configurations) == 149
+  assert len(normal_configurations) == 157
   for configuration in normal_configurations:
     seed_ids = configuration["seed_ids"]
     assert len(seed_ids) == 1
@@ -5097,6 +5105,1531 @@ def test_bs_sem_141_matcher_rejects_landmark_identity_and_context_counterfactual
   assert not matches(seeded, canonical_state_matches=False)
 
 
+def test_bs_sem_142_uses_progress_navigation_identity_and_workflow_context():
+  registry = load_benchmark_registry(REGISTRY)
+  configurations = {
+    configuration["configuration_id"]: configuration
+    for configuration in registry["seeded_configurations"]
+  }
+  variant = next(
+    item for item in registry["variants"] if item["variant_id"] == "bs-sem-142"
+  )
+
+  assert configurations["booking-bs-sem-142"] == _normal_configuration(
+    "bs-sem-142",
+    app="booking-scheduler",
+    profile="booking-bs-sem-142",
+  )
+  assert variant["profile"] == "booking-bs-sem-142"
+  assert variant["candidate_type"] == "landmark-purpose-mismatch"
+  assert variant["graph_context_needed"] == "not_required"
+  assert variant["expected_state"] == {
+    "benchmark_state_ids": ["BS-S002"],
+    "routes": ["/schedule"],
+  }
+  assert variant["mutation_targets"] == [
+    {
+      "subject": "booking.progress.navigation",
+      "mutation_property": "accessibleName",
+    }
+  ]
+
+  expected_evidence = variant["expected_evidence"]
+  expected_text = (
+    "Booking progress Service Completed Schedule Current step "
+    "Details Not available Review Not available Confirmation Not available"
+  )
+  assert expected_evidence["selector_hint"] == (
+    '[data-testid="booking-progress"]'
+  )
+  assert expected_evidence["attributes"] == {
+    "tag": "nav",
+    "text": expected_text,
+    "accessible_name": "Help & policies",
+    "aria_label": "Help & policies",
+  }
+  supporting = expected_evidence["candidate_evidence"]["supporting"]
+  assert supporting["landmark_identity_v1"] == {
+    "schema_version": "landmark_identity_v1",
+    "tag": "nav",
+    "possible_exposed_role": "navigation",
+    "accessible_name": "Help & policies",
+    "label_source": "aria-label",
+    "aria_label": "Help & policies",
+  }
+  scoped = supporting["landmark_scoped_content_v1"]
+  assert scoped["label_text"] == "Help & policies"
+  assert scoped["contained_content_excerpt"] == (
+    f"{expected_text} Booking progress Service"
+  )
+  assert scoped["contained_headings"] == [
+    {
+      "kind": "heading",
+      "bucket": "headings",
+      "tag": "h2",
+      "text": "Booking progress",
+    }
+  ]
+  assert scoped["contained_links"] == [
+    {
+      "kind": "link",
+      "bucket": "links",
+      "tag": "a",
+      "text": "Service",
+    }
+  ]
+  assert scoped["content_counts"] == {"headings": 1, "links": 1}
+
+
+def test_bs_sem_142_matcher_rejects_identity_workflow_and_state_counterfactuals():
+  registry = load_benchmark_registry(REGISTRY)
+  variant = next(
+    item for item in registry["variants"] if item["variant_id"] == "bs-sem-142"
+  )
+  expected_evidence = variant["expected_evidence"]
+  expected_routes = variant["expected_state"]["routes"]
+  seeded = {
+    "candidate_type": "landmark-purpose-mismatch",
+    "state_context": {
+      "route": "/schedule",
+      "url": "http://127.0.0.1:4174/schedule",
+    },
+    "evidence": deepcopy(expected_evidence["candidate_evidence"]),
+  }
+  seeded["evidence"]["primary"]["landmark"]["selector"] = (
+    "nav:nth-of-type(2)"
+  )
+  seeded["evidence"]["dom_snippets"] = [
+    {
+      "selector": "nav:nth-of-type(2)",
+      "html": (
+        '<nav aria-label="Help &amp; policies" '
+        'data-testid="booking-progress"><h2>Booking progress</h2>'
+        '<ol><li><a href="/services">Service</a><span>Completed</span></li>'
+        '<li aria-current="step">Schedule<span>Current step</span></li>'
+        '<li>Details<span>Not available</span></li>'
+        '<li>Review<span>Not available</span></li>'
+        '<li>Confirmation<span>Not available</span></li></ol></nav>'
+      ),
+    }
+  ]
+
+  def matches(candidate: dict, *, canonical_state_matches: bool = True) -> bool:
+    primary = candidate["evidence"]["primary"]["landmark"]
+    return all(
+      (
+        candidate["candidate_type"] == variant["candidate_type"],
+        _element_matches_expected(primary, expected_evidence, record=candidate),
+        _candidate_matches_expected_evidence(candidate, expected_evidence),
+        _candidate_matches_expected_destination(
+          candidate,
+          variant["expected_candidate"],
+        ),
+        _state_matches_expected_constraints(
+          has_routes=True,
+          route_matches=_candidate_route_matches(candidate, expected_routes),
+          has_benchmark_state_ids=True,
+          benchmark_matches=canonical_state_matches,
+        ),
+      )
+    )
+
+  def identity(candidate: dict) -> dict:
+    return candidate["evidence"]["supporting"]["landmark_identity_v1"]
+
+  def scoped(candidate: dict) -> dict:
+    return candidate["evidence"]["supporting"]["landmark_scoped_content_v1"]
+
+  assert matches(seeded)
+
+  clean_name = deepcopy(seeded)
+  clean_name["evidence"]["primary"]["landmark"]["accessible_name"] = (
+    "Booking progress"
+  )
+  assert not matches(clean_name)
+
+  wrong_landmark = deepcopy(seeded)
+  wrong_landmark["evidence"]["dom_snippets"][0]["html"] = (
+    '<nav aria-label="Help &amp; policies" '
+    'data-testid="general-navigation">Help &amp; policies</nav>'
+  )
+  assert not matches(wrong_landmark)
+
+  missing_step = deepcopy(seeded)
+  scoped(missing_step)["contained_content_excerpt"] = (
+    "Booking progress Service Completed Schedule Current step "
+    "Details Not available Review Not available Booking progress Service"
+  )
+  assert not matches(missing_step)
+
+  wrong_current_step = deepcopy(seeded)
+  scoped(wrong_current_step)["contained_content_excerpt"] = (
+    "Booking progress Service Current step Schedule Available "
+    "Details Not available Review Not available Confirmation Not available "
+    "Booking progress Service"
+  )
+  assert not matches(wrong_current_step)
+
+  wrong_link = deepcopy(seeded)
+  scoped(wrong_link)["contained_links"][0]["text"] = "Help & policies"
+  assert not matches(wrong_link)
+
+  wrong_role = deepcopy(seeded)
+  identity(wrong_role)["possible_exposed_role"] = "region"
+  assert not matches(wrong_role)
+
+  wrong_name_source = deepcopy(seeded)
+  identity(wrong_name_source)["label_source"] = "title"
+  assert not matches(wrong_name_source)
+
+  wrong_title = deepcopy(seeded)
+  wrong_title["evidence"]["supporting"]["page"]["title"] = (
+    "Help & policies | Booking Scheduler Benchmark"
+  )
+  assert not matches(wrong_title)
+
+  wrong_route = deepcopy(seeded)
+  wrong_route["state_context"]["route"] = "/help"
+  wrong_route["state_context"]["url"] = "http://127.0.0.1:4174/help"
+  assert not matches(wrong_route)
+  assert not matches(seeded, canonical_state_matches=False)
+
+
+def test_bs_sem_143_uses_service_region_identity_and_scoped_controls():
+  registry = load_benchmark_registry(REGISTRY)
+  configurations = {
+    configuration["configuration_id"]: configuration
+    for configuration in registry["seeded_configurations"]
+  }
+  variant = next(
+    item for item in registry["variants"] if item["variant_id"] == "bs-sem-143"
+  )
+
+  assert configurations["booking-bs-sem-143"] == _normal_configuration(
+    "bs-sem-143",
+    app="booking-scheduler",
+    profile="booking-bs-sem-143",
+  )
+  assert variant["profile"] == "booking-bs-sem-143"
+  assert variant["candidate_type"] == "landmark-purpose-mismatch"
+  assert variant["graph_context_needed"] == "not_required"
+  assert variant["expected_state"] == {
+    "benchmark_state_ids": ["BS-S001"],
+    "routes": ["/services"],
+  }
+  assert variant["mutation_targets"] == [
+    {
+      "subject": "booking.services.region",
+      "mutation_property": "accessibleName",
+    }
+  ]
+
+  expected_evidence = variant["expected_evidence"]
+  assert expected_evidence["selector_hint"] == (
+    '[data-testid="service-selection-region"]'
+  )
+  assert expected_evidence["attributes"]["tag"] == "section"
+  assert expected_evidence["attributes"]["accessible_name"] == (
+    "Current booking summary"
+  )
+  supporting = expected_evidence["candidate_evidence"]["supporting"]
+  assert supporting["page"]["title"] == (
+    "Select service | Booking Scheduler Benchmark"
+  )
+  assert supporting["landmark_identity_v1"] == {
+    "schema_version": "landmark_identity_v1",
+    "tag": "section",
+    "possible_exposed_role": "region",
+    "accessible_name": "Current booking summary",
+    "label_source": "aria-label",
+    "aria_label": "Current booking summary",
+    "aria_labelledby": "",
+    "labelledby_text": "",
+    "exposure_reason": "named section/region evidence",
+  }
+  scoped = supporting["landmark_scoped_content_v1"]
+  assert scoped["label_text"] == "Current booking summary"
+  assert "Appointment location Clinic Harbor Point Clinic" in (
+    scoped["contained_content_excerpt"]
+  )
+  assert scoped["contained_headings"][0]["text"] == "Choose a service"
+  assert [item["text"] for item in scoped["contained_controls"]] == [
+    "Continue to schedule",
+    "Consultation30 minutesInitial planning appointment for the benchmark fixture.",
+    "Repair assessment45 minutesAssessment appointment with a longer fixed duration.",
+    "Follow-up call15 minutesShort follow-up appointment for contrast in the service list.",
+  ]
+  assert scoped["contained_links"] == [
+    {
+      "kind": "link",
+      "bucket": "links",
+      "tag": "a",
+      "text": "Preparation information",
+    }
+  ]
+  assert scoped["content_counts"] == {
+    "headings": 2,
+    "controls": 4,
+    "links": 1,
+  }
+
+
+def test_bs_sem_143_matcher_rejects_summary_and_context_counterfactuals():
+  registry = load_benchmark_registry(REGISTRY)
+  variant = next(
+    item for item in registry["variants"] if item["variant_id"] == "bs-sem-143"
+  )
+  expected_evidence = variant["expected_evidence"]
+  expected_routes = variant["expected_state"]["routes"]
+  seeded = {
+    "candidate_type": "landmark-purpose-mismatch",
+    "state_context": {
+      "route": "/services",
+      "url": "http://127.0.0.1:4174/services",
+    },
+    "evidence": deepcopy(expected_evidence["candidate_evidence"]),
+  }
+  seeded["evidence"]["primary"]["landmark"]["selector"] = (
+    "section:nth-of-type(1)"
+  )
+  seeded["evidence"]["dom_snippets"] = [
+    {
+      "selector": "section:nth-of-type(1)",
+      "html": (
+        '<section aria-label="Current booking summary" '
+        'data-testid="service-selection-region">'
+        '<h2 id="service-selection-heading">Choose a service</h2>'
+        '<fieldset><legend>Available services</legend>'
+        '<input type="radio" name="service"></fieldset>'
+        '<button>Continue to schedule</button></section>'
+      ),
+    }
+  ]
+
+  def matches(candidate: dict, *, canonical_state_matches: bool = True) -> bool:
+    primary = candidate["evidence"]["primary"]["landmark"]
+    return all(
+      (
+        candidate["candidate_type"] == variant["candidate_type"],
+        _element_matches_expected(primary, expected_evidence, record=candidate),
+        _candidate_matches_expected_evidence(candidate, expected_evidence),
+        _candidate_matches_expected_destination(
+          candidate,
+          variant["expected_candidate"],
+        ),
+        _state_matches_expected_constraints(
+          has_routes=True,
+          route_matches=_candidate_route_matches(candidate, expected_routes),
+          has_benchmark_state_ids=True,
+          benchmark_matches=canonical_state_matches,
+        ),
+      )
+    )
+
+  def identity(candidate: dict) -> dict:
+    return candidate["evidence"]["supporting"]["landmark_identity_v1"]
+
+  def scoped(candidate: dict) -> dict:
+    return candidate["evidence"]["supporting"]["landmark_scoped_content_v1"]
+
+  assert matches(seeded)
+
+  clean_region = deepcopy(seeded)
+  clean_region["evidence"]["primary"]["landmark"]["accessible_name"] = (
+    "Choose a service"
+  )
+  assert not matches(clean_region)
+
+  genuine_summary = deepcopy(seeded)
+  genuine_summary["evidence"]["primary"]["landmark"].update({
+    "tag": "aside",
+    "text": (
+      "Booking summary Service No service selected Duration Not selected "
+      "Date No date selected Time No time selected"
+    ),
+    "text_sample": (
+      "Booking summary Service No service selected Duration Not selected "
+      "Date No date selected Time No time selected"
+    ),
+  })
+  identity(genuine_summary)["tag"] = "aside"
+  identity(genuine_summary)["possible_exposed_role"] = "complementary"
+  genuine_summary["evidence"]["dom_snippets"][0]["html"] = (
+    '<aside aria-label="Current booking summary">'
+    '<section data-testid="booking-summary"><h2>Booking summary</h2></section>'
+    "</aside>"
+  )
+  assert not matches(genuine_summary)
+
+  wrong_region = deepcopy(seeded)
+  wrong_region["evidence"]["dom_snippets"][0]["html"] = (
+    '<section aria-label="Current booking summary" '
+    'data-testid="unrelated-region">Choose a service</section>'
+  )
+  assert not matches(wrong_region)
+
+  wrong_name_source = deepcopy(seeded)
+  identity(wrong_name_source)["label_source"] = "aria-labelledby"
+  assert not matches(wrong_name_source)
+
+  missing_heading = deepcopy(seeded)
+  scoped(missing_heading)["contained_headings"][0]["text"] = "Booking summary"
+  assert not matches(missing_heading)
+
+  missing_provider = deepcopy(seeded)
+  scoped(missing_provider)["contained_content_excerpt"] = scoped(
+    missing_provider
+  )["contained_content_excerpt"].replace("Harbor Point Clinic", "Unknown clinic")
+  assert not matches(missing_provider)
+
+  missing_service = deepcopy(seeded)
+  scoped(missing_service)["contained_controls"].pop()
+  assert not matches(missing_service)
+
+  unrelated_occurrence = deepcopy(seeded)
+  unrelated_occurrence["evidence"]["primary"]["landmark"]["tag"] = "div"
+  identity(unrelated_occurrence)["tag"] = "div"
+  identity(unrelated_occurrence)["possible_exposed_role"] = ""
+  assert not matches(unrelated_occurrence)
+
+  wrong_route = deepcopy(seeded)
+  wrong_route["state_context"]["route"] = "/schedule"
+  wrong_route["state_context"]["url"] = "http://127.0.0.1:4174/schedule"
+  assert not matches(wrong_route)
+  assert not matches(seeded, canonical_state_matches=False)
+
+
+def test_bs_sem_144_uses_review_summary_identity_and_appointment_content():
+  registry = load_benchmark_registry(REGISTRY)
+  configurations = {
+    configuration["configuration_id"]: configuration
+    for configuration in registry["seeded_configurations"]
+  }
+  variant = next(
+    item for item in registry["variants"] if item["variant_id"] == "bs-sem-144"
+  )
+
+  assert configurations["booking-bs-sem-144"] == _normal_configuration(
+    "bs-sem-144",
+    app="booking-scheduler",
+    profile="booking-bs-sem-144",
+  )
+  assert variant["profile"] == "booking-bs-sem-144"
+  assert variant["candidate_type"] == "landmark-purpose-mismatch"
+  assert variant["graph_context_needed"] == "not_required"
+  assert variant["expected_state"] == {
+    "benchmark_state_ids": ["BS-S004"],
+    "routes": ["/review"],
+  }
+  assert variant["mutation_targets"] == [
+    {
+      "subject": "booking.review.summaryAside",
+      "mutation_property": "accessibleName",
+    }
+  ]
+
+  expected_evidence = variant["expected_evidence"]
+  assert expected_evidence["selector_hint"] == (
+    '[data-testid="review-booking-summary-aside"]'
+  )
+  assert expected_evidence["attributes"] == {
+    "tag": "aside",
+    "text": (
+      "Booking summary Service Consultation Duration 30 minutes "
+      "Date June 16, 2026 Time 09:00"
+    ),
+    "accessible_name": "Customer details",
+    "aria_label": "Customer details",
+  }
+  supporting = expected_evidence["candidate_evidence"]["supporting"]
+  assert supporting["page"]["title"] == (
+    "Review appointment | Booking Scheduler Benchmark"
+  )
+  assert supporting["landmark_identity_v1"] == {
+    "schema_version": "landmark_identity_v1",
+    "tag": "aside",
+    "possible_exposed_role": "complementary",
+    "accessible_name": "Customer details",
+    "label_source": "aria-label",
+    "aria_label": "Customer details",
+    "aria_labelledby": "",
+    "labelledby_text": "",
+    "exposure_reason": "structural landmark evidence",
+  }
+  scoped = supporting["landmark_scoped_content_v1"]
+  assert scoped["label_text"] == "Customer details"
+  assert scoped["contained_content_excerpt"] == (
+    "Booking summary Service Consultation Duration 30 minutes "
+    "Date June 16, 2026 Time 09:00 Booking summary"
+  )
+  assert scoped["contained_headings"] == [
+    {
+      "kind": "heading",
+      "bucket": "context",
+      "text": "Booking summary",
+    }
+  ]
+  assert scoped["contained_controls"] == []
+  assert scoped["contained_links"] == []
+  assert scoped["content_counts"] == {"headings": 1}
+  assert "Change service" in supporting["context"]["nearby_text"]
+  assert all(
+    action in supporting["context"]["parent_text"]
+    for action in (
+      "Change service",
+      "Change appointment",
+      "Edit details",
+      "Cancellation policy",
+      "Rescheduling help",
+    )
+  )
+
+
+def test_bs_sem_144_matcher_rejects_customer_region_and_context_counterfactuals():
+  registry = load_benchmark_registry(REGISTRY)
+  variant = next(
+    item for item in registry["variants"] if item["variant_id"] == "bs-sem-144"
+  )
+  expected_evidence = variant["expected_evidence"]
+  expected_routes = variant["expected_state"]["routes"]
+  seeded = {
+    "candidate_type": "landmark-purpose-mismatch",
+    "state_context": {
+      "route": "/review",
+      "url": "http://127.0.0.1:4174/review",
+    },
+    "evidence": deepcopy(expected_evidence["candidate_evidence"]),
+  }
+  seeded["evidence"]["primary"]["landmark"]["selector"] = (
+    "aside:nth-of-type(1)"
+  )
+  seeded["evidence"]["dom_snippets"] = [
+    {
+      "selector": "aside:nth-of-type(1)",
+      "html": (
+        '<aside aria-label="Customer details" '
+        'data-testid="review-booking-summary-aside">'
+        '<section data-testid="booking-summary" '
+        'aria-labelledby="booking-summary-heading">'
+        '<h2 id="booking-summary-heading">Booking summary</h2>'
+        '<dl><dt>Service</dt><dd>Consultation</dd>'
+        '<dt>Duration</dt><dd>30 minutes</dd>'
+        '<dt>Date</dt><dd>June 16, 2026</dd>'
+        '<dt>Time</dt><dd>09:00</dd></dl></section></aside>'
+      ),
+    }
+  ]
+
+  def matches(candidate: dict, *, canonical_state_matches: bool = True) -> bool:
+    primary = candidate["evidence"]["primary"]["landmark"]
+    return all(
+      (
+        candidate["candidate_type"] == variant["candidate_type"],
+        _element_matches_expected(primary, expected_evidence, record=candidate),
+        _candidate_matches_expected_evidence(candidate, expected_evidence),
+        _candidate_matches_expected_destination(
+          candidate,
+          variant["expected_candidate"],
+        ),
+        _state_matches_expected_constraints(
+          has_routes=True,
+          route_matches=_candidate_route_matches(candidate, expected_routes),
+          has_benchmark_state_ids=True,
+          benchmark_matches=canonical_state_matches,
+        ),
+      )
+    )
+
+  def identity(candidate: dict) -> dict:
+    return candidate["evidence"]["supporting"]["landmark_identity_v1"]
+
+  def scoped(candidate: dict) -> dict:
+    return candidate["evidence"]["supporting"]["landmark_scoped_content_v1"]
+
+  assert matches(seeded)
+
+  clean_summary = deepcopy(seeded)
+  clean_summary["evidence"]["primary"]["landmark"]["accessible_name"] = (
+    "Current booking summary"
+  )
+  assert not matches(clean_summary)
+
+  genuine_customer = deepcopy(seeded)
+  genuine_customer["evidence"]["primary"]["landmark"].update({
+    "tag": "section",
+    "text": (
+      "Customer details Full name Jordan Lee Email "
+      "jordan.lee@example.test Phone 555-0134 Edit details"
+    ),
+    "text_sample": (
+      "Customer details Full name Jordan Lee Email "
+      "jordan.lee@example.test Phone 555-0134 Edit details"
+    ),
+    "aria_label": None,
+    "aria_labelledby": "review-customer-heading",
+  })
+  identity(genuine_customer).update({
+    "tag": "section",
+    "possible_exposed_role": "region",
+    "label_source": "aria-labelledby",
+    "aria_label": "",
+    "aria_labelledby": "review-customer-heading",
+    "labelledby_text": "Customer details",
+  })
+  genuine_customer["evidence"]["dom_snippets"][0]["html"] = (
+    '<section aria-labelledby="review-customer-heading" '
+    'data-testid="review-customer-summary">'
+    '<h3 id="review-customer-heading">Customer details</h3>'
+    "<dl><dt>Full name</dt><dd>Jordan Lee</dd></dl></section>"
+  )
+  assert not matches(genuine_customer)
+
+  wrong_landmark = deepcopy(seeded)
+  wrong_landmark["evidence"]["dom_snippets"][0]["html"] = (
+    '<aside aria-label="Customer details" '
+    'data-testid="unrelated-summary">Booking summary</aside>'
+  )
+  assert not matches(wrong_landmark)
+
+  wrong_name_source = deepcopy(seeded)
+  identity(wrong_name_source)["label_source"] = "aria-labelledby"
+  assert not matches(wrong_name_source)
+
+  missing_summary_heading = deepcopy(seeded)
+  scoped(missing_summary_heading)["contained_headings"][0]["text"] = (
+    "Customer details"
+  )
+  assert not matches(missing_summary_heading)
+
+  missing_appointment_value = deepcopy(seeded)
+  scoped(missing_appointment_value)["contained_content_excerpt"] = scoped(
+    missing_appointment_value
+  )["contained_content_excerpt"].replace("09:00", "Not selected")
+  assert not matches(missing_appointment_value)
+
+  missing_review_action = deepcopy(seeded)
+  missing_review_action["evidence"]["supporting"]["context"][
+    "parent_text"
+  ] = missing_review_action["evidence"]["supporting"]["context"][
+    "parent_text"
+  ].replace("Edit details", "Unrelated action")
+  assert not matches(missing_review_action)
+
+  unrelated_occurrence = deepcopy(seeded)
+  unrelated_occurrence["evidence"]["primary"]["landmark"]["tag"] = "div"
+  identity(unrelated_occurrence)["tag"] = "div"
+  identity(unrelated_occurrence)["possible_exposed_role"] = ""
+  assert not matches(unrelated_occurrence)
+
+  wrong_route = deepcopy(seeded)
+  wrong_route["state_context"]["route"] = "/details"
+  wrong_route["state_context"]["url"] = "http://127.0.0.1:4174/details"
+  assert not matches(wrong_route)
+  assert not matches(seeded, canonical_state_matches=False)
+
+
+def test_bs_sem_145_uses_confirmation_provider_identity_and_scoped_links():
+  registry = load_benchmark_registry(REGISTRY)
+  configurations = {
+    configuration["configuration_id"]: configuration
+    for configuration in registry["seeded_configurations"]
+  }
+  variant = next(
+    item for item in registry["variants"] if item["variant_id"] == "bs-sem-145"
+  )
+
+  assert configurations["booking-bs-sem-145"] == _normal_configuration(
+    "bs-sem-145",
+    app="booking-scheduler",
+    profile="booking-bs-sem-145",
+  )
+  assert variant["profile"] == "booking-bs-sem-145"
+  assert variant["candidate_type"] == "landmark-purpose-mismatch"
+  assert variant["graph_context_needed"] == "not_required"
+  assert variant["expected_state"] == {"routes": ["/confirmation"]}
+  assert variant["mutation_targets"] == [
+    {
+      "subject": "booking.confirmation.provider",
+      "mutation_property": "accessibleName",
+    }
+  ]
+
+  expected_evidence = variant["expected_evidence"]
+  assert expected_evidence["selector_hint"] == (
+    '[data-testid="confirmation-provider-summary"]'
+  )
+  assert expected_evidence["attributes"] == {
+    "tag": "section",
+    "text": (
+      "Clinic and location Clinic Harbor Point Clinic Location "
+      "24 Cedar Lane, Northbridge Directions Contact clinic"
+    ),
+    "accessible_name": "Customer contact details",
+    "aria_label": "Customer contact details",
+  }
+  supporting = expected_evidence["candidate_evidence"]["supporting"]
+  assert supporting["page"]["title"] == (
+    "Booking confirmed | Booking Scheduler Benchmark"
+  )
+  assert supporting["landmark_identity_v1"] == {
+    "schema_version": "landmark_identity_v1",
+    "tag": "section",
+    "possible_exposed_role": "region",
+    "accessible_name": "Customer contact details",
+    "label_source": "aria-label",
+    "aria_label": "Customer contact details",
+    "aria_labelledby": "",
+    "labelledby_text": "",
+    "exposure_reason": "named section/region evidence",
+  }
+  scoped = supporting["landmark_scoped_content_v1"]
+  assert scoped["label_text"] == "Customer contact details"
+  assert "Harbor Point Clinic" in scoped["contained_content_excerpt"]
+  assert "24 Cedar Lane, Northbridge" in scoped["contained_content_excerpt"]
+  assert scoped["contained_headings"] == [
+    {
+      "kind": "heading",
+      "bucket": "headings",
+      "tag": "h3",
+      "text": "Clinic and location",
+    }
+  ]
+  assert scoped["contained_controls"] == []
+  assert scoped["contained_links"] == [
+    {
+      "kind": "link",
+      "bucket": "links",
+      "tag": "a",
+      "text": "Directions",
+    },
+    {
+      "kind": "link",
+      "bucket": "links",
+      "tag": "a",
+      "text": "Contact clinic",
+    },
+  ]
+  assert scoped["content_counts"] == {"headings": 1, "links": 2}
+  assert supporting["context"]["section_heading"] == "Clinic and location"
+  assert "Contact detailsFull nameJordan Lee" in (
+    supporting["context"]["nearby_text"]
+  )
+
+
+def test_bs_sem_145_matcher_rejects_customer_and_clinic_counterfactuals():
+  registry = load_benchmark_registry(REGISTRY)
+  variant = next(
+    item for item in registry["variants"] if item["variant_id"] == "bs-sem-145"
+  )
+  expected_evidence = variant["expected_evidence"]
+  expected_routes = variant["expected_state"]["routes"]
+  seeded = {
+    "candidate_type": "landmark-purpose-mismatch",
+    "state_context": {
+      "route": "/confirmation",
+      "url": "http://127.0.0.1:4174/confirmation",
+    },
+    "evidence": deepcopy(expected_evidence["candidate_evidence"]),
+  }
+  seeded["evidence"]["primary"]["landmark"]["selector"] = (
+    "section:nth-of-type(3)"
+  )
+  seeded["evidence"]["dom_snippets"] = [
+    {
+      "selector": "section:nth-of-type(3)",
+      "html": (
+        '<section aria-label="Customer contact details" '
+        'data-testid="confirmation-provider-summary">'
+        '<h3 id="confirmation-provider-heading">Clinic and location</h3>'
+        "<dl><dt>Clinic</dt><dd>Harbor Point Clinic</dd>"
+        "<dt>Location</dt><dd>24 Cedar Lane, Northbridge</dd></dl>"
+        '<a href="/help#directions">Directions</a>'
+        '<a href="/help#contact">Contact clinic</a></section>'
+      ),
+    }
+  ]
+
+  def matches(candidate: dict) -> bool:
+    primary = candidate["evidence"]["primary"]["landmark"]
+    return all(
+      (
+        candidate["candidate_type"] == variant["candidate_type"],
+        _element_matches_expected(primary, expected_evidence, record=candidate),
+        _candidate_matches_expected_evidence(candidate, expected_evidence),
+        _candidate_matches_expected_destination(
+          candidate,
+          variant["expected_candidate"],
+        ),
+        _state_matches_expected_constraints(
+          has_routes=True,
+          route_matches=_candidate_route_matches(candidate, expected_routes),
+          has_benchmark_state_ids=False,
+          benchmark_matches=False,
+        ),
+      )
+    )
+
+  def identity(candidate: dict) -> dict:
+    return candidate["evidence"]["supporting"]["landmark_identity_v1"]
+
+  def scoped(candidate: dict) -> dict:
+    return candidate["evidence"]["supporting"]["landmark_scoped_content_v1"]
+
+  assert matches(seeded)
+
+  clean_region = deepcopy(seeded)
+  clean_region["evidence"]["primary"]["landmark"]["accessible_name"] = (
+    "Clinic and location"
+  )
+  assert not matches(clean_region)
+
+  genuine_customer = deepcopy(seeded)
+  genuine_customer["evidence"]["primary"]["landmark"].update({
+    "text": (
+      "Contact details Full name Jordan Lee Email "
+      "jordan.lee@example.test Phone 555-0134"
+    ),
+    "text_sample": (
+      "Contact details Full name Jordan Lee Email "
+      "jordan.lee@example.test Phone 555-0134"
+    ),
+    "accessible_name": "Contact details",
+    "aria_label": None,
+    "aria_labelledby": "confirmed-customer-heading",
+  })
+  identity(genuine_customer).update({
+    "accessible_name": "Contact details",
+    "label_source": "aria-labelledby",
+    "aria_label": "",
+    "aria_labelledby": "confirmed-customer-heading",
+    "labelledby_text": "Contact details",
+  })
+  genuine_customer["evidence"]["dom_snippets"][0]["html"] = (
+    '<section aria-labelledby="confirmed-customer-heading">'
+    '<h3 id="confirmed-customer-heading">Contact details</h3>'
+    "<dl><dt>Full name</dt><dd>Jordan Lee</dd></dl></section>"
+  )
+  assert not matches(genuine_customer)
+
+  wrong_identity = deepcopy(seeded)
+  wrong_identity["evidence"]["dom_snippets"][0]["html"] = (
+    '<section aria-label="Customer contact details" '
+    'data-testid="unrelated-region">Clinic and location</section>'
+  )
+  assert not matches(wrong_identity)
+
+  wrong_role = deepcopy(seeded)
+  identity(wrong_role)["possible_exposed_role"] = "complementary"
+  assert not matches(wrong_role)
+
+  wrong_name_source = deepcopy(seeded)
+  identity(wrong_name_source)["label_source"] = "aria-labelledby"
+  assert not matches(wrong_name_source)
+
+  missing_provider = deepcopy(seeded)
+  scoped(missing_provider)["contained_content_excerpt"] = scoped(
+    missing_provider
+  )["contained_content_excerpt"].replace(
+    "Harbor Point Clinic",
+    "Unknown provider",
+  )
+  assert not matches(missing_provider)
+
+  missing_location = deepcopy(seeded)
+  scoped(missing_location)["contained_content_excerpt"] = scoped(
+    missing_location
+  )["contained_content_excerpt"].replace(
+    "24 Cedar Lane, Northbridge",
+    "Unknown location",
+  )
+  assert not matches(missing_location)
+
+  missing_support_link = deepcopy(seeded)
+  scoped(missing_support_link)["contained_links"].pop()
+  assert not matches(missing_support_link)
+
+  unrelated_contact_text = deepcopy(seeded)
+  unrelated_contact_text["evidence"]["primary"]["landmark"].update({
+    "text": "Customer contact details Email support@example.test",
+    "text_sample": "Customer contact details Email support@example.test",
+  })
+  assert not matches(unrelated_contact_text)
+
+  wrong_route = deepcopy(seeded)
+  wrong_route["state_context"]["route"] = "/details"
+  wrong_route["state_context"]["url"] = "http://127.0.0.1:4174/details"
+  assert not matches(wrong_route)
+
+
+def test_bs_sem_147_uses_exact_details_title_form_and_appointment_context():
+  registry = load_benchmark_registry(REGISTRY)
+  configurations = {
+    configuration["configuration_id"]: configuration
+    for configuration in registry["seeded_configurations"]
+  }
+  variant = next(
+    item for item in registry["variants"] if item["variant_id"] == "bs-sem-147"
+  )
+
+  assert configurations["booking-bs-sem-147"] == _normal_configuration(
+    "bs-sem-147",
+    app="booking-scheduler",
+    profile="booking-bs-sem-147",
+  )
+  assert variant["profile"] == "booking-bs-sem-147"
+  assert variant["candidate_type"] == "page-title-not-descriptive"
+  assert variant["graph_context_needed"] == "not_required"
+  assert variant["expected_state"] == {
+    "benchmark_state_ids": ["BS-S003"],
+    "routes": ["/details"],
+  }
+  assert variant["mutation_targets"] == [{
+    "subject": "booking.page.details",
+    "mutation_property": "documentTitle",
+  }]
+  assert variant["distinct_from"]["variant_id"] == "bs-sem-150"
+  assert variant["expected_candidate"] == {
+    "candidate_type": "page-title-not-descriptive",
+    "selection_reason": "page_title_with_route_and_content_context",
+    "type": "page-title-not-descriptive",
+    "title": "Help & policies | Booking Scheduler Benchmark",
+    "route": "/details",
+    "primary_heading": "Booking details",
+  }
+
+  expected_evidence = variant["expected_evidence"]
+  supporting = expected_evidence["candidate_evidence"]["supporting"]
+  assert expected_evidence["attributes"] == {
+    "title": "Help & policies | Booking Scheduler Benchmark"
+  }
+  assert supporting["route"] == "/details"
+  assert [heading["text"] for heading in supporting["headings"]] == [
+    "Booking details",
+    "Booking progress",
+    "Customer details",
+    "Booking summary",
+  ]
+  assert [control["name"] for control in supporting["form_controls"]] == [
+    "fullName",
+    "email",
+    "phone",
+  ]
+  assert [control["label"] for control in supporting["form_controls"]] == [
+    "Full nameRequired",
+    "EmailRequired",
+    "PhoneRequired",
+  ]
+  assert supporting["buttons"] == [{
+    "tag": "button",
+    "type": "submit",
+    "text": "Continue to review",
+    "accessible_name": "Continue to review",
+    "disabled": False,
+    "visible": True,
+  }]
+  assert supporting["landmarks"] == [{
+    "tag": "aside",
+    "accessible_name": "Current booking summary",
+    "aria_label": "Current booking summary",
+    "text_sample": (
+      "Booking summary Service Consultation Duration 30 minutes Date "
+      "June 16, 2026 Time 09:00"
+    ),
+    "visible": True,
+  }]
+  assert "Details Current step" in supporting["body_text_sample"]
+
+
+def test_bs_sem_147_matcher_rejects_help_and_incomplete_counterfactuals():
+  registry = load_benchmark_registry(REGISTRY)
+  variant = next(
+    item for item in registry["variants"] if item["variant_id"] == "bs-sem-147"
+  )
+  expected_evidence = variant["expected_evidence"]
+  expected_state = variant["expected_state"]
+  seeded = {
+    "candidate_type": "page-title-not-descriptive",
+    "state_context": {
+      "route": "/details",
+      "url": "http://127.0.0.1:4174/details",
+      "benchmark_state_id": "BS-S003",
+    },
+    "evidence": deepcopy(expected_evidence["candidate_evidence"]),
+  }
+
+  def matches(candidate: dict) -> bool:
+    primary = candidate["evidence"]["primary"]["page"]
+    return all((
+      candidate["candidate_type"] == variant["candidate_type"],
+      _element_matches_expected(primary, expected_evidence, record=candidate),
+      _candidate_matches_expected_evidence(candidate, expected_evidence),
+      _candidate_matches_expected_destination(
+        candidate,
+        variant["expected_candidate"],
+      ),
+      _state_matches_expected_constraints(
+        has_routes=True,
+        route_matches=_candidate_route_matches(
+          candidate,
+          expected_state["routes"],
+        ),
+        has_benchmark_state_ids=True,
+        benchmark_matches=(
+          candidate["state_context"].get("benchmark_state_id")
+          in expected_state["benchmark_state_ids"]
+        ),
+      ),
+    ))
+
+  assert matches(seeded)
+
+  clean_details = deepcopy(seeded)
+  clean_details["evidence"]["primary"]["page"]["title"] = (
+    "Booking details | Booking Scheduler Benchmark"
+  )
+  assert not matches(clean_details)
+
+  genuine_help = deepcopy(seeded)
+  genuine_help["state_context"].update({
+    "route": "/help",
+    "url": "http://127.0.0.1:4174/help",
+    "benchmark_state_id": "",
+  })
+  genuine_help["evidence"]["supporting"].update({
+    "route": "/help",
+    "headings": [{"level": 1, "text": "Help & policies"}],
+    "buttons": [],
+    "form_controls": [],
+    "landmarks": [],
+  })
+  assert not matches(genuine_help)
+
+  wrong_heading = deepcopy(seeded)
+  wrong_heading["evidence"]["supporting"]["headings"][0]["text"] = (
+    "Help & policies"
+  )
+  assert not matches(wrong_heading)
+
+  missing_customer_heading = deepcopy(seeded)
+  missing_customer_heading["evidence"]["supporting"]["headings"].pop(2)
+  assert not matches(missing_customer_heading)
+
+  wrong_control = deepcopy(seeded)
+  wrong_control["evidence"]["supporting"]["form_controls"][1]["name"] = (
+    "search"
+  )
+  assert not matches(wrong_control)
+
+  missing_form_control = deepcopy(seeded)
+  missing_form_control["evidence"]["supporting"]["form_controls"].pop(1)
+  assert not matches(missing_form_control)
+
+  missing_selected_appointment = deepcopy(seeded)
+  missing_selected_appointment["evidence"]["supporting"]["landmarks"] = []
+  assert not matches(missing_selected_appointment)
+
+  wrong_selected_appointment = deepcopy(seeded)
+  wrong_selected_appointment["evidence"]["supporting"]["landmarks"][0][
+    "text_sample"
+  ] = "Booking summary Service Unknown Date Unknown Time Unknown"
+  assert not matches(wrong_selected_appointment)
+
+  missing_continue_action = deepcopy(seeded)
+  missing_continue_action["evidence"]["supporting"]["buttons"] = []
+  assert not matches(missing_continue_action)
+
+  wrong_route = deepcopy(seeded)
+  wrong_route["state_context"]["route"] = "/help"
+  wrong_route["state_context"]["url"] = "http://127.0.0.1:4174/help"
+  assert not matches(wrong_route)
+
+  wrong_state = deepcopy(seeded)
+  wrong_state["state_context"]["benchmark_state_id"] = "BS-S004"
+  assert not matches(wrong_state)
+
+
+def test_bs_sem_148_uses_exact_review_title_and_pending_confirmation_context():
+  registry = load_benchmark_registry(REGISTRY)
+  configurations = {
+    configuration["configuration_id"]: configuration
+    for configuration in registry["seeded_configurations"]
+  }
+  variant = next(
+    item for item in registry["variants"] if item["variant_id"] == "bs-sem-148"
+  )
+
+  assert configurations["booking-bs-sem-148"] == _normal_configuration(
+    "bs-sem-148",
+    app="booking-scheduler",
+    profile="booking-bs-sem-148",
+  )
+  assert variant["profile"] == "booking-bs-sem-148"
+  assert variant["candidate_type"] == "page-title-not-descriptive"
+  assert variant["graph_context_needed"] == "not_required"
+  assert variant["expected_state"] == {
+    "benchmark_state_ids": ["BS-S004"],
+    "routes": ["/review"],
+  }
+  assert variant["mutation_targets"] == [
+    {
+      "subject": "booking.page.review",
+      "mutation_property": "documentTitle",
+    }
+  ]
+  assert variant["distinct_from"]["variant_id"] == "bs-sem-133"
+  assert variant["expected_candidate"] == {
+    "candidate_type": "page-title-not-descriptive",
+    "selection_reason": "page_title_with_route_and_content_context",
+    "type": "page-title-not-descriptive",
+    "title": "Booking confirmed | Booking Scheduler Benchmark",
+    "route": "/review",
+    "primary_heading": "Review appointment",
+  }
+
+  expected_evidence = variant["expected_evidence"]
+  supporting = expected_evidence["candidate_evidence"]["supporting"]
+  assert expected_evidence["attributes"] == {
+    "title": "Booking confirmed | Booking Scheduler Benchmark"
+  }
+  assert supporting["route"] == "/review"
+  assert [heading["text"] for heading in supporting["headings"]] == [
+    "Review appointment",
+    "Booking progress",
+    "Review appointment details",
+    "Service",
+    "Date and time",
+    "Customer details",
+    "Clinic and location",
+    "Booking summary",
+  ]
+  assert supporting["buttons"] == [{
+    "tag": "button",
+    "type": "button",
+    "text": "Confirm booking",
+    "accessible_name": "Confirm booking",
+    "disabled": False,
+    "visible": True,
+  }]
+  assert "No appointment has been confirmed yet." in (
+    supporting["body_text_sample"]
+  )
+  assert "Consultation" in supporting["body_text_sample"]
+  assert "June 16, 2026" in supporting["body_text_sample"]
+
+
+def test_bs_sem_148_matcher_rejects_confirmed_and_incomplete_counterfactuals():
+  registry = load_benchmark_registry(REGISTRY)
+  variant = next(
+    item for item in registry["variants"] if item["variant_id"] == "bs-sem-148"
+  )
+  expected_evidence = variant["expected_evidence"]
+  expected_state = variant["expected_state"]
+  seeded = {
+    "candidate_type": "page-title-not-descriptive",
+    "state_context": {
+      "route": "/review",
+      "url": "http://127.0.0.1:4174/review",
+      "benchmark_state_id": "BS-S004",
+    },
+    "evidence": deepcopy(expected_evidence["candidate_evidence"]),
+  }
+
+  def matches(candidate: dict) -> bool:
+    routes = expected_state["routes"]
+    benchmark_states = expected_state["benchmark_state_ids"]
+    route_matches = _candidate_route_matches(candidate, routes)
+    benchmark_matches = (
+      candidate["state_context"].get("benchmark_state_id")
+      in benchmark_states
+    )
+    primary = candidate["evidence"]["primary"]["page"]
+    return all(
+      (
+        candidate["candidate_type"] == variant["candidate_type"],
+        _element_matches_expected(primary, expected_evidence, record=candidate),
+        _candidate_matches_expected_evidence(candidate, expected_evidence),
+        _candidate_matches_expected_destination(
+          candidate,
+          variant["expected_candidate"],
+        ),
+        _state_matches_expected_constraints(
+          has_routes=True,
+          route_matches=route_matches,
+          has_benchmark_state_ids=True,
+          benchmark_matches=benchmark_matches,
+        ),
+      )
+    )
+
+  assert matches(seeded)
+
+  clean_review = deepcopy(seeded)
+  clean_review["evidence"]["primary"]["page"]["title"] = (
+    "Review appointment | Booking Scheduler Benchmark"
+  )
+  assert not matches(clean_review)
+
+  genuine_confirmation = deepcopy(seeded)
+  genuine_confirmation["state_context"].update({
+    "route": "/confirmation",
+    "url": "http://127.0.0.1:4174/confirmation",
+    "benchmark_state_id": "",
+  })
+  genuine_confirmation["evidence"]["supporting"].update({
+    "route": "/confirmation",
+    "headings": [{"level": 1, "text": "Booking confirmed"}],
+    "buttons": [],
+    "body_text_sample": (
+      "Booking confirmed Your appointment is confirmed Confirmation reference"
+    ),
+  })
+  assert not matches(genuine_confirmation)
+
+  wrong_h1 = deepcopy(seeded)
+  wrong_h1["evidence"]["supporting"]["headings"][0]["text"] = (
+    "Booking confirmed"
+  )
+  assert not matches(wrong_h1)
+
+  wrong_route = deepcopy(seeded)
+  wrong_route["state_context"]["route"] = "/confirmation"
+  wrong_route["state_context"]["url"] = (
+    "http://127.0.0.1:4174/confirmation"
+  )
+  assert not matches(wrong_route)
+
+  missing_pending_context = deepcopy(seeded)
+  missing_pending_context["evidence"]["supporting"]["body_text_sample"] = (
+    "Review appointment Appointment details Customer details"
+  )
+  assert not matches(missing_pending_context)
+
+  missing_confirmation_action = deepcopy(seeded)
+  missing_confirmation_action["evidence"]["supporting"]["buttons"] = []
+  assert not matches(missing_confirmation_action)
+
+  wrong_state = deepcopy(seeded)
+  wrong_state["state_context"]["benchmark_state_id"] = "BS-S003"
+  assert not matches(wrong_state)
+
+  incomplete_content = deepcopy(seeded)
+  incomplete_content["evidence"]["supporting"]["headings"].pop(5)
+  assert not matches(incomplete_content)
+
+
+def test_bs_sem_149_uses_exact_confirmation_title_and_completed_context():
+  registry = load_benchmark_registry(REGISTRY)
+  configurations = {
+    configuration["configuration_id"]: configuration
+    for configuration in registry["seeded_configurations"]
+  }
+  variant = next(
+    item for item in registry["variants"] if item["variant_id"] == "bs-sem-149"
+  )
+
+  assert configurations["booking-bs-sem-149"] == _normal_configuration(
+    "bs-sem-149",
+    app="booking-scheduler",
+    profile="booking-bs-sem-149",
+  )
+  assert variant["profile"] == "booking-bs-sem-149"
+  assert variant["candidate_type"] == "page-title-not-descriptive"
+  assert variant["graph_context_needed"] == "not_required"
+  assert variant["expected_state"] == {"routes": ["/confirmation"]}
+  assert variant["mutation_targets"] == [
+    {
+      "subject": "booking.page.confirmation",
+      "mutation_property": "documentTitle",
+    }
+  ]
+  assert variant["distinct_from"]["variant_id"] == "bs-sem-148"
+  assert variant["expected_candidate"] == {
+    "candidate_type": "page-title-not-descriptive",
+    "selection_reason": "page_title_with_route_and_content_context",
+    "type": "page-title-not-descriptive",
+    "title": "Confirm booking | Booking Scheduler Benchmark",
+    "route": "/confirmation",
+    "primary_heading": "Booking confirmed",
+  }
+
+  expected_evidence = variant["expected_evidence"]
+  supporting = expected_evidence["candidate_evidence"]["supporting"]
+  assert expected_evidence["attributes"] == {
+    "title": "Confirm booking | Booking Scheduler Benchmark"
+  }
+  assert supporting["route"] == "/confirmation"
+  assert [heading["text"] for heading in supporting["headings"]] == [
+    "Booking confirmed",
+    "Booking progress",
+    "Your appointment is confirmed",
+    "Confirmed booking",
+    "Contact details",
+    "Clinic and location",
+  ]
+  assert supporting["buttons"] == [{
+    "tag": "button",
+    "type": "button",
+    "text": "Book another appointment",
+    "accessible_name": "Book another appointment",
+    "disabled": False,
+    "visible": True,
+  }]
+  assert "Your booking is complete." in supporting["body_text_sample"]
+  assert "BKG-20260616-0900-CONSULTATION" in supporting["body_text_sample"]
+  assert "Confirmation Current step" in supporting["body_text_sample"]
+
+
+def test_bs_sem_149_matcher_rejects_pending_and_incomplete_counterfactuals():
+  registry = load_benchmark_registry(REGISTRY)
+  variant = next(
+    item for item in registry["variants"] if item["variant_id"] == "bs-sem-149"
+  )
+  expected_evidence = variant["expected_evidence"]
+  expected_routes = variant["expected_state"]["routes"]
+  seeded = {
+    "candidate_type": "page-title-not-descriptive",
+    "state_context": {
+      "route": "/confirmation",
+      "url": "http://127.0.0.1:4174/confirmation",
+      "benchmark_state_id": "",
+    },
+    "evidence": deepcopy(expected_evidence["candidate_evidence"]),
+  }
+
+  def matches(candidate: dict) -> bool:
+    primary = candidate["evidence"]["primary"]["page"]
+    return all(
+      (
+        candidate["candidate_type"] == variant["candidate_type"],
+        _element_matches_expected(primary, expected_evidence, record=candidate),
+        _candidate_matches_expected_evidence(candidate, expected_evidence),
+        _candidate_matches_expected_destination(
+          candidate,
+          variant["expected_candidate"],
+        ),
+        _state_matches_expected_constraints(
+          has_routes=True,
+          route_matches=_candidate_route_matches(candidate, expected_routes),
+          has_benchmark_state_ids=False,
+          benchmark_matches=False,
+        ),
+      )
+    )
+
+  assert matches(seeded)
+
+  clean_confirmation = deepcopy(seeded)
+  clean_confirmation["evidence"]["primary"]["page"]["title"] = (
+    "Booking confirmed | Booking Scheduler Benchmark"
+  )
+  assert not matches(clean_confirmation)
+
+  genuine_review = deepcopy(seeded)
+  genuine_review["state_context"].update({
+    "route": "/review",
+    "url": "http://127.0.0.1:4174/review",
+    "benchmark_state_id": "BS-S004",
+  })
+  genuine_review["evidence"]["supporting"].update({
+    "route": "/review",
+    "headings": [
+      {"level": 1, "text": "Review appointment"},
+      {"level": 2, "text": "Review appointment details"},
+    ],
+    "buttons": [{
+      "tag": "button",
+      "type": "button",
+      "text": "Confirm booking",
+      "accessible_name": "Confirm booking",
+      "disabled": False,
+      "visible": True,
+    }],
+    "body_text_sample": (
+      "Review appointment Review only. No appointment has been confirmed yet. "
+      "Confirm booking"
+    ),
+  })
+  assert not matches(genuine_review)
+
+  wrong_route = deepcopy(seeded)
+  wrong_route["state_context"]["route"] = "/review"
+  wrong_route["state_context"]["url"] = "http://127.0.0.1:4174/review"
+  assert not matches(wrong_route)
+
+  wrong_heading = deepcopy(seeded)
+  wrong_heading["evidence"]["supporting"]["headings"][0]["text"] = (
+    "Review appointment"
+  )
+  assert not matches(wrong_heading)
+
+  missing_confirmation_message = deepcopy(seeded)
+  missing_confirmation_message["evidence"]["supporting"][
+    "body_text_sample"
+  ] = "Booking confirmed Confirmed booking Reference BKG-20260616-0900-CONSULTATION"
+  assert not matches(missing_confirmation_message)
+
+  missing_reference = deepcopy(seeded)
+  missing_reference["evidence"]["supporting"]["body_text_sample"] = (
+    "Booking confirmed Your appointment is confirmed Your booking is complete."
+  )
+  assert not matches(missing_reference)
+
+  missing_completed_context = deepcopy(seeded)
+  missing_completed_context["evidence"]["supporting"]["body_text_sample"] = (
+    "Confirm booking appears in unrelated content."
+  )
+  assert not matches(missing_completed_context)
+
+  missing_next_action = deepcopy(seeded)
+  missing_next_action["evidence"]["supporting"]["buttons"] = []
+  assert not matches(missing_next_action)
+
+  incomplete_evidence = deepcopy(seeded)
+  incomplete_evidence["evidence"]["supporting"].pop("body_text_sample")
+  assert not matches(incomplete_evidence)
+
+
+def test_bs_sem_150_uses_exact_help_page_title_and_structured_context():
+  registry = load_benchmark_registry(REGISTRY)
+  configurations = {
+    configuration["configuration_id"]: configuration
+    for configuration in registry["seeded_configurations"]
+  }
+  variant = next(
+    item for item in registry["variants"] if item["variant_id"] == "bs-sem-150"
+  )
+
+  assert configurations["booking-bs-sem-150"] == _normal_configuration(
+    "bs-sem-150",
+    app="booking-scheduler",
+    profile="booking-bs-sem-150",
+  )
+  assert variant["profile"] == "booking-bs-sem-150"
+  assert variant["candidate_type"] == "page-title-not-descriptive"
+  assert variant["graph_context_needed"] == "not_required"
+  assert variant["expected_state"] == {"routes": ["/help"]}
+  assert variant["mutation_targets"] == [
+    {
+      "subject": "booking.page.help",
+      "mutation_property": "documentTitle",
+    }
+  ]
+  assert variant["expected_candidate"] == {
+    "candidate_type": "page-title-not-descriptive",
+    "selection_reason": "page_title_with_route_and_content_context",
+    "type": "page-title-not-descriptive",
+    "title": "Schedule appointment | Booking Scheduler Benchmark",
+    "route": "/help",
+    "primary_heading": "Help & policies",
+  }
+
+  expected_evidence = variant["expected_evidence"]
+  assert expected_evidence["attributes"] == {
+    "title": "Schedule appointment | Booking Scheduler Benchmark"
+  }
+  supporting = expected_evidence["candidate_evidence"]["supporting"]
+  assert supporting["route"] == "/help"
+  assert [heading["text"] for heading in supporting["headings"]] == [
+    "Help & policies",
+    "Clinic information",
+    "Cancellation policy",
+    "Rescheduling",
+    "Preparing for your appointment",
+    "Contact",
+    "Directions",
+  ]
+  assert "Harbor Point Clinic" in supporting["body_text_sample"]
+  assert "24 Cedar Lane, Northbridge" in supporting["body_text_sample"]
+  assert "Late cancellations may require a new booking." in (
+    supporting["body_text_sample"]
+  )
+
+
+def test_bs_sem_150_matcher_rejects_help_and_schedule_counterfactuals():
+  registry = load_benchmark_registry(REGISTRY)
+  variant = next(
+    item for item in registry["variants"] if item["variant_id"] == "bs-sem-150"
+  )
+  expected_evidence = variant["expected_evidence"]
+  expected_routes = variant["expected_state"]["routes"]
+  seeded = {
+    "candidate_type": "page-title-not-descriptive",
+    "state_context": {
+      "route": "/help",
+      "url": "http://127.0.0.1:4174/help",
+    },
+    "evidence": deepcopy(expected_evidence["candidate_evidence"]),
+  }
+
+  def matches(candidate: dict) -> bool:
+    primary = candidate["evidence"]["primary"]["page"]
+    return all(
+      (
+        candidate["candidate_type"] == variant["candidate_type"],
+        _element_matches_expected(primary, expected_evidence, record=candidate),
+        _candidate_matches_expected_evidence(candidate, expected_evidence),
+        _candidate_matches_expected_destination(
+          candidate,
+          variant["expected_candidate"],
+        ),
+        _state_matches_expected_constraints(
+          has_routes=True,
+          route_matches=_candidate_route_matches(candidate, expected_routes),
+          has_benchmark_state_ids=False,
+          benchmark_matches=False,
+        ),
+      )
+    )
+
+  assert matches(seeded)
+
+  clean_help = deepcopy(seeded)
+  clean_help["evidence"]["primary"]["page"]["title"] = (
+    "Help & policies | Booking Scheduler Benchmark"
+  )
+  assert not matches(clean_help)
+
+  legitimate_schedule = deepcopy(seeded)
+  legitimate_schedule["state_context"].update({
+    "route": "/schedule",
+    "url": "http://127.0.0.1:4174/schedule",
+  })
+  legitimate_schedule["evidence"]["supporting"]["route"] = "/schedule"
+  legitimate_schedule["evidence"]["supporting"]["headings"][0]["text"] = (
+    "Schedule appointment"
+  )
+  legitimate_schedule["evidence"]["supporting"]["body_text_sample"] = (
+    "Schedule appointment Choose a supported fixture date and one available "
+    "appointment time. Booking progress Available times"
+  )
+  assert not matches(legitimate_schedule)
+
+  wrong_h1 = deepcopy(seeded)
+  wrong_h1["evidence"]["supporting"]["headings"][0]["text"] = (
+    "Schedule appointment"
+  )
+  assert not matches(wrong_h1)
+
+  missing_help_content = deepcopy(seeded)
+  del missing_help_content["evidence"]["supporting"]["headings"][2]
+  assert not matches(missing_help_content)
+
+  wrong_route = deepcopy(seeded)
+  wrong_route["state_context"]["route"] = "/services"
+  wrong_route["state_context"]["url"] = "http://127.0.0.1:4174/services"
+  assert not matches(wrong_route)
+
+  unrelated_scheduling_text = deepcopy(seeded)
+  unrelated_scheduling_text["evidence"]["supporting"]["body_text_sample"] = (
+    "Schedule appointment appears in unrelated navigation text."
+  )
+  assert not matches(unrelated_scheduling_text)
+
+  missing_essential_context = deepcopy(seeded)
+  missing_essential_context["evidence"]["supporting"].pop("body_text_sample")
+  assert not matches(missing_essential_context)
+
+
 def test_bs_sem_118_uses_service_heading_and_scoped_panel_evidence():
   registry = load_benchmark_registry(REGISTRY)
   configurations = {
@@ -6214,6 +7747,178 @@ def test_bs_sem_140_uses_required_phone_and_associated_optional_error_evidence()
   }
 
 
+def test_co_sem_027_requires_captured_returns_destination_context():
+  registry = load_benchmark_registry(REGISTRY)
+  variants = {
+    variant["variant_id"]: variant
+    for variant in registry["variants"]
+  }
+  variant = variants["co-sem-027"]
+  expected_evidence = variant["expected_evidence"]
+
+  assert variant["profile"] == "checkout-co-sem-027"
+  assert variant["graph_context_needed"] == "required_destination_state_evidence"
+  assert variant["expected_state"] == {
+    "benchmark_state_ids": ["CO-S001"],
+    "routes": ["/products"],
+  }
+  assert "destination_context" not in expected_evidence
+  candidate_evidence = expected_evidence["candidate_evidence"]
+  assert candidate_evidence["primary"]["link"] == {
+    "tag": "a",
+    "text": "Shipping information",
+    "accessible_name": "Shipping information",
+    "href": "http://127.0.0.1:8771/returns-and-refunds.html",
+  }
+  supporting = candidate_evidence["supporting"]
+  assert supporting["link_destination_context_v1"] == {
+    "schema_version": "link_destination_context_v1",
+    "raw_href": "http://127.0.0.1:8771/returns-and-refunds.html",
+    "resolved_path": "/returns-and-refunds.html",
+    "match_status": "external_or_out_of_scope",
+  }
+  assert supporting["destination_state_context_v1"] == {
+    "schema_version": "destination_state_context_v1",
+    "match_basis": ["data_testid"],
+    "match_count": 1,
+    "destinations": [
+      {
+        "target_route": "/returns-and-refunds.html",
+        "target_title": "Returns and refunds",
+        "action_type": "click",
+        "trigger": {
+          "data_testid": "support-returns",
+          "href": "http://127.0.0.1:8771/returns-and-refunds.html",
+          "text": "Shipping information",
+          "accessible_name": "Shipping information",
+        },
+        "target_primary_headings": [
+          {
+            "level": 1,
+            "tag": "h1",
+            "text": "Returns and refunds",
+            "accessible_name": "Returns and refunds",
+          }
+        ],
+      }
+    ],
+  }
+
+
+def test_co_sem_027_matcher_rejects_destination_counterfactuals():
+  registry = load_benchmark_registry(REGISTRY)
+  variant = next(
+    item for item in registry["variants"] if item["variant_id"] == "co-sem-027"
+  )
+  expected_candidate = variant["expected_candidate"]
+  expected_evidence = variant["expected_evidence"]
+  expected_routes = variant["expected_state"]["routes"]
+  seeded = {
+    "candidate_type": "link-text-mismatch",
+    "state_context": {
+      "route": "/products",
+      "url": "http://127.0.0.1:4173/products",
+      "benchmark_state_id": "CO-S001",
+    },
+    "evidence": deepcopy(expected_evidence["candidate_evidence"]),
+  }
+  seeded["evidence"]["primary"]["link"]["selector"] = (
+    '[data-testid="support-returns"]'
+  )
+
+  def matches(candidate: dict, *, canonical_state_matches: bool = True) -> bool:
+    primary = candidate["evidence"]["primary"]["link"]
+    route_matches = _candidate_route_matches(candidate, expected_routes)
+    return all(
+      (
+        candidate["candidate_type"] == variant["candidate_type"],
+        _element_matches_expected(primary, expected_evidence, record=candidate),
+        _candidate_matches_expected_evidence(candidate, expected_evidence),
+        _candidate_matches_expected_destination(candidate, expected_candidate),
+        route_matches,
+        _state_matches_expected_constraints(
+          has_routes=True,
+          route_matches=route_matches,
+          has_benchmark_state_ids=True,
+          benchmark_matches=canonical_state_matches,
+        ),
+      )
+    )
+
+  def destination(candidate: dict) -> dict:
+    return candidate["evidence"]["supporting"][
+      "destination_state_context_v1"
+    ]["destinations"][0]
+
+  assert matches(seeded)
+
+  legitimate_destination = deepcopy(seeded)
+  legitimate_target = destination(legitimate_destination)
+  legitimate_target["target_route"] = "/shipping-information.html"
+  legitimate_target["target_title"] = "Shipping information"
+  legitimate_target["target_primary_headings"][0]["text"] = (
+    "Shipping information"
+  )
+  legitimate_target["target_primary_headings"][0]["accessible_name"] = (
+    "Shipping information"
+  )
+  assert not matches(legitimate_destination)
+
+  unrelated_destination = deepcopy(seeded)
+  unrelated_target = destination(unrelated_destination)
+  unrelated_target["target_route"] = "/order-tracking.html"
+  unrelated_target["target_title"] = "Order tracking"
+  unrelated_target["target_primary_headings"][0]["text"] = "Order tracking"
+  unrelated_target["target_primary_headings"][0]["accessible_name"] = (
+    "Order tracking"
+  )
+  assert not matches(unrelated_destination)
+
+  source_only = deepcopy(seeded)
+  del source_only["evidence"]["supporting"]["destination_state_context_v1"]
+  assert not matches(source_only)
+
+  relevant_text_only = deepcopy(source_only)
+  relevant_text_only["evidence"]["supporting"]["context"] = {
+    "nearby_text": "Returns and refunds"
+  }
+  assert not matches(relevant_text_only)
+
+  other_transition = deepcopy(seeded)
+  other_trigger = destination(other_transition)["trigger"]
+  other_trigger.update(
+    {
+      "data_testid": "support-shipping",
+      "href": "http://127.0.0.1:8771/shipping-information.html",
+    }
+  )
+  assert not matches(other_transition)
+
+  descriptive_only = deepcopy(source_only)
+  descriptive_only["evidence"]["supporting"]["destination_context"] = {
+    "raw_href": "http://127.0.0.1:8771/returns-and-refunds.html",
+    "match_status": "external_or_out_of_scope",
+    "target_benchmark_state_id": "CO-S008",
+    "target_route": "/returns-and-refunds.html",
+    "target_title": "Returns and refunds",
+    "target_heading": "Returns and refunds",
+  }
+  assert not matches(descriptive_only)
+
+  clean = deepcopy(seeded)
+  clean["evidence"]["primary"]["link"]["text"] = "Returns and refunds"
+  clean["evidence"]["primary"]["link"]["accessible_name"] = (
+    "Returns and refunds"
+  )
+  assert not matches(clean)
+
+  wrong_route = deepcopy(seeded)
+  wrong_route["state_context"]["route"] = "/cart"
+  wrong_route["state_context"]["url"] = "http://127.0.0.1:4173/cart"
+  assert not matches(wrong_route)
+  assert not matches(seeded, canonical_state_matches=False)
+
+
 def test_co_sem_101_uses_semantic_shipping_context_and_stable_destination_path():
   registry = load_benchmark_registry(REGISTRY)
   variants = {
@@ -6366,8 +8071,8 @@ def test_registry_loader_is_independent_of_current_working_directory(tmp_path, m
 
   registry = load_benchmark_registry(REGISTRY)
 
-  assert len(registry["variants"]) == 152
-  assert len(registry["seeded_configurations"]) == 151
+  assert len(registry["variants"]) == 160
+  assert len(registry["seeded_configurations"]) == 159
 
 
 def test_registry_loader_rejects_family_candidate_type_mismatch(tmp_path):
@@ -6533,176 +8238,3 @@ def test_registry_loader_rejects_overlapping_explicit_seed_ownership(tmp_path):
 
   with pytest.raises(ValueError, match="already-owned seed ids"):
     load_benchmark_registry(manifest)
-
-
-def test_co_sem_027_requires_captured_returns_destination_context():
-  registry = load_benchmark_registry(REGISTRY)
-  variants = {
-    variant["variant_id"]: variant
-    for variant in registry["variants"]
-  }
-  variant = variants["co-sem-027"]
-  expected_evidence = variant["expected_evidence"]
-
-  assert variant["profile"] == "checkout-co-sem-027"
-  assert variant["graph_context_needed"] == "required_destination_state_evidence"
-  assert variant["expected_state"] == {
-    "benchmark_state_ids": ["CO-S001"],
-    "routes": ["/products"],
-  }
-  assert "destination_context" not in expected_evidence
-  candidate_evidence = expected_evidence["candidate_evidence"]
-  assert candidate_evidence["primary"]["link"] == {
-    "tag": "a",
-    "text": "Shipping information",
-    "accessible_name": "Shipping information",
-    "href": "http://127.0.0.1:8771/returns-and-refunds.html",
-  }
-  supporting = candidate_evidence["supporting"]
-  assert supporting["link_destination_context_v1"] == {
-    "schema_version": "link_destination_context_v1",
-    "raw_href": "http://127.0.0.1:8771/returns-and-refunds.html",
-    "resolved_path": "/returns-and-refunds.html",
-    "match_status": "external_or_out_of_scope",
-  }
-  assert supporting["destination_state_context_v1"] == {
-    "schema_version": "destination_state_context_v1",
-    "match_basis": ["data_testid"],
-    "match_count": 1,
-    "destinations": [
-      {
-        "target_route": "/returns-and-refunds.html",
-        "target_title": "Returns and refunds",
-        "action_type": "click",
-        "trigger": {
-          "data_testid": "support-returns",
-          "href": "http://127.0.0.1:8771/returns-and-refunds.html",
-          "text": "Shipping information",
-          "accessible_name": "Shipping information",
-        },
-        "target_primary_headings": [
-          {
-            "level": 1,
-            "tag": "h1",
-            "text": "Returns and refunds",
-            "accessible_name": "Returns and refunds",
-          }
-        ],
-      }
-    ],
-  }
-
-
-
-def test_co_sem_027_matcher_rejects_destination_counterfactuals():
-  registry = load_benchmark_registry(REGISTRY)
-  variant = next(
-    item for item in registry["variants"] if item["variant_id"] == "co-sem-027"
-  )
-  expected_candidate = variant["expected_candidate"]
-  expected_evidence = variant["expected_evidence"]
-  expected_routes = variant["expected_state"]["routes"]
-  seeded = {
-    "candidate_type": "link-text-mismatch",
-    "state_context": {
-      "route": "/products",
-      "url": "http://127.0.0.1:4173/products",
-      "benchmark_state_id": "CO-S001",
-    },
-    "evidence": deepcopy(expected_evidence["candidate_evidence"]),
-  }
-  seeded["evidence"]["primary"]["link"]["selector"] = (
-    '[data-testid="support-returns"]'
-  )
-
-  def matches(candidate: dict, *, canonical_state_matches: bool = True) -> bool:
-    primary = candidate["evidence"]["primary"]["link"]
-    route_matches = _candidate_route_matches(candidate, expected_routes)
-    return all(
-      (
-        candidate["candidate_type"] == variant["candidate_type"],
-        _element_matches_expected(primary, expected_evidence, record=candidate),
-        _candidate_matches_expected_evidence(candidate, expected_evidence),
-        _candidate_matches_expected_destination(candidate, expected_candidate),
-        route_matches,
-        _state_matches_expected_constraints(
-          has_routes=True,
-          route_matches=route_matches,
-          has_benchmark_state_ids=True,
-          benchmark_matches=canonical_state_matches,
-        ),
-      )
-    )
-
-  def destination(candidate: dict) -> dict:
-    return candidate["evidence"]["supporting"][
-      "destination_state_context_v1"
-    ]["destinations"][0]
-
-  assert matches(seeded)
-
-  legitimate_destination = deepcopy(seeded)
-  legitimate_target = destination(legitimate_destination)
-  legitimate_target["target_route"] = "/shipping-information.html"
-  legitimate_target["target_title"] = "Shipping information"
-  legitimate_target["target_primary_headings"][0]["text"] = (
-    "Shipping information"
-  )
-  legitimate_target["target_primary_headings"][0]["accessible_name"] = (
-    "Shipping information"
-  )
-  assert not matches(legitimate_destination)
-
-  unrelated_destination = deepcopy(seeded)
-  unrelated_target = destination(unrelated_destination)
-  unrelated_target["target_route"] = "/order-tracking.html"
-  unrelated_target["target_title"] = "Order tracking"
-  unrelated_target["target_primary_headings"][0]["text"] = "Order tracking"
-  unrelated_target["target_primary_headings"][0]["accessible_name"] = (
-    "Order tracking"
-  )
-  assert not matches(unrelated_destination)
-
-  source_only = deepcopy(seeded)
-  del source_only["evidence"]["supporting"]["destination_state_context_v1"]
-  assert not matches(source_only)
-
-  relevant_text_only = deepcopy(source_only)
-  relevant_text_only["evidence"]["supporting"]["context"] = {
-    "nearby_text": "Returns and refunds"
-  }
-  assert not matches(relevant_text_only)
-
-  other_transition = deepcopy(seeded)
-  other_trigger = destination(other_transition)["trigger"]
-  other_trigger.update(
-    {
-      "data_testid": "support-shipping",
-      "href": "http://127.0.0.1:8771/shipping-information.html",
-    }
-  )
-  assert not matches(other_transition)
-
-  descriptive_only = deepcopy(source_only)
-  descriptive_only["evidence"]["supporting"]["destination_context"] = {
-    "raw_href": "http://127.0.0.1:8771/returns-and-refunds.html",
-    "match_status": "external_or_out_of_scope",
-    "target_benchmark_state_id": "CO-S008",
-    "target_route": "/returns-and-refunds.html",
-    "target_title": "Returns and refunds",
-    "target_heading": "Returns and refunds",
-  }
-  assert not matches(descriptive_only)
-
-  clean = deepcopy(seeded)
-  clean["evidence"]["primary"]["link"]["text"] = "Returns and refunds"
-  clean["evidence"]["primary"]["link"]["accessible_name"] = (
-    "Returns and refunds"
-  )
-  assert not matches(clean)
-
-  wrong_route = deepcopy(seeded)
-  wrong_route["state_context"]["route"] = "/cart"
-  wrong_route["state_context"]["url"] = "http://127.0.0.1:4173/cart"
-  assert not matches(wrong_route)
-  assert not matches(seeded, canonical_state_matches=False)

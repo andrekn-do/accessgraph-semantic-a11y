@@ -24,6 +24,11 @@ export function ConfirmationPage({
     "text",
     "Directions",
   );
+  const providerAccessibleName = getBookingEffect(
+    benchmarkEffects,
+    BOOKING_SUBJECTS.confirmation.provider.id,
+    "accessibleName",
+  );
   const bookAnotherText = getBookingEffect(
     benchmarkEffects,
     BOOKING_SUBJECTS.confirmation.bookAnother.id,
@@ -122,7 +127,10 @@ export function ConfirmationPage({
 
           <section
             className="review-summary-panel"
-            aria-labelledby="confirmation-provider-heading"
+            aria-label={providerAccessibleName ?? undefined}
+            aria-labelledby={
+              providerAccessibleName ? undefined : "confirmation-provider-heading"
+            }
             data-testid="confirmation-provider-summary"
           >
             <h3 id="confirmation-provider-heading">Clinic and location</h3>

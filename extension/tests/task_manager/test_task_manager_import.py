@@ -23,6 +23,7 @@ REPO_ROOT = Path(__file__).resolve().parents[3]
 APP_DIR = REPO_ROOT / "extension" / "apps" / "task-manager"
 PROVENANCE_PATH = APP_DIR / "import-provenance.json"
 PROFILE_MODULE = APP_DIR / "src" / "utils" / "semanticVariants.js"
+SEEDS_MODULE = APP_DIR / "src" / "benchmark" / "seeds.js"
 PHASE_B_ADAPTED_IMPORTED_FILES = {
   "src/App.jsx",
   "src/components/TaskDialog.jsx",
@@ -100,6 +101,11 @@ def test_historical_resolver_and_phase_a_clean_contract() -> None:
   independent_107 = _resolve_profile("task-manager-tm-sem-107")
   independent_109 = _resolve_profile("task-manager-tm-sem-109")
   independent_103 = _resolve_profile("task-manager-tm-sem-103")
+  independent_112 = _resolve_profile("task-manager-tm-sem-112")
+  independent_014 = _resolve_profile("task-manager-tm-sem-014")
+  independent_113 = _resolve_profile("task-manager-tm-sem-113")
+  independent_005 = _resolve_profile("task-manager-tm-sem-005")
+  independent_104 = _resolve_profile("task-manager-tm-sem-104")
   evaluation = _resolve_profile("task-manager-evaluation-v1")
 
   assert len(clean["profiles"]) == 9
@@ -111,16 +117,47 @@ def test_historical_resolver_and_phase_a_clean_contract() -> None:
   assert independent_107["seeds"] == ["tm-sem-107"]
   assert independent_109["seeds"] == ["tm-sem-109"]
   assert independent_103["seeds"] == ["tm-sem-103"]
+  assert independent_112["seeds"] == ["tm-sem-112"]
+  assert independent_014["seeds"] == ["tm-sem-014"]
+  assert independent_113["seeds"] == ["tm-sem-113"]
+  assert independent_005["seeds"] == ["tm-sem-005"]
+  assert independent_104["seeds"] == ["tm-sem-104"]
   assert len(evaluation["seeds"]) == 9
   assert "tm-sem-101-create-dialog-save-name-delete" in evaluation["seeds"]
   for result in (
     clean, unknown, independent_101, independent_102, independent_010,
-    independent_107, independent_109, independent_103, evaluation,
+    independent_107, independent_109, independent_103, independent_112,
+    independent_014, independent_113, independent_005, independent_104,
+    evaluation,
   ):
     assert result["samePublication"] is True
     assert result["frozen"] is True
     assert result["mutationRejected"] is True
   assert TASK_MANAGER_CLEAN_PROFILE is None
+
+
+def test_tm_sem_104_historical_seed_alias_resolves_to_generic_seed() -> None:
+  script = """
+const module = await import(process.argv[1]);
+console.log(JSON.stringify(module.selectTaskManagerBenchmarkSeedIds([
+  "tm-sem-104-edit-dialog-heading-create-task",
+])));
+"""
+  result = subprocess.run(
+    [
+      "node",
+      "--input-type=module",
+      "-e",
+      script,
+      SEEDS_MODULE.as_uri(),
+    ],
+    cwd=APP_DIR,
+    capture_output=True,
+    text=True,
+    timeout=30,
+    check=True,
+  )
+  assert json.loads(result.stdout) == ["tm-sem-104"]
 
 
 def test_active_seed_publication_rejects_a_contradictory_second_value() -> None:
@@ -196,10 +233,11 @@ def test_development_tracker_inventory_includes_task_manager_cases() -> None:
   ):
     with tracker.open(encoding="utf-8-sig", newline="") as handle:
       rows.extend(csv.DictReader(handle))
-  assert len(rows) == 316
-  assert sum(row["status"] == "implemented" for row in rows) == 277
+  assert len(rows) == 321
+  assert sum(row["status"] == "implemented" for row in rows) == 290
   task_rows = [row for row in rows if row["app"] == "task-manager"]
   assert [row["case_id"] for row in task_rows] == [
     "tm-sem-101", "tm-sem-102", "tm-sem-010", "tm-sem-107", "tm-sem-109",
-    "tm-sem-103",
+    "tm-sem-103", "tm-sem-112", "tm-sem-014", "tm-sem-113", "tm-sem-005",
+    "tm-sem-104",
   ]

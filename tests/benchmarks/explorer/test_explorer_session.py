@@ -307,6 +307,12 @@ def test_session_switches_course_to_finance_and_back_without_overlap():
     ("bs-sem-136", "schedule"),
     ("bs-sem-137", "review"),
     ("bs-sem-141", "services"),
+    ("bs-sem-142", "schedule"),
+    ("bs-sem-143", "services"),
+    ("bs-sem-144", "review"),
+    ("bs-sem-145", "confirmation"),
+    ("bs-sem-148", "review"),
+    ("bs-sem-150", "help"),
     ("bs-sem-162", "review"),
     ("bs-sem-160", "confirmation"),
     ("bs-sem-155", "help"),
@@ -327,7 +333,7 @@ def test_all_implemented_booking_cases_have_supported_functional_states():
     and row["status"] in LAUNCHABLE_STATUSES
   ]
 
-  assert len(booking_case_ids) == 42
+  assert len(booking_case_ids) == 50
   assert {
     booking_target_state(resolve_case(case_id))
     for case_id in booking_case_ids
@@ -368,6 +374,11 @@ def test_all_task_manager_cases_resolve_canonical_state_not_route_alone():
     "tm-sem-107": "create-success",
     "tm-sem-109": "active-before-completion",
     "tm-sem-103": "create-success",
+    "tm-sem-112": "create-validation",
+    "tm-sem-014": "active",
+    "tm-sem-113": "all",
+    "tm-sem-005": "completed-empty",
+    "tm-sem-104": "edit-dialog",
   }
 
   assert {

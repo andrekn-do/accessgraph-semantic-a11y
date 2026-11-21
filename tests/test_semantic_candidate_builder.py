@@ -775,6 +775,41 @@ def test_page_title_candidate_preserves_payment_context_for_premature_review_tit
     body_text_sample=body_text,
     heading_text="Payment",
   )
+  confirm_button = _element(
+    "e_continue_review",
+    tag="button",
+    selector='button[data-testid="continue-to-review"]',
+    text="Continue to review",
+  )
+  confirm_button.update({"type": "button", "disabled": False})
+  payload["buttons"] = [confirm_button]
+  payment_control = _element(
+    "e_cardholder_name",
+    tag="input",
+    selector='input[name="cardholderName"]',
+  )
+  payment_control.update({
+    "type": "text",
+    "name": "cardholderName",
+    "id": "cardholder-name",
+    "label": "Cardholder name",
+    "accessible_name": "Cardholder name",
+    "autocomplete": "cc-name",
+    "required": True,
+  })
+  payload["form_controls"] = [payment_control]
+  payment_summary = _element(
+    "e_payment_summary",
+    tag="aside",
+    selector='aside[aria-label="Order summary"]',
+    text="Order summary Total 49.00 EUR",
+  )
+  payment_summary.update({
+    "accessible_name": "Order summary",
+    "aria_label": "Order summary",
+    "text_sample": "Order summary Total 49.00 EUR",
+  })
+  payload["landmarks"] = [payment_summary]
   run_dir = _make_run(tmp_path)
   _write_state(run_dir, "state_0000", accessibility_context=payload)
   metadata_path = run_dir / "states" / "state_0000" / "metadata.json"
@@ -804,6 +839,55 @@ def test_page_title_candidate_preserves_payment_context_for_premature_review_tit
   assert "Payment method" in supporting["body_text_sample"]
   assert "Payment Current step" in supporting["body_text_sample"]
   assert "Continue to review" in supporting["body_text_sample"]
+  assert supporting["buttons"] == [{
+    "tag": "button",
+    "type": "button",
+    "text": "Continue to review",
+    "accessible_name": "Continue to review",
+    "disabled": False,
+    "visible": True,
+  }]
+  assert supporting["form_controls"] == [{
+    "element_id": "e_cardholder_name",
+    "tag": "input",
+    "role": None,
+    "selector": 'input[name="cardholderName"]',
+    "text": "",
+    "accessible_name": "Cardholder name",
+    "aria_label": None,
+    "aria_labelledby": None,
+    "aria_describedby": None,
+    "label": "Cardholder name",
+    "wrapping_label": None,
+    "type": "text",
+    "name": "cardholderName",
+    "id": "cardholder-name",
+    "placeholder": None,
+    "autocomplete": "cc-name",
+    "required": True,
+    "disabled": False,
+    "readonly": False,
+    "aria_invalid": None,
+    "aria_controls": None,
+    "aria_expanded": None,
+    "aria_selected": None,
+    "aria_checked": None,
+    "aria_pressed": None,
+    "invalid": False,
+    "native_validity": {},
+    "checked": None,
+    "selected": None,
+    "has_value": False,
+  }]
+  assert supporting["landmarks"] == [{
+    "tag": "aside",
+    "role": None,
+    "accessible_name": "Order summary",
+    "aria_label": "Order summary",
+    "aria_labelledby": None,
+    "text_sample": "Order summary Total 49.00 EUR",
+    "visible": True,
+  }]
 
 
 def test_page_title_candidate_preserves_shipping_context_for_billing_title(
@@ -2818,6 +2902,99 @@ def test_widget_candidate_keeps_same_state_controlled_content_without_transition
   assert "destination_state_context_v1" not in supporting
 
 
+def test_widget_candidate_normalizes_only_roleless_native_checkboxes(tmp_path):
+  payload = _semantic_payload_for_page(
+    state_id="state_0000",
+    url="https://example.com/tasks",
+    title="Tasks",
+    body_text_sample="Tasks Prepare report",
+    heading_text="Tasks",
+  )
+
+  def native_input(
+    element_id: str,
+    input_type: str,
+    name: str,
+    *,
+    explicit_role: str | None = None,
+  ) -> dict[str, object]:
+    role_attribute = f' role="{explicit_role}"' if explicit_role else ""
+    control = _element(
+      element_id,
+      tag="input",
+      selector=f'input[data-testid="{element_id}"]',
+      raw_html=(
+        f'<input type="{input_type}"{role_attribute} '
+        f'aria-label="{name}" data-testid="{element_id}">'
+      ),
+    )
+    control.update({
+      "kind": "form_control",
+      "type": input_type,
+      "role": explicit_role,
+      "accessible_name": name,
+      "aria_label": name,
+      "checked": False if input_type in {"checkbox", "radio"} else None,
+    })
+    return control
+
+  checkbox = native_input(
+    "task-complete-report",
+    "checkbox",
+    "Mark Prepare report complete",
+  )
+  explicit_switch = native_input(
+    "task-notifications",
+    "checkbox",
+    "Task notifications",
+    explicit_role="switch",
+  )
+  invalid_override = native_input(
+    "task-invalid-role",
+    "checkbox",
+    "Invalid override",
+    explicit_role="presentation",
+  )
+  radio = native_input("task-priority", "radio", "High priority")
+  slider = native_input("task-limit", "range", "Task limit")
+  payload["form_controls"] = [
+    checkbox,
+    explicit_switch,
+    invalid_override,
+    radio,
+    slider,
+  ]
+  payload["focusables"] = [dict(checkbox)]
+
+  run_dir = _make_run(tmp_path)
+  _write_state(run_dir, "state_0000", accessibility_context=payload)
+  _write_graph(run_dir, ["state_0000"])
+
+  summary = build_semantic_candidates(
+    run_dir,
+    candidate_types=["widget-label-purpose-mismatch"],
+  )
+  records = _read_jsonl(summary.output_dir / "candidates.jsonl")
+  primary_by_id = {
+    record["evidence"]["primary"]["widget"]["element_id"]:
+      record["evidence"]["primary"]["widget"]
+    for record in records
+  }
+
+  assert set(primary_by_id) == {
+    "task-complete-report",
+    "task-notifications",
+  }
+  assert primary_by_id["task-complete-report"]["role"] == "checkbox"
+  assert primary_by_id["task-complete-report"]["type"] == "checkbox"
+  assert primary_by_id["task-complete-report"]["checked"] is False
+  assert primary_by_id["task-notifications"]["role"] == "switch"
+  assert sum(
+    item["element_id"] == "task-complete-report"
+    for item in primary_by_id.values()
+  ) == 1
+
+
 def test_widget_candidate_emits_generic_tablist_with_child_context(tmp_path):
   payload = _semantic_payload_for_page(
     state_id="state_0000",
@@ -2873,6 +3050,7 @@ def test_widget_candidate_emits_generic_tablist_with_child_context(tmp_path):
     "title": "",
     "href": "",
     "type": "",
+    "checked": None,
     "aria_controls": "",
     "aria_expanded": "",
     "aria_selected": "",

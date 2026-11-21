@@ -20,10 +20,13 @@ def test_booking_subject_catalogue_is_unique_and_app_local():
   assert runtime["subjectCount"] == runtime["uniqueSubjectCount"]
   assert runtime["allSubjectsBookingLocal"] is True
   assert runtime["subjectLookups"] == {
+    "confirmationProvider": "booking.confirmation.provider",
     "detailsEmail": "booking.details.email",
     "generalNavigation": "booking.navigation.general",
     "reviewCancellation": "booking.review.cancellationLink",
     "reviewServiceHeading": "booking.review.serviceHeading",
+    "reviewSummaryAside": "booking.review.summaryAside",
+    "serviceRegion": "booking.services.region",
     "helpCancellationPolicy": "booking.help.cancellationPolicy",
     "helpPreparationInstructions": "booking.help.preparationInstructions",
     "helpArrivalInstructions": "booking.help.arrivalInstructions",
@@ -68,6 +71,14 @@ def test_booking_production_catalogues_contain_implemented_profiles():
       "booking-bs-sem-139",
       "booking-bs-sem-140",
       "booking-bs-sem-141",
+      "booking-bs-sem-142",
+      "booking-bs-sem-143",
+      "booking-bs-sem-144",
+      "booking-bs-sem-145",
+      "booking-bs-sem-147",
+      "booking-bs-sem-148",
+      "booking-bs-sem-149",
+      "booking-bs-sem-150",
       "booking-bs-sem-151",
       "booking-bs-sem-152",
       "booking-bs-sem-153",
@@ -82,10 +93,10 @@ def test_booking_production_catalogues_contain_implemented_profiles():
       "booking-bs-sem-162",
     ],
     "cleanProfile": "booking-clean",
-    "effectCount": 42,
-    "mutationProfileCount": 42,
-    "profileCount": 43,
-    "seedCount": 42,
+    "effectCount": 50,
+    "mutationProfileCount": 50,
+    "profileCount": 51,
+    "seedCount": 50,
   }
 
 
@@ -494,6 +505,112 @@ def test_booking_bs_sem_141_profile_targets_only_general_navigation_name():
   }
 
 
+def test_booking_bs_sem_142_profile_targets_only_progress_navigation_name():
+  runtime = _scaffolding_runtime()
+
+  assert runtime["bsSem142"] == {
+    "effects": {
+      "booking.progress.navigation": {
+        "accessibleName": "Help & policies",
+      },
+    },
+    "seedIds": ["bs-sem-142"],
+  }
+
+
+def test_booking_bs_sem_143_profile_targets_only_service_region_name():
+  runtime = _scaffolding_runtime()
+
+  assert runtime["bsSem143"] == {
+    "effects": {
+      "booking.services.region": {
+        "accessibleName": "Current booking summary",
+      },
+    },
+    "seedIds": ["bs-sem-143"],
+  }
+
+
+def test_booking_bs_sem_144_profile_targets_only_review_summary_name():
+  runtime = _scaffolding_runtime()
+
+  assert runtime["bsSem144"] == {
+    "effects": {
+      "booking.review.summaryAside": {
+        "accessibleName": "Customer details",
+      },
+    },
+    "seedIds": ["bs-sem-144"],
+  }
+
+
+def test_booking_bs_sem_145_profile_targets_only_confirmation_provider_name():
+  runtime = _scaffolding_runtime()
+
+  assert runtime["bsSem145"] == {
+    "effects": {
+      "booking.confirmation.provider": {
+        "accessibleName": "Customer contact details",
+      },
+    },
+    "seedIds": ["bs-sem-145"],
+  }
+
+
+def test_booking_bs_sem_147_profile_targets_only_details_document_title():
+  runtime = _scaffolding_runtime()
+
+  assert runtime["bsSem147"] == {
+    "effects": {
+      "booking.page.details": {
+        "documentTitle": "Help & policies | Booking Scheduler Benchmark",
+      },
+    },
+    "seedIds": ["bs-sem-147"],
+  }
+
+
+def test_booking_bs_sem_148_profile_targets_only_review_document_title():
+  runtime = _scaffolding_runtime()
+
+  assert runtime["bsSem148"] == {
+    "effects": {
+      "booking.page.review": {
+        "documentTitle": "Booking confirmed | Booking Scheduler Benchmark",
+      },
+    },
+    "seedIds": ["bs-sem-148"],
+  }
+
+
+def test_booking_bs_sem_149_profile_targets_only_confirmation_document_title():
+  runtime = _scaffolding_runtime()
+
+  assert runtime["bsSem149"] == {
+    "effects": {
+      "booking.page.confirmation": {
+        "documentTitle": "Confirm booking | Booking Scheduler Benchmark",
+      },
+    },
+    "seedIds": ["bs-sem-149"],
+  }
+
+
+def test_booking_bs_sem_150_profile_targets_only_help_document_title():
+  runtime = _scaffolding_runtime()
+
+  assert runtime["bsSem150"] == {
+    "effects": {
+      "booking.page.help": {
+        "documentTitle": (
+          "Schedule appointment | Booking Scheduler Benchmark"
+        ),
+      },
+    },
+    "seedIds": ["bs-sem-150"],
+  }
+
+
 def test_booking_bs_sem_151_profile_targets_only_email_autocomplete():
   runtime = _scaffolding_runtime()
 
@@ -829,6 +946,14 @@ def _scaffolding_runtime() -> dict[str, object]:
       BOOKING_BS_SEM_139_PROFILE,
       BOOKING_BS_SEM_140_PROFILE,
       BOOKING_BS_SEM_141_PROFILE,
+      BOOKING_BS_SEM_142_PROFILE,
+      BOOKING_BS_SEM_143_PROFILE,
+      BOOKING_BS_SEM_144_PROFILE,
+      BOOKING_BS_SEM_145_PROFILE,
+      BOOKING_BS_SEM_147_PROFILE,
+      BOOKING_BS_SEM_148_PROFILE,
+      BOOKING_BS_SEM_149_PROFILE,
+      BOOKING_BS_SEM_150_PROFILE,
       BOOKING_BS_SEM_151_PROFILE,
       BOOKING_BS_SEM_152_PROFILE,
       BOOKING_BS_SEM_153_PROFILE,
@@ -958,6 +1083,8 @@ def _scaffolding_runtime() -> dict[str, object]:
         subject.id.startsWith("booking.")
       ),
       subjectLookups: {
+        confirmationProvider:
+          getBookingSubjectByTestId("confirmation-provider-summary")?.id ?? null,
         detailsEmail: getBookingSubject("booking.details.email")?.id ?? null,
         generalNavigation:
           getBookingSubjectByTestId("general-navigation")?.id ?? null,
@@ -965,6 +1092,10 @@ def _scaffolding_runtime() -> dict[str, object]:
           getBookingSubject("booking.review.cancellationLink")?.id ?? null,
         reviewServiceHeading:
           getBookingSubject("booking.review.serviceHeading")?.id ?? null,
+        reviewSummaryAside:
+          getBookingSubjectByTestId("review-booking-summary-aside")?.id ?? null,
+        serviceRegion:
+          getBookingSubjectByTestId("service-selection-region")?.id ?? null,
         helpCancellationPolicy:
           getBookingSubject("booking.help.cancellationPolicy")?.id ?? null,
         helpPreparationInstructions:
@@ -1009,6 +1140,14 @@ def _scaffolding_runtime() -> dict[str, object]:
           BOOKING_BS_SEM_139_PROFILE,
           BOOKING_BS_SEM_140_PROFILE,
           BOOKING_BS_SEM_141_PROFILE,
+          BOOKING_BS_SEM_142_PROFILE,
+          BOOKING_BS_SEM_143_PROFILE,
+          BOOKING_BS_SEM_144_PROFILE,
+          BOOKING_BS_SEM_145_PROFILE,
+          BOOKING_BS_SEM_147_PROFILE,
+          BOOKING_BS_SEM_148_PROFILE,
+          BOOKING_BS_SEM_149_PROFILE,
+          BOOKING_BS_SEM_150_PROFILE,
           BOOKING_BS_SEM_151_PROFILE,
           BOOKING_BS_SEM_152_PROFILE,
           BOOKING_BS_SEM_153_PROFILE,
@@ -1060,6 +1199,14 @@ def _scaffolding_runtime() -> dict[str, object]:
       bsSem139: resolveProduction(BOOKING_BS_SEM_139_PROFILE),
       bsSem140: resolveProduction(BOOKING_BS_SEM_140_PROFILE),
       bsSem141: resolveProduction(BOOKING_BS_SEM_141_PROFILE),
+      bsSem142: resolveProduction(BOOKING_BS_SEM_142_PROFILE),
+      bsSem143: resolveProduction(BOOKING_BS_SEM_143_PROFILE),
+      bsSem144: resolveProduction(BOOKING_BS_SEM_144_PROFILE),
+      bsSem145: resolveProduction(BOOKING_BS_SEM_145_PROFILE),
+      bsSem147: resolveProduction(BOOKING_BS_SEM_147_PROFILE),
+      bsSem148: resolveProduction(BOOKING_BS_SEM_148_PROFILE),
+      bsSem149: resolveProduction(BOOKING_BS_SEM_149_PROFILE),
+      bsSem150: resolveProduction(BOOKING_BS_SEM_150_PROFILE),
       bsSem151: resolveProduction(BOOKING_BS_SEM_151_PROFILE),
       bsSem152: resolveProduction(BOOKING_BS_SEM_152_PROFILE),
       bsSem153: resolveProduction(BOOKING_BS_SEM_153_PROFILE),

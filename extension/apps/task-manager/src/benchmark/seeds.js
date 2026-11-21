@@ -5,6 +5,11 @@ export const TASK_MANAGER_BENCHMARK_SEEDS = Object.freeze({
   allRouteDocumentLangFr: "tm-sem-107",
   activePanelNameCompleted: "tm-sem-109",
   outlineSlidesPriorityIconAltShoppingCart: "tm-sem-103",
+  createDialogTitleErrorEmail: "tm-sem-112",
+  filterNavigationNameCompleted: "tm-sem-014",
+  outlineSlidesCompletionCheckboxNameDelete: "tm-sem-113",
+  completedEmptyHeadingActive: "tm-sem-005",
+  editDialogHeadingCreate: "tm-sem-104",
 });
 
 export const TASK_MANAGER_BENCHMARK_SEED_IDS = Object.freeze(
@@ -24,6 +29,12 @@ const HISTORICAL_SEED_ALIASES = Object.freeze({
     TASK_MANAGER_BENCHMARK_SEEDS.activePanelNameCompleted,
   "tm-sem-103-task-priority-icon-alt-shopping-cart":
     TASK_MANAGER_BENCHMARK_SEEDS.outlineSlidesPriorityIconAltShoppingCart,
+  "tm-sem-014-filter-nav-landmark-name-completed-tasks":
+    TASK_MANAGER_BENCHMARK_SEEDS.filterNavigationNameCompleted,
+  "tm-sem-005-completed-empty-heading-active-tasks":
+    TASK_MANAGER_BENCHMARK_SEEDS.completedEmptyHeadingActive,
+  "tm-sem-104-edit-dialog-heading-create-task":
+    TASK_MANAGER_BENCHMARK_SEEDS.editDialogHeadingCreate,
 });
 
 export function selectTaskManagerBenchmarkSeedIds(activeSeedIds) {

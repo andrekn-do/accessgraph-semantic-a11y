@@ -10,6 +10,7 @@ export function TaskList({
   emptyStateIllustrationSrc,
   activeSemanticSeeds = [],
   outlineSlidesPriorityIconAlt,
+  outlineSlidesCompletionCheckboxName,
   canToggleCompletion,
   onOpenEdit,
   onOpenDelete,
@@ -35,6 +36,7 @@ export function TaskList({
           task={task}
           activeSemanticSeeds={activeSemanticSeeds}
           outlineSlidesPriorityIconAlt={outlineSlidesPriorityIconAlt}
+          outlineSlidesCompletionCheckboxName={outlineSlidesCompletionCheckboxName}
           canToggleCompletion={canToggleCompletion}
           onOpenEdit={onOpenEdit}
           onOpenDelete={onOpenDelete}

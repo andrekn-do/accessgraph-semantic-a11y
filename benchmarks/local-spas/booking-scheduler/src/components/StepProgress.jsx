@@ -38,10 +38,17 @@ export function StepProgress({
   onNavigate,
   allowNavigation = true,
 }) {
+  const accessibleName = getBookingEffect(
+    benchmarkEffects,
+    BOOKING_SUBJECTS.progress.navigation.id,
+    "accessibleName",
+    "Booking progress",
+  );
+
   return (
     <nav
       className="step-progress"
-      aria-label="Booking progress"
+      aria-label={accessibleName}
       data-testid="booking-progress"
     >
       <h2>Booking progress</h2>

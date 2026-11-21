@@ -30,8 +30,25 @@ export const TASK_MANAGER_SUBJECTS = Object.freeze({
       "create-task-dialog-save",
       "Submit button in the Create task dialog.",
     ),
+    titleError: subject(
+      "taskManager.createDialog.titleError",
+      "create-task-dialog-title-error",
+      "Required-title validation message in the Create task dialog.",
+    ),
+  }),
+  editDialog: Object.freeze({
+    heading: subject(
+      "taskManager.editDialog.heading",
+      "edit-task-dialog-title",
+      "Heading in the existing-task Edit dialog.",
+    ),
   }),
   filters: Object.freeze({
+    navigation: subject(
+      "taskManager.filters.navigation",
+      "filter-nav",
+      "Navigation landmark containing the task-filter links.",
+    ),
     activeLink: subject(
       "taskManager.filters.activeLink",
       "filter-active",
@@ -39,6 +56,11 @@ export const TASK_MANAGER_SUBJECTS = Object.freeze({
     ),
   }),
   tasks: Object.freeze({
+    outlineSlidesCompletionCheckbox: subject(
+      "taskManager.tasks.outlineSlidesCompletionCheckbox",
+      "task-complete-task-outline-slides",
+      "Completion checkbox for the Prepare slide outline task.",
+    ),
     activePanel: subject(
       "taskManager.tasks.activePanel",
       "task-view-active",
@@ -55,6 +77,11 @@ export const TASK_MANAGER_SUBJECTS = Object.freeze({
     ),
   }),
   completed: Object.freeze({
+    emptyHeading: subject(
+      "taskManager.completed.emptyHeading",
+      "empty-state-heading",
+      "Heading in the completed-tasks empty state.",
+    ),
     emptyIllustration: subject(
       "taskManager.completed.emptyIllustration",
       "empty-state-illustration",
@@ -66,9 +93,14 @@ export const TASK_MANAGER_SUBJECTS = Object.freeze({
 export const TASK_MANAGER_SUBJECT_LIST = Object.freeze([
   TASK_MANAGER_SUBJECTS.document,
   TASK_MANAGER_SUBJECTS.createDialog.saveButton,
+  TASK_MANAGER_SUBJECTS.createDialog.titleError,
+  TASK_MANAGER_SUBJECTS.editDialog.heading,
+  TASK_MANAGER_SUBJECTS.filters.navigation,
   TASK_MANAGER_SUBJECTS.filters.activeLink,
+  TASK_MANAGER_SUBJECTS.tasks.outlineSlidesCompletionCheckbox,
   TASK_MANAGER_SUBJECTS.tasks.activePanel,
   TASK_MANAGER_SUBJECTS.tasks.outlineSlidesPriorityIcon,
+  TASK_MANAGER_SUBJECTS.completed.emptyHeading,
   TASK_MANAGER_SUBJECTS.completed.emptyIllustration,
 ]);
 

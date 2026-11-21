@@ -1,0 +1,60 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "bs-sem-144",
+  "application": "booking-scheduler",
+  "profile": "booking-bs-sem-144",
+  "effects": [
+    {
+      "seed_id": "bs-sem-144",
+      "subject_id": "booking.review.summaryAside",
+      "property": "accessibleName",
+      "value": "Customer details"
+    }
+  ],
+  "mutation_targets": [
+    "review-booking-summary-aside"
+  ],
+  "states": [
+    {
+      "label": "review",
+      "clean_state": "state_0000",
+      "seeded_state": "state_0000",
+      "expected_route": "/review",
+      "expected_canonical_state": "BS-S004",
+      "dom_differences": [
+        {
+          "path": "testid:review-booking-summary-aside",
+          "kind": "attribute",
+          "field": "aria-label",
+          "clean": "Current booking summary",
+          "seeded": "Customer details"
+        }
+      ],
+      "ax_replacements": [
+        {
+          "clean": "  - complementary \"Current booking summary\":",
+          "seeded": "  - complementary \"Customer details\":"
+        }
+      ]
+    }
+  ],
+  "transition": null,
+  "draft_review": {
+    "status": "review-pending",
+    "derived_from": {
+      "authoritative_profile": "booking-bs-sem-144",
+      "clean_run": "bs-sem-144/clean",
+      "clean_state": "state_0000"
+    },
+    "seeded_artifact_consulted": true,
+    "ax_review_required": true,
+    "unsupported_effects": [],
+    "expected_changes_derived_before_seeded_comparison": false,
+    "unresolved_expectations": [],
+    "manual_decisions": [
+      "The only authorized DOM difference is the aria-label value on the stable review-booking-summary-aside target; the nested Booking summary content, Review actions, customer region, and behavior remain invariants.",
+      "The AX replacement records only the computed complementary-landmark name consequence expected from that accessible-name effect.",
+      "The seeded capture was consulted to verify the exact neutral candidate and AX serialization; this draft remains review-pending and does not claim clean-first provenance or independent approval."
+    ]
+  }
+}

@@ -4,6 +4,7 @@ from typing import Any
 
 from ..evidence_helpers import (
   bounding_box_ref,
+  current_navigation_context,
   dom_snippet,
   element_ref,
   evidence_items,
@@ -55,6 +56,7 @@ def build_heading_not_descriptive_candidates(
     heading_structure = _sanitized_heading_structure(heading)
     supporting: dict[str, object] = {
       "page": _compact_page(state),
+      "state_current_navigation_v1": current_navigation_context(state),
       "context": heading_context,
       "structure": heading_structure,
       "heading_outline": _build_heading_outline(outline_headings, heading),

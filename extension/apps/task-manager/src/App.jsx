@@ -153,6 +153,7 @@ function getEmptyStateTitleOverride(
   filterId,
   visibleTaskCount,
   activeDialog,
+  benchmarkTitle,
 ) {
   if (
     filterId === "completed" &&
@@ -170,12 +171,9 @@ function getEmptyStateTitleOverride(
     filterId === "completed" &&
     visibleTaskCount === 0 &&
     !activeDialog &&
-    hasActiveSemanticSeed(
-      activeSemanticSeeds,
-      TASK_MANAGER_SEMANTIC_VARIANTS.completedEmptyHeadingActiveTasks,
-    )
+    benchmarkTitle !== undefined
   ) {
-    return "No active tasks";
+    return benchmarkTitle;
   }
 
   return undefined;
@@ -383,17 +381,8 @@ function getTaskPanelAriaLabel(
   return undefined;
 }
 
-function getFilterNavAriaLabel(activeSemanticSeeds) {
-  if (
-    hasActiveSemanticSeed(
-      activeSemanticSeeds,
-      TASK_MANAGER_SEMANTIC_VARIANTS.filterNavLandmarkNameCompletedTasks,
-    )
-  ) {
-    return "Completed tasks";
-  }
-
-  return "Task filters";
+function getFilterNavAriaLabel(benchmarkAccessibleName) {
+  return benchmarkAccessibleName ?? "Task filters";
 }
 
 function getDocumentLanguage(filterId, activeDialog, seededLanguage) {
@@ -480,6 +469,11 @@ export default function App() {
     filterId,
     visibleTasks.length,
     activeDialog,
+    getTaskManagerEffect(
+      resolvedBenchmarkEffects,
+      TASK_MANAGER_SUBJECTS.completed.emptyHeading.id,
+      "textContent",
+    ),
   );
   const emptyStateDescriptionOverride = getEmptyStateDescriptionOverride(
     activeSemanticSeeds,
@@ -550,11 +544,22 @@ export default function App() {
   );
   const filterNavAriaLabel = usesSpanishCompletedEmptyState
     ? COMPLETED_EMPTY_SPANISH_COPY.filterNavLabel
-    : getFilterNavAriaLabel(activeSemanticSeeds);
+    : getFilterNavAriaLabel(
+        getTaskManagerEffect(
+          resolvedBenchmarkEffects,
+          TASK_MANAGER_SUBJECTS.filters.navigation.id,
+          "accessibleName",
+        ),
+      );
   const outlineSlidesPriorityIconAlt = getTaskManagerEffect(
     resolvedBenchmarkEffects,
     TASK_MANAGER_SUBJECTS.tasks.outlineSlidesPriorityIcon.id,
     "alt",
+  );
+  const outlineSlidesCompletionCheckboxName = getTaskManagerEffect(
+    resolvedBenchmarkEffects,
+    TASK_MANAGER_SUBJECTS.tasks.outlineSlidesCompletionCheckbox.id,
+    "accessibleName",
   );
 
   useEffect(() => {
@@ -814,6 +819,7 @@ export default function App() {
             emptyStateIllustrationSrc={emptyStateIllustrationSrc}
             activeSemanticSeeds={activeSemanticSeeds}
             outlineSlidesPriorityIconAlt={outlineSlidesPriorityIconAlt}
+            outlineSlidesCompletionCheckboxName={outlineSlidesCompletionCheckboxName}
             canToggleCompletion={canToggleCompletion}
             onOpenEdit={(taskId, returnFocusElement) =>
               openDialog({ type: "edit", taskId }, returnFocusElement)

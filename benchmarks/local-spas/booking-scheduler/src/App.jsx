@@ -91,7 +91,13 @@ export default function App() {
 
   const routeId = getRouteId(appState.currentPath);
   const pageTitle = getPageTitle(routeId);
-  const documentTitle = `${pageTitle} | Booking Scheduler Benchmark`;
+  const cleanDocumentTitle = `${pageTitle} | Booking Scheduler Benchmark`;
+  const documentTitle = getBookingEffect(
+    benchmarkEffects,
+    BOOKING_SUBJECTS.page[routeId].id,
+    "documentTitle",
+    cleanDocumentTitle,
+  );
   const routeHeadingText = getBookingEffect(
     benchmarkEffects,
     BOOKING_SUBJECTS.page[routeId].id,

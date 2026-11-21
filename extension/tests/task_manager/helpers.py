@@ -12,6 +12,11 @@ from extension.scripts.task_manager.runner import (
   TASK_MANAGER_TM_SEM_107_PROFILE,
   TASK_MANAGER_TM_SEM_109_PROFILE,
   TASK_MANAGER_TM_SEM_103_PROFILE,
+  TASK_MANAGER_TM_SEM_112_PROFILE,
+  TASK_MANAGER_TM_SEM_014_PROFILE,
+  TASK_MANAGER_TM_SEM_113_PROFILE,
+  TASK_MANAGER_TM_SEM_005_PROFILE,
+  TASK_MANAGER_TM_SEM_104_PROFILE,
   capture_task_manager_state,
   capture_task_manager_transition,
   open_task_manager_run,
@@ -30,6 +35,11 @@ PROFILE_102 = TASK_MANAGER_TM_SEM_102_PROFILE
 PROFILE_107 = TASK_MANAGER_TM_SEM_107_PROFILE
 PROFILE_109 = TASK_MANAGER_TM_SEM_109_PROFILE
 PROFILE_103 = TASK_MANAGER_TM_SEM_103_PROFILE
+PROFILE_112 = TASK_MANAGER_TM_SEM_112_PROFILE
+PROFILE_014 = TASK_MANAGER_TM_SEM_014_PROFILE
+PROFILE_113 = TASK_MANAGER_TM_SEM_113_PROFILE
+PROFILE_005 = TASK_MANAGER_TM_SEM_005_PROFILE
+PROFILE_104 = TASK_MANAGER_TM_SEM_104_PROFILE
 PROFILE = PROFILE_101
 
 
@@ -127,6 +137,11 @@ def build_candidates(
   serialized = json.dumps(candidates).casefold()
   for case_id in (
     "tm-sem-010", "tm-sem-101", "tm-sem-102", "tm-sem-103", "tm-sem-107", "tm-sem-109",
+    "tm-sem-112",
+    "tm-sem-014",
+    "tm-sem-113",
+    "tm-sem-005",
+    "tm-sem-104",
   ):
     assert case_id not in serialized
     assert f"task-manager-{case_id}" not in serialized

@@ -10,13 +10,18 @@ export function TaskItem({
   task,
   activeSemanticSeeds = [],
   outlineSlidesPriorityIconAlt,
+  outlineSlidesCompletionCheckboxName,
   canToggleCompletion,
   onOpenEdit,
   onOpenDelete,
   onToggleCompletion,
 }) {
   const statusLabel = task.completed ? "Completed" : "Active";
-  const checkboxLabel = getCheckboxLabel(task, canToggleCompletion);
+  const checkboxLabel = getCheckboxLabel(
+    task,
+    canToggleCompletion,
+    outlineSlidesCompletionCheckboxName,
+  );
   const titleId = `task-title-${task.id}`;
   const priorityIconAlt = getPriorityIconAlt(
     activeSemanticSeeds,
@@ -105,7 +110,14 @@ function getPriorityIconAlt(activeSemanticSeeds, task, benchmarkPriorityIconAlt)
   return "";
 }
 
-function getCheckboxLabel(task, canToggleCompletion) {
+function getCheckboxLabel(
+  task,
+  canToggleCompletion,
+  outlineSlidesCompletionCheckboxName,
+) {
+  if (task.id === "task-outline-slides" && outlineSlidesCompletionCheckboxName) {
+    return outlineSlidesCompletionCheckboxName;
+  }
   if (!canToggleCompletion) {
     return `${task.title} completion can be changed from All tasks view`;
   }

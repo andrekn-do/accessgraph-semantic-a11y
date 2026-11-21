@@ -1,0 +1,56 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "bs-sem-150",
+  "application": "booking-scheduler",
+  "profile": "booking-bs-sem-150",
+  "effects": [
+    {
+      "seed_id": "bs-sem-150",
+      "subject_id": "booking.page.help",
+      "property": "documentTitle",
+      "value": "Schedule appointment | Booking Scheduler Benchmark"
+    }
+  ],
+  "mutation_targets": [
+    "document-title"
+  ],
+  "states": [
+    {
+      "label": "help",
+      "clean_state": "state_0000",
+      "seeded_state": "state_0000",
+      "expected_route": "/help",
+      "expected_canonical_state": null,
+      "dom_differences": [
+        {
+          "path": "testid:document-title>#text[0]",
+          "kind": "text",
+          "field": "value",
+          "clean": "Help & policies | Booking Scheduler Benchmark",
+          "seeded": "Schedule appointment | Booking Scheduler Benchmark"
+        }
+      ],
+      "ax_replacements": []
+    }
+  ],
+  "transition": null,
+  "draft_review": {
+    "status": "review-pending",
+    "derived_from": {
+      "authoritative_profile": "booking-bs-sem-150",
+      "clean_run": "bs-sem-150/clean",
+      "clean_state": "state_0000"
+    },
+    "seeded_artifact_consulted": true,
+    "ax_review_required": true,
+    "unsupported_effects": [],
+    "expected_changes_derived_before_seeded_comparison": false,
+    "unresolved_expectations": [],
+    "manual_decisions": [
+      "The existing document title element carries a stable data-testid on both sides so the route-local title effect has an explicit authoritative DOM target without changing visible or accessibility semantics.",
+      "The only expected DOM difference is the title text node; the browser accessibility snapshot is expected to remain unchanged because document title is represented in page evidence rather than the captured body AX tree.",
+      "Help acquisition intentionally remains route-only because no canonical Help state ID is established.",
+      "The seeded page was consulted to confirm the effective title and route reset behavior; this draft remains review-pending and does not claim clean-first provenance or independent approval."
+    ]
+  }
+}

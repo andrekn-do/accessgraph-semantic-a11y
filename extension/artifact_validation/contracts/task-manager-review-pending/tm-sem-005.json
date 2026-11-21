@@ -1,0 +1,60 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "tm-sem-005",
+  "application": "task-manager",
+  "profile": "task-manager-tm-sem-005",
+  "effects": [
+    {
+      "seed_id": "tm-sem-005",
+      "subject_id": "taskManager.completed.emptyHeading",
+      "property": "textContent",
+      "value": "No active tasks"
+    }
+  ],
+  "mutation_targets": [
+    "empty-state-heading"
+  ],
+  "states": [
+    {
+      "label": "completed-empty-after-delete",
+      "clean_state": "state_0001",
+      "seeded_state": "state_0001",
+      "expected_route": "/tasks/completed",
+      "expected_canonical_state": "TM-S13",
+      "dom_differences": [
+        {
+          "path": "testid:empty-state-heading>#text[0]",
+          "kind": "text",
+          "field": "value",
+          "clean": "No completed tasks",
+          "seeded": "No active tasks"
+        }
+      ],
+      "ax_replacements": [
+        {
+          "clean": "    - heading \"No completed tasks\" [level=3]",
+          "seeded": "    - heading \"No active tasks\" [level=3]"
+        }
+      ]
+    }
+  ],
+  "transition": null,
+  "draft_review": {
+    "status": "review-pending",
+    "derived_from": {
+      "authoritative_profile": "task-manager-tm-sem-005",
+      "clean_run": "tm-sem-005/clean",
+      "clean_state": "state_0001"
+    },
+    "seeded_artifact_consulted": true,
+    "ax_review_required": true,
+    "unsupported_effects": [],
+    "expected_changes_derived_before_seeded_comparison": false,
+    "unresolved_expectations": [],
+    "manual_decisions": [
+      "The migrated design preserves the historical tm-sem-005 text mutation while using the active heading-not-descriptive taxonomy supported by production matching.",
+      "The seeded capture was consulted to verify exact DOM field and AX indentation syntax, so this draft does not claim clean-first provenance.",
+      "The AX replacement is only the computed heading-name consequence of the generic textContent effect; Completed filter state, section context, empty description, and deletion workflow remain invariants."
+    ]
+  }
+}

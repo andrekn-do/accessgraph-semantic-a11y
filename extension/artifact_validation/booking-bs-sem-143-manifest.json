@@ -1,0 +1,12 @@
+{
+  "schema_version": "artifact-isolation-manifest-v1",
+  "description": "Review-pending natural clean/seeded artifact isolation for Booking Scheduler bs-sem-143.",
+  "cases": [
+    {
+      "case_id": "bs-sem-143",
+      "contract": "contracts/booking-review-pending/bs-sem-143.json",
+      "clean_run": "bs-sem-143/clean",
+      "seeded_run": "bs-sem-143/seeded"
+    }
+  ]
+}

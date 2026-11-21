@@ -41,10 +41,40 @@ export const TASK_MANAGER_EFFECTS = Object.freeze([
     value: "No active tasks illustration",
   }),
   Object.freeze({
+    seedId: TASK_MANAGER_BENCHMARK_SEEDS.completedEmptyHeadingActive,
+    subjectId: TASK_MANAGER_SUBJECTS.completed.emptyHeading.id,
+    property: "textContent",
+    value: "No active tasks",
+  }),
+  Object.freeze({
+    seedId: TASK_MANAGER_BENCHMARK_SEEDS.editDialogHeadingCreate,
+    subjectId: TASK_MANAGER_SUBJECTS.editDialog.heading.id,
+    property: "textContent",
+    value: "Create task",
+  }),
+  Object.freeze({
     seedId: TASK_MANAGER_BENCHMARK_SEEDS.outlineSlidesPriorityIconAltShoppingCart,
     subjectId: TASK_MANAGER_SUBJECTS.tasks.outlineSlidesPriorityIcon.id,
     property: "alt",
     value: "Shopping cart illustration",
+  }),
+  Object.freeze({
+    seedId: TASK_MANAGER_BENCHMARK_SEEDS.createDialogTitleErrorEmail,
+    subjectId: TASK_MANAGER_SUBJECTS.createDialog.titleError.id,
+    property: "textContent",
+    value: "Enter a valid email address.",
+  }),
+  Object.freeze({
+    seedId: TASK_MANAGER_BENCHMARK_SEEDS.filterNavigationNameCompleted,
+    subjectId: TASK_MANAGER_SUBJECTS.filters.navigation.id,
+    property: "accessibleName",
+    value: "Completed tasks",
+  }),
+  Object.freeze({
+    seedId: TASK_MANAGER_BENCHMARK_SEEDS.outlineSlidesCompletionCheckboxNameDelete,
+    subjectId: TASK_MANAGER_SUBJECTS.tasks.outlineSlidesCompletionCheckbox.id,
+    property: "accessibleName",
+    value: "Delete Prepare slide outline",
   }),
 ]);
 

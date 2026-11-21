@@ -1,0 +1,5 @@
+{
+  "schema_version": "artifact-isolation-cohort-v1",
+  "description": "Review-pending Booking Scheduler bs-sem-149 artifact-isolation contract.",
+  "case_ids": ["bs-sem-149"]
+}

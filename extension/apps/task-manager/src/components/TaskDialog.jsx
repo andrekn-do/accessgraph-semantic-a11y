@@ -29,17 +29,33 @@ export function TaskDialog({
   const descriptionId = `${mode}-task-dialog-description-${idSuffix}`;
   const titleFieldId = `${mode}-task-title-field-${idSuffix}`;
   const titleErrorId = "create-task-title-error";
-  const title = getDialogTitle(activeSemanticSeeds, isEdit, task);
-  const description = getDialogDescription(activeSemanticSeeds, isEdit, task);
   const resolvedEffects = resolveTaskManagerEffects(
     selectTaskManagerBenchmarkSeedIds(activeSemanticSeeds),
   );
+  const cleanTitle = isEdit ? `Edit ${task.title}` : "Create task";
+  const title = isEdit
+    ? getTaskManagerEffect(
+        resolvedEffects,
+        TASK_MANAGER_SUBJECTS.editDialog.heading.id,
+        "textContent",
+        cleanTitle,
+      )
+    : cleanTitle;
+  const description = getDialogDescription(isEdit, task);
   const createSaveAriaLabel = isEdit
     ? undefined
     : getTaskManagerEffect(
         resolvedEffects,
         TASK_MANAGER_SUBJECTS.createDialog.saveButton.id,
         "accessibleName",
+      );
+  const createTitleRequiredError = isEdit
+    ? TITLE_REQUIRED_ERROR
+    : getTaskManagerEffect(
+        resolvedEffects,
+        TASK_MANAGER_SUBJECTS.createDialog.titleError.id,
+        "textContent",
+        TITLE_REQUIRED_ERROR,
       );
   const showCreateDialogSpanishHelp =
     !isEdit &&
@@ -110,7 +126,7 @@ export function TaskDialog({
     const trimmedTitle = titleValue.trim();
 
     if (!trimmedTitle) {
-      setTitleError(TITLE_REQUIRED_ERROR);
+      setTitleError(createTitleRequiredError);
 
       window.setTimeout(() => {
         initialFocusRef.current?.focus();
@@ -221,31 +237,7 @@ export function TaskDialog({
   );
 }
 
-function getDialogTitle(activeSemanticSeeds, isEdit, task) {
-  if (
-    isEdit &&
-    hasActiveSemanticSeed(
-      activeSemanticSeeds,
-      TASK_MANAGER_SEMANTIC_VARIANTS.editDialogHeadingCreateTask,
-    )
-  ) {
-    return "Create task";
-  }
-
-  return isEdit ? `Edit ${task.title}` : "Create task";
-}
-
-function getDialogDescription(activeSemanticSeeds, isEdit, task) {
-  if (
-    isEdit &&
-    hasActiveSemanticSeed(
-      activeSemanticSeeds,
-      TASK_MANAGER_SEMANTIC_VARIANTS.editDialogHeadingCreateTask,
-    )
-  ) {
-    return `Editing existing task: ${task.title}.`;
-  }
-
+function getDialogDescription(isEdit, task) {
   return isEdit
     ? `Task selected: ${task.title}.`
     : `Task details for a new active item. Priority defaults to ${CREATED_TASK_DEFAULTS.priority}.`;

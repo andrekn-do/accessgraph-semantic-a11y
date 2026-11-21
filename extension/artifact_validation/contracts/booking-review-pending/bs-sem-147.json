@@ -1,0 +1,55 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "bs-sem-147",
+  "application": "booking-scheduler",
+  "profile": "booking-bs-sem-147",
+  "effects": [
+    {
+      "seed_id": "bs-sem-147",
+      "subject_id": "booking.page.details",
+      "property": "documentTitle",
+      "value": "Help & policies | Booking Scheduler Benchmark"
+    }
+  ],
+  "mutation_targets": [
+    "document-title"
+  ],
+  "states": [
+    {
+      "label": "details",
+      "clean_state": "state_0000",
+      "seeded_state": "state_0000",
+      "expected_route": "/details",
+      "expected_canonical_state": "BS-S003",
+      "dom_differences": [
+        {
+          "path": "testid:document-title>#text[0]",
+          "kind": "text",
+          "field": "value",
+          "clean": "Booking details | Booking Scheduler Benchmark",
+          "seeded": "Help & policies | Booking Scheduler Benchmark"
+        }
+      ],
+      "ax_replacements": []
+    }
+  ],
+  "transition": null,
+  "draft_review": {
+    "status": "review-pending",
+    "derived_from": {
+      "authoritative_profile": "booking-bs-sem-147",
+      "clean_run": "bs-sem-147/clean",
+      "clean_state": "state_0000"
+    },
+    "seeded_artifact_consulted": true,
+    "ax_review_required": true,
+    "unsupported_effects": [],
+    "expected_changes_derived_before_seeded_comparison": false,
+    "unresolved_expectations": [],
+    "manual_decisions": [
+      "The existing route-local document-title effect and document-title validation target are reused; no visible UI or additional title-management abstraction is added.",
+      "The only expected DOM difference is the title text node; the Details route AX tree, Customer details form, required field semantics, selected appointment summary, progress state, validation behavior, and Continue to review action remain invariants.",
+      "The seeded capture was consulted to verify the effective title, title restoration, production recovery, and exact mutation isolation; this draft remains review-pending and does not claim clean-first provenance or independent approval."
+    ]
+  }
+}

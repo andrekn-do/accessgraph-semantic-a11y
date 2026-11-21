@@ -133,7 +133,14 @@ def _identity_key(bucket: str, item: dict[str, Any]) -> str:
 
 
 def _role(item: dict[str, Any], attrs: dict[str, str]) -> str:
-  return str(item.get("role") or attrs.get("role") or "").strip().lower()
+  explicit_role = str(item.get("role") or attrs.get("role") or "").strip().lower()
+  if explicit_role:
+    return explicit_role
+  tag = str(item.get("tag") or "").strip().lower()
+  input_type = str(item.get("type") or attrs.get("type") or "").strip().lower()
+  if tag == "input" and input_type == "checkbox":
+    return "checkbox"
+  return ""
 
 
 def _python_attr_name(html_name: str) -> str:
@@ -155,6 +162,7 @@ def _compact_widget(bucket: str, widget: dict[str, Any]) -> dict[str, object]:
     "title": truncate_text(widget.get("title")),
     "href": truncate_text(widget.get("href")),
     "type": truncate_text(widget.get("type")),
+    "checked": widget.get("checked") if isinstance(widget.get("checked"), bool) else None,
     "aria_controls": _state_attr(widget, attrs, "aria-controls"),
     "aria_expanded": _state_attr(widget, attrs, "aria-expanded"),
     "aria_selected": _state_attr(widget, attrs, "aria-selected"),

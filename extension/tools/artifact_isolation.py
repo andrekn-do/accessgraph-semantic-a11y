@@ -393,6 +393,15 @@ if (application === "course-portal") {
   seeds = profilesModule.resolveTaskManagerProfile(profileId);
   effects = effectsModule.TASK_MANAGER_EFFECTS;
   subjects = subjectsModule.TASK_MANAGER_SUBJECT_BY_ID;
+} else if (application === "booking-scheduler") {
+  profilesModule = await import(profilesUrl);
+  effectsModule = await import(effectsUrl);
+  subjectsModule = await import(subjectsUrl);
+  seeds = profilesModule.resolveBookingProfile(profileId);
+  effects = effectsModule.BOOKING_EFFECTS;
+  subjects = Object.fromEntries(
+    subjectsModule.BOOKING_SUBJECT_LIST.map((subject) => [subject.id, subject]),
+  );
 } else {
   throw new Error(`Unsupported application: ${application}`);
 }
@@ -454,7 +463,12 @@ def _resolved_subject_targets(item: dict[str, Any]) -> tuple[tuple[str, ...], st
 
 def _resolve_authoritative_mutation(application: str, profile: str,
                                     repository_root: Path) -> AuthoritativeMutation:
-  app_dir = repository_root / "extension" / "apps" / application
+  if application == "booking-scheduler":
+    app_dir = (
+      repository_root / "benchmarks" / "local-spas" / "booking-scheduler"
+    )
+  else:
+    app_dir = repository_root / "extension" / "apps" / application
   benchmark_dir = app_dir / "src" / "benchmark"
   result = subprocess.run(
     [
@@ -494,7 +508,10 @@ def _canonical_effect(effect: ApprovedEffect) -> str:
 
 
 def _check_provenance(contract: IsolationContract, repository_root: Path) -> dict[str, Any]:
-  expected_profile = f"{contract.application}-{contract.case_id}"
+  profile_prefix = {
+    "booking-scheduler": "booking",
+  }.get(contract.application, contract.application)
+  expected_profile = f"{profile_prefix}-{contract.case_id}"
   if contract.profile != expected_profile:
     return _status_result(Status.FAIL, errors=[
       f"profile {contract.profile!r} != independent case profile {expected_profile!r}"

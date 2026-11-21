@@ -1,8 +1,9 @@
 # Task Manager Phase B Benchmark Integration
 
-Phase B migrates compatible historical Task Manager cases into independent,
-single-seed development benchmark profiles. It does not add Task Manager to the
-Benchmark SPA Explorer; that remains a separate Phase C concern.
+Phase B migrated compatible historical Task Manager cases into independent,
+single-seed development benchmark profiles. Phase C subsequently added Task
+Manager to the Benchmark SPA Explorer and introduced the source-grounded
+`tm-sem-112` roadmap substitution described below.
 
 ## Migrated Cases
 
@@ -105,6 +106,103 @@ The plus-in-circle drawing communicates priority in this task-card position;
 describing it as a shopping cart is unrelated to both the asset and its context.
 The structural insertion is part of the authoritative historical mutation.
 
+## Phase C Additions
+
+`tm-sem-112` adds a source-grounded `error-message-mismatch` profile without
+introducing new UI.
+
+- Subject: `taskManager.createDialog.titleError`
+- Effect: `textContent = "Enter a valid email address."`
+- Canonical evidence: `TM-S4` at `/tasks`
+- Clean: the empty invalid `Task title` field is associated with
+  `Enter a task title.`
+- Seeded: the field, invalid state, associations, focus, and dialog remain
+  unchanged; only the associated text becomes `Enter a valid email address.`
+- Graph context: not required; the exact empty field, association, Create task
+  heading, route, and canonical state establish the contradiction locally
+
+This case substitutes for planned Booking design `bs-sem-146` in the active
+300-case roadmap. The Booking row remains `planned` as historical design
+provenance but is excluded from the active addition count, so the substitution
+does not count as two roadmap additions.
+
+`tm-sem-014` adds a source-grounded `landmark-purpose-mismatch` profile by
+reusing the historical filter-navigation mutation.
+
+- Subject: `taskManager.filters.navigation`
+- Effect: `accessibleName = "Completed tasks"`
+- Canonical evidence: `TM-S1` at `/tasks/active`
+- Clean: the navigation is named `Task filters`, contains All, Active, and
+  Completed, and marks Active as current
+- Seeded: the links, destinations, current state, role, and behavior remain
+  unchanged; only the navigation name becomes `Completed tasks`
+- Graph context: not required; the exact three scoped links and current Active
+  evidence establish the contradiction in the captured state
+
+This case substitutes for planned Course design `cp-sem-030` in the active
+300-case roadmap. The Course row remains `planned` as historical design
+provenance but is excluded from the active addition count, so the substitution
+does not count as two roadmap additions.
+
+`tm-sem-113` adds a source-grounded `widget-label-purpose-mismatch` profile on
+the existing native completion checkbox.
+
+- Subject: `taskManager.tasks.outlineSlidesCompletionCheckbox`
+- Effect: `accessibleName = "Delete Prepare slide outline"`
+- Canonical evidence: `TM-S0` at `/tasks`
+- Clean: the unchecked checkbox is named `Mark Prepare slide outline complete`
+  and marks the task complete
+- Seeded: checkbox type, unchecked state, task identity, completion behavior,
+  and the genuine Delete button remain unchanged; only the aria-label becomes
+  `Delete Prepare slide outline`
+- Graph context: not required; exact test identity, native checkbox semantics,
+  All tasks context, route, and canonical state establish the local target
+
+This case substitutes for planned Finance design `fp-sem-009` in the active
+300-case roadmap. The Finance row remains `planned` as historical design
+provenance but is excluded from the active addition count.
+
+`tm-sem-005` migrates the historical `ambiguous-heading` scenario into the
+supported production `heading-not-descriptive` family without changing its
+source-grounded mutation.
+
+- Subject: `taskManager.completed.emptyHeading`
+- Effect: `textContent = "No active tasks"`
+- Canonical evidence: `TM-S13` at `/tasks/completed`
+- Clean: after deleting the only completed task, the H3 reads
+  `No completed tasks`
+- Seeded: the current Completed filter, empty list, description, route, and
+  behavior remain unchanged; only the H3 reads `No active tasks`
+- Graph context: not required; the exact heading identity and level, Completed
+  section, zero completed-task count, empty-state description, route, and
+  canonical state establish the contradiction locally
+
+The original `tm-sem-005-completed-empty-heading-active-tasks` seed remains the
+historical provenance alias. The development profile resolves it through the
+generic subject/effect model, and the migration counts as one active 300-case
+roadmap addition.
+
+`tm-sem-104` migrates the historical Edit-dialog heading scenario into the
+supported production `heading-not-descriptive` family.
+
+- Subject: `taskManager.editDialog.heading`
+- Effect: `textContent = "Create task"`
+- Canonical evidence: `TM-S7` at `/tasks`
+- Clean: activating Edit for `Review consent wording` opens an H2 headed
+  `Edit Review consent wording` above the selected-task description and
+  populated read-only fields
+- Seeded: the description, task values, fields, labels, Cancel and disabled
+  Save controls, route, and behavior remain unchanged; only the H2 reads
+  `Create task`
+- Graph context: not required; the task-specific heading ID, unchanged
+  description, scoped form evidence, current All filter, route, and canonical
+  state distinguish the Edit dialog from the genuine empty Create dialog
+
+The historical `tm-sem-104-edit-dialog-heading-create-task` seed remains a
+provenance alias resolved through the generic effect model. This is active
+roadmap proposal B. The separate future Edit-field label proposal remains
+unimplemented.
+
 ## Compatibility And Isolation
 
 The current benchmark modules define subjects, effects, seeds, and profiles.
@@ -121,10 +219,10 @@ separate compatibility path.
 
 ## Registry And Artifact Evidence
 
-The Task Manager registry contains one implemented button-label variant. Its
-matcher requires the Task Manager application/profile, `/tasks`, `TM-S4`, the
-Create task dialog, the exact Save submit-control identity, visible `Save` text,
-and computed accessible name `Delete task`.
+The Task Manager registry contains eleven implemented variants. The
+button-label matcher requires the Task Manager application/profile, `/tasks`,
+`TM-S4`, the Create task dialog, the exact Save submit-control identity,
+visible `Save` text, and computed accessible name `Delete task`.
 
 The link-text variant requires `/tasks/active`, `TM-S10-PRE`, the exact current
 Active filter link, visible `Active` text, computed accessible name
@@ -174,16 +272,73 @@ through the same create-task transition. It permits only:
 Existing plural validation-target metadata scopes the image and its task-card
 parent. No artifact-validator rule was added or relaxed.
 
+The `tm-sem-112` contract compares clean and seeded `TM-S4` states after the
+same empty-title submission. It permits only:
+
+- error text: `Enter a task title.` to `Enter a valid email address.` on
+  `create-task-dialog-title-error`
+- the corresponding AX paragraph replacement
+
+The matcher additionally requires the exact empty invalid Task title input,
+its structured description relationship, and `Create task` heading context.
+
+The `tm-sem-014` contract compares clean and seeded `TM-S1` states after the
+same Active-filter navigation. It permits only:
+
+- `aria-label`: `Task filters` to `Completed tasks` on `filter-nav`
+- AX navigation name: `Task filters` to `Completed tasks`
+
+The matcher additionally requires the native navigation identity, aria-label
+naming source, all three scoped filter links, the current Active link, route,
+and canonical state. The genuine Completed link and `tm-sem-109` Active-task
+region remain distinct targets.
+
+The `tm-sem-113` contract compares clean and seeded initial `TM-S0` states. It
+permits only:
+
+- `aria-label`: `Mark Prepare slide outline complete` to
+  `Delete Prepare slide outline` on `task-complete-task-outline-slides`
+- the corresponding AX checkbox-name replacement
+
+The matcher additionally requires the exact native checkbox identity, input
+type, effective role, unchecked state, aria-label naming source, All tasks
+context, route, and canonical state. Browser verification separately proves the
+control still completes the task and the genuine Delete button remains intact.
+
+The `tm-sem-005` contract compares clean and seeded `TM-S13` destinations
+reached through the same deletion transition. It permits only:
+
+- H3 text: `No completed tasks` to `No active tasks` on
+  `empty-state-heading`
+- the corresponding AX heading-name replacement
+
+The matcher additionally requires the exact H3 identity and level, Completed
+section and empty-state content, route, and canonical state. A genuine empty
+Active view is a required rejected counterfactual.
+
+The `tm-sem-104` contract compares clean and seeded `TM-S7` Edit-dialog states.
+It permits only:
+
+- H2 text: `Edit Review consent wording` to `Create task` on
+  `edit-task-dialog-title`
+- the directly derived AX dialog and heading name replacements
+
+The matcher additionally requires the exact task-specific H2 identity and
+level, selected-task description, scoped title and Priority controls, Cancel
+and Save actions, current All navigation, route, and canonical state. The
+genuine Create dialog is a required rejected counterfactual.
+
 Each Task Manager contract has its own manifest and cohort. The established
 Course/Finance current-policy cohort remains 121 cases.
 
 ## Migration Boundary
 
-The combined development tracker now contains 316 designs and 277 implemented
-cases. Until Phase C adds a reviewed Task Manager launch adapter, the Explorer
-continues to expose its existing four-application catalogue and must not present
-Task Manager as launchable.
+The combined development tracker now contains 321 designs and 290 implemented
+cases. The reviewed Phase C adapter exposes all eleven Task Manager development
+profiles in the five-application Explorer catalogue.
 
-This completes the six taxonomy-compatible historical Task Manager migrations.
-The remaining historical cases stay outside this migration because their
-taxonomies are not part of the controlled development benchmark.
+The nine taxonomy-compatible historical Task Manager migrations remain intact.
+`tm-sem-112` and `tm-sem-113` are additional development cases, while
+`tm-sem-014`, `tm-sem-005`, and `tm-sem-104` reuse historical seeds through the
+generic effect model. Other historical cases remain outside this migration
+boundary.

@@ -30,6 +30,12 @@ export function ReviewPage({
     "text",
     "Service",
   );
+  const summaryAccessibleName = getBookingEffect(
+    benchmarkEffects,
+    BOOKING_SUBJECTS.review.summaryAside.id,
+    "accessibleName",
+    "Current booking summary",
+  );
   const changeServiceText = getBookingEffect(
     benchmarkEffects,
     BOOKING_SUBJECTS.review.changeService.id,
@@ -256,7 +262,11 @@ export function ReviewPage({
         </button>
       </section>
 
-      <aside className="route-aside" aria-label="Current booking summary">
+      <aside
+        className="route-aside"
+        aria-label={summaryAccessibleName}
+        data-testid="review-booking-summary-aside"
+      >
         <BookingSummary
           selectedService={selectedService}
           selectedDate={selectedDate}

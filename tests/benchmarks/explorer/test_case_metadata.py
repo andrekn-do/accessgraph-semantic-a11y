@@ -125,19 +125,19 @@ def test_current_tracker_catalogue_matches_registry_and_explorer_capabilities():
   assert Counter(cases[case_id].app for case_id in actual_explorer_ids) == Counter(
     {
       "checkout": 108,
-      "booking-scheduler": 42,
+      "booking-scheduler": 50,
       "course-portal": 68,
       "finance-portal": 53,
-      "task-manager": 6,
+      "task-manager": 11,
     }
   )
   assert Counter(case.status for case in cases.values()) == Counter({
-    "implemented": 277,
-    "planned": 34,
+    "implemented": 290,
+    "planned": 26,
     "blocked": 3,
     "rejected": 2,
   })
-  assert len(cases) == 316
+  assert len(cases) == 321
   assert set(configurations).difference(tracker_cases) == {
     "co-sem-001",
     "co-sem-002",
@@ -164,6 +164,19 @@ def test_task_manager_cases_are_configured_and_explorer_launchable():
       "TM-S10-PRE",
     ),
     "tm-sem-103": ("task-manager-tm-sem-103", "/tasks", "TM-S6"),
+    "tm-sem-112": ("task-manager-tm-sem-112", "/tasks", "TM-S4"),
+    "tm-sem-014": (
+      "task-manager-tm-sem-014",
+      "/tasks/active",
+      "TM-S1",
+    ),
+    "tm-sem-113": ("task-manager-tm-sem-113", "/tasks", "TM-S0"),
+    "tm-sem-005": (
+      "task-manager-tm-sem-005",
+      "/tasks/completed",
+      "TM-S13",
+    ),
+    "tm-sem-104": ("task-manager-tm-sem-104", "/tasks", "TM-S7"),
   }
   for case_id, (profile, route, state_id) in expected.items():
     benchmark_case = case_metadata.resolve_case(case_id)
@@ -215,7 +228,7 @@ def test_duplicate_case_ids_across_trusted_trackers_are_rejected(tmp_path):
 @pytest.mark.parametrize(
   ("case_id", "status"),
   [
-    ("bs-sem-142", "planned"),
+    ("bs-sem-146", "planned"),
     ("co-sem-099", "blocked"),
     ("co-sem-098", "rejected"),
   ],

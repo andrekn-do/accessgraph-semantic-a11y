@@ -2,9 +2,10 @@ from __future__ import annotations
 
 from typing import Any
 
-from ..evidence_helpers import truncate_text
+from ..evidence_helpers import evidence_items, truncate_text
 from ..models import RunArtifacts, RunState
 from ..payload import build_candidate_payload
+from .form_common import compact_form_control, is_reviewable_control
 
 CANDIDATE_TYPE = "page-title-not-descriptive"
 
@@ -21,6 +22,9 @@ def build_page_title_candidates(
   if not title:
     return []
   headings = _headings(state)
+  buttons = _buttons(state)
+  form_controls = _form_controls(state)
+  landmarks = _landmarks(state)
   body_text_sample = truncate_text(page.get("body_text_sample"))
   route = str(state.metadata.get("route") or "")
   if not any([body_text_sample, headings, route, graph_context.get("transition_path")]):
@@ -45,6 +49,9 @@ def build_page_title_candidates(
         },
         "supporting": {
           "headings": headings[:10],
+          **({"buttons": buttons[:10]} if buttons else {}),
+          **({"form_controls": form_controls[:10]} if form_controls else {}),
+          **({"landmarks": landmarks[:10]} if landmarks else {}),
           "body_text_sample": body_text_sample,
           "route": route,
         },
@@ -76,3 +83,59 @@ def _headings(state: RunState) -> list[dict[str, object]]:
       }
     )
   return headings
+
+
+def _buttons(state: RunState) -> list[dict[str, object]]:
+  raw = state.accessibility_context.get("buttons")
+  if not isinstance(raw, list):
+    return []
+  buttons: list[dict[str, object]] = []
+  for item in raw:
+    if not isinstance(item, dict):
+      continue
+    text = truncate_text(item.get("text"))
+    accessible_name = truncate_text(item.get("accessible_name"))
+    if not text and not accessible_name:
+      continue
+    buttons.append(
+      {
+        "tag": str(item.get("tag") or ""),
+        "type": str(item.get("type") or ""),
+        "text": text,
+        "accessible_name": accessible_name,
+        "disabled": item.get("disabled"),
+        "visible": item.get("visible"),
+      }
+    )
+  return buttons
+
+
+def _form_controls(state: RunState) -> list[dict[str, object]]:
+  return [
+    compact_form_control(control)
+    for control in evidence_items(state, "form_controls")
+    if is_reviewable_control(control)
+  ]
+
+
+def _landmarks(state: RunState) -> list[dict[str, object]]:
+  landmarks: list[dict[str, object]] = []
+  for item in evidence_items(state, "landmarks"):
+    if item.get("visible") is False:
+      continue
+    accessible_name = truncate_text(item.get("accessible_name"))
+    text_sample = truncate_text(item.get("text_sample"))
+    if not accessible_name and not text_sample:
+      continue
+    landmarks.append(
+      {
+        "tag": str(item.get("tag") or ""),
+        "role": item.get("role"),
+        "accessible_name": accessible_name,
+        "aria_label": item.get("aria_label"),
+        "aria_labelledby": item.get("aria_labelledby"),
+        "text_sample": text_sample,
+        "visible": item.get("visible"),
+      }
+    )
+  return landmarks

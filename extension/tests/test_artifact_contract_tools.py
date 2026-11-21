@@ -11,6 +11,7 @@ from pathlib import Path
 import pytest
 
 import extension.tools.artifact_contracts as contracts
+import extension.tools.artifact_isolation as isolation
 import extension.tools.current_policy_validation as current_policy
 import extension.tools.graph_references as graph_references
 import extension.tools.validate_artifact_contracts as batch
@@ -201,6 +202,46 @@ def test_inventory_keeps_the_reviewed_111_case_baseline() -> None:
     "alt",
     "Shopping cart illustration",
   ),
+  (
+    "task-manager-tm-sem-112",
+    "tm-sem-112",
+    "taskManager.createDialog.titleError",
+    "create-task-dialog-title-error",
+    "textContent",
+    "Enter a valid email address.",
+  ),
+  (
+    "task-manager-tm-sem-014",
+    "tm-sem-014",
+    "taskManager.filters.navigation",
+    "filter-nav",
+    "accessibleName",
+    "Completed tasks",
+  ),
+  (
+    "task-manager-tm-sem-113",
+    "tm-sem-113",
+    "taskManager.tasks.outlineSlidesCompletionCheckbox",
+    "task-complete-task-outline-slides",
+    "accessibleName",
+    "Delete Prepare slide outline",
+  ),
+  (
+    "task-manager-tm-sem-005",
+    "tm-sem-005",
+    "taskManager.completed.emptyHeading",
+    "empty-state-heading",
+    "textContent",
+    "No active tasks",
+  ),
+  (
+    "task-manager-tm-sem-104",
+    "tm-sem-104",
+    "taskManager.editDialog.heading",
+    "edit-task-dialog-title",
+    "textContent",
+    "Create task",
+  ),
 ])
 def test_task_manager_authoritative_mutation_is_resolved_generically(
   profile: str,
@@ -228,10 +269,162 @@ def test_task_manager_authoritative_mutation_is_resolved_generically(
   )]
 
 
+def test_booking_authoritative_mutation_is_resolved_generically() -> None:
+  mutation = isolation._resolve_authoritative_mutation(
+    "booking-scheduler", "booking-bs-sem-142", REPOSITORY_ROOT
+  )
+
+  assert mutation.profile == "booking-bs-sem-142"
+  assert mutation.seeds == ("bs-sem-142",)
+  assert mutation.targets == ("booking-progress",)
+  assert [
+    (effect.seed_id, effect.subject_id, effect.property, effect.value)
+    for effect in mutation.effects
+  ] == [(
+    "bs-sem-142",
+    "booking.progress.navigation",
+    "accessibleName",
+    "Help & policies",
+  )]
+
+
+def test_booking_service_region_mutation_is_resolved_generically() -> None:
+  mutation = isolation._resolve_authoritative_mutation(
+    "booking-scheduler", "booking-bs-sem-143", REPOSITORY_ROOT
+  )
+
+  assert mutation.profile == "booking-bs-sem-143"
+  assert mutation.seeds == ("bs-sem-143",)
+  assert mutation.targets == ("service-selection-region",)
+  assert [
+    (effect.seed_id, effect.subject_id, effect.property, effect.value)
+    for effect in mutation.effects
+  ] == [(
+    "bs-sem-143",
+    "booking.services.region",
+    "accessibleName",
+    "Current booking summary",
+  )]
+
+
+def test_booking_review_summary_mutation_is_resolved_generically() -> None:
+  mutation = isolation._resolve_authoritative_mutation(
+    "booking-scheduler", "booking-bs-sem-144", REPOSITORY_ROOT
+  )
+
+  assert mutation.profile == "booking-bs-sem-144"
+  assert mutation.seeds == ("bs-sem-144",)
+  assert mutation.targets == ("review-booking-summary-aside",)
+  assert [
+    (effect.seed_id, effect.subject_id, effect.property, effect.value)
+    for effect in mutation.effects
+  ] == [(
+    "bs-sem-144",
+    "booking.review.summaryAside",
+    "accessibleName",
+    "Customer details",
+  )]
+
+
+def test_booking_confirmation_provider_mutation_is_resolved_generically() -> None:
+  mutation = isolation._resolve_authoritative_mutation(
+    "booking-scheduler", "booking-bs-sem-145", REPOSITORY_ROOT
+  )
+
+  assert mutation.profile == "booking-bs-sem-145"
+  assert mutation.seeds == ("bs-sem-145",)
+  assert mutation.targets == ("confirmation-provider-summary",)
+  assert [
+    (effect.seed_id, effect.subject_id, effect.property, effect.value)
+    for effect in mutation.effects
+  ] == [(
+    "bs-sem-145",
+    "booking.confirmation.provider",
+    "accessibleName",
+    "Customer contact details",
+  )]
+
+
+def test_booking_help_document_title_mutation_uses_explicit_title_target() -> None:
+  mutation = isolation._resolve_authoritative_mutation(
+    "booking-scheduler", "booking-bs-sem-150", REPOSITORY_ROOT
+  )
+
+  assert mutation.profile == "booking-bs-sem-150"
+  assert mutation.seeds == ("bs-sem-150",)
+  assert mutation.targets == ("document-title",)
+  assert [
+    (effect.seed_id, effect.subject_id, effect.property, effect.value)
+    for effect in mutation.effects
+  ] == [(
+    "bs-sem-150",
+    "booking.page.help",
+    "documentTitle",
+    "Schedule appointment | Booking Scheduler Benchmark",
+  )]
+
+
+def test_booking_details_document_title_mutation_uses_explicit_title_target() -> None:
+  mutation = isolation._resolve_authoritative_mutation(
+    "booking-scheduler", "booking-bs-sem-147", REPOSITORY_ROOT
+  )
+
+  assert mutation.profile == "booking-bs-sem-147"
+  assert mutation.seeds == ("bs-sem-147",)
+  assert mutation.targets == ("document-title",)
+  assert [
+    (effect.seed_id, effect.subject_id, effect.property, effect.value)
+    for effect in mutation.effects
+  ] == [(
+    "bs-sem-147",
+    "booking.page.details",
+    "documentTitle",
+    "Help & policies | Booking Scheduler Benchmark",
+  )]
+
+
+def test_booking_review_document_title_mutation_uses_explicit_title_target() -> None:
+  mutation = isolation._resolve_authoritative_mutation(
+    "booking-scheduler", "booking-bs-sem-148", REPOSITORY_ROOT
+  )
+
+  assert mutation.profile == "booking-bs-sem-148"
+  assert mutation.seeds == ("bs-sem-148",)
+  assert mutation.targets == ("document-title",)
+  assert [
+    (effect.seed_id, effect.subject_id, effect.property, effect.value)
+    for effect in mutation.effects
+  ] == [(
+    "bs-sem-148",
+    "booking.page.review",
+    "documentTitle",
+    "Booking confirmed | Booking Scheduler Benchmark",
+  )]
+
+
+def test_booking_confirmation_document_title_mutation_uses_explicit_title_target() -> None:
+  mutation = isolation._resolve_authoritative_mutation(
+    "booking-scheduler", "booking-bs-sem-149", REPOSITORY_ROOT
+  )
+
+  assert mutation.profile == "booking-bs-sem-149"
+  assert mutation.seeds == ("bs-sem-149",)
+  assert mutation.targets == ("document-title",)
+  assert [
+    (effect.seed_id, effect.subject_id, effect.property, effect.value)
+    for effect in mutation.effects
+  ] == [(
+    "bs-sem-149",
+    "booking.page.confirmation",
+    "documentTitle",
+    "Confirm booking | Booking Scheduler Benchmark",
+  )]
+
+
 def test_task_manager_extends_tracker_without_changing_current_policy_cohort() -> None:
   tracker = REPOSITORY_ROOT / "extension/benchmarks/case-tracker-extension.csv"
 
-  assert len(batch.load_expected_case_ids(tracker)) == 127
+  assert len(batch.load_expected_case_ids(tracker)) == 132
   assert len(batch.load_expected_case_ids(
     tracker,
     applications=frozenset({"course-portal", "finance-portal"}),
@@ -299,6 +492,115 @@ def test_packaged_contracts_and_manifests_are_loadable() -> None:
       path = PACKAGE / item["contract"]
       parsed = contract_from_dict(json.loads(path.read_text(encoding="utf-8")))
       assert parsed.case_id == item["case_id"]
+
+
+def test_fp_sem_044_revision_preserves_historical_contract_and_review_chain() -> None:
+  historical_path = PACKAGE / "contracts" / "pilot-reviewed" / "fp-sem-044.json"
+  active_path = PACKAGE / "contracts" / "pilot-revision-reviewed" / "fp-sem-044.json"
+  review_path = PACKAGE / "fp-sem-044-contract-revision-review.json"
+  revision_path = PACKAGE / "fp-sem-044-contract-revision.json"
+  activation_path = PACKAGE / "fp-sem-044-contract-revision-activation-results.json"
+  historical = json.loads(historical_path.read_text(encoding="utf-8"))
+  active = json.loads(active_path.read_text(encoding="utf-8"))
+  review = json.loads(review_path.read_text(encoding="utf-8"))
+  revision = json.loads(revision_path.read_text(encoding="utf-8"))
+  activation = json.loads(activation_path.read_text(encoding="utf-8"))
+  pilot = json.loads((PACKAGE / "pilot-manifest.json").read_text(encoding="utf-8"))
+  pilot_entry = next(item for item in pilot["cases"] if item["case_id"] == "fp-sem-044")
+
+  assert hashlib.sha256(historical_path.read_bytes()).hexdigest() == (
+    "47d3bb242e6fb69641b1463d87cf94db7571dae0cf5a4a5934b844d77cc0d19b")
+  assert historical["effects"][0]["value"] == "transaction-currency"
+  assert historical["states"][0]["dom_differences"][0]["seeded"] == (
+    "transaction-currency")
+  assert hashlib.sha256(active_path.read_bytes()).hexdigest() == (
+    "ce9d517552cb27b1a5e27d6f064c1ff0448143909ae1589a33d6988b2b08cb04")
+  assert active["effects"][0]["value"] == "cc-exp-year"
+  assert active["states"][0]["dom_differences"][0] == {
+    "path": "testid:amount",
+    "kind": "attribute",
+    "field": "autocomplete",
+    "clean": "transaction-amount",
+    "seeded": "cc-exp-year",
+  }
+  assert pilot_entry["contract"] == (
+    "contracts/pilot-revision-reviewed/fp-sem-044.json")
+  assert hashlib.sha256(review_path.read_bytes()).hexdigest() == (
+    "83f1a11d0121a8529ca0c680c870e7482536bce465eb8fa8c672b45697de2641")
+  assert review["review_marker"] == (
+    "ACCESSGRAPH_EXTENSION_FP_SEM_044_CC_EXP_YEAR_REVISION_REVIEW_READY_5DCAB478")
+  assert review["independent_review_verdict"] == "REVISION_APPROVED_FOR_ACTIVATION"
+  assert review["activation"]["performed"] is False
+  assert revision["original_sha256"] == hashlib.sha256(
+    historical_path.read_bytes()).hexdigest()
+  assert revision["active_sha256"] == hashlib.sha256(active_path.read_bytes()).hexdigest()
+  assert revision["source_review_sha256"] == hashlib.sha256(review_path.read_bytes()).hexdigest()
+  assert revision["production_selection"] == "independently-reviewed-revision"
+  assert revision["activation_results"] == activation_path.name
+  assert activation["revision_record"]["sha256"] == hashlib.sha256(
+    revision_path.read_bytes()).hexdigest()
+  assert activation["active_contract"]["sha256"] == hashlib.sha256(
+    active_path.read_bytes()).hexdigest()
+  assert activation["independent_review"]["sha256"] == hashlib.sha256(
+    review_path.read_bytes()).hexdigest()
+  assert activation["manifest_revision"]["active_sha256"] == hashlib.sha256(
+    (PACKAGE / "pilot-manifest.json").read_bytes()).hexdigest()
+  assert activation["historical_result"]["sha256"] == hashlib.sha256(
+    (PACKAGE / "pilot-results.json").read_bytes()).hexdigest()
+  assert activation["production_recovery"]["clean"]["result"] == "0/1"
+  assert activation["production_recovery"]["seeded"]["result"] == "1/1"
+  assert activation["artifact_validation"]["status_counts"] == {
+    "PASS": 1,
+    "FAIL": 0,
+    "INSUFFICIENT_EVIDENCE": 0,
+  }
+  assert activation["activation"] == {
+    "performed": True,
+    "production_selection": "independently-reviewed-revision",
+    "historical_evidence_rewritten": False,
+  }
+  assert activation["verdict"] == "PASS"
+
+
+def test_fp_sem_044_review_dependencies_have_durable_digest_pinned_copies() -> None:
+  review = json.loads((
+    PACKAGE / "fp-sem-044-contract-revision-review.json"
+  ).read_text(encoding="utf-8"))
+  activation = json.loads((
+    PACKAGE / "fp-sem-044-contract-revision-activation-results.json"
+  ).read_text(encoding="utf-8"))
+  mapping = json.loads((
+    PACKAGE / "review-evidence" / "fp-sem-044" / "evidence-map.json"
+  ).read_text(encoding="utf-8"))
+
+  expected = {
+    review["reviewed_proposal"]["path"]: review["reviewed_proposal"]["sha256"],
+    **{
+      value["path"]: value["sha256"]
+      for value in review["review_inputs"].values()
+    },
+    **{
+      value["summary"]: value["sha256"]
+      for value in activation["production_recovery"].values()
+    },
+  }
+  entries = {item["original_path"]: item for item in mapping["entries"]}
+
+  assert mapping["dependency_count"] == 11
+  assert mapping["copied_dependency_count"] == 10
+  assert len(entries) == 11
+  assert set(entries) == set(expected)
+  assert mapping["dependency_size_bytes"] == sum(
+    item["size_bytes"] for item in entries.values())
+  assert entries[review["reviewed_proposal"]["path"]]["retention"] == (
+    "existing-durable-file")
+  for original_path, expected_sha256 in expected.items():
+    entry = entries[original_path]
+    durable_path = REPOSITORY_ROOT / entry["durable_path"]
+    assert durable_path.is_file()
+    assert entry["expected_sha256"] == expected_sha256
+    assert hashlib.sha256(durable_path.read_bytes()).hexdigest() == expected_sha256
+    assert durable_path.stat().st_size == entry["size_bytes"]
 
 
 def test_contract_schema_requires_unique_nonempty_mutation_targets() -> None:
@@ -706,10 +1008,10 @@ def test_expected_cohorts_are_independent_and_authoritative() -> None:
                | batch_c_group_2 | batch_c_group_3 | batch_c_group_4_reviewed
                | batch_c_group_5_reviewed)
   assert len(completed) == 115
-  assert completed <= implemented
 
   authored = completed | batch_c_group_4_insufficient | batch_c_group_5_insufficient
   assert len(authored) == 121
+  assert completed <= implemented
 
   remaining = json.loads((
     PACKAGE / "remaining-after-batch-c-group-3.json"
@@ -1950,113 +2252,3 @@ def test_authoritative_absolute_url_cannot_be_downgraded_by_contract(
       REPOSITORY_ROOT / ".validation-artifacts",
       batch.load_expected_case_ids(PACKAGE / "cohorts" / "batch-c-group-3.json"),
     )
-
-
-def test_fp_sem_044_revision_preserves_historical_contract_and_review_chain() -> None:
-  historical_path = PACKAGE / "contracts" / "pilot-reviewed" / "fp-sem-044.json"
-  active_path = PACKAGE / "contracts" / "pilot-revision-reviewed" / "fp-sem-044.json"
-  review_path = PACKAGE / "fp-sem-044-contract-revision-review.json"
-  revision_path = PACKAGE / "fp-sem-044-contract-revision.json"
-  activation_path = PACKAGE / "fp-sem-044-contract-revision-activation-results.json"
-  historical = json.loads(historical_path.read_text(encoding="utf-8"))
-  active = json.loads(active_path.read_text(encoding="utf-8"))
-  review = json.loads(review_path.read_text(encoding="utf-8"))
-  revision = json.loads(revision_path.read_text(encoding="utf-8"))
-  activation = json.loads(activation_path.read_text(encoding="utf-8"))
-  pilot = json.loads((PACKAGE / "pilot-manifest.json").read_text(encoding="utf-8"))
-  pilot_entry = next(item for item in pilot["cases"] if item["case_id"] == "fp-sem-044")
-
-  assert hashlib.sha256(historical_path.read_bytes()).hexdigest() == (
-    "47d3bb242e6fb69641b1463d87cf94db7571dae0cf5a4a5934b844d77cc0d19b")
-  assert historical["effects"][0]["value"] == "transaction-currency"
-  assert historical["states"][0]["dom_differences"][0]["seeded"] == (
-    "transaction-currency")
-  assert hashlib.sha256(active_path.read_bytes()).hexdigest() == (
-    "ce9d517552cb27b1a5e27d6f064c1ff0448143909ae1589a33d6988b2b08cb04")
-  assert active["effects"][0]["value"] == "cc-exp-year"
-  assert active["states"][0]["dom_differences"][0] == {
-    "path": "testid:amount",
-    "kind": "attribute",
-    "field": "autocomplete",
-    "clean": "transaction-amount",
-    "seeded": "cc-exp-year",
-  }
-  assert pilot_entry["contract"] == (
-    "contracts/pilot-revision-reviewed/fp-sem-044.json")
-  assert hashlib.sha256(review_path.read_bytes()).hexdigest() == (
-    "83f1a11d0121a8529ca0c680c870e7482536bce465eb8fa8c672b45697de2641")
-  assert review["review_marker"] == (
-    "ACCESSGRAPH_EXTENSION_FP_SEM_044_CC_EXP_YEAR_REVISION_REVIEW_READY_5DCAB478")
-  assert review["independent_review_verdict"] == "REVISION_APPROVED_FOR_ACTIVATION"
-  assert review["activation"]["performed"] is False
-  assert revision["original_sha256"] == hashlib.sha256(
-    historical_path.read_bytes()).hexdigest()
-  assert revision["active_sha256"] == hashlib.sha256(active_path.read_bytes()).hexdigest()
-  assert revision["source_review_sha256"] == hashlib.sha256(review_path.read_bytes()).hexdigest()
-  assert revision["production_selection"] == "independently-reviewed-revision"
-  assert revision["activation_results"] == activation_path.name
-  assert activation["revision_record"]["sha256"] == hashlib.sha256(
-    revision_path.read_bytes()).hexdigest()
-  assert activation["active_contract"]["sha256"] == hashlib.sha256(
-    active_path.read_bytes()).hexdigest()
-  assert activation["independent_review"]["sha256"] == hashlib.sha256(
-    review_path.read_bytes()).hexdigest()
-  assert activation["manifest_revision"]["active_sha256"] == hashlib.sha256(
-    (PACKAGE / "pilot-manifest.json").read_bytes()).hexdigest()
-  assert activation["historical_result"]["sha256"] == hashlib.sha256(
-    (PACKAGE / "pilot-results.json").read_bytes()).hexdigest()
-  assert activation["production_recovery"]["clean"]["result"] == "0/1"
-  assert activation["production_recovery"]["seeded"]["result"] == "1/1"
-  assert activation["artifact_validation"]["status_counts"] == {
-    "PASS": 1,
-    "FAIL": 0,
-    "INSUFFICIENT_EVIDENCE": 0,
-  }
-  assert activation["activation"] == {
-    "performed": True,
-    "production_selection": "independently-reviewed-revision",
-    "historical_evidence_rewritten": False,
-  }
-  assert activation["verdict"] == "PASS"
-
-
-
-def test_fp_sem_044_review_dependencies_have_durable_digest_pinned_copies() -> None:
-  review = json.loads((
-    PACKAGE / "fp-sem-044-contract-revision-review.json"
-  ).read_text(encoding="utf-8"))
-  activation = json.loads((
-    PACKAGE / "fp-sem-044-contract-revision-activation-results.json"
-  ).read_text(encoding="utf-8"))
-  mapping = json.loads((
-    PACKAGE / "review-evidence" / "fp-sem-044" / "evidence-map.json"
-  ).read_text(encoding="utf-8"))
-
-  expected = {
-    review["reviewed_proposal"]["path"]: review["reviewed_proposal"]["sha256"],
-    **{
-      value["path"]: value["sha256"]
-      for value in review["review_inputs"].values()
-    },
-    **{
-      value["summary"]: value["sha256"]
-      for value in activation["production_recovery"].values()
-    },
-  }
-  entries = {item["original_path"]: item for item in mapping["entries"]}
-
-  assert mapping["dependency_count"] == 11
-  assert mapping["copied_dependency_count"] == 10
-  assert len(entries) == 11
-  assert set(entries) == set(expected)
-  assert mapping["dependency_size_bytes"] == sum(
-    item["size_bytes"] for item in entries.values())
-  assert entries[review["reviewed_proposal"]["path"]]["retention"] == (
-    "existing-durable-file")
-  for original_path, expected_sha256 in expected.items():
-    entry = entries[original_path]
-    durable_path = REPOSITORY_ROOT / entry["durable_path"]
-    assert durable_path.is_file()
-    assert entry["expected_sha256"] == expected_sha256
-    assert hashlib.sha256(durable_path.read_bytes()).hexdigest() == expected_sha256
-    assert durable_path.stat().st_size == entry["size_bytes"]

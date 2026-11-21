@@ -7,6 +7,11 @@ from urllib.parse import urlsplit
 
 import pytest
 
+from extension.tools.artifact_isolation import contract_from_dict, validate_case
+from extension.tools.validate_artifact_contracts import (
+  load_expected_case_ids,
+  validate_manifest,
+)
 from scripts.benchmarks.booking.runner import (
   BOOKING_CLEAN_PROFILE,
   BOOKING_PROFILE_GLOBAL,
@@ -33,6 +38,94 @@ from src.crawler.state.focused_run import (
 PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
 REPO_ROOT = Path(__file__).resolve().parents[1]
 REGISTRY = REPO_ROOT / "benchmarks" / "registry" / "benchmark-case-registry.json"
+BS_SEM_142_CONTRACT = (
+  REPO_ROOT
+  / "extension/artifact_validation/contracts/booking-review-pending/bs-sem-142.json"
+)
+BS_SEM_142_COHORT = (
+  REPO_ROOT
+  / "extension/artifact_validation/cohorts/booking-bs-sem-142-review-pending.json"
+)
+BS_SEM_142_MANIFEST = (
+  REPO_ROOT / "extension/artifact_validation/booking-bs-sem-142-manifest.json"
+)
+BS_SEM_143_CONTRACT = (
+  REPO_ROOT
+  / "extension/artifact_validation/contracts/booking-review-pending/bs-sem-143.json"
+)
+BS_SEM_143_COHORT = (
+  REPO_ROOT
+  / "extension/artifact_validation/cohorts/booking-bs-sem-143-review-pending.json"
+)
+BS_SEM_143_MANIFEST = (
+  REPO_ROOT / "extension/artifact_validation/booking-bs-sem-143-manifest.json"
+)
+BS_SEM_144_CONTRACT = (
+  REPO_ROOT
+  / "extension/artifact_validation/contracts/booking-review-pending/bs-sem-144.json"
+)
+BS_SEM_144_COHORT = (
+  REPO_ROOT
+  / "extension/artifact_validation/cohorts/booking-bs-sem-144-review-pending.json"
+)
+BS_SEM_144_MANIFEST = (
+  REPO_ROOT / "extension/artifact_validation/booking-bs-sem-144-manifest.json"
+)
+BS_SEM_145_CONTRACT = (
+  REPO_ROOT
+  / "extension/artifact_validation/contracts/booking-review-pending/bs-sem-145.json"
+)
+BS_SEM_145_COHORT = (
+  REPO_ROOT
+  / "extension/artifact_validation/cohorts/booking-bs-sem-145-review-pending.json"
+)
+BS_SEM_145_MANIFEST = (
+  REPO_ROOT / "extension/artifact_validation/booking-bs-sem-145-manifest.json"
+)
+BS_SEM_147_CONTRACT = (
+  REPO_ROOT
+  / "extension/artifact_validation/contracts/booking-review-pending/bs-sem-147.json"
+)
+BS_SEM_147_COHORT = (
+  REPO_ROOT
+  / "extension/artifact_validation/cohorts/booking-bs-sem-147-review-pending.json"
+)
+BS_SEM_147_MANIFEST = (
+  REPO_ROOT / "extension/artifact_validation/booking-bs-sem-147-manifest.json"
+)
+BS_SEM_148_CONTRACT = (
+  REPO_ROOT
+  / "extension/artifact_validation/contracts/booking-review-pending/bs-sem-148.json"
+)
+BS_SEM_148_COHORT = (
+  REPO_ROOT
+  / "extension/artifact_validation/cohorts/booking-bs-sem-148-review-pending.json"
+)
+BS_SEM_148_MANIFEST = (
+  REPO_ROOT / "extension/artifact_validation/booking-bs-sem-148-manifest.json"
+)
+BS_SEM_149_CONTRACT = (
+  REPO_ROOT
+  / "extension/artifact_validation/contracts/booking-review-pending/bs-sem-149.json"
+)
+BS_SEM_149_COHORT = (
+  REPO_ROOT
+  / "extension/artifact_validation/cohorts/booking-bs-sem-149-review-pending.json"
+)
+BS_SEM_149_MANIFEST = (
+  REPO_ROOT / "extension/artifact_validation/booking-bs-sem-149-manifest.json"
+)
+BS_SEM_150_CONTRACT = (
+  REPO_ROOT
+  / "extension/artifact_validation/contracts/booking-review-pending/bs-sem-150.json"
+)
+BS_SEM_150_COHORT = (
+  REPO_ROOT
+  / "extension/artifact_validation/cohorts/booking-bs-sem-150-review-pending.json"
+)
+BS_SEM_150_MANIFEST = (
+  REPO_ROOT / "extension/artifact_validation/booking-bs-sem-150-manifest.json"
+)
 SEMANTIC_JUDGMENT_KEYS = {
   *(key.casefold() for key in FORBIDDEN_EVIDENCE_KEYS),
   "candidate_type",
@@ -6345,6 +6438,2264 @@ def test_bs_sem_141_general_navigation_copies_booking_progress_name_only(
     ).read_bytes() == (
       tmp_path / "seeded" / "states" / "state_0000" / "screenshot.png"
     ).read_bytes()
+
+  _run_async(booking_browser, verify())
+
+
+def test_bs_sem_142_progress_navigation_copies_help_name_only(
+  booking_spa,
+  booking_browser,
+  tmp_path,
+):
+  async def verify():
+    _, browser = booking_browser
+    artifact_root = tmp_path / "bs-sem-142"
+    cases = (
+      ("clean", BOOKING_CLEAN_PROFILE, "Booking progress", 0),
+      ("seeded", "booking-bs-sem-142", "Help & policies", 1),
+    )
+    target_dom = {}
+    target_snapshots = {}
+    screenshots = {}
+
+    for label, profile, expected_name, expected_recovered in cases:
+      run_dir = artifact_root / label
+      async with open_booking_run(
+        browser,
+        base_url=booking_spa.base_url,
+        profile=profile,
+        target_state="schedule",
+      ) as run:
+        schedule_route = run.page.locator('[data-testid="route-schedule"]')
+        target = run.page.locator('[data-testid="booking-progress"]')
+        general_navigation = run.page.locator(
+          '[data-testid="general-navigation"]'
+        )
+
+        assert urlsplit(run.page.url).path == "/schedule"
+        assert await run.page.title() == (
+          "Schedule appointment | Booking Scheduler Benchmark"
+        )
+        assert await schedule_route.locator("h1").inner_text() == (
+          "Schedule appointment"
+        )
+        assert await target.evaluate("element => element.tagName") == "NAV"
+        assert await target.get_attribute("role") is None
+        assert await target.get_attribute("aria-label") == expected_name
+        assert await target.get_by_role(
+          "heading",
+          name="Booking progress",
+          exact=True,
+        ).count() == 1
+        assert await target.locator("ol > li").count() == 5
+        assert await target.locator(
+          '[data-testid="booking-progress-services"]'
+        ).inner_text() == "Service\nCompleted"
+        assert await target.locator(
+          '[data-testid="booking-progress-schedule"]'
+        ).inner_text() == "Schedule\nCurrent step"
+        assert await target.locator(
+          '[data-testid="booking-progress-schedule"]'
+        ).get_attribute("aria-current") == "step"
+        assert await target.locator(
+          '[data-testid="booking-progress-details"]'
+        ).inner_text() == "Details\nNot available"
+        assert await target.locator(
+          '[data-testid="booking-progress-review"]'
+        ).inner_text() == "Review\nNot available"
+        assert await target.locator(
+          '[data-testid="booking-progress-confirmation"]'
+        ).inner_text() == "Confirmation\nNot available"
+        assert await target.locator('[aria-current="step"]').count() == 1
+        service_link = target.get_by_role("link", name="Service", exact=True)
+        assert await service_link.get_attribute("href") == "/services"
+        assert await target.get_by_role("link").count() == 1
+
+        assert await general_navigation.get_attribute("aria-label") == (
+          "General navigation"
+        )
+        genuine_help = general_navigation.get_by_role(
+          "link",
+          name="Help & policies",
+          exact=True,
+        )
+        assert await genuine_help.get_attribute("href") == "/help"
+
+        target_dom[label] = await target.evaluate(
+          "element => element.outerHTML"
+        )
+        target_snapshots[label] = await target.aria_snapshot()
+
+        recorder = FocusedRunRecorder(
+          run_dir=run_dir,
+          app_name="booking-scheduler",
+          benchmark_name=f"booking-bs-sem-142-{label}",
+          source_script="tests/test_booking_accessgraph_integration.py",
+        )
+        record = await recorder.capture_page_state(
+          run.page,
+          FocusedStateSpec(
+            benchmark_state_id="BS-S002",
+            focused_state_name="schedule-consultation-selected",
+            action_path=["select Consultation", "continue to Schedule"],
+            key_validated_selectors=[
+              '[data-testid="route-schedule"]',
+              '[data-testid="booking-progress"]',
+              '[data-testid="schedule-date-input"]',
+              '[data-testid="booking-summary"]',
+            ],
+          ),
+        )
+        manifest = recorder.write_run_artifacts()
+        screenshots[label] = (
+          run_dir / "states/state_0000/screenshot.png"
+        ).read_bytes()
+
+        await service_link.click()
+        await run.page.wait_for_url("**/services")
+        assert urlsplit(run.page.url).path == "/services"
+        assert await run.page.locator(
+          '[data-testid="route-services"] h1'
+        ).inner_text() == "Select service"
+
+      assert record.state_id == "state_0000"
+      assert record.route == "/schedule"
+      assert record.benchmark_state_id == "BS-S002"
+      assert manifest["state_count"] == 1
+      assert manifest["transition_count"] == 0
+
+      candidates = _build_booking_candidates(
+        run_dir,
+        "landmark-purpose-mismatch",
+      )
+      target_candidates = [
+        candidate
+        for candidate in candidates
+        if candidate["evidence"]["primary"]["landmark"]["tag"] == "nav"
+        and candidate["evidence"]["primary"]["landmark"]["text"].startswith(
+          "Booking progress Service Completed Schedule Current step"
+        )
+      ]
+      assert len(target_candidates) == 1
+      target_candidate = target_candidates[0]
+      target_landmark = target_candidate["evidence"]["primary"]["landmark"]
+      supporting = target_candidate["evidence"]["supporting"]
+      identity = supporting["landmark_identity_v1"]
+      scoped = supporting["landmark_scoped_content_v1"]
+
+      expected_text = (
+        "Booking progress Service Completed Schedule Current step "
+        "Details Not available Review Not available Confirmation Not available"
+      )
+      assert target_candidate["state_context"]["url"].endswith("/schedule")
+      assert target_landmark["tag"] == "nav"
+      assert target_landmark["role"] is None
+      assert target_landmark["text"] == expected_text
+      assert target_landmark["text_sample"] == expected_text
+      assert target_landmark["accessible_name"] == expected_name
+      assert target_landmark["aria_label"] == expected_name
+      assert supporting["page"]["title"] == (
+        "Schedule appointment | Booking Scheduler Benchmark"
+      )
+      assert identity["possible_exposed_role"] == "navigation"
+      assert identity["label_source"] == "aria-label"
+      assert identity["accessible_name"] == expected_name
+      assert scoped["label_text"] == expected_name
+      assert scoped["contained_content_excerpt"] == (
+        f"{expected_text} Booking progress Service"
+      )
+      assert [item["text"] for item in scoped["contained_headings"]] == [
+        "Booking progress"
+      ]
+      assert [item["text"] for item in scoped["contained_links"]] == [
+        "Service"
+      ]
+      assert scoped["content_counts"] == {"headings": 1, "links": 1}
+
+      _, matched_candidates = _score_booking_recovery(
+        run_dir,
+        config_id="booking-bs-sem-142",
+        score_run_id=f"bs-sem-142-{label}",
+        expected_recovered=expected_recovered,
+        expected_matched_entries=expected_recovered,
+      )
+      if expected_recovered:
+        assert matched_candidates[0]["candidate_id"] == (
+          target_candidate["candidate_id"]
+        )
+
+    assert target_dom["clean"] == target_dom["seeded"].replace(
+      'aria-label="Help &amp; policies"',
+      'aria-label="Booking progress"',
+    )
+    assert target_snapshots["clean"] == target_snapshots["seeded"].replace(
+      'navigation "Help & policies"',
+      'navigation "Booking progress"',
+    )
+    assert screenshots["clean"] == screenshots["seeded"]
+
+    async with open_booking_run(
+      browser,
+      base_url=booking_spa.base_url,
+      profile="booking-bs-sem-141",
+      target_state="schedule",
+    ) as sibling_run:
+      assert await sibling_run.page.locator(
+        '[data-testid="booking-progress"]'
+      ).get_attribute("aria-label") == "Booking progress"
+      assert await sibling_run.page.locator(
+        '[data-testid="general-navigation"]'
+      ).get_attribute("aria-label") == "Booking progress"
+
+    contract_data = _read_json(BS_SEM_142_CONTRACT)
+    report = validate_case(
+      artifact_root / "clean",
+      artifact_root / "seeded",
+      contract_from_dict(contract_data),
+    )
+    assert report["overall_status"] == "PASS", report
+    assert report["capture_identity"] == {
+      "status": "NOT_APPLICABLE",
+      "reason": "application does not publish Task Manager acquisition metadata",
+    }
+    assert report["dom_isolation_result"]["status"] == "PASS"
+    assert report["ax_isolation_result"]["status"] == "PASS"
+    assert report["unexpected_differences"] == []
+
+    expected_cases = load_expected_case_ids(BS_SEM_142_COHORT)
+    batch = validate_manifest(BS_SEM_142_MANIFEST, tmp_path, expected_cases)
+    assert batch["case_count"] == 1
+    assert batch["cases"] == {"bs-sem-142": "PASS"}
+    assert validate_case(
+      artifact_root / "clean",
+      artifact_root / "clean",
+      contract_from_dict(contract_data),
+    )["overall_status"] == "FAIL"
+
+  _run_async(booking_browser, verify())
+
+
+def test_bs_sem_143_service_region_copies_summary_name_only(
+  booking_spa,
+  booking_browser,
+  tmp_path,
+):
+  async def verify():
+    _, browser = booking_browser
+    artifact_root = tmp_path / "bs-sem-143"
+    cases = (
+      ("clean", BOOKING_CLEAN_PROFILE, "Choose a service", 0),
+      ("seeded", "booking-bs-sem-143", "Current booking summary", 1),
+    )
+    target_dom = {}
+    target_snapshots = {}
+    summary_dom = {}
+    screenshots = {}
+
+    for label, profile, expected_name, expected_recovered in cases:
+      run_dir = artifact_root / label
+      async with open_booking_run(
+        browser,
+        base_url=booking_spa.base_url,
+        profile=profile,
+        target_state="services",
+      ) as run:
+        target = run.page.locator('[data-testid="service-selection-region"]')
+        summary = run.page.locator('[data-testid="booking-summary"]')
+        summary_landmark = run.page.locator(
+          'aside[aria-label="Current booking summary"]'
+        )
+        continue_button = target.get_by_role(
+          "button",
+          name="Continue to schedule",
+          exact=True,
+        )
+
+        assert urlsplit(run.page.url).path == "/services"
+        assert await run.page.title() == (
+          "Select service | Booking Scheduler Benchmark"
+        )
+        assert await target.evaluate("element => element.tagName") == "SECTION"
+        assert await target.get_attribute("role") is None
+        assert await target.get_attribute("aria-label") == (
+          "Current booking summary" if label == "seeded" else None
+        )
+        assert await target.get_attribute("aria-labelledby") == (
+          None if label == "seeded" else "service-selection-heading"
+        )
+        assert await target.get_by_role(
+          "heading",
+          name="Choose a service",
+          exact=True,
+        ).count() == 1
+        assert await target.get_by_role("radio").count() == 3
+        assert await target.locator(
+          '[data-testid="service-provider-context"]'
+        ).count() == 1
+        assert await target.get_by_role(
+          "group",
+          name="Available services",
+          exact=True,
+        ).count() == 1
+        assert await continue_button.is_disabled()
+
+        assert await summary_landmark.count() == 1
+        assert await summary.get_attribute("aria-labelledby") == (
+          "booking-summary-heading"
+        )
+        assert await summary.get_by_role(
+          "heading",
+          name="Booking summary",
+          exact=True,
+        ).count() == 1
+        assert await summary.locator(
+          '[data-testid="summary-service"]'
+        ).inner_text() == "No service selected"
+
+        target_dom[label] = await target.evaluate("element => element.outerHTML")
+        target_snapshots[label] = await target.aria_snapshot()
+        summary_dom[label] = await summary_landmark.evaluate(
+          "element => element.outerHTML"
+        )
+
+        recorder = FocusedRunRecorder(
+          run_dir=run_dir,
+          app_name="booking-scheduler",
+          benchmark_name=f"booking-bs-sem-143-{label}",
+          source_script="tests/test_booking_accessgraph_integration.py",
+        )
+        record = await recorder.capture_page_state(
+          run.page,
+          FocusedStateSpec(
+            benchmark_state_id="BS-S001",
+            focused_state_name="services-initial",
+            action_path=["open Services initial state"],
+            key_validated_selectors=[
+              '[data-testid="route-services"]',
+              '[data-testid="service-selection-region"]',
+              '[data-testid="service-radio-group"]',
+              '[data-testid="booking-summary"]',
+            ],
+          ),
+        )
+        manifest = recorder.write_run_artifacts()
+        screenshots[label] = (
+          run_dir / "states/state_0000/screenshot.png"
+        ).read_bytes()
+
+        await target.locator(
+          '[data-testid="service-radio-svc-consultation"]'
+        ).check()
+        assert not await continue_button.is_disabled()
+        await continue_button.click()
+        await run.page.wait_for_url("**/schedule")
+        assert urlsplit(run.page.url).path == "/schedule"
+
+      assert record.state_id == "state_0000"
+      assert record.route == "/services"
+      assert record.benchmark_state_id == "BS-S001"
+      assert manifest["state_count"] == 1
+      assert manifest["transition_count"] == 0
+      candidates = _build_booking_candidates(
+        run_dir,
+        "landmark-purpose-mismatch",
+      )
+      target_candidates = [
+        candidate
+        for candidate in candidates
+        if "service-selection-region"
+        in json.dumps(candidate["evidence"].get("dom_snippets", []))
+        and candidate["evidence"]["primary"]["landmark"]["tag"] == "section"
+      ]
+      assert len(target_candidates) == 1
+      target_candidate = target_candidates[0]
+      target_landmark = target_candidate["evidence"]["primary"]["landmark"]
+      supporting = target_candidate["evidence"]["supporting"]
+      identity = supporting["landmark_identity_v1"]
+      scoped = supporting["landmark_scoped_content_v1"]
+
+      expected_text = (
+        "Booking progress Service Current step Schedule Not available Details "
+        "Not available Review Not available Confirmation Not available Choose "
+        "a service Select one deterministic fixture service before scheduling. "
+        "Appointment location Clinic Harbor Point Clinic Location 24 Cedar "
+        "Lane, Northbridge Preparation information Available services "
+        "Consultation 30 minutes Initial planning appointment for the benchmark "
+        "fixture. Repair assessment 45 minutes Assessment appointment with a "
+        "longer fixed duration. Fol"
+      )
+      assert target_candidate["state_context"]["url"].endswith("/services")
+      assert target_landmark["tag"] == "section"
+      assert target_landmark["role"] is None
+      assert target_landmark["text"] == expected_text
+      assert target_landmark["text_sample"] == expected_text
+      assert target_landmark["accessible_name"] == expected_name
+      assert target_landmark["aria_label"] == (
+        "Current booking summary" if label == "seeded" else None
+      )
+      assert target_landmark["aria_labelledby"] == (
+        None if label == "seeded" else "service-selection-heading"
+      )
+      assert supporting["page"]["title"] == (
+        "Select service | Booking Scheduler Benchmark"
+      )
+      assert identity["possible_exposed_role"] == "region"
+      assert identity["label_source"] == (
+        "aria-label" if label == "seeded" else "aria-labelledby"
+      )
+      assert identity["accessible_name"] == expected_name
+      assert scoped["label_text"] == expected_name
+      assert "Appointment location Clinic Harbor Point Clinic" in (
+        scoped["contained_content_excerpt"]
+      )
+      assert [item["text"] for item in scoped["contained_controls"]] == [
+        "Continue to schedule",
+        "Consultation30 minutesInitial planning appointment for the benchmark fixture.",
+        "Repair assessment45 minutesAssessment appointment with a longer fixed duration.",
+        "Follow-up call15 minutesShort follow-up appointment for contrast in the service list.",
+      ]
+      assert [item["text"] for item in scoped["contained_links"]] == [
+        "Preparation information"
+      ]
+      if label == "seeded":
+        assert [item["text"] for item in scoped["contained_headings"]] == [
+          "Choose a service",
+          "Booking progress",
+        ]
+        assert scoped["content_counts"] == {
+          "headings": 2,
+          "controls": 4,
+          "links": 1,
+        }
+
+      genuine_summary_candidates = [
+        candidate
+        for candidate in candidates
+        if candidate["evidence"]["primary"]["landmark"]["tag"] == "aside"
+        and candidate["evidence"]["primary"]["landmark"]["accessible_name"]
+        == "Current booking summary"
+      ]
+      assert len(genuine_summary_candidates) == 1
+      assert genuine_summary_candidates[0]["evidence"]["supporting"][
+        "landmark_identity_v1"
+      ]["possible_exposed_role"] == "complementary"
+
+      _, matched_candidates = _score_booking_recovery(
+        run_dir,
+        config_id="booking-bs-sem-143",
+        score_run_id=f"bs-sem-143-{label}",
+        expected_recovered=expected_recovered,
+        expected_matched_entries=expected_recovered,
+      )
+      if expected_recovered:
+        assert matched_candidates[0]["candidate_id"] == (
+          target_candidate["candidate_id"]
+        )
+
+    assert target_dom["clean"] == target_dom["seeded"].replace(
+      'aria-label="Current booking summary"',
+      'aria-labelledby="service-selection-heading"',
+    )
+    assert target_snapshots["clean"] == target_snapshots["seeded"].replace(
+      'region "Current booking summary"',
+      'region "Choose a service"',
+    )
+    assert summary_dom["clean"] == summary_dom["seeded"]
+    assert screenshots["clean"] == screenshots["seeded"]
+
+    for sibling_profile in ("booking-bs-sem-141", "booking-bs-sem-142"):
+      async with open_booking_run(
+        browser,
+        base_url=booking_spa.base_url,
+        profile=sibling_profile,
+        target_state="services",
+      ) as sibling_run:
+        sibling_target = sibling_run.page.locator(
+          '[data-testid="service-selection-region"]'
+        )
+        assert await sibling_target.get_attribute("aria-label") is None
+        assert await sibling_target.get_attribute("aria-labelledby") == (
+          "service-selection-heading"
+        )
+
+    contract_data = _read_json(BS_SEM_143_CONTRACT)
+    report = validate_case(
+      artifact_root / "clean",
+      artifact_root / "seeded",
+      contract_from_dict(contract_data),
+    )
+    assert report["overall_status"] == "PASS", report
+    assert report["capture_identity"] == {
+      "status": "NOT_APPLICABLE",
+      "reason": "application does not publish Task Manager acquisition metadata",
+    }
+    assert report["dom_isolation_result"]["status"] == "PASS"
+    assert report["ax_isolation_result"]["status"] == "PASS"
+    assert report["unexpected_differences"] == []
+
+    expected_cases = load_expected_case_ids(BS_SEM_143_COHORT)
+    batch = validate_manifest(BS_SEM_143_MANIFEST, tmp_path, expected_cases)
+    assert batch["case_count"] == 1
+    assert batch["cases"] == {"bs-sem-143": "PASS"}
+    assert validate_case(
+      artifact_root / "clean",
+      artifact_root / "clean",
+      contract_from_dict(contract_data),
+    )["overall_status"] == "FAIL"
+
+  _run_async(booking_browser, verify())
+
+
+def test_bs_sem_144_review_summary_copies_customer_name_only(
+  booking_spa,
+  booking_browser,
+  tmp_path,
+):
+  async def verify():
+    _, browser = booking_browser
+    artifact_root = tmp_path / "bs-sem-144"
+    cases = (
+      ("clean", BOOKING_CLEAN_PROFILE, "Current booking summary", 0),
+      ("seeded", "booking-bs-sem-144", "Customer details", 1),
+    )
+    target_dom = {}
+    target_snapshots = {}
+    customer_dom = {}
+    review_actions = {}
+    screenshots = {}
+
+    for label, profile, expected_name, expected_recovered in cases:
+      run_dir = artifact_root / label
+      async with open_booking_run(
+        browser,
+        base_url=booking_spa.base_url,
+        profile=profile,
+        target_state="review",
+      ) as run:
+        review_route = run.page.locator('[data-testid="route-review"]')
+        target = run.page.locator(
+          '[data-testid="review-booking-summary-aside"]'
+        )
+        booking_summary = target.locator('[data-testid="booking-summary"]')
+        customer_region = run.page.locator(
+          '[data-testid="review-customer-summary"]'
+        )
+        confirm_button = run.page.get_by_role(
+          "button",
+          name="Confirm booking",
+          exact=True,
+        )
+
+        assert urlsplit(run.page.url).path == "/review"
+        assert await run.page.title() == (
+          "Review appointment | Booking Scheduler Benchmark"
+        )
+        assert await review_route.locator("h1").inner_text() == (
+          "Review appointment"
+        )
+        assert await target.evaluate("element => element.tagName") == "ASIDE"
+        assert await target.get_attribute("role") is None
+        assert await target.get_attribute("aria-label") == expected_name
+        assert await booking_summary.get_attribute("aria-labelledby") == (
+          "booking-summary-heading"
+        )
+        assert await booking_summary.get_by_role(
+          "heading",
+          name="Booking summary",
+          exact=True,
+        ).count() == 1
+        assert await target.locator(
+          '[data-testid="summary-service"]'
+        ).inner_text() == "Consultation"
+        assert await target.locator(
+          '[data-testid="summary-duration"]'
+        ).inner_text() == "30 minutes"
+        assert await target.locator(
+          '[data-testid="summary-date"]'
+        ).inner_text() == "June 16, 2026"
+        assert await target.locator(
+          '[data-testid="summary-slot"]'
+        ).inner_text() == "09:00"
+
+        assert await customer_region.evaluate(
+          "element => element.tagName"
+        ) == "SECTION"
+        assert await customer_region.get_attribute("aria-label") is None
+        assert await customer_region.get_attribute("aria-labelledby") == (
+          "review-customer-heading"
+        )
+        assert await customer_region.get_by_role(
+          "heading",
+          name="Customer details",
+          exact=True,
+        ).count() == 1
+        assert await customer_region.locator(
+          '[data-testid="review-customer-full-name"]'
+        ).inner_text() == "Jordan Lee"
+        assert await customer_region.locator(
+          '[data-testid="review-customer-email"]'
+        ).inner_text() == "jordan.lee@example.test"
+        assert await customer_region.locator(
+          '[data-testid="review-customer-phone"]'
+        ).inner_text() == "555-0134"
+
+        expected_links = [
+          ("Service", "/services"),
+          ("Schedule", "/schedule"),
+          ("Details", "/details"),
+          ("Change service", "/services"),
+          ("Change appointment", "/schedule"),
+          ("Edit details", "/details"),
+          ("Cancellation policy", "/help#cancellation"),
+          ("Rescheduling help", "/help#rescheduling"),
+        ]
+        actual_links = [
+          (item["text"].strip(), item["href"])
+          for item in await review_route.locator("a").evaluate_all(
+            "elements => elements.map(element => "
+            "({text: element.textContent, href: element.getAttribute('href')}))"
+          )
+        ]
+        assert actual_links == expected_links
+        assert await confirm_button.count() == 1
+
+        target_dom[label] = await target.evaluate("element => element.outerHTML")
+        target_snapshots[label] = await target.aria_snapshot()
+        customer_dom[label] = await customer_region.evaluate(
+          "element => element.outerHTML"
+        )
+        review_actions[label] = actual_links
+
+        recorder = FocusedRunRecorder(
+          run_dir=run_dir,
+          app_name="booking-scheduler",
+          benchmark_name=f"booking-bs-sem-144-{label}",
+          source_script="tests/test_booking_accessgraph_integration.py",
+        )
+        record = await recorder.capture_page_state(
+          run.page,
+          FocusedStateSpec(
+            benchmark_state_id="BS-S004",
+            focused_state_name="review-booking-summary",
+            action_path=[
+              "select Consultation",
+              "select June 16 2026",
+              "select 09:00",
+              "enter valid customer details",
+              "continue to review",
+            ],
+            key_validated_selectors=[
+              '[data-testid="route-review"]',
+              '[data-testid="booking-progress"]',
+              '[data-testid="review-booking-summary-aside"]',
+              '[data-testid="review-customer-summary"]',
+              '[data-testid="confirm-booking"]',
+            ],
+          ),
+        )
+        manifest = recorder.write_run_artifacts()
+        screenshots[label] = (
+          run_dir / "states/state_0000/screenshot.png"
+        ).read_bytes()
+
+        await confirm_button.click()
+        await run.page.wait_for_url("**/confirmation")
+        assert urlsplit(run.page.url).path == "/confirmation"
+        assert await run.page.locator(
+          '[data-testid="confirmation-reference"]'
+        ).inner_text() == "BKG-20260616-0900-CONSULTATION"
+
+      assert record.state_id == "state_0000"
+      assert record.route == "/review"
+      assert record.benchmark_state_id == "BS-S004"
+      assert manifest["state_count"] == 1
+      assert manifest["transition_count"] == 0
+
+      candidates = _build_booking_candidates(
+        run_dir,
+        "landmark-purpose-mismatch",
+      )
+      target_candidates = [
+        candidate
+        for candidate in candidates
+        if "review-booking-summary-aside"
+        in json.dumps(candidate["evidence"].get("dom_snippets", []))
+        and candidate["evidence"]["primary"]["landmark"]["tag"] == "aside"
+      ]
+      assert len(target_candidates) == 1
+      target_candidate = target_candidates[0]
+      target_landmark = target_candidate["evidence"]["primary"]["landmark"]
+      supporting = target_candidate["evidence"]["supporting"]
+      identity = supporting["landmark_identity_v1"]
+      scoped = supporting["landmark_scoped_content_v1"]
+
+      expected_text = (
+        "Booking summary Service Consultation Duration 30 minutes "
+        "Date June 16, 2026 Time 09:00"
+      )
+      assert target_candidate["state_context"]["url"].endswith("/review")
+      assert target_landmark["tag"] == "aside"
+      assert target_landmark["role"] is None
+      assert target_landmark["text"] == expected_text
+      assert target_landmark["text_sample"] == expected_text
+      assert target_landmark["accessible_name"] == expected_name
+      assert target_landmark["aria_label"] == expected_name
+      assert supporting["page"]["title"] == (
+        "Review appointment | Booking Scheduler Benchmark"
+      )
+      assert identity["possible_exposed_role"] == "complementary"
+      assert identity["label_source"] == "aria-label"
+      assert identity["accessible_name"] == expected_name
+      assert scoped["label_text"] == expected_name
+      assert scoped["contained_content_excerpt"] == (
+        f"{expected_text} Booking summary"
+      )
+      assert [item["text"] for item in scoped["contained_headings"]] == [
+        "Booking summary"
+      ]
+      assert scoped["contained_controls"] == []
+      assert scoped["contained_links"] == []
+      assert scoped["content_counts"] == {"headings": 1}
+      assert "Change service" in supporting["context"]["nearby_text"]
+
+      customer_candidates = [
+        candidate
+        for candidate in candidates
+        if "review-customer-summary"
+        in json.dumps(candidate["evidence"].get("dom_snippets", []))
+      ]
+      assert len(customer_candidates) == 1
+      genuine_customer = customer_candidates[0]
+      genuine_landmark = genuine_customer["evidence"]["primary"]["landmark"]
+      genuine_identity = genuine_customer["evidence"]["supporting"][
+        "landmark_identity_v1"
+      ]
+      assert genuine_landmark["tag"] == "section"
+      assert genuine_landmark["accessible_name"] == "Customer details"
+      assert genuine_landmark["aria_label"] is None
+      assert genuine_landmark["aria_labelledby"] == "review-customer-heading"
+      assert genuine_identity["possible_exposed_role"] == "region"
+      assert genuine_identity["label_source"] == "aria-labelledby"
+
+      _, matched_candidates = _score_booking_recovery(
+        run_dir,
+        config_id="booking-bs-sem-144",
+        score_run_id=f"bs-sem-144-{label}",
+        expected_recovered=expected_recovered,
+        expected_matched_entries=expected_recovered,
+      )
+      if expected_recovered:
+        assert matched_candidates[0]["candidate_id"] == (
+          target_candidate["candidate_id"]
+        )
+
+    assert target_dom["clean"] == target_dom["seeded"].replace(
+      'aria-label="Customer details"',
+      'aria-label="Current booking summary"',
+    )
+    assert target_snapshots["clean"] == target_snapshots["seeded"].replace(
+      'complementary "Customer details"',
+      'complementary "Current booking summary"',
+    )
+    assert customer_dom["clean"] == customer_dom["seeded"]
+    assert review_actions["clean"] == review_actions["seeded"]
+    assert screenshots["clean"] == screenshots["seeded"]
+
+    for sibling_profile in (
+      "booking-bs-sem-141",
+      "booking-bs-sem-142",
+      "booking-bs-sem-143",
+    ):
+      async with open_booking_run(
+        browser,
+        base_url=booking_spa.base_url,
+        profile=sibling_profile,
+        target_state="review",
+      ) as sibling_run:
+        assert await sibling_run.page.locator(
+          '[data-testid="review-booking-summary-aside"]'
+        ).get_attribute("aria-label") == "Current booking summary"
+
+    contract_data = _read_json(BS_SEM_144_CONTRACT)
+    report = validate_case(
+      artifact_root / "clean",
+      artifact_root / "seeded",
+      contract_from_dict(contract_data),
+    )
+    assert report["overall_status"] == "PASS", report
+    assert report["capture_identity"] == {
+      "status": "NOT_APPLICABLE",
+      "reason": "application does not publish Task Manager acquisition metadata",
+    }
+    assert report["dom_isolation_result"]["status"] == "PASS"
+    assert report["ax_isolation_result"]["status"] == "PASS"
+    assert report["unexpected_differences"] == []
+
+    expected_cases = load_expected_case_ids(BS_SEM_144_COHORT)
+    batch = validate_manifest(BS_SEM_144_MANIFEST, tmp_path, expected_cases)
+    assert batch["case_count"] == 1
+    assert batch["cases"] == {"bs-sem-144": "PASS"}
+    assert validate_case(
+      artifact_root / "clean",
+      artifact_root / "clean",
+      contract_from_dict(contract_data),
+    )["overall_status"] == "FAIL"
+
+  _run_async(booking_browser, verify())
+
+
+def test_bs_sem_145_confirmation_provider_copies_customer_contact_name_only(
+  booking_spa,
+  booking_browser,
+  tmp_path,
+):
+  async def verify():
+    _, browser = booking_browser
+    artifact_root = tmp_path / "bs-sem-145"
+    cases = (
+      ("clean", BOOKING_CLEAN_PROFILE, "Clinic and location", 0),
+      ("seeded", "booking-bs-sem-145", "Customer contact details", 1),
+    )
+    target_dom = {}
+    target_snapshots = {}
+    customer_dom = {}
+    confirmation_data = {}
+    screenshots = {}
+
+    for label, profile, expected_name, expected_recovered in cases:
+      run_dir = artifact_root / label
+      async with open_booking_run(
+        browser,
+        base_url=booking_spa.base_url,
+        profile=profile,
+        target_state="confirmation",
+      ) as run:
+        route = run.page.locator('[data-testid="route-confirmation"]')
+        target = run.page.locator(
+          '[data-testid="confirmation-provider-summary"]'
+        )
+        customer_region = run.page.locator(
+          'section[aria-labelledby="confirmed-customer-heading"]'
+        )
+        directions = target.get_by_role("link", name="Directions", exact=True)
+        contact = target.get_by_role(
+          "link",
+          name="Contact clinic",
+          exact=True,
+        )
+        book_another = run.page.get_by_role(
+          "button",
+          name="Book another appointment",
+          exact=True,
+        )
+
+        assert urlsplit(run.page.url).path == "/confirmation"
+        assert await run.page.title() == (
+          "Booking confirmed | Booking Scheduler Benchmark"
+        )
+        assert await route.locator("h1").inner_text() == "Booking confirmed"
+        assert await run.page.get_by_test_id(
+          "booking-progress-confirmation"
+        ).get_attribute("aria-current") == "step"
+        assert await target.evaluate("element => element.tagName") == "SECTION"
+        assert await target.get_attribute("role") is None
+        assert await target.get_attribute("aria-label") == (
+          expected_name if label == "seeded" else None
+        )
+        assert await target.get_attribute("aria-labelledby") == (
+          None if label == "seeded" else "confirmation-provider-heading"
+        )
+        assert await target.get_by_role(
+          "heading",
+          name="Clinic and location",
+          exact=True,
+        ).count() == 1
+        assert await target.locator(
+          '[data-testid="confirmation-provider-name"]'
+        ).inner_text() == "Harbor Point Clinic"
+        assert await target.locator(
+          '[data-testid="confirmation-provider-location"]'
+        ).inner_text() == "24 Cedar Lane, Northbridge"
+        assert await directions.get_attribute("href") == "/help#directions"
+        assert await contact.get_attribute("href") == "/help#contact"
+
+        assert await customer_region.evaluate(
+          "element => element.tagName"
+        ) == "SECTION"
+        assert await customer_region.get_attribute("aria-label") is None
+        assert await customer_region.get_attribute("aria-labelledby") == (
+          "confirmed-customer-heading"
+        )
+        assert await customer_region.get_by_role(
+          "heading",
+          name="Contact details",
+          exact=True,
+        ).count() == 1
+        assert await customer_region.locator(
+          '[data-testid="confirmation-customer-name"]'
+        ).inner_text() == "Jordan Lee"
+        assert await customer_region.locator(
+          '[data-testid="confirmation-customer-email"]'
+        ).inner_text() == "jordan.lee@example.test"
+        assert await customer_region.locator(
+          '[data-testid="confirmation-customer-phone"]'
+        ).inner_text() == "555-0134"
+
+        values = {
+          "reference": await run.page.locator(
+            '[data-testid="confirmation-reference"]'
+          ).inner_text(),
+          "service": await run.page.locator(
+            '[data-testid="confirmation-service"]'
+          ).inner_text(),
+          "date": await run.page.locator(
+            '[data-testid="confirmation-date"]'
+          ).inner_text(),
+          "time": await run.page.locator(
+            '[data-testid="confirmation-time"]'
+          ).inner_text(),
+          "directions_href": await directions.get_attribute("href"),
+          "contact_href": await contact.get_attribute("href"),
+        }
+        assert values == {
+          "reference": "BKG-20260616-0900-CONSULTATION",
+          "service": "Consultation",
+          "date": "June 16, 2026",
+          "time": "09:00",
+          "directions_href": "/help#directions",
+          "contact_href": "/help#contact",
+        }
+
+        target_dom[label] = await target.evaluate("element => element.outerHTML")
+        target_snapshots[label] = await target.aria_snapshot()
+        customer_dom[label] = await customer_region.evaluate(
+          "element => element.outerHTML"
+        )
+        confirmation_data[label] = values
+
+        recorder = FocusedRunRecorder(
+          run_dir=run_dir,
+          app_name="booking-scheduler",
+          benchmark_name=f"booking-bs-sem-145-{label}",
+          source_script="tests/test_booking_accessgraph_integration.py",
+        )
+        record = await recorder.capture_page_state(
+          run.page,
+          FocusedStateSpec(
+            benchmark_state_id="",
+            focused_state_name="confirmation-provider-summary",
+            action_path=[
+              "select Consultation",
+              "select June 16 2026",
+              "select 09:00",
+              "enter valid customer details",
+              "continue to Review",
+              "confirm booking",
+            ],
+            key_validated_selectors=[
+              '[data-testid="route-confirmation"]',
+              '[data-testid="confirmation-reference"]',
+              '[data-testid="confirmation-provider-summary"]',
+              '[data-testid="directions-link"]',
+              '[data-testid="contact-clinic-link"]',
+              '[data-testid="book-another-appointment"]',
+            ],
+          ),
+        )
+        manifest = recorder.write_run_artifacts()
+        screenshots[label] = (
+          run_dir / "states/state_0000/screenshot.png"
+        ).read_bytes()
+
+        await book_another.click()
+        await run.page.wait_for_url("**/services")
+        assert urlsplit(run.page.url).path == "/services"
+        assert await run.page.locator(
+          'input[name="service"]:checked'
+        ).count() == 0
+        assert await run.page.locator(
+          '[data-testid="continue-to-schedule"]'
+        ).is_disabled()
+
+      assert record.state_id == "state_0000"
+      assert record.route == "/confirmation"
+      assert record.benchmark_state_id == ""
+      assert manifest["state_count"] == 1
+      assert manifest["transition_count"] == 0
+
+      candidates = _build_booking_candidates(
+        run_dir,
+        "landmark-purpose-mismatch",
+      )
+      target_candidates = [
+        candidate
+        for candidate in candidates
+        if "confirmation-provider-summary"
+        in json.dumps(candidate["evidence"].get("dom_snippets", []))
+        and candidate["evidence"]["primary"]["landmark"]["tag"] == "section"
+      ]
+      assert len(target_candidates) == 1
+      target_candidate = target_candidates[0]
+      target_landmark = target_candidate["evidence"]["primary"]["landmark"]
+      supporting = target_candidate["evidence"]["supporting"]
+      identity = supporting["landmark_identity_v1"]
+      scoped = supporting["landmark_scoped_content_v1"]
+
+      expected_text = (
+        "Clinic and location Clinic Harbor Point Clinic Location "
+        "24 Cedar Lane, Northbridge Directions Contact clinic"
+      )
+      assert target_candidate["state_context"]["url"].endswith("/confirmation")
+      assert target_landmark["tag"] == "section"
+      assert target_landmark["role"] is None
+      assert target_landmark["text"] == expected_text
+      assert target_landmark["text_sample"] == expected_text
+      assert target_landmark["accessible_name"] == expected_name
+      assert target_landmark["aria_label"] == (
+        expected_name if label == "seeded" else None
+      )
+      assert target_landmark["aria_labelledby"] == (
+        None if label == "seeded" else "confirmation-provider-heading"
+      )
+      assert supporting["page"]["title"] == (
+        "Booking confirmed | Booking Scheduler Benchmark"
+      )
+      assert identity["possible_exposed_role"] == "region"
+      assert identity["label_source"] == (
+        "aria-label" if label == "seeded" else "aria-labelledby"
+      )
+      assert identity["accessible_name"] == expected_name
+      assert scoped["label_text"] == expected_name
+      assert "Harbor Point Clinic" in scoped["contained_content_excerpt"]
+      assert "24 Cedar Lane, Northbridge" in (
+        scoped["contained_content_excerpt"]
+      )
+      assert [item["text"] for item in scoped["contained_headings"]] == [
+        "Clinic and location"
+      ]
+      assert [item["text"] for item in scoped["contained_links"]] == [
+        "Directions",
+        "Contact clinic",
+      ]
+      assert scoped["contained_controls"] == []
+
+      customer_candidates = [
+        candidate
+        for candidate in candidates
+        if candidate["evidence"]["primary"]["landmark"]["accessible_name"]
+        == "Contact details"
+      ]
+      assert len(customer_candidates) == 1
+      genuine_customer = customer_candidates[0]
+      genuine_landmark = genuine_customer["evidence"]["primary"]["landmark"]
+      genuine_identity = genuine_customer["evidence"]["supporting"][
+        "landmark_identity_v1"
+      ]
+      assert genuine_landmark["tag"] == "section"
+      assert genuine_landmark["aria_label"] is None
+      assert genuine_landmark["aria_labelledby"] == (
+        "confirmed-customer-heading"
+      )
+      assert genuine_identity["possible_exposed_role"] == "region"
+      assert genuine_identity["label_source"] == "aria-labelledby"
+
+      _, matched_candidates = _score_booking_recovery(
+        run_dir,
+        config_id="booking-bs-sem-145",
+        score_run_id=f"bs-sem-145-{label}",
+        expected_recovered=expected_recovered,
+        expected_matched_entries=expected_recovered,
+      )
+      if expected_recovered:
+        assert matched_candidates[0]["candidate_id"] == (
+          target_candidate["candidate_id"]
+        )
+
+    assert target_dom["clean"] == target_dom["seeded"].replace(
+      'aria-label="Customer contact details"',
+      'aria-labelledby="confirmation-provider-heading"',
+    )
+    assert target_snapshots["clean"] == target_snapshots["seeded"].replace(
+      'region "Customer contact details"',
+      'region "Clinic and location"',
+    )
+    assert customer_dom["clean"] == customer_dom["seeded"]
+    assert confirmation_data["clean"] == confirmation_data["seeded"]
+    assert screenshots["clean"] == screenshots["seeded"]
+
+    for sibling_profile in (
+      "booking-bs-sem-141",
+      "booking-bs-sem-142",
+      "booking-bs-sem-143",
+      "booking-bs-sem-144",
+    ):
+      async with open_booking_run(
+        browser,
+        base_url=booking_spa.base_url,
+        profile=sibling_profile,
+        target_state="confirmation",
+      ) as sibling_run:
+        sibling_target = sibling_run.page.locator(
+          '[data-testid="confirmation-provider-summary"]'
+        )
+        assert await sibling_target.get_attribute("aria-label") is None
+        assert await sibling_target.get_attribute("aria-labelledby") == (
+          "confirmation-provider-heading"
+        )
+
+    contract_data = _read_json(BS_SEM_145_CONTRACT)
+    report = validate_case(
+      artifact_root / "clean",
+      artifact_root / "seeded",
+      contract_from_dict(contract_data),
+    )
+    assert report["overall_status"] == "PASS", report
+    assert report["capture_identity"] == {
+      "status": "NOT_APPLICABLE",
+      "reason": "application does not publish Task Manager acquisition metadata",
+    }
+    assert report["dom_isolation_result"]["status"] == "PASS"
+    assert report["ax_isolation_result"]["status"] == "PASS"
+    assert report["unexpected_differences"] == []
+
+    expected_cases = load_expected_case_ids(BS_SEM_145_COHORT)
+    batch = validate_manifest(BS_SEM_145_MANIFEST, tmp_path, expected_cases)
+    assert batch["case_count"] == 1
+    assert batch["cases"] == {"bs-sem-145": "PASS"}
+    assert validate_case(
+      artifact_root / "clean",
+      artifact_root / "clean",
+      contract_from_dict(contract_data),
+    )["overall_status"] == "FAIL"
+
+  _run_async(booking_browser, verify())
+
+
+def test_bs_sem_147_details_page_uses_help_title_only(
+  booking_spa,
+  booking_browser,
+  tmp_path,
+):
+  async def verify():
+    _, browser = booking_browser
+    artifact_root = tmp_path / "bs-sem-147"
+    clean_title = "Booking details | Booking Scheduler Benchmark"
+    seeded_title = "Help & policies | Booking Scheduler Benchmark"
+    details_headings = [
+      "Booking details",
+      "Booking progress",
+      "Customer details",
+      "Booking summary",
+    ]
+    expected_body_sample = (
+      "AccessGraph local SPA benchmark Booking Scheduler Help & policies "
+      "Booking details Enter required customer details for the selected "
+      "appointment. Booking progress Service Completed Schedule Completed "
+      "Details Current step Review Not available Confirmation Not available "
+      "Back to schedule Customer details Enter local fixture customer details "
+      "for this benchmark booking. Full name REQUIRED Email REQUIRED Phone "
+      "REQUIRED Notes OPTIONAL Accessibility needs OPTIONAL Share "
+      "accessibility needs, preparation no"
+    )
+    expected_summary = (
+      "Booking summary Service Consultation Duration 30 minutes Date "
+      "June 16, 2026 Time 09:00"
+    )
+    cases = (
+      ("clean", BOOKING_CLEAN_PROFILE, clean_title, 0),
+      ("seeded", "booking-bs-sem-147", seeded_title, 1),
+    )
+    page_html = {}
+    route_html = {}
+    route_ax = {}
+    body_text = {}
+    screenshots = {}
+
+    for label, profile, expected_title, expected_recovered in cases:
+      run_dir = artifact_root / label
+      async with open_booking_run(
+        browser,
+        base_url=booking_spa.base_url,
+        profile=profile,
+        target_state="details",
+      ) as run:
+        route = run.page.locator('[data-testid="route-details"]')
+        title = run.page.locator('title[data-testid="document-title"]')
+        submit = run.page.get_by_test_id("details-submit")
+
+        assert urlsplit(run.page.url).path == "/details"
+        assert await run.page.title() == expected_title
+        assert await title.count() == 1
+        assert await title.text_content() == expected_title
+        assert await route.locator("h1").inner_text() == "Booking details"
+        assert await run.page.locator("h1, h2").all_inner_texts() == (
+          details_headings
+        )
+        assert await run.page.get_by_test_id(
+          "booking-progress-details"
+        ).get_attribute("aria-current") == "step"
+        assert await run.page.get_by_test_id(
+          "summary-service"
+        ).inner_text() == "Consultation"
+        assert await run.page.get_by_test_id(
+          "summary-date"
+        ).inner_text() == "June 16, 2026"
+        assert await run.page.get_by_test_id("summary-slot").inner_text() == (
+          "09:00"
+        )
+        assert await submit.inner_text() == "Continue to review"
+        assert await submit.is_enabled()
+
+        fields = (
+          ("details-full-name", "Full nameRequired", "text", "name"),
+          ("details-email", "EmailRequired", "email", "email"),
+          ("details-phone", "PhoneRequired", "tel", "tel"),
+        )
+        for test_id, accessible_name, input_type, autocomplete in fields:
+          field = run.page.get_by_test_id(test_id)
+          assert await field.get_attribute("type") == input_type
+          assert await field.get_attribute("autocomplete") == autocomplete
+          assert await field.get_attribute("required") == ""
+          assert await field.get_attribute("aria-label") is None
+          assert await field.input_value() == ""
+          assert await field.evaluate(
+            "element => element.labels[0].textContent.trim().replace(/\\s+/g, ' ')"
+          ) == accessible_name
+
+        normalized_body = " ".join(
+          (await run.page.locator("body").inner_text()).split()
+        )
+        assert normalized_body[:500] == expected_body_sample
+
+        page_html[label] = await run.page.content()
+        route_html[label] = await route.evaluate("element => element.outerHTML")
+        route_ax[label] = await route.aria_snapshot()
+        body_text[label] = normalized_body
+
+        recorder = FocusedRunRecorder(
+          run_dir=run_dir,
+          app_name="booking-scheduler",
+          benchmark_name=f"booking-bs-sem-147-{label}",
+          source_script="tests/test_booking_accessgraph_integration.py",
+        )
+        record = await recorder.capture_page_state(
+          run.page,
+          FocusedStateSpec(
+            benchmark_state_id="BS-S003",
+            focused_state_name="details-document-title",
+            action_path=[
+              "select Consultation",
+              "select June 16 2026",
+              "select 09:00",
+              "continue to details",
+            ],
+            key_validated_selectors=[
+              'title[data-testid="document-title"]',
+              '[data-testid="route-details"]',
+              '[data-testid="booking-progress"]',
+              '[data-testid="details-form"]',
+              '[data-testid="details-full-name"]',
+              '[data-testid="details-email"]',
+              '[data-testid="details-phone"]',
+              '[data-testid="details-submit"]',
+              '[data-testid="booking-summary"]',
+            ],
+          ),
+        )
+        manifest = recorder.write_run_artifacts()
+        screenshots[label] = (
+          run_dir / "states/state_0000/screenshot.png"
+        ).read_bytes()
+
+        assert record.state_id == "state_0000"
+        assert record.route == "/details"
+        assert record.benchmark_state_id == "BS-S003"
+        assert manifest["state_count"] == 1
+        assert manifest["transition_count"] == 0
+
+        await submit.click()
+        assert urlsplit(run.page.url).path == "/details"
+        assert await run.page.title() == expected_title
+        assert await run.page.get_by_test_id(
+          "details-validation-status"
+        ).inner_text() == "Enter the required booking details."
+        for test_id, _, _, _ in fields:
+          assert await run.page.get_by_test_id(test_id).get_attribute(
+            "aria-invalid"
+          ) == "true"
+        await run.page.wait_for_function(
+          "document.activeElement?.dataset.testid === 'details-full-name'"
+        )
+        assert await run.page.locator(":focus").get_attribute("data-testid") == (
+          "details-full-name"
+        )
+
+        await run.page.get_by_test_id("details-full-name").fill("Jordan Lee")
+        await run.page.get_by_test_id("details-email").fill(
+          "jordan.lee@example.test"
+        )
+        await run.page.get_by_test_id("details-phone").fill("555-0134")
+        await submit.click()
+        await run.page.wait_for_url("**/review")
+        assert await run.page.title() == (
+          "Review appointment | Booking Scheduler Benchmark"
+        )
+        await run.page.get_by_role("link", name="Edit details").click()
+        await run.page.wait_for_url("**/details")
+        assert await run.page.title() == expected_title
+
+      candidates = _build_booking_candidates(
+        run_dir,
+        "page-title-not-descriptive",
+      )
+      assert len(candidates) == 1
+      candidate = candidates[0]
+      page = candidate["evidence"]["primary"]["page"]
+      supporting = candidate["evidence"]["supporting"]
+
+      assert candidate["candidate_type"] == "page-title-not-descriptive"
+      assert candidate["selection_reason"] == [
+        "page_title_with_route_and_content_context"
+      ]
+      assert candidate["element_refs"] == []
+      assert candidate["state_id"] == "state_0000"
+      assert candidate["state_context"]["url"].endswith("/details")
+      assert page["title"] == expected_title
+      assert page["document_lang"] == "en"
+      assert page["html_lang"] == "en"
+      assert supporting["route"] == "/details"
+      assert [item["text"] for item in supporting["headings"]] == (
+        details_headings
+      )
+      assert supporting["body_text_sample"] == expected_body_sample
+      assert supporting["buttons"] == [{
+        "tag": "button",
+        "type": "submit",
+        "text": "Continue to review",
+        "accessible_name": "Continue to review",
+        "disabled": False,
+        "visible": True,
+      }]
+      assert [
+        (item["name"], item["type"], item["autocomplete"], item["required"])
+        for item in supporting["form_controls"][:3]
+      ] == [
+        ("fullName", "text", "name", True),
+        ("email", "email", "email", True),
+        ("phone", "tel", "tel", True),
+      ]
+      appointment_summary = next(
+        item
+        for item in supporting["landmarks"]
+        if item["accessible_name"] == "Current booking summary"
+      )
+      assert appointment_summary == {
+        "tag": "aside",
+        "role": None,
+        "accessible_name": "Current booking summary",
+        "aria_label": "Current booking summary",
+        "aria_labelledby": None,
+        "text_sample": expected_summary,
+        "visible": True,
+      }
+
+      _, matched_candidates = _score_booking_recovery(
+        run_dir,
+        config_id="booking-bs-sem-147",
+        score_run_id=f"bs-sem-147-{label}",
+        expected_recovered=expected_recovered,
+        expected_matched_entries=expected_recovered,
+      )
+      if expected_recovered:
+        assert matched_candidates[0]["candidate_id"] == candidate[
+          "candidate_id"
+        ]
+
+    assert page_html["clean"].replace(
+      clean_title,
+      seeded_title.replace("&", "&amp;"),
+    ) == page_html["seeded"]
+    assert route_html["clean"] == route_html["seeded"]
+    assert route_ax["clean"] == route_ax["seeded"]
+    assert body_text["clean"] == body_text["seeded"]
+    assert screenshots["clean"] == screenshots["seeded"]
+
+    for sibling_profile in (
+      "booking-bs-sem-123",
+      "booking-bs-sem-129",
+      "booking-bs-sem-148",
+      "booking-bs-sem-149",
+      "booking-bs-sem-150",
+      "booking-bs-sem-151",
+      "booking-bs-sem-161",
+    ):
+      async with open_booking_run(
+        browser,
+        base_url=booking_spa.base_url,
+        profile=sibling_profile,
+        target_state="details",
+      ) as sibling_run:
+        assert await sibling_run.page.title() == clean_title
+
+    async with open_booking_run(
+      browser,
+      base_url=booking_spa.base_url,
+      profile="booking-bs-sem-147",
+      target_state="help",
+    ) as genuine_help:
+      assert await genuine_help.page.title() == seeded_title
+      assert await genuine_help.page.locator("h1").inner_text() == (
+        "Help & policies"
+      )
+      assert await genuine_help.page.get_by_text(
+        "Cancellation policy",
+        exact=True,
+      ).count() == 1
+
+    async with open_booking_run(
+      browser,
+      base_url=booking_spa.base_url,
+      profile=BOOKING_CLEAN_PROFILE,
+      target_state="details",
+    ) as clean_after_seeded:
+      assert await clean_after_seeded.page.title() == clean_title
+      assert await clean_after_seeded.page.locator("h1").inner_text() == (
+        "Booking details"
+      )
+
+    contract_data = _read_json(BS_SEM_147_CONTRACT)
+    report = validate_case(
+      artifact_root / "clean",
+      artifact_root / "seeded",
+      contract_from_dict(contract_data),
+    )
+    assert report["overall_status"] == "PASS", report
+    assert report["capture_identity"] == {
+      "status": "NOT_APPLICABLE",
+      "reason": "application does not publish Task Manager acquisition metadata",
+    }
+    assert report["dom_isolation_result"]["status"] == "PASS"
+    assert report["ax_isolation_result"]["status"] == "PASS"
+    assert report["unexpected_differences"] == []
+
+    expected_cases = load_expected_case_ids(BS_SEM_147_COHORT)
+    batch = validate_manifest(BS_SEM_147_MANIFEST, tmp_path, expected_cases)
+    assert batch["case_count"] == 1
+    assert batch["cases"] == {"bs-sem-147": "PASS"}
+    assert validate_case(
+      artifact_root / "clean",
+      artifact_root / "clean",
+      contract_from_dict(contract_data),
+    )["overall_status"] == "FAIL"
+
+  _run_async(booking_browser, verify())
+
+
+def test_bs_sem_148_review_page_uses_confirmation_title_only(
+  booking_spa,
+  booking_browser,
+  tmp_path,
+):
+  async def verify():
+    _, browser = booking_browser
+    artifact_root = tmp_path / "bs-sem-148"
+    clean_title = "Review appointment | Booking Scheduler Benchmark"
+    seeded_title = "Booking confirmed | Booking Scheduler Benchmark"
+    review_headings = [
+      "Review appointment",
+      "Booking progress",
+      "Review appointment details",
+      "Service",
+      "Date and time",
+      "Customer details",
+      "Clinic and location",
+      "Booking summary",
+    ]
+    expected_body_sample = (
+      "AccessGraph local SPA benchmark Booking Scheduler Help & policies "
+      "Review appointment Review the selected appointment and submitted "
+      "customer details. Booking progress Service Completed Schedule "
+      "Completed Details Completed Review Current step Confirmation Not "
+      "available Review appointment details Review only. No appointment has "
+      "been confirmed yet. Service Name Consultation Duration 30 minutes "
+      "Change service Date and time Date June 16, 2026 Time 09:00 Change "
+      "appointment Customer details Full name Jo"
+    )
+    cases = (
+      ("clean", BOOKING_CLEAN_PROFILE, clean_title, 0),
+      ("seeded", "booking-bs-sem-148", seeded_title, 1),
+    )
+    page_html = {}
+    route_html = {}
+    route_ax = {}
+    body_text = {}
+    links = {}
+    screenshots = {}
+
+    for label, profile, expected_title, expected_recovered in cases:
+      run_dir = artifact_root / label
+      async with open_booking_run(
+        browser,
+        base_url=booking_spa.base_url,
+        profile=profile,
+        target_state="review",
+      ) as run:
+        route = run.page.locator('[data-testid="route-review"]')
+        title = run.page.locator('title[data-testid="document-title"]')
+        review_note = run.page.locator('[data-testid="review-only-note"]')
+        confirm_button = run.page.get_by_role(
+          "button",
+          name="Confirm booking",
+          exact=True,
+        )
+
+        assert urlsplit(run.page.url).path == "/review"
+        assert await run.page.title() == expected_title
+        assert await title.count() == 1
+        assert await title.text_content() == expected_title
+        assert await route.locator("h1").inner_text() == "Review appointment"
+        assert await run.page.locator("h1, h2, h3").all_inner_texts() == (
+          review_headings
+        )
+        assert await review_note.inner_text() == (
+          "Review only. No appointment has been confirmed yet."
+        )
+        assert await run.page.get_by_test_id(
+          "booking-progress-review"
+        ).get_attribute("aria-current") == "step"
+        assert await run.page.get_by_test_id(
+          "review-service-name"
+        ).inner_text() == "Consultation"
+        assert await run.page.get_by_test_id(
+          "review-date"
+        ).inner_text() == "June 16, 2026"
+        assert await run.page.get_by_test_id("review-slot").inner_text() == "09:00"
+        assert await run.page.get_by_test_id(
+          "review-customer-full-name"
+        ).inner_text() == "Jordan Lee"
+        assert await run.page.get_by_test_id(
+          "review-customer-email"
+        ).inner_text() == "jordan.lee@example.test"
+        assert await run.page.get_by_test_id(
+          "review-customer-phone"
+        ).inner_text() == "555-0134"
+        assert await confirm_button.count() == 1
+        assert await confirm_button.is_enabled()
+
+        normalized_body = " ".join(
+          (await run.page.locator("body").inner_text()).split()
+        )
+        assert normalized_body[:500] == expected_body_sample
+
+        page_html[label] = await run.page.content()
+        route_html[label] = await route.evaluate("element => element.outerHTML")
+        route_ax[label] = await route.aria_snapshot()
+        body_text[label] = normalized_body
+        links[label] = await route.locator("a").evaluate_all(
+          "elements => elements.map(element => ({text: element.textContent, href: element.getAttribute('href')}))"
+        )
+
+        recorder = FocusedRunRecorder(
+          run_dir=run_dir,
+          app_name="booking-scheduler",
+          benchmark_name=f"booking-bs-sem-148-{label}",
+          source_script="tests/test_booking_accessgraph_integration.py",
+        )
+        record = await recorder.capture_page_state(
+          run.page,
+          FocusedStateSpec(
+            benchmark_state_id="BS-S004",
+            focused_state_name="review-document-title",
+            action_path=[
+              "select Consultation",
+              "select June 16 2026",
+              "select 09:00",
+              "enter valid customer details",
+              "continue to review",
+            ],
+            key_validated_selectors=[
+              'title[data-testid="document-title"]',
+              '[data-testid="route-review"]',
+              '[data-testid="booking-progress"]',
+              '[data-testid="review-only-note"]',
+              '[data-testid="review-service-summary"]',
+              '[data-testid="review-schedule-summary"]',
+              '[data-testid="review-customer-summary"]',
+              '[data-testid="review-provider-summary"]',
+              '[data-testid="confirm-booking"]',
+            ],
+          ),
+        )
+        manifest = recorder.write_run_artifacts()
+        screenshots[label] = (
+          run_dir / "states/state_0000/screenshot.png"
+        ).read_bytes()
+
+        assert record.state_id == "state_0000"
+        assert record.route == "/review"
+        assert record.benchmark_state_id == "BS-S004"
+        assert manifest["state_count"] == 1
+        assert manifest["transition_count"] == 0
+
+        await run.page.get_by_role("link", name="Edit details").click()
+        await run.page.wait_for_url("**/details")
+        assert await run.page.title() == (
+          "Booking details | Booking Scheduler Benchmark"
+        )
+        await run.page.go_back()
+        await run.page.wait_for_url("**/review")
+        assert await run.page.title() == expected_title
+        await run.page.get_by_role(
+          "button",
+          name="Confirm booking",
+          exact=True,
+        ).click()
+        await run.page.wait_for_url("**/confirmation")
+        assert await run.page.title() == seeded_title
+        assert await run.page.locator("h1").inner_text() == "Booking confirmed"
+        assert await run.page.get_by_test_id(
+          "confirmation-message"
+        ).inner_text() == (
+          "Your booking is complete. A confirmation has been prepared for "
+          "the contact details below."
+        )
+
+      candidates = _build_booking_candidates(
+        run_dir,
+        "page-title-not-descriptive",
+      )
+      assert len(candidates) == 1
+      candidate = candidates[0]
+      page = candidate["evidence"]["primary"]["page"]
+      supporting = candidate["evidence"]["supporting"]
+
+      assert candidate["candidate_type"] == "page-title-not-descriptive"
+      assert candidate["selection_reason"] == [
+        "page_title_with_route_and_content_context"
+      ]
+      assert candidate["element_refs"] == []
+      assert candidate["state_id"] == "state_0000"
+      assert candidate["state_context"]["url"].endswith("/review")
+      assert page["title"] == expected_title
+      assert page["document_lang"] == "en"
+      assert page["html_lang"] == "en"
+      assert supporting["route"] == "/review"
+      assert [item["text"] for item in supporting["headings"]] == (
+        review_headings
+      )
+      assert supporting["body_text_sample"] == expected_body_sample
+      assert supporting["buttons"] == [{
+        "tag": "button",
+        "type": "button",
+        "text": "Confirm booking",
+        "accessible_name": "Confirm booking",
+        "disabled": False,
+        "visible": True,
+      }]
+
+      _, matched_candidates = _score_booking_recovery(
+        run_dir,
+        config_id="booking-bs-sem-148",
+        score_run_id=f"bs-sem-148-{label}",
+        expected_recovered=expected_recovered,
+        expected_matched_entries=expected_recovered,
+      )
+      if expected_recovered:
+        assert matched_candidates[0]["candidate_id"] == candidate[
+          "candidate_id"
+        ]
+
+    assert page_html["clean"].replace(
+      clean_title,
+      seeded_title,
+    ) == page_html["seeded"]
+    assert route_html["clean"] == route_html["seeded"]
+    assert route_ax["clean"] == route_ax["seeded"]
+    assert body_text["clean"] == body_text["seeded"]
+    assert links["clean"] == links["seeded"]
+    assert screenshots["clean"] == screenshots["seeded"]
+
+    for sibling_profile in (
+      "booking-bs-sem-133",
+      "booking-bs-sem-144",
+      "booking-bs-sem-150",
+      "booking-bs-sem-162",
+    ):
+      async with open_booking_run(
+        browser,
+        base_url=booking_spa.base_url,
+        profile=sibling_profile,
+        target_state="review",
+      ) as sibling_run:
+        assert await sibling_run.page.title() == clean_title
+
+    async with open_booking_run(
+      browser,
+      base_url=booking_spa.base_url,
+      profile=BOOKING_CLEAN_PROFILE,
+      target_state="review",
+    ) as clean_after_seeded:
+      assert await clean_after_seeded.page.title() == clean_title
+      assert await clean_after_seeded.page.locator("h1").inner_text() == (
+        "Review appointment"
+      )
+
+    contract_data = _read_json(BS_SEM_148_CONTRACT)
+    report = validate_case(
+      artifact_root / "clean",
+      artifact_root / "seeded",
+      contract_from_dict(contract_data),
+    )
+    assert report["overall_status"] == "PASS", report
+    assert report["capture_identity"] == {
+      "status": "NOT_APPLICABLE",
+      "reason": "application does not publish Task Manager acquisition metadata",
+    }
+    assert report["dom_isolation_result"]["status"] == "PASS"
+    assert report["ax_isolation_result"]["status"] == "PASS"
+    assert report["unexpected_differences"] == []
+
+    expected_cases = load_expected_case_ids(BS_SEM_148_COHORT)
+    batch = validate_manifest(BS_SEM_148_MANIFEST, tmp_path, expected_cases)
+    assert batch["case_count"] == 1
+    assert batch["cases"] == {"bs-sem-148": "PASS"}
+    assert validate_case(
+      artifact_root / "clean",
+      artifact_root / "clean",
+      contract_from_dict(contract_data),
+    )["overall_status"] == "FAIL"
+
+  _run_async(booking_browser, verify())
+
+
+def test_bs_sem_149_confirmation_page_uses_pending_confirmation_title_only(
+  booking_spa,
+  booking_browser,
+  tmp_path,
+):
+  async def verify():
+    _, browser = booking_browser
+    artifact_root = tmp_path / "bs-sem-149"
+    clean_title = "Booking confirmed | Booking Scheduler Benchmark"
+    seeded_title = "Confirm booking | Booking Scheduler Benchmark"
+    confirmation_headings = [
+      "Booking confirmed",
+      "Booking progress",
+      "Your appointment is confirmed",
+      "Confirmed booking",
+      "Contact details",
+      "Clinic and location",
+    ]
+    expected_message = (
+      "Your booking is complete. A confirmation has been prepared for the "
+      "contact details below."
+    )
+    expected_reference = "BKG-20260616-0900-CONSULTATION"
+    expected_body_sample = (
+      "AccessGraph local SPA benchmark Booking Scheduler Help & policies "
+      "Booking confirmed View the completed appointment and booking reference. "
+      "Booking progress Service Completed Schedule Completed Details Completed "
+      "Review Completed Confirmation Current step Your appointment is confirmed "
+      "Your booking is complete. A confirmation has been prepared for the "
+      "contact details below. Confirmed booking Reference "
+      "BKG-20260616-0900-CONSULTATION Service Consultation Duration 30 minutes "
+      "Date June 16, 2026 Time 09:"
+    )
+    cases = (
+      ("clean", BOOKING_CLEAN_PROFILE, clean_title, 0),
+      ("seeded", "booking-bs-sem-149", seeded_title, 1),
+    )
+    page_html = {}
+    route_html = {}
+    route_ax = {}
+    body_text = {}
+    links = {}
+    screenshots = {}
+
+    for label, profile, expected_title, expected_recovered in cases:
+      run_dir = artifact_root / label
+      async with open_booking_run(
+        browser,
+        base_url=booking_spa.base_url,
+        profile=profile,
+        target_state="confirmation",
+      ) as run:
+        route = run.page.locator('[data-testid="route-confirmation"]')
+        title = run.page.locator('title[data-testid="document-title"]')
+        message = run.page.get_by_test_id("confirmation-message")
+        reference = run.page.get_by_test_id("confirmation-reference")
+        book_another = run.page.get_by_role(
+          "button",
+          name="Book another appointment",
+          exact=True,
+        )
+
+        assert urlsplit(run.page.url).path == "/confirmation"
+        assert await run.page.title() == expected_title
+        assert await title.count() == 1
+        assert await title.text_content() == expected_title
+        assert await route.locator("h1").inner_text() == "Booking confirmed"
+        assert await run.page.locator("h1, h2, h3").all_inner_texts() == (
+          confirmation_headings
+        )
+        assert await message.inner_text() == expected_message
+        assert await reference.inner_text() == expected_reference
+        assert await run.page.get_by_test_id(
+          "booking-progress-confirmation"
+        ).get_attribute("aria-current") == "step"
+        assert await run.page.get_by_test_id(
+          "confirmation-service"
+        ).inner_text() == "Consultation"
+        assert await run.page.get_by_test_id(
+          "confirmation-date"
+        ).inner_text() == "June 16, 2026"
+        assert await run.page.get_by_test_id(
+          "confirmation-time"
+        ).inner_text() == "09:00"
+        assert await run.page.get_by_role(
+          "button",
+          name="Confirm booking",
+          exact=True,
+        ).count() == 0
+        assert await book_another.count() == 1
+        assert await book_another.is_enabled()
+
+        normalized_body = " ".join(
+          (await run.page.locator("body").inner_text()).split()
+        )
+        assert normalized_body[:500] == expected_body_sample
+
+        page_html[label] = await run.page.content()
+        route_html[label] = await route.evaluate("element => element.outerHTML")
+        route_ax[label] = await route.aria_snapshot()
+        body_text[label] = normalized_body
+        links[label] = await route.locator("a").evaluate_all(
+          "elements => elements.map(element => ({text: element.textContent, href: element.getAttribute('href')}))"
+        )
+
+        recorder = FocusedRunRecorder(
+          run_dir=run_dir,
+          app_name="booking-scheduler",
+          benchmark_name=f"booking-bs-sem-149-{label}",
+          source_script="tests/test_booking_accessgraph_integration.py",
+        )
+        record = await recorder.capture_page_state(
+          run.page,
+          FocusedStateSpec(
+            benchmark_state_id="",
+            focused_state_name="confirmation-document-title",
+            action_path=[
+              "select Consultation",
+              "select June 16 2026",
+              "select 09:00",
+              "enter valid customer details",
+              "review appointment",
+              "confirm booking",
+            ],
+            key_validated_selectors=[
+              'title[data-testid="document-title"]',
+              '[data-testid="route-confirmation"]',
+              '[data-testid="booking-progress"]',
+              '[data-testid="confirmation-message"]',
+              '[data-testid="confirmation-reference"]',
+              '[data-testid="confirmation-service"]',
+              '[data-testid="confirmation-customer-name"]',
+              '[data-testid="confirmation-provider-summary"]',
+              '[data-testid="book-another-appointment"]',
+            ],
+          ),
+        )
+        manifest = recorder.write_run_artifacts()
+        screenshots[label] = (
+          run_dir / "states/state_0000/screenshot.png"
+        ).read_bytes()
+
+        assert record.state_id == "state_0000"
+        assert record.route == "/confirmation"
+        assert record.benchmark_state_id == ""
+        assert manifest["state_count"] == 1
+        assert manifest["transition_count"] == 0
+
+        await run.page.get_by_role("link", name="Directions").click()
+        await run.page.wait_for_url("**/help#directions")
+        assert await run.page.title() == (
+          "Help & policies | Booking Scheduler Benchmark"
+        )
+        await run.page.go_back()
+        await run.page.wait_for_url("**/confirmation")
+        assert await run.page.title() == expected_title
+        await book_another.click()
+        await run.page.wait_for_url("**/services")
+        assert await run.page.title() == (
+          "Select service | Booking Scheduler Benchmark"
+        )
+
+      candidates = _build_booking_candidates(
+        run_dir,
+        "page-title-not-descriptive",
+      )
+      assert len(candidates) == 1
+      candidate = candidates[0]
+      page = candidate["evidence"]["primary"]["page"]
+      supporting = candidate["evidence"]["supporting"]
+
+      assert candidate["candidate_type"] == "page-title-not-descriptive"
+      assert candidate["selection_reason"] == [
+        "page_title_with_route_and_content_context"
+      ]
+      assert candidate["element_refs"] == []
+      assert candidate["state_id"] == "state_0000"
+      assert candidate["state_context"]["url"].endswith("/confirmation")
+      assert "benchmark_state_id" not in candidate["state_context"]
+      assert page["title"] == expected_title
+      assert page["document_lang"] == "en"
+      assert page["html_lang"] == "en"
+      assert supporting["route"] == "/confirmation"
+      assert [item["text"] for item in supporting["headings"]] == (
+        confirmation_headings
+      )
+      assert supporting["body_text_sample"] == expected_body_sample
+      assert supporting["buttons"] == [{
+        "tag": "button",
+        "type": "button",
+        "text": "Book another appointment",
+        "accessible_name": "Book another appointment",
+        "disabled": False,
+        "visible": True,
+      }]
+
+      _, matched_candidates = _score_booking_recovery(
+        run_dir,
+        config_id="booking-bs-sem-149",
+        score_run_id=f"bs-sem-149-{label}",
+        expected_recovered=expected_recovered,
+        expected_matched_entries=expected_recovered,
+      )
+      if expected_recovered:
+        assert matched_candidates[0]["candidate_id"] == candidate[
+          "candidate_id"
+        ]
+
+    assert page_html["clean"].replace(
+      clean_title,
+      seeded_title,
+    ) == page_html["seeded"]
+    assert route_html["clean"] == route_html["seeded"]
+    assert route_ax["clean"] == route_ax["seeded"]
+    assert body_text["clean"] == body_text["seeded"]
+    assert links["clean"] == links["seeded"]
+    assert screenshots["clean"] == screenshots["seeded"]
+
+    for sibling_profile in (
+      "booking-bs-sem-145",
+      "booking-bs-sem-148",
+      "booking-bs-sem-150",
+      "booking-bs-sem-156",
+      "booking-bs-sem-160",
+    ):
+      async with open_booking_run(
+        browser,
+        base_url=booking_spa.base_url,
+        profile=sibling_profile,
+        target_state="confirmation",
+      ) as sibling_run:
+        assert await sibling_run.page.title() == clean_title
+
+    async with open_booking_run(
+      browser,
+      base_url=booking_spa.base_url,
+      profile=BOOKING_CLEAN_PROFILE,
+      target_state="confirmation",
+    ) as clean_after_seeded:
+      assert await clean_after_seeded.page.title() == clean_title
+      assert await clean_after_seeded.page.locator("h1").inner_text() == (
+        "Booking confirmed"
+      )
+
+    contract_data = _read_json(BS_SEM_149_CONTRACT)
+    report = validate_case(
+      artifact_root / "clean",
+      artifact_root / "seeded",
+      contract_from_dict(contract_data),
+    )
+    assert report["overall_status"] == "PASS", report
+    assert report["capture_identity"] == {
+      "status": "NOT_APPLICABLE",
+      "reason": "application does not publish Task Manager acquisition metadata",
+    }
+    assert report["dom_isolation_result"]["status"] == "PASS"
+    assert report["ax_isolation_result"]["status"] == "PASS"
+    assert report["unexpected_differences"] == []
+
+    expected_cases = load_expected_case_ids(BS_SEM_149_COHORT)
+    batch = validate_manifest(BS_SEM_149_MANIFEST, tmp_path, expected_cases)
+    assert batch["case_count"] == 1
+    assert batch["cases"] == {"bs-sem-149": "PASS"}
+    assert validate_case(
+      artifact_root / "clean",
+      artifact_root / "clean",
+      contract_from_dict(contract_data),
+    )["overall_status"] == "FAIL"
+
+  _run_async(booking_browser, verify())
+
+
+def test_bs_sem_150_help_page_uses_schedule_title_only(
+  booking_spa,
+  booking_browser,
+  tmp_path,
+):
+  async def verify():
+    _, browser = booking_browser
+    artifact_root = tmp_path / "bs-sem-150"
+    clean_title = "Help & policies | Booking Scheduler Benchmark"
+    seeded_title = "Schedule appointment | Booking Scheduler Benchmark"
+    help_headings = [
+      "Help & policies",
+      "Clinic information",
+      "Cancellation policy",
+      "Rescheduling",
+      "Preparing for your appointment",
+      "Contact",
+      "Directions",
+    ]
+    expected_body_sample = (
+      "AccessGraph local SPA benchmark Booking Scheduler Help & policies "
+      "Help & policies Find clinic details, appointment policies, preparation "
+      "guidance, and directions. Clinic information Clinic Harbor Point "
+      "Clinic Location 24 Cedar Lane, Northbridge Cancellation policy Contact "
+      "the clinic at least 24 hours before your appointment if you need to "
+      "cancel. Late cancellations may require a new booking. Rescheduling "
+      "Contact the clinic before your appointment. Staff will help you choose "
+      "another available dat"
+    )
+    cases = (
+      ("clean", BOOKING_CLEAN_PROFILE, clean_title, 0),
+      ("seeded", "booking-bs-sem-150", seeded_title, 1),
+    )
+    page_html = {}
+    route_html = {}
+    route_ax = {}
+    body_text = {}
+    links = {}
+    screenshots = {}
+
+    for label, profile, expected_title, expected_recovered in cases:
+      run_dir = artifact_root / label
+      async with open_booking_run(
+        browser,
+        base_url=booking_spa.base_url,
+        profile=profile,
+        target_state="help",
+      ) as run:
+        route = run.page.locator('[data-testid="route-help"]')
+        help_content = run.page.locator('[data-testid="help-content"]')
+        title = run.page.locator('title[data-testid="document-title"]')
+
+        assert urlsplit(run.page.url).path == "/help"
+        assert await run.page.title() == expected_title
+        assert await title.count() == 1
+        assert await title.text_content() == expected_title
+        assert await route.locator("h1").inner_text() == "Help & policies"
+        assert await run.page.locator("h1, h2").all_inner_texts() == (
+          help_headings
+        )
+        assert await help_content.locator("h2").all_inner_texts() == (
+          help_headings[1:]
+        )
+        assert await help_content.locator(
+          '[data-testid="help-provider-name"]'
+        ).inner_text() == "Harbor Point Clinic"
+        assert await help_content.locator(
+          '[data-testid="help-provider-location"]'
+        ).inner_text() == "24 Cedar Lane, Northbridge"
+        assert "Contact the clinic at least 24 hours" in (
+          await help_content.inner_text()
+        )
+        assert "Arrive 10 minutes early" in await help_content.inner_text()
+        assert "Use the Cedar Lane entrance" in await help_content.inner_text()
+        assert await run.page.locator(
+          '[data-testid="schedule-date-input"]'
+        ).count() == 0
+        assert await run.page.locator(
+          '[data-testid^="slot-button-"]'
+        ).count() == 0
+
+        normalized_body = " ".join(
+          (await run.page.locator("body").inner_text()).split()
+        )
+        assert normalized_body[:500] == expected_body_sample
+
+        page_html[label] = await run.page.content()
+        route_html[label] = await route.evaluate("element => element.outerHTML")
+        route_ax[label] = await route.aria_snapshot()
+        body_text[label] = normalized_body
+        links[label] = await route.locator("a").evaluate_all(
+          "elements => elements.map(element => ({text: element.textContent, href: element.getAttribute('href')}))"
+        )
+
+        recorder = FocusedRunRecorder(
+          run_dir=run_dir,
+          app_name="booking-scheduler",
+          benchmark_name=f"booking-bs-sem-150-{label}",
+          source_script="tests/test_booking_accessgraph_integration.py",
+        )
+        record = await recorder.capture_page_state(
+          run.page,
+          FocusedStateSpec(
+            benchmark_state_id="",
+            focused_state_name="help-document-title",
+            action_path=["directly open Help and policies"],
+            key_validated_selectors=[
+              'title[data-testid="document-title"]',
+              '[data-testid="route-help"]',
+              '[data-testid="help-content"]',
+              "section#cancellation > h2",
+              "section#preparation > h2",
+              "section#contact > h2",
+              "section#directions > h2",
+            ],
+          ),
+        )
+        manifest = recorder.write_run_artifacts()
+        screenshots[label] = (
+          run_dir / "states/state_0000/screenshot.png"
+        ).read_bytes()
+
+        assert record.state_id == "state_0000"
+        assert record.route == "/help"
+        assert record.benchmark_state_id == ""
+        assert manifest["state_count"] == 1
+        assert manifest["transition_count"] == 0
+
+        origin = await run.page.evaluate("window.location.origin")
+        await run.page.goto(f"{origin}/services", wait_until="domcontentloaded")
+        assert urlsplit(run.page.url).path == "/services"
+        assert await run.page.title() == (
+          "Select service | Booking Scheduler Benchmark"
+        )
+        await run.page.locator(
+          '[data-testid="service-radio-svc-consultation"]'
+        ).check()
+        await run.page.locator(
+          '[data-testid="continue-to-schedule"]'
+        ).click()
+        await run.page.wait_for_url("**/schedule")
+        assert await run.page.title() == (
+          "Schedule appointment | Booking Scheduler Benchmark"
+        )
+        assert await run.page.locator("h1").inner_text() == (
+          "Schedule appointment"
+        )
+        assert await run.page.locator(
+          '[data-testid="schedule-date-input"]'
+        ).count() == 1
+        await run.page.get_by_role(
+          "link",
+          name="Help & policies",
+          exact=True,
+        ).click()
+        await run.page.wait_for_url("**/help")
+        assert await run.page.title() == expected_title
+        assert await run.page.locator("h1").inner_text() == "Help & policies"
+
+      candidates = _build_booking_candidates(
+        run_dir,
+        "page-title-not-descriptive",
+      )
+      assert len(candidates) == 1
+      candidate = candidates[0]
+      page = candidate["evidence"]["primary"]["page"]
+      supporting = candidate["evidence"]["supporting"]
+
+      assert candidate["candidate_type"] == "page-title-not-descriptive"
+      assert candidate["selection_reason"] == [
+        "page_title_with_route_and_content_context"
+      ]
+      assert candidate["element_refs"] == []
+      assert candidate["state_id"] == "state_0000"
+      assert candidate["state_context"]["url"].endswith("/help")
+      assert page["title"] == expected_title
+      assert page["document_lang"] == "en"
+      assert page["html_lang"] == "en"
+      assert supporting["route"] == "/help"
+      assert [item["text"] for item in supporting["headings"]] == (
+        help_headings
+      )
+      assert supporting["body_text_sample"] == expected_body_sample
+
+      _, matched_candidates = _score_booking_recovery(
+        run_dir,
+        config_id="booking-bs-sem-150",
+        score_run_id=f"bs-sem-150-{label}",
+        expected_recovered=expected_recovered,
+        expected_matched_entries=expected_recovered,
+      )
+      if expected_recovered:
+        assert matched_candidates[0]["candidate_id"] == candidate[
+          "candidate_id"
+        ]
+
+    assert page_html["clean"].replace(
+      "Help &amp; policies | Booking Scheduler Benchmark",
+      seeded_title,
+    ) == page_html["seeded"]
+    assert route_html["clean"] == route_html["seeded"]
+    assert route_ax["clean"] == route_ax["seeded"]
+    assert body_text["clean"] == body_text["seeded"]
+    assert links["clean"] == links["seeded"]
+    assert screenshots["clean"] == screenshots["seeded"]
+
+    for sibling_profile in (
+      "booking-bs-sem-134",
+      "booking-bs-sem-155",
+      "booking-bs-sem-157",
+      "booking-bs-sem-158",
+      "booking-bs-sem-159",
+    ):
+      async with open_booking_run(
+        browser,
+        base_url=booking_spa.base_url,
+        profile=sibling_profile,
+        target_state="help",
+      ) as sibling_run:
+        assert await sibling_run.page.title() == clean_title
+
+    async with open_booking_run(
+      browser,
+      base_url=booking_spa.base_url,
+      profile=BOOKING_CLEAN_PROFILE,
+      target_state="help",
+    ) as clean_after_seeded:
+      assert await clean_after_seeded.page.title() == clean_title
+      assert await clean_after_seeded.page.locator("h1").inner_text() == (
+        "Help & policies"
+      )
+
+    contract_data = _read_json(BS_SEM_150_CONTRACT)
+    report = validate_case(
+      artifact_root / "clean",
+      artifact_root / "seeded",
+      contract_from_dict(contract_data),
+    )
+    assert report["overall_status"] == "PASS", report
+    assert report["capture_identity"] == {
+      "status": "NOT_APPLICABLE",
+      "reason": "application does not publish Task Manager acquisition metadata",
+    }
+    assert report["dom_isolation_result"]["status"] == "PASS"
+    assert report["ax_isolation_result"]["status"] == "PASS"
+    assert report["unexpected_differences"] == []
+
+    expected_cases = load_expected_case_ids(BS_SEM_150_COHORT)
+    batch = validate_manifest(BS_SEM_150_MANIFEST, tmp_path, expected_cases)
+    assert batch["case_count"] == 1
+    assert batch["cases"] == {"bs-sem-150": "PASS"}
+    assert validate_case(
+      artifact_root / "clean",
+      artifact_root / "clean",
+      contract_from_dict(contract_data),
+    )["overall_status"] == "FAIL"
 
   _run_async(booking_browser, verify())
 

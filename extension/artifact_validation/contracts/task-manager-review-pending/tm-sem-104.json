@@ -1,0 +1,64 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "tm-sem-104",
+  "application": "task-manager",
+  "profile": "task-manager-tm-sem-104",
+  "effects": [
+    {
+      "seed_id": "tm-sem-104",
+      "subject_id": "taskManager.editDialog.heading",
+      "property": "textContent",
+      "value": "Create task"
+    }
+  ],
+  "mutation_targets": [
+    "edit-task-dialog-title"
+  ],
+  "states": [
+    {
+      "label": "edit-review-consent-wording-dialog",
+      "clean_state": "state_0000",
+      "seeded_state": "state_0000",
+      "expected_route": "/tasks",
+      "expected_canonical_state": "TM-S7",
+      "dom_differences": [
+        {
+          "path": "testid:edit-task-dialog-title>#text[0]",
+          "kind": "text",
+          "field": "value",
+          "clean": "Edit Review consent wording",
+          "seeded": "Create task"
+        }
+      ],
+      "ax_replacements": [
+        {
+          "clean": "- dialog \"Edit Review consent wording\":",
+          "seeded": "- dialog \"Create task\":"
+        },
+        {
+          "clean": "  - heading \"Edit Review consent wording\" [level=2]",
+          "seeded": "  - heading \"Create task\" [level=2]"
+        }
+      ]
+    }
+  ],
+  "transition": null,
+  "draft_review": {
+    "status": "review-pending",
+    "derived_from": {
+      "authoritative_profile": "task-manager-tm-sem-104",
+      "clean_run": "tm-sem-104/clean",
+      "clean_state": "state_0000"
+    },
+    "seeded_artifact_consulted": true,
+    "ax_review_required": true,
+    "unsupported_effects": [],
+    "expected_changes_derived_before_seeded_comparison": false,
+    "unresolved_expectations": [],
+    "manual_decisions": [
+      "The migrated design preserves the historical tm-sem-104 Edit-heading mutation while replacing its component-level branch with the generic subject/effect model.",
+      "The seeded capture was consulted to verify exact DOM field and AX indentation syntax, so this draft does not claim clean-first provenance.",
+      "The dialog accessible-name replacement is the direct aria-labelledby consequence of the single heading textContent effect; description, fields, values, controls, and behavior remain invariants."
+    ]
+  }
+}

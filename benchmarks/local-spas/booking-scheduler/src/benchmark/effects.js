@@ -188,6 +188,57 @@ export const BOOKING_EFFECTS = Object.freeze([
     value: "Booking progress",
   }),
   Object.freeze({
+    seedId: BOOKING_BENCHMARK_SEEDS.progressNavigationAccessibleNameHelpPolicies,
+    subjectId: BOOKING_SUBJECTS.progress.navigation.id,
+    property: "accessibleName",
+    value: "Help & policies",
+  }),
+  Object.freeze({
+    seedId:
+      BOOKING_BENCHMARK_SEEDS.serviceSelectionAccessibleNameCurrentBookingSummary,
+    subjectId: BOOKING_SUBJECTS.services.region.id,
+    property: "accessibleName",
+    value: "Current booking summary",
+  }),
+  Object.freeze({
+    seedId: BOOKING_BENCHMARK_SEEDS.reviewSummaryAccessibleNameCustomerDetails,
+    subjectId: BOOKING_SUBJECTS.review.summaryAside.id,
+    property: "accessibleName",
+    value: "Customer details",
+  }),
+  Object.freeze({
+    seedId:
+      BOOKING_BENCHMARK_SEEDS
+        .confirmationProviderAccessibleNameCustomerContactDetails,
+    subjectId: BOOKING_SUBJECTS.confirmation.provider.id,
+    property: "accessibleName",
+    value: "Customer contact details",
+  }),
+  Object.freeze({
+    seedId: BOOKING_BENCHMARK_SEEDS.detailsDocumentTitleHelpPolicies,
+    subjectId: BOOKING_SUBJECTS.page.details.id,
+    property: "documentTitle",
+    value: "Help & policies | Booking Scheduler Benchmark",
+  }),
+  Object.freeze({
+    seedId: BOOKING_BENCHMARK_SEEDS.reviewDocumentTitleBookingConfirmed,
+    subjectId: BOOKING_SUBJECTS.page.review.id,
+    property: "documentTitle",
+    value: "Booking confirmed | Booking Scheduler Benchmark",
+  }),
+  Object.freeze({
+    seedId: BOOKING_BENCHMARK_SEEDS.confirmationDocumentTitleConfirmBooking,
+    subjectId: BOOKING_SUBJECTS.page.confirmation.id,
+    property: "documentTitle",
+    value: "Confirm booking | Booking Scheduler Benchmark",
+  }),
+  Object.freeze({
+    seedId: BOOKING_BENCHMARK_SEEDS.helpDocumentTitleScheduleAppointment,
+    subjectId: BOOKING_SUBJECTS.page.help.id,
+    property: "documentTitle",
+    value: "Schedule appointment | Booking Scheduler Benchmark",
+  }),
+  Object.freeze({
     seedId: BOOKING_BENCHMARK_SEEDS.emailAutocompleteUsername,
     subjectId: BOOKING_SUBJECTS.details.email.id,
     property: "autocomplete",

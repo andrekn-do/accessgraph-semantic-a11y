@@ -36,6 +36,14 @@ export const BOOKING_BS_SEM_138_PROFILE = "booking-bs-sem-138";
 export const BOOKING_BS_SEM_139_PROFILE = "booking-bs-sem-139";
 export const BOOKING_BS_SEM_140_PROFILE = "booking-bs-sem-140";
 export const BOOKING_BS_SEM_141_PROFILE = "booking-bs-sem-141";
+export const BOOKING_BS_SEM_142_PROFILE = "booking-bs-sem-142";
+export const BOOKING_BS_SEM_143_PROFILE = "booking-bs-sem-143";
+export const BOOKING_BS_SEM_144_PROFILE = "booking-bs-sem-144";
+export const BOOKING_BS_SEM_145_PROFILE = "booking-bs-sem-145";
+export const BOOKING_BS_SEM_147_PROFILE = "booking-bs-sem-147";
+export const BOOKING_BS_SEM_148_PROFILE = "booking-bs-sem-148";
+export const BOOKING_BS_SEM_149_PROFILE = "booking-bs-sem-149";
+export const BOOKING_BS_SEM_150_PROFILE = "booking-bs-sem-150";
 export const BOOKING_BS_SEM_151_PROFILE = "booking-bs-sem-151";
 export const BOOKING_BS_SEM_152_PROFILE = "booking-bs-sem-152";
 export const BOOKING_BS_SEM_153_PROFILE = "booking-bs-sem-153";
@@ -140,6 +148,31 @@ export const BOOKING_PROFILES = Object.freeze({
   ]),
   [BOOKING_BS_SEM_141_PROFILE]: Object.freeze([
     BOOKING_BENCHMARK_SEEDS.generalNavigationAccessibleNameBookingProgress,
+  ]),
+  [BOOKING_BS_SEM_142_PROFILE]: Object.freeze([
+    BOOKING_BENCHMARK_SEEDS.progressNavigationAccessibleNameHelpPolicies,
+  ]),
+  [BOOKING_BS_SEM_143_PROFILE]: Object.freeze([
+    BOOKING_BENCHMARK_SEEDS.serviceSelectionAccessibleNameCurrentBookingSummary,
+  ]),
+  [BOOKING_BS_SEM_144_PROFILE]: Object.freeze([
+    BOOKING_BENCHMARK_SEEDS.reviewSummaryAccessibleNameCustomerDetails,
+  ]),
+  [BOOKING_BS_SEM_145_PROFILE]: Object.freeze([
+    BOOKING_BENCHMARK_SEEDS
+      .confirmationProviderAccessibleNameCustomerContactDetails,
+  ]),
+  [BOOKING_BS_SEM_147_PROFILE]: Object.freeze([
+    BOOKING_BENCHMARK_SEEDS.detailsDocumentTitleHelpPolicies,
+  ]),
+  [BOOKING_BS_SEM_148_PROFILE]: Object.freeze([
+    BOOKING_BENCHMARK_SEEDS.reviewDocumentTitleBookingConfirmed,
+  ]),
+  [BOOKING_BS_SEM_149_PROFILE]: Object.freeze([
+    BOOKING_BENCHMARK_SEEDS.confirmationDocumentTitleConfirmBooking,
+  ]),
+  [BOOKING_BS_SEM_150_PROFILE]: Object.freeze([
+    BOOKING_BENCHMARK_SEEDS.helpDocumentTitleScheduleAppointment,
   ]),
   [BOOKING_BS_SEM_151_PROFILE]: Object.freeze([
     BOOKING_BENCHMARK_SEEDS.emailAutocompleteUsername,
