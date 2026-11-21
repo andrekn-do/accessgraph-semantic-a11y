@@ -27,6 +27,7 @@ SEEDS_MODULE = APP_DIR / "src" / "benchmark" / "seeds.js"
 PHASE_B_ADAPTED_IMPORTED_FILES = {
   "src/App.jsx",
   "src/components/TaskDialog.jsx",
+  "src/components/FilterNav.jsx",
   "src/components/TaskItem.jsx",
   "src/components/TaskList.jsx",
   "src/utils/semanticVariants.js",
@@ -106,6 +107,8 @@ def test_historical_resolver_and_phase_a_clean_contract() -> None:
   independent_113 = _resolve_profile("task-manager-tm-sem-113")
   independent_005 = _resolve_profile("task-manager-tm-sem-005")
   independent_104 = _resolve_profile("task-manager-tm-sem-104")
+  independent_110 = _resolve_profile("task-manager-tm-sem-110")
+  independent_111 = _resolve_profile("task-manager-tm-sem-111")
   evaluation = _resolve_profile("task-manager-evaluation-v1")
 
   assert len(clean["profiles"]) == 9
@@ -122,12 +125,16 @@ def test_historical_resolver_and_phase_a_clean_contract() -> None:
   assert independent_113["seeds"] == ["tm-sem-113"]
   assert independent_005["seeds"] == ["tm-sem-005"]
   assert independent_104["seeds"] == ["tm-sem-104"]
+  assert independent_110["seeds"] == ["tm-sem-110"]
+  assert independent_111["seeds"] == ["tm-sem-111"]
   assert len(evaluation["seeds"]) == 9
   assert "tm-sem-101-create-dialog-save-name-delete" in evaluation["seeds"]
   for result in (
     clean, unknown, independent_101, independent_102, independent_010,
     independent_107, independent_109, independent_103, independent_112,
     independent_014, independent_113, independent_005, independent_104,
+    independent_110,
+    independent_111,
     evaluation,
   ):
     assert result["samePublication"] is True
@@ -233,11 +240,11 @@ def test_development_tracker_inventory_includes_task_manager_cases() -> None:
   ):
     with tracker.open(encoding="utf-8-sig", newline="") as handle:
       rows.extend(csv.DictReader(handle))
-  assert len(rows) == 321
-  assert sum(row["status"] == "implemented" for row in rows) == 292
+  assert len(rows) == 323
+  assert sum(row["status"] == "implemented" for row in rows) == 294
   task_rows = [row for row in rows if row["app"] == "task-manager"]
   assert [row["case_id"] for row in task_rows] == [
     "tm-sem-101", "tm-sem-102", "tm-sem-010", "tm-sem-107", "tm-sem-109",
     "tm-sem-103", "tm-sem-112", "tm-sem-014", "tm-sem-113", "tm-sem-005",
-    "tm-sem-104",
+    "tm-sem-104", "tm-sem-110", "tm-sem-111",
   ]

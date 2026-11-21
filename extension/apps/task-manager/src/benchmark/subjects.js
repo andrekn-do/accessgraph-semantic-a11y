@@ -42,6 +42,11 @@ export const TASK_MANAGER_SUBJECTS = Object.freeze({
       "edit-task-dialog-title",
       "Heading in the existing-task Edit dialog.",
     ),
+    titleFieldLabel: subject(
+      "taskManager.editDialog.titleFieldLabel",
+      "edit-task-dialog-title-label",
+      "Label for the existing task title field in the Edit dialog.",
+    ),
   }),
   filters: Object.freeze({
     navigation: subject(
@@ -53,6 +58,12 @@ export const TASK_MANAGER_SUBJECTS = Object.freeze({
       "taskManager.filters.activeLink",
       "filter-active",
       "Navigation link for the Active tasks view.",
+    ),
+    currentPageIndicator: subject(
+      "taskManager.filters.currentPageIndicator",
+      "filter-nav",
+      "Current-page semantics for the task-filter navigation.",
+      ["filter-active", "filter-completed"],
     ),
   }),
   tasks: Object.freeze({
@@ -95,8 +106,10 @@ export const TASK_MANAGER_SUBJECT_LIST = Object.freeze([
   TASK_MANAGER_SUBJECTS.createDialog.saveButton,
   TASK_MANAGER_SUBJECTS.createDialog.titleError,
   TASK_MANAGER_SUBJECTS.editDialog.heading,
+  TASK_MANAGER_SUBJECTS.editDialog.titleFieldLabel,
   TASK_MANAGER_SUBJECTS.filters.navigation,
   TASK_MANAGER_SUBJECTS.filters.activeLink,
+  TASK_MANAGER_SUBJECTS.filters.currentPageIndicator,
   TASK_MANAGER_SUBJECTS.tasks.outlineSlidesCompletionCheckbox,
   TASK_MANAGER_SUBJECTS.tasks.activePanel,
   TASK_MANAGER_SUBJECTS.tasks.outlineSlidesPriorityIcon,

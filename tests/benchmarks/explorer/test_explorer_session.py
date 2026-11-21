@@ -379,6 +379,8 @@ def test_all_task_manager_cases_resolve_canonical_state_not_route_alone():
     "tm-sem-113": "all",
     "tm-sem-005": "completed-empty",
     "tm-sem-104": "edit-dialog",
+    "tm-sem-110": "active",
+    "tm-sem-111": "edit-dialog",
   }
 
   assert {

@@ -41,6 +41,14 @@ export function TaskDialog({
         cleanTitle,
       )
     : cleanTitle;
+  const titleFieldLabel = isEdit
+    ? getTaskManagerEffect(
+        resolvedEffects,
+        TASK_MANAGER_SUBJECTS.editDialog.titleFieldLabel.id,
+        "labelText",
+        "Task title",
+      )
+    : "Task title";
   const description = getDialogDescription(isEdit, task);
   const createSaveAriaLabel = isEdit
     ? undefined
@@ -164,7 +172,9 @@ export function TaskDialog({
             </p>
           ) : null}
           <label className="field" htmlFor={titleFieldId}>
-            <span>Task title</span>
+            <span data-testid={`${mode}-task-dialog-title-label`}>
+              {titleFieldLabel}
+            </span>
             <input
               ref={initialFocusRef}
               id={titleFieldId}

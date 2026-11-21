@@ -203,6 +203,34 @@ provenance alias resolved through the generic effect model. This is active
 roadmap proposal B. The separate future Edit-field label proposal remains
 unimplemented.
 
+`tm-sem-110` adds the source-grounded wrong-current-page proposal from the
+active 300-case roadmap to the supported production `aria-state-mismatch`
+family.
+
+- Subject: `taskManager.filters.currentPageIndicator`
+- Effect: `ariaCurrentFilterId = "completed"`
+- Canonical evidence: `TM-S1` at `/tasks/active`
+- Clean: Active has `aria-current="page"`; Completed is not current
+- Seeded: Completed has `aria-current="page"`; Active is not current
+- Invariants: the Active route, heading, task records, link destinations,
+  navigation behavior, and route-driven visible Active styling
+- Graph context: not required; structured current-item and peer-link evidence,
+  Active-page content, route, and canonical state establish the contradiction
+
+`tm-sem-111` adds the source-grounded inspection-field proposal to the
+supported production `form-label-mismatch` family.
+
+- Subject: `taskManager.editDialog.titleFieldLabel`
+- Effect: `labelText = "New task title"`
+- Canonical evidence: `TM-S7` at `/tasks`
+- Clean: the populated read-only existing-task field is labelled `Task title`
+- Seeded: only its label and derived accessible name become `New task title`
+- Invariants: selected task, field value, read-only state, Edit heading and
+  description, Cancel, disabled Save, route, and behavior
+- Graph context: not required; exact control identity, native label
+  association, read-only filled state, selected-task form context, route, and
+  canonical state establish the contradiction
+
 ## Compatibility And Isolation
 
 The current benchmark modules define subjects, effects, seeds, and profiles.
@@ -328,17 +356,35 @@ level, selected-task description, scoped title and Priority controls, Cancel
 and Save actions, current All navigation, route, and canonical state. The
 genuine Create dialog is a required rejected counterfactual.
 
+The `tm-sem-110` contract compares clean and seeded `TM-S1` Active-filter
+states. It permits only the mutually exclusive `aria-current="page"` transfer
+from `filter-active` to `filter-completed`. The route-derived Active class,
+link destinations, heading, tasks, navigation behavior, and screenshot remain
+unchanged. The current Playwright ARIA snapshot serialization does not include
+`aria-current`; structured DOM and neutral aria-state evidence retain the
+current-page declaration for independent review.
+
+The `tm-sem-111` contract compares clean and seeded `TM-S7` Edit-dialog states.
+It permits only the title label text change from `Task title` to
+`New task title` and the directly derived textbox accessible-name replacement.
+The existing-task value, read-only state, dialog description, controls, task
+count, and behavior remain invariants. Production evidence enforces a filled
+read-only field and selected-task context; browser checks separately enforce
+the literal value and disabled Save state because those facts are not present
+in the form-label candidate payload.
+
 Each Task Manager contract has its own manifest and cohort. The established
 Course/Finance current-policy cohort remains 121 cases.
 
 ## Migration Boundary
 
-The combined development tracker now contains 321 designs and 292 implemented
-cases. The reviewed Phase C adapter exposes all eleven Task Manager development
+The combined development tracker now contains 323 designs and 294 implemented
+cases. The reviewed Phase C adapter exposes all thirteen Task Manager development
 profiles in the five-application Explorer catalogue.
 
 The nine taxonomy-compatible historical Task Manager migrations remain intact.
-`tm-sem-112` and `tm-sem-113` are additional development cases, while
+`tm-sem-112`, `tm-sem-113`, `tm-sem-110`, and `tm-sem-111` are additional
+development cases, while
 `tm-sem-014`, `tm-sem-005`, and `tm-sem-104` reuse historical seeds through the
 generic effect model. Other historical cases remain outside this migration
 boundary.

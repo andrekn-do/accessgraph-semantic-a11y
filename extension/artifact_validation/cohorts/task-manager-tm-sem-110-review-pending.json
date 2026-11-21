@@ -1,0 +1,5 @@
+{
+  "schema_version": "artifact-isolation-cohort-v1",
+  "description": "Review-pending Task Manager tm-sem-110 artifact-isolation contract.",
+  "case_ids": ["tm-sem-110"]
+}

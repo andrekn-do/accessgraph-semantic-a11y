@@ -551,6 +551,11 @@ export default function App() {
           "accessibleName",
         ),
       );
+  const ariaCurrentFilterId = getTaskManagerEffect(
+    resolvedBenchmarkEffects,
+    TASK_MANAGER_SUBJECTS.filters.currentPageIndicator.id,
+    "ariaCurrentFilterId",
+  );
   const outlineSlidesPriorityIconAlt = getTaskManagerEffect(
     resolvedBenchmarkEffects,
     TASK_MANAGER_SUBJECTS.tasks.outlineSlidesPriorityIcon.id,
@@ -756,6 +761,7 @@ export default function App() {
 
       <FilterNav
         ariaLabel={filterNavAriaLabel}
+        ariaCurrentFilterId={ariaCurrentFilterId}
         ariaLabelsByFilterId={filterLinkAriaLabels}
         labelsByFilterId={
           usesSpanishCompletedEmptyState

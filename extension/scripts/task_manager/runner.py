@@ -49,6 +49,10 @@ TASK_MANAGER_TM_SEM_005_PROFILE = "task-manager-tm-sem-005"
 TASK_MANAGER_TM_SEM_005_SEED = "tm-sem-005"
 TASK_MANAGER_TM_SEM_104_PROFILE = "task-manager-tm-sem-104"
 TASK_MANAGER_TM_SEM_104_SEED = "tm-sem-104"
+TASK_MANAGER_TM_SEM_110_PROFILE = "task-manager-tm-sem-110"
+TASK_MANAGER_TM_SEM_110_SEED = "tm-sem-110"
+TASK_MANAGER_TM_SEM_111_PROFILE = "task-manager-tm-sem-111"
+TASK_MANAGER_TM_SEM_111_SEED = "tm-sem-111"
 TASK_MANAGER_DEVELOPMENT_PROFILES = {
   TASK_MANAGER_TM_SEM_101_PROFILE: (TASK_MANAGER_TM_SEM_101_SEED,),
   TASK_MANAGER_TM_SEM_102_PROFILE: (TASK_MANAGER_TM_SEM_102_SEED,),
@@ -61,6 +65,8 @@ TASK_MANAGER_DEVELOPMENT_PROFILES = {
   TASK_MANAGER_TM_SEM_113_PROFILE: (TASK_MANAGER_TM_SEM_113_SEED,),
   TASK_MANAGER_TM_SEM_005_PROFILE: (TASK_MANAGER_TM_SEM_005_SEED,),
   TASK_MANAGER_TM_SEM_104_PROFILE: (TASK_MANAGER_TM_SEM_104_SEED,),
+  TASK_MANAGER_TM_SEM_110_PROFILE: (TASK_MANAGER_TM_SEM_110_SEED,),
+  TASK_MANAGER_TM_SEM_111_PROFILE: (TASK_MANAGER_TM_SEM_111_SEED,),
 }
 ACTION_TIMEOUT_MS = 10_000
 VIEWPORT = {"width": 1280, "height": 900}
@@ -473,6 +479,34 @@ async def _assert_launch_contract(
       )
   elif await named_panels.count():
     raise AssertionError("Clean Task Manager panel unexpectedly has a seeded aria-label")
+  expected_current_test_id = (
+    "filter-completed"
+    if TASK_MANAGER_TM_SEM_110_SEED in expected_seed_ids
+    else {
+      "/tasks": "filter-all",
+      "/tasks/active": "filter-active",
+      "/tasks/completed": "filter-completed",
+    }.get(urlsplit(page.url).path)
+  )
+  if expected_current_test_id:
+    current_links = page.locator('[data-testid^="filter-"][aria-current="page"]')
+    if await current_links.count() != 1 or await current_links.first.get_attribute(
+      "data-testid"
+    ) != expected_current_test_id:
+      raise AssertionError(
+        "Task Manager filter navigation must expose exactly the expected current page"
+      )
+  edit_title_label = page.locator('[data-testid="edit-task-dialog-title-label"]')
+  if await edit_title_label.count():
+    expected_label = (
+      "New task title"
+      if TASK_MANAGER_TM_SEM_111_SEED in expected_seed_ids
+      else "Task title"
+    )
+    if (await edit_title_label.inner_text()).strip() != expected_label:
+      raise AssertionError(
+        f"Task Manager Edit title label must be {expected_label!r} in this profile"
+      )
   return active_seed_ids
 
 

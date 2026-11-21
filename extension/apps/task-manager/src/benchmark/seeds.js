@@ -10,6 +10,8 @@ export const TASK_MANAGER_BENCHMARK_SEEDS = Object.freeze({
   outlineSlidesCompletionCheckboxNameDelete: "tm-sem-113",
   completedEmptyHeadingActive: "tm-sem-005",
   editDialogHeadingCreate: "tm-sem-104",
+  activeViewCurrentPageCompleted: "tm-sem-110",
+  editDialogTitleLabelNew: "tm-sem-111",
 });
 
 export const TASK_MANAGER_BENCHMARK_SEED_IDS = Object.freeze(

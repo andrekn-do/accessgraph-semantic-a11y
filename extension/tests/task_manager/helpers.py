@@ -17,6 +17,8 @@ from extension.scripts.task_manager.runner import (
   TASK_MANAGER_TM_SEM_113_PROFILE,
   TASK_MANAGER_TM_SEM_005_PROFILE,
   TASK_MANAGER_TM_SEM_104_PROFILE,
+  TASK_MANAGER_TM_SEM_110_PROFILE,
+  TASK_MANAGER_TM_SEM_111_PROFILE,
   capture_task_manager_state,
   capture_task_manager_transition,
   open_task_manager_run,
@@ -40,6 +42,8 @@ PROFILE_014 = TASK_MANAGER_TM_SEM_014_PROFILE
 PROFILE_113 = TASK_MANAGER_TM_SEM_113_PROFILE
 PROFILE_005 = TASK_MANAGER_TM_SEM_005_PROFILE
 PROFILE_104 = TASK_MANAGER_TM_SEM_104_PROFILE
+PROFILE_110 = TASK_MANAGER_TM_SEM_110_PROFILE
+PROFILE_111 = TASK_MANAGER_TM_SEM_111_PROFILE
 PROFILE = PROFILE_101
 
 
@@ -142,6 +146,8 @@ def build_candidates(
     "tm-sem-113",
     "tm-sem-005",
     "tm-sem-104",
+    "tm-sem-110",
+    "tm-sem-111",
   ):
     assert case_id not in serialized
     assert f"task-manager-{case_id}" not in serialized

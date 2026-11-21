@@ -76,6 +76,18 @@ export const TASK_MANAGER_EFFECTS = Object.freeze([
     property: "accessibleName",
     value: "Delete Prepare slide outline",
   }),
+  Object.freeze({
+    seedId: TASK_MANAGER_BENCHMARK_SEEDS.activeViewCurrentPageCompleted,
+    subjectId: TASK_MANAGER_SUBJECTS.filters.currentPageIndicator.id,
+    property: "ariaCurrentFilterId",
+    value: "completed",
+  }),
+  Object.freeze({
+    seedId: TASK_MANAGER_BENCHMARK_SEEDS.editDialogTitleLabelNew,
+    subjectId: TASK_MANAGER_SUBJECTS.editDialog.titleFieldLabel.id,
+    property: "labelText",
+    value: "New task title",
+  }),
 ]);
 
 export function resolveTaskManagerEffects(
