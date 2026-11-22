@@ -27,9 +27,9 @@ Portal, and Task Manager. Together they contain:
 | Checkout | 108 | 2 | 3 | 2 | 115 |
 | Booking Scheduler | 50 | 1 | 0 | 0 | 51 |
 | Course Portal | 68 | 8 | 0 | 0 | 76 |
-| Finance Portal | 55 | 13 | 0 | 0 | 68 |
+| Finance Portal | 56 | 13 | 0 | 0 | 69 |
 | Task Manager | 17 | 0 | 0 | 0 | 17 |
-| **Current development corpus** | **298** | **24** | **3** | **2** | **327** |
+| **Current development corpus** | **299** | **24** | **3** | **2** | **328** |
 
 Planned, blocked, and rejected rows are designs, not executable cases. Two
 legacy Checkout pilot variants remain runnable fixtures outside the tracker and
@@ -77,7 +77,7 @@ Start the local catalogue from the repository root:
 python scripts\benchmarks\serve_benchmark_explorer.py
 ```
 
-The Explorer displays all 327 development-tracker designs and can launch 298
+The Explorer displays all 328 development-tracker designs and can launch 299
 implemented variants across Checkout, Booking Scheduler, Course Portal,
 Finance Portal, and Task Manager. Select **Seeded** or **Clean**, choose **Open Variant**, and use
 the displayed initial route, canonical state, and interaction path for manual
@@ -143,8 +143,8 @@ new output and basetemp directories when repeating the commands.
 ## Current Limitations
 
 - Explorer launching covers Checkout, Booking Scheduler, Course Portal,
-  Finance Portal, and Task Manager across the 327-design catalogue, including
-  298 implemented cases.
+  Finance Portal, and Task Manager across the 328-design catalogue, including
+  299 implemented cases.
 - Candidate generation is hypothesis generation, not violation confirmation.
 - Deterministic clean `0/1` and seeded `1/1` recovery validates benchmark plumbing, not LLM detection accuracy or general precision/recall.
 - Historical model smoke summaries do not include all original run artifacts and are not independently reproducible experiments.

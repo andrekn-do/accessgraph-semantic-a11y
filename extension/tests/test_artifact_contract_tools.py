@@ -482,11 +482,13 @@ def test_task_manager_extends_tracker_without_changing_current_policy_cohort() -
     applications=frozenset({"course-portal", "finance-portal"}),
   )
 
-  assert len(batch.load_expected_case_ids(tracker)) == 140
-  assert len(implemented_course_finance) == 123
+  assert len(batch.load_expected_case_ids(tracker)) == 141
+  assert len(implemented_course_finance) == 124
   assert len(accepted) == 121
   assert accepted < implemented_course_finance
-  assert implemented_course_finance - accepted == {"fp-sem-033", "fp-sem-065"}
+  assert implemented_course_finance - accepted == {
+    "fp-sem-033", "fp-sem-065", "fp-sem-069",
+  }
 
 
 def test_direct_draft_accepts_relative_clean_run_and_uses_clean_dom(
@@ -1061,7 +1063,7 @@ def test_expected_cohorts_are_independent_and_authoritative() -> None:
   for cohort in (approved, pilot, batch_a, batch_b, batch_c_group_1,
                  batch_c_group_2, batch_c_group_3, batch_c_group_4):
     assert cohort.isdisjoint(batch_c_group_5)
-  assert len(implemented_course_finance) == 123
+  assert len(implemented_course_finance) == 124
   completed = (approved | pilot | batch_a | batch_b | batch_c_group_1
                | batch_c_group_2 | batch_c_group_3 | batch_c_group_4_reviewed
                | batch_c_group_5_reviewed)
@@ -1073,7 +1075,7 @@ def test_expected_cohorts_are_independent_and_authoritative() -> None:
   assert completed <= accepted_policy
   assert accepted_policy < implemented_course_finance
   assert implemented_course_finance - accepted_policy == {
-    "fp-sem-033", "fp-sem-065",
+    "fp-sem-033", "fp-sem-065", "fp-sem-069",
   }
 
   remaining = json.loads((

@@ -10,6 +10,7 @@ export const FINANCE_BENCHMARK_SEEDS = Object.freeze({
   downloadStatementMenuCardActions: "fp-sem-011",
   yearlyViewShowsMonthlyChart: "fp-sem-012",
   spendingChartAltTravelLargest: "fp-sem-013",
+  spendingYearlyChartAltMonthlyPeriod: "fp-sem-069",
   branchMapAltMarktplatz: "fp-sem-014",
   failedStatusIconAltCompleted: "fp-sem-015",
   transferSentTitleFailed: "fp-sem-016",

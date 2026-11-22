@@ -48,7 +48,7 @@ export function AccountsPage({ benchmarkEffects, onNavigate }) {
   const spending = SPENDING_VIEWS[shownView];
   const spendingAlt = shownView === "monthly"
     ? effect(S.spendingChart, "alt", spending.alt)
-    : spending.alt;
+    : effect(S.spendingChart, "yearlyAlt", spending.alt);
   const progressValue = effect(S.savingsProgress, "ariaValueNow", 75);
   const freezeResult = effect(S.freezeCard, "activationResult", "frozen");
 

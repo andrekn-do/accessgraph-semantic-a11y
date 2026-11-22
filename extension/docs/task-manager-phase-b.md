@@ -479,7 +479,7 @@ Course/Finance current-policy cohort remains 121 cases.
 
 ## Migration Boundary
 
-The combined development tracker now contains 327 designs and 298 implemented
+The combined development tracker now contains 328 designs and 299 implemented
 cases. The reviewed Phase C adapter exposes all seventeen Task Manager development
 profiles in the five-application Explorer catalogue.
 

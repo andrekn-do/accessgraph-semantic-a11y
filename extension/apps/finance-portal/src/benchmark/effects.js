@@ -75,6 +75,12 @@ export const FINANCE_EFFECTS = Object.freeze([
     value: "Spending by category; Travel is the largest share at 40 percent.",
   }),
   Object.freeze({
+    seedId: FINANCE_BENCHMARK_SEEDS.spendingYearlyChartAltMonthlyPeriod,
+    subjectId: FINANCE_SUBJECTS.accounts.spendingChart.id,
+    property: "yearlyAlt",
+    value: "Spending by category this month; Groceries is the largest share at 35 percent.",
+  }),
+  Object.freeze({
     seedId: FINANCE_BENCHMARK_SEEDS.branchMapAltMarktplatz,
     subjectId: FINANCE_SUBJECTS.help.branchMap.id,
     property: "alt",

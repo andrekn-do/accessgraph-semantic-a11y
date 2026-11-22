@@ -281,6 +281,100 @@
         }
       ],
       "validation_approach": "Reach /accounts (open Accounts) for clean and finance-portal-fp-sem-054, build image-alt-not-descriptive candidates and require the target with the seeded evidence."
+    },
+    {
+      "variant_id": "fp-sem-069",
+      "candidate_type": "image-alt-not-descriptive",
+      "app": "finance-portal",
+      "profile": "finance-portal-fp-sem-069",
+      "workflow_state": "FP-S001 /accounts Accounts overview after choosing Yearly",
+      "baseline_behavior": "Choosing Yearly shows the yearly spending chart with caption 'This year', annual percentages, and alt 'Spending by category this year; Groceries is the largest share at 35 percent.'",
+      "seeded_behavior": "Keep the yearly image, annual percentages, caption and selected Yearly control unchanged, but the alt says 'Spending by category this month; Groceries is the largest share at 35 percent.'",
+      "expected_candidate": {
+        "candidate_type": "image-alt-not-descriptive",
+        "type": "image-alt-not-descriptive",
+        "selector_hint": "[data-testid=\"spending-chart-image\"]",
+        "alt": "Spending by category this month; Groceries is the largest share at 35 percent."
+      },
+      "risk_subjectivity": "low",
+      "expected_human_judgment": "violation",
+      "graph_context_needed": "not_required",
+      "expected_state": {
+        "benchmark_state_ids": [
+          "FP-S001"
+        ],
+        "routes": [
+          "/accounts"
+        ]
+      },
+      "mutation_targets": [
+        {
+          "subject": "finance.accounts.spendingChart",
+          "mutation_property": "yearlyAlt"
+        }
+      ],
+      "expected_evidence": {
+        "bucket": "images",
+        "primary_evidence_key": "image",
+        "selector_hint": "[data-testid=\"spending-chart-image\"]",
+        "attributes": {
+          "tag": "img",
+          "data_testid": "spending-chart-image",
+          "alt": "Spending by category this month; Groceries is the largest share at 35 percent.",
+          "accessible_name": "Spending by category this month; Groceries is the largest share at 35 percent."
+        },
+        "attribute_contains": {
+          "src": "/images/spending-year.svg"
+        },
+        "candidate_evidence": {
+          "primary": {
+            "image": {
+              "tag": "img",
+              "data_testid": "spending-chart-image",
+              "alt": "Spending by category this month; Groceries is the largest share at 35 percent.",
+              "accessible_name": "Spending by category this month; Groceries is the largest share at 35 percent.",
+              "text_alternative_present": true
+            }
+          },
+          "supporting": {
+            "image_alt_context_v1": {
+              "target_image": {
+                "data_testid": "spending-chart-image",
+                "alt": "Spending by category this month; Groceries is the largest share at 35 percent.",
+                "accessible_name": "Spending by category this month; Groceries is the largest share at 35 percent.",
+                "text_alternative_present": true,
+                "is_visible": true
+              },
+              "text_alternative_sources": {
+                "alt": "Spending by category this month; Groceries is the largest share at 35 percent.",
+                "accessible_name": "Spending by category this month; Groceries is the largest share at 35 percent.",
+                "present": true
+              },
+              "local_context": {
+                "nearby_text": "This year",
+                "parent_text": "This yearGroceries: 35 percentTransport: 20 percentTravel: 20 percentUtilities: 15 percentEating out: 10 percent",
+                "section_heading": "Spending by category"
+              },
+              "state_context": {
+                "route": "/accounts",
+                "benchmark_state": "FP-S001"
+              }
+            }
+          }
+        },
+        "context": {
+          "route": "/accounts",
+          "image": "/images/spending-year.svg",
+          "purpose_evidence": "The Yearly control is selected; the unchanged graphic, caption This year and 35/20/20/15/10 legend identify an annual view while the alt explicitly says this month."
+        }
+      },
+      "wcag_wai_basis": [
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/non-text-content",
+          "criterion": "1.1.1 Non-text Content"
+        }
+      ],
+      "validation_approach": "Reach /accounts, choose Yearly, capture FP-S001 for clean and finance-portal-fp-sem-069, build image-alt candidates, and require the exact yearly image, seeded alt, annual caption and legend context. Browser assertions separately enforce the selected Yearly control."
     }
   ]
 }
