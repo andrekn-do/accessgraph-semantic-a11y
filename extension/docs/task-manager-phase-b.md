@@ -265,6 +265,24 @@ profile `task-manager-tm-sem-006` in the supported
   contradiction. Browser checks separately prove the dialog is closed and the
   Completed filter remains current.
 
+`tm-sem-015` migrates historical seed
+`tm-sem-015-delete-dialog-confirm-label-save-changes` as development profile
+`task-manager-tm-sem-015` in the supported `button-label-mismatch` family.
+
+- Subject: `taskManager.deleteDialog.confirmButton`
+- Effect: `labelText = "Save changes"`
+- Canonical evidence: `TM-S11` at `/tasks/completed`, with the confirmation
+  transition captured to completed-empty `TM-S13`
+- Clean: the task-specific confirmation control is visibly and accessibly named
+  `Delete`
+- Seeded: visible text and the derived accessible name both say `Save changes`
+  while activation still deletes `Archive crawl notes`
+- Invariants: dialog heading and description, task identity, button type and
+  handler, Cancel, route, current navigation, styling, and deletion result
+- Graph context: required; production evidence enforces the exact button and
+  Delete-dialog heading plus the matched outgoing transition and completed-empty
+  result. Browser checks independently verify Cancel and live behavior.
+
 ## Compatibility And Isolation
 
 The current benchmark modules define subjects, effects, seeds, and profiles.
@@ -281,10 +299,13 @@ separate compatibility path.
 
 ## Registry And Artifact Evidence
 
-The Task Manager registry contains fifteen implemented variants. The
-button-label matcher requires the Task Manager application/profile, `/tasks`,
-`TM-S4`, the Create task dialog, the exact Save submit-control identity,
-visible `Save` text, and computed accessible name `Delete task`.
+The Task Manager registry contains seventeen implemented variants. For
+`tm-sem-101`, the button-label matcher requires `/tasks`, `TM-S4`, the Create
+task dialog, the exact Save submit-control identity, visible `Save` text, and
+computed accessible name `Delete task`. For `tm-sem-015`, it requires
+`/tasks/completed`, `TM-S11`, the exact confirmation-control identity, visible
+and computed `Save changes`, the task-specific Delete heading, and the matched
+transition to the completed-empty result.
 
 The link-text variant requires `/tasks/active`, `TM-S10-PRE`, the exact current
 Active filter link, visible `Active` text, computed accessible name
@@ -425,18 +446,47 @@ No completed tasks headings, completed-section landmark, and empty-state text.
 The legitimate Delete dialog, a non-empty Completed view, and incomplete or
 contradictory page context are required rejected counterfactuals.
 
+The `tm-sem-114` contract compares clean and seeded `TM-S6` create-success
+states reached through the same task-creation transition. It permits only:
+
+- `role`: absent to `search` on the existing `task-view-all` section
+- AX landmark role: `region` to `search` while preserving the name `All tasks`
+
+ARIA in HTML permits `role="search"` on a `section`, so this active design
+tests contextual landmark purpose rather than static element-role validity.
+It replaces the rejected historical concept that put `role="search"` on the
+summary `dl`; that frozen `tm-sem-105-summary-role-search` seed and the original
+nine-seed evaluation profile remain byte-identical. Production evidence
+requires the exact section identity, explicit role, heading-derived name,
+scoped All-tasks content, Create task action, current All navigation, route,
+and canonical state. Source and browser checks separately establish that the
+section has no genuine search functionality because the matcher does not
+implement an absence predicate.
+
+The `tm-sem-015` contract compares clean and seeded `TM-S11` Delete-dialog
+source states captured through the same transition to `TM-S13`. It permits only
+the confirmation button text to change from `Delete` to `Save changes` and the
+directly derived AX name replacement. The active profile deliberately omits an
+`aria-label`, so visible text and computed name remain consistent. Production
+matching requires the exact button identity, task-specific Delete heading,
+route, canonical state, matched confirmation trigger, and completed-empty
+result. Browser checks separately verify Cancel, dialog closure, and actual task
+deletion. The historical dedicated profile keeps its original explicit
+`aria-label` behavior and the frozen evaluation profile remains unchanged.
+
 Each Task Manager contract has its own manifest and cohort. The established
 Course/Finance current-policy cohort remains 121 cases.
 
 ## Migration Boundary
 
-The combined development tracker now contains 325 designs and 296 implemented
-cases. The reviewed Phase C adapter exposes all fifteen Task Manager development
+The combined development tracker now contains 327 designs and 298 implemented
+cases. The reviewed Phase C adapter exposes all seventeen Task Manager development
 profiles in the five-application Explorer catalogue.
 
-The eleven taxonomy-compatible historical Task Manager migrations remain intact.
-`tm-sem-112`, `tm-sem-113`, `tm-sem-110`, and `tm-sem-111` are additional
+The twelve taxonomy-compatible historical Task Manager migrations remain intact.
+`tm-sem-112`, `tm-sem-113`, `tm-sem-110`, `tm-sem-111`, and `tm-sem-114` are additional
 development cases, while
-`tm-sem-014`, `tm-sem-005`, `tm-sem-104`, `tm-sem-004`, and `tm-sem-006` reuse
+`tm-sem-014`, `tm-sem-005`, `tm-sem-104`, `tm-sem-004`, `tm-sem-006`, and
+`tm-sem-015` reuse
 historical seeds through the generic effect model. Other historical cases
 remain outside this migration boundary.

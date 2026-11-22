@@ -28,8 +28,8 @@ Portal, and Task Manager. Together they contain:
 | Booking Scheduler | 50 | 1 | 0 | 0 | 51 |
 | Course Portal | 68 | 8 | 0 | 0 | 76 |
 | Finance Portal | 55 | 13 | 0 | 0 | 68 |
-| Task Manager | 15 | 0 | 0 | 0 | 15 |
-| **Current development corpus** | **296** | **24** | **3** | **2** | **325** |
+| Task Manager | 17 | 0 | 0 | 0 | 17 |
+| **Current development corpus** | **298** | **24** | **3** | **2** | **327** |
 
 Planned, blocked, and rejected rows are designs, not executable cases. Two
 legacy Checkout pilot variants remain runnable fixtures outside the tracker and
@@ -38,8 +38,8 @@ are not additional implemented cases.
 The broader project therefore covers five benchmark applications: Checkout,
 Booking Scheduler, Task Manager, Course Portal, and Finance Portal. The
 submitted thesis evaluation remains a separate frozen 30-case study: 10
-Checkout, 11 Booking, and 9 Task Manager cases. Eleven taxonomy-compatible
-historical Task Manager cases and four additional development cases have separate
+Checkout, 11 Booking, and 9 Task Manager cases. Twelve taxonomy-compatible
+historical Task Manager cases and five additional development cases have separate
 profiles in the current tracker; this does not rewrite the submitted thesis
 results.
 
@@ -77,7 +77,7 @@ Start the local catalogue from the repository root:
 python scripts\benchmarks\serve_benchmark_explorer.py
 ```
 
-The Explorer displays all 325 development-tracker designs and can launch 296
+The Explorer displays all 327 development-tracker designs and can launch 298
 implemented variants across Checkout, Booking Scheduler, Course Portal,
 Finance Portal, and Task Manager. Select **Seeded** or **Clean**, choose **Open Variant**, and use
 the displayed initial route, canonical state, and interaction path for manual
@@ -143,8 +143,8 @@ new output and basetemp directories when repeating the commands.
 ## Current Limitations
 
 - Explorer launching covers Checkout, Booking Scheduler, Course Portal,
-  Finance Portal, and Task Manager across the 325-design catalogue, including
-  296 implemented cases.
+  Finance Portal, and Task Manager across the 327-design catalogue, including
+  298 implemented cases.
 - Candidate generation is hypothesis generation, not violation confirmation.
 - Deterministic clean `0/1` and seeded `1/1` recovery validates benchmark plumbing, not LLM detection accuracy or general precision/recall.
 - Historical model smoke summaries do not include all original run artifacts and are not independently reproducible experiments.

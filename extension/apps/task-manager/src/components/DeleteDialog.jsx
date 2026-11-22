@@ -7,6 +7,7 @@ import {
 
 export function DeleteDialog({
   activeSemanticSeeds = [],
+  confirmButtonLabelOverride,
   task,
   onCancel,
   onConfirm,
@@ -15,8 +16,18 @@ export function DeleteDialog({
   const cancelButtonRef = useRef(null);
   const titleId = `delete-task-dialog-title-${task.id}`;
   const descriptionId = `delete-task-dialog-description-${task.id}`;
-  const confirmButtonAriaLabel = getConfirmButtonAriaLabel(activeSemanticSeeds);
-  const confirmButtonLabel = getConfirmButtonLabel(activeSemanticSeeds);
+  const usesHistoricalLabelMutation = hasActiveSemanticSeed(
+    activeSemanticSeeds,
+    TASK_MANAGER_SEMANTIC_VARIANTS.deleteConfirmLabelSaveChanges,
+  );
+  const usesGenericLabelOverride =
+    confirmButtonLabelOverride !== undefined && !usesHistoricalLabelMutation;
+  const confirmButtonAriaLabel = usesGenericLabelOverride
+    ? undefined
+    : getConfirmButtonAriaLabel(activeSemanticSeeds);
+  const confirmButtonLabel = usesGenericLabelOverride
+    ? confirmButtonLabelOverride
+    : getConfirmButtonLabel(activeSemanticSeeds);
 
   useEffect(() => {
     const dialog = dialogRef.current;

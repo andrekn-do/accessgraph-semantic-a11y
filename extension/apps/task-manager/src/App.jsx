@@ -525,6 +525,11 @@ export default function App() {
     TASK_MANAGER_SUBJECTS.completed.emptyPage.id,
     "documentTitle",
   );
+  const benchmarkDeleteConfirmButtonLabel = getTaskManagerEffect(
+    resolvedBenchmarkEffects,
+    TASK_MANAGER_SUBJECTS.deleteDialog.confirmButton.id,
+    "labelText",
+  );
   let documentTitle = cleanDocumentTitle;
   if (
     filterId === "all" &&
@@ -568,6 +573,17 @@ export default function App() {
       "accessibleName",
     ),
   );
+  const benchmarkAllPanelRole = getTaskManagerEffect(
+    resolvedBenchmarkEffects,
+    TASK_MANAGER_SUBJECTS.tasks.allPanel.id,
+    "role",
+  );
+  const taskPanelRole =
+    filterId === "all" &&
+    !activeDialog &&
+    tasks.some((task) => task.id === "task-created-1")
+      ? benchmarkAllPanelRole
+      : undefined;
   const filterNavAriaLabel = usesSpanishCompletedEmptyState
     ? COMPLETED_EMPTY_SPANISH_COPY.filterNavLabel
     : getFilterNavAriaLabel(
@@ -802,6 +818,7 @@ export default function App() {
       <main className="main-content">
         <section
           className="task-panel"
+          role={taskPanelRole}
           aria-label={taskPanelAriaLabel}
           aria-labelledby={taskPanelAriaLabel ? undefined : "task-view-heading"}
           data-testid={`task-view-${filterId}`}
@@ -887,6 +904,7 @@ export default function App() {
       {activeDialog?.type === "delete" && activeDialogTask ? (
         <DeleteDialog
           activeSemanticSeeds={activeSemanticSeeds}
+          confirmButtonLabelOverride={benchmarkDeleteConfirmButtonLabel}
           task={activeDialogTask}
           onCancel={closeDialog}
           onConfirm={handleDeleteTask}

@@ -54,6 +54,13 @@ export const TASK_MANAGER_SUBJECTS = Object.freeze({
       "Label for the existing task title field in the Edit dialog.",
     ),
   }),
+  deleteDialog: Object.freeze({
+    confirmButton: subject(
+      "taskManager.deleteDialog.confirmButton",
+      "delete-task-dialog-confirm",
+      "Confirmation button in the task-specific Delete dialog.",
+    ),
+  }),
   filters: Object.freeze({
     navigation: subject(
       "taskManager.filters.navigation",
@@ -73,6 +80,11 @@ export const TASK_MANAGER_SUBJECTS = Object.freeze({
     ),
   }),
   tasks: Object.freeze({
+    allPanel: subject(
+      "taskManager.tasks.allPanel",
+      "task-view-all",
+      "Named region containing the All tasks view.",
+    ),
     outlineSlidesCompletionCheckbox: subject(
       "taskManager.tasks.outlineSlidesCompletionCheckbox",
       "task-complete-task-outline-slides",
@@ -120,9 +132,11 @@ export const TASK_MANAGER_SUBJECT_LIST = Object.freeze([
   TASK_MANAGER_SUBJECTS.createDialog.titleError,
   TASK_MANAGER_SUBJECTS.editDialog.heading,
   TASK_MANAGER_SUBJECTS.editDialog.titleFieldLabel,
+  TASK_MANAGER_SUBJECTS.deleteDialog.confirmButton,
   TASK_MANAGER_SUBJECTS.filters.navigation,
   TASK_MANAGER_SUBJECTS.filters.activeLink,
   TASK_MANAGER_SUBJECTS.filters.currentPageIndicator,
+  TASK_MANAGER_SUBJECTS.tasks.allPanel,
   TASK_MANAGER_SUBJECTS.tasks.outlineSlidesCompletionCheckbox,
   TASK_MANAGER_SUBJECTS.tasks.activePanel,
   TASK_MANAGER_SUBJECTS.tasks.outlineSlidesPriorityIcon,

@@ -14,6 +14,8 @@ export const TASK_MANAGER_BENCHMARK_SEEDS = Object.freeze({
   editDialogTitleLabelNew: "tm-sem-111",
   createSuccessTitleCompleted: "tm-sem-004",
   completedEmptyTitleDeleteTask: "tm-sem-006",
+  allTasksPanelRoleSearch: "tm-sem-114",
+  deleteDialogConfirmLabelSaveChanges: "tm-sem-015",
 });
 
 export const TASK_MANAGER_BENCHMARK_SEED_IDS = Object.freeze(
@@ -43,6 +45,8 @@ const HISTORICAL_SEED_ALIASES = Object.freeze({
     TASK_MANAGER_BENCHMARK_SEEDS.createSuccessTitleCompleted,
   "tm-sem-006-completed-empty-title-stale-delete-archive-notes":
     TASK_MANAGER_BENCHMARK_SEEDS.completedEmptyTitleDeleteTask,
+  "tm-sem-015-delete-dialog-confirm-label-save-changes":
+    TASK_MANAGER_BENCHMARK_SEEDS.deleteDialogConfirmLabelSaveChanges,
 });
 
 export function selectTaskManagerBenchmarkSeedIds(activeSeedIds) {

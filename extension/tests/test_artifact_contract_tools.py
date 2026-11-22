@@ -274,6 +274,22 @@ def test_inventory_tracks_the_current_development_authoring_backlog() -> None:
     "documentTitle",
     "Delete Archive crawl notes | Task Manager Benchmark",
   ),
+  (
+    "task-manager-tm-sem-114",
+    "tm-sem-114",
+    "taskManager.tasks.allPanel",
+    "task-view-all",
+    "role",
+    "search",
+  ),
+  (
+    "task-manager-tm-sem-015",
+    "tm-sem-015",
+    "taskManager.deleteDialog.confirmButton",
+    "delete-task-dialog-confirm",
+    "labelText",
+    "Save changes",
+  ),
 ])
 def test_task_manager_authoritative_mutation_is_resolved_generically(
   profile: str,
@@ -466,7 +482,7 @@ def test_task_manager_extends_tracker_without_changing_current_policy_cohort() -
     applications=frozenset({"course-portal", "finance-portal"}),
   )
 
-  assert len(batch.load_expected_case_ids(tracker)) == 138
+  assert len(batch.load_expected_case_ids(tracker)) == 140
   assert len(implemented_course_finance) == 123
   assert len(accepted) == 121
   assert accepted < implemented_course_finance

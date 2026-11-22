@@ -28,6 +28,7 @@ PHASE_B_ADAPTED_IMPORTED_FILES = {
   "index.html",
   "src/App.jsx",
   "src/components/TaskDialog.jsx",
+  "src/components/DeleteDialog.jsx",
   "src/components/FilterNav.jsx",
   "src/components/TaskItem.jsx",
   "src/components/TaskList.jsx",
@@ -112,6 +113,8 @@ def test_historical_resolver_and_phase_a_clean_contract() -> None:
   independent_111 = _resolve_profile("task-manager-tm-sem-111")
   independent_004 = _resolve_profile("task-manager-tm-sem-004")
   independent_006 = _resolve_profile("task-manager-tm-sem-006")
+  independent_114 = _resolve_profile("task-manager-tm-sem-114")
+  independent_015 = _resolve_profile("task-manager-tm-sem-015")
   evaluation = _resolve_profile("task-manager-evaluation-v1")
 
   assert len(clean["profiles"]) == 9
@@ -132,6 +135,8 @@ def test_historical_resolver_and_phase_a_clean_contract() -> None:
   assert independent_111["seeds"] == ["tm-sem-111"]
   assert independent_004["seeds"] == ["tm-sem-004"]
   assert independent_006["seeds"] == ["tm-sem-006"]
+  assert independent_114["seeds"] == ["tm-sem-114"]
+  assert independent_015["seeds"] == ["tm-sem-015"]
   assert len(evaluation["seeds"]) == 9
   assert "tm-sem-101-create-dialog-save-name-delete" in evaluation["seeds"]
   for result in (
@@ -142,6 +147,8 @@ def test_historical_resolver_and_phase_a_clean_contract() -> None:
     independent_111,
     independent_004,
     independent_006,
+    independent_114,
+    independent_015,
     evaluation,
   ):
     assert result["samePublication"] is True
@@ -222,6 +229,30 @@ console.log(JSON.stringify(module.selectTaskManagerBenchmarkSeedIds([
   assert json.loads(result.stdout) == ["tm-sem-006"]
 
 
+def test_tm_sem_015_historical_seed_alias_resolves_to_generic_seed() -> None:
+  script = """
+const module = await import(process.argv[1]);
+console.log(JSON.stringify(module.selectTaskManagerBenchmarkSeedIds([
+  "tm-sem-015-delete-dialog-confirm-label-save-changes",
+])))
+"""
+  result = subprocess.run(
+    [
+      "node",
+      "--input-type=module",
+      "-e",
+      script,
+      SEEDS_MODULE.as_uri(),
+    ],
+    cwd=APP_DIR,
+    capture_output=True,
+    text=True,
+    timeout=30,
+    check=True,
+  )
+  assert json.loads(result.stdout) == ["tm-sem-015"]
+
+
 def test_active_seed_publication_rejects_a_contradictory_second_value() -> None:
   script = """
 const moduleUrl = process.argv[1];
@@ -295,11 +326,13 @@ def test_development_tracker_inventory_includes_task_manager_cases() -> None:
   ):
     with tracker.open(encoding="utf-8-sig", newline="") as handle:
       rows.extend(csv.DictReader(handle))
-  assert len(rows) == 325
-  assert sum(row["status"] == "implemented" for row in rows) == 296
+  assert len(rows) == 327
+  assert sum(row["status"] == "implemented" for row in rows) == 298
   task_rows = [row for row in rows if row["app"] == "task-manager"]
   assert [row["case_id"] for row in task_rows] == [
     "tm-sem-101", "tm-sem-102", "tm-sem-010", "tm-sem-107", "tm-sem-109",
     "tm-sem-103", "tm-sem-112", "tm-sem-014", "tm-sem-113", "tm-sem-005",
     "tm-sem-104", "tm-sem-110", "tm-sem-111", "tm-sem-004", "tm-sem-006",
+    "tm-sem-114",
+    "tm-sem-015",
   ]

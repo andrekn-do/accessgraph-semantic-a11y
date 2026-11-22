@@ -57,6 +57,10 @@ TASK_MANAGER_TM_SEM_004_PROFILE = "task-manager-tm-sem-004"
 TASK_MANAGER_TM_SEM_004_SEED = "tm-sem-004"
 TASK_MANAGER_TM_SEM_006_PROFILE = "task-manager-tm-sem-006"
 TASK_MANAGER_TM_SEM_006_SEED = "tm-sem-006"
+TASK_MANAGER_TM_SEM_114_PROFILE = "task-manager-tm-sem-114"
+TASK_MANAGER_TM_SEM_114_SEED = "tm-sem-114"
+TASK_MANAGER_TM_SEM_015_PROFILE = "task-manager-tm-sem-015"
+TASK_MANAGER_TM_SEM_015_SEED = "tm-sem-015"
 TASK_MANAGER_DEVELOPMENT_PROFILES = {
   TASK_MANAGER_TM_SEM_101_PROFILE: (TASK_MANAGER_TM_SEM_101_SEED,),
   TASK_MANAGER_TM_SEM_102_PROFILE: (TASK_MANAGER_TM_SEM_102_SEED,),
@@ -73,6 +77,8 @@ TASK_MANAGER_DEVELOPMENT_PROFILES = {
   TASK_MANAGER_TM_SEM_111_PROFILE: (TASK_MANAGER_TM_SEM_111_SEED,),
   TASK_MANAGER_TM_SEM_004_PROFILE: (TASK_MANAGER_TM_SEM_004_SEED,),
   TASK_MANAGER_TM_SEM_006_PROFILE: (TASK_MANAGER_TM_SEM_006_SEED,),
+  TASK_MANAGER_TM_SEM_114_PROFILE: (TASK_MANAGER_TM_SEM_114_SEED,),
+  TASK_MANAGER_TM_SEM_015_PROFILE: (TASK_MANAGER_TM_SEM_015_SEED,),
 }
 ACTION_TIMEOUT_MS = 10_000
 VIEWPORT = {"width": 1280, "height": 900}
@@ -485,6 +491,23 @@ async def _assert_launch_contract(
       )
   elif await named_panels.count():
     raise AssertionError("Clean Task Manager panel unexpectedly has a seeded aria-label")
+  created_task = page.locator('[data-testid="task-task-created-1"]')
+  seeded_all_panel_search = (
+    TASK_MANAGER_TM_SEM_114_SEED in expected_seed_ids
+    and urlsplit(page.url).path == "/tasks"
+    and await page.get_by_role("dialog").count() == 0
+    and await created_task.count() == 1
+  )
+  explicit_role_panels = page.locator('[data-testid^="task-view-"][role]')
+  if seeded_all_panel_search:
+    if await explicit_role_panels.count() != 1 or await page.locator(
+      '[data-testid="task-view-all"][role="search"]'
+    ).count() != 1:
+      raise AssertionError(
+        "Task Manager tm-sem-114 must expose only the created All tasks panel as search"
+      )
+  elif await explicit_role_panels.count():
+    raise AssertionError("Task Manager panel unexpectedly has a seeded explicit role")
   expected_current_test_id = (
     "filter-completed"
     if TASK_MANAGER_TM_SEM_110_SEED in expected_seed_ids
@@ -513,7 +536,23 @@ async def _assert_launch_contract(
       raise AssertionError(
         f"Task Manager Edit title label must be {expected_label!r} in this profile"
       )
-  created_task = page.locator('[data-testid="task-task-created-1"]')
+  delete_confirm = page.locator('[data-testid="delete-task-dialog-confirm"]')
+  if await delete_confirm.count():
+    expected_delete_label = (
+      "Save changes"
+      if TASK_MANAGER_TM_SEM_015_SEED in expected_seed_ids
+      else "Delete"
+    )
+    if (await delete_confirm.inner_text()).strip() != expected_delete_label:
+      raise AssertionError(
+        f"Task Manager Delete confirmation label must be {expected_delete_label!r}"
+      )
+    if TASK_MANAGER_TM_SEM_015_SEED in expected_seed_ids and await delete_confirm.get_attribute(
+      "aria-label"
+    ) is not None:
+      raise AssertionError(
+        "Task Manager tm-sem-015 must derive its accessible name from visible text"
+      )
   seeded_create_success_title = (
     TASK_MANAGER_TM_SEM_004_SEED in expected_seed_ids
     and urlsplit(page.url).path == "/tasks"

@@ -29,6 +29,12 @@ export const TASK_MANAGER_EFFECTS = Object.freeze([
     value: "Delete Archive crawl notes | Task Manager Benchmark",
   }),
   Object.freeze({
+    seedId: TASK_MANAGER_BENCHMARK_SEEDS.allTasksPanelRoleSearch,
+    subjectId: TASK_MANAGER_SUBJECTS.tasks.allPanel.id,
+    property: "role",
+    value: "search",
+  }),
+  Object.freeze({
     seedId: TASK_MANAGER_BENCHMARK_SEEDS.createDialogSaveNameDelete,
     subjectId: TASK_MANAGER_SUBJECTS.createDialog.saveButton.id,
     property: "accessibleName",
@@ -99,6 +105,12 @@ export const TASK_MANAGER_EFFECTS = Object.freeze([
     subjectId: TASK_MANAGER_SUBJECTS.editDialog.titleFieldLabel.id,
     property: "labelText",
     value: "New task title",
+  }),
+  Object.freeze({
+    seedId: TASK_MANAGER_BENCHMARK_SEEDS.deleteDialogConfirmLabelSaveChanges,
+    subjectId: TASK_MANAGER_SUBJECTS.deleteDialog.confirmButton.id,
+    property: "labelText",
+    value: "Save changes",
   }),
 ]);
 
