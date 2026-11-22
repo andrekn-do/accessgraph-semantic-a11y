@@ -258,6 +258,22 @@ def test_inventory_tracks_the_current_development_authoring_backlog() -> None:
     "labelText",
     "New task title",
   ),
+  (
+    "task-manager-tm-sem-004",
+    "tm-sem-004",
+    "taskManager.createSuccessPage",
+    "document-title",
+    "documentTitle",
+    "Completed tasks | Task Manager Benchmark",
+  ),
+  (
+    "task-manager-tm-sem-006",
+    "tm-sem-006",
+    "taskManager.completed.emptyPage",
+    "document-title",
+    "documentTitle",
+    "Delete Archive crawl notes | Task Manager Benchmark",
+  ),
 ])
 def test_task_manager_authoritative_mutation_is_resolved_generically(
   profile: str,
@@ -450,7 +466,7 @@ def test_task_manager_extends_tracker_without_changing_current_policy_cohort() -
     applications=frozenset({"course-portal", "finance-portal"}),
   )
 
-  assert len(batch.load_expected_case_ids(tracker)) == 136
+  assert len(batch.load_expected_case_ids(tracker)) == 138
   assert len(implemented_course_finance) == 123
   assert len(accepted) == 121
   assert accepted < implemented_course_finance

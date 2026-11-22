@@ -17,6 +17,18 @@ export const TASK_MANAGER_EFFECTS = Object.freeze([
     value: "fr",
   }),
   Object.freeze({
+    seedId: TASK_MANAGER_BENCHMARK_SEEDS.createSuccessTitleCompleted,
+    subjectId: TASK_MANAGER_SUBJECTS.createSuccessPage.id,
+    property: "documentTitle",
+    value: "Completed tasks | Task Manager Benchmark",
+  }),
+  Object.freeze({
+    seedId: TASK_MANAGER_BENCHMARK_SEEDS.completedEmptyTitleDeleteTask,
+    subjectId: TASK_MANAGER_SUBJECTS.completed.emptyPage.id,
+    property: "documentTitle",
+    value: "Delete Archive crawl notes | Task Manager Benchmark",
+  }),
+  Object.freeze({
     seedId: TASK_MANAGER_BENCHMARK_SEEDS.createDialogSaveNameDelete,
     subjectId: TASK_MANAGER_SUBJECTS.createDialog.saveButton.id,
     property: "accessibleName",

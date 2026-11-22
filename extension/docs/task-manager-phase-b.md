@@ -231,6 +231,40 @@ supported production `form-label-mismatch` family.
   association, read-only filled state, selected-task form context, route, and
   canonical state establish the contradiction
 
+`tm-sem-004` migrates historical seed
+`tm-sem-004-all-created-title-stale-completed` as development profile
+`task-manager-tm-sem-004` in the supported `page-title-not-descriptive` family.
+
+- Subject: `taskManager.createSuccessPage`
+- Effect: `documentTitle = "Completed tasks | Task Manager Benchmark"`
+- Canonical evidence: `TM-S6` at `/tasks` after creating `Draft benchmark note`
+- Clean: the All tasks create-success view has title
+  `All tasks | Task Manager Benchmark`
+- Seeded: only the document title identifies the Completed tasks view
+- Invariants: route, All tasks heading, created task, counts, status,
+  navigation, visible content, behavior, screenshot, and AX snapshot
+- Graph context: not required; route, visible All tasks and created-task
+  evidence, canonical state, and exact title establish the contradiction
+
+`tm-sem-006` migrates historical seed
+`tm-sem-006-completed-empty-title-stale-delete-archive-notes` as development
+profile `task-manager-tm-sem-006` in the supported
+`page-title-not-descriptive` family.
+
+- Subject: `taskManager.completed.emptyPage`
+- Effect: `documentTitle = "Delete Archive crawl notes | Task Manager Benchmark"`
+- Canonical evidence: `TM-S13` at `/tasks/completed` after confirming deletion
+  of `Archive crawl notes`
+- Clean: the settled completed-empty view has title
+  `Completed tasks | Task Manager Benchmark`
+- Seeded: only the document title retains the earlier delete-workflow purpose
+- Invariants: deletion, route, Completed and empty-state headings, empty-state
+  description, counts, status, navigation, focus, behavior, screenshot, and AX
+- Graph context: not required; route, exact headings, completed-section
+  landmark and empty-state text, canonical state, and title establish the
+  contradiction. Browser checks separately prove the dialog is closed and the
+  Completed filter remains current.
+
 ## Compatibility And Isolation
 
 The current benchmark modules define subjects, effects, seeds, and profiles.
@@ -247,7 +281,7 @@ separate compatibility path.
 
 ## Registry And Artifact Evidence
 
-The Task Manager registry contains eleven implemented variants. The
+The Task Manager registry contains fifteen implemented variants. The
 button-label matcher requires the Task Manager application/profile, `/tasks`,
 `TM-S4`, the Create task dialog, the exact Save submit-control identity,
 visible `Save` text, and computed accessible name `Delete task`.
@@ -373,18 +407,36 @@ read-only field and selected-task context; browser checks separately enforce
 the literal value and disabled Save state because those facts are not present
 in the form-label candidate payload.
 
+The `tm-sem-004` contract compares clean and seeded `TM-S6` create-success
+states reached through the same task-creation transition. It permits only the
+document title text to change from `All tasks | Task Manager Benchmark` to
+`Completed tasks | Task Manager Benchmark`. Production evidence requires the
+exact route, canonical state, Task Manager heading, All tasks heading, created
+task, and Create task action. A genuine Completed view and incomplete or
+contradictory page context are required rejected counterfactuals.
+
+The `tm-sem-006` contract compares clean and seeded `TM-S13` completed-empty
+states reached through the same Archive crawl notes deletion transition. It
+permits only the document title text to change from
+`Completed tasks | Task Manager Benchmark` to
+`Delete Archive crawl notes | Task Manager Benchmark`. Production evidence
+requires the exact route, canonical state, Task Manager, Completed tasks, and
+No completed tasks headings, completed-section landmark, and empty-state text.
+The legitimate Delete dialog, a non-empty Completed view, and incomplete or
+contradictory page context are required rejected counterfactuals.
+
 Each Task Manager contract has its own manifest and cohort. The established
 Course/Finance current-policy cohort remains 121 cases.
 
 ## Migration Boundary
 
-The combined development tracker now contains 323 designs and 294 implemented
-cases. The reviewed Phase C adapter exposes all thirteen Task Manager development
+The combined development tracker now contains 325 designs and 296 implemented
+cases. The reviewed Phase C adapter exposes all fifteen Task Manager development
 profiles in the five-application Explorer catalogue.
 
-The nine taxonomy-compatible historical Task Manager migrations remain intact.
+The eleven taxonomy-compatible historical Task Manager migrations remain intact.
 `tm-sem-112`, `tm-sem-113`, `tm-sem-110`, and `tm-sem-111` are additional
 development cases, while
-`tm-sem-014`, `tm-sem-005`, and `tm-sem-104` reuse historical seeds through the
-generic effect model. Other historical cases remain outside this migration
-boundary.
+`tm-sem-014`, `tm-sem-005`, `tm-sem-104`, `tm-sem-004`, and `tm-sem-006` reuse
+historical seeds through the generic effect model. Other historical cases
+remain outside this migration boundary.

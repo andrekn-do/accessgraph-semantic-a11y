@@ -6,7 +6,7 @@ Design the semantic case first. Implement and validate it second. A tracker case
 
 ## Current Benchmark Status
 
-The base and extension trackers contain 323 development designs:
+The base and extension trackers contain 325 development designs:
 
 | Scope | Implemented | Planned | Blocked | Rejected | Total |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -14,8 +14,8 @@ The base and extension trackers contain 323 development designs:
 | Booking Scheduler | 50 | 1 | 0 | 0 | 51 |
 | Course Portal | 68 | 8 | 0 | 0 | 76 |
 | Finance Portal | 55 | 13 | 0 | 0 | 68 |
-| Task Manager | 13 | 0 | 0 | 0 | 13 |
-| **Current development corpus** | **294** | **24** | **3** | **2** | **323** |
+| Task Manager | 15 | 0 | 0 | 0 | 15 |
+| **Current development corpus** | **296** | **24** | **3** | **2** | **325** |
 
 The 29 non-implemented designs remain in their trackers for traceability. This
 development inventory is distinct from accepted dataset membership.
@@ -192,11 +192,11 @@ Start the local AccessGraph Benchmark SPA Explorer from the repository root:
 python scripts\benchmarks\serve_benchmark_explorer.py
 ```
 
-The Benchmark SPA Explorer opens the 323-row development catalogue and can
-launch 294 implemented cases: 108 Checkout, 50 Booking Scheduler, 68 Course
-Portal, 55 Finance Portal, and 13 Task Manager variants. Two executable
+The Benchmark SPA Explorer opens the 325-row development catalogue and can
+launch 296 implemented cases: 108 Checkout, 50 Booking Scheduler, 68 Course
+Portal, 55 Finance Portal, and 15 Task Manager variants. Two executable
 historical Checkout pilot configurations remain outside the catalogue. The
-submitted-thesis evaluation remains frozen separately from the thirteen Task
+submitted-thesis evaluation remains frozen separately from the fifteen Task
 Manager development profiles.
 
 Select a case, choose **Seeded** or **Clean**, and then choose **Open

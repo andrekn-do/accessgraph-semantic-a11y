@@ -128,16 +128,16 @@ def test_current_tracker_catalogue_matches_registry_and_explorer_capabilities():
       "booking-scheduler": 50,
       "course-portal": 68,
       "finance-portal": 55,
-      "task-manager": 13,
+      "task-manager": 15,
     }
   )
   assert Counter(case.status for case in cases.values()) == Counter({
-    "implemented": 294,
+    "implemented": 296,
     "planned": 24,
     "blocked": 3,
     "rejected": 2,
   })
-  assert len(cases) == 323
+  assert len(cases) == 325
   assert set(configurations).difference(tracker_cases) == {
     "co-sem-001",
     "co-sem-002",
@@ -183,6 +183,12 @@ def test_task_manager_cases_are_configured_and_explorer_launchable():
       "TM-S1",
     ),
     "tm-sem-111": ("task-manager-tm-sem-111", "/tasks", "TM-S7"),
+    "tm-sem-004": ("task-manager-tm-sem-004", "/tasks", "TM-S6"),
+    "tm-sem-006": (
+      "task-manager-tm-sem-006",
+      "/tasks/completed",
+      "TM-S13",
+    ),
   }
   for case_id, (profile, route, state_id) in expected.items():
     benchmark_case = case_metadata.resolve_case(case_id)

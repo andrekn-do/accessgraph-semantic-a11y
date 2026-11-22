@@ -12,7 +12,8 @@
     "families/heading-not-descriptive.json",
     "families/widget-label-purpose-mismatch.json",
     "families/aria-state-mismatch.json",
-    "families/form-label-mismatch.json"
+    "families/form-label-mismatch.json",
+    "families/page-title-not-descriptive.json"
   ],
   "explicit_seeded_configurations": [],
   "notes": [

@@ -24,6 +24,12 @@ export const TASK_MANAGER_SUBJECTS = Object.freeze({
     "taskManager.document",
     "Task Manager document root.",
   ),
+  createSuccessPage: subject(
+    "taskManager.createSuccessPage",
+    "task-manager-app",
+    "All tasks page after a task is created.",
+    "document-title",
+  ),
   createDialog: Object.freeze({
     saveButton: subject(
       "taskManager.createDialog.saveButton",
@@ -88,6 +94,12 @@ export const TASK_MANAGER_SUBJECTS = Object.freeze({
     ),
   }),
   completed: Object.freeze({
+    emptyPage: subject(
+      "taskManager.completed.emptyPage",
+      "empty-state",
+      "Completed tasks page after the final completed task is deleted.",
+      "document-title",
+    ),
     emptyHeading: subject(
       "taskManager.completed.emptyHeading",
       "empty-state-heading",
@@ -103,6 +115,7 @@ export const TASK_MANAGER_SUBJECTS = Object.freeze({
 
 export const TASK_MANAGER_SUBJECT_LIST = Object.freeze([
   TASK_MANAGER_SUBJECTS.document,
+  TASK_MANAGER_SUBJECTS.createSuccessPage,
   TASK_MANAGER_SUBJECTS.createDialog.saveButton,
   TASK_MANAGER_SUBJECTS.createDialog.titleError,
   TASK_MANAGER_SUBJECTS.editDialog.heading,
@@ -113,6 +126,7 @@ export const TASK_MANAGER_SUBJECT_LIST = Object.freeze([
   TASK_MANAGER_SUBJECTS.tasks.outlineSlidesCompletionCheckbox,
   TASK_MANAGER_SUBJECTS.tasks.activePanel,
   TASK_MANAGER_SUBJECTS.tasks.outlineSlidesPriorityIcon,
+  TASK_MANAGER_SUBJECTS.completed.emptyPage,
   TASK_MANAGER_SUBJECTS.completed.emptyHeading,
   TASK_MANAGER_SUBJECTS.completed.emptyIllustration,
 ]);

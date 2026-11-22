@@ -509,12 +509,38 @@ export default function App() {
       activeSemanticSeeds,
       TASK_MANAGER_SEMANTIC_VARIANTS.completedEmptyContentLangEs,
     );
-  const documentTitle = getDocumentTitle(
+  const cleanDocumentTitle = getDocumentTitle(
     activeSemanticSeeds,
     filterId,
     tasks,
     activeDialog,
   );
+  const benchmarkCreateSuccessTitle = getTaskManagerEffect(
+    resolvedBenchmarkEffects,
+    TASK_MANAGER_SUBJECTS.createSuccessPage.id,
+    "documentTitle",
+  );
+  const benchmarkCompletedEmptyTitle = getTaskManagerEffect(
+    resolvedBenchmarkEffects,
+    TASK_MANAGER_SUBJECTS.completed.emptyPage.id,
+    "documentTitle",
+  );
+  let documentTitle = cleanDocumentTitle;
+  if (
+    filterId === "all" &&
+    !activeDialog &&
+    tasks.some((task) => task.id === "task-created-1") &&
+    benchmarkCreateSuccessTitle !== undefined
+  ) {
+    documentTitle = benchmarkCreateSuccessTitle;
+  } else if (
+    filterId === "completed" &&
+    !activeDialog &&
+    isCompletedEmptyAfterArchiveDelete(tasks) &&
+    benchmarkCompletedEmptyTitle !== undefined
+  ) {
+    documentTitle = benchmarkCompletedEmptyTitle;
+  }
   const documentLanguage = getDocumentLanguage(
     filterId,
     activeDialog,

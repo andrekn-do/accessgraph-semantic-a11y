@@ -12,6 +12,8 @@ export const TASK_MANAGER_BENCHMARK_SEEDS = Object.freeze({
   editDialogHeadingCreate: "tm-sem-104",
   activeViewCurrentPageCompleted: "tm-sem-110",
   editDialogTitleLabelNew: "tm-sem-111",
+  createSuccessTitleCompleted: "tm-sem-004",
+  completedEmptyTitleDeleteTask: "tm-sem-006",
 });
 
 export const TASK_MANAGER_BENCHMARK_SEED_IDS = Object.freeze(
@@ -37,6 +39,10 @@ const HISTORICAL_SEED_ALIASES = Object.freeze({
     TASK_MANAGER_BENCHMARK_SEEDS.completedEmptyHeadingActive,
   "tm-sem-104-edit-dialog-heading-create-task":
     TASK_MANAGER_BENCHMARK_SEEDS.editDialogHeadingCreate,
+  "tm-sem-004-all-created-title-stale-completed":
+    TASK_MANAGER_BENCHMARK_SEEDS.createSuccessTitleCompleted,
+  "tm-sem-006-completed-empty-title-stale-delete-archive-notes":
+    TASK_MANAGER_BENCHMARK_SEEDS.completedEmptyTitleDeleteTask,
 });
 
 export function selectTaskManagerBenchmarkSeedIds(activeSeedIds) {

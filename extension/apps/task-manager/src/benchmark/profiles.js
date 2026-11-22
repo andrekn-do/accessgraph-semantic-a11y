@@ -18,6 +18,8 @@ export const TASK_MANAGER_TM_SEM_005_PROFILE = "task-manager-tm-sem-005";
 export const TASK_MANAGER_TM_SEM_104_PROFILE = "task-manager-tm-sem-104";
 export const TASK_MANAGER_TM_SEM_110_PROFILE = "task-manager-tm-sem-110";
 export const TASK_MANAGER_TM_SEM_111_PROFILE = "task-manager-tm-sem-111";
+export const TASK_MANAGER_TM_SEM_004_PROFILE = "task-manager-tm-sem-004";
+export const TASK_MANAGER_TM_SEM_006_PROFILE = "task-manager-tm-sem-006";
 
 export const TASK_MANAGER_PROFILES = Object.freeze({
   [TASK_MANAGER_TM_SEM_101_PROFILE]: Object.freeze([
@@ -58,6 +60,12 @@ export const TASK_MANAGER_PROFILES = Object.freeze({
   ]),
   [TASK_MANAGER_TM_SEM_111_PROFILE]: Object.freeze([
     TASK_MANAGER_BENCHMARK_SEEDS.editDialogTitleLabelNew,
+  ]),
+  [TASK_MANAGER_TM_SEM_004_PROFILE]: Object.freeze([
+    TASK_MANAGER_BENCHMARK_SEEDS.createSuccessTitleCompleted,
+  ]),
+  [TASK_MANAGER_TM_SEM_006_PROFILE]: Object.freeze([
+    TASK_MANAGER_BENCHMARK_SEEDS.completedEmptyTitleDeleteTask,
   ]),
 });
 

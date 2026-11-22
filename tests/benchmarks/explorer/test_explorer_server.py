@@ -113,7 +113,7 @@ def test_cases_api_returns_catalogue(explorer_server, planned_benchmark_case):
 
   assert status == 200
   cases = data["cases"]
-  assert len(cases) == 324
+  assert len(cases) == 326
   co_sem_052 = single(case for case in cases if case["case_id"] == "co-sem-052")
   assert co_sem_052["launchable"] is True
   for case_id in (
@@ -124,6 +124,8 @@ def test_cases_api_returns_catalogue(explorer_server, planned_benchmark_case):
     "tm-sem-104",
     "tm-sem-110",
     "tm-sem-111",
+    "tm-sem-004",
+    "tm-sem-006",
   ):
     task_manager_case = single(case for case in cases if case["case_id"] == case_id)
     assert task_manager_case["launchable"] is True

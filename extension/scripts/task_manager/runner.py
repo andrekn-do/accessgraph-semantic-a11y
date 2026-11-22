@@ -53,6 +53,10 @@ TASK_MANAGER_TM_SEM_110_PROFILE = "task-manager-tm-sem-110"
 TASK_MANAGER_TM_SEM_110_SEED = "tm-sem-110"
 TASK_MANAGER_TM_SEM_111_PROFILE = "task-manager-tm-sem-111"
 TASK_MANAGER_TM_SEM_111_SEED = "tm-sem-111"
+TASK_MANAGER_TM_SEM_004_PROFILE = "task-manager-tm-sem-004"
+TASK_MANAGER_TM_SEM_004_SEED = "tm-sem-004"
+TASK_MANAGER_TM_SEM_006_PROFILE = "task-manager-tm-sem-006"
+TASK_MANAGER_TM_SEM_006_SEED = "tm-sem-006"
 TASK_MANAGER_DEVELOPMENT_PROFILES = {
   TASK_MANAGER_TM_SEM_101_PROFILE: (TASK_MANAGER_TM_SEM_101_SEED,),
   TASK_MANAGER_TM_SEM_102_PROFILE: (TASK_MANAGER_TM_SEM_102_SEED,),
@@ -67,6 +71,8 @@ TASK_MANAGER_DEVELOPMENT_PROFILES = {
   TASK_MANAGER_TM_SEM_104_PROFILE: (TASK_MANAGER_TM_SEM_104_SEED,),
   TASK_MANAGER_TM_SEM_110_PROFILE: (TASK_MANAGER_TM_SEM_110_SEED,),
   TASK_MANAGER_TM_SEM_111_PROFILE: (TASK_MANAGER_TM_SEM_111_SEED,),
+  TASK_MANAGER_TM_SEM_004_PROFILE: (TASK_MANAGER_TM_SEM_004_SEED,),
+  TASK_MANAGER_TM_SEM_006_PROFILE: (TASK_MANAGER_TM_SEM_006_SEED,),
 }
 ACTION_TIMEOUT_MS = 10_000
 VIEWPORT = {"width": 1280, "height": 900}
@@ -507,6 +513,32 @@ async def _assert_launch_contract(
       raise AssertionError(
         f"Task Manager Edit title label must be {expected_label!r} in this profile"
       )
+  created_task = page.locator('[data-testid="task-task-created-1"]')
+  seeded_create_success_title = (
+    TASK_MANAGER_TM_SEM_004_SEED in expected_seed_ids
+    and urlsplit(page.url).path == "/tasks"
+    and await page.get_by_role("dialog").count() == 0
+    and await created_task.count() == 1
+  )
+  if seeded_create_success_title and await page.title() != (
+    "Completed tasks | Task Manager Benchmark"
+  ):
+    raise AssertionError(
+      "Task Manager tm-sem-004 must change only the create-success document title"
+    )
+  seeded_completed_empty_title = (
+    TASK_MANAGER_TM_SEM_006_SEED in expected_seed_ids
+    and urlsplit(page.url).path == "/tasks/completed"
+    and await page.get_by_role("dialog").count() == 0
+    and await page.get_by_test_id("empty-state").count() == 1
+    and await page.get_by_test_id("task-task-archive-notes").count() == 0
+  )
+  if seeded_completed_empty_title and await page.title() != (
+    "Delete Archive crawl notes | Task Manager Benchmark"
+  ):
+    raise AssertionError(
+      "Task Manager tm-sem-006 must change only the completed-empty document title"
+    )
   return active_seed_ids
 
 
