@@ -113,7 +113,7 @@ def test_cases_api_returns_catalogue(explorer_server, planned_benchmark_case):
 
   assert status == 200
   cases = data["cases"]
-  assert len(cases) == 328
+  assert len(cases) == 329
   co_sem_052 = single(case for case in cases if case["case_id"] == "co-sem-052")
   assert co_sem_052["launchable"] is True
   for case_id in (

@@ -41,7 +41,7 @@ def test_course_state_resolution_rejects_missing_and_ambiguous_routes():
 def test_course_registry_resolves_every_variant_to_its_canonical_state():
   registry = load_benchmark_registry(REGISTRY)
   assert registry["benchmark_state_ids_by_route"] == BENCHMARK_STATE_IDS_BY_ROUTE
-  assert len(registry["variants"]) == 68
+  assert len(registry["variants"]) == 69
   for configuration in registry["seeded_configurations"]:
     _, (seed,) = _resolve_config(registry, configuration["configuration_id"])
     routes = seed["expected_state"]["routes"]

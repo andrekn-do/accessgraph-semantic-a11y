@@ -1,0 +1,12 @@
+{
+  "schema_version": "artifact-isolation-manifest-v1",
+  "description": "Review-pending natural clean/seeded artifact isolation for Course Portal cp-sem-010.",
+  "cases": [
+    {
+      "case_id": "cp-sem-010",
+      "contract": "contracts/course-review-pending/cp-sem-010.json",
+      "clean_run": "cp-sem-010/clean",
+      "seeded_run": "cp-sem-010/seeded"
+    }
+  ]
+}

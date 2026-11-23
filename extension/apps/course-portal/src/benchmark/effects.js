@@ -22,6 +22,7 @@ export const COURSE_EFFECTS = Object.freeze([
   effect(S.lesson2CaptionOutlierConditionDropped, T.lesson.lesson2CaptionTrack, "src", "/media/captions/lesson-2.en.r2.vtt"),
   effect(S.playerCaptionsKeptAfterLessonChange, T.lesson.player, "captionsFollowLesson", false),
   effect(S.quiz1ScoreHeadersAddDueDate, T.grades.quiz1Score, "headerIds", ["grade-row-quiz1", "grade-col-score", "grade-col-due"]),
+  effect(S.courseTotalRowBoundToQuiz1, T.grades.totalRow, "rowHeaderId", "grade-row-quiz1"),
   effect(S.scoreWeightHeaderIdsSwapped, T.grades.scoreHeader, "id", "grade-col-weight"),
   effect(S.scoreWeightHeaderIdsSwapped, T.grades.weightHeader, "id", "grade-col-score"),
   effect(S.wednesdayAfternoonSessionHeadersMorning, T.grades.sessionWednesdayAfternoon, "headerIds", ["sessions-row-wednesday", "sessions-col-morning"]),

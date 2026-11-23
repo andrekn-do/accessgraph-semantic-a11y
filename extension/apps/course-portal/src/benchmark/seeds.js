@@ -7,6 +7,7 @@ export const COURSE_BENCHMARK_SEEDS = Object.freeze({
   lesson2CaptionOutlierConditionDropped: "cp-sem-006",
   playerCaptionsKeptAfterLessonChange: "cp-sem-007",
   quiz1ScoreHeadersAddDueDate: "cp-sem-008",
+  courseTotalRowBoundToQuiz1: "cp-sem-010",
   scoreWeightHeaderIdsSwapped: "cp-sem-011",
   wednesdayAfternoonSessionHeadersMorning: "cp-sem-012",
   syllabusModule2ControlsModule3Panel: "cp-sem-013",

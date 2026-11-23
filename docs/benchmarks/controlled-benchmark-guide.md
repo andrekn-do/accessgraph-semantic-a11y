@@ -12,12 +12,12 @@ The base and extension trackers contain 328 development designs:
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Checkout | 108 | 2 | 3 | 2 | 115 |
 | Booking Scheduler | 50 | 1 | 0 | 0 | 51 |
-| Course Portal | 68 | 8 | 0 | 0 | 76 |
+| Course Portal | 69 | 7 | 0 | 0 | 76 |
 | Finance Portal | 56 | 13 | 0 | 0 | 69 |
 | Task Manager | 17 | 0 | 0 | 0 | 17 |
-| **Current development corpus** | **299** | **24** | **3** | **2** | **328** |
+| **Current development corpus** | **300** | **23** | **3** | **2** | **328** |
 
-The 29 non-implemented designs remain in their trackers for traceability. This
+The 28 non-implemented designs remain in their trackers for traceability. This
 development inventory is distinct from accepted dataset membership.
 
 All 15 canonical taxonomy types have candidate-generation support and
@@ -193,7 +193,7 @@ python scripts\benchmarks\serve_benchmark_explorer.py
 ```
 
 The Benchmark SPA Explorer opens the 328-row development catalogue and can
-launch 299 implemented cases: 108 Checkout, 50 Booking Scheduler, 68 Course
+launch 300 implemented cases: 108 Checkout, 50 Booking Scheduler, 69 Course
 Portal, 56 Finance Portal, and 17 Task Manager variants. Two executable
 historical Checkout pilot configurations remain outside the catalogue. The
 submitted-thesis evaluation remains frozen separately from the seventeen Task

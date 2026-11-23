@@ -140,14 +140,14 @@ def _write_manifest_fixture(tmp_path: Path, case_ids: tuple[str, ...]) -> tuple[
 def test_inventory_tracks_the_current_development_authoring_backlog() -> None:
   summary = contracts.build_inventory()["summary"]
 
-  assert summary["case_count"] == 113
-  assert summary["by_application"] == {"course-portal": 63, "finance-portal": 50}
-  assert summary["by_graph_dependency"] == {"graph-dependent": 25, "state-local": 88}
+  assert summary["case_count"] == 115
+  assert summary["by_application"] == {"course-portal": 64, "finance-portal": 51}
+  assert summary["by_graph_dependency"] == {"graph-dependent": 25, "state-local": 90}
   assert summary["by_draft_classification"] == {
     "generic-draft": 49,
-    "manual-authoring": 64,
+    "manual-authoring": 66,
   }
-  assert summary["by_target_availability"] == {"available": 113}
+  assert summary["by_target_availability"] == {"available": 115}
 
 
 @pytest.mark.parametrize(("profile", "seed", "subject", "target", "property_name", "value"), [
@@ -482,12 +482,12 @@ def test_task_manager_extends_tracker_without_changing_current_policy_cohort() -
     applications=frozenset({"course-portal", "finance-portal"}),
   )
 
-  assert len(batch.load_expected_case_ids(tracker)) == 141
-  assert len(implemented_course_finance) == 124
+  assert len(batch.load_expected_case_ids(tracker)) == 142
+  assert len(implemented_course_finance) == 125
   assert len(accepted) == 121
   assert accepted < implemented_course_finance
   assert implemented_course_finance - accepted == {
-    "fp-sem-033", "fp-sem-065", "fp-sem-069",
+    "cp-sem-010", "fp-sem-033", "fp-sem-065", "fp-sem-069",
   }
 
 
@@ -1063,7 +1063,7 @@ def test_expected_cohorts_are_independent_and_authoritative() -> None:
   for cohort in (approved, pilot, batch_a, batch_b, batch_c_group_1,
                  batch_c_group_2, batch_c_group_3, batch_c_group_4):
     assert cohort.isdisjoint(batch_c_group_5)
-  assert len(implemented_course_finance) == 124
+  assert len(implemented_course_finance) == 125
   completed = (approved | pilot | batch_a | batch_b | batch_c_group_1
                | batch_c_group_2 | batch_c_group_3 | batch_c_group_4_reviewed
                | batch_c_group_5_reviewed)
@@ -1075,7 +1075,7 @@ def test_expected_cohorts_are_independent_and_authoritative() -> None:
   assert completed <= accepted_policy
   assert accepted_policy < implemented_course_finance
   assert implemented_course_finance - accepted_policy == {
-    "fp-sem-033", "fp-sem-065", "fp-sem-069",
+    "cp-sem-010", "fp-sem-033", "fp-sem-065", "fp-sem-069",
   }
 
   remaining = json.loads((

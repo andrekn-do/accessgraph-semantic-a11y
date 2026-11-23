@@ -87,6 +87,182 @@
    "validation_approach": "Acquire the Grades page, Autumn term (initial state) through real UI actions with the clean and cp-sem-008 profiles, compare the artifacts, build the table-header-association-mismatch candidates, and require the decisive matcher-evaluated evidence of this variant: clean 0/1, seeded 1/1, no extra matches."
   },
   {
+   "variant_id": "cp-sem-010",
+   "candidate_type": "table-header-association-mismatch",
+   "seeded_behavior": "All four Course total footer cells reference the Quiz 1 row header instead of the Course total row header while retaining their correct column-header references.",
+   "expected_candidate": {
+    "candidate_type": "table-header-association-mismatch",
+    "type": "table-header-association-mismatch",
+    "selection_reason": "table_with_structural_header_associations"
+   },
+   "baseline_behavior": "The four Course total footer cells reference the Course total row header and their respective Score, Weight, Due date, and Status column headers.",
+   "why_semantic": "The footer values summarize the whole course, but their declared row relationship incorrectly identifies them as Quiz 1 values even though Quiz 1 remains a separate row.",
+   "risk_subjectivity": "low",
+   "profile": "course-portal-cp-sem-010",
+   "expected_human_judgment": "violation",
+   "graph_context_needed": "not_required",
+   "expected_state": {
+    "routes": [
+     "/grades"
+    ]
+   },
+   "mutation_targets": [
+    {
+     "subject": "course.grades.totalRow",
+     "mutation_property": "table_header_association"
+    }
+   ],
+   "expected_evidence": {
+    "bucket": "tables",
+    "primary_evidence_key": "table",
+    "selector_hint": "[data-testid=\"gradebook-table\"]",
+    "attributes": {
+     "caption": "Data Analysis Basics, Autumn term 2026",
+     "header_count": 10,
+     "data_cell_count": 20
+    },
+    "candidate_evidence": {
+     "supporting": {
+      "table_header_association_context_v1": {
+       "relationship_summary": {
+        "total_associated_data_cell_count": 20,
+        "included_associated_data_cell_count": 20,
+        "associated_data_cells_omitted": false,
+        "associated_data_cell_selection_strategy": "all"
+       },
+       "associated_data_cells": [
+        {
+         "text": "95/110",
+         "header_ids": [
+          "grade-row-quiz1",
+          "grade-col-score"
+         ],
+         "headers_all_resolved": true,
+         "row_index": 5,
+         "column_index": 1,
+         "associated_headers": [
+          {
+           "id": "grade-row-quiz1",
+           "text": "Quiz 1",
+           "scope": "row",
+           "row_index": 1,
+           "column_index": 0
+          },
+          {
+           "id": "grade-col-score",
+           "text": "Score",
+           "scope": "col",
+           "row_index": 0,
+           "column_index": 1
+          }
+         ]
+        },
+        {
+         "text": "100%",
+         "header_ids": [
+          "grade-row-quiz1",
+          "grade-col-weight"
+         ],
+         "headers_all_resolved": true,
+         "row_index": 5,
+         "column_index": 2,
+         "associated_headers": [
+          {
+           "id": "grade-row-quiz1",
+           "text": "Quiz 1",
+           "scope": "row",
+           "row_index": 1,
+           "column_index": 0
+          },
+          {
+           "id": "grade-col-weight",
+           "text": "Weight",
+           "scope": "col",
+           "row_index": 0,
+           "column_index": 2
+          }
+         ]
+        },
+        {
+         "text": "18 December 2026",
+         "header_ids": [
+          "grade-row-quiz1",
+          "grade-col-due"
+         ],
+         "headers_all_resolved": true,
+         "row_index": 5,
+         "column_index": 3,
+         "associated_headers": [
+          {
+           "id": "grade-row-quiz1",
+           "text": "Quiz 1",
+           "scope": "row",
+           "row_index": 1,
+           "column_index": 0
+          },
+          {
+           "id": "grade-col-due",
+           "text": "Due date",
+           "scope": "col",
+           "row_index": 0,
+           "column_index": 3
+          }
+         ]
+        },
+        {
+         "text": "In progress",
+         "header_ids": [
+          "grade-row-quiz1",
+          "grade-col-status"
+         ],
+         "headers_all_resolved": true,
+         "row_index": 5,
+         "column_index": 4,
+         "associated_headers": [
+          {
+           "id": "grade-row-quiz1",
+           "text": "Quiz 1",
+           "scope": "row",
+           "row_index": 1,
+           "column_index": 0
+          },
+          {
+           "id": "grade-col-status",
+           "text": "Status",
+           "scope": "col",
+           "row_index": 0,
+           "column_index": 4
+          }
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "context": {
+     "route": "/grades",
+     "canonical_state": "CP-S009",
+     "document_title": "Grades - Autumn term | Halden Academy",
+     "table_caption": "Data Analysis Basics, Autumn term 2026",
+     "row": "Course total",
+     "declared_row_header": "Quiz 1"
+    }
+   },
+   "app": "course-portal",
+   "workflow_state": "/grades Grades page, Autumn term (initial state)",
+   "wcag_wai_basis": [
+    {
+     "url": "https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships",
+     "criterion": "1.3.1 Info and Relationships"
+    },
+    {
+     "url": "https://www.w3.org/WAI/WCAG22/Techniques/html/H43",
+     "technique": "H43"
+    }
+   ],
+   "validation_approach": "Acquire the Grades page, Autumn term (initial state) through real UI actions with the clean and cp-sem-010 profiles, compare the artifacts, build table-header-association-mismatch candidates, and require all four footer relationships through matcher-evaluated evidence: clean 0/1, seeded 1/1, no extra matches."
+  },
+  {
    "variant_id": "cp-sem-011",
    "candidate_type": "table-header-association-mismatch",
    "seeded_behavior": "Only the ids of the Score and Weight column header cells are swapped; every data cell keeps its headers attribute, so score cells resolve to Weight and weight cells resolve to Score.",

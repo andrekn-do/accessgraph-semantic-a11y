@@ -7,6 +7,10 @@ import pytest
 
 from src.analysis.candidates import build_semantic_candidates
 from src.analysis.candidates.payload import stable_candidate_id
+from src.analysis.candidates.rules.table_header_association_mismatch import (
+  _build_table_context,
+  _select_associated_data_cells,
+)
 from src.analysis.candidates.taxonomy import (
   ALL_SEMANTIC_TYPES,
   CURRENT_REUSABLE_CANDIDATE_TYPES,
@@ -42,6 +46,90 @@ FINAL_15_TYPES = (
   "table-header-association-mismatch",
   "error-message-mismatch",
 )
+
+
+def _associated_table_cell(index: int) -> dict[str, object]:
+  header = {
+    "id": f"row-{index}",
+    "text": f"Row {index}",
+    "scope": "row",
+    "row_index": index,
+    "column_index": 0,
+    "selector": f"#row-{index}",
+  }
+  return {
+    "text": f"Cell {index}",
+    "header_ids": [f"row-{index}", "column-value"],
+    "headers_all_resolved": True,
+    "associated_headers": [header],
+    "row_index": index,
+    "column_index": 1,
+    "selector": f"#cell-{index}",
+  }
+
+
+@pytest.mark.parametrize("count", [0, 5, 16, 17, 19, 20])
+def test_table_context_selection_includes_every_cell_through_twenty(count):
+  cells = [_associated_table_cell(index) for index in range(count)]
+
+  selected = _select_associated_data_cells(cells)
+
+  assert [cell["text"] for cell in selected] == [f"Cell {index}" for index in range(count)]
+
+
+def test_table_context_selection_keeps_first_sixteen_and_last_four_in_table_order():
+  cells = [_associated_table_cell(index) for index in range(25)]
+
+  selected = _select_associated_data_cells(cells)
+
+  assert [cell["text"] for cell in selected] == [
+    *(f"Cell {index}" for index in range(16)),
+    *(f"Cell {index}" for index in range(21, 25)),
+  ]
+  assert len(selected) == 20
+
+
+def test_table_context_selection_reports_coverage_and_preserves_associations():
+  cells = [_associated_table_cell(index) for index in range(25)]
+  table = {
+    "element_id": "table-1",
+    "tag": "table",
+    "selector": "#table-1",
+    "caption": "Large table",
+    "header_count": 26,
+    "data_cell_count": 25,
+    "headers": [],
+  }
+
+  context = _build_table_context(table, cells)
+
+  assert context["relationship_summary"] == {
+    "uses_headers_attribute": True,
+    "all_included_associations_resolved": True,
+    "total_associated_data_cell_count": 25,
+    "included_associated_data_cell_count": 20,
+    "associated_data_cells_omitted": True,
+    "associated_data_cell_selection_strategy": "first_16_last_4",
+    "syntax_notes": "Invalid or unresolved header references are excluded from this semantic candidate rule.",
+  }
+  selected = context["associated_data_cells"]
+  assert selected[0] == {
+    "text": "Cell 0",
+    "header_ids": ["row-0", "column-value"],
+    "headers_all_resolved": True,
+    "associated_headers": [{
+      "id": "row-0",
+      "text": "Row 0",
+      "scope": "row",
+      "row_index": 0,
+      "column_index": 0,
+      "selector": "#row-0",
+    }],
+    "row_index": 0,
+    "column_index": 1,
+    "selector": "#cell-0",
+  }
+  assert selected[-1]["header_ids"] == ["row-24", "column-value"]
 
 def test_stable_candidate_id_is_deterministic_and_sorts_element_ids():
   first = stable_candidate_id(

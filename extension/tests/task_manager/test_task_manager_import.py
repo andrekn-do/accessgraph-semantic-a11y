@@ -327,7 +327,7 @@ def test_development_tracker_inventory_includes_task_manager_cases() -> None:
     with tracker.open(encoding="utf-8-sig", newline="") as handle:
       rows.extend(csv.DictReader(handle))
   assert len(rows) == 328
-  assert sum(row["status"] == "implemented" for row in rows) == 299
+  assert sum(row["status"] == "implemented" for row in rows) == 300
   task_rows = [row for row in rows if row["app"] == "task-manager"]
   assert [row["case_id"] for row in task_rows] == [
     "tm-sem-101", "tm-sem-102", "tm-sem-010", "tm-sem-107", "tm-sem-109",

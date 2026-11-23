@@ -9,6 +9,8 @@ from .structure_common import compact_page
 
 CANDIDATE_TYPE = "table-header-association-mismatch"
 TABLE_HEADER_CONTEXT_SCHEMA_VERSION = "table_header_association_context_v1"
+TABLE_CONTEXT_HEAD_CELL_LIMIT = 16
+TABLE_CONTEXT_TAIL_CELL_LIMIT = 4
 
 
 def build_table_header_association_mismatch_candidates(
@@ -83,20 +85,35 @@ def _compact_table(table: dict[str, Any], associated_cells: list[dict[str, Any]]
 
 def _build_table_context(table: dict[str, Any], associated_cells: list[dict[str, Any]]) -> dict[str, object]:
   headers = table.get("headers") if isinstance(table.get("headers"), list) else []
+  selected_cells = _select_associated_data_cells(associated_cells)
+  omitted = len(selected_cells) < len(associated_cells)
   return {
     "schema_version": TABLE_HEADER_CONTEXT_SCHEMA_VERSION,
     "table": _compact_table(table, associated_cells),
     "headers": [_compact_header(header) for header in headers[:12] if isinstance(header, dict)],
     "associated_data_cells": [
       _compact_cell(cell)
-      for cell in associated_cells[:16]
+      for cell in selected_cells
     ],
     "relationship_summary": {
       "uses_headers_attribute": True,
       "all_included_associations_resolved": True,
+      "total_associated_data_cell_count": len(associated_cells),
+      "included_associated_data_cell_count": len(selected_cells),
+      "associated_data_cells_omitted": omitted,
+      "associated_data_cell_selection_strategy": "first_16_last_4" if omitted else "all",
       "syntax_notes": "Invalid or unresolved header references are excluded from this semantic candidate rule.",
     },
   }
+
+
+def _select_associated_data_cells(associated_cells: list[dict[str, Any]]) -> list[dict[str, Any]]:
+  total = len(associated_cells)
+  selected_indexes = sorted(
+    set(range(min(TABLE_CONTEXT_HEAD_CELL_LIMIT, total)))
+    | set(range(max(0, total - TABLE_CONTEXT_TAIL_CELL_LIMIT), total))
+  )
+  return [associated_cells[index] for index in selected_indexes]
 
 
 def _compact_header(header: dict[str, Any]) -> dict[str, object]:
@@ -114,6 +131,7 @@ def _compact_cell(cell: dict[str, Any]) -> dict[str, object]:
   return {
     "text": truncate_text(cell.get("text"), max_length=160),
     "header_ids": [truncate_text(item, max_length=120) for item in cell.get("header_ids", [])],
+    "headers_all_resolved": cell.get("headers_all_resolved") is True,
     "associated_headers": [
       _compact_header(header)
       for header in cell.get("associated_headers", [])

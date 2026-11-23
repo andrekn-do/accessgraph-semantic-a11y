@@ -1,0 +1,5 @@
+{
+  "schema_version": "artifact-isolation-cohort-v1",
+  "description": "Review-pending Course Portal cp-sem-010 artifact-isolation contract.",
+  "case_ids": ["cp-sem-010"]
+}
