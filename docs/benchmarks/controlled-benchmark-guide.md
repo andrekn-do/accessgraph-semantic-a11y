@@ -199,6 +199,14 @@ historical Checkout pilot configurations remain outside the catalogue. The
 submitted-thesis evaluation remains frozen separately from the seventeen Task
 Manager development profiles.
 
+Choose **Dataset Coverage** to inspect repository-derived overview metrics,
+per-application totals, all 15 taxonomy families, and the
+taxonomy-by-application matrix. The matrix can show implemented coverage or
+the independently accepted current-policy cohort; selecting a nonzero cell
+filters the existing case list. Counts are recomputed from the trackers,
+taxonomy, benchmark registries, and active policy manifests. They describe the
+current distribution and do not impose a fixed per-family target.
+
 Select a case, choose **Seeded** or **Clean**, and then choose **Open
 Variant**. The case detail shows the registered initial route, canonical state
 where available, and manual interaction path; some post-interaction faults

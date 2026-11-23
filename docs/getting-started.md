@@ -171,6 +171,13 @@ clean profile. The detail view shows the initial route, canonical state when
 available, and the manual interaction path. Only one browser/SPA session is
 active; opening another case or mode stops the previous session first.
 
+Use the **Dataset Coverage** view for repository-derived application and
+taxonomy totals, the implemented or accepted-policy coverage matrix, and
+interaction/graph-context counts. Selecting a nonzero matrix cell returns to
+the case browser with the relevant taxonomy, application, and case set applied.
+CSV exports for the application and taxonomy summaries are available from the
+dashboard.
+
 Course, Finance, and Task Manager launch through their existing state-aware
 runners. Install their locked npm dependencies using the commands above and
 install Playwright Chromium before launching them. Task Manager clean mode uses

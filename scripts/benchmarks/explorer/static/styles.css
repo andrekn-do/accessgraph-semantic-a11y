@@ -16,7 +16,15 @@ body {
   margin: 0;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 .app-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
   padding: 24px 28px 18px;
   color: #f8fafc;
   background: #243b53;
@@ -31,6 +39,34 @@ body {
 .app-header p {
   max-width: 860px;
   margin: 6px 0 0;
+}
+
+.view-tabs {
+  display: flex;
+  flex: 0 0 auto;
+}
+
+.view-tab {
+  min-width: 128px;
+  color: #d9e2ec;
+  border-color: #829ab1;
+  border-radius: 0;
+  background: transparent;
+}
+
+.view-tab:first-child {
+  border-radius: 6px 0 0 6px;
+}
+
+.view-tab:last-child {
+  border-left: 0;
+  border-radius: 0 6px 6px 0;
+}
+
+.view-tab[aria-pressed="true"] {
+  color: #102a43;
+  background: #f7c948;
+  border-color: #f7c948;
 }
 
 .layout {
@@ -253,7 +289,339 @@ button:disabled {
   color: #52606d;
 }
 
+.coverage-view {
+  max-width: 1500px;
+  padding: 22px 28px 48px;
+  margin: 0 auto;
+}
+
+.coverage-heading,
+.section-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.coverage-heading h2,
+.section-heading h3,
+.methodology h3 {
+  margin: 0;
+}
+
+.coverage-heading p,
+.section-heading p {
+  margin: 5px 0 0;
+}
+
+.coverage-actions {
+  display: flex;
+  flex-wrap: wrap;
+  flex: 0 0 auto;
+  gap: 8px;
+}
+
+.secondary-action {
+  display: inline-grid;
+  min-height: 38px;
+  padding: 7px 12px;
+  place-items: center;
+  color: #0b5d5a;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid #79b8b5;
+  border-radius: 6px;
+  background: #fff;
+}
+
+.metric-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.metric {
+  display: grid;
+  min-height: 94px;
+  padding: 14px;
+  align-content: center;
+  border: 1px solid #bcccdc;
+  border-top: 4px solid #007c78;
+  border-radius: 6px;
+  background: #fff;
+}
+
+.metric:nth-child(4n + 2) {
+  border-top-color: #0b6bcb;
+}
+
+.metric:nth-child(4n + 3) {
+  border-top-color: #c2410c;
+}
+
+.metric:nth-child(4n) {
+  border-top-color: #7c3f8c;
+}
+
+.metric strong {
+  color: #102a43;
+  font-size: 1.55rem;
+  line-height: 1.15;
+}
+
+.metric span {
+  margin-top: 4px;
+  color: #486581;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.metric small {
+  margin-top: 5px;
+  color: #52606d;
+}
+
+.coverage-section {
+  padding: 26px 0;
+  border-top: 1px solid #bcccdc;
+}
+
+.coverage-section:first-of-type {
+  margin-top: 28px;
+}
+
+.application-bars {
+  display: grid;
+  gap: 10px;
+  max-width: 900px;
+  margin: 18px 0 20px;
+}
+
+.application-bar-row {
+  display: grid;
+  grid-template-columns: minmax(130px, 190px) minmax(140px, 1fr) 160px;
+  gap: 10px;
+  align-items: center;
+}
+
+.application-bar-label,
+.bar-value {
+  font-weight: 700;
+}
+
+.bar-value {
+  color: #486581;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.bar-track {
+  height: 20px;
+  overflow: hidden;
+  border: 1px solid #bcccdc;
+  background: #eef2f6;
+}
+
+.bar-fill {
+  height: 100%;
+  background: #007c78;
+}
+
+.table-scroll {
+  width: 100%;
+  margin-top: 16px;
+  overflow-x: auto;
+  border: 1px solid #d9e2ec;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+}
+
+th,
+td {
+  padding: 9px 10px;
+  text-align: left;
+  vertical-align: middle;
+  border-bottom: 1px solid #d9e2ec;
+}
+
+thead th {
+  color: #334e68;
+  font-size: 0.82rem;
+  white-space: nowrap;
+  background: #eef2f6;
+}
+
+tbody th {
+  color: #243b53;
+  font-weight: 650;
+}
+
+tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.compact-control {
+  min-width: 210px;
+}
+
+.matrix-mode {
+  display: flex;
+  flex: 0 0 auto;
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+
+.matrix-mode legend {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.matrix-mode label {
+  display: block;
+  position: relative;
+}
+
+.matrix-mode input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.matrix-mode span {
+  display: grid;
+  min-height: 38px;
+  padding: 7px 12px;
+  place-items: center;
+  border: 1px solid #79b8b5;
+  background: #fff;
+}
+
+.matrix-mode label:first-of-type span {
+  border-radius: 6px 0 0 6px;
+}
+
+.matrix-mode label:last-of-type span {
+  border-left: 0;
+  border-radius: 0 6px 6px 0;
+}
+
+.matrix-mode input:checked + span {
+  color: #fff;
+  background: #0b5d5a;
+}
+
+.matrix-mode input:focus-visible + span {
+  outline: 3px solid #f7c948;
+  outline-offset: 2px;
+}
+
+.coverage-heatmap th:first-child {
+  min-width: 245px;
+}
+
+.coverage-heatmap td {
+  min-width: 112px;
+  padding: 5px;
+}
+
+.heat-cell {
+  width: 100%;
+  min-height: 40px;
+  padding: 5px;
+  color: #102a43;
+  font-weight: 750;
+  border-color: transparent;
+}
+
+.heat-cell:hover:not(:disabled) {
+  border-color: #102a43;
+}
+
+.heat-cell:disabled {
+  color: #52606d;
+  cursor: default;
+}
+
+.heat-0 {
+  background: #f5f7fa;
+}
+
+.heat-1 {
+  background: #d8f3f0;
+}
+
+.heat-2 {
+  background: #9bd8d3;
+}
+
+.heat-3 {
+  background: #4eaaa4;
+}
+
+.heat-4 {
+  color: #fff;
+  background: #08736f;
+}
+
+.compact-metrics {
+  grid-template-columns: repeat(3, minmax(180px, 260px));
+}
+
+.methodology p {
+  max-width: 1000px;
+}
+
+.source-list {
+  display: grid;
+  gap: 5px;
+  padding-left: 20px;
+  margin-bottom: 0;
+}
+
+.source-list code {
+  overflow-wrap: anywhere;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 @media (max-width: 820px) {
+  .app-header,
+  .coverage-heading,
+  .section-heading {
+    display: grid;
+    align-items: stretch;
+  }
+
+  .view-tabs,
+  .coverage-actions {
+    width: 100%;
+  }
+
+  .view-tab,
+  .coverage-actions > * {
+    flex: 1 1 auto;
+  }
+
   .layout {
     grid-template-columns: 1fr;
   }
@@ -271,5 +639,40 @@ button:disabled {
   .filter-grid,
   .detail-fields {
     grid-template-columns: 1fr;
+  }
+
+  .coverage-view {
+    padding: 18px 14px 36px;
+  }
+
+  .metric-grid,
+  .compact-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .application-bar-row {
+    grid-template-columns: minmax(120px, 1fr) 140px;
+  }
+
+  .application-bar-label {
+    grid-column: 1 / -1;
+  }
+
+  .matrix-mode {
+    justify-self: start;
+  }
+}
+
+@media (max-width: 480px) {
+  .app-header {
+    padding: 20px 16px 16px;
+  }
+
+  .app-header h1 {
+    font-size: 1.45rem;
+  }
+
+  .coverage-actions {
+    display: grid;
   }
 }

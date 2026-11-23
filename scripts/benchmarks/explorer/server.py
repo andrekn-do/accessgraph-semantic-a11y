@@ -34,6 +34,12 @@ from scripts.benchmarks.explorer.session import (
   SessionError,
   SUPPORTED_EXPLORER_APPS,
 )
+from scripts.benchmarks.explorer.coverage import (
+  CoverageDataError,
+  coverage_csv,
+  load_accepted_current_policy_case_ids,
+  load_coverage_payload,
+)
 
 
 DEFAULT_HOST = "127.0.0.1"
@@ -66,6 +72,7 @@ DETAIL_FIELDS = (
   "interaction_path",
   "initial_route",
   "canonical_state_id",
+  "notes",
 )
 
 
@@ -120,6 +127,19 @@ class BenchmarkExplorerRequestHandler(BaseHTTPRequestHandler):
       if parsed.path == "/api/cases":
         self._send_json({"cases": list_case_payloads()})
         return
+      if parsed.path == "/api/coverage":
+        self._send_json({"coverage": load_coverage_payload()})
+        return
+      if parsed.path in {
+        "/api/coverage/applications.csv",
+        "/api/coverage/taxonomy.csv",
+      }:
+        report = parsed.path.removesuffix(".csv").rsplit("/", 1)[-1]
+        self._send_text(
+          coverage_csv(load_coverage_payload(), report),
+          content_type="text/csv; charset=utf-8",
+        )
+        return
       if parsed.path.startswith("/api/cases/"):
         case_id = unquote(parsed.path.removeprefix("/api/cases/"))
         self._send_json({"case": case_payload(case_id, detail=True)})
@@ -132,6 +152,16 @@ class BenchmarkExplorerRequestHandler(BaseHTTPRequestHandler):
       self._send_json(
         {"error": {"code": exc.code, "message": exc.message}},
         status=exc.status,
+      )
+    except CoverageDataError as exc:
+      self._send_json(
+        {
+          "error": {
+            "code": "coverage_data_invalid",
+            "message": f"Coverage data invalid: {exc}",
+          }
+        },
+        status=HTTPStatus.INTERNAL_SERVER_ERROR,
       )
     except Exception as exc:
       print(f"Benchmark SPA Explorer server error: {exc}", file=sys.stderr)
@@ -186,6 +216,16 @@ class BenchmarkExplorerRequestHandler(BaseHTTPRequestHandler):
         {"error": {"code": exc.code, "message": exc.message}},
         status=exc.status,
       )
+    except CoverageDataError as exc:
+      self._send_json(
+        {
+          "error": {
+            "code": "coverage_data_invalid",
+            "message": f"Coverage data invalid: {exc}",
+          }
+        },
+        status=HTTPStatus.INTERNAL_SERVER_ERROR,
+      )
     except (CaseMetadataError, SessionError) as exc:
       print(f"Benchmark SPA Explorer request failed: {exc}", file=sys.stderr)
       self._send_json(
@@ -211,6 +251,20 @@ class BenchmarkExplorerRequestHandler(BaseHTTPRequestHandler):
     data = json.dumps(payload, ensure_ascii=False).encode("utf-8")
     self.send_response(status)
     self.send_header("Content-Type", "application/json; charset=utf-8")
+    self.send_header("Content-Length", str(len(data)))
+    self.end_headers()
+    self.wfile.write(data)
+
+  def _send_text(
+    self,
+    payload: str,
+    *,
+    content_type: str,
+    status: HTTPStatus = HTTPStatus.OK,
+  ) -> None:
+    data = payload.encode("utf-8")
+    self.send_response(status)
+    self.send_header("Content-Type", content_type)
     self.send_header("Content-Length", str(len(data)))
     self.end_headers()
     self.wfile.write(data)
@@ -249,8 +303,13 @@ class BenchmarkExplorerRequestHandler(BaseHTTPRequestHandler):
 
 def list_case_payloads() -> list[dict[str, Any]]:
   cases = load_benchmark_cases()
+  accepted_case_ids = load_accepted_current_policy_case_ids()
   return [
-    _benchmark_case_payload(cases[case_id], detail=False)
+    _benchmark_case_payload(
+      cases[case_id],
+      detail=False,
+      accepted_current_policy=case_id in accepted_case_ids,
+    )
     for case_id in sorted(cases, key=_case_sort_key)
   ]
 
@@ -262,16 +321,23 @@ def case_payload(case_id: str, *, detail: bool) -> dict[str, Any]:
     raise ApiError(HTTPStatus.NOT_FOUND, str(exc), "unknown_case") from exc
   except CaseConfigurationError as exc:
     return _configuration_error_payload(case_id, str(exc), detail=detail)
-  return _benchmark_case_payload(benchmark_case, detail=detail)
+  accepted_case_ids = load_accepted_current_policy_case_ids()
+  return _benchmark_case_payload(
+    benchmark_case,
+    detail=detail,
+    accepted_current_policy=case_id in accepted_case_ids,
+  )
 
 
 def _benchmark_case_payload(
   benchmark_case: BenchmarkCase,
   *,
   detail: bool,
+  accepted_current_policy: bool = False,
 ) -> dict[str, Any]:
   fields = DETAIL_FIELDS if detail else LIST_FIELDS
   payload = {field: getattr(benchmark_case, field) for field in fields}
+  payload["accepted_current_policy"] = accepted_current_policy
   payload.update(_launchability_payload(benchmark_case))
   if detail:
     payload["profile"] = benchmark_case.executable_profile
@@ -294,6 +360,9 @@ def _configuration_error_payload(
     raise ApiError(HTTPStatus.NOT_FOUND, f"Unknown benchmark case: {case_id}", "unknown_case")
   fields = DETAIL_FIELDS if detail else LIST_FIELDS
   payload = {field: row.get(field, "") for field in fields}
+  payload["accepted_current_policy"] = (
+    case_id in load_accepted_current_policy_case_ids()
+  )
   payload.update({
     "launchable": False,
     "launch_error": f"Configuration error: {message}",

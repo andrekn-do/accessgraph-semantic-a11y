@@ -8,76 +8,157 @@
   </head>
   <body>
     <header class="app-header">
-      <h1>AccessGraph Benchmark SPA Explorer</h1>
-      <p>Browse controlled benchmark cases and open implemented Checkout, Booking, Course, Finance, or Task Manager variants for manual review.</p>
+      <div>
+        <h1>AccessGraph Benchmark SPA Explorer</h1>
+        <p>Browse controlled benchmark cases and open implemented Checkout, Booking, Course, Finance, or Task Manager variants for manual review.</p>
+      </div>
+      <nav class="view-tabs" aria-label="Explorer views">
+        <button id="show-cases" class="view-tab" type="button" aria-pressed="true" aria-controls="cases-view">Case Explorer</button>
+        <button id="show-coverage" class="view-tab" type="button" aria-pressed="false" aria-controls="coverage-view">Dataset Coverage</button>
+      </nav>
     </header>
 
-    <main class="layout">
-      <section class="case-browser" aria-labelledby="case-browser-title">
-        <h2 id="case-browser-title">Cases</h2>
-        <div class="controls">
-          <label for="case-search">Search</label>
-          <input id="case-search" type="search" autocomplete="off" placeholder="Case ID, type, pattern, description">
+    <main>
+      <section id="cases-view" class="layout" aria-label="Case Explorer">
+        <section class="case-browser" aria-labelledby="case-browser-title">
+          <h2 id="case-browser-title">Cases</h2>
+          <div class="controls">
+            <label for="case-search">Search</label>
+            <input id="case-search" type="search" autocomplete="off" placeholder="Case ID, type, pattern, description">
 
-          <div class="filter-grid">
-            <label>
-              Type
-              <select id="filter-type"></select>
-            </label>
-            <label>
-              App
-              <select id="filter-app"></select>
-            </label>
-            <label>
-              Tier
-              <select id="filter-tier"></select>
-            </label>
-            <label>
-              Evidence state
-              <select id="filter-evidence"></select>
-            </label>
-            <label>
-              Status
-              <select id="filter-status"></select>
-            </label>
+            <div class="filter-grid">
+              <label>Type<select id="filter-type"></select></label>
+              <label>App<select id="filter-app"></select></label>
+              <label>Tier<select id="filter-tier"></select></label>
+              <label>Evidence state<select id="filter-evidence"></select></label>
+              <label>Status<select id="filter-status"></select></label>
+              <label>
+                Policy membership
+                <select id="filter-policy">
+                  <option value="">All</option>
+                  <option value="accepted">Accepted current policy</option>
+                  <option value="outside">Outside accepted policy</option>
+                </select>
+              </label>
+            </div>
           </div>
-        </div>
 
-        <p id="case-count" class="muted" aria-live="polite">Loading cases...</p>
-        <ul id="case-list" class="case-list"></ul>
+          <p id="case-count" class="muted" aria-live="polite">Loading cases...</p>
+          <ul id="case-list" class="case-list"></ul>
+        </section>
+
+        <section class="case-detail" aria-labelledby="case-detail-title">
+          <div class="detail-heading">
+            <div>
+              <h2 id="case-detail-title">Select a case</h2>
+              <p id="case-summary" class="muted">Case details will appear here.</p>
+            </div>
+            <div class="actions">
+              <fieldset id="launch-mode" class="launch-mode">
+                <legend>Launch mode</legend>
+                <div class="launch-mode-options">
+                  <label>
+                    <input type="radio" name="launch-mode" value="seeded" checked>
+                    <span>Seeded</span>
+                  </label>
+                  <label>
+                    <input type="radio" name="launch-mode" value="clean">
+                    <span>Clean</span>
+                  </label>
+                </div>
+              </fieldset>
+              <button id="open-variant" type="button" disabled>Open Variant</button>
+              <button id="stop-variant" type="button" disabled>Stop</button>
+            </div>
+          </div>
+
+          <div id="session-status" class="status-line" role="status" aria-live="polite">Session: idle</div>
+          <div id="case-message" class="message" role="status" aria-live="polite"></div>
+          <dl id="detail-fields" class="detail-fields"></dl>
+        </section>
       </section>
 
-      <section class="case-detail" aria-labelledby="case-detail-title">
-        <div class="detail-heading">
+      <section id="coverage-view" class="coverage-view" aria-labelledby="coverage-title" hidden>
+        <div class="coverage-heading">
           <div>
-            <h2 id="case-detail-title">Select a case</h2>
-            <p id="case-summary" class="muted">Case details will appear here.</p>
+            <h2 id="coverage-title">Dataset Coverage</h2>
+            <p class="muted">Development inventory, implemented coverage, and accepted current-policy membership from repository-owned sources.</p>
           </div>
-          <div class="actions">
-            <fieldset id="launch-mode" class="launch-mode">
-              <legend>Launch mode</legend>
-              <div class="launch-mode-options">
-                <label>
-                  <input type="radio" name="launch-mode" value="seeded" checked>
-                  <span>Seeded</span>
-                </label>
-                <label>
-                  <input type="radio" name="launch-mode" value="clean">
-                  <span>Clean</span>
-                </label>
-              </div>
+          <div class="coverage-actions">
+            <a class="secondary-action" href="/api/coverage/applications.csv" download>Export apps CSV</a>
+            <a class="secondary-action" href="/api/coverage/taxonomy.csv" download>Export taxonomy CSV</a>
+            <button id="refresh-coverage" type="button">Refresh</button>
+          </div>
+        </div>
+
+        <p id="coverage-status" class="status-line" role="status" aria-live="polite">Loading coverage...</p>
+        <div id="coverage-metrics" class="metric-grid" aria-label="Coverage overview"></div>
+
+        <section class="coverage-section" aria-labelledby="application-coverage-title">
+          <div class="section-heading">
+            <div>
+              <h3 id="application-coverage-title">Application Coverage</h3>
+              <p class="muted">Implemented cases compared with the complete development inventory for each SPA.</p>
+            </div>
+          </div>
+          <div id="application-bars" class="application-bars"></div>
+          <div class="table-scroll">
+            <table>
+              <caption class="sr-only">Coverage totals by application</caption>
+              <thead><tr><th scope="col">Application</th><th scope="col">Designs</th><th scope="col">Implemented</th><th scope="col">Planned</th><th scope="col">Blocked</th><th scope="col">Rejected</th><th scope="col">Accepted policy</th></tr></thead>
+              <tbody id="application-table-body"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="coverage-section" aria-labelledby="taxonomy-coverage-title">
+          <div class="section-heading">
+            <div>
+              <h3 id="taxonomy-coverage-title">Taxonomy Coverage</h3>
+              <p class="muted">All taxonomy families are retained, including families with zero cases in a status group.</p>
+            </div>
+            <label class="compact-control">Sort rows<select id="taxonomy-sort"><option value="taxonomy">Taxonomy order</option><option value="implemented-desc">Implemented, high to low</option><option value="implemented-asc">Implemented, low to high</option></select></label>
+          </div>
+          <div class="table-scroll">
+            <table>
+              <caption class="sr-only">Coverage totals by semantic violation taxonomy family</caption>
+              <thead><tr><th scope="col">Taxonomy family</th><th scope="col">WCAG</th><th scope="col">Impact</th><th scope="col">Designs</th><th scope="col">Implemented</th><th scope="col">Planned</th><th scope="col">Blocked</th><th scope="col">Rejected</th><th scope="col">Accepted policy</th></tr></thead>
+              <tbody id="taxonomy-table-body"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="coverage-section" aria-labelledby="coverage-matrix-title">
+          <div class="section-heading">
+            <div>
+              <h3 id="coverage-matrix-title">Taxonomy by Application</h3>
+              <p class="muted">Select a numeric cell to inspect the matching cases. Shading is relative to the largest cell in the current matrix, not a coverage target.</p>
+            </div>
+            <fieldset class="matrix-mode">
+              <legend>Matrix measure</legend>
+              <label><input type="radio" name="matrix-mode" value="implemented" checked><span>Implemented</span></label>
+              <label><input type="radio" name="matrix-mode" value="accepted"><span>Accepted policy</span></label>
             </fieldset>
-            <button id="open-variant" type="button" disabled>Open Variant</button>
-            <button id="stop-variant" type="button" disabled>Stop</button>
           </div>
-        </div>
+          <div id="coverage-matrix" class="table-scroll"></div>
+        </section>
 
-        <div id="session-status" class="status-line" role="status" aria-live="polite">
-          Session: idle
-        </div>
-        <div id="case-message" class="message" role="status" aria-live="polite"></div>
+        <section class="coverage-section" aria-labelledby="interaction-title">
+          <div class="section-heading">
+            <div>
+              <h3 id="interaction-title">Interaction and Graph Context</h3>
+              <p class="muted">Implemented-case requirements from tracker evidence states and registry graph-context metadata.</p>
+            </div>
+          </div>
+          <div id="interaction-metrics" class="metric-grid compact-metrics"></div>
+        </section>
 
-        <dl id="detail-fields" class="detail-fields"></dl>
+        <section class="coverage-section methodology" aria-labelledby="methodology-title">
+          <h3 id="methodology-title">Methodology</h3>
+          <p>Development designs and statuses come from the base and extension case trackers. Taxonomy rows come from the semantic violation taxonomy. Accepted current-policy membership comes from the active artifact-validation manifests, and graph-context requirements come from the benchmark registries.</p>
+          <p>Implemented coverage and accepted policy membership are deliberately separate measures. Low counts identify current distribution; they do not imply a fixed per-family target.</p>
+          <ul id="coverage-sources" class="source-list"></ul>
+        </section>
       </section>
     </main>
 

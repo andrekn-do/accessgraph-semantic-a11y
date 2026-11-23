@@ -79,7 +79,15 @@ python scripts\benchmarks\serve_benchmark_explorer.py
 
 The Explorer displays all 328 development-tracker designs and can launch 300
 implemented variants across Checkout, Booking Scheduler, Course Portal,
-Finance Portal, and Task Manager. Select **Seeded** or **Clean**, choose **Open Variant**, and use
+Finance Portal, and Task Manager. Its **Dataset Coverage** view derives
+application totals, taxonomy coverage, the taxonomy-by-application matrix,
+interaction requirements, and the 121-case accepted current-policy cohort from
+the repository trackers, taxonomy, registries, and active policy manifests.
+Use **Refresh** after repository data changes; each request rebuilds the
+dashboard from those sources. Implemented counts describe runnable development
+cases, while accepted-policy counts describe the independently selected policy
+cohort. Matrix cells open the corresponding cases in the existing case browser.
+Select **Seeded** or **Clean**, choose **Open Variant**, and use
 the displayed initial route, canonical state, and interaction path for manual
 review. Opening another case or mode stops the active browser and SPA before
 starting its replacement. Install each SPA's locked dependencies before its

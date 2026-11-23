@@ -116,6 +116,7 @@ def test_cases_api_returns_catalogue(explorer_server, planned_benchmark_case):
   assert len(cases) == 329
   co_sem_052 = single(case for case in cases if case["case_id"] == "co-sem-052")
   assert co_sem_052["launchable"] is True
+  assert isinstance(co_sem_052["accepted_current_policy"], bool)
   for case_id in (
     "tm-sem-101", "tm-sem-102", "tm-sem-010",
     "tm-sem-107", "tm-sem-109", "tm-sem-103", "tm-sem-112", "tm-sem-014",
@@ -299,6 +300,75 @@ def test_session_status_endpoint(explorer_server):
   assert data["session"]["case_id"] == "co-sem-052"
 
 
+def test_coverage_api_returns_reconciled_dashboard_data(explorer_server):
+  base_url, _ = explorer_server
+
+  status, data = request_json(f"{base_url}/api/coverage")
+
+  assert status == 200
+  coverage = data["coverage"]
+  assert coverage["summary"]["designs"] == 328
+  assert coverage["summary"]["implemented"] == 300
+  assert coverage["summary"]["taxonomy_families"] == 15
+  assert coverage["summary"]["applications"] == 5
+  assert coverage["summary"]["accepted_current_policy"] == 121
+  assert len(coverage["matrix"]["implemented"]["rows"]) == 15
+
+
+def test_coverage_csv_exports_are_served(explorer_server):
+  base_url, _ = explorer_server
+
+  status, text = request_text(f"{base_url}/api/coverage/applications.csv")
+
+  assert status == 200
+  assert "app,label,designs,implemented" in text
+  assert "finance-portal,Finance Portal,69,56" in text
+
+
+def test_coverage_validation_error_is_specific(explorer_server, monkeypatch):
+  base_url, _ = explorer_server
+  monkeypatch.setattr(
+    server,
+    "load_coverage_payload",
+    lambda: (_ for _ in ()).throw(
+      server.CoverageDataError("Case co-sem-900 has invalid status 'complete'.")
+    ),
+  )
+
+  status, data = request_json(f"{base_url}/api/coverage")
+
+  assert status == 500
+  assert data["error"] == {
+    "code": "coverage_data_invalid",
+    "message": (
+      "Coverage data invalid: "
+      "Case co-sem-900 has invalid status 'complete'."
+    ),
+  }
+
+
+@pytest.mark.parametrize(
+  ("case_id", "status", "reason_fragment"),
+  [
+    ("co-sem-099", "blocked", "Replace the empty-alt design"),
+    ("co-sem-098", "rejected", "partially overlaps co-sem-009"),
+  ],
+)
+def test_blocked_and_rejected_detail_includes_tracker_reason(
+  explorer_server,
+  case_id,
+  status,
+  reason_fragment,
+):
+  base_url, _ = explorer_server
+
+  response_status, data = request_json(f"{base_url}/api/cases/{case_id}")
+
+  assert response_status == 200
+  assert data["case"]["status"] == status
+  assert reason_fragment in data["case"]["notes"]
+
+
 def test_static_files_are_served(explorer_server):
   base_url, _ = explorer_server
 
@@ -312,8 +382,14 @@ def test_static_files_are_served(explorer_server):
   assert 'name="launch-mode" value="clean"' in index_html
   assert 'id="filter-app"' in index_html
   assert 'id="filter-type"' in index_html
+  assert 'id="show-coverage"' in index_html
+  assert 'id="show-coverage" class="view-tab" type="button" aria-pressed="false"' in index_html
+  assert "aria-selected" not in index_html
+  assert 'id="coverage-matrix"' in index_html
   assert js_status == 200
   assert "/api/cases" in app_js
+  assert "/api/coverage" in app_js
+  assert "filterCasesFromMatrix" in app_js
   assert "mode: state.launchMode" in app_js
   assert "null / no seeds" in app_js
   assert 'session.state === "cleanup_pending"' in app_js
