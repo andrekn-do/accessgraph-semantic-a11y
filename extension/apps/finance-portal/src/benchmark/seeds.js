@@ -33,6 +33,7 @@ export const FINANCE_BENCHMARK_SEEDS = Object.freeze({
   completedTransactionsHeadingScheduled: "fp-sem-033",
   searchResultsHeadingEmptyState: "fp-sem-034",
   savedDisplayLanguageDeclaredGerman: "fp-sem-035",
+  transferSpeedLegendNotificationPreference: "fp-sem-036",
   recipientAccountLabelStaleAfterInternational: "fp-sem-037",
   amountAboveBalanceMinimumMessage: "fp-sem-038",
   amountAutocompleteCcExpYear: "fp-sem-044",

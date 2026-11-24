@@ -81,7 +81,7 @@ def test_fp_sem_037_only_seeded_stale_label_is_recovered(finance_spa, finance_br
   candidates = build_candidates(runs["seeded"], "form-label-mismatch")
   target = [
     candidate for candidate in candidates
-    if candidate["evidence"]["primary"]["form_control"].get("id") == "recipient-account"
+    if candidate["evidence"]["primary"].get("form_control", {}).get("id") == "recipient-account"
   ]
   assert len(target) == 1
   context = target[0]["evidence"]["supporting"]["form_label_context_v1"]

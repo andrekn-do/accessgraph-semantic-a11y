@@ -721,6 +721,21 @@ async ({ stateId, stateContext, screenshotPath, limits, schemaVersion }) => {
 
   const controlSelector = 'input:not([type="hidden"]), textarea, select, [role="textbox"], [role="combobox"], [role="checkbox"], [role="radio"], [role="switch"], [role="slider"]';
   const controlElements = visibleMatches(controlSelector);
+  const implicitControlRole = (el) => {
+    const explicitRole = roleOf(el);
+    if (explicitRole) return explicitRole;
+    const tag = tagOf(el);
+    const type = inputTypeOf(el);
+    if (tag === 'select') return el.multiple ? 'listbox' : 'combobox';
+    if (tag === 'textarea') return 'textbox';
+    if (tag !== 'input') return null;
+    if (type === 'radio') return 'radio';
+    if (type === 'checkbox') return 'checkbox';
+    if (type === 'range') return 'slider';
+    if (type === 'number') return 'spinbutton';
+    if (type === 'search') return 'searchbox';
+    return buttonLikeInputTypes.has(type) ? null : 'textbox';
+  };
   const hasControlValue = (el) => {
     const tag = tagOf(el);
     if (tag === 'input' && ['checkbox', 'radio'].includes(inputTypeOf(el))) return !!el.checked;
@@ -774,6 +789,143 @@ async ({ stateId, stateContext, screenshotPath, limits, schemaVersion }) => {
       aria_pressed: attrText(el, 'aria-pressed')
     };
   });
+  const retainedFormControls = capped(
+    'form_controls', formControls, 'max_form_controls_per_state'
+  );
+  const retainedFormControlIds = new Set(
+    retainedFormControls.map((control) => control.element_id)
+  );
+  const formControlByElement = new Map(
+    controlElements.map((el, index) => [el, formControls[index]])
+  );
+  const compactGroupReference = (el) => ({
+    element_id: elementIdFor(el, tagOf(el) === 'legend' ? 'referenced' : ''),
+    selector: selectorOf(el),
+    xpath: xpathOf(el),
+    tag: tagOf(el),
+    role: roleOf(el) || null,
+    text: maybeText(safeNodeText(el)),
+    data_testid: attrText(el, 'data-testid')
+  });
+  const fieldsetLegend = (fieldset) => (
+    tagOf(fieldset.firstElementChild) === 'legend'
+      ? fieldset.firstElementChild
+      : null
+  );
+  const fieldsetNameEvidence = (fieldset, legend) => {
+    const labelledBy = labelledByText(fieldset);
+    if (labelledBy) {
+      return {
+        accessible_name: labelledBy,
+        naming_source: {
+          type: 'aria-labelledby',
+          text: labelledBy,
+          reference_ids: String(attr(fieldset, 'aria-labelledby') || '')
+            .split(/\s+/).filter(Boolean)
+        }
+      };
+    }
+    const ariaLabel = textOf(attr(fieldset, 'aria-label') || '');
+    if (ariaLabel) {
+      return {
+        accessible_name: ariaLabel,
+        naming_source: { type: 'aria-label', text: ariaLabel }
+      };
+    }
+    const legendText = legend ? textOf(safeNodeText(legend)) : '';
+    return {
+      accessible_name: legendText,
+      naming_source: legend ? {
+        type: 'legend',
+        ...compactGroupReference(legend)
+      } : { type: 'none', text: null }
+    };
+  };
+  const isReviewableGroupControl = (el) => (
+    isVisible(el)
+    && !el.disabled
+    && attr(el, 'aria-disabled') !== 'true'
+  );
+  const memberLimit = Number.isFinite(limits.max_form_group_members_per_group)
+    ? Math.max(0, limits.max_form_group_members_per_group)
+    : 0;
+  const formGroupDrafts = visibleMatches('fieldset').map((el) => {
+    const legend = fieldsetLegend(el);
+    if (!legend) return null;
+    const memberElements = controlElements.filter(
+      (control) => control.closest('fieldset') === el
+    );
+    if (!memberElements.some(isReviewableGroupControl)) return null;
+    const nameEvidence = fieldsetNameEvidence(el, legend);
+    if (!nameEvidence.accessible_name) return null;
+    return { el, legend, memberElements, nameEvidence };
+  }).filter(Boolean);
+  const retainedFormGroupDrafts = capped(
+    'form_groups', formGroupDrafts, 'max_form_groups_per_state'
+  );
+  const formGroups = retainedFormGroupDrafts.map((draft) => {
+    const { el, legend, memberElements, nameEvidence } = draft;
+    const retainedMemberElements = memberElements.filter((member) => {
+      const control = formControlByElement.get(member);
+      return control && retainedFormControlIds.has(control.element_id);
+    });
+    const includedMemberElements = retainedMemberElements.slice(0, memberLimit);
+    if (!includedMemberElements.length) return null;
+
+    registerReferencesFor(el);
+    registerStructuralRelationshipsFor(el, { formContains: true, headingContext: true });
+    addReferenced(legend, 'legend');
+    addRelationship('labels', legend, el, 'legend');
+    for (const member of includedMemberElements) {
+      addRelationship('form_group_contains', el, member, 'descendant');
+    }
+    const members = includedMemberElements.map((member) => {
+      const control = formControlByElement.get(member) || {};
+      return {
+        element_id: String(control.element_id || elementIdFor(member, 'form_control')),
+        selector: String(control.selector || selectorOf(member)),
+        xpath: String(control.xpath || xpathOf(member)),
+        tag: String(control.tag || tagOf(member)),
+        role: implicitControlRole(member),
+        type: control.type || attrText(member, 'type'),
+        name: control.name || attrText(member, 'name'),
+        id: control.id || attrText(member, 'id'),
+        data_testid: attrText(member, 'data-testid'),
+        accessible_name: control.accessible_name || maybeText(approximateAccessibleName(member)),
+        label: control.label || control.wrapping_label || maybeText(explicitLabelText(member) || wrappingLabelText(member)),
+        disabled: !!control.disabled,
+        checked: control.checked ?? null
+      };
+    });
+    const form = el.closest('form');
+    return {
+      ...baseElement(el, 'form_group'),
+      role: 'group',
+      accessible_name: nameEvidence.accessible_name,
+      data_testid: attrText(el, 'data-testid'),
+      description: maybeText(describedByText(el)),
+      naming_source: nameEvidence.naming_source,
+      legend: compactGroupReference(legend),
+      parent_form: form ? {
+        ...formSummary(form),
+        data_testid: attrText(form, 'data-testid')
+      } : null,
+      members,
+      member_coverage: {
+        total_count: memberElements.length,
+        included_count: members.length,
+        truncated: members.length < memberElements.length,
+        limit: memberLimit
+      }
+    };
+  }).filter(Boolean);
+  if (formGroups.length < formGroupDrafts.length) {
+    truncation.form_groups = {
+      limit: limits.max_form_groups_per_state,
+      original_count: formGroupDrafts.length,
+      omitted_count: formGroupDrafts.length - formGroups.length
+    };
+  }
 
   const headingElements = visibleMatches(headingSelector);
   const headings = headingElements.map((el) => ({
@@ -1008,7 +1160,8 @@ async ({ stateId, stateContext, screenshotPath, limits, schemaVersion }) => {
     links: capped('links', links, 'max_links_per_state'),
     buttons: capped('buttons', buttons, 'max_buttons_per_state'),
     forms: capped('forms', forms, 'max_forms_per_state'),
-    form_controls: capped('form_controls', formControls, 'max_form_controls_per_state'),
+    form_groups: formGroups,
+    form_controls: retainedFormControls,
     headings: capped('headings', headings, 'max_headings_per_state'),
     landmarks: capped('landmarks', landmarks, 'max_landmarks_per_state'),
     tables: capped('tables', tables, 'max_tables_per_state'),

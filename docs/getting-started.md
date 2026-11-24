@@ -163,9 +163,9 @@ python scripts/benchmarks/inspect_case.py --help
 python scripts/benchmarks/serve_benchmark_explorer.py --port 8765
 ```
 
-The Explorer catalogue reports all 328 development designs and can launch 301
+The Explorer catalogue reports all 328 development designs and can launch 302
 implemented cases: 108 Checkout, 50 Booking Scheduler, 69 Course Portal,
-57 Finance Portal, and 17 Task Manager variants. Select **Seeded** to activate the case profile or
+58 Finance Portal, and 17 Task Manager variants. Select **Seeded** to activate the case profile or
 **Clean** to open the same registered state with the application's explicit
 clean profile. The detail view shows the initial route, canonical state when
 available, and the manual interaction path. Only one browser/SPA session is

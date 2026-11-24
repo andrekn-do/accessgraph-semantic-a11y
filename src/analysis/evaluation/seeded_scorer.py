@@ -27,6 +27,7 @@ DEFAULT_REGISTRY_PATH = Path("benchmarks/registry/benchmark-case-registry.json")
 ALLOWED_PRIMARY_EVIDENCE_KEYS = {
   "button",
   "form_control",
+  "form_group",
   "heading",
   "image",
   "landmark",
@@ -1183,6 +1184,7 @@ def _candidate_primary_key(expected_evidence: dict[str, Any]) -> str:
   bucket = str(expected_evidence.get("bucket") or "form_controls")
   return {
     "form_controls": "form_control",
+    "form_groups": "form_group",
     "buttons": "button",
     "page": "page",
     "links": "link",

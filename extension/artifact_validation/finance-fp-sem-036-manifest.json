@@ -1,0 +1,12 @@
+{
+  "schema_version": "artifact-isolation-manifest-v1",
+  "description": "Review-pending natural clean/seeded artifact isolation for Finance Portal fp-sem-036.",
+  "cases": [
+    {
+      "case_id": "fp-sem-036",
+      "contract": "contracts/finance-review-pending/fp-sem-036.json",
+      "clean_run": "fp-sem-036/clean",
+      "seeded_run": "fp-sem-036/seeded"
+    }
+  ]
+}

@@ -17,6 +17,7 @@ from ..models import RunState
 LABEL_RELATIONSHIP_TYPES = {"labels", "labelledby"}
 DESCRIPTION_RELATIONSHIP_TYPES = {"describes"}
 FORM_RELATIONSHIP_TYPES = {"form_contains"}
+FORM_GROUP_RELATIONSHIP_TYPES = {"labels", "labelledby", "describes", "form_contains", "form_group_contains", "heading_context"}
 
 _AUTOCOMPLETE_PURPOSES: dict[str, tuple[str, str]] = {
   "name": ("full name", "name"),
@@ -85,6 +86,20 @@ class FormControlEvidence:
   labels: list[dict[str, object]]
   descriptions: list[dict[str, object]]
   relationships: list[dict[str, object]]
+  parent_form: dict[str, object]
+  context: dict[str, object]
+  bounding_boxes: list[dict[str, object]]
+  dom_snippets: list[dict[str, object]]
+
+
+@dataclass(frozen=True)
+class FormGroupEvidence:
+  group: dict[str, Any]
+  group_ref: dict[str, object]
+  element_refs: list[dict[str, object]]
+  members: list[dict[str, object]]
+  relationships: list[dict[str, object]]
+  member_relationships: list[dict[str, object]]
   parent_form: dict[str, object]
   context: dict[str, object]
   bounding_boxes: list[dict[str, object]]
@@ -173,6 +188,212 @@ def build_form_control_evidence(state: RunState, control: dict[str, Any]) -> For
     bounding_boxes=[bounding_box_ref(control)],
     dom_snippets=snippets,
   )
+
+
+def build_form_group_evidence(
+  state: RunState,
+  group: dict[str, Any],
+) -> FormGroupEvidence | None:
+  group_id = str(group.get("element_id") or "")
+  raw_members = group.get("members") if isinstance(group.get("members"), list) else []
+  member_coverage = (
+    group.get("member_coverage")
+    if isinstance(group.get("member_coverage"), dict)
+    else {}
+  )
+  if (
+    not group_id
+    or member_coverage.get("truncated") is not False
+    or member_coverage.get("total_count") != len(raw_members)
+    or member_coverage.get("included_count") != len(raw_members)
+  ):
+    return None
+  controls_by_id = {
+    str(item.get("element_id") or ""): item
+    for item in evidence_items(state, "form_controls")
+    if str(item.get("element_id") or "")
+  }
+  relationships = [
+    relationship
+    for relationship in evidence_items(state, "relationships")
+    if str(relationship.get("type") or "") in FORM_GROUP_RELATIONSHIP_TYPES
+    and (
+      str(relationship.get("from_element_id") or "") == group_id
+      or str(relationship.get("to_element_id") or "") == group_id
+    )
+  ]
+  member_relationships_by_id = {
+    str(relationship.get("to_element_id") or ""): relationship
+    for relationship in relationships
+    if relationship.get("type") == "form_group_contains"
+    and str(relationship.get("from_element_id") or "") == group_id
+  }
+  naming_source = (
+    group.get("naming_source")
+    if isinstance(group.get("naming_source"), dict)
+    else {}
+  )
+  legend = group.get("legend") if isinstance(group.get("legend"), dict) else {}
+  legend_id = str(legend.get("element_id") or "")
+  if naming_source.get("type") == "legend" and not any(
+    relationship.get("type") == "labels"
+    and relationship.get("method") == "legend"
+    and str(relationship.get("from_element_id") or "") == legend_id
+    and str(relationship.get("to_element_id") or "") == group_id
+    for relationship in relationships
+  ):
+    return None
+  members: list[dict[str, object]] = []
+  element_refs = [{**element_ref("form_groups", group), "relationship_role": "form_group"}]
+  normalized_member_relationships: list[dict[str, object]] = []
+  for raw_member in raw_members:
+    if not isinstance(raw_member, dict):
+      return None
+    member_id = str(raw_member.get("element_id") or "")
+    control = controls_by_id.get(member_id)
+    relationship = member_relationships_by_id.get(member_id)
+    if not member_id or control is None or relationship is None:
+      return None
+    member = compact_form_group_member(raw_member, control)
+    members.append(member)
+    element_refs.append({
+      **element_ref("form_controls", control),
+      "relationship_role": "member",
+      "relationship_type": "form_group_contains",
+      "method": str(relationship.get("method") or ""),
+    })
+    normalized_member_relationships.append({
+      "type": "form_group_contains",
+      "method": str(relationship.get("method") or ""),
+      "member": member,
+    })
+  if not members:
+    return None
+
+  referenced_by_id = {
+    str(item.get("element_id") or ""): item
+    for item in evidence_items(state, "referenced_elements")
+    if str(item.get("element_id") or "")
+  }
+  legend_ref = referenced_by_id.get(legend_id)
+  if legend_ref:
+    element_refs.append({
+      **element_ref("referenced_elements", legend_ref),
+      "relationship_role": "legend",
+      "relationship_type": "labels",
+      "method": "legend",
+    })
+
+  forms_by_id = {
+    str(item.get("element_id") or ""): item
+    for item in evidence_items(state, "forms")
+    if str(item.get("element_id") or "")
+  }
+  parent_form = group.get("parent_form") if isinstance(group.get("parent_form"), dict) else {}
+  form = forms_by_id.get(str(parent_form.get("element_id") or ""))
+  if form:
+    element_refs.append({
+      **element_ref("forms", form),
+      "relationship_role": "parent_form",
+      "relationship_type": "form_contains",
+      "method": "descendant",
+    })
+
+  snippets = [snippet for snippet in [dom_snippet(group)] if snippet]
+  return FormGroupEvidence(
+    group=group,
+    group_ref=element_refs[0],
+    element_refs=_dedupe_refs(element_refs),
+    members=members,
+    relationships=relationships[:30],
+    member_relationships=normalized_member_relationships,
+    parent_form=parent_form,
+    context=group.get("context") if isinstance(group.get("context"), dict) else {},
+    bounding_boxes=[bounding_box_ref(group)],
+    dom_snippets=snippets,
+  )
+
+
+def compact_form_group_member(
+  member: dict[str, Any],
+  control: dict[str, Any],
+) -> dict[str, object]:
+  return {
+    "element_id": str(member.get("element_id") or ""),
+    "selector": str(member.get("selector") or ""),
+    "xpath": str(member.get("xpath") or ""),
+    "tag": str(member.get("tag") or control.get("tag") or ""),
+    "role": member.get("role"),
+    "type": member.get("type") or control.get("type"),
+    "name": member.get("name") or control.get("name"),
+    "id": member.get("id") or control.get("id"),
+    "data_testid": member.get("data_testid"),
+    "accessible_name": member.get("accessible_name") or control.get("accessible_name"),
+    "label": member.get("label") or control.get("label") or control.get("wrapping_label"),
+    "disabled": bool(member.get("disabled") or control.get("disabled")),
+    "checked": member.get("checked") if member.get("checked") is not None else control.get("checked"),
+  }
+
+
+def compact_form_group(group: dict[str, Any]) -> dict[str, object]:
+  return {
+    "element_id": str(group.get("element_id") or ""),
+    "tag": str(group.get("tag") or ""),
+    "role": group.get("role"),
+    "selector": str(group.get("selector") or ""),
+    "xpath": str(group.get("xpath") or ""),
+    "accessible_name": group.get("accessible_name"),
+    "aria_label": group.get("aria_label"),
+    "aria_labelledby": group.get("aria_labelledby"),
+    "aria_describedby": group.get("aria_describedby"),
+    "data_testid": group.get("data_testid"),
+    "description": group.get("description"),
+    "naming_source": group.get("naming_source") if isinstance(group.get("naming_source"), dict) else {},
+    "legend": group.get("legend") if isinstance(group.get("legend"), dict) else {},
+    "members": group.get("members") if isinstance(group.get("members"), list) else [],
+    "member_coverage": group.get("member_coverage") if isinstance(group.get("member_coverage"), dict) else {},
+    "visible": group.get("visible") is not False,
+  }
+
+
+def build_form_group_label_context(
+  state: RunState,
+  evidence: FormGroupEvidence,
+) -> dict[str, object]:
+  group = evidence.group
+  structure = group.get("structure") if isinstance(group.get("structure"), dict) else {}
+  nearest_heading = structure.get("nearest_heading") if isinstance(structure.get("nearest_heading"), dict) else {}
+  state_context = state.accessibility_context.get("state_context")
+  if not isinstance(state_context, dict):
+    state_context = {}
+  return {
+    "schema_version": "form_group_label_context_v1",
+    "group": compact_form_group(group),
+    "naming": {
+      "accessible_name": group.get("accessible_name"),
+      "source": group.get("naming_source") if isinstance(group.get("naming_source"), dict) else {},
+      "legend": group.get("legend") if isinstance(group.get("legend"), dict) else {},
+    },
+    "members": evidence.members,
+    "member_relationships": evidence.member_relationships,
+    "relationship_coverage": {
+      "expected_member_count": len(evidence.members),
+      "included_relationship_count": len(evidence.member_relationships),
+      "complete": len(evidence.members) == len(evidence.member_relationships),
+    },
+    "parent_form": evidence.parent_form,
+    "purpose_context": {
+      "nearest_heading": nearest_heading,
+      "section_heading": evidence.context.get("section_heading"),
+      "parent_text": truncate_text(evidence.context.get("parent_text")),
+    },
+    "route_context": {
+      "url": state.metadata.get("url") or state_context.get("url"),
+      "route": state.metadata.get("route") or state_context.get("route"),
+      "title": state.metadata.get("title") or state_context.get("title"),
+    },
+    "evidence_coverage": group.get("member_coverage") if isinstance(group.get("member_coverage"), dict) else {},
+  }
 
 
 def is_reviewable_control(control: dict[str, Any]) -> bool:

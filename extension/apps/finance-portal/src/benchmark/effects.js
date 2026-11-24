@@ -237,6 +237,12 @@ export const FINANCE_EFFECTS = Object.freeze([
     value: "de",
   }),
   Object.freeze({
+    seedId: FINANCE_BENCHMARK_SEEDS.transferSpeedLegendNotificationPreference,
+    subjectId: FINANCE_SUBJECTS.transfer.speedLegend.id,
+    property: "text",
+    value: "Notification preference",
+  }),
+  Object.freeze({
     seedId: FINANCE_BENCHMARK_SEEDS.recipientAccountLabelStaleAfterInternational,
     subjectId: FINANCE_SUBJECTS.transfer.recipientAccount.id,
     property: "internationalLabel",

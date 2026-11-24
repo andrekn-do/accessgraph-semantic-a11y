@@ -1,0 +1,61 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "fp-sem-036",
+  "application": "finance-portal",
+  "profile": "finance-portal-fp-sem-036",
+  "effects": [
+    {
+      "seed_id": "fp-sem-036",
+      "subject_id": "finance.transfer.speedLegend",
+      "property": "text",
+      "value": "Notification preference"
+    }
+  ],
+  "mutation_targets": [
+    "transfer-speed-legend"
+  ],
+  "states": [
+    {
+      "label": "transfer",
+      "clean_state": "state_0000",
+      "seeded_state": "state_0000",
+      "expected_route": "/transfer",
+      "expected_canonical_state": "FP-S003",
+      "dom_differences": [
+        {
+          "path": "testid:transfer-speed-legend>#text[0]",
+          "kind": "text",
+          "field": "value",
+          "clean": "Transfer speed",
+          "seeded": "Notification preference"
+        }
+      ],
+      "ax_replacements": [
+        {
+          "clean": "  - group \"Transfer speed\":\n    - text: Transfer speed",
+          "seeded": "  - group \"Notification preference\":\n    - text: Notification preference"
+        }
+      ]
+    }
+  ],
+  "transition": null,
+  "draft_review": {
+    "status": "review-pending",
+    "derived_from": {
+      "authoritative_profile": "finance-portal-fp-sem-036",
+      "clean_run": "fp-sem-036/clean",
+      "clean_state": "state_0000"
+    },
+    "seeded_artifact_consulted": true,
+    "ax_review_required": true,
+    "unsupported_effects": [],
+    "expected_changes_derived_before_seeded_comparison": false,
+    "unresolved_expectations": [],
+    "manual_decisions": [
+      "The existing native transfer-speed fieldset and first direct-child legend are the authoritative group and naming source; no wrapper, explicit ARIA role, or new UI is introduced.",
+      "Only the legend text changes. The derived Chromium group name changes with it while both native radios, labels, values, checked state, transfer behavior, summary, and instant fee remain invariants.",
+      "Production matching requires one generic form-group candidate containing both transfer-speed radio members and their neutral containment relationships.",
+      "Seeded evidence is consulted during implementation validation. This contract remains review-pending and makes no claim of clean-first provenance or independent approval."
+    ]
+  }
+}

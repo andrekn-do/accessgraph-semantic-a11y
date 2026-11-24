@@ -308,7 +308,7 @@ def test_coverage_api_returns_reconciled_dashboard_data(explorer_server):
   assert status == 200
   coverage = data["coverage"]
   assert coverage["summary"]["designs"] == 328
-  assert coverage["summary"]["implemented"] == 301
+  assert coverage["summary"]["implemented"] == 302
   assert coverage["summary"]["taxonomy_families"] == 15
   assert coverage["summary"]["applications"] == 5
   assert coverage["summary"]["accepted_current_policy"] == 121
@@ -322,7 +322,7 @@ def test_coverage_csv_exports_are_served(explorer_server):
 
   assert status == 200
   assert "app,label,designs,implemented" in text
-  assert "finance-portal,Finance Portal,69,57" in text
+  assert "finance-portal,Finance Portal,69,58" in text
 
 
 def test_coverage_validation_error_is_specific(explorer_server, monkeypatch):

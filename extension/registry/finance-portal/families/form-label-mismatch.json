@@ -2,6 +2,183 @@
   "candidate_type": "form-label-mismatch",
   "variants": [
     {
+      "variant_id": "fp-sem-036",
+      "candidate_type": "form-label-mismatch",
+      "app": "finance-portal",
+      "profile": "finance-portal-fp-sem-036",
+      "workflow_state": "FP-S003 /transfer Send a transfer",
+      "baseline_behavior": "The native transfer-speed fieldset is named Transfer speed by its first direct-child legend and contains Standard and Instant radio choices.",
+      "seeded_behavior": "Only the legend text and derived group name become Notification preference; both radios and transfer behavior remain unchanged.",
+      "expected_candidate": {
+        "candidate_type": "form-label-mismatch",
+        "selection_reason": "form_group_with_label_and_member_context_evidence",
+        "type": "form-label-mismatch"
+      },
+      "risk_subjectivity": "low",
+      "expected_human_judgment": "violation",
+      "graph_context_needed": "not_required",
+      "expected_state": {
+        "benchmark_state_ids": [
+          "FP-S003"
+        ],
+        "routes": [
+          "/transfer"
+        ]
+      },
+      "mutation_targets": [
+        {
+          "subject": "finance.transfer.speedLegend",
+          "mutation_property": "text"
+        }
+      ],
+      "expected_evidence": {
+        "bucket": "form_groups",
+        "primary_evidence_key": "form_group",
+        "selector_hint": "[data-testid=\"transfer-speed-legend\"]",
+        "attributes": {
+          "tag": "fieldset",
+          "role": "group",
+          "accessible_name": "Notification preference"
+        },
+        "candidate_evidence": {
+          "primary": {
+            "form_group": {
+              "tag": "fieldset",
+              "role": "group",
+              "accessible_name": "Notification preference",
+              "naming_source": {
+                "type": "legend",
+                "text": "Notification preference",
+                "data_testid": "transfer-speed-legend"
+              },
+              "legend": {
+                "tag": "legend",
+                "text": "Notification preference",
+                "data_testid": "transfer-speed-legend"
+              },
+              "members": [
+                {
+                  "tag": "input",
+                  "role": "radio",
+                  "type": "radio",
+                  "name": "transfer-speed",
+                  "data_testid": "speed-standard",
+                  "accessible_name": "Standard (1-2 days)",
+                  "label": "Standard (1-2 days)"
+                },
+                {
+                  "tag": "input",
+                  "role": "radio",
+                  "type": "radio",
+                  "name": "transfer-speed",
+                  "data_testid": "speed-instant",
+                  "accessible_name": "Instant (0.50 euro fee)",
+                  "label": "Instant (0.50 euro fee)"
+                }
+              ],
+              "member_coverage": {
+                "total_count": 2,
+                "included_count": 2,
+                "truncated": false
+              }
+            }
+          },
+          "supporting": {
+            "parent_form": {
+              "data_testid": "transfer-form"
+            },
+            "form_group_label_context_v1": {
+              "naming": {
+                "accessible_name": "Notification preference",
+                "source": {
+                  "type": "legend",
+                  "text": "Notification preference",
+                  "data_testid": "transfer-speed-legend"
+                },
+                "legend": {
+                  "tag": "legend",
+                  "text": "Notification preference",
+                  "data_testid": "transfer-speed-legend"
+                }
+              },
+              "members": [
+                {
+                  "role": "radio",
+                  "type": "radio",
+                  "name": "transfer-speed",
+                  "data_testid": "speed-standard",
+                  "accessible_name": "Standard (1-2 days)",
+                  "label": "Standard (1-2 days)"
+                },
+                {
+                  "role": "radio",
+                  "type": "radio",
+                  "name": "transfer-speed",
+                  "data_testid": "speed-instant",
+                  "accessible_name": "Instant (0.50 euro fee)",
+                  "label": "Instant (0.50 euro fee)"
+                }
+              ],
+              "member_relationships": [
+                {
+                  "type": "form_group_contains",
+                  "method": "descendant",
+                  "member": {
+                    "name": "transfer-speed",
+                    "data_testid": "speed-standard",
+                    "accessible_name": "Standard (1-2 days)"
+                  }
+                },
+                {
+                  "type": "form_group_contains",
+                  "method": "descendant",
+                  "member": {
+                    "name": "transfer-speed",
+                    "data_testid": "speed-instant",
+                    "accessible_name": "Instant (0.50 euro fee)"
+                  }
+                }
+              ],
+              "relationship_coverage": {
+                "expected_member_count": 2,
+                "included_relationship_count": 2,
+                "complete": true
+              },
+              "parent_form": {
+                "data_testid": "transfer-form"
+              },
+              "purpose_context": {
+                "nearest_heading": {
+                  "text": "Send a transfer"
+                },
+                "section_heading": "Send a transfer"
+              },
+              "evidence_coverage": {
+                "total_count": 2,
+                "included_count": 2,
+                "truncated": false
+              }
+            }
+          }
+        },
+        "context": {
+          "route": "/transfer",
+          "purpose_evidence": "The group changes transfer timing and fees through Standard and Instant choices; it does not configure notifications."
+        }
+      },
+      "wcag_wai_basis": [
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/headings-and-labels",
+          "criterion": "2.4.6 Headings and Labels"
+        },
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships",
+          "criterion": "1.3.1 Info and Relationships"
+        }
+      ],
+      "validation_approach": "Reach Transfer (FP-S003) for clean and finance-portal-fp-sem-036, build one named-form-group candidate for the native fieldset, and require the legend source, both transfer-speed members, their containment relationships, transfer form, and heading context in one candidate."
+    },
+    {
       "variant_id": "fp-sem-037",
       "candidate_type": "form-label-mismatch",
       "app": "finance-portal",

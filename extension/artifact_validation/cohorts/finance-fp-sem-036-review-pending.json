@@ -1,0 +1,5 @@
+{
+  "schema_version": "artifact-isolation-cohort-v1",
+  "description": "Review-pending Finance Portal fp-sem-036 artifact-isolation contract.",
+  "case_ids": ["fp-sem-036"]
+}

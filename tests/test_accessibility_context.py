@@ -759,6 +759,318 @@ def test_extract_accessibility_context_emits_relationships_without_form_value_le
   asyncio.run(_with_chromium(run))
 
 
+def test_extract_accessibility_context_collects_named_native_form_groups(tmp_path):
+  async def run(browser):
+    page = await browser.new_page()
+    try:
+      await page.set_content(
+        """
+        <!doctype html>
+        <html lang="en">
+          <head><title>Named form groups</title></head>
+          <body>
+            <main>
+              <h1>Preferences</h1>
+              <form data-testid="preferences-form">
+                <fieldset data-testid="delivery-group">
+                  <legend data-testid="delivery-legend">Delivery speed</legend>
+                  <label><input data-testid="standard" type="radio" name="delivery" checked> Standard</label>
+                  <label><input data-testid="express" type="radio" name="delivery"> Express</label>
+                </fieldset>
+                <fieldset data-testid="missing-legend">
+                  <label><input type="checkbox" name="missing"> Missing legend</label>
+                </fieldset>
+                <fieldset data-testid="empty-legend">
+                  <legend></legend>
+                  <label><input type="checkbox" name="empty"> Empty legend</label>
+                </fieldset>
+                <fieldset data-testid="late-legend">
+                  <p>Intro before legend</p>
+                  <legend>Not the first child</legend>
+                  <label><input type="checkbox" name="late"> Late legend</label>
+                </fieldset>
+                <fieldset data-testid="outer-group">
+                  <legend>Outer choices</legend>
+                  <label><input data-testid="outer-choice" type="checkbox" name="outer"> Outer</label>
+                  <fieldset data-testid="inner-group">
+                    <legend>Inner choices</legend>
+                    <label><input data-testid="inner-choice" type="checkbox" name="inner"> Inner</label>
+                  </fieldset>
+                </fieldset>
+                <span id="override-name">Notification preference</span>
+                <fieldset data-testid="override-group" aria-label="Ignored label" aria-labelledby="override-name">
+                  <legend data-testid="override-legend">Visible fallback legend</legend>
+                  <label><input data-testid="email-notice" type="checkbox" name="notice"> Email notices</label>
+                </fieldset>
+              </form>
+            </main>
+          </body>
+        </html>
+        """,
+        wait_until="domcontentloaded",
+      )
+
+      payload = await extract_accessibility_context(
+        page,
+        state_id="state_0000",
+        screenshot_path=tmp_path / "screenshot.png",
+      )
+    finally:
+      await page.close()
+
+    groups = payload["form_groups"]
+    assert [group["data_testid"] for group in groups] == [
+      "delivery-group", "outer-group", "inner-group", "override-group",
+    ]
+    delivery = groups[0]
+    assert delivery["tag"] == "fieldset"
+    assert delivery["role"] == "group"
+    assert delivery["accessible_name"] == "Delivery speed"
+    assert delivery["naming_source"] == {
+      "type": "legend",
+      "element_id": delivery["legend"]["element_id"],
+      "selector": delivery["legend"]["selector"],
+      "xpath": delivery["legend"]["xpath"],
+      "tag": "legend",
+      "role": None,
+      "text": "Delivery speed",
+      "data_testid": "delivery-legend",
+    }
+    assert delivery["parent_form"]["data_testid"] == "preferences-form"
+    assert delivery["structure"]["nearest_heading"]["text"] == "Preferences"
+    assert delivery["member_coverage"] == {
+      "total_count": 2,
+      "included_count": 2,
+      "truncated": False,
+      "limit": EXTRACTION_LIMITS["max_form_group_members_per_group"],
+    }
+    assert [member["data_testid"] for member in delivery["members"]] == [
+      "standard", "express",
+    ]
+    assert [member["role"] for member in delivery["members"]] == ["radio", "radio"]
+    assert [member["accessible_name"] for member in delivery["members"]] == [
+      "Standard", "Express",
+    ]
+    assert [member["checked"] for member in delivery["members"]] == [True, False]
+
+    outer, inner = groups[1:3]
+    assert [member["data_testid"] for member in outer["members"]] == ["outer-choice"]
+    assert [member["data_testid"] for member in inner["members"]] == ["inner-choice"]
+
+    override = groups[3]
+    assert override["accessible_name"] == "Notification preference"
+    assert override["naming_source"] == {
+      "type": "aria-labelledby",
+      "text": "Notification preference",
+      "reference_ids": ["override-name"],
+    }
+    assert override["legend"]["text"] == "Visible fallback legend"
+
+    group_ids = {group["data_testid"]: group["element_id"] for group in groups}
+    member_ids = {
+      member["data_testid"]: member["element_id"]
+      for group in groups for member in group["members"]
+    }
+    relationships = payload["relationships"]
+    assert any(
+      item == {
+        "type": "labels",
+        "from_element_id": delivery["legend"]["element_id"],
+        "to_element_id": group_ids["delivery-group"],
+        "method": "legend",
+      }
+      for item in relationships
+    )
+    assert {
+      item["to_element_id"]
+      for item in relationships
+      if item["type"] == "form_group_contains"
+      and item["from_element_id"] == group_ids["delivery-group"]
+    } == {member_ids["standard"], member_ids["express"]}
+
+  asyncio.run(_with_chromium(run))
+
+
+def test_extract_accessibility_context_bounds_form_groups_and_members(
+  tmp_path, monkeypatch,
+):
+  monkeypatch.setitem(EXTRACTION_LIMITS, "max_form_groups_per_state", 2)
+  monkeypatch.setitem(EXTRACTION_LIMITS, "max_form_group_members_per_group", 1)
+
+  async def run(browser):
+    page = await browser.new_page()
+    try:
+      await page.set_content(
+        """
+        <!doctype html><html lang="en"><head><title>Group caps</title></head>
+        <body><main><h1>Group caps</h1><form>
+          <fieldset><legend>First group</legend>
+            <label><input name="first" type="radio"> First A</label>
+            <label><input name="first" type="radio"> First B</label>
+          </fieldset>
+          <fieldset><legend>Second group</legend>
+            <label><input name="second" type="radio"> Second A</label>
+            <label><input name="second" type="radio"> Second B</label>
+          </fieldset>
+          <fieldset><legend>Third group</legend>
+            <label><input name="third" type="radio"> Third A</label>
+          </fieldset>
+        </form></main></body></html>
+        """,
+        wait_until="domcontentloaded",
+      )
+      payload = await extract_accessibility_context(
+        page,
+        state_id="state_0000",
+        screenshot_path=tmp_path / "screenshot.png",
+      )
+    finally:
+      await page.close()
+
+    assert [group["accessible_name"] for group in payload["form_groups"]] == [
+      "First group", "Second group",
+    ]
+    assert all(group["member_coverage"] == {
+      "total_count": 2,
+      "included_count": 1,
+      "truncated": True,
+      "limit": 1,
+    } for group in payload["form_groups"])
+    assert payload["extraction_metadata"]["truncation"]["form_groups"] == {
+      "limit": 2,
+      "original_count": 3,
+      "omitted_count": 1,
+    }
+    retained_group_ids = {group["element_id"] for group in payload["form_groups"]}
+    retained_control_ids = {
+      control["element_id"] for control in payload["form_controls"]
+    }
+    for relationship in payload["relationships"]:
+      if relationship["type"] == "form_group_contains":
+        assert relationship["from_element_id"] in retained_group_ids
+        assert relationship["to_element_id"] in retained_control_ids
+      if relationship["type"] == "labels" and relationship["method"] == "legend":
+        assert relationship["to_element_id"] in retained_group_ids
+
+  asyncio.run(_with_chromium(run))
+
+
+def test_extract_accessibility_context_keeps_form_groups_closed_across_caps(
+  tmp_path, monkeypatch,
+):
+  monkeypatch.setitem(EXTRACTION_LIMITS, "max_form_groups_per_state", 1)
+  monkeypatch.setitem(EXTRACTION_LIMITS, "max_form_group_members_per_group", 2)
+  monkeypatch.setitem(EXTRACTION_LIMITS, "max_form_controls_per_state", 1)
+
+  async def run(browser):
+    page = await browser.new_page()
+    try:
+      await page.set_content(
+        """
+        <!doctype html><html lang="en"><head><title>Cross caps</title></head>
+        <body><main><h1>Cross caps</h1><form>
+          <fieldset data-testid="first-group">
+            <legend data-testid="first-legend">First group</legend>
+            <label><input name="first" type="radio"> First A</label>
+            <label><input name="first" type="radio"> First B</label>
+          </fieldset>
+          <fieldset data-testid="second-group">
+            <legend data-testid="second-legend">Second group</legend>
+            <label><input name="second" type="radio"> Second A</label>
+          </fieldset>
+        </form></main></body></html>
+        """,
+        wait_until="domcontentloaded",
+      )
+      payload = await extract_accessibility_context(
+        page,
+        state_id="state_0000",
+        screenshot_path=tmp_path / "screenshot.png",
+      )
+    finally:
+      await page.close()
+
+    assert [group["data_testid"] for group in payload["form_groups"]] == [
+      "first-group",
+    ]
+    assert len(payload["form_controls"]) == 1
+    group = payload["form_groups"][0]
+    assert group["member_coverage"] == {
+      "total_count": 2,
+      "included_count": 1,
+      "truncated": True,
+      "limit": 2,
+    }
+    retained_group_ids = {group["element_id"]}
+    retained_control_ids = {
+      control["element_id"] for control in payload["form_controls"]
+    }
+    assert {member["element_id"] for member in group["members"]} <= retained_control_ids
+    legend_ids = {group["legend"]["element_id"]}
+    for relationship in payload["relationships"]:
+      if relationship["type"] == "form_group_contains":
+        assert relationship["from_element_id"] in retained_group_ids
+        assert relationship["to_element_id"] in retained_control_ids
+      if relationship["type"] == "labels" and relationship["method"] == "legend":
+        assert relationship["from_element_id"] in legend_ids
+        assert relationship["to_element_id"] in retained_group_ids
+    assert payload["extraction_metadata"]["truncation"]["form_controls"] == {
+      "limit": 1,
+      "original_count": 3,
+      "omitted_count": 2,
+    }
+    assert payload["extraction_metadata"]["truncation"]["form_groups"] == {
+      "limit": 1,
+      "original_count": 2,
+      "omitted_count": 1,
+    }
+
+  asyncio.run(_with_chromium(run))
+
+
+def test_extract_accessibility_context_does_not_infer_capped_group_relationships(
+  tmp_path, monkeypatch,
+):
+  monkeypatch.setitem(EXTRACTION_LIMITS, "max_relationships_per_state", 0)
+
+  async def run(browser):
+    page = await browser.new_page()
+    try:
+      await page.set_content(
+        """
+        <!doctype html><html lang="en"><head><title>Relationship cap</title></head>
+        <body><main><h1>Relationship cap</h1><form>
+          <fieldset><legend>Delivery speed</legend>
+            <label><input name="delivery" type="radio"> Standard</label>
+            <label><input name="delivery" type="radio"> Express</label>
+          </fieldset>
+        </form></main></body></html>
+        """,
+        wait_until="domcontentloaded",
+      )
+      payload = await extract_accessibility_context(
+        page,
+        state_id="state_0000",
+        screenshot_path=tmp_path / "screenshot.png",
+      )
+    finally:
+      await page.close()
+
+    assert len(payload["form_groups"]) == 1
+    assert payload["form_groups"][0]["member_coverage"] == {
+      "total_count": 2,
+      "included_count": 2,
+      "truncated": False,
+      "limit": EXTRACTION_LIMITS["max_form_group_members_per_group"],
+    }
+    assert payload["relationships"] == []
+    assert payload["extraction_metadata"]["truncation"]["relationships"][
+      "original_count"
+    ] > 0
+
+  asyncio.run(_with_chromium(run))
+
+
 def test_extract_accessibility_context_loads_ordered_video_caption_cues_and_restores_modes(tmp_path):
   async def run(browser):
     page = await browser.new_page()

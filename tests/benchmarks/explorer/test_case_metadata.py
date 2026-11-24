@@ -127,13 +127,13 @@ def test_current_tracker_catalogue_matches_registry_and_explorer_capabilities():
       "checkout": 108,
       "booking-scheduler": 50,
       "course-portal": 69,
-      "finance-portal": 57,
+      "finance-portal": 58,
       "task-manager": 17,
     }
   )
   assert Counter(case.status for case in cases.values()) == Counter({
-    "implemented": 301,
-    "planned": 22,
+    "implemented": 302,
+    "planned": 21,
     "blocked": 3,
     "rejected": 2,
   })

@@ -4,8 +4,11 @@ from ..evidence_helpers import evidence_items
 from ..models import RunArtifacts, RunState
 from ..payload import build_candidate_payload
 from .form_common import (
+  build_form_group_evidence,
+  build_form_group_label_context,
   build_form_label_context,
   build_form_control_evidence,
+  compact_form_group,
   compact_form_control,
   has_context_evidence,
   has_label_or_name_evidence,
@@ -42,6 +45,38 @@ def build_form_label_candidates(
           "supporting": {
             **supporting_payload(evidence),
             "form_label_context_v1": build_form_label_context(state, evidence),
+          },
+          "bounding_boxes": evidence.bounding_boxes,
+          "dom_snippets": evidence.dom_snippets,
+        },
+        graph_context=graph_context,
+      )
+    )
+  for group in evidence_items(state, "form_groups"):
+    evidence = build_form_group_evidence(state, group)
+    if evidence is None:
+      continue
+    records.append(
+      build_candidate_payload(
+        run=run,
+        state=state,
+        candidate_type=CANDIDATE_TYPE,
+        primary_element_ref=evidence.group_ref,
+        element_refs=evidence.element_refs,
+        selection_reason=["form_group_with_label_and_member_context_evidence"],
+        required_context=[
+          "group accessible name and naming source",
+          "member controls and labels",
+          "group membership, form, and section context",
+        ],
+        evidence={
+          "primary": {"form_group": compact_form_group(group)},
+          "supporting": {
+            "relationships": evidence.relationships,
+            "parent_form": evidence.parent_form,
+            "context": evidence.context,
+            "structure": group.get("structure") if isinstance(group.get("structure"), dict) else {},
+            "form_group_label_context_v1": build_form_group_label_context(state, evidence),
           },
           "bounding_boxes": evidence.bounding_boxes,
           "dom_snippets": evidence.dom_snippets,

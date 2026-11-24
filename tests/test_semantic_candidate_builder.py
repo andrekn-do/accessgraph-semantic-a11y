@@ -3871,6 +3871,7 @@ def _semantic_payload() -> dict[str, object]:
     "links": [link],
     "buttons": [button],
     "forms": [_element("e_form", tag="form", selector="form#account", text="Account form Email address")],
+    "form_groups": [],
     "form_controls": [control],
     "headings": [_heading()],
     "landmarks": [_landmark()],
@@ -3903,6 +3904,274 @@ def _semantic_payload() -> dict[str, object]:
     ],
     "extraction_metadata": {"status": "success", "truncated": False, "truncation": {}, "limits": {}},
   }
+
+
+def _payload_with_named_form_group() -> dict[str, object]:
+  payload = _semantic_payload()
+  parent_form = {
+    "element_id": "e_form",
+    "selector": "form#account",
+    "accessible_name": "Account form",
+    "data_testid": "account-form",
+  }
+  standard = _element(
+    "e_speed_standard",
+    tag="input",
+    selector='input[name="transfer-speed"]',
+    raw_html='<input data-testid="speed-standard" type="radio" name="transfer-speed" checked>',
+  )
+  standard.update({
+    "kind": "form_control",
+    "type": "radio",
+    "name": "transfer-speed",
+    "accessible_name": "Standard (1-2 days)",
+    "wrapping_label": "Standard (1-2 days)",
+    "checked": True,
+    "disabled": False,
+    "parent_form": parent_form,
+  })
+  instant = _element(
+    "e_speed_instant",
+    tag="input",
+    selector='input[name="transfer-speed"]',
+    raw_html='<input data-testid="speed-instant" type="radio" name="transfer-speed">',
+  )
+  instant.update({
+    "kind": "form_control",
+    "type": "radio",
+    "name": "transfer-speed",
+    "accessible_name": "Instant (0.50 euro fee)",
+    "wrapping_label": "Instant (0.50 euro fee)",
+    "checked": False,
+    "disabled": False,
+    "parent_form": parent_form,
+  })
+  legend = _element(
+    "e_speed_legend",
+    tag="legend",
+    selector="legend:nth-of-type(1)",
+    text="Notification preference",
+    raw_html='<legend data-testid="transfer-speed-legend">Notification preference</legend>',
+  )
+  legend["data_testid"] = "transfer-speed-legend"
+  member_records = [
+    {
+      "element_id": "e_speed_standard",
+      "selector": 'input[name="transfer-speed"]',
+      "xpath": "/html[1]/body[1]/form[1]/fieldset[1]/label[1]/input[1]",
+      "tag": "input",
+      "role": "radio",
+      "type": "radio",
+      "name": "transfer-speed",
+      "id": None,
+      "data_testid": "speed-standard",
+      "accessible_name": "Standard (1-2 days)",
+      "label": "Standard (1-2 days)",
+      "disabled": False,
+      "checked": True,
+    },
+    {
+      "element_id": "e_speed_instant",
+      "selector": 'input[name="transfer-speed"]',
+      "xpath": "/html[1]/body[1]/form[1]/fieldset[1]/label[2]/input[1]",
+      "tag": "input",
+      "role": "radio",
+      "type": "radio",
+      "name": "transfer-speed",
+      "id": None,
+      "data_testid": "speed-instant",
+      "accessible_name": "Instant (0.50 euro fee)",
+      "label": "Instant (0.50 euro fee)",
+      "disabled": False,
+      "checked": False,
+    },
+  ]
+  group = _element(
+    "e_speed_group",
+    tag="fieldset",
+    selector="fieldset:nth-of-type(1)",
+    text="Notification preference Standard (1-2 days) Instant (0.50 euro fee)",
+    raw_html=(
+      '<fieldset><legend data-testid="transfer-speed-legend">Notification preference</legend>'
+      '<label><input data-testid="speed-standard" type="radio" name="transfer-speed" checked>'
+      'Standard (1-2 days)</label><label><input data-testid="speed-instant" type="radio" '
+      'name="transfer-speed">Instant (0.50 euro fee)</label></fieldset>'
+    ),
+  )
+  group.update({
+    "kind": "form_group",
+    "role": "group",
+    "accessible_name": "Notification preference",
+    "data_testid": None,
+    "description": None,
+    "naming_source": {
+      "type": "legend",
+      "element_id": "e_speed_legend",
+      "selector": "legend:nth-of-type(1)",
+      "xpath": legend["xpath"],
+      "tag": "legend",
+      "role": None,
+      "text": "Notification preference",
+      "data_testid": "transfer-speed-legend",
+    },
+    "legend": {
+      "element_id": "e_speed_legend",
+      "selector": "legend:nth-of-type(1)",
+      "xpath": legend["xpath"],
+      "tag": "legend",
+      "role": None,
+      "text": "Notification preference",
+      "data_testid": "transfer-speed-legend",
+    },
+    "parent_form": parent_form,
+    "members": member_records,
+    "member_coverage": {
+      "total_count": 2,
+      "included_count": 2,
+      "truncated": False,
+      "limit": 50,
+    },
+    "context": {
+      "nearby_text": "",
+      "parent_text": "Notification preference Standard (1-2 days) Instant (0.50 euro fee)",
+      "section_heading": "Send a transfer",
+    },
+    "structure": {
+      "nearest_heading": {
+        "element_id": "e_heading",
+        "tag": "h1",
+        "text": "Send a transfer",
+        "selector": "h1:nth-of-type(1)",
+      },
+      "parent_form": parent_form,
+    },
+  })
+  payload["forms"][0]["raw_html"] = '<form data-testid="account-form"></form>'
+  payload["form_controls"].extend([standard, instant])
+  payload["form_groups"] = [group]
+  payload["referenced_elements"].append(legend)
+  payload["relationships"].extend([
+    {
+      "type": "labels",
+      "from_element_id": "e_speed_legend",
+      "to_element_id": "e_speed_group",
+      "method": "legend",
+    },
+    {
+      "type": "form_group_contains",
+      "from_element_id": "e_speed_group",
+      "to_element_id": "e_speed_standard",
+      "method": "descendant",
+    },
+    {
+      "type": "form_group_contains",
+      "from_element_id": "e_speed_group",
+      "to_element_id": "e_speed_instant",
+      "method": "descendant",
+    },
+    {
+      "type": "form_contains",
+      "from_element_id": "e_form",
+      "to_element_id": "e_speed_group",
+      "method": "descendant",
+    },
+    {
+      "type": "heading_context",
+      "from_element_id": "e_heading",
+      "to_element_id": "e_speed_group",
+      "method": "nearest_preceding",
+    },
+  ])
+  return payload
+
+
+def test_form_label_candidates_add_one_named_group_without_changing_controls(tmp_path):
+  payload = _payload_with_named_form_group()
+  run_dir = _make_run(tmp_path)
+  _write_state(run_dir, "state_0000", accessibility_context=payload)
+  _write_graph(run_dir, ["state_0000"])
+
+  summary = build_semantic_candidates(
+    run_dir,
+    candidate_types=["form-label-mismatch"],
+  )
+  records = _read_jsonl(summary.output_dir / "candidates.jsonl")
+
+  control_candidates = [
+    item for item in records if "form_control" in item["evidence"]["primary"]
+  ]
+  group_candidates = [
+    item for item in records if "form_group" in item["evidence"]["primary"]
+  ]
+  assert len(control_candidates) == len(payload["form_controls"])
+  assert len(group_candidates) == 1
+  candidate = group_candidates[0]
+  assert candidate["selection_reason"] == [
+    "form_group_with_label_and_member_context_evidence"
+  ]
+  primary = candidate["evidence"]["primary"]["form_group"]
+  assert primary["tag"] == "fieldset"
+  assert primary["role"] == "group"
+  assert primary["accessible_name"] == "Notification preference"
+  assert primary["naming_source"]["data_testid"] == "transfer-speed-legend"
+  assert [member["data_testid"] for member in primary["members"]] == [
+    "speed-standard", "speed-instant",
+  ]
+  context = candidate["evidence"]["supporting"]["form_group_label_context_v1"]
+  assert context["relationship_coverage"] == {
+    "expected_member_count": 2,
+    "included_relationship_count": 2,
+    "complete": True,
+  }
+  assert [item["member"]["accessible_name"] for item in context["member_relationships"]] == [
+    "Standard (1-2 days)", "Instant (0.50 euro fee)",
+  ]
+  assert context["parent_form"]["data_testid"] == "account-form"
+  assert context["purpose_context"]["nearest_heading"]["text"] == "Send a transfer"
+
+
+@pytest.mark.parametrize(
+  "missing", ["control", "relationship", "legend-relationship", "incomplete-coverage"],
+)
+def test_form_label_group_candidate_requires_resolvable_related_members(tmp_path, missing):
+  payload = _payload_with_named_form_group()
+  if missing == "control":
+    payload["form_controls"] = [
+      item for item in payload["form_controls"]
+      if item["element_id"] != "e_speed_instant"
+    ]
+  elif missing == "relationship":
+    payload["relationships"] = [
+      item for item in payload["relationships"]
+      if not (
+        item["type"] == "form_group_contains"
+        and item["to_element_id"] == "e_speed_instant"
+      )
+    ]
+  elif missing == "legend-relationship":
+    payload["relationships"] = [
+      item for item in payload["relationships"]
+      if not (
+        item["type"] == "labels"
+        and item["from_element_id"] == "e_speed_legend"
+      )
+    ]
+  else:
+    payload["form_groups"][0]["member_coverage"].update(
+      total_count=3,
+      truncated=True,
+    )
+  run_dir = _make_run(tmp_path)
+  _write_state(run_dir, "state_0000", accessibility_context=payload)
+  _write_graph(run_dir, ["state_0000"])
+
+  summary = build_semantic_candidates(
+    run_dir,
+    candidate_types=["form-label-mismatch"],
+  )
+  records = _read_jsonl(summary.output_dir / "candidates.jsonl")
+
+  assert not any("form_group" in item["evidence"]["primary"] for item in records)
 
 
 def _video(
