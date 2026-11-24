@@ -332,6 +332,9 @@ def test_extract_accessibility_context_separates_page_and_local_language_scopes(
                 Mixed copy
                 <span id="local-lang" lang="fr">sehr interessant</span>
               </p>
+              <span id="explicit-one-word" lang="de">Deutsch</span>
+              <div lang="de"><label id="inherited-one-word">Deutsch</label></div>
+              <label id="unmarked-one-word">English</label>
             </main>
           </body>
         </html>
@@ -365,6 +368,20 @@ def test_extract_accessibility_context_separates_page_and_local_language_scopes(
       and sample.get("local_lang") == ""
       and sample.get("ancestor_lang") == ""
       and sample.get("effective_lang") == "en"
+      for sample in language_samples
+    )
+    assert any(
+      sample.get("selector") == "span#explicit-one-word"
+      and sample.get("language_text") == "Deutsch"
+      and sample.get("word_count") == 1
+      and sample.get("local_lang") == "de"
+      for sample in language_samples
+    )
+    assert not any(
+      sample.get("selector") in {
+        "label#inherited-one-word",
+        "label#unmarked-one-word",
+      }
       for sample in language_samples
     )
 

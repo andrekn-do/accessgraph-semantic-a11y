@@ -21,6 +21,7 @@ export const FINANCE_BENCHMARK_SEEDS = Object.freeze({
   transactionsMainNamedAccountSettings: "fp-sem-021",
   offersRegionNamedSecurityNotices: "fp-sem-022",
   arabicNoticeLangPersian: "fp-sem-023",
+  languageDeutschDeclaredFrench: "fp-sem-024",
   bilingualNoticeLangsSwapped: "fp-sem-025",
   marchStatementLinkAprilFile: "fp-sem-026",
   breadcrumbAccountsOpensStatements: "fp-sem-027",

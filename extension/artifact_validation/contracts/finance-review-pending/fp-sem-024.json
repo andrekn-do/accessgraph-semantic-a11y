@@ -1,0 +1,57 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "fp-sem-024",
+  "application": "finance-portal",
+  "profile": "finance-portal-fp-sem-024",
+  "effects": [
+    {
+      "seed_id": "fp-sem-024",
+      "subject_id": "finance.profile.languageDeutsch",
+      "property": "lang",
+      "value": "fr"
+    }
+  ],
+  "mutation_targets": [
+    "letters-language-de-label"
+  ],
+  "states": [
+    {
+      "label": "profile",
+      "clean_state": "state_0000",
+      "seeded_state": "state_0000",
+      "expected_route": "/profile",
+      "expected_canonical_state": "FP-S007",
+      "dom_differences": [
+        {
+          "path": "testid:letters-language-de-label",
+          "kind": "attribute",
+          "field": "lang",
+          "clean": "de",
+          "seeded": "fr"
+        }
+      ],
+      "ax_replacements": []
+    }
+  ],
+  "transition": null,
+  "draft_review": {
+    "status": "review-pending",
+    "derived_from": {
+      "authoritative_profile": "finance-portal-fp-sem-024",
+      "clean_run": "fp-sem-024/clean",
+      "clean_state": "state_0000"
+    },
+    "seeded_artifact_consulted": true,
+    "ax_review_required": false,
+    "unsupported_effects": [],
+    "expected_changes_derived_before_seeded_comparison": false,
+    "unresolved_expectations": [],
+    "manual_decisions": [
+      "The target is an existing language-picker autonym with an explicit local language declaration; no new multilingual copy or UI is introduced.",
+      "Single-word eligibility is limited generically to elements carrying their own local lang or xml:lang declaration. Inherited and unmarked one-word text remains excluded.",
+      "Only the target lang attribute changes. Text, radio state and behavior, picker options, route, layout, and screenshots remain invariants.",
+      "Production matching binds the exact target, Deutsch text, seeded local declaration, Profile route and canonical state, and captured Language-section context.",
+      "Seeded evidence was consulted during implementation validation. This contract remains review-pending and makes no claim of clean-first provenance or independent approval."
+    ]
+  }
+}

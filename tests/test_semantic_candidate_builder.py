@@ -2437,6 +2437,46 @@ def test_language_of_parts_requires_explicit_descendant_local_language(tmp_path)
   assert records[0]["evidence"]["primary"]["language_sample"]["selector"] == "span#local-lang"
 
 
+def test_language_of_parts_accepts_explicitly_declared_one_word_sample(tmp_path):
+  payload = _semantic_payload()
+  payload["language_samples"] = [
+    _language_sample(
+      "e_unmarked_autonym",
+      tag="span",
+      selector="span#unmarked-autonym",
+      text="Deutsch",
+      local_lang="",
+    ),
+    _language_sample(
+      "e_local_autonym",
+      tag="span",
+      selector="span#local-autonym",
+      text="Deutsch",
+      local_lang="fr",
+    ),
+  ]
+  payload["language_samples"][0]["word_count"] = 1
+  payload["language_samples"][1]["word_count"] = 1
+  run_dir = _make_run(tmp_path)
+  _write_state(run_dir, "state_0000", accessibility_context=payload)
+  _write_graph(run_dir, ["state_0000"])
+
+  summary = build_semantic_candidates(
+    run_dir,
+    candidate_types=["language-of-parts-mismatch"],
+  )
+  records = _read_jsonl(summary.output_dir / "candidates.jsonl")
+
+  assert summary.manifest["counts"]["total_candidates"] == 1
+  sample = records[0]["evidence"]["primary"]["language_sample"]
+  assert sample["selector"] == "span#local-autonym"
+  assert sample["text"] == "Deutsch"
+  assert sample["local_lang"] == "fr"
+  assert records[0]["evidence"]["supporting"][
+    "language_of_parts_context_v1"
+  ]["passage_text_evidence"]["word_count"] == 1
+
+
 def test_language_of_parts_preserves_dialog_context_for_local_passage(tmp_path):
   payload = _semantic_payload()
   sample = _language_sample(

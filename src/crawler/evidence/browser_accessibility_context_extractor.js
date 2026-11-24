@@ -926,7 +926,10 @@ async ({ stateId, stateContext, screenshotPath, limits, schemaVersion }) => {
         effective_lang: localLang || ancestorLang || pageLang
       };
     })
-    .filter((item) => item.language_text && item.word_count >= 2);
+    .filter((item) => (
+      item.language_text
+      && (item.word_count >= 2 || (item.word_count === 1 && item.local_lang))
+    ));
 
   const visualCueSelector = [
     '[role="status"]',

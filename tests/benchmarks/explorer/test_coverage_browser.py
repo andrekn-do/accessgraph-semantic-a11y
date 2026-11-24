@@ -59,7 +59,7 @@ def test_dashboard_renders_and_matrix_filters_existing_case_list(
         50 / 51 * 100,
         100,
         69 / 76 * 100,
-        56 / 69 * 100,
+        57 / 69 * 100,
       ])
       assert rates[1] > 90
       assert page.locator(".bar-value").all_text_contents() == [
@@ -67,7 +67,7 @@ def test_dashboard_renders_and_matrix_filters_existing_case_list(
         "50 / 51 (98.04%)",
         "17 / 17 (100%)",
         "69 / 76 (90.79%)",
-        "56 / 69 (81.16%)",
+        "57 / 69 (82.61%)",
       ]
       assert page.evaluate("implementationRate(0, 0)") == 0
       assert page.evaluate("implementationRate(200, 100)") == 100

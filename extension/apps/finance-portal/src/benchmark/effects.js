@@ -147,6 +147,12 @@ export const FINANCE_EFFECTS = Object.freeze([
     value: "fa",
   }),
   Object.freeze({
+    seedId: FINANCE_BENCHMARK_SEEDS.languageDeutschDeclaredFrench,
+    subjectId: FINANCE_SUBJECTS.profile.languageDeutsch.id,
+    property: "lang",
+    value: "fr",
+  }),
+  Object.freeze({
     seedId: FINANCE_BENCHMARK_SEEDS.bilingualNoticeLangsSwapped,
     subjectId: FINANCE_SUBJECTS.help.englishNotice.id,
     property: "lang",
