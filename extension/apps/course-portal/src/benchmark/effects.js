@@ -86,6 +86,7 @@ export const COURSE_EFFECTS = Object.freeze([
   effect(S.outlineLesson4OpensLesson2, T.lesson.outlineLesson4, "activationTargetRoute", "/course/data-analysis/lesson-2"),
   effect(S.germanOptionAppliesSpanish, T.enroll.languageOptionGerman, "appliesValue", "es"),
   effect(S.shareCopyLinkEmails, T.course.shareCopyLink, "resultMessage", "Link emailed to you."),
+  effect(S.birthYearAutocompleteCardExpirationYear, T.enroll.birthYear, "autocomplete", "cc-exp-year"),
 ]);
 
 export function resolveCourseEffects(

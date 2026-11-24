@@ -7,6 +7,7 @@ from .form_common import (
   build_autocomplete_purpose_context,
   build_form_control_evidence,
   compact_form_control,
+  find_containing_form_group_evidence,
   has_purpose_context,
   is_reviewable_control,
   supporting_payload,
@@ -29,20 +30,31 @@ def build_autocomplete_purpose_candidates(
     evidence = build_form_control_evidence(state, control)
     if not has_purpose_context(evidence):
       continue
+    containing_group = find_containing_form_group_evidence(
+      state,
+      str(control.get("element_id") or ""),
+    )
+    element_refs = list(evidence.element_refs)
+    if containing_group is not None:
+      element_refs.extend(containing_group.element_refs)
     records.append(
       build_candidate_payload(
         run=run,
         state=state,
         candidate_type=CANDIDATE_TYPE,
         primary_element_ref=evidence.control_ref,
-        element_refs=evidence.element_refs,
+        element_refs=element_refs,
         selection_reason=["control_with_autocomplete_and_purpose_context"],
         required_context=["autocomplete value", "control purpose", "label and form context"],
         evidence={
           "primary": {"form_control": compact_form_control(control)},
           "supporting": {
             **supporting_payload(evidence),
-            "autocomplete_purpose_context_v1": build_autocomplete_purpose_context(state, evidence),
+            "autocomplete_purpose_context_v1": build_autocomplete_purpose_context(
+              state,
+              evidence,
+              containing_group,
+            ),
           },
           "bounding_boxes": evidence.bounding_boxes,
           "dom_snippets": evidence.dom_snippets,

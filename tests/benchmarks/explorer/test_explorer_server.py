@@ -113,7 +113,7 @@ def test_cases_api_returns_catalogue(explorer_server, planned_benchmark_case):
 
   assert status == 200
   cases = data["cases"]
-  assert len(cases) == 329
+  assert len(cases) == 330
   co_sem_052 = single(case for case in cases if case["case_id"] == "co-sem-052")
   assert co_sem_052["launchable"] is True
   assert isinstance(co_sem_052["accepted_current_policy"], bool)
@@ -307,8 +307,8 @@ def test_coverage_api_returns_reconciled_dashboard_data(explorer_server):
 
   assert status == 200
   coverage = data["coverage"]
-  assert coverage["summary"]["designs"] == 328
-  assert coverage["summary"]["implemented"] == 302
+  assert coverage["summary"]["designs"] == 329
+  assert coverage["summary"]["implemented"] == 303
   assert coverage["summary"]["taxonomy_families"] == 15
   assert coverage["summary"]["applications"] == 5
   assert coverage["summary"]["accepted_current_policy"] == 121

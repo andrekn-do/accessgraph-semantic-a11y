@@ -40,7 +40,7 @@ def test_dashboard_renders_and_matrix_filters_existing_case_list(
       assert page.locator("#show-coverage").get_attribute("aria-pressed") == "true"
       assert "[pressed]" in page.locator("#show-coverage").aria_snapshot()
       assert page.locator("#coverage-metrics .metric").count() == 8
-      assert "328" in page.locator("#coverage-metrics .metric").first.text_content()
+      assert "329" in page.locator("#coverage-metrics .metric").first.text_content()
       assert page.locator("#taxonomy-table-body tr").count() == 15
       assert page.get_by_role(
         "button",
@@ -58,7 +58,7 @@ def test_dashboard_renders_and_matrix_filters_existing_case_list(
         108 / 115 * 100,
         50 / 51 * 100,
         100,
-        69 / 76 * 100,
+        70 / 77 * 100,
         58 / 69 * 100,
       ])
       assert rates[1] > 90
@@ -66,7 +66,7 @@ def test_dashboard_renders_and_matrix_filters_existing_case_list(
         "108 / 115 (93.91%)",
         "50 / 51 (98.04%)",
         "17 / 17 (100%)",
-        "69 / 76 (90.79%)",
+        "70 / 77 (90.91%)",
         "58 / 69 (84.06%)",
       ]
       assert page.evaluate("implementationRate(0, 0)") == 0

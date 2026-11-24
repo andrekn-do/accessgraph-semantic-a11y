@@ -265,6 +265,13 @@ def build_form_group_evidence(
     normalized_member_relationships.append({
       "type": "form_group_contains",
       "method": str(relationship.get("method") or ""),
+      "group": {
+        "element_id": group_id,
+        "selector": str(group.get("selector") or ""),
+        "tag": str(group.get("tag") or ""),
+        "role": group.get("role"),
+        "accessible_name": group.get("accessible_name"),
+      },
       "member": member,
     })
   if not members:
@@ -311,6 +318,35 @@ def build_form_group_evidence(
     context=group.get("context") if isinstance(group.get("context"), dict) else {},
     bounding_boxes=[bounding_box_ref(group)],
     dom_snippets=snippets,
+  )
+
+
+def find_containing_form_group_evidence(
+  state: RunState,
+  control_element_id: str,
+) -> FormGroupEvidence | None:
+  """Return the smallest complete native group containing a control."""
+  containing: list[FormGroupEvidence] = []
+  for group in evidence_items(state, "form_groups"):
+    members = group.get("members") if isinstance(group.get("members"), list) else []
+    if not any(
+      isinstance(member, dict)
+      and str(member.get("element_id") or "") == control_element_id
+      for member in members
+    ):
+      continue
+    evidence = build_form_group_evidence(state, group)
+    if evidence is not None:
+      containing.append(evidence)
+  if not containing:
+    return None
+  return min(
+    containing,
+    key=lambda evidence: (
+      len(evidence.members),
+      str(evidence.group.get("selector") or ""),
+      str(evidence.group.get("element_id") or ""),
+    ),
   )
 
 
@@ -715,7 +751,11 @@ def build_label_name_context(state: RunState, evidence: FormControlEvidence) -> 
   }
 
 
-def build_autocomplete_purpose_context(state: RunState, evidence: FormControlEvidence) -> dict[str, object]:
+def build_autocomplete_purpose_context(
+  state: RunState,
+  evidence: FormControlEvidence,
+  containing_group: FormGroupEvidence | None = None,
+) -> dict[str, object]:
   control = evidence.control
   label_texts = [
     str(label.get("text") or "")
@@ -798,6 +838,11 @@ def build_autocomplete_purpose_context(state: RunState, evidence: FormControlEvi
         "title": state.metadata.get("title") or state_context.get("title"),
         "section_heading": truncate_text(evidence.context.get("section_heading")),
       },
+      "containing_form_group": (
+        build_form_group_label_context(state, containing_group)
+        if containing_group is not None
+        else {}
+      ),
     },
     "autocomplete_evidence": {
       "raw_value": raw_autocomplete,

@@ -15,8 +15,8 @@ def test_live_coverage_reconciles_authoritative_repository_sources():
   payload = load_coverage_payload()
 
   assert payload["summary"] == {
-    "designs": 328,
-    "implemented": 302,
+    "designs": 329,
+    "implemented": 303,
     "planned": 21,
     "blocked": 3,
     "rejected": 2,
@@ -35,19 +35,19 @@ def test_live_coverage_reconciles_authoritative_repository_sources():
     "checkout": (115, 108, 0),
     "booking-scheduler": (51, 50, 0),
     "task-manager": (17, 17, 0),
-    "course-portal": (76, 69, 68),
+    "course-portal": (77, 70, 68),
     "finance-portal": (69, 58, 53),
   }
   assert payload["interaction"] == {
     "available": True,
-    "initial": 122,
+    "initial": 123,
     "post_interaction": 180,
     "missing_case_ids": [],
   }
   assert payload["graph_context"] == {
     "available": True,
     "required": 37,
-    "not_required": 265,
+    "not_required": 266,
     "missing_case_ids": [],
   }
 
@@ -68,7 +68,7 @@ def test_matrices_reconcile_to_implemented_and_accepted_totals():
   taxonomy_implemented = sum(item["implemented"] for item in payload["taxonomy"])
   app_implemented = sum(item["implemented"] for item in payload["applications"])
 
-  assert implemented == taxonomy_implemented == app_implemented == 302
+  assert implemented == taxonomy_implemented == app_implemented == 303
   assert accepted == 121
   assert len(payload["accepted_case_ids"]) == 121
   assert len(payload["matrix"]["implemented"]["rows"]) == 15

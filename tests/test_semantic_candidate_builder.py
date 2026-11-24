@@ -4174,6 +4174,111 @@ def test_form_label_group_candidate_requires_resolvable_related_members(tmp_path
   assert not any("form_group" in item["evidence"]["primary"] for item in records)
 
 
+def test_autocomplete_candidate_includes_complete_containing_form_group(tmp_path):
+  payload = _payload_with_named_form_group()
+  standard = next(
+    control
+    for control in payload["form_controls"]
+    if control["element_id"] == "e_speed_standard"
+  )
+  standard["autocomplete"] = "bday-year"
+  run_dir = _make_run(tmp_path)
+  _write_state(run_dir, "state_0000", accessibility_context=payload)
+  _write_graph(run_dir, ["state_0000"])
+
+  build_semantic_candidates(
+    run_dir,
+    candidate_types=["autocomplete-purpose-mismatch"],
+  )
+  records = _read_jsonl(run_dir / "candidates" / "candidates.jsonl")
+  candidate = next(
+    item
+    for item in records
+    if item["evidence"]["primary"]["form_control"]["element_id"]
+    == "e_speed_standard"
+  )
+  context = candidate["evidence"]["supporting"][
+    "autocomplete_purpose_context_v1"
+  ]["field_purpose_evidence"]["containing_form_group"]
+
+  assert context["schema_version"] == "form_group_label_context_v1"
+  assert context["group"]["accessible_name"] == "Notification preference"
+  assert [member["data_testid"] for member in context["group"]["members"]] == [
+    "speed-standard",
+    "speed-instant",
+  ]
+  assert context["relationship_coverage"] == {
+    "expected_member_count": 2,
+    "included_relationship_count": 2,
+    "complete": True,
+  }
+  assert [
+    relationship["group"]
+    for relationship in context["member_relationships"]
+  ] == [
+    {
+      "element_id": "e_speed_group",
+      "selector": "fieldset:nth-of-type(1)",
+      "tag": "fieldset",
+      "role": "group",
+      "accessible_name": "Notification preference",
+    },
+    {
+      "element_id": "e_speed_group",
+      "selector": "fieldset:nth-of-type(1)",
+      "tag": "fieldset",
+      "role": "group",
+      "accessible_name": "Notification preference",
+    },
+  ]
+  assert [
+    relationship["member"]["data_testid"]
+    for relationship in context["member_relationships"]
+  ] == ["speed-standard", "speed-instant"]
+  assert any(
+    ref["bucket"] == "form_groups"
+    and ref["relationship_role"] == "form_group"
+    for ref in candidate["element_refs"]
+  )
+
+
+def test_autocomplete_candidate_omits_incomplete_containing_group(tmp_path):
+  payload = _payload_with_named_form_group()
+  standard = next(
+    control
+    for control in payload["form_controls"]
+    if control["element_id"] == "e_speed_standard"
+  )
+  standard["autocomplete"] = "bday-year"
+  payload["form_groups"][0]["member_coverage"].update(
+    total_count=3,
+    truncated=True,
+  )
+  run_dir = _make_run(tmp_path)
+  _write_state(run_dir, "state_0000", accessibility_context=payload)
+  _write_graph(run_dir, ["state_0000"])
+
+  build_semantic_candidates(
+    run_dir,
+    candidate_types=["autocomplete-purpose-mismatch"],
+  )
+  records = _read_jsonl(run_dir / "candidates" / "candidates.jsonl")
+  candidate = next(
+    item
+    for item in records
+    if item["evidence"]["primary"]["form_control"]["element_id"]
+    == "e_speed_standard"
+  )
+
+  assert candidate["evidence"]["supporting"][
+    "autocomplete_purpose_context_v1"
+  ]["field_purpose_evidence"]["containing_form_group"] == {}
+  assert not any(
+    ref["bucket"] == "form_groups"
+    for ref in candidate["element_refs"]
+  )
+
+
 def _video(
   *,
   src: str = "/media/brightlane-checkout-walkthrough.mp4",

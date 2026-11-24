@@ -348,7 +348,7 @@ def test_all_implemented_course_cases_have_supported_functional_states():
     and row["status"] in LAUNCHABLE_STATUSES
   ]
 
-  assert len(case_ids) == 69
+  assert len(case_ids) == 70
   assert len({course_target_state(resolve_case(case_id)) for case_id in case_ids}) == 10
 
 
