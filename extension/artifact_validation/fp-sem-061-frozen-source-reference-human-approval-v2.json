@@ -1,0 +1,135 @@
+{
+  "schema_version": "initialized-clean-reference-human-authorization-v1",
+  "approval_id": "accessgraph-extension-fp-sem-061-frozen-source-v2-reference-2026-11-25",
+  "decision_date": "2026-11-25",
+  "decision_source": "explicit-user-case-specific-authorization-in-this-conversation",
+  "decision_scope": "The user authorized only the exact independently technically approved frozen-source v2 initialized clean reference and supporting natural clean reference for fp-sem-061. This authorization does not activate the reference.",
+  "authentication_statement": "This record truthfully reports the explicit user decision supplied in the conversation. It does not claim a cryptographic signature, authenticated reviewer identity, precise approval time, conversation identifier, or external authentication evidence.",
+  "explicit_decision": "approve",
+  "review_status": "human-approved",
+  "reference_set": {
+    "id": "finance-fp-sem-061-frozen-5de33b98-v2",
+    "version_label": "clean-references-v2"
+  },
+  "immutable_evidence": {
+    "evidence_commit": "50200f0552f7f29af48f5a75be7dfc83fbb77a9f",
+    "evidence_tree": "641afa8f4ea0a8f2a52b58bfdeabe90cfee5315d"
+  },
+  "frozen_source": {
+    "root": "extension/apps/finance-portal",
+    "file_count": 23,
+    "sha256": "118051b323e2959aa42f0e5cc1b1f0aa54be74534f2e728b617801f6d2c2fbb2"
+  },
+  "technical_review": {
+    "evidence_packet": "extension/artifact_validation/fp-sem-061-frozen-source-reference-technical-approval-v2.json",
+    "evidence_packet_sha256": "2c03c49df5cc8261e79dc7171454c1cbdbc3655ecdc2bacd2fd3c08b85cf71cd",
+    "independent_review_marker": "accessgraph-extension-fp-sem-061-frozen-source-reference-technical-approval-2026-11-25-v2",
+    "independent_review_verdict": "APPROVED_WITH_DOCUMENTED_LIMITATIONS",
+    "relationship_to_human_decision": "The scoped technical approval established evidence readiness for this exact v2 reference set. The case-specific authorization recorded here was explicitly supplied by the user and was not inferred by Codex."
+  },
+  "decision": {
+    "case_id": "fp-sem-061",
+    "application": "finance-portal",
+    "decision": "approved",
+    "profile": "finance-portal-clean",
+    "scope": "mutation-free frozen-source v2 rendering of the older-only savings statements state for destination-state comparison",
+    "initializer": {
+      "normalized": {
+        "route": "/statements",
+        "statements": {
+          "savingsView": "older-only"
+        }
+      },
+      "sha256": "a4da90b78eab5c9faec1c8a6d01bfa06650271cae0133b587bc43622749d8306"
+    }
+  },
+  "recipe": {
+    "path": "extension/artifact_validation/fp-sem-061-initialized-reference-recipes-v2.json",
+    "sha256": "71b4c5b496d4cb319cf6fb944d4abbba05902cccc6be49729d4269c1f8209ccb"
+  },
+  "references": [
+    {
+      "reference_id": "finance-fp-sem-061-natural-six",
+      "role": "clean-destination",
+      "path": "extension/artifact_validation/review-evidence/fp-sem-061/clean-references-v2/finance-fp-sem-061-natural-six",
+      "tree_sha256": "dadc16111e99f196cc86517bc00a2160085af1c4780e807f7325ef65b5e67fa1",
+      "profile": "finance-portal-clean",
+      "seeded_mutations_activated": false,
+      "source": {
+        "route": "/statements",
+        "canonical_state": "FP-S006",
+        "trigger": "show-more-statements"
+      },
+      "destination": {
+        "route": "/statements",
+        "canonical_state": "FP-S006"
+      }
+    },
+    {
+      "reference_id": "finance-fp-sem-061-initialized-older-only",
+      "role": "seeded-destination",
+      "path": "extension/artifact_validation/review-evidence/fp-sem-061/clean-references-v2/finance-fp-sem-061-initialized-older-only",
+      "tree_sha256": "be6f283eec71e71eabe571b2dd50087645628d5017d1c53be264674775206dbb",
+      "profile": "finance-portal-clean",
+      "seeded_mutations_activated": false,
+      "source": {
+        "route": "/accounts",
+        "canonical_state": "FP-S001",
+        "trigger": "nav-statements"
+      },
+      "destination": {
+        "route": "/statements",
+        "canonical_state": "FP-S006"
+      }
+    }
+  ],
+  "reviewed_behavior": {
+    "subject": "finance.statements.showMoreStatements",
+    "route": "/statements",
+    "canonical_state": "FP-S006",
+    "effect": {
+      "property": "loadMode",
+      "seeded_value": "replace",
+      "clean_default": "append"
+    }
+  },
+  "approved_scope": [
+    "The reviewed /statements workflow.",
+    "The FP-S006 transition.",
+    "The verified natural and initialized states.",
+    "The tested DOM, accessibility, transitions, screenshots, recovery, and counterfactual behavior."
+  ],
+  "limitations": [
+    "Incomplete historical source reconstruction.",
+    "Unknown historical browser and dependency environment.",
+    "Natural capture source provenance relies on the authenticated capture packet.",
+    "No claim of application-wide Finance compatibility.",
+    "No claim of historical source-byte equivalence."
+  ],
+  "activation_constraints": [
+    "The initialized reference may be used only for seeded destination-state comparison after a separately authorized policy migration.",
+    "The observed seeded Statements to Show more statements transition remains independently mandatory.",
+    "The initialized Accounts to Statements transition remains recorded as its actual navigation.",
+    "Complete parsed DOM and accessibility-tree equality remain mandatory.",
+    "The clean profile, exact typed initializer, mutation-disabled evidence, recipe, frozen source identity, technical approval, this authorization, and active graph approval binding must all validate."
+  ],
+  "excluded_scope": [
+    "No benchmark mutation, contract expectation, or taxonomy decision is changed.",
+    "No other initialized state or benchmark case is authorized.",
+    "No DOM, accessibility-tree, or serialized-artifact patching is authorized.",
+    "This record does not activate the v2 reference or replace the active v1 reference."
+  ],
+  "boundaries": {
+    "inherits_historical_v1_approval": false,
+    "establishes_case_specific_human_authorization": true,
+    "replaces_active_v1_reference": false,
+    "activates_v2_reference": false,
+    "modifies_current_policy_validation_plan": false,
+    "modifies_graph_validation_approval_bindings": false,
+    "accepts_additional_benchmark_cases": false,
+    "changes_accepted_policy_membership": false,
+    "authorizes_merge": false,
+    "authorizes_push": false,
+    "accepted_current_policy_membership": 121
+  }
+}

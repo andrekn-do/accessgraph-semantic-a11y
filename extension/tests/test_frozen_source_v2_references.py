@@ -8,6 +8,7 @@ from pathlib import Path
 
 import pytest
 
+from extension.tools import current_policy_validation
 from extension.tools.artifact_isolation import Status, contract_from_dict
 from extension.tools.graph_references import (
   _application_source_revision,
@@ -40,6 +41,9 @@ CASES = (
     "case_id": "cp-sem-066",
     "application": "course-portal",
     "approval": "cp-sem-066-frozen-source-reference-technical-approval-v2.json",
+    "technical_approval_sha256": "420afe8f6c8c370ece620c868dfbe7efa495ec018b8f9646d055ff079965c423",
+    "authorization": "cp-sem-066-frozen-source-reference-human-approval-v2.json",
+    "authorization_id": "accessgraph-extension-cp-sem-066-frozen-source-v2-reference-2026-11-25",
     "record": "cp-sem-066-frozen-source-reference-review-pending-v2.json",
     "recipe": "cp-sem-066-initialized-reference-recipes-v2.json",
     "historical_recipe": "cp-sem-066-initialized-reference-recipes.json",
@@ -74,6 +78,9 @@ CASES = (
     "case_id": "fp-sem-061",
     "application": "finance-portal",
     "approval": "fp-sem-061-frozen-source-reference-technical-approval-v2.json",
+    "technical_approval_sha256": "2c03c49df5cc8261e79dc7171454c1cbdbc3655ecdc2bacd2fd3c08b85cf71cd",
+    "authorization": "fp-sem-061-frozen-source-reference-human-approval-v2.json",
+    "authorization_id": "accessgraph-extension-fp-sem-061-frozen-source-v2-reference-2026-11-25",
     "record": "fp-sem-061-frozen-source-reference-review-pending-v2.json",
     "recipe": "fp-sem-061-initialized-reference-recipes-v2.json",
     "historical_recipe": "fp-sem-061-initialized-reference-recipes.json",
@@ -143,6 +150,38 @@ def _active_case_ids() -> set[str]:
   }
 
 
+def _prospective_v2_policy() -> tuple[dict, dict[str, dict]]:
+  plan = _read_json(PACKAGE / "current-policy-validation-plan.json")
+  requirements_data = _read_json(PACKAGE / "graph-validation-requirements.json")
+  requirements = {
+    item["case_id"]: item for item in requirements_data["cases"]}
+
+  for case in CASES:
+    authorization_path = PACKAGE / case["authorization"]
+    authorization = _read_json(authorization_path)
+    source = next(
+      item for item in plan["reference_sources"]
+      if item["recipe_file"].endswith(case["historical_recipe"]))
+    source["artifact_root"] = (
+      f"extension/artifact_validation/{case['root']}")
+    source["recipe_file"] = (
+      f"extension/artifact_validation/{case['recipe']}")
+    source["authorization"] = {
+      "record": f"extension/artifact_validation/{case['authorization']}",
+      "sha256": _sha256(authorization_path),
+    }
+    source["references"] = {
+      item["reference_id"]: item["tree_sha256"]
+      for item in authorization["references"]
+    }
+    requirements[case["case_id"]]["reference_approval"] = {
+      "approval_id": authorization["approval_id"],
+      "approval_record_sha256": _sha256(authorization_path),
+    }
+
+  return plan, requirements
+
+
 def _assert_reference_set_bound(approval: dict, record: dict) -> None:
   references = approval["references"]
   reference_ids = [item["reference_id"] for item in references]
@@ -181,6 +220,85 @@ def _artifact_path(reference: Path, key: str) -> Path:
     "screenshot": "screenshot.png",
   }
   return reference / "states" / state / filenames[kind]
+
+
+@pytest.mark.parametrize("case", CASES, ids=lambda case: case["case_id"])
+def test_frozen_source_v2_human_authorization_is_bound(case: dict) -> None:
+  authorization = _read_json(PACKAGE / case["authorization"])
+  technical_approval_path = PACKAGE / case["approval"]
+  technical_approval = _read_json(technical_approval_path)
+  predecessor = _read_json(PACKAGE / case["record"])["historical_predecessor"]
+  historical_authorization = _read_json(ROOT / predecessor["approval_record"])
+
+  assert set(historical_authorization) <= set(authorization)
+  assert authorization["schema_version"] == (
+    "initialized-clean-reference-human-authorization-v1")
+  assert authorization["approval_id"] == case["authorization_id"]
+  assert authorization["decision_date"] == "2026-11-25"
+  assert authorization["decision_source"] == (
+    "explicit-user-case-specific-authorization-in-this-conversation")
+  assert authorization["explicit_decision"] == "approve"
+  assert authorization["review_status"] == "human-approved"
+  assert "does not claim a cryptographic signature" in (
+    authorization["authentication_statement"])
+  assert authorization["reference_set"] == technical_approval["reference_set"]
+  assert authorization["immutable_evidence"] == {
+    "evidence_commit": EVIDENCE_COMMIT,
+    "evidence_tree": EVIDENCE_TREE,
+  }
+  assert authorization["frozen_source"] == technical_approval["frozen_source"]
+
+  technical_review = authorization["technical_review"]
+  assert technical_review["evidence_packet"] == (
+    f"extension/artifact_validation/{case['approval']}")
+  assert technical_review["evidence_packet_sha256"] == (
+    case["technical_approval_sha256"])
+  assert _sha256(technical_approval_path) == case["technical_approval_sha256"]
+  assert technical_review["independent_review_marker"] == (
+    technical_approval["technical_approval_id"])
+  assert technical_review["independent_review_verdict"] == (
+    "APPROVED_WITH_DOCUMENTED_LIMITATIONS")
+
+  decision = authorization["decision"]
+  assert decision["case_id"] == case["case_id"]
+  assert decision["application"] == case["application"]
+  assert decision["decision"] == "approved"
+  assert decision["profile"] == case["clean_profile"]
+  assert decision["initializer"] == {
+    "normalized": case["initial_state"],
+    "sha256": case["initializer_sha256"],
+  }
+  assert authorization["recipe"] == {
+    "path": f"extension/artifact_validation/{case['recipe']}",
+    "sha256": case["recipe_sha256"],
+  }
+
+  reference_keys = {
+    "reference_id", "role", "path", "tree_sha256", "profile",
+    "seeded_mutations_activated",
+  }
+  assert [
+    {key: reference[key] for key in reference_keys}
+    for reference in authorization["references"]
+  ] == [
+    {key: reference[key] for key in reference_keys}
+    for reference in technical_approval["references"]
+  ]
+  for reference in authorization["references"]:
+    assert tree_sha256(ROOT / reference["path"]) == reference["tree_sha256"]
+    assert reference["seeded_mutations_activated"] is False
+
+  assert authorization["reviewed_behavior"] == technical_approval["semantics"]
+  assert authorization["approved_scope"] == case["approved_scope"]
+  assert authorization["limitations"] == case["limitations"]
+  boundaries = authorization["boundaries"]
+  assert boundaries["establishes_case_specific_human_authorization"] is True
+  false_boundaries = set(boundaries) - {
+    "establishes_case_specific_human_authorization",
+    "accepted_current_policy_membership",
+  }
+  assert all(boundaries[key] is False for key in false_boundaries)
+  assert boundaries["accepted_current_policy_membership"] == 121
 
 
 @pytest.mark.parametrize("case", CASES, ids=lambda case: case["case_id"])
@@ -448,6 +566,75 @@ def test_frozen_source_v2_reference_set_is_internally_valid(case: dict) -> None:
     assert result["status"] == Status.PASS.value, result
 
 
+def test_inactive_v2_authorizations_pass_production_loader(
+  tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+) -> None:
+  plan, requirements = _prospective_v2_policy()
+  manifest = current_policy_validation.build_combined_manifest(plan)
+  monkeypatch.setattr(
+    current_policy_validation, "load_graph_validation_requirements",
+    lambda: requirements)
+
+  reference_root, recipe_path = current_policy_validation.prepare_reference_bundle(
+    plan, manifest, tmp_path / "prospective-v2")
+
+  assert reference_root.is_dir()
+  assert recipe_path.is_file()
+  for case in CASES:
+    authorization = _read_json(PACKAGE / case["authorization"])
+    for reference in authorization["references"]:
+      assert (reference_root / reference["reference_id"]).is_dir()
+
+
+@pytest.mark.parametrize(
+  ("failure", "message"),
+  (
+    ("authorization-digest", "authorization digest changed"),
+    ("technical-approval-digest", "technical review packet changed"),
+    ("incomplete-reference-map", "authorization set is inconsistent"),
+  ),
+)
+def test_production_loader_rejects_invalid_v2_authorization(
+  failure: str,
+  message: str,
+  tmp_path: Path,
+  monkeypatch: pytest.MonkeyPatch,
+) -> None:
+  plan, requirements = _prospective_v2_policy()
+  manifest = current_policy_validation.build_combined_manifest(plan)
+  case = CASES[0]
+  authorization_path = (PACKAGE / case["authorization"]).resolve()
+  source = next(
+    item for item in plan["reference_sources"]
+    if item["recipe_file"].endswith(case["recipe"]))
+
+  if failure == "authorization-digest":
+    source["authorization"]["sha256"] = "0" * 64
+  else:
+    original_read_json = current_policy_validation._read_json
+
+    def altered_read_json(path: Path) -> dict:
+      value = original_read_json(path)
+      if path.resolve() != authorization_path:
+        return value
+      value = copy.deepcopy(value)
+      if failure == "technical-approval-digest":
+        value["technical_review"]["evidence_packet_sha256"] = "0" * 64
+      else:
+        value["references"].pop()
+      return value
+
+    monkeypatch.setattr(
+      current_policy_validation, "_read_json", altered_read_json)
+
+  monkeypatch.setattr(
+    current_policy_validation, "load_graph_validation_requirements",
+    lambda: requirements)
+  with pytest.raises(current_policy_validation.ManifestIntegrityError, match=message):
+    current_policy_validation.prepare_reference_bundle(
+      plan, manifest, tmp_path / failure)
+
+
 def test_frozen_source_v2_references_are_inactive() -> None:
   plan = (PACKAGE / "current-policy-validation-plan.json").read_text(encoding="utf-8")
   requirements = (PACKAGE / "graph-validation-requirements.json").read_text(
@@ -469,7 +656,10 @@ def test_frozen_source_v2_references_are_inactive() -> None:
     path.name for path in PACKAGE.glob(
       "*-frozen-source-reference-technical-approval-v2.json")
   } == {case["approval"] for case in CASES}
-  assert not list(PACKAGE.glob("*-frozen-source-reference-human-approval-v2.json"))
+  assert {
+    path.name for path in PACKAGE.glob(
+      "*-frozen-source-reference-human-approval-v2.json")
+  } == {case["authorization"] for case in CASES}
   assert not list(PACKAGE.glob("*-frozen-source-reference-activation-results-v2.json"))
 
 

@@ -1,0 +1,138 @@
+{
+  "schema_version": "initialized-clean-reference-human-authorization-v1",
+  "approval_id": "accessgraph-extension-cp-sem-066-frozen-source-v2-reference-2026-11-25",
+  "decision_date": "2026-11-25",
+  "decision_source": "explicit-user-case-specific-authorization-in-this-conversation",
+  "decision_scope": "The user authorized only the exact independently technically approved frozen-source v2 initialized clean reference and supporting natural clean reference for cp-sem-066. This authorization does not activate the reference.",
+  "authentication_statement": "This record truthfully reports the explicit user decision supplied in the conversation. It does not claim a cryptographic signature, authenticated reviewer identity, precise approval time, conversation identifier, or external authentication evidence.",
+  "explicit_decision": "approve",
+  "review_status": "human-approved",
+  "reference_set": {
+    "id": "course-cp-sem-066-frozen-5de33b98-v2",
+    "version_label": "clean-references-v2"
+  },
+  "immutable_evidence": {
+    "evidence_commit": "50200f0552f7f29af48f5a75be7dfc83fbb77a9f",
+    "evidence_tree": "641afa8f4ea0a8f2a52b58bfdeabe90cfee5315d"
+  },
+  "frozen_source": {
+    "root": "extension/apps/course-portal",
+    "file_count": 27,
+    "sha256": "cef10c92ffc3a28c1166c1ee7afb2b767ed9fcb2a68a50c3268b0515a3a59559"
+  },
+  "technical_review": {
+    "evidence_packet": "extension/artifact_validation/cp-sem-066-frozen-source-reference-technical-approval-v2.json",
+    "evidence_packet_sha256": "420afe8f6c8c370ece620c868dfbe7efa495ec018b8f9646d055ff079965c423",
+    "independent_review_marker": "accessgraph-extension-cp-sem-066-frozen-source-reference-technical-approval-2026-11-25-v2",
+    "independent_review_verdict": "APPROVED_WITH_DOCUMENTED_LIMITATIONS",
+    "relationship_to_human_decision": "The scoped technical approval established evidence readiness for this exact v2 reference set. The case-specific authorization recorded here was explicitly supplied by the user and was not inferred by Codex."
+  },
+  "decision": {
+    "case_id": "cp-sem-066",
+    "application": "course-portal",
+    "decision": "approved",
+    "profile": "course-portal-clean",
+    "scope": "mutation-free frozen-source v2 rendering of the saved enrollment details state on Step 1 for destination-state comparison",
+    "initializer": {
+      "normalized": {
+        "route": "/enroll",
+        "enroll": {
+          "detailsSaved": true
+        }
+      },
+      "sha256": "4f5425ae44669f859ba6111ffe34c30171b0ff6691c4a288cbe78036f2c91c35"
+    }
+  },
+  "recipe": {
+    "path": "extension/artifact_validation/cp-sem-066-initialized-reference-recipes-v2.json",
+    "sha256": "470c1fed5fd50e3d809bbe17a81d515a0ab7bb232b92122e626b991cfa5caf93"
+  },
+  "references": [
+    {
+      "reference_id": "course-cp-sem-066-natural-step2",
+      "role": "clean-destination",
+      "path": "extension/artifact_validation/review-evidence/cp-sem-066/clean-references-v2/course-cp-sem-066-natural-step2",
+      "tree_sha256": "0c166a45742a982d9457a6ffe9221b30d2fd5372c33a348ef4058c4abff43811",
+      "profile": "course-portal-clean",
+      "seeded_mutations_activated": false,
+      "source": {
+        "route": "/enroll",
+        "canonical_state": "CP-S010",
+        "trigger": "enroll-submit"
+      },
+      "destination": {
+        "route": "/enroll",
+        "canonical_state": "CP-S010"
+      }
+    },
+    {
+      "reference_id": "course-cp-sem-066-initialized-step1-saved",
+      "role": "seeded-destination",
+      "path": "extension/artifact_validation/review-evidence/cp-sem-066/clean-references-v2/course-cp-sem-066-initialized-step1-saved",
+      "tree_sha256": "505f1ed82d0141fdb1e28fc9574203b56f2c8b20d27eb6fab95ad03db213ad78",
+      "profile": "course-portal-clean",
+      "seeded_mutations_activated": false,
+      "source": {
+        "route": "/catalog",
+        "canonical_state": "CP-S001",
+        "trigger": "nav[aria-label=\"Main\"] a[href=\"/enroll\"]"
+      },
+      "destination": {
+        "route": "/enroll",
+        "canonical_state": "CP-S010"
+      }
+    }
+  ],
+  "reviewed_behavior": {
+    "subject": "course.enroll.saveAndContinue",
+    "route": "/enroll",
+    "canonical_state": "CP-S010",
+    "effect": {
+      "property": "advances",
+      "seeded_value": false,
+      "clean_default": true
+    }
+  },
+  "approved_scope": [
+    "The reviewed /enroll workflow.",
+    "The CP-S010 transition.",
+    "The verified natural and initialized states.",
+    "The tested DOM, accessibility, transition, and recovery behavior."
+  ],
+  "limitations": [
+    "Incomplete historical source reconstruction.",
+    "Unknown historical browser and dependency environment.",
+    "Three localized screenshot differences below 0.014 percent.",
+    "Natural capture source provenance is supported by the authenticated capture packet rather than an embedded source revision.",
+    "No claim of application-wide Course compatibility.",
+    "No claim of historical source-byte equivalence."
+  ],
+  "activation_constraints": [
+    "The initialized reference may be used only for seeded destination-state comparison after a separately authorized policy migration.",
+    "The observed seeded Step 1 Save and continue transition remains independently mandatory.",
+    "The initialized Catalogue to Enroll transition remains recorded as its actual navigation and is not represented as the Save interaction.",
+    "Canonical form values remain established through ordinary browser fill and check actions.",
+    "Complete parsed DOM and accessibility-tree equality remain mandatory.",
+    "The clean profile, exact typed initializer, mutation-disabled evidence, recipe, frozen source identity, technical approval, this authorization, and active graph approval binding must all validate."
+  ],
+  "excluded_scope": [
+    "No benchmark mutation, contract expectation, or taxonomy decision is changed.",
+    "No other initialized state or benchmark case is authorized.",
+    "No DOM, accessibility-tree, or serialized-artifact patching is authorized.",
+    "The initialized reference does not reproduce or replace the original Save and continue interaction.",
+    "This record does not activate the v2 reference or replace the active v1 reference."
+  ],
+  "boundaries": {
+    "inherits_historical_v1_approval": false,
+    "establishes_case_specific_human_authorization": true,
+    "replaces_active_v1_reference": false,
+    "activates_v2_reference": false,
+    "modifies_current_policy_validation_plan": false,
+    "modifies_graph_validation_approval_bindings": false,
+    "accepts_additional_benchmark_cases": false,
+    "changes_accepted_policy_membership": false,
+    "authorizes_merge": false,
+    "authorizes_push": false,
+    "accepted_current_policy_membership": 121
+  }
+}
