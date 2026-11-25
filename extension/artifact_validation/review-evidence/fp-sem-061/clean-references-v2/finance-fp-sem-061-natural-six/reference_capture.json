@@ -1,0 +1,24 @@
+{
+  "schema_version": "clean-graph-reference-capture-v1",
+  "reference_id": "finance-fp-sem-061-natural-six",
+  "case_id": "fp-sem-061",
+  "application": "finance-portal",
+  "profile": "finance-portal-clean",
+  "source": {
+    "focused_state": "statements",
+    "route": "/statements",
+    "canonical_state": "FP-S006"
+  },
+  "destination": {
+    "focused_state": "statements-destination",
+    "route": "/statements",
+    "canonical_state": "FP-S006",
+    "url": "/statements"
+  },
+  "trigger": {
+    "data_testid": "show-more-statements",
+    "text": "Show more statements",
+    "action_text": "activate Show more statements"
+  },
+  "seeded_mutations_activated": false
+}

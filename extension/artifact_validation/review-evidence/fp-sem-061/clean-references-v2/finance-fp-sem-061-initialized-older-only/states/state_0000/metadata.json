@@ -1,0 +1,104 @@
+{
+  "state_id": "state_0000",
+  "url": "http://127.0.0.1:51547/accounts",
+  "depth": 0,
+  "parent_state": null,
+  "action_from_parent": null,
+  "route": "/accounts",
+  "title": "Accounts overview | Fennick Bank",
+  "html_hash": "d848c711c7cb56ac1a37880ae08c594158613ef91484935a019bd31b711b6f0e",
+  "dom_identity_hash": "4ca0f23193586fbdc2bdf6a6b6235178ee53b0171a53223bc016d549e39edda8",
+  "html": "dom.html",
+  "screenshot": "screenshot.png",
+  "screenshot_mode": "full_page",
+  "aria_snapshot": {
+    "status": "ok",
+    "path": "aria_snapshot.json"
+  },
+  "accessibility_context": "accessibility_context.json",
+  "screenshot_tiles": [],
+  "coordinate_space": {
+    "schema_version": "coordinate_space_v1",
+    "bounding_boxes": {
+      "units": "css_pixels",
+      "origin": "viewport",
+      "source": "Element.getBoundingClientRect",
+      "captured_with": "accessibility_context"
+    },
+    "screenshot": {
+      "units": "image_pixels",
+      "mode": "full_page",
+      "image": {
+        "status": "ok",
+        "width": 1280,
+        "height": 2338,
+        "mode": "RGB"
+      }
+    },
+    "screenshot_capture": {
+      "viewport": {
+        "width": 1280,
+        "height": 900,
+        "client_width": 1280,
+        "client_height": 900
+      },
+      "device_pixel_ratio": 1,
+      "scroll_offset": {
+        "x": 0,
+        "y": 0
+      },
+      "document": {
+        "scroll_width": 1280,
+        "scroll_height": 2338
+      },
+      "captured_at_utc": "2026-11-25T09:38:07.706696Z",
+      "status": "ok"
+    },
+    "evidence_capture": {
+      "viewport": {
+        "width": 1280,
+        "height": 900,
+        "client_width": 1280,
+        "client_height": 900
+      },
+      "device_pixel_ratio": 1,
+      "scroll_offset": {
+        "x": 0,
+        "y": 1438
+      },
+      "document": {
+        "scroll_width": 1280,
+        "scroll_height": 2338
+      },
+      "captured_at_utc": "2026-11-25T09:38:08.101739Z",
+      "status": "ok"
+    },
+    "capture_order": [
+      "dom_snapshot",
+      "screenshot_coordinate_metrics",
+      "primary_screenshot",
+      "tile_screenshots",
+      "aria_snapshot",
+      "accessibility_context",
+      "evidence_coordinate_metrics"
+    ],
+    "transform_note": "Bounding boxes use viewport-relative CSS pixels. Full-page screenshot coordinates require scroll-offset and image-scale handling; viewport screenshots require image-to-viewport scaling.",
+    "warnings": []
+  },
+  "focused_acquisition": {
+    "schema_version": "1",
+    "method": "focused_scripted",
+    "app_name": "finance-portal",
+    "benchmark_name": "clean-reference-finance-fp-sem-061-initialized-older-only",
+    "benchmark_state_id": "FP-S001",
+    "focused_state_name": "accounts",
+    "action_path": [
+      "open accounts"
+    ],
+    "active_test_id": null,
+    "key_validated_selectors": [
+      "[data-testid=\"nav-statements\"]"
+    ],
+    "source_script": "extension/tools/capture_graph_references.py"
+  }
+}

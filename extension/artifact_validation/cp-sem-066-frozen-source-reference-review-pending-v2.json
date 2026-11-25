@@ -1,0 +1,199 @@
+{
+  "schema_version": "initialized-clean-reference-frozen-source-review-packet-v2",
+  "record_id": "accessgraph-cp-sem-066-frozen-source-reference-review-pending-5de33b98-v2",
+  "prepared_date": "2026-11-25",
+  "proposal_id": "accessgraph-cp-sem-066-frozen-source-reference-proposal-5de33b98-v1",
+  "proposed_reference_set_id": "course-cp-sem-066-frozen-5de33b98-v2",
+  "version_label": "clean-references-v2",
+  "case_id": "cp-sem-066",
+  "application": "course-portal",
+  "review_status": "review-pending",
+  "approval_state": "not-approved",
+  "formal_authorization_established": false,
+  "production_activation": false,
+  "accepted_policy_change": false,
+  "frozen_baseline": {
+    "repository_head": "5de33b9820616884f77c1fe31fc630918e850b24",
+    "repository_tree": "2ecc5371ed539673dc993315ca8711adf2295407",
+    "source_root": "extension/apps/course-portal",
+    "file_count": 27,
+    "source_sha256": "cef10c92ffc3a28c1166c1ee7afb2b767ed9fcb2a68a50c3268b0515a3a59559"
+  },
+  "capture_packet": {
+    "path_at_preparation": "D:/Thesis/checkpoint-reviews/accessgraph-compatibility-captures-5de33b98",
+    "manifest_sha256": "ce603a6024aff7a400d6069b4eb6ca63adf8dd5c88bbd22625490765f078f82b",
+    "path_and_content_sha256": "0a319a7f956825050520c41bc4a4e57de27b3d9ee5e21bbc89e57aaab1040b8b",
+    "current_capture_manifest_sha256": "0c4a83664b88892565047991248568bee45183ecda211ef83c2db87afca625e7",
+    "environment_record_sha256": "9baa8a29f474c0d8bd48323241f05feacb631d9698d0110dffc9d4b9bf31a5d9",
+    "copy_method": "byte-for-byte",
+    "browser_recapture_performed": false
+  },
+  "proposal_review": {
+    "proposal_id": "accessgraph-cp-sem-066-frozen-source-reference-proposal-5de33b98-v1",
+    "proposal_record_sha256": "836d50fb872ea79110427ab57ac9c0eef9e251844e1008ef0eea10411e3cf1cd",
+    "proposal_package_manifest_sha256": "b7eb93c559245740c23bf4c4ef42f3c41a67ee134534818183a71ef96f5f0990",
+    "proposal_package_digest": "67a11817ef4aeacd4f7ef6b60049ff19909de15f9090076fade5d92f7e53eb6d",
+    "independent_verdict": "READY_FOR_IMPLEMENTATION",
+    "approval_granted_by_review": false
+  },
+  "historical_predecessor": {
+    "reference_root": "extension/artifact_validation/review-evidence/cp-sem-066/clean-references-v1",
+    "approval_id": "accessgraph-extension-cp-sem-066-initialized-reference-2026-11-14",
+    "approval_record": "extension/artifact_validation/cp-sem-066-initialized-reference-human-approval.json",
+    "approval_record_sha256": "8540260b21ff5b7b56d9302b840e4b26e4fa79de30d71e35e144c38e6d2c0a84",
+    "technical_record": "extension/artifact_validation/cp-sem-066-initialized-reference-review-pending.json",
+    "technical_record_sha256": "2c8919fdb8d62b67d8352a6613a569d43dc6dc15e9a43f54ed8d414a248e6b96",
+    "recipe": "extension/artifact_validation/cp-sem-066-initialized-reference-recipes.json",
+    "references": {
+      "course-cp-sem-066-natural-step2": "d248c7f214acb1c9070f7344d137c32555ff1fd1490db393bb5f0392ae9279f8",
+      "course-cp-sem-066-initialized-step1-saved": "18adf19568251f276dd27f1625c6f7d26e6876053aaa6d5a52a592ca329e31a3"
+    },
+    "initialized_capture_source_sha256": "5bf924da53be5c07fe4c63bff65c6d149ef018f3a04f4512aa67177389c2db84",
+    "technical_packet_src_scope_sha256": "82bb66babd658559fc0a638b663dff3a4cb828ededeb562228e7f015721b2412",
+    "preservation": "Historical records and clean-references-v1 remain unchanged and active until separately authorized replacement."
+  },
+  "authoritative_semantics": {
+    "profile": "course-portal-cp-sem-066",
+    "clean_profile": "course-portal-clean",
+    "subject": "course.enroll.saveAndContinue",
+    "effect": {"property": "advances", "seeded_value": false, "clean_default": true},
+    "route": "/enroll",
+    "canonical_state": "CP-S010",
+    "clean_result": "Details saved; Step 2 of 2: Course choice",
+    "seeded_result": "Details saved; remains on Step 1 of 2: Your details"
+  },
+  "proposed_repository_root": "extension/artifact_validation/review-evidence/cp-sem-066/clean-references-v2",
+  "stable_internal_reference_ids": true,
+  "recipe": {
+    "path": "extension/artifact_validation/cp-sem-066-initialized-reference-recipes-v2.json",
+    "sha256": "470c1fed5fd50e3d809bbe17a81d515a0ab7bb232b92122e626b991cfa5caf93",
+    "schema_version": "clean-graph-reference-recipes-v1",
+    "reference_ids": [
+      "course-cp-sem-066-natural-step2",
+      "course-cp-sem-066-initialized-step1-saved"
+    ],
+    "active": false,
+    "byte_identical_to_historical_recipe": true
+  },
+  "references": [
+    {
+      "reference_id": "course-cp-sem-066-natural-step2",
+      "role": "clean-destination",
+      "packet_path": "captures/course/course-cp-sem-066-natural-step2",
+      "tree_sha256": "0c166a45742a982d9457a6ffe9221b30d2fd5372c33a348ef4058c4abff43811",
+      "file_count": 14,
+      "size_bytes": 449439,
+      "source": {"route": "/enroll", "canonical_state": "CP-S010"},
+      "trigger": "activate Save and continue",
+      "destination": {"route": "/enroll", "canonical_state": "CP-S010", "heading": "Step 2 of 2: Course choice", "status": "Details saved."},
+      "artifact_sha256": {
+        "reference_capture.json": "f9a5db60021177b5104b3dce3327dd2d7f2f8443d9045e2dfa68cf85ccf531c4",
+        "transitions.json": "0831c318ec773f5c56ce9744164df994b59b674b9c552bffdeed6c94a3c5c3a5",
+        "state_0000_dom": "679c33bc8c939a8c5e8906298fb8823cdac21a1d42bfcaf283f1a63c652eda10",
+        "state_0000_ax": "f47fe66a29cc2e72496ec247cc64dc943023595b5e36e5ae27b44b845c9a244a",
+        "state_0000_screenshot": "ebda542f4a74fd2063e5c07be215b16e6f73d9ac6a02e7f7842fb76486003fa8",
+        "state_0001_dom": "a38829a3559ab46dfa5036726bb2b77081bac308d3800d816b8072408951b4d6",
+        "state_0001_ax": "1d064ecb3cd6e88e4b7e5b055074bd396cc7323ecba1093e714218341d69218d",
+        "state_0001_screenshot": "e9530db73b408601c6528d18e722b2f330d6f5b8a7eb07c1ad1f9526452cc958"
+      }
+    },
+    {
+      "reference_id": "course-cp-sem-066-initialized-step1-saved",
+      "role": "seeded-destination",
+      "packet_path": "captures/course/course-cp-sem-066-initialized-step1-saved",
+      "tree_sha256": "505f1ed82d0141fdb1e28fc9574203b56f2c8b20d27eb6fab95ad03db213ad78",
+      "file_count": 14,
+      "size_bytes": 676261,
+      "seeded_mutations_activated": false,
+      "initializer": {"normalized": {"route": "/enroll", "enroll": {"detailsSaved": true}}, "sha256": "4f5425ae44669f859ba6111ffe34c30171b0ff6691c4a288cbe78036f2c91c35"},
+      "source": {"route": "/catalog", "canonical_state": "CP-S001"},
+      "trigger": "activate Enroll in main navigation",
+      "destination": {"route": "/enroll", "canonical_state": "CP-S010", "heading": "Step 1 of 2: Your details", "status": "Details saved.", "course_choice_present": false},
+      "artifact_sha256": {
+        "reference_capture.json": "7d7154e6115ed3e27d3ca334dbb7a96ca441981140ece929e6ac7f2a66472ba5",
+        "transitions.json": "2cbf9712fa9f4561b9a6929fa05b446c4809733d3d489db5e76bc795d71d19fc",
+        "state_0000_dom": "56494e6b9a9bc26c33613be31b8a6989e6e9a933d94dceb733ec2626afc4e412",
+        "state_0000_ax": "56d63a88c8895ca662780659c71b3d9a2021b5e4bad7dec788007f5187413efc",
+        "state_0000_screenshot": "4d699b8b8f548a3c5d3d35eeb4e874992d70444ff14426104930046fd2951beb",
+        "state_0001_dom": "cc43bfb17b1ca54f80812ab7588f7568585175ff0e3e8c17ef417180dae2b046",
+        "state_0001_ax": "c6fe9633f614428715dfb144ae95fa551e2029067717d51e4d11daeed8a9fecd",
+        "state_0001_screenshot": "847bac3d0040a08d413463f7b8e831e72a390f5e472e60fea1219319d308b91d"
+      }
+    }
+  ],
+  "compatibility_evidence": {
+    "independent_verdict": "SCOPED_COMPATIBILITY_SUPPORTED",
+    "normalized_dom_equal": "4/4 Course states",
+    "aria_snapshot_byte_equal": "4/4 Course states",
+    "transition_byte_equal": "2/2 Course captures",
+    "natural_reference_capture_byte_equal": true,
+    "initialized_reference_capture_equal_after_application_source_revision_normalization": true,
+    "recovery": {"clean": "0/1", "seeded": "1/1", "intended_matches": 1, "source_only": "0/1"},
+    "mutation_isolation": "pass"
+  },
+  "comparison_method": {
+    "raw_artifacts_preserved": true,
+    "dom_normalization": "Replace only the Vite-generated /assets/index-<hash>.js script src filename.",
+    "source_revision_normalization": "Applied only when comparing initialized reference_capture.json; all initializer, route, state, profile, and mutation-disabled fields remained exact.",
+    "semantic_attributes_normalized": false
+  },
+  "execution_environment": {
+    "operating_system": {"name": "Windows 11", "build": "10.0.26300", "architecture": "AMD64"},
+    "python": "3.12.3",
+    "playwright": "1.58.0",
+    "chromium": {"version": "145.0.7632.6", "playwright_revision": "chromium-1208"},
+    "node": "24.15.0",
+    "npm": "11.12.1",
+    "axe_core": "4.10.2",
+    "browser_mode": "headless",
+    "ci": "1",
+    "network_dependency_install": false,
+    "application_dependencies": {"direct": 4, "flattened_or_transitive": 61},
+    "junction_note": "The exact historical NTFS-junction command is unavailable. A canonical forward-looking setup must be documented and tested before activation-level reproducibility is claimed."
+  },
+  "known_limitations": [
+    "Complete historical source bytes are not reconstructible.",
+    "Historical execution-environment identity is unavailable.",
+    "Three Course screenshots contain localized 161-204 pixel rendering differences below 0.014 percent.",
+    "Natural capture source binding relies on the immutable packet, paired capture command, and logs rather than an embedded application_source_revision.",
+    "This proposal covers only cp-sem-066's reviewed states and transitions, not application-wide compatibility."
+  ],
+  "policy_isolation": {
+    "active_reference_root": "extension/artifact_validation/review-evidence/cp-sem-066/clean-references-v1",
+    "v2_reference_active": false,
+    "current_policy_modified": false,
+    "graph_requirements_modified": false,
+    "accepted_policy_membership": 121,
+    "approval_inherited_from_v1": false
+  },
+  "future_activation_dependencies": [
+    "extension/artifact_validation/current-policy-validation-plan.json",
+    "extension/artifact_validation/graph-validation-requirements.json",
+    "extension/artifact_validation/implemented-current-policy-status.json",
+    "extension/tests/test_artifact_contract_tools.py",
+    "extension/tests/test_frozen_source_v2_references.py",
+    "extension/tests/course_portal/test_cp_sem_066_clean_initial_state.py",
+    "extension/tests/finance_portal/test_fp_sem_061_clean_initial_state.py",
+    "extension/artifact_validation/README.md",
+    "extension/artifact_validation/review-evidence/cp-sem-066/README.md",
+    "extension/artifact_validation/review-evidence/fp-sem-061/README.md",
+    "extension/artifact_validation/cp-sem-066-frozen-source-reference-human-approval-v2.json",
+    "extension/artifact_validation/cp-sem-066-frozen-source-reference-activation-results-v2.json"
+  ],
+  "required_future_gates": [
+    "explicit repository preparation authorization",
+    "materialization of inactive review-pending evidence and technical records",
+    "independent implementation review",
+    "exact development checkpoint package preparation",
+    "independent checkpoint patch review",
+    "separate exact-staging authorization",
+    "final independent staged-index review",
+    "separate development checkpoint commit authorization and commit creation",
+    "verification of the committed evidence tree and identities",
+    "separate independent Course and Finance v2 technical approvals, each bound to its exact immutable committed evidence set and without inherited v1 approval",
+    "creation of each case-specific v2 authorization record only after its corresponding technical approval",
+    "independent active-policy migration preparation and review",
+    "separate active-policy activation authorization",
+    "atomic active-binding replacement and resulting-policy validation"
+  ]
+}
