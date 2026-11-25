@@ -1,0 +1,139 @@
+{
+  "schema_version": "frozen-source-reference-technical-approval-v1",
+  "technical_approval_id": "accessgraph-extension-cp-sem-066-frozen-source-reference-technical-approval-2026-11-25-v2",
+  "decision": "approved-with-documented-limitations",
+  "decision_date": "2026-11-25",
+  "decision_source": "explicit-user-technical-approval-decision-in-this-conversation",
+  "authentication_statement": "This record truthfully reports the explicit technical-approval decision supplied by the user in this conversation. It does not claim a cryptographic signature, authenticated reviewer identity, precise approval time, conversation identifier, or external identity verification.",
+  "case_id": "cp-sem-066",
+  "application": "course-portal",
+  "reference_set": {
+    "id": "course-cp-sem-066-frozen-5de33b98-v2",
+    "version_label": "clean-references-v2"
+  },
+  "immutable_evidence": {
+    "evidence_commit": "50200f0552f7f29af48f5a75be7dfc83fbb77a9f",
+    "evidence_tree": "641afa8f4ea0a8f2a52b58bfdeabe90cfee5315d",
+    "frozen_baseline_commit": "5de33b9820616884f77c1fe31fc630918e850b24",
+    "frozen_baseline_tree": "2ecc5371ed539673dc993315ca8711adf2295407",
+    "checkpoint_14": {
+      "patch_sha256": "92d7a7302593b9118c4cef95599c80fde3f639bff2f22748cabe36b42665ed31",
+      "manifest_sha256": "7421d55e61a8e99241654433505246d5a2ef51123824a487504bd0ac22373514",
+      "package_digest": "def27f04b63d5d8e9e6bcf22a73b4797f234752e4c0431cc8ed493a0cec3c85e"
+    }
+  },
+  "technical_record": {
+    "record_id": "accessgraph-cp-sem-066-frozen-source-reference-review-pending-5de33b98-v2",
+    "path": "extension/artifact_validation/cp-sem-066-frozen-source-reference-review-pending-v2.json",
+    "sha256": "9eee1daf9d77ac38ceaf5cf2a141159c68ee33fa922b25ccbec9d42e39fecf96"
+  },
+  "frozen_source": {
+    "root": "extension/apps/course-portal",
+    "file_count": 27,
+    "sha256": "cef10c92ffc3a28c1166c1ee7afb2b767ed9fcb2a68a50c3268b0515a3a59559"
+  },
+  "recipe": {
+    "schema_version": "clean-graph-reference-recipes-v1",
+    "path": "extension/artifact_validation/cp-sem-066-initialized-reference-recipes-v2.json",
+    "sha256": "470c1fed5fd50e3d809bbe17a81d515a0ab7bb232b92122e626b991cfa5caf93",
+    "reference_ids": [
+      "course-cp-sem-066-natural-step2",
+      "course-cp-sem-066-initialized-step1-saved"
+    ]
+  },
+  "references": [
+    {
+      "reference_id": "course-cp-sem-066-natural-step2",
+      "role": "clean-destination",
+      "path": "extension/artifact_validation/review-evidence/cp-sem-066/clean-references-v2/course-cp-sem-066-natural-step2",
+      "tree_sha256": "0c166a45742a982d9457a6ffe9221b30d2fd5372c33a348ef4058c4abff43811",
+      "profile": "course-portal-clean",
+      "seeded_mutations_activated": false
+    },
+    {
+      "reference_id": "course-cp-sem-066-initialized-step1-saved",
+      "role": "seeded-destination",
+      "path": "extension/artifact_validation/review-evidence/cp-sem-066/clean-references-v2/course-cp-sem-066-initialized-step1-saved",
+      "tree_sha256": "505f1ed82d0141fdb1e28fc9574203b56f2c8b20d27eb6fab95ad03db213ad78",
+      "profile": "course-portal-clean",
+      "seeded_mutations_activated": false
+    }
+  ],
+  "profiles": {
+    "clean": "course-portal-clean",
+    "seeded": "course-portal-cp-sem-066"
+  },
+  "initializer": {
+    "reference_id": "course-cp-sem-066-initialized-step1-saved",
+    "normalized": {
+      "route": "/enroll",
+      "enroll": {
+        "detailsSaved": true
+      }
+    },
+    "sha256": "4f5425ae44669f859ba6111ffe34c30171b0ff6691c4a288cbe78036f2c91c35",
+    "applied_route": "/enroll",
+    "applied_canonical_state": "CP-S010"
+  },
+  "semantics": {
+    "subject": "course.enroll.saveAndContinue",
+    "route": "/enroll",
+    "canonical_state": "CP-S010",
+    "effect": {
+      "property": "advances",
+      "seeded_value": false,
+      "clean_default": true
+    }
+  },
+  "compatibility_evidence": {
+    "independent_verdict": "SCOPED_COMPATIBILITY_SUPPORTED",
+    "packet": {
+      "manifest_sha256": "ce603a6024aff7a400d6069b4eb6ca63adf8dd5c88bbd22625490765f078f82b",
+      "path_and_content_sha256": "0a319a7f956825050520c41bc4a4e57de27b3d9ee5e21bbc89e57aaab1040b8b",
+      "current_capture_manifest_sha256": "0c4a83664b88892565047991248568bee45183ecda211ef83c2db87afca625e7",
+      "environment_record_sha256": "9baa8a29f474c0d8bd48323241f05feacb631d9698d0110dffc9d4b9bf31a5d9"
+    },
+    "summary": {
+      "normalized_dom_equal": "4/4 Course states",
+      "aria_snapshot_byte_equal": "4/4 Course states",
+      "transition_byte_equal": "2/2 Course captures",
+      "natural_reference_capture_byte_equal": true,
+      "initialized_reference_capture_equal_after_application_source_revision_normalization": true,
+      "recovery": {
+        "clean": "0/1",
+        "seeded": "1/1",
+        "intended_matches": 1,
+        "source_only": "0/1"
+      },
+      "mutation_isolation": "pass"
+    }
+  },
+  "approved_scope": [
+    "The reviewed /enroll workflow.",
+    "The CP-S010 transition.",
+    "The verified natural and initialized states.",
+    "The tested DOM, accessibility, transition, and recovery behavior."
+  ],
+  "limitations": [
+    "Incomplete historical source reconstruction.",
+    "Unknown historical browser and dependency environment.",
+    "Three localized screenshot differences below 0.014 percent.",
+    "Natural capture source provenance is supported by the authenticated capture packet rather than an embedded source revision.",
+    "No claim of application-wide Course compatibility.",
+    "No claim of historical source-byte equivalence."
+  ],
+  "boundaries": {
+    "inherits_historical_v1_approval": false,
+    "establishes_case_specific_human_authorization": false,
+    "replaces_active_v1_reference": false,
+    "activates_v2_reference": false,
+    "modifies_current_policy_validation_plan": false,
+    "modifies_graph_validation_approval_bindings": false,
+    "accepts_additional_benchmark_cases": false,
+    "changes_accepted_policy_membership": false,
+    "authorizes_merge": false,
+    "authorizes_push": false,
+    "accepted_current_policy_membership": 121,
+    "reserved_human_authorization_path": "extension/artifact_validation/cp-sem-066-frozen-source-reference-human-approval-v2.json"
+  }
+}

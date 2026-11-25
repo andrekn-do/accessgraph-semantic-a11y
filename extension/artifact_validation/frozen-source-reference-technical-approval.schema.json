@@ -1,0 +1,299 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://accessgraph.local/schemas/frozen-source-reference-technical-approval-v1.json",
+  "title": "Technical approval for a versioned frozen-source reference set",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "technical_approval_id",
+    "decision",
+    "decision_date",
+    "decision_source",
+    "authentication_statement",
+    "case_id",
+    "application",
+    "reference_set",
+    "immutable_evidence",
+    "technical_record",
+    "frozen_source",
+    "recipe",
+    "references",
+    "profiles",
+    "initializer",
+    "semantics",
+    "compatibility_evidence",
+    "approved_scope",
+    "limitations",
+    "boundaries"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "frozen-source-reference-technical-approval-v1"
+    },
+    "technical_approval_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "decision": {
+      "const": "approved-with-documented-limitations"
+    },
+    "decision_date": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
+    "decision_source": {
+      "type": "string",
+      "minLength": 1
+    },
+    "authentication_statement": {
+      "type": "string",
+      "minLength": 1
+    },
+    "case_id": {
+      "type": "string",
+      "pattern": "^(cp|fp)-sem-[0-9]{3}$"
+    },
+    "application": {
+      "enum": ["course-portal", "finance-portal"]
+    },
+    "reference_set": {
+      "type": "object",
+      "required": ["id", "version_label"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "version_label": {"const": "clean-references-v2"}
+      },
+      "additionalProperties": false
+    },
+    "immutable_evidence": {
+      "type": "object",
+      "required": [
+        "evidence_commit",
+        "evidence_tree",
+        "frozen_baseline_commit",
+        "frozen_baseline_tree",
+        "checkpoint_14"
+      ],
+      "properties": {
+        "evidence_commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+        "evidence_tree": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+        "frozen_baseline_commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+        "frozen_baseline_tree": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+        "checkpoint_14": {
+          "type": "object",
+          "required": ["patch_sha256", "manifest_sha256", "package_digest"],
+          "properties": {
+            "patch_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+            "manifest_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+            "package_digest": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "technical_record": {
+      "type": "object",
+      "required": ["record_id", "path", "sha256"],
+      "properties": {
+        "record_id": {"type": "string", "minLength": 1},
+        "path": {"type": "string", "minLength": 1},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      },
+      "additionalProperties": false
+    },
+    "frozen_source": {
+      "type": "object",
+      "required": ["root", "file_count", "sha256"],
+      "properties": {
+        "root": {"type": "string", "minLength": 1},
+        "file_count": {"type": "integer", "minimum": 1},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      },
+      "additionalProperties": false
+    },
+    "recipe": {
+      "type": "object",
+      "required": ["schema_version", "path", "sha256", "reference_ids"],
+      "properties": {
+        "schema_version": {"const": "clean-graph-reference-recipes-v1"},
+        "path": {"type": "string", "minLength": 1},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "reference_ids": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "uniqueItems": true,
+          "items": {"type": "string", "minLength": 1}
+        }
+      },
+      "additionalProperties": false
+    },
+    "references": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "allOf": [
+        {
+          "contains": {
+            "type": "object",
+            "required": ["role"],
+            "properties": {
+              "role": {"const": "clean-destination"}
+            }
+          },
+          "minContains": 1,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "type": "object",
+            "required": ["role"],
+            "properties": {
+              "role": {"const": "seeded-destination"}
+            }
+          },
+          "minContains": 1,
+          "maxContains": 1
+        }
+      ],
+      "items": {
+        "type": "object",
+        "required": [
+          "reference_id",
+          "role",
+          "path",
+          "tree_sha256",
+          "profile",
+          "seeded_mutations_activated"
+        ],
+        "properties": {
+          "reference_id": {"type": "string", "minLength": 1},
+          "role": {"enum": ["clean-destination", "seeded-destination"]},
+          "path": {"type": "string", "minLength": 1},
+          "tree_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+          "profile": {"type": "string", "minLength": 1},
+          "seeded_mutations_activated": {"const": false}
+        },
+        "additionalProperties": false
+      }
+    },
+    "profiles": {
+      "type": "object",
+      "required": ["clean", "seeded"],
+      "properties": {
+        "clean": {"type": "string", "minLength": 1},
+        "seeded": {"type": "string", "minLength": 1}
+      },
+      "additionalProperties": false
+    },
+    "initializer": {
+      "type": "object",
+      "required": [
+        "reference_id",
+        "normalized",
+        "sha256",
+        "applied_route",
+        "applied_canonical_state"
+      ],
+      "properties": {
+        "reference_id": {"type": "string", "minLength": 1},
+        "normalized": {"type": "object"},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "applied_route": {"type": "string", "minLength": 1},
+        "applied_canonical_state": {"type": "string", "minLength": 1}
+      },
+      "additionalProperties": false
+    },
+    "semantics": {
+      "type": "object",
+      "required": ["subject", "route", "canonical_state", "effect"],
+      "properties": {
+        "subject": {"type": "string", "minLength": 1},
+        "route": {"type": "string", "minLength": 1},
+        "canonical_state": {"type": "string", "minLength": 1},
+        "effect": {
+          "type": "object",
+          "required": ["property", "seeded_value", "clean_default"],
+          "properties": {
+            "property": {"type": "string", "minLength": 1},
+            "seeded_value": {},
+            "clean_default": {}
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "compatibility_evidence": {
+      "type": "object",
+      "required": ["independent_verdict", "packet", "summary"],
+      "properties": {
+        "independent_verdict": {"const": "SCOPED_COMPATIBILITY_SUPPORTED"},
+        "packet": {
+          "type": "object",
+          "required": [
+            "manifest_sha256",
+            "path_and_content_sha256",
+            "current_capture_manifest_sha256",
+            "environment_record_sha256"
+          ],
+          "properties": {
+            "manifest_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+            "path_and_content_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+            "current_capture_manifest_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+            "environment_record_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+          },
+          "additionalProperties": false
+        },
+        "summary": {"type": "object"}
+      },
+      "additionalProperties": false
+    },
+    "approved_scope": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {"type": "string", "minLength": 1}
+    },
+    "limitations": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {"type": "string", "minLength": 1}
+    },
+    "boundaries": {
+      "type": "object",
+      "required": [
+        "inherits_historical_v1_approval",
+        "establishes_case_specific_human_authorization",
+        "replaces_active_v1_reference",
+        "activates_v2_reference",
+        "modifies_current_policy_validation_plan",
+        "modifies_graph_validation_approval_bindings",
+        "accepts_additional_benchmark_cases",
+        "changes_accepted_policy_membership",
+        "authorizes_merge",
+        "authorizes_push",
+        "accepted_current_policy_membership",
+        "reserved_human_authorization_path"
+      ],
+      "properties": {
+        "inherits_historical_v1_approval": {"const": false},
+        "establishes_case_specific_human_authorization": {"const": false},
+        "replaces_active_v1_reference": {"const": false},
+        "activates_v2_reference": {"const": false},
+        "modifies_current_policy_validation_plan": {"const": false},
+        "modifies_graph_validation_approval_bindings": {"const": false},
+        "accepts_additional_benchmark_cases": {"const": false},
+        "changes_accepted_policy_membership": {"const": false},
+        "authorizes_merge": {"const": false},
+        "authorizes_push": {"const": false},
+        "accepted_current_policy_membership": {"const": 121},
+        "reserved_human_authorization_path": {"type": "string", "minLength": 1}
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}
