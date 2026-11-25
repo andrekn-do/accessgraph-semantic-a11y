@@ -255,6 +255,12 @@ export const FINANCE_EFFECTS = Object.freeze([
     value: "Amount must be at least 1.00 euro.",
   }),
   Object.freeze({
+    seedId: FINANCE_BENCHMARK_SEEDS.recipientNameSummaryLinkAmount,
+    subjectId: FINANCE_SUBJECTS.transfer.recipientNameSummaryLink.id,
+    property: "href",
+    value: "#amount",
+  }),
+  Object.freeze({
     seedId: FINANCE_BENCHMARK_SEEDS.amountAutocompleteCcExpYear,
     subjectId: FINANCE_SUBJECTS.transfer.amount.id,
     property: "autocomplete",

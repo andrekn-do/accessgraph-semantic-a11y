@@ -9,6 +9,7 @@ from src.analysis.evaluation.seeded_scorer import (
   DEFAULT_REGISTRY_PATH,
   SeededScorerOptions,
   _aria_state_peer_items,
+  _candidate_matches_expected_evidence,
   _route_matches,
   _state_attribute_value,
   _state_matches_expected_constraints,
@@ -201,6 +202,58 @@ def test_structured_value_contains_uses_recursive_subset_semantics():
   assert not _structured_value_contains(actual, {"source_element_ref": {"tags": ["aside"]}})
   assert _structured_value_contains({"optional": None}, {"optional": None})
   assert not _structured_value_contains({}, {"optional": None})
+
+
+def test_candidate_field_equalities_require_exact_non_null_scalar_paths():
+  record = {
+    "evidence": {
+      "supporting": {
+        "relationship": {
+          "target": {"element_id": "e_amount"},
+          "control": {"element_id": "e_amount"},
+        }
+      }
+    }
+  }
+  expected = {
+    "candidate_field_equalities": [{
+      "left_path": [
+        "evidence", "supporting", "relationship", "target", "element_id",
+      ],
+      "right_path": [
+        "evidence", "supporting", "relationship", "control", "element_id",
+      ],
+    }]
+  }
+
+  assert _candidate_matches_expected_evidence(record, expected)
+  assert _candidate_matches_expected_evidence(record, {})
+
+  mismatched = json.loads(json.dumps(record))
+  mismatched["evidence"]["supporting"]["relationship"]["target"][
+    "element_id"
+  ] = "e_recipient"
+  assert not _candidate_matches_expected_evidence(mismatched, expected)
+
+  missing = json.loads(json.dumps(record))
+  del missing["evidence"]["supporting"]["relationship"]["target"]["element_id"]
+  assert not _candidate_matches_expected_evidence(missing, expected)
+
+  null_value = json.loads(json.dumps(record))
+  null_value["evidence"]["supporting"]["relationship"]["target"]["element_id"] = None
+  assert not _candidate_matches_expected_evidence(null_value, expected)
+
+  assert not _candidate_matches_expected_evidence(
+    record,
+    {"candidate_field_equalities": []},
+  )
+  assert not _candidate_matches_expected_evidence(
+    record,
+    {"candidate_field_equalities": [{
+      "left_path": ["evidence", "supporting", 0],
+      "right_path": ["evidence"],
+    }]},
+  )
 
 
 def test_candidate_evidence_constraint_is_optional_for_existing_candidates(tmp_path):

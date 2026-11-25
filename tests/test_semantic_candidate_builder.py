@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from copy import deepcopy
 import json
 from pathlib import Path
 
@@ -182,6 +183,296 @@ def test_taxonomy_distinguishes_final_types_from_executable_rules():
 
   assert all(is_excluded_taxonomy_type(candidate_type) for candidate_type in EXCLUDED_SYNTAX_TYPES)
   assert all(is_excluded_taxonomy_type(candidate_type) for candidate_type in EXCLUDED_LAYOUT_TYPES)
+
+
+def test_error_summary_link_candidate_resolves_source_message_and_same_form_destination(tmp_path):
+  run_dir = _make_run(tmp_path)
+  payload = _error_summary_payload()
+  _write_state(run_dir, "state_0000", accessibility_context=payload)
+  _write_graph(run_dir, ["state_0000"])
+
+  build = build_semantic_candidates(
+    run_dir,
+    candidate_types=["error-message-mismatch"],
+  )
+  records = _read_jsonl(build.output_dir / "candidates.jsonl")
+  summary = _error_summary_candidates(records)
+
+  assert len(summary) == 1
+  candidate = summary[0]
+  assert candidate["selection_reason"] == [
+    "error_summary_link_with_resolved_form_control_evidence"
+  ]
+  assert candidate["evidence"]["primary"]["link"]["href"] == "#amount"
+  context = candidate["evidence"]["supporting"]["error_summary_link_context_v1"]
+  assert context["source"]["form_control"]["id"] == "recipient-name"
+  assert context["source"]["associated_error_message"]["text"] == (
+    "Error: Enter the recipient name"
+  )
+  assert context["destination"]["fragment_id"] == "amount"
+  assert context["destination"]["fragment_resolution"] == {
+    "schema_version": "fragment_resolution_v1",
+    "status": "unique",
+    "raw_href": "#amount",
+    "fragment_id": "amount",
+    "match_count": 1,
+    "target": {
+      "element_id": "e_amount",
+      "selector": "input#amount",
+      "xpath": "/html[1]/body[1]/input[1]",
+      "tag": "input",
+      "role": None,
+      "id": "amount",
+      "visible": True,
+    },
+  }
+  assert context["destination"]["form_control"]["id"] == "amount"
+  assert context["relationship_observations"] == {
+    "summary_message_matches_associated_error": True,
+    "summary_link_in_alert_context": True,
+    "source_and_destination_share_form": True,
+    "document_unique_fragment_target": True,
+    "fragment_matches_destination_control_id": True,
+    "resolved_target_matches_destination_control": True,
+    "source_and_destination_differ": True,
+  }
+  assert not _contains_judgment_key(candidate)
+
+
+@pytest.mark.parametrize(
+  "malformation",
+  [
+    "unrelated-link-text",
+    "ordinary-fragment-link",
+    "malformed-href",
+    "missing-error-association",
+    "missing-invalid-context",
+    "missing-fragment-target",
+    "fragment-to-non-control",
+    "ambiguous-fragment-target",
+    "ambiguous-fragment-target-other-form",
+    "non-control-duplicate-fragment-target",
+    "hidden-duplicate-fragment-target",
+    "destination-in-another-form",
+    "missing-fragment-resolution",
+    "mismatching-fragment-target-identity",
+    "target-control-omitted-by-cap",
+    "ambiguous-source-message",
+  ],
+)
+def test_error_summary_link_candidate_rejects_incomplete_relationships(
+  tmp_path,
+  malformation,
+):
+  payload = _error_summary_payload()
+  if malformation == "unrelated-link-text":
+    payload["links"][0].update(
+      text="Open amount",
+      accessible_name="Open amount",
+    )
+  elif malformation == "ordinary-fragment-link":
+    payload["links"][0]["structure"]["ancestor_roles"] = []
+  elif malformation == "malformed-href":
+    payload["links"][0]["href"] = "/transfer#amount"
+    payload["links"][0]["fragment_resolution"] = _fragment_resolution(
+      href="/transfer#amount",
+      status="unsupported",
+      fragment_id=None,
+      match_count=None,
+      target=None,
+      reason="not_fragment_only",
+    )
+  elif malformation == "missing-error-association":
+    payload["relationships"] = []
+  elif malformation == "missing-invalid-context":
+    payload["form_controls"][0].update(
+      aria_invalid=None,
+      invalid=False,
+      native_validity={"valid": True},
+    )
+  elif malformation == "missing-fragment-target":
+    payload["links"][0]["href"] = "#missing-control"
+    payload["links"][0]["fragment_resolution"] = _fragment_resolution(
+      href="#missing-control",
+      status="missing",
+      fragment_id="missing-control",
+      match_count=0,
+      target=None,
+    )
+  elif malformation == "fragment-to-non-control":
+    payload["links"][0]["href"] = "#summary-note"
+    note = _element(
+      "e_summary_note",
+      tag="p",
+      selector="p#summary-note",
+      text="Summary note",
+    )
+    note["id"] = "summary-note"
+    payload["referenced_elements"].append(note)
+    payload["links"][0]["fragment_resolution"] = _fragment_resolution(
+      href="#summary-note",
+      fragment_id="summary-note",
+      target=note,
+    )
+  elif malformation == "ambiguous-fragment-target":
+    duplicate = deepcopy(payload["form_controls"][1])
+    duplicate.update(
+      element_id="e_amount_duplicate",
+      selector="input.amount-duplicate",
+    )
+    payload["form_controls"].append(duplicate)
+    payload["links"][0]["fragment_resolution"] = _fragment_resolution(
+      status="ambiguous",
+      match_count=2,
+      target=None,
+    )
+  elif malformation == "ambiguous-fragment-target-other-form":
+    other_form = {
+      "element_id": "e_other_form",
+      "selector": "form#other",
+      "accessible_name": "Other form",
+    }
+    duplicate = deepcopy(payload["form_controls"][1])
+    duplicate.update(
+      element_id="e_amount_other_form",
+      selector="form#other input#amount",
+      parent_form=other_form,
+    )
+    payload["forms"].append(
+      _element("e_other_form", tag="form", selector="form#other", text="Other form")
+    )
+    payload["form_controls"].append(duplicate)
+    payload["links"][0]["fragment_resolution"] = _fragment_resolution(
+      status="ambiguous",
+      match_count=2,
+      target=None,
+    )
+  elif malformation in {
+    "non-control-duplicate-fragment-target",
+    "hidden-duplicate-fragment-target",
+  }:
+    duplicate = _element(
+      "e_amount_duplicate_non_control",
+      tag="div",
+      selector="div#amount",
+      text="Duplicate amount target",
+    )
+    duplicate.update(
+      id="amount",
+      visible=malformation != "hidden-duplicate-fragment-target",
+    )
+    payload["referenced_elements"].append(duplicate)
+    payload["links"][0]["fragment_resolution"] = _fragment_resolution(
+      status="ambiguous",
+      match_count=2,
+      target=None,
+    )
+  elif malformation == "destination-in-another-form":
+    other_form = {
+      "element_id": "e_other_form",
+      "selector": "form#other",
+      "accessible_name": "Other form",
+    }
+    payload["forms"].append(
+      _element("e_other_form", tag="form", selector="form#other", text="Other form")
+    )
+    payload["form_controls"][1]["parent_form"] = other_form
+  elif malformation == "missing-fragment-resolution":
+    payload["links"][0].pop("fragment_resolution")
+  elif malformation == "mismatching-fragment-target-identity":
+    payload["links"][0]["fragment_resolution"]["target"]["element_id"] = (
+      "e_unrelated_amount"
+    )
+  elif malformation == "target-control-omitted-by-cap":
+    payload["form_controls"] = payload["form_controls"][:1]
+  elif malformation == "ambiguous-source-message":
+    duplicate = deepcopy(payload["form_controls"][0])
+    duplicate.update(
+      element_id="e_recipient_alias",
+      id="recipient-alias",
+      selector="input#recipient-alias",
+    )
+    payload["form_controls"].append(duplicate)
+    payload["relationships"].append(
+      {
+        "type": "describes",
+        "from_element_id": "e_recipient_error",
+        "to_element_id": "e_recipient_alias",
+        "method": "aria-describedby",
+      }
+    )
+
+  run_dir = _make_run(tmp_path)
+  _write_state(run_dir, "state_0000", accessibility_context=payload)
+  _write_graph(run_dir, ["state_0000"])
+
+  build = build_semantic_candidates(
+    run_dir,
+    candidate_types=["error-message-mismatch"],
+  )
+  records = _read_jsonl(build.output_dir / "candidates.jsonl")
+
+  assert _error_summary_candidates(records) == []
+
+
+def test_error_summary_link_candidate_retains_correct_source_destination_pair(tmp_path):
+  payload = _error_summary_payload()
+  recipient = payload["form_controls"][0]
+  payload["links"][0]["href"] = "#recipient-name"
+  payload["links"][0]["fragment_resolution"] = _fragment_resolution(
+    href="#recipient-name",
+    fragment_id="recipient-name",
+    target=recipient,
+  )
+  run_dir = _make_run(tmp_path)
+  _write_state(run_dir, "state_0000", accessibility_context=payload)
+  _write_graph(run_dir, ["state_0000"])
+
+  build = build_semantic_candidates(
+    run_dir,
+    candidate_types=["error-message-mismatch"],
+  )
+  records = _read_jsonl(build.output_dir / "candidates.jsonl")
+  candidate = _error_summary_candidates(records)[0]
+  context = candidate["evidence"]["supporting"]["error_summary_link_context_v1"]
+
+  assert context["source"]["form_control"]["id"] == "recipient-name"
+  assert context["destination"]["form_control"]["id"] == "recipient-name"
+  assert context["relationship_observations"][
+    "source_and_destination_differ"
+  ] is False
+
+
+def test_error_summary_support_preserves_existing_control_candidate_identity(tmp_path):
+  run_dir = _make_run(tmp_path)
+  payload = _error_summary_payload()
+  _write_state(run_dir, "state_0000", accessibility_context=payload)
+  _write_graph(run_dir, ["state_0000"])
+
+  build = build_semantic_candidates(
+    run_dir,
+    candidate_types=["error-message-mismatch"],
+  )
+  with_link = _read_jsonl(build.output_dir / "candidates.jsonl")
+  control_id = next(
+    record["candidate_id"]
+    for record in with_link
+    if "form_control" in record["evidence"]["primary"]
+  )
+
+  payload["links"] = []
+  without_root = tmp_path / "without-link"
+  without_root.mkdir()
+  without_run_dir = _make_run(without_root)
+  _write_state(without_run_dir, "state_0000", accessibility_context=payload)
+  _write_graph(without_run_dir, ["state_0000"])
+  build = build_semantic_candidates(
+    without_run_dir,
+    candidate_types=["error-message-mismatch"],
+  )
+  without_link = _read_jsonl(build.output_dir / "candidates.jsonl")
+
+  assert [record["candidate_id"] for record in without_link] == [control_id]
 
 
 def test_builder_writes_outputs_for_current_candidate_rules(tmp_path):
@@ -3904,6 +4195,158 @@ def _semantic_payload() -> dict[str, object]:
     ],
     "extraction_metadata": {"status": "success", "truncated": False, "truncation": {}, "limits": {}},
   }
+
+
+def _fragment_resolution(
+  *,
+  href: str = "#amount",
+  fragment_id: str | None = "amount",
+  status: str = "unique",
+  match_count: int | None = 1,
+  target: dict[str, object] | None = None,
+  reason: str | None = None,
+) -> dict[str, object]:
+  compact_target = None
+  if target is not None:
+    compact_target = {
+      "element_id": target["element_id"],
+      "selector": target["selector"],
+      "xpath": target["xpath"],
+      "tag": target["tag"],
+      "role": target.get("role"),
+      "id": target.get("id"),
+      "visible": target.get("visible", True),
+    }
+  return {
+    "schema_version": "fragment_resolution_v1",
+    "status": status,
+    "raw_href": href,
+    "fragment_id": fragment_id,
+    "match_count": match_count,
+    "target": compact_target,
+    "reason": reason,
+  }
+
+
+def _error_summary_payload() -> dict[str, object]:
+  payload = _semantic_payload_for_page(
+    state_id="state_0000",
+    url="https://example.com/transfer",
+    title="Send a transfer",
+    body_text_sample="Send a transfer There is a problem Enter the recipient name",
+    heading_text="Send a transfer",
+  )
+  parent_form = {
+    "element_id": "e_transfer_form",
+    "selector": "form#transfer",
+    "accessible_name": "Send a transfer",
+  }
+  form = _element(
+    "e_transfer_form",
+    tag="form",
+    selector="form#transfer",
+    text="Send a transfer",
+  )
+  recipient = _element(
+    "e_recipient_name",
+    tag="input",
+    selector="input#recipient-name",
+    raw_html=(
+      '<input id="recipient-name" aria-invalid="true" '
+      'aria-describedby="recipient-name-error">'
+    ),
+  )
+  recipient.update({
+    "kind": "form_control",
+    "type": "text",
+    "name": "",
+    "id": "recipient-name",
+    "label": "Recipient name",
+    "accessible_name": "Recipient name",
+    "aria_invalid": "true",
+    "aria_describedby": "recipient-name-error",
+    "invalid": True,
+    "native_validity": {"valid": False, "value_missing": False},
+    "has_value": False,
+    "parent_form": parent_form,
+  })
+  amount = _element(
+    "e_amount",
+    tag="input",
+    selector="input#amount",
+    raw_html='<input id="amount" type="number" value="500">',
+  )
+  amount.update({
+    "kind": "form_control",
+    "type": "number",
+    "name": "",
+    "id": "amount",
+    "label": "Amount",
+    "accessible_name": "Amount",
+    "aria_invalid": None,
+    "invalid": False,
+    "native_validity": {"valid": True},
+    "has_value": True,
+    "parent_form": parent_form,
+  })
+  error = _element(
+    "e_recipient_error",
+    tag="p",
+    selector="p#recipient-name-error",
+    text="Error: Enter the recipient name",
+  )
+  link = _element(
+    "e_recipient_summary_link",
+    tag="a",
+    selector='[data-testid="error-summary-recipient-name"]',
+    text="Enter the recipient name",
+    raw_html=(
+      '<a href="#amount" data-testid="error-summary-recipient-name">'
+      "Enter the recipient name</a>"
+    ),
+  )
+  link.update({
+    "kind": "link",
+    "href": "#amount",
+    "target": None,
+    "structure": {
+      **link["structure"],
+      "ancestor_roles": ["alert"],
+      "nearest_heading": {
+        "element_id": "e_error_summary_title",
+        "selector": "h2#error-summary-title",
+        "tag": "h2",
+        "text": "There is a problem",
+      },
+      "parent_form": None,
+    },
+    "fragment_resolution": _fragment_resolution(target=amount),
+  })
+  payload.update({
+    "forms": [form],
+    "form_controls": [recipient, amount],
+    "referenced_elements": [error],
+    "links": [link],
+    "relationships": [
+      {
+        "type": "describes",
+        "from_element_id": "e_recipient_error",
+        "to_element_id": "e_recipient_name",
+        "method": "aria-describedby",
+      }
+    ],
+  })
+  return payload
+
+
+def _error_summary_candidates(records: list[dict[str, object]]) -> list[dict[str, object]]:
+  return [
+    record
+    for record in records
+    if record["selection_reason"] == [
+      "error_summary_link_with_resolved_form_control_evidence"
+    ]
+  ]
 
 
 def _payload_with_named_form_group() -> dict[str, object]:

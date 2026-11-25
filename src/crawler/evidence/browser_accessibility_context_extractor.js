@@ -1,5 +1,5 @@
 // Neutral browser-side semantic/accessibility evidence extraction only.
-async ({ stateId, stateContext, screenshotPath, limits, schemaVersion }) => {
+async ({ stateId, stateContext, screenshotPath, limits, schemaVersion, fragmentResolutionSchemaVersion }) => {
   const maxTextLength = limits.max_text_length;
   const textOf = (value, max = maxTextLength) => {
     const normalized = String(value || '').replace(/\s+/g, ' ').trim();
@@ -484,6 +484,117 @@ async ({ stateId, stateContext, screenshotPath, limits, schemaVersion }) => {
     };
     return items.slice(0, limit);
   };
+  const parseFragmentOnlyHref = (value) => {
+    const rawHref = String(value || '');
+    const href = rawHref.trim();
+    if (!href.startsWith('#')) {
+      return {
+        raw_href: rawHref,
+        fragment_id: null,
+        status: 'unsupported',
+        reason: 'not_fragment_only'
+      };
+    }
+    if (href.length === 1) {
+      return {
+        raw_href: rawHref,
+        fragment_id: null,
+        status: 'unsupported',
+        reason: 'empty_fragment'
+      };
+    }
+    try {
+      const fragmentId = decodeURIComponent(href.slice(1));
+      if (!fragmentId) {
+        return {
+          raw_href: rawHref,
+          fragment_id: null,
+          status: 'unsupported',
+          reason: 'empty_fragment'
+        };
+      }
+      return {
+        raw_href: rawHref,
+        fragment_id: fragmentId,
+        status: 'supported',
+        reason: null
+      };
+    } catch (_error) {
+      return {
+        raw_href: rawHref,
+        fragment_id: null,
+        status: 'unsupported',
+        reason: 'invalid_fragment_encoding'
+      };
+    }
+  };
+  const fragmentTargetIdentity = (el) => ({
+    element_id: elementIdFor(el, 'fragment_target'),
+    selector: selectorOf(el),
+    xpath: xpathOf(el),
+    tag: tagOf(el),
+    role: roleOf(el) || null,
+    id: attr(el, 'id') || '',
+    visible: isVisible(el)
+  });
+  const fragmentResolutionIndex = (elements) => {
+    const requestedIds = new Set(
+      elements
+        .map((el) => parseFragmentOnlyHref(attr(el, 'href')))
+        .filter((parsed) => parsed.status === 'supported')
+        .map((parsed) => parsed.fragment_id)
+    );
+    const matches = new Map(
+      Array.from(requestedIds).map((fragmentId) => [
+        fragmentId,
+        { match_count: 0, unique_target: null }
+      ])
+    );
+    if (!matches.size) return matches;
+
+    for (const element of document.querySelectorAll('[id]')) {
+      const id = attr(element, 'id') || '';
+      const match = matches.get(id);
+      if (!match) continue;
+      match.match_count += 1;
+      match.unique_target = match.match_count === 1 ? element : null;
+    }
+    return matches;
+  };
+  const fragmentResolutionFor = (el, resolutionIndex) => {
+    const parsed = parseFragmentOnlyHref(attr(el, 'href'));
+    if (parsed.status !== 'supported') {
+      return {
+        schema_version: fragmentResolutionSchemaVersion,
+        status: 'unsupported',
+        raw_href: parsed.raw_href,
+        fragment_id: parsed.fragment_id,
+        match_count: null,
+        target: null,
+        reason: parsed.reason
+      };
+    }
+    const match = resolutionIndex.get(parsed.fragment_id) || {
+      match_count: 0,
+      unique_target: null
+    };
+    const status = match.match_count === 0
+      ? 'missing'
+      : match.match_count === 1
+        ? 'unique'
+        : 'ambiguous';
+    return {
+      schema_version: fragmentResolutionSchemaVersion,
+      status,
+      raw_href: parsed.raw_href,
+      fragment_id: parsed.fragment_id,
+      match_count: match.match_count,
+      target: status === 'unique'
+        ? fragmentTargetIdentity(match.unique_target)
+        : null,
+      reason: null
+    };
+  };
   const referencedById = new Map();
   const relationshipByKey = new Map();
   const addReferenced = (el, referenceType) => {
@@ -679,6 +790,11 @@ async ({ stateId, stateContext, screenshotPath, limits, schemaVersion }) => {
   });
 
   const linkElements = visibleMatches('a[href], [role="link"]');
+  const linkLimit = limits.max_links_per_state;
+  const retainedLinkElements = Number.isFinite(linkLimit)
+    ? linkElements.slice(0, Math.max(0, Math.floor(linkLimit)))
+    : linkElements;
+  const linkFragmentResolutions = fragmentResolutionIndex(retainedLinkElements);
   const links = linkElements.map((el) => {
     registerReferencesFor(el);
     registerStructuralRelationshipsFor(el, { headingContext: true });
@@ -686,7 +802,8 @@ async ({ stateId, stateContext, screenshotPath, limits, schemaVersion }) => {
       ...baseElement(el, 'link'),
       href: attr(el, 'href') || '',
       target: attrText(el, 'target'),
-      aria_current: attrText(el, 'aria-current')
+      aria_current: attrText(el, 'aria-current'),
+      fragment_resolution: fragmentResolutionFor(el, linkFragmentResolutions)
     };
   });
 

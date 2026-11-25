@@ -16,8 +16,8 @@ def test_live_coverage_reconciles_authoritative_repository_sources():
 
   assert payload["summary"] == {
     "designs": 329,
-    "implemented": 303,
-    "planned": 21,
+    "implemented": 304,
+    "planned": 20,
     "blocked": 3,
     "rejected": 2,
     "taxonomy_families": 15,
@@ -36,18 +36,18 @@ def test_live_coverage_reconciles_authoritative_repository_sources():
     "booking-scheduler": (51, 50, 0),
     "task-manager": (17, 17, 0),
     "course-portal": (77, 70, 68),
-    "finance-portal": (69, 58, 53),
+    "finance-portal": (69, 59, 53),
   }
   assert payload["interaction"] == {
     "available": True,
     "initial": 123,
-    "post_interaction": 180,
+    "post_interaction": 181,
     "missing_case_ids": [],
   }
   assert payload["graph_context"] == {
     "available": True,
     "required": 37,
-    "not_required": 266,
+    "not_required": 267,
     "missing_case_ids": [],
   }
 
@@ -68,7 +68,7 @@ def test_matrices_reconcile_to_implemented_and_accepted_totals():
   taxonomy_implemented = sum(item["implemented"] for item in payload["taxonomy"])
   app_implemented = sum(item["implemented"] for item in payload["applications"])
 
-  assert implemented == taxonomy_implemented == app_implemented == 303
+  assert implemented == taxonomy_implemented == app_implemented == 304
   assert accepted == 121
   assert len(payload["accepted_case_ids"]) == 121
   assert len(payload["matrix"]["implemented"]["rows"]) == 15
@@ -354,7 +354,7 @@ def test_csv_exports_use_aggregated_values():
   applications = coverage_csv(payload, "applications")
   taxonomy = coverage_csv(payload, "taxonomy")
 
-  assert "finance-portal,Finance Portal,69,58,11,0,0,53" in applications
+  assert "finance-portal,Finance Portal,69,59,10,0,0,53" in applications
   assert "image-alt-not-descriptive,1.1.1,Critical" in taxonomy
 
 

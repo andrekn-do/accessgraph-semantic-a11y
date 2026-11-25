@@ -13,6 +13,7 @@ else:
 from .accessibility_context_schema import (
   EXTRACTION_LIMITS,
   ACCESSIBILITY_CONTEXT_SCHEMA_VERSION,
+  FRAGMENT_RESOLUTION_SCHEMA_VERSION,
   empty_category_payload,
 )
 
@@ -127,6 +128,7 @@ async def extract_accessibility_context(
       "screenshotPath": screenshot_path.name,
       "limits": dict(EXTRACTION_LIMITS),
       "schemaVersion": ACCESSIBILITY_CONTEXT_SCHEMA_VERSION,
+      "fragmentResolutionSchemaVersion": FRAGMENT_RESOLUTION_SCHEMA_VERSION,
     },
   )
   if isinstance(payload, dict):

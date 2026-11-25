@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 ACCESSIBILITY_CONTEXT_SCHEMA_VERSION = "1"
+FRAGMENT_RESOLUTION_SCHEMA_VERSION = "fragment_resolution_v1"
 MAX_TEXT_LENGTH = 500
 
 EVIDENCE_CATEGORIES: tuple[str, ...] = (

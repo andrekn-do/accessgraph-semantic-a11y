@@ -95,6 +95,167 @@
       "validation_approach": "On Transfer (FP-S003), enter recipient Jordan Weber, account 12345678 and amount 900, then select Review transfer for clean and finance-portal-fp-sem-038, build error-message candidates and require the invalid control with the seeded associated message."
     },
     {
+      "variant_id": "fp-sem-039",
+      "candidate_type": "error-message-mismatch",
+      "app": "finance-portal",
+      "profile": "finance-portal-fp-sem-039",
+      "workflow_state": "FP-S003 /transfer Send a transfer after recipient-name validation",
+      "baseline_behavior": "The error-summary link Enter the recipient name targets #recipient-name, the invalid field whose associated message has the same text.",
+      "seeded_behavior": "The summary text, invalid recipient-name field and associated message stay unchanged, but the link targets the existing #amount control in the same form.",
+      "expected_candidate": {
+        "candidate_type": "error-message-mismatch",
+        "selection_reason": "error_summary_link_with_resolved_form_control_evidence",
+        "type": "error-message-mismatch"
+      },
+      "risk_subjectivity": "low",
+      "expected_human_judgment": "violation",
+      "graph_context_needed": "not_required",
+      "expected_state": {
+        "benchmark_state_ids": [
+          "FP-S003"
+        ],
+        "routes": [
+          "/transfer"
+        ]
+      },
+      "mutation_targets": [
+        {
+          "subject": "finance.transfer.recipientNameSummaryLink",
+          "mutation_property": "href"
+        }
+      ],
+      "expected_evidence": {
+        "bucket": "links",
+        "primary_evidence_key": "link",
+        "selector_hint": "[data-testid=\"error-summary-recipient-name\"]",
+        "attributes": {
+          "text": "Enter the recipient name",
+          "accessible_name": "Enter the recipient name",
+          "href": "#amount"
+        },
+        "candidate_evidence": {
+          "primary": {
+            "link": {
+              "tag": "a",
+              "text": "Enter the recipient name",
+              "accessible_name": "Enter the recipient name",
+              "href": "#amount"
+            }
+          },
+          "supporting": {
+            "error_summary_link_context_v1": {
+              "schema_version": "error_summary_link_context_v1",
+              "summary_context": {
+                "ancestor_roles": [
+                  "alert"
+                ],
+                "nearest_heading": {
+                  "selector": "h2#error-summary-title",
+                  "text": "There is a problem"
+                }
+              },
+              "source": {
+                "form_control": {
+                  "selector": "input#recipient-name",
+                  "id": "recipient-name",
+                  "type": "text",
+                  "label": "Recipient name",
+                  "accessible_name": "Recipient name",
+                  "aria_invalid": "true",
+                  "invalid": true,
+                  "has_value": false
+                },
+                "associated_error_message": {
+                  "selector": "p#recipient-name-error",
+                  "text": "Error: Enter the recipient name",
+                  "relationship_type": "describes",
+                  "method": "aria-describedby"
+                },
+                "parent_form": {
+                  "selector": "form:nth-of-type(1)"
+                }
+              },
+              "destination": {
+                "fragment_id": "amount",
+                "fragment_resolution": {
+                  "schema_version": "fragment_resolution_v1",
+                  "status": "unique",
+                  "raw_href": "#amount",
+                  "fragment_id": "amount",
+                  "match_count": 1,
+                  "target": {
+                    "selector": "input#amount",
+                    "tag": "input",
+                    "id": "amount",
+                    "visible": true
+                  }
+                },
+                "form_control": {
+                  "selector": "input#amount",
+                  "id": "amount",
+                  "type": "number",
+                  "label": "Amount",
+                  "accessible_name": "Amount",
+                  "has_value": true
+                },
+                "parent_form": {
+                  "selector": "form:nth-of-type(1)"
+                }
+              },
+              "relationship_observations": {
+                "summary_message_matches_associated_error": true,
+                "summary_link_in_alert_context": true,
+                "source_and_destination_share_form": true,
+                "document_unique_fragment_target": true,
+                "fragment_matches_destination_control_id": true,
+                "resolved_target_matches_destination_control": true,
+                "source_and_destination_differ": true
+              }
+            }
+          }
+        },
+        "candidate_field_equalities": [
+          {
+            "left_path": [
+              "evidence",
+              "supporting",
+              "error_summary_link_context_v1",
+              "destination",
+              "fragment_resolution",
+              "target",
+              "element_id"
+            ],
+            "right_path": [
+              "evidence",
+              "supporting",
+              "error_summary_link_context_v1",
+              "destination",
+              "form_control",
+              "element_id"
+            ]
+          }
+        ],
+        "context": {
+          "route": "/transfer",
+          "source_field": "Recipient name",
+          "destination_field": "Amount",
+          "purpose_evidence": "The unchanged summary message and associated inline error identify the empty recipient-name field, while the seeded fragment resolves to the unrelated amount control."
+        }
+      },
+      "wcag_wai_basis": [
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-in-context",
+          "criterion": "2.4.4 Link Purpose (In Context)"
+        },
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/error-identification",
+          "criterion": "3.3.1 Error Identification"
+        }
+      ],
+      "wcag_rationale": "The misleading destination directly concerns link purpose in context under 2.4.4. Error Identification 3.3.1 is relevant workflow background, but the inline recipient-name error remains correctly identified and associated and is not asserted as an independent 3.3.1 failure.",
+      "validation_approach": "On Transfer (FP-S003), keep Recipient name empty, enter valid recipient-account and amount values, select Review transfer, build production error-message candidates, and require the summary link, associated invalid recipient-name control, and document-unique same-form #amount destination in one candidate."
+    },
+    {
       "variant_id": "fp-sem-052",
       "candidate_type": "error-message-mismatch",
       "app": "finance-portal",

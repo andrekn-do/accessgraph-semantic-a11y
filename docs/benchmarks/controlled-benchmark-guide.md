@@ -13,11 +13,11 @@ The base and extension trackers contain 329 development designs:
 | Checkout | 108 | 2 | 3 | 2 | 115 |
 | Booking Scheduler | 50 | 1 | 0 | 0 | 51 |
 | Course Portal | 70 | 7 | 0 | 0 | 77 |
-| Finance Portal | 58 | 11 | 0 | 0 | 69 |
+| Finance Portal | 59 | 10 | 0 | 0 | 69 |
 | Task Manager | 17 | 0 | 0 | 0 | 17 |
-| **Current development corpus** | **303** | **21** | **3** | **2** | **329** |
+| **Current development corpus** | **304** | **20** | **3** | **2** | **329** |
 
-The 26 non-implemented designs remain in their trackers for traceability. This
+The 25 non-implemented designs remain in their trackers for traceability. This
 development inventory is distinct from accepted dataset membership.
 
 All 15 canonical taxonomy types have candidate-generation support and
@@ -193,8 +193,8 @@ python scripts\benchmarks\serve_benchmark_explorer.py
 ```
 
 The Benchmark SPA Explorer opens the 329-row development catalogue and can
-launch 303 implemented cases: 108 Checkout, 50 Booking Scheduler, 70 Course
-Portal, 58 Finance Portal, and 17 Task Manager variants. Two executable
+launch 304 implemented cases: 108 Checkout, 50 Booking Scheduler, 70 Course
+Portal, 59 Finance Portal, and 17 Task Manager variants. Two executable
 historical Checkout pilot configurations remain outside the catalogue. The
 submitted-thesis evaluation remains frozen separately from the seventeen Task
 Manager development profiles.
@@ -264,6 +264,8 @@ Useful artifacts in a generated run include:
 | `evaluation/seeded_recovery/<score_run_id>/seeded_recovery_summary.json` | Deterministic registry-to-candidate recovery result. |
 
 Recovery `1/1` means the registry expectation for the one seed in the profile recovered the intended generated candidate. It is not an LLM judgment and does not mean the case is accepted into the dataset.
+
+Registry `expected_evidence.candidate_field_equalities` may declare a small set of exact identity checks within one candidate. Each equality contains non-empty `left_path` and `right_path` arrays of object keys relative to the candidate record. Both paths must resolve to non-null scalar values of the same type and value. Missing or malformed paths, container values, array traversal, and unsupported predicate shapes fail closed; wildcards and executable expressions are not supported.
 
 The `co-sem-139` video-caption case illustrates the distinction between candidate generation and violation recovery. The clean Brightlane video still produces a neutral video-caption candidate, but clean recovery against the seeded expectation is `0/1`; the seeded run recovers `1/1`. Candidate existence does not establish a violation.
 

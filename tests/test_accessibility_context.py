@@ -9,6 +9,7 @@ from src.crawler.evidence.accessibility_context_schema import (
   EXTRACTION_LIMITS,
   FORBIDDEN_EVIDENCE_KEYS,
   ACCESSIBILITY_CONTEXT_SCHEMA_VERSION,
+  FRAGMENT_RESOLUTION_SCHEMA_VERSION,
 )
 
 
@@ -171,6 +172,142 @@ async def _with_chromium(callback):
 
 def _first_with_text(items: list[dict], text: str) -> dict:
   return next(item for item in items if item.get("text") == text)
+
+
+def test_fragment_resolution_is_document_wide_and_neutral(tmp_path):
+  async def run(browser):
+    page = await browser.new_page()
+    try:
+      await page.set_content(
+        """
+        <!doctype html>
+        <html lang="en">
+          <body>
+            <a href="#unique-amount">Unique amount</a>
+            <a href="#cross-form-amount">Cross-form duplicate</a>
+            <a href="#mixed-amount">Non-control duplicate</a>
+            <a href="#hidden-amount">Hidden duplicate</a>
+            <a href="#encoded%2Damount">Encoded fragment</a>
+            <a href="#missing-amount">Missing target</a>
+            <a href="/other#unique-amount">Unsupported fragment form</a>
+            <form id="source-form">
+              <input id="unique-amount" aria-label="Unique amount">
+              <input id="cross-form-amount" aria-label="First cross-form amount">
+              <input id="mixed-amount" aria-label="Mixed amount">
+              <input id="hidden-amount" aria-label="Hidden duplicate amount">
+              <input id="encoded-amount" aria-label="Encoded amount">
+            </form>
+            <form id="other-form">
+              <input id="cross-form-amount" aria-label="Second cross-form amount">
+            </form>
+            <div id="mixed-amount">Duplicate non-control target</div>
+            <div id="hidden-amount" hidden>Hidden duplicate target</div>
+          </body>
+        </html>
+        """,
+        wait_until="domcontentloaded",
+      )
+      return await extract_accessibility_context(
+        page,
+        state_id="state_0000",
+        screenshot_path=tmp_path / "fragment-resolution.png",
+      )
+    finally:
+      await page.close()
+
+  payload = asyncio.run(_with_chromium(run))
+  links = {item["text"]: item for item in payload["links"]}
+  controls = {item.get("id"): item for item in payload["form_controls"]}
+
+  unique = links["Unique amount"]["fragment_resolution"]
+  assert unique == {
+    "schema_version": FRAGMENT_RESOLUTION_SCHEMA_VERSION,
+    "status": "unique",
+    "raw_href": "#unique-amount",
+    "fragment_id": "unique-amount",
+    "match_count": 1,
+    "target": {
+      "element_id": controls["unique-amount"]["element_id"],
+      "selector": "input#unique-amount",
+      "xpath": controls["unique-amount"]["xpath"],
+      "tag": "input",
+      "role": None,
+      "id": "unique-amount",
+      "visible": True,
+    },
+    "reason": None,
+  }
+
+  for text in (
+    "Cross-form duplicate",
+    "Non-control duplicate",
+    "Hidden duplicate",
+  ):
+    resolution = links[text]["fragment_resolution"]
+    assert resolution["status"] == "ambiguous"
+    assert resolution["match_count"] == 2
+    assert resolution["target"] is None
+
+  encoded = links["Encoded fragment"]["fragment_resolution"]
+  assert encoded["status"] == "unique"
+  assert encoded["fragment_id"] == "encoded-amount"
+  assert encoded["target"]["element_id"] == controls["encoded-amount"]["element_id"]
+
+  missing = links["Missing target"]["fragment_resolution"]
+  assert missing["status"] == "missing"
+  assert missing["match_count"] == 0
+  assert missing["target"] is None
+
+  unsupported = links["Unsupported fragment form"]["fragment_resolution"]
+  assert unsupported["status"] == "unsupported"
+  assert unsupported["reason"] == "not_fragment_only"
+  assert unsupported["match_count"] is None
+  assert unsupported["target"] is None
+
+
+def test_fragment_resolution_preserves_unique_target_omitted_by_control_cap(
+  tmp_path,
+  monkeypatch,
+):
+  monkeypatch.setitem(EXTRACTION_LIMITS, "max_form_controls_per_state", 1)
+
+  async def run(browser):
+    page = await browser.new_page()
+    try:
+      await page.set_content(
+        """
+        <!doctype html>
+        <html lang="en">
+          <body>
+            <a href="#amount">Amount error</a>
+            <form>
+              <input id="recipient-name" aria-label="Recipient name">
+              <input id="amount" aria-label="Amount">
+            </form>
+          </body>
+        </html>
+        """,
+        wait_until="domcontentloaded",
+      )
+      return await extract_accessibility_context(
+        page,
+        state_id="state_0000",
+        screenshot_path=tmp_path / "fragment-cap.png",
+      )
+    finally:
+      await page.close()
+
+  payload = asyncio.run(_with_chromium(run))
+  assert [control["id"] for control in payload["form_controls"]] == [
+    "recipient-name"
+  ]
+  resolution = payload["links"][0]["fragment_resolution"]
+  assert resolution["status"] == "unique"
+  assert resolution["fragment_id"] == "amount"
+  assert resolution["target"]["id"] == "amount"
+  assert resolution["target"]["element_id"] not in {
+    control["element_id"] for control in payload["form_controls"]
+  }
 
 
 DISALLOWED_HEADING_SCOPE_MARKERS = {

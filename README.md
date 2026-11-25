@@ -27,9 +27,9 @@ Portal, and Task Manager. Together they contain:
 | Checkout | 108 | 2 | 3 | 2 | 115 |
 | Booking Scheduler | 50 | 1 | 0 | 0 | 51 |
 | Course Portal | 70 | 7 | 0 | 0 | 77 |
-| Finance Portal | 58 | 11 | 0 | 0 | 69 |
+| Finance Portal | 59 | 10 | 0 | 0 | 69 |
 | Task Manager | 17 | 0 | 0 | 0 | 17 |
-| **Current development corpus** | **303** | **21** | **3** | **2** | **329** |
+| **Current development corpus** | **304** | **20** | **3** | **2** | **329** |
 
 Planned, blocked, and rejected rows are designs, not executable cases. Two
 legacy Checkout pilot variants remain runnable fixtures outside the tracker and
@@ -77,7 +77,7 @@ Start the local catalogue from the repository root:
 python scripts\benchmarks\serve_benchmark_explorer.py
 ```
 
-The Explorer displays all 329 development-tracker designs and can launch 303
+The Explorer displays all 329 development-tracker designs and can launch 304
 implemented variants across Checkout, Booking Scheduler, Course Portal,
 Finance Portal, and Task Manager. Its **Dataset Coverage** view derives
 application totals, taxonomy coverage, the taxonomy-by-application matrix,
@@ -152,7 +152,7 @@ new output and basetemp directories when repeating the commands.
 
 - Explorer launching covers Checkout, Booking Scheduler, Course Portal,
   Finance Portal, and Task Manager across the 329-design catalogue, including
-  303 implemented cases.
+  304 implemented cases.
 - Candidate generation is hypothesis generation, not violation confirmation.
 - Deterministic clean `0/1` and seeded `1/1` recovery validates benchmark plumbing, not LLM detection accuracy or general precision/recall.
 - Historical model smoke summaries do not include all original run artifacts and are not independently reproducible experiments.

@@ -36,6 +36,7 @@ export const FINANCE_BENCHMARK_SEEDS = Object.freeze({
   transferSpeedLegendNotificationPreference: "fp-sem-036",
   recipientAccountLabelStaleAfterInternational: "fp-sem-037",
   amountAboveBalanceMinimumMessage: "fp-sem-038",
+  recipientNameSummaryLinkAmount: "fp-sem-039",
   amountAutocompleteCcExpYear: "fp-sem-044",
   newPasswordAutocompleteCurrent: "fp-sem-045",
   oneTimeCodeAutocompleteTel: "fp-sem-046",

@@ -54,6 +54,8 @@ ARIA_STATE_ATTRIBUTE_FIELDS = {
   "aria_selected",
 }
 
+_MISSING_CANDIDATE_FIELD = object()
+
 
 @dataclass(frozen=True)
 class SeededScorerOptions:
@@ -693,13 +695,14 @@ def _candidate_matches_expected_evidence(
   record: dict[str, Any],
   expected_evidence: dict[str, Any],
 ) -> bool:
-  if "candidate_evidence" not in expected_evidence:
-    return True
-  required = expected_evidence.get("candidate_evidence")
-  actual = record.get("evidence")
-  if not isinstance(required, dict) or not isinstance(actual, dict):
-    return False
-  return _structured_value_contains(actual, required)
+  if "candidate_evidence" in expected_evidence:
+    required = expected_evidence.get("candidate_evidence")
+    actual = record.get("evidence")
+    if not isinstance(required, dict) or not isinstance(actual, dict):
+      return False
+    if not _structured_value_contains(actual, required):
+      return False
+  return _candidate_field_equalities_match(record, expected_evidence)
 
 
 def _structured_value_contains(actual: object, expected: object) -> bool:
@@ -722,6 +725,51 @@ def _structured_value_contains(actual: object, expected: object) -> bool:
   if isinstance(actual, (dict, list)):
     return False
   return actual == expected
+
+
+def _candidate_field_equalities_match(
+  record: dict[str, Any],
+  expected_evidence: dict[str, Any],
+) -> bool:
+  """Evaluate optional exact scalar equalities within one candidate record."""
+  if "candidate_field_equalities" not in expected_evidence:
+    return True
+  equalities = expected_evidence.get("candidate_field_equalities")
+  if not isinstance(equalities, list) or not equalities:
+    return False
+
+  for equality in equalities:
+    if not isinstance(equality, dict) or set(equality) != {"left_path", "right_path"}:
+      return False
+    left = _candidate_field_value(record, equality.get("left_path"))
+    right = _candidate_field_value(record, equality.get("right_path"))
+    if (
+      left is _MISSING_CANDIDATE_FIELD
+      or right is _MISSING_CANDIDATE_FIELD
+      or left is None
+      or right is None
+      or isinstance(left, (dict, list))
+      or isinstance(right, (dict, list))
+      or type(left) is not type(right)
+      or left != right
+    ):
+      return False
+  return True
+
+
+def _candidate_field_value(record: dict[str, Any], path: object) -> object:
+  if (
+    not isinstance(path, list)
+    or not path
+    or any(not isinstance(segment, str) or not segment for segment in path)
+  ):
+    return _MISSING_CANDIDATE_FIELD
+  value: object = record
+  for segment in path:
+    if not isinstance(value, dict) or segment not in value:
+      return _MISSING_CANDIDATE_FIELD
+    value = value[segment]
+  return value
 
 
 def _candidate_matches_expected_destination(

@@ -360,7 +360,7 @@ def test_all_implemented_finance_cases_have_supported_canonical_states():
     and row["status"] in LAUNCHABLE_STATUSES
   ]
 
-  assert len(case_ids) == 58
+  assert len(case_ids) == 59
   assert len({finance_target_state(resolve_case(case_id)) for case_id in case_ids}) == 10
   assert finance_target_state(resolve_case("fp-sem-007")) == "transactions"
   assert finance_target_state(resolve_case("fp-sem-048")) == "transactions-page-2"
