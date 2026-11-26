@@ -1,8 +1,10 @@
-# fp-sem-069 inactive formal-review checkpoint
+# fp-sem-069 formal contract review evidence
 
-This directory preserves the exact packaged raw clean and seeded runs prepared
-for a future, separately authorized artifact-contract review decision. Their
-presence does not approve the contract or add the case to current policy.
+Formal artifact-contract review is complete. The human-authorized authoritative
+record `extension/artifact_validation/finance-fp-sem-069-review.json` records
+`PASS`; the source technical assessment remains
+`PASS_WITH_DOCUMENTED_LIMITATIONS`. The reviewed contract and retained evidence
+remain unchanged. This approval does not add the case to current policy.
 
 ## Evidence identity
 
@@ -78,8 +80,17 @@ browser acquisition, candidate generation, or LLM judgment.
 - Reconstructed inputs are deterministic equivalents, not authenticated
   historical inputs.
 - The original mixed-shell transcript remains historically unresolved.
+- The replacement PowerShell replay procedure was independently verified.
+- Process-local execution-policy bypass was necessary on the review host.
 - Browser-context UUIDs were not retained.
-- The normalized state-local runs contain no transition records.
+- The normalized state-local runs contain no transition records; this is
+  acceptable only because this contract has `transition: null` and does not
+  require graph context.
+- Windows long-temporary-path portability remains a limitation.
 
-The proposal record remains `pending-formal-decision`. The current policy,
-status records, graph requirements, and accepted membership remain unchanged.
+The proposal record is preserved byte-for-byte as the immutable pre-decision
+review input. Human authorization for the formal contract decision was supplied
+on 2026-11-26 without a fabricated reviewer identity or cryptographic signature.
+The current policy, status records, graph requirements, and accepted membership
+remain unchanged at 121 cases. Policy activation, prospective 122-case
+validation, and post-activation validation are separate future steps.

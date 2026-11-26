@@ -1,0 +1,33 @@
+{
+  "schema_version": "artifact-contract-review-v1",
+  "cohort": "finance-fp-sem-069-reviewed",
+  "verdict": "PASS",
+  "source_review_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+  "findings": [
+    "The clean_first_provenance field points to the immutable formal-review proposal as the established provenance record. Seeded evidence was consulted during implementation and review; no clean-first acquisition provenance is claimed.",
+    "The formal-review proposal is bound at SHA-256 87bcc997f08234327b3a20f3b50c1dc9790b971973586932ae443fd5259dd148, source baseline commit 6aa63228805f925e998cc335f33858dbe756d381, and inactive-checkpoint commit 9c79e6cb9923d2bcd3f3a5c69cf65b93e7af296e.",
+    "The approved evidence binds Finance source SHA-256 118051b323e2959aa42f0e5cc1b1f0aa54be74534f2e728b617801f6d2c2fbb2, original evidence-package tree 32e2f2f90ff2bacb6d57723011c5ce07f83aa8db31a8afb701c7d3df1ed0ed8f, provenance-supplement tree e0bc2d8fa833b0450ec7cb4197df627ac9a20361d4032486c8880feb3909a106, clean evidence tree c67c85e4e8c8cbc3328110ca1c90fff77a6395279c3f42a3d40cbe8606b10b26, and seeded evidence tree 111cf570af7916ea7b60d28e4770aed17843d62b78e239e477d3fcd6fd5822db.",
+    "Original transient counterfactual input bytes were not retained.",
+    "Reconstructed counterfactual inputs are deterministic equivalents, not authenticated historical copies.",
+    "The original mixed-shell transcript is not directly replayable.",
+    "A replacement PowerShell replay procedure was independently verified.",
+    "Process-local execution-policy bypass was necessary on the review host.",
+    "Browser-context UUIDs were not retained.",
+    "Empty transitions are acceptable only under this state-local contract, whose transition is null and whose graph context is not required.",
+    "Windows long-temporary-path portability remains a limitation."
+  ],
+  "contract_count": 1,
+  "contract_directory": "contracts/finance-fp-sem-069-reviewed",
+  "manifest": "finance-fp-sem-069-reviewed-proposal-manifest.json",
+  "expected_cohort": "cohorts/finance-fp-sem-069-reviewed-proposal.json",
+  "clean_first_provenance": "review-evidence/fp-sem-069/review-inputs/fp-sem-069-formal-review-proposal.json",
+  "review_completed_on": "2026-11-26",
+  "validation_policy": "Digest-bound state-local DOM and accessibility isolation, annual-context identity, production candidate recovery, and nine counterfactual rejections.",
+  "completion_marker": "ACCESSGRAPH_EXTENSION_FP_SEM_069_FORMAL_REVIEW_READY",
+  "reviewed_contracts": [
+    {
+      "case_id": "fp-sem-069",
+      "sha256": "8309856d1804df452e8a4b72551a0d83b21ae8591c594ecd00b645a473234c06"
+    }
+  ]
+}
