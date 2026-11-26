@@ -1,0 +1,376 @@
+{
+  "schema_version": "frozen-source-reference-activation-results-v2",
+  "record_id": "accessgraph-fp-sem-061-frozen-source-v2-post-activation-result-9f38a071",
+  "recorded_date": "2026-11-26",
+  "review_status": "implementation-pending-independent-review",
+  "case_id": "fp-sem-061",
+  "application": "finance-portal",
+  "application_name": "Finance Portal",
+  "activation": {
+    "status": "active-and-post-activation-validated",
+    "commit": "9f38a071c8ccfb5e8ce6f7db6274e012716ad7ef",
+    "tree": "c28476dd66ce846cd7e53e2818fc3d350a67c6ad",
+    "parent_commit": "f518765350ba92dd707fc6b35a061c5076d73539",
+    "reference_set": {
+      "id": "finance-fp-sem-061-frozen-5de33b98-v2",
+      "version_label": "clean-references-v2"
+    },
+    "active_reference_root": "extension/artifact_validation/review-evidence/fp-sem-061/clean-references-v2",
+    "accepted_current_policy_membership": 121
+  },
+  "technical_approval": {
+    "path": "extension/artifact_validation/fp-sem-061-frozen-source-reference-technical-approval-v2.json",
+    "sha256": "2c03c49df5cc8261e79dc7171454c1cbdbc3655ecdc2bacd2fd3c08b85cf71cd",
+    "technical_approval_id": "accessgraph-extension-fp-sem-061-frozen-source-reference-technical-approval-2026-11-25-v2",
+    "decision": "approved-with-documented-limitations",
+    "underlying_record": {
+      "record_id": "accessgraph-fp-sem-061-frozen-source-reference-review-pending-5de33b98-v2",
+      "path": "extension/artifact_validation/fp-sem-061-frozen-source-reference-review-pending-v2.json",
+      "sha256": "36f68db0fa370caeaddbe3e4a18704b722fac09d58ba0e776ca91b69a1a016d1"
+    }
+  },
+  "human_authorization": {
+    "path": "extension/artifact_validation/fp-sem-061-frozen-source-reference-human-approval-v2.json",
+    "sha256": "0ba045576551fc2c4018b3b3ac012c042f5d52ccf5311cdc78797ec189aaf034",
+    "approval_id": "accessgraph-extension-fp-sem-061-frozen-source-v2-reference-2026-11-25",
+    "explicit_decision": "approve",
+    "review_status": "human-approved"
+  },
+  "review_record": {
+    "path": "extension/artifact_validation/fp-sem-061-frozen-source-reference-review-pending-v2.json",
+    "sha256": "36f68db0fa370caeaddbe3e4a18704b722fac09d58ba0e776ca91b69a1a016d1",
+    "record_id": "accessgraph-fp-sem-061-frozen-source-reference-review-pending-5de33b98-v2"
+  },
+  "frozen_source": {
+    "root": "extension/apps/finance-portal",
+    "file_count": 23,
+    "sha256": "118051b323e2959aa42f0e5cc1b1f0aa54be74534f2e728b617801f6d2c2fbb2"
+  },
+  "recipe": {
+    "path": "extension/artifact_validation/fp-sem-061-initialized-reference-recipes-v2.json",
+    "sha256": "71b4c5b496d4cb319cf6fb944d4abbba05902cccc6be49729d4269c1f8209ccb",
+    "schema_version": "clean-graph-reference-recipes-v1"
+  },
+  "initializer": {
+    "reference_id": "finance-fp-sem-061-initialized-older-only",
+    "normalized": {
+      "route": "/statements",
+      "statements": {
+        "savingsView": "older-only"
+      }
+    },
+    "sha256": "a4da90b78eab5c9faec1c8a6d01bfa06650271cae0133b587bc43622749d8306",
+    "applied_route": "/statements",
+    "applied_canonical_state": "FP-S006"
+  },
+  "references": [
+    {
+      "reference_id": "finance-fp-sem-061-natural-six",
+      "role": "clean-destination",
+      "path": "extension/artifact_validation/review-evidence/fp-sem-061/clean-references-v2/finance-fp-sem-061-natural-six",
+      "tree_sha256": "dadc16111e99f196cc86517bc00a2160085af1c4780e807f7325ef65b5e67fa1",
+      "profile": "finance-portal-clean",
+      "seeded_mutations_activated": false
+    },
+    {
+      "reference_id": "finance-fp-sem-061-initialized-older-only",
+      "role": "seeded-destination",
+      "path": "extension/artifact_validation/review-evidence/fp-sem-061/clean-references-v2/finance-fp-sem-061-initialized-older-only",
+      "tree_sha256": "be6f283eec71e71eabe571b2dd50087645628d5017d1c53be264674775206dbb",
+      "profile": "finance-portal-clean",
+      "seeded_mutations_activated": false
+    }
+  ],
+  "reviewed_behavior": {
+    "subject": "finance.statements.showMoreStatements",
+    "route": "/statements",
+    "canonical_state": "FP-S006",
+    "effect": {
+      "property": "loadMode",
+      "seeded_value": "replace",
+      "clean_default": "append"
+    }
+  },
+  "active_policy_binding": {
+    "current_policy_plan": {
+      "path": "extension/artifact_validation/current-policy-validation-plan.json",
+      "sha256": "43ad1193b48ca0412bac3280f42852a98b426137a0ec77343fc883b7f218a36b"
+    },
+    "graph_validation_requirements": {
+      "path": "extension/artifact_validation/graph-validation-requirements.json",
+      "sha256": "b71d401b99bce986b40c88b7667aafa29943deb8889e53cefabeb75bdfac4183",
+      "reference_approval": {
+        "approval_id": "accessgraph-extension-fp-sem-061-frozen-source-v2-reference-2026-11-25",
+        "approval_record_sha256": "0ba045576551fc2c4018b3b3ac012c042f5d52ccf5311cdc78797ec189aaf034"
+      }
+    },
+    "active_manifests": [
+      "approved-manifest.json",
+      "pilot-manifest-v2.json",
+      "batch-a-manifest.json",
+      "batch-b-manifest.json",
+      "batch-c-group-1-manifest.json",
+      "batch-c-group-2-manifest.json",
+      "batch-c-group-3-manifest.json",
+      "batch-c-group-4-manifest-v2.json",
+      "batch-c-group-5-manifest-v2.json"
+    ],
+    "versioned_observed_manifests": [
+      "pilot-manifest-v2.json",
+      "batch-c-group-4-manifest-v2.json",
+      "batch-c-group-5-manifest-v2.json"
+    ],
+    "active_reference_id_count": 46,
+    "unique_reference_id_count": 46,
+    "duplicate_reference_ids": []
+  },
+  "observed_evidence": {
+    "mapping": {
+      "path": "extension/artifact_validation/versioned-observed-runs-v2.json",
+      "sha256": "fffba4f773353960b2728f7631a5e8b0786e43c5026739021c3666f1b15c1425"
+    },
+    "materialized_runs": [
+      {
+        "case_id": "cp-sem-066",
+        "role": "clean",
+        "tree_sha256": "be961314ae71e046c1e91551ae88cabd48b60444f480d39317661293dd9d25d7",
+        "file_count": 33,
+        "size_bytes": 532261
+      },
+      {
+        "case_id": "cp-sem-066",
+        "role": "seeded",
+        "tree_sha256": "c11989a0e7dbca1f206e86238d90098fbe84a2a9abac32ed99b9af9f9dc6b7fd",
+        "file_count": 33,
+        "size_bytes": 627047
+      },
+      {
+        "case_id": "fp-sem-061",
+        "role": "clean",
+        "tree_sha256": "3faeb61da0ca21798f06429fcd26de3c2d2ec59e9a1e69cf31d7f6cc2ae7694b",
+        "file_count": 33,
+        "size_bytes": 771370
+      },
+      {
+        "case_id": "fp-sem-061",
+        "role": "seeded",
+        "tree_sha256": "1a659fb723ddc3dbaf0bab2efcb85a6a663aba1967da13b81cd9777e36336fa8",
+        "file_count": 33,
+        "size_bytes": 737107
+      },
+      {
+        "case_id": "fp-sem-044",
+        "role": "clean",
+        "tree_sha256": "cd83fffb04dd4d0e3fc1b342ec09fba135a9e4e80b924b42bc08d24ed01f36ac",
+        "file_count": 28,
+        "size_bytes": 367983
+      },
+      {
+        "case_id": "fp-sem-044",
+        "role": "seeded",
+        "tree_sha256": "33b05c782b9ed28c267d41f87c8b890df1ac1a4588b617296c9d494448c30d01",
+        "file_count": 31,
+        "size_bytes": 377054
+      }
+    ],
+    "versioned_file_count": 191,
+    "versioned_size_bytes": 3412822,
+    "idempotent_repeat": "PASS",
+    "destination_conflicts": 0
+  },
+  "post_activation_validation": {
+    "package": {
+      "id": "accessgraph-v2-post-activation-validation-9f38a071",
+      "external_location_at_recording": "D:\\Thesis\\checkpoint-reviews\\accessgraph-v2-post-activation-validation-9f38a071",
+      "total_file_count": 865,
+      "files": {
+        "integrity_manifest": {
+          "path": "package-files.sha256",
+          "sha256": "8299a8f51c800ded6a70a98adf8a269521d9938ba53f83472212c8b8197408bb",
+          "payload_file_count": 863,
+          "verified_missing": 0,
+          "verified_mismatches": 0,
+          "verified_unexpected_payload_files": 0
+        },
+        "results": {
+          "path": "validation-output/results.json",
+          "sha256": "c1cbe3b9cf080474dc0de825e9826b6791045a1e2243a49dcb73a76cc155fd67",
+          "schema_version": "artifact-isolation-batch-report-v1"
+        },
+        "summary": {
+          "path": "post-activation-summary.json",
+          "sha256": "34ac2a711fb73e1b3a70da44b60dde921f6f628e27274e491f497d70c258d1f3"
+        },
+        "complete_case_status_map": {
+          "path": "case-statuses.json",
+          "sha256": "b9e40c5a04eaf5c49df13a1f579e19ccefe6307d5d1dc7ea8c088eae89a95023",
+          "case_count": 121
+        },
+        "active_reference_integrity": {
+          "path": "active-reference-integrity.json",
+          "sha256": "bab583f3ef5a01fbddc9b67552b146357c52c8a3795497cd61099677522d97a1"
+        },
+        "preservation": {
+          "path": "preservation.json",
+          "sha256": "5e198065ee07d42a849c45fc6fb3c2e63580f1ca25d598eef069fd23d61ec900"
+        },
+        "environment": {
+          "path": "environment/environment.json",
+          "sha256": "ff9690d0dfa04cb3e63eb5c4dc3d6ee64462d888449c9d8e9695cbcedfc71e34"
+        },
+        "validation_command": {
+          "path": "environment/validation-command.txt",
+          "sha256": "e01c3d3a2484faabdbe220fbeddcaba612137f2adc555b051aec1a842773c69b"
+        },
+        "dependency_inventory": {
+          "path": "environment/pip-freeze.txt",
+          "sha256": "19b6b87ecdae75744813f0416a74c65d5cc4490a172acc95b5beee6bbe2186ac"
+        },
+        "historical_corpus_verification": {
+          "path": "manifests/historical-corpus-verification.json",
+          "sha256": "a1d430be73d0472b8643e572aa80f66d74f962cc343451f46446e88eb8259ed8"
+        },
+        "materialized_corpus_verification": {
+          "path": "manifests/materialized-corpus-verification.json",
+          "sha256": "d23914951c6acaf64599a115990706e1e70dd6eb8cf2bc3b2c0abff6912b5b10"
+        }
+      }
+    },
+    "execution": {
+      "validation_date": "2026-11-26",
+      "summary_generated_at": "2026-11-26T11:48:47.0229776+01:00",
+      "repository_commit": "9f38a071c8ccfb5e8ce6f7db6274e012716ad7ef",
+      "repository_tree": "c28476dd66ce846cd7e53e2818fc3d350a67c6ad",
+      "environment": {
+        "operating_system": "Microsoft Windows 10.0.26300",
+        "os_architecture": "X64",
+        "process_architecture": "X64",
+        "powershell_version": "5.1.26100.9818",
+        "python": "Python 3.12.3",
+        "pip": "pip 24.0 from C:\\Users\\ADMIN\\AppData\\Local\\Temp\\ag-v2-post-venv-9f38a071\\Lib\\site-packages\\pip (python 3.12)",
+        "node": "v24.15.0",
+        "npm": "11.12.1",
+        "isolated_development_environment": true,
+        "requirements_sha256": "5aa378079ad39badf7d96857f1e865293a73eece84175e26232e98780c77c39d",
+        "requirements_dev_sha256": "3df03dd40e5b88786d986b4c8c96d46a49c6527c3c55afc9f41d77757cc7684f"
+      },
+      "command": {
+        "recorded": "& 'C:\\Users\\ADMIN\\AppData\\Local\\Temp\\ag-v2-post-venv-9f38a071\\Scripts\\python.exe' -m extension.tools.current_policy_validation --plan extension/artifact_validation/current-policy-validation-plan.json --artifact-root 'C:\\Users\\ADMIN\\AppData\\Local\\Temp\\ag-v2-post-corpus-9f38a071' --output-root 'D:\\Thesis\\checkpoint-reviews\\accessgraph-v2-post-activation-validation-9f38a071\\validation-output'",
+        "portable_form": "python -m extension.tools.current_policy_validation --plan extension/artifact_validation/current-policy-validation-plan.json --artifact-root <disposable-artifact-root> --output-root <external-output-root>",
+        "used_committed_active_plan": true,
+        "occurred_after_activation_commit": true
+      }
+    },
+    "corpus": {
+      "historical_inventory_sha256": "e8538f888da90609eb8187a880fe593a0561f723da49f7b0b2fdfc9f1f9bdc4a",
+      "historical_file_count": 7194,
+      "historical_size_bytes": 124254805,
+      "historical_missing_files": 0,
+      "historical_sha256_mismatches": 0,
+      "materialized_total_file_count": 7385,
+      "materialized_historical_preserved": true
+    },
+    "cohort_result": {
+      "case_count": 121,
+      "executed_case_count": 120,
+      "status_counts": {
+        "PASS": 119,
+        "FAIL": 0,
+        "INSUFFICIENT_EVIDENCE": 2,
+        "NOT_APPLICABLE": 0
+      },
+      "insufficient_evidence_cases": [
+        "fp-sem-029",
+        "fp-sem-063"
+      ],
+      "preclassified_insufficient_evidence": {
+        "fp-sem-029": {
+          "reason": "No independently reproducible exact clean destination establishes the seeded cancelled-card and replacement-order state.",
+          "authority": "legacy-graph-reference-backfill.json"
+        }
+      },
+      "prospective_result_reproduced": true,
+      "accepted_current_policy_membership": 121
+    }
+  },
+  "activated_case": {
+    "status": "PASS",
+    "report": {
+      "path": "validation-output/reports/fp-sem-061.json",
+      "sha256": "d63560afe655c1b209006ef1551abe04a262e02cce11b7d47ef307242f9b6cfe"
+    },
+    "exact_result_fields": {
+      "case_id": "fp-sem-061",
+      "application": "finance-portal",
+      "profile": "finance-portal-fp-sem-061",
+      "approved_effects": [
+        {
+          "seed_id": "fp-sem-061",
+          "subject_id": "finance.statements.showMoreStatements",
+          "property": "loadMode",
+          "value": "replace"
+        }
+      ],
+      "source_route": "/statements",
+      "source_canonical_state": "FP-S006",
+      "transition_status": "PASS",
+      "destination_isolation_status": "PASS",
+      "reference_comparison_status": "PASS",
+      "overall_status": "PASS",
+      "batch_status": "PASS",
+      "status_counts": {
+        "PASS": 7,
+        "FAIL": 0,
+        "INSUFFICIENT_EVIDENCE": 0,
+        "NOT_APPLICABLE": 1
+      },
+      "unexpected_differences": [],
+      "missing_evidence": []
+    },
+    "clean_reference": {
+      "reference_id": "finance-fp-sem-061-natural-six",
+      "status": "PASS"
+    },
+    "seeded_reference": {
+      "reference_id": "finance-fp-sem-061-initialized-older-only",
+      "status": "PASS"
+    }
+  },
+  "limitations": [
+    "Missing historical Batch C Group 4 initial copies.",
+    "Missing historical Batch C Group 5 initial copies.",
+    "The historical Course v1 source pin does not match the frozen-source v2 source identity.",
+    "The historical Finance v1 source pin does not match the frozen-source v2 source identity.",
+    "The reconstructed historical corpus has verified current-byte integrity but incomplete acquisition-time byte authentication.",
+    "fp-sem-029 remains INSUFFICIENT_EVIDENCE.",
+    "fp-sem-063 remains INSUFFICIENT_EVIDENCE.",
+    "The versioned observed runs retain their documented capture-driver, dependency-junction, environment, and provenance limitations.",
+    "Historical browser and dependency environment reconstruction is incomplete.",
+    "The post-activation run validates the active 121-case policy and does not establish exhaustive sibling-profile coverage.",
+    "Incomplete historical source reconstruction.",
+    "Unknown historical browser and dependency environment.",
+    "Natural capture source provenance relies on the authenticated capture packet.",
+    "No claim of application-wide Finance compatibility.",
+    "No claim of historical source-byte equivalence."
+  ],
+  "status_distinctions": {
+    "reviewed_case_v2_activation": "successful",
+    "reviewed_case_post_activation_result": "PASS",
+    "current_policy_post_activation_result": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+    "current_policy_all_cases_pass": false,
+    "unresolved_historical_reproducibility_limitations": true
+  },
+  "boundaries": {
+    "modifies_active_policy": false,
+    "modifies_graph_requirements": false,
+    "modifies_accepted_policy_membership": false,
+    "accepted_current_policy_membership": 121,
+    "accepts_pending_course_finance_cases": false,
+    "rewrites_historical_v1_evidence": false,
+    "claims_all_historical_artifacts_validated": false,
+    "claims_all_implemented_benchmark_cases_validated": false,
+    "claims_121_pass_results": false,
+    "claims_independent_review_of_this_record": false
+  },
+  "verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS"
+}

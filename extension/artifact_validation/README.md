@@ -374,13 +374,25 @@ Both are used only for destination-state comparison; neither substitutes for
 the observed seeded transition.
 
 The v1 roots, recipes, approvals, and activation records remain immutable
-historical evidence. The migration commit does not create v2 activation-result
-records. Those records must be generated from a fresh, complete
-post-activation current-policy run and must bind the exact v2 authorization,
-technical approval, recipe, reference trees, result file, and result digest.
-Until then `implemented-current-policy-status.json` labels v2 as active with
-post-activation validation pending and retains v1 as the last validated
-reference version.
+historical evidence. Actual post-activation validation against the committed
+feature-branch v2 policy completed with 119 PASS, zero FAIL, and two
+INSUFFICIENT_EVIDENCE outcomes across the accepted 121-case cohort. The
+insufficient-evidence cases remain `fp-sem-029` and `fp-sem-063`.
+
+The activation-result records
+`cp-sem-066-frozen-source-reference-activation-results-v2.json` and
+`fp-sem-061-frozen-source-reference-activation-results-v2.json`
+document the actual post-activation validation and bind the exact activation
+commit and tree, v2 authorizations, technical approvals, recipes, reference
+and observed-run trees, case reports, full result map, and external
+validation-package identities. They are part of the activation-results
+checkpoint, which records validation complete with documented limitations.
+
+This result does not resolve missing historical Batch C Group 4/5 copies,
+historical v1 source-pin mismatches, incomplete acquisition-time byte
+authentication, observed-run environment and provenance limitations, or
+incomplete sibling-profile coverage. It does not claim that every implemented
+benchmark case or historical artifact has been validated.
 
 The packet also records the exact clean-reference recipe, source root,
 subdirectories, locked dependency setup, clean capture command, provenance

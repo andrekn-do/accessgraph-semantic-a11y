@@ -2,8 +2,13 @@
 
 This directory preserves the historical v1 evidence and the separately
 versioned frozen-source v2 evidence. The current policy selects the authorized
-v2 reference set; post-activation validation and its result record remain
-pending.
+v2 reference set. Actual post-activation validation completed with 119 PASS,
+zero FAIL, and two INSUFFICIENT_EVIDENCE outcomes across the accepted 121-case
+cohort; `fp-sem-029` and `fp-sem-063` remain insufficient. The v2
+activation-result record
+`fp-sem-061-frozen-source-reference-activation-results-v2.json`
+documents the `fp-sem-061` PASS outcome from post-activation validation and
+binds the reviewed evidence, activation commit, and authorization identities.
 
 The normal clean `Show more statements` action appends the October-December
 2025 records to January-March 2026. The seeded `loadMode=replace` effect shows
@@ -46,8 +51,12 @@ python -m extension.tools.capture_graph_references `
   --reference-id finance-fp-sem-061-initialized-older-only
 ```
 
-The initialized state demonstrates controlled clean React rendering, not
-natural reachability. The authorized migration selects v2 without claiming that
-the prospective run is a post-activation result. A truthful activation-result
-record must be created and reviewed separately after the complete active-policy
-run.
+The initialized state demonstrates controlled clean React rendering, not natural
+reachability. The completed run verifies the active v2 reference for this case;
+it does not establish historical source-byte identity or exhaustive
+sibling-profile coverage. Missing historical Batch C Group 4/5 copies,
+historical Course and Finance v1 source-pin mismatches, incomplete
+acquisition-time byte authentication, and the documented observed-run
+environment and provenance limitations remain unresolved. The result does not
+claim that every implemented benchmark case or historical artifact has been
+validated.

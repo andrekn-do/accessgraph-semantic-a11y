@@ -44,6 +44,9 @@ PACKET = PACKAGE / "cp-sem-066-initialized-reference-review-pending.json"
 V2_RECORD = PACKAGE / "cp-sem-066-frozen-source-reference-review-pending-v2.json"
 V2_TECHNICAL = PACKAGE / "cp-sem-066-frozen-source-reference-technical-approval-v2.json"
 V2_AUTHORIZATION = PACKAGE / "cp-sem-066-frozen-source-reference-human-approval-v2.json"
+V2_ACTIVATION_RESULTS = (
+  PACKAGE / "cp-sem-066-frozen-source-reference-activation-results-v2.json")
+V2_ACTIVATION_RESULTS_SHA256 = "9a5fdb69d72894a82290e0d49a15bcb0133ad5e11b28be475df82f9781c57e81"
 EVIDENCE = PACKAGE / "review-evidence" / CASE
 INITIAL_STATE = {"route": "/enroll", "enroll": {"detailsSaved": True}}
 EXPECTED_FIELDS = {
@@ -82,11 +85,13 @@ def test_cp_sem_066_review_packet_is_pinned_and_not_activated() -> None:
   assert _sha256(REPOSITORY_ROOT / comparison["path"]) == comparison["sha256"]
 
 
-def test_cp_sem_066_v2_reference_is_active_with_validation_pending() -> None:
+def test_cp_sem_066_v2_reference_has_completed_post_activation_validation() -> None:
   record = json.loads(V2_RECORD.read_text(encoding="utf-8"))
   technical = json.loads(V2_TECHNICAL.read_text(encoding="utf-8"))
+  activation = json.loads(V2_ACTIVATION_RESULTS.read_text(encoding="utf-8"))
   policy = json.loads((PACKAGE / "implemented-current-policy-status.json").read_text(
     encoding="utf-8"))
+  assert policy["implemented_case_count"] == 121
   assert policy["status_counts"] == {
     "PASS": 119,
     "FAIL": 0,
@@ -107,12 +112,29 @@ def test_cp_sem_066_v2_reference_is_active_with_validation_pending() -> None:
   assert {item["reference_id"]: item["tree_sha256"] for item in approval["references"]} == {
     item["reference_id"]: item["tree_sha256"] for item in record["references"]
   }
+  assert _sha256(V2_ACTIVATION_RESULTS) == V2_ACTIVATION_RESULTS_SHA256
+  assert activation["case_id"] == CASE
+  assert activation["activation"]["commit"] == (
+    "9f38a071c8ccfb5e8ce6f7db6274e012716ad7ef")
+  assert activation["activation"]["tree"] == (
+    "c28476dd66ce846cd7e53e2818fc3d350a67c6ad")
+  assert activation["activated_case"]["status"] == "PASS"
+  cohort = activation["post_activation_validation"]["cohort_result"]
+  assert cohort["status_counts"] == {
+    "PASS": 119, "FAIL": 0, "INSUFFICIENT_EVIDENCE": 2, "NOT_APPLICABLE": 0,
+  }
+  assert cohort["insufficient_evidence_cases"] == ["fp-sem-029", "fp-sem-063"]
   status = policy["initialized_reference_review"]
-  assert status["review_status"] == "v2-active-validation-pending"
+  assert status["review_status"] == (
+    "v2-active-validation-complete-with-documented-limitations")
+  assert status["last_validated_reference_version"] == "frozen-source-v2"
   assert status["active_reference_version"] == "frozen-source-v2"
-  assert status["post_activation_validation_status"] == "pending"
-  assert status["cases"][CASE]["activation_results"] is None
-  assert not (PACKAGE / status["cases"][CASE]["expected_activation_results"]).exists()
+  assert status["post_activation_validation_status"] == (
+    "complete-with-documented-limitations")
+  assert status["validated_active_cases"] == ["cp-sem-066", "fp-sem-061"]
+  assert status["prospectively_validated_active_cases"] == []
+  assert status["cases"][CASE]["activation_results"] == V2_ACTIVATION_RESULTS.name
+  assert status["cases"][CASE]["expected_activation_results"] == V2_ACTIVATION_RESULTS.name
 
 
 def test_course_clean_initial_state_resolver_is_strict() -> None:

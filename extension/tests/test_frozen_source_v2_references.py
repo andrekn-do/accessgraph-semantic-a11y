@@ -31,9 +31,21 @@ EVIDENCE_COMMIT = "50200f0552f7f29af48f5a75be7dfc83fbb77a9f"
 EVIDENCE_TREE = "641afa8f4ea0a8f2a52b58bfdeabe90cfee5315d"
 FROZEN_BASELINE_COMMIT = "5de33b9820616884f77c1fe31fc630918e850b24"
 FROZEN_BASELINE_TREE = "2ecc5371ed539673dc993315ca8711adf2295407"
+ACTIVATION_COMMIT = "9f38a071c8ccfb5e8ce6f7db6274e012716ad7ef"
+ACTIVATION_TREE = "c28476dd66ce846cd7e53e2818fc3d350a67c6ad"
 PENDING_COURSE_FINANCE_CASES = {
   "cp-sem-010", "cp-sem-077", "fp-sem-024", "fp-sem-033",
   "fp-sem-036", "fp-sem-039", "fp-sem-065", "fp-sem-069",
+}
+ACTIVATION_RESULTS = {
+  "cp-sem-066": {
+    "file": "cp-sem-066-frozen-source-reference-activation-results-v2.json",
+    "sha256": "9a5fdb69d72894a82290e0d49a15bcb0133ad5e11b28be475df82f9781c57e81",
+  },
+  "fp-sem-061": {
+    "file": "fp-sem-061-frozen-source-reference-activation-results-v2.json",
+    "sha256": "3c37d16ad6bc4ec61628ec8cdc1182208db786aabd546bdfe2fe166ce2312fe5",
+  },
 }
 
 CASES = (
@@ -667,7 +679,26 @@ def test_frozen_source_v2_references_are_active_without_changing_membership() ->
     path.name for path in PACKAGE.glob(
       "*-frozen-source-reference-human-approval-v2.json")
   } == {case["authorization"] for case in CASES}
-  assert not list(PACKAGE.glob("*-frozen-source-reference-activation-results-v2.json"))
+  assert {
+    path.name for path in PACKAGE.glob(
+      "*-frozen-source-reference-activation-results-v2.json")
+  } == {item["file"] for item in ACTIVATION_RESULTS.values()}
+  for case_id, expected in ACTIVATION_RESULTS.items():
+    result_path = PACKAGE / expected["file"]
+    result = _read_json(result_path)
+    assert _sha256(result_path) == expected["sha256"]
+    assert result["case_id"] == case_id
+    assert result["activation"] == {
+      **result["activation"],
+      "commit": ACTIVATION_COMMIT,
+      "tree": ACTIVATION_TREE,
+    }
+    assert result["activated_case"]["status"] == "PASS"
+    assert result["post_activation_validation"]["cohort_result"]["status_counts"] == {
+      "PASS": 119, "FAIL": 0, "INSUFFICIENT_EVIDENCE": 2, "NOT_APPLICABLE": 0,
+    }
+    assert result["post_activation_validation"]["cohort_result"][
+      "insufficient_evidence_cases"] == ["fp-sem-029", "fp-sem-063"]
   assert {
     "pilot-manifest-v2.json",
     "batch-c-group-4-manifest-v2.json",
@@ -679,16 +710,22 @@ def test_frozen_source_v2_references_are_active_without_changing_membership() ->
     "batch-c-group-5-manifest.json",
   }.isdisjoint(plan_data["active_manifests"])
   assert status["status_count_basis"] == (
-    "prospective-frozen-source-v2-validation")
+    "post-activation-frozen-source-v2-validation")
+  assert status["status_counts"] == {
+    "PASS": 119, "FAIL": 0, "INSUFFICIENT_EVIDENCE": 2, "UNCONTRACTED": 0,
+  }
+  assert status["insufficient_evidence"] == ["fp-sem-029", "fp-sem-063"]
   initialized_status = status["initialized_reference_review"]
-  assert initialized_status["review_status"] == "v2-active-validation-pending"
-  assert initialized_status["last_validated_reference_version"] == "historical-v1"
+  assert initialized_status["review_status"] == (
+    "v2-active-validation-complete-with-documented-limitations")
+  assert initialized_status["last_validated_reference_version"] == "frozen-source-v2"
   assert initialized_status["active_reference_version"] == "frozen-source-v2"
-  assert initialized_status["post_activation_validation_status"] == "pending"
-  assert initialized_status["validated_active_cases"] == []
-  assert initialized_status["prospectively_validated_active_cases"] == [
+  assert initialized_status["post_activation_validation_status"] == (
+    "complete-with-documented-limitations")
+  assert initialized_status["validated_active_cases"] == [
     "cp-sem-066", "fp-sem-061",
   ]
+  assert initialized_status["prospectively_validated_active_cases"] == []
 
 
 @pytest.mark.parametrize("case", CASES, ids=lambda case: case["case_id"])

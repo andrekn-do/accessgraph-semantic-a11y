@@ -12,7 +12,7 @@
     "INSUFFICIENT_EVIDENCE": 2,
     "UNCONTRACTED": 0
   },
-  "status_count_basis": "prospective-frozen-source-v2-validation",
+  "status_count_basis": "post-activation-frozen-source-v2-validation",
   "insufficient_evidence": [
     "fp-sem-029",
     "fp-sem-063"
@@ -50,7 +50,7 @@
     "pending_contract_metadata_review": []
   },
   "initialized_reference_review": {
-    "review_status": "v2-active-validation-pending",
+    "review_status": "v2-active-validation-complete-with-documented-limitations",
     "case_ids": [
       "cp-sem-066",
       "fp-sem-061"
@@ -59,25 +59,25 @@
       "cp-sem-066": {
         "technical_packet": "cp-sem-066-frozen-source-reference-technical-approval-v2.json",
         "human_approval": "cp-sem-066-frozen-source-reference-human-approval-v2.json",
-        "activation_results": null,
+        "activation_results": "cp-sem-066-frozen-source-reference-activation-results-v2.json",
         "expected_activation_results": "cp-sem-066-frozen-source-reference-activation-results-v2.json",
         "historical_v1_activation_results": "cp-sem-066-initialized-reference-activation-results.json"
       },
       "fp-sem-061": {
         "technical_packet": "fp-sem-061-frozen-source-reference-technical-approval-v2.json",
         "human_approval": "fp-sem-061-frozen-source-reference-human-approval-v2.json",
-        "activation_results": null,
+        "activation_results": "fp-sem-061-frozen-source-reference-activation-results-v2.json",
         "expected_activation_results": "fp-sem-061-frozen-source-reference-activation-results-v2.json",
         "historical_v1_activation_results": "fp-sem-061-initialized-reference-activation-results.json"
       }
     },
-    "last_validated_reference_version": "historical-v1",
+    "last_validated_reference_version": "frozen-source-v2",
     "active_reference_version": "frozen-source-v2",
-    "post_activation_validation_status": "pending",
-    "validated_active_cases": [],
-    "prospectively_validated_active_cases": [
+    "post_activation_validation_status": "complete-with-documented-limitations",
+    "validated_active_cases": [
       "cp-sem-066",
       "fp-sem-061"
-    ]
+    ],
+    "prospectively_validated_active_cases": []
   }
 }
