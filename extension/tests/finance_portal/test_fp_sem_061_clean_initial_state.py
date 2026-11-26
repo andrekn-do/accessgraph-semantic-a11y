@@ -31,8 +31,11 @@ from extension.tools.transformed_references import tree_sha256
 CASE = "fp-sem-061"
 REPOSITORY_ROOT = Path(__file__).resolve().parents[3]
 PACKAGE = REPOSITORY_ROOT / "extension" / "artifact_validation"
-RECIPES = PACKAGE / "fp-sem-061-initialized-reference-recipes.json"
+RECIPES = PACKAGE / "fp-sem-061-initialized-reference-recipes-v2.json"
 CONTRACT = PACKAGE / "contracts" / "batch-c-group-5-review-pending" / f"{CASE}.json"
+V2_RECORD = PACKAGE / "fp-sem-061-frozen-source-reference-review-pending-v2.json"
+V2_TECHNICAL = PACKAGE / "fp-sem-061-frozen-source-reference-technical-approval-v2.json"
+V2_AUTHORIZATION = PACKAGE / "fp-sem-061-frozen-source-reference-human-approval-v2.json"
 INITIAL_STATE = {"route": "/statements", "statements": {"savingsView": "older-only"}}
 OLDER_LINKS = [
   ("Download October 2025 savings statement (PDF)", "/statements/savings-2025-10.pdf"),
@@ -45,7 +48,7 @@ def _sha256(path: Path) -> str:
   return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def test_fp_sem_061_review_packet_is_pinned_and_separately_human_authorized() -> None:
+def test_fp_sem_061_historical_review_packet_remains_pinned() -> None:
   packet_path = PACKAGE / "fp-sem-061-initialized-reference-review-pending.json"
   packet = json.loads(packet_path.read_text(encoding="utf-8"))
   assert packet["review_status"] == "pending-independent-review"
@@ -74,6 +77,8 @@ def test_fp_sem_061_review_packet_is_pinned_and_separately_human_authorized() ->
     assert len(files) == item["file_count"]
     assert sum(path.stat().st_size for path in files) == item["size_bytes"]
 
+
+def test_fp_sem_061_v2_reference_is_active_with_validation_pending() -> None:
   policy = json.loads((PACKAGE / "implemented-current-policy-status.json").read_text(
     encoding="utf-8"))
   assert policy["status_counts"] == {
@@ -84,40 +89,26 @@ def test_fp_sem_061_review_packet_is_pinned_and_separately_human_authorized() ->
   }
   assert CASE not in policy["insufficient_evidence"]
 
-  approval_path = PACKAGE / "fp-sem-061-initialized-reference-human-approval.json"
+  record = json.loads(V2_RECORD.read_text(encoding="utf-8"))
+  technical = json.loads(V2_TECHNICAL.read_text(encoding="utf-8"))
+  approval_path = V2_AUTHORIZATION
   approval = json.loads(approval_path.read_text(encoding="utf-8"))
   assert approval["review_status"] == "human-approved"
   assert approval["explicit_decision"] == "approve"
   assert approval["decision"]["case_id"] == CASE
   assert approval["decision"]["decision"] == "approved"
-  assert approval["technical_review"]["evidence_packet_sha256"] == _sha256(packet_path)
+  assert technical["decision"] == "approved-with-documented-limitations"
+  assert approval["technical_review"]["evidence_packet_sha256"] == _sha256(V2_TECHNICAL)
+  assert approval["reference_set"]["id"] == record["proposed_reference_set_id"]
   assert {item["reference_id"]: item["tree_sha256"] for item in approval["references"]} == {
-    "finance-fp-sem-061-natural-six": packet["natural_clean_provenance"]["tree_sha256"],
-    "finance-fp-sem-061-initialized-older-only": (
-      packet["initialized_clean_reference"]["tree_sha256"]),
+    item["reference_id"]: item["tree_sha256"] for item in record["references"]
   }
-
-  activation = json.loads((
-    PACKAGE / "fp-sem-061-initialized-reference-activation-results.json"
-  ).read_text(encoding="utf-8"))
-  assert activation["human_approval"]["sha256"] == _sha256(approval_path)
-  assert activation["technical_review"]["sha256"] == _sha256(packet_path)
-  assert activation["activated_case"] == {
-    "status": "PASS",
-    "authorization_status": "human-approved-and-active",
-    "clean_reference": "finance-fp-sem-061-natural-six",
-    "seeded_reference": "finance-fp-sem-061-initialized-older-only",
-  }
-  assert activation["transition_provenance"]["represented_as_same_transition"] is False
-  assert activation["validation"]["status_counts"] == {
-    "PASS": 118,
-    "FAIL": 0,
-    "INSUFFICIENT_EVIDENCE": 3,
-    "NOT_APPLICABLE": 0,
-  }
-  assert activation["remaining_insufficient_evidence"] == [
-    "cp-sem-066", "fp-sem-029", "fp-sem-063",
-  ]
+  status = policy["initialized_reference_review"]
+  assert status["review_status"] == "v2-active-validation-pending"
+  assert status["active_reference_version"] == "frozen-source-v2"
+  assert status["post_activation_validation_status"] == "pending"
+  assert status["cases"][CASE]["activation_results"] is None
+  assert not (PACKAGE / status["cases"][CASE]["expected_activation_results"]).exists()
 
 
 def test_finance_clean_initial_state_resolver_is_strict() -> None:

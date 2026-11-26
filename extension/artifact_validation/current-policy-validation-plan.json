@@ -2,14 +2,14 @@
   "schema_version": "artifact-current-policy-validation-plan-v1",
   "active_manifests": [
     "approved-manifest.json",
-    "pilot-manifest.json",
+    "pilot-manifest-v2.json",
     "batch-a-manifest.json",
     "batch-b-manifest.json",
     "batch-c-group-1-manifest.json",
     "batch-c-group-2-manifest.json",
     "batch-c-group-3-manifest.json",
-    "batch-c-group-4-manifest.json",
-    "batch-c-group-5-manifest.json"
+    "batch-c-group-4-manifest-v2.json",
+    "batch-c-group-5-manifest-v2.json"
   ],
   "preclassified_insufficient_evidence": [
     {
@@ -89,27 +89,27 @@
       }
     },
     {
-      "artifact_root": "extension/artifact_validation/review-evidence/fp-sem-061/clean-references-v1",
-      "recipe_file": "extension/artifact_validation/fp-sem-061-initialized-reference-recipes.json",
+      "artifact_root": "extension/artifact_validation/review-evidence/fp-sem-061/clean-references-v2",
+      "recipe_file": "extension/artifact_validation/fp-sem-061-initialized-reference-recipes-v2.json",
       "authorization": {
-        "record": "extension/artifact_validation/fp-sem-061-initialized-reference-human-approval.json",
-        "sha256": "229ff5386221d0afaf18c693b69eac47382cee9ac89644de397ef6819b7676a2"
+        "record": "extension/artifact_validation/fp-sem-061-frozen-source-reference-human-approval-v2.json",
+        "sha256": "0ba045576551fc2c4018b3b3ac012c042f5d52ccf5311cdc78797ec189aaf034"
       },
       "references": {
-        "finance-fp-sem-061-natural-six": "4078e5a02b7b0bcc819f340e8b453402109fa10613e5ba7ae6bede318603d3ec",
-        "finance-fp-sem-061-initialized-older-only": "fdbce30b5e361b38e6c5d9f620a5d16b0b6116083d36cb7f864cb52277c42bde"
+        "finance-fp-sem-061-natural-six": "dadc16111e99f196cc86517bc00a2160085af1c4780e807f7325ef65b5e67fa1",
+        "finance-fp-sem-061-initialized-older-only": "be6f283eec71e71eabe571b2dd50087645628d5017d1c53be264674775206dbb"
       }
     },
     {
-      "artifact_root": "extension/artifact_validation/review-evidence/cp-sem-066/clean-references-v1",
-      "recipe_file": "extension/artifact_validation/cp-sem-066-initialized-reference-recipes.json",
+      "artifact_root": "extension/artifact_validation/review-evidence/cp-sem-066/clean-references-v2",
+      "recipe_file": "extension/artifact_validation/cp-sem-066-initialized-reference-recipes-v2.json",
       "authorization": {
-        "record": "extension/artifact_validation/cp-sem-066-initialized-reference-human-approval.json",
-        "sha256": "8540260b21ff5b7b56d9302b840e4b26e4fa79de30d71e35e144c38e6d2c0a84"
+        "record": "extension/artifact_validation/cp-sem-066-frozen-source-reference-human-approval-v2.json",
+        "sha256": "8553bc5e3104308478c0ef71bb95213c692f3308fb08d89782150cc1776d66e4"
       },
       "references": {
-        "course-cp-sem-066-natural-step2": "d248c7f214acb1c9070f7344d137c32555ff1fd1490db393bb5f0392ae9279f8",
-        "course-cp-sem-066-initialized-step1-saved": "18adf19568251f276dd27f1625c6f7d26e6876053aaa6d5a52a592ca329e31a3"
+        "course-cp-sem-066-natural-step2": "0c166a45742a982d9457a6ffe9221b30d2fd5372c33a348ef4058c4abff43811",
+        "course-cp-sem-066-initialized-step1-saved": "505f1ed82d0141fdb1e28fc9574203b56f2c8b20d27eb6fab95ad03db213ad78"
       }
     },
     {

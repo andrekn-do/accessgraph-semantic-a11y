@@ -565,8 +565,8 @@
         "seeded": "course-cp-sem-066-initialized-step1-saved"
       },
       "reference_approval": {
-        "approval_id": "accessgraph-extension-cp-sem-066-initialized-reference-2026-11-14",
-        "approval_record_sha256": "8540260b21ff5b7b56d9302b840e4b26e4fa79de30d71e35e144c38e6d2c0a84"
+        "approval_id": "accessgraph-extension-cp-sem-066-frozen-source-v2-reference-2026-11-25",
+        "approval_record_sha256": "8553bc5e3104308478c0ef71bb95213c692f3308fb08d89782150cc1776d66e4"
       }
     },
     {
@@ -867,8 +867,8 @@
         "seeded": "finance-fp-sem-061-initialized-older-only"
       },
       "reference_approval": {
-        "approval_id": "accessgraph-extension-fp-sem-061-initialized-reference-2026-11-13",
-        "approval_record_sha256": "229ff5386221d0afaf18c693b69eac47382cee9ac89644de397ef6819b7676a2"
+        "approval_id": "accessgraph-extension-fp-sem-061-frozen-source-v2-reference-2026-11-25",
+        "approval_record_sha256": "0ba045576551fc2c4018b3b3ac012c042f5d52ccf5311cdc78797ec189aaf034"
       }
     },
     {

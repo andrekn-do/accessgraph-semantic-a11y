@@ -328,7 +328,7 @@ The historical three-case aggregate remains recorded in
 117 PASS / 4 insufficient aggregate and all four active transformed-reference
 results.
 
-## Inactive versioned observed runs
+## Versioned observed runs
 
 The source-controlled `observed-runs-v2` trees for `cp-sem-066`, `fp-sem-061`,
 and `fp-sem-044` preserve six independently reviewed clean and seeded runs.
@@ -348,35 +348,39 @@ python -m extension.tools.materialize_observed_evidence `
 The materializer verifies source and destination identities, rejects absolute
 or escaping paths and reparse-point traversal, never replaces mismatching
 evidence, and treats an identical destination as an idempotent success. The
-inactive `pilot-manifest-v2.json`, `batch-c-group-4-manifest-v2.json`, and
-`batch-c-group-5-manifest-v2.json` select those disposable paths. They are not
-listed by `current-policy-validation-plan.json`; historical manifests and
-observed runs remain unchanged.
+active `pilot-manifest-v2.json`, `batch-c-group-4-manifest-v2.json`, and
+`batch-c-group-5-manifest-v2.json` select those disposable paths through
+`current-policy-validation-plan.json`. Historical manifests and observed runs
+remain unchanged and available for rollback.
 
-These trees support prospective verification only. They do not activate the
-frozen-source v2 references, alter the accepted 121-case cohort, or constitute
-an activation result. The mapping records the capture-package limitations,
-including the unarchived inline capture driver, reconstructed pytest command,
-junctioned dependencies, incomplete historical environment, and the dirty
-historical baseline associated with the authenticated `fp-sem-044` run.
+These trees support the active v2 policy selection without altering the
+accepted 121-case cohort. Their selection is not itself a post-activation
+result. The mapping records the capture-package limitations, including the
+unarchived inline capture driver, reconstructed pytest command, junctioned
+dependencies, incomplete historical environment, and the dirty historical
+baseline associated with the authenticated `fp-sem-044` run.
 
 ## Initialized clean reference
 
-`fp-sem-061` uses the exact clean-profile references under
-`review-evidence/fp-sem-061/clean-references-v1`. The user's November 13, 2026
-approval is recorded in
-`fp-sem-061-initialized-reference-human-approval.json`; it pins the unchanged
-technical packet, typed initializer, recipe, natural six-statement tree, and
-initialized older-only tree. The initialized Accounts-to-Statements navigation
-is retained as its actual trace and is used only for destination-state
-comparison. The observed seeded Statements-to-Show-more transition remains
-independently mandatory. Activation results are recorded in
-`fp-sem-061-initialized-reference-activation-results.json`.
+The frozen-source v2 policy selects the exact clean-profile references
+under `review-evidence/fp-sem-061/clean-references-v2` and
+`review-evidence/cp-sem-066/clean-references-v2`. Their scoped technical
+approvals and case-specific human authorizations are committed and digest-pinned
+by `current-policy-validation-plan.json` and
+`graph-validation-requirements.json`. The Finance initializer retains the
+Accounts-to-Statements navigation as its actual trace, and the Course
+initializer retains the Catalogue-to-Enroll navigation as its actual trace.
+Both are used only for destination-state comparison; neither substitutes for
+the observed seeded transition.
 
-`cp-sem-066` follows the same bounded destination-only model using the exact
-references, recipe, technical review, and human authorization under its
-`review-evidence/cp-sem-066/` package. Neither initialized reference fabricates
-or substitutes for the observed seeded transition.
+The v1 roots, recipes, approvals, and activation records remain immutable
+historical evidence. The migration commit does not create v2 activation-result
+records. Those records must be generated from a fresh, complete
+post-activation current-policy run and must bind the exact v2 authorization,
+technical approval, recipe, reference trees, result file, and result digest.
+Until then `implemented-current-policy-status.json` labels v2 as active with
+post-activation validation pending and retains v1 as the last validated
+reference version.
 
 The packet also records the exact clean-reference recipe, source root,
 subdirectories, locked dependency setup, clean capture command, provenance

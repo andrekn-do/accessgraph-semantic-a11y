@@ -40,13 +40,13 @@ GROUP_4_REFERENCE_ROOT = ARCHIVE_ROOT / "clean-references-batch-c-group-4-v1"
 GROUP_5_REFERENCE_ROOT = ARCHIVE_ROOT / "clean-references-batch-c-group-5-v3"
 INITIALIZED_REFERENCE_CASES = (
   (
-    PACKAGE / "cp-sem-066-initialized-reference-recipes.json",
-    PACKAGE / "review-evidence" / "cp-sem-066" / "clean-references-v1",
+    PACKAGE / "cp-sem-066-initialized-reference-recipes-v2.json",
+    PACKAGE / "review-evidence" / "cp-sem-066" / "clean-references-v2",
     "course-cp-sem-066-initialized-step1-saved",
   ),
   (
-    PACKAGE / "fp-sem-061-initialized-reference-recipes.json",
-    PACKAGE / "review-evidence" / "fp-sem-061" / "clean-references-v1",
+    PACKAGE / "fp-sem-061-initialized-reference-recipes-v2.json",
+    PACKAGE / "review-evidence" / "fp-sem-061" / "clean-references-v2",
     "finance-fp-sem-061-initialized-older-only",
   ),
 )
@@ -1282,11 +1282,11 @@ def test_fp_sem_061_initialized_references_require_exact_human_authorization(
   manifest = current_policy.build_combined_manifest(plan)
   source = next(
     item for item in plan["reference_sources"]
-    if item["recipe_file"].endswith("fp-sem-061-initialized-reference-recipes.json")
+    if item["recipe_file"].endswith("fp-sem-061-initialized-reference-recipes-v2.json")
   )
-  approval = PACKAGE / "fp-sem-061-initialized-reference-human-approval.json"
+  approval = PACKAGE / "fp-sem-061-frozen-source-reference-human-approval-v2.json"
   assert source["authorization"] == {
-    "record": "extension/artifact_validation/fp-sem-061-initialized-reference-human-approval.json",
+    "record": "extension/artifact_validation/fp-sem-061-frozen-source-reference-human-approval-v2.json",
     "sha256": hashlib.sha256(approval.read_bytes()).hexdigest(),
   }
 
@@ -1304,7 +1304,7 @@ def test_fp_sem_061_initialized_references_require_exact_human_authorization(
     changed = json.loads(json.dumps(plan))
     changed_source = next(
       item for item in changed["reference_sources"]
-      if item["recipe_file"].endswith("fp-sem-061-initialized-reference-recipes.json")
+      if item["recipe_file"].endswith("fp-sem-061-initialized-reference-recipes-v2.json")
     )
     if mutation == "missing":
       changed_source.pop("authorization")
@@ -1325,7 +1325,7 @@ def test_fp_sem_061_authorization_semantics_are_enforced(
   ).read_text(encoding="utf-8"))
   manifest = current_policy.build_combined_manifest(plan)
   approval_path = (
-    PACKAGE / "fp-sem-061-initialized-reference-human-approval.json"
+    PACKAGE / "fp-sem-061-frozen-source-reference-human-approval-v2.json"
   ).resolve()
   read_json = current_policy._read_json
 
@@ -1361,11 +1361,11 @@ def test_cp_sem_066_initialized_references_require_exact_human_authorization(
   manifest = current_policy.build_combined_manifest(plan)
   source = next(
     item for item in plan["reference_sources"]
-    if item["recipe_file"].endswith("cp-sem-066-initialized-reference-recipes.json")
+    if item["recipe_file"].endswith("cp-sem-066-initialized-reference-recipes-v2.json")
   )
-  approval = PACKAGE / "cp-sem-066-initialized-reference-human-approval.json"
+  approval = PACKAGE / "cp-sem-066-frozen-source-reference-human-approval-v2.json"
   assert source["authorization"] == {
-    "record": "extension/artifact_validation/cp-sem-066-initialized-reference-human-approval.json",
+    "record": "extension/artifact_validation/cp-sem-066-frozen-source-reference-human-approval-v2.json",
     "sha256": hashlib.sha256(approval.read_bytes()).hexdigest(),
   }
 
@@ -1383,7 +1383,7 @@ def test_cp_sem_066_initialized_references_require_exact_human_authorization(
     changed = json.loads(json.dumps(plan))
     changed_source = next(
       item for item in changed["reference_sources"]
-      if item["recipe_file"].endswith("cp-sem-066-initialized-reference-recipes.json")
+      if item["recipe_file"].endswith("cp-sem-066-initialized-reference-recipes-v2.json")
     )
     if mutation == "missing":
       changed_source.pop("authorization")
@@ -1405,7 +1405,7 @@ def test_cp_sem_066_authorization_semantics_are_enforced(
   ).read_text(encoding="utf-8"))
   manifest = current_policy.build_combined_manifest(plan)
   approval_path = (
-    PACKAGE / "cp-sem-066-initialized-reference-human-approval.json"
+    PACKAGE / "cp-sem-066-frozen-source-reference-human-approval-v2.json"
   ).resolve()
   read_json = current_policy._read_json
 
@@ -1467,7 +1467,7 @@ def test_packaged_initialized_reference_accepts_compatible_integrated_head(
   contract_data = json.loads(recipe["_contract_path"].read_text(encoding="utf-8"))
 
   assert captured_revision["repository_head"] == (
-    "08453a874196475638a29bbfc075d399a0f1a98a")
+    "5de33b9820616884f77c1fe31fc630918e850b24")
   assert captured_revision["repository_head"] != current_revision["repository_head"]
   assert {
     key: captured_revision[key] for key in ("source_root", "file_count", "sha256")

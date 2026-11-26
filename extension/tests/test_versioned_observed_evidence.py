@@ -119,19 +119,20 @@ def test_v2_manifests_change_only_the_three_selected_run_pairs() -> None:
       assert versioned_by_id[current_case_id] == expected
 
 
-def test_prospective_manifest_combination_keeps_all_121_cases_inactive() -> None:
+def test_active_manifest_combination_uses_v2_without_changing_membership() -> None:
   plan_path = PACKAGE / "current-policy-validation-plan.json"
   plan = _read_json(plan_path)
-  prospective = copy.deepcopy(plan)
-  prospective["active_manifests"] = [
-    MANIFEST_REPLACEMENTS.get(name, (name, None))[0]
-    for name in plan["active_manifests"]
-  ]
+  active = set(plan["active_manifests"])
+  versioned = {
+    value[0] for value in MANIFEST_REPLACEMENTS.values()
+  }
+  historical = set(MANIFEST_REPLACEMENTS)
 
-  combined = current_policy_validation.build_combined_manifest(prospective)
+  combined = current_policy_validation.build_combined_manifest(plan)
   assert len(combined["cases"]) == 121
   assert len({item["case_id"] for item in combined["cases"]}) == 121
-  assert not any(name.endswith("-v2.json") for name in plan["active_manifests"])
+  assert versioned.issubset(active)
+  assert historical.isdisjoint(active)
   assert _read_json(plan_path) == plan
 
 

@@ -38,9 +38,12 @@ CASE = "cp-sem-066"
 PROFILE = "course-portal-cp-sem-066"
 REPOSITORY_ROOT = Path(__file__).resolve().parents[3]
 PACKAGE = REPOSITORY_ROOT / "extension" / "artifact_validation"
-RECIPES = PACKAGE / "cp-sem-066-initialized-reference-recipes.json"
+RECIPES = PACKAGE / "cp-sem-066-initialized-reference-recipes-v2.json"
 CONTRACT = PACKAGE / "contracts" / "batch-c-group-4-review-pending" / f"{CASE}.json"
 PACKET = PACKAGE / "cp-sem-066-initialized-reference-review-pending.json"
+V2_RECORD = PACKAGE / "cp-sem-066-frozen-source-reference-review-pending-v2.json"
+V2_TECHNICAL = PACKAGE / "cp-sem-066-frozen-source-reference-technical-approval-v2.json"
+V2_AUTHORIZATION = PACKAGE / "cp-sem-066-frozen-source-reference-human-approval-v2.json"
 EVIDENCE = PACKAGE / "review-evidence" / CASE
 INITIAL_STATE = {"route": "/enroll", "enroll": {"detailsSaved": True}}
 EXPECTED_FIELDS = {
@@ -79,8 +82,9 @@ def test_cp_sem_066_review_packet_is_pinned_and_not_activated() -> None:
   assert _sha256(REPOSITORY_ROOT / comparison["path"]) == comparison["sha256"]
 
 
-def test_cp_sem_066_review_packet_is_separately_human_authorized_and_active() -> None:
-  packet = json.loads(PACKET.read_text(encoding="utf-8"))
+def test_cp_sem_066_v2_reference_is_active_with_validation_pending() -> None:
+  record = json.loads(V2_RECORD.read_text(encoding="utf-8"))
+  technical = json.loads(V2_TECHNICAL.read_text(encoding="utf-8"))
   policy = json.loads((PACKAGE / "implemented-current-policy-status.json").read_text(
     encoding="utf-8"))
   assert policy["status_counts"] == {
@@ -91,40 +95,24 @@ def test_cp_sem_066_review_packet_is_separately_human_authorized_and_active() ->
   }
   assert CASE not in policy["insufficient_evidence"]
 
-  approval_path = PACKAGE / "cp-sem-066-initialized-reference-human-approval.json"
+  approval_path = V2_AUTHORIZATION
   approval = json.loads(approval_path.read_text(encoding="utf-8"))
   assert approval["review_status"] == "human-approved"
   assert approval["explicit_decision"] == "approve"
   assert approval["decision"]["case_id"] == CASE
   assert approval["decision"]["decision"] == "approved"
-  assert approval["technical_review"]["evidence_packet_sha256"] == _sha256(PACKET)
+  assert technical["decision"] == "approved-with-documented-limitations"
+  assert approval["technical_review"]["evidence_packet_sha256"] == _sha256(V2_TECHNICAL)
+  assert approval["reference_set"]["id"] == record["proposed_reference_set_id"]
   assert {item["reference_id"]: item["tree_sha256"] for item in approval["references"]} == {
-    "course-cp-sem-066-natural-step2": packet["natural_clean_provenance"]["tree_sha256"],
-    "course-cp-sem-066-initialized-step1-saved": (
-      packet["initialized_clean_reference"]["tree_sha256"]),
+    item["reference_id"]: item["tree_sha256"] for item in record["references"]
   }
-
-  activation = json.loads((
-    PACKAGE / "cp-sem-066-initialized-reference-activation-results.json"
-  ).read_text(encoding="utf-8"))
-  assert activation["human_approval"]["sha256"] == _sha256(approval_path)
-  assert activation["technical_review"]["sha256"] == _sha256(PACKET)
-  assert activation["activated_case"] == {
-    "status": "PASS",
-    "authorization_status": "human-approved-and-active",
-    "clean_reference": "course-cp-sem-066-natural-step2",
-    "seeded_reference": "course-cp-sem-066-initialized-step1-saved",
-  }
-  assert activation["transition_provenance"]["represented_as_same_transition"] is False
-  assert activation["validation"]["status_counts"] == {
-    "PASS": 119,
-    "FAIL": 0,
-    "INSUFFICIENT_EVIDENCE": 2,
-    "NOT_APPLICABLE": 0,
-  }
-  assert activation["remaining_insufficient_evidence"] == [
-    "fp-sem-029", "fp-sem-063",
-  ]
+  status = policy["initialized_reference_review"]
+  assert status["review_status"] == "v2-active-validation-pending"
+  assert status["active_reference_version"] == "frozen-source-v2"
+  assert status["post_activation_validation_status"] == "pending"
+  assert status["cases"][CASE]["activation_results"] is None
+  assert not (PACKAGE / status["cases"][CASE]["expected_activation_results"]).exists()
 
 
 def test_course_clean_initial_state_resolver_is_strict() -> None:

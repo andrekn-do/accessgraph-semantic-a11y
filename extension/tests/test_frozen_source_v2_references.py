@@ -161,20 +161,18 @@ def _prospective_v2_policy() -> tuple[dict, dict[str, dict]]:
     authorization = _read_json(authorization_path)
     source = next(
       item for item in plan["reference_sources"]
-      if item["recipe_file"].endswith(case["historical_recipe"]))
-    source["artifact_root"] = (
+      if item["recipe_file"].endswith(case["recipe"]))
+    assert source["artifact_root"] == (
       f"extension/artifact_validation/{case['root']}")
-    source["recipe_file"] = (
-      f"extension/artifact_validation/{case['recipe']}")
-    source["authorization"] = {
+    assert source["authorization"] == {
       "record": f"extension/artifact_validation/{case['authorization']}",
       "sha256": _sha256(authorization_path),
     }
-    source["references"] = {
+    assert source["references"] == {
       item["reference_id"]: item["tree_sha256"]
       for item in authorization["references"]
     }
-    requirements[case["case_id"]]["reference_approval"] = {
+    assert requirements[case["case_id"]]["reference_approval"] == {
       "approval_id": authorization["approval_id"],
       "approval_record_sha256": _sha256(authorization_path),
     }
@@ -566,7 +564,7 @@ def test_frozen_source_v2_reference_set_is_internally_valid(case: dict) -> None:
     assert result["status"] == Status.PASS.value, result
 
 
-def test_inactive_v2_authorizations_pass_production_loader(
+def test_active_v2_authorizations_pass_production_loader(
   tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
 ) -> None:
   plan, requirements = _prospective_v2_policy()
@@ -576,7 +574,7 @@ def test_inactive_v2_authorizations_pass_production_loader(
     lambda: requirements)
 
   reference_root, recipe_path = current_policy_validation.prepare_reference_bundle(
-    plan, manifest, tmp_path / "prospective-v2")
+    plan, manifest, tmp_path / "active-v2")
 
   assert reference_root.is_dir()
   assert recipe_path.is_file()
@@ -635,20 +633,29 @@ def test_production_loader_rejects_invalid_v2_authorization(
       plan, manifest, tmp_path / failure)
 
 
-def test_frozen_source_v2_references_are_inactive() -> None:
-  plan = (PACKAGE / "current-policy-validation-plan.json").read_text(encoding="utf-8")
-  requirements = (PACKAGE / "graph-validation-requirements.json").read_text(
-    encoding="utf-8")
+def test_frozen_source_v2_references_are_active_without_changing_membership() -> None:
+  plan_path = PACKAGE / "current-policy-validation-plan.json"
+  plan = plan_path.read_text(encoding="utf-8")
+  plan_data = _read_json(plan_path)
+  requirements = _read_json(PACKAGE / "graph-validation-requirements.json")
+  requirements_by_case = {
+    item["case_id"]: item for item in requirements["cases"]}
   status = _read_json(PACKAGE / "implemented-current-policy-status.json")
   active_case_ids = _active_case_ids()
 
   for case in CASES:
-    assert case["root"] not in plan
-    assert case["recipe"] not in plan
+    authorization_path = PACKAGE / case["authorization"]
+    authorization = _read_json(authorization_path)
+    assert f"extension/artifact_validation/{case['root']}" in plan
+    assert f"extension/artifact_validation/{case['recipe']}" in plan
+    assert f"extension/artifact_validation/{case['authorization']}" in plan
     predecessor = _read_json(PACKAGE / case["record"])["historical_predecessor"]
-    assert predecessor["reference_root"] in plan
-    assert case["historical_recipe"] in plan
-  assert "frozen-source-reference-review-pending-v2" not in requirements
+    assert predecessor["reference_root"] not in plan
+    assert f"extension/artifact_validation/{case['historical_recipe']}" not in plan
+    assert requirements_by_case[case["case_id"]]["reference_approval"] == {
+      "approval_id": authorization["approval_id"],
+      "approval_record_sha256": _sha256(authorization_path),
+    }
   assert status["implemented_case_count"] == 121
   assert len(active_case_ids) == 121
   assert PENDING_COURSE_FINANCE_CASES.isdisjoint(active_case_ids)
@@ -661,6 +668,27 @@ def test_frozen_source_v2_references_are_inactive() -> None:
       "*-frozen-source-reference-human-approval-v2.json")
   } == {case["authorization"] for case in CASES}
   assert not list(PACKAGE.glob("*-frozen-source-reference-activation-results-v2.json"))
+  assert {
+    "pilot-manifest-v2.json",
+    "batch-c-group-4-manifest-v2.json",
+    "batch-c-group-5-manifest-v2.json",
+  }.issubset(plan_data["active_manifests"])
+  assert {
+    "pilot-manifest.json",
+    "batch-c-group-4-manifest.json",
+    "batch-c-group-5-manifest.json",
+  }.isdisjoint(plan_data["active_manifests"])
+  assert status["status_count_basis"] == (
+    "prospective-frozen-source-v2-validation")
+  initialized_status = status["initialized_reference_review"]
+  assert initialized_status["review_status"] == "v2-active-validation-pending"
+  assert initialized_status["last_validated_reference_version"] == "historical-v1"
+  assert initialized_status["active_reference_version"] == "frozen-source-v2"
+  assert initialized_status["post_activation_validation_status"] == "pending"
+  assert initialized_status["validated_active_cases"] == []
+  assert initialized_status["prospectively_validated_active_cases"] == [
+    "cp-sem-066", "fp-sem-061",
+  ]
 
 
 @pytest.mark.parametrize("case", CASES, ids=lambda case: case["case_id"])
