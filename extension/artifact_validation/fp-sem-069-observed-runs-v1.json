@@ -1,0 +1,87 @@
+{
+  "schema_version": "versioned-observed-evidence-map-v2",
+  "version_label": "fp-sem-069-v1",
+  "status": "inactive",
+  "description": "Inactive digest-pinned fp-sem-069 clean and seeded runs prepared for a separately authorized formal contract-review decision.",
+  "accepted_current_policy_membership": 121,
+  "reviewed_sources": {
+    "original_evidence_package": {
+      "name": "accessgraph-fp-sem-069-evidence-6aa63228",
+      "artifact_inventory_sha256": "fb292db3a8226971c40d7e7f7ae1bfb0abd4c4c827fcd593e0680e7c2df0c372",
+      "package_manifest_sha256": "8c22139972270460a73ff76edd1fac40e8ac0b68fbeaa9febb55985362e9eb8f",
+      "package_tree_sha256": "32e2f2f90ff2bacb6d57723011c5ce07f83aa8db31a8afb701c7d3df1ed0ed8f"
+    },
+    "provenance_supplement": {
+      "name": "accessgraph-fp-sem-069-provenance-review-6aa63228",
+      "package_manifest_sha256": "ea67803b6f31a6f656964c6480c35afdfb288db548c5c5b72bc9df1f9cd6017f",
+      "package_tree_sha256": "e0bc2d8fa833b0450ec7cb4197df627ac9a20361d4032486c8880feb3909a106",
+      "technical_review_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS"
+    }
+  },
+  "limitations": [
+    "Only the exact packaged raw clean and seeded runs are source-controlled here; sibling, genuine-monthly, clean-after-seeded, offline recovery, and replay evidence remain bound through the external package digests.",
+    "Original transient counterfactual inputs were not retained; deterministic reconstructions do not establish historical byte identity.",
+    "Browser-context UUIDs were not retained.",
+    "The state-local normalized runs contain no transition records."
+  ],
+  "runs": [
+    {
+      "case_id": "fp-sem-069",
+      "application": "finance-portal",
+      "role": "clean",
+      "source_path": "extension/artifact_validation/review-evidence/fp-sem-069/observed-runs-v1/clean",
+      "runtime_path": "versioned-observed-runs/fp-sem-069-v1/fp-sem-069/clean",
+      "file_count": 8,
+      "size_bytes": 402101,
+      "tree_sha256": "c67c85e4e8c8cbc3328110ca1c90fff77a6395279c3f42a3d40cbe8606b10b26",
+      "original_complete_run": {
+        "file_count": 28,
+        "size_bytes": 427360,
+        "tree_sha256": "a2d1a6044120c41bdd253212d4a9a25f4b3bb6774697f33a3444eb409ce1b5f5"
+      },
+      "capture_baseline": {
+        "commit": "6aa63228805f925e998cc335f33858dbe756d381",
+        "tree": "d425a4bdb252d539afbc8546b72b142bd9b98391"
+      },
+      "frozen_source": {
+        "root": "extension/apps/finance-portal",
+        "file_count": 23,
+        "sha256": "118051b323e2959aa42f0e5cc1b1f0aa54be74534f2e728b617801f6d2c2fbb2"
+      },
+      "profile": "finance-portal-clean",
+      "route": "/accounts",
+      "canonical_state": "FP-S001",
+      "focused_state": "accounts-yearly-view",
+      "transition": null
+    },
+    {
+      "case_id": "fp-sem-069",
+      "application": "finance-portal",
+      "role": "seeded",
+      "source_path": "extension/artifact_validation/review-evidence/fp-sem-069/observed-runs-v1/seeded",
+      "runtime_path": "versioned-observed-runs/fp-sem-069-v1/fp-sem-069/seeded",
+      "file_count": 8,
+      "size_bytes": 402124,
+      "tree_sha256": "111cf570af7916ea7b60d28e4770aed17843d62b78e239e477d3fcd6fd5822db",
+      "original_complete_run": {
+        "file_count": 55,
+        "size_bytes": 487332,
+        "tree_sha256": "9207a59219179a8f2b0cfcffcf7776141316e5ca4df2364ea084c587df29b80e"
+      },
+      "capture_baseline": {
+        "commit": "6aa63228805f925e998cc335f33858dbe756d381",
+        "tree": "d425a4bdb252d539afbc8546b72b142bd9b98391"
+      },
+      "frozen_source": {
+        "root": "extension/apps/finance-portal",
+        "file_count": 23,
+        "sha256": "118051b323e2959aa42f0e5cc1b1f0aa54be74534f2e728b617801f6d2c2fbb2"
+      },
+      "profile": "finance-portal-fp-sem-069",
+      "route": "/accounts",
+      "canonical_state": "FP-S001",
+      "focused_state": "accounts-yearly-view",
+      "transition": null
+    }
+  ]
+}

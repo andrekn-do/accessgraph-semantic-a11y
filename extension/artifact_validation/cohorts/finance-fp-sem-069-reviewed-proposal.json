@@ -1,0 +1,5 @@
+{
+  "schema_version": "artifact-isolation-cohort-v1",
+  "description": "Inactive one-case formal-review proposal for Finance Portal fp-sem-069.",
+  "case_ids": ["fp-sem-069"]
+}

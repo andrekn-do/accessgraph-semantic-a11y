@@ -1,0 +1,140 @@
+{
+  "schema_version": "artifact-contract-review-proposal-v1",
+  "target_review_schema": "artifact-contract-review-v1",
+  "record_status": "pending-formal-decision",
+  "affirmative_formal_review_decision_recorded": false,
+  "active_policy_acceptance_performed": false,
+  "case_id": "fp-sem-069",
+  "taxonomy": "image-alt-not-descriptive",
+  "application": "finance-portal",
+  "cohort": "finance-fp-sem-069",
+  "proposed_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+  "repository": {
+    "branch": "main",
+    "commit": "6aa63228805f925e998cc335f33858dbe756d381",
+    "tree": "d425a4bdb252d539afbc8546b72b142bd9b98391"
+  },
+  "frozen_application_source": {
+    "root": "extension/apps/finance-portal",
+    "file_count": 23,
+    "sha256": "118051b323e2959aa42f0e5cc1b1f0aa54be74534f2e728b617801f6d2c2fbb2"
+  },
+  "contract": {
+    "review_pending_path": "extension/artifact_validation/contracts/finance-review-pending/fp-sem-069.json",
+    "proposed_reviewed_path": "extension/artifact_validation/contracts/finance-fp-sem-069-reviewed/fp-sem-069.json",
+    "sha256": "8309856d1804df452e8a4b72551a0d83b21ae8591c594ecd00b645a473234c06",
+    "byte_identical_copy_required": true,
+    "current_status": "review-pending",
+    "proposed_copy_active": false
+  },
+  "proposed_inactive_inputs": {
+    "manifest": "extension/artifact_validation/finance-fp-sem-069-reviewed-proposal-manifest.json",
+    "cohort": "extension/artifact_validation/cohorts/finance-fp-sem-069-reviewed-proposal.json",
+    "observed_evidence_mapping": "extension/artifact_validation/fp-sem-069-observed-runs-v1.json"
+  },
+  "original_evidence_package": {
+    "name": "accessgraph-fp-sem-069-evidence-6aa63228",
+    "file_count": 169,
+    "artifact_inventory_sha256": "fb292db3a8226971c40d7e7f7ae1bfb0abd4c4c827fcd593e0680e7c2df0c372",
+    "package_manifest_sha256": "8c22139972270460a73ff76edd1fac40e8ac0b68fbeaa9febb55985362e9eb8f",
+    "package_tree_sha256": "32e2f2f90ff2bacb6d57723011c5ce07f83aa8db31a8afb701c7d3df1ed0ed8f"
+  },
+  "provenance_supplement": {
+    "name": "accessgraph-fp-sem-069-provenance-review-6aa63228",
+    "file_count": 55,
+    "payload_manifest_sha256": "1a268688420db2af34e4584ce607a4f3bcc4df709e69379cfeb5b6b671405e15",
+    "package_manifest_sha256": "ea67803b6f31a6f656964c6480c35afdfb288db548c5c5b72bc9df1f9cd6017f",
+    "package_tree_sha256": "e0bc2d8fa833b0450ec7cb4197df627ac9a20361d4032486c8880feb3909a106",
+    "acceptance_proposal_sha256": "51e01af08c8a45d91a8efccb1877f4aa56eda9ed114ab390f13a9105d4a889d9"
+  },
+  "observed_runs": {
+    "clean": {
+      "profile": "finance-portal-clean",
+      "source_path": "extension/artifact_validation/review-evidence/fp-sem-069/observed-runs-v1/clean",
+      "runtime_path": "versioned-observed-runs/fp-sem-069-v1/fp-sem-069/clean",
+      "packaged_raw_file_count": 8,
+      "packaged_raw_size_bytes": 402101,
+      "packaged_raw_tree_sha256": "c67c85e4e8c8cbc3328110ca1c90fff77a6395279c3f42a3d40cbe8606b10b26",
+      "original_complete_run_file_count": 28,
+      "original_complete_run_size_bytes": 427360,
+      "original_complete_run_tree_sha256": "a2d1a6044120c41bdd253212d4a9a25f4b3bb6774697f33a3444eb409ce1b5f5"
+    },
+    "seeded": {
+      "profile": "finance-portal-fp-sem-069",
+      "source_path": "extension/artifact_validation/review-evidence/fp-sem-069/observed-runs-v1/seeded",
+      "runtime_path": "versioned-observed-runs/fp-sem-069-v1/fp-sem-069/seeded",
+      "packaged_raw_file_count": 8,
+      "packaged_raw_size_bytes": 402124,
+      "packaged_raw_tree_sha256": "111cf570af7916ea7b60d28e4770aed17843d62b78e239e477d3fcd6fd5822db",
+      "original_complete_run_file_count": 55,
+      "original_complete_run_size_bytes": 487332,
+      "original_complete_run_tree_sha256": "9207a59219179a8f2b0cfcffcf7776141316e5ca4df2364ea084c587df29b80e"
+    }
+  },
+  "scenario": {
+    "route": "/accounts",
+    "interaction": "FP-S001",
+    "focused_state": "accounts-yearly-view",
+    "clean_profile": "finance-portal-clean",
+    "seeded_profile": "finance-portal-fp-sem-069",
+    "clean_alt": "Spending by category this year; Groceries is the largest share at 35 percent.",
+    "seeded_alt": "Spending by category this month; Groceries is the largest share at 35 percent.",
+    "seeded_candidate_id": "cand_fe5ce6bd2e91",
+    "seeded_element_id": "e_55d1dd61",
+    "transition": null,
+    "graph_context_needed": "not_required"
+  },
+  "technical_evidence_review": {
+    "status": "completed",
+    "verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+    "critical_findings": 0,
+    "major_findings": 0,
+    "new_minor_findings": 1,
+    "inherited_minor_limitations": 2,
+    "scope": "Independent provenance, replay, contract-boundary, and acceptance-proposal review only.",
+    "does_not_constitute_formal_contract_approval": true
+  },
+  "evidence_results": {
+    "clean_recovery": "0/1",
+    "seeded_recovery": "1/1",
+    "seeded_matched_candidates": 1,
+    "sibling_profile_recovery": "0/1",
+    "genuine_monthly_recovery": "0/1",
+    "counterfactual_count": 9,
+    "counterfactual_outcomes": "9/9 rejected at 0/1",
+    "screenshots_byte_identical": true,
+    "screenshot_sha256": "0e12ee078346bc4e00ff51b346ad11f8af8685c77c447aec9482802d43489ad9",
+    "dom_isolation": "Only the spending-chart-image alt attribute differs.",
+    "accessibility_isolation": "Only the corresponding AX image name differs.",
+    "llm_judgment_performed": false
+  },
+  "limitations": [
+    "Original transient counterfactual input bytes were not retained.",
+    "Reconstructed counterfactual inputs are deterministic equivalents from pinned source, not authenticated historical inputs.",
+    "The original mixed-shell replay transcript remains historically unresolved.",
+    "The replacement PowerShell procedure was independently replayed successfully for all nine counterfactuals.",
+    "Direct .ps1 execution was blocked by the review host execution policy; a process-local PowerShell -ExecutionPolicy Bypass invocation succeeded without changing persistent policy.",
+    "Browser-context UUIDs were not retained; pinned acquisition code establishes independent context creation and closure.",
+    "The focused normalizer records one post-interaction state with empty transitions; this is acceptable only because transition is null and graph context is not required."
+  ],
+  "policy_boundary": {
+    "accepted_unique_cases": 121,
+    "recorded_validation": {
+      "PASS": 119,
+      "FAIL": 0,
+      "INSUFFICIENT_EVIDENCE": 2
+    },
+    "fp_sem_069_included": false,
+    "active_manifest_change_authorized": false,
+    "status_change_authorized": false,
+    "initialized_reference_approval_required": false
+  },
+  "formal_contract_review": {
+    "status": "pending-separate-authorization-and-decision",
+    "decision": null,
+    "decision_timestamp": null,
+    "reviewer_identity": null,
+    "signature": null,
+    "required_next_action": "Independently review this inactive checkpoint, then obtain separate explicit authorization before recording any affirmative artifact-contract review decision."
+  }
+}

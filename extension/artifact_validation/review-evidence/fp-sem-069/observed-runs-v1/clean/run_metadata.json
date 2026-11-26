@@ -1,0 +1,25 @@
+{
+  "schema_version": "1",
+  "generated_at_utc": "2026-11-26T15:45:16.128717+00:00",
+  "run_id": "clean",
+  "run_dir": "C:\\Users\\ADMIN\\AppData\\Local\\Temp\\ag-fp069-pytest-6aa63228-run2\\test_fp_sem_069_only_seeded_ye0\\fp-sem-069\\clean",
+  "generator": "focused_scripted_state_normalizer",
+  "acquisition_method": "focused_scripted",
+  "app_name": "finance-portal",
+  "benchmark_name": "finance-portal-accounts-yearly-view-finance-portal-clean",
+  "source_script": "extension/tests/finance_portal",
+  "source_assertion_run_dir": null,
+  "ordinary_crawler_policy_changed": false,
+  "semantic_judgments_included": false,
+  "state_count": 1,
+  "transition_count": 0,
+  "states": [
+    {
+      "state_id": "state_0000",
+      "benchmark_state_id": "FP-S001",
+      "focused_state_name": "accounts-yearly-view",
+      "route": "/accounts",
+      "parent_state_id": null
+    }
+  ]
+}
