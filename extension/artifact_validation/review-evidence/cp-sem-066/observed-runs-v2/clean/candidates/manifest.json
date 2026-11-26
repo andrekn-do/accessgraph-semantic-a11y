@@ -1,0 +1,70 @@
+{
+  "schema_version": "1",
+  "run_dir": "D:\\Thesis\\checkpoint-reviews\\accessgraph-v2-observed-runs-d6eddb82\\captures\\course\\clean",
+  "generated_at_utc": "2026-11-25T21:16:46.403506+00:00",
+  "generator": {
+    "name": "offline_semantic_candidate_builder",
+    "version": "1"
+  },
+  "taxonomy_scope": {
+    "included_categories": [
+      "semantic"
+    ],
+    "excluded_categories": [
+      "syntax",
+      "layout"
+    ],
+    "candidate_types": [
+      "image-alt-not-descriptive",
+      "video-captions-inaccurate",
+      "lang-mismatch",
+      "language-of-parts-mismatch",
+      "link-text-mismatch",
+      "button-label-mismatch",
+      "form-label-mismatch",
+      "widget-label-purpose-mismatch",
+      "heading-not-descriptive",
+      "landmark-purpose-mismatch",
+      "page-title-not-descriptive",
+      "autocomplete-purpose-mismatch",
+      "aria-state-mismatch",
+      "table-header-association-mismatch",
+      "error-message-mismatch"
+    ]
+  },
+  "inputs": {
+    "graph": "graph.json",
+    "transitions": "transitions.json",
+    "states_seen": 2,
+    "accessibility_context_seen": 2
+  },
+  "outputs": {
+    "all_candidates": "candidates.jsonl",
+    "by_type_dir": "by_type"
+  },
+  "counts": {
+    "total_candidates": 3,
+    "by_type": {
+      "image-alt-not-descriptive": 0,
+      "video-captions-inaccurate": 0,
+      "lang-mismatch": 0,
+      "language-of-parts-mismatch": 0,
+      "link-text-mismatch": 0,
+      "button-label-mismatch": 3,
+      "form-label-mismatch": 0,
+      "widget-label-purpose-mismatch": 0,
+      "heading-not-descriptive": 0,
+      "landmark-purpose-mismatch": 0,
+      "page-title-not-descriptive": 0,
+      "autocomplete-purpose-mismatch": 0,
+      "aria-state-mismatch": 0,
+      "table-header-association-mismatch": 0,
+      "error-message-mismatch": 0
+    }
+  },
+  "skipped": {
+    "missing_accessibility_context": 0,
+    "unsupported_schema_version": 0,
+    "no_available_evidence": 0
+  }
+}

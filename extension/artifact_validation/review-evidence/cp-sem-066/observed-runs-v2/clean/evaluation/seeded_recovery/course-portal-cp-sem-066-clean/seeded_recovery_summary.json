@@ -1,0 +1,132 @@
+{
+  "app": "course-portal",
+  "config_id": "course-portal-cp-sem-066",
+  "counts": {
+    "candidate_recovered": 0,
+    "confirmation_scored": 0,
+    "evidence_found": 1,
+    "expectation_invalid": 0,
+    "expected_seeds": 1,
+    "matched_candidates": 0,
+    "recovered_seeds": 0,
+    "report_scored": 0,
+    "state_acquired": 1
+  },
+  "generated_at_utc": "2026-11-25T21:16:46.412511Z",
+  "inputs": {
+    "candidates": "D:/Thesis/checkpoint-reviews/accessgraph-v2-observed-runs-d6eddb82/captures/course/clean/candidates/candidates.jsonl",
+    "registry": "D:/agv2o/extension/registry/course-portal/benchmark-case-registry.json",
+    "run_dir": "D:/Thesis/checkpoint-reviews/accessgraph-v2-observed-runs-d6eddb82/captures/course/clean"
+  },
+  "notes": [
+    "Candidate-level recovery is counted per seed, not per matched state or candidate.",
+    "Confirmation, report, static-baseline, graph-ablation, and baseline-negative scoring are not included in this MVP.",
+    "This private evaluation output may contain seed IDs and expected labels; do not copy it into crawler artifacts, candidates, review packets, confirmations, or reports."
+  ],
+  "outputs": {
+    "manifest": "manifest.json",
+    "output_dir": "D:/Thesis/checkpoint-reviews/accessgraph-v2-observed-runs-d6eddb82/captures/course/clean/evaluation/seeded_recovery/course-portal-cp-sem-066-clean",
+    "summary_json": "seeded_recovery_summary.json",
+    "summary_markdown": "seeded_recovery_summary.md"
+  },
+  "rates": {
+    "candidate_recovery_rate": 0.0,
+    "confirmation_recovery_rate": null,
+    "report_recovery_rate": null
+  },
+  "results": [
+    {
+      "candidate_status": "candidate_missing",
+      "candidate_type": "button-label-mismatch",
+      "confirmation_status": "not_scored",
+      "evidence_status": "evidence_found",
+      "matched_candidates": [],
+      "matched_evidence": [
+        {
+          "accessible_name": "Save and continue",
+          "alt": null,
+          "ancestor_lang": null,
+          "aria_checked": null,
+          "aria_controls": null,
+          "aria_describedby": null,
+          "aria_expanded": null,
+          "aria_label": null,
+          "aria_labelledby": null,
+          "aria_pressed": null,
+          "aria_selected": null,
+          "autocomplete": null,
+          "benchmark_state_id": "CP-S010",
+          "bucket": "buttons",
+          "caption": null,
+          "checked": null,
+          "computed_style": {
+            "background_color": "rgb(240, 240, 240)",
+            "color": "rgb(0, 0, 0)",
+            "display": "inline-block",
+            "font_size": "16px",
+            "font_weight": "400",
+            "visibility": "visible"
+          },
+          "cue_attributes": null,
+          "data_cell_count": null,
+          "document_lang": null,
+          "dom_order_index": null,
+          "effective_lang": null,
+          "element_id": "e_acc74845",
+          "has_inline_color": null,
+          "header_count": null,
+          "href": null,
+          "html_lang": null,
+          "id": "",
+          "inline_style": null,
+          "language_text": null,
+          "level": null,
+          "local_lang": null,
+          "name": "",
+          "parent_computed_style": null,
+          "role": null,
+          "root_lang": null,
+          "route": "/enroll",
+          "selected": null,
+          "selector": "button:nth-of-type(1)",
+          "src": null,
+          "state_id": "state_0000",
+          "tabindex": null,
+          "tabindex_value": null,
+          "tag": "button",
+          "target": null,
+          "text": "Save and continue",
+          "title": null,
+          "type": "submit",
+          "url": null
+        }
+      ],
+      "matched_states": [
+        {
+          "benchmark_state_id": "CP-S010",
+          "focused_state_name": "source",
+          "route": "/enroll",
+          "state_id": "state_0000",
+          "title": "Enroll | Halden Academy",
+          "url": "http://127.0.0.1:65452/enroll"
+        },
+        {
+          "benchmark_state_id": "CP-S010",
+          "focused_state_name": "result",
+          "route": "/enroll",
+          "state_id": "state_0001",
+          "title": "Enroll | Halden Academy",
+          "url": "http://127.0.0.1:65452/enroll"
+        }
+      ],
+      "report_status": "not_scored",
+      "seed_id": "cp-sem-066",
+      "state_status": "state_acquired",
+      "status": "candidate_missing",
+      "warnings": []
+    }
+  ],
+  "schema_version": "1",
+  "score_run_id": "course-portal-cp-sem-066-clean",
+  "seed_count": 1
+}

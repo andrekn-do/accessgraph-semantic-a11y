@@ -328,6 +328,38 @@ The historical three-case aggregate remains recorded in
 117 PASS / 4 insufficient aggregate and all four active transformed-reference
 results.
 
+## Inactive versioned observed runs
+
+The source-controlled `observed-runs-v2` trees for `cp-sem-066`, `fp-sem-061`,
+and `fp-sem-044` preserve six independently reviewed clean and seeded runs.
+`versioned-observed-runs-v2.json` pins every source path, disposable
+artifact-root destination, file count, byte count, and complete tree digest.
+The first four runs bind the reviewed frozen-source capture package; the
+`fp-sem-044` pair binds its committed corrected-contract activation record.
+
+Materialize these runs only into a new disposable artifact root:
+
+```powershell
+New-Item -ItemType Directory .validation-artifacts\prospective-v2 | Out-Null
+python -m extension.tools.materialize_observed_evidence `
+  --artifact-root .validation-artifacts\prospective-v2
+```
+
+The materializer verifies source and destination identities, rejects absolute
+or escaping paths and reparse-point traversal, never replaces mismatching
+evidence, and treats an identical destination as an idempotent success. The
+inactive `pilot-manifest-v2.json`, `batch-c-group-4-manifest-v2.json`, and
+`batch-c-group-5-manifest-v2.json` select those disposable paths. They are not
+listed by `current-policy-validation-plan.json`; historical manifests and
+observed runs remain unchanged.
+
+These trees support prospective verification only. They do not activate the
+frozen-source v2 references, alter the accepted 121-case cohort, or constitute
+an activation result. The mapping records the capture-package limitations,
+including the unarchived inline capture driver, reconstructed pytest command,
+junctioned dependencies, incomplete historical environment, and the dirty
+historical baseline associated with the authenticated `fp-sem-044` run.
+
 ## Initialized clean reference
 
 `fp-sem-061` uses the exact clean-profile references under

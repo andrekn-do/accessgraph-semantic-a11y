@@ -1,0 +1,32 @@
+{
+  "schema_version": "1",
+  "generated_at_utc": "2026-11-25T21:17:26.302074+00:00",
+  "run_id": "seeded",
+  "run_dir": "D:\\Thesis\\checkpoint-reviews\\accessgraph-v2-observed-runs-d6eddb82\\captures\\finance\\seeded",
+  "generator": "focused_scripted_state_normalizer",
+  "acquisition_method": "focused_scripted",
+  "app_name": "finance-portal",
+  "benchmark_name": "finance-portal-statements-finance-portal-fp-sem-061",
+  "source_script": "extension/tests/finance_portal",
+  "source_assertion_run_dir": null,
+  "ordinary_crawler_policy_changed": false,
+  "semantic_judgments_included": false,
+  "state_count": 2,
+  "transition_count": 1,
+  "states": [
+    {
+      "state_id": "state_0000",
+      "benchmark_state_id": "FP-S006",
+      "focused_state_name": "statements",
+      "route": "/statements",
+      "parent_state_id": null
+    },
+    {
+      "state_id": "state_0001",
+      "benchmark_state_id": "FP-S006",
+      "focused_state_name": "statements-destination",
+      "route": "/statements",
+      "parent_state_id": "state_0000"
+    }
+  ]
+}

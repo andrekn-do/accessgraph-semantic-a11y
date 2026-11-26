@@ -23,6 +23,18 @@ records ordinary navigation from Accounts to the initialized Statements route.
 `observed-runs-v1` contains fresh ordinary clean and seeded executions used by
 `mechanical-comparison.json`.
 
+`observed-runs-v2` preserves the later reviewed frozen-source executions used
+for prospective v2 verification. Its clean and seeded tree SHA-256 identities
+are `3faeb61da0ca21798f06429fcd26de3c2d2ec59e9a1e69cf31d7f6cc2ae7694b`
+and `1a659fb723ddc3dbaf0bab2efcb85a6a663aba1967da13b81cd9777e36336fa8`.
+They bind frozen Finance source digest
+`118051b323e2959aa42f0e5cc1b1f0aa54be74534f2e728b617801f6d2c2fbb2`
+through `versioned-observed-runs-v2.json`. Materialize them into a disposable
+artifact root with `python -m extension.tools.materialize_observed_evidence
+--artifact-root <path>`. The corresponding Batch C Group 5 v2 manifest remains
+inactive and the historical v1 evidence remains authoritative for active
+policy.
+
 Reproduce the two clean references from the repository root:
 
 ```powershell

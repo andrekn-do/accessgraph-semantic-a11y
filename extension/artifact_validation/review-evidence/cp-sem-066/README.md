@@ -24,6 +24,18 @@ navigation from Catalogue to Enroll followed by normal bounded field-entry
 actions. `observed-runs-v1` contains fresh ordinary clean and seeded Save
 interactions used by `mechanical-comparison.json`.
 
+`observed-runs-v2` preserves the later reviewed frozen-source executions used
+for prospective v2 verification. Its clean and seeded tree SHA-256 identities
+are `be961314ae71e046c1e91551ae88cabd48b60444f480d39317661293dd9d25d7`
+and `c11989a0e7dbca1f206e86238d90098fbe84a2a9abac32ed99b9af9f9dc6b7fd`.
+They bind frozen Course source digest
+`cef10c92ffc3a28c1166c1ee7afb2b767ed9fcb2a68a50c3268b0515a3a59559`
+through `versioned-observed-runs-v2.json`. Materialize them into a disposable
+artifact root with `python -m extension.tools.materialize_observed_evidence
+--artifact-root <path>`. The corresponding Batch C Group 4 v2 manifest remains
+inactive and the historical v1 evidence remains authoritative for active
+policy.
+
 Reproduce the two clean references from the repository root:
 
 ```powershell

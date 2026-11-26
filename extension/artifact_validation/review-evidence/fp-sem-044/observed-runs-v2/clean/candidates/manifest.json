@@ -1,0 +1,70 @@
+{
+  "schema_version": "1",
+  "run_dir": "D:\\Thesis\\accessgraph-semantic-a11y\\.validation-artifacts\\fp-sem-044-activation-pytest\\test_fp_sem_044_only_seeded_am0\\clean",
+  "generated_at_utc": "2026-11-19T09:29:29.348575+00:00",
+  "generator": {
+    "name": "offline_semantic_candidate_builder",
+    "version": "1"
+  },
+  "taxonomy_scope": {
+    "included_categories": [
+      "semantic"
+    ],
+    "excluded_categories": [
+      "syntax",
+      "layout"
+    ],
+    "candidate_types": [
+      "image-alt-not-descriptive",
+      "video-captions-inaccurate",
+      "lang-mismatch",
+      "language-of-parts-mismatch",
+      "link-text-mismatch",
+      "button-label-mismatch",
+      "form-label-mismatch",
+      "widget-label-purpose-mismatch",
+      "heading-not-descriptive",
+      "landmark-purpose-mismatch",
+      "page-title-not-descriptive",
+      "autocomplete-purpose-mismatch",
+      "aria-state-mismatch",
+      "table-header-association-mismatch",
+      "error-message-mismatch"
+    ]
+  },
+  "inputs": {
+    "graph": "graph.json",
+    "transitions": "transitions.json",
+    "states_seen": 1,
+    "accessibility_context_seen": 1
+  },
+  "outputs": {
+    "all_candidates": "candidates.jsonl",
+    "by_type_dir": "by_type"
+  },
+  "counts": {
+    "total_candidates": 3,
+    "by_type": {
+      "image-alt-not-descriptive": 0,
+      "video-captions-inaccurate": 0,
+      "lang-mismatch": 0,
+      "language-of-parts-mismatch": 0,
+      "link-text-mismatch": 0,
+      "button-label-mismatch": 0,
+      "form-label-mismatch": 0,
+      "widget-label-purpose-mismatch": 0,
+      "heading-not-descriptive": 0,
+      "landmark-purpose-mismatch": 0,
+      "page-title-not-descriptive": 0,
+      "autocomplete-purpose-mismatch": 3,
+      "aria-state-mismatch": 0,
+      "table-header-association-mismatch": 0,
+      "error-message-mismatch": 0
+    }
+  },
+  "skipped": {
+    "missing_accessibility_context": 0,
+    "unsupported_schema_version": 0,
+    "no_available_evidence": 0
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "config_id": "finance-portal-fp-sem-044",
+  "counts": {
+    "candidate_recovered": 0,
+    "confirmation_scored": 0,
+    "evidence_found": 0,
+    "expectation_invalid": 0,
+    "expected_seeds": 1,
+    "matched_candidates": 0,
+    "recovered_seeds": 0,
+    "report_scored": 0,
+    "state_acquired": 1
+  },
+  "generated_at_utc": "2026-11-19T09:29:29.454343Z",
+  "generator": {
+    "name": "seeded_experiment_scorer",
+    "version": "1"
+  },
+  "inputs": {
+    "candidates": "D:/Thesis/accessgraph-semantic-a11y/.validation-artifacts/fp-sem-044-activation-pytest/test_fp_sem_044_only_seeded_am0/seeded/candidates/candidates.jsonl",
+    "registry": "D:/Thesis/accessgraph-semantic-a11y/.validation-artifacts/fp-sem-044-activation-pytest/test_fp_sem_044_only_seeded_am0/registry-currency-select/benchmark-case-registry.json",
+    "states_dir": "D:/Thesis/accessgraph-semantic-a11y/.validation-artifacts/fp-sem-044-activation-pytest/test_fp_sem_044_only_seeded_am0/seeded/states"
+  },
+  "invocation": {
+    "argv": [],
+    "cwd": "D:\\Thesis\\accessgraph-semantic-a11y",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "python_version": "3.11.7 | packaged by Anaconda, Inc. | (main, Dec 15 2023, 18:05:47) [MSC v.1916 64 bit (AMD64)]"
+  },
+  "output_dir": "D:/Thesis/accessgraph-semantic-a11y/.validation-artifacts/fp-sem-044-activation-pytest/test_fp_sem_044_only_seeded_am0/seeded/evaluation/seeded_recovery/fp-sem-044-currency-select",
+  "outputs": {
+    "manifest": "manifest.json",
+    "summary_json": "seeded_recovery_summary.json",
+    "summary_markdown": "seeded_recovery_summary.md"
+  },
+  "run_dir": "D:/Thesis/accessgraph-semantic-a11y/.validation-artifacts/fp-sem-044-activation-pytest/test_fp_sem_044_only_seeded_am0/seeded",
+  "schema_version": "1",
+  "score_run_id": "fp-sem-044-currency-select"
+}

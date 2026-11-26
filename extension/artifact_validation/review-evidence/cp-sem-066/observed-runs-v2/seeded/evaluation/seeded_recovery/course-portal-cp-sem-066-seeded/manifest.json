@@ -1,0 +1,39 @@
+{
+  "config_id": "course-portal-cp-sem-066",
+  "counts": {
+    "candidate_recovered": 1,
+    "confirmation_scored": 0,
+    "evidence_found": 1,
+    "expectation_invalid": 0,
+    "expected_seeds": 1,
+    "matched_candidates": 1,
+    "recovered_seeds": 1,
+    "report_scored": 0,
+    "state_acquired": 1
+  },
+  "generated_at_utc": "2026-11-25T21:16:47.581749Z",
+  "generator": {
+    "name": "seeded_experiment_scorer",
+    "version": "1"
+  },
+  "inputs": {
+    "candidates": "D:/Thesis/checkpoint-reviews/accessgraph-v2-observed-runs-d6eddb82/captures/course/seeded/candidates/candidates.jsonl",
+    "registry": "D:/agv2o/extension/registry/course-portal/benchmark-case-registry.json",
+    "states_dir": "D:/Thesis/checkpoint-reviews/accessgraph-v2-observed-runs-d6eddb82/captures/course/seeded/states"
+  },
+  "invocation": {
+    "argv": [],
+    "cwd": "D:\\agv2o",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python_version": "3.12.3 (tags/v3.12.3:f6650f9, Apr  9 2024, 14:05:25) [MSC v.1938 64 bit (AMD64)]"
+  },
+  "output_dir": "D:/Thesis/checkpoint-reviews/accessgraph-v2-observed-runs-d6eddb82/captures/course/seeded/evaluation/seeded_recovery/course-portal-cp-sem-066-seeded",
+  "outputs": {
+    "manifest": "manifest.json",
+    "summary_json": "seeded_recovery_summary.json",
+    "summary_markdown": "seeded_recovery_summary.md"
+  },
+  "run_dir": "D:/Thesis/checkpoint-reviews/accessgraph-v2-observed-runs-d6eddb82/captures/course/seeded",
+  "schema_version": "1",
+  "score_run_id": "course-portal-cp-sem-066-seeded"
+}

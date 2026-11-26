@@ -1,0 +1,203 @@
+{
+  "schema_version": "versioned-observed-evidence-map-v2",
+  "version_label": "v2",
+  "status": "inactive",
+  "description": "Digest-pinned observed runs prepared for a future separately authorized current-policy migration.",
+  "accepted_current_policy_membership": 121,
+  "reviewed_sources": {
+    "course_finance_capture_package": {
+      "name": "accessgraph-v2-observed-runs-d6eddb82",
+      "package_manifest_sha256": "95814838e26e593b03b7597c3891af7955a4d8d625c23289e0118a6a6a98aa10",
+      "capture_commit": "d6eddb8275f20e1160bb717d95d6736daca9e36a",
+      "capture_tree": "1c2a8495721e8c575be58a65c99093b57ae536cc",
+      "independent_review_verdict": "READY_WITH_LIMITATIONS",
+      "classification": "newly-captured-reviewed-not-active"
+    },
+    "fp_sem_044_activation": {
+      "record": "extension/artifact_validation/fp-sem-044-contract-revision-activation-results.json",
+      "record_sha256": "52714de662767f56cb811d64a6498fbaa890f16db27ef6fbac04f2f245831787",
+      "verdict": "PASS",
+      "classification": "authenticated-corrected-activation-evidence"
+    }
+  },
+  "limitations": [
+    "The full inline capture-driver source for the Course and Finance package was not archived.",
+    "The original exact pytest command is reconstructed from the package test inventory rather than preserved as one literal argv record.",
+    "The Course seeded profile identity is established by package provenance rather than its generic run_metadata benchmark name.",
+    "Capture dependencies used junctions to the live repository node_modules instead of a fresh isolated installation.",
+    "Historical browser and dependency environments are not completely reconstructable.",
+    "Seeded Course and Finance destination DOM bytes differ from their references only by attribute order; the production structural comparison passes.",
+    "The fp-sem-044 capture baseline had uncommitted development changes; its exact run trees are authenticated by the committed activation record rather than by a clean source commit.",
+    "The captured Course and Finance recovery configurations do not establish a complete sibling-profile matrix."
+  ],
+  "runs": [
+    {
+      "case_id": "cp-sem-066",
+      "application": "course-portal",
+      "role": "clean",
+      "source_path": "extension/artifact_validation/review-evidence/cp-sem-066/observed-runs-v2/clean",
+      "runtime_path": "versioned-observed-runs/v2/cp-sem-066/clean",
+      "file_count": 33,
+      "size_bytes": 532261,
+      "tree_sha256": "be961314ae71e046c1e91551ae88cabd48b60444f480d39317661293dd9d25d7",
+      "capture_baseline": {
+        "commit": "d6eddb8275f20e1160bb717d95d6736daca9e36a",
+        "tree": "1c2a8495721e8c575be58a65c99093b57ae536cc"
+      },
+      "frozen_source": {
+        "root": "extension/apps/course-portal",
+        "file_count": 27,
+        "sha256": "cef10c92ffc3a28c1166c1ee7afb2b767ed9fcb2a68a50c3268b0515a3a59559"
+      },
+      "profile": "course-portal-clean",
+      "mutation_effect": null,
+      "route": "/enroll",
+      "canonical_state": "CP-S010",
+      "transition": "enroll-submit",
+      "provenance_record_sha256": "6f9aa4f1e6a207bd73bd0f8ed7f2aefb1b0d04b5bbe92569c40690c10fc611dc",
+      "review_verdict": "PASS"
+    },
+    {
+      "case_id": "cp-sem-066",
+      "application": "course-portal",
+      "role": "seeded",
+      "source_path": "extension/artifact_validation/review-evidence/cp-sem-066/observed-runs-v2/seeded",
+      "runtime_path": "versioned-observed-runs/v2/cp-sem-066/seeded",
+      "file_count": 33,
+      "size_bytes": 627047,
+      "tree_sha256": "c11989a0e7dbca1f206e86238d90098fbe84a2a9abac32ed99b9af9f9dc6b7fd",
+      "capture_baseline": {
+        "commit": "d6eddb8275f20e1160bb717d95d6736daca9e36a",
+        "tree": "1c2a8495721e8c575be58a65c99093b57ae536cc"
+      },
+      "frozen_source": {
+        "root": "extension/apps/course-portal",
+        "file_count": 27,
+        "sha256": "cef10c92ffc3a28c1166c1ee7afb2b767ed9fcb2a68a50c3268b0515a3a59559"
+      },
+      "profile": "course-portal-cp-sem-066",
+      "mutation_effect": {
+        "subject_id": "course.enroll.saveAndContinue",
+        "property": "advances",
+        "value": false
+      },
+      "route": "/enroll",
+      "canonical_state": "CP-S010",
+      "transition": "enroll-submit",
+      "provenance_record_sha256": "511f8473fb1900f891fdb1b9bdd757417323372c37294a3b992c1500aea0de6f",
+      "review_verdict": "PASS"
+    },
+    {
+      "case_id": "fp-sem-061",
+      "application": "finance-portal",
+      "role": "clean",
+      "source_path": "extension/artifact_validation/review-evidence/fp-sem-061/observed-runs-v2/clean",
+      "runtime_path": "versioned-observed-runs/v2/fp-sem-061/clean",
+      "file_count": 33,
+      "size_bytes": 771370,
+      "tree_sha256": "3faeb61da0ca21798f06429fcd26de3c2d2ec59e9a1e69cf31d7f6cc2ae7694b",
+      "capture_baseline": {
+        "commit": "d6eddb8275f20e1160bb717d95d6736daca9e36a",
+        "tree": "1c2a8495721e8c575be58a65c99093b57ae536cc"
+      },
+      "frozen_source": {
+        "root": "extension/apps/finance-portal",
+        "file_count": 23,
+        "sha256": "118051b323e2959aa42f0e5cc1b1f0aa54be74534f2e728b617801f6d2c2fbb2"
+      },
+      "profile": "finance-portal-clean",
+      "mutation_effect": null,
+      "route": "/statements",
+      "canonical_state": "FP-S006",
+      "transition": "show-more-statements",
+      "provenance_record_sha256": "9ddaa9a2c373bb533a10f48de89bdcf22b85464450a8a4e6a7da91d347e0aa71",
+      "review_verdict": "PASS"
+    },
+    {
+      "case_id": "fp-sem-061",
+      "application": "finance-portal",
+      "role": "seeded",
+      "source_path": "extension/artifact_validation/review-evidence/fp-sem-061/observed-runs-v2/seeded",
+      "runtime_path": "versioned-observed-runs/v2/fp-sem-061/seeded",
+      "file_count": 33,
+      "size_bytes": 737107,
+      "tree_sha256": "1a659fb723ddc3dbaf0bab2efcb85a6a663aba1967da13b81cd9777e36336fa8",
+      "capture_baseline": {
+        "commit": "d6eddb8275f20e1160bb717d95d6736daca9e36a",
+        "tree": "1c2a8495721e8c575be58a65c99093b57ae536cc"
+      },
+      "frozen_source": {
+        "root": "extension/apps/finance-portal",
+        "file_count": 23,
+        "sha256": "118051b323e2959aa42f0e5cc1b1f0aa54be74534f2e728b617801f6d2c2fbb2"
+      },
+      "profile": "finance-portal-fp-sem-061",
+      "mutation_effect": {
+        "subject_id": "finance.statements.showMoreStatements",
+        "property": "loadMode",
+        "value": "replace"
+      },
+      "route": "/statements",
+      "canonical_state": "FP-S006",
+      "transition": "show-more-statements",
+      "provenance_record_sha256": "3160c8bf2f93468274918aa4997d46390b38f107684bb5cda36ebe6cb6378236",
+      "review_verdict": "PASS"
+    },
+    {
+      "case_id": "fp-sem-044",
+      "application": "finance-portal",
+      "role": "clean",
+      "source_path": "extension/artifact_validation/review-evidence/fp-sem-044/observed-runs-v2/clean",
+      "runtime_path": "versioned-observed-runs/v2/fp-sem-044/clean",
+      "file_count": 28,
+      "size_bytes": 367983,
+      "tree_sha256": "cd83fffb04dd4d0e3fc1b342ec09fba135a9e4e80b924b42bc08d24ed01f36ac",
+      "capture_baseline": {
+        "commit": "5dcab4780a44c0d515048a1548892b8f9ba93ccb",
+        "tree": "845089f16ac8b8aa64e25d4900ce4cac7404c724",
+        "status": "reported-repository-baseline-with-uncommitted-development-changes"
+      },
+      "frozen_source": {
+        "status": "not-recorded-for-historical-activation-run",
+        "fingerprint_record": "extension/artifact_validation/review-evidence/fp-sem-044/review-inputs/fp-sem-044-revision-provenance.json"
+      },
+      "profile": "finance-portal-clean",
+      "mutation_effect": null,
+      "route": "/transfer",
+      "canonical_state": "FP-S003",
+      "transition": null,
+      "provenance_record": "extension/artifact_validation/fp-sem-044-contract-revision-activation-results.json",
+      "review_verdict": "PASS"
+    },
+    {
+      "case_id": "fp-sem-044",
+      "application": "finance-portal",
+      "role": "seeded",
+      "source_path": "extension/artifact_validation/review-evidence/fp-sem-044/observed-runs-v2/seeded",
+      "runtime_path": "versioned-observed-runs/v2/fp-sem-044/seeded",
+      "file_count": 31,
+      "size_bytes": 377054,
+      "tree_sha256": "33b05c782b9ed28c267d41f87c8b890df1ac1a4588b617296c9d494448c30d01",
+      "capture_baseline": {
+        "commit": "5dcab4780a44c0d515048a1548892b8f9ba93ccb",
+        "tree": "845089f16ac8b8aa64e25d4900ce4cac7404c724",
+        "status": "reported-repository-baseline-with-uncommitted-development-changes"
+      },
+      "frozen_source": {
+        "status": "not-recorded-for-historical-activation-run",
+        "fingerprint_record": "extension/artifact_validation/review-evidence/fp-sem-044/review-inputs/fp-sem-044-revision-provenance.json"
+      },
+      "profile": "finance-portal-fp-sem-044",
+      "mutation_effect": {
+        "subject_id": "finance.transfer.amount",
+        "property": "autocomplete",
+        "value": "cc-exp-year"
+      },
+      "route": "/transfer",
+      "canonical_state": "FP-S003",
+      "transition": null,
+      "provenance_record": "extension/artifact_validation/fp-sem-044-contract-revision-activation-results.json",
+      "review_verdict": "PASS"
+    }
+  ]
+}
