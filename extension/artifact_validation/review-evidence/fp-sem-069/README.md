@@ -4,7 +4,9 @@ Formal artifact-contract review is complete. The human-authorized authoritative
 record `extension/artifact_validation/finance-fp-sem-069-review.json` records
 `PASS`; the source technical assessment remains
 `PASS_WITH_DOCUMENTED_LIMITATIONS`. The reviewed contract and retained evidence
-remain unchanged. This approval does not add the case to current policy.
+remain unchanged. A later, separately reviewed activation commit added the case
+to the 122-case feature-branch policy, and actual post-activation validation is
+now recorded in `fp-sem-069-artifact-policy-activation-results.json`.
 
 ## Evidence identity
 
@@ -91,6 +93,10 @@ browser acquisition, candidate generation, or LLM judgment.
 The proposal record is preserved byte-for-byte as the immutable pre-decision
 review input. Human authorization for the formal contract decision was supplied
 on 2026-11-26 without a fabricated reviewer identity or cryptographic signature.
-The current policy, status records, graph requirements, and accepted membership
-remain unchanged at 121 cases. Policy activation, prospective 122-case
-validation, and post-activation validation are separate future steps.
+Activation commit `d7f6ed4a3fb6774d03ea87c48bcb44b15dc89069` selects the reviewed contract in
+the 122-case feature-branch policy. Actual validation against that commit
+produced 120 PASS, zero FAIL, and two `INSUFFICIENT_EVIDENCE` outcomes
+(`fp-sem-029` and `fp-sem-063`); `fp-sem-069` is PASS. The historical inactive
+mapping retains its original 121-case boundary metadata, while the active plan
+selects its reviewed manifest. Graph requirements and all 46 reference
+identities remain unchanged.

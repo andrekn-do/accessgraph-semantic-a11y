@@ -710,7 +710,7 @@ def test_frozen_source_v2_references_are_active_without_changing_membership() ->
     "batch-c-group-5-manifest.json",
   }.isdisjoint(plan_data["active_manifests"])
   assert status["status_count_basis"] == (
-    "prospective-fp-sem-069-122-case-validation")
+    "post-activation-fp-sem-069-122-case-validation")
   assert status["status_counts"] == {
     "PASS": 120, "FAIL": 0, "INSUFFICIENT_EVIDENCE": 2, "UNCONTRACTED": 0,
   }

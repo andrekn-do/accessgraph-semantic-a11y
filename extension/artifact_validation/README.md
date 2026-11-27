@@ -11,12 +11,14 @@ recipes, inventory, and digest-pinned permanent reference archives belong here.
 ## Current release status
 
 All 122 active Course and Finance cases have one contract selected through the
-ten manifests in `current-policy-validation-plan.json`. The prospective
-production result is 120 PASS, zero FAIL, and two
-`INSUFFICIENT_EVIDENCE`: `fp-sem-029` and `fp-sem-063`. Artifact isolation is
-separate from deterministic candidate recovery and semantic judgment. The
-`fp-sem-069` result remains prospective until validation is rerun against the
-exact future activation commit; no activation-result record exists yet.
+ten manifests in `current-policy-validation-plan.json`. Actual post-activation
+validation against activation commit
+`d7f6ed4a3fb6774d03ea87c48bcb44b15dc89069` produced 120 PASS, zero FAIL, and
+two `INSUFFICIENT_EVIDENCE` outcomes: `fp-sem-029` and `fp-sem-063`. The
+`fp-sem-069` result is PASS and is bound by
+`fp-sem-069-artifact-policy-activation-results.json`. Artifact isolation is
+separate from deterministic candidate recovery and semantic judgment; this
+result does not claim LLM-confirmed semantic-violation detection.
 
 Four cases use reviewed and human-authorized transformed clean references:
 `cp-sem-014`, `cp-sem-067`, `fp-sem-058`, and `fp-sem-059`. Two cases use
