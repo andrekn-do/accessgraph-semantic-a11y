@@ -280,27 +280,25 @@ def test_current_policy_selects_reviewed_case_without_rewriting_historical_mappi
   accepted = [item["case_id"] for item in combined["cases"]]
 
   assert MANIFEST.name in plan["active_manifests"]
-  assert len(accepted) == 122
-  assert len(set(accepted)) == 122
+  assert len(accepted) == 125
+  assert len(set(accepted)) == 125
   assert "fp-sem-069" in accepted
   assert {
     "cp-sem-010",
     "cp-sem-077",
-    "fp-sem-024",
-    "fp-sem-033",
     "fp-sem-036",
     "fp-sem-039",
-    "fp-sem-065",
   }.isdisjoint(accepted)
-  assert status["implemented_case_count"] == 122
+  assert {"fp-sem-024", "fp-sem-033", "fp-sem-065"}.issubset(accepted)
+  assert status["implemented_case_count"] == 125
   assert status["status_counts"] == {
-    "PASS": 120,
+    "PASS": 123,
     "FAIL": 0,
     "INSUFFICIENT_EVIDENCE": 2,
     "UNCONTRACTED": 0,
   }
   assert status["status_count_basis"] == (
-    "post-activation-fp-sem-069-122-case-validation")
+    "prospective-finance-three-case-125-case-validation")
   assert status["fp_sem_069_activation"] == {
     "review_status": "active-validation-complete-with-documented-limitations",
     "case_id": "fp-sem-069",
@@ -343,12 +341,22 @@ def test_post_activation_result_binds_actual_run_and_preserves_boundaries() -> N
   } == EXPECTED_RUNS
 
   policy = result["active_policy_binding"]
-  assert policy["current_policy_plan"]["sha256"] == _sha256(
-    PACKAGE / "current-policy-validation-plan.json")
+  assert policy["current_policy_plan"]["sha256"] == (
+    "dfd23c3ec6614fec9220dcfbe888122ccca1ca8f6d6ab3c4d1959a99977742f3")
   assert policy["graph_validation_requirements"]["sha256"] == _sha256(
     PACKAGE / "graph-validation-requirements.json")
-  assert policy["active_manifests"] == _read_json(
-    PACKAGE / "current-policy-validation-plan.json")["active_manifests"]
+  assert policy["active_manifests"] == [
+    "approved-manifest.json",
+    "pilot-manifest-v2.json",
+    "batch-a-manifest.json",
+    "batch-b-manifest.json",
+    "batch-c-group-1-manifest.json",
+    "batch-c-group-2-manifest.json",
+    "batch-c-group-3-manifest.json",
+    "batch-c-group-4-manifest-v2.json",
+    "batch-c-group-5-manifest-v2.json",
+    "finance-fp-sem-069-reviewed-proposal-manifest.json",
+  ]
 
   package = result["post_activation_validation"]["package"]
   assert package["total_file_count"] == 887

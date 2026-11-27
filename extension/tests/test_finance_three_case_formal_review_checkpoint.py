@@ -264,16 +264,26 @@ def test_mapping_destinations_are_unique_relative_and_non_overlapping() -> None:
       assert right not in left.parents
 
 
-def test_active_policy_remains_122_and_excludes_all_three_cases() -> None:
+def test_active_policy_selects_all_three_cases_without_rewriting_history() -> None:
   plan = _json(PACKAGE / "current-policy-validation-plan.json")
   status = _json(PACKAGE / "implemented-current-policy-status.json")
   combined = current_policy_validation.build_combined_manifest(plan)
   accepted = [item["case_id"] for item in combined["cases"]]
-  inactive = {
+  selected = {
     f"finance-{case_id}-reviewed-proposal-manifest.json" for case_id in CASES}
-  assert len(accepted) == len(set(accepted)) == 122
-  assert set(CASES).isdisjoint(accepted)
-  assert inactive.isdisjoint(plan["active_manifests"])
-  assert status["implemented_case_count"] == 122
+  assert len(accepted) == len(set(accepted)) == 125
+  assert set(CASES).issubset(accepted)
+  assert selected.issubset(plan["active_manifests"])
+  assert status["implemented_case_count"] == 125
   assert status["status_counts"] == {
-    "PASS": 120, "FAIL": 0, "INSUFFICIENT_EVIDENCE": 2, "UNCONTRACTED": 0}
+    "PASS": 123, "FAIL": 0, "INSUFFICIENT_EVIDENCE": 2, "UNCONTRACTED": 0}
+  assert status["status_count_basis"] == (
+    "prospective-finance-three-case-125-case-validation")
+  for case_id in CASES:
+    proposal = _json(
+      PACKAGE / "review-evidence" / case_id / "review-inputs"
+      / f"{case_id}-formal-review-proposal.json")
+    mapping = _json(PACKAGE / f"{case_id}-observed-runs-v1.json")
+    assert proposal["record_status"] == "pending-formal-decision"
+    assert proposal["active_policy_acceptance_performed"] is False
+    assert mapping["status"] == "inactive"

@@ -484,12 +484,10 @@ def test_task_manager_extends_tracker_without_changing_current_policy_cohort() -
 
   assert len(batch.load_expected_case_ids(tracker)) == 146
   assert len(implemented_course_finance) == 129
-  assert len(accepted) == 122
+  assert len(accepted) == 125
   assert accepted < implemented_course_finance
   assert implemented_course_finance - accepted == {
-    "cp-sem-010", "cp-sem-077", "fp-sem-024", "fp-sem-033", "fp-sem-036",
-    "fp-sem-065",
-    "fp-sem-039",
+    "cp-sem-010", "cp-sem-077", "fp-sem-036", "fp-sem-039",
   }
 
 
@@ -1171,9 +1169,9 @@ def test_batch_c_group_5_package_tracks_all_final_finance_cases() -> None:
   assert all(item["status"] == "INSUFFICIENT_EVIDENCE"
              for item in review["exceptions"])
   assert remaining["summary"]["case_count"] == 0
-  assert remaining["summary"]["reviewed_contract_count"] == 116
-  assert remaining["summary"]["completed_contract_count"] == 116
-  assert remaining["summary"]["authored_contract_count"] == 122
+  assert remaining["summary"]["reviewed_contract_count"] == 119
+  assert remaining["summary"]["completed_contract_count"] == 119
+  assert remaining["summary"]["authored_contract_count"] == 125
   assert remaining["summary"]["review_pending_contract_count"] == 6
   assert remaining["cases"] == []
 
@@ -1193,14 +1191,14 @@ def test_reviewed_current_policy_status_is_explicit() -> None:
   status = json.loads((
     PACKAGE / "reviewed-current-policy-status.json"
   ).read_text(encoding="utf-8"))
-  assert status["reviewed_contract_count"] == 116
+  assert status["reviewed_contract_count"] == 119
   assert status["status_counts"] == {
-    "PASS": 115,
+    "PASS": 118,
     "FAIL": 0,
     "INSUFFICIENT_EVIDENCE": 1,
     "NOT_APPLICABLE": 0,
   }
-  assert status["state_local"] == {"contract_count": 95, "PASS": 95}
+  assert status["state_local"] == {"contract_count": 98, "PASS": 98}
   assert set(status["graph_dependent"]["reference_backfill_required"]) == {
     "fp-sem-029",
   }
@@ -1211,18 +1209,18 @@ def test_reviewed_current_policy_status_is_explicit() -> None:
   assert status["historical_review_records_preserved"] is True
 
 
-def test_implemented_current_policy_status_reconciles_all_122_cases() -> None:
+def test_implemented_current_policy_status_reconciles_all_125_cases() -> None:
   status = json.loads((
     PACKAGE / "implemented-current-policy-status.json"
   ).read_text(encoding="utf-8"))
-  assert status["implemented_case_count"] == 122
+  assert status["implemented_case_count"] == 125
   assert status["coverage"] == {
-    "reviewed_contracts": 116,
+    "reviewed_contracts": 119,
     "review_pending_contracts": 6,
     "uncontracted_cases": 0,
   }
   assert status["status_counts"] == {
-    "PASS": 120,
+    "PASS": 123,
     "FAIL": 0,
     "INSUFFICIENT_EVIDENCE": 2,
     "UNCONTRACTED": 0,
@@ -1245,8 +1243,8 @@ def test_current_policy_plan_selects_one_active_contract_for_every_case() -> Non
   cases = manifest["cases"]
   by_id = {item["case_id"]: item for item in cases}
 
-  assert len(cases) == 122
-  assert len(by_id) == 122
+  assert len(cases) == 125
+  assert len(by_id) == 125
   assert by_id["cp-sem-014"]["contract"] == (
     "contracts/transformed-reference-reviewed/cp-sem-014.json")
   assert by_id["fp-sem-044"]["contract"] == (
@@ -1272,6 +1270,24 @@ def test_current_policy_plan_selects_one_active_contract_for_every_case() -> Non
     "contract": "contracts/finance-fp-sem-069-reviewed/fp-sem-069.json",
     "clean_run": "versioned-observed-runs/fp-sem-069-v1/fp-sem-069/clean",
     "seeded_run": "versioned-observed-runs/fp-sem-069-v1/fp-sem-069/seeded",
+  }
+  assert by_id["fp-sem-033"] == {
+    "case_id": "fp-sem-033",
+    "contract": "contracts/finance-fp-sem-033-reviewed/fp-sem-033.json",
+    "clean_run": "versioned-observed-runs/finance-three-case-v1/fp-sem-033/clean",
+    "seeded_run": "versioned-observed-runs/finance-three-case-v1/fp-sem-033/seeded",
+  }
+  assert by_id["fp-sem-065"] == {
+    "case_id": "fp-sem-065",
+    "contract": "contracts/finance-fp-sem-065-reviewed/fp-sem-065.json",
+    "clean_run": "versioned-observed-runs/finance-three-case-v1/fp-sem-065/clean",
+    "seeded_run": "versioned-observed-runs/finance-three-case-v1/fp-sem-065/seeded",
+  }
+  assert by_id["fp-sem-024"] == {
+    "case_id": "fp-sem-024",
+    "contract": "contracts/finance-fp-sem-024-reviewed/fp-sem-024.json",
+    "clean_run": "versioned-observed-runs/finance-three-case-v1/fp-sem-024/clean",
+    "seeded_run": "versioned-observed-runs/finance-three-case-v1/fp-sem-024/seeded",
   }
   assert {
     item["case_id"] for item in cases if item.get("transformed_references")
@@ -1603,6 +1619,85 @@ def test_current_policy_plan_rejects_duplicate_active_cases() -> None:
 
   with pytest.raises(batch.ManifestIntegrityError, match="duplicate active case"):
     current_policy.build_combined_manifest(plan)
+
+
+def _cli_summary(
+  case_count: int, *, failing: bool = False, insufficient: int = 2,
+) -> dict:
+  cases = {f"case-{index:03d}": Status.PASS.value for index in range(case_count)}
+  for index in range(case_count - insufficient, case_count):
+    cases[f"case-{index:03d}"] = Status.INSUFFICIENT_EVIDENCE.value
+  if failing:
+    cases["case-000"] = Status.FAIL.value
+  return {
+    "case_count": case_count,
+    "executed_case_count": case_count,
+    "preclassified_insufficient_evidence": {},
+    "status_counts": {
+      Status.PASS.value: case_count - insufficient - int(failing),
+      Status.FAIL.value: int(failing),
+      Status.INSUFFICIENT_EVIDENCE.value: insufficient,
+      Status.NOT_APPLICABLE.value: 0,
+    },
+    "cases": cases,
+  }
+
+
+@pytest.mark.parametrize("case_count", [122, 125])
+def test_current_policy_cli_accepts_complete_valid_cohorts(
+  tmp_path: Path, monkeypatch: pytest.MonkeyPatch, case_count: int,
+) -> None:
+  summary = _cli_summary(case_count)
+  expected = frozenset(summary["cases"])
+  monkeypatch.setattr(current_policy, "_selected_case_ids", lambda _path: expected)
+  monkeypatch.setattr(
+    current_policy, "run_current_policy_validation", lambda *_args: summary)
+  monkeypatch.setattr(sys, "argv", [
+    "current-policy-validation", "--output-root", str(tmp_path / "output")])
+
+  with pytest.raises(SystemExit) as exc:
+    current_policy.main()
+
+  assert exc.value.code == 0
+
+
+@pytest.mark.parametrize("mutation", ["missing", "invalid-status", "fail"])
+def test_current_policy_cli_rejects_incomplete_or_invalid_results(
+  tmp_path: Path, monkeypatch: pytest.MonkeyPatch, mutation: str,
+) -> None:
+  summary = _cli_summary(125, failing=mutation == "fail")
+  expected = frozenset(summary["cases"])
+  if mutation == "missing":
+    summary["cases"].pop("case-124")
+  elif mutation == "invalid-status":
+    summary["cases"]["case-124"] = "UNKNOWN"
+  monkeypatch.setattr(current_policy, "_selected_case_ids", lambda _path: expected)
+  monkeypatch.setattr(
+    current_policy, "run_current_policy_validation", lambda *_args: summary)
+  monkeypatch.setattr(sys, "argv", [
+    "current-policy-validation", "--output-root", str(tmp_path / "output")])
+
+  with pytest.raises(SystemExit) as exc:
+    current_policy.main()
+
+  assert exc.value.code == 1
+
+
+def test_current_policy_cli_rejects_duplicate_selected_case(
+  tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+) -> None:
+  def reject_duplicate(_path: Path) -> frozenset[str]:
+    raise batch.ManifestIntegrityError(
+      "duplicate active case across manifests: case-000")
+
+  monkeypatch.setattr(current_policy, "_selected_case_ids", reject_duplicate)
+  monkeypatch.setattr(sys, "argv", [
+    "current-policy-validation", "--output-root", str(tmp_path / "output")])
+
+  with pytest.raises(SystemExit) as exc:
+    current_policy.main()
+
+  assert exc.value.code == 2
 
 
 def test_current_policy_materializes_only_authorized_transformed_references(

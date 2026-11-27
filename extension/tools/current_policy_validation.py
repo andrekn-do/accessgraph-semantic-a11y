@@ -493,6 +493,38 @@ def run_current_policy_validation(
   return summary
 
 
+def _selected_case_ids(plan_path: Path) -> frozenset[str]:
+  plan = _read_json(plan_path.resolve(strict=True))
+  manifest = build_combined_manifest(plan)
+  return frozenset(item["case_id"] for item in manifest["cases"])
+
+
+def _cli_validation_succeeded(
+  summary: dict[str, Any], expected_case_ids: frozenset[str],
+) -> bool:
+  cases = summary.get("cases")
+  status_counts = summary.get("status_counts")
+  if not isinstance(cases, dict) or not isinstance(status_counts, dict):
+    return False
+  valid_statuses = frozenset(status.value for status in Status)
+  if set(status_counts) != valid_statuses:
+    return False
+  if any(not isinstance(value, int) or value < 0
+         for value in status_counts.values()):
+    return False
+  if any(value not in valid_statuses for value in cases.values()):
+    return False
+  actual_counts = Counter(cases.values())
+  return (
+    set(cases) == expected_case_ids
+    and summary.get("case_count") == len(expected_case_ids)
+    and sum(status_counts.values()) == len(expected_case_ids)
+    and all(status_counts[status] == actual_counts[status]
+            for status in valid_statuses)
+    and status_counts[Status.FAIL.value] == 0
+  )
+
+
 def main() -> None:
   parser = argparse.ArgumentParser(description=__doc__)
   parser.add_argument("--plan", type=Path, default=DEFAULT_PLAN)
@@ -501,6 +533,7 @@ def main() -> None:
   parser.add_argument("--output-root", required=True, type=Path)
   args = parser.parse_args()
   try:
+    expected_case_ids = _selected_case_ids(args.plan)
     summary = run_current_policy_validation(
       args.plan, args.output_root, args.artifact_root)
   except (ManifestIntegrityError, FileNotFoundError) as exc:
@@ -513,10 +546,8 @@ def main() -> None:
       summary["preclassified_insufficient_evidence"]),
     "results": str(args.output_root / "results.json"),
   }, indent=2, ensure_ascii=False))
-  raise SystemExit(0 if (
-    summary["case_count"] == 122
-    and summary["status_counts"][Status.FAIL.value] == 0
-  ) else 1)
+  raise SystemExit(0 if _cli_validation_succeeded(
+    summary, expected_case_ids) else 1)
 
 
 if __name__ == "__main__":
