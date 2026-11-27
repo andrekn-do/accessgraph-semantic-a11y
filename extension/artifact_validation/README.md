@@ -11,12 +11,13 @@ recipes, inventory, and digest-pinned permanent reference archives belong here.
 ## Current release status
 
 All 125 active Course and Finance cases have one contract selected through the
-13 manifests in `current-policy-validation-plan.json`. Prospective validation
-of this exact configuration produced 123 PASS, zero FAIL, and two
-`INSUFFICIENT_EVIDENCE` outcomes: `fp-sem-029` and `fp-sem-063`. The newly
-selected `fp-sem-024`, `fp-sem-033`, and `fp-sem-065` cases each passed. This is
-not a post-activation result; the latest completed post-activation record is the
-122-case `fp-sem-069` validation bound by
+13 manifests in `current-policy-validation-plan.json`. Post-activation
+validation of committed feature-branch commit `48e3cf8d` produced 123 PASS,
+zero FAIL, and two `INSUFFICIENT_EVIDENCE` outcomes: `fp-sem-029` and
+`fp-sem-063`. The newly selected `fp-sem-024`, `fp-sem-033`, and `fp-sem-065`
+cases each passed. The result is bound by
+`finance-three-case-artifact-policy-activation-results.json`; it does not claim
+that local `main` was validated. The historical 122-case result remains in
 `fp-sem-069-artifact-policy-activation-results.json`. Artifact isolation is
 separate from deterministic candidate recovery and semantic judgment; neither
 result claims LLM-confirmed semantic-violation detection.
@@ -177,7 +178,7 @@ separately human-approved initialized clean reference, while `fp-sem-063`
 remains insufficient. `batch-c-group-5-review.json` preserves the historical
 partial-promotion result. All 125 active cases remain contracted: 119 in
 reviewed directories and six in review-pending directories retained for
-provenance. Prospective validation produces 123 PASS, zero FAIL, and two
+provenance. Post-activation validation produces 123 PASS, zero FAIL, and two
 insufficient results. Four graph contracts use transformed-reference evidence;
 `cp-sem-066` and `fp-sem-061` use initialized-reference evidence.
 
@@ -206,10 +207,11 @@ The output directory must not already exist. It contains the generated exact
 manifest, copied references, merged recipes, one report per case, and
 `results.json`. The CLI derives the expected cohort from the selected plan and
 returns success only when every selected case has exactly one recognized result
-and no case fails. The prospective result of 123 PASS, zero FAIL, and two
-insufficient cases remains distinct from the future post-activation run; execute
-the command above against a fresh output directory after the activation commit
-to establish that result. Every implemented case must produce an explicit
+and no case fails. The completed post-activation result of 123 PASS, zero FAIL,
+and two insufficient cases is recorded in
+`finance-three-case-artifact-policy-activation-results.json`. Re-running the
+command above creates a separate validation result and does not rewrite that
+record. Every implemented case must produce an explicit
 `PASS`, `FAIL`, or `INSUFFICIENT_EVIDENCE` result. The active selection uses the
 independently reviewed metadata-only
 `contracts/transformed-reference-reviewed/cp-sem-014.json` revision. The

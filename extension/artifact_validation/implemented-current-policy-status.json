@@ -12,7 +12,7 @@
     "INSUFFICIENT_EVIDENCE": 2,
     "UNCONTRACTED": 0
   },
-  "status_count_basis": "prospective-finance-three-case-125-case-validation",
+  "status_count_basis": "post-activation-finance-three-case-125-case-validation",
   "insufficient_evidence": [
     "fp-sem-029",
     "fp-sem-063"
@@ -35,6 +35,28 @@
     "activation_tree": "9f7c241b5149382a6697d49fa4dbd488b37ff5f2",
     "post_activation_validation_status": "complete-with-documented-limitations",
     "actual_case_status": "PASS"
+  },
+  "finance_three_case_activation": {
+    "review_status": "active-validation-complete-with-documented-limitations",
+    "case_ids": [
+      "fp-sem-024",
+      "fp-sem-033",
+      "fp-sem-065"
+    ],
+    "formal_reviews": {
+      "fp-sem-024": "finance-fp-sem-024-review.json",
+      "fp-sem-033": "finance-fp-sem-033-review.json",
+      "fp-sem-065": "finance-fp-sem-065-review.json"
+    },
+    "activation_results": "finance-three-case-artifact-policy-activation-results.json",
+    "activation_commit": "48e3cf8d6edaacb70e35cbddc64b0e538275f4fd",
+    "activation_tree": "b98df67ca5560bc1f60eabb51ee563e5750fbbcf",
+    "post_activation_validation_status": "complete-with-documented-limitations",
+    "actual_case_statuses": {
+      "fp-sem-024": "PASS",
+      "fp-sem-033": "PASS",
+      "fp-sem-065": "PASS"
+    }
   },
   "historical_group_4_results": "batch-c-group-4-results.json",
   "group_5_results": "batch-c-group-5-results.json",
