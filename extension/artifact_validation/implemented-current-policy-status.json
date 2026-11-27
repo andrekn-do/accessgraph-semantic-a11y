@@ -1,18 +1,18 @@
 {
   "schema_version": "artifact-implemented-current-policy-status-v1",
-  "implemented_case_count": 121,
+  "implemented_case_count": 122,
   "coverage": {
-    "reviewed_contracts": 115,
+    "reviewed_contracts": 116,
     "review_pending_contracts": 6,
     "uncontracted_cases": 0
   },
   "status_counts": {
-    "PASS": 119,
+    "PASS": 120,
     "FAIL": 0,
     "INSUFFICIENT_EVIDENCE": 2,
     "UNCONTRACTED": 0
   },
-  "status_count_basis": "post-activation-frozen-source-v2-validation",
+  "status_count_basis": "prospective-fp-sem-069-122-case-validation",
   "insufficient_evidence": [
     "fp-sem-029",
     "fp-sem-063"

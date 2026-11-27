@@ -514,7 +514,7 @@ def main() -> None:
     "results": str(args.output_root / "results.json"),
   }, indent=2, ensure_ascii=False))
   raise SystemExit(0 if (
-    summary["case_count"] == 121
+    summary["case_count"] == 122
     and summary["status_counts"][Status.FAIL.value] == 0
   ) else 1)
 

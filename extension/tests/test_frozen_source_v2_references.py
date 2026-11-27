@@ -35,7 +35,7 @@ ACTIVATION_COMMIT = "9f38a071c8ccfb5e8ce6f7db6274e012716ad7ef"
 ACTIVATION_TREE = "c28476dd66ce846cd7e53e2818fc3d350a67c6ad"
 PENDING_COURSE_FINANCE_CASES = {
   "cp-sem-010", "cp-sem-077", "fp-sem-024", "fp-sem-033",
-  "fp-sem-036", "fp-sem-039", "fp-sem-065", "fp-sem-069",
+  "fp-sem-036", "fp-sem-039", "fp-sem-065",
 }
 ACTIVATION_RESULTS = {
   "cp-sem-066": {
@@ -668,8 +668,8 @@ def test_frozen_source_v2_references_are_active_without_changing_membership() ->
       "approval_id": authorization["approval_id"],
       "approval_record_sha256": _sha256(authorization_path),
     }
-  assert status["implemented_case_count"] == 121
-  assert len(active_case_ids) == 121
+  assert status["implemented_case_count"] == 122
+  assert len(active_case_ids) == 122
   assert PENDING_COURSE_FINANCE_CASES.isdisjoint(active_case_ids)
   assert {
     path.name for path in PACKAGE.glob(
@@ -710,9 +710,9 @@ def test_frozen_source_v2_references_are_active_without_changing_membership() ->
     "batch-c-group-5-manifest.json",
   }.isdisjoint(plan_data["active_manifests"])
   assert status["status_count_basis"] == (
-    "post-activation-frozen-source-v2-validation")
+    "prospective-fp-sem-069-122-case-validation")
   assert status["status_counts"] == {
-    "PASS": 119, "FAIL": 0, "INSUFFICIENT_EVIDENCE": 2, "UNCONTRACTED": 0,
+    "PASS": 120, "FAIL": 0, "INSUFFICIENT_EVIDENCE": 2, "UNCONTRACTED": 0,
   }
   assert status["insufficient_evidence"] == ["fp-sem-029", "fp-sem-063"]
   initialized_status = status["initialized_reference_review"]

@@ -1,15 +1,15 @@
 {
   "schema_version": "artifact-reviewed-current-policy-status-v1",
-  "reviewed_contract_count": 115,
+  "reviewed_contract_count": 116,
   "status_counts": {
-    "PASS": 114,
+    "PASS": 115,
     "FAIL": 0,
     "INSUFFICIENT_EVIDENCE": 1,
     "NOT_APPLICABLE": 0
   },
   "state_local": {
-    "contract_count": 94,
-    "PASS": 94
+    "contract_count": 95,
+    "PASS": 95
   },
   "graph_dependent": {
     "contract_count": 21,

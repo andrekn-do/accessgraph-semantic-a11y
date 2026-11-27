@@ -261,24 +261,26 @@ def test_materialized_runs_pass_the_proposed_contract(tmp_path: Path) -> None:
   assert result["missing_evidence"] == []
 
 
-def test_current_policy_and_historical_mapping_remain_unchanged() -> None:
+def test_current_policy_selects_reviewed_case_without_rewriting_historical_mapping() -> None:
   plan = _read_json(PACKAGE / "current-policy-validation-plan.json")
   status = _read_json(PACKAGE / "implemented-current-policy-status.json")
   historical_mapping = _read_json(PACKAGE / "versioned-observed-runs-v2.json")
   combined = current_policy_validation.build_combined_manifest(plan)
   accepted = [item["case_id"] for item in combined["cases"]]
 
-  assert MANIFEST.name not in plan["active_manifests"]
-  assert len(accepted) == 121
-  assert len(set(accepted)) == 121
-  assert "fp-sem-069" not in accepted
-  assert status["implemented_case_count"] == 121
+  assert MANIFEST.name in plan["active_manifests"]
+  assert len(accepted) == 122
+  assert len(set(accepted)) == 122
+  assert "fp-sem-069" in accepted
+  assert status["implemented_case_count"] == 122
   assert status["status_counts"] == {
-    "PASS": 119,
+    "PASS": 120,
     "FAIL": 0,
     "INSUFFICIENT_EVIDENCE": 2,
     "UNCONTRACTED": 0,
   }
+  assert status["status_count_basis"] == (
+    "prospective-fp-sem-069-122-case-validation")
   assert historical_mapping["accepted_current_policy_membership"] == 121
   assert len(historical_mapping["runs"]) == 6
   assert all(run["case_id"] != "fp-sem-069" for run in historical_mapping["runs"])

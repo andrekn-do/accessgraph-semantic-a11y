@@ -119,7 +119,7 @@ def test_v2_manifests_change_only_the_three_selected_run_pairs() -> None:
       assert versioned_by_id[current_case_id] == expected
 
 
-def test_active_manifest_combination_uses_v2_without_changing_membership() -> None:
+def test_active_manifest_combination_uses_v2_with_expanded_membership() -> None:
   plan_path = PACKAGE / "current-policy-validation-plan.json"
   plan = _read_json(plan_path)
   active = set(plan["active_manifests"])
@@ -129,8 +129,9 @@ def test_active_manifest_combination_uses_v2_without_changing_membership() -> No
   historical = set(MANIFEST_REPLACEMENTS)
 
   combined = current_policy_validation.build_combined_manifest(plan)
-  assert len(combined["cases"]) == 121
-  assert len({item["case_id"] for item in combined["cases"]}) == 121
+  assert len(combined["cases"]) == 122
+  assert len({item["case_id"] for item in combined["cases"]}) == 122
+  assert {item["case_id"] for item in combined["cases"]} >= {"fp-sem-069"}
   assert versioned.issubset(active)
   assert historical.isdisjoint(active)
   assert _read_json(plan_path) == plan

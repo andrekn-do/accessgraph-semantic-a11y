@@ -10,11 +10,13 @@ recipes, inventory, and digest-pinned permanent reference archives belong here.
 
 ## Current release status
 
-All 121 implemented Course and Finance cases have one active contract selected
-through the nine manifests in `current-policy-validation-plan.json`. The fresh
-production result is 119 PASS, zero FAIL, and two
+All 122 active Course and Finance cases have one contract selected through the
+ten manifests in `current-policy-validation-plan.json`. The prospective
+production result is 120 PASS, zero FAIL, and two
 `INSUFFICIENT_EVIDENCE`: `fp-sem-029` and `fp-sem-063`. Artifact isolation is
-separate from deterministic candidate recovery and semantic judgment.
+separate from deterministic candidate recovery and semantic judgment. The
+`fp-sem-069` result remains prospective until validation is rerun against the
+exact future activation commit; no activation-result record exists yet.
 
 Four cases use reviewed and human-authorized transformed clean references:
 `cp-sem-014`, `cp-sem-067`, `fp-sem-058`, and `fp-sem-059`. Two cases use
@@ -56,9 +58,11 @@ recipes. Its disposable per-case reports belong under
 .validation-artifacts\pilot-reports`.
 
 The expected cohort is deliberately supplied separately from the run manifest.
-For final full-extension validation, use the authoritative tracker directly;
-the runner selects its 121 `implemented` Course and Finance rows and rejects
-foreign applications or contradictory case-ID prefixes:
+For generic tracker-driven extension validation, use the authoritative tracker
+directly; the runner selects all 146 implemented rows for its supported Course,
+Finance, and Task Manager applications and rejects unsupported applications or
+contradictory case-ID prefixes. This scope is separate from the active
+current-policy cohort:
 
 ```powershell
 python -m extension.tools.validate_artifact_contracts `
@@ -157,7 +161,7 @@ destination isolation. Two PTI contracts (`cp-sem-066` and `cp-sem-067`) remain
 in `contracts/batch-c-group-4-review-pending` with `INSUFFICIENT_EVIDENCE`
 because their effect-specific success states cannot be reproduced through a
 clean workflow. `batch-c-group-4-review.json` records the partial promotion and
-the original `PASS_WITH_EXCEPTIONS` verdict. The complete 121-case current
+the original `PASS_WITH_EXCEPTIONS` verdict. The complete 122-case current
 policy reconciliation is in `implemented-current-policy-status.json`.
 
 Batch C Group 5 retains its authoritative five-case inventory and historical
@@ -168,19 +172,20 @@ isolation. Four contracts remain physically in
 `contracts/batch-c-group-5-review-pending`; `fp-sem-061` now passes using its
 separately human-approved initialized clean reference, while `fp-sem-063`
 remains insufficient. `batch-c-group-5-review.json` preserves the historical
-partial-promotion result. All 121 implemented cases remain contracted: 115 in
+partial-promotion result. All 122 active cases remain contracted: 116 in
 reviewed directories and six in review-pending directories retained for
-provenance. The current policy produces 119 PASS, zero FAIL, and two
+provenance. Prospective validation produces 120 PASS, zero FAIL, and two
 insufficient results. Four graph contracts use transformed-reference evidence;
 `cp-sem-066` and `fp-sem-061` use initialized-reference evidence.
 
 ## Complete current-policy validation
 
-`current-policy-validation-plan.json` declares the nine active cohort manifests
+`current-policy-validation-plan.json` declares the ten active cohort manifests
 and the digest-pinned natural reference catalog. The command below derives the
-expected 121-case cohort from the authoritative tracker, rejects duplicate or
-historical active contracts, copies every required reference into a fresh
-bundle, merges its reviewed recipes, and executes the frozen validator once:
+exact 122-case cohort from those manifests, verifies every selected case is
+implemented in the authoritative tracker, rejects duplicate or historical
+active contracts, copies every required reference into a fresh bundle, merges
+its reviewed recipes, and executes the frozen validator once:
 
 ```powershell
 python -m extension.tools.current_policy_validation `
@@ -353,9 +358,9 @@ active `pilot-manifest-v2.json`, `batch-c-group-4-manifest-v2.json`, and
 `current-policy-validation-plan.json`. Historical manifests and observed runs
 remain unchanged and available for rollback.
 
-These trees support the active v2 policy selection without altering the
-accepted 121-case cohort. Their selection is not itself a post-activation
-result. The mapping records the capture-package limitations, including the
+These trees support the active v2 policy selection without altering reference
+identity for the accepted 122-case cohort. Their selection is not itself a
+post-activation result. The mapping records the capture-package limitations, including the
 unarchived inline capture driver, reconstructed pytest command, junctioned
 dependencies, incomplete historical environment, and the dirty historical
 baseline associated with the authenticated `fp-sem-044` run.
