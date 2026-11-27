@@ -1,0 +1,102 @@
+{
+  "state_id": "state_0000",
+  "url": "http://127.0.0.1:49786/profile",
+  "depth": 0,
+  "parent_state": null,
+  "action_from_parent": null,
+  "route": "/profile",
+  "title": "Profile and settings | Fennick Bank",
+  "html_hash": "7b395b84fa648c23c11ecbf134b258452ed00029e73deb35b430ada97a3d247e",
+  "dom_identity_hash": "b4ac2b851a302a505066a0d025d495f91cfc6f46ce17f73bf5df52c45574e504",
+  "html": "dom.html",
+  "screenshot": "screenshot.png",
+  "screenshot_mode": "full_page",
+  "aria_snapshot": {
+    "status": "ok",
+    "path": "aria_snapshot.json"
+  },
+  "accessibility_context": "accessibility_context.json",
+  "screenshot_tiles": [],
+  "coordinate_space": {
+    "schema_version": "coordinate_space_v1",
+    "bounding_boxes": {
+      "units": "css_pixels",
+      "origin": "viewport",
+      "source": "Element.getBoundingClientRect",
+      "captured_with": "accessibility_context"
+    },
+    "screenshot": {
+      "units": "image_pixels",
+      "mode": "full_page",
+      "image": {
+        "status": "ok",
+        "width": 1280,
+        "height": 1883,
+        "mode": "RGB"
+      }
+    },
+    "screenshot_capture": {
+      "viewport": {
+        "width": 1280,
+        "height": 900,
+        "client_width": 1280,
+        "client_height": 900
+      },
+      "device_pixel_ratio": 1,
+      "scroll_offset": {
+        "x": 0,
+        "y": 0
+      },
+      "document": {
+        "scroll_width": 1280,
+        "scroll_height": 1883
+      },
+      "captured_at_utc": "2026-11-27T13:39:09.800007Z",
+      "status": "ok"
+    },
+    "evidence_capture": {
+      "viewport": {
+        "width": 1280,
+        "height": 900,
+        "client_width": 1280,
+        "client_height": 900
+      },
+      "device_pixel_ratio": 1,
+      "scroll_offset": {
+        "x": 0,
+        "y": 0
+      },
+      "document": {
+        "scroll_width": 1280,
+        "scroll_height": 1883
+      },
+      "captured_at_utc": "2026-11-27T13:39:10.143847Z",
+      "status": "ok"
+    },
+    "capture_order": [
+      "dom_snapshot",
+      "screenshot_coordinate_metrics",
+      "primary_screenshot",
+      "tile_screenshots",
+      "aria_snapshot",
+      "accessibility_context",
+      "evidence_coordinate_metrics"
+    ],
+    "transform_note": "Bounding boxes use viewport-relative CSS pixels. Full-page screenshot coordinates require scroll-offset and image-scale handling; viewport screenshots require image-to-viewport scaling.",
+    "warnings": []
+  },
+  "focused_acquisition": {
+    "schema_version": "1",
+    "method": "focused_scripted",
+    "app_name": "finance-portal",
+    "benchmark_name": "finance-portal-profile-finance-portal-clean",
+    "benchmark_state_id": "FP-S007",
+    "focused_state_name": "profile",
+    "action_path": [
+      "open Profile"
+    ],
+    "active_test_id": null,
+    "key_validated_selectors": [],
+    "source_script": "extension/tests/finance_portal"
+  }
+}

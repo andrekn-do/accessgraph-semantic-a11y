@@ -1,0 +1,25 @@
+{
+  "schema_version": "1",
+  "generated_at_utc": "2026-11-27T13:38:41.149351+00:00",
+  "run_id": "clean",
+  "run_dir": "D:\\Thesis\\checkpoint-reviews\\ag-f3-3675-v1\\065\\execution\\attempt-2-complete\\w\\test_fp_sem_065_only_seeded_on0\\fp-sem-065\\clean",
+  "generator": "focused_scripted_state_normalizer",
+  "acquisition_method": "focused_scripted",
+  "app_name": "finance-portal",
+  "benchmark_name": "finance-portal-transactions-search-rent-finance-portal-clean",
+  "source_script": "extension/tests/finance_portal",
+  "source_assertion_run_dir": null,
+  "ordinary_crawler_policy_changed": false,
+  "semantic_judgments_included": false,
+  "state_count": 1,
+  "transition_count": 0,
+  "states": [
+    {
+      "state_id": "state_0000",
+      "benchmark_state_id": "FP-S002",
+      "focused_state_name": "transactions-search-rent",
+      "route": "/transactions",
+      "parent_state_id": null
+    }
+  ]
+}

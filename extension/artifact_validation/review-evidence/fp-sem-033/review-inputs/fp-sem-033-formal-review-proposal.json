@@ -1,0 +1,126 @@
+{
+  "schema_version": "artifact-contract-review-proposal-v1",
+  "target_review_schema": "artifact-contract-review-v1",
+  "record_status": "pending-formal-decision",
+  "affirmative_formal_review_decision_recorded": false,
+  "active_policy_acceptance_performed": false,
+  "case_id": "fp-sem-033",
+  "taxonomy": "heading-not-descriptive",
+  "application": "finance-portal",
+  "cohort": "finance-fp-sem-033",
+  "proposed_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+  "repository": {
+    "branch": "main",
+    "commit": "3675eb06b91545adb61f8e885367c38881e7717b",
+    "tree": "c8941796839e688d00e77deb6fa075283a02acef"
+  },
+  "frozen_application_source": {
+    "root": "extension/apps/finance-portal",
+    "file_count": 23,
+    "sha256": "118051b323e2959aa42f0e5cc1b1f0aa54be74534f2e728b617801f6d2c2fbb2"
+  },
+  "contract": {
+    "review_pending_path": "extension/artifact_validation/contracts/finance-review-pending/fp-sem-033.json",
+    "proposed_reviewed_path": "extension/artifact_validation/contracts/finance-fp-sem-033-reviewed/fp-sem-033.json",
+    "sha256": "3476a8abbbd96458abb397c761c53fd74aaab7da61397bcc7c56c3ff8222d07d",
+    "byte_identical_copy_required": true,
+    "current_status": "review-pending",
+    "proposed_copy_active": false
+  },
+  "proposed_inactive_inputs": {
+    "manifest": "extension/artifact_validation/finance-fp-sem-033-reviewed-proposal-manifest.json",
+    "cohort": "extension/artifact_validation/cohorts/finance-fp-sem-033-reviewed-proposal.json",
+    "observed_evidence_mapping": "extension/artifact_validation/fp-sem-033-observed-runs-v1.json"
+  },
+  "evidence_package": {
+    "name": "accessgraph-finance-three-case-evidence-3675eb06-v2",
+    "batch_summary_sha256": "74d9520bbd35ca4ac884f799f1aa97dc2e1f12d802d60708f8cc3b134881d88d",
+    "batch_manifest_sha256": "9b11082f89984c56656977efb90d6b58245a1ca8e9090d1111ee97a4fb91102a",
+    "batch_tree_sha256": "5359076018e384271f12f4496ae52eb6104a89a99209ad4fa5c6c9ccb2e9aaaa",
+    "case_package_manifest_sha256": "66438fced6cf02ba7423d04340b66a5dabd347c43e03f0b3e3902b0f218d733f",
+    "case_artifact_inventory_sha256": "4b506ccefdf4fbcd507363535bd4c2d6fe66f271b3dad241c25915c57c0f8775",
+    "case_package_tree_sha256": "a294582e8917873f8d4b30569187211f5e1a34a14b95b1b79a99d20ae23a01f5",
+    "case_file_count_including_integrity": 256,
+    "external_evidence_scope": "Counterfactual inputs, scorer outputs, replay scripts, focused test logs, and additional negative controls remain in this digest-bound package."
+  },
+  "observed_runs": {
+    "clean": {
+      "profile": "finance-portal-clean",
+      "source_path": "extension/artifact_validation/review-evidence/fp-sem-033/observed-runs-v1/clean",
+      "runtime_path": "versioned-observed-runs/finance-three-case-v1/fp-sem-033/clean",
+      "packaged_raw_file_count": 8,
+      "packaged_raw_size_bytes": 504361,
+      "packaged_raw_tree_sha256": "030c901465657faed7fd3d6ce3e1a578aa5a21000f895647a21646999c314b3d",
+      "original_complete_run_file_count": 28,
+      "original_complete_run_size_bytes": 588373,
+      "original_complete_run_tree_sha256": "bf78a2f10c124a2b981bea35aa0e943d0489a9bccb7a62af039812de01bfda16"
+    },
+    "seeded": {
+      "profile": "finance-portal-fp-sem-033",
+      "source_path": "extension/artifact_validation/review-evidence/fp-sem-033/observed-runs-v1/seeded",
+      "runtime_path": "versioned-observed-runs/finance-three-case-v1/fp-sem-033/seeded",
+      "packaged_raw_file_count": 8,
+      "packaged_raw_size_bytes": 503956,
+      "packaged_raw_tree_sha256": "6ea1493f16f6254d0ac8b3127e0e9f2fd6fbe72d2732d8568999ffcb1669255e",
+      "original_complete_run_file_count": 52,
+      "original_complete_run_size_bytes": 645545,
+      "original_complete_run_tree_sha256": "6e64b803cf35490bc0ba3f0c8f6acad5259a0d514ce5e1c87bff2f3e2e6e16e3"
+    }
+  },
+  "scenario": {
+    "route": "/transactions",
+    "canonical_state": "FP-S002",
+    "focused_state": "transactions",
+    "clean_profile": "finance-portal-clean",
+    "seeded_profile": "finance-portal-fp-sem-033",
+    "interaction": "Transactions page initial state",
+    "clean_observation": "Completed transactions",
+    "seeded_observation": "Scheduled transactions",
+    "invariants": "Ten completed rows and the genuine Pending transactions section remain unchanged.",
+    "transition": null,
+    "graph_context_needed": "not_required"
+  },
+  "technical_evidence_review": {
+    "status": "completed",
+    "verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+    "critical_findings": 0,
+    "major_findings": 0,
+    "minor_findings": 0,
+    "scope": "Independent semantic evidence and corrected replay reproducibility review.",
+    "does_not_constitute_formal_contract_approval": true
+  },
+  "evidence_results": {
+    "clean_recovery": "0/1",
+    "seeded_recovery": "1/1",
+    "seeded_matched_candidates": 1,
+    "counterfactual_count": 8,
+    "counterfactual_outcomes": "8/8 rejected at 0/1",
+    "contract_validation": "PASS",
+    "manifest_validation": "PASS",
+    "corrected_replay_focused_tests": "2 passed",
+    "llm_judgment_performed": false
+  },
+  "limitations": [
+    "The successful raw run_metadata.json files retain the longer pre-relocation package path; the retained files are copied byte-for-byte and bound by relative path and digest.",
+    "The focused normalizer records one state and an empty transitions.json; this is permitted because the contract has transition null and graph context is not required."
+  ],
+  "policy_boundary": {
+    "accepted_unique_cases": 122,
+    "recorded_validation": {
+      "PASS": 120,
+      "FAIL": 0,
+      "INSUFFICIENT_EVIDENCE": 2
+    },
+    "case_included": false,
+    "active_manifest_change_authorized": false,
+    "status_change_authorized": false
+  },
+  "formal_contract_review": {
+    "status": "pending-separate-authorization-and-decision",
+    "decision": null,
+    "decision_timestamp": null,
+    "reviewer_identity": null,
+    "signature": null,
+    "required_next_action": "Independently review this inactive checkpoint, then obtain separate explicit authorization before recording any affirmative artifact-contract review decision."
+  }
+}

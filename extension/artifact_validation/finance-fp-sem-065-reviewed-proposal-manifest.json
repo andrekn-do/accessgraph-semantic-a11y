@@ -1,0 +1,12 @@
+{
+  "schema_version": "artifact-isolation-manifest-v1",
+  "description": "Inactive formal-review proposal for Finance Portal fp-sem-065; not selected by current policy.",
+  "cases": [
+    {
+      "case_id": "fp-sem-065",
+      "contract": "contracts/finance-fp-sem-065-reviewed/fp-sem-065.json",
+      "clean_run": "versioned-observed-runs/finance-three-case-v1/fp-sem-065/clean",
+      "seeded_run": "versioned-observed-runs/finance-three-case-v1/fp-sem-065/seeded"
+    }
+  ]
+}

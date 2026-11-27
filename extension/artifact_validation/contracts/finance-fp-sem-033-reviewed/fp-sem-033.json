@@ -1,0 +1,61 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "fp-sem-033",
+  "application": "finance-portal",
+  "profile": "finance-portal-fp-sem-033",
+  "effects": [
+    {
+      "seed_id": "fp-sem-033",
+      "subject_id": "finance.transactions.completedHeading",
+      "property": "text",
+      "value": "Scheduled transactions"
+    }
+  ],
+  "mutation_targets": [
+    "completed-heading"
+  ],
+  "states": [
+    {
+      "label": "transactions",
+      "clean_state": "state_0000",
+      "seeded_state": "state_0000",
+      "expected_route": "/transactions",
+      "expected_canonical_state": "FP-S002",
+      "dom_differences": [
+        {
+          "path": "testid:completed-heading>#text[0]",
+          "kind": "text",
+          "field": "value",
+          "clean": "Completed transactions",
+          "seeded": "Scheduled transactions"
+        }
+      ],
+      "ax_replacements": [
+        {
+          "clean": "  - region \"Completed transactions\":\n    - heading \"Completed transactions\" [level=2]",
+          "seeded": "  - region \"Scheduled transactions\":\n    - heading \"Scheduled transactions\" [level=2]"
+        }
+      ]
+    }
+  ],
+  "transition": null,
+  "draft_review": {
+    "status": "review-pending",
+    "derived_from": {
+      "authoritative_profile": "finance-portal-fp-sem-033",
+      "clean_run": "fp-sem-033/clean",
+      "clean_state": "state_0000"
+    },
+    "seeded_artifact_consulted": true,
+    "ax_review_required": true,
+    "unsupported_effects": [],
+    "expected_changes_derived_before_seeded_comparison": false,
+    "unresolved_expectations": [],
+    "manual_decisions": [
+      "The existing completed-heading subject and data-testid provide the authoritative DOM target; no component-specific case branch or additional UI is introduced.",
+      "The heading text is the only DOM mutation. Its enclosing section is named by aria-labelledby=completed-heading, so the corresponding region-name replacement is an expected derived AX consequence.",
+      "The independently named Pending transactions section remains unchanged and unique under the revised Scheduled transactions mutation.",
+      "Seeded evidence was consulted to verify the exact DOM and AX isolation. This contract remains review-pending and makes no claim of clean-first provenance or independent approval."
+    ]
+  }
+}

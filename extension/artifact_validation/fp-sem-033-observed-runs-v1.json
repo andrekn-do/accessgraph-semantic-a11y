@@ -1,0 +1,86 @@
+{
+  "schema_version": "versioned-observed-evidence-map-v2",
+  "version_label": "fp-sem-033-v1",
+  "status": "inactive",
+  "description": "Inactive digest-pinned fp-sem-033 clean and seeded runs prepared for a separately authorized formal contract-review decision.",
+  "accepted_current_policy_membership": 122,
+  "reviewed_sources": {
+    "finance_three_case_evidence_batch": {
+      "name": "accessgraph-finance-three-case-evidence-3675eb06-v2",
+      "batch_summary_sha256": "74d9520bbd35ca4ac884f799f1aa97dc2e1f12d802d60708f8cc3b134881d88d",
+      "batch_manifest_sha256": "9b11082f89984c56656977efb90d6b58245a1ca8e9090d1111ee97a4fb91102a",
+      "batch_tree_sha256": "5359076018e384271f12f4496ae52eb6104a89a99209ad4fa5c6c9ccb2e9aaaa",
+      "technical_review_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS"
+    },
+    "case_package": {
+      "package_manifest_sha256": "66438fced6cf02ba7423d04340b66a5dabd347c43e03f0b3e3902b0f218d733f",
+      "artifact_inventory_sha256": "4b506ccefdf4fbcd507363535bd4c2d6fe66f271b3dad241c25915c57c0f8775",
+      "package_tree_sha256": "a294582e8917873f8d4b30569187211f5e1a34a14b95b1b79a99d20ae23a01f5",
+      "file_count_including_integrity": 256
+    }
+  },
+  "limitations": [
+    "The successful raw run_metadata.json files retain the longer pre-relocation package path; the retained files are copied byte-for-byte and bound by relative path and digest.",
+    "The focused normalizer records one state and an empty transitions.json; this is permitted because the contract has transition null and graph context is not required."
+  ],
+  "runs": [
+    {
+      "case_id": "fp-sem-033",
+      "application": "finance-portal",
+      "role": "clean",
+      "source_path": "extension/artifact_validation/review-evidence/fp-sem-033/observed-runs-v1/clean",
+      "runtime_path": "versioned-observed-runs/finance-three-case-v1/fp-sem-033/clean",
+      "file_count": 8,
+      "size_bytes": 504361,
+      "tree_sha256": "030c901465657faed7fd3d6ce3e1a578aa5a21000f895647a21646999c314b3d",
+      "original_complete_run": {
+        "file_count": 28,
+        "size_bytes": 588373,
+        "tree_sha256": "bf78a2f10c124a2b981bea35aa0e943d0489a9bccb7a62af039812de01bfda16"
+      },
+      "capture_baseline": {
+        "commit": "3675eb06b91545adb61f8e885367c38881e7717b",
+        "tree": "c8941796839e688d00e77deb6fa075283a02acef"
+      },
+      "frozen_source": {
+        "root": "extension/apps/finance-portal",
+        "file_count": 23,
+        "sha256": "118051b323e2959aa42f0e5cc1b1f0aa54be74534f2e728b617801f6d2c2fbb2"
+      },
+      "profile": "finance-portal-clean",
+      "route": "/transactions",
+      "canonical_state": "FP-S002",
+      "focused_state": "transactions",
+      "transition": null
+    },
+    {
+      "case_id": "fp-sem-033",
+      "application": "finance-portal",
+      "role": "seeded",
+      "source_path": "extension/artifact_validation/review-evidence/fp-sem-033/observed-runs-v1/seeded",
+      "runtime_path": "versioned-observed-runs/finance-three-case-v1/fp-sem-033/seeded",
+      "file_count": 8,
+      "size_bytes": 503956,
+      "tree_sha256": "6ea1493f16f6254d0ac8b3127e0e9f2fd6fbe72d2732d8568999ffcb1669255e",
+      "original_complete_run": {
+        "file_count": 52,
+        "size_bytes": 645545,
+        "tree_sha256": "6e64b803cf35490bc0ba3f0c8f6acad5259a0d514ce5e1c87bff2f3e2e6e16e3"
+      },
+      "capture_baseline": {
+        "commit": "3675eb06b91545adb61f8e885367c38881e7717b",
+        "tree": "c8941796839e688d00e77deb6fa075283a02acef"
+      },
+      "frozen_source": {
+        "root": "extension/apps/finance-portal",
+        "file_count": 23,
+        "sha256": "118051b323e2959aa42f0e5cc1b1f0aa54be74534f2e728b617801f6d2c2fbb2"
+      },
+      "profile": "finance-portal-fp-sem-033",
+      "route": "/transactions",
+      "canonical_state": "FP-S002",
+      "focused_state": "transactions",
+      "transition": null
+    }
+  ]
+}

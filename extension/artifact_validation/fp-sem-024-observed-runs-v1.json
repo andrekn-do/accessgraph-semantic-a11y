@@ -1,0 +1,87 @@
+{
+  "schema_version": "versioned-observed-evidence-map-v2",
+  "version_label": "fp-sem-024-v1",
+  "status": "inactive",
+  "description": "Inactive digest-pinned fp-sem-024 clean and seeded runs prepared for a separately authorized formal contract-review decision.",
+  "accepted_current_policy_membership": 122,
+  "reviewed_sources": {
+    "finance_three_case_evidence_batch": {
+      "name": "accessgraph-finance-three-case-evidence-3675eb06-v2",
+      "batch_summary_sha256": "74d9520bbd35ca4ac884f799f1aa97dc2e1f12d802d60708f8cc3b134881d88d",
+      "batch_manifest_sha256": "9b11082f89984c56656977efb90d6b58245a1ca8e9090d1111ee97a4fb91102a",
+      "batch_tree_sha256": "5359076018e384271f12f4496ae52eb6104a89a99209ad4fa5c6c9ccb2e9aaaa",
+      "technical_review_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS"
+    },
+    "case_package": {
+      "package_manifest_sha256": "f61848fedb43cd06aa2d14b59a4508fcffc16c62637a6f1b161de4eb2c4fd59e",
+      "artifact_inventory_sha256": "b7a9799eb2844754bcf268cf332866be74c18fcbace92c9d9e208f51e02c520f",
+      "package_tree_sha256": "e271f4feb60c0c3088f2d2558b0422db71027b9ff9a040ff3d2b521776cd0e34",
+      "file_count_including_integrity": 324
+    }
+  },
+  "limitations": [
+    "The contract has no expected ARIA snapshot replacement and marks AX review not required; the semantic declaration remains visible in DOM and accessibility-context language samples.",
+    "The exact language-picker legend is browser-verified by the focused test but is not a production-scorer predicate.",
+    "Single-word language samples share the bounded generic language-sample evidence cap."
+  ],
+  "runs": [
+    {
+      "case_id": "fp-sem-024",
+      "application": "finance-portal",
+      "role": "clean",
+      "source_path": "extension/artifact_validation/review-evidence/fp-sem-024/observed-runs-v1/clean",
+      "runtime_path": "versioned-observed-runs/finance-three-case-v1/fp-sem-024/clean",
+      "file_count": 8,
+      "size_bytes": 426709,
+      "tree_sha256": "33b9bbdd5a78378f59f43082016b273e72baffa8227ed47f54a5e9be27943664",
+      "original_complete_run": {
+        "file_count": 28,
+        "size_bytes": 486670,
+        "tree_sha256": "629194ee907052e04585572665c51ce715f2a7d5544fa3a4653cba7481df2794"
+      },
+      "capture_baseline": {
+        "commit": "3675eb06b91545adb61f8e885367c38881e7717b",
+        "tree": "c8941796839e688d00e77deb6fa075283a02acef"
+      },
+      "frozen_source": {
+        "root": "extension/apps/finance-portal",
+        "file_count": 23,
+        "sha256": "118051b323e2959aa42f0e5cc1b1f0aa54be74534f2e728b617801f6d2c2fbb2"
+      },
+      "profile": "finance-portal-clean",
+      "route": "/profile",
+      "canonical_state": "FP-S007",
+      "focused_state": "profile",
+      "transition": null
+    },
+    {
+      "case_id": "fp-sem-024",
+      "application": "finance-portal",
+      "role": "seeded",
+      "source_path": "extension/artifact_validation/review-evidence/fp-sem-024/observed-runs-v1/seeded",
+      "runtime_path": "versioned-observed-runs/finance-three-case-v1/fp-sem-024/seeded",
+      "file_count": 8,
+      "size_bytes": 426726,
+      "tree_sha256": "66129b262ac767688bbd6d3eb278fdede6de91afe316b37bd35d6032fba74b3d",
+      "original_complete_run": {
+        "file_count": 49,
+        "size_bytes": 531730,
+        "tree_sha256": "6d06e465c59358ff586ce0d5736b4e0257f0b564324346a459010b46706c5536"
+      },
+      "capture_baseline": {
+        "commit": "3675eb06b91545adb61f8e885367c38881e7717b",
+        "tree": "c8941796839e688d00e77deb6fa075283a02acef"
+      },
+      "frozen_source": {
+        "root": "extension/apps/finance-portal",
+        "file_count": 23,
+        "sha256": "118051b323e2959aa42f0e5cc1b1f0aa54be74534f2e728b617801f6d2c2fbb2"
+      },
+      "profile": "finance-portal-fp-sem-024",
+      "route": "/profile",
+      "canonical_state": "FP-S007",
+      "focused_state": "profile",
+      "transition": null
+    }
+  ]
+}

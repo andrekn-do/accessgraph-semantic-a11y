@@ -1,0 +1,126 @@
+{
+  "schema_version": "artifact-contract-review-proposal-v1",
+  "target_review_schema": "artifact-contract-review-v1",
+  "record_status": "pending-formal-decision",
+  "affirmative_formal_review_decision_recorded": false,
+  "active_policy_acceptance_performed": false,
+  "case_id": "fp-sem-065",
+  "taxonomy": "heading-not-descriptive",
+  "application": "finance-portal",
+  "cohort": "finance-fp-sem-065",
+  "proposed_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+  "repository": {
+    "branch": "main",
+    "commit": "3675eb06b91545adb61f8e885367c38881e7717b",
+    "tree": "c8941796839e688d00e77deb6fa075283a02acef"
+  },
+  "frozen_application_source": {
+    "root": "extension/apps/finance-portal",
+    "file_count": 23,
+    "sha256": "118051b323e2959aa42f0e5cc1b1f0aa54be74534f2e728b617801f6d2c2fbb2"
+  },
+  "contract": {
+    "review_pending_path": "extension/artifact_validation/contracts/finance-review-pending/fp-sem-065.json",
+    "proposed_reviewed_path": "extension/artifact_validation/contracts/finance-fp-sem-065-reviewed/fp-sem-065.json",
+    "sha256": "8b4d883ef9534821e7d53b8e0bc8ab0e8b8f9c11ba76ccac309923155a34bad2",
+    "byte_identical_copy_required": true,
+    "current_status": "review-pending",
+    "proposed_copy_active": false
+  },
+  "proposed_inactive_inputs": {
+    "manifest": "extension/artifact_validation/finance-fp-sem-065-reviewed-proposal-manifest.json",
+    "cohort": "extension/artifact_validation/cohorts/finance-fp-sem-065-reviewed-proposal.json",
+    "observed_evidence_mapping": "extension/artifact_validation/fp-sem-065-observed-runs-v1.json"
+  },
+  "evidence_package": {
+    "name": "accessgraph-finance-three-case-evidence-3675eb06-v2",
+    "batch_summary_sha256": "74d9520bbd35ca4ac884f799f1aa97dc2e1f12d802d60708f8cc3b134881d88d",
+    "batch_manifest_sha256": "9b11082f89984c56656977efb90d6b58245a1ca8e9090d1111ee97a4fb91102a",
+    "batch_tree_sha256": "5359076018e384271f12f4496ae52eb6104a89a99209ad4fa5c6c9ccb2e9aaaa",
+    "case_package_manifest_sha256": "b7268e867a7d41afccd6d35b2034b2cb93cf038e7ecf5f1c5ed5904a9bc83b78",
+    "case_artifact_inventory_sha256": "0d9b218557fa5c0db7e1ac3bf90614f78f1b5901c5b11bbffbd809aa70c52a82",
+    "case_package_tree_sha256": "171950bd26b76f48256386a57651fa263688d046789c6b4abd9c47fd5138d3ea",
+    "case_file_count_including_integrity": 281,
+    "external_evidence_scope": "Counterfactual inputs, scorer outputs, replay scripts, focused test logs, and additional negative controls remain in this digest-bound package."
+  },
+  "observed_runs": {
+    "clean": {
+      "profile": "finance-portal-clean",
+      "source_path": "extension/artifact_validation/review-evidence/fp-sem-065/observed-runs-v1/clean",
+      "runtime_path": "versioned-observed-runs/finance-three-case-v1/fp-sem-065/clean",
+      "packaged_raw_file_count": 8,
+      "packaged_raw_size_bytes": 529971,
+      "packaged_raw_tree_sha256": "70fac194ba496356d47b8e7f5e9622240b3707095f5f1a19a486b29d9a2f9959",
+      "original_complete_run_file_count": 28,
+      "original_complete_run_size_bytes": 627503,
+      "original_complete_run_tree_sha256": "d7045ff384ebb4bbad7fc75c4295122ef6b4e49d3503eba4196ddb2fce73a316"
+    },
+    "seeded": {
+      "profile": "finance-portal-fp-sem-065",
+      "source_path": "extension/artifact_validation/review-evidence/fp-sem-065/observed-runs-v1/seeded",
+      "runtime_path": "versioned-observed-runs/finance-three-case-v1/fp-sem-065/seeded",
+      "packaged_raw_file_count": 8,
+      "packaged_raw_size_bytes": 530614,
+      "packaged_raw_tree_sha256": "1ba1ffd8dad9eaef541392a62d5c2297c9bc15e33f5d960bafb81dde8dd1ed59",
+      "original_complete_run_file_count": 52,
+      "original_complete_run_size_bytes": 682821,
+      "original_complete_run_tree_sha256": "40dfcc07649c55562571e1e5742cd744a9e302b7224318f4343bbfb9e56d0b95"
+    }
+  },
+  "scenario": {
+    "route": "/transactions",
+    "canonical_state": "FP-S002",
+    "focused_state": "transactions-search-rent",
+    "clean_profile": "finance-portal-clean",
+    "seeded_profile": "finance-portal-fp-sem-065",
+    "interaction": "Transactions -> search coffee -> search rent",
+    "clean_observation": "1 transaction found",
+    "seeded_observation": "3 transactions found",
+    "invariants": "The rent query, one Rent Lindenhof row, and Transactions matching rent caption remain unchanged.",
+    "transition": null,
+    "graph_context_needed": "not_required"
+  },
+  "technical_evidence_review": {
+    "status": "completed",
+    "verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+    "critical_findings": 0,
+    "major_findings": 0,
+    "minor_findings": 0,
+    "scope": "Independent semantic evidence and corrected replay reproducibility review.",
+    "does_not_constitute_formal_contract_approval": true
+  },
+  "evidence_results": {
+    "clean_recovery": "0/1",
+    "seeded_recovery": "1/1",
+    "seeded_matched_candidates": 1,
+    "counterfactual_count": 8,
+    "counterfactual_outcomes": "8/8 rejected at 0/1",
+    "contract_validation": "PASS",
+    "manifest_validation": "PASS",
+    "corrected_replay_focused_tests": "2 passed",
+    "llm_judgment_performed": false
+  },
+  "limitations": [
+    "The focused normalizer records only the final post-search state; the exact coffee-to-rent action path is retained in state metadata while transitions.json is empty.",
+    "The empty transition list is permitted because the contract has transition null and graph context is not required."
+  ],
+  "policy_boundary": {
+    "accepted_unique_cases": 122,
+    "recorded_validation": {
+      "PASS": 120,
+      "FAIL": 0,
+      "INSUFFICIENT_EVIDENCE": 2
+    },
+    "case_included": false,
+    "active_manifest_change_authorized": false,
+    "status_change_authorized": false
+  },
+  "formal_contract_review": {
+    "status": "pending-separate-authorization-and-decision",
+    "decision": null,
+    "decision_timestamp": null,
+    "reviewer_identity": null,
+    "signature": null,
+    "required_next_action": "Independently review this inactive checkpoint, then obtain separate explicit authorization before recording any affirmative artifact-contract review decision."
+  }
+}
