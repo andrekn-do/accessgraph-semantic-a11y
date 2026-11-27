@@ -24,6 +24,18 @@ CASES = {
     "profile": "finance-portal-fp-sem-033", "counterfactuals": 8,
     "clean": (8, 504361, "030c901465657faed7fd3d6ce3e1a578aa5a21000f895647a21646999c314b3d"),
     "seeded": (8, 503956, "6ea1493f16f6254d0ac8b3127e0e9f2fd6fbe72d2732d8568999ffcb1669255e"),
+    "proposal_sha": "659104af51bcaea593eb8166218c62b701d7b149fd017138ba5d4192a6d4aa91",
+    "evidence": (
+      "66438fced6cf02ba7423d04340b66a5dabd347c43e03f0b3e3902b0f218d733f",
+      "4b506ccefdf4fbcd507363535bd4c2d6fe66f271b3dad241c25915c57c0f8775",
+      "a294582e8917873f8d4b30569187211f5e1a34a14b95b1b79a99d20ae23a01f5",
+      "bf78a2f10c124a2b981bea35aa0e943d0489a9bccb7a62af039812de01bfda16",
+      "6e64b803cf35490bc0ba3f0c8f6acad5259a0d514ce5e1c87bff2f3e2e6e16e3",
+    ),
+    "limitations": (
+      "The original pre-relocation run_dir metadata is preserved, and its old absolute path is not currently executable.",
+      "Empty transitions are acceptable only under this state-local contract, whose transition is null and whose graph context is not required.",
+    ),
   },
   "fp-sem-065": {
     "contract_sha": "8b4d883ef9534821e7d53b8e0bc8ab0e8b8f9c11ba76ccac309923155a34bad2",
@@ -31,6 +43,18 @@ CASES = {
     "profile": "finance-portal-fp-sem-065", "counterfactuals": 8,
     "clean": (8, 529971, "70fac194ba496356d47b8e7f5e9622240b3707095f5f1a19a486b29d9a2f9959"),
     "seeded": (8, 530614, "1ba1ffd8dad9eaef541392a62d5c2297c9bc15e33f5d960bafb81dde8dd1ed59"),
+    "proposal_sha": "f0692da391ff9d902cac563de43167f277d63f6fd04d0aa1730cf4e20bafffd2",
+    "evidence": (
+      "b7268e867a7d41afccd6d35b2034b2cb93cf038e7ecf5f1c5ed5904a9bc83b78",
+      "0d9b218557fa5c0db7e1ac3bf90614f78f1b5901c5b11bbffbd809aa70c52a82",
+      "171950bd26b76f48256386a57651fa263688d046789c6b4abd9c47fd5138d3ea",
+      "d7045ff384ebb4bbad7fc75c4295122ef6b4e49d3503eba4196ddb2fce73a316",
+      "40dfcc07649c55562571e1e5742cd744a9e302b7224318f4343bbfb9e56d0b95",
+    ),
+    "limitations": (
+      "Only the normalized final state is retained; the exact coffee-to-rent interaction path is supported by state metadata.",
+      "Empty transitions are acceptable only under this state-local contract, whose transition is null and whose graph context is not required.",
+    ),
   },
   "fp-sem-024": {
     "contract_sha": "debc85c4c0379a254e95bc7ac6c57ef2662e60e92c6030b0ccf28653b67be987",
@@ -38,9 +62,29 @@ CASES = {
     "profile": "finance-portal-fp-sem-024", "counterfactuals": 7,
     "clean": (8, 426709, "33b9bbdd5a78378f59f43082016b273e72baffa8227ed47f54a5e9be27943664"),
     "seeded": (8, 426726, "66129b262ac767688bbd6d3eb278fdede6de91afe316b37bd35d6032fba74b3d"),
+    "proposal_sha": "30b8f5b533cf1344958e1be67f6998c56f09a14192aed22eaa5d375ce8323c03",
+    "evidence": (
+      "f61848fedb43cd06aa2d14b59a4508fcffc16c62637a6f1b161de4eb2c4fd59e",
+      "b7a9799eb2844754bcf268cf332866be74c18fcbace92c9d9e208f51e02c520f",
+      "e271f4feb60c0c3088f2d2558b0422db71027b9ff9a040ff3d2b521776cd0e34",
+      "629194ee907052e04585572665c51ce715f2a7d5544fa3a4653cba7481df2794",
+      "6d06e465c59358ff586ce0d5736b4e0257f0b564324346a459010b46706c5536",
+    ),
+    "limitations": (
+      "The ARIA snapshot is unchanged and no accessibility-tree replacement is expected; the semantic declaration is evidenced in DOM and accessibility-context language samples.",
+      "The exact language-picker behavior was verified through browser assertions and is not enforced by the production scorer.",
+      "Single-word language samples share the bounded generic language-sample evidence cap.",
+    ),
   },
 }
 BATCH_TREE = "5359076018e384271f12f4496ae52eb6104a89a99209ad4fa5c6c9ccb2e9aaaa"
+BATCH_SUMMARY = "74d9520bbd35ca4ac884f799f1aa97dc2e1f12d802d60708f8cc3b134881d88d"
+BATCH_MANIFEST = "9b11082f89984c56656977efb90d6b58245a1ca8e9090d1111ee97a4fb91102a"
+SOURCE_SHA = "118051b323e2959aa42f0e5cc1b1f0aa54be74534f2e728b617801f6d2c2fbb2"
+BASELINE_COMMIT = "3675eb06b91545adb61f8e885367c38881e7717b"
+BASELINE_TREE = "c8941796839e688d00e77deb6fa075283a02acef"
+CHECKPOINT_COMMIT = "14419523324042cedaa37f920561f6b3879ab0f3"
+CHECKPOINT_TREE = "99480438b07c150ddebe91c34f2411ae41746b4c"
 
 
 def _json(path: Path) -> dict:
@@ -72,9 +116,13 @@ def test_contract_proposals_are_byte_identical_review_pending(case_id: str) -> N
 
 
 @pytest.mark.parametrize("case_id", CASES)
-def test_pending_proposals_bind_verified_package_without_approval(case_id: str) -> None:
-  proposal = _json(PACKAGE / "review-evidence" / case_id / "review-inputs"
+def test_formal_decisions_bind_verified_contracts_and_evidence(case_id: str) -> None:
+  expected = CASES[case_id]
+  proposal_path = (PACKAGE / "review-evidence" / case_id / "review-inputs"
                    / f"{case_id}-formal-review-proposal.json")
+  proposal = _json(proposal_path)
+  review = _json(PACKAGE / f"finance-{case_id}-review.json")
+  assert _sha(proposal_path) == expected["proposal_sha"]
   assert proposal["record_status"] == "pending-formal-decision"
   assert proposal["affirmative_formal_review_decision_recorded"] is False
   assert proposal["active_policy_acceptance_performed"] is False
@@ -89,7 +137,41 @@ def test_pending_proposals_bind_verified_package_without_approval(case_id: str) 
     CASES[case_id]["counterfactuals"])
   assert proposal["formal_contract_review"]["decision"] is None
   assert proposal["formal_contract_review"]["reviewer_identity"] is None
-  assert not (PACKAGE / f"finance-{case_id}-review.json").exists()
+
+  assert review["schema_version"] == "artifact-contract-review-v1"
+  assert review["cohort"] == f"finance-{case_id}-reviewed"
+  assert review["verdict"] == "PASS"
+  assert review["source_review_verdict"] == "PASS_WITH_DOCUMENTED_LIMITATIONS"
+  assert review["contract_count"] == 1
+  assert review["contract_directory"] == f"contracts/finance-{case_id}-reviewed"
+  assert review["manifest"] == f"finance-{case_id}-reviewed-proposal-manifest.json"
+  assert review["expected_cohort"] == f"cohorts/finance-{case_id}-reviewed-proposal.json"
+  assert review["clean_first_provenance"] == (
+    f"review-evidence/{case_id}/review-inputs/{case_id}-formal-review-proposal.json")
+  assert review["review_completed_on"] == "2026-11-27"
+  assert review["completion_marker"] == (
+    f"ACCESSGRAPH_EXTENSION_{case_id.replace('-', '_').upper()}_FORMAL_REVIEW_READY")
+  assert review["reviewed_contracts"] == [{
+    "case_id": case_id,
+    "sha256": expected["contract_sha"],
+  }]
+  assert all(item in review["findings"] for item in expected["limitations"])
+  for fragment in (
+    "external digest-bound package",
+    "network access or equivalent dependency caches",
+    "short configurable output paths",
+    "No LLM judgment was performed.",
+  ):
+    assert any(fragment in item for item in review["findings"])
+  assert any("no clean-first acquisition provenance is claimed" in item
+             for item in review["findings"])
+  bindings = " ".join(review["findings"])
+  for identity in (
+    expected["proposal_sha"], SOURCE_SHA, BASELINE_COMMIT, BASELINE_TREE,
+    CHECKPOINT_COMMIT, CHECKPOINT_TREE, BATCH_SUMMARY, BATCH_MANIFEST, BATCH_TREE,
+    expected["clean"][2], expected["seeded"][2], *expected["evidence"],
+  ):
+    assert identity in bindings
 
 
 @pytest.mark.parametrize("case_id", CASES)

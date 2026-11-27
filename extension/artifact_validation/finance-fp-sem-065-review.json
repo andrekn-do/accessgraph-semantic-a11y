@@ -1,0 +1,31 @@
+{
+  "schema_version": "artifact-contract-review-v1",
+  "cohort": "finance-fp-sem-065-reviewed",
+  "verdict": "PASS",
+  "source_review_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+  "findings": [
+    "The clean_first_provenance field points to the immutable formal-review proposal as the established provenance record. Seeded evidence was consulted during implementation and review; no clean-first acquisition provenance is claimed.",
+    "The formal-review proposal is bound at SHA-256 f0692da391ff9d902cac563de43167f277d63f6fd04d0aa1730cf4e20bafffd2, source baseline commit 3675eb06b91545adb61f8e885367c38881e7717b with tree c8941796839e688d00e77deb6fa075283a02acef, and inactive-checkpoint commit 14419523324042cedaa37f920561f6b3879ab0f3 with tree 99480438b07c150ddebe91c34f2411ae41746b4c.",
+    "The approved evidence binds Finance source SHA-256 118051b323e2959aa42f0e5cc1b1f0aa54be74534f2e728b617801f6d2c2fbb2, batch summary 74d9520bbd35ca4ac884f799f1aa97dc2e1f12d802d60708f8cc3b134881d88d, batch manifest 9b11082f89984c56656977efb90d6b58245a1ca8e9090d1111ee97a4fb91102a, batch tree 5359076018e384271f12f4496ae52eb6104a89a99209ad4fa5c6c9ccb2e9aaaa, case package manifest b7268e867a7d41afccd6d35b2034b2cb93cf038e7ecf5f1c5ed5904a9bc83b78, artifact inventory 0d9b218557fa5c0db7e1ac3bf90614f78f1b5901c5b11bbffbd809aa70c52a82, package tree 171950bd26b76f48256386a57651fa263688d046789c6b4abd9c47fd5138d3ea, clean evidence tree 70fac194ba496356d47b8e7f5e9622240b3707095f5f1a19a486b29d9a2f9959, seeded evidence tree 1ba1ffd8dad9eaef541392a62d5c2297c9bc15e33f5d960bafb81dde8dd1ed59, original complete clean tree d7045ff384ebb4bbad7fc75c4295122ef6b4e49d3503eba4196ddb2fce73a316, and original complete seeded tree 40dfcc07649c55562571e1e5742cd744a9e302b7224318f4343bbfb9e56d0b95.",
+    "Counterfactual inputs, scorer outputs, corrected replay scripts, focused-test logs, and additional negative controls remain in the external digest-bound package rather than the retained repository subset.",
+    "The corrected v2 replay installs declared Python and npm dependencies and therefore requires network access or equivalent dependency caches.",
+    "The corrected v2 replay uses short configurable output paths; a retained earlier attempt documents a Windows path-length failure.",
+    "Only the normalized final state is retained; the exact coffee-to-rent interaction path is supported by state metadata.",
+    "Empty transitions are acceptable only under this state-local contract, whose transition is null and whose graph context is not required.",
+    "No LLM judgment was performed."
+  ],
+  "contract_count": 1,
+  "contract_directory": "contracts/finance-fp-sem-065-reviewed",
+  "manifest": "finance-fp-sem-065-reviewed-proposal-manifest.json",
+  "expected_cohort": "cohorts/finance-fp-sem-065-reviewed-proposal.json",
+  "clean_first_provenance": "review-evidence/fp-sem-065/review-inputs/fp-sem-065-formal-review-proposal.json",
+  "review_completed_on": "2026-11-27",
+  "validation_policy": "Digest-bound state-local search-result heading isolation, coffee-to-rent interaction context, production candidate recovery, and eight counterfactual rejections.",
+  "completion_marker": "ACCESSGRAPH_EXTENSION_FP_SEM_065_FORMAL_REVIEW_READY",
+  "reviewed_contracts": [
+    {
+      "case_id": "fp-sem-065",
+      "sha256": "8b4d883ef9534821e7d53b8e0bc8ab0e8b8f9c11ba76ccac309923155a34bad2"
+    }
+  ]
+}

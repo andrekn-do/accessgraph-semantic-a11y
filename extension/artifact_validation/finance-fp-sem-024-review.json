@@ -1,0 +1,32 @@
+{
+  "schema_version": "artifact-contract-review-v1",
+  "cohort": "finance-fp-sem-024-reviewed",
+  "verdict": "PASS",
+  "source_review_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+  "findings": [
+    "The clean_first_provenance field points to the immutable formal-review proposal as the established provenance record. Seeded evidence was consulted during implementation and review; no clean-first acquisition provenance is claimed.",
+    "The formal-review proposal is bound at SHA-256 30b8f5b533cf1344958e1be67f6998c56f09a14192aed22eaa5d375ce8323c03, source baseline commit 3675eb06b91545adb61f8e885367c38881e7717b with tree c8941796839e688d00e77deb6fa075283a02acef, and inactive-checkpoint commit 14419523324042cedaa37f920561f6b3879ab0f3 with tree 99480438b07c150ddebe91c34f2411ae41746b4c.",
+    "The approved evidence binds Finance source SHA-256 118051b323e2959aa42f0e5cc1b1f0aa54be74534f2e728b617801f6d2c2fbb2, batch summary 74d9520bbd35ca4ac884f799f1aa97dc2e1f12d802d60708f8cc3b134881d88d, batch manifest 9b11082f89984c56656977efb90d6b58245a1ca8e9090d1111ee97a4fb91102a, batch tree 5359076018e384271f12f4496ae52eb6104a89a99209ad4fa5c6c9ccb2e9aaaa, case package manifest f61848fedb43cd06aa2d14b59a4508fcffc16c62637a6f1b161de4eb2c4fd59e, artifact inventory b7a9799eb2844754bcf268cf332866be74c18fcbace92c9d9e208f51e02c520f, package tree e271f4feb60c0c3088f2d2558b0422db71027b9ff9a040ff3d2b521776cd0e34, clean evidence tree 33b9bbdd5a78378f59f43082016b273e72baffa8227ed47f54a5e9be27943664, seeded evidence tree 66129b262ac767688bbd6d3eb278fdede6de91afe316b37bd35d6032fba74b3d, original complete clean tree 629194ee907052e04585572665c51ce715f2a7d5544fa3a4653cba7481df2794, and original complete seeded tree 6d06e465c59358ff586ce0d5736b4e0257f0b564324346a459010b46706c5536.",
+    "Counterfactual inputs, scorer outputs, corrected replay scripts, focused-test logs, and additional negative controls remain in the external digest-bound package rather than the retained repository subset.",
+    "The corrected v2 replay installs declared Python and npm dependencies and therefore requires network access or equivalent dependency caches.",
+    "The corrected v2 replay uses short configurable output paths to avoid the Windows path-length limitation documented elsewhere in the shared batch.",
+    "The ARIA snapshot is unchanged and no accessibility-tree replacement is expected; the semantic declaration is evidenced in DOM and accessibility-context language samples.",
+    "The exact language-picker behavior was verified through browser assertions and is not enforced by the production scorer.",
+    "Single-word language samples share the bounded generic language-sample evidence cap.",
+    "No LLM judgment was performed."
+  ],
+  "contract_count": 1,
+  "contract_directory": "contracts/finance-fp-sem-024-reviewed",
+  "manifest": "finance-fp-sem-024-reviewed-proposal-manifest.json",
+  "expected_cohort": "cohorts/finance-fp-sem-024-reviewed-proposal.json",
+  "clean_first_provenance": "review-evidence/fp-sem-024/review-inputs/fp-sem-024-formal-review-proposal.json",
+  "review_completed_on": "2026-11-27",
+  "validation_policy": "Digest-bound state-local language declaration and target-context isolation, production candidate recovery, and seven counterfactual rejections.",
+  "completion_marker": "ACCESSGRAPH_EXTENSION_FP_SEM_024_FORMAL_REVIEW_READY",
+  "reviewed_contracts": [
+    {
+      "case_id": "fp-sem-024",
+      "sha256": "debc85c4c0379a254e95bc7ac6c57ef2662e60e92c6030b0ccf28653b67be987"
+    }
+  ]
+}

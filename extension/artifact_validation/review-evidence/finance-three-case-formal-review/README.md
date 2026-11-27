@@ -1,8 +1,18 @@
-# Finance three-case inactive formal-review checkpoint
+# Finance three-case formal contract reviews
 
-This checkpoint prepares inactive, digest-bound formal-review inputs for
-`fp-sem-033`, `fp-sem-065`, and `fp-sem-024`. It records no affirmative formal
-decision and does not change the active 122-case policy.
+Formal artifact-contract review is complete for `fp-sem-033`, `fp-sem-065`, and
+`fp-sem-024`. Each authoritative record has verdict `PASS` and source-review
+verdict `PASS_WITH_DOCUMENTED_LIMITATIONS`:
+
+- `extension/artifact_validation/finance-fp-sem-033-review.json`
+- `extension/artifact_validation/finance-fp-sem-065-review.json`
+- `extension/artifact_validation/finance-fp-sem-024-review.json`
+
+These approvals apply only to the exact contract and evidence identities bound
+by each record. They do not activate any case or change the active 122-case
+policy. The immutable contract copies and formal-review proposals retain their
+historical `review-pending` and `pending-formal-decision` fields; the separate
+authoritative records contain the completed decisions.
 
 ## Evidence binding
 
@@ -50,6 +60,6 @@ mismatching destination.
   context. Picker behavior is browser-verified rather than scorer-enforced, and
   single-word samples share the bounded language-sample cap.
 
-The three byte-identical contract copies remain review-pending. Their one-case
-cohorts, manifests, observed-run mappings, and proposals are inactive and are
-not selected by `current-policy-validation-plan.json`.
+The three one-case cohorts, manifests, observed-run mappings, and proposals
+remain inactive and are not selected by `current-policy-validation-plan.json`.
+Policy activation requires a separate reviewed and authorized checkpoint.
