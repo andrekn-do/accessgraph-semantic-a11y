@@ -1,0 +1,34 @@
+{
+  "schema_version": "artifact-contract-review-v1",
+  "cohort": "task-manager-tm-sem-015-reviewed",
+  "verdict": "PASS",
+  "source_review_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+  "findings": [
+    "The clean_first_provenance field points to the immutable formal-review proposal as the established provenance record. Seeded evidence was consulted during implementation and review; no clean-first acquisition provenance is claimed.",
+    "The formal-review proposal is bound at SHA-256 4bd5ac1432f988b463c9af4ee4e8df27503f047d4803f4a275917eada404d080, capture baseline commit b9e3e20786581d15d3db73007fcd5b10770084cc with tree b54be9232d32c2311cff4873e7f8ac6a93171ee7, preparation commit e61e03c7d4fe17f9f434ecad3e42b148ffaa50b1 with tree 91945cf6137a43ab3909baec6c5f315dcecebeff, and inactive-checkpoint commit ca492d960ecdf38025edaf1c6cccb2023566f67b with tree b38154567c3bd089482024be492a50f9df12b495.",
+    "The approved evidence binds frozen Task Manager application tree 6b23cad87d5cf34e307fe07ec359cae17709f91c and content SHA-256 db31e0572141c092ade1d403499bf0d9c6c82f7e92744f0f65740618b455c439; external package manifest ac10c2be35dc67aa5cd0bae939ac54a5d1f8d644fb0508ff1437746d63c47b4e, package tree fb2dbaa4521e66392c53a3f57bd78bc45ee098e579fbf0079e341d8d394aa787, batch summary de1b0ed8f9cae4779e1ca57df00b298abe0e369173b6f3052973caf9efad31b8, batch specification 0edbb29ced60e88a30f700f33c4d142a733afe969ab12f5e3a979a069dfd8460, case dossier d204c1b38c6c691190f4621cb6a624b1fc5aace8a213fe8eed565aa87e75d65c, retained external evidence tree 7212cf1e6373428652e7e9c1559d689c3d36b9f822466cae247a3c366a4ccb50, retained clean tree c54c6a70d2a4cb4672fa0a89387172011325323894ad91f78edeb2bc783c16bb, retained seeded tree 0a1afc5932b29630febc83e93820c34c42ac04ebee0ef82a4c4843495315e0e7, complete external clean tree fd11e57e1ca16aac93935f16c74e0c9377ebe060dbf7ae15db9bdffc9675153c, and complete external seeded tree 8feb75f65edcea59aa2db30099c00fafa6dbb680d013f8e9cc9b2b97d0092df0.",
+    "Counterfactual inputs, scorer outputs, replay logs, and complete run trees remain in the immutable external digest-bound package; clean recovery is 0/1, seeded recovery is 1/1 for cand_9c40d0c2311f, 12/12 negative controls are rejected, and 0/0 positive controls are recovered.",
+    "Clean and seeded profiles used isolated browser contexts against one immutable frozen application source.",
+    "Historical absolute acquisition paths are preserved in retained run metadata and are not claimed to be currently executable.",
+    "The inherited Task Manager README mixed-EOL source-pin portability limitation remains unresolved.",
+    "The retained npm audit reports eight advisories: 2 low, 1 moderate, and 5 high.",
+    "Candidate recovery is taxonomy-guided deterministic scoring, not LLM-confirmed semantic judgment; no LLM judgment was performed.",
+    "This authoritative artifact-contract approval is separate from active-policy selection; the case remains inactive and excluded from the 129-case policy.",
+    "The delete-confirmation button for Archive crawl notes is incorrectly labeled Save changes instead of Delete while dialog identity, selected-task context, Cancel control, route, and deletion behavior remain preserved.",
+    "The contract-required referentially closed transition is supported exactly once: source state_0000, destination state_0001, trigger delete-task-dialog-confirm, destination /tasks/completed, heading No completed tasks, and status Archive crawl notes deleted."
+  ],
+  "contract_count": 1,
+  "contract_directory": "contracts/task-manager-tm-sem-015-reviewed",
+  "manifest": "task-manager-tm-sem-015-reviewed-proposal-manifest.json",
+  "expected_cohort": "cohorts/task-manager-tm-sem-015-reviewed-proposal.json",
+  "clean_first_provenance": "review-evidence/tm-sem-015/review-inputs/tm-sem-015-formal-review-proposal.json",
+  "review_completed_on": "2026-11-29",
+  "validation_policy": "Digest-bound delete-confirmation button-label isolation, required graph-transition closure, production candidate recovery, and twelve counterfactual rejections.",
+  "completion_marker": "ACCESSGRAPH_EXTENSION_TM_SEM_015_FORMAL_REVIEW_READY",
+  "reviewed_contracts": [
+    {
+      "case_id": "tm-sem-015",
+      "sha256": "96df571aea31491a1cbb8f655af3edf33dd007f53c1a79bede6f50f8417ccd6c"
+    }
+  ]
+}

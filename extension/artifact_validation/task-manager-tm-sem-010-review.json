@@ -1,0 +1,34 @@
+{
+  "schema_version": "artifact-contract-review-v1",
+  "cohort": "task-manager-tm-sem-010-reviewed",
+  "verdict": "PASS",
+  "source_review_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+  "findings": [
+    "The clean_first_provenance field points to the immutable formal-review proposal as the established provenance record. Seeded evidence was consulted during implementation and review; no clean-first acquisition provenance is claimed.",
+    "The formal-review proposal is bound at SHA-256 9a9377e56ef73ea0f93d722b94394e652f4afd7f6a2efd067fb07db7b541196c, capture baseline commit b9e3e20786581d15d3db73007fcd5b10770084cc with tree b54be9232d32c2311cff4873e7f8ac6a93171ee7, preparation commit e61e03c7d4fe17f9f434ecad3e42b148ffaa50b1 with tree 91945cf6137a43ab3909baec6c5f315dcecebeff, and inactive-checkpoint commit ca492d960ecdf38025edaf1c6cccb2023566f67b with tree b38154567c3bd089482024be492a50f9df12b495.",
+    "The approved evidence binds frozen Task Manager application tree 6b23cad87d5cf34e307fe07ec359cae17709f91c and content SHA-256 db31e0572141c092ade1d403499bf0d9c6c82f7e92744f0f65740618b455c439; external package manifest ac10c2be35dc67aa5cd0bae939ac54a5d1f8d644fb0508ff1437746d63c47b4e, package tree fb2dbaa4521e66392c53a3f57bd78bc45ee098e579fbf0079e341d8d394aa787, batch summary de1b0ed8f9cae4779e1ca57df00b298abe0e369173b6f3052973caf9efad31b8, batch specification 0edbb29ced60e88a30f700f33c4d142a733afe969ab12f5e3a979a069dfd8460, case dossier f9c6be071c59ba8a8c05a8cf0c1736d59ef1ae1ab23ceb04fe023944de74226c, retained external evidence tree 4c77c8acdf72b7978705f3c225e574a94ce2d862afd93ca222ceb8a12e9b5045, retained clean tree 7ad28e8b08a0f998773afbfae5628cbea1999e1edc7822d6b435ac0a15b319e8, retained seeded tree 746d60d86834c1a89fce5e9d3cfa922338c2a1aca205aecb6e24c72f673393a9, complete external clean tree cba3cdd87ee5eddf80e2fcea5431c24bf62cc454c15f9f3462842b83f98c3e8f, and complete external seeded tree 306231c112422cc5a8cb9af66f84c724120cb59f8dbbfe2d0d48103a56df6ef8.",
+    "Counterfactual inputs, scorer outputs, replay logs, and complete run trees remain in the immutable external digest-bound package; clean recovery is 0/1, seeded recovery is 1/1 for cand_323a357be62e, 10/10 negative controls are rejected, and 1/1 positive controls are recovered.",
+    "Clean and seeded profiles used isolated browser contexts against one immutable frozen application source.",
+    "Historical absolute acquisition paths are preserved in retained run metadata and are not claimed to be currently executable.",
+    "The inherited Task Manager README mixed-EOL source-pin portability limitation remains unresolved.",
+    "The retained npm audit reports eight advisories: 2 low, 1 moderate, and 5 high.",
+    "Candidate recovery is taxonomy-guided deterministic scoring, not LLM-confirmed semantic judgment; no LLM judgment was performed.",
+    "This authoritative artifact-contract approval is separate from active-policy selection; the case remains inactive and excluded from the 129-case policy.",
+    "At the completed-empty destination on /tasks/completed, the illustration alternative text changes from Completed tasks illustration to No active tasks illustration while the image identity, empty-state heading, route, and deletion result remain preserved.",
+    "The retained destination-state evidence is state-local; the deletion workflow is established by focused browser checks and the external package. One positive serialized-identity-removal control confirms robust recovery without weakening target identity."
+  ],
+  "contract_count": 1,
+  "contract_directory": "contracts/task-manager-tm-sem-010-reviewed",
+  "manifest": "task-manager-tm-sem-010-reviewed-proposal-manifest.json",
+  "expected_cohort": "cohorts/task-manager-tm-sem-010-reviewed-proposal.json",
+  "clean_first_provenance": "review-evidence/tm-sem-010/review-inputs/tm-sem-010-formal-review-proposal.json",
+  "review_completed_on": "2026-11-29",
+  "validation_policy": "Digest-bound completed-empty illustration-alt isolation, production candidate recovery, ten negative controls, and one positive robustness control.",
+  "completion_marker": "ACCESSGRAPH_EXTENSION_TM_SEM_010_FORMAL_REVIEW_READY",
+  "reviewed_contracts": [
+    {
+      "case_id": "tm-sem-010",
+      "sha256": "ff940890bdfba422b916724963a2f015e4d0ce49d16a60d9e946411b0e206479"
+    }
+  ]
+}

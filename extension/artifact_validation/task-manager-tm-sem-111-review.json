@@ -1,0 +1,34 @@
+{
+  "schema_version": "artifact-contract-review-v1",
+  "cohort": "task-manager-tm-sem-111-reviewed",
+  "verdict": "PASS",
+  "source_review_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+  "findings": [
+    "The clean_first_provenance field points to the immutable formal-review proposal as the established provenance record. Seeded evidence was consulted during implementation and review; no clean-first acquisition provenance is claimed.",
+    "The formal-review proposal is bound at SHA-256 4c542ce93eb627cab8ee058721bb7ee4d0fb3666ad5409154e57d165f8d100f8, capture baseline commit b9e3e20786581d15d3db73007fcd5b10770084cc with tree b54be9232d32c2311cff4873e7f8ac6a93171ee7, preparation commit e61e03c7d4fe17f9f434ecad3e42b148ffaa50b1 with tree 91945cf6137a43ab3909baec6c5f315dcecebeff, and inactive-checkpoint commit ca492d960ecdf38025edaf1c6cccb2023566f67b with tree b38154567c3bd089482024be492a50f9df12b495.",
+    "The approved evidence binds frozen Task Manager application tree 6b23cad87d5cf34e307fe07ec359cae17709f91c and content SHA-256 db31e0572141c092ade1d403499bf0d9c6c82f7e92744f0f65740618b455c439; external package manifest ac10c2be35dc67aa5cd0bae939ac54a5d1f8d644fb0508ff1437746d63c47b4e, package tree fb2dbaa4521e66392c53a3f57bd78bc45ee098e579fbf0079e341d8d394aa787, batch summary de1b0ed8f9cae4779e1ca57df00b298abe0e369173b6f3052973caf9efad31b8, batch specification 0edbb29ced60e88a30f700f33c4d142a733afe969ab12f5e3a979a069dfd8460, case dossier e4d4e087d4beda2c4872040a991bf89b196ec3424359d8c777c23de395f4de5c, retained external evidence tree ec9c8b7ebe94d070f5d3ce178b5b8bb46982251e5c386856f3dfc4b4675e71df, retained clean tree 77a157b2144921b74ba2d5aad4226acef0b28916cdb0bbe629a6a2c569f37647, retained seeded tree c780956c013e1c064384f40489b536a2aa8b580f6a00a92e14900639ab43934e, complete external clean tree d895ddb969ca47e8f5e7e185d4788c5d212b2d78223518e09a992bcd3a5b1e70, and complete external seeded tree 2777072c5456b372b6234ac8fcfb2bd097c15e4ee5f30324e79c698d2d07ef63.",
+    "Counterfactual inputs, scorer outputs, replay logs, and complete run trees remain in the immutable external digest-bound package; clean recovery is 0/1, seeded recovery is 1/1 for cand_476cf152b821, 9/9 negative controls are rejected, and 0/0 positive controls are recovered.",
+    "Clean and seeded profiles used isolated browser contexts against one immutable frozen application source.",
+    "Historical absolute acquisition paths are preserved in retained run metadata and are not claimed to be currently executable.",
+    "The inherited Task Manager README mixed-EOL source-pin portability limitation remains unresolved.",
+    "The retained npm audit reports eight advisories: 2 low, 1 moderate, and 5 high.",
+    "Candidate recovery is taxonomy-guided deterministic scoring, not LLM-confirmed semantic judgment; no LLM judgment was performed.",
+    "This authoritative artifact-contract approval is separate from active-policy selection; the case remains inactive and excluded from the 129-case policy.",
+    "In the edit dialog, the existing read-only Task title field is incorrectly labeled New task title while its current value, read-only state, field identity, and edit context remain preserved.",
+    "The mismatch concerns the field's communicated purpose in an existing-task workflow; state-local label, control, and dialog evidence is sufficient."
+  ],
+  "contract_count": 1,
+  "contract_directory": "contracts/task-manager-tm-sem-111-reviewed",
+  "manifest": "task-manager-tm-sem-111-reviewed-proposal-manifest.json",
+  "expected_cohort": "cohorts/task-manager-tm-sem-111-reviewed-proposal.json",
+  "clean_first_provenance": "review-evidence/tm-sem-111/review-inputs/tm-sem-111-formal-review-proposal.json",
+  "review_completed_on": "2026-11-29",
+  "validation_policy": "Digest-bound edit-dialog read-only title-label isolation, production candidate recovery, and nine counterfactual rejections.",
+  "completion_marker": "ACCESSGRAPH_EXTENSION_TM_SEM_111_FORMAL_REVIEW_READY",
+  "reviewed_contracts": [
+    {
+      "case_id": "tm-sem-111",
+      "sha256": "4174441cde0f1c479d756ead663dea2add985c36ba33eff52c9a8a623006e875"
+    }
+  ]
+}

@@ -1,8 +1,14 @@
-# Task Manager 17-case inactive formal-review checkpoint
+# Task Manager 17-case formal contract approvals
 
-This checkpoint prepares 17 independently traceable Task Manager cases for a
-later formal contract-review decision. It creates no approval and does not
-modify the active 129-case artifact policy.
+The 17 independently traceable Task Manager artifact contracts now have
+authoritative `PASS` review records with documented limitations. Formal contract
+approval is complete, but policy activation is not: every observed-run mapping
+remains inactive and none of these cases is selected by the active 129-case
+artifact policy.
+
+The committed checkpoint index remains the immutable inventory of the preceding
+inactive preparation. Its pending proposals retain their historical status and
+are bound by the new authoritative review records rather than rewritten.
 
 The retained repository evidence contains raw clean/seeded state sequences,
 graph and transition records, run metadata, and acquisition provenance. The
@@ -21,9 +27,11 @@ python extension/tools/materialize_observed_evidence.py `
   --artifact-root $Root
 ```
 
-The original run metadata intentionally retains historical absolute paths. No
-clean-first acquisition claim is made. Candidate recovery is deterministic
-taxonomy-guided scoring and is not LLM-confirmed judgment.
+The original run metadata intentionally retains historical absolute paths.
+Seeded evidence was consulted during implementation and review, so no clean-first
+acquisition claim is made. Candidate recovery is deterministic taxonomy-guided
+scoring and is not LLM-confirmed judgment. Full counterfactual and replay data
+remain in the immutable external package.
 
 Known inherited limitations remain the Task Manager README mixed-EOL source-pin
 portability issue and npm audit findings (2 low, 1 moderate, 5 high). Package

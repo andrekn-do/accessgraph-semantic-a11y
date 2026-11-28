@@ -1,0 +1,34 @@
+{
+  "schema_version": "artifact-contract-review-v1",
+  "cohort": "task-manager-tm-sem-110-reviewed",
+  "verdict": "PASS",
+  "source_review_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+  "findings": [
+    "The clean_first_provenance field points to the immutable formal-review proposal as the established provenance record. Seeded evidence was consulted during implementation and review; no clean-first acquisition provenance is claimed.",
+    "The formal-review proposal is bound at SHA-256 025b6d38e4d7c7d28eed1f468566a318016bf87c134f8edde3c9b2cd7ce700e4, capture baseline commit b9e3e20786581d15d3db73007fcd5b10770084cc with tree b54be9232d32c2311cff4873e7f8ac6a93171ee7, preparation commit e61e03c7d4fe17f9f434ecad3e42b148ffaa50b1 with tree 91945cf6137a43ab3909baec6c5f315dcecebeff, and inactive-checkpoint commit ca492d960ecdf38025edaf1c6cccb2023566f67b with tree b38154567c3bd089482024be492a50f9df12b495.",
+    "The approved evidence binds frozen Task Manager application tree 6b23cad87d5cf34e307fe07ec359cae17709f91c and content SHA-256 db31e0572141c092ade1d403499bf0d9c6c82f7e92744f0f65740618b455c439; external package manifest ac10c2be35dc67aa5cd0bae939ac54a5d1f8d644fb0508ff1437746d63c47b4e, package tree fb2dbaa4521e66392c53a3f57bd78bc45ee098e579fbf0079e341d8d394aa787, batch summary de1b0ed8f9cae4779e1ca57df00b298abe0e369173b6f3052973caf9efad31b8, batch specification 0edbb29ced60e88a30f700f33c4d142a733afe969ab12f5e3a979a069dfd8460, case dossier bfc19debf72d4b10ddd8530705d4a5e13fed2b32aa117cf05ec1fa3a2cdc54e1, retained external evidence tree 04dfb94ea0c341f7b5fa603ff7a8529dcde2aeb68a65c5cca04dbaf0d19d5046, retained clean tree fce528aad329a5a649fe6932094bd1c07e68e3924da095780feb29978796416b, retained seeded tree 6fb5d2b0bf46761df7511c578fbd51f93c9b3f699a0b53f72662374880cc264f, complete external clean tree 3a6a9e307380c34a22c1e53c8d4f233577c2d6717869b3cb9e9c5aeeac7f7a5d, and complete external seeded tree 2d3d4266698ed25f4f8a6909ed3d21beaba6690a147d5519c8656866f3bed4f2.",
+    "Counterfactual inputs, scorer outputs, replay logs, and complete run trees remain in the immutable external digest-bound package; clean recovery is 0/1, seeded recovery is 1/1 for cand_3a7ce423d9a4, 11/11 negative controls are rejected, and 0/0 positive controls are recovered.",
+    "Clean and seeded profiles used isolated browser contexts against one immutable frozen application source.",
+    "Historical absolute acquisition paths are preserved in retained run metadata and are not claimed to be currently executable.",
+    "The inherited Task Manager README mixed-EOL source-pin portability limitation remains unresolved.",
+    "The retained npm audit reports eight advisories: 2 low, 1 moderate, and 5 high.",
+    "Candidate recovery is taxonomy-guided deterministic scoring, not LLM-confirmed semantic judgment; no LLM judgment was performed.",
+    "This authoritative artifact-contract approval is separate from active-policy selection; the case remains inactive and excluded from the 129-case policy.",
+    "On /tasks/active, aria-current=page is incorrectly moved from the Active filter to the Completed filter while link text, href destinations, visible selected view, and task content remain preserved.",
+    "The retained accessibility serializer omits aria-current, so the semantic state mismatch is established by DOM and neutral ARIA-state evidence rather than by an accessibility-snapshot delta."
+  ],
+  "contract_count": 1,
+  "contract_directory": "contracts/task-manager-tm-sem-110-reviewed",
+  "manifest": "task-manager-tm-sem-110-reviewed-proposal-manifest.json",
+  "expected_cohort": "cohorts/task-manager-tm-sem-110-reviewed-proposal.json",
+  "clean_first_provenance": "review-evidence/tm-sem-110/review-inputs/tm-sem-110-formal-review-proposal.json",
+  "review_completed_on": "2026-11-29",
+  "validation_policy": "Digest-bound Active-filter aria-current isolation, production candidate recovery, and eleven counterfactual rejections.",
+  "completion_marker": "ACCESSGRAPH_EXTENSION_TM_SEM_110_FORMAL_REVIEW_READY",
+  "reviewed_contracts": [
+    {
+      "case_id": "tm-sem-110",
+      "sha256": "474e1cedd551ffac490a6be99bfe6728fb89b5390bfd31d8ae68c90e35d29a40"
+    }
+  ]
+}

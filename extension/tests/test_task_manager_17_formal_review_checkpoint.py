@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 from pathlib import Path, PurePosixPath
 
 import pytest
@@ -46,6 +47,101 @@ ACTIVE_IDENTITIES = {
     "7d0c995fcfa49ed731dc3218a738af52a9aa6f44b1c4ca1c0168ee2379beda38"),
   "graph-validation-requirements.json": (
     "b71d401b99bce986b40c88b7667aafa29943deb8889e53cefabeb75bdfac4183"),
+}
+HISTORICAL_README_SHA256 = (
+  "063202b89b5cf3bb14dfcea4d12cc90a9331c9f823c90bbcec264ac19a590480")
+FROZEN_APPLICATION_TREE = "6b23cad87d5cf34e307fe07ec359cae17709f91c"
+FROZEN_APPLICATION_SHA256 = (
+  "db31e0572141c092ade1d403499bf0d9c6c82f7e92744f0f65740618b455c439")
+CAPTURE_BASELINE_COMMIT = "b9e3e20786581d15d3db73007fcd5b10770084cc"
+CAPTURE_BASELINE_TREE = "b54be9232d32c2311cff4873e7f8ac6a93171ee7"
+PREPARATION_COMMIT = "e61e03c7d4fe17f9f434ecad3e42b148ffaa50b1"
+PREPARATION_TREE = "91945cf6137a43ab3909baec6c5f315dcecebeff"
+INACTIVE_CHECKPOINT_COMMIT = "ca492d960ecdf38025edaf1c6cccb2023566f67b"
+INACTIVE_CHECKPOINT_TREE = "b38154567c3bd089482024be492a50f9df12b495"
+COMMON_APPROVAL_FINDINGS = (
+  "no clean-first acquisition provenance is claimed",
+  "Historical absolute acquisition paths",
+  "mixed-EOL source-pin portability",
+  "eight advisories: 2 low, 1 moderate, and 5 high",
+  "external digest-bound package",
+  "not LLM-confirmed semantic judgment",
+  "separate from active-policy selection",
+)
+CASE_APPROVAL_FINDINGS = {
+  "tm-sem-004": (
+    "Completed tasks while the visible page remains All tasks",
+    "Byte-identical clean and seeded screenshots and accessibility snapshots",
+  ),
+  "tm-sem-005": (
+    "No active tasks instead of No completed tasks",
+    "completed-empty destination heading",
+  ),
+  "tm-sem-006": (
+    "stale deletion title instead of Completed tasks",
+    "Byte-identical clean and seeded screenshots and accessibility snapshots",
+  ),
+  "tm-sem-010": (
+    "No active tasks illustration",
+    "deletion workflow is established by focused browser checks",
+    "One positive serialized-identity-removal control",
+  ),
+  "tm-sem-014": (
+    "Task filters navigation landmark is incorrectly named Completed tasks",
+    "landmark's accessible purpose",
+  ),
+  "tm-sem-015": (
+    "Save changes instead of Delete",
+    "source state_0000, destination state_0001",
+    "trigger delete-task-dialog-confirm",
+    "destination /tasks/completed",
+  ),
+  "tm-sem-101": (
+    "visible Save button has the conflicting accessible name Delete task",
+    "visible-label and computed-name relationship",
+  ),
+  "tm-sem-102": (
+    "Active filter link is incorrectly named Completed tasks",
+    "href and actual destination remain the Active tasks view",
+  ),
+  "tm-sem-103": (
+    "inserts a Shopping cart image alternative",
+    "Three positive serialization-removal controls",
+  ),
+  "tm-sem-104": (
+    "incorrectly headed Create task instead of Edit Review consent wording",
+    "underlying edit workflow",
+  ),
+  "tm-sem-107": (
+    "incorrectly declared lang=fr instead of lang=en",
+    "bounded to the captured English interface",
+  ),
+  "tm-sem-109": (
+    "removing its aria-labelledby relationship",
+    "coordinated relationship and replacement-label mutation",
+  ),
+  "tm-sem-110": (
+    "aria-current=page is incorrectly moved",
+    "accessibility serializer omits aria-current",
+    "DOM and neutral ARIA-state evidence",
+  ),
+  "tm-sem-111": (
+    "read-only Task title field is incorrectly labeled New task title",
+    "existing-task workflow",
+  ),
+  "tm-sem-112": (
+    "Enter a valid email address instead of Enter a task title",
+    "associated validation message",
+  ),
+  "tm-sem-113": (
+    "incorrectly named Delete Prepare slide outline",
+    "actual completion purpose",
+  ),
+  "tm-sem-114": (
+    "incorrectly assigned role=search",
+    "no search facility",
+    "not by a production absence predicate",
+  ),
 }
 
 
@@ -97,7 +193,7 @@ def test_shared_index_binds_verified_batch_and_complete_membership() -> None:
     "file_count": 404,
     "size_bytes": 10836408,
   }
-  assert _sha(README_PATH) == index["readme_sha256"]
+  assert index["readme_sha256"] == HISTORICAL_README_SHA256
   assert index["boundaries"] == {
     "formal_approvals_created": False,
     "active_policy_modified": False,
@@ -248,6 +344,93 @@ def test_tm_sem_015_retains_and_revalidates_exact_graph_transition() -> None:
   assert result["expected"] == proposal["scenario"]["graph_transition"]
 
 
+def test_readme_distinguishes_completed_approval_from_pending_activation() -> None:
+  content = README_PATH.read_text(encoding="utf-8")
+  normalized = " ".join(content.split())
+  assert "authoritative `PASS` review records" in normalized
+  assert "Formal contract approval is complete" in normalized
+  assert "policy activation is not" in normalized
+  assert "active 129-case" in normalized
+  assert "no clean-first acquisition claim is made" in normalized
+  assert "not LLM-confirmed judgment" in normalized
+  unexpected_controls = {
+    byte for byte in README_PATH.read_bytes()
+    if byte < 32 and byte not in {9, 10, 13}
+  }
+  assert unexpected_controls == set()
+
+
+@pytest.mark.parametrize("case_id", EXPECTED_CASES)
+def test_authoritative_reviews_bind_each_case_and_required_limitations(
+  case_id: str,
+) -> None:
+  index = _index()
+  item = index["cases"][case_id]
+  proposal = _json(ROOT / item["proposal"]["path"])
+  review_path = PACKAGE / f"task-manager-{case_id}-review.json"
+  review = _json(review_path)
+  findings = " ".join(review["findings"])
+
+  assert review["schema_version"] == "artifact-contract-review-v1"
+  assert review["cohort"] == f"task-manager-{case_id}-reviewed"
+  assert review["verdict"] == "PASS"
+  assert review["source_review_verdict"] == "PASS_WITH_DOCUMENTED_LIMITATIONS"
+  assert review["contract_count"] == 1
+  assert review["contract_directory"] == (
+    f"contracts/task-manager-{case_id}-reviewed")
+  assert review["manifest"] == (
+    f"task-manager-{case_id}-reviewed-proposal-manifest.json")
+  assert review["expected_cohort"] == (
+    f"cohorts/task-manager-{case_id}-reviewed-proposal.json")
+  assert review["clean_first_provenance"] == item["proposal"]["path"].removeprefix(
+    "extension/artifact_validation/")
+  assert review["review_completed_on"] == "2026-11-29"
+  assert review["completion_marker"] == (
+    f"ACCESSGRAPH_EXTENSION_{case_id.replace('-', '_').upper()}_FORMAL_REVIEW_READY")
+  assert review["reviewed_contracts"] == [{
+    "case_id": case_id,
+    "sha256": item["contract"]["sha256"],
+  }]
+
+  for fragment in (*COMMON_APPROVAL_FINDINGS, *CASE_APPROVAL_FINDINGS[case_id]):
+    assert fragment in findings
+  for identity in (
+    item["proposal"]["sha256"],
+    item["external_dossier_sha256"],
+    proposal["evidence_package"]["case_retained_external_evidence_tree_sha256"],
+    item["retained_runs"]["clean"]["tree_sha256"],
+    item["retained_runs"]["seeded"]["tree_sha256"],
+    item["complete_external_runs"]["clean"]["tree_sha256"],
+    item["complete_external_runs"]["seeded"]["tree_sha256"],
+    FROZEN_APPLICATION_TREE, FROZEN_APPLICATION_SHA256,
+    CAPTURE_BASELINE_COMMIT, CAPTURE_BASELINE_TREE,
+    PREPARATION_COMMIT, PREPARATION_TREE,
+    INACTIVE_CHECKPOINT_COMMIT, INACTIVE_CHECKPOINT_TREE,
+    *PACKAGE_IDENTITIES.values(),
+  ):
+    assert identity in findings
+  assert set(re.findall(r"cand_[0-9a-f]{12}", findings)) == {
+    item["candidate_id"]}
+
+  for other_case in EXPECTED_CASES:
+    if other_case == case_id:
+      continue
+    other = index["cases"][other_case]
+    for identity in (
+      other["contract"]["sha256"], other["proposal"]["sha256"],
+      other["external_dossier_sha256"],
+    ):
+      assert identity not in findings
+
+
+def test_exact_authoritative_review_inventory() -> None:
+  expected = {
+    f"task-manager-{case_id}-review.json" for case_id in EXPECTED_CASES}
+  actual = {
+    path.name for path in PACKAGE.glob("task-manager-tm-sem-*-review.json")}
+  assert actual == expected
+
+
 def test_materializer_rejects_unsafe_and_conflicting_destinations(
   tmp_path: Path,
 ) -> None:
@@ -287,7 +470,7 @@ def test_destinations_are_unique_relative_and_non_overlapping() -> None:
       assert left not in right.parents and right not in left.parents
 
 
-def test_active_policy_and_authoritative_review_boundaries_are_unchanged() -> None:
+def test_active_policy_excludes_authoritatively_reviewed_task_manager_cases() -> None:
   for name, expected in ACTIVE_IDENTITIES.items():
     assert _sha(PACKAGE / name) == expected
   plan = _json(PACKAGE / "current-policy-validation-plan.json")
@@ -306,4 +489,11 @@ def test_active_policy_and_authoritative_review_boundaries_are_unchanged() -> No
     "UNCONTRACTED": 0,
   }
   for case_id in EXPECTED_CASES:
-    assert not (PACKAGE / f"task-manager-{case_id}-review.json").exists()
+    assert (PACKAGE / f"task-manager-{case_id}-review.json").is_file()
+    mapping = _json(PACKAGE / f"{case_id}-observed-runs-v1.json")
+    proposal = _json(
+      PACKAGE / "review-evidence" / case_id / "review-inputs"
+      / f"{case_id}-formal-review-proposal.json")
+    assert mapping["status"] == "inactive"
+    assert proposal["record_status"] == "pending-formal-decision"
+    assert proposal["active_policy_acceptance_performed"] is False
