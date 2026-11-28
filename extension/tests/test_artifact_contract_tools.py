@@ -484,11 +484,8 @@ def test_task_manager_extends_tracker_without_changing_current_policy_cohort() -
 
   assert len(batch.load_expected_case_ids(tracker)) == 146
   assert len(implemented_course_finance) == 129
-  assert len(accepted) == 125
-  assert accepted < implemented_course_finance
-  assert implemented_course_finance - accepted == {
-    "cp-sem-010", "cp-sem-077", "fp-sem-036", "fp-sem-039",
-  }
+  assert len(accepted) == 129
+  assert accepted == implemented_course_finance
 
 
 def test_direct_draft_accepts_relative_clean_run_and_uses_clean_dom(
@@ -1169,9 +1166,9 @@ def test_batch_c_group_5_package_tracks_all_final_finance_cases() -> None:
   assert all(item["status"] == "INSUFFICIENT_EVIDENCE"
              for item in review["exceptions"])
   assert remaining["summary"]["case_count"] == 0
-  assert remaining["summary"]["reviewed_contract_count"] == 119
-  assert remaining["summary"]["completed_contract_count"] == 119
-  assert remaining["summary"]["authored_contract_count"] == 125
+  assert remaining["summary"]["reviewed_contract_count"] == 123
+  assert remaining["summary"]["completed_contract_count"] == 123
+  assert remaining["summary"]["authored_contract_count"] == 129
   assert remaining["summary"]["review_pending_contract_count"] == 6
   assert remaining["cases"] == []
 
@@ -1191,14 +1188,14 @@ def test_reviewed_current_policy_status_is_explicit() -> None:
   status = json.loads((
     PACKAGE / "reviewed-current-policy-status.json"
   ).read_text(encoding="utf-8"))
-  assert status["reviewed_contract_count"] == 119
+  assert status["reviewed_contract_count"] == 123
   assert status["status_counts"] == {
-    "PASS": 118,
+    "PASS": 122,
     "FAIL": 0,
     "INSUFFICIENT_EVIDENCE": 1,
     "NOT_APPLICABLE": 0,
   }
-  assert status["state_local"] == {"contract_count": 98, "PASS": 98}
+  assert status["state_local"] == {"contract_count": 102, "PASS": 102}
   assert set(status["graph_dependent"]["reference_backfill_required"]) == {
     "fp-sem-029",
   }
@@ -1209,18 +1206,18 @@ def test_reviewed_current_policy_status_is_explicit() -> None:
   assert status["historical_review_records_preserved"] is True
 
 
-def test_implemented_current_policy_status_reconciles_all_125_cases() -> None:
+def test_implemented_current_policy_status_reconciles_all_129_cases() -> None:
   status = json.loads((
     PACKAGE / "implemented-current-policy-status.json"
   ).read_text(encoding="utf-8"))
-  assert status["implemented_case_count"] == 125
+  assert status["implemented_case_count"] == 129
   assert status["coverage"] == {
-    "reviewed_contracts": 119,
+    "reviewed_contracts": 123,
     "review_pending_contracts": 6,
     "uncontracted_cases": 0,
   }
   assert status["status_counts"] == {
-    "PASS": 123,
+    "PASS": 127,
     "FAIL": 0,
     "INSUFFICIENT_EVIDENCE": 2,
     "UNCONTRACTED": 0,
@@ -1243,8 +1240,8 @@ def test_current_policy_plan_selects_one_active_contract_for_every_case() -> Non
   cases = manifest["cases"]
   by_id = {item["case_id"]: item for item in cases}
 
-  assert len(cases) == 125
-  assert len(by_id) == 125
+  assert len(cases) == 129
+  assert len(by_id) == 129
   assert by_id["cp-sem-014"]["contract"] == (
     "contracts/transformed-reference-reviewed/cp-sem-014.json")
   assert by_id["fp-sem-044"]["contract"] == (
@@ -1288,6 +1285,30 @@ def test_current_policy_plan_selects_one_active_contract_for_every_case() -> Non
     "contract": "contracts/finance-fp-sem-024-reviewed/fp-sem-024.json",
     "clean_run": "versioned-observed-runs/finance-three-case-v1/fp-sem-024/clean",
     "seeded_run": "versioned-observed-runs/finance-three-case-v1/fp-sem-024/seeded",
+  }
+  assert by_id["fp-sem-036"] == {
+    "case_id": "fp-sem-036",
+    "contract": "contracts/finance-fp-sem-036-reviewed/fp-sem-036.json",
+    "clean_run": "versioned-observed-runs/four-case-v1/fp-sem-036/clean",
+    "seeded_run": "versioned-observed-runs/four-case-v1/fp-sem-036/seeded",
+  }
+  assert by_id["fp-sem-039"] == {
+    "case_id": "fp-sem-039",
+    "contract": "contracts/finance-fp-sem-039-reviewed/fp-sem-039.json",
+    "clean_run": "versioned-observed-runs/four-case-v1/fp-sem-039/clean",
+    "seeded_run": "versioned-observed-runs/four-case-v1/fp-sem-039/seeded",
+  }
+  assert by_id["cp-sem-077"] == {
+    "case_id": "cp-sem-077",
+    "contract": "contracts/course-cp-sem-077-reviewed/cp-sem-077.json",
+    "clean_run": "versioned-observed-runs/four-case-v1/cp-sem-077/clean",
+    "seeded_run": "versioned-observed-runs/four-case-v1/cp-sem-077/seeded",
+  }
+  assert by_id["cp-sem-010"] == {
+    "case_id": "cp-sem-010",
+    "contract": "contracts/course-cp-sem-010-reviewed/cp-sem-010.json",
+    "clean_run": "versioned-observed-runs/four-case-v1/cp-sem-010/clean",
+    "seeded_run": "versioned-observed-runs/four-case-v1/cp-sem-010/seeded",
   }
   assert {
     item["case_id"] for item in cases if item.get("transformed_references")
@@ -1643,7 +1664,7 @@ def _cli_summary(
   }
 
 
-@pytest.mark.parametrize("case_count", [122, 125])
+@pytest.mark.parametrize("case_count", [122, 125, 129])
 def test_current_policy_cli_accepts_complete_valid_cohorts(
   tmp_path: Path, monkeypatch: pytest.MonkeyPatch, case_count: int,
 ) -> None:

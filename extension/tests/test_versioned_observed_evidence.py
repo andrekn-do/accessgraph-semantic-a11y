@@ -129,10 +129,11 @@ def test_active_manifest_combination_uses_v2_with_expanded_membership() -> None:
   historical = set(MANIFEST_REPLACEMENTS)
 
   combined = current_policy_validation.build_combined_manifest(plan)
-  assert len(combined["cases"]) == 125
-  assert len({item["case_id"] for item in combined["cases"]}) == 125
+  assert len(combined["cases"]) == 129
+  assert len({item["case_id"] for item in combined["cases"]}) == 129
   assert {item["case_id"] for item in combined["cases"]} >= {
-    "fp-sem-024", "fp-sem-033", "fp-sem-065", "fp-sem-069"}
+    "cp-sem-010", "cp-sem-077", "fp-sem-024", "fp-sem-033", "fp-sem-036",
+    "fp-sem-039", "fp-sem-065", "fp-sem-069"}
   assert versioned.issubset(active)
   assert historical.isdisjoint(active)
   assert _read_json(plan_path) == plan

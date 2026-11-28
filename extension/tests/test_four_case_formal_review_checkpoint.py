@@ -159,8 +159,8 @@ BASELINE_COMMIT = "5f8d38383ebe70c89159a45d14808ba3a5bc53a5"
 BASELINE_TREE = "2c10cffdfc64fdd014218962f68b7d7c6b5e70a4"
 CHECKPOINT_COMMIT = "63ad8c6d922f1dd4fc436e9f728c2cb579f4cf85"
 CHECKPOINT_TREE = "6232d5e325c493193f9ed687017a93b6b63d9842"
-PLAN_SHA = "019d1592170a398216d09b1ad3823e93f5db213b5515dea2e5011925805d3977"
-STATUS_SHA = "46aef6300b47a9ed8ebdfd6b731b42d58de7f7ea2296f5044fc793221f8677e6"
+PLAN_SHA = "4a8adb878e3a536b5178bceea9dcde954077f009b1829ff32fd09ba389fba5ac"
+STATUS_SHA = "2c94f1426d7616a70ba22c49fdd6e3937530ee20c79854a6119ae3a4664d7794"
 GRAPH_SHA = "b71d401b99bce986b40c88b7667aafa29943deb8889e53cefabeb75bdfac4183"
 
 def _json(path: Path) -> dict:
@@ -327,15 +327,24 @@ def test_destinations_are_unique_relative_and_non_overlapping() -> None:
     for right in paths[index + 1:]:
       assert left not in right.parents and right not in left.parents
 
-def test_active_policy_is_unchanged_and_excludes_all_four_cases() -> None:
+def test_active_policy_selects_all_four_cases_without_rewriting_history() -> None:
   plan_path = PACKAGE / "current-policy-validation-plan.json"
   status_path = PACKAGE / "implemented-current-policy-status.json"
   graph_path = PACKAGE / "graph-validation-requirements.json"
   assert (_sha(plan_path), _sha(status_path), _sha(graph_path)) == (PLAN_SHA, STATUS_SHA, GRAPH_SHA)
   plan, status = _json(plan_path), _json(status_path)
   accepted = [case["case_id"] for case in current_policy_validation.build_combined_manifest(plan)["cases"]]
-  inactive = {f"{item['reviewed']}-proposal-manifest.json" for item in CASES.values()}
-  assert len(accepted) == len(set(accepted)) == 125
-  assert set(CASES).isdisjoint(accepted) and inactive.isdisjoint(plan["active_manifests"])
-  assert status["implemented_case_count"] == 125
-  assert status["status_counts"] == {"PASS": 123, "FAIL": 0, "INSUFFICIENT_EVIDENCE": 2, "UNCONTRACTED": 0}
+  selected = {f"{item['reviewed']}-proposal-manifest.json" for item in CASES.values()}
+  assert len(accepted) == len(set(accepted)) == 129
+  assert set(CASES).issubset(accepted) and selected.issubset(plan["active_manifests"])
+  assert status["implemented_case_count"] == 129
+  assert status["status_counts"] == {"PASS": 127, "FAIL": 0, "INSUFFICIENT_EVIDENCE": 2, "UNCONTRACTED": 0}
+  assert status["status_count_basis"] == "prospective-four-case-129-case-validation"
+  for case_id in CASES:
+    proposal = _json(
+      PACKAGE / "review-evidence" / case_id / "review-inputs"
+      / f"{case_id}-formal-review-proposal.json")
+    mapping = _json(PACKAGE / f"{case_id}-observed-runs-v1.json")
+    assert proposal["record_status"] == "pending-formal-decision"
+    assert proposal["active_policy_acceptance_performed"] is False
+    assert mapping["status"] == "inactive"

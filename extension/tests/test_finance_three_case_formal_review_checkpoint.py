@@ -280,14 +280,14 @@ def test_active_policy_selects_all_three_cases_without_rewriting_history() -> No
   accepted = [item["case_id"] for item in combined["cases"]]
   selected = {
     f"finance-{case_id}-reviewed-proposal-manifest.json" for case_id in CASES}
-  assert len(accepted) == len(set(accepted)) == 125
+  assert len(accepted) == len(set(accepted)) == 129
   assert set(CASES).issubset(accepted)
   assert selected.issubset(plan["active_manifests"])
-  assert status["implemented_case_count"] == 125
+  assert status["implemented_case_count"] == 129
   assert status["status_counts"] == {
-    "PASS": 123, "FAIL": 0, "INSUFFICIENT_EVIDENCE": 2, "UNCONTRACTED": 0}
+    "PASS": 127, "FAIL": 0, "INSUFFICIENT_EVIDENCE": 2, "UNCONTRACTED": 0}
   assert status["status_count_basis"] == (
-    "post-activation-finance-three-case-125-case-validation")
+    "prospective-four-case-129-case-validation")
   assert status["finance_three_case_activation"] == {
     "review_status": "active-validation-complete-with-documented-limitations",
     "case_ids": ["fp-sem-024", "fp-sem-033", "fp-sem-065"],
@@ -342,14 +342,25 @@ def test_post_activation_result_binds_committed_run_and_preserves_history() -> N
     assert approval["verdict"] == "PASS"
 
   policy = result["active_policy_binding"]
-  plan_path = PACKAGE / "current-policy-validation-plan.json"
-  plan = _json(plan_path)
-  accepted = current_policy_validation.build_combined_manifest(plan)["cases"]
-  assert policy["current_policy_plan"]["sha256"] == _sha(plan_path)
+  assert policy["current_policy_plan"]["sha256"] == (
+    "019d1592170a398216d09b1ad3823e93f5db213b5515dea2e5011925805d3977")
   assert policy["graph_validation_requirements"]["sha256"] == _sha(
     PACKAGE / "graph-validation-requirements.json")
-  assert policy["active_manifests"] == plan["active_manifests"]
-  assert len({item["case_id"] for item in accepted}) == 125
+  assert policy["active_manifests"] == [
+    "approved-manifest.json",
+    "pilot-manifest-v2.json",
+    "batch-a-manifest.json",
+    "batch-b-manifest.json",
+    "batch-c-group-1-manifest.json",
+    "batch-c-group-2-manifest.json",
+    "batch-c-group-3-manifest.json",
+    "batch-c-group-4-manifest-v2.json",
+    "batch-c-group-5-manifest-v2.json",
+    "finance-fp-sem-069-reviewed-proposal-manifest.json",
+    "finance-fp-sem-033-reviewed-proposal-manifest.json",
+    "finance-fp-sem-065-reviewed-proposal-manifest.json",
+    "finance-fp-sem-024-reviewed-proposal-manifest.json",
+  ]
   assert policy["only_cases_added_to_prior_policy"] == [
     "fp-sem-024", "fp-sem-033", "fp-sem-065"]
   assert policy["active_reference_id_count"] == (

@@ -91,9 +91,9 @@ def test_cp_sem_066_v2_reference_has_completed_post_activation_validation() -> N
   activation = json.loads(V2_ACTIVATION_RESULTS.read_text(encoding="utf-8"))
   policy = json.loads((PACKAGE / "implemented-current-policy-status.json").read_text(
     encoding="utf-8"))
-  assert policy["implemented_case_count"] == 125
+  assert policy["implemented_case_count"] == 129
   assert policy["status_counts"] == {
-    "PASS": 123,
+    "PASS": 127,
     "FAIL": 0,
     "INSUFFICIENT_EVIDENCE": 2,
     "UNCONTRACTED": 0,
