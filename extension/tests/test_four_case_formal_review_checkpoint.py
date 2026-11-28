@@ -17,9 +17,17 @@ CASES = {'fp-sem-036': {'prefix': 'finance',
                 'pending': 'finance-review-pending',
                 'reviewed': 'finance-fp-sem-036-reviewed',
                 'contract': '2fab4ca828308e9377320ff82ec3064caf05045795b086a1c83da27de858a6fe',
+                'proposal': '3de8242a13bd5d52cbc4448dc3789556a87dcc843a52e1b90f9c59f1b4a60dd5',
                 'source_sha': '118051b323e2959aa42f0e5cc1b1f0aa54be74534f2e728b617801f6d2c2fbb2',
                 'candidate': 'cand_6675f68fc189',
                 'negatives': 20,
+                'package_meta': ['594e578149844a16766930c0275b2d3f9663b9bb75a975f0506c541f321d6ae4',
+                                 '761df841ea828e3a24508632a523aab444e5835b75cbec1e0c33fbde0491f948',
+                                 'fb990f02333c91cf459bb7728c87f6814b76328893b3bf36cce53f8b3f7e7bbe',
+                                 'd79bfb772bb334d1c43d43b0b6b6e1334504a18b16d5ea5dc10b0db817ba403c'],
+                'required_findings': ['Bounded form-group evidence',
+                                      'selective relationship-cap regression',
+                                      'both radio controls'],
                 'payload': [682,
                             '33736330ba832d21b538363841585ce33cf94458a035f62dcc473ebe9ec648aa'],
                 'route': '/transfer',
@@ -43,9 +51,17 @@ CASES = {'fp-sem-036': {'prefix': 'finance',
                 'pending': 'finance-review-pending',
                 'reviewed': 'finance-fp-sem-039-reviewed',
                 'contract': '970495abd18d226ec30c873764111350e87ebef2f6244d759a46ef6ad5674453',
+                'proposal': '2a8cf335ecd331c059dacd83813d0ee5001c392cb2e5cc008d110dd6741304c1',
                 'source_sha': '118051b323e2959aa42f0e5cc1b1f0aa54be74534f2e728b617801f6d2c2fbb2',
                 'candidate': 'cand_321d1ce99e0b',
                 'negatives': 24,
+                'package_meta': ['35d2fd8dcd66a2fcf2151b747f82899055fcc5e50e4adb096b7e00ea599cd353',
+                                 '429c850ce89f34ad37ce91c73071cdf7a971f81af320ab5fa196aa76920c4ee1',
+                                 '64e4b3f18c1c6017528f4c9636fa2f63f8bc6c3946a678f67fdde8bb60201086',
+                                 '13a47bc5b28a29ed848520f0c3f85395d6fb7f72584af0e305f75b4b2889c29f'],
+                'required_findings': ['Fragment resolution is document-wide',
+                                      'retained DOM evidence enforces',
+                                      'required interaction'],
                 'payload': [830,
                             '5068ebcd10e3e0736128896464f75878286d7e25b83653581530d3c31764c767'],
                 'route': '/transfer',
@@ -69,9 +85,18 @@ CASES = {'fp-sem-036': {'prefix': 'finance',
                 'pending': 'course-review-pending',
                 'reviewed': 'course-cp-sem-077-reviewed',
                 'contract': '475d90f01fea4a04484b09987db23b4374679acb62deedba4245ad0d790a68ff',
+                'proposal': 'd8373e70f9fdb370c558375ffb067a7bbcde1da51827994e3898c66adbfb5ceb',
                 'source_sha': 'cef10c92ffc3a28c1166c1ee7afb2b767ed9fcb2a68a50c3268b0515a3a59559',
                 'candidate': 'cand_4d506e607769',
                 'negatives': 26,
+                'package_meta': ['3537c45f7915975b5ea51b322251261066b28ff4d63526a5f13a9a5b7b1734aa',
+                                 'be8884f4c9b2645e7b6a872c72feec7e84ae82210af9f44352f610358d5edede',
+                                 '2b6f7046364130a34ad112040c449bf5939b3298a6abbfc497d34e224679e0fe',
+                                 '5048999e3e34040eff7e20fb937e78e221cd9dcc0515bf9925f4c9f50ebf9bde'],
+                'required_findings': ['cand_4d506e607769',
+                                      'Candidate IDs changed',
+                                      'complete native Date of birth fieldset',
+                                      'npm dependency audit findings'],
                 'payload': [822,
                             'c68036e5bed1f312ad49d98750da9556a9ac22b84722ebc8f99f4df1c05ef09b'],
                 'route': '/enroll',
@@ -95,9 +120,19 @@ CASES = {'fp-sem-036': {'prefix': 'finance',
                 'pending': 'course-review-pending',
                 'reviewed': 'course-cp-sem-010-reviewed',
                 'contract': 'd16de05d4f615f7e4c038d48bd565ccb98039fea87ad0cb996dcaf62a38c9228',
+                'proposal': '1d4737f3b9045e6906bdd49cb305c00a54d5b4892fb924b7222976aef5368df0',
                 'source_sha': 'cef10c92ffc3a28c1166c1ee7afb2b767ed9fcb2a68a50c3268b0515a3a59559',
                 'candidate': 'cand_c95cdc187393',
                 'negatives': 22,
+                'package_meta': ['e8adf59db3eca54a2c3cd9ca3937838ad3d18d53e43bb1d8ba826b0848652443',
+                                 '70ae5f452196f7262ab70b890f5a07e8aafc894aba6df9f011a9a8dce588d628',
+                                 '7531e899c91742c90aa456bd32bbfe3e32b6b61c75c63749ebb251e03f9049e1',
+                                 'cecc1686de139c5945f5f137454a119be3c75546058f0570e6f18936937fea48'],
+                'required_findings': ['DOM-only',
+                                      'byte-identical clean and seeded screenshots and ARIA snapshots',
+                                      'All four Total-row cells',
+                                      'same recovered candidate',
+                                      'npm dependency audit findings'],
                 'payload': [1218,
                             'fc9b3503074a1af912b2f86260a3102bd7cb06f8749afefd2783c4269669fef4'],
                 'route': '/grades',
@@ -120,6 +155,10 @@ CASES = {'fp-sem-036': {'prefix': 'finance',
 BATCH_TREE = "ef5bd6d2b0ba792dd4aab107d8a825331a121b8dcadcb284eb8fdaefcf2a5590"
 BATCH_SUMMARY = "bb2edc739e98b72ff1b47d036e366d90baaf81ef00e57467c67e55a6c73483fd"
 BATCH_MANIFEST = "2125eac26544eb6193f4897b7e6ff1562ee9d55000d7940d9e5c09af13486503"
+BASELINE_COMMIT = "5f8d38383ebe70c89159a45d14808ba3a5bc53a5"
+BASELINE_TREE = "2c10cffdfc64fdd014218962f68b7d7c6b5e70a4"
+CHECKPOINT_COMMIT = "63ad8c6d922f1dd4fc436e9f728c2cb579f4cf85"
+CHECKPOINT_TREE = "6232d5e325c493193f9ed687017a93b6b63d9842"
 PLAN_SHA = "019d1592170a398216d09b1ad3823e93f5db213b5515dea2e5011925805d3977"
 STATUS_SHA = "46aef6300b47a9ed8ebdfd6b731b42d58de7f7ea2296f5044fc793221f8677e6"
 GRAPH_SHA = "b71d401b99bce986b40c88b7667aafa29943deb8889e53cefabeb75bdfac4183"
@@ -148,10 +187,13 @@ def test_contract_copies_are_identical_and_review_pending(case_id: str) -> None:
   assert _json(target)["draft_review"]["status"] == "review-pending"
 
 @pytest.mark.parametrize("case_id", CASES)
-def test_pending_proposals_bind_reviewed_sources_without_approval(case_id: str) -> None:
+def test_formal_decisions_bind_verified_contracts_and_evidence(case_id: str) -> None:
   item = CASES[case_id]
-  proposal = _json(PACKAGE / "review-evidence" / case_id / "review-inputs"
+  proposal_path = (PACKAGE / "review-evidence" / case_id / "review-inputs"
                    / f"{case_id}-formal-review-proposal.json")
+  proposal = _json(proposal_path)
+  review = _json(PACKAGE / f"{item['prefix']}-{case_id}-review.json")
+  assert _sha(proposal_path) == item["proposal"]
   assert proposal["record_status"] == "pending-formal-decision"
   assert proposal["affirmative_formal_review_decision_recorded"] is False
   assert proposal["active_policy_acceptance_performed"] is False
@@ -171,7 +213,48 @@ def test_pending_proposals_bind_reviewed_sources_without_approval(case_id: str) 
   assert results["llm_judgment_performed"] is False
   assert proposal["formal_contract_review"]["decision"] is None
   assert proposal["formal_contract_review"]["reviewer_identity"] is None
-  assert not (PACKAGE / f"{item['prefix']}-{case_id}-review.json").exists()
+
+  assert review["schema_version"] == "artifact-contract-review-v1"
+  assert review["cohort"] == item["reviewed"]
+  assert review["verdict"] == "PASS"
+  assert review["source_review_verdict"] == "PASS_WITH_DOCUMENTED_LIMITATIONS"
+  assert review["contract_count"] == 1
+  assert review["contract_directory"] == f"contracts/{item['reviewed']}"
+  assert review["manifest"] == f"{item['reviewed']}-proposal-manifest.json"
+  assert review["expected_cohort"] == f"cohorts/{item['reviewed']}-proposal.json"
+  assert review["clean_first_provenance"] == (
+    f"review-evidence/{case_id}/review-inputs/{case_id}-formal-review-proposal.json")
+  assert review["review_completed_on"] == "2026-11-28"
+  assert review["completion_marker"] == (
+    f"ACCESSGRAPH_EXTENSION_{case_id.replace('-', '_').upper()}_FORMAL_REVIEW_READY")
+  assert review["reviewed_contracts"] == [{
+    "case_id": case_id,
+    "sha256": item["contract"],
+  }]
+
+  findings = " ".join(review["findings"])
+  for fragment in (
+    "no clean-first acquisition provenance is claimed",
+    "isolated browser contexts within one immutable source checkout",
+    "Historical absolute acquisition paths",
+    "external digest-bound package",
+    "network access or equivalent dependency caches",
+    "short Windows output paths",
+    "unresolved PowerShell template placeholders such as $Commit",
+    "executable replay script and independently verified commands",
+    "Candidate recovery is not LLM-confirmed judgment",
+    *item["required_findings"],
+  ):
+    assert fragment in findings
+  for identity in (
+    item["proposal"], item["source_sha"], item["candidate"],
+    BASELINE_COMMIT, BASELINE_TREE, CHECKPOINT_COMMIT, CHECKPOINT_TREE,
+    BATCH_SUMMARY, BATCH_MANIFEST, BATCH_TREE, item["payload"][1],
+    item["clean"][2], item["seeded"][2], item["complete_clean"][2],
+    item["complete_clean"][3], item["complete_seeded"][2],
+    item["complete_seeded"][3], *item["package_meta"],
+  ):
+    assert identity in findings
 
 @pytest.mark.parametrize("case_id", CASES)
 def test_inactive_manifest_cohort_mapping_and_evidence(case_id: str) -> None:

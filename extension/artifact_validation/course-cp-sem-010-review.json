@@ -1,0 +1,35 @@
+{
+  "schema_version": "artifact-contract-review-v1",
+  "cohort": "course-cp-sem-010-reviewed",
+  "verdict": "PASS",
+  "source_review_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+  "findings": [
+    "The clean_first_provenance field points to the immutable formal-review proposal as the established provenance record. Seeded evidence was consulted during implementation and review; no clean-first acquisition provenance is claimed.",
+    "The formal-review proposal is bound at SHA-256 1d4737f3b9045e6906bdd49cb305c00a54d5b4892fb924b7222976aef5368df0, source baseline commit 5f8d38383ebe70c89159a45d14808ba3a5bc53a5 with tree 2c10cffdfc64fdd014218962f68b7d7c6b5e70a4, and inactive-checkpoint commit 63ad8c6d922f1dd4fc436e9f728c2cb579f4cf85 with tree 6232d5e325c493193f9ed687017a93b6b63d9842.",
+    "The approved evidence binds Course source SHA-256 cef10c92ffc3a28c1166c1ee7afb2b767ed9fcb2a68a50c3268b0515a3a59559, batch summary bb2edc739e98b72ff1b47d036e366d90baaf81ef00e57467c67e55a6c73483fd, batch manifest 2125eac26544eb6193f4897b7e6ff1562ee9d55000d7940d9e5c09af13486503, batch tree ef5bd6d2b0ba792dd4aab107d8a825331a121b8dcadcb284eb8fdaefcf2a5590, case package manifest fc9b3503074a1af912b2f86260a3102bd7cb06f8749afefd2783c4269669fef4, artifact inventory e8adf59db3eca54a2c3cd9ca3937838ad3d18d53e43bb1d8ba826b0848652443, case summary 70ae5f452196f7262ab70b890f5a07e8aafc894aba6df9f011a9a8dce588d628, tree identities 7531e899c91742c90aa456bd32bbfe3e32b6b61c75c63749ebb251e03f9049e1, recovery index cecc1686de139c5945f5f137454a119be3c75546058f0570e6f18936937fea48, package tree fc9b3503074a1af912b2f86260a3102bd7cb06f8749afefd2783c4269669fef4, clean evidence tree 68e8c997969c9c9e3d7280674393de99ca7c7ba4123d0b94df55b6b9d0e50f8a, seeded evidence tree 6d5576b54a3c2502a56b8eb9e2dd418cb9cbf20ab781f4b14acac66709211e81, original complete clean tree 7127b2115a3ffaae7ccad7dfebb092afc0944bf3637b437e7770a68d001e07dc with path manifest 175c8127e772cc77c4d5e42813de524761e004856e4e5b74318bcab28bfab6a6, and original complete seeded tree a2ebefc0743574d1e00bcea7b882123aa8e1122809c1b4ba6e1ebe759d59c4cc with path manifest 10b487db71dcf2fee60618fbb8740835bab2f64b355065d1b9038b5c50015efc.",
+    "Counterfactual inputs, scorer outputs, replay scripts, focused-test logs, and additional negative controls remain in the external digest-bound package rather than the retained repository subset; clean recovery is 0/1, seeded recovery is 1/1 for cand_c95cdc187393, and 22/22 unique negative controls are rejected.",
+    "Clean and seeded profiles used isolated browser contexts within one immutable source checkout rather than separate physical worktrees.",
+    "Historical absolute acquisition paths are preserved in run_metadata.json and are not claimed to be currently executable.",
+    "Replay installs declared Python and npm dependencies and therefore requires network access or equivalent dependency caches; short Windows output paths may be required.",
+    "The external per-case README contains unresolved PowerShell template placeholders such as $Commit, so its examples are not independently runnable as written; the executable replay script and independently verified commands remain available.",
+    "Existing Course Portal npm dependency audit findings remain unresolved; no dependency files are changed by this approval.",
+    "Empty transitions are acceptable only under this state-local contract, whose transition is null and whose graph context is not required.",
+    "The semantic mutation is DOM-only, so byte-identical clean and seeded screenshots and ARIA snapshots are expected and are not missing evidence.",
+    "All four Total-row cells must remain coordinated in the same recovered candidate: each retains its correct column header while incorrectly replacing grade-row-total with grade-row-quiz1.",
+    "Candidate recovery is not LLM-confirmed judgment; no LLM judgment was performed."
+  ],
+  "contract_count": 1,
+  "contract_directory": "contracts/course-cp-sem-010-reviewed",
+  "manifest": "course-cp-sem-010-reviewed-proposal-manifest.json",
+  "expected_cohort": "cohorts/course-cp-sem-010-reviewed-proposal.json",
+  "clean_first_provenance": "review-evidence/cp-sem-010/review-inputs/cp-sem-010-formal-review-proposal.json",
+  "review_completed_on": "2026-11-28",
+  "validation_policy": "Digest-bound state-local coordinated table-header isolation, complete four-cell candidate scope, production candidate recovery, and twenty-two counterfactual rejections.",
+  "completion_marker": "ACCESSGRAPH_EXTENSION_CP_SEM_010_FORMAL_REVIEW_READY",
+  "reviewed_contracts": [
+    {
+      "case_id": "cp-sem-010",
+      "sha256": "d16de05d4f615f7e4c038d48bd565ccb98039fea87ad0cb996dcaf62a38c9228"
+    }
+  ]
+}

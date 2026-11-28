@@ -1,0 +1,34 @@
+{
+  "schema_version": "artifact-contract-review-v1",
+  "cohort": "finance-fp-sem-039-reviewed",
+  "verdict": "PASS",
+  "source_review_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+  "findings": [
+    "The clean_first_provenance field points to the immutable formal-review proposal as the established provenance record. Seeded evidence was consulted during implementation and review; no clean-first acquisition provenance is claimed.",
+    "The formal-review proposal is bound at SHA-256 2a8cf335ecd331c059dacd83813d0ee5001c392cb2e5cc008d110dd6741304c1, source baseline commit 5f8d38383ebe70c89159a45d14808ba3a5bc53a5 with tree 2c10cffdfc64fdd014218962f68b7d7c6b5e70a4, and inactive-checkpoint commit 63ad8c6d922f1dd4fc436e9f728c2cb579f4cf85 with tree 6232d5e325c493193f9ed687017a93b6b63d9842.",
+    "The approved evidence binds Finance source SHA-256 118051b323e2959aa42f0e5cc1b1f0aa54be74534f2e728b617801f6d2c2fbb2, batch summary bb2edc739e98b72ff1b47d036e366d90baaf81ef00e57467c67e55a6c73483fd, batch manifest 2125eac26544eb6193f4897b7e6ff1562ee9d55000d7940d9e5c09af13486503, batch tree ef5bd6d2b0ba792dd4aab107d8a825331a121b8dcadcb284eb8fdaefcf2a5590, case package manifest 5068ebcd10e3e0736128896464f75878286d7e25b83653581530d3c31764c767, artifact inventory 35d2fd8dcd66a2fcf2151b747f82899055fcc5e50e4adb096b7e00ea599cd353, case summary 429c850ce89f34ad37ce91c73071cdf7a971f81af320ab5fa196aa76920c4ee1, tree identities 64e4b3f18c1c6017528f4c9636fa2f63f8bc6c3946a678f67fdde8bb60201086, recovery index 13a47bc5b28a29ed848520f0c3f85395d6fb7f72584af0e305f75b4b2889c29f, package tree 5068ebcd10e3e0736128896464f75878286d7e25b83653581530d3c31764c767, clean evidence tree 20bae92566e51504b8d3c272fed214468490834a6755072da874fa4d48d81a29, seeded evidence tree 6654179ef44f853ae199d0a79151b1cdbdb411a498985c529b1aeba9ce3644da, original complete clean tree bed46d04a454e3b34c657f1786a3d9019c17c660d5f49b6419bdf672baf65064 with path manifest 2baf5208a3d468361c2db1dc22f6030d5886365bcbe799ed50968be12e04452a, and original complete seeded tree f480de48a3e60157e56be84cf5ac8e7eff4f4c47814cd34beb81a6016fa1c574 with path manifest 5147a627ac43705dbdb8e33bf6cf04bdc272ba225c50031a504fd7d75503dc05.",
+    "Counterfactual inputs, scorer outputs, replay scripts, focused-test logs, and additional negative controls remain in the external digest-bound package rather than the retained repository subset; clean recovery is 0/1, seeded recovery is 1/1 for cand_321d1ce99e0b, and 24/24 unique negative controls are rejected.",
+    "Clean and seeded profiles used isolated browser contexts within one immutable source checkout rather than separate physical worktrees.",
+    "Historical absolute acquisition paths are preserved in run_metadata.json and are not claimed to be currently executable.",
+    "Replay installs declared Python and npm dependencies and therefore requires network access or equivalent dependency caches; short Windows output paths may be required.",
+    "The external per-case README contains unresolved PowerShell template placeholders such as $Commit, so its examples are not independently runnable as written; the executable replay script and independently verified commands remain available.",
+    "Empty transitions are acceptable only under this state-local contract, whose transition is null and whose graph context is not required.",
+    "Fragment resolution is document-wide, while retained DOM evidence enforces the error-summary source identity, the recipient-name invalid control, and the amount destination within the same form.",
+    "The required interaction opens Transfer, enters a valid account and amount with recipient name empty, and submits through Review transfer before the recipient-error summary link is assessed.",
+    "Candidate recovery is not LLM-confirmed judgment; no LLM judgment was performed."
+  ],
+  "contract_count": 1,
+  "contract_directory": "contracts/finance-fp-sem-039-reviewed",
+  "manifest": "finance-fp-sem-039-reviewed-proposal-manifest.json",
+  "expected_cohort": "cohorts/finance-fp-sem-039-reviewed-proposal.json",
+  "clean_first_provenance": "review-evidence/fp-sem-039/review-inputs/fp-sem-039-formal-review-proposal.json",
+  "review_completed_on": "2026-11-28",
+  "validation_policy": "Digest-bound state-local error-summary fragment isolation, same-form source and destination identity, production candidate recovery, and twenty-four counterfactual rejections.",
+  "completion_marker": "ACCESSGRAPH_EXTENSION_FP_SEM_039_FORMAL_REVIEW_READY",
+  "reviewed_contracts": [
+    {
+      "case_id": "fp-sem-039",
+      "sha256": "970495abd18d226ec30c873764111350e87ebef2f6244d759a46ef6ad5674453"
+    }
+  ]
+}

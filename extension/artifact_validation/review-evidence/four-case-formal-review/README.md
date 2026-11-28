@@ -1,8 +1,24 @@
-# Four-case inactive formal-review checkpoint
+# Four-case formal contract approvals
 
-This checkpoint prepares inactive, digest-bound formal-review inputs for
-`fp-sem-036`, `fp-sem-039`, `cp-sem-077`, and `cp-sem-010`. It records no
-affirmative formal decision and does not change the active 125-case policy.
+This checkpoint records authorized `PASS` artifact-contract decisions for
+`fp-sem-036`, `fp-sem-039`, `cp-sem-077`, and `cp-sem-010`. Formal approval
+does not activate these cases and does not change the active 125-case policy.
+
+## Formal decisions
+
+Each independently traceable `artifact-contract-review-v1` record binds one
+review-pending contract, its immutable proposal, source baseline, inactive
+checkpoint, and reviewed evidence identities:
+
+- `finance-fp-sem-036-review.json`
+- `finance-fp-sem-039-review.json`
+- `course-cp-sem-077-review.json`
+- `course-cp-sem-010-review.json`
+
+All four authoritative verdicts are `PASS`; their source-review verdict is
+`PASS_WITH_DOCUMENTED_LIMITATIONS`. The original proposals remain immutable
+historical records with `pending-formal-decision` status. The authoritative
+decisions are the separate root-level review records listed above.
 
 ## Evidence binding
 
@@ -53,8 +69,13 @@ Clean and seeded profiles share one immutable checkout but use isolated browser
 contexts. Historical acquisition paths remain unchanged. Existing Course npm
 audit findings remain unresolved. Long Windows paths may require a safe short
 drive mapping. Candidate recovery is not LLM confirmation, and no LLM judgment
-was performed.
+was performed. The external per-case READMEs contain unresolved PowerShell
+template placeholders such as `$Commit`; those examples are not independently
+runnable as written, while the executable replay scripts and independently
+verified commands remain available.
 
-The four contract copies remain review-pending. Their cohorts, manifests,
-observed-run mappings, and proposals are inactive and are not selected by
-`current-policy-validation-plan.json`.
+The four contract copies retain their review-pending source bytes. Their
+cohorts, manifests, observed-run mappings, and historical proposals remain
+inactive and are not selected by `current-policy-validation-plan.json`.
+Contract approval is complete, but policy activation requires a separate
+authorized checkpoint and post-activation validation.
