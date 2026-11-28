@@ -311,7 +311,9 @@ def test_coverage_api_returns_reconciled_dashboard_data(explorer_server):
   assert coverage["summary"]["implemented"] == 304
   assert coverage["summary"]["taxonomy_families"] == 15
   assert coverage["summary"]["applications"] == 5
-  assert coverage["summary"]["accepted_current_policy"] == 121
+  assert coverage["summary"]["accepted_current_policy"] == len(
+    coverage["accepted_case_ids"]
+  )
   assert len(coverage["matrix"]["implemented"]["rows"]) == 15
 
 

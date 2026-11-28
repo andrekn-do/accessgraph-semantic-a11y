@@ -52,3 +52,19 @@ contain a particular accessibility violation.
 - How can this remain deterministic without causing state explosion?
 
 **Status:** Deferred
+
+## Deduplicate retained batch counterfactual run trees
+
+This is an artifact-packaging improvement, not a crawler behavior change. The
+17-case scaled-batch pilot retained complete run trees for every counterfactual,
+which is independently reviewable but would produce substantial file-count and
+storage growth in larger batches.
+
+A future packaging revision could retain one immutable canonical run tree and
+bind each counterfactual to its changed inputs, candidate/scorer summaries, and
+content hashes. It must preserve per-case replayability, provenance, and review
+traceability before replacing the current complete-retention convention.
+
+Do not combine this optimization with scaled-runner failure-isolation fixes.
+
+**Status:** Deferred

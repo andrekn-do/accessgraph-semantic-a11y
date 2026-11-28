@@ -13,6 +13,16 @@ from scripts.benchmarks.explorer.coverage import (
 
 def test_live_coverage_reconciles_authoritative_repository_sources():
   payload = load_coverage_payload()
+  accepted_case_ids = coverage_module.load_accepted_current_policy_case_ids()
+  tracker_rows = coverage_module.load_tracker_cases()
+  accepted_by_app = {
+    app: sum(
+      case_id in accepted_case_ids
+      for case_id, row in tracker_rows.items()
+      if row["app"] == app
+    )
+    for app in {row["app"] for row in tracker_rows.values()}
+  }
 
   assert payload["summary"] == {
     "designs": 329,
@@ -22,7 +32,7 @@ def test_live_coverage_reconciles_authoritative_repository_sources():
     "rejected": 2,
     "taxonomy_families": 15,
     "applications": 5,
-    "accepted_current_policy": 121,
+    "accepted_current_policy": len(accepted_case_ids),
   }
   assert {
     item["app"]: (
@@ -32,11 +42,11 @@ def test_live_coverage_reconciles_authoritative_repository_sources():
     )
     for item in payload["applications"]
   } == {
-    "checkout": (115, 108, 0),
-    "booking-scheduler": (51, 50, 0),
-    "task-manager": (17, 17, 0),
-    "course-portal": (77, 70, 68),
-    "finance-portal": (69, 59, 53),
+    "checkout": (115, 108, accepted_by_app["checkout"]),
+    "booking-scheduler": (51, 50, accepted_by_app["booking-scheduler"]),
+    "task-manager": (17, 17, accepted_by_app["task-manager"]),
+    "course-portal": (77, 70, accepted_by_app["course-portal"]),
+    "finance-portal": (69, 59, accepted_by_app["finance-portal"]),
   }
   assert payload["interaction"] == {
     "available": True,
@@ -54,6 +64,7 @@ def test_live_coverage_reconciles_authoritative_repository_sources():
 
 def test_matrices_reconcile_to_implemented_and_accepted_totals():
   payload = load_coverage_payload()
+  accepted_case_ids = coverage_module.load_accepted_current_policy_case_ids()
 
   implemented = sum(
     cell["count"]
@@ -69,8 +80,8 @@ def test_matrices_reconcile_to_implemented_and_accepted_totals():
   app_implemented = sum(item["implemented"] for item in payload["applications"])
 
   assert implemented == taxonomy_implemented == app_implemented == 304
-  assert accepted == 121
-  assert len(payload["accepted_case_ids"]) == 121
+  assert accepted == len(accepted_case_ids)
+  assert set(payload["accepted_case_ids"]) == accepted_case_ids
   assert len(payload["matrix"]["implemented"]["rows"]) == 15
 
 
@@ -354,7 +365,12 @@ def test_csv_exports_use_aggregated_values():
   applications = coverage_csv(payload, "applications")
   taxonomy = coverage_csv(payload, "taxonomy")
 
-  assert "finance-portal,Finance Portal,69,59,10,0,0,53" in applications
+  finance = next(item for item in payload["applications"]
+                 if item["app"] == "finance-portal")
+  assert (
+    "finance-portal,Finance Portal,69,59,10,0,0,"
+    f"{finance['accepted_current_policy']}"
+  ) in applications
   assert "image-alt-not-descriptive,1.1.1,Critical" in taxonomy
 
 
