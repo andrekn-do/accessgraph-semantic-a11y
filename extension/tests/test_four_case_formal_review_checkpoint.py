@@ -160,8 +160,13 @@ BASELINE_TREE = "2c10cffdfc64fdd014218962f68b7d7c6b5e70a4"
 CHECKPOINT_COMMIT = "63ad8c6d922f1dd4fc436e9f728c2cb579f4cf85"
 CHECKPOINT_TREE = "6232d5e325c493193f9ed687017a93b6b63d9842"
 PLAN_SHA = "4a8adb878e3a536b5178bceea9dcde954077f009b1829ff32fd09ba389fba5ac"
-STATUS_SHA = "2c94f1426d7616a70ba22c49fdd6e3937530ee20c79854a6119ae3a4664d7794"
+STATUS_SHA = "7d0c995fcfa49ed731dc3218a738af52a9aa6f44b1c4ca1c0168ee2379beda38"
 GRAPH_SHA = "b71d401b99bce986b40c88b7667aafa29943deb8889e53cefabeb75bdfac4183"
+ACTIVATION_RESULTS = PACKAGE / "four-case-artifact-policy-activation-results.json"
+ACTIVATION_RESULTS_SHA = (
+  "9c3d50a5554a6abdbc6450285ceaf6d75a9828eb1bfdbafe882c63e2e64f6a95")
+ACTIVATION_COMMIT = "67ae09bda6aff521b7cd20c525ff18941682348e"
+ACTIVATION_TREE = "818ac7d1e96e3b35fa826f6c1fd2e52845fbeae1"
 
 def _json(path: Path) -> dict:
   return json.loads(path.read_text(encoding="utf-8"))
@@ -339,7 +344,23 @@ def test_active_policy_selects_all_four_cases_without_rewriting_history() -> Non
   assert set(CASES).issubset(accepted) and selected.issubset(plan["active_manifests"])
   assert status["implemented_case_count"] == 129
   assert status["status_counts"] == {"PASS": 127, "FAIL": 0, "INSUFFICIENT_EVIDENCE": 2, "UNCONTRACTED": 0}
-  assert status["status_count_basis"] == "prospective-four-case-129-case-validation"
+  assert status["status_count_basis"] == (
+    "post-activation-four-case-129-case-validation")
+  assert status["four_case_activation"] == {
+    "review_status": "active-validation-complete-with-documented-limitations",
+    "case_ids": ["fp-sem-036", "fp-sem-039", "cp-sem-077", "cp-sem-010"],
+    "formal_reviews": {
+      "fp-sem-036": "finance-fp-sem-036-review.json",
+      "fp-sem-039": "finance-fp-sem-039-review.json",
+      "cp-sem-077": "course-cp-sem-077-review.json",
+      "cp-sem-010": "course-cp-sem-010-review.json",
+    },
+    "activation_results": ACTIVATION_RESULTS.name,
+    "activation_commit": ACTIVATION_COMMIT,
+    "activation_tree": ACTIVATION_TREE,
+    "post_activation_validation_status": "complete-with-documented-limitations",
+    "actual_case_statuses": {case_id: "PASS" for case_id in CASES},
+  }
   for case_id in CASES:
     proposal = _json(
       PACKAGE / "review-evidence" / case_id / "review-inputs"
@@ -348,3 +369,118 @@ def test_active_policy_selects_all_four_cases_without_rewriting_history() -> Non
     assert proposal["record_status"] == "pending-formal-decision"
     assert proposal["active_policy_acceptance_performed"] is False
     assert mapping["status"] == "inactive"
+
+
+def test_post_activation_result_binds_committed_run_and_preserves_history() -> None:
+  assert _sha(ACTIVATION_RESULTS) == ACTIVATION_RESULTS_SHA
+  result = _json(ACTIVATION_RESULTS)
+
+  assert result["schema_version"] == "artifact-policy-case-activation-results-v1"
+  assert result["review_status"] == "implementation-pending-independent-review"
+  assert result["case_ids"] == [
+    "fp-sem-036", "fp-sem-039", "cp-sem-077", "cp-sem-010"]
+  assert result["activation"] == {
+    "status": "active-and-post-activation-validated",
+    "commit": ACTIVATION_COMMIT,
+    "tree": ACTIVATION_TREE,
+    "parent_commit": "845d9d0743515ab293b39f157f9dfc881b8b1c3e",
+    "patch_sha256": (
+      "64b61459f2ccb1e53ba5c50f40d81534c4172052e163e7c5117b8c8dbc3de89e"),
+    "accepted_current_policy_membership": 129,
+    "validated_branch": "feature/four-case-formal-review",
+    "local_main_at_validation": BASELINE_COMMIT,
+  }
+
+  for case_id, expected in CASES.items():
+    approval = result["formal_approvals"][case_id]
+    review = PACKAGE / approval["path"].split("extension/artifact_validation/")[1]
+    contract = PACKAGE / approval["reviewed_contract"]["path"].split(
+      "extension/artifact_validation/")[1]
+    assert approval["sha256"] == _sha(review)
+    assert approval["reviewed_contract"]["sha256"] == (
+      _sha(contract)) == expected["contract"]
+    assert approval["verdict"] == "PASS"
+
+  policy = result["active_policy_binding"]
+  assert policy["current_policy_plan"]["sha256"] == PLAN_SHA
+  assert policy["graph_validation_requirements"]["sha256"] == GRAPH_SHA
+  assert policy["active_manifest_count"] == len(policy["active_manifests"]) == 17
+  assert policy["active_reference_id_count"] == (
+    policy["unique_reference_id_count"]) == 46
+  assert policy["graph_requirement_case_count"] == 27
+  assert policy["duplicate_reference_ids"] == []
+  assert policy["only_cases_added_to_prior_policy"] == sorted(CASES)
+  assert policy["all_prior_case_configurations_unchanged"] is True
+
+  validation = result["post_activation_validation"]
+  package = validation["package"]
+  assert package["package_manifest"]["sha256"] == (
+    "ea468249f04637be3c73b1ee7ca0cf0d572e46b09be8a16360561b976ff7790a")
+  assert package["package_tree_sha256"] == (
+    "8eb4bc36c659870a8a2b3da6ef8f22acffb24e6917593d3e27baeada803ee124")
+  assert package["payload_manifest"]["sha256"] == (
+    "288081a2c23b74acaf3a53bde4a3958eb17b6dee840e8155fab0166e6ed88ebb")
+  assert package["payload_manifest"]["file_count"] == 871
+  assert package["results"]["sha256"] == (
+    "59353ea806ce540be0d3633efe2474c42dfed2ffd754dccb0fb626d1bb5a87d1")
+  assert validation["execution"]["exit_code"] == 0
+  assert validation["execution"]["repository_commit"] == ACTIVATION_COMMIT
+  assert validation["execution"]["repository_tree"] == ACTIVATION_TREE
+  assert validation["execution"]["classification"] == (
+    "post-activation-validation-of-committed-feature-branch")
+  assert validation["execution"]["cli_source_sha256"] == (
+    "7b8a3f1869c1cd5f2212210f0b3c8de2de6272b53ee4b3b06b57a8247ca0f00c")
+  assert validation["input_corpus"] == {
+    "file_count": 7513,
+    "size_bytes": 133892153,
+    "inventory_sha256": (
+      "3d8951a0bfbba961e34fa936b01a4813ca81838e9e388cfbe7629d735d5b6365"),
+    "tree_sha256": (
+      "0a48072ce4f0bab42c2b8785f984626b864a6d792bec7684235eb3d09bd8ed47"),
+    "all_files_verified": True,
+    "reused_materialized_evidence": True,
+    "reused_validation_results": False,
+  }
+  assert validation["production_output"] == {
+    "file_count": 845,
+    "report_count": 129,
+    "size_bytes": 37862141,
+    "inventory_sha256": (
+      "e103b7b447413c2b31d7fdb3695ed5a914708ed235901c17da81c1fabd0a7de8"),
+    "tree_sha256": (
+      "9305b0fdf9b6c0b7d4755384a64729fdcbe8e60577b84c691c841a5489723063"),
+  }
+
+  cohort = validation["cohort_result"]
+  assert cohort["case_count"] == cohort["unique_case_count"] == 129
+  assert cohort["report_count"] == 129
+  assert cohort["executed_case_count"] == 128
+  assert cohort["status_counts"] == {
+    "PASS": 127,
+    "FAIL": 0,
+    "INSUFFICIENT_EVIDENCE": 2,
+    "NOT_APPLICABLE": 0,
+  }
+  assert cohort["insufficient_evidence_cases"] == ["fp-sem-029", "fp-sem-063"]
+  assert cohort["missing_reports"] == cohort["unexpected_reports"] == []
+  assert cohort["duplicate_case_ids"] == []
+  assert cohort["prospective_status_map_identical"] is True
+  assert cohort["prior_125_statuses_unchanged"] is True
+  assert {case_id: item["status"] for case_id, item in result[
+    "activated_cases"].items()} == {case_id: "PASS" for case_id in CASES}
+
+  prior = result["prior_result_bindings"]
+  historical_125 = PACKAGE / prior["historical_125_case_record"]
+  historical_122 = PACKAGE / prior["historical_122_case_record"]
+  assert _sha(historical_125) == prior["historical_125_case_record_sha256"] == (
+    "4e9aaa3059654d2b4bd948e592ddfd08f9ba3956d11c0b87b9e493e358e80106")
+  assert _sha(historical_122) == prior["historical_122_case_record_sha256"] == (
+    "6773e8c0ab6ccf62501b42707104c5d778bc0cab8a4fcac03990bba9e4ddf32f")
+  assert prior["historical_125_case_record_unchanged"] is True
+  assert prior["historical_122_case_record_unchanged"] is True
+  assert result["package_verification"]["status"] == "PASS"
+  assert result["package_verification"]["workaround_scope"] == "process-only"
+  assert result["status_distinctions"]["local_main_validated"] is False
+  assert result["boundaries"]["modifies_active_policy"] is False
+  assert result["boundaries"]["rewrites_historical_125_case_results"] is False
+  assert result["verdict"] == "PASS_WITH_DOCUMENTED_LIMITATIONS"

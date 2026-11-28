@@ -1,0 +1,289 @@
+{
+  "schema_version": "artifact-policy-case-activation-results-v1",
+  "record_id": "accessgraph-four-case-129-post-activation-result-67ae09bd",
+  "recorded_date": "2026-11-28",
+  "review_status": "implementation-pending-independent-review",
+  "case_ids": [
+    "fp-sem-036",
+    "fp-sem-039",
+    "cp-sem-077",
+    "cp-sem-010"
+  ],
+  "applications": [
+    "finance-portal",
+    "course-portal"
+  ],
+  "application_names": [
+    "Finance Portal",
+    "Course Portal"
+  ],
+  "activation": {
+    "status": "active-and-post-activation-validated",
+    "commit": "67ae09bda6aff521b7cd20c525ff18941682348e",
+    "tree": "818ac7d1e96e3b35fa826f6c1fd2e52845fbeae1",
+    "parent_commit": "845d9d0743515ab293b39f157f9dfc881b8b1c3e",
+    "patch_sha256": "64b61459f2ccb1e53ba5c50f40d81534c4172052e163e7c5117b8c8dbc3de89e",
+    "accepted_current_policy_membership": 129,
+    "validated_branch": "feature/four-case-formal-review",
+    "local_main_at_validation": "5f8d38383ebe70c89159a45d14808ba3a5bc53a5"
+  },
+  "formal_approvals": {
+    "fp-sem-036": {
+      "path": "extension/artifact_validation/finance-fp-sem-036-review.json",
+      "sha256": "e286cfe9d602cdcbcc3e8ee1b4c965d35f04f80ce8f9035c757c2920e17581c1",
+      "verdict": "PASS",
+      "reviewed_contract": {
+        "path": "extension/artifact_validation/contracts/finance-fp-sem-036-reviewed/fp-sem-036.json",
+        "sha256": "2fab4ca828308e9377320ff82ec3064caf05045795b086a1c83da27de858a6fe"
+      }
+    },
+    "fp-sem-039": {
+      "path": "extension/artifact_validation/finance-fp-sem-039-review.json",
+      "sha256": "6b83d22f7d7dcf22cdfca693a30db5131ef2999b00213b73270caa74b65322d4",
+      "verdict": "PASS",
+      "reviewed_contract": {
+        "path": "extension/artifact_validation/contracts/finance-fp-sem-039-reviewed/fp-sem-039.json",
+        "sha256": "970495abd18d226ec30c873764111350e87ebef2f6244d759a46ef6ad5674453"
+      }
+    },
+    "cp-sem-077": {
+      "path": "extension/artifact_validation/course-cp-sem-077-review.json",
+      "sha256": "9f2bc3623feb25cecb0962828a7c354f73400e7b56ff1636919c57648d75e8cc",
+      "verdict": "PASS",
+      "reviewed_contract": {
+        "path": "extension/artifact_validation/contracts/course-cp-sem-077-reviewed/cp-sem-077.json",
+        "sha256": "475d90f01fea4a04484b09987db23b4374679acb62deedba4245ad0d790a68ff"
+      }
+    },
+    "cp-sem-010": {
+      "path": "extension/artifact_validation/course-cp-sem-010-review.json",
+      "sha256": "a288b24615c46344d0395a8c2a19fd7b968bfb0a0a755662ca04079115ccfebb",
+      "verdict": "PASS",
+      "reviewed_contract": {
+        "path": "extension/artifact_validation/contracts/course-cp-sem-010-reviewed/cp-sem-010.json",
+        "sha256": "d16de05d4f615f7e4c038d48bd565ccb98039fea87ad0cb996dcaf62a38c9228"
+      }
+    }
+  },
+  "active_policy_binding": {
+    "current_policy_plan": {
+      "path": "extension/artifact_validation/current-policy-validation-plan.json",
+      "sha256": "4a8adb878e3a536b5178bceea9dcde954077f009b1829ff32fd09ba389fba5ac"
+    },
+    "graph_validation_requirements": {
+      "path": "extension/artifact_validation/graph-validation-requirements.json",
+      "sha256": "b71d401b99bce986b40c88b7667aafa29943deb8889e53cefabeb75bdfac4183"
+    },
+    "active_manifests": [
+      "approved-manifest.json",
+      "pilot-manifest-v2.json",
+      "batch-a-manifest.json",
+      "batch-b-manifest.json",
+      "batch-c-group-1-manifest.json",
+      "batch-c-group-2-manifest.json",
+      "batch-c-group-3-manifest.json",
+      "batch-c-group-4-manifest-v2.json",
+      "batch-c-group-5-manifest-v2.json",
+      "finance-fp-sem-069-reviewed-proposal-manifest.json",
+      "finance-fp-sem-033-reviewed-proposal-manifest.json",
+      "finance-fp-sem-065-reviewed-proposal-manifest.json",
+      "finance-fp-sem-024-reviewed-proposal-manifest.json",
+      "finance-fp-sem-036-reviewed-proposal-manifest.json",
+      "finance-fp-sem-039-reviewed-proposal-manifest.json",
+      "course-cp-sem-077-reviewed-proposal-manifest.json",
+      "course-cp-sem-010-reviewed-proposal-manifest.json"
+    ],
+    "active_manifest_count": 17,
+    "active_reference_id_count": 46,
+    "unique_reference_id_count": 46,
+    "duplicate_reference_ids": [],
+    "graph_requirement_case_count": 27,
+    "prior_policy_case_count": 125,
+    "only_cases_added_to_prior_policy": [
+      "cp-sem-010",
+      "cp-sem-077",
+      "fp-sem-036",
+      "fp-sem-039"
+    ],
+    "all_prior_case_configurations_unchanged": true
+  },
+  "post_activation_validation": {
+    "package": {
+      "id": "accessgraph-four-case-129-postactivation-67ae09bd-v1",
+      "external_location_at_recording": "D:\\Thesis\\checkpoint-reviews\\accessgraph-four-case-129-postactivation-67ae09bd-v1",
+      "package_manifest": {
+        "path": "integrity/package-manifest.json",
+        "sha256": "ea468249f04637be3c73b1ee7ca0cf0d572e46b09be8a16360561b976ff7790a"
+      },
+      "package_tree_sha256": "8eb4bc36c659870a8a2b3da6ef8f22acffb24e6917593d3e27baeada803ee124",
+      "payload_manifest": {
+        "path": "integrity/package-files.sha256",
+        "sha256": "288081a2c23b74acaf3a53bde4a3958eb17b6dee840e8155fab0166e6ed88ebb",
+        "file_count": 871,
+        "verified_missing": 0,
+        "verified_mismatches": 0,
+        "verified_unexpected_payload_files": 0
+      },
+      "summary": {
+        "path": "post-activation-validation-summary.json",
+        "sha256": "3e9d1ccf5133c17609ec5c5f8c0135b5713bc0936aacbe03881d847d6ca95842"
+      },
+      "run_metadata": {
+        "path": "environment/validation-execution.json",
+        "sha256": "06ab16581e60e2832ae81d3d08ad1dfc516f76c3f5f520b788825ea5adbfa570"
+      },
+      "outcome_comparison": {
+        "path": "comparison/outcome-comparison.json",
+        "sha256": "cd65aa2067c07b9a3e10fb0ad49410df250d45b96dff9eb3feb82ff30b60e38a"
+      },
+      "results": {
+        "path": "validation-output/results.json",
+        "sha256": "59353ea806ce540be0d3633efe2474c42dfed2ffd754dccb0fb626d1bb5a87d1"
+      }
+    },
+    "execution": {
+      "started_utc": "2026-11-28T13:20:37.173228+00:00",
+      "ended_utc": "2026-11-28T13:20:50.137668+00:00",
+      "repository_commit": "67ae09bda6aff521b7cd20c525ff18941682348e",
+      "repository_tree": "818ac7d1e96e3b35fa826f6c1fd2e52845fbeae1",
+      "classification": "post-activation-validation-of-committed-feature-branch",
+      "command": "D:\\ag129-845d-v1\\venv\\Scripts\\python.exe -B -m extension.tools.current_policy_validation --plan D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\current-policy-validation-plan.json --artifact-root D:\\ag129-845d-v1\\corpus --output-root D:\\ag129pa-67ae-v1\\output",
+      "exit_code": 0,
+      "stdout_sha256": "e9ca841babee1f274426aad0b2d7e58d53e2c503813f66cf3ee0c40b69b6e38b",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "python": "Python 3.12.3",
+      "powershell_at_verification": "5.1.26100.9818",
+      "git_at_verification": "git version 2.47.0.windows.2",
+      "cli_source_sha256": "7b8a3f1869c1cd5f2212210f0b3c8de2de6272b53ee4b3b06b57a8247ca0f00c",
+      "browser_acquisition_run": false,
+      "candidate_regeneration_run": false,
+      "llm_judgment_run": false
+    },
+    "input_corpus": {
+      "file_count": 7513,
+      "size_bytes": 133892153,
+      "inventory_sha256": "3d8951a0bfbba961e34fa936b01a4813ca81838e9e388cfbe7629d735d5b6365",
+      "tree_sha256": "0a48072ce4f0bab42c2b8785f984626b864a6d792bec7684235eb3d09bd8ed47",
+      "all_files_verified": true,
+      "reused_materialized_evidence": true,
+      "reused_validation_results": false
+    },
+    "production_output": {
+      "file_count": 845,
+      "report_count": 129,
+      "size_bytes": 37862141,
+      "inventory_sha256": "e103b7b447413c2b31d7fdb3695ed5a914708ed235901c17da81c1fabd0a7de8",
+      "tree_sha256": "9305b0fdf9b6c0b7d4755384a64729fdcbe8e60577b84c691c841a5489723063"
+    },
+    "cohort_result": {
+      "case_count": 129,
+      "unique_case_count": 129,
+      "report_count": 129,
+      "executed_case_count": 128,
+      "status_counts": {
+        "PASS": 127,
+        "FAIL": 0,
+        "INSUFFICIENT_EVIDENCE": 2,
+        "NOT_APPLICABLE": 0
+      },
+      "insufficient_evidence_cases": [
+        "fp-sem-029",
+        "fp-sem-063"
+      ],
+      "missing_reports": [],
+      "unexpected_reports": [],
+      "duplicate_case_ids": [],
+      "prospective_membership_identical": true,
+      "prospective_status_map_identical": true,
+      "prior_125_statuses_unchanged": true,
+      "accepted_current_policy_membership": 129
+    }
+  },
+  "activated_cases": {
+    "fp-sem-036": {
+      "status": "PASS",
+      "report_path": "validation-output/reports/fp-sem-036.json",
+      "report_sha256": "f103a9cb9943c9044bc3bf34aa342cafe925090bea2d8db3f79a5e78a9de546c"
+    },
+    "fp-sem-039": {
+      "status": "PASS",
+      "report_path": "validation-output/reports/fp-sem-039.json",
+      "report_sha256": "555b0e8596382dc9e5df9e787f579a24574894be8b5fa2b0e55d0f9de26a98bd"
+    },
+    "cp-sem-077": {
+      "status": "PASS",
+      "report_path": "validation-output/reports/cp-sem-077.json",
+      "report_sha256": "1623828038e246bed3de1442646fd3e4adada2354fd1c4aadebdd9ae16a4d46e"
+    },
+    "cp-sem-010": {
+      "status": "PASS",
+      "report_path": "validation-output/reports/cp-sem-010.json",
+      "report_sha256": "54ce3b910a1288d300c97884b18b881a5c73e646e8e471676e7b9373196be663"
+    }
+  },
+  "prior_result_bindings": {
+    "prospective_results_sha256": "19b5f5f79466eed63a58cfa70fc03380b4a3224b932de7c6368967476655fafb",
+    "historical_125_case_record": "finance-three-case-artifact-policy-activation-results.json",
+    "historical_125_case_record_sha256": "4e9aaa3059654d2b4bd948e592ddfd08f9ba3956d11c0b87b9e493e358e80106",
+    "historical_125_case_record_unchanged": true,
+    "historical_122_case_record": "fp-sem-069-artifact-policy-activation-results.json",
+    "historical_122_case_record_sha256": "6773e8c0ab6ccf62501b42707104c5d778bc0cab8a4fcac03990bba9e4ddf32f",
+    "historical_122_case_record_unchanged": true
+  },
+  "package_verification": {
+    "verifier": "verify-package.ps1",
+    "initial_invocation": "blocked-by-host-powershell-execution-policy",
+    "initial_invocation_affected_validation": false,
+    "successful_command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File <package>\\verify-package.ps1 -PackageRoot <package>",
+    "workaround_scope": "process-only",
+    "status": "PASS",
+    "package_digest": "ea468249f04637be3c73b1ee7ca0cf0d572e46b09be8a16360561b976ff7790a",
+    "payload_files": 871,
+    "package_tree_sha256": "8eb4bc36c659870a8a2b3da6ef8f22acffb24e6917593d3e27baeada803ee124",
+    "errors": []
+  },
+  "limitations": [
+    "The validation was performed against the committed feature branch, not local main.",
+    "The reused 7,513-file input corpus is bound by a complete SHA-256 inventory but is not duplicated in the external package.",
+    "Clean and seeded profiles for the four added cases were captured from shared immutable source checkouts in isolated browser contexts rather than separate physical worktrees.",
+    "Historical absolute acquisition paths remain preserved and are not currently executable locations.",
+    "The external per-case evidence READMEs retain unresolved PowerShell template placeholders; independently verified replay scripts and commands remain authoritative.",
+    "Existing Course Portal npm audit findings remain unresolved.",
+    "A legacy evidence-package verifier cannot resolve one retained long historical pytest temporary path on this Windows host.",
+    "Missing historical Batch C Group 4 initial copies.",
+    "Missing historical Batch C Group 5 initial copies.",
+    "The historical Course v1 source pin does not match the active frozen-source v2 source identity.",
+    "The historical Finance v1 source pin does not match the active frozen-source v2 source identity.",
+    "The inherited Task Manager README mixed-EOL portability issue remains unchanged.",
+    "fp-sem-029 remains INSUFFICIENT_EVIDENCE.",
+    "fp-sem-063 remains INSUFFICIENT_EVIDENCE.",
+    "No browser acquisition, candidate regeneration, semantic evidence review, counterfactual scoring, or LLM judgment was repeated.",
+    "The host PowerShell execution policy blocked the first package-verifier invocation; a process-scoped ExecutionPolicy Bypass verified the package successfully and did not affect the production validation run."
+  ],
+  "status_distinctions": {
+    "formal_contract_reviews": "PASS",
+    "case_activations": "successful",
+    "activated_case_post_activation_results": "PASS",
+    "current_policy_post_activation_result": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+    "current_policy_all_cases_pass": false,
+    "local_main_validated": false,
+    "llm_confirmed_semantic_violation_detection": false,
+    "unresolved_historical_reproducibility_limitations": true
+  },
+  "boundaries": {
+    "modifies_active_policy": false,
+    "modifies_graph_requirements": false,
+    "modifies_accepted_policy_membership": false,
+    "accepted_current_policy_membership": 129,
+    "rewrites_historical_125_case_results": false,
+    "rewrites_historical_122_case_results": false,
+    "rewrites_historical_evidence": false,
+    "modifies_reference_identities": false,
+    "claims_main_branch_validation": false,
+    "claims_all_implemented_benchmark_cases_validated": false,
+    "claims_129_pass_results": false,
+    "claims_llm_confirmation": false,
+    "claims_independent_review_of_this_record": false
+  },
+  "verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS"
+}

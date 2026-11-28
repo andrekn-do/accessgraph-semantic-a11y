@@ -12,7 +12,7 @@
     "INSUFFICIENT_EVIDENCE": 2,
     "UNCONTRACTED": 0
   },
-  "status_count_basis": "prospective-four-case-129-case-validation",
+  "status_count_basis": "post-activation-four-case-129-case-validation",
   "insufficient_evidence": [
     "fp-sem-029",
     "fp-sem-063"
@@ -56,6 +56,31 @@
       "fp-sem-024": "PASS",
       "fp-sem-033": "PASS",
       "fp-sem-065": "PASS"
+    }
+  },
+  "four_case_activation": {
+    "review_status": "active-validation-complete-with-documented-limitations",
+    "case_ids": [
+      "fp-sem-036",
+      "fp-sem-039",
+      "cp-sem-077",
+      "cp-sem-010"
+    ],
+    "formal_reviews": {
+      "fp-sem-036": "finance-fp-sem-036-review.json",
+      "fp-sem-039": "finance-fp-sem-039-review.json",
+      "cp-sem-077": "course-cp-sem-077-review.json",
+      "cp-sem-010": "course-cp-sem-010-review.json"
+    },
+    "activation_results": "four-case-artifact-policy-activation-results.json",
+    "activation_commit": "67ae09bda6aff521b7cd20c525ff18941682348e",
+    "activation_tree": "818ac7d1e96e3b35fa826f6c1fd2e52845fbeae1",
+    "post_activation_validation_status": "complete-with-documented-limitations",
+    "actual_case_statuses": {
+      "fp-sem-036": "PASS",
+      "fp-sem-039": "PASS",
+      "cp-sem-077": "PASS",
+      "cp-sem-010": "PASS"
     }
   },
   "historical_group_4_results": "batch-c-group-4-results.json",

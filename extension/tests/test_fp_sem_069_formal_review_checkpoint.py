@@ -298,7 +298,7 @@ def test_current_policy_selects_reviewed_case_without_rewriting_historical_mappi
     "UNCONTRACTED": 0,
   }
   assert status["status_count_basis"] == (
-    "prospective-four-case-129-case-validation")
+    "post-activation-four-case-129-case-validation")
   assert status["fp_sem_069_activation"] == {
     "review_status": "active-validation-complete-with-documented-limitations",
     "case_id": "fp-sem-069",

@@ -11,14 +11,16 @@ recipes, inventory, and digest-pinned permanent reference archives belong here.
 ## Current release status
 
 All 129 active Course and Finance cases have one contract selected through the
-17 manifests in `current-policy-validation-plan.json`. Verified prospective
-validation of this configuration produced 127 PASS, zero FAIL, and two
+17 manifests in `current-policy-validation-plan.json`. Verified post-activation
+validation of the committed feature-branch configuration produced 127 PASS,
+zero FAIL, and two
 `INSUFFICIENT_EVIDENCE` outcomes: `fp-sem-029` and `fp-sem-063`. The newly
 selected `fp-sem-036`, `fp-sem-039`, `cp-sem-077`, and `cp-sem-010` cases each
-passed. This is a prospective result, not post-activation validation. The
-latest completed post-activation result remains the 125-case validation bound
-by `finance-three-case-artifact-policy-activation-results.json`; the historical
-122-case result remains in `fp-sem-069-artifact-policy-activation-results.json`.
+passed. The result is bound by `four-case-artifact-policy-activation-results.json`
+to activation commit `67ae09bda6aff521b7cd20c525ff18941682348e`; it validates
+that committed feature branch, not local `main`. The historical 125-case and
+122-case results remain in `finance-three-case-artifact-policy-activation-results.json`
+and `fp-sem-069-artifact-policy-activation-results.json`, respectively.
 Artifact isolation is separate from deterministic candidate recovery and
 semantic judgment; none of these results claims LLM-confirmed
 semantic-violation detection.
@@ -179,8 +181,8 @@ separately human-approved initialized clean reference, while `fp-sem-063`
 remains insufficient. `batch-c-group-5-review.json` preserves the historical
 partial-promotion result. All 129 active cases remain contracted: 123 in
 reviewed directories and six in review-pending directories retained for
-provenance. Verified prospective validation produces 127 PASS, zero FAIL, and
-two insufficient results. Four graph contracts use transformed-reference
+provenance. Verified post-activation validation produces 127 PASS, zero FAIL,
+and two insufficient results. Four graph contracts use transformed-reference
 evidence; `cp-sem-066` and `fp-sem-061` use initialized-reference evidence.
 
 ## Complete current-policy validation
@@ -208,18 +210,31 @@ The output directory must not already exist. It contains the generated exact
 manifest, copied references, merged recipes, one report per case, and
 `results.json`. The CLI derives the expected cohort from the selected plan and
 returns success only when every selected case has exactly one recognized result
-and no case fails. The verified prospective 129-case result is stored outside
-the repository in the versioned prospective-validation package; it is not a
-post-activation result. The latest completed post-activation result remains the
-125-case result of 123 PASS, zero FAIL, and two insufficient cases recorded in
-`finance-three-case-artifact-policy-activation-results.json`. Re-running the
-command above creates a separate validation result and does not rewrite that
-historical record. Every implemented case must produce an explicit
+and no case fails. The completed 129-case post-activation run is recorded by
+`four-case-artifact-policy-activation-results.json` and binds the immutable
+external package
+`accessgraph-four-case-129-postactivation-67ae09bd-v1`. That run used the
+production command above with the committed plan and the digest-bound external
+7,513-file corpus. Re-running the command creates a separate validation result
+and does not rewrite this or the historical 125-case and 122-case records.
+Every implemented case must produce an explicit
 `PASS`, `FAIL`, or `INSUFFICIENT_EVIDENCE` result. The active selection uses the
 independently reviewed metadata-only
 `contracts/transformed-reference-reviewed/cp-sem-014.json` revision. The
 original `contracts/pilot-reviewed/cp-sem-014.json` remains unchanged as
 historical evidence and is not active.
+
+On hosts that prohibit PowerShell scripts, the external package verifier can
+be run with a process-scoped invocation:
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File <package>\verify-package.ps1 -PackageRoot <package>
+```
+
+This workaround affects only package verification, not the production
+validation command or its recorded output. The result record retains the
+remaining historical source-pin gaps, Course npm findings, external README
+placeholders, and Windows long-path verifier limitation.
 
 ## Permanent reference archives
 
