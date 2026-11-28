@@ -1,0 +1,227 @@
+{
+  "schema_version": "artifact-contract-review-proposal-v1",
+  "target_review_schema": "artifact-contract-review-v1",
+  "record_status": "pending-formal-decision",
+  "affirmative_formal_review_decision_recorded": false,
+  "active_policy_acceptance_performed": false,
+  "case_id": "tm-sem-111",
+  "taxonomy": "form-label-mismatch",
+  "application": "task-manager",
+  "cohort": "task-manager-tm-sem-111-reviewed",
+  "proposed_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+  "repository": {
+    "branch": "feature/scaled-batch-pilot",
+    "commit": "e61e03c7d4fe17f9f434ecad3e42b148ffaa50b1",
+    "tree": "91945cf6137a43ab3909baec6c5f315dcecebeff"
+  },
+  "capture_baseline": {
+    "commit": "b9e3e20786581d15d3db73007fcd5b10770084cc",
+    "tree": "b54be9232d32c2311cff4873e7f8ac6a93171ee7"
+  },
+  "frozen_application_source": {
+    "root": "extension/apps/task-manager",
+    "git_tree": "6b23cad87d5cf34e307fe07ec359cae17709f91c",
+    "file_count": 25,
+    "sha256": "db31e0572141c092ade1d403499bf0d9c6c82f7e92744f0f65740618b455c439",
+    "historical_acquisition_sources": {
+      "clean": {
+        "schema_version": "1",
+        "generated_at_utc": "2026-11-28T15:54:20.774935+00:00",
+        "phase": "task-manager-development-benchmark-acquisition",
+        "source": {
+          "repository": "D:/Thesis/master-thesis-andre-khoi-nguyen-do",
+          "branch": "feature/expanded-benchmark-production-setup",
+          "revision": "fe901cc26586563bbd33ccbb2a7891144cb14675",
+          "subtree": "8b343c6e6efd0c7088372784598061ef840225f8"
+        },
+        "launch": {
+          "profile_global": "__ACCESSGRAPH_SEMANTIC_PROFILE__",
+          "profile_value": null,
+          "profile_locked_before_application_initialization": true,
+          "active_seed_ids": []
+        },
+        "requested_states": [
+          "edit-dialog"
+        ],
+        "captured_states": [
+          {
+            "state_id": "state_0000",
+            "benchmark_state_id": "TM-S7",
+            "focused_state_name": "tm_s7_edit_dialog_open",
+            "route": "/tasks",
+            "parent_state_id": null
+          }
+        ],
+        "semantic_judgments_included": false
+      },
+      "seeded": {
+        "schema_version": "1",
+        "generated_at_utc": "2026-11-28T15:54:21.147944+00:00",
+        "phase": "task-manager-development-benchmark-acquisition",
+        "source": {
+          "repository": "D:/Thesis/master-thesis-andre-khoi-nguyen-do",
+          "branch": "feature/expanded-benchmark-production-setup",
+          "revision": "fe901cc26586563bbd33ccbb2a7891144cb14675",
+          "subtree": "8b343c6e6efd0c7088372784598061ef840225f8"
+        },
+        "launch": {
+          "profile_global": "__ACCESSGRAPH_SEMANTIC_PROFILE__",
+          "profile_value": "task-manager-tm-sem-111",
+          "profile_locked_before_application_initialization": true,
+          "active_seed_ids": [
+            "tm-sem-111"
+          ]
+        },
+        "requested_states": [
+          "edit-dialog"
+        ],
+        "captured_states": [
+          {
+            "state_id": "state_0000",
+            "benchmark_state_id": "TM-S7",
+            "focused_state_name": "tm_s7_edit_dialog_open",
+            "route": "/tasks",
+            "parent_state_id": null
+          }
+        ],
+        "semantic_judgments_included": false
+      }
+    }
+  },
+  "contract": {
+    "review_pending_path": "extension/artifact_validation/contracts/task-manager-review-pending/tm-sem-111.json",
+    "proposed_reviewed_path": "extension/artifact_validation/contracts/task-manager-tm-sem-111-reviewed/tm-sem-111.json",
+    "sha256": "4174441cde0f1c479d756ead663dea2add985c36ba33eff52c9a8a623006e875",
+    "byte_identical_copy_required": true,
+    "current_status": "review-pending",
+    "proposed_copy_active": false
+  },
+  "proposed_inactive_inputs": {
+    "manifest": "extension/artifact_validation/task-manager-tm-sem-111-reviewed-proposal-manifest.json",
+    "cohort": "extension/artifact_validation/cohorts/task-manager-tm-sem-111-reviewed-proposal.json",
+    "observed_evidence_mapping": "extension/artifact_validation/tm-sem-111-observed-runs-v1.json"
+  },
+  "evidence_package": {
+    "name": "accessgraph-task-manager-17-batch-pilot-b9e3e207-v4",
+    "package_manifest_sha256": "ac10c2be35dc67aa5cd0bae939ac54a5d1f8d644fb0508ff1437746d63c47b4e",
+    "package_tree_sha256": "fb2dbaa4521e66392c53a3f57bd78bc45ee098e579fbf0079e341d8d394aa787",
+    "batch_summary_sha256": "de1b0ed8f9cae4779e1ca57df00b298abe0e369173b6f3052973caf9efad31b8",
+    "batch_spec_sha256": "0edbb29ced60e88a30f700f33c4d142a733afe969ab12f5e3a979a069dfd8460",
+    "package_file_count": 5269,
+    "case_dossier_sha256": "e4d4e087d4beda2c4872040a991bf89b196ec3424359d8c777c23de395f4de5c",
+    "case_retained_external_evidence_tree_sha256": "ec9c8b7ebe94d070f5d3ce178b5b8bb46982251e5c386856f3dfc4b4675e71df",
+    "external_evidence_scope": "Counterfactual inputs, scorer outputs, replay scripts, focused-test logs, and complete untrimmed runs remain in this digest-bound package."
+  },
+  "observed_runs": {
+    "clean": {
+      "profile": null,
+      "source_path": "extension/artifact_validation/review-evidence/tm-sem-111/observed-runs-v1/clean",
+      "runtime_path": "versioned-observed-runs/task-manager-17-v1/tm-sem-111/clean",
+      "retained_file_count": 10,
+      "retained_size_bytes": 279801,
+      "retained_tree_sha256": "77a157b2144921b74ba2d5aad4226acef0b28916cdb0bbe629a6a2c569f37647",
+      "complete_external_run": {
+        "file_count": 30,
+        "size_bytes": 353553,
+        "tree_sha256": "d895ddb969ca47e8f5e7e185d4788c5d212b2d78223518e09a992bcd3a5b1e70",
+        "run_metadata_sha256": "ffe6795b09173cafeda2597b72bdcbe770edbdcb708dad19dc9c34f2d4ea201b",
+        "acquisition_sha256": "2de0760ddd6edaf7829379b3b0fb20179fa3d1423ab36544dc68bdae2f3fd32a"
+      }
+    },
+    "seeded": {
+      "profile": "task-manager-tm-sem-111",
+      "source_path": "extension/artifact_validation/review-evidence/tm-sem-111/observed-runs-v1/seeded",
+      "runtime_path": "versioned-observed-runs/task-manager-17-v1/tm-sem-111/seeded",
+      "retained_file_count": 9,
+      "retained_size_bytes": 279504,
+      "retained_tree_sha256": "c780956c013e1c064384f40489b536a2aa8b580f6a00a92e14900639ab43934e",
+      "complete_external_run": {
+        "file_count": 47,
+        "size_bytes": 394385,
+        "tree_sha256": "2777072c5456b372b6234ac8fcfb2bd097c15e4ee5f30324e79c698d2d07ef63",
+        "run_metadata_sha256": "1d805b52d9ba70355456224bd255542aa2b04615dbc00bc7101b99543d8750d2",
+        "acquisition_sha256": "0639998c2054ea26417d9bd31e11ae03d3f24447d29938cd1c7167e0c16ba5d7"
+      }
+    }
+  },
+  "scenario": {
+    "routes": [
+      "/tasks"
+    ],
+    "canonical_states": [
+      "TM-S7"
+    ],
+    "contract_state_labels": [
+      "edit-dialog"
+    ],
+    "clean_profile": null,
+    "seeded_profile": "task-manager-tm-sem-111",
+    "mutation_targets": [
+      "edit-task-dialog-title-label"
+    ],
+    "interaction_path": "Open /tasks -> activate Edit for Review consent wording",
+    "clean_observations": [
+      "Task title"
+    ],
+    "seeded_observations": [
+      "New task title"
+    ],
+    "manual_invariants": [
+      "The contract permits only the label text and directly derived textbox accessible-name change. Existing-task value, read-only state, dialog description, controls, and behavior remain invariants."
+    ],
+    "graph_context_needed": "not_required",
+    "graph_transition": null
+  },
+  "technical_evidence_review": {
+    "status": "completed",
+    "verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+    "critical_findings": 0,
+    "major_findings": 0,
+    "minor_findings": 0,
+    "scope": "Independent evidence, control, graph, and replay review of the scaled Task Manager pilot.",
+    "does_not_constitute_formal_contract_approval": true
+  },
+  "evidence_results": {
+    "clean_recovery": "0/1",
+    "seeded_recovery": "1/1",
+    "seeded_matched_candidates": 1,
+    "retained_candidate_id": "cand_476cf152b821",
+    "negative_control_count": 9,
+    "positive_control_count": 0,
+    "control_outcomes": "9/9 negative controls rejected; 0/0 positive controls recovered",
+    "contract_validation": "PASS",
+    "focused_test": "PASSED",
+    "graph_validation": "NOT_REQUIRED",
+    "replay_focused_tests": "17 passed",
+    "llm_judgment_performed": false
+  },
+  "limitations": [
+    "Existing contracts remain review-pending; this pilot creates no formal approval.",
+    "Candidate recovery is taxonomy-guided deterministic scoring, not LLM-confirmed violation judgment.",
+    "The package is external evidence and is not selected by the active artifact policy.",
+    "No clean-first acquisition provenance is claimed; contract records retain their actual seeded-artifact consultation status.",
+    "Historical absolute acquisition paths remain unchanged in retained run metadata.",
+    "The inherited Task Manager README mixed-EOL source-pin portability issue remains unresolved.",
+    "The retained npm audit reports 8 advisories: 2 low, 1 moderate, and 5 high.",
+    "Full counterfactual run trees and replay workspaces remain only in the external digest-bound package."
+  ],
+  "policy_boundary": {
+    "accepted_unique_cases": 129,
+    "recorded_validation": {
+      "PASS": 127,
+      "FAIL": 0,
+      "INSUFFICIENT_EVIDENCE": 2
+    },
+    "case_included": false,
+    "active_manifest_change_authorized": false,
+    "status_change_authorized": false
+  },
+  "formal_contract_review": {
+    "status": "pending-separate-authorization-and-decision",
+    "decision": null,
+    "decision_timestamp": null,
+    "reviewer_identity": null,
+    "signature": null,
+    "required_next_action": "Independently review this inactive checkpoint, then obtain separate explicit authorization before recording an affirmative artifact-contract review decision."
+  }
+}

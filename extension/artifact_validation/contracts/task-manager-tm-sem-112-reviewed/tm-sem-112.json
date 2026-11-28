@@ -1,0 +1,58 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "tm-sem-112",
+  "application": "task-manager",
+  "profile": "task-manager-tm-sem-112",
+  "effects": [
+    {
+      "seed_id": "tm-sem-112",
+      "subject_id": "taskManager.createDialog.titleError",
+      "property": "textContent",
+      "value": "Enter a valid email address."
+    }
+  ],
+  "mutation_targets": [
+    "create-task-dialog-title-error"
+  ],
+  "states": [
+    {
+      "label": "create-validation",
+      "clean_state": "state_0000",
+      "seeded_state": "state_0000",
+      "expected_route": "/tasks",
+      "expected_canonical_state": "TM-S4",
+      "dom_differences": [
+        {
+          "path": "testid:create-task-dialog-title-error>#text[0]",
+          "kind": "text",
+          "field": "value",
+          "clean": "Enter a task title.",
+          "seeded": "Enter a valid email address."
+        }
+      ],
+      "ax_replacements": [
+        {
+          "clean": "  - paragraph: Enter a task title.",
+          "seeded": "  - paragraph: Enter a valid email address."
+        }
+      ]
+    }
+  ],
+  "transition": null,
+  "draft_review": {
+    "status": "review-pending",
+    "derived_from": {
+      "authoritative_profile": "task-manager-tm-sem-112",
+      "clean_run": "tm-sem-112/clean",
+      "clean_state": "state_0000"
+    },
+    "seeded_artifact_consulted": false,
+    "ax_review_required": true,
+    "unsupported_effects": [],
+    "expected_changes_derived_before_seeded_comparison": true,
+    "unresolved_expectations": [],
+    "manual_decisions": [
+      "The exact text replacement follows the approved generic effect at the existing title-error node; input identity, invalidity, association, and dialog behavior remain invariant."
+    ]
+  }
+}

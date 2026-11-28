@@ -1,0 +1,40 @@
+{
+  "schema_version": "1",
+  "generated_at_utc": "2026-11-28T15:53:39.246044+00:00",
+  "phase": "task-manager-development-benchmark-acquisition",
+  "source": {
+    "repository": "D:/Thesis/master-thesis-andre-khoi-nguyen-do",
+    "branch": "feature/expanded-benchmark-production-setup",
+    "revision": "fe901cc26586563bbd33ccbb2a7891144cb14675",
+    "subtree": "8b343c6e6efd0c7088372784598061ef840225f8"
+  },
+  "launch": {
+    "profile_global": "__ACCESSGRAPH_SEMANTIC_PROFILE__",
+    "profile_value": "task-manager-tm-sem-015",
+    "profile_locked_before_application_initialization": true,
+    "active_seed_ids": [
+      "tm-sem-015"
+    ]
+  },
+  "requested_states": [
+    "delete-dialog",
+    "completed-empty"
+  ],
+  "captured_states": [
+    {
+      "state_id": "state_0000",
+      "benchmark_state_id": "TM-S11",
+      "focused_state_name": "tm_s11_delete_confirmation_open",
+      "route": "/tasks/completed",
+      "parent_state_id": null
+    },
+    {
+      "state_id": "state_0001",
+      "benchmark_state_id": "TM-S13",
+      "focused_state_name": "tm_s13_completed_empty_after_delete",
+      "route": "/tasks/completed",
+      "parent_state_id": "state_0000"
+    }
+  ],
+  "semantic_judgments_included": false
+}

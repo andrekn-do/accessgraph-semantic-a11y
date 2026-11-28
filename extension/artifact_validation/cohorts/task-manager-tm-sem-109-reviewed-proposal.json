@@ -1,0 +1,7 @@
+{
+  "schema_version": "artifact-isolation-cohort-v1",
+  "description": "Inactive one-case formal-review proposal for Task Manager tm-sem-109.",
+  "case_ids": [
+    "tm-sem-109"
+  ]
+}

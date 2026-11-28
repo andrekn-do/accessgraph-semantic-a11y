@@ -1,0 +1,62 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "tm-sem-111",
+  "application": "task-manager",
+  "profile": "task-manager-tm-sem-111",
+  "effects": [
+    {
+      "seed_id": "tm-sem-111",
+      "subject_id": "taskManager.editDialog.titleFieldLabel",
+      "property": "labelText",
+      "value": "New task title"
+    }
+  ],
+  "mutation_targets": [
+    "edit-task-dialog-title-label"
+  ],
+  "states": [
+    {
+      "label": "edit-dialog",
+      "clean_state": "state_0000",
+      "seeded_state": "state_0000",
+      "expected_route": "/tasks",
+      "expected_canonical_state": "TM-S7",
+      "dom_differences": [
+        {
+          "path": "testid:edit-task-dialog-title-label>#text[0]",
+          "kind": "text",
+          "field": "value",
+          "clean": "Task title",
+          "seeded": "New task title"
+        }
+      ],
+      "ax_replacements": [
+        {
+          "clean": "  - text: Task title",
+          "seeded": "  - text: New task title"
+        },
+        {
+          "clean": "  - textbox \"Task title\": Review consent wording",
+          "seeded": "  - textbox \"New task title\": Review consent wording"
+        }
+      ]
+    }
+  ],
+  "transition": null,
+  "draft_review": {
+    "status": "review-pending",
+    "derived_from": {
+      "authoritative_profile": "task-manager-tm-sem-111",
+      "clean_run": "tm-sem-111/clean",
+      "clean_state": "state_0000"
+    },
+    "seeded_artifact_consulted": false,
+    "ax_review_required": true,
+    "unsupported_effects": [],
+    "expected_changes_derived_before_seeded_comparison": true,
+    "unresolved_expectations": [],
+    "manual_decisions": [
+      "The contract permits only the label text and directly derived textbox accessible-name change. Existing-task value, read-only state, dialog description, controls, and behavior remain invariants."
+    ]
+  }
+}

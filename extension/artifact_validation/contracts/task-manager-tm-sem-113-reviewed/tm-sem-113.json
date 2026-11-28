@@ -1,0 +1,59 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "tm-sem-113",
+  "application": "task-manager",
+  "profile": "task-manager-tm-sem-113",
+  "effects": [
+    {
+      "seed_id": "tm-sem-113",
+      "subject_id": "taskManager.tasks.outlineSlidesCompletionCheckbox",
+      "property": "accessibleName",
+      "value": "Delete Prepare slide outline"
+    }
+  ],
+  "mutation_targets": [
+    "task-complete-task-outline-slides"
+  ],
+  "states": [
+    {
+      "label": "all",
+      "clean_state": "state_0000",
+      "seeded_state": "state_0000",
+      "expected_route": "/tasks",
+      "expected_canonical_state": "TM-S0",
+      "dom_differences": [
+        {
+          "path": "testid:task-complete-task-outline-slides",
+          "kind": "attribute",
+          "field": "aria-label",
+          "clean": "Mark Prepare slide outline complete",
+          "seeded": "Delete Prepare slide outline"
+        }
+      ],
+      "ax_replacements": [
+        {
+          "clean": "        - checkbox \"Mark Prepare slide outline complete\"",
+          "seeded": "        - checkbox \"Delete Prepare slide outline\""
+        }
+      ]
+    }
+  ],
+  "transition": null,
+  "draft_review": {
+    "status": "review-pending",
+    "derived_from": {
+      "authoritative_profile": "task-manager-tm-sem-113",
+      "clean_run": "tm-sem-113/clean",
+      "clean_state": "state_0000"
+    },
+    "seeded_artifact_consulted": false,
+    "ax_review_required": true,
+    "unsupported_effects": [],
+    "expected_changes_derived_before_seeded_comparison": true,
+    "unresolved_expectations": [],
+    "manual_decisions": [
+      "The exact aria-label replacement follows the approved generic effect on the existing native checkbox; checked state, task identity, completion behavior, and the separate Delete button remain invariant.",
+      "The AX replacement records only the computed-name consequence expected from that aria-label effect."
+    ]
+  }
+}

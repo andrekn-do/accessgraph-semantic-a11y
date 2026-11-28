@@ -1,0 +1,60 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "tm-sem-015",
+  "application": "task-manager",
+  "profile": "task-manager-tm-sem-015",
+  "effects": [
+    {
+      "seed_id": "tm-sem-015",
+      "subject_id": "taskManager.deleteDialog.confirmButton",
+      "property": "labelText",
+      "value": "Save changes"
+    }
+  ],
+  "mutation_targets": ["delete-task-dialog-confirm"],
+  "states": [
+    {
+      "label": "delete-dialog",
+      "clean_state": "state_0000",
+      "seeded_state": "state_0000",
+      "expected_route": "/tasks/completed",
+      "expected_canonical_state": "TM-S11",
+      "dom_differences": [
+        {
+          "path": "testid:delete-task-dialog-confirm>#text[0]",
+          "kind": "text",
+          "field": "value",
+          "clean": "Delete",
+          "seeded": "Save changes"
+        }
+      ],
+      "ax_replacements": [
+        {
+          "clean": "  - button \"Delete\"",
+          "seeded": "  - button \"Save changes\""
+        }
+      ]
+    }
+  ],
+  "transition": null,
+  "draft_review": {
+    "status": "review-pending",
+    "derived_from": {
+      "authoritative_profile": "task-manager-tm-sem-015",
+      "clean_run": "tm-sem-015/clean",
+      "clean_state": "state_0000"
+    },
+    "seeded_artifact_consulted": false,
+    "ax_review_required": true,
+    "unsupported_effects": [],
+    "expected_changes_derived_before_seeded_comparison": true,
+    "unresolved_expectations": [],
+    "manual_decisions": [
+      "The contract permits only the confirmation button's visible text and directly derived accessible-name change from Delete to Save changes.",
+      "Dialog heading, selected-task description, button identity and type, Cancel control, route, and deletion behavior remain invariants.",
+      "The active profile omits aria-label so visible text and the computed accessible name remain consistent; the frozen historical profile retains its original explicit aria-label behavior.",
+      "Production matching requires the captured confirmation transition to the completed-empty result; browser checks independently verify Cancel and the live deletion behavior.",
+      "This contract remains review-pending and does not claim independent approval."
+    ]
+  }
+}

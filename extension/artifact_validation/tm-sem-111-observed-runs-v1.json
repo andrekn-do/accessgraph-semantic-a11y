@@ -1,0 +1,124 @@
+{
+  "schema_version": "versioned-observed-evidence-map-v2",
+  "version_label": "tm-sem-111-v1",
+  "status": "inactive",
+  "description": "Inactive digest-pinned tm-sem-111 clean and seeded runs prepared for a separately authorized formal contract-review decision.",
+  "accepted_current_policy_membership": 129,
+  "reviewed_sources": {
+    "task_manager_17_pilot": {
+      "name": "accessgraph-task-manager-17-batch-pilot-b9e3e207-v4",
+      "package_manifest_sha256": "ac10c2be35dc67aa5cd0bae939ac54a5d1f8d644fb0508ff1437746d63c47b4e",
+      "package_tree_sha256": "fb2dbaa4521e66392c53a3f57bd78bc45ee098e579fbf0079e341d8d394aa787",
+      "batch_summary_sha256": "de1b0ed8f9cae4779e1ca57df00b298abe0e369173b6f3052973caf9efad31b8",
+      "batch_spec_sha256": "0edbb29ced60e88a30f700f33c4d142a733afe969ab12f5e3a979a069dfd8460",
+      "technical_review_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS"
+    },
+    "case_package": {
+      "dossier_sha256": "e4d4e087d4beda2c4872040a991bf89b196ec3424359d8c777c23de395f4de5c",
+      "retained_external_evidence_tree_sha256": "ec9c8b7ebe94d070f5d3ce178b5b8bb46982251e5c386856f3dfc4b4675e71df",
+      "clean_recovery_summary_sha256": "7b4e317f964d21660d961391aed6a719090d4e90292183d0db2e72daffe7f6e5",
+      "seeded_recovery_summary_sha256": "77c200e42c3141ceaf3a40b55cefab62cbe17cdab7c23456d6dc1cd43e4b8591",
+      "candidate_id": "cand_476cf152b821",
+      "negative_control_count": 9,
+      "positive_control_count": 0
+    }
+  },
+  "limitations": [
+    "Existing contracts remain review-pending; this pilot creates no formal approval.",
+    "Candidate recovery is taxonomy-guided deterministic scoring, not LLM-confirmed violation judgment.",
+    "The package is external evidence and is not selected by the active artifact policy.",
+    "No clean-first acquisition provenance is claimed; contract records retain their actual seeded-artifact consultation status.",
+    "Historical absolute acquisition paths remain unchanged in retained run metadata.",
+    "The inherited Task Manager README mixed-EOL source-pin portability issue remains unresolved.",
+    "The retained npm audit reports 8 advisories: 2 low, 1 moderate, and 5 high.",
+    "Full counterfactual run trees and replay workspaces remain only in the external digest-bound package."
+  ],
+  "runs": [
+    {
+      "case_id": "tm-sem-111",
+      "application": "task-manager",
+      "role": "clean",
+      "source_path": "extension/artifact_validation/review-evidence/tm-sem-111/observed-runs-v1/clean",
+      "runtime_path": "versioned-observed-runs/task-manager-17-v1/tm-sem-111/clean",
+      "file_count": 10,
+      "size_bytes": 279801,
+      "tree_sha256": "77a157b2144921b74ba2d5aad4226acef0b28916cdb0bbe629a6a2c569f37647",
+      "original_complete_run": {
+        "external_path": "cases/tm-sem-111/evidence/clean",
+        "file_count": 30,
+        "size_bytes": 353553,
+        "tree_sha256": "d895ddb969ca47e8f5e7e185d4788c5d212b2d78223518e09a992bcd3a5b1e70",
+        "run_metadata_sha256": "ffe6795b09173cafeda2597b72bdcbe770edbdcb708dad19dc9c34f2d4ea201b",
+        "acquisition_sha256": "2de0760ddd6edaf7829379b3b0fb20179fa3d1423ab36544dc68bdae2f3fd32a"
+      },
+      "capture_baseline": {
+        "commit": "b9e3e20786581d15d3db73007fcd5b10770084cc",
+        "tree": "b54be9232d32c2311cff4873e7f8ac6a93171ee7"
+      },
+      "frozen_source": {
+        "root": "extension/apps/task-manager",
+        "git_tree": "6b23cad87d5cf34e307fe07ec359cae17709f91c",
+        "file_count": 25,
+        "sha256": "db31e0572141c092ade1d403499bf0d9c6c82f7e92744f0f65740618b455c439"
+      },
+      "historical_acquisition_source": {
+        "repository": "D:/Thesis/master-thesis-andre-khoi-nguyen-do",
+        "branch": "feature/expanded-benchmark-production-setup",
+        "revision": "fe901cc26586563bbd33ccbb2a7891144cb14675",
+        "subtree": "8b343c6e6efd0c7088372784598061ef840225f8"
+      },
+      "profile": null,
+      "route": "/tasks",
+      "canonical_state": "TM-S7",
+      "focused_state": "tm_s7_edit_dialog_open",
+      "interaction_path": "Open /tasks -> activate Edit for Review consent wording",
+      "captured_state_ids": [
+        "state_0000"
+      ],
+      "transition": null
+    },
+    {
+      "case_id": "tm-sem-111",
+      "application": "task-manager",
+      "role": "seeded",
+      "source_path": "extension/artifact_validation/review-evidence/tm-sem-111/observed-runs-v1/seeded",
+      "runtime_path": "versioned-observed-runs/task-manager-17-v1/tm-sem-111/seeded",
+      "file_count": 9,
+      "size_bytes": 279504,
+      "tree_sha256": "c780956c013e1c064384f40489b536a2aa8b580f6a00a92e14900639ab43934e",
+      "original_complete_run": {
+        "external_path": "cases/tm-sem-111/evidence/seeded",
+        "file_count": 47,
+        "size_bytes": 394385,
+        "tree_sha256": "2777072c5456b372b6234ac8fcfb2bd097c15e4ee5f30324e79c698d2d07ef63",
+        "run_metadata_sha256": "1d805b52d9ba70355456224bd255542aa2b04615dbc00bc7101b99543d8750d2",
+        "acquisition_sha256": "0639998c2054ea26417d9bd31e11ae03d3f24447d29938cd1c7167e0c16ba5d7"
+      },
+      "capture_baseline": {
+        "commit": "b9e3e20786581d15d3db73007fcd5b10770084cc",
+        "tree": "b54be9232d32c2311cff4873e7f8ac6a93171ee7"
+      },
+      "frozen_source": {
+        "root": "extension/apps/task-manager",
+        "git_tree": "6b23cad87d5cf34e307fe07ec359cae17709f91c",
+        "file_count": 25,
+        "sha256": "db31e0572141c092ade1d403499bf0d9c6c82f7e92744f0f65740618b455c439"
+      },
+      "historical_acquisition_source": {
+        "repository": "D:/Thesis/master-thesis-andre-khoi-nguyen-do",
+        "branch": "feature/expanded-benchmark-production-setup",
+        "revision": "fe901cc26586563bbd33ccbb2a7891144cb14675",
+        "subtree": "8b343c6e6efd0c7088372784598061ef840225f8"
+      },
+      "profile": "task-manager-tm-sem-111",
+      "route": "/tasks",
+      "canonical_state": "TM-S7",
+      "focused_state": "tm_s7_edit_dialog_open",
+      "interaction_path": "Open /tasks -> activate Edit for Review consent wording",
+      "captured_state_ids": [
+        "state_0000"
+      ],
+      "transition": null
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "tm-sem-101",
+  "application": "task-manager",
+  "profile": "task-manager-tm-sem-101",
+  "effects": [
+    {
+      "seed_id": "tm-sem-101",
+      "subject_id": "taskManager.createDialog.saveButton",
+      "property": "accessibleName",
+      "value": "Delete task"
+    }
+  ],
+  "mutation_targets": [
+    "create-task-dialog-save"
+  ],
+  "states": [
+    {
+      "label": "create-validation",
+      "clean_state": "state_0000",
+      "seeded_state": "state_0000",
+      "expected_route": "/tasks",
+      "expected_canonical_state": "TM-S4",
+      "dom_differences": [
+        {
+          "path": "testid:create-task-dialog-save",
+          "kind": "attribute",
+          "field": "aria-label",
+          "clean": null,
+          "seeded": "Delete task"
+        }
+      ],
+      "ax_replacements": [
+        {
+          "clean": "  - button \"Save\"",
+          "seeded": "  - button \"Delete task\": Save"
+        }
+      ]
+    }
+  ],
+  "transition": null,
+  "draft_review": {
+    "status": "review-pending",
+    "derived_from": {
+      "authoritative_profile": "task-manager-tm-sem-101",
+      "clean_run": "tm-sem-101/clean",
+      "clean_state": "state_0000"
+    },
+    "seeded_artifact_consulted": true,
+    "ax_review_required": true,
+    "unsupported_effects": [],
+    "expected_changes_derived_before_seeded_comparison": true,
+    "manual_decisions": [
+      "The AX replacement records the computed-name consequence of the approved aria-label effect."
+    ]
+  }
+}

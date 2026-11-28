@@ -1,0 +1,63 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "tm-sem-109",
+  "application": "task-manager",
+  "profile": "task-manager-tm-sem-109",
+  "effects": [
+    {
+      "seed_id": "tm-sem-109",
+      "subject_id": "taskManager.tasks.activePanel",
+      "property": "accessibleName",
+      "value": "Completed tasks"
+    }
+  ],
+  "mutation_targets": ["task-view-active"],
+  "states": [
+    {
+      "label": "active-before-completion",
+      "clean_state": "state_0000",
+      "seeded_state": "state_0000",
+      "expected_route": "/tasks/active",
+      "expected_canonical_state": "TM-S10-PRE",
+      "dom_differences": [
+        {
+          "path": "testid:task-view-active",
+          "kind": "attribute",
+          "field": "aria-labelledby",
+          "clean": "task-view-heading",
+          "seeded": null
+        },
+        {
+          "path": "testid:task-view-active",
+          "kind": "attribute",
+          "field": "aria-label",
+          "clean": null,
+          "seeded": "Completed tasks"
+        }
+      ],
+      "ax_replacements": [
+        {
+          "clean": "  - region \"Active tasks\":",
+          "seeded": "  - region \"Completed tasks\":"
+        }
+      ]
+    }
+  ],
+  "transition": null,
+  "draft_review": {
+    "status": "review-pending",
+    "derived_from": {
+      "authoritative_profile": "task-manager-tm-sem-109",
+      "clean_run": "tm-sem-109/clean",
+      "clean_state": "state_0000"
+    },
+    "seeded_artifact_consulted": true,
+    "ax_review_required": true,
+    "unsupported_effects": [],
+    "expected_changes_derived_before_seeded_comparison": true,
+    "manual_decisions": [
+      "The coordinated removal of aria-labelledby and addition of aria-label is the single approved accessible-name effect on the Active tasks section.",
+      "The AX replacement records only the computed name change on the same region role."
+    ]
+  }
+}

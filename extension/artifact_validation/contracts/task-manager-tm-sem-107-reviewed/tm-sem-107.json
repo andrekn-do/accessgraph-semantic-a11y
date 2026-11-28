@@ -1,0 +1,53 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "tm-sem-107",
+  "application": "task-manager",
+  "profile": "task-manager-tm-sem-107",
+  "effects": [
+    {
+      "seed_id": "tm-sem-107",
+      "subject_id": "taskManager.document",
+      "property": "lang",
+      "value": "fr"
+    }
+  ],
+  "mutation_targets": [
+    "document>html[0]"
+  ],
+  "states": [
+    {
+      "label": "create-success",
+      "clean_state": "state_0001",
+      "seeded_state": "state_0001",
+      "expected_route": "/tasks",
+      "expected_canonical_state": "TM-S6",
+      "dom_differences": [
+        {
+          "path": "document>html[0]",
+          "kind": "attribute",
+          "field": "lang",
+          "clean": "en",
+          "seeded": "fr"
+        }
+      ],
+      "ax_replacements": []
+    }
+  ],
+  "transition": null,
+  "draft_review": {
+    "status": "review-pending",
+    "derived_from": {
+      "authoritative_profile": "task-manager-tm-sem-107",
+      "clean_run": "tm-sem-107/clean",
+      "clean_state": "state_0001"
+    },
+    "seeded_artifact_consulted": true,
+    "ax_review_required": true,
+    "unsupported_effects": [],
+    "expected_changes_derived_before_seeded_comparison": true,
+    "manual_decisions": [
+      "The natural document-root DOM identity is resolved from authoritative subject metadata; no synthetic test ID is added to html.",
+      "The approved root-language mutation has no AX-tree replacement in the captured browser snapshot."
+    ]
+  }
+}

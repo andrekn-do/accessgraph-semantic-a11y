@@ -1,0 +1,141 @@
+{
+  "schema_version": "versioned-observed-evidence-map-v2",
+  "version_label": "tm-sem-015-v1",
+  "status": "inactive",
+  "description": "Inactive digest-pinned tm-sem-015 clean and seeded runs prepared for a separately authorized formal contract-review decision.",
+  "accepted_current_policy_membership": 129,
+  "reviewed_sources": {
+    "task_manager_17_pilot": {
+      "name": "accessgraph-task-manager-17-batch-pilot-b9e3e207-v4",
+      "package_manifest_sha256": "ac10c2be35dc67aa5cd0bae939ac54a5d1f8d644fb0508ff1437746d63c47b4e",
+      "package_tree_sha256": "fb2dbaa4521e66392c53a3f57bd78bc45ee098e579fbf0079e341d8d394aa787",
+      "batch_summary_sha256": "de1b0ed8f9cae4779e1ca57df00b298abe0e369173b6f3052973caf9efad31b8",
+      "batch_spec_sha256": "0edbb29ced60e88a30f700f33c4d142a733afe969ab12f5e3a979a069dfd8460",
+      "technical_review_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS"
+    },
+    "case_package": {
+      "dossier_sha256": "d204c1b38c6c691190f4621cb6a624b1fc5aace8a213fe8eed565aa87e75d65c",
+      "retained_external_evidence_tree_sha256": "7212cf1e6373428652e7e9c1559d689c3d36b9f822466cae247a3c366a4ccb50",
+      "clean_recovery_summary_sha256": "62266e7cbcf224a08e51652819a155e5a10e37a8c4d0027acc4183b00bb57cd8",
+      "seeded_recovery_summary_sha256": "93e2acf0c475a03fda1d536bc1184154afdd6c53df7a64b9e722e465d35cf3d4",
+      "candidate_id": "cand_9c40d0c2311f",
+      "negative_control_count": 12,
+      "positive_control_count": 0
+    }
+  },
+  "limitations": [
+    "Existing contracts remain review-pending; this pilot creates no formal approval.",
+    "Candidate recovery is taxonomy-guided deterministic scoring, not LLM-confirmed violation judgment.",
+    "The package is external evidence and is not selected by the active artifact policy.",
+    "Production matching depends on one referentially closed observed confirmation transition.",
+    "No clean-first acquisition provenance is claimed; contract records retain their actual seeded-artifact consultation status.",
+    "Historical absolute acquisition paths remain unchanged in retained run metadata.",
+    "The inherited Task Manager README mixed-EOL source-pin portability issue remains unresolved.",
+    "The retained npm audit reports 8 advisories: 2 low, 1 moderate, and 5 high.",
+    "Full counterfactual run trees and replay workspaces remain only in the external digest-bound package."
+  ],
+  "runs": [
+    {
+      "case_id": "tm-sem-015",
+      "application": "task-manager",
+      "role": "clean",
+      "source_path": "extension/artifact_validation/review-evidence/tm-sem-015/observed-runs-v1/clean",
+      "runtime_path": "versioned-observed-runs/task-manager-17-v1/tm-sem-015/clean",
+      "file_count": 15,
+      "size_bytes": 272285,
+      "tree_sha256": "c54c6a70d2a4cb4672fa0a89387172011325323894ad91f78edeb2bc783c16bb",
+      "original_complete_run": {
+        "external_path": "cases/tm-sem-015/evidence/clean",
+        "file_count": 35,
+        "size_bytes": 360745,
+        "tree_sha256": "fd11e57e1ca16aac93935f16c74e0c9377ebe060dbf7ae15db9bdffc9675153c",
+        "run_metadata_sha256": "d0390956b0cf6ca88f652a9ac9a1ca139a7c4370a572645a69fcafa320e48bf2",
+        "acquisition_sha256": "b313d1e5748284929f6c0de27878cff602f379a61686a48cefcd108e9ca71253"
+      },
+      "capture_baseline": {
+        "commit": "b9e3e20786581d15d3db73007fcd5b10770084cc",
+        "tree": "b54be9232d32c2311cff4873e7f8ac6a93171ee7"
+      },
+      "frozen_source": {
+        "root": "extension/apps/task-manager",
+        "git_tree": "6b23cad87d5cf34e307fe07ec359cae17709f91c",
+        "file_count": 25,
+        "sha256": "db31e0572141c092ade1d403499bf0d9c6c82f7e92744f0f65740618b455c439"
+      },
+      "historical_acquisition_source": {
+        "repository": "D:/Thesis/master-thesis-andre-khoi-nguyen-do",
+        "branch": "feature/expanded-benchmark-production-setup",
+        "revision": "fe901cc26586563bbd33ccbb2a7891144cb14675",
+        "subtree": "8b343c6e6efd0c7088372784598061ef840225f8"
+      },
+      "profile": null,
+      "route": "/tasks/completed",
+      "canonical_state": "TM-S11",
+      "focused_state": "tm_s11_delete_confirmation_open",
+      "interaction_path": "Completed tasks -> activate Delete for Archive crawl notes -> confirm deletion",
+      "captured_state_ids": [
+        "state_0000",
+        "state_0001"
+      ],
+      "transition": {
+        "from_state": "state_0000",
+        "to_state": "state_0001",
+        "trigger_testid": "delete-task-dialog-confirm",
+        "result_route": "/tasks/completed",
+        "result_heading": "No completed tasks",
+        "result_status": "Archive crawl notes deleted."
+      }
+    },
+    {
+      "case_id": "tm-sem-015",
+      "application": "task-manager",
+      "role": "seeded",
+      "source_path": "extension/artifact_validation/review-evidence/tm-sem-015/observed-runs-v1/seeded",
+      "runtime_path": "versioned-observed-runs/task-manager-17-v1/tm-sem-015/seeded",
+      "file_count": 15,
+      "size_bytes": 312689,
+      "tree_sha256": "0a1afc5932b29630febc83e93820c34c42ac04ebee0ef82a4c4843495315e0e7",
+      "original_complete_run": {
+        "external_path": "cases/tm-sem-015/evidence/seeded",
+        "file_count": 61,
+        "size_bytes": 419772,
+        "tree_sha256": "8feb75f65edcea59aa2db30099c00fafa6dbb680d013f8e9cc9b2b97d0092df0",
+        "run_metadata_sha256": "4f694b66b4445405f6dd1d9a116a02e7de20f1612346c1ef26c7266caff10260",
+        "acquisition_sha256": "677f87dca3ceb59652a463d96c2b6d1ecb350f34c18db2464327b7b8e0361627"
+      },
+      "capture_baseline": {
+        "commit": "b9e3e20786581d15d3db73007fcd5b10770084cc",
+        "tree": "b54be9232d32c2311cff4873e7f8ac6a93171ee7"
+      },
+      "frozen_source": {
+        "root": "extension/apps/task-manager",
+        "git_tree": "6b23cad87d5cf34e307fe07ec359cae17709f91c",
+        "file_count": 25,
+        "sha256": "db31e0572141c092ade1d403499bf0d9c6c82f7e92744f0f65740618b455c439"
+      },
+      "historical_acquisition_source": {
+        "repository": "D:/Thesis/master-thesis-andre-khoi-nguyen-do",
+        "branch": "feature/expanded-benchmark-production-setup",
+        "revision": "fe901cc26586563bbd33ccbb2a7891144cb14675",
+        "subtree": "8b343c6e6efd0c7088372784598061ef840225f8"
+      },
+      "profile": "task-manager-tm-sem-015",
+      "route": "/tasks/completed",
+      "canonical_state": "TM-S11",
+      "focused_state": "tm_s11_delete_confirmation_open",
+      "interaction_path": "Completed tasks -> activate Delete for Archive crawl notes -> confirm deletion",
+      "captured_state_ids": [
+        "state_0000",
+        "state_0001"
+      ],
+      "transition": {
+        "from_state": "state_0000",
+        "to_state": "state_0001",
+        "trigger_testid": "delete-task-dialog-confirm",
+        "result_route": "/tasks/completed",
+        "result_heading": "No completed tasks",
+        "result_status": "Archive crawl notes deleted."
+      }
+    }
+  ]
+}

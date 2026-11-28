@@ -1,0 +1,126 @@
+{
+  "schema_version": "versioned-observed-evidence-map-v2",
+  "version_label": "tm-sem-006-v1",
+  "status": "inactive",
+  "description": "Inactive digest-pinned tm-sem-006 clean and seeded runs prepared for a separately authorized formal contract-review decision.",
+  "accepted_current_policy_membership": 129,
+  "reviewed_sources": {
+    "task_manager_17_pilot": {
+      "name": "accessgraph-task-manager-17-batch-pilot-b9e3e207-v4",
+      "package_manifest_sha256": "ac10c2be35dc67aa5cd0bae939ac54a5d1f8d644fb0508ff1437746d63c47b4e",
+      "package_tree_sha256": "fb2dbaa4521e66392c53a3f57bd78bc45ee098e579fbf0079e341d8d394aa787",
+      "batch_summary_sha256": "de1b0ed8f9cae4779e1ca57df00b298abe0e369173b6f3052973caf9efad31b8",
+      "batch_spec_sha256": "0edbb29ced60e88a30f700f33c4d142a733afe969ab12f5e3a979a069dfd8460",
+      "technical_review_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS"
+    },
+    "case_package": {
+      "dossier_sha256": "7d16475f7ccb0f0afeb39560a5e446d9c187d6cb883f524545faa3b1ed6ef9bc",
+      "retained_external_evidence_tree_sha256": "37b69715899132b4f5602bfb9758da6f2473a46c2930f0b22c8cb7fefdf1ecaf",
+      "clean_recovery_summary_sha256": "9dc7cd557a353cac75cb30a561fbc1f2cb58a79a6c23595080e58935479314d9",
+      "seeded_recovery_summary_sha256": "0de0b83074f74249d64f19cf58a46e746c22eb258fb0f1bd75ef11668a4d0edc",
+      "candidate_id": "cand_0936f52964dd",
+      "negative_control_count": 11,
+      "positive_control_count": 0
+    }
+  },
+  "limitations": [
+    "Existing contracts remain review-pending; this pilot creates no formal approval.",
+    "Candidate recovery is taxonomy-guided deterministic scoring, not LLM-confirmed violation judgment.",
+    "The package is external evidence and is not selected by the active artifact policy.",
+    "No clean-first acquisition provenance is claimed; contract records retain their actual seeded-artifact consultation status.",
+    "Historical absolute acquisition paths remain unchanged in retained run metadata.",
+    "The inherited Task Manager README mixed-EOL source-pin portability issue remains unresolved.",
+    "The retained npm audit reports 8 advisories: 2 low, 1 moderate, and 5 high.",
+    "Full counterfactual run trees and replay workspaces remain only in the external digest-bound package."
+  ],
+  "runs": [
+    {
+      "case_id": "tm-sem-006",
+      "application": "task-manager",
+      "role": "clean",
+      "source_path": "extension/artifact_validation/review-evidence/tm-sem-006/observed-runs-v1/clean",
+      "runtime_path": "versioned-observed-runs/task-manager-17-v1/tm-sem-006/clean",
+      "file_count": 15,
+      "size_bytes": 272257,
+      "tree_sha256": "bc7604f68f0c6d957bbfcbbce967d495a8e37bdceeebc5dbdc4ca7dec3f16aeb",
+      "original_complete_run": {
+        "external_path": "cases/tm-sem-006/evidence/clean",
+        "file_count": 35,
+        "size_bytes": 293913,
+        "tree_sha256": "9de743f64cf236f69a933938f20392f53f5ffa8d3d8f1c027d3ab4b81176bd37",
+        "run_metadata_sha256": "7e2eb0ef02f57fa38306376bea296f2847d26e19c9ce7c56a73fa9909a706673",
+        "acquisition_sha256": "704ab6bbf825983c4c21ba4c1a4eefd96a06d11e11a0d7acb8138421243f4055"
+      },
+      "capture_baseline": {
+        "commit": "b9e3e20786581d15d3db73007fcd5b10770084cc",
+        "tree": "b54be9232d32c2311cff4873e7f8ac6a93171ee7"
+      },
+      "frozen_source": {
+        "root": "extension/apps/task-manager",
+        "git_tree": "6b23cad87d5cf34e307fe07ec359cae17709f91c",
+        "file_count": 25,
+        "sha256": "db31e0572141c092ade1d403499bf0d9c6c82f7e92744f0f65740618b455c439"
+      },
+      "historical_acquisition_source": {
+        "repository": "D:/Thesis/master-thesis-andre-khoi-nguyen-do",
+        "branch": "feature/expanded-benchmark-production-setup",
+        "revision": "fe901cc26586563bbd33ccbb2a7891144cb14675",
+        "subtree": "8b343c6e6efd0c7088372784598061ef840225f8"
+      },
+      "profile": null,
+      "route": "/tasks/completed",
+      "canonical_state": "TM-S13",
+      "focused_state": "tm_s13_completed_empty_after_delete",
+      "interaction_path": "Completed tasks -> delete Archive crawl notes -> confirm deletion",
+      "captured_state_ids": [
+        "state_0000",
+        "state_0001"
+      ],
+      "transition": null
+    },
+    {
+      "case_id": "tm-sem-006",
+      "application": "task-manager",
+      "role": "seeded",
+      "source_path": "extension/artifact_validation/review-evidence/tm-sem-006/observed-runs-v1/seeded",
+      "runtime_path": "versioned-observed-runs/task-manager-17-v1/tm-sem-006/seeded",
+      "file_count": 14,
+      "size_bytes": 271095,
+      "tree_sha256": "1240a6b3660a43726392f67e1a467f3c7f93a00ee88ed54127ef59298d7741f0",
+      "original_complete_run": {
+        "external_path": "cases/tm-sem-006/evidence/seeded",
+        "file_count": 49,
+        "size_bytes": 326217,
+        "tree_sha256": "953c13a1c24699af75dab4b27ee68841ffe9bf6a84a3d058d765576b3ae71bdb",
+        "run_metadata_sha256": "d7147f10ca0d9d4dcf606c51b59eed846c4a74a3416133993c094158f2211f72",
+        "acquisition_sha256": "a691a0690437a379ed7f7ff8753eb9e9d89af82382f26e5ad741efdbdd33053d"
+      },
+      "capture_baseline": {
+        "commit": "b9e3e20786581d15d3db73007fcd5b10770084cc",
+        "tree": "b54be9232d32c2311cff4873e7f8ac6a93171ee7"
+      },
+      "frozen_source": {
+        "root": "extension/apps/task-manager",
+        "git_tree": "6b23cad87d5cf34e307fe07ec359cae17709f91c",
+        "file_count": 25,
+        "sha256": "db31e0572141c092ade1d403499bf0d9c6c82f7e92744f0f65740618b455c439"
+      },
+      "historical_acquisition_source": {
+        "repository": "D:/Thesis/master-thesis-andre-khoi-nguyen-do",
+        "branch": "feature/expanded-benchmark-production-setup",
+        "revision": "fe901cc26586563bbd33ccbb2a7891144cb14675",
+        "subtree": "8b343c6e6efd0c7088372784598061ef840225f8"
+      },
+      "profile": "task-manager-tm-sem-006",
+      "route": "/tasks/completed",
+      "canonical_state": "TM-S13",
+      "focused_state": "tm_s13_completed_empty_after_delete",
+      "interaction_path": "Completed tasks -> delete Archive crawl notes -> confirm deletion",
+      "captured_state_ids": [
+        "state_0000",
+        "state_0001"
+      ],
+      "transition": null
+    }
+  ]
+}

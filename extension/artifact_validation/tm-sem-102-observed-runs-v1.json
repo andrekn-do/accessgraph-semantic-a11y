@@ -1,0 +1,124 @@
+{
+  "schema_version": "versioned-observed-evidence-map-v2",
+  "version_label": "tm-sem-102-v1",
+  "status": "inactive",
+  "description": "Inactive digest-pinned tm-sem-102 clean and seeded runs prepared for a separately authorized formal contract-review decision.",
+  "accepted_current_policy_membership": 129,
+  "reviewed_sources": {
+    "task_manager_17_pilot": {
+      "name": "accessgraph-task-manager-17-batch-pilot-b9e3e207-v4",
+      "package_manifest_sha256": "ac10c2be35dc67aa5cd0bae939ac54a5d1f8d644fb0508ff1437746d63c47b4e",
+      "package_tree_sha256": "fb2dbaa4521e66392c53a3f57bd78bc45ee098e579fbf0079e341d8d394aa787",
+      "batch_summary_sha256": "de1b0ed8f9cae4779e1ca57df00b298abe0e369173b6f3052973caf9efad31b8",
+      "batch_spec_sha256": "0edbb29ced60e88a30f700f33c4d142a733afe969ab12f5e3a979a069dfd8460",
+      "technical_review_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS"
+    },
+    "case_package": {
+      "dossier_sha256": "09a03dfecd15dbcbcb5327adc6dcc8f083069cf8ce0f88af5596b21de3c1cabd",
+      "retained_external_evidence_tree_sha256": "4d63790f06e24b22afa85010fcbf1f0edaa002763121bbe5bb88c59d1d0e7480",
+      "clean_recovery_summary_sha256": "2675ea1920d3c022c30ab4cb5cd28996147ff3d794ac748ff816faa42db78274",
+      "seeded_recovery_summary_sha256": "623b58bab3d2baab827094a7041247b12a10ee81389e09ec40fafd54b7048c5d",
+      "candidate_id": "cand_7e7212fefa33",
+      "negative_control_count": 6,
+      "positive_control_count": 0
+    }
+  },
+  "limitations": [
+    "Existing contracts remain review-pending; this pilot creates no formal approval.",
+    "Candidate recovery is taxonomy-guided deterministic scoring, not LLM-confirmed violation judgment.",
+    "The package is external evidence and is not selected by the active artifact policy.",
+    "No clean-first acquisition provenance is claimed; contract records retain their actual seeded-artifact consultation status.",
+    "Historical absolute acquisition paths remain unchanged in retained run metadata.",
+    "The inherited Task Manager README mixed-EOL source-pin portability issue remains unresolved.",
+    "The retained npm audit reports 8 advisories: 2 low, 1 moderate, and 5 high.",
+    "Full counterfactual run trees and replay workspaces remain only in the external digest-bound package."
+  ],
+  "runs": [
+    {
+      "case_id": "tm-sem-102",
+      "application": "task-manager",
+      "role": "clean",
+      "source_path": "extension/artifact_validation/review-evidence/tm-sem-102/observed-runs-v1/clean",
+      "runtime_path": "versioned-observed-runs/task-manager-17-v1/tm-sem-102/clean",
+      "file_count": 10,
+      "size_bytes": 174265,
+      "tree_sha256": "8389acfe96c37e32b6478c28268e3e3d9d0f7a9c93eff3d9d03cff61fad5ab99",
+      "original_complete_run": {
+        "external_path": "cases/tm-sem-102/evidence/clean",
+        "file_count": 30,
+        "size_bytes": 200898,
+        "tree_sha256": "4b0969c134305de7dec770929081b31b31e0120f4380f9697c9da28337d45e58",
+        "run_metadata_sha256": "c9e08da29683e2dfe744b27807297706bd004a29679602f1cd25c742753c2c29",
+        "acquisition_sha256": "1f9ecc9af2bda2a387397494a9b713c0def80c60f90337f71d0d66e8046cba1c"
+      },
+      "capture_baseline": {
+        "commit": "b9e3e20786581d15d3db73007fcd5b10770084cc",
+        "tree": "b54be9232d32c2311cff4873e7f8ac6a93171ee7"
+      },
+      "frozen_source": {
+        "root": "extension/apps/task-manager",
+        "git_tree": "6b23cad87d5cf34e307fe07ec359cae17709f91c",
+        "file_count": 25,
+        "sha256": "db31e0572141c092ade1d403499bf0d9c6c82f7e92744f0f65740618b455c439"
+      },
+      "historical_acquisition_source": {
+        "repository": "D:/Thesis/master-thesis-andre-khoi-nguyen-do",
+        "branch": "feature/expanded-benchmark-production-setup",
+        "revision": "fe901cc26586563bbd33ccbb2a7891144cb14675",
+        "subtree": "8b343c6e6efd0c7088372784598061ef840225f8"
+      },
+      "profile": null,
+      "route": "/tasks/active",
+      "canonical_state": "TM-S10-PRE",
+      "focused_state": "tm_s10_active_before_completion",
+      "interaction_path": "Open /tasks -> activate Active filter",
+      "captured_state_ids": [
+        "state_0000"
+      ],
+      "transition": null
+    },
+    {
+      "case_id": "tm-sem-102",
+      "application": "task-manager",
+      "role": "seeded",
+      "source_path": "extension/artifact_validation/review-evidence/tm-sem-102/observed-runs-v1/seeded",
+      "runtime_path": "versioned-observed-runs/task-manager-17-v1/tm-sem-102/seeded",
+      "file_count": 9,
+      "size_bytes": 173599,
+      "tree_sha256": "2b20ebc51079e3c223068a37b67a396790b3ec7ae3948c930d5003b7296bd2e5",
+      "original_complete_run": {
+        "external_path": "cases/tm-sem-102/evidence/seeded",
+        "file_count": 47,
+        "size_bytes": 241148,
+        "tree_sha256": "758a5ad49702a2fd733e103047b5b4a21fd296c9ad5a4f87935c2b4b4608942d",
+        "run_metadata_sha256": "cf4e494d6193ec20b5db7c668831f466a301c19dedd5ebff41cf480a4600bb29",
+        "acquisition_sha256": "617a3f7db92647aaf77526615c3df3ae858e2eb5f00368f1b5e9ce17b1e01dd7"
+      },
+      "capture_baseline": {
+        "commit": "b9e3e20786581d15d3db73007fcd5b10770084cc",
+        "tree": "b54be9232d32c2311cff4873e7f8ac6a93171ee7"
+      },
+      "frozen_source": {
+        "root": "extension/apps/task-manager",
+        "git_tree": "6b23cad87d5cf34e307fe07ec359cae17709f91c",
+        "file_count": 25,
+        "sha256": "db31e0572141c092ade1d403499bf0d9c6c82f7e92744f0f65740618b455c439"
+      },
+      "historical_acquisition_source": {
+        "repository": "D:/Thesis/master-thesis-andre-khoi-nguyen-do",
+        "branch": "feature/expanded-benchmark-production-setup",
+        "revision": "fe901cc26586563bbd33ccbb2a7891144cb14675",
+        "subtree": "8b343c6e6efd0c7088372784598061ef840225f8"
+      },
+      "profile": "task-manager-tm-sem-102",
+      "route": "/tasks/active",
+      "canonical_state": "TM-S10-PRE",
+      "focused_state": "tm_s10_active_before_completion",
+      "interaction_path": "Open /tasks -> activate Active filter",
+      "captured_state_ids": [
+        "state_0000"
+      ],
+      "transition": null
+    }
+  ]
+}

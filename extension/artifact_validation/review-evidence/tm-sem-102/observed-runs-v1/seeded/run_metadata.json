@@ -1,0 +1,25 @@
+{
+  "schema_version": "1",
+  "generated_at_utc": "2026-11-28T15:54:02.493001+00:00",
+  "run_id": "seeded",
+  "run_dir": "D:\\ag-tm17-b9e3-v4-work\\remaining\\test_tm_sem_102_browser_semant0\\tm-sem-102\\seeded",
+  "generator": "focused_scripted_state_normalizer",
+  "acquisition_method": "focused_scripted",
+  "app_name": "task-manager",
+  "benchmark_name": "Task Manager focused acquisition",
+  "source_script": "extension/scripts/task_manager/runner.py",
+  "source_assertion_run_dir": null,
+  "ordinary_crawler_policy_changed": false,
+  "semantic_judgments_included": false,
+  "state_count": 1,
+  "transition_count": 0,
+  "states": [
+    {
+      "state_id": "state_0000",
+      "benchmark_state_id": "TM-S10-PRE",
+      "focused_state_name": "tm_s10_active_before_completion",
+      "route": "/tasks/active",
+      "parent_state_id": null
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "schema_version": "1",
+  "generated_at_utc": "2026-11-28T15:54:25.480241+00:00",
+  "run_id": "clean",
+  "run_dir": "D:\\ag-tm17-b9e3-v4-work\\remaining\\test_tm_sem_113_browser_recove0\\tm-sem-113\\clean",
+  "generator": "focused_scripted_state_normalizer",
+  "acquisition_method": "focused_scripted",
+  "app_name": "task-manager",
+  "benchmark_name": "Task Manager Phase A clean acquisition",
+  "source_script": "extension/scripts/task_manager/capture_clean.py",
+  "source_assertion_run_dir": null,
+  "ordinary_crawler_policy_changed": false,
+  "semantic_judgments_included": false,
+  "state_count": 1,
+  "transition_count": 0,
+  "states": [
+    {
+      "state_id": "state_0000",
+      "benchmark_state_id": "TM-S0",
+      "focused_state_name": "tm_s0_all_tasks",
+      "route": "/tasks",
+      "parent_state_id": null
+    }
+  ]
+}

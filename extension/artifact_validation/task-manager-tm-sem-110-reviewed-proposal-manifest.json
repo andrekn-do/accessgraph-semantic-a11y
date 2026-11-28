@@ -1,0 +1,12 @@
+{
+  "schema_version": "artifact-isolation-manifest-v1",
+  "description": "Inactive formal-review proposal for Task Manager tm-sem-110; not selected by current policy.",
+  "cases": [
+    {
+      "case_id": "tm-sem-110",
+      "contract": "contracts/task-manager-tm-sem-110-reviewed/tm-sem-110.json",
+      "clean_run": "versioned-observed-runs/task-manager-17-v1/tm-sem-110/clean",
+      "seeded_run": "versioned-observed-runs/task-manager-17-v1/tm-sem-110/seeded"
+    }
+  ]
+}

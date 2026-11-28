@@ -1,0 +1,127 @@
+{
+  "schema_version": "versioned-observed-evidence-map-v2",
+  "version_label": "tm-sem-107-v1",
+  "status": "inactive",
+  "description": "Inactive digest-pinned tm-sem-107 clean and seeded runs prepared for a separately authorized formal contract-review decision.",
+  "accepted_current_policy_membership": 129,
+  "reviewed_sources": {
+    "task_manager_17_pilot": {
+      "name": "accessgraph-task-manager-17-batch-pilot-b9e3e207-v4",
+      "package_manifest_sha256": "ac10c2be35dc67aa5cd0bae939ac54a5d1f8d644fb0508ff1437746d63c47b4e",
+      "package_tree_sha256": "fb2dbaa4521e66392c53a3f57bd78bc45ee098e579fbf0079e341d8d394aa787",
+      "batch_summary_sha256": "de1b0ed8f9cae4779e1ca57df00b298abe0e369173b6f3052973caf9efad31b8",
+      "batch_spec_sha256": "0edbb29ced60e88a30f700f33c4d142a733afe969ab12f5e3a979a069dfd8460",
+      "technical_review_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS"
+    },
+    "case_package": {
+      "dossier_sha256": "d5510569c70a77aad7ba5a55982607096c3439cd0402bd54535297bcd6805094",
+      "retained_external_evidence_tree_sha256": "bdfb76973fa17d04b573345e755a87caeb1d0ffa945b370f39cdb956db5e3e17",
+      "clean_recovery_summary_sha256": "f62fcf478804ba5f5d4e7f994cea293301627034dc6b390c15358c6796b76c8d",
+      "seeded_recovery_summary_sha256": "d0b981b73a49c34277e81d8eba8f58f5c287f0055baa7b4ff3bba16b9eb5d72d",
+      "candidate_id": "cand_c75fd5a8dc25",
+      "negative_control_count": 8,
+      "positive_control_count": 1
+    }
+  },
+  "limitations": [
+    "Existing contracts remain review-pending; this pilot creates no formal approval.",
+    "Candidate recovery is taxonomy-guided deterministic scoring, not LLM-confirmed violation judgment.",
+    "The package is external evidence and is not selected by the active artifact policy.",
+    "The predominantly-french-before-fix control is a retained positive diagnostic; no LLM judgment is performed.",
+    "No clean-first acquisition provenance is claimed; contract records retain their actual seeded-artifact consultation status.",
+    "Historical absolute acquisition paths remain unchanged in retained run metadata.",
+    "The inherited Task Manager README mixed-EOL source-pin portability issue remains unresolved.",
+    "The retained npm audit reports 8 advisories: 2 low, 1 moderate, and 5 high.",
+    "Full counterfactual run trees and replay workspaces remain only in the external digest-bound package."
+  ],
+  "runs": [
+    {
+      "case_id": "tm-sem-107",
+      "application": "task-manager",
+      "role": "clean",
+      "source_path": "extension/artifact_validation/review-evidence/tm-sem-107/observed-runs-v1/clean",
+      "runtime_path": "versioned-observed-runs/task-manager-17-v1/tm-sem-107/clean",
+      "file_count": 15,
+      "size_bytes": 562656,
+      "tree_sha256": "a4234f76a2a538c731ac028c5167e4dbcad912cef48bc19bcbd2d8e97e2b0c78",
+      "original_complete_run": {
+        "external_path": "cases/tm-sem-107/evidence/clean",
+        "file_count": 35,
+        "size_bytes": 587386,
+        "tree_sha256": "6c450a39d9f0494891260bb92616f1bee10579def8c045b395107f2b80afd077",
+        "run_metadata_sha256": "f3e96ba9ae18259d86cc45d943019349cafbb5c9134d7320e977f7e134b064c4",
+        "acquisition_sha256": "52d77a7596467647754ffae2668dd77a6285ea62d432c326e298eb45e3d7d4c6"
+      },
+      "capture_baseline": {
+        "commit": "b9e3e20786581d15d3db73007fcd5b10770084cc",
+        "tree": "b54be9232d32c2311cff4873e7f8ac6a93171ee7"
+      },
+      "frozen_source": {
+        "root": "extension/apps/task-manager",
+        "git_tree": "6b23cad87d5cf34e307fe07ec359cae17709f91c",
+        "file_count": 25,
+        "sha256": "db31e0572141c092ade1d403499bf0d9c6c82f7e92744f0f65740618b455c439"
+      },
+      "historical_acquisition_source": {
+        "repository": "D:/Thesis/master-thesis-andre-khoi-nguyen-do",
+        "branch": "feature/expanded-benchmark-production-setup",
+        "revision": "fe901cc26586563bbd33ccbb2a7891144cb14675",
+        "subtree": "8b343c6e6efd0c7088372784598061ef840225f8"
+      },
+      "profile": null,
+      "route": "/tasks",
+      "canonical_state": "TM-S6",
+      "focused_state": "tm_s6_create_success",
+      "interaction_path": "Open Create task -> submit empty title -> enter Draft benchmark note -> Save",
+      "captured_state_ids": [
+        "state_0000",
+        "state_0001"
+      ],
+      "transition": null
+    },
+    {
+      "case_id": "tm-sem-107",
+      "application": "task-manager",
+      "role": "seeded",
+      "source_path": "extension/artifact_validation/review-evidence/tm-sem-107/observed-runs-v1/seeded",
+      "runtime_path": "versioned-observed-runs/task-manager-17-v1/tm-sem-107/seeded",
+      "file_count": 14,
+      "size_bytes": 561492,
+      "tree_sha256": "6615fc6b703c16396f9be16649dc0678199417cd9dce3aefe145a9176a408a29",
+      "original_complete_run": {
+        "external_path": "cases/tm-sem-107/evidence/seeded",
+        "file_count": 52,
+        "size_bytes": 620670,
+        "tree_sha256": "1657273df3e17a38a09084427f0a3ae5186d44fd1f8389e4c59bceaf9db36890",
+        "run_metadata_sha256": "74193f314b07e3a30ae214b82d6d80b9514b78aae1711383f7a19ecd5b113492",
+        "acquisition_sha256": "c125963065eae3082fbc3e581054d67bcf91d39ef46e538b523ef8812da3f27a"
+      },
+      "capture_baseline": {
+        "commit": "b9e3e20786581d15d3db73007fcd5b10770084cc",
+        "tree": "b54be9232d32c2311cff4873e7f8ac6a93171ee7"
+      },
+      "frozen_source": {
+        "root": "extension/apps/task-manager",
+        "git_tree": "6b23cad87d5cf34e307fe07ec359cae17709f91c",
+        "file_count": 25,
+        "sha256": "db31e0572141c092ade1d403499bf0d9c6c82f7e92744f0f65740618b455c439"
+      },
+      "historical_acquisition_source": {
+        "repository": "D:/Thesis/master-thesis-andre-khoi-nguyen-do",
+        "branch": "feature/expanded-benchmark-production-setup",
+        "revision": "fe901cc26586563bbd33ccbb2a7891144cb14675",
+        "subtree": "8b343c6e6efd0c7088372784598061ef840225f8"
+      },
+      "profile": "task-manager-tm-sem-107",
+      "route": "/tasks",
+      "canonical_state": "TM-S6",
+      "focused_state": "tm_s6_create_success",
+      "interaction_path": "Open Create task -> submit empty title -> enter Draft benchmark note -> Save",
+      "captured_state_ids": [
+        "state_0000",
+        "state_0001"
+      ],
+      "transition": null
+    }
+  ]
+}

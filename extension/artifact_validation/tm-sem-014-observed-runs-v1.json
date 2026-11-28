@@ -1,0 +1,124 @@
+{
+  "schema_version": "versioned-observed-evidence-map-v2",
+  "version_label": "tm-sem-014-v1",
+  "status": "inactive",
+  "description": "Inactive digest-pinned tm-sem-014 clean and seeded runs prepared for a separately authorized formal contract-review decision.",
+  "accepted_current_policy_membership": 129,
+  "reviewed_sources": {
+    "task_manager_17_pilot": {
+      "name": "accessgraph-task-manager-17-batch-pilot-b9e3e207-v4",
+      "package_manifest_sha256": "ac10c2be35dc67aa5cd0bae939ac54a5d1f8d644fb0508ff1437746d63c47b4e",
+      "package_tree_sha256": "fb2dbaa4521e66392c53a3f57bd78bc45ee098e579fbf0079e341d8d394aa787",
+      "batch_summary_sha256": "de1b0ed8f9cae4779e1ca57df00b298abe0e369173b6f3052973caf9efad31b8",
+      "batch_spec_sha256": "0edbb29ced60e88a30f700f33c4d142a733afe969ab12f5e3a979a069dfd8460",
+      "technical_review_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS"
+    },
+    "case_package": {
+      "dossier_sha256": "36f5539f2ba1953989d81d89668057b453d0427d2b0ca7ffc73ce8414eeb2f36",
+      "retained_external_evidence_tree_sha256": "b379b94782c7c06747084dc0af2c6a2945616998921ac42a81b00bb7030e705f",
+      "clean_recovery_summary_sha256": "0d8b68df0e94496d1bb7c1bbf48825d16eab886f0a88e8405c591cb8b8d7b6c5",
+      "seeded_recovery_summary_sha256": "60fed0be340f43d435fa5a39b03d87bc8d4edffc0d2a142f73466b3f9328ba80",
+      "candidate_id": "cand_e9b05b400326",
+      "negative_control_count": 9,
+      "positive_control_count": 0
+    }
+  },
+  "limitations": [
+    "Existing contracts remain review-pending; this pilot creates no formal approval.",
+    "Candidate recovery is taxonomy-guided deterministic scoring, not LLM-confirmed violation judgment.",
+    "The package is external evidence and is not selected by the active artifact policy.",
+    "No clean-first acquisition provenance is claimed; contract records retain their actual seeded-artifact consultation status.",
+    "Historical absolute acquisition paths remain unchanged in retained run metadata.",
+    "The inherited Task Manager README mixed-EOL source-pin portability issue remains unresolved.",
+    "The retained npm audit reports 8 advisories: 2 low, 1 moderate, and 5 high.",
+    "Full counterfactual run trees and replay workspaces remain only in the external digest-bound package."
+  ],
+  "runs": [
+    {
+      "case_id": "tm-sem-014",
+      "application": "task-manager",
+      "role": "clean",
+      "source_path": "extension/artifact_validation/review-evidence/tm-sem-014/observed-runs-v1/clean",
+      "runtime_path": "versioned-observed-runs/task-manager-17-v1/tm-sem-014/clean",
+      "file_count": 10,
+      "size_bytes": 174124,
+      "tree_sha256": "821d5c91e708c0711e62bba75fdf0cb234bcc0b699c3a75ddf89a05712b16ca5",
+      "original_complete_run": {
+        "external_path": "cases/tm-sem-014/evidence/clean",
+        "file_count": 30,
+        "size_bytes": 250240,
+        "tree_sha256": "9d3e4d342a4f5dcc4dddbd4caa4cee7b6a898bed9a93fba8a224d67e9f6696d2",
+        "run_metadata_sha256": "6e2ecd94eabc79b9c6471edfcdf21fc26a6b51765ab29bed59b8f45f12d7e00c",
+        "acquisition_sha256": "0834e717b5bfe722be889ca3a3b18b9d1df47d459d7298e207f7a3090ee13d29"
+      },
+      "capture_baseline": {
+        "commit": "b9e3e20786581d15d3db73007fcd5b10770084cc",
+        "tree": "b54be9232d32c2311cff4873e7f8ac6a93171ee7"
+      },
+      "frozen_source": {
+        "root": "extension/apps/task-manager",
+        "git_tree": "6b23cad87d5cf34e307fe07ec359cae17709f91c",
+        "file_count": 25,
+        "sha256": "db31e0572141c092ade1d403499bf0d9c6c82f7e92744f0f65740618b455c439"
+      },
+      "historical_acquisition_source": {
+        "repository": "D:/Thesis/master-thesis-andre-khoi-nguyen-do",
+        "branch": "feature/expanded-benchmark-production-setup",
+        "revision": "fe901cc26586563bbd33ccbb2a7891144cb14675",
+        "subtree": "8b343c6e6efd0c7088372784598061ef840225f8"
+      },
+      "profile": null,
+      "route": "/tasks/active",
+      "canonical_state": "TM-S1",
+      "focused_state": "tm_s1_active_filter",
+      "interaction_path": "Open /tasks -> activate Active filter",
+      "captured_state_ids": [
+        "state_0000"
+      ],
+      "transition": null
+    },
+    {
+      "case_id": "tm-sem-014",
+      "application": "task-manager",
+      "role": "seeded",
+      "source_path": "extension/artifact_validation/review-evidence/tm-sem-014/observed-runs-v1/seeded",
+      "runtime_path": "versioned-observed-runs/task-manager-17-v1/tm-sem-014/seeded",
+      "file_count": 9,
+      "size_bytes": 173244,
+      "tree_sha256": "86b837bc911da8267103b1625b785688753a84bb0ea3e4dd9146b28d0dc06ef6",
+      "original_complete_run": {
+        "external_path": "cases/tm-sem-014/evidence/seeded",
+        "file_count": 50,
+        "size_bytes": 295284,
+        "tree_sha256": "e829d5049cdc653a179fcf1fb1d9ff3325570b5c6e437379b18f95c6b9981722",
+        "run_metadata_sha256": "b91f41a675c89bdab1db9eea84bbe3d6960338ce442893225815e89691dfde3c",
+        "acquisition_sha256": "5ec666361ac82be4c9b47701ff0eecf3841a7147121e1750dfcde3fe398d4ff5"
+      },
+      "capture_baseline": {
+        "commit": "b9e3e20786581d15d3db73007fcd5b10770084cc",
+        "tree": "b54be9232d32c2311cff4873e7f8ac6a93171ee7"
+      },
+      "frozen_source": {
+        "root": "extension/apps/task-manager",
+        "git_tree": "6b23cad87d5cf34e307fe07ec359cae17709f91c",
+        "file_count": 25,
+        "sha256": "db31e0572141c092ade1d403499bf0d9c6c82f7e92744f0f65740618b455c439"
+      },
+      "historical_acquisition_source": {
+        "repository": "D:/Thesis/master-thesis-andre-khoi-nguyen-do",
+        "branch": "feature/expanded-benchmark-production-setup",
+        "revision": "fe901cc26586563bbd33ccbb2a7891144cb14675",
+        "subtree": "8b343c6e6efd0c7088372784598061ef840225f8"
+      },
+      "profile": "task-manager-tm-sem-014",
+      "route": "/tasks/active",
+      "canonical_state": "TM-S1",
+      "focused_state": "tm_s1_active_filter",
+      "interaction_path": "Open /tasks -> activate Active filter",
+      "captured_state_ids": [
+        "state_0000"
+      ],
+      "transition": null
+    }
+  ]
+}

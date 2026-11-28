@@ -1,0 +1,62 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "tm-sem-110",
+  "application": "task-manager",
+  "profile": "task-manager-tm-sem-110",
+  "effects": [
+    {
+      "seed_id": "tm-sem-110",
+      "subject_id": "taskManager.filters.currentPageIndicator",
+      "property": "ariaCurrentFilterId",
+      "value": "completed"
+    }
+  ],
+  "mutation_targets": [
+    "filter-active",
+    "filter-completed"
+  ],
+  "states": [
+    {
+      "label": "active",
+      "clean_state": "state_0000",
+      "seeded_state": "state_0000",
+      "expected_route": "/tasks/active",
+      "expected_canonical_state": "TM-S1",
+      "dom_differences": [
+        {
+          "path": "testid:filter-active",
+          "kind": "attribute",
+          "field": "aria-current",
+          "clean": "page",
+          "seeded": null
+        },
+        {
+          "path": "testid:filter-completed",
+          "kind": "attribute",
+          "field": "aria-current",
+          "clean": null,
+          "seeded": "page"
+        }
+      ],
+      "ax_replacements": []
+    }
+  ],
+  "transition": null,
+  "draft_review": {
+    "status": "review-pending",
+    "derived_from": {
+      "authoritative_profile": "task-manager-tm-sem-110",
+      "clean_run": "tm-sem-110/clean",
+      "clean_state": "state_0000"
+    },
+    "seeded_artifact_consulted": false,
+    "ax_review_required": true,
+    "unsupported_effects": [],
+    "expected_changes_derived_before_seeded_comparison": true,
+    "unresolved_expectations": [],
+    "manual_decisions": [
+      "The contract permits only the mutually exclusive aria-current transfer. Route-derived Active styling, content, destinations, and behavior remain invariants.",
+      "The current Playwright ARIA snapshot serializer does not emit aria-current, so its clean and seeded snapshots are byte-identical; the DOM and neutral aria-state evidence retain the assistive current-page declaration for review."
+    ]
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "tm-sem-103",
+  "application": "task-manager",
+  "profile": "task-manager-tm-sem-103",
+  "effects": [
+    {
+      "seed_id": "tm-sem-103",
+      "subject_id": "taskManager.tasks.outlineSlidesPriorityIcon",
+      "property": "alt",
+      "value": "Shopping cart illustration"
+    }
+  ],
+  "mutation_targets": [
+    "task-priority-icon-task-outline-slides",
+    "task-task-outline-slides"
+  ],
+  "states": [
+    {
+      "label": "all-tasks-after-create",
+      "clean_state": "state_0001",
+      "seeded_state": "state_0001",
+      "expected_route": "/tasks",
+      "expected_canonical_state": "TM-S6",
+      "dom_differences": [
+        {
+          "path": "testid:task-priority-icon-task-outline-slides",
+          "kind": "element",
+          "field": "presence",
+          "clean": null,
+          "seeded": {
+            "type": "element",
+            "tag": "img",
+            "attributes": {
+              "alt": "Shopping cart illustration",
+              "data-testid": "task-priority-icon-task-outline-slides",
+              "height": "24",
+              "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23e5f2ec' stroke='%2324483b' stroke-width='2'/%3E%3Cpath d='M10 17h12M16 9v14' stroke='%2324483b' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E",
+              "width": "24"
+            },
+            "children": []
+          }
+        },
+        {
+          "path": "testid:task-task-outline-slides>div[0]>div[0]>p[0]>span[1]",
+          "kind": "structure",
+          "field": "position",
+          "clean": 1,
+          "seeded": 2
+        },
+        {
+          "path": "testid:task-task-outline-slides>div[0]>div[0]>p[0]>span[2]",
+          "kind": "structure",
+          "field": "position",
+          "clean": 2,
+          "seeded": 3
+        }
+      ],
+      "ax_replacements": [
+        {
+          "clean": "        - paragraph: \"Active Priority: High Due: 2026-06-03\"",
+          "seeded": "        - paragraph:\n          - text: Active\n          - img \"Shopping cart illustration\"\n          - text: \"Priority: High Due: 2026-06-03\""
+        }
+      ]
+    }
+  ],
+  "transition": null,
+  "draft_review": {
+    "status": "review-pending",
+    "derived_from": {
+      "authoritative_profile": "task-manager-tm-sem-103",
+      "clean_run": "tm-sem-103/clean",
+      "clean_state": "state_0001"
+    },
+    "seeded_artifact_consulted": true,
+    "ax_review_required": true,
+    "unsupported_effects": [],
+    "expected_changes_derived_before_seeded_comparison": true,
+    "manual_decisions": [
+      "The inserted node signature pins the historical plus-in-circle SVG, image identity, dimensions, and Shopping cart illustration alternative text.",
+      "The two position changes are the exact sibling-index consequences of inserting the image before the unchanged Priority and Due spans.",
+      "The AX replacement authorizes only the corresponding named image inside the unchanged Prepare slide outline priority paragraph.",
+      "The state-local contract compares TM-S6 destinations; focused tests independently require the authentic TM-S4 to TM-S6 create-task transition in both runs."
+    ]
+  }
+}

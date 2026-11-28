@@ -1,0 +1,60 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "tm-sem-114",
+  "application": "task-manager",
+  "profile": "task-manager-tm-sem-114",
+  "effects": [
+    {
+      "seed_id": "tm-sem-114",
+      "subject_id": "taskManager.tasks.allPanel",
+      "property": "role",
+      "value": "search"
+    }
+  ],
+  "mutation_targets": ["task-view-all"],
+  "states": [
+    {
+      "label": "create-success",
+      "clean_state": "state_0001",
+      "seeded_state": "state_0001",
+      "expected_route": "/tasks",
+      "expected_canonical_state": "TM-S6",
+      "dom_differences": [
+        {
+          "path": "testid:task-view-all",
+          "kind": "attribute",
+          "field": "role",
+          "clean": null,
+          "seeded": "search"
+        }
+      ],
+      "ax_replacements": [
+        {
+          "clean": "  - region \"All tasks\":",
+          "seeded": "  - search \"All tasks\":"
+        }
+      ]
+    }
+  ],
+  "transition": null,
+  "draft_review": {
+    "status": "review-pending",
+    "derived_from": {
+      "authoritative_profile": "task-manager-tm-sem-114",
+      "clean_run": "tm-sem-114/clean",
+      "clean_state": "state_0001"
+    },
+    "seeded_artifact_consulted": true,
+    "ax_review_required": true,
+    "unsupported_effects": [],
+    "expected_changes_derived_before_seeded_comparison": false,
+    "unresolved_expectations": [],
+    "manual_decisions": [
+      "The active design replaces the rejected historical dl role=search proposal with the existing named All tasks section; ARIA in HTML permits role=search on section.",
+      "The frozen tm-sem-105-summary-role-search seed and nine-seed evaluation profile remain unchanged and are not authoritative inputs for this new profile.",
+      "The only expected DOM difference is the explicit role attribute, and the only expected AX difference is the same All tasks landmark changing from region to search.",
+      "Source and browser checks establish that no search facility exists; the production matcher positively enforces task-content context and does not claim an absence predicate.",
+      "The seeded capture was consulted to verify the effective role and AX exposure; this contract remains review-pending and does not claim clean-first provenance or independent approval."
+    ]
+  }
+}

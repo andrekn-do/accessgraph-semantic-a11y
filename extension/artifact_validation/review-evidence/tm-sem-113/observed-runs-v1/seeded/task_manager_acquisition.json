@@ -1,0 +1,32 @@
+{
+  "schema_version": "1",
+  "generated_at_utc": "2026-11-28T15:54:25.806297+00:00",
+  "phase": "task-manager-development-benchmark-acquisition",
+  "source": {
+    "repository": "D:/Thesis/master-thesis-andre-khoi-nguyen-do",
+    "branch": "feature/expanded-benchmark-production-setup",
+    "revision": "fe901cc26586563bbd33ccbb2a7891144cb14675",
+    "subtree": "8b343c6e6efd0c7088372784598061ef840225f8"
+  },
+  "launch": {
+    "profile_global": "__ACCESSGRAPH_SEMANTIC_PROFILE__",
+    "profile_value": "task-manager-tm-sem-113",
+    "profile_locked_before_application_initialization": true,
+    "active_seed_ids": [
+      "tm-sem-113"
+    ]
+  },
+  "requested_states": [
+    "all"
+  ],
+  "captured_states": [
+    {
+      "state_id": "state_0000",
+      "benchmark_state_id": "TM-S0",
+      "focused_state_name": "tm_s0_all_tasks",
+      "route": "/tasks",
+      "parent_state_id": null
+    }
+  ],
+  "semantic_judgments_included": false
+}

@@ -1,0 +1,53 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "tm-sem-006",
+  "application": "task-manager",
+  "profile": "task-manager-tm-sem-006",
+  "effects": [
+    {
+      "seed_id": "tm-sem-006",
+      "subject_id": "taskManager.completed.emptyPage",
+      "property": "documentTitle",
+      "value": "Delete Archive crawl notes | Task Manager Benchmark"
+    }
+  ],
+  "mutation_targets": ["document-title"],
+  "states": [
+    {
+      "label": "completed-empty-after-delete",
+      "clean_state": "state_0001",
+      "seeded_state": "state_0001",
+      "expected_route": "/tasks/completed",
+      "expected_canonical_state": "TM-S13",
+      "dom_differences": [
+        {
+          "path": "testid:document-title>#text[0]",
+          "kind": "text",
+          "field": "value",
+          "clean": "Completed tasks | Task Manager Benchmark",
+          "seeded": "Delete Archive crawl notes | Task Manager Benchmark"
+        }
+      ],
+      "ax_replacements": []
+    }
+  ],
+  "transition": null,
+  "draft_review": {
+    "status": "review-pending",
+    "derived_from": {
+      "authoritative_profile": "task-manager-tm-sem-006",
+      "clean_run": "tm-sem-006/clean",
+      "clean_state": "state_0001"
+    },
+    "seeded_artifact_consulted": true,
+    "ax_review_required": true,
+    "unsupported_effects": [],
+    "expected_changes_derived_before_seeded_comparison": false,
+    "unresolved_expectations": [],
+    "manual_decisions": [
+      "The historical stale-delete-title design is migrated through the generic subject/effect/profile model and remains scoped to canonical completed-empty state TM-S13.",
+      "The only expected DOM difference is the document title text; deletion, route, headings, empty-state content, counts, status, navigation, focus, behavior, screenshot, and AX tree remain invariants.",
+      "The seeded capture was consulted to verify the effective title and state-local restoration; this contract remains review-pending and does not claim clean-first provenance or independent approval."
+    ]
+  }
+}
