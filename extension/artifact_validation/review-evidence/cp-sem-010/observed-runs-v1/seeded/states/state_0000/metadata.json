@@ -1,0 +1,104 @@
+{
+  "state_id": "state_0000",
+  "url": "http://127.0.0.1:58243/grades",
+  "depth": 0,
+  "parent_state": null,
+  "action_from_parent": null,
+  "route": "/grades",
+  "title": "Grades - Autumn term | Halden Academy",
+  "html_hash": "01918e518274577a2bc80cd4b9bf5e2015ab6cccfb82103f38bd0e9e1230aa6b",
+  "dom_identity_hash": "642999b6db9478e6daeb1191d1f2ab77d740c4e278a4e8acd5ec99f2397a2216",
+  "html": "dom.html",
+  "screenshot": "screenshot.png",
+  "screenshot_mode": "full_page",
+  "aria_snapshot": {
+    "status": "ok",
+    "path": "aria_snapshot.json"
+  },
+  "accessibility_context": "accessibility_context.json",
+  "screenshot_tiles": [],
+  "coordinate_space": {
+    "schema_version": "coordinate_space_v1",
+    "bounding_boxes": {
+      "units": "css_pixels",
+      "origin": "viewport",
+      "source": "Element.getBoundingClientRect",
+      "captured_with": "accessibility_context"
+    },
+    "screenshot": {
+      "units": "image_pixels",
+      "mode": "full_page",
+      "image": {
+        "status": "ok",
+        "width": 1280,
+        "height": 1036,
+        "mode": "RGB"
+      }
+    },
+    "screenshot_capture": {
+      "viewport": {
+        "width": 1280,
+        "height": 900,
+        "client_width": 1280,
+        "client_height": 900
+      },
+      "device_pixel_ratio": 1,
+      "scroll_offset": {
+        "x": 0,
+        "y": 0
+      },
+      "document": {
+        "scroll_width": 1280,
+        "scroll_height": 1036
+      },
+      "captured_at_utc": "2026-11-27T22:46:09.941990Z",
+      "status": "ok"
+    },
+    "evidence_capture": {
+      "viewport": {
+        "width": 1280,
+        "height": 900,
+        "client_width": 1280,
+        "client_height": 900
+      },
+      "device_pixel_ratio": 1,
+      "scroll_offset": {
+        "x": 0,
+        "y": 2
+      },
+      "document": {
+        "scroll_width": 1280,
+        "scroll_height": 1036
+      },
+      "captured_at_utc": "2026-11-27T22:46:10.147841Z",
+      "status": "ok"
+    },
+    "capture_order": [
+      "dom_snapshot",
+      "screenshot_coordinate_metrics",
+      "primary_screenshot",
+      "tile_screenshots",
+      "aria_snapshot",
+      "accessibility_context",
+      "evidence_coordinate_metrics"
+    ],
+    "transform_note": "Bounding boxes use viewport-relative CSS pixels. Full-page screenshot coordinates require scroll-offset and image-scale handling; viewport screenshots require image-to-viewport scaling.",
+    "warnings": []
+  },
+  "focused_acquisition": {
+    "schema_version": "1",
+    "method": "focused_scripted",
+    "app_name": "course-portal",
+    "benchmark_name": "course-portal-seeded",
+    "benchmark_state_id": "CP-S009",
+    "focused_state_name": "grades",
+    "action_path": [
+      "open Grades"
+    ],
+    "active_test_id": null,
+    "key_validated_selectors": [
+      "[data-testid=\"gradebook-table\"]"
+    ],
+    "source_script": "extension/tests/course_portal"
+  }
+}

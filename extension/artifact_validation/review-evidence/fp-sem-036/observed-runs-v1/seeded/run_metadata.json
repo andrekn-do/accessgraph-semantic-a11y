@@ -1,0 +1,25 @@
+{
+  "schema_version": "1",
+  "generated_at_utc": "2026-11-27T22:44:37.313423+00:00",
+  "run_id": "seeded",
+  "run_dir": "D:\\ag4\\o\\f036\\w\\test_fp_sem_036_only_seeded_tr0\\fp-sem-036\\seeded",
+  "generator": "focused_scripted_state_normalizer",
+  "acquisition_method": "focused_scripted",
+  "app_name": "finance-portal",
+  "benchmark_name": "finance-portal-transfer-finance-portal-fp-sem-036",
+  "source_script": "extension/tests/finance_portal",
+  "source_assertion_run_dir": null,
+  "ordinary_crawler_policy_changed": false,
+  "semantic_judgments_included": false,
+  "state_count": 1,
+  "transition_count": 0,
+  "states": [
+    {
+      "state_id": "state_0000",
+      "benchmark_state_id": "FP-S003",
+      "focused_state_name": "transfer",
+      "route": "/transfer",
+      "parent_state_id": null
+    }
+  ]
+}

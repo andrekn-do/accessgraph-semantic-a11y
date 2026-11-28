@@ -1,0 +1,57 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "cp-sem-077",
+  "application": "course-portal",
+  "profile": "course-portal-cp-sem-077",
+  "effects": [
+    {
+      "seed_id": "cp-sem-077",
+      "subject_id": "course.enroll.birthYear",
+      "property": "autocomplete",
+      "value": "cc-exp-year"
+    }
+  ],
+  "mutation_targets": [
+    "enroll-birth-year"
+  ],
+  "states": [
+    {
+      "label": "enroll",
+      "clean_state": "state_0000",
+      "seeded_state": "state_0000",
+      "expected_route": "/enroll",
+      "expected_canonical_state": "CP-S010",
+      "dom_differences": [
+        {
+          "path": "testid:enroll-birth-year",
+          "kind": "attribute",
+          "field": "autocomplete",
+          "clean": "bday-year",
+          "seeded": "cc-exp-year"
+        }
+      ],
+      "ax_replacements": []
+    }
+  ],
+  "transition": null,
+  "draft_review": {
+    "status": "review-pending",
+    "derived_from": {
+      "authoritative_profile": "course-portal-cp-sem-077",
+      "clean_run": "cp-sem-077/clean",
+      "clean_state": "state_0000"
+    },
+    "seeded_artifact_consulted": true,
+    "ax_review_required": false,
+    "unsupported_effects": [],
+    "expected_changes_derived_before_seeded_comparison": false,
+    "unresolved_expectations": [],
+    "manual_decisions": [
+      "The existing course.enroll.birthYear subject and generic autocomplete consumer are reused; no control, fieldset, label, content, validation, or behavior is added or changed.",
+      "Both bday-year and cc-exp-year are valid Numeric control-group autocomplete field names for an input type=number; the controlled fault is the declared input purpose.",
+      "Production matching requires the Year control identity, parsed payment-card expiration-year purpose, Enrollment details form, CP-S010 route, and complete native Date of birth fieldset evidence containing Day, Month, and Year.",
+      "Chromium does not expose the autocomplete token in the serialized accessibility snapshot, so identical AX snapshots are expected while the DOM attribute and neutral form evidence establish the mutation.",
+      "Seeded evidence was consulted during implementation validation. This contract remains review-pending and makes no claim of clean-first provenance or independent approval."
+    ]
+  }
+}

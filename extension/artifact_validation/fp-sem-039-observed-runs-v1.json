@@ -1,0 +1,104 @@
+{
+  "schema_version": "versioned-observed-evidence-map-v2",
+  "version_label": "fp-sem-039-v1",
+  "status": "inactive",
+  "description": "Inactive digest-pinned fp-sem-039 clean and seeded runs prepared for a separately authorized formal contract-review decision.",
+  "accepted_current_policy_membership": 125,
+  "reviewed_sources": {
+    "four_case_evidence_batch": {
+      "name": "accessgraph-four-case-evidence-5f8d3838-v1",
+      "batch_summary_sha256": "bb2edc739e98b72ff1b47d036e366d90baaf81ef00e57467c67e55a6c73483fd",
+      "batch_manifest_sha256": "2125eac26544eb6193f4897b7e6ff1562ee9d55000d7940d9e5c09af13486503",
+      "batch_tree_sha256": "ef5bd6d2b0ba792dd4aab107d8a825331a121b8dcadcb284eb8fdaefcf2a5590",
+      "technical_review_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS"
+    },
+    "case_package": {
+      "package_manifest_sha256": "5068ebcd10e3e0736128896464f75878286d7e25b83653581530d3c31764c767",
+      "artifact_inventory_sha256": "35d2fd8dcd66a2fcf2151b747f82899055fcc5e50e4adb096b7e00ea599cd353",
+      "case_summary_sha256": "429c850ce89f34ad37ce91c73071cdf7a971f81af320ab5fa196aa76920c4ee1",
+      "tree_identities_sha256": "64e4b3f18c1c6017528f4c9636fa2f63f8bc6c3946a678f67fdde8bb60201086",
+      "recovery_index_sha256": "13a47bc5b28a29ed848520f0c3f85395d6fb7f72584af0e305f75b4b2889c29f",
+      "payload_tree_sha256": "5068ebcd10e3e0736128896464f75878286d7e25b83653581530d3c31764c767",
+      "payload_file_count": 830
+    }
+  },
+  "limitations": [
+    "Fragment resolution is document-wide and target identity is enforced from retained DOM evidence.",
+    "Clean and seeded profiles were captured from one immutable source checkout in isolated browser contexts rather than separate physical worktrees.",
+    "Historical absolute acquisition paths are retained unchanged in run_metadata.json.",
+    "Long Windows package paths may require a safe short-drive mapping for independent verification.",
+    "Candidate recovery does not constitute LLM confirmation; no LLM judgment was performed."
+  ],
+  "runs": [
+    {
+      "case_id": "fp-sem-039",
+      "application": "finance-portal",
+      "role": "clean",
+      "source_path": "extension/artifact_validation/review-evidence/fp-sem-039/observed-runs-v1/clean",
+      "runtime_path": "versioned-observed-runs/four-case-v1/fp-sem-039/clean",
+      "file_count": 8,
+      "size_bytes": 372266,
+      "tree_sha256": "20bae92566e51504b8d3c272fed214468490834a6755072da874fa4d48d81a29",
+      "original_complete_run": {
+        "file_count": 28,
+        "size_bytes": 415946,
+        "materializer_tree_sha256": "bed46d04a454e3b34c657f1786a3d9019c17c660d5f49b6419bdf672baf65064",
+        "reviewed_path_manifest_sha256": "2baf5208a3d468361c2db1dc22f6030d5886365bcbe799ed50968be12e04452a"
+      },
+      "capture_baseline": {
+        "commit": "5f8d38383ebe70c89159a45d14808ba3a5bc53a5",
+        "tree": "2c10cffdfc64fdd014218962f68b7d7c6b5e70a4"
+      },
+      "frozen_source": {
+        "root": "extension/apps/finance-portal",
+        "file_count": 23,
+        "sha256": "118051b323e2959aa42f0e5cc1b1f0aa54be74534f2e728b617801f6d2c2fbb2"
+      },
+      "profile": "finance-portal-clean",
+      "route": "/transfer",
+      "canonical_state": "FP-S003",
+      "focused_state": "transfer-recipient-name-error",
+      "interaction_path": [
+        "open Transfer",
+        "enter valid account and amount with recipient name empty",
+        "Review transfer"
+      ],
+      "transition": null
+    },
+    {
+      "case_id": "fp-sem-039",
+      "application": "finance-portal",
+      "role": "seeded",
+      "source_path": "extension/artifact_validation/review-evidence/fp-sem-039/observed-runs-v1/seeded",
+      "runtime_path": "versioned-observed-runs/four-case-v1/fp-sem-039/seeded",
+      "file_count": 8,
+      "size_bytes": 372194,
+      "tree_sha256": "6654179ef44f853ae199d0a79151b1cdbdb411a498985c529b1aeba9ce3644da",
+      "original_complete_run": {
+        "file_count": 100,
+        "size_bytes": 712027,
+        "materializer_tree_sha256": "f480de48a3e60157e56be84cf5ac8e7eff4f4c47814cd34beb81a6016fa1c574",
+        "reviewed_path_manifest_sha256": "5147a627ac43705dbdb8e33bf6cf04bdc272ba225c50031a504fd7d75503dc05"
+      },
+      "capture_baseline": {
+        "commit": "5f8d38383ebe70c89159a45d14808ba3a5bc53a5",
+        "tree": "2c10cffdfc64fdd014218962f68b7d7c6b5e70a4"
+      },
+      "frozen_source": {
+        "root": "extension/apps/finance-portal",
+        "file_count": 23,
+        "sha256": "118051b323e2959aa42f0e5cc1b1f0aa54be74534f2e728b617801f6d2c2fbb2"
+      },
+      "profile": "finance-portal-fp-sem-039",
+      "route": "/transfer",
+      "canonical_state": "FP-S003",
+      "focused_state": "transfer-recipient-name-error",
+      "interaction_path": [
+        "open Transfer",
+        "enter valid account and amount with recipient name empty",
+        "Review transfer"
+      ],
+      "transition": null
+    }
+  ]
+}

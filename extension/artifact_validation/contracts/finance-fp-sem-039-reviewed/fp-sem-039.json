@@ -1,0 +1,62 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "fp-sem-039",
+  "application": "finance-portal",
+  "profile": "finance-portal-fp-sem-039",
+  "effects": [
+    {
+      "seed_id": "fp-sem-039",
+      "subject_id": "finance.transfer.recipientNameSummaryLink",
+      "property": "href",
+      "value": "#amount"
+    }
+  ],
+  "mutation_targets": [
+    "error-summary-recipient-name"
+  ],
+  "states": [
+    {
+      "label": "transfer-recipient-name-error",
+      "clean_state": "state_0000",
+      "seeded_state": "state_0000",
+      "expected_route": "/transfer",
+      "expected_canonical_state": "FP-S003",
+      "dom_differences": [
+        {
+          "path": "testid:error-summary-recipient-name",
+          "kind": "attribute",
+          "field": "href",
+          "clean": "#recipient-name",
+          "seeded": "#amount"
+        }
+      ],
+      "ax_replacements": [
+        {
+          "clean": "          - /url: \"#recipient-name\"",
+          "seeded": "          - /url: \"#amount\""
+        }
+      ]
+    }
+  ],
+  "transition": null,
+  "draft_review": {
+    "status": "review-pending",
+    "derived_from": {
+      "authoritative_profile": "finance-portal-fp-sem-039",
+      "clean_run": "fp-sem-039/clean",
+      "clean_state": "state_0000"
+    },
+    "seeded_artifact_consulted": true,
+    "ax_review_required": true,
+    "unsupported_effects": [],
+    "expected_changes_derived_before_seeded_comparison": false,
+    "unresolved_expectations": [],
+    "manual_decisions": [
+      "The existing recipientNameSummaryLink subject and error-summary-recipient-name data-testid identify the authoritative error-summary link; no new UI is introduced.",
+      "The transfer is submitted through normal validation with a valid recipient account and amount while Recipient name remains empty, producing one genuine associated error.",
+      "Only the recipient summary link href changes. Its text, the recipient-name invalid state and association, the amount control, validation behavior, route, and visible rendering remain invariants.",
+      "Generic production evidence resolves the summary message to one invalid source control and the same-page fragment to one same-form destination control before taxonomy-specific registry matching.",
+      "Seeded evidence is consulted during implementation validation. This contract remains review-pending and makes no claim of clean-first provenance or independent approval."
+    ]
+  }
+}

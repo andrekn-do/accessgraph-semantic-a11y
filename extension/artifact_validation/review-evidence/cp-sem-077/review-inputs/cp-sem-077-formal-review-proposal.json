@@ -1,0 +1,142 @@
+{
+  "schema_version": "artifact-contract-review-proposal-v1",
+  "target_review_schema": "artifact-contract-review-v1",
+  "record_status": "pending-formal-decision",
+  "affirmative_formal_review_decision_recorded": false,
+  "active_policy_acceptance_performed": false,
+  "case_id": "cp-sem-077",
+  "taxonomy": "autocomplete-purpose-mismatch",
+  "application": "course-portal",
+  "cohort": "course-cp-sem-077",
+  "proposed_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+  "repository": {
+    "branch": "main",
+    "commit": "5f8d38383ebe70c89159a45d14808ba3a5bc53a5",
+    "tree": "2c10cffdfc64fdd014218962f68b7d7c6b5e70a4"
+  },
+  "frozen_application_source": {
+    "root": "extension/apps/course-portal",
+    "file_count": 27,
+    "sha256": "cef10c92ffc3a28c1166c1ee7afb2b767ed9fcb2a68a50c3268b0515a3a59559"
+  },
+  "contract": {
+    "review_pending_path": "extension/artifact_validation/contracts/course-review-pending/cp-sem-077.json",
+    "proposed_reviewed_path": "extension/artifact_validation/contracts/course-cp-sem-077-reviewed/cp-sem-077.json",
+    "sha256": "475d90f01fea4a04484b09987db23b4374679acb62deedba4245ad0d790a68ff",
+    "byte_identical_copy_required": true,
+    "current_status": "review-pending",
+    "proposed_copy_active": false
+  },
+  "proposed_inactive_inputs": {
+    "manifest": "extension/artifact_validation/course-cp-sem-077-reviewed-proposal-manifest.json",
+    "cohort": "extension/artifact_validation/cohorts/course-cp-sem-077-reviewed-proposal.json",
+    "observed_evidence_mapping": "extension/artifact_validation/cp-sem-077-observed-runs-v1.json"
+  },
+  "evidence_package": {
+    "name": "accessgraph-four-case-evidence-5f8d3838-v1",
+    "batch_summary_sha256": "bb2edc739e98b72ff1b47d036e366d90baaf81ef00e57467c67e55a6c73483fd",
+    "batch_manifest_sha256": "2125eac26544eb6193f4897b7e6ff1562ee9d55000d7940d9e5c09af13486503",
+    "batch_tree_sha256": "ef5bd6d2b0ba792dd4aab107d8a825331a121b8dcadcb284eb8fdaefcf2a5590",
+    "case_package_manifest_sha256": "c68036e5bed1f312ad49d98750da9556a9ac22b84722ebc8f99f4df1c05ef09b",
+    "case_artifact_inventory_sha256": "3537c45f7915975b5ea51b322251261066b28ff4d63526a5f13a9a5b7b1734aa",
+    "case_summary_sha256": "be8884f4c9b2645e7b6a872c72feec7e84ae82210af9f44352f610358d5edede",
+    "case_tree_identities_sha256": "2b6f7046364130a34ad112040c449bf5939b3298a6abbfc497d34e224679e0fe",
+    "case_recovery_index_sha256": "5048999e3e34040eff7e20fb937e78e221cd9dcc0515bf9925f4c9f50ebf9bde",
+    "case_payload_tree_sha256": "c68036e5bed1f312ad49d98750da9556a9ac22b84722ebc8f99f4df1c05ef09b",
+    "case_payload_file_count": 822,
+    "external_evidence_scope": "Counterfactual inputs, scorer outputs, replay scripts, focused test logs, and additional negative controls remain in this digest-bound package."
+  },
+  "observed_runs": {
+    "clean": {
+      "profile": "course-portal-clean",
+      "source_path": "extension/artifact_validation/review-evidence/cp-sem-077/observed-runs-v1/clean",
+      "runtime_path": "versioned-observed-runs/four-case-v1/cp-sem-077/clean",
+      "packaged_raw_file_count": 8,
+      "packaged_raw_size_bytes": 256340,
+      "packaged_raw_tree_sha256": "e3eefb4dd638db249c29877adb6b9a8e76a3aa625fa51772386607135f22661a",
+      "original_complete_run_file_count": 28,
+      "original_complete_run_size_bytes": 386557,
+      "original_complete_run_materializer_tree_sha256": "5a5e323ad7eb256606a5c6f8adc6512308a863acb6697c9294559f11e5da3f5a",
+      "original_complete_run_reviewed_path_manifest_sha256": "30df9fb579699487b1dcb6be5844744becd8b7e65de31e84f60e491ca23c15a6"
+    },
+    "seeded": {
+      "profile": "course-portal-cp-sem-077",
+      "source_path": "extension/artifact_validation/review-evidence/cp-sem-077/observed-runs-v1/seeded",
+      "runtime_path": "versioned-observed-runs/four-case-v1/cp-sem-077/seeded",
+      "packaged_raw_file_count": 8,
+      "packaged_raw_size_bytes": 256353,
+      "packaged_raw_tree_sha256": "4b049b33c2cc9682ce50a82fdb107e9429763fd9cecb2bb30e6a95794187f029",
+      "original_complete_run_file_count": 88,
+      "original_complete_run_size_bytes": 523876,
+      "original_complete_run_materializer_tree_sha256": "e3658641c8086debada4f9bdaa810befb224510ea6a474d33c2d9436aa12519d",
+      "original_complete_run_reviewed_path_manifest_sha256": "711a60aa392114eab36824f310339f0df78399055de0248666652a2beac09ea0"
+    }
+  },
+  "scenario": {
+    "route": "/enroll",
+    "canonical_state": "CP-S010",
+    "focused_state": "enroll",
+    "clean_profile": "course-portal-clean",
+    "seeded_profile": "course-portal-cp-sem-077",
+    "target_identity": "enroll-birth-year",
+    "interaction_path": [
+      "open /enroll"
+    ],
+    "interaction": "Open Enrolment and inspect the Date of birth year control in the complete native fieldset.",
+    "browser_validation": "The Date of birth Day, Month, and Year identities and native fieldset remain present.",
+    "clean_observation": "The Year control declares autocomplete='bday-year'.",
+    "seeded_observation": "The same control incorrectly declares autocomplete='cc-exp-year'.",
+    "invariants": "The Year label, input identity, empty value, number type, fieldset, form, route, and unrelated behavior remain unchanged.",
+    "transition": null,
+    "graph_context_needed": "not_required"
+  },
+  "technical_evidence_review": {
+    "status": "completed",
+    "verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+    "critical_findings": 0,
+    "major_findings": 0,
+    "minor_findings": 0,
+    "scope": "First independent semantic evidence and replay reproducibility review of the four-case batch.",
+    "does_not_constitute_formal_contract_approval": true
+  },
+  "evidence_results": {
+    "clean_recovery": "0/1",
+    "seeded_recovery": "1/1",
+    "seeded_matched_candidates": 1,
+    "retained_candidate_id": "cand_4d506e607769",
+    "counterfactual_count": 26,
+    "counterfactual_count_kind": "unique-negative-controls",
+    "counterfactual_outcomes": "26/26 unique negative controls rejected at 0/1",
+    "contract_validation": "PASS",
+    "manifest_validation": "PASS",
+    "replay_focused_tests": "2 passed",
+    "llm_judgment_performed": false
+  },
+  "limitations": [
+    "Candidate IDs changed when generic named-form-group evidence was introduced; retained evidence binds current production candidate cand_4d506e607769.",
+    "Existing Course Portal npm dependency audit findings remain unresolved.",
+    "Clean and seeded profiles were captured from one immutable source checkout in isolated browser contexts rather than separate physical worktrees.",
+    "Historical absolute acquisition paths are retained unchanged in run_metadata.json.",
+    "Long Windows package paths may require a safe short-drive mapping for independent verification.",
+    "Candidate recovery does not constitute LLM confirmation; no LLM judgment was performed."
+  ],
+  "policy_boundary": {
+    "accepted_unique_cases": 125,
+    "recorded_validation": {
+      "PASS": 123,
+      "FAIL": 0,
+      "INSUFFICIENT_EVIDENCE": 2
+    },
+    "case_included": false,
+    "active_manifest_change_authorized": false,
+    "status_change_authorized": false
+  },
+  "formal_contract_review": {
+    "status": "pending-separate-authorization-and-decision",
+    "decision": null,
+    "decision_timestamp": null,
+    "reviewer_identity": null,
+    "signature": null,
+    "required_next_action": "Independently review this inactive checkpoint, then obtain separate explicit authorization before recording any affirmative artifact-contract review decision."
+  }
+}

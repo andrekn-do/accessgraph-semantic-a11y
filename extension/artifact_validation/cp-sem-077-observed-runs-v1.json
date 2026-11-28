@@ -1,0 +1,101 @@
+{
+  "schema_version": "versioned-observed-evidence-map-v2",
+  "version_label": "cp-sem-077-v1",
+  "status": "inactive",
+  "description": "Inactive digest-pinned cp-sem-077 clean and seeded runs prepared for a separately authorized formal contract-review decision.",
+  "accepted_current_policy_membership": 125,
+  "reviewed_sources": {
+    "four_case_evidence_batch": {
+      "name": "accessgraph-four-case-evidence-5f8d3838-v1",
+      "batch_summary_sha256": "bb2edc739e98b72ff1b47d036e366d90baaf81ef00e57467c67e55a6c73483fd",
+      "batch_manifest_sha256": "2125eac26544eb6193f4897b7e6ff1562ee9d55000d7940d9e5c09af13486503",
+      "batch_tree_sha256": "ef5bd6d2b0ba792dd4aab107d8a825331a121b8dcadcb284eb8fdaefcf2a5590",
+      "technical_review_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS"
+    },
+    "case_package": {
+      "package_manifest_sha256": "c68036e5bed1f312ad49d98750da9556a9ac22b84722ebc8f99f4df1c05ef09b",
+      "artifact_inventory_sha256": "3537c45f7915975b5ea51b322251261066b28ff4d63526a5f13a9a5b7b1734aa",
+      "case_summary_sha256": "be8884f4c9b2645e7b6a872c72feec7e84ae82210af9f44352f610358d5edede",
+      "tree_identities_sha256": "2b6f7046364130a34ad112040c449bf5939b3298a6abbfc497d34e224679e0fe",
+      "recovery_index_sha256": "5048999e3e34040eff7e20fb937e78e221cd9dcc0515bf9925f4c9f50ebf9bde",
+      "payload_tree_sha256": "c68036e5bed1f312ad49d98750da9556a9ac22b84722ebc8f99f4df1c05ef09b",
+      "payload_file_count": 822
+    }
+  },
+  "limitations": [
+    "Candidate IDs changed when generic named-form-group evidence was introduced; retained evidence binds current production candidate cand_4d506e607769.",
+    "Existing Course Portal npm dependency audit findings remain unresolved.",
+    "Clean and seeded profiles were captured from one immutable source checkout in isolated browser contexts rather than separate physical worktrees.",
+    "Historical absolute acquisition paths are retained unchanged in run_metadata.json.",
+    "Long Windows package paths may require a safe short-drive mapping for independent verification.",
+    "Candidate recovery does not constitute LLM confirmation; no LLM judgment was performed."
+  ],
+  "runs": [
+    {
+      "case_id": "cp-sem-077",
+      "application": "course-portal",
+      "role": "clean",
+      "source_path": "extension/artifact_validation/review-evidence/cp-sem-077/observed-runs-v1/clean",
+      "runtime_path": "versioned-observed-runs/four-case-v1/cp-sem-077/clean",
+      "file_count": 8,
+      "size_bytes": 256340,
+      "tree_sha256": "e3eefb4dd638db249c29877adb6b9a8e76a3aa625fa51772386607135f22661a",
+      "original_complete_run": {
+        "file_count": 28,
+        "size_bytes": 386557,
+        "materializer_tree_sha256": "5a5e323ad7eb256606a5c6f8adc6512308a863acb6697c9294559f11e5da3f5a",
+        "reviewed_path_manifest_sha256": "30df9fb579699487b1dcb6be5844744becd8b7e65de31e84f60e491ca23c15a6"
+      },
+      "capture_baseline": {
+        "commit": "5f8d38383ebe70c89159a45d14808ba3a5bc53a5",
+        "tree": "2c10cffdfc64fdd014218962f68b7d7c6b5e70a4"
+      },
+      "frozen_source": {
+        "root": "extension/apps/course-portal",
+        "file_count": 27,
+        "sha256": "cef10c92ffc3a28c1166c1ee7afb2b767ed9fcb2a68a50c3268b0515a3a59559"
+      },
+      "profile": "course-portal-clean",
+      "route": "/enroll",
+      "canonical_state": "CP-S010",
+      "focused_state": "enroll",
+      "interaction_path": [
+        "open /enroll"
+      ],
+      "transition": null
+    },
+    {
+      "case_id": "cp-sem-077",
+      "application": "course-portal",
+      "role": "seeded",
+      "source_path": "extension/artifact_validation/review-evidence/cp-sem-077/observed-runs-v1/seeded",
+      "runtime_path": "versioned-observed-runs/four-case-v1/cp-sem-077/seeded",
+      "file_count": 8,
+      "size_bytes": 256353,
+      "tree_sha256": "4b049b33c2cc9682ce50a82fdb107e9429763fd9cecb2bb30e6a95794187f029",
+      "original_complete_run": {
+        "file_count": 88,
+        "size_bytes": 523876,
+        "materializer_tree_sha256": "e3658641c8086debada4f9bdaa810befb224510ea6a474d33c2d9436aa12519d",
+        "reviewed_path_manifest_sha256": "711a60aa392114eab36824f310339f0df78399055de0248666652a2beac09ea0"
+      },
+      "capture_baseline": {
+        "commit": "5f8d38383ebe70c89159a45d14808ba3a5bc53a5",
+        "tree": "2c10cffdfc64fdd014218962f68b7d7c6b5e70a4"
+      },
+      "frozen_source": {
+        "root": "extension/apps/course-portal",
+        "file_count": 27,
+        "sha256": "cef10c92ffc3a28c1166c1ee7afb2b767ed9fcb2a68a50c3268b0515a3a59559"
+      },
+      "profile": "course-portal-cp-sem-077",
+      "route": "/enroll",
+      "canonical_state": "CP-S010",
+      "focused_state": "enroll",
+      "interaction_path": [
+        "open /enroll"
+      ],
+      "transition": null
+    }
+  ]
+}

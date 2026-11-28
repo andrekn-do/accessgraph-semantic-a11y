@@ -1,0 +1,148 @@
+{
+  "schema_version": "artifact-contract-review-proposal-v1",
+  "target_review_schema": "artifact-contract-review-v1",
+  "record_status": "pending-formal-decision",
+  "affirmative_formal_review_decision_recorded": false,
+  "active_policy_acceptance_performed": false,
+  "case_id": "cp-sem-010",
+  "taxonomy": "table-header-association-mismatch",
+  "application": "course-portal",
+  "cohort": "course-cp-sem-010",
+  "proposed_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+  "repository": {
+    "branch": "main",
+    "commit": "5f8d38383ebe70c89159a45d14808ba3a5bc53a5",
+    "tree": "2c10cffdfc64fdd014218962f68b7d7c6b5e70a4"
+  },
+  "frozen_application_source": {
+    "root": "extension/apps/course-portal",
+    "file_count": 27,
+    "sha256": "cef10c92ffc3a28c1166c1ee7afb2b767ed9fcb2a68a50c3268b0515a3a59559"
+  },
+  "contract": {
+    "review_pending_path": "extension/artifact_validation/contracts/course-review-pending/cp-sem-010.json",
+    "proposed_reviewed_path": "extension/artifact_validation/contracts/course-cp-sem-010-reviewed/cp-sem-010.json",
+    "sha256": "d16de05d4f615f7e4c038d48bd565ccb98039fea87ad0cb996dcaf62a38c9228",
+    "byte_identical_copy_required": true,
+    "current_status": "review-pending",
+    "proposed_copy_active": false
+  },
+  "proposed_inactive_inputs": {
+    "manifest": "extension/artifact_validation/course-cp-sem-010-reviewed-proposal-manifest.json",
+    "cohort": "extension/artifact_validation/cohorts/course-cp-sem-010-reviewed-proposal.json",
+    "observed_evidence_mapping": "extension/artifact_validation/cp-sem-010-observed-runs-v1.json"
+  },
+  "evidence_package": {
+    "name": "accessgraph-four-case-evidence-5f8d3838-v1",
+    "batch_summary_sha256": "bb2edc739e98b72ff1b47d036e366d90baaf81ef00e57467c67e55a6c73483fd",
+    "batch_manifest_sha256": "2125eac26544eb6193f4897b7e6ff1562ee9d55000d7940d9e5c09af13486503",
+    "batch_tree_sha256": "ef5bd6d2b0ba792dd4aab107d8a825331a121b8dcadcb284eb8fdaefcf2a5590",
+    "case_package_manifest_sha256": "fc9b3503074a1af912b2f86260a3102bd7cb06f8749afefd2783c4269669fef4",
+    "case_artifact_inventory_sha256": "e8adf59db3eca54a2c3cd9ca3937838ad3d18d53e43bb1d8ba826b0848652443",
+    "case_summary_sha256": "70ae5f452196f7262ab70b890f5a07e8aafc894aba6df9f011a9a8dce588d628",
+    "case_tree_identities_sha256": "7531e899c91742c90aa456bd32bbfe3e32b6b61c75c63749ebb251e03f9049e1",
+    "case_recovery_index_sha256": "cecc1686de139c5945f5f137454a119be3c75546058f0570e6f18936937fea48",
+    "case_payload_tree_sha256": "fc9b3503074a1af912b2f86260a3102bd7cb06f8749afefd2783c4269669fef4",
+    "case_payload_file_count": 1218,
+    "external_evidence_scope": "Counterfactual inputs, scorer outputs, replay scripts, focused test logs, and additional negative controls remain in this digest-bound package."
+  },
+  "observed_runs": {
+    "clean": {
+      "profile": "course-portal-clean",
+      "source_path": "extension/artifact_validation/review-evidence/cp-sem-010/observed-runs-v1/clean",
+      "runtime_path": "versioned-observed-runs/four-case-v1/cp-sem-010/clean",
+      "packaged_raw_file_count": 8,
+      "packaged_raw_size_bytes": 292613,
+      "packaged_raw_tree_sha256": "68e8c997969c9c9e3d7280674393de99ca7c7ba4123d0b94df55b6b9d0e50f8a",
+      "original_complete_run_file_count": 28,
+      "original_complete_run_size_bytes": 352984,
+      "original_complete_run_materializer_tree_sha256": "7127b2115a3ffaae7ccad7dfebb092afc0944bf3637b437e7770a68d001e07dc",
+      "original_complete_run_reviewed_path_manifest_sha256": "175c8127e772cc77c4d5e42813de524761e004856e4e5b74318bcab28bfab6a6"
+    },
+    "seeded": {
+      "profile": "course-portal-cp-sem-010",
+      "source_path": "extension/artifact_validation/review-evidence/cp-sem-010/observed-runs-v1/seeded",
+      "runtime_path": "versioned-observed-runs/four-case-v1/cp-sem-010/seeded",
+      "packaged_raw_file_count": 8,
+      "packaged_raw_size_bytes": 292594,
+      "packaged_raw_tree_sha256": "6d5576b54a3c2502a56b8eb9e2dd418cb9cbf20ab781f4b14acac66709211e81",
+      "original_complete_run_file_count": 49,
+      "original_complete_run_size_bytes": 391182,
+      "original_complete_run_materializer_tree_sha256": "a2ebefc0743574d1e00bcea7b882123aa8e1122809c1b4ba6e1ebe759d59c4cc",
+      "original_complete_run_reviewed_path_manifest_sha256": "10b487db71dcf2fee60618fbb8740835bab2f64b355065d1b9038b5c50015efc"
+    }
+  },
+  "scenario": {
+    "route": "/grades",
+    "canonical_state": "CP-S009",
+    "focused_state": "grades",
+    "clean_profile": "course-portal-clean",
+    "seeded_profile": "course-portal-cp-sem-010",
+    "target_identity": [
+      "grade-cell-total-score",
+      "grade-cell-total-weight",
+      "grade-cell-total-due",
+      "grade-cell-total-status"
+    ],
+    "interaction_path": [
+      "open Grades"
+    ],
+    "interaction": "Open Grades in Autumn term and inspect the Data Analysis Basics gradebook table.",
+    "browser_validation": "All four Course total footer cells are evaluated together in one complete table candidate.",
+    "clean_observation": "Each Total cell references grade-row-total and its correct column header.",
+    "seeded_observation": "All four Total cells incorrectly reference grade-row-quiz1 while retaining their correct column headers.",
+    "invariants": "Footer values, column relationships, table content, screenshot, and serialized ARIA snapshot remain unchanged.",
+    "transition": null,
+    "graph_context_needed": "not_required"
+  },
+  "technical_evidence_review": {
+    "status": "completed",
+    "verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+    "critical_findings": 0,
+    "major_findings": 0,
+    "minor_findings": 0,
+    "scope": "First independent semantic evidence and replay reproducibility review of the four-case batch.",
+    "does_not_constitute_formal_contract_approval": true
+  },
+  "evidence_results": {
+    "clean_recovery": "0/1",
+    "seeded_recovery": "1/1",
+    "seeded_matched_candidates": 1,
+    "retained_candidate_id": "cand_c95cdc187393",
+    "counterfactual_count": 22,
+    "counterfactual_count_kind": "unique-negative-controls",
+    "counterfactual_outcomes": "22/22 unique negative controls rejected at 0/1",
+    "contract_validation": "PASS",
+    "manifest_validation": "PASS",
+    "replay_focused_tests": "3 passed",
+    "llm_judgment_performed": false
+  },
+  "limitations": [
+    "The semantic mutation is DOM-only: screenshot and ARIA snapshot are intentionally unchanged.",
+    "All four footer relationships must be present in one candidate.",
+    "Existing Course Portal npm dependency audit findings remain unresolved.",
+    "Clean and seeded profiles were captured from one immutable source checkout in isolated browser contexts rather than separate physical worktrees.",
+    "Historical absolute acquisition paths are retained unchanged in run_metadata.json.",
+    "Long Windows package paths may require a safe short-drive mapping for independent verification.",
+    "Candidate recovery does not constitute LLM confirmation; no LLM judgment was performed."
+  ],
+  "policy_boundary": {
+    "accepted_unique_cases": 125,
+    "recorded_validation": {
+      "PASS": 123,
+      "FAIL": 0,
+      "INSUFFICIENT_EVIDENCE": 2
+    },
+    "case_included": false,
+    "active_manifest_change_authorized": false,
+    "status_change_authorized": false
+  },
+  "formal_contract_review": {
+    "status": "pending-separate-authorization-and-decision",
+    "decision": null,
+    "decision_timestamp": null,
+    "reviewer_identity": null,
+    "signature": null,
+    "required_next_action": "Independently review this inactive checkpoint, then obtain separate explicit authorization before recording any affirmative artifact-contract review decision."
+  }
+}

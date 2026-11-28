@@ -1,0 +1,12 @@
+{
+  "schema_version": "artifact-isolation-manifest-v1",
+  "description": "Inactive formal-review proposal for Course Portal cp-sem-077; not selected by current policy.",
+  "cases": [
+    {
+      "case_id": "cp-sem-077",
+      "contract": "contracts/course-cp-sem-077-reviewed/cp-sem-077.json",
+      "clean_run": "versioned-observed-runs/four-case-v1/cp-sem-077/clean",
+      "seeded_run": "versioned-observed-runs/four-case-v1/cp-sem-077/seeded"
+    }
+  ]
+}

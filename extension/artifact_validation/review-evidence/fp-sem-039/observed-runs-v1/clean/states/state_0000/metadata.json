@@ -1,0 +1,104 @@
+{
+  "state_id": "state_0000",
+  "url": "http://127.0.0.1:53505/transfer",
+  "depth": 0,
+  "parent_state": null,
+  "action_from_parent": null,
+  "route": "/transfer",
+  "title": "Send a transfer | Fennick Bank",
+  "html_hash": "91a9d8cfd5069dabfae77321a668bfbc75c0b30bc63e77be2fe7ffb59111f75e",
+  "dom_identity_hash": "a2edf08dcd29412797cf1213317ded4862b757d9b9adfb68cc1f4d1b08649a75",
+  "html": "dom.html",
+  "screenshot": "screenshot.png",
+  "screenshot_mode": "full_page",
+  "aria_snapshot": {
+    "status": "ok",
+    "path": "aria_snapshot.json"
+  },
+  "accessibility_context": "accessibility_context.json",
+  "screenshot_tiles": [],
+  "coordinate_space": {
+    "schema_version": "coordinate_space_v1",
+    "bounding_boxes": {
+      "units": "css_pixels",
+      "origin": "viewport",
+      "source": "Element.getBoundingClientRect",
+      "captured_with": "accessibility_context"
+    },
+    "screenshot": {
+      "units": "image_pixels",
+      "mode": "full_page",
+      "image": {
+        "status": "ok",
+        "width": 1280,
+        "height": 1127,
+        "mode": "RGB"
+      }
+    },
+    "screenshot_capture": {
+      "viewport": {
+        "width": 1280,
+        "height": 900,
+        "client_width": 1280,
+        "client_height": 900
+      },
+      "device_pixel_ratio": 1,
+      "scroll_offset": {
+        "x": 0,
+        "y": 227
+      },
+      "document": {
+        "scroll_width": 1280,
+        "scroll_height": 1127
+      },
+      "captured_at_utc": "2026-11-27T22:45:07.586908Z",
+      "status": "ok"
+    },
+    "evidence_capture": {
+      "viewport": {
+        "width": 1280,
+        "height": 900,
+        "client_width": 1280,
+        "client_height": 900
+      },
+      "device_pixel_ratio": 1,
+      "scroll_offset": {
+        "x": 0,
+        "y": 227
+      },
+      "document": {
+        "scroll_width": 1280,
+        "scroll_height": 1127
+      },
+      "captured_at_utc": "2026-11-27T22:45:07.883970Z",
+      "status": "ok"
+    },
+    "capture_order": [
+      "dom_snapshot",
+      "screenshot_coordinate_metrics",
+      "primary_screenshot",
+      "tile_screenshots",
+      "aria_snapshot",
+      "accessibility_context",
+      "evidence_coordinate_metrics"
+    ],
+    "transform_note": "Bounding boxes use viewport-relative CSS pixels. Full-page screenshot coordinates require scroll-offset and image-scale handling; viewport screenshots require image-to-viewport scaling.",
+    "warnings": []
+  },
+  "focused_acquisition": {
+    "schema_version": "1",
+    "method": "focused_scripted",
+    "app_name": "finance-portal",
+    "benchmark_name": "finance-portal-transfer-recipient-name-error-finance-portal-clean",
+    "benchmark_state_id": "FP-S003",
+    "focused_state_name": "transfer-recipient-name-error",
+    "action_path": [
+      "open Transfer",
+      "enter valid account and amount with recipient name empty",
+      "Review transfer"
+    ],
+    "active_test_id": null,
+    "key_validated_selectors": [],
+    "source_script": "extension/tests/finance_portal"
+  }
+}

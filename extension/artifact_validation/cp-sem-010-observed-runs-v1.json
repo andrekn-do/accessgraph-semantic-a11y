@@ -1,0 +1,102 @@
+{
+  "schema_version": "versioned-observed-evidence-map-v2",
+  "version_label": "cp-sem-010-v1",
+  "status": "inactive",
+  "description": "Inactive digest-pinned cp-sem-010 clean and seeded runs prepared for a separately authorized formal contract-review decision.",
+  "accepted_current_policy_membership": 125,
+  "reviewed_sources": {
+    "four_case_evidence_batch": {
+      "name": "accessgraph-four-case-evidence-5f8d3838-v1",
+      "batch_summary_sha256": "bb2edc739e98b72ff1b47d036e366d90baaf81ef00e57467c67e55a6c73483fd",
+      "batch_manifest_sha256": "2125eac26544eb6193f4897b7e6ff1562ee9d55000d7940d9e5c09af13486503",
+      "batch_tree_sha256": "ef5bd6d2b0ba792dd4aab107d8a825331a121b8dcadcb284eb8fdaefcf2a5590",
+      "technical_review_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS"
+    },
+    "case_package": {
+      "package_manifest_sha256": "fc9b3503074a1af912b2f86260a3102bd7cb06f8749afefd2783c4269669fef4",
+      "artifact_inventory_sha256": "e8adf59db3eca54a2c3cd9ca3937838ad3d18d53e43bb1d8ba826b0848652443",
+      "case_summary_sha256": "70ae5f452196f7262ab70b890f5a07e8aafc894aba6df9f011a9a8dce588d628",
+      "tree_identities_sha256": "7531e899c91742c90aa456bd32bbfe3e32b6b61c75c63749ebb251e03f9049e1",
+      "recovery_index_sha256": "cecc1686de139c5945f5f137454a119be3c75546058f0570e6f18936937fea48",
+      "payload_tree_sha256": "fc9b3503074a1af912b2f86260a3102bd7cb06f8749afefd2783c4269669fef4",
+      "payload_file_count": 1218
+    }
+  },
+  "limitations": [
+    "The semantic mutation is DOM-only: screenshot and ARIA snapshot are intentionally unchanged.",
+    "All four footer relationships must be present in one candidate.",
+    "Existing Course Portal npm dependency audit findings remain unresolved.",
+    "Clean and seeded profiles were captured from one immutable source checkout in isolated browser contexts rather than separate physical worktrees.",
+    "Historical absolute acquisition paths are retained unchanged in run_metadata.json.",
+    "Long Windows package paths may require a safe short-drive mapping for independent verification.",
+    "Candidate recovery does not constitute LLM confirmation; no LLM judgment was performed."
+  ],
+  "runs": [
+    {
+      "case_id": "cp-sem-010",
+      "application": "course-portal",
+      "role": "clean",
+      "source_path": "extension/artifact_validation/review-evidence/cp-sem-010/observed-runs-v1/clean",
+      "runtime_path": "versioned-observed-runs/four-case-v1/cp-sem-010/clean",
+      "file_count": 8,
+      "size_bytes": 292613,
+      "tree_sha256": "68e8c997969c9c9e3d7280674393de99ca7c7ba4123d0b94df55b6b9d0e50f8a",
+      "original_complete_run": {
+        "file_count": 28,
+        "size_bytes": 352984,
+        "materializer_tree_sha256": "7127b2115a3ffaae7ccad7dfebb092afc0944bf3637b437e7770a68d001e07dc",
+        "reviewed_path_manifest_sha256": "175c8127e772cc77c4d5e42813de524761e004856e4e5b74318bcab28bfab6a6"
+      },
+      "capture_baseline": {
+        "commit": "5f8d38383ebe70c89159a45d14808ba3a5bc53a5",
+        "tree": "2c10cffdfc64fdd014218962f68b7d7c6b5e70a4"
+      },
+      "frozen_source": {
+        "root": "extension/apps/course-portal",
+        "file_count": 27,
+        "sha256": "cef10c92ffc3a28c1166c1ee7afb2b767ed9fcb2a68a50c3268b0515a3a59559"
+      },
+      "profile": "course-portal-clean",
+      "route": "/grades",
+      "canonical_state": "CP-S009",
+      "focused_state": "grades",
+      "interaction_path": [
+        "open Grades"
+      ],
+      "transition": null
+    },
+    {
+      "case_id": "cp-sem-010",
+      "application": "course-portal",
+      "role": "seeded",
+      "source_path": "extension/artifact_validation/review-evidence/cp-sem-010/observed-runs-v1/seeded",
+      "runtime_path": "versioned-observed-runs/four-case-v1/cp-sem-010/seeded",
+      "file_count": 8,
+      "size_bytes": 292594,
+      "tree_sha256": "6d5576b54a3c2502a56b8eb9e2dd418cb9cbf20ab781f4b14acac66709211e81",
+      "original_complete_run": {
+        "file_count": 49,
+        "size_bytes": 391182,
+        "materializer_tree_sha256": "a2ebefc0743574d1e00bcea7b882123aa8e1122809c1b4ba6e1ebe759d59c4cc",
+        "reviewed_path_manifest_sha256": "10b487db71dcf2fee60618fbb8740835bab2f64b355065d1b9038b5c50015efc"
+      },
+      "capture_baseline": {
+        "commit": "5f8d38383ebe70c89159a45d14808ba3a5bc53a5",
+        "tree": "2c10cffdfc64fdd014218962f68b7d7c6b5e70a4"
+      },
+      "frozen_source": {
+        "root": "extension/apps/course-portal",
+        "file_count": 27,
+        "sha256": "cef10c92ffc3a28c1166c1ee7afb2b767ed9fcb2a68a50c3268b0515a3a59559"
+      },
+      "profile": "course-portal-cp-sem-010",
+      "route": "/grades",
+      "canonical_state": "CP-S009",
+      "focused_state": "grades",
+      "interaction_path": [
+        "open Grades"
+      ],
+      "transition": null
+    }
+  ]
+}

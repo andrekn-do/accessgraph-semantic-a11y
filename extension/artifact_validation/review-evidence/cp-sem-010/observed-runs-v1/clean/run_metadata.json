@@ -1,0 +1,25 @@
+{
+  "schema_version": "1",
+  "generated_at_utc": "2026-11-27T22:46:09.757193+00:00",
+  "run_id": "clean",
+  "run_dir": "D:\\ag4\\o\\c010\\w\\test_cp_sem_010_browser_eviden0\\cp-sem-010\\clean",
+  "generator": "focused_scripted_state_normalizer",
+  "acquisition_method": "focused_scripted",
+  "app_name": "course-portal",
+  "benchmark_name": "course-portal-clean",
+  "source_script": "extension/tests/course_portal",
+  "source_assertion_run_dir": null,
+  "ordinary_crawler_policy_changed": false,
+  "semantic_judgments_included": false,
+  "state_count": 1,
+  "transition_count": 0,
+  "states": [
+    {
+      "state_id": "state_0000",
+      "benchmark_state_id": "CP-S009",
+      "focused_state_name": "grades",
+      "route": "/grades",
+      "parent_state_id": null
+    }
+  ]
+}

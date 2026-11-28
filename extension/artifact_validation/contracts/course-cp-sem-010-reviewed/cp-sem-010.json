@@ -1,0 +1,78 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "cp-sem-010",
+  "application": "course-portal",
+  "profile": "course-portal-cp-sem-010",
+  "effects": [
+    {
+      "seed_id": "cp-sem-010",
+      "subject_id": "course.grades.totalRow",
+      "property": "rowHeaderId",
+      "value": "grade-row-quiz1"
+    }
+  ],
+  "mutation_targets": [
+    "grade-row-total"
+  ],
+  "states": [
+    {
+      "label": "grades-autumn",
+      "clean_state": "state_0000",
+      "seeded_state": "state_0000",
+      "expected_route": "/grades",
+      "expected_canonical_state": "CP-S009",
+      "dom_differences": [
+        {
+          "path": "testid:grade-cell-total-score",
+          "kind": "attribute",
+          "field": "headers",
+          "clean": "grade-row-total grade-col-score",
+          "seeded": "grade-row-quiz1 grade-col-score"
+        },
+        {
+          "path": "testid:grade-cell-total-weight",
+          "kind": "attribute",
+          "field": "headers",
+          "clean": "grade-row-total grade-col-weight",
+          "seeded": "grade-row-quiz1 grade-col-weight"
+        },
+        {
+          "path": "testid:grade-cell-total-due",
+          "kind": "attribute",
+          "field": "headers",
+          "clean": "grade-row-total grade-col-due",
+          "seeded": "grade-row-quiz1 grade-col-due"
+        },
+        {
+          "path": "testid:grade-cell-total-status",
+          "kind": "attribute",
+          "field": "headers",
+          "clean": "grade-row-total grade-col-status",
+          "seeded": "grade-row-quiz1 grade-col-status"
+        }
+      ],
+      "ax_replacements": []
+    }
+  ],
+  "transition": null,
+  "draft_review": {
+    "status": "review-pending",
+    "derived_from": {
+      "authoritative_profile": "course-portal-cp-sem-010",
+      "clean_run": "cp-sem-010/clean",
+      "clean_state": "state_0000"
+    },
+    "seeded_artifact_consulted": true,
+    "ax_review_required": false,
+    "unsupported_effects": [],
+    "expected_changes_derived_before_seeded_comparison": false,
+    "unresolved_expectations": [],
+    "manual_decisions": [
+      "The existing course.grades.totalRow subject and rowHeaderId consumer define one coordinated four-cell footer mutation; no row, value, calculation, or UI is added.",
+      "Each seeded headers attribute replaces only grade-row-total with the existing grade-row-quiz1 id and retains its correct column-header id.",
+      "The neutral table extractor resolves all seeded references. The generic candidate builder retains all 20 cells for this table and reports complete evidence coverage.",
+      "The serialized accessibility snapshot does not expose explicit headers relationships, so identical AX snapshots are expected while browser DOM and structured table evidence establish the mutation.",
+      "Seeded evidence was consulted during implementation validation. This contract remains review-pending and makes no claim of clean-first provenance or independent approval."
+    ]
+  }
+}
