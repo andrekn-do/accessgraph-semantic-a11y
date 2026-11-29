@@ -22,6 +22,25 @@ PACKAGE_MANIFEST_SHA256 = "0b3c6f13b75fad20d9121893520878d5b55d35cb7c632fd9f7c50
 PACKAGE_TREE_SHA256 = "def5a8221a6060633e1c44c30688b117fb09f01c134e7037f3e387bce00c8160"
 SOURCE_DIGEST = "c3162c2095bede551dfd79eb81496ebbf8f20f0dd892f9ac98ba9c73ddbbb541"
 HISTORICAL_README_SHA256 = "dbe372ec5eb5c1137888edff9a9ae91d5c404890e095934be10e5c4cbda24640"
+ACTIVATION_RESULTS = PACKAGE / "booking-33-artifact-policy-activation-results.json"
+HISTORICAL_RESULTS = {
+  "122": (
+    "fp-sem-069-artifact-policy-activation-results.json",
+    "6773e8c0ab6ccf62501b42707104c5d778bc0cab8a4fcac03990bba9e4ddf32f",
+  ),
+  "125": (
+    "finance-three-case-artifact-policy-activation-results.json",
+    "4e9aaa3059654d2b4bd948e592ddfd08f9ba3956d11c0b87b9e493e358e80106",
+  ),
+  "129": (
+    "four-case-artifact-policy-activation-results.json",
+    "9c3d50a5554a6abdbc6450285ceaf6d75a9828eb1bfdbafe882c63e2e64f6a95",
+  ),
+  "146": (
+    "task-manager-17-artifact-policy-activation-results.json",
+    "4ccf16f6ee2c17bf9df6cd32292d3e53624cf111f2c992962b607fda712ecaa6",
+  ),
+}
 APPROVED_CASES = [case_id for case_id in EXPECTED_CASES if case_id != "bs-sem-125"]
 APPROVAL_COMPLETED_ON = "2026-11-29"
 SEMANTIC_JUSTIFICATIONS = {'bs-sem-112': 'The June 16 09:00 appointment slot is incorrectly named 13:00 while its time, booking data, and behavior remain the 09:00 slot.', 'bs-sem-113': 'The June 18 appointment slot incorrectly announces June 16 while the selected date and underlying slot remain June 18.', 'bs-sem-114': 'The Change service link is incorrectly named Change appointment while its href and activation continue to open Services.', 'bs-sem-117': 'The selected 09:00 appointment exposes aria-pressed=false despite retaining its selected visual and behavioral state.', 'bs-sem-120': 'The Cancellation policy link retains its visible policy label while its destination changes to the rescheduling section.', 'bs-sem-121': 'The Change service control falsely claims that it also cancels the booking while retaining its service-change behavior.', 'bs-sem-122': 'The Directions link is incorrectly named Contact clinic while retaining its directions destination and a genuine contact sibling.', 'bs-sem-123': 'The Continue to review control falsely claims immediate confirmation while the paired transition still reaches the unconfirmed Review state.', 'bs-sem-126': 'The Continue to schedule control is incorrectly named Continue to details while its transition still opens Schedule.', 'bs-sem-127': 'The Continue to details control is incorrectly named Confirm booking while its transition still opens unconfirmed Details.', 'bs-sem-131': 'The service-selection heading is changed from Select service to Enter customer details while the service-selection region remains unchanged.', 'bs-sem-132': 'The selected June 16 time-slot heading incorrectly announces June 18 while the selected date and booking summary remain June 16.', 'bs-sem-135': 'The unselected 13:00 slot incorrectly exposes aria-pressed=true while retaining its unselected styling and behavior.', 'bs-sem-136': 'The visibly current Schedule progress item incorrectly exposes aria-current=false while all other current-step evidence remains unchanged.', 'bs-sem-137': 'The unavailable Confirmation step incorrectly receives aria-current=step while Review remains the genuine current step.', 'bs-sem-141': 'The general navigation landmark is incorrectly named Booking progress while the genuine Booking progress landmark remains present.', 'bs-sem-142': 'The Booking progress landmark is incorrectly named Help and policies while its progress structure remains unchanged.', 'bs-sem-143': 'The service-selection region is incorrectly named Current booking summary while the genuine booking summary remains present.', 'bs-sem-144': 'The current booking summary is incorrectly named Customer details while the genuine customer-details region remains present.', 'bs-sem-145': 'The clinic and location region is incorrectly named Customer contact details while retaining clinic and location content.', 'bs-sem-147': 'The Booking details page is incorrectly titled Help and policies while its route, heading, form, and behavior remain Booking details.', 'bs-sem-148': 'The Review appointment page is incorrectly titled Booking confirmed while the page still states that no appointment is confirmed.', 'bs-sem-149': 'The completed confirmation page is incorrectly titled Confirm booking while its confirmed state and booking reference remain unchanged.', 'bs-sem-150': 'The Help and policies page is incorrectly titled Schedule appointment while its route and help content remain unchanged.', 'bs-sem-151': 'The Email field changes autocomplete from email to username while retaining its email label, type, value handling, and submission behavior.', 'bs-sem-152': 'The Phone field changes autocomplete from tel to fax tel while retaining its phone label, type, value handling, and submission behavior.', 'bs-sem-153': 'The Full name field changes autocomplete from name to organization-title while retaining its full-name purpose and behavior.', 'bs-sem-154': 'The Full name field changes autocomplete from name to given-name while still collecting and validating a complete name.', 'bs-sem-155': 'An English cancellation-policy paragraph is incorrectly marked lang=fr while its text and context remain English.', 'bs-sem-156': 'An English booking-confirmation message is incorrectly marked lang=es while its text and context remain English.', 'bs-sem-157': 'An English preparation-guidance paragraph is incorrectly marked lang=de while its text and context remain English.', 'bs-sem-158': 'An English arrival-guidance paragraph is incorrectly marked lang=it while its text and context remain English.'}
@@ -240,7 +259,7 @@ def test_active_policy_selects_all_approved_booking_checkpoint_cases() -> None:
     "PASS": 177, "FAIL": 0, "INSUFFICIENT_EVIDENCE": 2, "UNCONTRACTED": 0,
   }
   assert status["status_count_basis"] == (
-    "prospective-booking-33-179-case-validation")
+    "post-activation-booking-33-179-case-validation")
   for case_id in APPROVED_CASES:
     assert (PACKAGE / f"booking-{case_id}-review.json").is_file()
   assert not (PACKAGE / "booking-bs-sem-125-review.json").exists()
@@ -344,3 +363,107 @@ def test_readme_records_32_approvals_and_pending_graph_revision() -> None:
     if byte < 32 and byte not in {9, 10, 13}
   }
   assert unexpected == set()
+
+
+def test_booking_179_post_activation_result_binds_exact_execution() -> None:
+  result = _json(ACTIVATION_RESULTS)
+
+  assert result["schema_version"] == "artifact-policy-case-activation-results-v1"
+  assert result["review_status"] == "implementation-pending-independent-review"
+  assert result["case_ids"] == EXPECTED_CASES
+  assert result["activation"] == {
+    "status": "active-and-post-activation-validated",
+    "commit": "9bbcf5e06dc7b7ac51d44af2e0e384f685a73cb0",
+    "tree": "65f63bdd71fc5dd58a145763cdb079ffaed8a097",
+    "parent_commit": "e6e201b1cd882a6f6e4bbbf16deb8da70aadfbf5",
+    "patch_sha256": "388a0c769f53127ab3ff70b89083803405d8d4b5d6e6036dc7f8b29e4e17ad2f",
+    "accepted_current_policy_membership": 179,
+    "validated_branch": "feature/booking-scaled-batch",
+    "local_main_at_validation": "ce5a0a10a221a57d6103241a1137f28445239f32",
+  }
+  package = result["post_activation_validation"]["package"]
+  assert package["package_manifest"]["sha256"] == (
+    "2614b1d5e18aefb2e3dd767f8476552b2e1746fc1f5ef2f4dec83c11df52583a")
+  assert package["package_tree_sha256"] == (
+    "31ad4f8d39bbabf72657b234f1a27d8b02ef37c00e3b30c58820fa15f0c9441e")
+  assert package["payload_manifest"]["sha256"] == (
+    "b273790f20e63bb543baf22f9d6cf1cc03b7d112b21bbb95db6380c72cb8b1ac")
+  assert package["results"]["sha256"] == (
+    "63b96fcf0f0210a6eeb356ce1daa5a2c10280529df3571c5cf537a949c3774c1")
+  assert result["post_activation_validation"]["production_output"]["tree_sha256"] == (
+    "e6af584f897f615d7fbc16d8e322468da4ac4909db710f2adcb550e72875b5b3")
+  assert result["post_activation_validation"]["execution"]["exit_code"] == 0
+
+
+def test_booking_179_outcomes_preserve_prior_policy_and_execution_distinction() -> None:
+  result = _json(ACTIVATION_RESULTS)
+  validation = result["post_activation_validation"]
+  cohort = validation["cohort_result"]
+  outcomes = validation["all_case_outcomes"]
+
+  assert len(outcomes) == len(set(outcomes)) == 179
+  assert cohort["status_counts"] == {
+    "PASS": 177,
+    "FAIL": 0,
+    "INSUFFICIENT_EVIDENCE": 2,
+    "NOT_APPLICABLE": 0,
+  }
+  assert cohort["executed_case_count"] == 178
+  assert cohort["preclassified_case_count"] == 1
+  assert cohort["insufficient_evidence_cases"] == ["fp-sem-029", "fp-sem-063"]
+  assert validation["preclassified_result"]["case_id"] == "fp-sem-029"
+  assert validation["preclassified_result"]["executed_by_validator"] is False
+  assert validation["preclassified_result"]["reported_by_cli"] is True
+  assert all(outcomes[case_id] == "PASS" for case_id in EXPECTED_CASES)
+
+  previous = _json(PACKAGE / HISTORICAL_RESULTS["146"][0])
+  previous_outcomes = previous["post_activation_validation"]["all_case_outcomes"]
+  assert len(previous_outcomes) == 146
+  assert {case_id: outcomes[case_id] for case_id in previous_outcomes} == (
+    previous_outcomes)
+
+
+def test_booking_graph_reports_and_graph_v2_selection_are_bound() -> None:
+  result = _json(ACTIVATION_RESULTS)
+  graph = result["booking_graph_validation"]
+  expected_reports = {
+    "bs-sem-123": "ff54ac78f9013794b9babb4ff86501c4c2506c568eef32961a3f051684c4d948",
+    "bs-sem-125": "c0fb9f55098eafeeb009a7bf03f02d36bf999685af83ad8f45df92fb242d45cc",
+  }
+
+  assert graph["status"] == "PASS"
+  assert graph["required_not_applicable_count"] == 0
+  for case_id, report_sha256 in expected_reports.items():
+    assert graph["cases"][case_id]["overall_status"] == "PASS"
+    assert graph["cases"][case_id]["transition_status"] == "PASS"
+    assert graph["cases"][case_id]["destination_isolation_status"] == "PASS"
+    assert graph["cases"][case_id]["report_sha256"] == report_sha256
+    assert result["activated_cases"][case_id]["report_sha256"] == report_sha256
+
+  assert graph["bs_sem_125_selected_manifest"] == (
+    "booking-bs-sem-125-graph-v2-reviewed-manifest.json")
+  assert graph["bs_sem_125_historical_v1_selected"] is False
+  assert graph["bs_sem_125_approved_contract_sha256"] == (
+    "c944a152a38ed5658a6caf8f2656aba9e4d1784aaaf176be9c9335088b0bf5f6")
+
+
+def test_booking_result_preserves_historical_records_and_status_inventory() -> None:
+  result = _json(ACTIVATION_RESULTS)
+  status = _json(PACKAGE / "implemented-current-policy-status.json")
+
+  for count, (filename, sha256) in HISTORICAL_RESULTS.items():
+    assert _sha(PACKAGE / filename) == sha256
+    binding = result["prior_result_bindings"]
+    assert binding[f"historical_{count}_case_record"] == filename
+    assert binding[f"historical_{count}_case_record_sha256"] == sha256
+    assert binding[f"historical_{count}_case_record_unchanged"] is True
+
+  booking = status["booking_33_activation"]
+  assert booking["activation_results"] == ACTIVATION_RESULTS.name
+  assert booking["case_ids"] == EXPECTED_CASES
+  assert booking["executed_case_count"] == 178
+  assert booking["preclassified_case_ids"] == ["fp-sem-029"]
+  assert booking["actual_case_statuses"] == {
+    case_id: "PASS" for case_id in EXPECTED_CASES
+  }
+  assert set(result["formal_approvals"]) == set(EXPECTED_CASES)

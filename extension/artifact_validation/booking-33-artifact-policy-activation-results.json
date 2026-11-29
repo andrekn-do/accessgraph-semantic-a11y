@@ -1,0 +1,1288 @@
+{
+  "schema_version": "artifact-policy-case-activation-results-v1",
+  "record_id": "accessgraph-booking-33-179-post-activation-result-9bbcf5e0",
+  "recorded_date": "2026-11-30",
+  "review_status": "implementation-pending-independent-review",
+  "case_ids": [
+    "bs-sem-112",
+    "bs-sem-113",
+    "bs-sem-114",
+    "bs-sem-117",
+    "bs-sem-120",
+    "bs-sem-121",
+    "bs-sem-122",
+    "bs-sem-123",
+    "bs-sem-125",
+    "bs-sem-126",
+    "bs-sem-127",
+    "bs-sem-131",
+    "bs-sem-132",
+    "bs-sem-135",
+    "bs-sem-136",
+    "bs-sem-137",
+    "bs-sem-141",
+    "bs-sem-142",
+    "bs-sem-143",
+    "bs-sem-144",
+    "bs-sem-145",
+    "bs-sem-147",
+    "bs-sem-148",
+    "bs-sem-149",
+    "bs-sem-150",
+    "bs-sem-151",
+    "bs-sem-152",
+    "bs-sem-153",
+    "bs-sem-154",
+    "bs-sem-155",
+    "bs-sem-156",
+    "bs-sem-157",
+    "bs-sem-158"
+  ],
+  "applications": [
+    "booking-scheduler"
+  ],
+  "application_names": [
+    "Booking Scheduler"
+  ],
+  "activation": {
+    "status": "active-and-post-activation-validated",
+    "commit": "9bbcf5e06dc7b7ac51d44af2e0e384f685a73cb0",
+    "tree": "65f63bdd71fc5dd58a145763cdb079ffaed8a097",
+    "parent_commit": "e6e201b1cd882a6f6e4bbbf16deb8da70aadfbf5",
+    "patch_sha256": "388a0c769f53127ab3ff70b89083803405d8d4b5d6e6036dc7f8b29e4e17ad2f",
+    "accepted_current_policy_membership": 179,
+    "validated_branch": "feature/booking-scaled-batch",
+    "local_main_at_validation": "ce5a0a10a221a57d6103241a1137f28445239f32"
+  },
+  "formal_approvals": {
+    "bs-sem-112": {
+      "path": "extension/artifact_validation/booking-bs-sem-112-review.json",
+      "sha256": "fafa089557816bf06eb9daa26536c07ffa2a9099e00894e9242c5ea0d50da5cc",
+      "verdict": "PASS",
+      "source_review_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+      "reviewed_contract": {
+        "path": "extension/artifact_validation/contracts/booking-bs-sem-112-reviewed/bs-sem-112.json",
+        "sha256": "2488985c67d4733b43d5754733af724eef4818707b6944944b908133b6da70ff"
+      },
+      "formal_review_proposal": {
+        "path": "extension/artifact_validation/review-evidence/bs-sem-112/review-inputs/bs-sem-112-formal-review-proposal.json",
+        "sha256": "da20632489bab570adae67fd43fbf52a3bbc7d1bb41853777d52f351adaf8cd1"
+      },
+      "candidate_id": "cand_9f2f3492beec",
+      "external_dossier_sha256": "261af47b09a1a385e9ac951e4013e2e5b0beac0578af94b72e28928552c099aa"
+    },
+    "bs-sem-113": {
+      "path": "extension/artifact_validation/booking-bs-sem-113-review.json",
+      "sha256": "cd5d025d564cb6378d8c8c13bd43b193c613393645083a85c338b7adaec4c128",
+      "verdict": "PASS",
+      "source_review_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+      "reviewed_contract": {
+        "path": "extension/artifact_validation/contracts/booking-bs-sem-113-reviewed/bs-sem-113.json",
+        "sha256": "f32cdb2baf7feb53c68c18910c5cae4e0ea39cf6ed33d3bc04a878256f5aa53c"
+      },
+      "formal_review_proposal": {
+        "path": "extension/artifact_validation/review-evidence/bs-sem-113/review-inputs/bs-sem-113-formal-review-proposal.json",
+        "sha256": "9c3f2cb54d3d741a71f7b9afc7a45a6b538b4736b0b0e0e01e8f5e527673514c"
+      },
+      "candidate_id": "cand_18d5de0dcb83",
+      "external_dossier_sha256": "2b6f88dcefa0d0e42a99be57016f46084b7d7bb0c54f5988952567073e2f9780"
+    },
+    "bs-sem-114": {
+      "path": "extension/artifact_validation/booking-bs-sem-114-review.json",
+      "sha256": "42f755e125a10e89604712ed6d9070ef382d6b0009ed472234c78b38b2c2487d",
+      "verdict": "PASS",
+      "source_review_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+      "reviewed_contract": {
+        "path": "extension/artifact_validation/contracts/booking-bs-sem-114-reviewed/bs-sem-114.json",
+        "sha256": "3ca501e36f745f119b3d212dce033583f7189035fa1636f05b14575e94318958"
+      },
+      "formal_review_proposal": {
+        "path": "extension/artifact_validation/review-evidence/bs-sem-114/review-inputs/bs-sem-114-formal-review-proposal.json",
+        "sha256": "84a3ed526292ad9b80865bba0bb5e65189e397d747637d83ee736f0589c29d40"
+      },
+      "candidate_id": "cand_15d629ad8986",
+      "external_dossier_sha256": "68d170a0934fe980de404b57fe5bfb5a14793f8a7190a5b7e2ad5a8c626b5f83"
+    },
+    "bs-sem-117": {
+      "path": "extension/artifact_validation/booking-bs-sem-117-review.json",
+      "sha256": "d9b5c677cd409b67bb5c4990d39ff78b66c3b31c0638a52e01f8b5089942c6ca",
+      "verdict": "PASS",
+      "source_review_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+      "reviewed_contract": {
+        "path": "extension/artifact_validation/contracts/booking-bs-sem-117-reviewed/bs-sem-117.json",
+        "sha256": "c6568e0a5abdaee8019f5d8fcdaa448b1d69e83a7c29454629befc591eb35278"
+      },
+      "formal_review_proposal": {
+        "path": "extension/artifact_validation/review-evidence/bs-sem-117/review-inputs/bs-sem-117-formal-review-proposal.json",
+        "sha256": "8bbbaece5055f9f24afb7c36bfe83f9b09ffb93f82af04cad0e67bd5bed2c71b"
+      },
+      "candidate_id": "cand_01c34d530d4a",
+      "external_dossier_sha256": "11158c2ba27a37ffdb6d12815584c908ee671bb5e7e061083532e0a1a2ca598e"
+    },
+    "bs-sem-120": {
+      "path": "extension/artifact_validation/booking-bs-sem-120-review.json",
+      "sha256": "f8a52df8f7beee746d85563e6b81738be1c751b1935ace4fdf685317febc33e9",
+      "verdict": "PASS",
+      "source_review_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+      "reviewed_contract": {
+        "path": "extension/artifact_validation/contracts/booking-bs-sem-120-reviewed/bs-sem-120.json",
+        "sha256": "628be851ab2209b7dcccf73556ac8544c6b00ab54a3a79a74bb8539da034818a"
+      },
+      "formal_review_proposal": {
+        "path": "extension/artifact_validation/review-evidence/bs-sem-120/review-inputs/bs-sem-120-formal-review-proposal.json",
+        "sha256": "36282693169d60bf39d9b6f55735461403e06470b799bcde755654632ed7bfa2"
+      },
+      "candidate_id": "cand_b1665b46d808",
+      "external_dossier_sha256": "22959213517f14060c27d247851375b94480688dfff0ff48eb426ce9edb4cc65"
+    },
+    "bs-sem-121": {
+      "path": "extension/artifact_validation/booking-bs-sem-121-review.json",
+      "sha256": "8f3115b295d92abb064cf0d07a8c3791f58609359cf9ee80eddcd6dd171373b0",
+      "verdict": "PASS",
+      "source_review_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+      "reviewed_contract": {
+        "path": "extension/artifact_validation/contracts/booking-bs-sem-121-reviewed/bs-sem-121.json",
+        "sha256": "4ccd63391246b9955696c3be8f2e57b2f43e62cba6cad4ff36ac5ae83eef12c0"
+      },
+      "formal_review_proposal": {
+        "path": "extension/artifact_validation/review-evidence/bs-sem-121/review-inputs/bs-sem-121-formal-review-proposal.json",
+        "sha256": "106162dd005d95a4b8b6edd688eb09c285d5fc269973c757d4b34d6b3bf91b40"
+      },
+      "candidate_id": "cand_12713444fd5c",
+      "external_dossier_sha256": "dbc70c3b12f12c679fe399b420afa1921fcab29d822ee08ede3080c49c53487a"
+    },
+    "bs-sem-122": {
+      "path": "extension/artifact_validation/booking-bs-sem-122-review.json",
+      "sha256": "1cebb6d1a20f3ccc266075858347d731bfc1327bf45976b83aa2a812a1029f82",
+      "verdict": "PASS",
+      "source_review_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+      "reviewed_contract": {
+        "path": "extension/artifact_validation/contracts/booking-bs-sem-122-reviewed/bs-sem-122.json",
+        "sha256": "4643a79ec581e775be36ff7855c5e71716335c5fe6b86d95d97c2b3e63b7295f"
+      },
+      "formal_review_proposal": {
+        "path": "extension/artifact_validation/review-evidence/bs-sem-122/review-inputs/bs-sem-122-formal-review-proposal.json",
+        "sha256": "5cdb8e38bad4150a2ee4be6d710e9a6820b1346d8c1b59a3bcfb2d3395e8124b"
+      },
+      "candidate_id": "cand_6970179d20e0",
+      "external_dossier_sha256": "bdfab8bd80f821c5d96867509ec3250992330327df10225a3f629d3f5052d023"
+    },
+    "bs-sem-123": {
+      "path": "extension/artifact_validation/booking-bs-sem-123-review.json",
+      "sha256": "8f18d3e3ac53d792ff58ca0e765f9087a496befcb0b745143aee20a23f7371f8",
+      "verdict": "PASS",
+      "source_review_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+      "reviewed_contract": {
+        "path": "extension/artifact_validation/contracts/booking-bs-sem-123-reviewed/bs-sem-123.json",
+        "sha256": "b6452415f0a3c8789010fc9a80b374204aff7a4f689d636bbc2710d8b734ab50"
+      },
+      "formal_review_proposal": {
+        "path": "extension/artifact_validation/review-evidence/bs-sem-123/review-inputs/bs-sem-123-formal-review-proposal.json",
+        "sha256": "7fff3febc6b6e7bfee17c3ad0842a961e9d006898cd63b9b1a6a23db84ba5d36"
+      },
+      "candidate_id": "cand_1dec2fbe1bdf",
+      "external_dossier_sha256": "4c1905f4907187706894974c69322f18256d27f7e4a7aac8cf026c1f70a6cb61"
+    },
+    "bs-sem-125": {
+      "path": "extension/artifact_validation/bs-sem-125-graph-v2-artifact-contract-review.json",
+      "sha256": "acf6881f97bf592bb24218a145bd2791bb5ae0406c24a2f4a523d7d946d9b52a",
+      "verdict": "PASS",
+      "source_review_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+      "reviewed_contract": {
+        "path": "extension/artifact_validation/contracts/booking-bs-sem-125-graph-v2-reviewed/bs-sem-125.json",
+        "sha256": "c944a152a38ed5658a6caf8f2656aba9e4d1784aaaf176be9c9335088b0bf5f6"
+      },
+      "formal_review_proposal": {
+        "path": "extension/artifact_validation/review-evidence/bs-sem-125/review-inputs/bs-sem-125-graph-v2-contract-revision-proposal.json",
+        "sha256": "9c540f5872fa1d424fa8b52969b37f67d74ea0b8071caf7a04ce4561717e2c54"
+      },
+      "candidate_id": "cand_8d9ecf43c5b9",
+      "external_dossier_sha256": "070b67417dee90cb2aac9ed396db5e7c87031f04e30b3bb35d645beb3db96453"
+    },
+    "bs-sem-126": {
+      "path": "extension/artifact_validation/booking-bs-sem-126-review.json",
+      "sha256": "3c70848daa50eb238f8632f0edc62a97aac5790656a252e3b78c2a3dda1538ff",
+      "verdict": "PASS",
+      "source_review_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+      "reviewed_contract": {
+        "path": "extension/artifact_validation/contracts/booking-bs-sem-126-reviewed/bs-sem-126.json",
+        "sha256": "eb8d3a5fc973b035659b3d7a5a8106cfd80b3b6193c7449009f43fce03c38115"
+      },
+      "formal_review_proposal": {
+        "path": "extension/artifact_validation/review-evidence/bs-sem-126/review-inputs/bs-sem-126-formal-review-proposal.json",
+        "sha256": "42d25048b049678e4fb122d0c61a0f90a65a93cba0ca31b40ff8b5d7ad44e5c9"
+      },
+      "candidate_id": "cand_809072c792db",
+      "external_dossier_sha256": "524e20bc1431a59f6d6a3d7c01a3ee233fb404745ba531caff2e73ca58dc3d5b"
+    },
+    "bs-sem-127": {
+      "path": "extension/artifact_validation/booking-bs-sem-127-review.json",
+      "sha256": "b1b694e568524d8c553275481b48c6630355fdea332d8c5539e8cb1b26fe88c8",
+      "verdict": "PASS",
+      "source_review_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+      "reviewed_contract": {
+        "path": "extension/artifact_validation/contracts/booking-bs-sem-127-reviewed/bs-sem-127.json",
+        "sha256": "8f2b2fa3b5c9b94c4e5d295ad015831816910333c5934bd350c4539251ee87bd"
+      },
+      "formal_review_proposal": {
+        "path": "extension/artifact_validation/review-evidence/bs-sem-127/review-inputs/bs-sem-127-formal-review-proposal.json",
+        "sha256": "9c118a2abc52516031db28646c5d66b166dd3d68750b8393c745e0bb9c1a1375"
+      },
+      "candidate_id": "cand_d09e1c6c32d1",
+      "external_dossier_sha256": "b8ebb45c59b11e36e3808b7e79eae08b09ea8cb23662101938c4b822d110ab98"
+    },
+    "bs-sem-131": {
+      "path": "extension/artifact_validation/booking-bs-sem-131-review.json",
+      "sha256": "a79fdaa59190bd42b7c4b9c253bae5ce4b2c352a80eef83435f26d4171152647",
+      "verdict": "PASS",
+      "source_review_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+      "reviewed_contract": {
+        "path": "extension/artifact_validation/contracts/booking-bs-sem-131-reviewed/bs-sem-131.json",
+        "sha256": "2e68ebc50a6815a98b030887fc07c832a1c492451cebbdec4b209ecc7fdd7829"
+      },
+      "formal_review_proposal": {
+        "path": "extension/artifact_validation/review-evidence/bs-sem-131/review-inputs/bs-sem-131-formal-review-proposal.json",
+        "sha256": "5950090b9ec90687fa77ded63c1b99238e66c4c1db88b3c909f69f50752cfd78"
+      },
+      "candidate_id": "cand_bd16fd3ef1a8",
+      "external_dossier_sha256": "689198710d480cca5b3d0a488299a084d7eb33874b70610760f3ac45f1b86f34"
+    },
+    "bs-sem-132": {
+      "path": "extension/artifact_validation/booking-bs-sem-132-review.json",
+      "sha256": "7faf70095c6dd6cd742f098ede984c3eda2a92cf49878c024d7d8f8e90c93f2b",
+      "verdict": "PASS",
+      "source_review_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+      "reviewed_contract": {
+        "path": "extension/artifact_validation/contracts/booking-bs-sem-132-reviewed/bs-sem-132.json",
+        "sha256": "0087d519e534459c9183c863ce225c9f3199dc2af92fbe20b6727020c696dc67"
+      },
+      "formal_review_proposal": {
+        "path": "extension/artifact_validation/review-evidence/bs-sem-132/review-inputs/bs-sem-132-formal-review-proposal.json",
+        "sha256": "c5e52dacfa3c6eb415eaede0cfe173a34e2299345c9c0a19c2f3697dbbbbe8fd"
+      },
+      "candidate_id": "cand_31dcae72d098",
+      "external_dossier_sha256": "41ed948579588bda239729ffcac91738426906105c6c5375c8c23c8202dca971"
+    },
+    "bs-sem-135": {
+      "path": "extension/artifact_validation/booking-bs-sem-135-review.json",
+      "sha256": "227966bbe147fd545d0c234c05ac178ea2aa54accdf0822be4e624643368245e",
+      "verdict": "PASS",
+      "source_review_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+      "reviewed_contract": {
+        "path": "extension/artifact_validation/contracts/booking-bs-sem-135-reviewed/bs-sem-135.json",
+        "sha256": "c0022db54fb48827c7ee44c4ff0b3f613d59e84cb448b3990f60ff5b98155765"
+      },
+      "formal_review_proposal": {
+        "path": "extension/artifact_validation/review-evidence/bs-sem-135/review-inputs/bs-sem-135-formal-review-proposal.json",
+        "sha256": "32c8739edb5ca37bc90895ef010935ee3f03330f5f5bc844468927f94424aed1"
+      },
+      "candidate_id": "cand_dd349a448319",
+      "external_dossier_sha256": "7f3f8b12fb7b738f063bb64ce0529068151002293868c7fcdc76760ef897ace2"
+    },
+    "bs-sem-136": {
+      "path": "extension/artifact_validation/booking-bs-sem-136-review.json",
+      "sha256": "969bc6b964bc4dda58519151eff77fd6156e26b499105a949704124ba2af77fc",
+      "verdict": "PASS",
+      "source_review_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+      "reviewed_contract": {
+        "path": "extension/artifact_validation/contracts/booking-bs-sem-136-reviewed/bs-sem-136.json",
+        "sha256": "929031af0b30f1311039c337da4e05580c5b44ce02c467b4ea18a2f0966b79d6"
+      },
+      "formal_review_proposal": {
+        "path": "extension/artifact_validation/review-evidence/bs-sem-136/review-inputs/bs-sem-136-formal-review-proposal.json",
+        "sha256": "f8833b4cda381db1a4e0e74c80acdcd2046a095bc7b0a4cfd2c9c8a4b82cc4de"
+      },
+      "candidate_id": "cand_ecc079b910eb",
+      "external_dossier_sha256": "58f5a19459f7ed75b288b1a98bc0e404f5a3385935d72badd0bae67756ec1a70"
+    },
+    "bs-sem-137": {
+      "path": "extension/artifact_validation/booking-bs-sem-137-review.json",
+      "sha256": "3aa3f8585752eff26bcbc03d0bdc8fe23545b93c621e8dac6ed6079070b4708e",
+      "verdict": "PASS",
+      "source_review_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+      "reviewed_contract": {
+        "path": "extension/artifact_validation/contracts/booking-bs-sem-137-reviewed/bs-sem-137.json",
+        "sha256": "df45340a4f6a26819b69673e947230c915cc01a82d643903132d5e06c2681deb"
+      },
+      "formal_review_proposal": {
+        "path": "extension/artifact_validation/review-evidence/bs-sem-137/review-inputs/bs-sem-137-formal-review-proposal.json",
+        "sha256": "3297f0d44035257dc340fbb617a0ba12ea72ac3c35aad7231d9bc4d4a3660ef4"
+      },
+      "candidate_id": "cand_827ea18a40ec",
+      "external_dossier_sha256": "e5948236aac15730c068ebeab734cd71f850be6209ddc2d348b4535f5b3a98af"
+    },
+    "bs-sem-141": {
+      "path": "extension/artifact_validation/booking-bs-sem-141-review.json",
+      "sha256": "a7a6fdd36da69308572d9db07f0ec4d21a0913ca9586d7ba440e38e8a28742ba",
+      "verdict": "PASS",
+      "source_review_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+      "reviewed_contract": {
+        "path": "extension/artifact_validation/contracts/booking-bs-sem-141-reviewed/bs-sem-141.json",
+        "sha256": "79c14c28803d10eb203c22064a5250737caafd39e74604cb51d1ef834e209c94"
+      },
+      "formal_review_proposal": {
+        "path": "extension/artifact_validation/review-evidence/bs-sem-141/review-inputs/bs-sem-141-formal-review-proposal.json",
+        "sha256": "ea90bc3f0e4b07576831df4ae403d42674f9f52ba937715425eba6f73c7253bb"
+      },
+      "candidate_id": "cand_90f0c5d94617",
+      "external_dossier_sha256": "78cb2c0699f4856d919c15a342dc8b272f7ad148a662774b469f3b83681cd671"
+    },
+    "bs-sem-142": {
+      "path": "extension/artifact_validation/booking-bs-sem-142-review.json",
+      "sha256": "3ceaaaac6408746f34e621064f2acfeef9eef310780cb345b24a9db45e3a24f9",
+      "verdict": "PASS",
+      "source_review_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+      "reviewed_contract": {
+        "path": "extension/artifact_validation/contracts/booking-bs-sem-142-reviewed/bs-sem-142.json",
+        "sha256": "a50a5007e7383eef2a3d24dbcaad0657adb060602119f9d1c35615c9e6aed1f3"
+      },
+      "formal_review_proposal": {
+        "path": "extension/artifact_validation/review-evidence/bs-sem-142/review-inputs/bs-sem-142-formal-review-proposal.json",
+        "sha256": "a433453fd5c998362f6897f0f6473bf1fc9e0bd0093c3b5375140c4deb86596e"
+      },
+      "candidate_id": "cand_25a63140f15d",
+      "external_dossier_sha256": "6e3893eff2f808449efc329aaaadd53cbf7f846b94793c5a9fa62aba4384d082"
+    },
+    "bs-sem-143": {
+      "path": "extension/artifact_validation/booking-bs-sem-143-review.json",
+      "sha256": "0e632f24043f89201bbfddb17ede7dd035a589dfcd3ac2e519b5aacc800e703c",
+      "verdict": "PASS",
+      "source_review_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+      "reviewed_contract": {
+        "path": "extension/artifact_validation/contracts/booking-bs-sem-143-reviewed/bs-sem-143.json",
+        "sha256": "68e9384d4242c8cd79bbb19a19af27ca3ed2581fdbda951841b06b4b88256834"
+      },
+      "formal_review_proposal": {
+        "path": "extension/artifact_validation/review-evidence/bs-sem-143/review-inputs/bs-sem-143-formal-review-proposal.json",
+        "sha256": "ac082c35233d9e00d7e97062e4c555d31ed1d4947780ac6e9d5a86e9720411d7"
+      },
+      "candidate_id": "cand_abcfa933a634",
+      "external_dossier_sha256": "2aa553f105b71289d8547356d2df3bfe00d77033debd23e67a671f0607f8df4d"
+    },
+    "bs-sem-144": {
+      "path": "extension/artifact_validation/booking-bs-sem-144-review.json",
+      "sha256": "1bef945fccd81d69408459c7f324de00d383d5f47352266b3fd9fdd7ba5cd4c0",
+      "verdict": "PASS",
+      "source_review_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+      "reviewed_contract": {
+        "path": "extension/artifact_validation/contracts/booking-bs-sem-144-reviewed/bs-sem-144.json",
+        "sha256": "7db9738340242b08bd9b6a8627b842d3a8c3c87bd0d9a5f85340e6ceeaf13ec6"
+      },
+      "formal_review_proposal": {
+        "path": "extension/artifact_validation/review-evidence/bs-sem-144/review-inputs/bs-sem-144-formal-review-proposal.json",
+        "sha256": "86382200dce6a8d25ed054d57dfc0a8a3532658b6aa4ac72bbfb85683d86c335"
+      },
+      "candidate_id": "cand_af64722d99ba",
+      "external_dossier_sha256": "7ea3e36dfa5586b3a9f8a39fca913ce16d7a6a18dbf1ea74462da5ff74725e90"
+    },
+    "bs-sem-145": {
+      "path": "extension/artifact_validation/booking-bs-sem-145-review.json",
+      "sha256": "7f734ba9033741796434fae796092d1d1a6f479bf0b4e17dcdce4e44c59c16f3",
+      "verdict": "PASS",
+      "source_review_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+      "reviewed_contract": {
+        "path": "extension/artifact_validation/contracts/booking-bs-sem-145-reviewed/bs-sem-145.json",
+        "sha256": "28cf1c7b809d53d2bc92db9eef8b75b9934a9a0e6f4c9e94b65f4ee0c77251ae"
+      },
+      "formal_review_proposal": {
+        "path": "extension/artifact_validation/review-evidence/bs-sem-145/review-inputs/bs-sem-145-formal-review-proposal.json",
+        "sha256": "d4f0915ad74b8d49ca0ec878c486c664d11986a7f0e4dfb3bf6bc1a4c86af66c"
+      },
+      "candidate_id": "cand_a57304f335ba",
+      "external_dossier_sha256": "55a962e39e69618ed6815a3fe40cc3864a418f2734cc676df248f7ad4e449e33"
+    },
+    "bs-sem-147": {
+      "path": "extension/artifact_validation/booking-bs-sem-147-review.json",
+      "sha256": "1ba8d52a27b87e0efdc8d370dfb357efb9096f7b0debf86e1182a5f3fd65005b",
+      "verdict": "PASS",
+      "source_review_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+      "reviewed_contract": {
+        "path": "extension/artifact_validation/contracts/booking-bs-sem-147-reviewed/bs-sem-147.json",
+        "sha256": "36260f1eb22ea8c11cf1fc39491b3f1cd50eb0f2d23ed89417d1ce04fe98e14c"
+      },
+      "formal_review_proposal": {
+        "path": "extension/artifact_validation/review-evidence/bs-sem-147/review-inputs/bs-sem-147-formal-review-proposal.json",
+        "sha256": "d9f0e9138b5c1e1714bbe650ee6351af6314afd50b8eef83e2bb34543745c8da"
+      },
+      "candidate_id": "cand_2351ef0f5489",
+      "external_dossier_sha256": "033b88a5bb4236e01e4be306632e96acdd211a4277188484865d40a9487c8b72"
+    },
+    "bs-sem-148": {
+      "path": "extension/artifact_validation/booking-bs-sem-148-review.json",
+      "sha256": "c2c0eb519465679010f55b247f0e4bc9cd90062bc35e3bb15283e5dfcfe9a89d",
+      "verdict": "PASS",
+      "source_review_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+      "reviewed_contract": {
+        "path": "extension/artifact_validation/contracts/booking-bs-sem-148-reviewed/bs-sem-148.json",
+        "sha256": "b708963ca077f241a6fb9103c82512cff96df9eab65507a4f49f070291df24ed"
+      },
+      "formal_review_proposal": {
+        "path": "extension/artifact_validation/review-evidence/bs-sem-148/review-inputs/bs-sem-148-formal-review-proposal.json",
+        "sha256": "9d8229b1076eec0717c47acfb39ef804fd97255f1797da76e70feac67ce28f73"
+      },
+      "candidate_id": "cand_2351ef0f5489",
+      "external_dossier_sha256": "723c6fa70cd4ec0a72f610e8aa4e89cfa9b4256f201c1a90e4d6630f8e949bb2"
+    },
+    "bs-sem-149": {
+      "path": "extension/artifact_validation/booking-bs-sem-149-review.json",
+      "sha256": "5d04dc0ee412636c34b5b5b2f4a27cba47d04de727c58684dbe1b348a1e1bb36",
+      "verdict": "PASS",
+      "source_review_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+      "reviewed_contract": {
+        "path": "extension/artifact_validation/contracts/booking-bs-sem-149-reviewed/bs-sem-149.json",
+        "sha256": "fa2364498b9c8ac0d09d9ae0d667f2ba0dc7b3dc50ea8ff39ccdfe8370a086e7"
+      },
+      "formal_review_proposal": {
+        "path": "extension/artifact_validation/review-evidence/bs-sem-149/review-inputs/bs-sem-149-formal-review-proposal.json",
+        "sha256": "069d4678a0fc9710a62d2e0462e447e60056ffc32525920ea13b4b69923d55c7"
+      },
+      "candidate_id": "cand_2351ef0f5489",
+      "external_dossier_sha256": "69264ccf334f5aaede1632f60c2204a832cbeb027609768171ba93e0808dd092"
+    },
+    "bs-sem-150": {
+      "path": "extension/artifact_validation/booking-bs-sem-150-review.json",
+      "sha256": "83c07f2c63087115117c4a135a070f56bedad4505fe345d29ba19d32e23c7e65",
+      "verdict": "PASS",
+      "source_review_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+      "reviewed_contract": {
+        "path": "extension/artifact_validation/contracts/booking-bs-sem-150-reviewed/bs-sem-150.json",
+        "sha256": "c9e3c50152f697d517e78775118694cc9d59dbd28d518a782b869baffcae9d8f"
+      },
+      "formal_review_proposal": {
+        "path": "extension/artifact_validation/review-evidence/bs-sem-150/review-inputs/bs-sem-150-formal-review-proposal.json",
+        "sha256": "f7a08a3aa63d10a8c927079f755ad5493f4caa8ba7bca63d0937482ac6fc7a42"
+      },
+      "candidate_id": "cand_2351ef0f5489",
+      "external_dossier_sha256": "cfd62886e41db385fe8e8c8070c9d2cfde422ae53cdcf50ce3f2b9eb36cb2024"
+    },
+    "bs-sem-151": {
+      "path": "extension/artifact_validation/booking-bs-sem-151-review.json",
+      "sha256": "372c3b7814e9b36f40465187e8df16464f14a747426469273230bfd764032be1",
+      "verdict": "PASS",
+      "source_review_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+      "reviewed_contract": {
+        "path": "extension/artifact_validation/contracts/booking-bs-sem-151-reviewed/bs-sem-151.json",
+        "sha256": "e50df080a976eebfed0602ba6f8f4bd641aa4cdc32061f3e68d116034f0a7e79"
+      },
+      "formal_review_proposal": {
+        "path": "extension/artifact_validation/review-evidence/bs-sem-151/review-inputs/bs-sem-151-formal-review-proposal.json",
+        "sha256": "b25ce0d916959d10a481030c2c0784a5cb2a00e6cbafcc00c81075dc2818ae2a"
+      },
+      "candidate_id": "cand_a06d0ee7c00e",
+      "external_dossier_sha256": "f9fac0b07a7d219139969aca89cd27cc523c674bc7d0e16e0636c57113e6b076"
+    },
+    "bs-sem-152": {
+      "path": "extension/artifact_validation/booking-bs-sem-152-review.json",
+      "sha256": "04b774ff1fc8bc281db74336644c185c13bd9142b3b4dc18fea284a5a7438093",
+      "verdict": "PASS",
+      "source_review_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+      "reviewed_contract": {
+        "path": "extension/artifact_validation/contracts/booking-bs-sem-152-reviewed/bs-sem-152.json",
+        "sha256": "6ad4464b10e5319ee47cfce9646d4c2d8d87c9a07400a87131bb5288a8fbe608"
+      },
+      "formal_review_proposal": {
+        "path": "extension/artifact_validation/review-evidence/bs-sem-152/review-inputs/bs-sem-152-formal-review-proposal.json",
+        "sha256": "a96bd37c0da86ebe9403621ffe7fce8fba7c9f7bed94061e55c85f57a3ba2cf8"
+      },
+      "candidate_id": "cand_7f4c0e61b861",
+      "external_dossier_sha256": "c9a0fa400097f832453fcafd880e88fb1a9e64b69384cf5167388cc42bd14de5"
+    },
+    "bs-sem-153": {
+      "path": "extension/artifact_validation/booking-bs-sem-153-review.json",
+      "sha256": "4c82819d12c15bd3846c7e8352aed65bccb6b1fbb7e80b4ea2ac0b2d92841940",
+      "verdict": "PASS",
+      "source_review_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+      "reviewed_contract": {
+        "path": "extension/artifact_validation/contracts/booking-bs-sem-153-reviewed/bs-sem-153.json",
+        "sha256": "f5645a7a3b84383f4b08e1617f93c2fc8335ec11899cfca542794a294ca7386a"
+      },
+      "formal_review_proposal": {
+        "path": "extension/artifact_validation/review-evidence/bs-sem-153/review-inputs/bs-sem-153-formal-review-proposal.json",
+        "sha256": "45c775ad6ea6028411105e7d4bac4cecfc5f21f7df683d366b897bd9785320fd"
+      },
+      "candidate_id": "cand_bf9a503b15da",
+      "external_dossier_sha256": "0c87ba1f5f5bc702aa70a1d3a95392e8ed6d67b57594b040a6d3b6611eff20ef"
+    },
+    "bs-sem-154": {
+      "path": "extension/artifact_validation/booking-bs-sem-154-review.json",
+      "sha256": "a6e7d0c044fb0fc558a3e4e563b2d2fd092f77125a644360f7366a3581a2aae0",
+      "verdict": "PASS",
+      "source_review_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+      "reviewed_contract": {
+        "path": "extension/artifact_validation/contracts/booking-bs-sem-154-reviewed/bs-sem-154.json",
+        "sha256": "34d298bf45fe889d632c8dbd91d7c7a1a688074897492f5258e66090003bf184"
+      },
+      "formal_review_proposal": {
+        "path": "extension/artifact_validation/review-evidence/bs-sem-154/review-inputs/bs-sem-154-formal-review-proposal.json",
+        "sha256": "dd1345a1caa7df557e89aa5fafbb5a55bfd78039f6941699d4a68d5863dbfb13"
+      },
+      "candidate_id": "cand_bf9a503b15da",
+      "external_dossier_sha256": "9292437cfa9137a5e02ac614bba702e6790ed2736ed3e662b10f1fb6758fa0e2"
+    },
+    "bs-sem-155": {
+      "path": "extension/artifact_validation/booking-bs-sem-155-review.json",
+      "sha256": "283da1a517700352c1ac4c3ed5a965ae0859b357ff5f8cd10a98bf35c034e463",
+      "verdict": "PASS",
+      "source_review_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+      "reviewed_contract": {
+        "path": "extension/artifact_validation/contracts/booking-bs-sem-155-reviewed/bs-sem-155.json",
+        "sha256": "cb198b7c77eb1685435cfd11d0ef4ce5992ef6af657a5c57074e41426339858f"
+      },
+      "formal_review_proposal": {
+        "path": "extension/artifact_validation/review-evidence/bs-sem-155/review-inputs/bs-sem-155-formal-review-proposal.json",
+        "sha256": "571a71868f1d654d8e3f7f1e426178d8d45474fca25f27ddeb6ee01d013f1c8f"
+      },
+      "candidate_id": "cand_e12f2dccfe99",
+      "external_dossier_sha256": "922350c86b75af2858fcc955448bdea85d936c007d67bc8b2134a34cb79a0763"
+    },
+    "bs-sem-156": {
+      "path": "extension/artifact_validation/booking-bs-sem-156-review.json",
+      "sha256": "37c77944a0c437844654907a583a71f71acf42fb954eb9c956bbf92fc5f3d459",
+      "verdict": "PASS",
+      "source_review_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+      "reviewed_contract": {
+        "path": "extension/artifact_validation/contracts/booking-bs-sem-156-reviewed/bs-sem-156.json",
+        "sha256": "df3507b4142e8b3b3c111ee2684285d31ee748c1ad2c68d792982a222f11b370"
+      },
+      "formal_review_proposal": {
+        "path": "extension/artifact_validation/review-evidence/bs-sem-156/review-inputs/bs-sem-156-formal-review-proposal.json",
+        "sha256": "70add7d0a263e95d74915151915870b8cd83f1058c3be16771a732c18feb9891"
+      },
+      "candidate_id": "cand_e8653c6033c8",
+      "external_dossier_sha256": "b74acc450e78a882fd6653d8f7b00e709181158b8d62889a038263c1a97c9a82"
+    },
+    "bs-sem-157": {
+      "path": "extension/artifact_validation/booking-bs-sem-157-review.json",
+      "sha256": "5d4519cd6cf0f904d8175560366204337a77dbb4a21fffe23f2e15b9f930bbde",
+      "verdict": "PASS",
+      "source_review_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+      "reviewed_contract": {
+        "path": "extension/artifact_validation/contracts/booking-bs-sem-157-reviewed/bs-sem-157.json",
+        "sha256": "ac264c492b05842c06b6606103d3d7ed37e481ae7718e700dd16d65fce638ac7"
+      },
+      "formal_review_proposal": {
+        "path": "extension/artifact_validation/review-evidence/bs-sem-157/review-inputs/bs-sem-157-formal-review-proposal.json",
+        "sha256": "0b8a8dfe67fc356246f5a9c36d588185bffa2b7bea2e126ff6dc97bcb247abf6"
+      },
+      "candidate_id": "cand_d277c4e9172d",
+      "external_dossier_sha256": "8b8b064dd8a27ab5cbba65f69b09c384551cc30ed29a0592ec90286027b55adb"
+    },
+    "bs-sem-158": {
+      "path": "extension/artifact_validation/booking-bs-sem-158-review.json",
+      "sha256": "d7b4a3759102ac8330c338439836a56f240d2173ec3609d47cf6ab6218731590",
+      "verdict": "PASS",
+      "source_review_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+      "reviewed_contract": {
+        "path": "extension/artifact_validation/contracts/booking-bs-sem-158-reviewed/bs-sem-158.json",
+        "sha256": "3d3a6f1042cadb53b328b55f2d3c2849f80183b0974bb20c207ea68a7044bc3a"
+      },
+      "formal_review_proposal": {
+        "path": "extension/artifact_validation/review-evidence/bs-sem-158/review-inputs/bs-sem-158-formal-review-proposal.json",
+        "sha256": "d89f2f937d9309ea8dbaa9ab59f2a3d224a75296d8e4153ec9df56896e1add3c"
+      },
+      "candidate_id": "cand_e10cdefb7d27",
+      "external_dossier_sha256": "6f8e5d15cf9c21d9f5e1b634156db88dc54a82926e9251845ead4f7b3a22be81"
+    }
+  },
+  "active_policy_binding": {
+    "current_policy_plan": {
+      "path": "extension/artifact_validation/current-policy-validation-plan.json",
+      "sha256": "f707d9625321975dd657eb7c5aa9bbc4d71968c07cfb88c16aafe9f99b803865"
+    },
+    "graph_validation_requirements": {
+      "path": "extension/artifact_validation/graph-validation-requirements.json",
+      "sha256": "8120743a95a9910ac22d4def974e3c7fd1df538d2c775dfeb29deadb5b12584e"
+    },
+    "active_manifests": [
+      "approved-manifest.json",
+      "pilot-manifest-v2.json",
+      "batch-a-manifest.json",
+      "batch-b-manifest.json",
+      "batch-c-group-1-manifest.json",
+      "batch-c-group-2-manifest.json",
+      "batch-c-group-3-manifest.json",
+      "batch-c-group-4-manifest-v2.json",
+      "batch-c-group-5-manifest-v2.json",
+      "finance-fp-sem-069-reviewed-proposal-manifest.json",
+      "finance-fp-sem-033-reviewed-proposal-manifest.json",
+      "finance-fp-sem-065-reviewed-proposal-manifest.json",
+      "finance-fp-sem-024-reviewed-proposal-manifest.json",
+      "finance-fp-sem-036-reviewed-proposal-manifest.json",
+      "finance-fp-sem-039-reviewed-proposal-manifest.json",
+      "course-cp-sem-077-reviewed-proposal-manifest.json",
+      "course-cp-sem-010-reviewed-proposal-manifest.json",
+      "task-manager-tm-sem-004-reviewed-proposal-manifest.json",
+      "task-manager-tm-sem-005-reviewed-proposal-manifest.json",
+      "task-manager-tm-sem-006-reviewed-proposal-manifest.json",
+      "task-manager-tm-sem-010-reviewed-proposal-manifest.json",
+      "task-manager-tm-sem-014-reviewed-proposal-manifest.json",
+      "task-manager-tm-sem-015-graph-v2-reviewed-manifest.json",
+      "task-manager-tm-sem-101-reviewed-proposal-manifest.json",
+      "task-manager-tm-sem-102-reviewed-proposal-manifest.json",
+      "task-manager-tm-sem-103-reviewed-proposal-manifest.json",
+      "task-manager-tm-sem-104-reviewed-proposal-manifest.json",
+      "task-manager-tm-sem-107-reviewed-proposal-manifest.json",
+      "task-manager-tm-sem-109-reviewed-proposal-manifest.json",
+      "task-manager-tm-sem-110-reviewed-proposal-manifest.json",
+      "task-manager-tm-sem-111-reviewed-proposal-manifest.json",
+      "task-manager-tm-sem-112-reviewed-proposal-manifest.json",
+      "task-manager-tm-sem-113-reviewed-proposal-manifest.json",
+      "task-manager-tm-sem-114-reviewed-proposal-manifest.json",
+      "booking-bs-sem-112-reviewed-proposal-manifest.json",
+      "booking-bs-sem-113-reviewed-proposal-manifest.json",
+      "booking-bs-sem-114-reviewed-proposal-manifest.json",
+      "booking-bs-sem-117-reviewed-proposal-manifest.json",
+      "booking-bs-sem-120-reviewed-proposal-manifest.json",
+      "booking-bs-sem-121-reviewed-proposal-manifest.json",
+      "booking-bs-sem-122-reviewed-proposal-manifest.json",
+      "booking-bs-sem-123-reviewed-proposal-manifest.json",
+      "booking-bs-sem-125-graph-v2-reviewed-manifest.json",
+      "booking-bs-sem-126-reviewed-proposal-manifest.json",
+      "booking-bs-sem-127-reviewed-proposal-manifest.json",
+      "booking-bs-sem-131-reviewed-proposal-manifest.json",
+      "booking-bs-sem-132-reviewed-proposal-manifest.json",
+      "booking-bs-sem-135-reviewed-proposal-manifest.json",
+      "booking-bs-sem-136-reviewed-proposal-manifest.json",
+      "booking-bs-sem-137-reviewed-proposal-manifest.json",
+      "booking-bs-sem-141-reviewed-proposal-manifest.json",
+      "booking-bs-sem-142-reviewed-proposal-manifest.json",
+      "booking-bs-sem-143-reviewed-proposal-manifest.json",
+      "booking-bs-sem-144-reviewed-proposal-manifest.json",
+      "booking-bs-sem-145-reviewed-proposal-manifest.json",
+      "booking-bs-sem-147-reviewed-proposal-manifest.json",
+      "booking-bs-sem-148-reviewed-proposal-manifest.json",
+      "booking-bs-sem-149-reviewed-proposal-manifest.json",
+      "booking-bs-sem-150-reviewed-proposal-manifest.json",
+      "booking-bs-sem-151-reviewed-proposal-manifest.json",
+      "booking-bs-sem-152-reviewed-proposal-manifest.json",
+      "booking-bs-sem-153-reviewed-proposal-manifest.json",
+      "booking-bs-sem-154-reviewed-proposal-manifest.json",
+      "booking-bs-sem-155-reviewed-proposal-manifest.json",
+      "booking-bs-sem-156-reviewed-proposal-manifest.json",
+      "booking-bs-sem-157-reviewed-proposal-manifest.json",
+      "booking-bs-sem-158-reviewed-proposal-manifest.json"
+    ],
+    "active_manifest_count": 67,
+    "active_reference_id_count": 46,
+    "unique_reference_id_count": 46,
+    "duplicate_reference_ids": [],
+    "graph_requirement_case_count": 30,
+    "prior_policy_case_count": 146,
+    "only_cases_added_to_prior_policy": [
+      "bs-sem-112",
+      "bs-sem-113",
+      "bs-sem-114",
+      "bs-sem-117",
+      "bs-sem-120",
+      "bs-sem-121",
+      "bs-sem-122",
+      "bs-sem-123",
+      "bs-sem-125",
+      "bs-sem-126",
+      "bs-sem-127",
+      "bs-sem-131",
+      "bs-sem-132",
+      "bs-sem-135",
+      "bs-sem-136",
+      "bs-sem-137",
+      "bs-sem-141",
+      "bs-sem-142",
+      "bs-sem-143",
+      "bs-sem-144",
+      "bs-sem-145",
+      "bs-sem-147",
+      "bs-sem-148",
+      "bs-sem-149",
+      "bs-sem-150",
+      "bs-sem-151",
+      "bs-sem-152",
+      "bs-sem-153",
+      "bs-sem-154",
+      "bs-sem-155",
+      "bs-sem-156",
+      "bs-sem-157",
+      "bs-sem-158"
+    ],
+    "all_prior_case_configurations_unchanged": true,
+    "bs_sem_125_selected_manifest": "booking-bs-sem-125-graph-v2-reviewed-manifest.json",
+    "bs_sem_125_historical_v1_selected": false
+  },
+  "post_activation_validation": {
+    "package": {
+      "id": "accessgraph-booking-33-179-postactivation-9bbcf5e0-v1",
+      "external_location_at_recording": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-33-179-postactivation-9bbcf5e0-v1",
+      "package_manifest": {
+        "path": "integrity/package-manifest.json",
+        "sha256": "2614b1d5e18aefb2e3dd767f8476552b2e1746fc1f5ef2f4dec83c11df52583a"
+      },
+      "package_tree_sha256": "31ad4f8d39bbabf72657b234f1a27d8b02ef37c00e3b30c58820fa15f0c9441e",
+      "payload_manifest": {
+        "path": "integrity/package-files.sha256",
+        "sha256": "b273790f20e63bb543baf22f9d6cf1cc03b7d112b21bbb95db6380c72cb8b1ac",
+        "file_count": 923,
+        "verified_missing": 0,
+        "verified_mismatches": 0,
+        "verified_unexpected_payload_files": 0
+      },
+      "summary": {
+        "path": "post-activation-validation-summary.json",
+        "sha256": "0a69262d821266277de8f1227ccfd7d4bbd622c305f80f81d16d91ebe2a6925d"
+      },
+      "run_metadata": {
+        "path": "environment/validation-execution.json",
+        "sha256": "6967533de27626816cca58c978aee1d80670fac5a34dfac5211dd8674b5ac6b7"
+      },
+      "outcome_comparison": {
+        "path": "comparison/per-case-outcomes.json",
+        "sha256": "e7a3d5414f75398c9e2c0183d059d26ba4e44ccf4ff333506d0d2da551d9dc6e"
+      },
+      "comparison_summary": {
+        "path": "comparison/comparison-summary.json",
+        "sha256": "0044cb4e9f0297ae5f99ccafac38032682598cdb377c81c9028c96a8155f2a88"
+      },
+      "approval_bindings": {
+        "path": "bindings/booking-approval-bindings.json",
+        "sha256": "e45f6b1817334c3dca2bdd4d14fca7105c3e5cab24a50947b23587eaf349bd8d"
+      },
+      "graph_validation": {
+        "path": "graph/booking-graph-validation.json",
+        "sha256": "95da678c72fb5a6f9a08dfb3155fe6bfda419632af6efa758fa62635fdec669a"
+      },
+      "results": {
+        "path": "validation-output/results.json",
+        "sha256": "63b96fcf0f0210a6eeb356ce1daa5a2c10280529df3571c5cf537a949c3774c1"
+      }
+    },
+    "execution": {
+      "started_utc": "2026-11-29T20:49:29.2668493Z",
+      "ended_utc": "2026-11-29T20:49:42.8046449Z",
+      "duration_seconds": 13.537795,
+      "repository_commit": "9bbcf5e06dc7b7ac51d44af2e0e384f685a73cb0",
+      "repository_tree": "65f63bdd71fc5dd58a145763cdb079ffaed8a097",
+      "classification": "post-activation-validation-of-committed-feature-branch",
+      "command": "C:\\Users\\ADMIN\\AppData\\Local\\Programs\\Python\\Python312\\python.exe -B -m extension.tools.current_policy_validation --plan D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\current-policy-validation-plan.json --artifact-root D:\\ag179-e6e2-v1\\corpus --output-root D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-33-179-postactivation-9bbcf5e0-v1\\validation-output",
+      "working_directory": "D:\\Thesis\\accessgraph-semantic-a11y",
+      "pythonpath": "D:\\Thesis\\accessgraph-semantic-a11y",
+      "exit_code": 0,
+      "stdout_sha256": "53c64349af087c5dab0f7b67f4c08d890725a5fbcb8a42b65c3c1891a9135085",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "production_python": "Python 3.12.3",
+      "platform": "Windows-11-10.0.26300-SP0",
+      "browser_acquisition_run": false,
+      "candidate_regeneration_run": false,
+      "counterfactual_scoring_run": false,
+      "llm_judgment_run": false
+    },
+    "input_corpus": {
+      "file_count": 8485,
+      "size_bytes": 162516376,
+      "inventory_sha256": "c61d0f99aa3bfaea1db498241a103393b644cf56707839f8ec6aa361e907d2af",
+      "tree_sha256": "d7d28e93bdfc73ca8c0b54dc1edab01558b63489102141be388158a30004ce54",
+      "historical_file_count": 7917,
+      "materialized_mapping_count": 33,
+      "materialized_target_case_count": 33,
+      "all_files_verified": true,
+      "reused_materialized_evidence": true,
+      "reused_validation_results": false
+    },
+    "production_output": {
+      "file_count": 895,
+      "size_bytes": 38238241,
+      "inventory_sha256": "bd35be614fcb9da83666adcb3541b2f5e0b420661441e1ed08affbdda005c412",
+      "tree_sha256": "e6af584f897f615d7fbc16d8e322468da4ac4909db710f2adcb550e72875b5b3",
+      "results_sha256": "63b96fcf0f0210a6eeb356ce1daa5a2c10280529df3571c5cf537a949c3774c1",
+      "report_count": 179
+    },
+    "cohort_result": {
+      "case_count": 179,
+      "unique_case_count": 179,
+      "report_count": 179,
+      "executed_case_count": 178,
+      "preclassified_case_count": 1,
+      "status_counts": {
+        "PASS": 177,
+        "FAIL": 0,
+        "INSUFFICIENT_EVIDENCE": 2,
+        "NOT_APPLICABLE": 0
+      },
+      "insufficient_evidence_cases": [
+        "fp-sem-029",
+        "fp-sem-063"
+      ],
+      "missing_reports": [],
+      "unexpected_reports": [],
+      "duplicate_case_ids": [],
+      "prospective_membership_identical": true,
+      "prospective_status_map_identical": true,
+      "prior_146_statuses_unchanged": true,
+      "accepted_current_policy_membership": 179
+    },
+    "preclassified_result": {
+      "case_id": "fp-sem-029",
+      "status": "INSUFFICIENT_EVIDENCE",
+      "executed_by_validator": false,
+      "reported_by_cli": true,
+      "report_path": "validation-output/reports/fp-sem-029.json",
+      "report_sha256": "581960e01d53b259b96bee46673490538508bc59eb472fc8f7bf91f3aa4b787e",
+      "authority_path": "extension/artifact_validation/legacy-graph-reference-backfill.json",
+      "authority_sha256": "83fbdb7586ac9c3aecf39a6331f086b6fc167ba8db5b3a4f84ec439d9d6e6da3",
+      "reason": "No independently reproducible exact clean destination establishes the seeded cancelled-card and replacement-order state.",
+      "established_policy_semantics": true
+    },
+    "all_case_outcomes": {
+      "bs-sem-112": "PASS",
+      "bs-sem-113": "PASS",
+      "bs-sem-114": "PASS",
+      "bs-sem-117": "PASS",
+      "bs-sem-120": "PASS",
+      "bs-sem-121": "PASS",
+      "bs-sem-122": "PASS",
+      "bs-sem-123": "PASS",
+      "bs-sem-125": "PASS",
+      "bs-sem-126": "PASS",
+      "bs-sem-127": "PASS",
+      "bs-sem-131": "PASS",
+      "bs-sem-132": "PASS",
+      "bs-sem-135": "PASS",
+      "bs-sem-136": "PASS",
+      "bs-sem-137": "PASS",
+      "bs-sem-141": "PASS",
+      "bs-sem-142": "PASS",
+      "bs-sem-143": "PASS",
+      "bs-sem-144": "PASS",
+      "bs-sem-145": "PASS",
+      "bs-sem-147": "PASS",
+      "bs-sem-148": "PASS",
+      "bs-sem-149": "PASS",
+      "bs-sem-150": "PASS",
+      "bs-sem-151": "PASS",
+      "bs-sem-152": "PASS",
+      "bs-sem-153": "PASS",
+      "bs-sem-154": "PASS",
+      "bs-sem-155": "PASS",
+      "bs-sem-156": "PASS",
+      "bs-sem-157": "PASS",
+      "bs-sem-158": "PASS",
+      "cp-sem-001": "PASS",
+      "cp-sem-002": "PASS",
+      "cp-sem-003": "PASS",
+      "cp-sem-004": "PASS",
+      "cp-sem-005": "PASS",
+      "cp-sem-006": "PASS",
+      "cp-sem-007": "PASS",
+      "cp-sem-008": "PASS",
+      "cp-sem-010": "PASS",
+      "cp-sem-011": "PASS",
+      "cp-sem-012": "PASS",
+      "cp-sem-013": "PASS",
+      "cp-sem-014": "PASS",
+      "cp-sem-015": "PASS",
+      "cp-sem-016": "PASS",
+      "cp-sem-017": "PASS",
+      "cp-sem-018": "PASS",
+      "cp-sem-019": "PASS",
+      "cp-sem-020": "PASS",
+      "cp-sem-021": "PASS",
+      "cp-sem-022": "PASS",
+      "cp-sem-023": "PASS",
+      "cp-sem-024": "PASS",
+      "cp-sem-025": "PASS",
+      "cp-sem-026": "PASS",
+      "cp-sem-027": "PASS",
+      "cp-sem-028": "PASS",
+      "cp-sem-029": "PASS",
+      "cp-sem-031": "PASS",
+      "cp-sem-032": "PASS",
+      "cp-sem-033": "PASS",
+      "cp-sem-034": "PASS",
+      "cp-sem-035": "PASS",
+      "cp-sem-036": "PASS",
+      "cp-sem-037": "PASS",
+      "cp-sem-038": "PASS",
+      "cp-sem-039": "PASS",
+      "cp-sem-040": "PASS",
+      "cp-sem-041": "PASS",
+      "cp-sem-042": "PASS",
+      "cp-sem-043": "PASS",
+      "cp-sem-044": "PASS",
+      "cp-sem-045": "PASS",
+      "cp-sem-046": "PASS",
+      "cp-sem-047": "PASS",
+      "cp-sem-048": "PASS",
+      "cp-sem-049": "PASS",
+      "cp-sem-050": "PASS",
+      "cp-sem-051": "PASS",
+      "cp-sem-052": "PASS",
+      "cp-sem-054": "PASS",
+      "cp-sem-055": "PASS",
+      "cp-sem-056": "PASS",
+      "cp-sem-057": "PASS",
+      "cp-sem-058": "PASS",
+      "cp-sem-059": "PASS",
+      "cp-sem-060": "PASS",
+      "cp-sem-061": "PASS",
+      "cp-sem-062": "PASS",
+      "cp-sem-063": "PASS",
+      "cp-sem-064": "PASS",
+      "cp-sem-065": "PASS",
+      "cp-sem-066": "PASS",
+      "cp-sem-067": "PASS",
+      "cp-sem-068": "PASS",
+      "cp-sem-069": "PASS",
+      "cp-sem-070": "PASS",
+      "cp-sem-071": "PASS",
+      "cp-sem-072": "PASS",
+      "cp-sem-077": "PASS",
+      "fp-sem-001": "PASS",
+      "fp-sem-002": "PASS",
+      "fp-sem-003": "PASS",
+      "fp-sem-004": "PASS",
+      "fp-sem-005": "PASS",
+      "fp-sem-007": "PASS",
+      "fp-sem-008": "PASS",
+      "fp-sem-010": "PASS",
+      "fp-sem-011": "PASS",
+      "fp-sem-012": "PASS",
+      "fp-sem-013": "PASS",
+      "fp-sem-014": "PASS",
+      "fp-sem-015": "PASS",
+      "fp-sem-016": "PASS",
+      "fp-sem-017": "PASS",
+      "fp-sem-018": "PASS",
+      "fp-sem-019": "PASS",
+      "fp-sem-020": "PASS",
+      "fp-sem-021": "PASS",
+      "fp-sem-022": "PASS",
+      "fp-sem-023": "PASS",
+      "fp-sem-024": "PASS",
+      "fp-sem-025": "PASS",
+      "fp-sem-026": "PASS",
+      "fp-sem-027": "PASS",
+      "fp-sem-028": "PASS",
+      "fp-sem-029": "INSUFFICIENT_EVIDENCE",
+      "fp-sem-030": "PASS",
+      "fp-sem-031": "PASS",
+      "fp-sem-032": "PASS",
+      "fp-sem-033": "PASS",
+      "fp-sem-034": "PASS",
+      "fp-sem-035": "PASS",
+      "fp-sem-036": "PASS",
+      "fp-sem-037": "PASS",
+      "fp-sem-038": "PASS",
+      "fp-sem-039": "PASS",
+      "fp-sem-044": "PASS",
+      "fp-sem-045": "PASS",
+      "fp-sem-046": "PASS",
+      "fp-sem-047": "PASS",
+      "fp-sem-048": "PASS",
+      "fp-sem-049": "PASS",
+      "fp-sem-050": "PASS",
+      "fp-sem-051": "PASS",
+      "fp-sem-052": "PASS",
+      "fp-sem-053": "PASS",
+      "fp-sem-054": "PASS",
+      "fp-sem-055": "PASS",
+      "fp-sem-056": "PASS",
+      "fp-sem-057": "PASS",
+      "fp-sem-058": "PASS",
+      "fp-sem-059": "PASS",
+      "fp-sem-060": "PASS",
+      "fp-sem-061": "PASS",
+      "fp-sem-062": "PASS",
+      "fp-sem-063": "INSUFFICIENT_EVIDENCE",
+      "fp-sem-065": "PASS",
+      "fp-sem-069": "PASS",
+      "tm-sem-004": "PASS",
+      "tm-sem-005": "PASS",
+      "tm-sem-006": "PASS",
+      "tm-sem-010": "PASS",
+      "tm-sem-014": "PASS",
+      "tm-sem-015": "PASS",
+      "tm-sem-101": "PASS",
+      "tm-sem-102": "PASS",
+      "tm-sem-103": "PASS",
+      "tm-sem-104": "PASS",
+      "tm-sem-107": "PASS",
+      "tm-sem-109": "PASS",
+      "tm-sem-110": "PASS",
+      "tm-sem-111": "PASS",
+      "tm-sem-112": "PASS",
+      "tm-sem-113": "PASS",
+      "tm-sem-114": "PASS"
+    }
+  },
+  "activated_cases": {
+    "bs-sem-112": {
+      "status": "PASS",
+      "report_path": "validation-output/reports/bs-sem-112.json",
+      "report_sha256": "28d0207e4f8759c1dc09e3d68f8ff107cd2c7e57f8bb3051efff25eae3c97280"
+    },
+    "bs-sem-113": {
+      "status": "PASS",
+      "report_path": "validation-output/reports/bs-sem-113.json",
+      "report_sha256": "ad62f0ec839650fe23414ea5c5c8f591b7cdc626f0000b384dc300f32239f165"
+    },
+    "bs-sem-114": {
+      "status": "PASS",
+      "report_path": "validation-output/reports/bs-sem-114.json",
+      "report_sha256": "1c222d416d061086b2123dd685ff4035c9d5a085125b2f7c6409a3a7e7fb2180"
+    },
+    "bs-sem-117": {
+      "status": "PASS",
+      "report_path": "validation-output/reports/bs-sem-117.json",
+      "report_sha256": "311bd2691192bfd1d29588b4cf65e7d8551d8648cf50f6e0bd498a528539a73c"
+    },
+    "bs-sem-120": {
+      "status": "PASS",
+      "report_path": "validation-output/reports/bs-sem-120.json",
+      "report_sha256": "efadcaf5be82fb43e46546f7a6019430db467c7c78a3c2711ea64673ba320778"
+    },
+    "bs-sem-121": {
+      "status": "PASS",
+      "report_path": "validation-output/reports/bs-sem-121.json",
+      "report_sha256": "3e509650695b786405b71181ef5a1b4edb2c60b0f674e825afb9c2602927a5d7"
+    },
+    "bs-sem-122": {
+      "status": "PASS",
+      "report_path": "validation-output/reports/bs-sem-122.json",
+      "report_sha256": "89d43a647a1d4a4d3c418d22f0d5dfcfd3c74a4e65bd713b2c5d708fd1361e33"
+    },
+    "bs-sem-123": {
+      "status": "PASS",
+      "report_path": "validation-output/reports/bs-sem-123.json",
+      "report_sha256": "ff54ac78f9013794b9babb4ff86501c4c2506c568eef32961a3f051684c4d948"
+    },
+    "bs-sem-125": {
+      "status": "PASS",
+      "report_path": "validation-output/reports/bs-sem-125.json",
+      "report_sha256": "c0fb9f55098eafeeb009a7bf03f02d36bf999685af83ad8f45df92fb242d45cc"
+    },
+    "bs-sem-126": {
+      "status": "PASS",
+      "report_path": "validation-output/reports/bs-sem-126.json",
+      "report_sha256": "e2e0584d15c14355f31282dc3335cb35a7be5f35dc32c94eb95bff4052e95a9a"
+    },
+    "bs-sem-127": {
+      "status": "PASS",
+      "report_path": "validation-output/reports/bs-sem-127.json",
+      "report_sha256": "743fe4ffdf0d0a79b85f9f2c8a5c495f6fec2dac623da8d8cb45852e1893a640"
+    },
+    "bs-sem-131": {
+      "status": "PASS",
+      "report_path": "validation-output/reports/bs-sem-131.json",
+      "report_sha256": "086c015f5387e0bd4e30b80cd21cf0aa980170c1ab1cf3a94e60ae2b0acb636d"
+    },
+    "bs-sem-132": {
+      "status": "PASS",
+      "report_path": "validation-output/reports/bs-sem-132.json",
+      "report_sha256": "779080cf76bc0a85a61925cf47764ddf06f99bb7ca92f9201955994c46169b0b"
+    },
+    "bs-sem-135": {
+      "status": "PASS",
+      "report_path": "validation-output/reports/bs-sem-135.json",
+      "report_sha256": "b192c3598b3671b7e246238727bdb06ca4118ae63ef6024f6df58a0b0afff837"
+    },
+    "bs-sem-136": {
+      "status": "PASS",
+      "report_path": "validation-output/reports/bs-sem-136.json",
+      "report_sha256": "93df03f3b73b3f1995b306bc3c911c1049354226316e784ba5cce35c87331d34"
+    },
+    "bs-sem-137": {
+      "status": "PASS",
+      "report_path": "validation-output/reports/bs-sem-137.json",
+      "report_sha256": "7bbfd80b2d03527c2331749ad47d60b7262909d915a6effddbb2376fa53e3c80"
+    },
+    "bs-sem-141": {
+      "status": "PASS",
+      "report_path": "validation-output/reports/bs-sem-141.json",
+      "report_sha256": "7862b29056160568d16736439aa14c8204d4a99f83d0abf5df1531b878d05f70"
+    },
+    "bs-sem-142": {
+      "status": "PASS",
+      "report_path": "validation-output/reports/bs-sem-142.json",
+      "report_sha256": "bc5081820b02e9154645a90eb2e1229304f599715dd082dc65150f1961a4744a"
+    },
+    "bs-sem-143": {
+      "status": "PASS",
+      "report_path": "validation-output/reports/bs-sem-143.json",
+      "report_sha256": "400cee052d3567d4738094518ac491595972c00e79a5d14a61eb58fd699e41e7"
+    },
+    "bs-sem-144": {
+      "status": "PASS",
+      "report_path": "validation-output/reports/bs-sem-144.json",
+      "report_sha256": "af1da98e905e80233f2184b0e43a4c15e59936af7f2be0e8650292be883419d0"
+    },
+    "bs-sem-145": {
+      "status": "PASS",
+      "report_path": "validation-output/reports/bs-sem-145.json",
+      "report_sha256": "513814aabd3050d5aa4e88677f6c3552bbb7d7502ce5f40572ff8a00a75a642e"
+    },
+    "bs-sem-147": {
+      "status": "PASS",
+      "report_path": "validation-output/reports/bs-sem-147.json",
+      "report_sha256": "7f10780efeccfdc7f34406439a97c5c40152c42d5c579b0aa39a025934d318a5"
+    },
+    "bs-sem-148": {
+      "status": "PASS",
+      "report_path": "validation-output/reports/bs-sem-148.json",
+      "report_sha256": "b9babb58844f06e372c90534509184a151492e184063453e4129c1f873c4af03"
+    },
+    "bs-sem-149": {
+      "status": "PASS",
+      "report_path": "validation-output/reports/bs-sem-149.json",
+      "report_sha256": "6c04f17f7ac4beb788766e6e9877cd0749bbc44fc2127238725466bef10e2cb3"
+    },
+    "bs-sem-150": {
+      "status": "PASS",
+      "report_path": "validation-output/reports/bs-sem-150.json",
+      "report_sha256": "ee27b384941011e519fb55183687e4ca605372b334f2134bc619ebd74ffdb5a5"
+    },
+    "bs-sem-151": {
+      "status": "PASS",
+      "report_path": "validation-output/reports/bs-sem-151.json",
+      "report_sha256": "17962e43933dc8586f90975b70644e1cd4aaea3fe0df706c0487c6783c9423a8"
+    },
+    "bs-sem-152": {
+      "status": "PASS",
+      "report_path": "validation-output/reports/bs-sem-152.json",
+      "report_sha256": "6467171626600009b56ccb4fd39df8b776f6e8b4fd913b3a8758c0f9653bca4e"
+    },
+    "bs-sem-153": {
+      "status": "PASS",
+      "report_path": "validation-output/reports/bs-sem-153.json",
+      "report_sha256": "5ab3fb1ee198b000ec37bf7c42c97f229ddaca91ee0f5cd848c10a80c7a122ed"
+    },
+    "bs-sem-154": {
+      "status": "PASS",
+      "report_path": "validation-output/reports/bs-sem-154.json",
+      "report_sha256": "3d48ee3ae865a1ea29d830aa614dbbe3029f268b75574156b7b5759abc5876f8"
+    },
+    "bs-sem-155": {
+      "status": "PASS",
+      "report_path": "validation-output/reports/bs-sem-155.json",
+      "report_sha256": "4771e4e9b4df5b2ca4d5237d63603c2a89cf3c5952c83f65e4d50bc919320bc3"
+    },
+    "bs-sem-156": {
+      "status": "PASS",
+      "report_path": "validation-output/reports/bs-sem-156.json",
+      "report_sha256": "e3bc4dbfe85592032a39f4273091c477aa7e39cf4adbf822fc933bb1d79a078b"
+    },
+    "bs-sem-157": {
+      "status": "PASS",
+      "report_path": "validation-output/reports/bs-sem-157.json",
+      "report_sha256": "e261c8e49d30f94597886ef85e9a5c13d875f27cee03c9ecb5f6ea1357416848"
+    },
+    "bs-sem-158": {
+      "status": "PASS",
+      "report_path": "validation-output/reports/bs-sem-158.json",
+      "report_sha256": "1e6096bae3f8cf2ab6de333b811084851d9680b79ba159a2ba2b5a900a45b755"
+    }
+  },
+  "booking_graph_validation": {
+    "status": "PASS",
+    "required_case_count": 2,
+    "required_not_applicable_count": 0,
+    "cases": {
+      "bs-sem-123": {
+        "source": "state_0000",
+        "destination": "state_0001",
+        "trigger": "details-submit",
+        "route": "/review",
+        "canonical_state": "BS-S004",
+        "overall_status": "PASS",
+        "transition_status": "PASS",
+        "destination_isolation_status": "PASS",
+        "destination_comparison_label": "observed-destination",
+        "contract_sha256": "b6452415f0a3c8789010fc9a80b374204aff7a4f689d636bbc2710d8b734ab50",
+        "report_sha256": "ff54ac78f9013794b9babb4ff86501c4c2506c568eef32961a3f051684c4d948"
+      },
+      "bs-sem-125": {
+        "source": "state_0000",
+        "destination": "state_0001",
+        "trigger": "book-another-appointment",
+        "route": "/services",
+        "canonical_state": "BS-S001",
+        "overall_status": "PASS",
+        "transition_status": "PASS",
+        "destination_isolation_status": "PASS",
+        "destination_comparison_label": "observed-destination",
+        "contract_sha256": "c944a152a38ed5658a6caf8f2656aba9e4d1784aaaf176be9c9335088b0bf5f6",
+        "report_sha256": "c0fb9f55098eafeeb009a7bf03f02d36bf999685af83ad8f45df92fb242d45cc",
+        "source_canonical_state": null
+      }
+    },
+    "bs_sem_125_selected_manifest": "booking-bs-sem-125-graph-v2-reviewed-manifest.json",
+    "bs_sem_125_historical_v1_selected": false,
+    "bs_sem_125_approved_contract_sha256": "c944a152a38ed5658a6caf8f2656aba9e4d1784aaaf176be9c9335088b0bf5f6"
+  },
+  "prior_result_bindings": {
+    "prospective_results_sha256": "29df44223969b2ead8c81a363b57eadf79b5f58300c2ca3488c8a12c269cd9bc",
+    "prospective_package_manifest_sha256": "0f387e2743e081459b18456059a1e531ded19f5073ab8c7ea60a3a4645616c32",
+    "prospective_package_tree_sha256": "4d735e21179a2e04ff2c23b478ed0c361019d97034be933f66051db2b4aa45fc",
+    "historical_146_case_record": "task-manager-17-artifact-policy-activation-results.json",
+    "historical_146_case_record_sha256": "4ccf16f6ee2c17bf9df6cd32292d3e53624cf111f2c992962b607fda712ecaa6",
+    "historical_146_case_record_unchanged": true,
+    "historical_129_case_record": "four-case-artifact-policy-activation-results.json",
+    "historical_129_case_record_sha256": "9c3d50a5554a6abdbc6450285ceaf6d75a9828eb1bfdbafe882c63e2e64f6a95",
+    "historical_129_case_record_unchanged": true,
+    "historical_125_case_record": "finance-three-case-artifact-policy-activation-results.json",
+    "historical_125_case_record_sha256": "4e9aaa3059654d2b4bd948e592ddfd08f9ba3956d11c0b87b9e493e358e80106",
+    "historical_125_case_record_unchanged": true,
+    "historical_122_case_record": "fp-sem-069-artifact-policy-activation-results.json",
+    "historical_122_case_record_sha256": "6773e8c0ab6ccf62501b42707104c5d778bc0cab8a4fcac03990bba9e4ddf32f",
+    "historical_122_case_record_unchanged": true
+  },
+  "package_verification": {
+    "packaged_verifier": {
+      "status": "PASS",
+      "package_digest": "2614b1d5e18aefb2e3dd767f8476552b2e1746fc1f5ef2f4dec83c11df52583a",
+      "payload_files": 923,
+      "package_tree_sha256": "31ad4f8d39bbabf72657b234f1a27d8b02ef37c00e3b30c58820fa15f0c9441e",
+      "errors": []
+    },
+    "independent_reverification": {
+      "status": "PASS",
+      "payload_inventory_exact": true,
+      "payload_hash_mismatches": [],
+      "package_tree_sha256": "31ad4f8d39bbabf72657b234f1a27d8b02ef37c00e3b30c58820fa15f0c9441e",
+      "result_sha256": "63b96fcf0f0210a6eeb356ce1daa5a2c10280529df3571c5cf537a949c3774c1"
+    }
+  },
+  "limitations": [
+    "The validation was performed against the committed feature branch, not local main.",
+    "The CLI executed 178 cases; fp-sem-029 retained its established source-controlled INSUFFICIENT_EVIDENCE preclassification while still receiving a report and classification.",
+    "fp-sem-029 and fp-sem-063 remain INSUFFICIENT_EVIDENCE under established policy semantics.",
+    "Booking Scheduler acquisition consulted seeded evidence; no unsupported clean-first claim is made.",
+    "Historical absolute acquisition paths remain preserved; the complete evidence corpus stays external and digest-bound.",
+    "Candidate recovery and artifact-policy validation are deterministic checks, not LLM confirmation; no browser acquisition, candidate regeneration, counterfactual scoring, or LLM judgment was run.",
+    "Inherited Batch C missing-copy, historical source-pin, browser-sandbox, and environment limitations are unchanged."
+  ],
+  "status_distinctions": {
+    "formal_contract_reviews": "PASS",
+    "case_activations": "successful",
+    "activated_case_post_activation_results": "PASS",
+    "current_policy_post_activation_result": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+    "current_policy_all_cases_pass": false,
+    "local_main_validated": false,
+    "llm_confirmed_semantic_violation_detection": false,
+    "unresolved_historical_reproducibility_limitations": true
+  },
+  "boundaries": {
+    "modifies_active_policy": false,
+    "modifies_graph_requirements": false,
+    "modifies_accepted_policy_membership": false,
+    "accepted_current_policy_membership": 179,
+    "rewrites_historical_146_case_results": false,
+    "rewrites_historical_129_case_results": false,
+    "rewrites_historical_125_case_results": false,
+    "rewrites_historical_122_case_results": false,
+    "rewrites_historical_evidence": false,
+    "modifies_reference_identities": false,
+    "claims_main_branch_validation": false,
+    "claims_all_implemented_benchmark_cases_validated": false,
+    "claims_179_pass_results": false,
+    "claims_llm_confirmation": false,
+    "claims_independent_review_of_this_record": false
+  },
+  "verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS"
+}

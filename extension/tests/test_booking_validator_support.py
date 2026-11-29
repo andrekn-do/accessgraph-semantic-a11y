@@ -231,4 +231,4 @@ def test_active_policy_selects_only_the_approved_booking_cases() -> None:
     "PASS": 177, "FAIL": 0, "INSUFFICIENT_EVIDENCE": 2, "UNCONTRACTED": 0,
   }
   assert status["status_count_basis"] == (
-    "prospective-booking-33-179-case-validation")
+    "post-activation-booking-33-179-case-validation")

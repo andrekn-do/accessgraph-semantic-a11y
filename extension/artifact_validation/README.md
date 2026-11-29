@@ -12,14 +12,13 @@ recipes, inventory, and digest-pinned permanent reference archives belong here.
 
 All 179 active Course, Finance, Task Manager, and Booking Scheduler cases have
 one contract selected through the 67 manifests in
-`current-policy-validation-plan.json`. Verified prospective validation of this
-configuration produced 177 PASS, zero FAIL, and two `INSUFFICIENT_EVIDENCE`
-outcomes: `fp-sem-029` and `fp-sem-063`. All 33 newly selected Booking Scheduler
-cases passed. The CLI executed 178 cases and emitted 179 reports because
-`fp-sem-029` retains its source-controlled preclassification under established
-policy semantics. This is a prospective result, not post-activation validation.
-The latest completed post-activation result remains the 146-case validation
-bound by `task-manager-17-artifact-policy-activation-results.json`; historical
+`current-policy-validation-plan.json`. Completed post-activation validation of
+the committed feature-branch configuration produced 177 PASS, zero FAIL, and
+two `INSUFFICIENT_EVIDENCE` outcomes: `fp-sem-029` and `fp-sem-063`. All 33
+newly selected Booking Scheduler cases passed. The CLI executed 178 cases and
+emitted 179 reports because `fp-sem-029` retains its source-controlled
+preclassification under established policy semantics. The result is bound by
+`booking-33-artifact-policy-activation-results.json`; historical 146-case,
 129-case, 125-case, and 122-case results remain unchanged.
 Artifact isolation is separate from deterministic candidate recovery and
 semantic judgment; none of these results claims LLM-confirmed
@@ -212,13 +211,13 @@ The output directory must not already exist. It contains the generated exact
 manifest, copied references, merged recipes, one report per case, and
 `results.json`. The CLI derives the expected cohort from the selected plan and
 returns success only when every selected case has exactly one recognized result
-and no case fails. The verified prospective 179-case result is stored outside
-the repository in
-`accessgraph-booking-33-179-prospective-e6e201b1-v1`; it is not a
-post-activation result. The latest completed post-activation run remains the
-146-case result bound by `task-manager-17-artifact-policy-activation-results.json`.
-Re-running the command creates a separate validation result and does not rewrite
-that record or the historical 129-case, 125-case, and 122-case records.
+and no case fails. The completed 179-case post-activation run is retained
+outside the repository in
+`accessgraph-booking-33-179-postactivation-9bbcf5e0-v1` and bound by
+`booking-33-artifact-policy-activation-results.json`. It reports 178 executed
+cases plus the authorized `fp-sem-029` preclassification. Re-running the command
+creates a separate validation result and does not rewrite that record or the
+historical 146-case, 129-case, 125-case, and 122-case records.
 Every implemented case must produce an explicit
 `PASS`, `FAIL`, or `INSUFFICIENT_EVIDENCE` result. The active selection uses the
 independently reviewed metadata-only
