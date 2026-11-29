@@ -198,39 +198,37 @@ def test_historical_bs_sem_125_v1_cannot_satisfy_graph_v2_requirement() -> None:
       {"bs-sem-125"}, {"bs-sem-125": requirements["bs-sem-125"]})
 
 
-def test_future_179_case_manifest_selects_only_graph_v2() -> None:
+def test_active_179_case_manifest_selects_only_graph_v2() -> None:
   active_plan = _json(PACKAGE / "current-policy-validation-plan.json")
   active = build_combined_manifest(active_plan)
-  booking_manifests = [
-    f"booking-bs-sem-{suffix}-reviewed-proposal-manifest.json"
-    for suffix in APPROVED_SUFFIXES if suffix != "125"
-  ]
-  booking_manifests.append("booking-bs-sem-125-graph-v2-reviewed-manifest.json")
-  proposed_plan = {
-    "schema_version": "artifact-current-policy-validation-plan-v1",
-    "active_manifests": [*active_plan["active_manifests"], *booking_manifests],
-  }
-  proposed = build_combined_manifest(proposed_plan)
   active_ids = {item["case_id"] for item in active["cases"]}
-  proposed_ids = {item["case_id"] for item in proposed["cases"]}
 
-  assert len(active_ids) == 146
-  assert len(proposed_ids) == 179
-  assert proposed_ids - active_ids == APPROVED_CASES
-  assert "booking-bs-sem-125-reviewed-proposal-manifest.json" not in booking_manifests
-  bs125 = next(item for item in proposed["cases"] if item["case_id"] == "bs-sem-125")
+  assert len(active_ids) == 179
+  assert APPROVED_CASES.issubset(active_ids)
+  assert len(active_plan["active_manifests"]) == 67
+  assert "booking-bs-sem-125-graph-v2-reviewed-manifest.json" in (
+    active_plan["active_manifests"])
+  assert "booking-bs-sem-125-reviewed-proposal-manifest.json" not in (
+    active_plan["active_manifests"])
+  bs125 = next(item for item in active["cases"] if item["case_id"] == "bs-sem-125")
   assert bs125["contract"].endswith(
     "booking-bs-sem-125-graph-v2-reviewed/bs-sem-125.json")
 
 
-def test_active_policy_and_results_remain_unchanged() -> None:
+def test_active_policy_selects_only_the_approved_booking_cases() -> None:
   plan = _json(PACKAGE / "current-policy-validation-plan.json")
   manifest = build_combined_manifest(plan)
   status = _json(PACKAGE / "implemented-current-policy-status.json")
 
-  assert len(manifest["cases"]) == 146
-  assert all(not item["case_id"].startswith("bs-sem-") for item in manifest["cases"])
-  assert status["implemented_case_count"] == 146
-  assert status["status_counts"] == {
-    "PASS": 144, "FAIL": 0, "INSUFFICIENT_EVIDENCE": 2, "UNCONTRACTED": 0,
+  booking_ids = {
+    item["case_id"] for item in manifest["cases"]
+    if item["case_id"].startswith("bs-sem-")
   }
+  assert len(manifest["cases"]) == 179
+  assert booking_ids == APPROVED_CASES
+  assert status["implemented_case_count"] == 179
+  assert status["status_counts"] == {
+    "PASS": 177, "FAIL": 0, "INSUFFICIENT_EVIDENCE": 2, "UNCONTRACTED": 0,
+  }
+  assert status["status_count_basis"] == (
+    "prospective-booking-33-179-case-validation")

@@ -43,14 +43,16 @@ PACKAGE_IDENTITIES = {
 }
 ACTIVE_IDENTITIES = {
   "current-policy-validation-plan.json": (
-    "0f1b7f12403c88a2ed754b0e2fdf0c559f011fc78ca25011ca9c2054e6f48b6f"),
+    "f707d9625321975dd657eb7c5aa9bbc4d71968c07cfb88c16aafe9f99b803865"),
   "implemented-current-policy-status.json": (
-    "479338b378f791dcdae265e592ae34338a36f1685ca472793a0d9a107408c277"),
+    "9d2de3b9933e35513a109f3a5e05e7b454cefc841acb4df2c48eff66b25318da"),
   "graph-validation-requirements.json": (
     "5b463965f4ae81ce2a152ee682839e83b312fc9e80336b0e56f2342a7ef259a1"),
 }
 CURRENT_GRAPH_REQUIREMENTS_SHA = (
   "8120743a95a9910ac22d4def974e3c7fd1df538d2c775dfeb29deadb5b12584e")
+TASK_MANAGER_ACTIVATION_PLAN_SHA = (
+  "0f1b7f12403c88a2ed754b0e2fdf0c559f011fc78ca25011ca9c2054e6f48b6f")
 HISTORICAL_README_SHA256 = (
   "063202b89b5cf3bb14dfcea4d12cc90a9331c9f823c90bbcec264ac19a590480")
 FROZEN_APPLICATION_TREE = "6b23cad87d5cf34e307fe07ec359cae17709f91c"
@@ -491,7 +493,7 @@ def test_active_policy_selects_authoritatively_reviewed_task_manager_cases() -> 
     case["case_id"]
     for case in current_policy_validation.build_combined_manifest(plan)["cases"]
   ]
-  assert len(accepted) == len(set(accepted)) == 146
+  assert len(accepted) == len(set(accepted)) == 179
   assert set(EXPECTED_CASES).issubset(accepted)
   selected = {
     f"task-manager-{case_id}-reviewed-proposal-manifest.json"
@@ -500,15 +502,15 @@ def test_active_policy_selects_authoritatively_reviewed_task_manager_cases() -> 
   assert selected.issubset(plan["active_manifests"])
   assert "task-manager-tm-sem-015-reviewed-proposal-manifest.json" not in (
     plan["active_manifests"])
-  assert status["implemented_case_count"] == 146
+  assert status["implemented_case_count"] == 179
   assert status["status_counts"] == {
-    "PASS": 144,
+    "PASS": 177,
     "FAIL": 0,
     "INSUFFICIENT_EVIDENCE": 2,
     "UNCONTRACTED": 0,
   }
   assert status["status_count_basis"] == (
-    "post-activation-task-manager-17-146-case-validation")
+    "prospective-booking-33-179-case-validation")
   expected_reviews = {
     case_id: (
       "tm-sem-015-graph-v2-artifact-contract-review.json"
@@ -558,8 +560,8 @@ def test_post_activation_result_binds_complete_committed_run() -> None:
     "local_main_at_validation": CAPTURE_BASELINE_COMMIT,
   }
   binding = result["active_policy_binding"]
-  assert binding["current_policy_plan"]["sha256"] == ACTIVE_IDENTITIES[
-    "current-policy-validation-plan.json"]
+  assert binding["current_policy_plan"]["sha256"] == (
+    TASK_MANAGER_ACTIVATION_PLAN_SHA)
   assert binding["graph_validation_requirements"]["sha256"] == (
     ACTIVE_IDENTITIES["graph-validation-requirements.json"])
   assert binding["active_manifest_count"] == 34
@@ -605,7 +607,9 @@ def test_post_activation_result_binds_complete_committed_run() -> None:
     item["case_id"]
     for item in current_policy_validation.build_combined_manifest(plan)["cases"]
   }
-  assert set(outcomes) == selected
+  assert set(outcomes) == {
+    case_id for case_id in selected if not case_id.startswith("bs-sem-")
+  }
   assert Counter(outcomes.values()) == Counter({
     "PASS": 144,
     "INSUFFICIENT_EVIDENCE": 2,

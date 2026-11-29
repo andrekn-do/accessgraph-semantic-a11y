@@ -219,20 +219,28 @@ def test_control_status_and_candidate_isolation(case_id: str) -> None:
     assert results["configured_controls"] == []
 
 
-def test_active_policy_excludes_all_booking_checkpoint_cases() -> None:
+def test_active_policy_selects_all_approved_booking_checkpoint_cases() -> None:
   plan = _json(PACKAGE / "current-policy-validation-plan.json")
   status = _json(PACKAGE / "implemented-current-policy-status.json")
   accepted = [
     case["case_id"]
     for case in current_policy_validation.build_combined_manifest(plan)["cases"]
   ]
-  assert len(accepted) == len(set(accepted)) == 146
-  assert set(EXPECTED_CASES).isdisjoint(accepted)
-  assert all("booking-" not in name for name in plan["active_manifests"])
-  assert status["implemented_case_count"] == 146
+  assert len(accepted) == len(set(accepted)) == 179
+  assert set(EXPECTED_CASES).issubset(accepted)
+  selected = {
+    f"booking-{case_id}-reviewed-proposal-manifest.json"
+    for case_id in EXPECTED_CASES if case_id != "bs-sem-125"
+  } | {"booking-bs-sem-125-graph-v2-reviewed-manifest.json"}
+  assert selected.issubset(plan["active_manifests"])
+  assert "booking-bs-sem-125-reviewed-proposal-manifest.json" not in (
+    plan["active_manifests"])
+  assert status["implemented_case_count"] == 179
   assert status["status_counts"] == {
-    "PASS": 144, "FAIL": 0, "INSUFFICIENT_EVIDENCE": 2, "UNCONTRACTED": 0,
+    "PASS": 177, "FAIL": 0, "INSUFFICIENT_EVIDENCE": 2, "UNCONTRACTED": 0,
   }
+  assert status["status_count_basis"] == (
+    "prospective-booking-33-179-case-validation")
   for case_id in APPROVED_CASES:
     assert (PACKAGE / f"booking-{case_id}-review.json").is_file()
   assert not (PACKAGE / "booking-bs-sem-125-review.json").exists()

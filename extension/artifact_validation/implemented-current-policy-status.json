@@ -1,18 +1,18 @@
 {
   "schema_version": "artifact-implemented-current-policy-status-v1",
-  "implemented_case_count": 146,
+  "implemented_case_count": 179,
   "coverage": {
-    "reviewed_contracts": 140,
+    "reviewed_contracts": 173,
     "review_pending_contracts": 6,
     "uncontracted_cases": 0
   },
   "status_counts": {
-    "PASS": 144,
+    "PASS": 177,
     "FAIL": 0,
     "INSUFFICIENT_EVIDENCE": 2,
     "UNCONTRACTED": 0
   },
-  "status_count_basis": "post-activation-task-manager-17-146-case-validation",
+  "status_count_basis": "prospective-booking-33-179-case-validation",
   "insufficient_evidence": [
     "fp-sem-029",
     "fp-sem-063"

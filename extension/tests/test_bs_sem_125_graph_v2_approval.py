@@ -250,9 +250,9 @@ def test_v1_history_and_v2_approval_scope_are_separate() -> None:
   assert "signature" not in review
 
 
-def test_v2_is_inactive_and_dual_selection_is_rejected() -> None:
+def test_v2_is_active_and_dual_selection_is_rejected() -> None:
   plan = _json(PACKAGE / "current-policy-validation-plan.json")
-  assert REVIEWED_MANIFEST.name not in plan["active_manifests"]
+  assert REVIEWED_MANIFEST.name in plan["active_manifests"]
   assert "booking-bs-sem-125-reviewed-proposal-manifest.json" not in (
     plan["active_manifests"])
   assert CURRENT_POLICY_APPLICATIONS == frozenset({
@@ -280,11 +280,21 @@ def test_other_32_booking_approvals_remain_unchanged(
   assert _sha256(path) == expected_sha256
 
 
-def test_active_policy_still_excludes_all_booking_cases() -> None:
+def test_active_policy_selects_all_approved_booking_cases() -> None:
   plan = _json(PACKAGE / "current-policy-validation-plan.json")
-  assert all("booking-" not in name for name in plan["active_manifests"])
+  combined = build_combined_manifest(plan)
+  active_booking = {
+    item["case_id"] for item in combined["cases"]
+    if item["case_id"].startswith("bs-sem-")
+  }
+  assert len(combined["cases"]) == 179
+  assert len(active_booking) == 33
+  assert CASE_ID in active_booking
+  assert REVIEWED_MANIFEST.name in plan["active_manifests"]
+  assert "booking-bs-sem-125-reviewed-proposal-manifest.json" not in (
+    plan["active_manifests"])
   status = _json(PACKAGE / "implemented-current-policy-status.json")
-  assert status["implemented_case_count"] == 146
+  assert status["implemented_case_count"] == 179
   assert status["status_counts"] == {
-    "PASS": 144, "FAIL": 0, "INSUFFICIENT_EVIDENCE": 2, "UNCONTRACTED": 0,
+    "PASS": 177, "FAIL": 0, "INSUFFICIENT_EVIDENCE": 2, "UNCONTRACTED": 0,
   }
