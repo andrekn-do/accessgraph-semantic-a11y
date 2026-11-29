@@ -42,9 +42,9 @@ PACKAGE_IDENTITIES = {
 }
 ACTIVE_IDENTITIES = {
   "current-policy-validation-plan.json": (
-    "4a8adb878e3a536b5178bceea9dcde954077f009b1829ff32fd09ba389fba5ac"),
+    "0f1b7f12403c88a2ed754b0e2fdf0c559f011fc78ca25011ca9c2054e6f48b6f"),
   "implemented-current-policy-status.json": (
-    "7d0c995fcfa49ed731dc3218a738af52a9aa6f44b1c4ca1c0168ee2379beda38"),
+    "a6fda23b5b1d34351da3ba1c7b4f2dff041c171579ef8876f301c9b16bb1ab57"),
   "graph-validation-requirements.json": (
     "5b463965f4ae81ce2a152ee682839e83b312fc9e80336b0e56f2342a7ef259a1"),
 }
@@ -470,7 +470,7 @@ def test_destinations_are_unique_relative_and_non_overlapping() -> None:
       assert left not in right.parents and right not in left.parents
 
 
-def test_active_policy_excludes_authoritatively_reviewed_task_manager_cases() -> None:
+def test_active_policy_selects_authoritatively_reviewed_task_manager_cases() -> None:
   for name, expected in ACTIVE_IDENTITIES.items():
     assert _sha(PACKAGE / name) == expected
   plan = _json(PACKAGE / "current-policy-validation-plan.json")
@@ -479,15 +479,24 @@ def test_active_policy_excludes_authoritatively_reviewed_task_manager_cases() ->
     case["case_id"]
     for case in current_policy_validation.build_combined_manifest(plan)["cases"]
   ]
-  assert len(accepted) == len(set(accepted)) == 129
-  assert set(EXPECTED_CASES).isdisjoint(accepted)
-  assert status["implemented_case_count"] == 129
+  assert len(accepted) == len(set(accepted)) == 146
+  assert set(EXPECTED_CASES).issubset(accepted)
+  selected = {
+    f"task-manager-{case_id}-reviewed-proposal-manifest.json"
+    for case_id in EXPECTED_CASES if case_id != "tm-sem-015"
+  } | {"task-manager-tm-sem-015-graph-v2-reviewed-manifest.json"}
+  assert selected.issubset(plan["active_manifests"])
+  assert "task-manager-tm-sem-015-reviewed-proposal-manifest.json" not in (
+    plan["active_manifests"])
+  assert status["implemented_case_count"] == 146
   assert status["status_counts"] == {
-    "PASS": 127,
+    "PASS": 144,
     "FAIL": 0,
     "INSUFFICIENT_EVIDENCE": 2,
     "UNCONTRACTED": 0,
   }
+  assert status["status_count_basis"] == (
+    "prospective-task-manager-17-146-case-validation")
   for case_id in EXPECTED_CASES:
     assert (PACKAGE / f"task-manager-{case_id}-review.json").is_file()
     mapping = _json(PACKAGE / f"{case_id}-observed-runs-v1.json")

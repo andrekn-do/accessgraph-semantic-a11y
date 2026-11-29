@@ -43,10 +43,6 @@ V2_PROPOSAL = (
   / "tm-sem-015-graph-v2-contract-revision-proposal.json")
 V2_REVIEW = PACKAGE / "tm-sem-015-graph-v2-artifact-contract-review.json"
 RUNS = PACKAGE / "review-evidence" / CASE_ID / "observed-runs-v1"
-TASK_MANAGER_INDEX = (
-  PACKAGE / "review-evidence" / "task-manager-17-formal-review"
-  / "checkpoint-index.json")
-
 V2_CONTRACT_SHA256 = (
   "f85a0800eda62ba6a532b708a18101d03ac87f86924208b090d0a0595236baa7")
 V2_PROPOSAL_SHA256 = (
@@ -217,21 +213,9 @@ def test_v2_matches_the_registered_task_manager_graph_requirement() -> None:
   assert [entry["case_id"] for entry in entries] == [CASE_ID]
 
 
-def test_future_146_case_selection_uses_only_graph_v2_for_tm_sem_015() -> None:
+def test_active_146_case_selection_uses_only_graph_v2_for_tm_sem_015() -> None:
   plan = _json(PACKAGE / "current-policy-validation-plan.json")
-  index = _json(TASK_MANAGER_INDEX)
-  task_manifests = [
-    Path(item["manifest"]["path"]).name
-    for case_id, item in index["cases"].items()
-    if case_id != CASE_ID
-  ]
-  future_plan = {
-    "schema_version": "artifact-current-policy-validation-plan-v1",
-    "active_manifests": [
-      *plan["active_manifests"], *task_manifests, REVIEWED_MANIFEST.name,
-    ],
-  }
-  combined = build_combined_manifest(future_plan)
+  combined = build_combined_manifest(plan)
   entries = {item["case_id"]: item for item in combined["cases"]}
   assert len(entries) == len(combined["cases"]) == 146
   assert entries[CASE_ID]["contract"].endswith(
@@ -241,15 +225,15 @@ def test_future_146_case_selection_uses_only_graph_v2_for_tm_sem_015() -> None:
     for item in combined["cases"])
 
 
-def test_v2_approval_does_not_activate_current_policy() -> None:
+def test_v2_approval_is_selected_by_current_policy_without_selecting_v1() -> None:
   plan = _json(PACKAGE / "current-policy-validation-plan.json")
-  assert REVIEWED_MANIFEST.name not in plan["active_manifests"]
+  assert REVIEWED_MANIFEST.name in plan["active_manifests"]
   assert "task-manager-tm-sem-015-reviewed-proposal-manifest.json" not in (
     plan["active_manifests"])
   status = _json(PACKAGE / "implemented-current-policy-status.json")
-  assert status["implemented_case_count"] == 129
+  assert status["implemented_case_count"] == 146
   assert status["status_counts"] == {
-    "PASS": 127,
+    "PASS": 144,
     "FAIL": 0,
     "INSUFFICIENT_EVIDENCE": 2,
     "UNCONTRACTED": 0,

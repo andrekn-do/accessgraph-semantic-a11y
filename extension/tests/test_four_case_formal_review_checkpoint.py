@@ -159,8 +159,11 @@ BASELINE_COMMIT = "5f8d38383ebe70c89159a45d14808ba3a5bc53a5"
 BASELINE_TREE = "2c10cffdfc64fdd014218962f68b7d7c6b5e70a4"
 CHECKPOINT_COMMIT = "63ad8c6d922f1dd4fc436e9f728c2cb579f4cf85"
 CHECKPOINT_TREE = "6232d5e325c493193f9ed687017a93b6b63d9842"
-PLAN_SHA = "4a8adb878e3a536b5178bceea9dcde954077f009b1829ff32fd09ba389fba5ac"
-STATUS_SHA = "7d0c995fcfa49ed731dc3218a738af52a9aa6f44b1c4ca1c0168ee2379beda38"
+HISTORICAL_PLAN_SHA = (
+  "4a8adb878e3a536b5178bceea9dcde954077f009b1829ff32fd09ba389fba5ac")
+CURRENT_PLAN_SHA = (
+  "0f1b7f12403c88a2ed754b0e2fdf0c559f011fc78ca25011ca9c2054e6f48b6f")
+STATUS_SHA = "a6fda23b5b1d34351da3ba1c7b4f2dff041c171579ef8876f301c9b16bb1ab57"
 HISTORICAL_GRAPH_SHA = "b71d401b99bce986b40c88b7667aafa29943deb8889e53cefabeb75bdfac4183"
 CURRENT_GRAPH_SHA = "5b463965f4ae81ce2a152ee682839e83b312fc9e80336b0e56f2342a7ef259a1"
 ACTIVATION_RESULTS = PACKAGE / "four-case-artifact-policy-activation-results.json"
@@ -338,16 +341,16 @@ def test_active_policy_selects_all_four_cases_without_rewriting_history() -> Non
   status_path = PACKAGE / "implemented-current-policy-status.json"
   graph_path = PACKAGE / "graph-validation-requirements.json"
   assert (_sha(plan_path), _sha(status_path), _sha(graph_path)) == (
-    PLAN_SHA, STATUS_SHA, CURRENT_GRAPH_SHA)
+    CURRENT_PLAN_SHA, STATUS_SHA, CURRENT_GRAPH_SHA)
   plan, status = _json(plan_path), _json(status_path)
   accepted = [case["case_id"] for case in current_policy_validation.build_combined_manifest(plan)["cases"]]
   selected = {f"{item['reviewed']}-proposal-manifest.json" for item in CASES.values()}
-  assert len(accepted) == len(set(accepted)) == 129
+  assert len(accepted) == len(set(accepted)) == 146
   assert set(CASES).issubset(accepted) and selected.issubset(plan["active_manifests"])
-  assert status["implemented_case_count"] == 129
-  assert status["status_counts"] == {"PASS": 127, "FAIL": 0, "INSUFFICIENT_EVIDENCE": 2, "UNCONTRACTED": 0}
+  assert status["implemented_case_count"] == 146
+  assert status["status_counts"] == {"PASS": 144, "FAIL": 0, "INSUFFICIENT_EVIDENCE": 2, "UNCONTRACTED": 0}
   assert status["status_count_basis"] == (
-    "post-activation-four-case-129-case-validation")
+    "prospective-task-manager-17-146-case-validation")
   assert status["four_case_activation"] == {
     "review_status": "active-validation-complete-with-documented-limitations",
     "case_ids": ["fp-sem-036", "fp-sem-039", "cp-sem-077", "cp-sem-010"],
@@ -404,7 +407,7 @@ def test_post_activation_result_binds_committed_run_and_preserves_history() -> N
     assert approval["verdict"] == "PASS"
 
   policy = result["active_policy_binding"]
-  assert policy["current_policy_plan"]["sha256"] == PLAN_SHA
+  assert policy["current_policy_plan"]["sha256"] == HISTORICAL_PLAN_SHA
   assert policy["graph_validation_requirements"]["sha256"] == HISTORICAL_GRAPH_SHA
   assert policy["active_manifest_count"] == len(policy["active_manifests"]) == 17
   assert policy["active_reference_id_count"] == (
