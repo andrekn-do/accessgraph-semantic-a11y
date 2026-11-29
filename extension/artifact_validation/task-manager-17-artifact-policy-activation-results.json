@@ -1,0 +1,828 @@
+{
+  "schema_version": "artifact-policy-case-activation-results-v1",
+  "record_id": "accessgraph-task-manager-17-146-post-activation-result-25ab6458",
+  "recorded_date": "2026-11-29",
+  "review_status": "implementation-pending-independent-review",
+  "case_ids": [
+    "tm-sem-004",
+    "tm-sem-005",
+    "tm-sem-006",
+    "tm-sem-010",
+    "tm-sem-014",
+    "tm-sem-015",
+    "tm-sem-101",
+    "tm-sem-102",
+    "tm-sem-103",
+    "tm-sem-104",
+    "tm-sem-107",
+    "tm-sem-109",
+    "tm-sem-110",
+    "tm-sem-111",
+    "tm-sem-112",
+    "tm-sem-113",
+    "tm-sem-114"
+  ],
+  "applications": [
+    "task-manager"
+  ],
+  "application_names": [
+    "Task Manager"
+  ],
+  "activation": {
+    "status": "active-and-post-activation-validated",
+    "commit": "25ab6458bc81f54b69a9009302d172a60016062d",
+    "tree": "36ab4a622409bc4197ffc590fe0de5341952872f",
+    "parent_commit": "67373ca2c47d2fede53647923e4b95d66957d313",
+    "patch_sha256": "7b58e3908e14c8209d1646a0cda10d0c2ad660460b74970d5b941ed7b98181c2",
+    "accepted_current_policy_membership": 146,
+    "validated_branch": "feature/scaled-batch-pilot",
+    "local_main_at_validation": "b9e3e20786581d15d3db73007fcd5b10770084cc"
+  },
+  "formal_approvals": {
+    "tm-sem-004": {
+      "path": "extension/artifact_validation/task-manager-tm-sem-004-review.json",
+      "sha256": "ec923b69c4299ba4fd8e503c74de76305a9d0392f4cc2833d5a36d04c0c4934a",
+      "verdict": "PASS",
+      "source_review_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+      "reviewed_contract": {
+        "path": "extension/artifact_validation/contracts/task-manager-tm-sem-004-reviewed/tm-sem-004.json",
+        "sha256": "634532a9f21f6630799649299535def3f884f54d9135d618480143b6f0c5448e"
+      },
+      "formal_review_proposal": {
+        "path": "extension/artifact_validation/review-evidence/tm-sem-004/review-inputs/tm-sem-004-formal-review-proposal.json",
+        "sha256": "fa6972c6bbe4a29a5cb08c93130ab4d491ef3c0a97937165a4221ce8dfc5192c"
+      },
+      "candidate_id": "cand_0936f52964dd",
+      "external_dossier_sha256": "eedf68da1843cdd5528e63c66ebe96105013be4a4c94c214b6df0c3b291e980b"
+    },
+    "tm-sem-005": {
+      "path": "extension/artifact_validation/task-manager-tm-sem-005-review.json",
+      "sha256": "c85444270e63351c4e0f000fdb82e4c2b5b4d9b0f1aba8d0785379558dcb3956",
+      "verdict": "PASS",
+      "source_review_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+      "reviewed_contract": {
+        "path": "extension/artifact_validation/contracts/task-manager-tm-sem-005-reviewed/tm-sem-005.json",
+        "sha256": "3253dd8ed6691bbf4ea125343bbeb678a5090d1a00b2433971806d49a689145e"
+      },
+      "formal_review_proposal": {
+        "path": "extension/artifact_validation/review-evidence/tm-sem-005/review-inputs/tm-sem-005-formal-review-proposal.json",
+        "sha256": "38b02e385b2a560066847e4ea7f8b044abd68f5696733bbc92f69f975267b8c4"
+      },
+      "candidate_id": "cand_35366e69ef47",
+      "external_dossier_sha256": "05a78898834b073459540572492e51381937a8ce5176fef38ca641b4ac36d902"
+    },
+    "tm-sem-006": {
+      "path": "extension/artifact_validation/task-manager-tm-sem-006-review.json",
+      "sha256": "ebc69d5e66a3a186bfeff72d972b7d16f7463e3bfc0aba93d843a4da08a7ac98",
+      "verdict": "PASS",
+      "source_review_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+      "reviewed_contract": {
+        "path": "extension/artifact_validation/contracts/task-manager-tm-sem-006-reviewed/tm-sem-006.json",
+        "sha256": "355249e5500fd26726f375e16f936dce00f90279e9d7332132c1f9cedbaf9340"
+      },
+      "formal_review_proposal": {
+        "path": "extension/artifact_validation/review-evidence/tm-sem-006/review-inputs/tm-sem-006-formal-review-proposal.json",
+        "sha256": "71af61365f21a9155361989693964cf510b7d62cb843cad9763a439be2a7f93d"
+      },
+      "candidate_id": "cand_0936f52964dd",
+      "external_dossier_sha256": "7d16475f7ccb0f0afeb39560a5e446d9c187d6cb883f524545faa3b1ed6ef9bc"
+    },
+    "tm-sem-010": {
+      "path": "extension/artifact_validation/task-manager-tm-sem-010-review.json",
+      "sha256": "002d2ff9dbc6cc2c5b1abe734083c2808646a5e3d90e4fe76186da50c2607811",
+      "verdict": "PASS",
+      "source_review_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+      "reviewed_contract": {
+        "path": "extension/artifact_validation/contracts/task-manager-tm-sem-010-reviewed/tm-sem-010.json",
+        "sha256": "ff940890bdfba422b916724963a2f015e4d0ce49d16a60d9e946411b0e206479"
+      },
+      "formal_review_proposal": {
+        "path": "extension/artifact_validation/review-evidence/tm-sem-010/review-inputs/tm-sem-010-formal-review-proposal.json",
+        "sha256": "9a9377e56ef73ea0f93d722b94394e652f4afd7f6a2efd067fb07db7b541196c"
+      },
+      "candidate_id": "cand_323a357be62e",
+      "external_dossier_sha256": "f9c6be071c59ba8a8c05a8cf0c1736d59ef1ae1ab23ceb04fe023944de74226c"
+    },
+    "tm-sem-014": {
+      "path": "extension/artifact_validation/task-manager-tm-sem-014-review.json",
+      "sha256": "407fe12ad006050e2e79b6740b689d8f352c0b6e571da9cd5deafa36b29299c6",
+      "verdict": "PASS",
+      "source_review_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+      "reviewed_contract": {
+        "path": "extension/artifact_validation/contracts/task-manager-tm-sem-014-reviewed/tm-sem-014.json",
+        "sha256": "47166024c17d6236c7b53aa8ea32651f2b24fae3fe41d5f259bf7bac50082c2a"
+      },
+      "formal_review_proposal": {
+        "path": "extension/artifact_validation/review-evidence/tm-sem-014/review-inputs/tm-sem-014-formal-review-proposal.json",
+        "sha256": "5c39fbad39ffb208e6a1fea66640d04ff7100af0007625e412550d139fb9d0fb"
+      },
+      "candidate_id": "cand_e9b05b400326",
+      "external_dossier_sha256": "36f5539f2ba1953989d81d89668057b453d0427d2b0ca7ffc73ce8414eeb2f36"
+    },
+    "tm-sem-015": {
+      "path": "extension/artifact_validation/tm-sem-015-graph-v2-artifact-contract-review.json",
+      "sha256": "d51dd5837a2b4e2748f7dd60275c49ac38c0aac08f1ddd5cfc68fc5601be8b8a",
+      "verdict": "PASS",
+      "source_review_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+      "reviewed_contract": {
+        "path": "extension/artifact_validation/contracts/task-manager-tm-sem-015-graph-v2-reviewed/tm-sem-015.json",
+        "sha256": "f85a0800eda62ba6a532b708a18101d03ac87f86924208b090d0a0595236baa7"
+      },
+      "formal_review_proposal": {
+        "path": "extension/artifact_validation/review-evidence/tm-sem-015/review-inputs/tm-sem-015-graph-v2-contract-revision-proposal.json",
+        "sha256": "9edba41bc467ecabbfd27c69921d80bac908d03431253561994205c9ef8ba5cf"
+      },
+      "candidate_id": "cand_9c40d0c2311f",
+      "external_dossier_sha256": "d204c1b38c6c691190f4621cb6a624b1fc5aace8a213fe8eed565aa87e75d65c"
+    },
+    "tm-sem-101": {
+      "path": "extension/artifact_validation/task-manager-tm-sem-101-review.json",
+      "sha256": "faba423d57840e9589d3bdd93d8b540a82f81b5d5261d50b48d89cb50320013a",
+      "verdict": "PASS",
+      "source_review_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+      "reviewed_contract": {
+        "path": "extension/artifact_validation/contracts/task-manager-tm-sem-101-reviewed/tm-sem-101.json",
+        "sha256": "b1b650ae12083d6d673e52100f7311743f0358f8768b7e146ba37b7105ac9f58"
+      },
+      "formal_review_proposal": {
+        "path": "extension/artifact_validation/review-evidence/tm-sem-101/review-inputs/tm-sem-101-formal-review-proposal.json",
+        "sha256": "4c7bb5079de9868dff5d097fb23c0198e275a10926c1483a4396c45f36d80f88"
+      },
+      "candidate_id": "cand_a67c68caee35",
+      "external_dossier_sha256": "1ecda9f9c47211022252a80e346900742de3c0fb0d9a24493b64d4cd5b8ba66f"
+    },
+    "tm-sem-102": {
+      "path": "extension/artifact_validation/task-manager-tm-sem-102-review.json",
+      "sha256": "38e12df0f4c0ef30c8523b27304edf4415b80e4148c2614208290de377d4b0d5",
+      "verdict": "PASS",
+      "source_review_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+      "reviewed_contract": {
+        "path": "extension/artifact_validation/contracts/task-manager-tm-sem-102-reviewed/tm-sem-102.json",
+        "sha256": "f78bd0cfd2415a2855c49c8d2b264e6b1488a806c5f058b3de620f9c176c5937"
+      },
+      "formal_review_proposal": {
+        "path": "extension/artifact_validation/review-evidence/tm-sem-102/review-inputs/tm-sem-102-formal-review-proposal.json",
+        "sha256": "0d119e53b95876a5916f74e146db7f72aed7588c03ca853ed1d319f94ffa2f8b"
+      },
+      "candidate_id": "cand_7e7212fefa33",
+      "external_dossier_sha256": "09a03dfecd15dbcbcb5327adc6dcc8f083069cf8ce0f88af5596b21de3c1cabd"
+    },
+    "tm-sem-103": {
+      "path": "extension/artifact_validation/task-manager-tm-sem-103-review.json",
+      "sha256": "192c1e6c9a1ab169109b14b65a4f4e6918385f142c2ece25f908e91002c30f05",
+      "verdict": "PASS",
+      "source_review_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+      "reviewed_contract": {
+        "path": "extension/artifact_validation/contracts/task-manager-tm-sem-103-reviewed/tm-sem-103.json",
+        "sha256": "405bc95d0ca3d1e155621166728ca399f7f9dc66bcc4131f7773cb80fc8dea0a"
+      },
+      "formal_review_proposal": {
+        "path": "extension/artifact_validation/review-evidence/tm-sem-103/review-inputs/tm-sem-103-formal-review-proposal.json",
+        "sha256": "8c91648ebb55a52a565b3ccf9750b088680f82aa9a41447906c0b818820a9c64"
+      },
+      "candidate_id": "cand_46c5d08b93b4",
+      "external_dossier_sha256": "fee6cc4c7867b958245f2f5a3f37b2c445db941de5e261d397c7aad204075f27"
+    },
+    "tm-sem-104": {
+      "path": "extension/artifact_validation/task-manager-tm-sem-104-review.json",
+      "sha256": "eb1ca41d36aa8431dde0e23ece4206419e06d7fa2b86f4605990cbb4159f5430",
+      "verdict": "PASS",
+      "source_review_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+      "reviewed_contract": {
+        "path": "extension/artifact_validation/contracts/task-manager-tm-sem-104-reviewed/tm-sem-104.json",
+        "sha256": "d4ccb44c5a5b4740de23e55911d5a7edd05766d929fe811e798a2862f3f7e165"
+      },
+      "formal_review_proposal": {
+        "path": "extension/artifact_validation/review-evidence/tm-sem-104/review-inputs/tm-sem-104-formal-review-proposal.json",
+        "sha256": "5ee94729b6fb445ac86eba80d7b6e30d08e7f07371ca87898e3bee62c474cff9"
+      },
+      "candidate_id": "cand_94dfba83ac41",
+      "external_dossier_sha256": "e07eca6a186ae37d0876d0ea02d16cd86e77522afa39d8688bf24c6e637377ac"
+    },
+    "tm-sem-107": {
+      "path": "extension/artifact_validation/task-manager-tm-sem-107-review.json",
+      "sha256": "8f1bc12be2d5a405c229232ddca62a07693c0dca1c0a2542db1f07b50c0a265e",
+      "verdict": "PASS",
+      "source_review_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+      "reviewed_contract": {
+        "path": "extension/artifact_validation/contracts/task-manager-tm-sem-107-reviewed/tm-sem-107.json",
+        "sha256": "915008626b4c37b8ff5148549a4999bf65621b815d15c0c298c8d98e6f40aa05"
+      },
+      "formal_review_proposal": {
+        "path": "extension/artifact_validation/review-evidence/tm-sem-107/review-inputs/tm-sem-107-formal-review-proposal.json",
+        "sha256": "c6a4799f432a04b63680c9a256102bed678167e0f0998a0438e7acfa2dd28e45"
+      },
+      "candidate_id": "cand_c75fd5a8dc25",
+      "external_dossier_sha256": "d5510569c70a77aad7ba5a55982607096c3439cd0402bd54535297bcd6805094"
+    },
+    "tm-sem-109": {
+      "path": "extension/artifact_validation/task-manager-tm-sem-109-review.json",
+      "sha256": "833613124b66ae7edce510b57ef20261ec6940c5751e4c3c2a5d4b563240f0fe",
+      "verdict": "PASS",
+      "source_review_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+      "reviewed_contract": {
+        "path": "extension/artifact_validation/contracts/task-manager-tm-sem-109-reviewed/tm-sem-109.json",
+        "sha256": "42916e6289d7f15554362d544785094c9b282b44704b6a79c44f47a727d20ebb"
+      },
+      "formal_review_proposal": {
+        "path": "extension/artifact_validation/review-evidence/tm-sem-109/review-inputs/tm-sem-109-formal-review-proposal.json",
+        "sha256": "e2a48b3f5c4eb1e38f24a73704343e38ef72d906b5b8bceccf0c256d6c228d0f"
+      },
+      "candidate_id": "cand_daba88c0b592",
+      "external_dossier_sha256": "f5aa46515bd6957e33c1ef98c91920844ef2f52451c30c3e4905f421b6f5cc4e"
+    },
+    "tm-sem-110": {
+      "path": "extension/artifact_validation/task-manager-tm-sem-110-review.json",
+      "sha256": "0316ca0d4a339cc494b8d76aee82473baf5eee125d9c0ff0a52b48d0b8e1bf23",
+      "verdict": "PASS",
+      "source_review_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+      "reviewed_contract": {
+        "path": "extension/artifact_validation/contracts/task-manager-tm-sem-110-reviewed/tm-sem-110.json",
+        "sha256": "474e1cedd551ffac490a6be99bfe6728fb89b5390bfd31d8ae68c90e35d29a40"
+      },
+      "formal_review_proposal": {
+        "path": "extension/artifact_validation/review-evidence/tm-sem-110/review-inputs/tm-sem-110-formal-review-proposal.json",
+        "sha256": "025b6d38e4d7c7d28eed1f468566a318016bf87c134f8edde3c9b2cd7ce700e4"
+      },
+      "candidate_id": "cand_3a7ce423d9a4",
+      "external_dossier_sha256": "bfc19debf72d4b10ddd8530705d4a5e13fed2b32aa117cf05ec1fa3a2cdc54e1"
+    },
+    "tm-sem-111": {
+      "path": "extension/artifact_validation/task-manager-tm-sem-111-review.json",
+      "sha256": "6cdb59db7e9d7000ff801802db0b89a2d06efce77fe4178665f3c1504c2572cb",
+      "verdict": "PASS",
+      "source_review_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+      "reviewed_contract": {
+        "path": "extension/artifact_validation/contracts/task-manager-tm-sem-111-reviewed/tm-sem-111.json",
+        "sha256": "4174441cde0f1c479d756ead663dea2add985c36ba33eff52c9a8a623006e875"
+      },
+      "formal_review_proposal": {
+        "path": "extension/artifact_validation/review-evidence/tm-sem-111/review-inputs/tm-sem-111-formal-review-proposal.json",
+        "sha256": "4c542ce93eb627cab8ee058721bb7ee4d0fb3666ad5409154e57d165f8d100f8"
+      },
+      "candidate_id": "cand_476cf152b821",
+      "external_dossier_sha256": "e4d4e087d4beda2c4872040a991bf89b196ec3424359d8c777c23de395f4de5c"
+    },
+    "tm-sem-112": {
+      "path": "extension/artifact_validation/task-manager-tm-sem-112-review.json",
+      "sha256": "32a5c1e5a139bc88bb59e8584dddb7892d03cae277f214201e9959474270c7c4",
+      "verdict": "PASS",
+      "source_review_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+      "reviewed_contract": {
+        "path": "extension/artifact_validation/contracts/task-manager-tm-sem-112-reviewed/tm-sem-112.json",
+        "sha256": "4eec53ccddc69866f47ef5a27e19c04dd0a469d8934fd34583b0c99cc3fe609d"
+      },
+      "formal_review_proposal": {
+        "path": "extension/artifact_validation/review-evidence/tm-sem-112/review-inputs/tm-sem-112-formal-review-proposal.json",
+        "sha256": "2503233f71620b6beceb91ae735e20f5c3c02b248d567a66b01b8616d44bfb73"
+      },
+      "candidate_id": "cand_d9096775501b",
+      "external_dossier_sha256": "7e8dca56bb98d118f14c1868c49529dda7320727ba9236f09a286cda2261b16b"
+    },
+    "tm-sem-113": {
+      "path": "extension/artifact_validation/task-manager-tm-sem-113-review.json",
+      "sha256": "2d0288449d669cbacc0c84715f02e2fe9ccce21acdfbadf11269d9d2f0c7eedd",
+      "verdict": "PASS",
+      "source_review_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+      "reviewed_contract": {
+        "path": "extension/artifact_validation/contracts/task-manager-tm-sem-113-reviewed/tm-sem-113.json",
+        "sha256": "eb2edc84731e1b373ab1aaf2f89cd2d4316b703ffc102656145b6bad681e768a"
+      },
+      "formal_review_proposal": {
+        "path": "extension/artifact_validation/review-evidence/tm-sem-113/review-inputs/tm-sem-113-formal-review-proposal.json",
+        "sha256": "feb5bf12a74af969e19723428fbb23e1788d25ca13a5cd885931b1d7ed98644d"
+      },
+      "candidate_id": "cand_49a30edba645",
+      "external_dossier_sha256": "0d06d047e1ef7cdadb8dc64e325f793459cad5145f732423191baf6b10da562d"
+    },
+    "tm-sem-114": {
+      "path": "extension/artifact_validation/task-manager-tm-sem-114-review.json",
+      "sha256": "801be246b7ead32410b4725461033be34383fbde6fd402b5bac8c0da818bf4d2",
+      "verdict": "PASS",
+      "source_review_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+      "reviewed_contract": {
+        "path": "extension/artifact_validation/contracts/task-manager-tm-sem-114-reviewed/tm-sem-114.json",
+        "sha256": "934e42e61ae54e346dcd0fc20be2f0211b38753a2b78b83b516026834827071b"
+      },
+      "formal_review_proposal": {
+        "path": "extension/artifact_validation/review-evidence/tm-sem-114/review-inputs/tm-sem-114-formal-review-proposal.json",
+        "sha256": "c58397660a7c5dd177c6f6c36fd97aba5244ff9cfd4d17e6f2d68945f393799f"
+      },
+      "candidate_id": "cand_50ae11a7a059",
+      "external_dossier_sha256": "5919d060ce567ed4e92b16b05876c76cad7b405ea7418a8c782dca0dfb3bf350"
+    }
+  },
+  "active_policy_binding": {
+    "current_policy_plan": {
+      "path": "extension/artifact_validation/current-policy-validation-plan.json",
+      "sha256": "0f1b7f12403c88a2ed754b0e2fdf0c559f011fc78ca25011ca9c2054e6f48b6f"
+    },
+    "graph_validation_requirements": {
+      "path": "extension/artifact_validation/graph-validation-requirements.json",
+      "sha256": "5b463965f4ae81ce2a152ee682839e83b312fc9e80336b0e56f2342a7ef259a1"
+    },
+    "active_manifests": [
+      "approved-manifest.json",
+      "pilot-manifest-v2.json",
+      "batch-a-manifest.json",
+      "batch-b-manifest.json",
+      "batch-c-group-1-manifest.json",
+      "batch-c-group-2-manifest.json",
+      "batch-c-group-3-manifest.json",
+      "batch-c-group-4-manifest-v2.json",
+      "batch-c-group-5-manifest-v2.json",
+      "finance-fp-sem-069-reviewed-proposal-manifest.json",
+      "finance-fp-sem-033-reviewed-proposal-manifest.json",
+      "finance-fp-sem-065-reviewed-proposal-manifest.json",
+      "finance-fp-sem-024-reviewed-proposal-manifest.json",
+      "finance-fp-sem-036-reviewed-proposal-manifest.json",
+      "finance-fp-sem-039-reviewed-proposal-manifest.json",
+      "course-cp-sem-077-reviewed-proposal-manifest.json",
+      "course-cp-sem-010-reviewed-proposal-manifest.json",
+      "task-manager-tm-sem-004-reviewed-proposal-manifest.json",
+      "task-manager-tm-sem-005-reviewed-proposal-manifest.json",
+      "task-manager-tm-sem-006-reviewed-proposal-manifest.json",
+      "task-manager-tm-sem-010-reviewed-proposal-manifest.json",
+      "task-manager-tm-sem-014-reviewed-proposal-manifest.json",
+      "task-manager-tm-sem-015-graph-v2-reviewed-manifest.json",
+      "task-manager-tm-sem-101-reviewed-proposal-manifest.json",
+      "task-manager-tm-sem-102-reviewed-proposal-manifest.json",
+      "task-manager-tm-sem-103-reviewed-proposal-manifest.json",
+      "task-manager-tm-sem-104-reviewed-proposal-manifest.json",
+      "task-manager-tm-sem-107-reviewed-proposal-manifest.json",
+      "task-manager-tm-sem-109-reviewed-proposal-manifest.json",
+      "task-manager-tm-sem-110-reviewed-proposal-manifest.json",
+      "task-manager-tm-sem-111-reviewed-proposal-manifest.json",
+      "task-manager-tm-sem-112-reviewed-proposal-manifest.json",
+      "task-manager-tm-sem-113-reviewed-proposal-manifest.json",
+      "task-manager-tm-sem-114-reviewed-proposal-manifest.json"
+    ],
+    "active_manifest_count": 34,
+    "active_reference_id_count": 46,
+    "unique_reference_id_count": 46,
+    "duplicate_reference_ids": [],
+    "graph_requirement_case_count": 28,
+    "prior_policy_case_count": 129,
+    "only_cases_added_to_prior_policy": [
+      "tm-sem-004",
+      "tm-sem-005",
+      "tm-sem-006",
+      "tm-sem-010",
+      "tm-sem-014",
+      "tm-sem-015",
+      "tm-sem-101",
+      "tm-sem-102",
+      "tm-sem-103",
+      "tm-sem-104",
+      "tm-sem-107",
+      "tm-sem-109",
+      "tm-sem-110",
+      "tm-sem-111",
+      "tm-sem-112",
+      "tm-sem-113",
+      "tm-sem-114"
+    ],
+    "all_prior_case_configurations_unchanged": true,
+    "tm_sem_015_selected_manifest": "task-manager-tm-sem-015-graph-v2-reviewed-manifest.json",
+    "tm_sem_015_historical_v1_selected": false
+  },
+  "post_activation_validation": {
+    "package": {
+      "id": "accessgraph-task-manager-17-146-postactivation-25ab6458-v1",
+      "external_location_at_recording": "D:\\Thesis\\checkpoint-reviews\\accessgraph-task-manager-17-146-postactivation-25ab6458-v1",
+      "package_manifest": {
+        "path": "integrity/package-manifest.json",
+        "sha256": "b8d2f8d57042e12db72ba2bb4903947c51f9536b25a223e73dc3b471fda0387c"
+      },
+      "package_tree_sha256": "084ba1c68e3aa3449e1840710e5baf546b6261fdc5499670c94afb375cb3dc15",
+      "payload_manifest": {
+        "path": "integrity/package-files.sha256",
+        "sha256": "6043dfeaedd2ef96ab4c83b00226f2c9c12afe3f8cdcac72a9fdb4652d3dff2d",
+        "file_count": 892,
+        "verified_missing": 0,
+        "verified_mismatches": 0,
+        "verified_unexpected_payload_files": 0
+      },
+      "summary": {
+        "path": "post-activation-validation-summary.json",
+        "sha256": "d462a5dbfd1ecf604b73a523464ebfb8b56ca0d42b6632662ed5685efb37d495"
+      },
+      "run_metadata": {
+        "path": "environment/validation-execution.json",
+        "sha256": "a6c5104dd0f2606d8af6a10f617896709d150a02ab7cf5e4b34914ae1d943844"
+      },
+      "outcome_comparison": {
+        "path": "comparison/outcome-comparison.json",
+        "sha256": "6c4fdb7f781882b7cb5a2a4b3211e0ba109dc98b9d7caa74390b9df8a44fde8c"
+      },
+      "results": {
+        "path": "validation-output/results.json",
+        "sha256": "7f9887258bf9daf3751d649639f2aacbc83d9df5d15c64f3d725c83383fedb21"
+      }
+    },
+    "execution": {
+      "started_utc": "2026-11-29T10:15:40.952675+00:00",
+      "ended_utc": "2026-11-29T10:15:53.261343+00:00",
+      "duration_seconds": 12.308668,
+      "repository_commit": "25ab6458bc81f54b69a9009302d172a60016062d",
+      "repository_tree": "36ab4a622409bc4197ffc590fe0de5341952872f",
+      "classification": "post-activation-validation-of-committed-feature-branch",
+      "command": "D:\\ag129-845d-v1\\venv\\Scripts\\python.exe -B -m extension.tools.current_policy_validation --plan extension\\artifact_validation\\current-policy-validation-plan.json --artifact-root D:\\ag146-6737-v2\\corpus --output-root D:\\ag146-post-25ab\\output",
+      "working_directory": "D:\\Thesis\\accessgraph-semantic-a11y",
+      "pythonpath": "D:\\Thesis\\accessgraph-semantic-a11y",
+      "exit_code": 0,
+      "stdout_sha256": "bac394eb8be32bebb92224c3f3502ce004f31257d03214a1806434c8e54cac5f",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "production_python": "Python 3.12.3",
+      "platform": "Windows-10-10.0.26300-SP0",
+      "cli_source_sha256": "ce51347a1516dcc2659edb9dc4c00b62aa1b2862f71cc8294eeab02f7d480986",
+      "browser_acquisition_run": false,
+      "candidate_regeneration_run": false,
+      "counterfactual_scoring_run": false,
+      "llm_judgment_run": false
+    },
+    "input_corpus": {
+      "file_count": 7917,
+      "size_bytes": 144728561,
+      "inventory_sha256": "476a723ae6637e9a9c4a71eee001ee5e41fe63bd07f26fcaec73dd386a95c9f3",
+      "tree_sha256": "6b4b736e320bc609ce41e01fab9b9c8ccd30bfcb433a5dacc2ec6b7b27291591",
+      "all_files_verified": true,
+      "reused_materialized_evidence": true,
+      "reused_validation_results": false
+    },
+    "production_output": {
+      "file_count": 862,
+      "report_count": 146,
+      "size_bytes": 37969642,
+      "inventory_sha256": "9f5ce23bd1bb17c1b0f7f3bc2b8f1db38dc9ec21a24f51a11f24709cc581dab6",
+      "tree_sha256": "8cef4b2b9f97fa98f089595520df0b564e62cec4d50d23e1c30a99b174a7f486"
+    },
+    "cohort_result": {
+      "case_count": 146,
+      "unique_case_count": 146,
+      "report_count": 146,
+      "executed_case_count": 145,
+      "preclassified_case_count": 1,
+      "status_counts": {
+        "PASS": 144,
+        "FAIL": 0,
+        "INSUFFICIENT_EVIDENCE": 2,
+        "NOT_APPLICABLE": 0
+      },
+      "insufficient_evidence_cases": [
+        "fp-sem-029",
+        "fp-sem-063"
+      ],
+      "missing_reports": [],
+      "unexpected_reports": [],
+      "duplicate_case_ids": [],
+      "prospective_membership_identical": true,
+      "prospective_status_map_identical": true,
+      "prior_129_statuses_unchanged": true,
+      "accepted_current_policy_membership": 146
+    },
+    "preclassified_result": {
+      "case_id": "fp-sem-029",
+      "status": "INSUFFICIENT_EVIDENCE",
+      "executed_by_validator": false,
+      "reported_by_cli": true,
+      "report_path": "validation-output/reports/fp-sem-029.json",
+      "report_sha256": "581960e01d53b259b96bee46673490538508bc59eb472fc8f7bf91f3aa4b787e",
+      "authority_path": "extension/artifact_validation/legacy-graph-reference-backfill.json",
+      "authority_sha256": "83fbdb7586ac9c3aecf39a6331f086b6fc167ba8db5b3a4f84ec439d9d6e6da3",
+      "reason": "No independently reproducible exact clean destination establishes the seeded cancelled-card and replacement-order state.",
+      "established_policy_semantics": true
+    },
+    "all_case_outcomes": {
+      "cp-sem-001": "PASS",
+      "cp-sem-002": "PASS",
+      "cp-sem-003": "PASS",
+      "cp-sem-004": "PASS",
+      "cp-sem-005": "PASS",
+      "cp-sem-006": "PASS",
+      "cp-sem-007": "PASS",
+      "cp-sem-008": "PASS",
+      "cp-sem-010": "PASS",
+      "cp-sem-011": "PASS",
+      "cp-sem-012": "PASS",
+      "cp-sem-013": "PASS",
+      "cp-sem-014": "PASS",
+      "cp-sem-015": "PASS",
+      "cp-sem-016": "PASS",
+      "cp-sem-017": "PASS",
+      "cp-sem-018": "PASS",
+      "cp-sem-019": "PASS",
+      "cp-sem-020": "PASS",
+      "cp-sem-021": "PASS",
+      "cp-sem-022": "PASS",
+      "cp-sem-023": "PASS",
+      "cp-sem-024": "PASS",
+      "cp-sem-025": "PASS",
+      "cp-sem-026": "PASS",
+      "cp-sem-027": "PASS",
+      "cp-sem-028": "PASS",
+      "cp-sem-029": "PASS",
+      "cp-sem-031": "PASS",
+      "cp-sem-032": "PASS",
+      "cp-sem-033": "PASS",
+      "cp-sem-034": "PASS",
+      "cp-sem-035": "PASS",
+      "cp-sem-036": "PASS",
+      "cp-sem-037": "PASS",
+      "cp-sem-038": "PASS",
+      "cp-sem-039": "PASS",
+      "cp-sem-040": "PASS",
+      "cp-sem-041": "PASS",
+      "cp-sem-042": "PASS",
+      "cp-sem-043": "PASS",
+      "cp-sem-044": "PASS",
+      "cp-sem-045": "PASS",
+      "cp-sem-046": "PASS",
+      "cp-sem-047": "PASS",
+      "cp-sem-048": "PASS",
+      "cp-sem-049": "PASS",
+      "cp-sem-050": "PASS",
+      "cp-sem-051": "PASS",
+      "cp-sem-052": "PASS",
+      "cp-sem-054": "PASS",
+      "cp-sem-055": "PASS",
+      "cp-sem-056": "PASS",
+      "cp-sem-057": "PASS",
+      "cp-sem-058": "PASS",
+      "cp-sem-059": "PASS",
+      "cp-sem-060": "PASS",
+      "cp-sem-061": "PASS",
+      "cp-sem-062": "PASS",
+      "cp-sem-063": "PASS",
+      "cp-sem-064": "PASS",
+      "cp-sem-065": "PASS",
+      "cp-sem-066": "PASS",
+      "cp-sem-067": "PASS",
+      "cp-sem-068": "PASS",
+      "cp-sem-069": "PASS",
+      "cp-sem-070": "PASS",
+      "cp-sem-071": "PASS",
+      "cp-sem-072": "PASS",
+      "cp-sem-077": "PASS",
+      "fp-sem-001": "PASS",
+      "fp-sem-002": "PASS",
+      "fp-sem-003": "PASS",
+      "fp-sem-004": "PASS",
+      "fp-sem-005": "PASS",
+      "fp-sem-007": "PASS",
+      "fp-sem-008": "PASS",
+      "fp-sem-010": "PASS",
+      "fp-sem-011": "PASS",
+      "fp-sem-012": "PASS",
+      "fp-sem-013": "PASS",
+      "fp-sem-014": "PASS",
+      "fp-sem-015": "PASS",
+      "fp-sem-016": "PASS",
+      "fp-sem-017": "PASS",
+      "fp-sem-018": "PASS",
+      "fp-sem-019": "PASS",
+      "fp-sem-020": "PASS",
+      "fp-sem-021": "PASS",
+      "fp-sem-022": "PASS",
+      "fp-sem-023": "PASS",
+      "fp-sem-024": "PASS",
+      "fp-sem-025": "PASS",
+      "fp-sem-026": "PASS",
+      "fp-sem-027": "PASS",
+      "fp-sem-028": "PASS",
+      "fp-sem-029": "INSUFFICIENT_EVIDENCE",
+      "fp-sem-030": "PASS",
+      "fp-sem-031": "PASS",
+      "fp-sem-032": "PASS",
+      "fp-sem-033": "PASS",
+      "fp-sem-034": "PASS",
+      "fp-sem-035": "PASS",
+      "fp-sem-036": "PASS",
+      "fp-sem-037": "PASS",
+      "fp-sem-038": "PASS",
+      "fp-sem-039": "PASS",
+      "fp-sem-044": "PASS",
+      "fp-sem-045": "PASS",
+      "fp-sem-046": "PASS",
+      "fp-sem-047": "PASS",
+      "fp-sem-048": "PASS",
+      "fp-sem-049": "PASS",
+      "fp-sem-050": "PASS",
+      "fp-sem-051": "PASS",
+      "fp-sem-052": "PASS",
+      "fp-sem-053": "PASS",
+      "fp-sem-054": "PASS",
+      "fp-sem-055": "PASS",
+      "fp-sem-056": "PASS",
+      "fp-sem-057": "PASS",
+      "fp-sem-058": "PASS",
+      "fp-sem-059": "PASS",
+      "fp-sem-060": "PASS",
+      "fp-sem-061": "PASS",
+      "fp-sem-062": "PASS",
+      "fp-sem-063": "INSUFFICIENT_EVIDENCE",
+      "fp-sem-065": "PASS",
+      "fp-sem-069": "PASS",
+      "tm-sem-004": "PASS",
+      "tm-sem-005": "PASS",
+      "tm-sem-006": "PASS",
+      "tm-sem-010": "PASS",
+      "tm-sem-014": "PASS",
+      "tm-sem-015": "PASS",
+      "tm-sem-101": "PASS",
+      "tm-sem-102": "PASS",
+      "tm-sem-103": "PASS",
+      "tm-sem-104": "PASS",
+      "tm-sem-107": "PASS",
+      "tm-sem-109": "PASS",
+      "tm-sem-110": "PASS",
+      "tm-sem-111": "PASS",
+      "tm-sem-112": "PASS",
+      "tm-sem-113": "PASS",
+      "tm-sem-114": "PASS"
+    }
+  },
+  "activated_cases": {
+    "tm-sem-004": {
+      "status": "PASS",
+      "report_path": "validation-output/reports/tm-sem-004.json",
+      "report_sha256": "07b5bce66780e90b6253b9d7688539e01cc32f6b2b97266479701a2df0a8eaec"
+    },
+    "tm-sem-005": {
+      "status": "PASS",
+      "report_path": "validation-output/reports/tm-sem-005.json",
+      "report_sha256": "acf4a9f6a9b9c8677d013202643deca5e016be010e7ce6f3929d49fc2ebff488"
+    },
+    "tm-sem-006": {
+      "status": "PASS",
+      "report_path": "validation-output/reports/tm-sem-006.json",
+      "report_sha256": "fed9bb1d1a2d5cd27fc99ea21ab60275330e3a3142f1d63eab132a673cf73d0f"
+    },
+    "tm-sem-010": {
+      "status": "PASS",
+      "report_path": "validation-output/reports/tm-sem-010.json",
+      "report_sha256": "fac83a1aefb4ec5d5946e44d3267a71a789511335d06f65f2d1385d1b9c9e944"
+    },
+    "tm-sem-014": {
+      "status": "PASS",
+      "report_path": "validation-output/reports/tm-sem-014.json",
+      "report_sha256": "f0b9887362ea185258d9d2e44cbbe45c65a708d16fe4c1ad8c4ef8544c0bccdc"
+    },
+    "tm-sem-015": {
+      "status": "PASS",
+      "report_path": "validation-output/reports/tm-sem-015.json",
+      "report_sha256": "4876937c9195913469e07d9cd39f4505d30e066f6cfce4dfbe1e5827c0aa34ae"
+    },
+    "tm-sem-101": {
+      "status": "PASS",
+      "report_path": "validation-output/reports/tm-sem-101.json",
+      "report_sha256": "a216ad058d0a62315c6c3fc54c0cd7d88c260c6af1d7a80da26066dd348ce33e"
+    },
+    "tm-sem-102": {
+      "status": "PASS",
+      "report_path": "validation-output/reports/tm-sem-102.json",
+      "report_sha256": "61577e5a70868074249074e0c73b078b766b66bfbd1f00821a6c6252fcc933df"
+    },
+    "tm-sem-103": {
+      "status": "PASS",
+      "report_path": "validation-output/reports/tm-sem-103.json",
+      "report_sha256": "9301b981b358eb5a2e4f7ce708440a1a7159e38afd7eb0cb79b8d1665915fda1"
+    },
+    "tm-sem-104": {
+      "status": "PASS",
+      "report_path": "validation-output/reports/tm-sem-104.json",
+      "report_sha256": "56d672d0b8cfc4ac36239d5871d6ac5c8dcc799c55abe9ba9f1129eef59cba54"
+    },
+    "tm-sem-107": {
+      "status": "PASS",
+      "report_path": "validation-output/reports/tm-sem-107.json",
+      "report_sha256": "1f8f26e45da1d7a467e73869e5716d9abd73931990d9bd3896126ce8c7785d36"
+    },
+    "tm-sem-109": {
+      "status": "PASS",
+      "report_path": "validation-output/reports/tm-sem-109.json",
+      "report_sha256": "b90627458e4897c9ca98249e4c215220d0cc5f2e4140dd072c5058ab00b72069"
+    },
+    "tm-sem-110": {
+      "status": "PASS",
+      "report_path": "validation-output/reports/tm-sem-110.json",
+      "report_sha256": "9ea0420963c851412d9c6296e8af876e0184101cb2ed5c6ec9ea38eac5f2d0ea"
+    },
+    "tm-sem-111": {
+      "status": "PASS",
+      "report_path": "validation-output/reports/tm-sem-111.json",
+      "report_sha256": "6d84c54195c46daf304ec2f1cbdc9500a48de9a21fbc2c36a5912ea2696082b6"
+    },
+    "tm-sem-112": {
+      "status": "PASS",
+      "report_path": "validation-output/reports/tm-sem-112.json",
+      "report_sha256": "3afc330e5d8b8c77c20e251f4d961e850830490630e33a47679f54f589780f0b"
+    },
+    "tm-sem-113": {
+      "status": "PASS",
+      "report_path": "validation-output/reports/tm-sem-113.json",
+      "report_sha256": "f4e21965a5c01d98e03eeae50cb19bb542782a8b7b639594f34d7151036af537"
+    },
+    "tm-sem-114": {
+      "status": "PASS",
+      "report_path": "validation-output/reports/tm-sem-114.json",
+      "report_sha256": "09f40df334c185ec2073806bfd143dc403a02954a1fb9c32f75c62520e680031"
+    }
+  },
+  "tm_sem_015_graph_validation": {
+    "status": "PASS",
+    "contract": {
+      "path": "extension/artifact_validation/contracts/task-manager-tm-sem-015-graph-v2-reviewed/tm-sem-015.json",
+      "sha256": "f85a0800eda62ba6a532b708a18101d03ac87f86924208b090d0a0595236baa7"
+    },
+    "approval": {
+      "path": "extension/artifact_validation/tm-sem-015-graph-v2-artifact-contract-review.json",
+      "sha256": "d51dd5837a2b4e2748f7dd60275c49ac38c0aac08f1ddd5cfc68fc5601be8b8a"
+    },
+    "selected_manifest": "task-manager-tm-sem-015-graph-v2-reviewed-manifest.json",
+    "historical_v1_selected": false,
+    "transition_status": "PASS",
+    "destination_isolation_status": "PASS",
+    "required_graph_not_applicable_count": 0,
+    "source_state": "state_0000",
+    "destination_state": "state_0001",
+    "trigger_testid": "delete-task-dialog-confirm",
+    "destination_route": "/tasks/completed",
+    "destination_canonical_state": "TM-S13",
+    "destination_comparison": "completed-empty-destination",
+    "missing_evidence": [],
+    "unexpected_differences": [],
+    "historical_v1": {
+      "contract_sha256": "96df571aea31491a1cbb8f655af3edf33dd007f53c1a79bede6f50f8417ccd6c",
+      "approval_sha256": "65eacbb72c0a461a0b6b8ea224ab5979fa304df90a29343191d332e9293206c7",
+      "proposal_sha256": "4bd5ac1432f988b463c9af4ee4e8df27503f047d4803f4a275917eada404d080",
+      "unchanged": true
+    }
+  },
+  "prior_result_bindings": {
+    "prospective_results_sha256": "37b8bf0a79499fa207af1c17986b652316548062e7106cb7867bcaa0c5285f3d",
+    "historical_129_case_record": "four-case-artifact-policy-activation-results.json",
+    "historical_129_case_record_sha256": "9c3d50a5554a6abdbc6450285ceaf6d75a9828eb1bfdbafe882c63e2e64f6a95",
+    "historical_129_case_record_unchanged": true,
+    "historical_125_case_record": "finance-three-case-artifact-policy-activation-results.json",
+    "historical_125_case_record_sha256": "4e9aaa3059654d2b4bd948e592ddfd08f9ba3956d11c0b87b9e493e358e80106",
+    "historical_125_case_record_unchanged": true,
+    "historical_122_case_record": "fp-sem-069-artifact-policy-activation-results.json",
+    "historical_122_case_record_sha256": "6773e8c0ab6ccf62501b42707104c5d778bc0cab8a4fcac03990bba9e4ddf32f",
+    "historical_122_case_record_unchanged": true
+  },
+  "package_verification": {
+    "packaged_verifier": {
+      "status": "PASS",
+      "package_digest": "b8d2f8d57042e12db72ba2bb4903947c51f9536b25a223e73dc3b471fda0387c",
+      "payload_files": 892,
+      "package_tree_sha256": "084ba1c68e3aa3449e1840710e5baf546b6261fdc5499670c94afb375cb3dc15",
+      "errors": []
+    },
+    "independent_reverification": {
+      "status": "PASS",
+      "payload_inventory_exact": true,
+      "payload_hash_mismatches": [],
+      "package_tree_sha256": "084ba1c68e3aa3449e1840710e5baf546b6261fdc5499670c94afb375cb3dc15",
+      "result_sha256": "7f9887258bf9daf3751d649639f2aacbc83d9df5d15c64f3d725c83383fedb21"
+    }
+  },
+  "limitations": [
+    "The validation was performed against the committed feature branch, not local main.",
+    "fp-sem-029 and fp-sem-063 remain INSUFFICIENT_EVIDENCE under established policy semantics.",
+    "Task Manager acquisition consulted seeded evidence; no unsupported clean-first claim is made.",
+    "Historical absolute acquisition paths and the mixed-EOL source-pin portability limitation remain preserved.",
+    "Full replay and counterfactual evidence remain external and digest-bound.",
+    "Eight inherited npm advisories remain documented: 2 low, 1 moderate, and 5 high.",
+    "Candidate recovery is not LLM confirmation; no browser acquisition, candidate regeneration, counterfactual scoring, or LLM judgment was run.",
+    "Historical Batch C source-copy, historical source-pin, browser-sandbox, and environment limitations are unchanged.",
+    "The host PowerShell execution policy required a process-scoped bypass for the packaged verifier; independent verification also passed."
+  ],
+  "status_distinctions": {
+    "formal_contract_reviews": "PASS",
+    "case_activations": "successful",
+    "activated_case_post_activation_results": "PASS",
+    "current_policy_post_activation_result": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+    "current_policy_all_cases_pass": false,
+    "local_main_validated": false,
+    "llm_confirmed_semantic_violation_detection": false,
+    "unresolved_historical_reproducibility_limitations": true
+  },
+  "boundaries": {
+    "modifies_active_policy": false,
+    "modifies_graph_requirements": false,
+    "modifies_accepted_policy_membership": false,
+    "accepted_current_policy_membership": 146,
+    "rewrites_historical_129_case_results": false,
+    "rewrites_historical_125_case_results": false,
+    "rewrites_historical_122_case_results": false,
+    "rewrites_historical_evidence": false,
+    "modifies_reference_identities": false,
+    "claims_main_branch_validation": false,
+    "claims_all_implemented_benchmark_cases_validated": false,
+    "claims_146_pass_results": false,
+    "claims_llm_confirmation": false,
+    "claims_independent_review_of_this_record": false
+  },
+  "verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS"
+}

@@ -3,6 +3,7 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+from collections import Counter
 from pathlib import Path, PurePosixPath
 
 import pytest
@@ -44,7 +45,7 @@ ACTIVE_IDENTITIES = {
   "current-policy-validation-plan.json": (
     "0f1b7f12403c88a2ed754b0e2fdf0c559f011fc78ca25011ca9c2054e6f48b6f"),
   "implemented-current-policy-status.json": (
-    "a6fda23b5b1d34351da3ba1c7b4f2dff041c171579ef8876f301c9b16bb1ab57"),
+    "479338b378f791dcdae265e592ae34338a36f1685ca472793a0d9a107408c277"),
   "graph-validation-requirements.json": (
     "5b463965f4ae81ce2a152ee682839e83b312fc9e80336b0e56f2342a7ef259a1"),
 }
@@ -55,6 +56,11 @@ FROZEN_APPLICATION_SHA256 = (
   "db31e0572141c092ade1d403499bf0d9c6c82f7e92744f0f65740618b455c439")
 CAPTURE_BASELINE_COMMIT = "b9e3e20786581d15d3db73007fcd5b10770084cc"
 CAPTURE_BASELINE_TREE = "b54be9232d32c2311cff4873e7f8ac6a93171ee7"
+ACTIVATION_COMMIT = "25ab6458bc81f54b69a9009302d172a60016062d"
+ACTIVATION_TREE = "36ab4a622409bc4197ffc590fe0de5341952872f"
+ACTIVATION_RESULTS = PACKAGE / "task-manager-17-artifact-policy-activation-results.json"
+ACTIVATION_RESULTS_SHA = (
+  "4ccf16f6ee2c17bf9df6cd32292d3e53624cf111f2c992962b607fda712ecaa6")
 PREPARATION_COMMIT = "e61e03c7d4fe17f9f434ecad3e42b148ffaa50b1"
 PREPARATION_TREE = "91945cf6137a43ab3909baec6c5f315dcecebeff"
 INACTIVE_CHECKPOINT_COMMIT = "ca492d960ecdf38025edaf1c6cccb2023566f67b"
@@ -496,7 +502,27 @@ def test_active_policy_selects_authoritatively_reviewed_task_manager_cases() -> 
     "UNCONTRACTED": 0,
   }
   assert status["status_count_basis"] == (
-    "prospective-task-manager-17-146-case-validation")
+    "post-activation-task-manager-17-146-case-validation")
+  expected_reviews = {
+    case_id: (
+      "tm-sem-015-graph-v2-artifact-contract-review.json"
+      if case_id == "tm-sem-015"
+      else f"task-manager-{case_id}-review.json"
+    )
+    for case_id in EXPECTED_CASES
+  }
+  assert status["task_manager_17_activation"] == {
+    "review_status": "active-validation-complete-with-documented-limitations",
+    "case_ids": EXPECTED_CASES,
+    "formal_reviews": expected_reviews,
+    "activation_results": ACTIVATION_RESULTS.name,
+    "activation_commit": ACTIVATION_COMMIT,
+    "activation_tree": ACTIVATION_TREE,
+    "post_activation_validation_status": "complete-with-documented-limitations",
+    "executed_case_count": 145,
+    "preclassified_case_ids": ["fp-sem-029"],
+    "actual_case_statuses": {case_id: "PASS" for case_id in EXPECTED_CASES},
+  }
   for case_id in EXPECTED_CASES:
     assert (PACKAGE / f"task-manager-{case_id}-review.json").is_file()
     mapping = _json(PACKAGE / f"{case_id}-observed-runs-v1.json")
@@ -506,3 +532,142 @@ def test_active_policy_selects_authoritatively_reviewed_task_manager_cases() -> 
     assert mapping["status"] == "inactive"
     assert proposal["record_status"] == "pending-formal-decision"
     assert proposal["active_policy_acceptance_performed"] is False
+
+
+def test_post_activation_result_binds_complete_committed_run() -> None:
+  assert _sha(ACTIVATION_RESULTS) == ACTIVATION_RESULTS_SHA
+  result = _json(ACTIVATION_RESULTS)
+  assert result["schema_version"] == "artifact-policy-case-activation-results-v1"
+  assert result["review_status"] == "implementation-pending-independent-review"
+  assert result["case_ids"] == EXPECTED_CASES
+  assert result["activation"] == {
+    "status": "active-and-post-activation-validated",
+    "commit": ACTIVATION_COMMIT,
+    "tree": ACTIVATION_TREE,
+    "parent_commit": "67373ca2c47d2fede53647923e4b95d66957d313",
+    "patch_sha256": (
+      "7b58e3908e14c8209d1646a0cda10d0c2ad660460b74970d5b941ed7b98181c2"),
+    "accepted_current_policy_membership": 146,
+    "validated_branch": "feature/scaled-batch-pilot",
+    "local_main_at_validation": CAPTURE_BASELINE_COMMIT,
+  }
+  binding = result["active_policy_binding"]
+  assert binding["current_policy_plan"]["sha256"] == ACTIVE_IDENTITIES[
+    "current-policy-validation-plan.json"]
+  assert binding["graph_validation_requirements"]["sha256"] == (
+    ACTIVE_IDENTITIES["graph-validation-requirements.json"])
+  assert binding["active_manifest_count"] == 34
+  assert binding["unique_reference_id_count"] == 46
+  assert binding["graph_requirement_case_count"] == 28
+  assert binding["only_cases_added_to_prior_policy"] == EXPECTED_CASES
+  assert binding["all_prior_case_configurations_unchanged"] is True
+
+  validation = result["post_activation_validation"]
+  package = validation["package"]
+  assert package["package_manifest"]["sha256"] == (
+    "b8d2f8d57042e12db72ba2bb4903947c51f9536b25a223e73dc3b471fda0387c")
+  assert package["package_tree_sha256"] == (
+    "084ba1c68e3aa3449e1840710e5baf546b6261fdc5499670c94afb375cb3dc15")
+  assert package["payload_manifest"]["sha256"] == (
+    "6043dfeaedd2ef96ab4c83b00226f2c9c12afe3f8cdcac72a9fdb4652d3dff2d")
+  assert package["results"]["sha256"] == (
+    "7f9887258bf9daf3751d649639f2aacbc83d9df5d15c64f3d725c83383fedb21")
+  assert validation["execution"]["exit_code"] == 0
+  assert validation["execution"]["repository_commit"] == ACTIVATION_COMMIT
+  assert validation["execution"]["repository_tree"] == ACTIVATION_TREE
+  assert validation["execution"]["classification"] == (
+    "post-activation-validation-of-committed-feature-branch")
+
+  cohort = validation["cohort_result"]
+  assert cohort["case_count"] == cohort["unique_case_count"] == 146
+  assert cohort["report_count"] == 146
+  assert cohort["executed_case_count"] == 145
+  assert cohort["preclassified_case_count"] == 1
+  assert cohort["status_counts"] == {
+    "PASS": 144,
+    "FAIL": 0,
+    "INSUFFICIENT_EVIDENCE": 2,
+    "NOT_APPLICABLE": 0,
+  }
+  assert cohort["insufficient_evidence_cases"] == ["fp-sem-029", "fp-sem-063"]
+  assert cohort["prospective_status_map_identical"] is True
+  assert cohort["prior_129_statuses_unchanged"] is True
+
+  outcomes = validation["all_case_outcomes"]
+  plan = _json(PACKAGE / "current-policy-validation-plan.json")
+  selected = {
+    item["case_id"]
+    for item in current_policy_validation.build_combined_manifest(plan)["cases"]
+  }
+  assert set(outcomes) == selected
+  assert Counter(outcomes.values()) == Counter({
+    "PASS": 144,
+    "INSUFFICIENT_EVIDENCE": 2,
+  })
+  assert {case_id for case_id, status in outcomes.items()
+          if status == "INSUFFICIENT_EVIDENCE"} == {"fp-sem-029", "fp-sem-063"}
+  assert all(outcomes[case_id] == "PASS" for case_id in EXPECTED_CASES)
+
+
+def test_preclassification_and_tm015_graph_result_are_explicit() -> None:
+  result = _json(ACTIVATION_RESULTS)
+  plan = _json(PACKAGE / "current-policy-validation-plan.json")
+  manifest = current_policy_validation.build_combined_manifest(plan)
+  authorized = current_policy_validation.load_preclassified_insufficient_evidence(
+    plan, manifest)
+  preclassified = result["post_activation_validation"]["preclassified_result"]
+  assert set(authorized) == {"fp-sem-029"}
+  assert preclassified["case_id"] == "fp-sem-029"
+  assert preclassified["status"] == "INSUFFICIENT_EVIDENCE"
+  assert preclassified["executed_by_validator"] is False
+  assert preclassified["reported_by_cli"] is True
+  assert preclassified["reason"] == authorized["fp-sem-029"]["reason"]
+  assert preclassified["established_policy_semantics"] is True
+
+  graph = result["tm_sem_015_graph_validation"]
+  assert graph["status"] == "PASS"
+  assert graph["contract"]["sha256"] == (
+    "f85a0800eda62ba6a532b708a18101d03ac87f86924208b090d0a0595236baa7")
+  assert graph["approval"]["sha256"] == (
+    "d51dd5837a2b4e2748f7dd60275c49ac38c0aac08f1ddd5cfc68fc5601be8b8a")
+  assert graph["selected_manifest"] == (
+    "task-manager-tm-sem-015-graph-v2-reviewed-manifest.json")
+  assert graph["historical_v1_selected"] is False
+  assert graph["transition_status"] == "PASS"
+  assert graph["destination_isolation_status"] == "PASS"
+  assert graph["required_graph_not_applicable_count"] == 0
+  assert (graph["source_state"], graph["destination_state"]) == (
+    "state_0000", "state_0001")
+  assert graph["trigger_testid"] == "delete-task-dialog-confirm"
+  assert (graph["destination_route"], graph["destination_canonical_state"]) == (
+    "/tasks/completed", "TM-S13")
+  assert graph["missing_evidence"] == graph["unexpected_differences"] == []
+
+
+def test_post_activation_result_preserves_historical_records_and_boundaries() -> None:
+  result = _json(ACTIVATION_RESULTS)
+  historical = result["prior_result_bindings"]
+  expected = {
+    "historical_129_case_record": (
+      "four-case-artifact-policy-activation-results.json",
+      "9c3d50a5554a6abdbc6450285ceaf6d75a9828eb1bfdbafe882c63e2e64f6a95"),
+    "historical_125_case_record": (
+      "finance-three-case-artifact-policy-activation-results.json",
+      "4e9aaa3059654d2b4bd948e592ddfd08f9ba3956d11c0b87b9e493e358e80106"),
+    "historical_122_case_record": (
+      "fp-sem-069-artifact-policy-activation-results.json",
+      "6773e8c0ab6ccf62501b42707104c5d778bc0cab8a4fcac03990bba9e4ddf32f"),
+  }
+  for key, (name, digest) in expected.items():
+    assert historical[key] == name
+    assert historical[f"{key}_sha256"] == digest
+    assert historical[f"{key}_unchanged"] is True
+    assert _sha(PACKAGE / name) == digest
+  assert result["package_verification"]["packaged_verifier"]["status"] == "PASS"
+  assert result["package_verification"]["independent_reverification"][
+    "status"] == "PASS"
+  assert result["boundaries"]["modifies_active_policy"] is False
+  assert result["boundaries"]["modifies_graph_requirements"] is False
+  assert result["boundaries"]["claims_main_branch_validation"] is False
+  assert result["boundaries"]["claims_146_pass_results"] is False
+  assert result["verdict"] == "PASS_WITH_DOCUMENTED_LIMITATIONS"

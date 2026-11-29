@@ -12,14 +12,16 @@ recipes, inventory, and digest-pinned permanent reference archives belong here.
 
 All 146 active Course, Finance, and Task Manager cases have one contract
 selected through the 34 manifests in `current-policy-validation-plan.json`.
-Verified prospective validation of this configuration produced 144 PASS, zero
-FAIL, and two `INSUFFICIENT_EVIDENCE` outcomes: `fp-sem-029` and `fp-sem-063`.
-All 17 newly selected Task Manager cases passed. This is a prospective result,
-not post-activation validation. The latest completed post-activation result
-remains the 129-case validation bound by
-`four-case-artifact-policy-activation-results.json`; the historical 125-case
-and 122-case results remain in
-`finance-three-case-artifact-policy-activation-results.json` and
+Completed post-activation validation of the committed feature-branch policy
+produced 144 PASS, zero FAIL, and two `INSUFFICIENT_EVIDENCE` outcomes:
+`fp-sem-029` and `fp-sem-063`. All 17 newly activated Task Manager cases passed.
+The CLI executed 145 cases and emitted 146 reports because `fp-sem-029` retains
+its source-controlled preclassification under established policy semantics.
+The result is bound by
+`task-manager-17-artifact-policy-activation-results.json`; it does not claim
+validation of local `main`. Historical 129-case, 125-case, and 122-case results
+remain in `four-case-artifact-policy-activation-results.json`,
+`finance-three-case-artifact-policy-activation-results.json`, and
 `fp-sem-069-artifact-policy-activation-results.json`, respectively.
 Artifact isolation is separate from deterministic candidate recovery and
 semantic judgment; none of these results claims LLM-confirmed
@@ -211,13 +213,14 @@ The output directory must not already exist. It contains the generated exact
 manifest, copied references, merged recipes, one report per case, and
 `results.json`. The CLI derives the expected cohort from the selected plan and
 returns success only when every selected case has exactly one recognized result
-and no case fails. The verified prospective 146-case result is stored outside
-the repository in
-`accessgraph-task-manager-17-146-prospective-67373ca2-v2`; it is not a
-post-activation result. The latest completed post-activation run remains the
-129-case result recorded by `four-case-artifact-policy-activation-results.json`.
-Re-running the command creates a separate validation result and does not
-rewrite that record or the historical 125-case and 122-case records.
+and no case fails. The verified prospective 146-case result remains stored
+outside the repository in
+`accessgraph-task-manager-17-146-prospective-67373ca2-v2`. The completed
+post-activation run against activation commit `25ab6458` is stored in
+`accessgraph-task-manager-17-146-postactivation-25ab6458-v1` and bound by
+`task-manager-17-artifact-policy-activation-results.json`. Re-running the
+command creates a separate validation result and does not rewrite that record
+or the historical 129-case, 125-case, and 122-case records.
 Every implemented case must produce an explicit
 `PASS`, `FAIL`, or `INSUFFICIENT_EVIDENCE` result. The active selection uses the
 independently reviewed metadata-only

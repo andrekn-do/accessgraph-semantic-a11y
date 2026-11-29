@@ -12,7 +12,7 @@
     "INSUFFICIENT_EVIDENCE": 2,
     "UNCONTRACTED": 0
   },
-  "status_count_basis": "prospective-task-manager-17-146-case-validation",
+  "status_count_basis": "post-activation-task-manager-17-146-case-validation",
   "insufficient_evidence": [
     "fp-sem-029",
     "fp-sem-063"
@@ -136,5 +136,73 @@
       "fp-sem-061"
     ],
     "prospectively_validated_active_cases": []
+  },
+  "task_manager_17_activation": {
+    "review_status": "active-validation-complete-with-documented-limitations",
+    "case_ids": [
+      "tm-sem-004",
+      "tm-sem-005",
+      "tm-sem-006",
+      "tm-sem-010",
+      "tm-sem-014",
+      "tm-sem-015",
+      "tm-sem-101",
+      "tm-sem-102",
+      "tm-sem-103",
+      "tm-sem-104",
+      "tm-sem-107",
+      "tm-sem-109",
+      "tm-sem-110",
+      "tm-sem-111",
+      "tm-sem-112",
+      "tm-sem-113",
+      "tm-sem-114"
+    ],
+    "formal_reviews": {
+      "tm-sem-004": "task-manager-tm-sem-004-review.json",
+      "tm-sem-005": "task-manager-tm-sem-005-review.json",
+      "tm-sem-006": "task-manager-tm-sem-006-review.json",
+      "tm-sem-010": "task-manager-tm-sem-010-review.json",
+      "tm-sem-014": "task-manager-tm-sem-014-review.json",
+      "tm-sem-015": "tm-sem-015-graph-v2-artifact-contract-review.json",
+      "tm-sem-101": "task-manager-tm-sem-101-review.json",
+      "tm-sem-102": "task-manager-tm-sem-102-review.json",
+      "tm-sem-103": "task-manager-tm-sem-103-review.json",
+      "tm-sem-104": "task-manager-tm-sem-104-review.json",
+      "tm-sem-107": "task-manager-tm-sem-107-review.json",
+      "tm-sem-109": "task-manager-tm-sem-109-review.json",
+      "tm-sem-110": "task-manager-tm-sem-110-review.json",
+      "tm-sem-111": "task-manager-tm-sem-111-review.json",
+      "tm-sem-112": "task-manager-tm-sem-112-review.json",
+      "tm-sem-113": "task-manager-tm-sem-113-review.json",
+      "tm-sem-114": "task-manager-tm-sem-114-review.json"
+    },
+    "activation_results": "task-manager-17-artifact-policy-activation-results.json",
+    "activation_commit": "25ab6458bc81f54b69a9009302d172a60016062d",
+    "activation_tree": "36ab4a622409bc4197ffc590fe0de5341952872f",
+    "post_activation_validation_status": "complete-with-documented-limitations",
+    "executed_case_count": 145,
+    "preclassified_case_ids": [
+      "fp-sem-029"
+    ],
+    "actual_case_statuses": {
+      "tm-sem-004": "PASS",
+      "tm-sem-005": "PASS",
+      "tm-sem-006": "PASS",
+      "tm-sem-010": "PASS",
+      "tm-sem-014": "PASS",
+      "tm-sem-015": "PASS",
+      "tm-sem-101": "PASS",
+      "tm-sem-102": "PASS",
+      "tm-sem-103": "PASS",
+      "tm-sem-104": "PASS",
+      "tm-sem-107": "PASS",
+      "tm-sem-109": "PASS",
+      "tm-sem-110": "PASS",
+      "tm-sem-111": "PASS",
+      "tm-sem-112": "PASS",
+      "tm-sem-113": "PASS",
+      "tm-sem-114": "PASS"
+    }
   }
 }
