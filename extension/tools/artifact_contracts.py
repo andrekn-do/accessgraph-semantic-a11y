@@ -1,13 +1,16 @@
 """Inventory, draft, and serialise artifact-isolation contracts.
 
-Drafting is deliberately conservative: it reads authoritative mutation metadata
-and one clean artifact only. Unsupported or ambiguous effects are reported for
-manual authoring; seeded artifacts are never consulted by this module.
+Drafting is deliberately conservative. The legacy state-local path reads
+authoritative mutation metadata and one clean artifact. The observed scaled
+path explicitly compares retained clean and seeded evidence, records that
+seeded consultation, and makes no clean-first provenance claim. Unsupported or
+ambiguous effects remain review-pending for manual assessment.
 """
 from __future__ import annotations
 
 import argparse
 import csv
+import difflib
 import json
 from collections import Counter
 from dataclasses import asdict
@@ -18,20 +21,31 @@ from src.analysis.evaluation.benchmark_registry import load_benchmark_registry
 
 from extension.tools.artifact_isolation import (
   ApprovedEffect,
+  AxReplacement,
+  DestinationInvariant,
+  DomFact,
   DomDifference,
   IsolationContract,
   StateContract,
+  TransitionContract,
+  TransitionSide,
   _Node,
   _Text,
   _index_dom,
+  _normalise_ax,
   _read_json,
   _resolve_authoritative_mutation,
   _resolve_state,
+  compare_dom,
+  contract_from_dict,
+  validate_case,
 )
 
 
 REPOSITORY_ROOT = Path(__file__).resolve().parents[2]
-SUPPORTED_APPLICATIONS = ("course-portal", "finance-portal", "task-manager")
+SUPPORTED_APPLICATIONS = (
+  "booking-scheduler", "course-portal", "finance-portal", "task-manager",
+)
 LEGACY_INVENTORY_APPLICATIONS = ("course-portal", "finance-portal")
 TRACKER = REPOSITORY_ROOT / "extension" / "benchmarks" / "case-tracker-extension.csv"
 CONTRACT_ROOT = REPOSITORY_ROOT / "extension" / "artifact_validation" / "contracts"
@@ -41,6 +55,8 @@ DIRECT_ATTRIBUTE_EFFECTS = {
   "alt": "alt",
   "ariaChecked": "aria-checked",
   "ariaExpanded": "aria-expanded",
+  "ariaCurrent": "aria-current",
+  "ariaPressed": "aria-pressed",
   "autocomplete": "autocomplete",
   "href": "href",
   "lang": "lang",
@@ -171,6 +187,255 @@ def _direct_text(node: _Node) -> _Text | None:
   return meaningful[0] if len(meaningful) == 1 else None
 
 
+def _evidence_path(path: Path) -> str:
+  try:
+    return path.resolve().relative_to(REPOSITORY_ROOT).as_posix()
+  except ValueError:
+    return str(path.resolve())
+
+
+def _ax_replacements(clean_state: Path, seeded_state: Path) -> tuple[AxReplacement, ...]:
+  """Derive small exact AX replacements from two successful snapshots."""
+  clean_metadata = _read_json(clean_state / "metadata.json")
+  seeded_metadata = _read_json(seeded_state / "metadata.json")
+  if [clean_metadata.get("aria_snapshot", {}).get("status"),
+      seeded_metadata.get("aria_snapshot", {}).get("status")] != ["ok", "ok"]:
+    raise ValueError("clean and seeded AX captures must both report success")
+  clean = _normalise_ax(_read_json(clean_state / "aria_snapshot.json")["raw"])
+  seeded = _normalise_ax(_read_json(seeded_state / "aria_snapshot.json")["raw"])
+  if clean == seeded:
+    return ()
+  clean_lines, seeded_lines = clean.splitlines(), seeded.splitlines()
+  opcodes = difflib.SequenceMatcher(None, clean_lines, seeded_lines).get_opcodes()
+  changed = [index for index, item in enumerate(opcodes) if item[0] != "equal"]
+  replacements: list[AxReplacement] = []
+  start = 0
+  while start < len(changed):
+    end = start
+    while (
+      end + 1 < len(changed)
+      and changed[end + 1] == changed[end] + 2
+      and opcodes[changed[end] + 1][2] - opcodes[changed[end] + 1][1] <= 2
+    ):
+      end += 1
+    first, last = opcodes[changed[start]], opcodes[changed[end]]
+    clean_start, clean_end = first[1], last[2]
+    seeded_start, seeded_end = first[3], last[4]
+    if clean_start == clean_end:
+      if clean_start:
+        clean_start -= 1
+        seeded_start -= 1
+      elif clean_end < len(clean_lines):
+        clean_end += 1
+        seeded_end += 1
+    if seeded_start == seeded_end:
+      if seeded_start:
+        clean_start -= 1
+        seeded_start -= 1
+      elif seeded_end < len(seeded_lines):
+        clean_end += 1
+        seeded_end += 1
+    replacements.append(AxReplacement(
+      "\n".join(clean_lines[clean_start:clean_end]),
+      "\n".join(seeded_lines[seeded_start:seeded_end]),
+    ))
+    start = end + 1
+  return tuple(replacements)
+
+
+def _one_transition(run: Path, source_state: str) -> tuple[dict[str, Any], dict[str, Any]]:
+  graph = _read_json(run / "graph.json")
+  source_dir, _ = _resolve_state(run, source_state)
+  edges = [edge for edge in graph.get("edges", []) if edge.get("from") == source_dir.name]
+  if len(edges) != 1:
+    raise ValueError(
+      f"expected one observed transition from {source_state}, found {len(edges)}")
+  destination = edges[0].get("to")
+  if not isinstance(destination, str):
+    raise ValueError("observed transition has no destination state")
+  _, destination_metadata = _resolve_state(run, destination)
+  return edges[0], destination_metadata
+
+
+def _transition_side_from_evidence(
+  edge: dict[str, Any], destination: dict[str, Any],
+) -> TransitionSide:
+  trigger = edge.get("action", {}).get("primary_trigger")
+  if not isinstance(trigger, dict) or not trigger:
+    raise ValueError("observed transition has no primary trigger identity")
+  destination_state = edge.get("to")
+  return TransitionSide(
+    destination_state=destination_state,
+    expected_route=destination.get("route"),
+    expected_canonical_state=destination.get("benchmark_state_id"),
+    expected_url=destination.get("route"),
+    trigger=trigger,
+  )
+
+
+def _destination_invariant(run: Path, state: str) -> DestinationInvariant:
+  state_dir, _ = _resolve_state(run, state)
+  indexed, errors = _index_dom((state_dir / "dom.html").read_text(encoding="utf-8"))
+  if errors:
+    raise ValueError(f"destination DOM identity is ambiguous: {errors}")
+  headings = [
+    item for item in indexed.values()
+    if isinstance(item, _Node) and item.tag == "h1"
+  ]
+  if len(headings) != 1:
+    raise ValueError(f"destination must expose one h1, found {len(headings)}")
+  text = _direct_text(headings[0])
+  if text is None:
+    raise ValueError("destination h1 must expose one direct text node")
+  raw_ax = _normalise_ax(_read_json(state_dir / "aria_snapshot.json")["raw"])
+  fragments = [line for line in raw_ax.splitlines()
+               if "heading " in line and "[level=1]" in line]
+  if len(fragments) != 1:
+    raise ValueError(
+      f"destination AX snapshot must expose one level-one heading, found {len(fragments)}")
+  return DestinationInvariant(
+    state=state,
+    dom_facts=(DomFact(path=text.key, field="text", value=text.value),),
+    ax_fragments=(fragments[0],),
+  )
+
+
+def draft_observed_contract(
+  application: str,
+  case_id: str,
+  clean_run: Path,
+  seeded_run: Path,
+  *,
+  graph_required: bool = False,
+  source_state: str = "state_0000",
+) -> dict[str, Any]:
+  """Draft an exact review-pending contract from retained clean/seeded evidence.
+
+  This path is intentionally explicit about seeded-evidence consultation. It is
+  intended for scaled preparation, not an affirmative contract decision.
+  """
+  clean_run, seeded_run = clean_run.resolve(), seeded_run.resolve()
+  profile = f"booking-{case_id}" if application == "booking-scheduler" else (
+    f"{application}-{case_id}")
+  mutation = _resolve_authoritative_mutation(application, profile, REPOSITORY_ROOT)
+  if mutation.seeds != (case_id,):
+    raise ValueError(f"profile {profile!r} is not an independent single-seed profile")
+  clean_state, clean_meta = _resolve_state(clean_run, source_state)
+  seeded_state, seeded_meta = _resolve_state(seeded_run, source_state)
+  if clean_meta.get("route") != seeded_meta.get("route"):
+    raise ValueError("clean and seeded source routes differ")
+  if clean_meta.get("benchmark_state_id") != seeded_meta.get("benchmark_state_id"):
+    raise ValueError("clean and seeded canonical source states differ")
+  differences, _, parse_errors = compare_dom(
+    (clean_state / "dom.html").read_text(encoding="utf-8"),
+    (seeded_state / "dom.html").read_text(encoding="utf-8"),
+  )
+  if parse_errors:
+    raise ValueError(f"source DOM identity is ambiguous: {parse_errors}")
+  states = [StateContract(
+    label=clean_meta.get("focused_state_name") or source_state,
+    clean_state=source_state,
+    seeded_state=source_state,
+    expected_route=clean_meta.get("route"),
+    expected_canonical_state=clean_meta.get("benchmark_state_id"),
+    dom_differences=tuple(differences),
+    ax_replacements=_ax_replacements(clean_state, seeded_state),
+  )]
+  transition = None
+  if graph_required:
+    clean_edge, clean_destination = _one_transition(clean_run, source_state)
+    seeded_edge, seeded_destination = _one_transition(seeded_run, source_state)
+    clean_side = _transition_side_from_evidence(clean_edge, clean_destination)
+    seeded_side = _transition_side_from_evidence(seeded_edge, seeded_destination)
+    equivalent = (
+      clean_side.expected_route == seeded_side.expected_route
+      and clean_side.expected_canonical_state == seeded_side.expected_canonical_state
+    )
+    label = None
+    clean_invariant = seeded_invariant = None
+    if equivalent:
+      label = "observed-destination"
+      clean_destination_dir, clean_destination_meta = _resolve_state(
+        clean_run, clean_side.destination_state)
+      seeded_destination_dir, _ = _resolve_state(
+        seeded_run, seeded_side.destination_state)
+      destination_differences, _, destination_errors = compare_dom(
+        (clean_destination_dir / "dom.html").read_text(encoding="utf-8"),
+        (seeded_destination_dir / "dom.html").read_text(encoding="utf-8"),
+      )
+      if destination_errors:
+        raise ValueError(f"destination DOM identity is ambiguous: {destination_errors}")
+      states.append(StateContract(
+        label=label,
+        clean_state=clean_side.destination_state,
+        seeded_state=seeded_side.destination_state,
+        expected_route=clean_side.expected_route,
+        expected_canonical_state=clean_side.expected_canonical_state,
+        dom_differences=tuple(destination_differences),
+        ax_replacements=_ax_replacements(clean_destination_dir, seeded_destination_dir),
+      ))
+    else:
+      clean_invariant = _destination_invariant(clean_run, clean_side.destination_state)
+      seeded_invariant = _destination_invariant(seeded_run, seeded_side.destination_state)
+    transition = TransitionContract(
+      source_clean_state=source_state,
+      source_seeded_state=source_state,
+      clean=clean_side,
+      seeded=seeded_side,
+      destinations_equivalent=equivalent,
+      destination_comparison_label=label,
+      clean_invariant=clean_invariant,
+      seeded_invariant=seeded_invariant,
+    )
+
+  contract = IsolationContract(
+    case_id=case_id,
+    application=application,
+    profile=profile,
+    effects=mutation.effects,
+    mutation_targets=mutation.targets,
+    states=tuple(states),
+    transition=transition,
+  )
+  value = {
+    "schema_version": "artifact-isolation-contract-v1",
+    **contract_to_dict(contract),
+    "draft_review": {
+      "status": "review-pending",
+      "preparation_method": "observed-clean-seeded-exact-draft-v1",
+      "derived_from": {
+        "authoritative_profile": profile,
+        "clean_run": _evidence_path(clean_run),
+        "seeded_run": _evidence_path(seeded_run),
+        "source_state": source_state,
+      },
+      "seeded_artifact_consulted": True,
+      "clean_first_provenance_claimed": False,
+      "formal_approval_created": False,
+      "unsupported_effects": [],
+      "unresolved_expectations": [],
+      "manual_decisions": [
+        "The draft binds exact observed DOM and accessibility differences to the authoritative mutation metadata.",
+        "Seeded evidence was consulted during scaled preparation; no clean-first or formal-approval claim is made.",
+      ],
+    },
+  }
+  report = validate_case(clean_run, seeded_run, contract_from_dict(value))
+  if report["overall_status"] != "PASS":
+    value["draft_review"]["unresolved_expectations"] = [
+      "The production isolation validator did not accept this generated draft.",
+    ]
+    value["draft_review"]["preparation_validation"] = {
+      "status": report["overall_status"],
+      "provenance_status": report["provenance"]["status"],
+      "unexpected_difference_count": len(report.get("unexpected_differences", [])),
+      "missing_evidence_count": len(report.get("missing_evidence", [])),
+    }
+  else:
+    value["draft_review"]["preparation_validation"] = {"status": "PASS"}
+  return value
+
+
 def draft_state_local_contract(application: str, case_id: str, clean_run: Path,
                                state_selector: str | None = None) -> dict[str, Any]:
   """Draft a direct-effect contract from authoritative metadata and clean evidence."""
@@ -277,12 +542,25 @@ def main() -> None:
   draft.add_argument("--clean-run", required=True, type=Path)
   draft.add_argument("--state")
   draft.add_argument("--json", type=Path)
+  observed = subparsers.add_parser("draft-observed")
+  observed.add_argument("--application", required=True,
+                        choices=SUPPORTED_APPLICATIONS)
+  observed.add_argument("--case-id", required=True)
+  observed.add_argument("--clean-run", required=True, type=Path)
+  observed.add_argument("--seeded-run", required=True, type=Path)
+  observed.add_argument("--state", default="state_0000")
+  observed.add_argument("--graph-required", action="store_true")
+  observed.add_argument("--json", type=Path)
   args = parser.parse_args()
   if args.command == "inventory":
     result = build_inventory()
-  else:
+  elif args.command == "draft":
     result = draft_state_local_contract(
       args.application, args.case_id, args.clean_run, args.state)
+  else:
+    result = draft_observed_contract(
+      args.application, args.case_id, args.clean_run, args.seeded_run,
+      graph_required=args.graph_required, source_state=args.state)
   if args.json:
     _write_json(args.json, result)
   print(json.dumps(result, indent=2, ensure_ascii=False))

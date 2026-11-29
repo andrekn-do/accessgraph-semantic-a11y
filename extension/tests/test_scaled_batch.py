@@ -22,6 +22,7 @@ from extension.tools.scaled_batch import (
   _verify_graph_evidence,
   _verify_run_artifacts,
   _write_package_integrity,
+  find_case_evidence_root,
   run_batch,
   validate_spec,
 )
@@ -49,7 +50,13 @@ def _synthetic_spec() -> dict[str, object]:
   def case(case_id: str) -> dict[str, object]:
     return {
       "case_id": case_id,
-      "contract": {"path": f"contracts/{case_id}.json", "sha256": "a" * 64},
+      "contract": {
+        "path": (
+          "extension/artifact_validation/contracts/"
+          "task-manager-review-pending/tm-sem-004.json"
+        ),
+        "sha256": "a" * 64,
+      },
       "clean_profile": None,
       "seeded_profile": case_id,
       "target": {"routes": ["/tasks"], "states": ["state_0000"]},
@@ -64,6 +71,8 @@ def _synthetic_spec() -> dict[str, object]:
     "batch_id": "synthetic-failure-isolation",
     "source": {"commit": "1" * 40, "tree": "2" * 40},
     "application": {
+      "name": "task-manager",
+      "source_root": "extension/apps/task-manager",
       "git_tree": "3" * 40,
       "tracked_content_sha256": "4" * 64,
       "lockfile_sha256": "5" * 64,
@@ -71,6 +80,73 @@ def _synthetic_spec() -> dict[str, object]:
     "smoke_cases": smoke_cases,
     "cases": [case(case_id) for case_id in case_ids],
   }
+
+
+def test_find_case_evidence_root_uses_booking_run_metadata(tmp_path: Path) -> None:
+  root = tmp_path / "test_bs_sem_112_clean_and_seed0"
+  (root / "clean").mkdir(parents=True)
+  (root / "seeded").mkdir()
+  _write_json(root / "seeded/run_metadata.json", {
+    "benchmark_name": "booking-bs-sem-112-seeded",
+  })
+
+  assert find_case_evidence_root(tmp_path, "bs-sem-112") == root.resolve()
+
+
+def test_artifact_contract_graph_mode_requires_all_transition_checks() -> None:
+  requirement = {"required": True, "validation": "artifact-contract"}
+  passing = {
+    "transition": {
+      "clean": {"status": "PASS"},
+      "seeded": {"status": "PASS"},
+    },
+    "destination_isolation": {"status": "PASS"},
+  }
+  failing = json.loads(json.dumps(passing))
+  failing["destination_isolation"]["status"] = "NOT_APPLICABLE"
+
+  assert _verify_graph_evidence(Path("."), requirement, passing)["status"] == "PASS"
+  assert _verify_graph_evidence(Path("."), requirement, failing)["status"] == "FAIL"
+
+
+def test_run_batch_retains_explicit_contract_quarantine(
+  tmp_path: Path,
+  monkeypatch: pytest.MonkeyPatch,
+) -> None:
+  spec = _synthetic_spec()
+  quarantined = "tm-sem-005"
+  next(case for case in spec["cases"] if case["case_id"] == quarantined)[
+    "quarantine"
+  ] = {
+    "disposition": "INSUFFICIENT_EVIDENCE",
+    "reason": "authoritative target metadata cannot express the observed change",
+  }
+  observed: list[str] = []
+
+  def phase_runner(_repository, case_ids, _cases, _work, _logs, phase):
+    observed.extend(case_ids)
+    return {
+      case_id: {"status": "PASSED", "tests": [], "phase": phase}
+      for case_id in case_ids
+    }
+
+  spec_path = tmp_path / "spec.json"
+  _write_json(spec_path, spec)
+  monkeypatch.setattr(scaled_batch_module, "validate_spec", lambda *_: spec)
+  monkeypatch.setattr(
+    scaled_batch_module, "_shared_setup", lambda *_: {"status": "PASS"})
+  monkeypatch.setattr(scaled_batch_module, "_assess_case", _ready_assessment)
+  output = tmp_path / "output"
+  summary = run_batch(
+    spec_path, REPOSITORY, output, tmp_path / "work", phase_runner=phase_runner)
+
+  assert quarantined not in observed
+  assert summary["cases"][quarantined]["disposition"] == "INSUFFICIENT_EVIDENCE"
+  dossier = json.loads((
+    output / summary["cases"][quarantined]["dossier"]
+  ).read_text(encoding="utf-8"))
+  assert dossier["execution_checks"]["acquisition"]["status"] == "NOT_RUN"
+  assert summary["case_count"] == len(CASE_IDS)
 
 
 def _run_synthetic_batch(
@@ -160,11 +236,24 @@ def test_task_manager_pilot_has_exact_membership_and_immutable_bindings() -> Non
     "crawler_semantics_modified": False,
   }
 
-  plan = json.loads((
+  pinned_plan = json.loads(subprocess.run(
+    ["git", "-C", str(REPOSITORY), "show", (
+      f"{spec['source']['commit']}:extension/artifact_validation/"
+      "current-policy-validation-plan.json"
+    )], check=True, capture_output=True, text=True,
+  ).stdout)
+  pinned_active = {
+    item["case_id"] for item in build_combined_manifest(pinned_plan)["cases"]
+  }
+  assert pinned_active.isdisjoint(CASE_IDS)
+
+  current_plan = json.loads((
     REPOSITORY / "extension/artifact_validation/current-policy-validation-plan.json"
   ).read_text(encoding="utf-8"))
-  active = {item["case_id"] for item in build_combined_manifest(plan)["cases"]}
-  assert active.isdisjoint(CASE_IDS)
+  current_active = {
+    item["case_id"] for item in build_combined_manifest(current_plan)["cases"]
+  }
+  assert CASE_IDS <= current_active
 
 
 def test_run_batch_quarantines_smoke_failure_and_continues_unrelated_cases(
@@ -636,6 +725,10 @@ def test_replay_script_guards_native_exit_codes_and_disposable_cleanup(
   assert "npm.cmd ci --ignore-scripts" in script
   assert "worktree remove --force $Worktree" in script
   assert "Replay output already exists" in script
+  assert "function Get-RelativeChildPath" in script
+  assert "Path is outside repository inputs" in script
+  assert ".Substring($RootFull.Length)" in script
+  assert "[System.IO.Path]::GetRelativePath" not in script
   assert "*>&1 | Tee-Object" not in script
 
   powershell = shutil.which("powershell.exe")

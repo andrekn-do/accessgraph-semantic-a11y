@@ -175,8 +175,10 @@ def _expected_case_ids(repository: Path, spec: dict[str, Any]) -> frozenset[str]
     and row["status"] == selection["status"]
   }
   if selection.get("exclude_active_policy", False):
-    plan_path = repository / "extension/artifact_validation/current-policy-validation-plan.json"
-    active = build_combined_manifest(_read_json(plan_path))
+    plan_relative = "extension/artifact_validation/current-policy-validation-plan.json"
+    pinned_plan = json.loads(str(_git(
+      repository, "show", f"{spec['source']['commit']}:{plan_relative}")))
+    active = build_combined_manifest(pinned_plan)
     selected -= {item["case_id"] for item in active["cases"]}
   return frozenset(selected)
 
@@ -279,6 +281,7 @@ def validate_spec(spec_path: Path, repository: Path) -> dict[str, Any]:
     if not isinstance(case_id, str) or not CASE_ID_RE.fullmatch(case_id):
       raise BatchSpecError(f"{label}.case_id is invalid")
     observed_ids.append(case_id)
+    case["registry_path"] = application["registry"]
     variant = variants.get(case_id)
     if variant is None:
       raise BatchSpecError(f"registry variant is missing: {case_id}")
@@ -322,8 +325,8 @@ def validate_spec(spec_path: Path, repository: Path) -> dict[str, Any]:
       raise BatchSpecError(f"focused test module is missing: {case_id}")
     control_labels = case.get("controls")
     overrides = case.get("control_overrides", {})
-    if not isinstance(control_labels, list) or not control_labels:
-      raise BatchSpecError(f"controls must be a nonempty array: {case_id}")
+    if not isinstance(control_labels, list):
+      raise BatchSpecError(f"controls must be an array: {case_id}")
     if (
       any(not isinstance(item, str) or not item for item in control_labels)
       or len(set(control_labels)) != len(control_labels)
@@ -355,6 +358,15 @@ def validate_spec(spec_path: Path, repository: Path) -> dict[str, Any]:
     ):
       raise BatchSpecError(f"limitations are invalid: {case_id}")
     case["limitations"] = [*shared_limitations, *limitations]
+    quarantine = case.get("quarantine")
+    if quarantine is not None:
+      if (
+        not isinstance(quarantine, dict)
+        or quarantine.get("disposition") not in {"BLOCKED", "INSUFFICIENT_EVIDENCE"}
+        or not isinstance(quarantine.get("reason"), str)
+        or not quarantine["reason"].strip()
+      ):
+        raise BatchSpecError(f"quarantine is invalid: {case_id}")
 
   if len(observed_ids) != len(set(observed_ids)):
     raise BatchSpecError("batch specification contains duplicate case IDs")
@@ -365,7 +377,10 @@ def validate_spec(spec_path: Path, repository: Path) -> dict[str, Any]:
       f"batch membership mismatch: missing={sorted(expected - declared)}, "
       f"unexpected={sorted(declared - expected)}")
   smoke = spec.get("smoke_cases")
-  if not isinstance(smoke, list) or len(smoke) != 2 or not set(smoke) <= declared:
+  executable = {
+    case["case_id"] for case in cases if case.get("quarantine") is None
+  }
+  if not isinstance(smoke, list) or len(smoke) != 2 or not set(smoke) <= executable:
     raise BatchSpecError("smoke_cases must identify two batch members")
   if not any((case.get("graph_evidence") or {}).get("required") for case in cases if case["case_id"] in smoke):
     raise BatchSpecError("smoke_cases must include the graph-required execution path")
@@ -409,6 +424,18 @@ def find_case_evidence_root(work_root: Path, case_id: str) -> Path:
   for candidate in work_root.rglob(case_id):
     if candidate.is_dir() and (candidate / "clean").is_dir() and (candidate / "seeded").is_dir():
       matches.append(candidate.resolve())
+  for metadata_path in work_root.rglob("seeded/run_metadata.json"):
+    try:
+      metadata = _read_json(metadata_path)
+    except (OSError, ValueError, json.JSONDecodeError):
+      continue
+    benchmark = metadata.get("benchmark_name")
+    if (
+      isinstance(benchmark, str)
+      and case_id in benchmark
+      and (metadata_path.parent.parent / "clean").is_dir()
+    ):
+      matches.append(metadata_path.parent.parent.resolve())
   unique = sorted(set(matches), key=lambda item: item.as_posix())
   if len(unique) != 1:
     raise BatchSpecError(
@@ -519,9 +546,27 @@ def _find_nested_values(value: Any, key: str) -> list[Any]:
   return found
 
 
-def _verify_graph_evidence(seeded: Path, requirement: dict[str, Any]) -> dict[str, Any]:
+def _verify_graph_evidence(
+  seeded: Path,
+  requirement: dict[str, Any],
+  isolation: dict[str, Any] | None = None,
+) -> dict[str, Any]:
   if not requirement.get("required"):
     return {"status": "NOT_REQUIRED"}
+  if requirement.get("validation") == "artifact-contract":
+    transition = (isolation or {}).get("transition") or {}
+    required_checks = [
+      transition.get("clean", {}).get("status"),
+      transition.get("seeded", {}).get("status"),
+      (isolation or {}).get("destination_isolation", {}).get("status"),
+    ]
+    return {
+      "status": "PASS" if required_checks == ["PASS", "PASS", "PASS"] else "FAIL",
+      "validation": "artifact-contract",
+      "required_check_statuses": required_checks,
+      "transition": transition,
+      "destination_isolation": (isolation or {}).get("destination_isolation"),
+    }
   action_contexts: list[dict[str, Any]] = []
   for path in seeded.rglob("candidates.jsonl"):
     for line in path.read_text(encoding="utf-8").splitlines():
@@ -653,10 +698,11 @@ def _assess_case(
       *case["controls"],
     ]
     score_results = _validate_score_outputs(summaries, expected_scores)
-    registry_root = repository / "extension/registry/task-manager"
+    registry_root = repository / Path(*PurePosixPath(
+      case["registry_path"]).parent.parts)
     counterfactual_inputs = _copy_counterfactual_inputs(
       evidence_source.parent, registry_root, case_root / "counterfactual-inputs")
-    graph = _verify_graph_evidence(seeded, case["graph_evidence"])
+    graph = _verify_graph_evidence(seeded, case["graph_evidence"], isolation)
     if graph["status"] == "FAIL":
       raise BatchSpecError("required graph transition evidence is missing")
     result = {
@@ -781,6 +827,39 @@ def _shared_setup_blocked_dossier(
     "execution_checks": checks,
     "limitations": case.get("limitations", []),
     "disposition": "BLOCKED",
+    "reason": reason,
+    "formal_approval_created": False,
+    "policy_activated": False,
+  }
+
+
+def _contract_quarantine_dossier(
+  case: dict[str, Any],
+  source_identity: dict[str, Any],
+) -> dict[str, Any]:
+  quarantine = case["quarantine"]
+  reason = quarantine["reason"]
+  checks = {
+    name: {"status": "NOT_RUN", "reason": reason}
+    for name in (
+      "focused_test", "acquisition", "mutation_isolation",
+      "candidate_recovery", "counterfactual_controls", "graph_evidence",
+    )
+  }
+  return {
+    "schema_version": "scaled-batch-case-dossier-v1",
+    "case_id": case["case_id"],
+    "source": source_identity,
+    "contract": case["contract"],
+    "profile": {"clean": case["clean_profile"], "seeded": case["seeded_profile"]},
+    "target": case["target"],
+    "focused_test": {
+      "node": case["focused_test_node"],
+      "result": checks["focused_test"],
+    },
+    "execution_checks": checks,
+    "limitations": case.get("limitations", []),
+    "disposition": quarantine["disposition"],
     "reason": reason,
     "formal_approval_created": False,
     "policy_activated": False,
@@ -938,6 +1017,8 @@ def _execute_phase(
 
 def _replay_script(spec: dict[str, Any]) -> str:
   commit = spec["source"]["commit"]
+  application_root = str(PurePosixPath(spec["application"]["source_root"])).replace("/", "\\")
+  token_prefix = re.sub(r"[^a-z0-9]", "", spec["application"]["name"].lower())[:10]
   return f'''[CmdletBinding()]
 param(
   [string]$Repository = "D:\\Thesis\\accessgraph-semantic-a11y",
@@ -965,8 +1046,19 @@ function Invoke-LoggedNative {{
   }}
   if ($nativeExitCode -ne 0) {{ throw "$Label failed: $nativeExitCode" }}
 }}
+function Get-RelativeChildPath {{
+  param([string]$Root, [string]$Path)
+  $RootFull = [System.IO.Path]::GetFullPath($Root).TrimEnd([char[]]"\\/") + "\"
+  $PathFull = [System.IO.Path]::GetFullPath($Path)
+  if (-not $PathFull.StartsWith(
+    $RootFull, [System.StringComparison]::OrdinalIgnoreCase
+  )) {{
+    throw "Path is outside repository inputs: $PathFull"
+  }}
+  return $PathFull.Substring($RootFull.Length)
+}}
 if ([string]::IsNullOrWhiteSpace($RunToken)) {{
-  $RunToken = "tm17-" + [guid]::NewGuid().ToString("N").Substring(0, 8)
+  $RunToken = "{token_prefix}-" + [guid]::NewGuid().ToString("N").Substring(0, 8)
 }}
 if ($RunToken -notmatch '^[A-Za-z0-9-]{{1,32}}$') {{ throw "Invalid RunToken" }}
 $RunRoot = Join-Path ([System.IO.Path]::GetFullPath($ReplayRoot)) $RunToken
@@ -980,10 +1072,19 @@ $registered = $false
 try {{
   Invoke-LoggedNative {{ & git -C $Repository worktree add --detach $Worktree {commit} }} "git worktree add"
   $registered = $true
+  $Inputs = Join-Path $PackageRoot "repository-inputs"
+  if (Test-Path -LiteralPath $Inputs) {{
+    Get-ChildItem -LiteralPath $Inputs -Recurse -File | ForEach-Object {{
+      $Relative = Get-RelativeChildPath -Root $Inputs -Path $_.FullName
+      $Target = Join-Path $Worktree $Relative
+      New-Item -ItemType Directory -Force -Path (Split-Path -Parent $Target) | Out-Null
+      Copy-Item -LiteralPath $_.FullName -Destination $Target
+    }}
+  }}
   Invoke-LoggedNative {{ & $BootstrapPython -m venv (Join-Path $Worktree ".venv") }} "venv creation"
   $Python = Join-Path $Worktree ".venv\\Scripts\\python.exe"
   Invoke-LoggedNative {{ & $Python -m pip install -r (Join-Path $Worktree "requirements.txt") -r (Join-Path $Worktree "requirements-dev.txt") }} "pip install"
-  Push-Location (Join-Path $Worktree "extension\\apps\\task-manager")
+  Push-Location (Join-Path $Worktree "{application_root}")
   try {{
     Invoke-LoggedNative {{ & npm.cmd ci --ignore-scripts }} "npm ci"
   }} finally {{ Pop-Location }}
@@ -1045,6 +1146,14 @@ def run_batch(
   tooling = output / "tooling"
   tooling.mkdir()
   shutil.copy2(Path(__file__), tooling / "scaled_batch.py")
+  inputs = output / "repository-inputs"
+  for case in spec["cases"]:
+    relative = _relative_path(
+      case["contract"]["path"], f"{case['case_id']}.contract.path")
+    source = _within(repository, relative, f"{case['case_id']}.contract.path")
+    target = inputs / Path(*relative.parts)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(source, target)
   (output / "replay.ps1").write_text(_replay_script(spec), encoding="utf-8")
 
   if work_root is None:
@@ -1070,8 +1179,17 @@ def run_batch(
   phase_failures: list[dict[str, Any]] = []
   started = _utc_now()
   try:
+    for case_id, case in cases_by_id.items():
+      if case.get("quarantine") is not None:
+        dossiers[case_id] = _contract_quarantine_dossier(case, source_identity)
+        _write_case_dossier(output, case_id, dossiers[case_id])
+    executable_ids = [
+      case_id for case_id, case in cases_by_id.items()
+      if case.get("quarantine") is None
+    ]
     if setup["status"] != "PASS":
-      for case_id, case in cases_by_id.items():
+      for case_id in executable_ids:
+        case = cases_by_id[case_id]
         dossiers[case_id] = _shared_setup_blocked_dossier(
           case, source_identity, setup)
         _write_case_dossier(output, case_id, dossiers[case_id])
@@ -1081,7 +1199,7 @@ def run_batch(
         repository, output, work_root, log_root, "smoke", smoke_ids,
         cases_by_id, source_identity, dossiers, phase_runner)
       phase_failures.extend(smoke_failures)
-      remaining = [case_id for case_id in cases_by_id if case_id not in smoke_ids]
+      remaining = [case_id for case_id in executable_ids if case_id not in smoke_ids]
       if smoke_interrupted:
         failure = smoke_failures[0]
         for case_id in remaining:

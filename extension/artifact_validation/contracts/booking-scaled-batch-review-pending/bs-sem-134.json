@@ -1,0 +1,67 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "bs-sem-134",
+  "application": "booking-scheduler",
+  "profile": "booking-bs-sem-134",
+  "effects": [
+    {
+      "seed_id": "bs-sem-134",
+      "subject_id": "booking.help.directionsHeading",
+      "property": "text",
+      "value": "Email and phone"
+    }
+  ],
+  "mutation_targets": [],
+  "states": [
+    {
+      "label": "help-directions-heading",
+      "clean_state": "state_0000",
+      "seeded_state": "state_0000",
+      "expected_route": "/help",
+      "expected_canonical_state": "",
+      "dom_differences": [
+        {
+          "path": "id:directions>h2[0]>#text[0]",
+          "kind": "text",
+          "field": "value",
+          "clean": "Directions",
+          "seeded": "Email and phone"
+        }
+      ],
+      "ax_replacements": [
+        {
+          "clean": "  - heading \"Directions\" [level=2]",
+          "seeded": "  - heading \"Email and phone\" [level=2]"
+        }
+      ]
+    }
+  ],
+  "transition": null,
+  "draft_review": {
+    "status": "review-pending",
+    "preparation_method": "observed-clean-seeded-exact-draft-v1",
+    "derived_from": {
+      "authoritative_profile": "booking-bs-sem-134",
+      "clean_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-50-preparation-ce5a0a10-v1\\work\\test_bs_sem_134_directions_hea0\\clean",
+      "seeded_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-50-preparation-ce5a0a10-v1\\work\\test_bs_sem_134_directions_hea0\\seeded",
+      "source_state": "state_0000"
+    },
+    "seeded_artifact_consulted": true,
+    "clean_first_provenance_claimed": false,
+    "formal_approval_created": false,
+    "unsupported_effects": [],
+    "unresolved_expectations": [
+      "The production isolation validator did not accept this generated draft."
+    ],
+    "manual_decisions": [
+      "The draft binds exact observed DOM and accessibility differences to the authoritative mutation metadata.",
+      "Seeded evidence was consulted during scaled preparation; no clean-first or formal-approval claim is made."
+    ],
+    "preparation_validation": {
+      "status": "FAIL",
+      "provenance_status": "FAIL",
+      "unexpected_difference_count": 0,
+      "missing_evidence_count": 1
+    }
+  }
+}

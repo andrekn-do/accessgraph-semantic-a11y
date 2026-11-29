@@ -1,0 +1,64 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "bs-sem-161",
+  "application": "booking-scheduler",
+  "profile": "booking-bs-sem-161",
+  "effects": [
+    {
+      "seed_id": "bs-sem-161",
+      "subject_id": "booking.page.details",
+      "property": "lang",
+      "value": "de"
+    }
+  ],
+  "mutation_targets": [
+    "document-title"
+  ],
+  "states": [
+    {
+      "label": "details-document-language",
+      "clean_state": "state_0000",
+      "seeded_state": "state_0000",
+      "expected_route": "/details",
+      "expected_canonical_state": "BS-S003",
+      "dom_differences": [
+        {
+          "path": "document>html[0]",
+          "kind": "attribute",
+          "field": "lang",
+          "clean": "en",
+          "seeded": "de"
+        }
+      ],
+      "ax_replacements": []
+    }
+  ],
+  "transition": null,
+  "draft_review": {
+    "status": "review-pending",
+    "preparation_method": "observed-clean-seeded-exact-draft-v1",
+    "derived_from": {
+      "authoritative_profile": "booking-bs-sem-161",
+      "clean_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-50-preparation-ce5a0a10-v1\\work\\test_bs_sem_161_details_page_d0\\clean",
+      "seeded_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-50-preparation-ce5a0a10-v1\\work\\test_bs_sem_161_details_page_d0\\seeded",
+      "source_state": "state_0000"
+    },
+    "seeded_artifact_consulted": true,
+    "clean_first_provenance_claimed": false,
+    "formal_approval_created": false,
+    "unsupported_effects": [],
+    "unresolved_expectations": [
+      "The production isolation validator did not accept this generated draft."
+    ],
+    "manual_decisions": [
+      "The draft binds exact observed DOM and accessibility differences to the authoritative mutation metadata.",
+      "Seeded evidence was consulted during scaled preparation; no clean-first or formal-approval claim is made."
+    ],
+    "preparation_validation": {
+      "status": "INSUFFICIENT_EVIDENCE",
+      "provenance_status": "PASS",
+      "unexpected_difference_count": 0,
+      "missing_evidence_count": 1
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "bs-sem-156",
+  "application": "booking-scheduler",
+  "profile": "booking-bs-sem-156",
+  "effects": [
+    {
+      "seed_id": "bs-sem-156",
+      "subject_id": "booking.confirmation.successMessage",
+      "property": "lang",
+      "value": "es"
+    }
+  ],
+  "mutation_targets": [
+    "confirmation-message"
+  ],
+  "states": [
+    {
+      "label": "confirmation-message-local-language",
+      "clean_state": "state_0000",
+      "seeded_state": "state_0000",
+      "expected_route": "/confirmation",
+      "expected_canonical_state": "",
+      "dom_differences": [
+        {
+          "path": "testid:confirmation-message",
+          "kind": "attribute",
+          "field": "lang",
+          "clean": null,
+          "seeded": "es"
+        }
+      ],
+      "ax_replacements": []
+    }
+  ],
+  "transition": null,
+  "draft_review": {
+    "status": "review-pending",
+    "preparation_method": "observed-clean-seeded-exact-draft-v1",
+    "derived_from": {
+      "authoritative_profile": "booking-bs-sem-156",
+      "clean_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-50-preparation-ce5a0a10-v1\\work\\test_bs_sem_156_confirmation_m0\\clean",
+      "seeded_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-50-preparation-ce5a0a10-v1\\work\\test_bs_sem_156_confirmation_m0\\seeded",
+      "source_state": "state_0000"
+    },
+    "seeded_artifact_consulted": true,
+    "clean_first_provenance_claimed": false,
+    "formal_approval_created": false,
+    "unsupported_effects": [],
+    "unresolved_expectations": [],
+    "manual_decisions": [
+      "The draft binds exact observed DOM and accessibility differences to the authoritative mutation metadata.",
+      "Seeded evidence was consulted during scaled preparation; no clean-first or formal-approval claim is made."
+    ],
+    "preparation_validation": {
+      "status": "PASS"
+    }
+  }
+}

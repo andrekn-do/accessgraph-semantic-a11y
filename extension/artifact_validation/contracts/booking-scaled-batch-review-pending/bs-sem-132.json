@@ -1,0 +1,64 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "bs-sem-132",
+  "application": "booking-scheduler",
+  "profile": "booking-bs-sem-132",
+  "effects": [
+    {
+      "seed_id": "bs-sem-132",
+      "subject_id": "booking.schedule.slotList",
+      "property": "text",
+      "value": "Available times for June 18, 2026"
+    }
+  ],
+  "mutation_targets": [
+    "slot-list"
+  ],
+  "states": [
+    {
+      "label": "schedule-june-16-no-time-selected",
+      "clean_state": "state_0000",
+      "seeded_state": "state_0000",
+      "expected_route": "/schedule",
+      "expected_canonical_state": "BS-S002",
+      "dom_differences": [
+        {
+          "path": "id:slot-list-heading>#text[0]",
+          "kind": "text",
+          "field": "value",
+          "clean": "Available times for June 16, 2026",
+          "seeded": "Available times for June 18, 2026"
+        }
+      ],
+      "ax_replacements": [
+        {
+          "clean": "    - region \"Available times for June 16, 2026\":\n      - heading \"Available times for June 16, 2026\" [level=2]",
+          "seeded": "    - region \"Available times for June 18, 2026\":\n      - heading \"Available times for June 18, 2026\" [level=2]"
+        }
+      ]
+    }
+  ],
+  "transition": null,
+  "draft_review": {
+    "status": "review-pending",
+    "preparation_method": "observed-clean-seeded-exact-draft-v1",
+    "derived_from": {
+      "authoritative_profile": "booking-bs-sem-132",
+      "clean_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-50-preparation-ce5a0a10-v1\\work\\test_bs_sem_132_slot_heading_c0\\clean",
+      "seeded_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-50-preparation-ce5a0a10-v1\\work\\test_bs_sem_132_slot_heading_c0\\seeded",
+      "source_state": "state_0000"
+    },
+    "seeded_artifact_consulted": true,
+    "clean_first_provenance_claimed": false,
+    "formal_approval_created": false,
+    "unsupported_effects": [],
+    "unresolved_expectations": [],
+    "manual_decisions": [
+      "The draft binds exact observed DOM and accessibility differences to the authoritative mutation metadata.",
+      "Seeded evidence was consulted during scaled preparation; no clean-first or formal-approval claim is made."
+    ],
+    "preparation_validation": {
+      "status": "PASS"
+    }
+  }
+}

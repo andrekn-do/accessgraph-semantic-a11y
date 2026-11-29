@@ -1,0 +1,119 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "bs-sem-115",
+  "application": "booking-scheduler",
+  "profile": "booking-bs-sem-115",
+  "effects": [
+    {
+      "seed_id": "bs-sem-115",
+      "subject_id": "booking.review.changeAppointment",
+      "property": "activationTargetRoute",
+      "value": "/services"
+    }
+  ],
+  "mutation_targets": [
+    "change-appointment"
+  ],
+  "states": [
+    {
+      "label": "review",
+      "clean_state": "state_0000",
+      "seeded_state": "state_0000",
+      "expected_route": "/review",
+      "expected_canonical_state": "BS-S004",
+      "dom_differences": [],
+      "ax_replacements": []
+    }
+  ],
+  "transition": {
+    "source_clean_state": "state_0000",
+    "source_seeded_state": "state_0000",
+    "clean": {
+      "destination_state": "state_0001",
+      "expected_route": "/schedule",
+      "expected_canonical_state": "BS-S002",
+      "trigger": {
+        "type": "click",
+        "selector": "[data-testid=\"change-appointment\"]",
+        "data_testid": "change-appointment",
+        "dom_path": "div#root>div>main>div:nth-of-type(2)>section>div:nth-of-type(2)>section:nth-of-type(2)>a",
+        "href": "/schedule",
+        "text": "Change appointment",
+        "accessible_name": "Change appointment",
+        "tag_name": "a"
+      },
+      "expected_url": "/schedule"
+    },
+    "seeded": {
+      "destination_state": "state_0001",
+      "expected_route": "/services",
+      "expected_canonical_state": "BS-S001",
+      "trigger": {
+        "type": "click",
+        "selector": "[data-testid=\"change-appointment\"]",
+        "data_testid": "change-appointment",
+        "dom_path": "div#root>div>main>div:nth-of-type(2)>section>div:nth-of-type(2)>section:nth-of-type(2)>a",
+        "href": "/schedule",
+        "text": "Change appointment",
+        "accessible_name": "Change appointment",
+        "tag_name": "a"
+      },
+      "expected_url": "/services"
+    },
+    "destinations_equivalent": false,
+    "destination_comparison_label": null,
+    "clean_invariant": {
+      "state": "state_0001",
+      "dom_facts": [
+        {
+          "path": "testid:route-schedule>div[0]>h1[0]>#text[0]",
+          "field": "text",
+          "value": "Schedule appointment"
+        }
+      ],
+      "ax_fragments": [
+        "  - heading \"Schedule appointment\" [level=1]"
+      ]
+    },
+    "seeded_invariant": {
+      "state": "state_0001",
+      "dom_facts": [
+        {
+          "path": "testid:route-services>div[0]>h1[0]>#text[0]",
+          "field": "text",
+          "value": "Select service"
+        }
+      ],
+      "ax_fragments": [
+        "  - heading \"Select service\" [level=1]"
+      ]
+    }
+  },
+  "draft_review": {
+    "status": "review-pending",
+    "preparation_method": "observed-clean-seeded-exact-draft-v1",
+    "derived_from": {
+      "authoritative_profile": "booking-bs-sem-115",
+      "clean_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-50-preparation-ce5a0a10-v1\\work\\test_bs_sem_115_review_link_re0\\clean",
+      "seeded_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-50-preparation-ce5a0a10-v1\\work\\test_bs_sem_115_review_link_re0\\seeded",
+      "source_state": "state_0000"
+    },
+    "seeded_artifact_consulted": true,
+    "clean_first_provenance_claimed": false,
+    "formal_approval_created": false,
+    "unsupported_effects": [],
+    "unresolved_expectations": [
+      "The production isolation validator did not accept this generated draft."
+    ],
+    "manual_decisions": [
+      "The draft binds exact observed DOM and accessibility differences to the authoritative mutation metadata.",
+      "Seeded evidence was consulted during scaled preparation; no clean-first or formal-approval claim is made."
+    ],
+    "preparation_validation": {
+      "status": "INSUFFICIENT_EVIDENCE",
+      "provenance_status": "PASS",
+      "unexpected_difference_count": 0,
+      "missing_evidence_count": 1
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "bs-sem-116",
+  "application": "booking-scheduler",
+  "profile": "booking-bs-sem-116",
+  "effects": [
+    {
+      "seed_id": "bs-sem-116",
+      "subject_id": "booking.services.consultation",
+      "property": "serviceName",
+      "value": "Repair assessment"
+    }
+  ],
+  "mutation_targets": [
+    "service-option-svc-consultation"
+  ],
+  "states": [
+    {
+      "label": "unresolved-source",
+      "clean_state": "state_0000",
+      "seeded_state": "state_0000",
+      "expected_route": "/services",
+      "expected_canonical_state": "BS-S001",
+      "dom_differences": [],
+      "ax_replacements": []
+    }
+  ],
+  "transition": null,
+  "draft_review": {
+    "status": "review-pending",
+    "preparation_method": "quarantined-incomplete-observed-draft-v1",
+    "derived_from": {
+      "authoritative_profile": "booking-bs-sem-116"
+    },
+    "seeded_artifact_consulted": false,
+    "clean_first_provenance_claimed": false,
+    "formal_approval_created": false,
+    "unsupported_effects": [],
+    "unresolved_expectations": [
+      "expected one clean/seeded evidence root for bs-sem-116, found 0"
+    ],
+    "preparation_validation": {
+      "status": "NOT_RUN"
+    },
+    "manual_decisions": [
+      "No expected mutation difference was invented after focused preparation failed.",
+      "The case remains quarantined until its focused candidate-count regression is resolved."
+    ]
+  }
+}
