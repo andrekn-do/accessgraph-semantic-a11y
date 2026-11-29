@@ -1,0 +1,68 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "bs-sem-145",
+  "application": "booking-scheduler",
+  "profile": "booking-bs-sem-145",
+  "effects": [
+    {
+      "seed_id": "bs-sem-145",
+      "subject_id": "booking.confirmation.provider",
+      "property": "accessibleName",
+      "value": "Customer contact details"
+    }
+  ],
+  "mutation_targets": [
+    "confirmation-provider-summary"
+  ],
+  "states": [
+    {
+      "label": "confirmation",
+      "clean_state": "state_0000",
+      "seeded_state": "state_0000",
+      "expected_route": "/confirmation",
+      "expected_canonical_state": null,
+      "dom_differences": [
+        {
+          "path": "testid:confirmation-provider-summary",
+          "kind": "attribute",
+          "field": "aria-labelledby",
+          "clean": "confirmation-provider-heading",
+          "seeded": null
+        },
+        {
+          "path": "testid:confirmation-provider-summary",
+          "kind": "attribute",
+          "field": "aria-label",
+          "clean": null,
+          "seeded": "Customer contact details"
+        }
+      ],
+      "ax_replacements": [
+        {
+          "clean": "    - region \"Clinic and location\":",
+          "seeded": "    - region \"Customer contact details\":"
+        }
+      ]
+    }
+  ],
+  "transition": null,
+  "draft_review": {
+    "status": "review-pending",
+    "derived_from": {
+      "authoritative_profile": "booking-bs-sem-145",
+      "clean_run": "bs-sem-145/clean",
+      "clean_state": "state_0000"
+    },
+    "seeded_artifact_consulted": true,
+    "ax_review_required": true,
+    "unsupported_effects": [],
+    "expected_changes_derived_before_seeded_comparison": false,
+    "unresolved_expectations": [],
+    "manual_decisions": [
+      "The coordinated removal of aria-labelledby and addition of aria-label is one accessible-name effect on the same confirmation provider region; its visible heading, provider data, address, links, destinations, and behavior remain invariants.",
+      "The AX replacement records only the computed region-name consequence expected from that accessible-name effect.",
+      "Confirmation acquisition intentionally remains route-only because no canonical Confirmation state ID is established.",
+      "The seeded capture was consulted to verify the exact neutral candidate and AX serialization; this draft remains review-pending and does not claim clean-first provenance or independent approval."
+    ]
+  }
+}

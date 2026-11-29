@@ -1,0 +1,25 @@
+{
+  "schema_version": "1",
+  "generated_at_utc": "2026-11-29T11:28:14.208290+00:00",
+  "run_id": "clean",
+  "run_dir": "D:\\agbs50-work-v3\\remaining\\test_bs_sem_158_arrival_instru0\\clean",
+  "generator": "focused_scripted_state_normalizer",
+  "acquisition_method": "focused_scripted",
+  "app_name": "booking-scheduler",
+  "benchmark_name": "booking-bs-sem-158-clean",
+  "source_script": "tests/test_booking_accessgraph_integration.py",
+  "source_assertion_run_dir": null,
+  "ordinary_crawler_policy_changed": false,
+  "semantic_judgments_included": false,
+  "state_count": 1,
+  "transition_count": 0,
+  "states": [
+    {
+      "state_id": "state_0000",
+      "benchmark_state_id": "",
+      "focused_state_name": "help-arrival-instructions-local-language",
+      "route": "/help",
+      "parent_state_id": null
+    }
+  ]
+}

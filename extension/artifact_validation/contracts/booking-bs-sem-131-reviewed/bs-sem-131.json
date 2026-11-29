@@ -1,0 +1,64 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "bs-sem-131",
+  "application": "booking-scheduler",
+  "profile": "booking-bs-sem-131",
+  "effects": [
+    {
+      "seed_id": "bs-sem-131",
+      "subject_id": "booking.page.services",
+      "property": "text",
+      "value": "Enter customer details"
+    }
+  ],
+  "mutation_targets": [
+    "route-services"
+  ],
+  "states": [
+    {
+      "label": "services-initial",
+      "clean_state": "state_0000",
+      "seeded_state": "state_0000",
+      "expected_route": "/services",
+      "expected_canonical_state": "BS-S001",
+      "dom_differences": [
+        {
+          "path": "testid:route-services>div[0]>h1[0]>#text[0]",
+          "kind": "text",
+          "field": "value",
+          "clean": "Select service",
+          "seeded": "Enter customer details"
+        }
+      ],
+      "ax_replacements": [
+        {
+          "clean": "  - heading \"Select service\" [level=1]",
+          "seeded": "  - heading \"Enter customer details\" [level=1]"
+        }
+      ]
+    }
+  ],
+  "transition": null,
+  "draft_review": {
+    "status": "review-pending",
+    "preparation_method": "observed-clean-seeded-exact-draft-v1",
+    "derived_from": {
+      "authoritative_profile": "booking-bs-sem-131",
+      "clean_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-50-preparation-ce5a0a10-v1\\work\\test_bs_sem_131_services_headi0\\clean",
+      "seeded_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-50-preparation-ce5a0a10-v1\\work\\test_bs_sem_131_services_headi0\\seeded",
+      "source_state": "state_0000"
+    },
+    "seeded_artifact_consulted": true,
+    "clean_first_provenance_claimed": false,
+    "formal_approval_created": false,
+    "unsupported_effects": [],
+    "unresolved_expectations": [],
+    "manual_decisions": [
+      "The draft binds exact observed DOM and accessibility differences to the authoritative mutation metadata.",
+      "Seeded evidence was consulted during scaled preparation; no clean-first or formal-approval claim is made."
+    ],
+    "preparation_validation": {
+      "status": "PASS"
+    }
+  }
+}

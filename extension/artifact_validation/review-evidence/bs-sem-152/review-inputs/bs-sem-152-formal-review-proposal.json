@@ -1,0 +1,173 @@
+{
+  "schema_version": "artifact-contract-review-proposal-v1",
+  "target_review_schema": "artifact-contract-review-v1",
+  "record_status": "pending-formal-decision",
+  "affirmative_formal_review_decision_recorded": false,
+  "active_policy_acceptance_performed": false,
+  "case_id": "bs-sem-152",
+  "taxonomy": "autocomplete-purpose-mismatch",
+  "application": "booking-scheduler",
+  "cohort": "booking-bs-sem-152-reviewed",
+  "proposed_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+  "repository": {
+    "branch": "feature/booking-scaled-batch",
+    "commit": "04572eb5a949b4b9d44a9fb95d8a5343f428b189",
+    "tree": "dee9f755e27fff7ebcce91bb8ce40d35ca7ddcb6"
+  },
+  "capture_baseline": {
+    "commit": "ce5a0a10a221a57d6103241a1137f28445239f32",
+    "tree": "efd73a9830c46631ba7657664767d54032a94099"
+  },
+  "frozen_application_source": {
+    "root": "extension/apps/booking-scheduler",
+    "git_tree": "517a65aadffcd65ae9a2f4e2197d657a3368db5c",
+    "sha256": "c3162c2095bede551dfd79eb81496ebbf8f20f0dd892f9ac98ba9c73ddbbb541",
+    "lockfile_sha256": "8f06a3c291293d2162fa6a1b0a2c7474110958fb507bc0868ad9743b43333f06"
+  },
+  "contract": {
+    "review_pending_path": "extension/artifact_validation/contracts/booking-scaled-batch-review-pending/bs-sem-152.json",
+    "proposed_reviewed_path": "extension/artifact_validation/contracts/booking-bs-sem-152-reviewed/bs-sem-152.json",
+    "sha256": "6ad4464b10e5319ee47cfce9646d4c2d8d87c9a07400a87131bb5288a8fbe608",
+    "byte_identical_copy_required": true,
+    "current_status": "review-pending",
+    "proposed_copy_active": false
+  },
+  "proposed_inactive_inputs": {
+    "manifest": "extension/artifact_validation/booking-bs-sem-152-reviewed-proposal-manifest.json",
+    "cohort": "extension/artifact_validation/cohorts/booking-bs-sem-152-reviewed-proposal.json",
+    "observed_evidence_mapping": "extension/artifact_validation/bs-sem-152-observed-runs-v1.json"
+  },
+  "evidence_package": {
+    "name": "accessgraph-booking-50-scaled-batch-ce5a0a10-v3",
+    "package_manifest_sha256": "0b3c6f13b75fad20d9121893520878d5b55d35cb7c632fd9f7c50a6d6076c33b",
+    "package_tree_sha256": "def5a8221a6060633e1c44c30688b117fb09f01c134e7037f3e387bce00c8160",
+    "batch_summary_sha256": "2cd79d7f415a116b503c1f6b6e3af6a0c0b84f41a3987bf606168c0a03e5380b",
+    "batch_spec_sha256": "4c9f1145718caddba076ed544f46564329e1b4fc7e4066dc34c7e12ed551bf48",
+    "package_file_count": 2073,
+    "case_dossier_sha256": "c9a0fa400097f832453fcafd880e88fb1a9e64b69384cf5167388cc42bd14de5",
+    "case_retained_external_evidence_tree_sha256": "320b1ef7a967cde3b8a92367677545fa586982231cf2165f0d6f9b2c7d3d8b9e",
+    "external_evidence_scope": "Candidate trees, complete counterfactual outputs, replay logs, focused-test records, and complete untrimmed runs remain in this digest-bound package."
+  },
+  "observed_runs": {
+    "clean": {
+      "profile": null,
+      "source_path": "extension/artifact_validation/review-evidence/bs-sem-152/observed-runs-v1/clean",
+      "runtime_path": "versioned-observed-runs/booking-33-v1/bs-sem-152/clean",
+      "retained_file_count": 8,
+      "retained_size_bytes": 284652,
+      "retained_tree_sha256": "8ff0f2d9584431b22005f08d2ed42ad1e67489386cb2822cc7f37f9135e1d4ba",
+      "complete_external_run": {
+        "file_count": 28,
+        "size_bytes": 339627,
+        "tree_sha256": "3fb432105dde34f970c99fddb2f4b3066a4fae3657259f74a421e99b00efe6c0",
+        "run_metadata_sha256": "f5873dc7f48a0a72c4ec6175328cc39f3a5693a1c5c721f82421db95d172b6e0"
+      }
+    },
+    "seeded": {
+      "profile": "booking-bs-sem-152",
+      "source_path": "extension/artifact_validation/review-evidence/bs-sem-152/observed-runs-v1/seeded",
+      "runtime_path": "versioned-observed-runs/booking-33-v1/bs-sem-152/seeded",
+      "retained_file_count": 8,
+      "retained_size_bytes": 284681,
+      "retained_tree_sha256": "ec70b52b2fe5eadb0fb95d38a5d500ec90e646d5a02b94532dc7b4e380db5091",
+      "complete_external_run": {
+        "file_count": 31,
+        "size_bytes": 348257,
+        "tree_sha256": "2b5be254cecb58c6342c0725816401daaf2cc8cce28da295f2222ec64c3695ab",
+        "run_metadata_sha256": "d8c4e734b2983fbeee6c58bdf5b756db47e94eb7a793f7125124c8cf83f9dce4"
+      }
+    }
+  },
+  "scenario": {
+    "routes": [
+      "/details"
+    ],
+    "canonical_states": [
+      "BS-S003"
+    ],
+    "contract_state_labels": [
+      "details-phone-autocomplete"
+    ],
+    "clean_profile": null,
+    "seeded_profile": "booking-bs-sem-152",
+    "mutation_targets": [
+      "details-phone"
+    ],
+    "effects": [
+      {
+        "seed_id": "bs-sem-152",
+        "subject_id": "booking.details.phone",
+        "property": "autocomplete",
+        "value": "fax tel"
+      }
+    ],
+    "graph_context_needed": "not_required",
+    "graph_transition": null
+  },
+  "technical_evidence_review": {
+    "status": "completed",
+    "verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+    "critical_findings": 0,
+    "major_findings": 0,
+    "minor_findings": 0,
+    "does_not_constitute_formal_contract_approval": true
+  },
+  "evidence_results": {
+    "clean_recovery": "0/1",
+    "seeded_recovery": "1/1",
+    "seeded_matched_candidates": 1,
+    "retained_candidate_id": "cand_7f4c0e61b861",
+    "seeded_recovery_summary_sha256": "8dddb9c47d1f14876b712351d73954a9089e3b3cc670cf28e0db9280a0de8d3f",
+    "seeded_recovery_summary_external_path": "cases/bs-sem-152/evidence/seeded/evaluation/seeded_recovery/bs-sem-152-seeded/seeded_recovery_summary.json",
+    "package_level_control_status": "PASS",
+    "configured_controls": [
+      {
+        "label": "as-151-seeded",
+        "expected": {
+          "expected_seeds": 1,
+          "recovered_seeds": 0,
+          "matched_candidates": 0
+        },
+        "observed": {
+          "expected_seeds": 1,
+          "recovered_seeds": 0,
+          "matched_candidates": 0
+        },
+        "summary_sha256": "16eae12903aa771ee853cdd4171d6ea4950ca090775fd18aeeaa120997f7fa4b",
+        "identical_alias_count": 0
+      }
+    ],
+    "contract_validation": "PASS",
+    "focused_test": "PASSED",
+    "graph_validation": "NOT_REQUIRED",
+    "llm_judgment_performed": false
+  },
+  "limitations": [
+    "All contracts remain review-pending; this checkpoint creates no formal approval.",
+    "Seeded evidence was consulted during scaled preparation and review; no clean-first provenance claim is made.",
+    "Candidate recovery is deterministic taxonomy-guided scoring, not LLM-confirmed semantic judgment.",
+    "Historical absolute acquisition paths remain unchanged in retained run metadata.",
+    "Full candidate, counterfactual, replay, and focused-test outputs remain in the immutable external package.",
+    "Package-level controls are reported as PASS only when independently declared and executed; all other cases remain NOT_CONFIGURED.",
+    "No Booking case is selected by the active artifact policy."
+  ],
+  "policy_boundary": {
+    "accepted_unique_cases": 146,
+    "recorded_validation": {
+      "PASS": 144,
+      "FAIL": 0,
+      "INSUFFICIENT_EVIDENCE": 2
+    },
+    "case_included": false,
+    "active_manifest_change_authorized": false,
+    "status_change_authorized": false
+  },
+  "formal_contract_review": {
+    "status": "pending-separate-authorization-and-decision",
+    "decision": null,
+    "decision_timestamp": null,
+    "reviewer_identity": null,
+    "signature": null,
+    "required_next_action": "Independently review this inactive checkpoint, then obtain separate explicit authorization before recording an affirmative artifact-contract review decision."
+  }
+}

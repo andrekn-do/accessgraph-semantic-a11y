@@ -1,0 +1,244 @@
+from __future__ import annotations
+
+import hashlib
+import json
+from pathlib import Path, PurePosixPath
+
+import pytest
+
+from extension.tools import current_policy_validation
+from extension.tools.artifact_isolation import Status, contract_from_dict, validate_case
+from extension.tools.materialize_observed_evidence import materialize_observed_evidence
+from extension.tools.transformed_references import tree_sha256
+
+
+ROOT = Path(__file__).resolve().parents[2]
+PACKAGE = ROOT / "extension" / "artifact_validation"
+INDEX_PATH = PACKAGE / "review-evidence" / "booking-33-formal-review" / "checkpoint-index.json"
+README_PATH = INDEX_PATH.with_name("README.md")
+EXPECTED_CASES = ['bs-sem-112', 'bs-sem-113', 'bs-sem-114', 'bs-sem-117', 'bs-sem-120', 'bs-sem-121', 'bs-sem-122', 'bs-sem-123', 'bs-sem-125', 'bs-sem-126', 'bs-sem-127', 'bs-sem-131', 'bs-sem-132', 'bs-sem-135', 'bs-sem-136', 'bs-sem-137', 'bs-sem-141', 'bs-sem-142', 'bs-sem-143', 'bs-sem-144', 'bs-sem-145', 'bs-sem-147', 'bs-sem-148', 'bs-sem-149', 'bs-sem-150', 'bs-sem-151', 'bs-sem-152', 'bs-sem-153', 'bs-sem-154', 'bs-sem-155', 'bs-sem-156', 'bs-sem-157', 'bs-sem-158']
+CONFIGURED_CONTROLS = ['bs-sem-113', 'bs-sem-137', 'bs-sem-151', 'bs-sem-152']
+PACKAGE_MANIFEST_SHA256 = "0b3c6f13b75fad20d9121893520878d5b55d35cb7c632fd9f7c50a6d6076c33b"
+PACKAGE_TREE_SHA256 = "def5a8221a6060633e1c44c30688b117fb09f01c134e7037f3e387bce00c8160"
+SOURCE_DIGEST = "c3162c2095bede551dfd79eb81496ebbf8f20f0dd892f9ac98ba9c73ddbbb541"
+GRAPH_CASES = ["bs-sem-123", "bs-sem-125"]
+GRAPH_EXPECTATIONS = {
+  "bs-sem-123": {
+    "trigger": "details-submit",
+    "route": "/review",
+    "canonical_state": "BS-S004",
+  },
+  "bs-sem-125": {
+    "trigger": "book-another-appointment",
+    "route": "/services",
+    "canonical_state": "BS-S001",
+  },
+}
+
+
+def _json(path: Path) -> dict:
+  return json.loads(path.read_text(encoding="utf-8"))
+
+
+def _sha(path: Path) -> str:
+  return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def _inventory(root: Path) -> tuple[int, int, str]:
+  files = [path for path in root.rglob("*") if path.is_file()]
+  return len(files), sum(path.stat().st_size for path in files), tree_sha256(root)
+
+
+def _index() -> dict:
+  return _json(INDEX_PATH)
+
+
+def test_checkpoint_membership_package_and_boundaries() -> None:
+  index = _index()
+  assert index["schema_version"] == "booking-33-inactive-checkpoint-index-v1"
+  assert index["status"] == "implementation-pending-independent-review"
+  assert index["case_ids"] == EXPECTED_CASES
+  assert len(set(index["case_ids"])) == index["case_count"] == 33
+  assert set(index["cases"]) == set(EXPECTED_CASES)
+  assert index["external_package"]["package_manifest_sha256"] == PACKAGE_MANIFEST_SHA256
+  assert index["external_package"]["package_tree_sha256"] == PACKAGE_TREE_SHA256
+  assert index["external_package"]["source_digest"] == SOURCE_DIGEST
+  assert index["external_package"]["disposition_counts"] == {
+    "BLOCKED": 1, "FAILED": 0, "INSUFFICIENT_EVIDENCE": 16,
+    "READY_FOR_REVIEW": 33,
+  }
+  assert index["control_totals"] == {
+    "configured_pass": 4,
+    "not_configured": 29,
+    "configured_case_ids": CONFIGURED_CONTROLS,
+  }
+  assert len(index["excluded_cases"]) == 17
+  assert index["excluded_cases"]["bs-sem-116"]["disposition"] == "BLOCKED"
+  assert sum(
+    item["disposition"] == "INSUFFICIENT_EVIDENCE"
+    for item in index["excluded_cases"].values()
+  ) == 16
+  assert index["boundaries"] == {
+    "formal_approvals_created": False,
+    "active_policy_modified": False,
+    "llm_judgment_performed": False,
+    "source_or_validator_modified": False,
+  }
+  assert _sha(README_PATH) == index["readme_sha256"]
+
+
+@pytest.mark.parametrize("case_id", EXPECTED_CASES)
+def test_contract_copy_and_pending_metadata(case_id: str) -> None:
+  item = _index()["cases"][case_id]
+  pending = ROOT / item["contract"]["pending_path"]
+  reviewed = ROOT / item["contract"]["reviewed_path"]
+  assert pending.read_bytes() == reviewed.read_bytes()
+  assert _sha(pending) == _sha(reviewed) == item["contract"]["sha256"]
+  assert _json(reviewed)["draft_review"]["status"] == "review-pending"
+  for key in ("proposal", "cohort", "manifest", "mapping"):
+    assert _sha(ROOT / item[key]["path"]) == item[key]["sha256"]
+  proposal = _json(ROOT / item["proposal"]["path"])
+  cohort = _json(ROOT / item["cohort"]["path"])
+  manifest = _json(ROOT / item["manifest"]["path"])
+  mapping = _json(ROOT / item["mapping"]["path"])
+  assert proposal["case_id"] == case_id
+  assert proposal["record_status"] == "pending-formal-decision"
+  assert proposal["affirmative_formal_review_decision_recorded"] is False
+  assert proposal["active_policy_acceptance_performed"] is False
+  assert proposal["formal_contract_review"]["decision"] is None
+  assert proposal["formal_contract_review"]["reviewer_identity"] is None
+  assert proposal["formal_contract_review"]["signature"] is None
+  assert proposal["evidence_results"]["llm_judgment_performed"] is False
+  assert cohort["case_ids"] == [case_id]
+  assert [case["case_id"] for case in manifest["cases"]] == [case_id]
+  assert mapping["status"] == "inactive"
+  assert mapping["accepted_current_policy_membership"] == 146
+
+
+@pytest.mark.parametrize("case_id", EXPECTED_CASES)
+def test_retained_evidence_matches_index(case_id: str) -> None:
+  item = _index()["cases"][case_id]
+  mapping = _json(ROOT / item["mapping"]["path"])
+  for run in mapping["runs"]:
+    role = run["role"]
+    expected = item["retained_runs"][role]
+    root = ROOT / run["source_path"]
+    assert _inventory(root) == (
+      expected["file_count"], expected["size_bytes"], expected["tree_sha256"])
+    observed = {
+      path.relative_to(root).as_posix(): _sha(path)
+      for path in root.rglob("*") if path.is_file()
+    }
+    assert observed == {entry["path"]: entry["sha256"] for entry in expected["files"]}
+    assert set(path.parts[0] for path in map(PurePosixPath, observed)) <= {
+      "graph.json", "run_metadata.json", "transitions.json", "states"
+    }
+
+
+@pytest.mark.parametrize("case_id", EXPECTED_CASES)
+def test_materialization_is_exact_idempotent_and_contract_valid(
+  case_id: str, tmp_path: Path,
+) -> None:
+  item = _index()["cases"][case_id]
+  mapping_path = ROOT / item["mapping"]["path"]
+  artifact_root = tmp_path / case_id
+  artifact_root.mkdir()
+  first = materialize_observed_evidence(mapping_path, artifact_root)
+  second = materialize_observed_evidence(mapping_path, artifact_root)
+  assert {run["action"] for run in first["runs"]} == {"materialize"}
+  assert {run["action"] for run in second["runs"]} == {"verified-existing"}
+  manifest = _json(ROOT / item["manifest"]["path"])["cases"][0]
+  contract = contract_from_dict(_json(ROOT / item["contract"]["reviewed_path"]))
+  result = validate_case(
+    artifact_root / manifest["clean_run"],
+    artifact_root / manifest["seeded_run"],
+    contract,
+  )
+  assert result["overall_status"] == Status.PASS.value, result
+  assert result["missing_evidence"] == []
+  assert result["unexpected_differences"] == []
+
+
+@pytest.mark.parametrize("case_id", GRAPH_CASES)
+def test_graph_cases_enforce_transition_trigger_and_destination(case_id: str) -> None:
+  item = _index()["cases"][case_id]
+  contract = _json(ROOT / item["contract"]["reviewed_path"])
+  proposal = _json(ROOT / item["proposal"]["path"])
+  expected = GRAPH_EXPECTATIONS[case_id]
+  assert contract["transition"] is not None
+  assert contract["transition"]["destinations_equivalent"] is True
+  assert contract["transition"]["destination_comparison_label"] == "observed-destination"
+  assert contract["transition"]["source_clean_state"] == "state_0000"
+  assert contract["transition"]["source_seeded_state"] == "state_0000"
+  for role in ("clean", "seeded"):
+    transition = contract["transition"][role]
+    assert transition["destination_state"] == "state_0001"
+    assert transition["trigger"]["data_testid"] == expected["trigger"]
+    assert transition["expected_route"] == expected["route"]
+    assert transition["expected_canonical_state"] == expected["canonical_state"]
+  assert proposal["scenario"]["graph_context_needed"] == "required"
+  clean = ROOT / f"extension/artifact_validation/review-evidence/{case_id}/observed-runs-v1/clean"
+  seeded = ROOT / f"extension/artifact_validation/review-evidence/{case_id}/observed-runs-v1/seeded"
+  result = validate_case(clean, seeded, contract_from_dict(contract))
+  assert result["transition"]["status"] == Status.PASS.value
+  assert result["destination_isolation"]["status"] == Status.PASS.value
+
+
+def test_all_runtime_destinations_are_case_isolated() -> None:
+  destinations = []
+  for case_id in EXPECTED_CASES:
+    item = _index()["cases"][case_id]
+    mapping = _json(ROOT / item["mapping"]["path"])
+    assert {run["case_id"] for run in mapping["runs"]} == {case_id}
+    assert all(
+      run["runtime_path"].startswith(
+        f"versioned-observed-runs/booking-33-v1/{case_id}/")
+      for run in mapping["runs"]
+    )
+    destinations.extend(run["runtime_path"] for run in mapping["runs"])
+  assert len(destinations) == len(set(destinations)) == 66
+
+
+@pytest.mark.parametrize("case_id", EXPECTED_CASES)
+def test_control_status_and_candidate_isolation(case_id: str) -> None:
+  item = _index()["cases"][case_id]
+  proposal = _json(ROOT / item["proposal"]["path"])
+  results = proposal["evidence_results"]
+  expected_status = "PASS" if case_id in CONFIGURED_CONTROLS else "NOT_CONFIGURED"
+  assert item["package_level_control_status"] == expected_status
+  assert results["package_level_control_status"] == expected_status
+  assert len(results["configured_controls"]) == item["configured_control_count"]
+  assert results["retained_candidate_id"] == item["candidate_id"]
+  if expected_status == "PASS":
+    assert all(control["expected"] == control["observed"] for control in results["configured_controls"])
+  else:
+    assert results["configured_controls"] == []
+
+
+def test_active_policy_excludes_all_booking_checkpoint_cases() -> None:
+  plan = _json(PACKAGE / "current-policy-validation-plan.json")
+  status = _json(PACKAGE / "implemented-current-policy-status.json")
+  accepted = [
+    case["case_id"]
+    for case in current_policy_validation.build_combined_manifest(plan)["cases"]
+  ]
+  assert len(accepted) == len(set(accepted)) == 146
+  assert set(EXPECTED_CASES).isdisjoint(accepted)
+  assert all("booking-" not in name for name in plan["active_manifests"])
+  assert status["implemented_case_count"] == 146
+  assert status["status_counts"] == {
+    "PASS": 144, "FAIL": 0, "INSUFFICIENT_EVIDENCE": 2, "UNCONTRACTED": 0,
+  }
+  for case_id in EXPECTED_CASES:
+    assert not (PACKAGE / f"booking-{case_id}-review.json").exists()
+
+
+def test_readme_is_accurate_and_contains_no_control_bytes() -> None:
+  content = README_PATH.read_text(encoding="utf-8")
+  assert "pending-formal-decision" in content
+  assert "active 146-case" in content
+  assert "NOT_CONFIGURED" in content
+  assert "bs-sem-123" in content and "bs-sem-125" in content
+  assert "no clean-first" in content
+  unexpected = {byte for byte in README_PATH.read_bytes() if byte < 32 and byte not in {9, 10, 13}}
+  assert unexpected == set()

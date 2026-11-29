@@ -1,0 +1,12 @@
+{
+  "schema_version": "artifact-isolation-manifest-v1",
+  "description": "Inactive formal-review proposal for Booking bs-sem-145; not selected by current policy.",
+  "cases": [
+    {
+      "case_id": "bs-sem-145",
+      "contract": "contracts/booking-bs-sem-145-reviewed/bs-sem-145.json",
+      "clean_run": "versioned-observed-runs/booking-33-v1/bs-sem-145/clean",
+      "seeded_run": "versioned-observed-runs/booking-33-v1/bs-sem-145/seeded"
+    }
+  ]
+}

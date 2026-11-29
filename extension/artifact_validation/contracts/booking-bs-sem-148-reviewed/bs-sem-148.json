@@ -1,0 +1,55 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "bs-sem-148",
+  "application": "booking-scheduler",
+  "profile": "booking-bs-sem-148",
+  "effects": [
+    {
+      "seed_id": "bs-sem-148",
+      "subject_id": "booking.page.review",
+      "property": "documentTitle",
+      "value": "Booking confirmed | Booking Scheduler Benchmark"
+    }
+  ],
+  "mutation_targets": [
+    "document-title"
+  ],
+  "states": [
+    {
+      "label": "review",
+      "clean_state": "state_0000",
+      "seeded_state": "state_0000",
+      "expected_route": "/review",
+      "expected_canonical_state": "BS-S004",
+      "dom_differences": [
+        {
+          "path": "testid:document-title>#text[0]",
+          "kind": "text",
+          "field": "value",
+          "clean": "Review appointment | Booking Scheduler Benchmark",
+          "seeded": "Booking confirmed | Booking Scheduler Benchmark"
+        }
+      ],
+      "ax_replacements": []
+    }
+  ],
+  "transition": null,
+  "draft_review": {
+    "status": "review-pending",
+    "derived_from": {
+      "authoritative_profile": "booking-bs-sem-148",
+      "clean_run": "bs-sem-148/clean",
+      "clean_state": "state_0000"
+    },
+    "seeded_artifact_consulted": true,
+    "ax_review_required": true,
+    "unsupported_effects": [],
+    "expected_changes_derived_before_seeded_comparison": false,
+    "unresolved_expectations": [],
+    "manual_decisions": [
+      "The existing document-title target introduced for route-local Booking title effects is reused; no additional title-management abstraction or visible UI is added.",
+      "The only expected DOM difference is the title text node; the Review route AX tree, visible content, canonical appointment and customer data, and enabled Confirm booking action remain invariants.",
+      "The seeded capture was consulted to verify the effective title and route-reset behavior; this draft remains review-pending and does not claim clean-first provenance or independent approval."
+    ]
+  }
+}

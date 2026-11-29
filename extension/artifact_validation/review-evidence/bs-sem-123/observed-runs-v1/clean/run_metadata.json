@@ -1,0 +1,32 @@
+{
+  "schema_version": "1",
+  "generated_at_utc": "2026-11-29T11:25:05.075807+00:00",
+  "run_id": "clean",
+  "run_dir": "D:\\agbs50-work-v3\\smoke\\test_bs_sem_123_details_submit0\\clean",
+  "generator": "focused_scripted_state_normalizer",
+  "acquisition_method": "focused_scripted",
+  "app_name": "booking-scheduler",
+  "benchmark_name": "booking-bs-sem-123-clean",
+  "source_script": "tests/test_booking_accessgraph_integration.py",
+  "source_assertion_run_dir": null,
+  "ordinary_crawler_policy_changed": false,
+  "semantic_judgments_included": false,
+  "state_count": 2,
+  "transition_count": 1,
+  "states": [
+    {
+      "state_id": "state_0000",
+      "benchmark_state_id": "BS-S003",
+      "focused_state_name": "details-submit",
+      "route": "/details",
+      "parent_state_id": null
+    },
+    {
+      "state_id": "state_0001",
+      "benchmark_state_id": "BS-S004",
+      "focused_state_name": "review-unconfirmed",
+      "route": "/review",
+      "parent_state_id": "state_0000"
+    }
+  ]
+}

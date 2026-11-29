@@ -1,0 +1,57 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "bs-sem-149",
+  "application": "booking-scheduler",
+  "profile": "booking-bs-sem-149",
+  "effects": [
+    {
+      "seed_id": "bs-sem-149",
+      "subject_id": "booking.page.confirmation",
+      "property": "documentTitle",
+      "value": "Confirm booking | Booking Scheduler Benchmark"
+    }
+  ],
+  "mutation_targets": [
+    "document-title"
+  ],
+  "states": [
+    {
+      "label": "confirmation",
+      "clean_state": "state_0000",
+      "seeded_state": "state_0000",
+      "expected_route": "/confirmation",
+      "expected_canonical_state": null,
+      "dom_differences": [
+        {
+          "path": "testid:document-title>#text[0]",
+          "kind": "text",
+          "field": "value",
+          "clean": "Booking confirmed | Booking Scheduler Benchmark",
+          "seeded": "Confirm booking | Booking Scheduler Benchmark"
+        }
+      ],
+      "ax_replacements": []
+    }
+  ],
+  "transition": null,
+  "draft_review": {
+    "status": "review-pending",
+    "derived_from": {
+      "authoritative_profile": "booking-bs-sem-149",
+      "clean_run": "bs-sem-149/clean",
+      "clean_state": "state_0000"
+    },
+    "seeded_artifact_consulted": true,
+    "ax_review_required": true,
+    "unsupported_effects": [],
+    "expected_changes_derived_before_seeded_comparison": false,
+    "unresolved_expectations": [],
+    "manual_decisions": [
+      "The approved semantic revision replaces the ambiguous Review appointment title with the source-grounded pending action Confirm booking.",
+      "The existing document-title target and route-local effect are reused; no additional title-management abstraction or visible UI is added.",
+      "The only expected DOM difference is the title text node; the Confirmation route AX tree, visible content, screenshot, completed progress, successful confirmation message, immutable booking reference, appointment details, and Book another appointment action remain invariants.",
+      "Confirmation acquisition intentionally remains route-only because no canonical Confirmation state ID is established.",
+      "The seeded capture was consulted to verify the effective title and route-reset behavior; this draft remains review-pending and does not claim clean-first provenance or independent approval."
+    ]
+  }
+}

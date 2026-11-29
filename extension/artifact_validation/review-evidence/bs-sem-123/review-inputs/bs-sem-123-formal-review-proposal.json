@@ -1,0 +1,199 @@
+{
+  "schema_version": "artifact-contract-review-proposal-v1",
+  "target_review_schema": "artifact-contract-review-v1",
+  "record_status": "pending-formal-decision",
+  "affirmative_formal_review_decision_recorded": false,
+  "active_policy_acceptance_performed": false,
+  "case_id": "bs-sem-123",
+  "taxonomy": "button-label-mismatch",
+  "application": "booking-scheduler",
+  "cohort": "booking-bs-sem-123-reviewed",
+  "proposed_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+  "repository": {
+    "branch": "feature/booking-scaled-batch",
+    "commit": "04572eb5a949b4b9d44a9fb95d8a5343f428b189",
+    "tree": "dee9f755e27fff7ebcce91bb8ce40d35ca7ddcb6"
+  },
+  "capture_baseline": {
+    "commit": "ce5a0a10a221a57d6103241a1137f28445239f32",
+    "tree": "efd73a9830c46631ba7657664767d54032a94099"
+  },
+  "frozen_application_source": {
+    "root": "extension/apps/booking-scheduler",
+    "git_tree": "517a65aadffcd65ae9a2f4e2197d657a3368db5c",
+    "sha256": "c3162c2095bede551dfd79eb81496ebbf8f20f0dd892f9ac98ba9c73ddbbb541",
+    "lockfile_sha256": "8f06a3c291293d2162fa6a1b0a2c7474110958fb507bc0868ad9743b43333f06"
+  },
+  "contract": {
+    "review_pending_path": "extension/artifact_validation/contracts/booking-scaled-batch-review-pending/bs-sem-123.json",
+    "proposed_reviewed_path": "extension/artifact_validation/contracts/booking-bs-sem-123-reviewed/bs-sem-123.json",
+    "sha256": "b6452415f0a3c8789010fc9a80b374204aff7a4f689d636bbc2710d8b734ab50",
+    "byte_identical_copy_required": true,
+    "current_status": "review-pending",
+    "proposed_copy_active": false
+  },
+  "proposed_inactive_inputs": {
+    "manifest": "extension/artifact_validation/booking-bs-sem-123-reviewed-proposal-manifest.json",
+    "cohort": "extension/artifact_validation/cohorts/booking-bs-sem-123-reviewed-proposal.json",
+    "observed_evidence_mapping": "extension/artifact_validation/bs-sem-123-observed-runs-v1.json"
+  },
+  "evidence_package": {
+    "name": "accessgraph-booking-50-scaled-batch-ce5a0a10-v3",
+    "package_manifest_sha256": "0b3c6f13b75fad20d9121893520878d5b55d35cb7c632fd9f7c50a6d6076c33b",
+    "package_tree_sha256": "def5a8221a6060633e1c44c30688b117fb09f01c134e7037f3e387bce00c8160",
+    "batch_summary_sha256": "2cd79d7f415a116b503c1f6b6e3af6a0c0b84f41a3987bf606168c0a03e5380b",
+    "batch_spec_sha256": "4c9f1145718caddba076ed544f46564329e1b4fc7e4066dc34c7e12ed551bf48",
+    "package_file_count": 2073,
+    "case_dossier_sha256": "4c1905f4907187706894974c69322f18256d27f7e4a7aac8cf026c1f70a6cb61",
+    "case_retained_external_evidence_tree_sha256": "aa2f3456a75758e669822f1bf84f749cf0cf480a25fb5137bd5c3cb266b13643",
+    "external_evidence_scope": "Candidate trees, complete counterfactual outputs, replay logs, focused-test records, and complete untrimmed runs remain in this digest-bound package."
+  },
+  "observed_runs": {
+    "clean": {
+      "profile": null,
+      "source_path": "extension/artifact_validation/review-evidence/bs-sem-123/observed-runs-v1/clean",
+      "runtime_path": "versioned-observed-runs/booking-33-v1/bs-sem-123/clean",
+      "retained_file_count": 13,
+      "retained_size_bytes": 565408,
+      "retained_tree_sha256": "0d4d4a3fe605b6402e920fa79809caeb27c1603b076b9757f4b7f023c90a270a",
+      "complete_external_run": {
+        "file_count": 33,
+        "size_bytes": 642703,
+        "tree_sha256": "8bc39cbab92ef9ec633bafab510d310294873ebbae8ee8e5509bccd419221af3",
+        "run_metadata_sha256": "6bcaa2dc81df8f9684876216a1d11137edf131864980152e26a7519b8255add3"
+      }
+    },
+    "seeded": {
+      "profile": "booking-bs-sem-123",
+      "source_path": "extension/artifact_validation/review-evidence/bs-sem-123/observed-runs-v1/seeded",
+      "runtime_path": "versioned-observed-runs/booking-33-v1/bs-sem-123/seeded",
+      "retained_file_count": 13,
+      "retained_size_bytes": 566143,
+      "retained_tree_sha256": "307891aa32c53a4bd482186ffdf3f1aab6aff73a712eeb45d9a5cd35926b0898",
+      "complete_external_run": {
+        "file_count": 33,
+        "size_bytes": 648291,
+        "tree_sha256": "f5fc02980b356c2a68622dd2ab673b921c0dabc917e5c8b8cb0b339b3ae0320b",
+        "run_metadata_sha256": "edc73243cf7f9d8019b018408f37998dacbbd0fe72509c910259834c9c91ce7a"
+      }
+    }
+  },
+  "scenario": {
+    "routes": [
+      "/details",
+      "/review"
+    ],
+    "canonical_states": [
+      "BS-S003",
+      "BS-S004"
+    ],
+    "contract_state_labels": [
+      "details-submit",
+      "observed-destination"
+    ],
+    "clean_profile": null,
+    "seeded_profile": "booking-bs-sem-123",
+    "mutation_targets": [
+      "details-submit"
+    ],
+    "effects": [
+      {
+        "seed_id": "bs-sem-123",
+        "subject_id": "booking.details.continueButton",
+        "property": "accessibleName",
+        "value": "Continue to review; this action also confirms the booking now"
+      }
+    ],
+    "graph_context_needed": "required",
+    "graph_transition": {
+      "source_clean_state": "state_0000",
+      "source_seeded_state": "state_0000",
+      "clean": {
+        "destination_state": "state_0001",
+        "expected_route": "/review",
+        "expected_canonical_state": "BS-S004",
+        "trigger": {
+          "type": "click",
+          "selector": "[data-testid=\"details-submit\"]",
+          "data_testid": "details-submit",
+          "dom_path": "div#root>div>main>div:nth-of-type(2)>section>form>button",
+          "text": "Continue to review",
+          "accessible_name": "Continue to review",
+          "button_type": "submit",
+          "tag_name": "button"
+        },
+        "expected_url": "/review"
+      },
+      "seeded": {
+        "destination_state": "state_0001",
+        "expected_route": "/review",
+        "expected_canonical_state": "BS-S004",
+        "trigger": {
+          "type": "click",
+          "selector": "[data-testid=\"details-submit\"]",
+          "data_testid": "details-submit",
+          "dom_path": "div#root>div>main>div:nth-of-type(2)>section>form>button",
+          "text": "Continue to review",
+          "accessible_name": "Continue to review; this action also confirms the booking now",
+          "button_type": "submit",
+          "tag_name": "button"
+        },
+        "expected_url": "/review"
+      },
+      "destinations_equivalent": true,
+      "destination_comparison_label": "observed-destination",
+      "clean_invariant": null,
+      "seeded_invariant": null
+    }
+  },
+  "technical_evidence_review": {
+    "status": "completed",
+    "verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+    "critical_findings": 0,
+    "major_findings": 0,
+    "minor_findings": 0,
+    "does_not_constitute_formal_contract_approval": true
+  },
+  "evidence_results": {
+    "clean_recovery": "0/1",
+    "seeded_recovery": "1/1",
+    "seeded_matched_candidates": 1,
+    "retained_candidate_id": "cand_1dec2fbe1bdf",
+    "seeded_recovery_summary_sha256": "d339e843b0baba3845b29b8b56f11cd836eeade9dc9f876617c236c49197297c",
+    "seeded_recovery_summary_external_path": "cases/bs-sem-123/evidence/seeded/evaluation/seeded_recovery/bs-sem-123-seeded/seeded_recovery_summary.json",
+    "package_level_control_status": "NOT_CONFIGURED",
+    "configured_controls": [],
+    "contract_validation": "PASS",
+    "focused_test": "PASSED",
+    "graph_validation": "PASS",
+    "llm_judgment_performed": false
+  },
+  "limitations": [
+    "All contracts remain review-pending; this checkpoint creates no formal approval.",
+    "Seeded evidence was consulted during scaled preparation and review; no clean-first provenance claim is made.",
+    "Candidate recovery is deterministic taxonomy-guided scoring, not LLM-confirmed semantic judgment.",
+    "Historical absolute acquisition paths remain unchanged in retained run metadata.",
+    "Full candidate, counterfactual, replay, and focused-test outputs remain in the immutable external package.",
+    "Package-level controls are reported as PASS only when independently declared and executed; all other cases remain NOT_CONFIGURED.",
+    "No Booking case is selected by the active artifact policy."
+  ],
+  "policy_boundary": {
+    "accepted_unique_cases": 146,
+    "recorded_validation": {
+      "PASS": 144,
+      "FAIL": 0,
+      "INSUFFICIENT_EVIDENCE": 2
+    },
+    "case_included": false,
+    "active_manifest_change_authorized": false,
+    "status_change_authorized": false
+  },
+  "formal_contract_review": {
+    "status": "pending-separate-authorization-and-decision",
+    "decision": null,
+    "decision_timestamp": null,
+    "reviewer_identity": null,
+    "signature": null,
+    "required_next_action": "Independently review this inactive checkpoint, then obtain separate explicit authorization before recording an affirmative artifact-contract review decision."
+  }
+}

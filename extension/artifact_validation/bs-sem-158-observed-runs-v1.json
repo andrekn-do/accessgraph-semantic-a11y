@@ -1,0 +1,127 @@
+{
+  "schema_version": "versioned-observed-evidence-map-v2",
+  "version_label": "bs-sem-158-v1",
+  "status": "inactive",
+  "description": "Inactive digest-pinned bs-sem-158 clean and seeded runs prepared for a separately authorized formal contract-review decision.",
+  "accepted_current_policy_membership": 146,
+  "reviewed_sources": {
+    "booking_50_batch": {
+      "name": "accessgraph-booking-50-scaled-batch-ce5a0a10-v3",
+      "package_manifest_sha256": "0b3c6f13b75fad20d9121893520878d5b55d35cb7c632fd9f7c50a6d6076c33b",
+      "package_tree_sha256": "def5a8221a6060633e1c44c30688b117fb09f01c134e7037f3e387bce00c8160",
+      "batch_summary_sha256": "2cd79d7f415a116b503c1f6b6e3af6a0c0b84f41a3987bf606168c0a03e5380b",
+      "batch_spec_sha256": "4c9f1145718caddba076ed544f46564329e1b4fc7e4066dc34c7e12ed551bf48",
+      "technical_review_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS"
+    },
+    "case_package": {
+      "dossier_sha256": "6f8e5d15cf9c21d9f5e1b634156db88dc54a82926e9251845ead4f7b3a22be81",
+      "retained_external_evidence_tree_sha256": "3b4c3a39f5cb7e4b9f15fa34fac9b2de83ca662fce57ed3e9bc644db04856b1a",
+      "clean_recovery_summary_sha256": "c6003b72a0842ea68795526dbd42f120b6cb3b586a9d090c2b2889f09c6130dd",
+      "seeded_recovery_summary_sha256": "f923a8f5e31fab8c29a7fb0fd9a621b97cd28169daca7e910a24c49356000c9f",
+      "candidate_id": "cand_e10cdefb7d27",
+      "package_level_control_status": "NOT_CONFIGURED",
+      "configured_control_count": 0
+    }
+  },
+  "limitations": [
+    "All contracts remain review-pending; this checkpoint creates no formal approval.",
+    "Seeded evidence was consulted during scaled preparation and review; no clean-first provenance claim is made.",
+    "Candidate recovery is deterministic taxonomy-guided scoring, not LLM-confirmed semantic judgment.",
+    "Historical absolute acquisition paths remain unchanged in retained run metadata.",
+    "Full candidate, counterfactual, replay, and focused-test outputs remain in the immutable external package.",
+    "Package-level controls are reported as PASS only when independently declared and executed; all other cases remain NOT_CONFIGURED.",
+    "No Booking case is selected by the active artifact policy."
+  ],
+  "runs": [
+    {
+      "case_id": "bs-sem-158",
+      "application": "booking-scheduler",
+      "role": "clean",
+      "source_path": "extension/artifact_validation/review-evidence/bs-sem-158/observed-runs-v1/clean",
+      "runtime_path": "versioned-observed-runs/booking-33-v1/bs-sem-158/clean",
+      "file_count": 8,
+      "size_bytes": 149332,
+      "tree_sha256": "656b0ede76a8a18421ec039a580c3f07ea9231a25e6061f46f3d8869343a5793",
+      "original_complete_run": {
+        "external_path": "cases/bs-sem-158/evidence/clean",
+        "file_count": 28,
+        "size_bytes": 156136,
+        "tree_sha256": "e6719ff538213642d450910378aea57b8b333eaddd95766332ef0b52307b7812",
+        "run_metadata_sha256": "c2027083323c70fec80fdd9c4f6e447ef705cf69f48d0ce2f3c81af4888a98fd"
+      },
+      "capture_baseline": {
+        "commit": "ce5a0a10a221a57d6103241a1137f28445239f32",
+        "tree": "efd73a9830c46631ba7657664767d54032a94099"
+      },
+      "frozen_source": {
+        "root": "extension/apps/booking-scheduler",
+        "git_tree": "517a65aadffcd65ae9a2f4e2197d657a3368db5c",
+        "sha256": "c3162c2095bede551dfd79eb81496ebbf8f20f0dd892f9ac98ba9c73ddbbb541",
+        "lockfile_sha256": "8f06a3c291293d2162fa6a1b0a2c7474110958fb507bc0868ad9743b43333f06"
+      },
+      "profile": null,
+      "route": "/help",
+      "canonical_state": "",
+      "focused_state": "help-arrival-instructions-local-language",
+      "captured_state_ids": [
+        "state_0000"
+      ],
+      "acquisition": {
+        "schema_version": "1",
+        "generated_at_utc": "2026-11-29T11:28:14.208290+00:00",
+        "generator": "focused_scripted_state_normalizer",
+        "acquisition_method": "focused_scripted",
+        "source_script": "tests/test_booking_accessgraph_integration.py",
+        "semantic_judgments_included": false,
+        "state_count": 1,
+        "transition_count": 0
+      },
+      "transition": null
+    },
+    {
+      "case_id": "bs-sem-158",
+      "application": "booking-scheduler",
+      "role": "seeded",
+      "source_path": "extension/artifact_validation/review-evidence/bs-sem-158/observed-runs-v1/seeded",
+      "runtime_path": "versioned-observed-runs/booking-33-v1/bs-sem-158/seeded",
+      "file_count": 8,
+      "size_bytes": 149373,
+      "tree_sha256": "b0621d9997315c2c33bc11955f789dd3bf9f2c43a23184795002b436bdbf52ad",
+      "original_complete_run": {
+        "external_path": "cases/bs-sem-158/evidence/seeded",
+        "file_count": 28,
+        "size_bytes": 168675,
+        "tree_sha256": "e513bb3975aa133c257f8f1deb9cef9cb31e0bce81d7f3cc93c1c2c1a8071250",
+        "run_metadata_sha256": "d275e58304dbc3abdbd404fd5c69ff61d198f493a4386d6986507d0a857b25a8"
+      },
+      "capture_baseline": {
+        "commit": "ce5a0a10a221a57d6103241a1137f28445239f32",
+        "tree": "efd73a9830c46631ba7657664767d54032a94099"
+      },
+      "frozen_source": {
+        "root": "extension/apps/booking-scheduler",
+        "git_tree": "517a65aadffcd65ae9a2f4e2197d657a3368db5c",
+        "sha256": "c3162c2095bede551dfd79eb81496ebbf8f20f0dd892f9ac98ba9c73ddbbb541",
+        "lockfile_sha256": "8f06a3c291293d2162fa6a1b0a2c7474110958fb507bc0868ad9743b43333f06"
+      },
+      "profile": "booking-bs-sem-158",
+      "route": "/help",
+      "canonical_state": "",
+      "focused_state": "help-arrival-instructions-local-language",
+      "captured_state_ids": [
+        "state_0000"
+      ],
+      "acquisition": {
+        "schema_version": "1",
+        "generated_at_utc": "2026-11-29T11:28:15.376174+00:00",
+        "generator": "focused_scripted_state_normalizer",
+        "acquisition_method": "focused_scripted",
+        "source_script": "tests/test_booking_accessgraph_integration.py",
+        "semantic_judgments_included": false,
+        "state_count": 1,
+        "transition_count": 0
+      },
+      "transition": null
+    }
+  ]
+}

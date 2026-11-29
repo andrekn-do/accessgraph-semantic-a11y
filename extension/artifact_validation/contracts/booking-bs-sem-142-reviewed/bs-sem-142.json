@@ -1,0 +1,59 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "bs-sem-142",
+  "application": "booking-scheduler",
+  "profile": "booking-bs-sem-142",
+  "effects": [
+    {
+      "seed_id": "bs-sem-142",
+      "subject_id": "booking.progress.navigation",
+      "property": "accessibleName",
+      "value": "Help & policies"
+    }
+  ],
+  "mutation_targets": [
+    "booking-progress"
+  ],
+  "states": [
+    {
+      "label": "schedule",
+      "clean_state": "state_0000",
+      "seeded_state": "state_0000",
+      "expected_route": "/schedule",
+      "expected_canonical_state": "BS-S002",
+      "dom_differences": [
+        {
+          "path": "testid:booking-progress",
+          "kind": "attribute",
+          "field": "aria-label",
+          "clean": "Booking progress",
+          "seeded": "Help & policies"
+        }
+      ],
+      "ax_replacements": [
+        {
+          "clean": "    - navigation \"Booking progress\":",
+          "seeded": "    - navigation \"Help & policies\":"
+        }
+      ]
+    }
+  ],
+  "transition": null,
+  "draft_review": {
+    "status": "review-pending",
+    "derived_from": {
+      "authoritative_profile": "booking-bs-sem-142",
+      "clean_run": "bs-sem-142/clean",
+      "clean_state": "state_0000"
+    },
+    "seeded_artifact_consulted": false,
+    "ax_review_required": true,
+    "unsupported_effects": [],
+    "expected_changes_derived_before_seeded_comparison": true,
+    "unresolved_expectations": [],
+    "manual_decisions": [
+      "The exact aria-label replacement follows the approved generic effect on the existing Booking progress navigation; workflow steps, current-step state, links, and behavior remain invariants.",
+      "The AX replacement records only the computed navigation-name consequence expected from that aria-label effect."
+    ]
+  }
+}

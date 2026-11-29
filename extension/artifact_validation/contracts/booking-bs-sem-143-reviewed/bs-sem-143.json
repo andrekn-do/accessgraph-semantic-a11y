@@ -1,0 +1,67 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "bs-sem-143",
+  "application": "booking-scheduler",
+  "profile": "booking-bs-sem-143",
+  "effects": [
+    {
+      "seed_id": "bs-sem-143",
+      "subject_id": "booking.services.region",
+      "property": "accessibleName",
+      "value": "Current booking summary"
+    }
+  ],
+  "mutation_targets": [
+    "service-selection-region"
+  ],
+  "states": [
+    {
+      "label": "services",
+      "clean_state": "state_0000",
+      "seeded_state": "state_0000",
+      "expected_route": "/services",
+      "expected_canonical_state": "BS-S001",
+      "dom_differences": [
+        {
+          "path": "testid:service-selection-region",
+          "kind": "attribute",
+          "field": "aria-labelledby",
+          "clean": "service-selection-heading",
+          "seeded": null
+        },
+        {
+          "path": "testid:service-selection-region",
+          "kind": "attribute",
+          "field": "aria-label",
+          "clean": null,
+          "seeded": "Current booking summary"
+        }
+      ],
+      "ax_replacements": [
+        {
+          "clean": "  - region \"Choose a service\":",
+          "seeded": "  - region \"Current booking summary\":"
+        }
+      ]
+    }
+  ],
+  "transition": null,
+  "draft_review": {
+    "status": "review-pending",
+    "derived_from": {
+      "authoritative_profile": "booking-bs-sem-143",
+      "clean_run": "bs-sem-143/clean",
+      "clean_state": "state_0000"
+    },
+    "seeded_artifact_consulted": true,
+    "ax_review_required": true,
+    "unsupported_effects": [],
+    "expected_changes_derived_before_seeded_comparison": false,
+    "unresolved_expectations": [],
+    "manual_decisions": [
+      "The coordinated removal of aria-labelledby and addition of aria-label is one approved accessible-name effect on the same service-selection region; the visible heading, provider context, service controls, continuation behavior, and genuine summary remain invariants.",
+      "The AX replacement records only the computed region-name consequence expected from that accessible-name effect.",
+      "The seeded capture was consulted to verify the exact neutral candidate and AX serialization; this draft therefore remains review-pending and does not claim clean-first provenance or independent approval."
+    ]
+  }
+}

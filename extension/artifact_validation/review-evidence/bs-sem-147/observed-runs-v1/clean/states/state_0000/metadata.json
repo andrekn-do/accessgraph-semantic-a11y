@@ -1,0 +1,115 @@
+{
+  "state_id": "state_0000",
+  "url": "http://127.0.0.1:63528/details",
+  "depth": 0,
+  "parent_state": null,
+  "action_from_parent": null,
+  "route": "/details",
+  "title": "Booking details | Booking Scheduler Benchmark",
+  "html_hash": "5ae0f78442db114506292765b48d666b4174e4501bcaa9b4f4f873f1f79048da",
+  "dom_identity_hash": "1bb77c4fecb345b08701863ad0d9c6f671263b935eb701d9b815e88cf3d864d6",
+  "html": "dom.html",
+  "screenshot": "screenshot.png",
+  "screenshot_mode": "full_page",
+  "aria_snapshot": {
+    "status": "ok",
+    "path": "aria_snapshot.json"
+  },
+  "accessibility_context": "accessibility_context.json",
+  "screenshot_tiles": [],
+  "coordinate_space": {
+    "schema_version": "coordinate_space_v1",
+    "bounding_boxes": {
+      "units": "css_pixels",
+      "origin": "viewport",
+      "source": "Element.getBoundingClientRect",
+      "captured_with": "accessibility_context"
+    },
+    "screenshot": {
+      "units": "image_pixels",
+      "mode": "full_page",
+      "image": {
+        "status": "ok",
+        "width": 1280,
+        "height": 1032,
+        "mode": "RGB"
+      }
+    },
+    "screenshot_capture": {
+      "viewport": {
+        "width": 1280,
+        "height": 800,
+        "client_width": 1280,
+        "client_height": 800
+      },
+      "device_pixel_ratio": 1,
+      "scroll_offset": {
+        "x": 0,
+        "y": 21
+      },
+      "document": {
+        "scroll_width": 1280,
+        "scroll_height": 1032
+      },
+      "captured_at_utc": "2026-11-29T11:26:59.900298Z",
+      "status": "ok"
+    },
+    "evidence_capture": {
+      "viewport": {
+        "width": 1280,
+        "height": 800,
+        "client_width": 1280,
+        "client_height": 800
+      },
+      "device_pixel_ratio": 1,
+      "scroll_offset": {
+        "x": 0,
+        "y": 0
+      },
+      "document": {
+        "scroll_width": 1280,
+        "scroll_height": 1032
+      },
+      "captured_at_utc": "2026-11-29T11:27:00.628797Z",
+      "status": "ok"
+    },
+    "capture_order": [
+      "dom_snapshot",
+      "screenshot_coordinate_metrics",
+      "primary_screenshot",
+      "tile_screenshots",
+      "aria_snapshot",
+      "accessibility_context",
+      "evidence_coordinate_metrics"
+    ],
+    "transform_note": "Bounding boxes use viewport-relative CSS pixels. Full-page screenshot coordinates require scroll-offset and image-scale handling; viewport screenshots require image-to-viewport scaling.",
+    "warnings": []
+  },
+  "focused_acquisition": {
+    "schema_version": "1",
+    "method": "focused_scripted",
+    "app_name": "booking-scheduler",
+    "benchmark_name": "booking-bs-sem-147-clean",
+    "benchmark_state_id": "BS-S003",
+    "focused_state_name": "details-document-title",
+    "action_path": [
+      "select Consultation",
+      "select June 16 2026",
+      "select 09:00",
+      "continue to details"
+    ],
+    "active_test_id": null,
+    "key_validated_selectors": [
+      "title[data-testid=\"document-title\"]",
+      "[data-testid=\"route-details\"]",
+      "[data-testid=\"booking-progress\"]",
+      "[data-testid=\"details-form\"]",
+      "[data-testid=\"details-full-name\"]",
+      "[data-testid=\"details-email\"]",
+      "[data-testid=\"details-phone\"]",
+      "[data-testid=\"details-submit\"]",
+      "[data-testid=\"booking-summary\"]"
+    ],
+    "source_script": "tests/test_booking_accessgraph_integration.py"
+  }
+}

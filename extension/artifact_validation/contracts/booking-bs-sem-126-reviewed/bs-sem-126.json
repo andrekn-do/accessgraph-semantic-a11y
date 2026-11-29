@@ -1,0 +1,64 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "bs-sem-126",
+  "application": "booking-scheduler",
+  "profile": "booking-bs-sem-126",
+  "effects": [
+    {
+      "seed_id": "bs-sem-126",
+      "subject_id": "booking.services.continueButton",
+      "property": "text",
+      "value": "Continue to details"
+    }
+  ],
+  "mutation_targets": [
+    "continue-to-schedule"
+  ],
+  "states": [
+    {
+      "label": "services-consultation-selected",
+      "clean_state": "state_0000",
+      "seeded_state": "state_0000",
+      "expected_route": "/services",
+      "expected_canonical_state": "BS-S001",
+      "dom_differences": [
+        {
+          "path": "testid:continue-to-schedule>#text[0]",
+          "kind": "text",
+          "field": "value",
+          "clean": "Continue to schedule",
+          "seeded": "Continue to details"
+        }
+      ],
+      "ax_replacements": [
+        {
+          "clean": "    - button \"Continue to schedule\"",
+          "seeded": "    - button \"Continue to details\""
+        }
+      ]
+    }
+  ],
+  "transition": null,
+  "draft_review": {
+    "status": "review-pending",
+    "preparation_method": "observed-clean-seeded-exact-draft-v1",
+    "derived_from": {
+      "authoritative_profile": "booking-bs-sem-126",
+      "clean_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-50-preparation-ce5a0a10-v1\\work\\test_bs_sem_126_services_conti0\\clean",
+      "seeded_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-50-preparation-ce5a0a10-v1\\work\\test_bs_sem_126_services_conti0\\seeded",
+      "source_state": "state_0000"
+    },
+    "seeded_artifact_consulted": true,
+    "clean_first_provenance_claimed": false,
+    "formal_approval_created": false,
+    "unsupported_effects": [],
+    "unresolved_expectations": [],
+    "manual_decisions": [
+      "The draft binds exact observed DOM and accessibility differences to the authoritative mutation metadata.",
+      "Seeded evidence was consulted during scaled preparation; no clean-first or formal-approval claim is made."
+    ],
+    "preparation_validation": {
+      "status": "PASS"
+    }
+  }
+}

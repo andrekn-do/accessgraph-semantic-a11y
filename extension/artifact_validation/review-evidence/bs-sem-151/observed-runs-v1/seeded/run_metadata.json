@@ -1,0 +1,25 @@
+{
+  "schema_version": "1",
+  "generated_at_utc": "2026-11-29T11:27:45.728818+00:00",
+  "run_id": "seeded",
+  "run_dir": "D:\\agbs50-work-v3\\remaining\\test_bs_sem_151_contact_email_0\\seeded",
+  "generator": "focused_scripted_state_normalizer",
+  "acquisition_method": "focused_scripted",
+  "app_name": "booking-scheduler",
+  "benchmark_name": "booking-bs-sem-151-seeded",
+  "source_script": "tests/test_booking_accessgraph_integration.py",
+  "source_assertion_run_dir": null,
+  "ordinary_crawler_policy_changed": false,
+  "semantic_judgments_included": false,
+  "state_count": 1,
+  "transition_count": 0,
+  "states": [
+    {
+      "state_id": "state_0000",
+      "benchmark_state_id": "BS-S003",
+      "focused_state_name": "details-email-autocomplete",
+      "route": "/details",
+      "parent_state_id": null
+    }
+  ]
+}
