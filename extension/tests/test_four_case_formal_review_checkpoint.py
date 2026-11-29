@@ -161,7 +161,8 @@ CHECKPOINT_COMMIT = "63ad8c6d922f1dd4fc436e9f728c2cb579f4cf85"
 CHECKPOINT_TREE = "6232d5e325c493193f9ed687017a93b6b63d9842"
 PLAN_SHA = "4a8adb878e3a536b5178bceea9dcde954077f009b1829ff32fd09ba389fba5ac"
 STATUS_SHA = "7d0c995fcfa49ed731dc3218a738af52a9aa6f44b1c4ca1c0168ee2379beda38"
-GRAPH_SHA = "b71d401b99bce986b40c88b7667aafa29943deb8889e53cefabeb75bdfac4183"
+HISTORICAL_GRAPH_SHA = "b71d401b99bce986b40c88b7667aafa29943deb8889e53cefabeb75bdfac4183"
+CURRENT_GRAPH_SHA = "5b463965f4ae81ce2a152ee682839e83b312fc9e80336b0e56f2342a7ef259a1"
 ACTIVATION_RESULTS = PACKAGE / "four-case-artifact-policy-activation-results.json"
 ACTIVATION_RESULTS_SHA = (
   "9c3d50a5554a6abdbc6450285ceaf6d75a9828eb1bfdbafe882c63e2e64f6a95")
@@ -336,7 +337,8 @@ def test_active_policy_selects_all_four_cases_without_rewriting_history() -> Non
   plan_path = PACKAGE / "current-policy-validation-plan.json"
   status_path = PACKAGE / "implemented-current-policy-status.json"
   graph_path = PACKAGE / "graph-validation-requirements.json"
-  assert (_sha(plan_path), _sha(status_path), _sha(graph_path)) == (PLAN_SHA, STATUS_SHA, GRAPH_SHA)
+  assert (_sha(plan_path), _sha(status_path), _sha(graph_path)) == (
+    PLAN_SHA, STATUS_SHA, CURRENT_GRAPH_SHA)
   plan, status = _json(plan_path), _json(status_path)
   accepted = [case["case_id"] for case in current_policy_validation.build_combined_manifest(plan)["cases"]]
   selected = {f"{item['reviewed']}-proposal-manifest.json" for item in CASES.values()}
@@ -403,7 +405,7 @@ def test_post_activation_result_binds_committed_run_and_preserves_history() -> N
 
   policy = result["active_policy_binding"]
   assert policy["current_policy_plan"]["sha256"] == PLAN_SHA
-  assert policy["graph_validation_requirements"]["sha256"] == GRAPH_SHA
+  assert policy["graph_validation_requirements"]["sha256"] == HISTORICAL_GRAPH_SHA
   assert policy["active_manifest_count"] == len(policy["active_manifests"]) == 17
   assert policy["active_reference_id_count"] == (
     policy["unique_reference_id_count"]) == 46

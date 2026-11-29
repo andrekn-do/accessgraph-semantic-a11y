@@ -12,7 +12,11 @@ from extension.tools.current_policy_validation import (
   CURRENT_POLICY_APPLICATIONS,
   build_combined_manifest,
 )
-from extension.tools.validate_artifact_contracts import ManifestIntegrityError
+from extension.tools.validate_artifact_contracts import (
+  ManifestIntegrityError,
+  _load_manifest_entries,
+  load_graph_validation_requirements,
+)
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -39,6 +43,9 @@ V2_PROPOSAL = (
   / "tm-sem-015-graph-v2-contract-revision-proposal.json")
 V2_REVIEW = PACKAGE / "tm-sem-015-graph-v2-artifact-contract-review.json"
 RUNS = PACKAGE / "review-evidence" / CASE_ID / "observed-runs-v1"
+TASK_MANAGER_INDEX = (
+  PACKAGE / "review-evidence" / "task-manager-17-formal-review"
+  / "checkpoint-index.json")
 
 V2_CONTRACT_SHA256 = (
   "f85a0800eda62ba6a532b708a18101d03ac87f86924208b090d0a0595236baa7")
@@ -167,6 +174,16 @@ def test_v2_is_isolated_and_dual_version_selection_is_rejected() -> None:
     "task-manager-tm-sem-015-graph-v2-reviewed/tm-sem-015.json")
   assert "task-manager-tm-sem-015-reviewed" not in (
     manifest["cases"][0]["contract"])
+  assert CURRENT_POLICY_APPLICATIONS == frozenset({
+    "course-portal", "finance-portal", "task-manager",
+  })
+  v2_plan = {
+    "schema_version": "artifact-current-policy-validation-plan-v1",
+    "active_manifests": [REVIEWED_MANIFEST.name],
+  }
+  assert [
+    item["case_id"] for item in build_combined_manifest(v2_plan)["cases"]
+  ] == [CASE_ID]
   dual_plan = {
     "schema_version": "artifact-current-policy-validation-plan-v1",
     "active_manifests": [
@@ -178,7 +195,50 @@ def test_v2_is_isolated_and_dual_version_selection_is_rejected() -> None:
     ManifestIntegrityError, match="duplicate active case across manifests: tm-sem-015"
   ):
     build_combined_manifest(dual_plan)
-  assert "task-manager" not in CURRENT_POLICY_APPLICATIONS
+
+
+def test_v2_matches_the_registered_task_manager_graph_requirement() -> None:
+  requirements = load_graph_validation_requirements()
+  requirement = requirements[CASE_ID]
+  assert requirement["application"] == "task-manager"
+  assert requirement["destination_relation"] == "equivalent"
+  assert requirement["strategy"] == "paired_transition_invariants"
+  assert requirement["source"] == {
+    "clean_state": "state_0000",
+    "seeded_state": "state_0000",
+    "route": "/tasks/completed",
+    "canonical_state": "TM-S11",
+  }
+  assert requirement["clean_destination"]["trigger"]["accessible_name"] == "Delete"
+  assert requirement["seeded_destination"]["trigger"]["accessible_name"] == "Save changes"
+  assert requirement["clean_destination"]["canonical_state"] == "TM-S13"
+  assert requirement["seeded_destination"]["canonical_state"] == "TM-S13"
+  entries = _load_manifest_entries(REVIEWED_MANIFEST, {CASE_ID}, requirements)
+  assert [entry["case_id"] for entry in entries] == [CASE_ID]
+
+
+def test_future_146_case_selection_uses_only_graph_v2_for_tm_sem_015() -> None:
+  plan = _json(PACKAGE / "current-policy-validation-plan.json")
+  index = _json(TASK_MANAGER_INDEX)
+  task_manifests = [
+    Path(item["manifest"]["path"]).name
+    for case_id, item in index["cases"].items()
+    if case_id != CASE_ID
+  ]
+  future_plan = {
+    "schema_version": "artifact-current-policy-validation-plan-v1",
+    "active_manifests": [
+      *plan["active_manifests"], *task_manifests, REVIEWED_MANIFEST.name,
+    ],
+  }
+  combined = build_combined_manifest(future_plan)
+  entries = {item["case_id"]: item for item in combined["cases"]}
+  assert len(entries) == len(combined["cases"]) == 146
+  assert entries[CASE_ID]["contract"].endswith(
+    "task-manager-tm-sem-015-graph-v2-reviewed/tm-sem-015.json")
+  assert all(
+    "task-manager-tm-sem-015-reviewed" not in item["contract"]
+    for item in combined["cases"])
 
 
 def test_v2_approval_does_not_activate_current_policy() -> None:

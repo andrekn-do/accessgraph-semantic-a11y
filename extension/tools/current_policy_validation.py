@@ -31,7 +31,9 @@ from extension.tools.validate_artifact_contracts import (
 
 REPOSITORY_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_PLAN = ARTIFACT_VALIDATION_ROOT / "current-policy-validation-plan.json"
-CURRENT_POLICY_APPLICATIONS = frozenset({"course-portal", "finance-portal"})
+CURRENT_POLICY_APPLICATIONS = frozenset({
+  "course-portal", "finance-portal", "task-manager",
+})
 
 
 def _read_json(path: Path) -> dict[str, Any]:

@@ -481,11 +481,19 @@ def test_task_manager_extends_tracker_without_changing_current_policy_cohort() -
     tracker,
     applications=frozenset({"course-portal", "finance-portal"}),
   )
+  implemented_task_manager = batch.load_expected_case_ids(
+    tracker, applications=frozenset({"task-manager"}))
 
   assert len(batch.load_expected_case_ids(tracker)) == 146
   assert len(implemented_course_finance) == 129
+  assert len(implemented_task_manager) == 17
+  assert all(case_id.startswith("tm-sem-") for case_id in implemented_task_manager)
+  assert current_policy.CURRENT_POLICY_APPLICATIONS == frozenset({
+    "course-portal", "finance-portal", "task-manager",
+  })
   assert len(accepted) == 129
   assert accepted == implemented_course_finance
+  assert accepted.isdisjoint(implemented_task_manager)
 
 
 def test_direct_draft_accepts_relative_clean_run_and_uses_clean_dom(
@@ -1753,18 +1761,33 @@ def test_current_policy_materializes_only_authorized_transformed_references(
 def test_graph_requirements_cover_the_authoritative_inventory() -> None:
   requirements = batch.load_graph_validation_requirements()
 
-  assert len(requirements) == 27
+  assert len(requirements) == 28
   assert sum(item["application"] == "course-portal" for item in requirements.values()) == 14
   assert sum(item["application"] == "finance-portal" for item in requirements.values()) == 13
+  assert sum(item["application"] == "task-manager" for item in requirements.values()) == 1
   assert sum(item["strategy"] == "independent_clean_reference"
              for item in requirements.values()) == 10
   assert sum(item["strategy"] == "paired_transition_invariants"
-             for item in requirements.values()) == 12
+             for item in requirements.values()) == 13
   assert sum(item["strategy"] == "transformed_clean_reference"
              for item in requirements.values()) == 4
   assert sum(item["strategy"] == "review_required"
              for item in requirements.values()) == 1
-  assert {item["destination_relation"] for item in requirements.values()} == {"different"}
+  assert {item["destination_relation"] for item in requirements.values()} == {
+    "different", "equivalent",
+  }
+  task_manager = requirements["tm-sem-015"]
+  assert task_manager["strategy"] == "paired_transition_invariants"
+  assert task_manager["source"] == {
+    "clean_state": "state_0000",
+    "seeded_state": "state_0000",
+    "route": "/tasks/completed",
+    "canonical_state": "TM-S11",
+  }
+  assert task_manager["clean_destination"]["trigger"]["accessible_name"] == "Delete"
+  assert task_manager["seeded_destination"]["trigger"]["accessible_name"] == "Save changes"
+  assert task_manager["clean_destination"]["canonical_state"] == "TM-S13"
+  assert task_manager["seeded_destination"]["canonical_state"] == "TM-S13"
 
 
 def test_graph_requirements_cannot_omit_an_authoritative_case(tmp_path: Path) -> None:
@@ -1798,7 +1821,13 @@ def test_tracker_cohort_rejects_foreign_implemented_application(tmp_path: Path) 
     batch.load_expected_case_ids(changed)
 
 
-def test_tracker_cohort_rejects_contradictory_application_prefix(tmp_path: Path) -> None:
+@pytest.mark.parametrize(("case_id", "application"), [
+  ("fp-sem-999", "course-portal"),
+  ("cp-sem-999", "task-manager"),
+])
+def test_tracker_cohort_rejects_contradictory_application_prefix(
+  tmp_path: Path, case_id: str, application: str,
+) -> None:
   tracker = REPOSITORY_ROOT / "extension" / "benchmarks" / "case-tracker-extension.csv"
   with tracker.open(encoding="utf-8-sig", newline="") as handle:
     reader = csv.DictReader(handle)
@@ -1806,7 +1835,7 @@ def test_tracker_cohort_rejects_contradictory_application_prefix(tmp_path: Path)
     fieldnames = reader.fieldnames
   assert fieldnames is not None
   contradictory = dict(rows[0])
-  contradictory.update({"case_id": "fp-sem-999", "app": "course-portal", "status": "implemented"})
+  contradictory.update({"case_id": case_id, "app": application, "status": "implemented"})
   changed = tmp_path / "tracker.csv"
   with changed.open("w", encoding="utf-8", newline="") as handle:
     writer = csv.DictWriter(handle, fieldnames=fieldnames)

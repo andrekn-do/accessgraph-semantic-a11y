@@ -343,8 +343,8 @@ def test_post_activation_result_binds_actual_run_and_preserves_boundaries() -> N
   policy = result["active_policy_binding"]
   assert policy["current_policy_plan"]["sha256"] == (
     "dfd23c3ec6614fec9220dcfbe888122ccca1ca8f6d6ab3c4d1959a99977742f3")
-  assert policy["graph_validation_requirements"]["sha256"] == _sha256(
-    PACKAGE / "graph-validation-requirements.json")
+  assert policy["graph_validation_requirements"]["sha256"] == (
+    "b71d401b99bce986b40c88b7667aafa29943deb8889e53cefabeb75bdfac4183")
   assert policy["active_manifests"] == [
     "approved-manifest.json",
     "pilot-manifest-v2.json",

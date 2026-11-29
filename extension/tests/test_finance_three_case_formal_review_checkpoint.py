@@ -344,8 +344,8 @@ def test_post_activation_result_binds_committed_run_and_preserves_history() -> N
   policy = result["active_policy_binding"]
   assert policy["current_policy_plan"]["sha256"] == (
     "019d1592170a398216d09b1ad3823e93f5db213b5515dea2e5011925805d3977")
-  assert policy["graph_validation_requirements"]["sha256"] == _sha(
-    PACKAGE / "graph-validation-requirements.json")
+  assert policy["graph_validation_requirements"]["sha256"] == (
+    "b71d401b99bce986b40c88b7667aafa29943deb8889e53cefabeb75bdfac4183")
   assert policy["active_manifests"] == [
     "approved-manifest.json",
     "pilot-manifest-v2.json",

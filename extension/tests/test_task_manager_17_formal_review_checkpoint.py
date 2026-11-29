@@ -46,7 +46,7 @@ ACTIVE_IDENTITIES = {
   "implemented-current-policy-status.json": (
     "7d0c995fcfa49ed731dc3218a738af52a9aa6f44b1c4ca1c0168ee2379beda38"),
   "graph-validation-requirements.json": (
-    "b71d401b99bce986b40c88b7667aafa29943deb8889e53cefabeb75bdfac4183"),
+    "5b463965f4ae81ce2a152ee682839e83b312fc9e80336b0e56f2342a7ef259a1"),
 }
 HISTORICAL_README_SHA256 = (
   "063202b89b5cf3bb14dfcea4d12cc90a9331c9f823c90bbcec264ac19a590480")

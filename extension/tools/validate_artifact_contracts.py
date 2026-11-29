@@ -142,6 +142,7 @@ def load_graph_validation_requirements(
   patterns = {
     "course-portal": re.compile(r"^cp-sem-[0-9]{3}$"),
     "finance-portal": re.compile(r"^fp-sem-[0-9]{3}$"),
+    "task-manager": re.compile(r"^tm-sem-[0-9]{3}$"),
   }
   strategies = {
     "paired_transition_invariants", "independent_clean_reference",
