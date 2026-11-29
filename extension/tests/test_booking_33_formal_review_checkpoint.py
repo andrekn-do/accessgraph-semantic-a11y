@@ -21,6 +21,10 @@ CONFIGURED_CONTROLS = ['bs-sem-113', 'bs-sem-137', 'bs-sem-151', 'bs-sem-152']
 PACKAGE_MANIFEST_SHA256 = "0b3c6f13b75fad20d9121893520878d5b55d35cb7c632fd9f7c50a6d6076c33b"
 PACKAGE_TREE_SHA256 = "def5a8221a6060633e1c44c30688b117fb09f01c134e7037f3e387bce00c8160"
 SOURCE_DIGEST = "c3162c2095bede551dfd79eb81496ebbf8f20f0dd892f9ac98ba9c73ddbbb541"
+HISTORICAL_README_SHA256 = "dbe372ec5eb5c1137888edff9a9ae91d5c404890e095934be10e5c4cbda24640"
+APPROVED_CASES = [case_id for case_id in EXPECTED_CASES if case_id != "bs-sem-125"]
+APPROVAL_COMPLETED_ON = "2026-11-29"
+SEMANTIC_JUSTIFICATIONS = {'bs-sem-112': 'The June 16 09:00 appointment slot is incorrectly named 13:00 while its time, booking data, and behavior remain the 09:00 slot.', 'bs-sem-113': 'The June 18 appointment slot incorrectly announces June 16 while the selected date and underlying slot remain June 18.', 'bs-sem-114': 'The Change service link is incorrectly named Change appointment while its href and activation continue to open Services.', 'bs-sem-117': 'The selected 09:00 appointment exposes aria-pressed=false despite retaining its selected visual and behavioral state.', 'bs-sem-120': 'The Cancellation policy link retains its visible policy label while its destination changes to the rescheduling section.', 'bs-sem-121': 'The Change service control falsely claims that it also cancels the booking while retaining its service-change behavior.', 'bs-sem-122': 'The Directions link is incorrectly named Contact clinic while retaining its directions destination and a genuine contact sibling.', 'bs-sem-123': 'The Continue to review control falsely claims immediate confirmation while the paired transition still reaches the unconfirmed Review state.', 'bs-sem-126': 'The Continue to schedule control is incorrectly named Continue to details while its transition still opens Schedule.', 'bs-sem-127': 'The Continue to details control is incorrectly named Confirm booking while its transition still opens unconfirmed Details.', 'bs-sem-131': 'The service-selection heading is changed from Select service to Enter customer details while the service-selection region remains unchanged.', 'bs-sem-132': 'The selected June 16 time-slot heading incorrectly announces June 18 while the selected date and booking summary remain June 16.', 'bs-sem-135': 'The unselected 13:00 slot incorrectly exposes aria-pressed=true while retaining its unselected styling and behavior.', 'bs-sem-136': 'The visibly current Schedule progress item incorrectly exposes aria-current=false while all other current-step evidence remains unchanged.', 'bs-sem-137': 'The unavailable Confirmation step incorrectly receives aria-current=step while Review remains the genuine current step.', 'bs-sem-141': 'The general navigation landmark is incorrectly named Booking progress while the genuine Booking progress landmark remains present.', 'bs-sem-142': 'The Booking progress landmark is incorrectly named Help and policies while its progress structure remains unchanged.', 'bs-sem-143': 'The service-selection region is incorrectly named Current booking summary while the genuine booking summary remains present.', 'bs-sem-144': 'The current booking summary is incorrectly named Customer details while the genuine customer-details region remains present.', 'bs-sem-145': 'The clinic and location region is incorrectly named Customer contact details while retaining clinic and location content.', 'bs-sem-147': 'The Booking details page is incorrectly titled Help and policies while its route, heading, form, and behavior remain Booking details.', 'bs-sem-148': 'The Review appointment page is incorrectly titled Booking confirmed while the page still states that no appointment is confirmed.', 'bs-sem-149': 'The completed confirmation page is incorrectly titled Confirm booking while its confirmed state and booking reference remain unchanged.', 'bs-sem-150': 'The Help and policies page is incorrectly titled Schedule appointment while its route and help content remain unchanged.', 'bs-sem-151': 'The Email field changes autocomplete from email to username while retaining its email label, type, value handling, and submission behavior.', 'bs-sem-152': 'The Phone field changes autocomplete from tel to fax tel while retaining its phone label, type, value handling, and submission behavior.', 'bs-sem-153': 'The Full name field changes autocomplete from name to organization-title while retaining its full-name purpose and behavior.', 'bs-sem-154': 'The Full name field changes autocomplete from name to given-name while still collecting and validating a complete name.', 'bs-sem-155': 'An English cancellation-policy paragraph is incorrectly marked lang=fr while its text and context remain English.', 'bs-sem-156': 'An English booking-confirmation message is incorrectly marked lang=es while its text and context remain English.', 'bs-sem-157': 'An English preparation-guidance paragraph is incorrectly marked lang=de while its text and context remain English.', 'bs-sem-158': 'An English arrival-guidance paragraph is incorrectly marked lang=it while its text and context remain English.'}
 GRAPH_CASES = ["bs-sem-123", "bs-sem-125"]
 GRAPH_EXPECTATIONS = {
   "bs-sem-123": {
@@ -84,7 +88,7 @@ def test_checkpoint_membership_package_and_boundaries() -> None:
     "llm_judgment_performed": False,
     "source_or_validator_modified": False,
   }
-  assert _sha(README_PATH) == index["readme_sha256"]
+  assert index["readme_sha256"] == HISTORICAL_README_SHA256
 
 
 @pytest.mark.parametrize("case_id", EXPECTED_CASES)
@@ -229,8 +233,9 @@ def test_active_policy_excludes_all_booking_checkpoint_cases() -> None:
   assert status["status_counts"] == {
     "PASS": 144, "FAIL": 0, "INSUFFICIENT_EVIDENCE": 2, "UNCONTRACTED": 0,
   }
-  for case_id in EXPECTED_CASES:
-    assert not (PACKAGE / f"booking-{case_id}-review.json").exists()
+  for case_id in APPROVED_CASES:
+    assert (PACKAGE / f"booking-{case_id}-review.json").is_file()
+  assert not (PACKAGE / "booking-bs-sem-125-review.json").exists()
 
 
 def test_readme_is_accurate_and_contains_no_control_bytes() -> None:
@@ -241,4 +246,93 @@ def test_readme_is_accurate_and_contains_no_control_bytes() -> None:
   assert "bs-sem-123" in content and "bs-sem-125" in content
   assert "no clean-first" in content
   unexpected = {byte for byte in README_PATH.read_bytes() if byte < 32 and byte not in {9, 10, 13}}
+  assert unexpected == set()
+
+
+@pytest.mark.parametrize("case_id", APPROVED_CASES)
+def test_authoritative_booking_reviews_bind_case_identity_and_limitations(
+  case_id: str,
+) -> None:
+  item = _index()["cases"][case_id]
+  proposal = _json(ROOT / item["proposal"]["path"])
+  review = _json(PACKAGE / f"booking-{case_id}-review.json")
+  findings = " ".join(review["findings"])
+
+  assert review["schema_version"] == "artifact-contract-review-v1"
+  assert review["cohort"] == f"booking-{case_id}-reviewed"
+  assert review["verdict"] == "PASS"
+  assert review["source_review_verdict"] == "PASS_WITH_DOCUMENTED_LIMITATIONS"
+  assert review["review_completed_on"] == APPROVAL_COMPLETED_ON
+  assert review["reviewed_contracts"] == [{
+    "case_id": case_id,
+    "sha256": item["contract"]["sha256"],
+  }]
+  assert review["semantic_justification"] == SEMANTIC_JUSTIFICATIONS[case_id]
+  assert SEMANTIC_JUSTIFICATIONS[case_id] in findings
+  assert review["clean_first_provenance"] == item["proposal"]["path"].removeprefix(
+    "extension/artifact_validation/")
+  assert review["source_binding"]["candidate_id"] == item["candidate_id"]
+  assert review["source_binding"]["application_tree"] == (
+    proposal["frozen_application_source"]["git_tree"])
+  assert review["source_binding"]["application_sha256"] == SOURCE_DIGEST
+  evidence = review["evidence_binding"]
+  assert evidence["proposal_sha256"] == item["proposal"]["sha256"]
+  assert evidence["mapping_sha256"] == item["mapping"]["sha256"]
+  assert evidence["case_dossier_sha256"] == item["external_dossier_sha256"]
+  assert evidence["clean_retained_tree_sha256"] == (
+    item["retained_runs"]["clean"]["tree_sha256"])
+  assert evidence["seeded_retained_tree_sha256"] == (
+    item["retained_runs"]["seeded"]["tree_sha256"])
+  assert evidence["clean_recovery"] == "0/1"
+  assert evidence["seeded_recovery"] == "1/1"
+  expected_control = "PASS" if case_id in CONFIGURED_CONTROLS else "NOT_CONFIGURED"
+  assert evidence["package_level_control_status"] == expected_control
+  assert evidence["seeded_artifact_consulted"] is True
+  assert evidence["clean_first_provenance_claimed"] is False
+  assert evidence["llm_judgment_performed"] is False
+  assert review["approval_boundary"] == {
+    "active_policy_selected": False,
+    "activation_authorized": False,
+    "accepted_current_policy_membership": 146,
+    "blocked_case_bs_sem_125_approved": False,
+  }
+  assert "reviewer_identity" not in review
+  assert "signature" not in review
+
+
+def test_exact_booking_approval_inventory_and_pending_bs_sem_125() -> None:
+  expected = {f"booking-{case_id}-review.json" for case_id in APPROVED_CASES}
+  actual = {path.name for path in PACKAGE.glob("booking-bs-sem-*-review.json")}
+  assert actual == expected
+  assert len(actual) == 32
+  assert not (PACKAGE / "booking-bs-sem-125-review.json").exists()
+  assert _json(
+    ROOT / _index()["cases"]["bs-sem-125"]["proposal"]["path"]
+  )["record_status"] == "pending-formal-decision"
+
+
+def test_bs_sem_123_approval_preserves_graph_binding() -> None:
+  review = _json(PACKAGE / "booking-bs-sem-123-review.json")
+  findings = " ".join(review["findings"])
+  for fragment in (
+    "state_0000 to state_0001", "details-submit", "/review", "BS-S004",
+    "destination isolation PASS",
+  ):
+    assert fragment in findings
+
+
+def test_readme_records_32_approvals_and_pending_graph_revision() -> None:
+  content = README_PATH.read_text(encoding="utf-8")
+  normalized = " ".join(content.split())
+  assert "Thirty-two independently traceable" in normalized
+  assert "`bs-sem-125` is not approved" in normalized
+  assert "graph-v2 review-pending" in normalized
+  assert "active 146-case" in normalized
+  assert "other 28 approved cases remain truthfully `NOT_CONFIGURED`" in normalized
+  assert "no clean-first acquisition claim is made" in normalized
+  assert "not LLM-confirmed judgment" in normalized
+  unexpected = {
+    byte for byte in README_PATH.read_bytes()
+    if byte < 32 and byte not in {9, 10, 13}
+  }
   assert unexpected == set()

@@ -1,0 +1,7 @@
+{
+  "schema_version": "artifact-isolation-cohort-v1",
+  "description": "Inactive versioned graph-contract review proposal for Booking bs-sem-125; the historical contract remains unchanged.",
+  "case_ids": [
+    "bs-sem-125"
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "schema_version": "artifact-contract-revision-proposal-v1",
+  "case_id": "bs-sem-125",
+  "application": "booking-scheduler",
+  "taxonomy_family": "button-label-mismatch",
+  "version_label": "bs-sem-125-graph-v2",
+  "review_status": "pending-independent-review",
+  "human_approval_recorded": false,
+  "approval_inherited_from_historical_contract": false,
+  "active_policy_selected": false,
+  "repository": {
+    "branch": "feature/booking-scaled-batch",
+    "head": "511c16eb8c5f5e1fc25b094c5c21b9e1ca7586aa",
+    "tree": "d98c47b7475d3e2123bf77001a891e33a0df4ecb"
+  },
+  "revision_reason": "The historical contract uses an empty-string source canonical identity. Production graph-requirement identity uses an omitted/null canonical identity for a source without a canonical benchmark state.",
+  "historical_contract": {
+    "path": "extension/artifact_validation/contracts/booking-bs-sem-125-reviewed/bs-sem-125.json",
+    "sha256": "c278d91c3d77f4c88a497422f7521c51987a2eec4dc76590b32ccf916c10d724",
+    "source_expected_canonical_state": "",
+    "preserved": true
+  },
+  "historical_formal_review_proposal": {
+    "path": "extension/artifact_validation/review-evidence/bs-sem-125/review-inputs/bs-sem-125-formal-review-proposal.json",
+    "sha256": "c433a81776d32e7bf1cd5436195a99a4bed8ea487eaec79e1828b9a6902aad9c",
+    "preserved": true
+  },
+  "historical_authoritative_approval": {
+    "exists": false,
+    "approval_inherited": false
+  },
+  "proposed_contract": {
+    "path": "extension/artifact_validation/contracts/booking-bs-sem-125-graph-v2-review-pending/bs-sem-125.json",
+    "sha256": "c944a152a38ed5658a6caf8f2656aba9e4d1784aaaf176be9c9335088b0bf5f6",
+    "source_expected_canonical_state": null,
+    "review_status": "review-pending",
+    "active": false
+  },
+  "proposed_inactive_inputs": {
+    "manifest": "extension/artifact_validation/booking-bs-sem-125-graph-v2-review-pending-manifest.json",
+    "cohort": "extension/artifact_validation/cohorts/booking-bs-sem-125-graph-v2-review-pending.json",
+    "observed_evidence_mapping": "extension/artifact_validation/bs-sem-125-observed-runs-v1.json",
+    "observed_evidence_mapping_sha256": "9301229afea73c99082c0c61d607406a2cb619899a5c8c82bf5f907cb2bd1608"
+  },
+  "evidence_binding": {
+    "checkpoint_index": "extension/artifact_validation/review-evidence/booking-33-formal-review/checkpoint-index.json",
+    "checkpoint_index_sha256": "101d0699a0686dce482616b4c5f733ee3532bd038bdfd9542d767257f8f7119f",
+    "candidate_id": "cand_8d9ecf43c5b9",
+    "frozen_application_tree": "517a65aadffcd65ae9a2f4e2197d657a3368db5c",
+    "frozen_application_sha256": "c3162c2095bede551dfd79eb81496ebbf8f20f0dd892f9ac98ba9c73ddbbb541",
+    "clean_retained_tree_sha256": "ec3e7c53630cbd5acb6a844c6bbca44d189c903c2d22674c938971a9db0d62f1",
+    "seeded_retained_tree_sha256": "a54caf1c523a8293de56473e7bbae8f0ee5b2ca4a52f3fc3c3ebcc69915148ba",
+    "clean_graph_sha256": "6788e68bf4d7122635f1bcd14f16edd3bfe0cba6c2ca011c472779c18bb6278a",
+    "seeded_graph_sha256": "b9a3954305b6e82628be88a7388e6a458bdaa5e037f36c15f80d03955db504e3",
+    "clean_transitions_sha256": "477189e9fdaaef7e5b83c574e776ab3f2886aee3e13733728a9ca1b83f43ba58",
+    "seeded_transitions_sha256": "93f609328702d83648332491bb0d7dd14a3f0c0ec00253add643d0047b5e2b76",
+    "seeded_artifact_consulted": true,
+    "clean_first_provenance_claimed": false
+  },
+  "transition_binding": {
+    "source": {
+      "clean_state": "state_0000",
+      "seeded_state": "state_0000",
+      "route": "/confirmation",
+      "canonical_state": null
+    },
+    "clean": {
+      "destination_state": "state_0001",
+      "route": "/services",
+      "canonical_state": "BS-S001",
+      "trigger_testid": "book-another-appointment",
+      "text": "Book another appointment",
+      "accessible_name": "Book another appointment"
+    },
+    "seeded": {
+      "destination_state": "state_0001",
+      "route": "/services",
+      "canonical_state": "BS-S001",
+      "trigger_testid": "book-another-appointment",
+      "text": "View appointment",
+      "accessible_name": "View appointment"
+    },
+    "destination_relation": "equivalent",
+    "destination_comparison_label": "observed-destination"
+  },
+  "validation_expectations": {
+    "retained_evidence": "PASS",
+    "missing_transition": "REJECT",
+    "incorrect_trigger": "REJECT",
+    "incorrect_destination": "REJECT",
+    "broken_graph_reference": "REJECT",
+    "transition_not_applicable_allowed": false,
+    "destination_not_applicable_allowed": false
+  },
+  "limitations": [
+    "The revision is pending independent review and has no authoritative approval.",
+    "Seeded evidence was consulted; no clean-first acquisition provenance is claimed.",
+    "Historical absolute paths remain unchanged in the retained evidence metadata.",
+    "Complete candidate, counterfactual, replay, and focused-test outputs remain in the immutable external package.",
+    "Candidate recovery is deterministic taxonomy-guided scoring, not LLM-confirmed semantic judgment.",
+    "Booking current-policy and graph-requirement loader compatibility remains a separate activation prerequisite."
+  ],
+  "policy_boundary": {
+    "active_policy_membership": 146,
+    "active_policy_selected": false,
+    "approval_created": false,
+    "activation_authorized": false
+  }
+}
