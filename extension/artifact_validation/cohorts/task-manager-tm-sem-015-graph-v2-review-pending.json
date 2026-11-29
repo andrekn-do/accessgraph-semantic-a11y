@@ -1,0 +1,7 @@
+{
+  "schema_version": "artifact-isolation-cohort-v1",
+  "description": "Inactive one-case review-pending cohort for the versioned graph-dependent tm-sem-015 contract.",
+  "case_ids": [
+    "tm-sem-015"
+  ]
+}

@@ -1,0 +1,132 @@
+{
+  "schema_version": "artifact-contract-revision-proposal-v1",
+  "case_id": "tm-sem-015",
+  "application": "task-manager",
+  "taxonomy_family": "button-label-mismatch",
+  "version_label": "tm-sem-015-graph-v2",
+  "review_status": "pending-independent-review",
+  "human_approval_recorded": false,
+  "approval_inherited_from_historical_contract": false,
+  "active_policy_selected": false,
+  "repository": {
+    "branch": "feature/scaled-batch-pilot",
+    "head": "df3da580d33f3041592bef55caf8624b7a956e78",
+    "tree": "ef54ff7783fc285ef5b910a42ace11d272d2e065"
+  },
+  "historical_contract": {
+    "path": "extension/artifact_validation/contracts/task-manager-tm-sem-015-reviewed/tm-sem-015.json",
+    "sha256": "96df571aea31491a1cbb8f655af3edf33dd007f53c1a79bede6f50f8417ccd6c",
+    "transition": null,
+    "preserved": true
+  },
+  "historical_approval": {
+    "path": "extension/artifact_validation/task-manager-tm-sem-015-review.json",
+    "sha256": "65eacbb72c0a461a0b6b8ea224ab5979fa304df90a29343191d332e9293206c7",
+    "verdict": "PASS",
+    "scope": "The decision remains historical evidence for the original state-local contract bytes and is not approval of graph-v2."
+  },
+  "historical_formal_review_proposal": {
+    "path": "extension/artifact_validation/review-evidence/tm-sem-015/review-inputs/tm-sem-015-formal-review-proposal.json",
+    "sha256": "4bd5ac1432f988b463c9af4ee4e8df27503f047d4803f4a275917eada404d080",
+    "preserved": true
+  },
+  "proposed_contract": {
+    "path": "extension/artifact_validation/contracts/task-manager-tm-sem-015-graph-v2-review-pending/tm-sem-015.json",
+    "sha256": "f85a0800eda62ba6a532b708a18101d03ac87f86924208b090d0a0595236baa7",
+    "review_status": "review-pending",
+    "active": false
+  },
+  "proposed_inactive_inputs": {
+    "manifest": "extension/artifact_validation/task-manager-tm-sem-015-graph-v2-review-pending-manifest.json",
+    "cohort": "extension/artifact_validation/cohorts/task-manager-tm-sem-015-graph-v2-review-pending.json",
+    "observed_evidence_mapping": "extension/artifact_validation/tm-sem-015-observed-runs-v1.json",
+    "observed_evidence_mapping_sha256": "07177510f14e729df24a6ba46cf6b62997d54889c057891b21f11710718c18ec"
+  },
+  "evidence_binding": {
+    "checkpoint_index": "extension/artifact_validation/review-evidence/task-manager-17-formal-review/checkpoint-index.json",
+    "checkpoint_index_sha256": "8a45d4eccad16e69b16a21da943b65a323e3ef380f3068e409c36d5cec714b2c",
+    "candidate_id": "cand_9c40d0c2311f",
+    "frozen_application_tree": "6b23cad87d5cf34e307fe07ec359cae17709f91c",
+    "frozen_application_sha256": "db31e0572141c092ade1d403499bf0d9c6c82f7e92744f0f65740618b455c439",
+    "clean_retained_tree_sha256": "c54c6a70d2a4cb4672fa0a89387172011325323894ad91f78edeb2bc783c16bb",
+    "seeded_retained_tree_sha256": "0a1afc5932b29630febc83e93820c34c42ac04ebee0ef82a4c4843495315e0e7",
+    "clean_graph_sha256": "4241610b6910e481aea49858e2e059197bae6fd93ab60b3964b37a2476938237",
+    "seeded_graph_sha256": "244360d30b167a6adff492e63e8101b615f099ed99dabac47c5f6cfe7122eccd",
+    "clean_transitions_sha256": "498e9206887c8b0aceb905a22e6a1f97b731b65ede617cf49f41b9961200d99c",
+    "seeded_transitions_sha256": "6498f23b57e5ca0c03c44a0e6f950a3efe339f7f30a7e3f280a4c6b11e593d02",
+    "seeded_artifact_consulted": true,
+    "clean_first_provenance_claimed": false
+  },
+  "transition_binding": {
+    "source": {
+      "clean_state": "state_0000",
+      "seeded_state": "state_0000",
+      "route": "/tasks/completed",
+      "canonical_state": "TM-S11"
+    },
+    "clean": {
+      "destination_state": "state_0001",
+      "route": "/tasks/completed",
+      "canonical_state": "TM-S13",
+      "trigger_testid": "delete-task-dialog-confirm",
+      "text": "Delete",
+      "accessible_name": "Delete"
+    },
+    "seeded": {
+      "destination_state": "state_0001",
+      "route": "/tasks/completed",
+      "canonical_state": "TM-S13",
+      "trigger_testid": "delete-task-dialog-confirm",
+      "text": "Save changes",
+      "accessible_name": "Save changes"
+    },
+    "destination_relation": "equivalent",
+    "destination_comparison_label": "completed-empty-destination"
+  },
+  "comparison": {
+    "semantic_assertion_changes": [
+      {
+        "json_path": "states[1]",
+        "historical": null,
+        "proposed": "Equivalent completed-empty destination comparison for clean and seeded state_0001."
+      },
+      {
+        "json_path": "transition",
+        "historical": null,
+        "proposed": "Referentially closed clean and seeded state_0000 to state_0001 transition bindings."
+      }
+    ],
+    "unchanged_semantics": [
+      "case_id",
+      "application",
+      "profile",
+      "effects",
+      "mutation_targets",
+      "states[0]"
+    ]
+  },
+  "supersession": {
+    "historical_contract_remains_immutable": true,
+    "historical_approval_remains_historical": true,
+    "graph_v2_requires_separate_formal_approval": true,
+    "future_activation_rule": "Keep this pending manifest inactive. After a reviewed graph-v2 copy and approval are separately committed, select only the corresponding reviewed graph-v2 manifest; never select the historical and graph-v2 manifests together."
+  },
+  "technical_validation": {
+    "status": "implementation-complete-pending-independent-review",
+    "focused_test_module": "extension/tests/test_tm_sem_015_graph_v2_contract.py",
+    "positive_result": "PASS",
+    "required_negative_checks": [
+      "missing transition rejected under an authoritative graph requirement",
+      "incorrect trigger rejected",
+      "incorrect destination rejected",
+      "missing graph edge rejected"
+    ]
+  },
+  "review_boundary": {
+    "technical_validation_complete": true,
+    "independent_review_complete": false,
+    "formal_approval_recorded": false,
+    "activation_authorized": false,
+    "remaining_action": "Independently review the graph-v2 contract, evidence bindings, transition semantics, and negative tests before any reviewed copy, approval, graph requirement, or policy selection is authorized."
+  }
+}
