@@ -1112,6 +1112,96 @@
         }
       },
       "inventory_membership": "contracted"
+    },
+    {
+      "case_id": "bs-sem-123",
+      "application": "booking-scheduler",
+      "destination_relation": "equivalent",
+      "strategy": "paired_transition_invariants",
+      "source": {
+        "clean_state": "state_0000",
+        "seeded_state": "state_0000",
+        "route": "/details",
+        "canonical_state": "BS-S003"
+      },
+      "clean_destination": {
+        "state": "state_0001",
+        "route": "/review",
+        "canonical_state": "BS-S004",
+        "url": "/review",
+        "trigger": {
+          "type": "click",
+          "selector": "[data-testid=\"details-submit\"]",
+          "data_testid": "details-submit",
+          "dom_path": "div#root>div>main>div:nth-of-type(2)>section>form>button",
+          "text": "Continue to review",
+          "accessible_name": "Continue to review",
+          "button_type": "submit",
+          "tag_name": "button"
+        }
+      },
+      "seeded_destination": {
+        "state": "state_0001",
+        "route": "/review",
+        "canonical_state": "BS-S004",
+        "url": "/review",
+        "trigger": {
+          "type": "click",
+          "selector": "[data-testid=\"details-submit\"]",
+          "data_testid": "details-submit",
+          "dom_path": "div#root>div>main>div:nth-of-type(2)>section>form>button",
+          "text": "Continue to review",
+          "accessible_name": "Continue to review; this action also confirms the booking now",
+          "button_type": "submit",
+          "tag_name": "button"
+        }
+      },
+      "inventory_membership": "contracted"
+    },
+    {
+      "case_id": "bs-sem-125",
+      "application": "booking-scheduler",
+      "destination_relation": "equivalent",
+      "strategy": "paired_transition_invariants",
+      "source": {
+        "clean_state": "state_0000",
+        "seeded_state": "state_0000",
+        "route": "/confirmation",
+        "canonical_state": null
+      },
+      "clean_destination": {
+        "state": "state_0001",
+        "route": "/services",
+        "canonical_state": "BS-S001",
+        "url": "/services",
+        "trigger": {
+          "type": "click",
+          "selector": "[data-testid=\"book-another-appointment\"]",
+          "data_testid": "book-another-appointment",
+          "dom_path": "div#root>div>main>div:nth-of-type(2)>section>button",
+          "text": "Book another appointment",
+          "accessible_name": "Book another appointment",
+          "button_type": "button",
+          "tag_name": "button"
+        }
+      },
+      "seeded_destination": {
+        "state": "state_0001",
+        "route": "/services",
+        "canonical_state": "BS-S001",
+        "url": "/services",
+        "trigger": {
+          "type": "click",
+          "selector": "[data-testid=\"book-another-appointment\"]",
+          "data_testid": "book-another-appointment",
+          "dom_path": "div#root>div>main>div:nth-of-type(2)>section>button",
+          "text": "View appointment",
+          "accessible_name": "View appointment",
+          "button_type": "button",
+          "tag_name": "button"
+        }
+      },
+      "inventory_membership": "contracted"
     }
   ]
 }

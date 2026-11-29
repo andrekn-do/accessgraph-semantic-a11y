@@ -49,6 +49,8 @@ ACTIVE_IDENTITIES = {
   "graph-validation-requirements.json": (
     "5b463965f4ae81ce2a152ee682839e83b312fc9e80336b0e56f2342a7ef259a1"),
 }
+CURRENT_GRAPH_REQUIREMENTS_SHA = (
+  "8120743a95a9910ac22d4def974e3c7fd1df538d2c775dfeb29deadb5b12584e")
 HISTORICAL_README_SHA256 = (
   "063202b89b5cf3bb14dfcea4d12cc90a9331c9f823c90bbcec264ac19a590480")
 FROZEN_APPLICATION_TREE = "6b23cad87d5cf34e307fe07ec359cae17709f91c"
@@ -478,7 +480,11 @@ def test_destinations_are_unique_relative_and_non_overlapping() -> None:
 
 def test_active_policy_selects_authoritatively_reviewed_task_manager_cases() -> None:
   for name, expected in ACTIVE_IDENTITIES.items():
+    if name == "graph-validation-requirements.json":
+      continue
     assert _sha(PACKAGE / name) == expected
+  assert _sha(PACKAGE / "graph-validation-requirements.json") == (
+    CURRENT_GRAPH_REQUIREMENTS_SHA)
   plan = _json(PACKAGE / "current-policy-validation-plan.json")
   status = _json(PACKAGE / "implemented-current-policy-status.json")
   accepted = [

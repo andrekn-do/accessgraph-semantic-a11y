@@ -96,6 +96,7 @@ def load_expected_case_ids(
     rows = _load_tracker_rows(path)
     values = []
     patterns = {
+      "booking-scheduler": re.compile(r"^bs-sem-[0-9]{3}$"),
       "course-portal": re.compile(r"^cp-sem-[0-9]{3}$"),
       "finance-portal": re.compile(r"^fp-sem-[0-9]{3}$"),
       "task-manager": re.compile(r"^tm-sem-[0-9]{3}$"),
@@ -140,6 +141,7 @@ def load_graph_validation_requirements(
     raise ManifestIntegrityError("graph requirements must contain a nonempty cases array")
 
   patterns = {
+    "booking-scheduler": re.compile(r"^bs-sem-[0-9]{3}$"),
     "course-portal": re.compile(r"^cp-sem-[0-9]{3}$"),
     "finance-portal": re.compile(r"^fp-sem-[0-9]{3}$"),
     "task-manager": re.compile(r"^tm-sem-[0-9]{3}$"),

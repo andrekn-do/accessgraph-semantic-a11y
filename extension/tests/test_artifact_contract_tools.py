@@ -469,7 +469,7 @@ def test_booking_confirmation_document_title_mutation_uses_explicit_title_target
   )]
 
 
-def test_task_manager_extends_tracker_and_current_policy_cohort() -> None:
+def test_task_manager_and_booking_extend_tracker_without_implicit_activation() -> None:
   tracker = REPOSITORY_ROOT / "extension/benchmarks/case-tracker-extension.csv"
   plan = json.loads((
     PACKAGE / "current-policy-validation-plan.json"
@@ -483,16 +483,21 @@ def test_task_manager_extends_tracker_and_current_policy_cohort() -> None:
   )
   implemented_task_manager = batch.load_expected_case_ids(
     tracker, applications=frozenset({"task-manager"}))
+  implemented_booking = batch.load_expected_case_ids(
+    tracker, applications=frozenset({"booking-scheduler"}))
 
-  assert len(batch.load_expected_case_ids(tracker)) == 146
+  assert len(batch.load_expected_case_ids(tracker)) == 179
   assert len(implemented_course_finance) == 129
   assert len(implemented_task_manager) == 17
+  assert len(implemented_booking) == 33
   assert all(case_id.startswith("tm-sem-") for case_id in implemented_task_manager)
+  assert all(case_id.startswith("bs-sem-") for case_id in implemented_booking)
   assert current_policy.CURRENT_POLICY_APPLICATIONS == frozenset({
-    "course-portal", "finance-portal", "task-manager",
+    "booking-scheduler", "course-portal", "finance-portal", "task-manager",
   })
   assert len(accepted) == 146
   assert accepted == implemented_course_finance | implemented_task_manager
+  assert accepted.isdisjoint(implemented_booking)
 
 
 def test_direct_draft_accepts_relative_clean_run_and_uses_clean_dom(
@@ -1760,14 +1765,16 @@ def test_current_policy_materializes_only_authorized_transformed_references(
 def test_graph_requirements_cover_the_authoritative_inventory() -> None:
   requirements = batch.load_graph_validation_requirements()
 
-  assert len(requirements) == 28
+  assert len(requirements) == 30
+  assert sum(item["application"] == "booking-scheduler"
+             for item in requirements.values()) == 2
   assert sum(item["application"] == "course-portal" for item in requirements.values()) == 14
   assert sum(item["application"] == "finance-portal" for item in requirements.values()) == 13
   assert sum(item["application"] == "task-manager" for item in requirements.values()) == 1
   assert sum(item["strategy"] == "independent_clean_reference"
              for item in requirements.values()) == 10
   assert sum(item["strategy"] == "paired_transition_invariants"
-             for item in requirements.values()) == 13
+             for item in requirements.values()) == 15
   assert sum(item["strategy"] == "transformed_clean_reference"
              for item in requirements.values()) == 4
   assert sum(item["strategy"] == "review_required"
@@ -1809,7 +1816,7 @@ def test_tracker_cohort_rejects_foreign_implemented_application(tmp_path: Path) 
     fieldnames = reader.fieldnames
   assert fieldnames is not None
   foreign = dict(rows[0])
-  foreign.update({"case_id": "bs-sem-999", "app": "booking-scheduler", "status": "implemented"})
+  foreign.update({"case_id": "co-sem-999", "app": "checkout", "status": "implemented"})
   changed = tmp_path / "tracker.csv"
   with changed.open("w", encoding="utf-8", newline="") as handle:
     writer = csv.DictWriter(handle, fieldnames=fieldnames)
@@ -1823,6 +1830,8 @@ def test_tracker_cohort_rejects_foreign_implemented_application(tmp_path: Path) 
 @pytest.mark.parametrize(("case_id", "application"), [
   ("fp-sem-999", "course-portal"),
   ("cp-sem-999", "task-manager"),
+  ("bs-sem-999", "task-manager"),
+  ("tm-sem-999", "booking-scheduler"),
 ])
 def test_tracker_cohort_rejects_contradictory_application_prefix(
   tmp_path: Path, case_id: str, application: str,
