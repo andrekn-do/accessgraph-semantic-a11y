@@ -1,0 +1,123 @@
+{
+  "schema_version": "artifact-contract-review-v1",
+  "cohort": "booking-bs-sem-125-graph-v2-reviewed",
+  "verdict": "PASS",
+  "source_review_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+  "findings": [
+    "The clean_first_provenance field identifies the immutable graph-v2 proposal. Seeded evidence was consulted during implementation and review; no clean-first acquisition provenance is claimed.",
+    "The graph-v2 contract is bound at SHA-256 c944a152a38ed5658a6caf8f2656aba9e4d1784aaaf176be9c9335088b0bf5f6 and its proposal at SHA-256 9c540f5872fa1d424fa8b52969b37f67d74ea0b8071caf7a04ce4561717e2c54.",
+    "The approved revision checkpoint is commit 0374afcb692698dbb05473f5c4dae0d52c0b152d with tree 8df3c9c88dd276f4055a1a436802fe37dcd6dbbe and subject Approve 32 Booking contracts and prepare bs-sem-125 graph-v2 revision.",
+    "The approved evidence binds frozen Booking Scheduler application tree 517a65aadffcd65ae9a2f4e2197d657a3368db5c, content SHA-256 c3162c2095bede551dfd79eb81496ebbf8f20f0dd892f9ac98ba9c73ddbbb541, and lockfile SHA-256 8f06a3c291293d2162fa6a1b0a2c7474110958fb507bc0868ad9743b43333f06.",
+    "The immutable external package remains bound by manifest 0b3c6f13b75fad20d9121893520878d5b55d35cb7c632fd9f7c50a6d6076c33b, package tree def5a8221a6060633e1c44c30688b117fb09f01c134e7037f3e387bce00c8160, case dossier 070b67417dee90cb2aac9ed396db5e7c87031f04e30b3bb35d645beb3db96453, and retained external evidence tree d5e9086c229d6018a984020487e013ab239e4ead0932952f2a9cf5a614842951.",
+    "Retained evidence is bound by clean tree ec3e7c53630cbd5acb6a844c6bbca44d189c903c2d22674c938971a9db0d62f1, seeded tree a54caf1c523a8293de56473e7bbae8f0ee5b2ca4a52f3fc3c3ebcc69915148ba, clean graph 6788e68bf4d7122635f1bcd14f16edd3bfe0cba6c2ca011c472779c18bb6278a, seeded graph b9a3954305b6e82628be88a7388e6a458bdaa5e037f36c15f80d03955db504e3, clean transitions 477189e9fdaaef7e5b83c574e776ab3f2886aee3e13733728a9ca1b83f43ba58, and seeded transitions 93f609328702d83648332491bb0d7dd14a3f0c0ec00253add643d0047b5e2b76.",
+    "The graph-v2 contract requires clean and seeded state_0000 to state_0001 transitions through book-another-appointment, with clean accessible name Book another appointment, seeded accessible name View appointment, destination /services, canonical state BS-S001, and equivalent destination comparison observed-destination.",
+    "Production candidate recovery remains clean 0/1 and seeded 1/1 for cand_8d9ecf43c5b9. Package-level controls remain NOT_CONFIGURED and are not represented as PASS. Candidate recovery is taxonomy-guided deterministic scoring, not LLM-confirmed semantic judgment.",
+    "Historical absolute acquisition paths remain unchanged and are not claimed to be currently executable. Complete replay workspaces, counterfactual inputs, scorer outputs, and complete run trees remain in the external digest-bound package.",
+    "Historical v1 contract c278d91c3d77f4c88a497422f7521c51987a2eec4dc76590b32ccf916c10d724, proposal c433a81776d32e7bf1cd5436195a99a4bed8ea487eaec79e1828b9a6902aad9c, and mapping 9301229afea73c99082c0c61d607406a2cb619899a5c8c82bf5f907cb2bd1608 remain immutable historical predecessors. No historical approval exists and no approval is inherited by graph-v2.",
+    "This authoritative graph-v2 approval is separate from policy selection. Graph-v2 remains inactive, no Booking case is selected by the 146-case policy, and activation requires separately reviewed Booking current-policy membership and graph-requirement compatibility changes."
+  ],
+  "semantic_justification": "The confirmation control is renamed from Book another appointment to View appointment while the paired transition still reaches the equivalent Services destination.",
+  "contract_count": 1,
+  "contract_directory": "contracts/booking-bs-sem-125-graph-v2-reviewed",
+  "manifest": "booking-bs-sem-125-graph-v2-reviewed-manifest.json",
+  "expected_cohort": "cohorts/booking-bs-sem-125-graph-v2-reviewed.json",
+  "clean_first_provenance": "review-evidence/bs-sem-125/review-inputs/bs-sem-125-graph-v2-contract-revision-proposal.json",
+  "review_completed_on": "2026-11-29",
+  "validation_policy": "Digest-bound graph-v2 button-label isolation, exact paired transition identity, equivalent destination comparison, production candidate recovery, and retained case-specific evidence.",
+  "completion_marker": "ACCESSGRAPH_EXTENSION_BS_SEM_125_GRAPH_V2_FORMAL_REVIEW_READY",
+  "reviewed_contracts": [
+    {
+      "case_id": "bs-sem-125",
+      "sha256": "c944a152a38ed5658a6caf8f2656aba9e4d1784aaaf176be9c9335088b0bf5f6"
+    }
+  ],
+  "revision": {
+    "version_label": "bs-sem-125-graph-v2",
+    "revision_checkpoint": {
+      "commit": "0374afcb692698dbb05473f5c4dae0d52c0b152d",
+      "tree": "8df3c9c88dd276f4055a1a436802fe37dcd6dbbe",
+      "parent": "511c16eb8c5f5e1fc25b094c5c21b9e1ca7586aa"
+    },
+    "approved_source_contract": {
+      "path": "extension/artifact_validation/contracts/booking-bs-sem-125-graph-v2-review-pending/bs-sem-125.json",
+      "sha256": "c944a152a38ed5658a6caf8f2656aba9e4d1784aaaf176be9c9335088b0bf5f6"
+    },
+    "reviewed_contract": {
+      "path": "extension/artifact_validation/contracts/booking-bs-sem-125-graph-v2-reviewed/bs-sem-125.json",
+      "sha256": "c944a152a38ed5658a6caf8f2656aba9e4d1784aaaf176be9c9335088b0bf5f6",
+      "byte_identical_to_approved_source": true
+    },
+    "proposal": {
+      "path": "extension/artifact_validation/review-evidence/bs-sem-125/review-inputs/bs-sem-125-graph-v2-contract-revision-proposal.json",
+      "sha256": "9c540f5872fa1d424fa8b52969b37f67d74ea0b8071caf7a04ce4561717e2c54"
+    },
+    "historical_predecessor": {
+      "contract_path": "extension/artifact_validation/contracts/booking-bs-sem-125-reviewed/bs-sem-125.json",
+      "contract_sha256": "c278d91c3d77f4c88a497422f7521c51987a2eec4dc76590b32ccf916c10d724",
+      "proposal_path": "extension/artifact_validation/review-evidence/bs-sem-125/review-inputs/bs-sem-125-formal-review-proposal.json",
+      "proposal_sha256": "c433a81776d32e7bf1cd5436195a99a4bed8ea487eaec79e1828b9a6902aad9c",
+      "mapping_path": "extension/artifact_validation/bs-sem-125-observed-runs-v1.json",
+      "mapping_sha256": "9301229afea73c99082c0c61d607406a2cb619899a5c8c82bf5f907cb2bd1608",
+      "authoritative_approval_exists": false,
+      "approval_inherited": false
+    }
+  },
+  "source_binding": {
+    "application_root": "extension/apps/booking-scheduler",
+    "application_tree": "517a65aadffcd65ae9a2f4e2197d657a3368db5c",
+    "application_sha256": "c3162c2095bede551dfd79eb81496ebbf8f20f0dd892f9ac98ba9c73ddbbb541",
+    "lockfile_sha256": "8f06a3c291293d2162fa6a1b0a2c7474110958fb507bc0868ad9743b43333f06",
+    "candidate_id": "cand_8d9ecf43c5b9",
+    "capture_baseline_commit": "ce5a0a10a221a57d6103241a1137f28445239f32",
+    "capture_baseline_tree": "efd73a9830c46631ba7657664767d54032a94099"
+  },
+  "evidence_binding": {
+    "mapping": "extension/artifact_validation/bs-sem-125-observed-runs-v1.json",
+    "mapping_sha256": "9301229afea73c99082c0c61d607406a2cb619899a5c8c82bf5f907cb2bd1608",
+    "external_package_manifest_sha256": "0b3c6f13b75fad20d9121893520878d5b55d35cb7c632fd9f7c50a6d6076c33b",
+    "external_package_tree_sha256": "def5a8221a6060633e1c44c30688b117fb09f01c134e7037f3e387bce00c8160",
+    "case_dossier_sha256": "070b67417dee90cb2aac9ed396db5e7c87031f04e30b3bb35d645beb3db96453",
+    "retained_external_evidence_tree_sha256": "d5e9086c229d6018a984020487e013ab239e4ead0932952f2a9cf5a614842951",
+    "clean_retained_tree_sha256": "ec3e7c53630cbd5acb6a844c6bbca44d189c903c2d22674c938971a9db0d62f1",
+    "seeded_retained_tree_sha256": "a54caf1c523a8293de56473e7bbae8f0ee5b2ca4a52f3fc3c3ebcc69915148ba",
+    "clean_complete_external_tree_sha256": "b7d5bd99457114b6e618a6a49915a3abd545afc2bfd0af0d36b833a0588fe26c",
+    "seeded_complete_external_tree_sha256": "ed7da449b941cc377d42c9184a150e706b8a40929f233c4fae13d1e188aaa952",
+    "clean_graph_sha256": "6788e68bf4d7122635f1bcd14f16edd3bfe0cba6c2ca011c472779c18bb6278a",
+    "seeded_graph_sha256": "b9a3954305b6e82628be88a7388e6a458bdaa5e037f36c15f80d03955db504e3",
+    "clean_transitions_sha256": "477189e9fdaaef7e5b83c574e776ab3f2886aee3e13733728a9ca1b83f43ba58",
+    "seeded_transitions_sha256": "93f609328702d83648332491bb0d7dd14a3f0c0ec00253add643d0047b5e2b76",
+    "clean_recovery": "0/1",
+    "seeded_recovery": "1/1",
+    "package_level_control_status": "NOT_CONFIGURED",
+    "configured_controls": [],
+    "seeded_artifact_consulted": true,
+    "clean_first_provenance_claimed": false,
+    "llm_judgment_performed": false
+  },
+  "graph_binding": {
+    "source_clean_state": "state_0000",
+    "source_seeded_state": "state_0000",
+    "source_route": "/confirmation",
+    "source_canonical_state": null,
+    "destination_clean_state": "state_0001",
+    "destination_seeded_state": "state_0001",
+    "trigger_testid": "book-another-appointment",
+    "clean_text": "Book another appointment",
+    "clean_accessible_name": "Book another appointment",
+    "seeded_text": "View appointment",
+    "seeded_accessible_name": "View appointment",
+    "destination_route": "/services",
+    "destination_canonical_state": "BS-S001",
+    "destination_relation": "equivalent",
+    "destination_comparison_label": "observed-destination"
+  },
+  "approval_boundary": {
+    "version": "graph-v2-only",
+    "historical_v1_approval_exists": false,
+    "historical_v1_approval_inherited": false,
+    "active_policy_selected": false,
+    "activation_authorized": false,
+    "current_policy_application_compatibility_deferred": true,
+    "graph_requirement_compatibility_deferred": true
+  }
+}

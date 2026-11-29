@@ -1,0 +1,12 @@
+{
+  "schema_version": "artifact-isolation-manifest-v1",
+  "description": "Inactive authoritative reviewed manifest for bs-sem-125 graph-v2; not selected by current policy.",
+  "cases": [
+    {
+      "case_id": "bs-sem-125",
+      "contract": "contracts/booking-bs-sem-125-graph-v2-reviewed/bs-sem-125.json",
+      "clean_run": "versioned-observed-runs/booking-33-v1/bs-sem-125/clean",
+      "seeded_run": "versioned-observed-runs/booking-33-v1/bs-sem-125/seeded"
+    }
+  ]
+}
