@@ -1,0 +1,145 @@
+{
+  "schema_version": "versioned-observed-evidence-map-v2",
+  "version_label": "co-sem-028-v1",
+  "status": "inactive",
+  "description": "Inactive digest-pinned co-sem-028 clean and seeded runs for a separately authorized formal review decision.",
+  "accepted_current_policy_membership": 179,
+  "reviewed_sources": {
+    "checkout_batch1": {
+      "name": "accessgraph-checkout-batch1-33-f81989d-v3",
+      "package_manifest_sha256": "b77066d292dfa902204014d945b007667abf7a05d21f39551dad4ae9b348e80e",
+      "package_tree_sha256": "1f9586582227420dd6b7bc8a48747107f93f208cd986d18463d70ba3247a16bf",
+      "batch_review_summary_sha256": "46d350cb0f953ca2935e2d0d572427060c4922e07fb5e6ade931d78decefa60b",
+      "batch_spec_sha256": "61e3fdca6f5d02133930887aef791b57f2abc4b4cef679acb460864de9e06509",
+      "technical_review_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS"
+    },
+    "case_package": {
+      "runner_dossier_sha256": "ed35bef581dc7f3db3623474c698f7a2e53a45c9a50171433f76dedd3ac0e7a7",
+      "retained_external_evidence_tree_sha256": "284a906e56176a1a6890299306f0c833a63d78d04cdd3f7b80f1efc54061127a",
+      "original_recovery_summaries": {
+        "clean": {
+          "path": "runner-package/cases/co-sem-028/evidence/clean/evaluation/seeded_recovery/checkout-co-sem-028-clean/seeded_recovery_summary.json",
+          "sha256": "aa571e49d263c4fa825f3a53ba8e6d8e48957e636cded57da46d301e6fe835bb"
+        },
+        "seeded": {
+          "path": "runner-package/cases/co-sem-028/evidence/seeded/evaluation/seeded_recovery/checkout-co-sem-028-seeded/seeded_recovery_summary.json",
+          "sha256": "dbd4128cd72d83df914bc7b1edd2281e1d77a64385d03a11a4c69ba1f979065d"
+        }
+      },
+      "verified_replay_summaries": {
+        "clean": {
+          "path": "runner-package/cases/co-sem-028/evidence/clean/evaluation/seeded_recovery/co-sem-028-clean/seeded_recovery_summary.json",
+          "sha256": "3334caf197e58b615d5c698740bff61a76efbade94b572b8dfef0c8e263ea149"
+        },
+        "seeded": {
+          "path": "runner-package/cases/co-sem-028/evidence/seeded/evaluation/seeded_recovery/co-sem-028-seeded/seeded_recovery_summary.json",
+          "sha256": "6c7969d71f65ccf0e1ef46ecc055d7702166ab7792dfbb14907b9a178fce8082"
+        }
+      },
+      "candidate_id": "cand_f0c33cf8d9e9",
+      "package_level_control_status": "NOT_CONFIGURED",
+      "configured_control_count": 0
+    }
+  },
+  "limitations": [
+    "The contract is independently approvable with documented limitations, but this checkpoint creates no authoritative formal approval.",
+    "Seeded evidence was consulted during scaled preparation and independent assessment; no clean-first provenance claim is made.",
+    "Independent negative controls are NOT_CONFIGURED.",
+    "Historical absolute acquisition paths are retained as provenance and are not portable runtime dependencies.",
+    "Complete acquisition, candidate, scorer, counterfactual, and replay material remains in the immutable external package.",
+    "Deterministic taxonomy-guided candidate recovery is not LLM semantic confirmation.",
+    "Approvability does not authorize current-policy activation."
+  ],
+  "runs": [
+    {
+      "case_id": "co-sem-028",
+      "application": "checkout-flow",
+      "role": "clean",
+      "source_path": "extension/artifact_validation/review-evidence/co-sem-028/observed-runs-v1/clean",
+      "runtime_path": "versioned-observed-runs/checkout-batch1-29-v1/co-sem-028/clean",
+      "file_count": 8,
+      "size_bytes": 368242,
+      "tree_sha256": "977234b2ba0c6d32955677db701fe908170420fb5a9cf430042b2aa9c2394ce2",
+      "original_complete_run": {
+        "external_path": "runner-package/cases/co-sem-028/evidence/clean",
+        "file_count": 51,
+        "size_bytes": 1703085,
+        "tree_sha256": "67ebb5d70073eb8114628b5d46bed10f6b932e3b6b6e99187d1a43fba41103f1",
+        "run_metadata_sha256": "c33887a85cad8251a2f6dbc3a43a45155fec714f21ad06df90f1ac7d0be6218d"
+      },
+      "capture_baseline": {
+        "commit": "658b692329057a7b2b54be76cfcca276a6e3d594",
+        "tree": "b97fe0741cad849159bd80172a7ec9603439adb2"
+      },
+      "frozen_source": {
+        "root": "benchmarks/local-spas/checkout-flow",
+        "git_tree": "cd3a2dcc9c15912a3bb6c654f83a1cfa0376f4ad",
+        "sha256": "0840940e56679baa5379126f4b997e7e57c41da6bb64a7a16a74b92f3def29be",
+        "lockfile_sha256": "d8b9e7a5ee06bf0697540cb441e955bdc48c1ffb5679e8cddc2aec2315d54d67"
+      },
+      "profile": "checkout-clean-v1",
+      "route": "/products",
+      "canonical_state": "CO-S001",
+      "focused_state": "products",
+      "captured_state_ids": [
+        "state_0000"
+      ],
+      "acquisition": {
+        "schema_version": "1",
+        "generated_at_utc": "2026-11-30T10:39:14.688660+00:00",
+        "generator": "focused_scripted_state_normalizer",
+        "acquisition_method": "focused_scripted",
+        "source_script": "scripts\\benchmarks\\checkout\\runner.py",
+        "semantic_judgments_included": false,
+        "state_count": 5,
+        "transition_count": 4
+      },
+      "transition": null
+    },
+    {
+      "case_id": "co-sem-028",
+      "application": "checkout-flow",
+      "role": "seeded",
+      "source_path": "extension/artifact_validation/review-evidence/co-sem-028/observed-runs-v1/seeded",
+      "runtime_path": "versioned-observed-runs/checkout-batch1-29-v1/co-sem-028/seeded",
+      "file_count": 8,
+      "size_bytes": 368276,
+      "tree_sha256": "1fe6d1fcdc20d10640f9d31e7856a1a4be52debed26457fb1a28b681f0e598f0",
+      "original_complete_run": {
+        "external_path": "runner-package/cases/co-sem-028/evidence/seeded",
+        "file_count": 51,
+        "size_bytes": 1710512,
+        "tree_sha256": "97fd05e6145f9be0cf8a3152fe7cfa309fa5d1003ba19bd1d01813f907f964e6",
+        "run_metadata_sha256": "dce37b6de7dedf5114ae8a4457547d0fc58357c6097a34bc837b7f1040cd6f3a"
+      },
+      "capture_baseline": {
+        "commit": "658b692329057a7b2b54be76cfcca276a6e3d594",
+        "tree": "b97fe0741cad849159bd80172a7ec9603439adb2"
+      },
+      "frozen_source": {
+        "root": "benchmarks/local-spas/checkout-flow",
+        "git_tree": "cd3a2dcc9c15912a3bb6c654f83a1cfa0376f4ad",
+        "sha256": "0840940e56679baa5379126f4b997e7e57c41da6bb64a7a16a74b92f3def29be",
+        "lockfile_sha256": "d8b9e7a5ee06bf0697540cb441e955bdc48c1ffb5679e8cddc2aec2315d54d67"
+      },
+      "profile": "checkout-co-sem-028",
+      "route": "/products",
+      "canonical_state": "CO-S001",
+      "focused_state": "products",
+      "captured_state_ids": [
+        "state_0000"
+      ],
+      "acquisition": {
+        "schema_version": "1",
+        "generated_at_utc": "2026-11-30T10:39:19.002665+00:00",
+        "generator": "focused_scripted_state_normalizer",
+        "acquisition_method": "focused_scripted",
+        "source_script": "scripts\\benchmarks\\checkout\\runner.py",
+        "semantic_judgments_included": false,
+        "state_count": 5,
+        "transition_count": 4
+      },
+      "transition": null
+    }
+  ]
+}

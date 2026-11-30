@@ -5,6 +5,7 @@ import copy
 import csv
 import hashlib
 import json
+import shutil
 import subprocess
 from pathlib import Path
 
@@ -30,6 +31,7 @@ from extension.tools import prepare_checkout_batch
 from extension.tools.prepare_checkout_batch import (
   CONTRACT_ROOT,
   MANUAL_CONTRACT_CASES,
+  SPEC_ROOT,
   TEMPLATE_NAMES,
   _verify_checkout_source,
   load_templates,
@@ -278,8 +280,21 @@ def test_checkout_templates_pin_source_profiles_and_dependencies() -> None:
   assert json.loads(clean_seeds) == []
 
 
-def test_checkout_preparation_accepts_exact_pinned_source() -> None:
-  _verify_checkout_source(REPOSITORY, load_templates(REPOSITORY)[0])
+def test_checkout_preparation_accepts_exact_pinned_source(tmp_path: Path) -> None:
+  checkout = (
+    REPOSITORY.parent / f".checkout-source-pin-{tmp_path.name}")
+  subprocess.run(
+    ["git", "worktree", "add", "--detach", str(checkout),
+     EXPECTED_SOURCE["commit"]],
+    cwd=REPOSITORY, check=True, capture_output=True, text=True,
+  )
+  try:
+    _verify_checkout_source(checkout, load_templates(REPOSITORY)[0])
+  finally:
+    subprocess.run(
+      ["git", "worktree", "remove", "--force", str(checkout)],
+      cwd=REPOSITORY, check=True, capture_output=True, text=True,
+    )
 
 
 @pytest.mark.parametrize(
@@ -669,6 +684,10 @@ def test_checkout_preparation_quarantines_manual_contracts(
       "interaction_path": "synthetic",
       "target": {"routes": ["/products"], "states": ["CO-S001"]},
       "expected_candidate_cardinality": 1,
+      "scorer_run_ids": {
+        "clean": "checkout-co-sem-027-clean",
+        "seeded": "checkout-co-sem-027-seeded",
+      },
     }],
   }
   template_path = tmp_path / "template.json"
@@ -791,3 +810,75 @@ def test_checkout_cases_remain_outside_active_policy() -> None:
   ).read_text(encoding="utf-8"))
   active = {case["case_id"] for case in build_combined_manifest(plan)["cases"]}
   assert active.isdisjoint({case["case_id"] for case in _all_cases()})
+
+
+
+def test_all_checkout_preparation_specs_bind_authored_scorer_run_ids() -> None:
+  source = (REPOSITORY / "tests/test_checkout_accessgraph_integration.py").read_text(
+    encoding="utf-8")
+  assert 'score_run_id=f"checkout-{case_id}-clean"' in source
+  assert 'score_run_id=f"checkout-{case_id}-seeded"' in source
+  case_ids = []
+  for name in TEMPLATE_NAMES:
+    spec = json.loads((SPEC_ROOT / name).read_text(encoding="utf-8"))
+    for case in spec["cases"]:
+      case_id = case["case_id"]
+      case_ids.append(case_id)
+      assert case["scorer_run_ids"] == {
+        "clean": f"checkout-{case_id}-clean",
+        "seeded": f"checkout-{case_id}-seeded",
+      }
+  assert len(case_ids) == len(set(case_ids)) == 108
+
+
+def test_original_runner_checkout_scorer_outputs_use_declared_ids(
+  tmp_path: Path,
+) -> None:
+  package = Path(
+    r"D:\Thesis\checkpoint-reviews\accessgraph-checkout-batch1-33-f81989d-v3"
+  )
+  manifest_path = package / "provenance/runner-original-package-files.sha256"
+  if not manifest_path.is_file():
+    pytest.skip("verified Checkout Batch 1 external package is not available")
+  manifest = {
+    relative: digest
+    for digest, relative in (
+      line.split("  ", 1)
+      for line in manifest_path.read_text(encoding="utf-8").splitlines()
+    )
+  }
+  template = json.loads((
+    package / "prepared-final/batch-spec.json"
+  ).read_text(encoding="utf-8"))
+  smoke = set(template["smoke_cases"])
+  for case in template["cases"]:
+    case_id = case["case_id"]
+    phase = "smoke" if case_id in smoke else "remaining"
+    evidence = tmp_path / case_id
+    bindings = {}
+    for label in ("clean", "seeded"):
+      run_id = f"checkout-{case_id}-{label}"
+      relative_summary = (
+        f"cases/{case_id}/evidence/{label}/evaluation/seeded_recovery/"
+        f"{run_id}/seeded_recovery_summary.json"
+      )
+      relative_metadata = f"cases/{case_id}/evidence/{label}/run_metadata.json"
+      for relative in (relative_summary, relative_metadata):
+        source = package / "runner-package" / relative
+        assert _sha256(source) == manifest[relative]
+        target = evidence / Path(*relative.split("/")[3:])
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(source, target)
+      bindings[label] = {
+        "run_id": run_id,
+        "application": "checkout-flow",
+        "case_id": case_id,
+        "configuration": case["seeded_profile"],
+        "profile": case[f"{label}_profile"],
+        "phase": phase,
+      }
+    summaries = scaled_batch_module._score_summaries(evidence, bindings)
+    assert set(summaries) == {"clean", "seeded"}
+    assert {
+      value["provenance"]["score_run_id"] for value in summaries.values()
+    } == {f"checkout-{case_id}-clean", f"checkout-{case_id}-seeded"}

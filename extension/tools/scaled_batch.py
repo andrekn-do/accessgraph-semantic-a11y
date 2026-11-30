@@ -34,6 +34,7 @@ PRESERVATION_BOUNDARIES = {
   "crawler_semantics_modified": False,
 }
 CASE_ID_RE = re.compile(r"^[a-z]{2}-sem-[0-9]{3}$")
+SCORER_RUN_ID_RE = re.compile(r"^[a-z0-9][a-z0-9._-]*$")
 SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
 GIT_ID_RE = re.compile(r"^[0-9a-f]{40}$")
 REQUIRED_RUN_FILES = ("graph.json", "transitions.json", "run_metadata.json")
@@ -458,6 +459,16 @@ def validate_spec(spec_path: Path, repository: Path) -> dict[str, Any]:
   }
   if not isinstance(smoke, list) or len(smoke) != 2 or not set(smoke) <= executable:
     raise BatchSpecError("smoke_cases must identify two batch members")
+  run_ids: set[str] = set()
+  for case in cases:
+    phase = "smoke" if case["case_id"] in smoke else "remaining"
+    case["scorer_runs"] = _normalize_scorer_runs(
+      case, application["name"], phase)
+    for binding in case["scorer_runs"].values():
+      if binding["run_id"] in run_ids:
+        raise BatchSpecError(
+          "batch specification contains duplicate scorer run IDs")
+      run_ids.add(binding["run_id"])
   executable_graph_cases = {
     case["case_id"] for case in cases
     if case["case_id"] in executable
@@ -553,28 +564,147 @@ def _verify_run_artifacts(run_root: Path, *, require_transition: bool) -> dict[s
   }
 
 
-def _score_summaries(work_root: Path, case_id: str) -> dict[str, dict[str, Any]]:
+def _normalize_scorer_runs(
+  case: dict[str, Any],
+  application: str,
+  phase: str,
+) -> dict[str, dict[str, Any]]:
+  case_id = case["case_id"]
+  labels = ["clean", "seeded", *(item["label"] for item in case["controls"])]
+  declared = case.get("scorer_runs")
+  if declared is None:
+    declared = {
+      label: {
+        "run_id": f"{case_id}-{label}",
+        "application": application,
+        "case_id": case_id,
+        "configuration": case["seeded_profile"],
+        "profile": (
+          case["clean_profile"] if label == "clean"
+          else case["seeded_profile"] if label == "seeded"
+          else None
+        ),
+        "phase": phase,
+      }
+      for label in labels
+    }
+  if not isinstance(declared, dict) or set(declared) != set(labels):
+    raise BatchSpecError(
+      f"scorer run labels do not match required outputs: {case_id}")
+  normalized: dict[str, dict[str, Any]] = {}
+  observed_run_ids: set[str] = set()
+  required_fields = {
+    "run_id", "application", "case_id", "configuration", "profile", "phase",
+  }
+  for label in labels:
+    binding = declared[label]
+    if not isinstance(binding, dict) or set(binding) != required_fields:
+      raise BatchSpecError(f"scorer run declaration is invalid: {case_id} {label}")
+    run_id = binding.get("run_id")
+    if not isinstance(run_id, str) or not SCORER_RUN_ID_RE.fullmatch(run_id):
+      raise BatchSpecError(f"scorer run ID is invalid: {case_id} {label}")
+    expected_profile = (
+      case["clean_profile"] if label == "clean"
+      else case["seeded_profile"] if label == "seeded"
+      else binding.get("profile")
+    )
+    expected = {
+      "application": application,
+      "case_id": case_id,
+      "configuration": case["seeded_profile"],
+      "profile": expected_profile,
+      "phase": phase,
+    }
+    if any(binding.get(key) != value for key, value in expected.items()):
+      raise BatchSpecError(f"scorer run binding mismatch: {case_id} {label}")
+    if run_id in observed_run_ids:
+      raise BatchSpecError(f"duplicate scorer run ID declaration: {case_id}")
+    observed_run_ids.add(run_id)
+    normalized[label] = dict(binding)
+  return normalized
+
+
+def _normalized_run_path(value: object) -> str:
+  return str(value).replace("\\", "/") if isinstance(value, str) else ""
+
+
+def _score_summaries(
+  evidence_root: Path,
+  scorer_runs: dict[str, dict[str, Any]],
+  *,
+  verify_phase: bool = True,
+) -> dict[str, dict[str, Any]]:
+  expected_by_id = {
+    binding["run_id"]: (label, binding)
+    for label, binding in scorer_runs.items()
+  }
   summaries: dict[str, dict[str, Any]] = {}
-  for path in work_root.rglob("seeded_recovery_summary.json"):
+  for path in evidence_root.rglob("seeded_recovery_summary.json"):
     value = _read_json(path)
     run_id = value.get("score_run_id")
-    if not isinstance(run_id, str) or not run_id.startswith(f"{case_id}-"):
-      continue
-    label = run_id[len(case_id) + 1:]
+    if not isinstance(run_id, str) or run_id not in expected_by_id:
+      raise BatchSpecError(f"unknown scorer output: {run_id!r}")
+    label, binding = expected_by_id[run_id]
+    if value.get("app") != binding["application"]:
+      raise BatchSpecError(f"scorer application mismatch: {run_id}")
+    if value.get("config_id") != binding["configuration"]:
+      raise BatchSpecError(f"scorer configuration mismatch: {run_id}")
+    results = value.get("results")
+    if (
+      not isinstance(results, list)
+      or len(results) != 1
+      or not isinstance(results[0], dict)
+    ):
+      raise BatchSpecError(f"scorer result membership mismatch: {run_id}")
+    if results[0].get("seed_id") != binding["case_id"]:
+      raise BatchSpecError(f"cross-case scorer output: {run_id}")
+    input_run = _normalized_run_path((value.get("inputs") or {}).get("run_dir"))
+    output_run = _normalized_run_path((value.get("outputs") or {}).get("output_dir"))
+    phase_mismatch = (
+      verify_phase
+      and f"/{binding['phase']}/" not in f"/{input_run.strip('/')}/"
+    )
+    if (
+      not input_run.endswith(f"/{label}")
+      or phase_mismatch
+      or not output_run.endswith(f"/{run_id}")
+    ):
+      raise BatchSpecError(f"scorer run provenance mismatch: {run_id}")
+    if label in {"clean", "seeded"}:
+      metadata = _read_json(evidence_root / label / "run_metadata.json")
+      if (
+        metadata.get("app_name") != binding["application"]
+        or metadata.get("run_id") != label
+      ):
+        raise BatchSpecError(f"scorer profile role mismatch: {run_id}")
+    provenance = {
+      "app": value.get("app"),
+      "config_id": value.get("config_id"),
+      "score_run_id": run_id,
+      "input_run_dir": input_run,
+      "output_dir": output_run,
+    }
     if label in summaries:
       existing = summaries[label]
       digest = _sha256_file(path)
-      if digest != existing["sha256"]:
+      if digest != existing["sha256"] or provenance != existing["provenance"]:
         raise BatchSpecError(
-          f"conflicting duplicate scorer output for {case_id} {label}")
+          f"conflicting duplicate scorer output for {binding['case_id']} {label}")
       existing["alias_paths"].append(path.as_posix())
       continue
     summaries[label] = {
       "path": path.as_posix(),
       "sha256": _sha256_file(path),
       "counts": value.get("counts"),
+      "provenance": provenance,
       "alias_paths": [],
     }
+  expected_labels = set(scorer_runs)
+  if set(summaries) != expected_labels:
+    raise BatchSpecError(
+      "scorer output set mismatch: "
+      f"missing={sorted(expected_labels - set(summaries))}, "
+      f"unexpected={sorted(set(summaries) - expected_labels)}")
   return summaries
 
 
@@ -772,7 +902,7 @@ def _assess_case(
     isolation = validate_case(clean, seeded, contract)
     if isolation["overall_status"] != "PASS":
       raise BatchSpecError("mutation-isolation validation failed")
-    summaries = _score_summaries(work_root, case_id)
+    summaries = _score_summaries(evidence_source, case["scorer_runs"])
     expected_scores = [
       {"label": "clean", **case["expected_recovery"]["clean"]},
       {"label": "seeded", **case["expected_recovery"]["seeded"]},

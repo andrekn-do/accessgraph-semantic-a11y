@@ -1,0 +1,200 @@
+{
+  "schema_version": "artifact-contract-review-proposal-v1",
+  "target_review_schema": "artifact-contract-review-v1",
+  "record_status": "pending-formal-decision",
+  "affirmative_formal_review_decision_recorded": false,
+  "active_policy_acceptance_performed": false,
+  "case_id": "co-sem-058",
+  "taxonomy": "page-title-not-descriptive",
+  "application": "checkout-flow",
+  "cohort": "checkout-co-sem-058-reviewed",
+  "proposed_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+  "repository": {
+    "branch": "feature/checkout-scaled-batch",
+    "commit": "f81989d240807eeae4e3432c68fcfe26b0e88f87",
+    "tree": "48320139c31fcb17edc0d1da7d5ccab637d37e21"
+  },
+  "capture_baseline": {
+    "commit": "658b692329057a7b2b54be76cfcca276a6e3d594",
+    "tree": "b97fe0741cad849159bd80172a7ec9603439adb2"
+  },
+  "frozen_application_source": {
+    "root": "benchmarks/local-spas/checkout-flow",
+    "git_tree": "cd3a2dcc9c15912a3bb6c654f83a1cfa0376f4ad",
+    "sha256": "0840940e56679baa5379126f4b997e7e57c41da6bb64a7a16a74b92f3def29be",
+    "lockfile_sha256": "d8b9e7a5ee06bf0697540cb441e955bdc48c1ffb5679e8cddc2aec2315d54d67"
+  },
+  "contract": {
+    "review_pending_path": "extension/artifact_validation/contracts/checkout-scaled-batch-review-pending/co-sem-058.json",
+    "proposed_reviewed_path": "extension/artifact_validation/contracts/checkout-co-sem-058-reviewed/co-sem-058.json",
+    "sha256": "31df9b1be0af52018c6aac50ca432fc27a109aa15ee2dff4a98a89d1b32ae05b",
+    "byte_identical_copy_required": true,
+    "current_status": "review-pending",
+    "proposed_copy_active": false
+  },
+  "proposed_inactive_inputs": {
+    "manifest": "extension/artifact_validation/checkout-co-sem-058-reviewed-proposal-manifest.json",
+    "cohort": "extension/artifact_validation/cohorts/checkout-co-sem-058-reviewed-proposal.json",
+    "observed_evidence_mapping": "extension/artifact_validation/co-sem-058-observed-runs-v1.json"
+  },
+  "evidence_package": {
+    "name": "accessgraph-checkout-batch1-33-f81989d-v3",
+    "package_manifest_sha256": "b77066d292dfa902204014d945b007667abf7a05d21f39551dad4ae9b348e80e",
+    "package_tree_sha256": "1f9586582227420dd6b7bc8a48747107f93f208cd986d18463d70ba3247a16bf",
+    "batch_review_summary_sha256": "46d350cb0f953ca2935e2d0d572427060c4922e07fb5e6ade931d78decefa60b",
+    "batch_spec_sha256": "61e3fdca6f5d02133930887aef791b57f2abc4b4cef679acb460864de9e06509",
+    "package_file_count": 3550,
+    "runner_dossier_sha256": "8947388cbfa3278222df481a89dcc4007738d2cae98a0eee56ba784b70235359",
+    "case_retained_external_evidence_tree_sha256": "e2a3b0bbd14372f2aa797590444f08187266dc6d4c5779c0e1241e297b36a8c8",
+    "external_evidence_scope": "Complete acquisition, candidate, scorer, counterfactual, replay, focused-test, and untrimmed run material remains in this digest-bound package."
+  },
+  "observed_runs": {
+    "clean": {
+      "profile": "checkout-clean-v1",
+      "source_path": "extension/artifact_validation/review-evidence/co-sem-058/observed-runs-v1/clean",
+      "runtime_path": "versioned-observed-runs/checkout-batch1-29-v1/co-sem-058/clean",
+      "retained_file_count": 8,
+      "retained_size_bytes": 368384,
+      "retained_tree_sha256": "9bc7e66715daeda944bc7f279fd302b193f3d67da27ed4a16afd7e08bae6b7b0",
+      "complete_external_run": {
+        "file_count": 51,
+        "size_bytes": 1484810,
+        "tree_sha256": "9dcc7ab79a0952fb3d82ad406c76cc0cb6a5bb4dc6ee76bc71a2a85b69741eb0",
+        "run_metadata_sha256": "5101bc0f06b165f87b0d46ad436a38251298a020874a4b71442ec9bde3d2068a"
+      }
+    },
+    "seeded": {
+      "profile": "checkout-co-sem-058",
+      "source_path": "extension/artifact_validation/review-evidence/co-sem-058/observed-runs-v1/seeded",
+      "runtime_path": "versioned-observed-runs/checkout-batch1-29-v1/co-sem-058/seeded",
+      "retained_file_count": 8,
+      "retained_size_bytes": 368382,
+      "retained_tree_sha256": "0416bc1546cdfc1a4b58b9b311f123b22c2c5f0e52250c5233f45a7a14124208",
+      "complete_external_run": {
+        "file_count": 51,
+        "size_bytes": 1491666,
+        "tree_sha256": "614a2602b8405ac1b82239c8a3fb128b184ddd830967b38a609adc013da77301",
+        "run_metadata_sha256": "e3e674a325dc18c63321409a4a6b8312ed9fe9ba2246bec1285e2ff441b9e236"
+      }
+    }
+  },
+  "scenario": {
+    "routes": [
+      "/products"
+    ],
+    "canonical_states": [
+      "CO-S001"
+    ],
+    "contract_state_labels": [
+      "products"
+    ],
+    "clean_profile": "checkout-clean-v1",
+    "seeded_profile": "checkout-co-sem-058",
+    "mutation_targets": [
+      "document>html[0]>head[0]>title[0]>#text[0]"
+    ],
+    "effects": [
+      {
+        "seed_id": "co-sem-058",
+        "subject_id": "checkout.page.products",
+        "property": "document_title",
+        "value": {
+          "seeded_behavior": "On the Products route, keep the route, h1, product cards, navigation, language, landmarks, controls, and page structure unchanged but change the document title to Payment | Brightlane Checkout.",
+          "expected_candidate": {
+            "candidate_type": "page-title-not-descriptive",
+            "selection_reason": "page_title_with_route_and_content_context",
+            "type": "page-title-not-descriptive",
+            "title": "Payment | Brightlane Checkout",
+            "route": "/products",
+            "primary_heading": "Products"
+          },
+          "expected_evidence": {
+            "bucket": "page",
+            "primary_evidence_key": "page",
+            "attributes": {
+              "title": "Payment | Brightlane Checkout"
+            },
+            "context": {
+              "route": "/products",
+              "expected_visible_heading": "Products",
+              "expected_products_context": "Featured products, product cards, and current cart summary are visible."
+            }
+          }
+        }
+      }
+    ],
+    "graph_context_needed": "not_required",
+    "graph_transition": null
+  },
+  "technical_evidence_review": {
+    "status": "completed",
+    "verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+    "decision_recommendation": "APPROVABLE_WITH_DOCUMENTED_LIMITATIONS",
+    "critical_findings": 0,
+    "major_findings": 0,
+    "minor_findings": 0,
+    "does_not_constitute_formal_contract_approval": true,
+    "case_specific_rationale": "On the Products route, keep the route, h1, product cards, navigation, language, landmarks, controls, and page structure unchanged but change the document title to Payment | Brightlane Checkout."
+  },
+  "evidence_results": {
+    "clean_recovery": "0/1",
+    "seeded_recovery": "1/1",
+    "seeded_matched_candidates": 1,
+    "retained_candidate_id": "cand_2351ef0f5489",
+    "original_recovery_summaries": {
+      "clean": {
+        "path": "runner-package/cases/co-sem-058/evidence/clean/evaluation/seeded_recovery/checkout-co-sem-058-clean/seeded_recovery_summary.json",
+        "sha256": "6aa9728376edb6e3cc5d2d56c291fd51ae3594d3fda9c644059e430e790fc5bc"
+      },
+      "seeded": {
+        "path": "runner-package/cases/co-sem-058/evidence/seeded/evaluation/seeded_recovery/checkout-co-sem-058-seeded/seeded_recovery_summary.json",
+        "sha256": "8b524f90ce72e44f7f47f953aff0e0065c975883734c2257605209918a9453fa"
+      }
+    },
+    "verified_replay_summaries": {
+      "clean": {
+        "path": "runner-package/cases/co-sem-058/evidence/clean/evaluation/seeded_recovery/co-sem-058-clean/seeded_recovery_summary.json",
+        "sha256": "74aaa701d6ac5fdce5beee4d93919914a64c69256f6fcffd42d5dd23185a1794"
+      },
+      "seeded": {
+        "path": "runner-package/cases/co-sem-058/evidence/seeded/evaluation/seeded_recovery/co-sem-058-seeded/seeded_recovery_summary.json",
+        "sha256": "6f69b72cefe434c0876de951645030902bccd73f3f877b048f5d1fe42f7a4fe5"
+      }
+    },
+    "package_level_control_status": "NOT_CONFIGURED",
+    "configured_controls": [],
+    "contract_validation": "PASS",
+    "browser_integration": "PASSED",
+    "mutation_isolation": "PASS",
+    "graph_validation": "NOT_REQUIRED",
+    "llm_judgment_performed": false
+  },
+  "limitations": [
+    "The contract is independently approvable with documented limitations, but this checkpoint creates no authoritative formal approval.",
+    "Seeded evidence was consulted during scaled preparation and independent assessment; no clean-first provenance claim is made.",
+    "Independent negative controls are NOT_CONFIGURED.",
+    "Historical absolute acquisition paths are retained as provenance and are not portable runtime dependencies.",
+    "Complete acquisition, candidate, scorer, counterfactual, and replay material remains in the immutable external package.",
+    "Deterministic taxonomy-guided candidate recovery is not LLM semantic confirmation.",
+    "Approvability does not authorize current-policy activation."
+  ],
+  "policy_boundary": {
+    "accepted_unique_cases": 179,
+    "recorded_validation": {
+      "PASS": 177,
+      "FAIL": 0,
+      "INSUFFICIENT_EVIDENCE": 2
+    },
+    "case_included": false,
+    "active_manifest_change_authorized": false,
+    "status_change_authorized": false
+  },
+  "formal_contract_review": {
+    "status": "pending-separate-authorization-and-decision",
+    "decision": null,
+    "decision_timestamp": null,
+    "reviewer_identity": null,
+    "signature": null,
+    "required_next_action": "Independently review this inactive checkpoint, then obtain separate explicit authorization before recording an affirmative artifact-contract review decision."
+  }
+}

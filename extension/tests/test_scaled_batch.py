@@ -16,6 +16,7 @@ from extension.tools.scaled_batch import (
   BatchPhaseError,
   BatchSpecError,
   _module_case_results,
+  _normalize_scorer_runs,
   _replay_script,
   _score_summaries,
   _validate_score_outputs,
@@ -618,19 +619,37 @@ def test_scorer_outputs_reject_missing_unexpected_and_duplicate_results(
   with pytest.raises(BatchSpecError, match="unexpected=.*extra"):
     _validate_score_outputs({**summaries, "extra": summaries["clean"]}, expected)
 
+  binding = {
+    "clean": {
+      "run_id": "tm-sem-004-clean",
+      "application": "task-manager",
+      "case_id": "tm-sem-004",
+      "configuration": "task-manager-tm-sem-004",
+      "profile": "task-manager-clean-v1",
+      "phase": "remaining",
+    },
+  }
+  _write_json(tmp_path / "clean/run_metadata.json", {
+    "app_name": "task-manager", "run_id": "clean",
+  })
   summary = {
     "score_run_id": "tm-sem-004-clean",
+    "app": "task-manager",
+    "config_id": "task-manager-tm-sem-004",
+    "inputs": {"run_dir": "D:/work/remaining/tm-sem-004/clean"},
+    "outputs": {"output_dir": "D:/work/remaining/tm-sem-004/clean/evaluation/tm-sem-004-clean"},
+    "results": [{"seed_id": "tm-sem-004"}],
     "counts": {"expected_seeds": 1, "recovered_seeds": 0,
                "matched_candidates": 0},
   }
   _write_json(tmp_path / "one/seeded_recovery_summary.json", summary)
   _write_json(tmp_path / "two/seeded_recovery_summary.json", summary)
-  aliases = _score_summaries(tmp_path, "tm-sem-004")
+  aliases = _score_summaries(tmp_path, binding)
   assert len(aliases["clean"]["alias_paths"]) == 1
   summary["counts"]["recovered_seeds"] = 1
   _write_json(tmp_path / "two/seeded_recovery_summary.json", summary)
   with pytest.raises(BatchSpecError, match="conflicting duplicate scorer output"):
-    _score_summaries(tmp_path, "tm-sem-004")
+    _score_summaries(tmp_path, binding)
 
 
 def test_run_artifact_check_supports_list_transitions_and_detects_missing_files(
@@ -740,3 +759,194 @@ def test_replay_script_guards_native_exit_codes_and_disposable_cleanup(
       f"[scriptblock]::Create((Get-Content -Raw -LiteralPath '{path}')) | Out-Null",
     ], capture_output=True, text=True, check=False)
     assert parsed.returncode == 0, parsed.stderr
+
+
+
+def _scorer_case(*, explicit: bool = True) -> dict[str, object]:
+  case: dict[str, object] = {
+    "case_id": "co-sem-006",
+    "clean_profile": "checkout-clean-v1",
+    "seeded_profile": "checkout-co-sem-006",
+    "controls": [],
+  }
+  if explicit:
+    case["scorer_runs"] = {
+      label: {
+        "run_id": f"checkout-co-sem-006-{label}",
+        "application": "checkout-flow",
+        "case_id": "co-sem-006",
+        "configuration": "checkout-co-sem-006",
+        "profile": "checkout-clean-v1" if label == "clean" else "checkout-co-sem-006",
+        "phase": "smoke",
+      }
+      for label in ("clean", "seeded")
+    }
+  return case
+
+
+def _write_checkout_score(
+  root: Path,
+  label: str,
+  *,
+  run_id: str | None = None,
+  case_id: str = "co-sem-006",
+  config_id: str = "checkout-co-sem-006",
+) -> Path:
+  run_id = run_id or f"checkout-co-sem-006-{label}"
+  _write_json(root / label / "run_metadata.json", {
+    "app_name": "checkout-flow", "run_id": label,
+  })
+  path = root / label / "evaluation" / run_id / "seeded_recovery_summary.json"
+  _write_json(path, {
+    "score_run_id": run_id,
+    "app": "checkout-flow",
+    "config_id": config_id,
+    "inputs": {"run_dir": f"D:/work/smoke/co-sem-006/{label}"},
+    "outputs": {"output_dir": f"D:/work/smoke/co-sem-006/{label}/evaluation/{run_id}"},
+    "results": [{"seed_id": case_id}],
+    "counts": {
+      "expected_seeds": 1,
+      "recovered_seeds": 0 if label == "clean" else 1,
+      "matched_candidates": 0 if label == "clean" else 1,
+    },
+  })
+  return path
+
+
+def test_explicit_checkout_and_legacy_scorer_declarations() -> None:
+  explicit = _normalize_scorer_runs(_scorer_case(), "checkout-flow", "smoke")
+  assert explicit["clean"]["run_id"] == "checkout-co-sem-006-clean"
+  assert explicit["seeded"]["profile"] == "checkout-co-sem-006"
+  legacy = _normalize_scorer_runs(_scorer_case(explicit=False), "checkout-flow", "smoke")
+  assert legacy["clean"]["run_id"] == "co-sem-006-clean"
+  assert legacy["seeded"]["run_id"] == "co-sem-006-seeded"
+
+
+def test_scorer_declarations_reject_duplicate_and_profile_mismatch() -> None:
+  case = _scorer_case()
+  case["scorer_runs"]["seeded"]["run_id"] = case["scorer_runs"]["clean"]["run_id"]
+  with pytest.raises(BatchSpecError, match="duplicate scorer run ID"):
+    _normalize_scorer_runs(case, "checkout-flow", "smoke")
+  case = _scorer_case()
+  case["scorer_runs"]["clean"]["profile"] = "checkout-co-sem-006"
+  with pytest.raises(BatchSpecError, match="binding mismatch"):
+    _normalize_scorer_runs(case, "checkout-flow", "smoke")
+
+
+def test_strict_checkout_discovery_accepts_exact_original_ids(tmp_path: Path) -> None:
+  bindings = _normalize_scorer_runs(_scorer_case(), "checkout-flow", "smoke")
+  _write_checkout_score(tmp_path, "clean")
+  _write_checkout_score(tmp_path, "seeded")
+  summaries = _score_summaries(tmp_path, bindings)
+  results = _validate_score_outputs(summaries, [
+    {"label": "clean", "recovered": 0, "matched": 0},
+    {"label": "seeded", "recovered": 1, "matched": 1},
+  ])
+  assert [item["label"] for item in results] == ["clean", "seeded"]
+
+
+def test_strict_checkout_discovery_rejects_missing_and_unknown(tmp_path: Path) -> None:
+  bindings = _normalize_scorer_runs(_scorer_case(), "checkout-flow", "smoke")
+  _write_checkout_score(tmp_path, "clean")
+  with pytest.raises(BatchSpecError, match="missing=.*seeded"):
+    _score_summaries(tmp_path, bindings)
+  _write_checkout_score(tmp_path, "seeded")
+  _write_checkout_score(tmp_path, "control", run_id="checkout-co-sem-006-control")
+  with pytest.raises(BatchSpecError, match="unknown scorer output"):
+    _score_summaries(tmp_path, bindings)
+
+
+def test_strict_checkout_discovery_rejects_cross_case_and_configuration(
+  tmp_path: Path,
+) -> None:
+  bindings = _normalize_scorer_runs(_scorer_case(), "checkout-flow", "smoke")
+  _write_checkout_score(tmp_path, "clean", case_id="co-sem-007")
+  _write_checkout_score(tmp_path, "seeded")
+  with pytest.raises(BatchSpecError, match="cross-case"):
+    _score_summaries(tmp_path, bindings)
+  shutil.rmtree(tmp_path / "clean/evaluation")
+  _write_checkout_score(tmp_path, "clean", config_id="checkout-co-sem-007")
+  with pytest.raises(BatchSpecError, match="configuration mismatch"):
+    _score_summaries(tmp_path, bindings)
+
+
+@pytest.mark.parametrize(
+  "scenario",
+  [
+    "missing",
+    "null",
+    "empty",
+    "duplicate-same-case",
+    "correct-plus-foreign",
+    "malformed",
+  ],
+)
+def test_strict_checkout_discovery_rejects_invalid_result_membership(
+  tmp_path: Path,
+  scenario: str,
+) -> None:
+  bindings = _normalize_scorer_runs(_scorer_case(), "checkout-flow", "smoke")
+  clean_path = _write_checkout_score(tmp_path, "clean")
+  _write_checkout_score(tmp_path, "seeded")
+  summary = json.loads(clean_path.read_text(encoding="utf-8"))
+  expected = {"seed_id": "co-sem-006"}
+  if scenario == "missing":
+    summary.pop("results")
+  elif scenario == "null":
+    summary["results"] = None
+  elif scenario == "empty":
+    summary["results"] = []
+  elif scenario == "duplicate-same-case":
+    summary["results"] = [expected, dict(expected)]
+  elif scenario == "correct-plus-foreign":
+    summary["results"] = [expected, {"seed_id": "co-sem-007"}]
+  else:
+    summary["results"] = ["not-an-object"]
+  _write_json(clean_path, summary)
+  with pytest.raises(BatchSpecError, match="result membership mismatch"):
+    _score_summaries(tmp_path, bindings)
+
+
+def test_strict_checkout_discovery_rejects_wrong_single_case_result(
+  tmp_path: Path,
+) -> None:
+  bindings = _normalize_scorer_runs(_scorer_case(), "checkout-flow", "smoke")
+  _write_checkout_score(tmp_path, "clean", case_id="co-sem-007")
+  _write_checkout_score(tmp_path, "seeded")
+  with pytest.raises(BatchSpecError, match="cross-case scorer output"):
+    _score_summaries(tmp_path, bindings)
+
+
+def test_case_result_membership_does_not_bypass_invalid_counts(
+  tmp_path: Path,
+) -> None:
+  bindings = _normalize_scorer_runs(_scorer_case(), "checkout-flow", "smoke")
+  _write_checkout_score(tmp_path, "clean")
+  seeded_path = _write_checkout_score(tmp_path, "seeded")
+  seeded = json.loads(seeded_path.read_text(encoding="utf-8"))
+  seeded["counts"]["recovered_seeds"] = 0
+  _write_json(seeded_path, seeded)
+  summaries = _score_summaries(tmp_path, bindings)
+  with pytest.raises(BatchSpecError, match="scorer output mismatch"):
+    _validate_score_outputs(summaries, [
+      {"label": "clean", "recovered": 0, "matched": 0},
+      {"label": "seeded", "recovered": 1, "matched": 1},
+    ])
+
+
+def test_one_case_result_can_retain_two_matched_candidates(tmp_path: Path) -> None:
+  bindings = _normalize_scorer_runs(_scorer_case(), "checkout-flow", "smoke")
+  _write_checkout_score(tmp_path, "clean")
+  seeded_path = _write_checkout_score(tmp_path, "seeded")
+  seeded = json.loads(seeded_path.read_text(encoding="utf-8"))
+  seeded["results"][0]["matched_candidates"] = [
+    {"candidate_id": "cand_one"}, {"candidate_id": "cand_two"},
+  ]
+  seeded["counts"]["matched_candidates"] = 2
+  _write_json(seeded_path, seeded)
+  summaries = _score_summaries(tmp_path, bindings)
+  results = _validate_score_outputs(summaries, [
+    {"label": "clean", "recovered": 0, "matched": 0},
+    {"label": "seeded", "recovered": 1, "matched": 2},
+  ])
+  assert results[1]["observed"]["matched_candidates"] == 2

@@ -1,0 +1,98 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "co-sem-066",
+  "application": "checkout-flow",
+  "profile": "checkout-co-sem-066",
+  "effects": [
+    {
+      "seed_id": "co-sem-066",
+      "subject_id": "checkout.products.categoryTabs.deskAccessories",
+      "property": "aria_selected",
+      "value": {
+        "seeded_behavior": "On the initial Products route, keep the Desk accessories category tab functionally selected with selected styling, roving tabindex 0, and its controlled panel visible, but render aria-selected=\"false\" on that same tab.",
+        "expected_candidate": {
+          "candidate_type": "aria-state-mismatch",
+          "selection_reason": "element_with_observable_aria_state_attribute",
+          "type": "aria-state-mismatch",
+          "selector_hint": "[data-testid=\"product-category-tab-desk-accessories\"]",
+          "text": "Desk accessories",
+          "role": "tab",
+          "declared_state": {
+            "aria_selected": "false"
+          }
+        },
+        "expected_evidence": {
+          "bucket": "buttons",
+          "selector_hint": "[data-testid=\"product-category-tab-desk-accessories\"]",
+          "attributes": {
+            "tag": "button",
+            "role": "tab",
+            "text": "Desk accessories",
+            "accessible_name": "Desk accessories"
+          },
+          "primary_evidence_key": "aria_state",
+          "state_attributes": {
+            "aria_selected": "false"
+          },
+          "context": {
+            "route": "/products",
+            "declared_state": "Desk accessories tab carries aria-selected false.",
+            "actual_state_evidence": "Desk accessories keeps selected styling, tabindex 0, and its controlled panel remains visible.",
+            "controlled_panel_evidence": "The desk-accessories-panel remains the visible tabpanel labelled by the Desk accessories tab while the office-supplies-panel remains hidden.",
+            "peer_state_evidence": "The Office supplies tab remains inactive with aria-selected false and its panel hidden."
+          }
+        }
+      }
+    }
+  ],
+  "mutation_targets": [
+    "product-category-tab-desk-accessories"
+  ],
+  "states": [
+    {
+      "label": "products",
+      "clean_state": "state_0000",
+      "seeded_state": "state_0000",
+      "expected_route": "/products",
+      "expected_canonical_state": "CO-S001",
+      "dom_differences": [
+        {
+          "path": "testid:product-category-tab-desk-accessories",
+          "kind": "attribute",
+          "field": "aria-selected",
+          "clean": "true",
+          "seeded": "false"
+        }
+      ],
+      "ax_replacements": [
+        {
+          "clean": "      - tab \"Desk accessories\" [selected]",
+          "seeded": "      - tab \"Desk accessories\""
+        }
+      ]
+    }
+  ],
+  "transition": null,
+  "draft_review": {
+    "status": "review-pending",
+    "preparation_method": "observed-clean-seeded-exact-draft-v1",
+    "derived_from": {
+      "authoritative_profile": "checkout-co-sem-066",
+      "clean_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch1-33-f81989d-v3\\runner-package\\cases\\co-sem-066\\evidence\\clean",
+      "seeded_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch1-33-f81989d-v3\\runner-package\\cases\\co-sem-066\\evidence\\seeded",
+      "source_state": "state_0000"
+    },
+    "seeded_artifact_consulted": true,
+    "clean_first_provenance_claimed": false,
+    "formal_approval_created": false,
+    "unsupported_effects": [],
+    "unresolved_expectations": [],
+    "manual_decisions": [
+      "The draft binds exact observed DOM and accessibility differences to the authoritative mutation metadata.",
+      "Seeded evidence was consulted during scaled preparation; no clean-first or formal-approval claim is made."
+    ],
+    "preparation_validation": {
+      "status": "PASS"
+    }
+  }
+}

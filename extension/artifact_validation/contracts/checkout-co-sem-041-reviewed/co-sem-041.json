@@ -1,0 +1,93 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "co-sem-041",
+  "application": "checkout-flow",
+  "profile": "checkout-co-sem-041",
+  "effects": [
+    {
+      "seed_id": "co-sem-041",
+      "subject_id": "checkout.products.pageHeading",
+      "property": "visible_text",
+      "value": {
+        "seeded_behavior": "On the Products route, keep the native h1 element, heading level, route, document title, and page content unchanged but change the page h1 visible text and natural accessible name to Payment details.",
+        "expected_candidate": {
+          "candidate_type": "heading-not-descriptive",
+          "selection_reason": "heading_with_section_context_evidence",
+          "type": "heading-not-descriptive",
+          "selector_hint": "h1:nth-of-type(1)",
+          "tag": "h1",
+          "level": 1,
+          "text": "Payment details",
+          "accessible_name": "Payment details"
+        },
+        "expected_evidence": {
+          "selector_hint": "h1:nth-of-type(1)",
+          "attributes": {
+            "tag": "h1",
+            "text": "Payment details",
+            "level": 1,
+            "accessible_name": "Payment details"
+          },
+          "bucket": "headings",
+          "primary_evidence_key": "heading",
+          "context": {
+            "route": "/products",
+            "document_title": "Products | Brightlane Checkout",
+            "outline_context": "h1 Payment details, h2 Featured products, h3 Browse by category",
+            "page_purpose_evidence": "Browse featured products and update the cart summary; Featured products; Desk lamp; Notebook set; Cable organizer."
+          }
+        }
+      }
+    }
+  ],
+  "mutation_targets": [
+    "route-products"
+  ],
+  "states": [
+    {
+      "label": "products",
+      "clean_state": "state_0000",
+      "seeded_state": "state_0000",
+      "expected_route": "/products",
+      "expected_canonical_state": "CO-S001",
+      "dom_differences": [
+        {
+          "path": "testid:route-products>div[0]>h1[0]>#text[0]",
+          "kind": "text",
+          "field": "value",
+          "clean": "Products",
+          "seeded": "Payment details"
+        }
+      ],
+      "ax_replacements": [
+        {
+          "clean": "  - heading \"Products\" [level=1]",
+          "seeded": "  - heading \"Payment details\" [level=1]"
+        }
+      ]
+    }
+  ],
+  "transition": null,
+  "draft_review": {
+    "status": "review-pending",
+    "preparation_method": "observed-clean-seeded-exact-draft-v1",
+    "derived_from": {
+      "authoritative_profile": "checkout-co-sem-041",
+      "clean_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch1-33-f81989d-v3\\runner-package\\cases\\co-sem-041\\evidence\\clean",
+      "seeded_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch1-33-f81989d-v3\\runner-package\\cases\\co-sem-041\\evidence\\seeded",
+      "source_state": "state_0000"
+    },
+    "seeded_artifact_consulted": true,
+    "clean_first_provenance_claimed": false,
+    "formal_approval_created": false,
+    "unsupported_effects": [],
+    "unresolved_expectations": [],
+    "manual_decisions": [
+      "The draft binds exact observed DOM and accessibility differences to the authoritative mutation metadata.",
+      "Seeded evidence was consulted during scaled preparation; no clean-first or formal-approval claim is made."
+    ],
+    "preparation_validation": {
+      "status": "PASS"
+    }
+  }
+}

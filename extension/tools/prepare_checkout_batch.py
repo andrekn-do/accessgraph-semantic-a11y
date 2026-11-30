@@ -221,6 +221,31 @@ def _unresolved_contract(
   }
 
 
+def _declared_scorer_runs(
+  case_id: str,
+  seeded_profile: str,
+  run_ids: object,
+  phase: str,
+) -> dict[str, dict[str, Any]]:
+  if not isinstance(run_ids, dict) or set(run_ids) != {"clean", "seeded"}:
+    raise ValueError(f"explicit clean/seeded scorer run IDs are required for {case_id}")
+  if any(not isinstance(value, str) or not value for value in run_ids.values()):
+    raise ValueError(f"invalid scorer run ID declaration for {case_id}")
+  if len(set(run_ids.values())) != 2:
+    raise ValueError(f"duplicate scorer run ID declaration for {case_id}")
+  return {
+    label: {
+      "run_id": run_ids[label],
+      "application": "checkout-flow",
+      "case_id": case_id,
+      "configuration": seeded_profile,
+      "profile": "checkout-clean-v1" if label == "clean" else seeded_profile,
+      "phase": phase,
+    }
+    for label in ("clean", "seeded")
+  }
+
+
 def _select_smoke_cases(cases: list[dict[str, Any]]) -> list[str]:
   executable = [case for case in cases if "quarantine" not in case]
   graph = [case["case_id"] for case in executable
@@ -312,7 +337,12 @@ def prepare(
         }
     _write_json(contract_path, contract_value)
 
-    summaries = _score_summaries(preparation_root, case_id)
+    scorer_runs = _declared_scorer_runs(
+      case_id, variant["profile"], planned.get("scorer_run_ids"), "remaining")
+    summaries = (
+      _score_summaries(evidence_root, scorer_runs, verify_phase=False)
+      if evidence_root else {}
+    )
     if evidence_error is None and not {"clean", "seeded"} <= set(summaries):
       raise ValueError(f"clean/seeded scorer outputs are missing for {case_id}")
     controls, control_overrides, control_validation = validate_control_expectations(
@@ -369,11 +399,21 @@ def prepare(
       "control_validation": control_validation,
     })
 
+  smoke_cases = _select_smoke_cases(cases)
+  smoke_set = set(smoke_cases)
+  planned_by_id = {item["case_id"]: item for item in template["cases"]}
+  for case in cases:
+    case["scorer_runs"] = _declared_scorer_runs(
+      case["case_id"], case["seeded_profile"],
+      planned_by_id[case["case_id"]].get("scorer_run_ids"),
+      "smoke" if case["case_id"] in smoke_set else "remaining",
+    )
+
   spec = {
     **{key: value for key, value in template.items()
        if key not in {"cases", "smoke_cases", "status"}},
     "status": "evidence-pilot",
-    "smoke_cases": _select_smoke_cases(cases),
+    "smoke_cases": smoke_cases,
     "control_default": dict(ZERO_CONTROL_OUTCOME),
     "shared_limitations": [
       "All contracts remain review-pending; this package creates no formal approval.",

@@ -1,0 +1,104 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "co-sem-114",
+  "application": "checkout-flow",
+  "profile": "checkout-co-sem-114",
+  "effects": [
+    {
+      "seed_id": "co-sem-114",
+      "subject_id": "checkout.products.categoryTablist",
+      "property": "accessible_name",
+      "value": {
+        "seeded_behavior": "On the initial Products route, keep the product-category tablist role, child tabs, selected state, roving tabindex, aria-controls relationships, keyboard behavior, panels, and category content unchanged, but change only the tablist accessible name from Product categories to Payment methods.",
+        "expected_candidate": {
+          "candidate_type": "widget-label-purpose-mismatch",
+          "selection_reason": "interactive_widget_with_label_role_or_state_evidence",
+          "type": "widget-label-purpose-mismatch",
+          "selector_hint": "[data-testid=\"product-category-tablist\"]",
+          "visible_text": "Desk accessories Office supplies",
+          "accessible_name": "Payment methods"
+        },
+        "expected_evidence": {
+          "bucket": "visual_cues",
+          "selector_hint": "[data-testid=\"product-category-tablist\"]",
+          "primary_evidence_key": "widget",
+          "attributes": {
+            "tag": "div",
+            "role": "tablist",
+            "text": "Desk accessories Office supplies",
+            "accessible_name": "Payment methods",
+            "aria_label": "Payment methods"
+          },
+          "context": {
+            "data_testid": "product-category-tablist",
+            "route": "/products",
+            "child_tabs": [
+              {
+                "id": "desk-accessories-tab",
+                "name": "Desk accessories",
+                "aria_controls": "desk-accessories-panel",
+                "aria_selected": "true"
+              },
+              {
+                "id": "office-supplies-tab",
+                "name": "Office supplies",
+                "aria_controls": "office-supplies-panel",
+                "aria_selected": "false"
+              }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "mutation_targets": [
+    "product-category-tablist"
+  ],
+  "states": [
+    {
+      "label": "products",
+      "clean_state": "state_0000",
+      "seeded_state": "state_0000",
+      "expected_route": "/products",
+      "expected_canonical_state": "CO-S001",
+      "dom_differences": [
+        {
+          "path": "testid:product-category-tablist",
+          "kind": "attribute",
+          "field": "aria-label",
+          "clean": "Product categories",
+          "seeded": "Payment methods"
+        }
+      ],
+      "ax_replacements": [
+        {
+          "clean": "    - tablist \"Product categories\":",
+          "seeded": "    - tablist \"Payment methods\":"
+        }
+      ]
+    }
+  ],
+  "transition": null,
+  "draft_review": {
+    "status": "review-pending",
+    "preparation_method": "observed-clean-seeded-exact-draft-v1",
+    "derived_from": {
+      "authoritative_profile": "checkout-co-sem-114",
+      "clean_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch1-33-f81989d-v3\\runner-package\\cases\\co-sem-114\\evidence\\clean",
+      "seeded_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch1-33-f81989d-v3\\runner-package\\cases\\co-sem-114\\evidence\\seeded",
+      "source_state": "state_0000"
+    },
+    "seeded_artifact_consulted": true,
+    "clean_first_provenance_claimed": false,
+    "formal_approval_created": false,
+    "unsupported_effects": [],
+    "unresolved_expectations": [],
+    "manual_decisions": [
+      "The draft binds exact observed DOM and accessibility differences to the authoritative mutation metadata.",
+      "Seeded evidence was consulted during scaled preparation; no clean-first or formal-approval claim is made."
+    ],
+    "preparation_validation": {
+      "status": "PASS"
+    }
+  }
+}

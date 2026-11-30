@@ -1,0 +1,136 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "co-sem-113",
+  "application": "checkout-flow",
+  "profile": "checkout-co-sem-113",
+  "effects": [
+    {
+      "seed_id": "co-sem-113",
+      "subject_id": "checkout.products.categoryTabs.deskAccessories",
+      "property": "controlled_content",
+      "value": {
+        "seeded_behavior": "On the initial Products route, keep the selected Desk accessories tab label, accessible name, role, aria-selected state, roving tabindex, and aria-controls relationship unchanged, but render Office supplies content inside its desk-accessories-panel.",
+        "expected_candidate": {
+          "candidate_type": "widget-label-purpose-mismatch",
+          "selection_reason": "interactive_widget_with_label_role_or_state_evidence",
+          "type": "widget-label-purpose-mismatch",
+          "selector_hint": "[data-testid=\"product-category-tab-desk-accessories\"]",
+          "visible_text": "Desk accessories",
+          "accessible_name": "Desk accessories"
+        },
+        "expected_evidence": {
+          "selector_hint": "[data-testid=\"product-category-tab-desk-accessories\"]",
+          "attributes": {
+            "tag": "button",
+            "role": "tab",
+            "text": "Desk accessories",
+            "accessible_name": "Desk accessories",
+            "aria_controls": "desk-accessories-panel",
+            "aria_selected": "true"
+          },
+          "bucket": "buttons",
+          "primary_evidence_key": "widget",
+          "candidate_evidence": {
+            "supporting": {
+              "widget_label_purpose_context_v1": {
+                "schema_version": "widget_label_purpose_context_v1",
+                "controlled_or_revealed_content": [
+                  {
+                    "relationship_type": "controls",
+                    "bucket": "visual_cues",
+                    "tag": "div",
+                    "role": "tabpanel",
+                    "selector": "div#desk-accessories-panel",
+                    "text_excerpt": "Everyday supplies for notes and planning. Notebook set",
+                    "visible": true
+                  }
+                ]
+              }
+            }
+          },
+          "context": {
+            "controlled_panel": "desk-accessories-panel",
+            "controlled_panel_content": "Everyday supplies for notes and planning.Notebook set",
+            "controlled_panel_visible": true,
+            "tablist_name": "Product categories",
+            "data_testid": "product-category-tab-desk-accessories"
+          }
+        }
+      }
+    }
+  ],
+  "mutation_targets": [
+    "product-category-panel-desk-accessories"
+  ],
+  "states": [
+    {
+      "label": "products",
+      "clean_state": "state_0000",
+      "seeded_state": "state_0000",
+      "expected_route": "/products",
+      "expected_canonical_state": "CO-S001",
+      "dom_differences": [
+        {
+          "path": "testid:product-category-panel-desk-accessories>p[0]>#text[0]",
+          "kind": "text",
+          "field": "value",
+          "clean": "Lighting and cable tools for a tidy workspace.",
+          "seeded": "Everyday supplies for notes and planning."
+        },
+        {
+          "path": "testid:product-category-panel-desk-accessories>ul[0]>li[0]>#text[0]",
+          "kind": "text",
+          "field": "value",
+          "clean": "Desk lamp",
+          "seeded": "Notebook set"
+        },
+        {
+          "path": "testid:product-category-panel-desk-accessories>ul[0]>li[1]",
+          "kind": "element",
+          "field": "presence",
+          "clean": {
+            "type": "element",
+            "tag": "li",
+            "attributes": {},
+            "children": [
+              {
+                "type": "text",
+                "value": "Cable organizer"
+              }
+            ]
+          },
+          "seeded": null
+        }
+      ],
+      "ax_replacements": [
+        {
+          "clean": "      - paragraph: Lighting and cable tools for a tidy workspace.\n      - list:\n        - listitem: Desk lamp\n        - listitem: Cable organizer",
+          "seeded": "      - paragraph: Everyday supplies for notes and planning.\n      - list:\n        - listitem: Notebook set"
+        }
+      ]
+    }
+  ],
+  "transition": null,
+  "draft_review": {
+    "status": "review-pending",
+    "preparation_method": "observed-clean-seeded-exact-draft-v1",
+    "derived_from": {
+      "authoritative_profile": "checkout-co-sem-113",
+      "clean_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch1-33-f81989d-v3\\runner-package\\cases\\co-sem-113\\evidence\\clean",
+      "seeded_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch1-33-f81989d-v3\\runner-package\\cases\\co-sem-113\\evidence\\seeded",
+      "source_state": "state_0000"
+    },
+    "seeded_artifact_consulted": true,
+    "clean_first_provenance_claimed": false,
+    "formal_approval_created": false,
+    "unsupported_effects": [],
+    "unresolved_expectations": [],
+    "manual_decisions": [
+      "The draft binds exact observed DOM and accessibility differences to the authoritative mutation metadata.",
+      "Seeded evidence was consulted during scaled preparation; no clean-first or formal-approval claim is made."
+    ],
+    "preparation_validation": {
+      "status": "PASS"
+    }
+  }
+}

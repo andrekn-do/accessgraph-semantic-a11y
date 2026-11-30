@@ -1,0 +1,194 @@
+{
+  "schema_version": "artifact-contract-review-proposal-v1",
+  "target_review_schema": "artifact-contract-review-v1",
+  "record_status": "pending-formal-decision",
+  "affirmative_formal_review_decision_recorded": false,
+  "active_policy_acceptance_performed": false,
+  "case_id": "co-sem-007",
+  "taxonomy": "image-alt-not-descriptive",
+  "application": "checkout-flow",
+  "cohort": "checkout-co-sem-007-reviewed",
+  "proposed_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+  "repository": {
+    "branch": "feature/checkout-scaled-batch",
+    "commit": "f81989d240807eeae4e3432c68fcfe26b0e88f87",
+    "tree": "48320139c31fcb17edc0d1da7d5ccab637d37e21"
+  },
+  "capture_baseline": {
+    "commit": "658b692329057a7b2b54be76cfcca276a6e3d594",
+    "tree": "b97fe0741cad849159bd80172a7ec9603439adb2"
+  },
+  "frozen_application_source": {
+    "root": "benchmarks/local-spas/checkout-flow",
+    "git_tree": "cd3a2dcc9c15912a3bb6c654f83a1cfa0376f4ad",
+    "sha256": "0840940e56679baa5379126f4b997e7e57c41da6bb64a7a16a74b92f3def29be",
+    "lockfile_sha256": "d8b9e7a5ee06bf0697540cb441e955bdc48c1ffb5679e8cddc2aec2315d54d67"
+  },
+  "contract": {
+    "review_pending_path": "extension/artifact_validation/contracts/checkout-scaled-batch-review-pending/co-sem-007.json",
+    "proposed_reviewed_path": "extension/artifact_validation/contracts/checkout-co-sem-007-reviewed/co-sem-007.json",
+    "sha256": "6822f4c29d2a5e4e4da99e775f20bab75f53567d995f3b02193900745fec7f09",
+    "byte_identical_copy_required": true,
+    "current_status": "review-pending",
+    "proposed_copy_active": false
+  },
+  "proposed_inactive_inputs": {
+    "manifest": "extension/artifact_validation/checkout-co-sem-007-reviewed-proposal-manifest.json",
+    "cohort": "extension/artifact_validation/cohorts/checkout-co-sem-007-reviewed-proposal.json",
+    "observed_evidence_mapping": "extension/artifact_validation/co-sem-007-observed-runs-v1.json"
+  },
+  "evidence_package": {
+    "name": "accessgraph-checkout-batch1-33-f81989d-v3",
+    "package_manifest_sha256": "b77066d292dfa902204014d945b007667abf7a05d21f39551dad4ae9b348e80e",
+    "package_tree_sha256": "1f9586582227420dd6b7bc8a48747107f93f208cd986d18463d70ba3247a16bf",
+    "batch_review_summary_sha256": "46d350cb0f953ca2935e2d0d572427060c4922e07fb5e6ade931d78decefa60b",
+    "batch_spec_sha256": "61e3fdca6f5d02133930887aef791b57f2abc4b4cef679acb460864de9e06509",
+    "package_file_count": 3550,
+    "runner_dossier_sha256": "57c19b74f78525f88f5702a51fe2a1a0a79be465fe6b3c64603a50b1ae8fc846",
+    "case_retained_external_evidence_tree_sha256": "5ef2998da8a436121ecf982db1f44f462f770f82ff78882e4817184ee170fe50",
+    "external_evidence_scope": "Complete acquisition, candidate, scorer, counterfactual, replay, focused-test, and untrimmed run material remains in this digest-bound package."
+  },
+  "observed_runs": {
+    "clean": {
+      "profile": "checkout-clean-v1",
+      "source_path": "extension/artifact_validation/review-evidence/co-sem-007/observed-runs-v1/clean",
+      "runtime_path": "versioned-observed-runs/checkout-batch1-29-v1/co-sem-007/clean",
+      "retained_file_count": 8,
+      "retained_size_bytes": 368200,
+      "retained_tree_sha256": "728ed7ad74037dd50dce173079f47ab8069c6db2a40ea6592dc3dc8504b13c8a",
+      "complete_external_run": {
+        "file_count": 51,
+        "size_bytes": 1421543,
+        "tree_sha256": "eaf739d1f9a868fbba05754dbf9317ee5038a7dd70245b763ef1d08852851250",
+        "run_metadata_sha256": "88db3a7920756d780a3c40f7fbf731951cbbb4ccc97a1f60f5b6b5e32f9668d8"
+      }
+    },
+    "seeded": {
+      "profile": "checkout-co-sem-007",
+      "source_path": "extension/artifact_validation/review-evidence/co-sem-007/observed-runs-v1/seeded",
+      "runtime_path": "versioned-observed-runs/checkout-batch1-29-v1/co-sem-007/seeded",
+      "retained_file_count": 8,
+      "retained_size_bytes": 368129,
+      "retained_tree_sha256": "266759bf70494dff415a3dc8f69dd6dc44cbcc77c2bffeef46bbe1c5151e524d",
+      "complete_external_run": {
+        "file_count": 51,
+        "size_bytes": 1428461,
+        "tree_sha256": "9a045b8267c8c97eeab79ae61c23aed2045e8557f6b31ffa1b27eb0ae18cf822",
+        "run_metadata_sha256": "43782c5dd7467299edafb123c988a4cfc0b1553d24f5bc21b43e61f547c8e265"
+      }
+    }
+  },
+  "scenario": {
+    "routes": [
+      "/products"
+    ],
+    "canonical_states": [
+      "CO-S001"
+    ],
+    "contract_state_labels": [
+      "products"
+    ],
+    "clean_profile": "checkout-clean-v1",
+    "seeded_profile": "checkout-co-sem-007",
+    "mutation_targets": [
+      "product-image-prod-desk-lamp"
+    ],
+    "effects": [
+      {
+        "seed_id": "co-sem-007",
+        "subject_id": "checkout.products.deskLamp.image",
+        "property": "alt",
+        "value": {
+          "seeded_behavior": "Keep the Desk lamp product image visible but change its alt text to Floor lamp.",
+          "expected_candidate": {
+            "selector_hint": "[data-testid=\"product-image-prod-desk-lamp\"]",
+            "candidate_type": "image-alt-not-descriptive",
+            "selection_reason": "visible_image_with_text_alternative_and_context",
+            "type": "image-alt-not-descriptive",
+            "alt": "Floor lamp"
+          },
+          "expected_evidence": {
+            "selector_hint": "[data-testid=\"product-image-prod-desk-lamp\"]",
+            "attributes": {
+              "alt": "Floor lamp"
+            },
+            "bucket": "images"
+          }
+        }
+      }
+    ],
+    "graph_context_needed": "not_required",
+    "graph_transition": null
+  },
+  "technical_evidence_review": {
+    "status": "completed",
+    "verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+    "decision_recommendation": "APPROVABLE_WITH_DOCUMENTED_LIMITATIONS",
+    "critical_findings": 0,
+    "major_findings": 0,
+    "minor_findings": 0,
+    "does_not_constitute_formal_contract_approval": true,
+    "case_specific_rationale": "Keep the Desk lamp product image visible but change its alt text to Floor lamp."
+  },
+  "evidence_results": {
+    "clean_recovery": "0/1",
+    "seeded_recovery": "1/1",
+    "seeded_matched_candidates": 1,
+    "retained_candidate_id": "cand_ef51f348d712",
+    "original_recovery_summaries": {
+      "clean": {
+        "path": "runner-package/cases/co-sem-007/evidence/clean/evaluation/seeded_recovery/checkout-co-sem-007-clean/seeded_recovery_summary.json",
+        "sha256": "0e2d0d1e2b7c296dc5a98cfb1b5ab32352c9e2ef99f9fbcc338f1170035191ac"
+      },
+      "seeded": {
+        "path": "runner-package/cases/co-sem-007/evidence/seeded/evaluation/seeded_recovery/checkout-co-sem-007-seeded/seeded_recovery_summary.json",
+        "sha256": "7c2610cc9e7aa4baa437cbd99794ab8eecc932fa34844e03ba4ad91d06a8608c"
+      }
+    },
+    "verified_replay_summaries": {
+      "clean": {
+        "path": "runner-package/cases/co-sem-007/evidence/clean/evaluation/seeded_recovery/co-sem-007-clean/seeded_recovery_summary.json",
+        "sha256": "6679dce07b775f61731a86809a0432f92007919cc00dbcc1fe0f3b2cc160fb1d"
+      },
+      "seeded": {
+        "path": "runner-package/cases/co-sem-007/evidence/seeded/evaluation/seeded_recovery/co-sem-007-seeded/seeded_recovery_summary.json",
+        "sha256": "41bc4e20383588d07efb9611a4f57cd3a407a145f04545eed0ed8c917e649216"
+      }
+    },
+    "package_level_control_status": "NOT_CONFIGURED",
+    "configured_controls": [],
+    "contract_validation": "PASS",
+    "browser_integration": "PASSED",
+    "mutation_isolation": "PASS",
+    "graph_validation": "NOT_REQUIRED",
+    "llm_judgment_performed": false
+  },
+  "limitations": [
+    "The contract is independently approvable with documented limitations, but this checkpoint creates no authoritative formal approval.",
+    "Seeded evidence was consulted during scaled preparation and independent assessment; no clean-first provenance claim is made.",
+    "Independent negative controls are NOT_CONFIGURED.",
+    "Historical absolute acquisition paths are retained as provenance and are not portable runtime dependencies.",
+    "Complete acquisition, candidate, scorer, counterfactual, and replay material remains in the immutable external package.",
+    "Deterministic taxonomy-guided candidate recovery is not LLM semantic confirmation.",
+    "Approvability does not authorize current-policy activation."
+  ],
+  "policy_boundary": {
+    "accepted_unique_cases": 179,
+    "recorded_validation": {
+      "PASS": 177,
+      "FAIL": 0,
+      "INSUFFICIENT_EVIDENCE": 2
+    },
+    "case_included": false,
+    "active_manifest_change_authorized": false,
+    "status_change_authorized": false
+  },
+  "formal_contract_review": {
+    "status": "pending-separate-authorization-and-decision",
+    "decision": null,
+    "decision_timestamp": null,
+    "reviewer_identity": null,
+    "signature": null,
+    "required_next_action": "Independently review this inactive checkpoint, then obtain separate explicit authorization before recording an affirmative artifact-contract review decision."
+  }
+}

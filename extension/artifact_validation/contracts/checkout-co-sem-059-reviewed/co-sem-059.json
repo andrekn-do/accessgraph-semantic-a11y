@@ -1,0 +1,81 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "co-sem-059",
+  "application": "checkout-flow",
+  "profile": "checkout-co-sem-059",
+  "effects": [
+    {
+      "seed_id": "co-sem-059",
+      "subject_id": "checkout.page.products",
+      "property": "document_title",
+      "value": {
+        "seeded_behavior": "On the Products route, keep the route, h1, product cards, navigation, language, landmarks, controls, and page structure unchanged but change the document title to Weather Forecast | Brightlane Checkout.",
+        "expected_candidate": {
+          "candidate_type": "page-title-not-descriptive",
+          "selection_reason": "page_title_with_route_and_content_context",
+          "type": "page-title-not-descriptive",
+          "title": "Weather Forecast | Brightlane Checkout",
+          "route": "/products",
+          "primary_heading": "Products"
+        },
+        "expected_evidence": {
+          "bucket": "page",
+          "primary_evidence_key": "page",
+          "attributes": {
+            "title": "Weather Forecast | Brightlane Checkout"
+          },
+          "context": {
+            "route": "/products",
+            "expected_visible_heading": "Products",
+            "expected_products_context": "Featured products, product cards, and current cart summary are visible."
+          }
+        }
+      }
+    }
+  ],
+  "mutation_targets": [
+    "document>html[0]>head[0]>title[0]>#text[0]"
+  ],
+  "states": [
+    {
+      "label": "products",
+      "clean_state": "state_0000",
+      "seeded_state": "state_0000",
+      "expected_route": "/products",
+      "expected_canonical_state": "CO-S001",
+      "dom_differences": [
+        {
+          "path": "document>html[0]>head[0]>title[0]>#text[0]",
+          "kind": "text",
+          "field": "value",
+          "clean": "Products | Brightlane Checkout",
+          "seeded": "Weather Forecast | Brightlane Checkout"
+        }
+      ],
+      "ax_replacements": []
+    }
+  ],
+  "transition": null,
+  "draft_review": {
+    "status": "review-pending",
+    "preparation_method": "observed-clean-seeded-exact-draft-v1",
+    "derived_from": {
+      "authoritative_profile": "checkout-co-sem-059",
+      "clean_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch1-33-f81989d-v3\\runner-package\\cases\\co-sem-059\\evidence\\clean",
+      "seeded_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch1-33-f81989d-v3\\runner-package\\cases\\co-sem-059\\evidence\\seeded",
+      "source_state": "state_0000"
+    },
+    "seeded_artifact_consulted": true,
+    "clean_first_provenance_claimed": false,
+    "formal_approval_created": false,
+    "unsupported_effects": [],
+    "unresolved_expectations": [],
+    "manual_decisions": [
+      "The draft binds exact observed DOM and accessibility differences to the authoritative mutation metadata.",
+      "Seeded evidence was consulted during scaled preparation; no clean-first or formal-approval claim is made."
+    ],
+    "preparation_validation": {
+      "status": "PASS"
+    }
+  }
+}

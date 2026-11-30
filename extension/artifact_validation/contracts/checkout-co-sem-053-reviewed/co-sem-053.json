@@ -1,0 +1,100 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "co-sem-053",
+  "application": "checkout-flow",
+  "profile": "checkout-co-sem-053",
+  "effects": [
+    {
+      "seed_id": "co-sem-053",
+      "subject_id": "checkout.products.featuredRegion",
+      "property": "accessible_name",
+      "value": {
+        "seeded_behavior": "On the Products route, keep the Featured products section as a named product-browsing region with the same visible heading, category tabs, product cards, and add-to-cart controls, but replace its accessible landmark name with Checkout routes.",
+        "expected_candidate": {
+          "candidate_type": "landmark-purpose-mismatch",
+          "selection_reason": "visible_landmark_with_role_and_context_evidence",
+          "type": "landmark-purpose-mismatch",
+          "selector_hint": "[data-testid=\"products-list-region\"]",
+          "tag": "section",
+          "accessible_name": "Checkout routes",
+          "aria_label": "Checkout routes"
+        },
+        "expected_evidence": {
+          "selector_hint": "[data-testid=\"products-list-region\"]",
+          "attributes": {
+            "tag": "section",
+            "accessible_name": "Checkout routes",
+            "aria_label": "Checkout routes"
+          },
+          "bucket": "landmarks",
+          "primary_evidence_key": "landmark",
+          "context": {
+            "route": "/products",
+            "document_title": "Products | Brightlane Checkout",
+            "implicit_role": "region",
+            "contained_heading": "Featured products",
+            "contained_product_content": "Desk lamp, Notebook set, Cable organizer, category tabs, and add-to-cart controls.",
+            "actual_purpose": "Featured product browsing region"
+          }
+        }
+      }
+    }
+  ],
+  "mutation_targets": [
+    "products-list-region"
+  ],
+  "states": [
+    {
+      "label": "products",
+      "clean_state": "state_0000",
+      "seeded_state": "state_0000",
+      "expected_route": "/products",
+      "expected_canonical_state": "CO-S001",
+      "dom_differences": [
+        {
+          "path": "testid:products-list-region",
+          "kind": "attribute",
+          "field": "aria-label",
+          "clean": null,
+          "seeded": "Checkout routes"
+        },
+        {
+          "path": "testid:products-list-region",
+          "kind": "attribute",
+          "field": "aria-labelledby",
+          "clean": "product-list-heading",
+          "seeded": null
+        }
+      ],
+      "ax_replacements": [
+        {
+          "clean": "  - region \"Featured products\":",
+          "seeded": "  - region \"Checkout routes\":"
+        }
+      ]
+    }
+  ],
+  "transition": null,
+  "draft_review": {
+    "status": "review-pending",
+    "preparation_method": "observed-clean-seeded-exact-draft-v1",
+    "derived_from": {
+      "authoritative_profile": "checkout-co-sem-053",
+      "clean_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch1-33-f81989d-v3\\runner-package\\cases\\co-sem-053\\evidence\\clean",
+      "seeded_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch1-33-f81989d-v3\\runner-package\\cases\\co-sem-053\\evidence\\seeded",
+      "source_state": "state_0000"
+    },
+    "seeded_artifact_consulted": true,
+    "clean_first_provenance_claimed": false,
+    "formal_approval_created": false,
+    "unsupported_effects": [],
+    "unresolved_expectations": [],
+    "manual_decisions": [
+      "The draft binds exact observed DOM and accessibility differences to the authoritative mutation metadata.",
+      "Seeded evidence was consulted during scaled preparation; no clean-first or formal-approval claim is made."
+    ],
+    "preparation_validation": {
+      "status": "PASS"
+    }
+  }
+}

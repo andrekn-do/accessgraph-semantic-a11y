@@ -1,0 +1,92 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "co-sem-036",
+  "application": "checkout-flow",
+  "profile": "checkout-co-sem-036",
+  "effects": [
+    {
+      "seed_id": "co-sem-036",
+      "subject_id": "checkout.products.categoryTabs.deskAccessories",
+      "property": "visible_text",
+      "value": {
+        "seeded_behavior": "On the Products route, keep the Desk accessories tab role, state, and aria-controls relationship unchanged but change its visible and computed accessible name to Fishing supplies with no aria-label override.",
+        "expected_candidate": {
+          "candidate_type": "widget-label-purpose-mismatch",
+          "selection_reason": "interactive_widget_with_label_role_or_state_evidence",
+          "type": "widget-label-purpose-mismatch",
+          "selector_hint": "[data-testid=\"product-category-tab-desk-accessories\"]",
+          "visible_text": "Fishing supplies",
+          "accessible_name": "Fishing supplies"
+        },
+        "expected_evidence": {
+          "selector_hint": "[data-testid=\"product-category-tab-desk-accessories\"]",
+          "attributes": {
+            "tag": "button",
+            "role": "tab",
+            "text": "Fishing supplies",
+            "accessible_name": "Fishing supplies",
+            "aria_controls": "desk-accessories-panel",
+            "aria_selected": "true"
+          },
+          "bucket": "buttons",
+          "primary_evidence_key": "widget",
+          "context": {
+            "controlled_panel": "desk-accessories-panel",
+            "controlled_panel_content": "Desk lamp; Cable organizer",
+            "data_testid": "product-category-tab-desk-accessories"
+          }
+        }
+      }
+    }
+  ],
+  "mutation_targets": [
+    "product-category-tab-desk-accessories"
+  ],
+  "states": [
+    {
+      "label": "products",
+      "clean_state": "state_0000",
+      "seeded_state": "state_0000",
+      "expected_route": "/products",
+      "expected_canonical_state": "CO-S001",
+      "dom_differences": [
+        {
+          "path": "testid:product-category-tab-desk-accessories>#text[0]",
+          "kind": "text",
+          "field": "value",
+          "clean": "Desk accessories",
+          "seeded": "Fishing supplies"
+        }
+      ],
+      "ax_replacements": [
+        {
+          "clean": "      - tab \"Desk accessories\" [selected]\n      - tab \"Office supplies\"\n    - tabpanel \"Desk accessories\":",
+          "seeded": "      - tab \"Fishing supplies\" [selected]\n      - tab \"Office supplies\"\n    - tabpanel \"Fishing supplies\":"
+        }
+      ]
+    }
+  ],
+  "transition": null,
+  "draft_review": {
+    "status": "review-pending",
+    "preparation_method": "observed-clean-seeded-exact-draft-v1",
+    "derived_from": {
+      "authoritative_profile": "checkout-co-sem-036",
+      "clean_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch1-33-f81989d-v3\\runner-package\\cases\\co-sem-036\\evidence\\clean",
+      "seeded_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch1-33-f81989d-v3\\runner-package\\cases\\co-sem-036\\evidence\\seeded",
+      "source_state": "state_0000"
+    },
+    "seeded_artifact_consulted": true,
+    "clean_first_provenance_claimed": false,
+    "formal_approval_created": false,
+    "unsupported_effects": [],
+    "unresolved_expectations": [],
+    "manual_decisions": [
+      "The draft binds exact observed DOM and accessibility differences to the authoritative mutation metadata.",
+      "Seeded evidence was consulted during scaled preparation; no clean-first or formal-approval claim is made."
+    ],
+    "preparation_validation": {
+      "status": "PASS"
+    }
+  }
+}

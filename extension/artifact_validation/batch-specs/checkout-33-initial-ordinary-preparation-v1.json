@@ -93,7 +93,11 @@
       ],
       "limitations": [
         "candidate cardinality and control outcomes require later observed-run verification"
-      ]
+      ],
+      "scorer_run_ids": {
+        "clean": "checkout-co-sem-006-clean",
+        "seeded": "checkout-co-sem-006-seeded"
+      }
     },
     {
       "case_id": "co-sem-007",
@@ -135,7 +139,11 @@
       ],
       "limitations": [
         "candidate cardinality and control outcomes require later observed-run verification"
-      ]
+      ],
+      "scorer_run_ids": {
+        "clean": "checkout-co-sem-007-clean",
+        "seeded": "checkout-co-sem-007-seeded"
+      }
     },
     {
       "case_id": "co-sem-008",
@@ -177,7 +185,11 @@
       ],
       "limitations": [
         "candidate cardinality and control outcomes require later observed-run verification"
-      ]
+      ],
+      "scorer_run_ids": {
+        "clean": "checkout-co-sem-008-clean",
+        "seeded": "checkout-co-sem-008-seeded"
+      }
     },
     {
       "case_id": "co-sem-009",
@@ -219,7 +231,11 @@
       ],
       "limitations": [
         "candidate cardinality and control outcomes require later observed-run verification"
-      ]
+      ],
+      "scorer_run_ids": {
+        "clean": "checkout-co-sem-009-clean",
+        "seeded": "checkout-co-sem-009-seeded"
+      }
     },
     {
       "case_id": "co-sem-010",
@@ -261,7 +277,11 @@
       ],
       "limitations": [
         "candidate cardinality and control outcomes require later observed-run verification"
-      ]
+      ],
+      "scorer_run_ids": {
+        "clean": "checkout-co-sem-010-clean",
+        "seeded": "checkout-co-sem-010-seeded"
+      }
     },
     {
       "case_id": "co-sem-011",
@@ -303,7 +323,11 @@
       ],
       "limitations": [
         "candidate cardinality and control outcomes require later observed-run verification"
-      ]
+      ],
+      "scorer_run_ids": {
+        "clean": "checkout-co-sem-011-clean",
+        "seeded": "checkout-co-sem-011-seeded"
+      }
     },
     {
       "case_id": "co-sem-016",
@@ -344,7 +368,11 @@
       ],
       "limitations": [
         "candidate cardinality and control outcomes require later observed-run verification"
-      ]
+      ],
+      "scorer_run_ids": {
+        "clean": "checkout-co-sem-016-clean",
+        "seeded": "checkout-co-sem-016-seeded"
+      }
     },
     {
       "case_id": "co-sem-017",
@@ -386,7 +414,11 @@
       ],
       "limitations": [
         "candidate cardinality and control outcomes require later observed-run verification"
-      ]
+      ],
+      "scorer_run_ids": {
+        "clean": "checkout-co-sem-017-clean",
+        "seeded": "checkout-co-sem-017-seeded"
+      }
     },
     {
       "case_id": "co-sem-028",
@@ -429,7 +461,11 @@
       ],
       "limitations": [
         "candidate cardinality and control outcomes require later observed-run verification"
-      ]
+      ],
+      "scorer_run_ids": {
+        "clean": "checkout-co-sem-028-clean",
+        "seeded": "checkout-co-sem-028-seeded"
+      }
     },
     {
       "case_id": "co-sem-029",
@@ -471,7 +507,11 @@
       ],
       "limitations": [
         "candidate cardinality and control outcomes require later observed-run verification"
-      ]
+      ],
+      "scorer_run_ids": {
+        "clean": "checkout-co-sem-029-clean",
+        "seeded": "checkout-co-sem-029-seeded"
+      }
     },
     {
       "case_id": "co-sem-031",
@@ -513,7 +553,11 @@
       ],
       "limitations": [
         "candidate cardinality and control outcomes require later observed-run verification"
-      ]
+      ],
+      "scorer_run_ids": {
+        "clean": "checkout-co-sem-031-clean",
+        "seeded": "checkout-co-sem-031-seeded"
+      }
     },
     {
       "case_id": "co-sem-032",
@@ -555,7 +599,11 @@
       ],
       "limitations": [
         "candidate cardinality and control outcomes require later observed-run verification"
-      ]
+      ],
+      "scorer_run_ids": {
+        "clean": "checkout-co-sem-032-clean",
+        "seeded": "checkout-co-sem-032-seeded"
+      }
     },
     {
       "case_id": "co-sem-035",
@@ -597,7 +645,11 @@
       ],
       "limitations": [
         "candidate cardinality and control outcomes require later observed-run verification"
-      ]
+      ],
+      "scorer_run_ids": {
+        "clean": "checkout-co-sem-035-clean",
+        "seeded": "checkout-co-sem-035-seeded"
+      }
     },
     {
       "case_id": "co-sem-036",
@@ -639,7 +691,11 @@
       ],
       "limitations": [
         "candidate cardinality and control outcomes require later observed-run verification"
-      ]
+      ],
+      "scorer_run_ids": {
+        "clean": "checkout-co-sem-036-clean",
+        "seeded": "checkout-co-sem-036-seeded"
+      }
     },
     {
       "case_id": "co-sem-037",
@@ -681,7 +737,11 @@
       ],
       "limitations": [
         "candidate cardinality and control outcomes require later observed-run verification"
-      ]
+      ],
+      "scorer_run_ids": {
+        "clean": "checkout-co-sem-037-clean",
+        "seeded": "checkout-co-sem-037-seeded"
+      }
     },
     {
       "case_id": "co-sem-038",
@@ -723,7 +783,11 @@
       ],
       "limitations": [
         "candidate cardinality and control outcomes require later observed-run verification"
-      ]
+      ],
+      "scorer_run_ids": {
+        "clean": "checkout-co-sem-038-clean",
+        "seeded": "checkout-co-sem-038-seeded"
+      }
     },
     {
       "case_id": "co-sem-041",
@@ -764,7 +828,11 @@
       ],
       "limitations": [
         "candidate cardinality and control outcomes require later observed-run verification"
-      ]
+      ],
+      "scorer_run_ids": {
+        "clean": "checkout-co-sem-041-clean",
+        "seeded": "checkout-co-sem-041-seeded"
+      }
     },
     {
       "case_id": "co-sem-042",
@@ -805,7 +873,11 @@
       ],
       "limitations": [
         "candidate cardinality and control outcomes require later observed-run verification"
-      ]
+      ],
+      "scorer_run_ids": {
+        "clean": "checkout-co-sem-042-clean",
+        "seeded": "checkout-co-sem-042-seeded"
+      }
     },
     {
       "case_id": "co-sem-044",
@@ -846,7 +918,11 @@
       ],
       "limitations": [
         "candidate cardinality and control outcomes require later observed-run verification"
-      ]
+      ],
+      "scorer_run_ids": {
+        "clean": "checkout-co-sem-044-clean",
+        "seeded": "checkout-co-sem-044-seeded"
+      }
     },
     {
       "case_id": "co-sem-045",
@@ -887,7 +963,11 @@
       ],
       "limitations": [
         "candidate cardinality and control outcomes require later observed-run verification"
-      ]
+      ],
+      "scorer_run_ids": {
+        "clean": "checkout-co-sem-045-clean",
+        "seeded": "checkout-co-sem-045-seeded"
+      }
     },
     {
       "case_id": "co-sem-053",
@@ -928,7 +1008,11 @@
       ],
       "limitations": [
         "candidate cardinality and control outcomes require later observed-run verification"
-      ]
+      ],
+      "scorer_run_ids": {
+        "clean": "checkout-co-sem-053-clean",
+        "seeded": "checkout-co-sem-053-seeded"
+      }
     },
     {
       "case_id": "co-sem-055",
@@ -969,7 +1053,11 @@
       ],
       "limitations": [
         "candidate cardinality and control outcomes require later observed-run verification"
-      ]
+      ],
+      "scorer_run_ids": {
+        "clean": "checkout-co-sem-055-clean",
+        "seeded": "checkout-co-sem-055-seeded"
+      }
     },
     {
       "case_id": "co-sem-056",
@@ -1010,7 +1098,11 @@
       ],
       "limitations": [
         "candidate cardinality and control outcomes require later observed-run verification"
-      ]
+      ],
+      "scorer_run_ids": {
+        "clean": "checkout-co-sem-056-clean",
+        "seeded": "checkout-co-sem-056-seeded"
+      }
     },
     {
       "case_id": "co-sem-058",
@@ -1051,7 +1143,11 @@
       ],
       "limitations": [
         "candidate cardinality and control outcomes require later observed-run verification"
-      ]
+      ],
+      "scorer_run_ids": {
+        "clean": "checkout-co-sem-058-clean",
+        "seeded": "checkout-co-sem-058-seeded"
+      }
     },
     {
       "case_id": "co-sem-059",
@@ -1092,7 +1188,11 @@
       ],
       "limitations": [
         "candidate cardinality and control outcomes require later observed-run verification"
-      ]
+      ],
+      "scorer_run_ids": {
+        "clean": "checkout-co-sem-059-clean",
+        "seeded": "checkout-co-sem-059-seeded"
+      }
     },
     {
       "case_id": "co-sem-066",
@@ -1134,7 +1234,11 @@
       ],
       "limitations": [
         "candidate cardinality and control outcomes require later observed-run verification"
-      ]
+      ],
+      "scorer_run_ids": {
+        "clean": "checkout-co-sem-066-clean",
+        "seeded": "checkout-co-sem-066-seeded"
+      }
     },
     {
       "case_id": "co-sem-095",
@@ -1176,7 +1280,11 @@
       ],
       "limitations": [
         "candidate cardinality and control outcomes require later observed-run verification"
-      ]
+      ],
+      "scorer_run_ids": {
+        "clean": "checkout-co-sem-095-clean",
+        "seeded": "checkout-co-sem-095-seeded"
+      }
     },
     {
       "case_id": "co-sem-097",
@@ -1218,7 +1326,11 @@
       ],
       "limitations": [
         "candidate cardinality and control outcomes require later observed-run verification"
-      ]
+      ],
+      "scorer_run_ids": {
+        "clean": "checkout-co-sem-097-clean",
+        "seeded": "checkout-co-sem-097-seeded"
+      }
     },
     {
       "case_id": "co-sem-112",
@@ -1260,7 +1372,11 @@
       ],
       "limitations": [
         "candidate cardinality and control outcomes require later observed-run verification"
-      ]
+      ],
+      "scorer_run_ids": {
+        "clean": "checkout-co-sem-112-clean",
+        "seeded": "checkout-co-sem-112-seeded"
+      }
     },
     {
       "case_id": "co-sem-113",
@@ -1302,7 +1418,11 @@
       ],
       "limitations": [
         "candidate cardinality and control outcomes require later observed-run verification"
-      ]
+      ],
+      "scorer_run_ids": {
+        "clean": "checkout-co-sem-113-clean",
+        "seeded": "checkout-co-sem-113-seeded"
+      }
     },
     {
       "case_id": "co-sem-114",
@@ -1344,7 +1464,11 @@
       ],
       "limitations": [
         "candidate cardinality and control outcomes require later observed-run verification"
-      ]
+      ],
+      "scorer_run_ids": {
+        "clean": "checkout-co-sem-114-clean",
+        "seeded": "checkout-co-sem-114-seeded"
+      }
     },
     {
       "case_id": "co-sem-129",
@@ -1386,7 +1510,11 @@
       ],
       "limitations": [
         "candidate cardinality and control outcomes require later observed-run verification"
-      ]
+      ],
+      "scorer_run_ids": {
+        "clean": "checkout-co-sem-129-clean",
+        "seeded": "checkout-co-sem-129-seeded"
+      }
     },
     {
       "case_id": "co-sem-139",
@@ -1428,7 +1556,11 @@
       ],
       "limitations": [
         "candidate cardinality and control outcomes require later observed-run verification"
-      ]
+      ],
+      "scorer_run_ids": {
+        "clean": "checkout-co-sem-139-clean",
+        "seeded": "checkout-co-sem-139-seeded"
+      }
     }
   ]
 }
