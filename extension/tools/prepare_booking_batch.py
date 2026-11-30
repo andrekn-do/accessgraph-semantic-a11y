@@ -203,6 +203,7 @@ def prepare(
       contract_value = draft_observed_contract(
         "booking-scheduler", case_id, clean, seeded,
         graph_required=graph_required,
+        source_state="state_0000",
       )
       _write_json(contract_path, contract_value)
     else:

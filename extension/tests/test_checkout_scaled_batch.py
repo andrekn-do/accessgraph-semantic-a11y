@@ -11,6 +11,7 @@ from pathlib import Path
 
 import pytest
 
+from src.analysis.evaluation import seeded_scorer
 from extension.tools import artifact_contracts, artifact_isolation
 from extension.tools import scaled_batch as scaled_batch_module
 from extension.tools.artifact_contracts import (
@@ -35,6 +36,7 @@ from extension.tools.prepare_checkout_batch import (
   TEMPLATE_NAMES,
   _verify_checkout_source,
   load_templates,
+  resolve_observed_target_states,
 )
 from extension.tools.scaled_batch import (
   BatchSpecError,
@@ -662,6 +664,341 @@ def test_checkout_observed_drafting_uses_fresh_paired_evidence(
   },)
 
 
+def _write_target_state_run(
+  run: Path,
+  *,
+  states: list[tuple[str, str, str | None, str]],
+  run_id: str,
+) -> None:
+  inventory = []
+  for state_id, route, canonical, alt in states:
+    state = run / "states" / state_id
+    state.mkdir(parents=True, exist_ok=True)
+    inventory.append({
+      "state_id": state_id,
+      "route": route,
+      "benchmark_state_id": canonical,
+      "focused_state_name": canonical.lower() if canonical else "uncanonicalized",
+    })
+    (state / "metadata.json").write_text(json.dumps({
+      "state_id": state_id,
+      "route": route,
+      "benchmark_state_id": canonical,
+      "focused_state_name": canonical.lower() if canonical else "uncanonicalized",
+      "aria_snapshot": {"status": "ok"},
+    }), encoding="utf-8")
+    (state / "dom.html").write_text(
+      f'<main><h1>{canonical}</h1><img data-testid="target" alt="{alt}"></main>',
+      encoding="utf-8",
+    )
+    (state / "aria_snapshot.json").write_text(json.dumps({
+      "raw": f'- heading "{canonical}" [level=1]\n- img "{alt}"',
+    }), encoding="utf-8")
+  (run / "run_metadata.json").write_text(json.dumps({
+    "app_name": "checkout-flow",
+    "run_id": run_id,
+    "states": inventory,
+  }), encoding="utf-8")
+
+
+def _target_summaries(
+  root: Path,
+  *,
+  seeded_state: str,
+  candidate_state: str | None = None,
+) -> dict[str, dict]:
+  summary_path = root / "seeded-summary.json"
+  summary_path.write_text(json.dumps({
+    "results": [{
+      "seed_id": "co-sem-006",
+      "matched_candidates": [{
+        "candidate_id": "cand_target",
+        "candidate_type": "image-alt-not-descriptive",
+        "state_id": candidate_state or seeded_state,
+      }],
+      "matched_states": [{"state_id": seeded_state}],
+    }],
+  }), encoding="utf-8")
+  return {
+    "clean": {
+      "path": str(root / "clean-summary.json"),
+      "counts": {"expected_seeds": 1, "recovered_seeds": 0,
+                 "matched_candidates": 0},
+    },
+    "seeded": {
+      "path": str(summary_path),
+      "counts": {"expected_seeds": 1, "recovered_seeds": 1,
+                 "matched_candidates": 1},
+    },
+  }
+
+
+def _target_declarations() -> tuple[dict, dict]:
+  planned = {
+    "case_id": "co-sem-006",
+    "target": {"routes": ["/cart"], "states": ["CO-S002"]},
+    "expected_candidate_cardinality": 1,
+  }
+  variant = {
+    "variant_id": "co-sem-006",
+    "candidate_type": "image-alt-not-descriptive",
+    "expected_state": {
+      "routes": ["/cart"], "benchmark_state_ids": ["CO-S002"],
+    },
+  }
+  return planned, variant
+
+
+def test_target_state_resolution_keeps_valid_initial_state(tmp_path: Path) -> None:
+  evidence = tmp_path / "evidence"
+  for label in ("clean", "seeded"):
+    _write_target_state_run(
+      evidence / label,
+      states=[("state_0000", "/cart", "CO-S002", "Desk lamp")],
+      run_id=label,
+    )
+  planned, variant = _target_declarations()
+  summaries = _target_summaries(tmp_path, seeded_state="state_0000")
+  assert resolve_observed_target_states(
+    "co-sem-006", planned, variant, evidence, summaries,
+  ) == ("state_0000", "state_0000")
+
+
+def test_post_interaction_draft_uses_candidate_bearing_state_and_rejects_false_default(
+  tmp_path: Path,
+  monkeypatch: pytest.MonkeyPatch,
+) -> None:
+  evidence = tmp_path / "evidence"
+  _write_target_state_run(
+    evidence / "clean",
+    states=[
+      ("state_0000", "/products", "CO-S001", "Same initial"),
+      ("state_0001", "/cart", "CO-S002", "Desk lamp"),
+    ],
+    run_id="clean",
+  )
+  _write_target_state_run(
+    evidence / "seeded",
+    states=[
+      ("state_0000", "/products", "CO-S001", "Same initial"),
+      ("state_0002", "/cart", "CO-S002", "A dog"),
+    ],
+    run_id="seeded",
+  )
+  planned, variant = _target_declarations()
+  summaries = _target_summaries(tmp_path, seeded_state="state_0002")
+  clean_state, seeded_state = resolve_observed_target_states(
+    "co-sem-006", planned, variant, evidence, summaries)
+  mutation = AuthoritativeMutation(
+    profile="checkout-co-sem-006",
+    seeds=("co-sem-006",),
+    effects=(ApprovedEffect(
+      "co-sem-006", "checkout.products.deskLamp.image", "alt", "A dog"),),
+    targets=("target",),
+    subject_resolutions=(SubjectResolution(
+      "co-sem-006", "checkout.products.deskLamp.image", True, ("target",)),),
+  )
+  monkeypatch.setattr(
+    artifact_contracts, "_resolve_authoritative_mutation", lambda *_: mutation)
+  monkeypatch.setattr(
+    artifact_isolation, "_resolve_authoritative_mutation", lambda *_: mutation)
+
+  contract = draft_observed_contract(
+    "checkout-flow", "co-sem-006", evidence / "clean", evidence / "seeded",
+    clean_source_state=clean_state, seeded_source_state=seeded_state,
+  )
+  assert contract["states"][0]["clean_state"] == "state_0001"
+  assert contract["states"][0]["seeded_state"] == "state_0002"
+  assert contract["draft_review"]["preparation_validation"] == {"status": "PASS"}
+
+  with pytest.raises(ValueError, match="explicit clean source state"):
+    draft_observed_contract(
+      "checkout-flow", "co-sem-006", evidence / "clean", evidence / "seeded")
+
+  seeded_dom = evidence / "seeded/states/state_0002/dom.html"
+  seeded_dom.write_text(
+    '<main><h1>Unrelated heading</h1><img data-testid="target" alt="A dog"></main>',
+    encoding="utf-8",
+  )
+  report = validate_case(
+    evidence / "clean", evidence / "seeded", contract_from_dict(contract))
+  assert report["overall_status"] == "FAIL"
+  assert report["unexpected_differences"]
+
+
+@pytest.mark.parametrize("missing_label", ["clean", "seeded"])
+def test_target_state_resolution_rejects_missing_side(
+  tmp_path: Path,
+  missing_label: str,
+) -> None:
+  evidence = tmp_path / "evidence"
+  for label in ("clean", "seeded"):
+    states = [("state_0000", "/products", "CO-S001", "Initial")]
+    if label != missing_label:
+      states.append(("state_0001", "/cart", "CO-S002", "Target"))
+    _write_target_state_run(evidence / label, states=states, run_id=label)
+  planned, variant = _target_declarations()
+  summaries = _target_summaries(tmp_path, seeded_state="state_0001")
+  with pytest.raises(ValueError, match=f"{missing_label} target state resolution"):
+    resolve_observed_target_states(
+      "co-sem-006", planned, variant, evidence, summaries)
+
+
+def test_target_state_resolution_rejects_conflict_ambiguity_and_wrong_candidate(
+  tmp_path: Path,
+) -> None:
+  evidence = tmp_path / "evidence"
+  for label in ("clean", "seeded"):
+    _write_target_state_run(
+      evidence / label,
+      states=[("state_0001", "/cart", "CO-S002", "Target")],
+      run_id=label,
+    )
+  planned, variant = _target_declarations()
+  conflicting = copy.deepcopy(variant)
+  conflicting["expected_state"]["benchmark_state_ids"] = ["CO-S999"]
+  with pytest.raises(ValueError, match="target declaration conflict"):
+    resolve_observed_target_states(
+      "co-sem-006", planned, conflicting, evidence,
+      _target_summaries(tmp_path, seeded_state="state_0001"))
+
+  with pytest.raises(ValueError, match="wrong target state"):
+    resolve_observed_target_states(
+      "co-sem-006", planned, variant, evidence,
+      _target_summaries(
+        tmp_path, seeded_state="state_0001", candidate_state="state_0000"))
+
+  clean_metadata = json.loads((evidence / "clean/run_metadata.json").read_text(
+    encoding="utf-8"))
+  clean_metadata["states"].append({
+    "state_id": "state_0002", "route": "/cart",
+    "benchmark_state_id": "CO-S002", "focused_state_name": "duplicate",
+  })
+  (evidence / "clean/run_metadata.json").write_text(
+    json.dumps(clean_metadata), encoding="utf-8")
+  with pytest.raises(ValueError, match="found 2"):
+    resolve_observed_target_states(
+      "co-sem-006", planned, variant, evidence,
+      _target_summaries(tmp_path, seeded_state="state_0001"))
+
+
+def _mutate_target_state_metadata(
+  evidence: Path,
+  label: str,
+  mutation: str,
+) -> None:
+  path = evidence / label / "states/state_0001/metadata.json"
+  if mutation == "missing_file":
+    path.unlink()
+    return
+  metadata = json.loads(path.read_text(encoding="utf-8"))
+  if mutation == "route_conflict":
+    metadata["route"] = "/products"
+  elif mutation == "canonical_conflict":
+    metadata["benchmark_state_id"] = "CO-S001"
+  elif mutation == "state_id_conflict":
+    metadata["state_id"] = "state_9999"
+  elif mutation == "missing_route":
+    del metadata["route"]
+  elif mutation == "missing_canonical":
+    del metadata["benchmark_state_id"]
+  elif mutation == "malformed_state_id":
+    metadata["state_id"] = 1
+  elif mutation == "malformed_route":
+    metadata["route"] = ["/cart"]
+  elif mutation == "malformed_canonical":
+    metadata["benchmark_state_id"] = ["CO-S002"]
+  elif mutation == "canonical_sources_conflict":
+    metadata["focused_acquisition"] = {"benchmark_state_id": "CO-S001"}
+  else:
+    raise AssertionError(f"unknown metadata mutation: {mutation}")
+  path.write_text(json.dumps(metadata), encoding="utf-8")
+
+
+@pytest.mark.parametrize("label", ["clean", "seeded"])
+@pytest.mark.parametrize(
+  "mutation",
+  (
+    "route_conflict",
+    "canonical_conflict",
+    "state_id_conflict",
+    "missing_file",
+    "missing_route",
+    "missing_canonical",
+    "malformed_state_id",
+    "malformed_route",
+    "malformed_canonical",
+    "canonical_sources_conflict",
+  ),
+)
+def test_target_state_resolution_rejects_state_metadata_identity_problems(
+  tmp_path: Path,
+  label: str,
+  mutation: str,
+) -> None:
+  evidence = tmp_path / "evidence"
+  for side in ("clean", "seeded"):
+    _write_target_state_run(
+      evidence / side,
+      states=[("state_0001", "/cart", "CO-S002", "Target")],
+      run_id=side,
+    )
+  _mutate_target_state_metadata(evidence, label, mutation)
+  planned, variant = _target_declarations()
+  with pytest.raises(ValueError, match=label):
+    resolve_observed_target_states(
+      "co-sem-006", planned, variant, evidence,
+      _target_summaries(tmp_path, seeded_state="state_0001"))
+
+
+def test_target_state_resolution_accepts_focused_acquisition_canonical_identity(
+  tmp_path: Path,
+) -> None:
+  evidence = tmp_path / "evidence"
+  for label in ("clean", "seeded"):
+    _write_target_state_run(
+      evidence / label,
+      states=[("state_0001", "/cart", "CO-S002", "Target")],
+      run_id=label,
+    )
+    path = evidence / label / "states/state_0001/metadata.json"
+    metadata = json.loads(path.read_text(encoding="utf-8"))
+    del metadata["benchmark_state_id"]
+    metadata["focused_acquisition"] = {"benchmark_state_id": "CO-S002"}
+    path.write_text(json.dumps(metadata), encoding="utf-8")
+  planned, variant = _target_declarations()
+  assert resolve_observed_target_states(
+    "co-sem-006", planned, variant, evidence,
+    _target_summaries(tmp_path, seeded_state="state_0001"),
+  ) == ("state_0001", "state_0001")
+
+
+def test_target_state_resolution_preserves_explicit_null_canonical_identity(
+  tmp_path: Path,
+) -> None:
+  evidence = tmp_path / "evidence"
+  for label in ("clean", "seeded"):
+    _write_target_state_run(
+      evidence / label,
+      states=[("state_0001", "/cart", None, "Target")],
+      run_id=label,
+    )
+  planned = {
+    "target": {"routes": ["/cart"], "states": [None]},
+    "expected_candidate_cardinality": 1,
+  }
+  variant = {
+    "candidate_type": "image-alt-not-descriptive",
+    "expected_state": {
+      "routes": ["/cart"], "benchmark_state_ids": [None],
+    },
+  }
+  assert resolve_observed_target_states(
+    "co-sem-006", planned, variant, evidence,
+    _target_summaries(tmp_path, seeded_state="state_0001"),
+  ) == ("state_0001", "state_0001")
+
+
 def test_checkout_preparation_quarantines_manual_contracts(
   tmp_path: Path,
   monkeypatch: pytest.MonkeyPatch,
@@ -882,3 +1219,178 @@ def test_original_runner_checkout_scorer_outputs_use_declared_ids(
     assert {
       value["provenance"]["score_run_id"] for value in summaries.values()
     } == {f"checkout-{case_id}-clean", f"checkout-{case_id}-seeded"}
+
+
+BATCH2_REUSABLE_CASES = (
+  "co-sem-013", "co-sem-018", "co-sem-054", "co-sem-061", "co-sem-062",
+  "co-sem-063", "co-sem-069", "co-sem-071", "co-sem-073", "co-sem-107",
+  "co-sem-108", "co-sem-109", "co-sem-118", "co-sem-119",
+)
+BATCH2_PACKAGE = Path(
+  r"D:\Thesis\checkpoint-reviews\accessgraph-checkout-batch2-27-1e715fdf-v1"
+)
+
+
+@pytest.mark.parametrize("case_id", BATCH2_REUSABLE_CASES)
+def test_batch2_reusable_case_drafts_actual_target_state(case_id: str) -> None:
+  if not BATCH2_PACKAGE.is_dir():
+    pytest.skip("verified Checkout Batch 2 package is not available")
+  planned = next(
+    case for case in _all_cases() if case["case_id"] == case_id)
+  registry = artifact_isolation.load_benchmark_registry(
+    REPOSITORY / "benchmarks/registry/benchmark-case-registry.json")
+  variant = next(
+    item for item in registry["variants"] if item["variant_id"] == case_id)
+  evidence = BATCH2_PACKAGE / "fresh-evidence" / case_id
+  scorer_runs = prepare_checkout_batch._declared_scorer_runs(
+    case_id, variant["profile"], planned["scorer_run_ids"], "remaining")
+  summaries = scaled_batch_module._score_summaries(
+    evidence, scorer_runs, verify_phase=False)
+  clean_state, seeded_state = resolve_observed_target_states(
+    case_id, planned, variant, evidence, summaries)
+  contract = draft_observed_contract(
+    "checkout-flow", case_id, evidence / "clean", evidence / "seeded",
+    clean_source_state=clean_state, seeded_source_state=seeded_state,
+  )
+  report = validate_case(
+    evidence / "clean", evidence / "seeded", contract_from_dict(contract))
+
+  expected_status = (
+    "INSUFFICIENT_EVIDENCE"
+    if case_id in {"co-sem-107", "co-sem-108", "co-sem-109"}
+    else "PASS"
+  )
+  assert report["overall_status"] == expected_status
+  assert contract["draft_review"]["preparation_validation"]["status"] == expected_status
+  if expected_status == "INSUFFICIENT_EVIDENCE":
+    assert "is not traceable to targets" in json.dumps(report["missing_evidence"])
+  assert contract["states"][0]["clean_state"] == clean_state
+  assert contract["states"][0]["seeded_state"] == seeded_state
+  assert clean_state != "state_0000" or seeded_state != "state_0000"
+
+
+def _package_candidate(case_id: str, candidate_id: str, label: str = "seeded") -> dict:
+  path = (
+    BATCH2_PACKAGE / "fresh-evidence" / case_id
+    / label / "candidates/candidates.jsonl"
+  )
+  for line in path.read_text(encoding="utf-8").splitlines():
+    value = json.loads(line)
+    if value.get("candidate_id") == candidate_id:
+      return value
+  raise AssertionError(f"candidate {candidate_id} not found for {case_id}")
+
+
+def _candidate_peer_items(candidate: dict) -> list[dict]:
+  context = candidate["evidence"]["supporting"]["aria_state_context_v1"]
+  direct = context.get("peer_state_context")
+  if isinstance(direct, list) and direct:
+    return direct
+  current = context.get("current_item_context")
+  if isinstance(current, dict) and isinstance(current.get("peer_items"), list):
+    return current["peer_items"]
+  return []
+
+
+def _replace_candidate_peer_items(candidate: dict, items: list[dict]) -> None:
+  context = candidate["evidence"]["supporting"]["aria_state_context_v1"]
+  if context.get("peer_state_context"):
+    context["peer_state_context"] = items
+  current = context.get("current_item_context")
+  if isinstance(current, dict) and current.get("peer_items"):
+    current["peer_items"] = items
+
+
+def test_co_sem_014_requires_nested_spanish_page_context() -> None:
+  registry = artifact_isolation.load_benchmark_registry(
+    REPOSITORY / "benchmarks/registry/benchmark-case-registry.json")
+  variant = next(
+    item for item in registry["variants"] if item["variant_id"] == "co-sem-014")
+  required = variant["expected_evidence"]["candidate_evidence"]
+  assert required["supporting"]["lang_mismatch_context_v1"] == {
+    "declared_page_language": {
+      "route": "/cart", "html_lang": "en", "document_lang": "en",
+    },
+    "page_text_evidence": {"strongest_marker_language_hint": "es"},
+  }
+  if not BATCH2_PACKAGE.is_dir():
+    pytest.skip("verified Checkout Batch 2 package is not available")
+  seeded = _package_candidate("co-sem-014", "cand_ddc499a30348")
+  clean = _package_candidate("co-sem-014", "cand_15835fdd816d", "clean")
+  assert seeded_scorer._candidate_matches_expected_evidence(
+    seeded, variant["expected_evidence"])
+  assert not seeded_scorer._candidate_matches_expected_evidence(
+    clean, variant["expected_evidence"])
+
+
+@pytest.mark.parametrize(
+  ("case_id", "candidate_id"),
+  (
+    ("co-sem-067", "cand_f97b323cd00c"),
+    ("co-sem-090", "cand_5eb12f09d6b3"),
+    ("co-sem-127", "cand_70561b44e725"),
+    ("co-sem-130", "cand_575cff792d92"),
+  ),
+)
+def test_manual_coordinated_cases_declare_one_primary_and_required_peer(
+  case_id: str,
+  candidate_id: str,
+) -> None:
+  planned = next(case for case in _all_cases() if case["case_id"] == case_id)
+  registry = artifact_isolation.load_benchmark_registry(
+    REPOSITORY / "benchmarks/registry/benchmark-case-registry.json")
+  variant = next(
+    item for item in registry["variants"] if item["variant_id"] == case_id)
+  assert planned["expected_candidate_cardinality"] == 1
+  assert planned["drafting_feasibility"] == "MANUAL_CONTRACT_REQUIRED"
+  assert variant["expected_candidate"]["peer_state"]
+  assert variant["expected_evidence"]["peer_state"]
+  if not BATCH2_PACKAGE.is_dir():
+    pytest.skip("verified Checkout Batch 2 package is not available")
+
+  candidate = _package_candidate(case_id, candidate_id)
+  expected = variant["expected_evidence"]
+  primary = seeded_scorer._candidate_primary_element(candidate, expected)
+  assert seeded_scorer._element_matches_expected(
+    primary, expected, record=candidate)
+
+  without_peer = copy.deepcopy(candidate)
+  _replace_candidate_peer_items(without_peer, [])
+  assert not seeded_scorer._element_matches_expected(
+    primary, expected, record=without_peer)
+
+  wrong_identity = copy.deepcopy(candidate)
+  for item in _candidate_peer_items(wrong_identity):
+    item.update({
+      "element_id": "e_unrelated_peer",
+      "selector": "[data-testid=unrelated-peer]",
+      "raw_html": '<span data-testid="unrelated-peer">Unrelated</span>',
+      "text": "Unrelated",
+      "accessible_name": "Unrelated",
+      "href": "/unrelated",
+    })
+  assert not seeded_scorer._element_matches_expected(
+    primary, expected, record=wrong_identity)
+
+  wrong_state = copy.deepcopy(candidate)
+  peer_requirement = expected["peer_state"]
+  for item in _candidate_peer_items(wrong_state):
+    attributes = item.setdefault("state_attributes", {})
+    for name, value in (peer_requirement.get("state_attributes") or {}).items():
+      attributes[name] = f"not-{value}"
+    for name in peer_requirement.get("absent_state_attributes") or []:
+      attributes[name] = "unexpected"
+  assert not seeded_scorer._element_matches_expected(
+    primary, expected, record=wrong_state)
+
+  unrelated_peer = copy.deepcopy(candidate)
+  _replace_candidate_peer_items(unrelated_peer, [{
+    "bucket": "buttons",
+    "element_id": "e_unrelated",
+    "selector": "button#unrelated",
+    "text": "Unrelated action",
+    "accessible_name": "Unrelated action",
+    "state_attributes": {},
+  }])
+  assert not seeded_scorer._element_matches_expected(
+    primary, expected, record=unrelated_peer)

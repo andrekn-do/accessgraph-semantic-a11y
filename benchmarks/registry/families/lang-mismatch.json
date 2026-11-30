@@ -210,6 +210,20 @@
           "document_lang": "en"
         },
         "bucket": "page",
+        "candidate_evidence": {
+          "supporting": {
+            "lang_mismatch_context_v1": {
+              "declared_page_language": {
+                "route": "/cart",
+                "html_lang": "en",
+                "document_lang": "en"
+              },
+              "page_text_evidence": {
+                "strongest_marker_language_hint": "es"
+              }
+            }
+          }
+        },
         "content_markers": {
           "spanish": [
             "Carrito",

@@ -246,6 +246,206 @@ def _declared_scorer_runs(
   }
 
 
+def _one_declared_target(
+  case_id: str,
+  planned: dict[str, Any],
+  variant: dict[str, Any],
+) -> tuple[str, str | None]:
+  planned_target = planned.get("target") or {}
+  expected_target = variant.get("expected_state") or {}
+  planned_routes = planned_target.get("routes") or []
+  planned_states = planned_target.get("states") or []
+  expected_routes = expected_target.get("routes") or []
+  expected_states = expected_target.get("benchmark_state_ids") or []
+  if any(len(values) != 1 for values in (
+    planned_routes, planned_states, expected_routes, expected_states,
+  )):
+    raise ValueError(
+      f"{case_id} requires one authoritative route and canonical target state")
+  planned_identity = (planned_routes[0], planned_states[0])
+  expected_identity = (expected_routes[0], expected_states[0])
+  if planned_identity != expected_identity:
+    raise ValueError(
+      f"{case_id} target declaration conflict: "
+      f"planned={planned_identity!r}, registry={expected_identity!r}")
+  route, canonical_state = planned_identity
+  if not isinstance(route, str) or not route:
+    raise ValueError(f"{case_id} target route is missing or malformed")
+  if canonical_state is not None and (
+    not isinstance(canonical_state, str) or not canonical_state
+  ):
+    raise ValueError(f"{case_id} target canonical state is malformed")
+  return planned_identity
+
+
+def _state_metadata_canonical_identity(
+  case_id: str,
+  label: str,
+  metadata: dict[str, Any],
+) -> str | None:
+  identities: list[str | None] = []
+  if "benchmark_state_id" in metadata:
+    identities.append(metadata["benchmark_state_id"])
+  focused = metadata.get("focused_acquisition")
+  if focused is not None and not isinstance(focused, dict):
+    raise ValueError(f"{case_id} {label} focused acquisition is malformed")
+  if isinstance(focused, dict) and "benchmark_state_id" in focused:
+    identities.append(focused["benchmark_state_id"])
+  if not identities:
+    raise ValueError(
+      f"{case_id} {label} state metadata has no canonical identity")
+  if any(
+    identity is not None
+    and (not isinstance(identity, str) or not identity)
+    for identity in identities
+  ):
+    raise ValueError(
+      f"{case_id} {label} state metadata canonical identity is malformed")
+  if any(identity != identities[0] for identity in identities[1:]):
+    raise ValueError(
+      f"{case_id} {label} state metadata canonical identities conflict")
+  return identities[0]
+
+
+def _resolve_run_target_state(
+  case_id: str,
+  label: str,
+  run: Path,
+  route: str,
+  canonical_state: str | None,
+) -> str:
+  metadata = _read_json(run / "run_metadata.json")
+  if not isinstance(metadata, dict):
+    raise ValueError(f"{case_id} {label} run metadata is malformed")
+  states = metadata.get("states")
+  if not isinstance(states, list):
+    raise ValueError(f"{case_id} {label} run has no state inventory")
+  matches = [
+    state for state in states
+    if isinstance(state, dict)
+    and "benchmark_state_id" in state
+    and state.get("route") == route
+    and state.get("benchmark_state_id") == canonical_state
+  ]
+  if len(matches) != 1:
+    raise ValueError(
+      f"{case_id} {label} target state resolution expected one "
+      f"{canonical_state} {route} state, found {len(matches)}")
+  inventory = matches[0]
+  state_id = inventory.get("state_id")
+  if not isinstance(state_id, str) or not state_id:
+    raise ValueError(f"{case_id} {label} target state has no state_id")
+  inventory_route = inventory.get("route")
+  inventory_canonical = inventory.get("benchmark_state_id")
+  if not isinstance(inventory_route, str) or not inventory_route:
+    raise ValueError(f"{case_id} {label} inventory route is malformed")
+  if inventory_canonical is not None and (
+    not isinstance(inventory_canonical, str) or not inventory_canonical
+  ):
+    raise ValueError(
+      f"{case_id} {label} inventory canonical identity is malformed")
+
+  state_metadata_path = run / "states" / state_id / "metadata.json"
+  if not state_metadata_path.is_file():
+    raise ValueError(
+      f"{case_id} {label} target state metadata is missing: {state_id}")
+  state_metadata = _read_json(state_metadata_path)
+  if not isinstance(state_metadata, dict):
+    raise ValueError(f"{case_id} {label} target state metadata is malformed")
+  actual_state_id = state_metadata.get("state_id")
+  if not isinstance(actual_state_id, str) or not actual_state_id:
+    raise ValueError(f"{case_id} {label} state metadata state_id is malformed")
+  if actual_state_id != state_id:
+    raise ValueError(
+      f"{case_id} {label} state ID conflict: "
+      f"inventory={state_id!r}, metadata={actual_state_id!r}")
+  actual_route = state_metadata.get("route")
+  if not isinstance(actual_route, str) or not actual_route:
+    raise ValueError(f"{case_id} {label} state metadata route is malformed")
+  actual_canonical = _state_metadata_canonical_identity(
+    case_id, label, state_metadata)
+  if actual_route != inventory_route or actual_route != route:
+    raise ValueError(
+      f"{case_id} {label} route conflict: target={route!r}, "
+      f"inventory={inventory_route!r}, metadata={actual_route!r}")
+  if (
+    actual_canonical != inventory_canonical
+    or actual_canonical != canonical_state
+  ):
+    raise ValueError(
+      f"{case_id} {label} canonical identity conflict: "
+      f"target={canonical_state!r}, inventory={inventory_canonical!r}, "
+      f"metadata={actual_canonical!r}")
+  return state_id
+
+
+def _verify_target_candidate(
+  case_id: str,
+  planned: dict[str, Any],
+  variant: dict[str, Any],
+  summaries: dict[str, dict[str, Any]],
+  seeded_state: str,
+) -> None:
+  clean_counts = summaries["clean"].get("counts") or {}
+  expected_clean = {"expected_seeds": 1, "recovered_seeds": 0,
+                    "matched_candidates": 0}
+  if any(clean_counts.get(key) != value for key, value in expected_clean.items()):
+    raise ValueError(
+      f"{case_id} clean scorer result is not the required 0/1 baseline")
+
+  expected_cardinality = planned.get("expected_candidate_cardinality")
+  seeded_counts = summaries["seeded"].get("counts") or {}
+  expected_seeded = {"expected_seeds": 1, "recovered_seeds": 1,
+                     "matched_candidates": expected_cardinality}
+  if any(seeded_counts.get(key) != value for key, value in expected_seeded.items()):
+    raise ValueError(
+      f"{case_id} seeded scorer result does not match the declared cardinality")
+
+  summary = _read_json(Path(summaries["seeded"]["path"]))
+  results = summary.get("results")
+  if not isinstance(results, list) or len(results) != 1:
+    raise ValueError(f"{case_id} seeded scorer result membership is ambiguous")
+  result = results[0]
+  candidates = result.get("matched_candidates")
+  states = result.get("matched_states")
+  if (
+    not isinstance(candidates, list)
+    or len(candidates) != expected_cardinality
+    or not isinstance(states, list)
+    or len(states) != 1
+  ):
+    raise ValueError(f"{case_id} seeded target candidate binding is ambiguous")
+  expected_type = variant.get("candidate_type")
+  if any(
+    candidate.get("candidate_type") != expected_type
+    or candidate.get("state_id") != seeded_state
+    or not candidate.get("candidate_id")
+    for candidate in candidates
+    if isinstance(candidate, dict)
+  ) or any(not isinstance(candidate, dict) for candidate in candidates):
+    raise ValueError(f"{case_id} matched candidate is bound to the wrong target state")
+  matched_state = states[0]
+  if not isinstance(matched_state, dict) or matched_state.get("state_id") != seeded_state:
+    raise ValueError(f"{case_id} scorer matched a different target state")
+
+
+def resolve_observed_target_states(
+  case_id: str,
+  planned: dict[str, Any],
+  variant: dict[str, Any],
+  evidence_root: Path,
+  summaries: dict[str, dict[str, Any]],
+) -> tuple[str, str]:
+  """Resolve one evidence-backed clean/seeded target-state pair for drafting."""
+  route, canonical_state = _one_declared_target(case_id, planned, variant)
+  clean_state = _resolve_run_target_state(
+    case_id, "clean", evidence_root / "clean", route, canonical_state)
+  seeded_state = _resolve_run_target_state(
+    case_id, "seeded", evidence_root / "seeded", route, canonical_state)
+  _verify_target_candidate(case_id, planned, variant, summaries, seeded_state)
+  return clean_state, seeded_state
+
+
 def _select_smoke_cases(cases: list[dict[str, Any]]) -> list[str]:
   executable = [case for case in cases if "quarantine" not in case]
   graph = [case["case_id"] for case in executable
@@ -301,6 +501,15 @@ def prepare(
     else:
       evidence_error = None
 
+    scorer_runs = _declared_scorer_runs(
+      case_id, variant["profile"], planned.get("scorer_run_ids"), "remaining")
+    summaries = (
+      _score_summaries(evidence_root, scorer_runs, verify_phase=False)
+      if evidence_root else {}
+    )
+    if evidence_error is None and not {"clean", "seeded"} <= set(summaries):
+      raise ValueError(f"clean/seeded scorer outputs are missing for {case_id}")
+
     if case_id in MANUAL_CONTRACT_CASES:
       reason = (
         "The audit requires manual contract preparation for coordinated, media, "
@@ -319,32 +528,37 @@ def prepare(
     else:
       assert evidence_root is not None
       clean, seeded = evidence_root / "clean", evidence_root / "seeded"
-      contract_value = draft_observed_contract(
-        "checkout-flow", case_id, clean, seeded,
-        graph_required=graph_required,
-      )
-      report = validate_case(clean, seeded, contract_from_dict(contract_value))
-      unresolved = (contract_value.get("draft_review") or {}).get(
-        "unresolved_expectations", [])
-      quarantine = None
-      if report["overall_status"] != "PASS" or unresolved:
+      try:
+        clean_state, seeded_state = resolve_observed_target_states(
+          case_id, planned, variant, evidence_root, summaries)
+        contract_value = draft_observed_contract(
+          "checkout-flow", case_id, clean, seeded,
+          graph_required=graph_required,
+          clean_source_state=clean_state,
+          seeded_source_state=seeded_state,
+        )
+        report = validate_case(clean, seeded, contract_from_dict(contract_value))
+      except ValueError as exc:
+        reason = f"Target-state contract preparation rejected: {exc}"
+        contract_value = _unresolved_contract(case_id, variant, reason)
+        report = {"overall_status": "NOT_RUN"}
         quarantine = {
           "disposition": "INSUFFICIENT_EVIDENCE",
-          "reason": (
-            "The conservative Checkout draft is not executable under the "
-            f"production isolation validator: {report['overall_status']}."
-          ),
+          "reason": reason,
         }
+      else:
+        unresolved = (contract_value.get("draft_review") or {}).get(
+          "unresolved_expectations", [])
+        quarantine = None
+        if report["overall_status"] != "PASS" or unresolved:
+          quarantine = {
+            "disposition": "INSUFFICIENT_EVIDENCE",
+            "reason": (
+              "The conservative Checkout draft is not executable under the "
+              f"production isolation validator: {report['overall_status']}."
+            ),
+          }
     _write_json(contract_path, contract_value)
-
-    scorer_runs = _declared_scorer_runs(
-      case_id, variant["profile"], planned.get("scorer_run_ids"), "remaining")
-    summaries = (
-      _score_summaries(evidence_root, scorer_runs, verify_phase=False)
-      if evidence_root else {}
-    )
-    if evidence_error is None and not {"clean", "seeded"} <= set(summaries):
-      raise ValueError(f"clean/seeded scorer outputs are missing for {case_id}")
     controls, control_overrides, control_validation = validate_control_expectations(
       CONTROL_EXPECTATIONS.get(case_id, {}), summaries)
     if control_validation["errors"]:

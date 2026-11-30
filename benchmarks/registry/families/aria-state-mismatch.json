@@ -602,6 +602,12 @@
         "role": "tab",
         "declared_state": {
           "aria_selected": "false"
+        },
+        "peer_state": {
+          "selector_hint": "button#desk-accessories-tab",
+          "declared_state": {
+            "aria_selected": "true"
+          }
         }
       },
       "baseline_behavior": "After activating Office supplies, the Office supplies tab has aria-selected=\"true\", tabindex 0, selected styling, and controls the visible Office supplies panel, while Desk accessories has aria-selected=\"false\" and is inactive.",
@@ -621,6 +627,16 @@
         "primary_evidence_key": "aria_state",
         "state_attributes": {
           "aria_selected": "false"
+        },
+        "peer_state": {
+          "selector_hint": "button#desk-accessories-tab",
+          "attributes": {
+            "text": "Desk accessories",
+            "accessible_name": "Desk accessories"
+          },
+          "state_attributes": {
+            "aria_selected": "true"
+          }
         },
         "context": {
           "route": "/products",
@@ -1047,6 +1063,12 @@
         "href": "/products",
         "declared_state": {
           "aria_current": "page"
+        },
+        "peer_state": {
+          "selector_hint": "[data-testid=\"nav-cart\"]",
+          "absent_state_attributes": [
+            "aria_current"
+          ]
         }
       },
       "baseline_behavior": "On the Cart route, the Cart nav link has aria-current=\"page\" and the Products nav link has no aria-current.",
@@ -1062,6 +1084,18 @@
           "text": "Products",
           "accessible_name": "Products",
           "href": "/products"
+        },
+        "peer_state": {
+          "selector_hint": "[data-testid=\"nav-cart\"]",
+          "attributes": {
+            "tag": "a",
+            "text": "Cart",
+            "accessible_name": "Cart",
+            "href": "/cart"
+          },
+          "absent_state_attributes": [
+            "aria_current"
+          ]
         },
         "primary_evidence_key": "aria_state",
         "context": {

@@ -302,6 +302,18 @@ def _destination_invariant(run: Path, state: str) -> DestinationInvariant:
   )
 
 
+def _sole_state_selector(run: Path, side: str) -> str:
+  metadata = _read_json(run / "run_metadata.json")
+  states = metadata.get("states")
+  if not isinstance(states, list) or len(states) != 1:
+    raise ValueError(
+      f"explicit {side} source state is required for a multi-state run")
+  state_id = states[0].get("state_id") if isinstance(states[0], dict) else None
+  if not isinstance(state_id, str) or not state_id:
+    raise ValueError(f"{side} run does not declare one usable state ID")
+  return state_id
+
+
 def draft_observed_contract(
   application: str,
   case_id: str,
@@ -309,7 +321,9 @@ def draft_observed_contract(
   seeded_run: Path,
   *,
   graph_required: bool = False,
-  source_state: str = "state_0000",
+  source_state: str | None = None,
+  clean_source_state: str | None = None,
+  seeded_source_state: str | None = None,
 ) -> dict[str, Any]:
   """Draft an exact review-pending contract from retained clean/seeded evidence.
 
@@ -325,8 +339,12 @@ def draft_observed_contract(
   mutation = _resolve_authoritative_mutation(application, profile, REPOSITORY_ROOT)
   if mutation.seeds != (case_id,):
     raise ValueError(f"profile {profile!r} is not an independent single-seed profile")
-  clean_state, clean_meta = _resolve_state(clean_run, source_state)
-  seeded_state, seeded_meta = _resolve_state(seeded_run, source_state)
+  clean_selector = clean_source_state or source_state or _sole_state_selector(
+    clean_run, "clean")
+  seeded_selector = seeded_source_state or source_state or _sole_state_selector(
+    seeded_run, "seeded")
+  clean_state, clean_meta = _resolve_state(clean_run, clean_selector)
+  seeded_state, seeded_meta = _resolve_state(seeded_run, seeded_selector)
   if clean_meta.get("route") != seeded_meta.get("route"):
     raise ValueError("clean and seeded source routes differ")
   if clean_meta.get("benchmark_state_id") != seeded_meta.get("benchmark_state_id"):
@@ -338,9 +356,9 @@ def draft_observed_contract(
   if parse_errors:
     raise ValueError(f"source DOM identity is ambiguous: {parse_errors}")
   states = [StateContract(
-    label=clean_meta.get("focused_state_name") or source_state,
-    clean_state=source_state,
-    seeded_state=source_state,
+    label=clean_meta.get("focused_state_name") or clean_selector,
+    clean_state=clean_selector,
+    seeded_state=seeded_selector,
     expected_route=clean_meta.get("route"),
     expected_canonical_state=clean_meta.get("benchmark_state_id"),
     dom_differences=tuple(differences),
@@ -348,8 +366,8 @@ def draft_observed_contract(
   )]
   transition = None
   if graph_required:
-    clean_edge, clean_destination = _one_transition(clean_run, source_state)
-    seeded_edge, seeded_destination = _one_transition(seeded_run, source_state)
+    clean_edge, clean_destination = _one_transition(clean_run, clean_selector)
+    seeded_edge, seeded_destination = _one_transition(seeded_run, seeded_selector)
     clean_side = _transition_side_from_evidence(clean_edge, clean_destination)
     seeded_side = _transition_side_from_evidence(seeded_edge, seeded_destination)
     equivalent = (
@@ -383,8 +401,8 @@ def draft_observed_contract(
       clean_invariant = _destination_invariant(clean_run, clean_side.destination_state)
       seeded_invariant = _destination_invariant(seeded_run, seeded_side.destination_state)
     transition = TransitionContract(
-      source_clean_state=source_state,
-      source_seeded_state=source_state,
+      source_clean_state=clean_selector,
+      source_seeded_state=seeded_selector,
       clean=clean_side,
       seeded=seeded_side,
       destinations_equivalent=equivalent,
@@ -412,7 +430,8 @@ def draft_observed_contract(
         "authoritative_profile": profile,
         "clean_run": _evidence_path(clean_run),
         "seeded_run": _evidence_path(seeded_run),
-        "source_state": source_state,
+        "clean_source_state": clean_selector,
+        "seeded_source_state": seeded_selector,
       },
       "seeded_artifact_consulted": True,
       "clean_first_provenance_claimed": False,
@@ -626,7 +645,7 @@ def main() -> None:
   observed.add_argument("--case-id", required=True)
   observed.add_argument("--clean-run", required=True, type=Path)
   observed.add_argument("--seeded-run", required=True, type=Path)
-  observed.add_argument("--state", default="state_0000")
+  observed.add_argument("--state")
   observed.add_argument("--graph-required", action="store_true")
   observed.add_argument("--json", type=Path)
   args = parser.parse_args()
