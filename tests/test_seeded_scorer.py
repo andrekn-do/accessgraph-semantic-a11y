@@ -2545,6 +2545,48 @@ def test_co_sem_130_recovery_requires_spanish_result_and_stale_pressed_pair(tmp_
       assert seed_result["status"] in {"state_not_acquired", "evidence_missing"}
 
 
+def test_co_sem_129_recovery_counts_spanish_primary_and_requires_english_peer(
+  tmp_path: Path,
+) -> None:
+  registry_path = (
+    Path(__file__).resolve().parents[1]
+    / "benchmarks"
+    / "registry"
+    / "benchmark-case-registry.json"
+  )
+  for english_peer_pressed, expected_recovery in (
+    ("false", 1), ("true", 0), (None, 0),
+  ):
+    label = english_peer_pressed or "missing"
+    run_dir = _write_co_sem_129_language_run(
+      tmp_path,
+      run_name=f"co_sem_129_{label}",
+      english_peer_pressed=english_peer_pressed,
+    )
+    result = score_seeded_experiment(
+      SeededScorerOptions(
+        run_dir=run_dir,
+        config_id="checkout-co-sem-129",
+        registry_path=registry_path,
+        score_run_id=f"score_co_sem_129_{label}",
+      ),
+      generated_at=datetime(2026, 11, 30, tzinfo=timezone.utc),
+    )
+
+    assert result.summary["counts"]["expected_seeds"] == 1
+    assert result.summary["counts"]["matched_candidates"] == expected_recovery
+    assert result.summary["counts"]["recovered_seeds"] == expected_recovery
+    seed_result = result.summary["results"][0]
+    if expected_recovery:
+      assert seed_result["status"] == "recovered_to_candidate"
+      assert [
+        candidate["candidate_id"]
+        for candidate in seed_result["matched_candidates"]
+      ] == ["cand_co_sem_129_spanish"]
+    else:
+      assert seed_result["status"] == "candidate_missing"
+
+
 def test_co_sem_137_recovery_requires_final_english_with_stale_spanish_root(tmp_path):
   registry_path = (
     Path(__file__).resolve().parents[1]
@@ -3215,6 +3257,75 @@ def _write_co_sem_130_language_run(
         },
       }
     ],
+  )
+  return run_dir
+
+
+def _write_co_sem_129_language_run(
+  tmp_path: Path,
+  *,
+  run_name: str,
+  english_peer_pressed: str | None,
+) -> Path:
+  run_dir = _write_co_sem_130_language_run(
+    tmp_path,
+    run_name=run_name,
+    benchmark_state_id="CO-S001",
+    language="en",
+    english_pressed="false",
+    spanish_pressed="true",
+  )
+  english = _language_state_button(
+    element_id="e_language_en",
+    selector="button#products-language-en",
+    label="English",
+    aria_pressed=english_peer_pressed or "false",
+  )
+  spanish = _language_state_button(
+    element_id="e_language_es",
+    selector="button#products-language-es",
+    label="Spanish",
+    aria_pressed="true",
+  )
+  peer_context = [] if english_peer_pressed is None else [{
+    **english,
+    "state_attributes": {"aria_pressed": english_peer_pressed},
+  }]
+  candidates = [
+    {
+      "candidate_id": "cand_co_sem_129_spanish",
+      "candidate_type": "aria-state-mismatch",
+      "state_id": "state_0000",
+      "state_context": {
+        "url": "https://example.test/products",
+        "route": "/products",
+      },
+      "evidence": {
+        "primary": {
+          "aria_state": {
+            **spanish,
+            "state_attributes": {"aria_pressed": "true"},
+          },
+        },
+        "supporting": {
+          "page": {
+            "url": "https://example.test/products",
+            "title": "Products | Brightlane Checkout",
+            "document_lang": "en",
+            "html_lang": "en",
+          },
+          "aria_state_context_v1": {
+            "declared_state": {"aria_pressed": "true"},
+            "peer_state_context": peer_context,
+          },
+        },
+      },
+    },
+    _aria_state_candidate("cand_unrelated", {"aria_pressed": "true"}),
+  ]
+  run_dir.joinpath("candidates", "candidates.jsonl").write_text(
+    "".join(json.dumps(candidate) + "\n" for candidate in candidates),
+    encoding="utf-8",
   )
   return run_dir
 

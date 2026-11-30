@@ -313,7 +313,8 @@
       "mutation_targets": [
         {
           "mutation_property": "controlled_content",
-          "subject": "checkout.products.categoryTabs.deskAccessories"
+          "subject": "checkout.products.categoryTabs.deskAccessories",
+          "validation_target_test_id": "product-category-panel-desk-accessories"
         }
       ],
       "variant_id": "co-sem-113",

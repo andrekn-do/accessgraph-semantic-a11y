@@ -431,6 +431,8 @@ if (application === "course-portal") {
 }
 const active = effects.filter((item) => seeds.includes(item.seedId)).map((item) => {
   const subject = subjects[item.subjectId] ?? null;
+  const hasValidationTargetOverride = Object.prototype.hasOwnProperty.call(
+    item, "validationTargetOverride");
   return {
     seed_id: item.seedId,
     subject_id: item.subjectId,
@@ -438,11 +440,14 @@ const active = effects.filter((item) => seeds.includes(item.seedId)).map((item) 
     value: item.value,
     subject_exists: Boolean(subject),
     has_validation_target: subject
-      ? (Object.prototype.hasOwnProperty.call(subject, "validationTargetTestId")
+      ? (hasValidationTargetOverride
+        || Object.prototype.hasOwnProperty.call(subject, "validationTargetTestId")
         || Boolean(item.validationTarget))
       : false,
-    validation_target: (subject?.validationTargetTestId ?? subject?.testId)
-      || item.validationTarget || null,
+    validation_target: hasValidationTargetOverride
+      ? item.validationTargetOverride
+      : (subject?.validationTargetTestId ?? subject?.testId)
+        || item.validationTarget || null,
     has_validation_targets: subject
       ? Object.prototype.hasOwnProperty.call(subject, "validationTargetTestIds")
       : false,
@@ -509,6 +514,14 @@ def _resolve_authoritative_mutation(application: str, profile: str,
       candidate = variant.get("expected_candidate") or {}
       evidence = variant.get("expected_evidence") or {}
       selector = candidate.get("selector_hint") or evidence.get("selector_hint")
+      validation_target_override = target.get("validation_target_test_id")
+      if validation_target_override is not None and (
+        not isinstance(validation_target_override, str)
+        or not validation_target_override.strip()
+        or validation_target_override != validation_target_override.strip()
+      ):
+        raise ValueError(
+          f"Checkout validation target override is invalid: {case_id}")
       fallback_target = CHECKOUT_VALIDATION_TARGETS.get(subject_id)
       if fallback_target is None and (
         isinstance(selector, str) and selector.startswith('[data-testid="')
@@ -524,6 +537,8 @@ def _resolve_authoritative_mutation(application: str, profile: str,
         "subjectId": subject_id,
         "property": property_name,
         "validationTarget": fallback_target,
+        **({"validationTargetOverride": validation_target_override}
+           if validation_target_override is not None else {}),
         "value": {
           "seeded_behavior": variant.get("seeded_behavior"),
           "expected_candidate": variant.get("expected_candidate"),

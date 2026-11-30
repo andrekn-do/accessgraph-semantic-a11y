@@ -1369,7 +1369,7 @@
         "required": false,
         "helpful": false
       },
-      "expected_candidate_cardinality": 2,
+      "expected_candidate_cardinality": 1,
       "controls": [],
       "contract": {
         "status": "pending-fresh-evidence",

@@ -1978,6 +1978,7 @@ def test_registry_describes_correct_tab_label_with_wrong_controlled_content_case
     {
       "subject": "checkout.products.categoryTabs.deskAccessories",
       "mutation_property": "controlled_content",
+      "validation_target_test_id": "product-category-panel-desk-accessories",
     }
   ]
   assert expected_evidence["bucket"] == "buttons"

@@ -22,6 +22,8 @@ from extension.tools.artifact_isolation import (
   SubjectResolution,
   _resolve_authoritative_mutation,
   compare_dom,
+  contract_from_dict,
+  validate_case,
 )
 from extension.tools.current_policy_validation import build_combined_manifest
 from extension.tools import prepare_checkout_batch
@@ -461,6 +463,29 @@ def test_manual_contract_cases_cannot_be_auto_drafted() -> None:
                  for case in cases.values())
 
 
+def test_co_sem_129_declares_one_primary_candidate_and_manual_contract() -> None:
+  case = next(case for case in _all_cases() if case["case_id"] == "co-sem-129")
+  registry = artifact_isolation.load_benchmark_registry(
+    REPOSITORY / "benchmarks" / "registry" / "benchmark-case-registry.json")
+  variant = next(
+    item for item in registry["variants"] if item["variant_id"] == "co-sem-129")
+
+  assert case["expected_candidate_cardinality"] == 1
+  assert case["drafting_feasibility"] == "MANUAL_CONTRACT_REQUIRED"
+  assert variant["expected_candidate"] == {
+    "candidate_type": "aria-state-mismatch",
+    "selection_reason": "element_with_observable_aria_state_attribute",
+    "type": "aria-state-mismatch",
+    "selector_hint": "button#products-language-es",
+    "text": "Spanish",
+    "declared_state": {"aria_pressed": "true"},
+    "peer_state": {
+      "selector_hint": "button#products-language-en",
+      "declared_state": {"aria_pressed": "false"},
+    },
+  }
+
+
 def _write_state(run: Path, *, alt: str, ax_name: str) -> None:
   state = run / "states" / "state_0000"
   state.mkdir(parents=True)
@@ -479,6 +504,110 @@ def _write_state(run: Path, *, alt: str, ax_name: str) -> None:
   (state / "aria_snapshot.json").write_text(json.dumps({
     "raw": f'- img "{ax_name}"',
   }), encoding="utf-8")
+
+
+def _write_category_content_state(
+  run: Path,
+  *,
+  description: str,
+  items: tuple[str, ...],
+  heading: str = "Featured products",
+) -> None:
+  state = run / "states" / "state_0000"
+  state.mkdir(parents=True, exist_ok=True)
+  (run / "run_metadata.json").write_text(json.dumps({
+    "app_name": "checkout-flow",
+    "states": [{"state_id": "state_0000"}],
+  }), encoding="utf-8")
+  (state / "metadata.json").write_text(json.dumps({
+    "route": "/products",
+    "benchmark_state_id": "CO-S001",
+    "focused_state_name": "products",
+    "aria_snapshot": {"status": "ok"},
+  }), encoding="utf-8")
+  item_markup = "".join(f"<li>{item}</li>" for item in items)
+  (state / "dom.html").write_text(
+    '<main data-testid="route-products">'
+    f"<h1>{heading}</h1>"
+    '<button role="tab" aria-controls="desk-accessories-panel" '
+    'data-testid="product-category-tab-desk-accessories">'
+    "Desk accessories</button>"
+    '<div role="tabpanel" id="desk-accessories-panel" '
+    'data-testid="product-category-panel-desk-accessories">'
+    f"<p>{description}</p><ul>{item_markup}</ul></div></main>",
+    encoding="utf-8",
+  )
+  (state / "aria_snapshot.json").write_text(json.dumps({
+    "raw": '- tab "Desk accessories" [selected]',
+  }), encoding="utf-8")
+
+
+def test_co_sem_113_panel_content_mapping_is_exact_and_isolated(
+  tmp_path: Path,
+) -> None:
+  clean, seeded = tmp_path / "clean", tmp_path / "seeded"
+  _write_category_content_state(
+    clean,
+    description="Lighting and cable tools for a tidy workspace.",
+    items=("Desk lamp", "Cable organizer"),
+  )
+  _write_category_content_state(
+    seeded,
+    description="Everyday supplies for notes and planning.",
+    items=("Notebook set",),
+  )
+
+  mutation = _resolve_authoritative_mutation(
+    "checkout-flow", "checkout-co-sem-113", REPOSITORY)
+  contract = draft_observed_contract(
+    "checkout-flow", "co-sem-113", clean, seeded)
+
+  assert mutation.targets == ("product-category-panel-desk-accessories",)
+  assert contract["mutation_targets"] == (
+    "product-category-panel-desk-accessories",)
+  assert contract["draft_review"]["preparation_validation"] == {"status": "PASS"}
+  assert contract["states"][0]["dom_differences"] == (
+    {
+      "path": "testid:product-category-panel-desk-accessories>p[0]>#text[0]",
+      "kind": "text",
+      "field": "value",
+      "clean": "Lighting and cable tools for a tidy workspace.",
+      "seeded": "Everyday supplies for notes and planning.",
+    },
+    {
+      "path": "testid:product-category-panel-desk-accessories>ul[0]>li[0]>#text[0]",
+      "kind": "text",
+      "field": "value",
+      "clean": "Desk lamp",
+      "seeded": "Notebook set",
+    },
+    {
+      "path": "testid:product-category-panel-desk-accessories>ul[0]>li[1]",
+      "kind": "element",
+      "field": "presence",
+      "clean": {
+        "type": "element",
+        "tag": "li",
+        "attributes": {},
+        "children": [{"type": "text", "value": "Cable organizer"}],
+      },
+      "seeded": None,
+    },
+  )
+
+  _write_category_content_state(
+    seeded,
+    description="Everyday supplies for notes and planning.",
+    items=("Notebook set",),
+    heading="Featured inventory",
+  )
+  report = validate_case(clean, seeded, contract_from_dict(contract))
+
+  assert report["overall_status"] == "FAIL"
+  assert any(
+    item["difference"]["path"] == "testid:route-products>h1[0]>#text[0]"
+    for item in report["unexpected_differences"]
+  )
 
 
 def test_checkout_observed_drafting_uses_fresh_paired_evidence(
