@@ -39,6 +39,7 @@ from extension.tools.scaled_batch import (
   tracked_tree_sha256,
   validate_spec,
 )
+from tests.test_checkout_accessgraph_integration import _assert_candidate_types
 
 
 REPOSITORY = Path(__file__).resolve().parents[2]
@@ -52,6 +53,34 @@ EXPECTED_SOURCE = {
 EXPECTED_APP_TREE = "cd3a2dcc9c15912a3bb6c654f83a1cfa0376f4ad"
 EXPECTED_APP_DIGEST = "0840940e56679baa5379126f4b997e7e57c41da6bb64a7a16a74b92f3def29be"
 EXPECTED_LOCK_DIGEST = "d8b9e7a5ee06bf0697540cb441e955bdc48c1ffb5679e8cddc2aec2315d54d67"
+
+
+def test_checkout_candidate_type_assertion_accepts_production_schema() -> None:
+  _assert_candidate_types(
+    [{"candidate_type": "image-alt-not-descriptive"}],
+    "image-alt-not-descriptive",
+  )
+
+
+def test_checkout_candidate_type_assertion_rejects_missing_field() -> None:
+  with pytest.raises(KeyError, match="candidate_type"):
+    _assert_candidate_types([{}], "image-alt-not-descriptive")
+
+
+def test_checkout_candidate_type_assertion_rejects_incorrect_type() -> None:
+  with pytest.raises(AssertionError):
+    _assert_candidate_types(
+      [{"candidate_type": "heading-content-mismatch"}],
+      "image-alt-not-descriptive",
+    )
+
+
+def test_checkout_candidate_type_assertion_rejects_legacy_type_only() -> None:
+  with pytest.raises(KeyError, match="candidate_type"):
+    _assert_candidate_types(
+      [{"type": "image-alt-not-descriptive"}],
+      "image-alt-not-descriptive",
+    )
 
 
 def _all_cases() -> list[dict]:

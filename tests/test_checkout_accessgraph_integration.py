@@ -21,6 +21,10 @@ REGISTRY = REPOSITORY / "benchmarks" / "registry" / "benchmark-case-registry.jso
 RUNNER = REPOSITORY / "scripts" / "benchmarks" / "checkout" / "runner.py"
 
 
+def _assert_candidate_types(candidates: list[dict], expected: str) -> None:
+  assert all(candidate["candidate_type"] == expected for candidate in candidates)
+
+
 def _cases() -> list[dict]:
   cases = [case for template in load_templates(REPOSITORY)
            for case in template["cases"]]
@@ -70,7 +74,7 @@ def _recover(
       encoding="utf-8").splitlines()
     if line
   ]
-  assert all(candidate["type"] == candidate_type for candidate in candidates)
+  _assert_candidate_types(candidates, candidate_type)
   score = score_seeded_experiment(SeededScorerOptions(
     run_dir=run_dir,
     config_id=config_id,
