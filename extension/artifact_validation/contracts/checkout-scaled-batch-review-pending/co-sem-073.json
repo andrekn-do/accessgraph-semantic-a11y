@@ -1,0 +1,96 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "co-sem-073",
+  "application": "checkout-flow",
+  "profile": "checkout-co-sem-073",
+  "effects": [
+    {
+      "seed_id": "co-sem-073",
+      "subject_id": "checkout.cart.saveCart",
+      "property": "aria_pressed",
+      "value": {
+        "seeded_behavior": "On the Cart route, keep Save cart functionally unsaved with its normal inactive styling and no saved helper text, but render aria-pressed=\"true\" on the toggle button.",
+        "expected_candidate": {
+          "candidate_type": "aria-state-mismatch",
+          "selection_reason": "element_with_observable_aria_state_attribute",
+          "type": "aria-state-mismatch",
+          "selector_hint": "[data-testid=\"save-cart-toggle\"]",
+          "text": "Save cart",
+          "declared_state": {
+            "aria_pressed": "true"
+          }
+        },
+        "expected_evidence": {
+          "bucket": "buttons",
+          "selector_hint": "[data-testid=\"save-cart-toggle\"]",
+          "attributes": {
+            "tag": "button",
+            "text": "Save cart",
+            "accessible_name": "Save cart"
+          },
+          "primary_evidence_key": "aria_state",
+          "state_attributes": {
+            "aria_pressed": "true"
+          },
+          "context": {
+            "route": "/cart",
+            "declared_state": "Save cart carries aria-pressed true.",
+            "actual_state_evidence": "The toggle remains functionally unsaved with its normal cart-save-toggle class and without is-saved styling.",
+            "helper_state_evidence": "The saved-cart helper text is absent, consistent with the cart remaining unsaved."
+          }
+        }
+      }
+    }
+  ],
+  "mutation_targets": [
+    "save-cart-toggle"
+  ],
+  "states": [
+    {
+      "label": "cart",
+      "clean_state": "state_0001",
+      "seeded_state": "state_0001",
+      "expected_route": "/cart",
+      "expected_canonical_state": "CO-S002",
+      "dom_differences": [
+        {
+          "path": "testid:save-cart-toggle",
+          "kind": "attribute",
+          "field": "aria-pressed",
+          "clean": "false",
+          "seeded": "true"
+        }
+      ],
+      "ax_replacements": [
+        {
+          "clean": "    - button \"Save cart\"",
+          "seeded": "    - button \"Save cart\" [pressed]"
+        }
+      ]
+    }
+  ],
+  "transition": null,
+  "draft_review": {
+    "status": "review-pending",
+    "preparation_method": "observed-clean-seeded-exact-draft-v1",
+    "derived_from": {
+      "authoritative_profile": "checkout-co-sem-073",
+      "clean_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch2-27-1e715fdf-v1\\fresh-evidence\\co-sem-073\\clean",
+      "seeded_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch2-27-1e715fdf-v1\\fresh-evidence\\co-sem-073\\seeded",
+      "clean_source_state": "state_0001",
+      "seeded_source_state": "state_0001"
+    },
+    "seeded_artifact_consulted": true,
+    "clean_first_provenance_claimed": false,
+    "formal_approval_created": false,
+    "unsupported_effects": [],
+    "unresolved_expectations": [],
+    "manual_decisions": [
+      "The draft binds exact observed DOM and accessibility differences to the authoritative mutation metadata.",
+      "Seeded evidence was consulted during scaled preparation; no clean-first or formal-approval claim is made."
+    ],
+    "preparation_validation": {
+      "status": "PASS"
+    }
+  }
+}

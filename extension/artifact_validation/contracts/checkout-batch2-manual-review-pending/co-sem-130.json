@@ -1,0 +1,181 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "co-sem-130",
+  "application": "checkout-flow",
+  "profile": "checkout-co-sem-130",
+  "effects": [
+    {
+      "seed_id": "co-sem-130",
+      "subject_id": "checkout.products.language.en",
+      "property": "aria_pressed",
+      "value": {
+        "seeded_behavior": "Begin on the correct English Products state, activate Spanish through the normal language control, and keep the resulting Spanish content, root lang=es, selected-language styling, route, and behavior correct, but retain the previous pressed-state mapping with English aria-pressed=\"true\" and Spanish aria-pressed=\"false\".",
+        "expected_candidate": {
+          "candidate_type": "aria-state-mismatch",
+          "selection_reason": "element_with_observable_aria_state_attribute",
+          "type": "aria-state-mismatch",
+          "selector_hint": "button#products-language-en",
+          "text": "InglÃ©s",
+          "declared_state": {
+            "aria_pressed": "true"
+          },
+          "peer_state": {
+            "selector_hint": "button#products-language-es",
+            "declared_state": {
+              "aria_pressed": "false"
+            }
+          }
+        },
+        "expected_evidence": {
+          "bucket": "buttons",
+          "selector_hint": "button#products-language-en",
+          "attributes": {
+            "tag": "button",
+            "role": "button",
+            "text": "InglÃ©s",
+            "accessible_name": "InglÃ©s"
+          },
+          "state_attributes": {
+            "aria_pressed": "true"
+          },
+          "peer_state": {
+            "selector_hint": "button#products-language-es",
+            "attributes": {
+              "text": "EspaÃ±ol",
+              "accessible_name": "EspaÃ±ol"
+            },
+            "state_attributes": {
+              "aria_pressed": "false"
+            }
+          },
+          "primary_evidence_key": "aria_state",
+          "context": {
+            "route": "/products",
+            "document_title": "Productos | Brightlane Checkout",
+            "document_language": "es",
+            "actual_locale_evidence": "The root lang, Productos heading, Spanish navigation, localized product copy, and Spanish selected-language styling identify Spanish as the active locale.",
+            "declared_state": "English carries stale aria-pressed true while the Spanish peer carries aria-pressed false.",
+            "transition_evidence": "CO-S007 is captured after activating the Spanish language control from the initial English CO-S001 state."
+          }
+        }
+      }
+    },
+    {
+      "seed_id": "co-sem-130",
+      "subject_id": "checkout.products.language.es",
+      "property": "aria_pressed",
+      "value": {
+        "seeded_behavior": "Begin on the correct English Products state, activate Spanish through the normal language control, and keep the resulting Spanish content, root lang=es, selected-language styling, route, and behavior correct, but retain the previous pressed-state mapping with English aria-pressed=\"true\" and Spanish aria-pressed=\"false\".",
+        "expected_candidate": {
+          "candidate_type": "aria-state-mismatch",
+          "selection_reason": "element_with_observable_aria_state_attribute",
+          "type": "aria-state-mismatch",
+          "selector_hint": "button#products-language-en",
+          "text": "InglÃ©s",
+          "declared_state": {
+            "aria_pressed": "true"
+          },
+          "peer_state": {
+            "selector_hint": "button#products-language-es",
+            "declared_state": {
+              "aria_pressed": "false"
+            }
+          }
+        },
+        "expected_evidence": {
+          "bucket": "buttons",
+          "selector_hint": "button#products-language-en",
+          "attributes": {
+            "tag": "button",
+            "role": "button",
+            "text": "InglÃ©s",
+            "accessible_name": "InglÃ©s"
+          },
+          "state_attributes": {
+            "aria_pressed": "true"
+          },
+          "peer_state": {
+            "selector_hint": "button#products-language-es",
+            "attributes": {
+              "text": "EspaÃ±ol",
+              "accessible_name": "EspaÃ±ol"
+            },
+            "state_attributes": {
+              "aria_pressed": "false"
+            }
+          },
+          "primary_evidence_key": "aria_state",
+          "context": {
+            "route": "/products",
+            "document_title": "Productos | Brightlane Checkout",
+            "document_language": "es",
+            "actual_locale_evidence": "The root lang, Productos heading, Spanish navigation, localized product copy, and Spanish selected-language styling identify Spanish as the active locale.",
+            "declared_state": "English carries stale aria-pressed true while the Spanish peer carries aria-pressed false.",
+            "transition_evidence": "CO-S007 is captured after activating the Spanish language control from the initial English CO-S001 state."
+          }
+        }
+      }
+    }
+  ],
+  "mutation_targets": [
+    "products-language-en",
+    "products-language-es"
+  ],
+  "states": [
+    {
+      "label": "products_spanish",
+      "clean_state": "state_0001",
+      "seeded_state": "state_0001",
+      "expected_route": "/products",
+      "expected_canonical_state": "CO-S007",
+      "dom_differences": [
+        {
+          "path": "testid:products-language-en",
+          "kind": "attribute",
+          "field": "aria-pressed",
+          "clean": "false",
+          "seeded": "true"
+        },
+        {
+          "path": "testid:products-language-es",
+          "kind": "attribute",
+          "field": "aria-pressed",
+          "clean": "true",
+          "seeded": "false"
+        }
+      ],
+      "ax_replacements": [
+        {
+          "clean": "    - button \"Inglés\"\n    - button \"Español\" [pressed]",
+          "seeded": "    - button \"Inglés\" [pressed]\n    - button \"Español\""
+        }
+      ]
+    }
+  ],
+  "transition": null,
+  "draft_review": {
+    "status": "review-pending",
+    "preparation_method": "coordinated-manual-contract-v1",
+    "derived_from": {
+      "authoritative_profile": "checkout-co-sem-130",
+      "clean_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch2-targeted-clean-67be4357-v1\\physical-clean-captures\\checkout-clean-co-s007-spanish-v1",
+      "seeded_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch2-27-1e715fdf-v1\\fresh-evidence\\co-sem-130\\seeded",
+      "clean_source_state": "state_0001",
+      "seeded_source_state": "state_0001"
+    },
+    "seeded_artifact_consulted": true,
+    "clean_first_provenance_claimed": false,
+    "formal_approval_created": false,
+    "unsupported_effects": [],
+    "unresolved_expectations": [],
+    "manual_decisions": [
+      "The draft binds exact observed DOM and accessibility differences to the authoritative mutation metadata.",
+      "Seeded evidence was consulted during scaled preparation; no clean-first or formal-approval claim is made.",
+      "The scorer match remains the single primary candidate; the coordinated peer is required contract evidence, not a second primary candidate.",
+      "Every observed primary and peer mutation is bound as an exact authorized DOM difference and target."
+    ],
+    "preparation_validation": {
+      "status": "PASS"
+    }
+  }
+}

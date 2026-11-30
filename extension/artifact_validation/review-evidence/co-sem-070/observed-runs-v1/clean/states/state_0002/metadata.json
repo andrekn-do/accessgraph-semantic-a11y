@@ -1,0 +1,122 @@
+{
+  "state_id": "state_0002",
+  "url": "http://127.0.0.1:59830/cart",
+  "depth": 2,
+  "parent_state": "state_0001",
+  "action_from_parent": {
+    "type": "focused_script_step",
+    "text": "Activate Gift receipt",
+    "primary_trigger": {
+      "type": "click",
+      "selector": "[data-testid=\"gift-receipt-switch\"]",
+      "data_testid": "gift-receipt-switch",
+      "dom_path": "div>main>div:nth-of-type(2)>div>aside>div:nth-of-type(1)>div:nth-of-type(1)>button",
+      "text": "Gift receipt",
+      "accessible_name": "Gift receipt",
+      "button_type": "button",
+      "role": "switch",
+      "tag_name": "button"
+    }
+  },
+  "route": "/cart",
+  "title": "Cart | Brightlane Checkout",
+  "html_hash": "849a9dc8f63b72430d5effa76a35de33d4c09705d2550a5cf4131c488b5e5020",
+  "dom_identity_hash": "3f81fb8ce3e81e02416cc641780d9ae110b39b0969008d0e60b39981944a867a",
+  "html": "dom.html",
+  "screenshot": "screenshot.png",
+  "screenshot_mode": "full_page",
+  "aria_snapshot": {
+    "status": "ok",
+    "path": "aria_snapshot.json"
+  },
+  "accessibility_context": "accessibility_context.json",
+  "screenshot_tiles": [],
+  "coordinate_space": {
+    "schema_version": "coordinate_space_v1",
+    "bounding_boxes": {
+      "units": "css_pixels",
+      "origin": "viewport",
+      "source": "Element.getBoundingClientRect",
+      "captured_with": "accessibility_context"
+    },
+    "screenshot": {
+      "units": "image_pixels",
+      "mode": "full_page",
+      "image": {
+        "status": "ok",
+        "width": 1280,
+        "height": 1015,
+        "mode": "RGB"
+      }
+    },
+    "screenshot_capture": {
+      "viewport": {
+        "width": 1280,
+        "height": 720,
+        "client_width": 1280,
+        "client_height": 720
+      },
+      "device_pixel_ratio": 1,
+      "scroll_offset": {
+        "x": 0,
+        "y": 0
+      },
+      "document": {
+        "scroll_width": 1280,
+        "scroll_height": 1015
+      },
+      "captured_at_utc": "2026-11-30T22:51:42.060859Z",
+      "status": "ok"
+    },
+    "evidence_capture": {
+      "viewport": {
+        "width": 1280,
+        "height": 720,
+        "client_width": 1280,
+        "client_height": 720
+      },
+      "device_pixel_ratio": 1,
+      "scroll_offset": {
+        "x": 0,
+        "y": 295
+      },
+      "document": {
+        "scroll_width": 1280,
+        "scroll_height": 1015
+      },
+      "captured_at_utc": "2026-11-30T22:51:42.257839Z",
+      "status": "ok"
+    },
+    "capture_order": [
+      "dom_snapshot",
+      "screenshot_coordinate_metrics",
+      "primary_screenshot",
+      "tile_screenshots",
+      "aria_snapshot",
+      "accessibility_context",
+      "evidence_coordinate_metrics"
+    ],
+    "transform_note": "Bounding boxes use viewport-relative CSS pixels. Full-page screenshot coordinates require scroll-offset and image-scale handling; viewport screenshots require image-to-viewport scaling.",
+    "warnings": []
+  },
+  "focused_acquisition": {
+    "schema_version": "1",
+    "method": "focused_scripted",
+    "app_name": "checkout-flow",
+    "benchmark_name": "controlled-local-spas-checkout-flow",
+    "benchmark_state_id": "CO-S014",
+    "focused_state_name": "cart_gift_receipt_enabled",
+    "action_path": [
+      "Products",
+      "Cart",
+      "Gift receipt"
+    ],
+    "active_test_id": "gift-receipt-switch",
+    "key_validated_selectors": [
+      "[data-testid=\"cart-list\"]",
+      "[data-testid=\"gift-receipt-switch\"]",
+      "[data-testid=\"gift-receipt-note\"]"
+    ],
+    "source_script": "scripts\\benchmarks\\checkout\\runner.py"
+  }
+}

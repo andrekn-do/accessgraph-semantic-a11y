@@ -1,0 +1,83 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "co-sem-013",
+  "application": "checkout-flow",
+  "profile": "checkout-co-sem-013",
+  "effects": [
+    {
+      "seed_id": "co-sem-013",
+      "subject_id": "checkout.page.root",
+      "property": "lang",
+      "value": {
+        "seeded_behavior": "After navigating to Cart, keep the Cart UI in English but declare the document language as Danish.",
+        "expected_candidate": {
+          "candidate_type": "lang-mismatch",
+          "selection_reason": "page_language_declaration_with_visible_text_evidence",
+          "type": "lang-mismatch",
+          "html_lang": "da",
+          "document_lang": "da"
+        },
+        "expected_evidence": {
+          "attributes": {
+            "html_lang": "da",
+            "document_lang": "da"
+          },
+          "bucket": "page",
+          "content_markers": {
+            "english": [
+              "Cart items",
+              "Review selected products before entering checkout details.",
+              "Order total"
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "mutation_targets": [
+    "document>html[0]"
+  ],
+  "states": [
+    {
+      "label": "cart",
+      "clean_state": "state_0001",
+      "seeded_state": "state_0001",
+      "expected_route": "/cart",
+      "expected_canonical_state": "CO-S002",
+      "dom_differences": [
+        {
+          "path": "document>html[0]",
+          "kind": "attribute",
+          "field": "lang",
+          "clean": "en",
+          "seeded": "da"
+        }
+      ],
+      "ax_replacements": []
+    }
+  ],
+  "transition": null,
+  "draft_review": {
+    "status": "review-pending",
+    "preparation_method": "observed-clean-seeded-exact-draft-v1",
+    "derived_from": {
+      "authoritative_profile": "checkout-co-sem-013",
+      "clean_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch2-27-1e715fdf-v1\\fresh-evidence\\co-sem-013\\clean",
+      "seeded_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch2-27-1e715fdf-v1\\fresh-evidence\\co-sem-013\\seeded",
+      "clean_source_state": "state_0001",
+      "seeded_source_state": "state_0001"
+    },
+    "seeded_artifact_consulted": true,
+    "clean_first_provenance_claimed": false,
+    "formal_approval_created": false,
+    "unsupported_effects": [],
+    "unresolved_expectations": [],
+    "manual_decisions": [
+      "The draft binds exact observed DOM and accessibility differences to the authoritative mutation metadata.",
+      "Seeded evidence was consulted during scaled preparation; no clean-first or formal-approval claim is made."
+    ],
+    "preparation_validation": {
+      "status": "PASS"
+    }
+  }
+}

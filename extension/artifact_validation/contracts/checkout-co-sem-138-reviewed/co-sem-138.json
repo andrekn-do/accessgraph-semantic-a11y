@@ -1,0 +1,88 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "co-sem-138",
+  "application": "checkout-flow",
+  "profile": "checkout-co-sem-138",
+  "effects": [
+    {
+      "seed_id": "co-sem-138",
+      "subject_id": "checkout.cart.shippingInformationBody",
+      "property": "lang",
+      "value": {
+        "seeded_behavior": "After choosing Spanish and opening Shipping information on Cart, keep the Spanish root, dialog title, body copy, and modal behavior, but declare the dialog body itself as English with lang=en.",
+        "expected_candidate": {
+          "candidate_type": "language-of-parts-mismatch",
+          "selection_reason": "visible_passage_with_local_language_declaration",
+          "type": "language-of-parts-mismatch",
+          "local_lang": "en",
+          "root_lang": "es",
+          "effective_lang": "en"
+        },
+        "expected_evidence": {
+          "attributes": {
+            "tag": "p",
+            "text": "El envÃ­o estÃ¡ndar se calcula durante la compra. Los detalles de entrega se confirman despuÃ©s de ingresar la direcciÃ³n de envÃ­o.",
+            "root_lang": "es",
+            "local_lang": "en",
+            "effective_lang": "en"
+          },
+          "bucket": "language_samples",
+          "primary_evidence_key": "language_sample",
+          "selector_hint": "[data-testid=\"shipping-information-body\"]",
+          "content_markers": {
+            "spanish": [
+              "El envÃ­o estÃ¡ndar se calcula durante la compra.",
+              "Los detalles de entrega se confirman despuÃ©s de ingresar la direcciÃ³n de envÃ­o."
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "mutation_targets": [
+    "shipping-information-body"
+  ],
+  "states": [
+    {
+      "label": "cart_shipping_information_dialog",
+      "clean_state": "state_0003",
+      "seeded_state": "state_0003",
+      "expected_route": "/cart",
+      "expected_canonical_state": "CO-S016",
+      "dom_differences": [
+        {
+          "path": "testid:shipping-information-body",
+          "kind": "attribute",
+          "field": "lang",
+          "clean": null,
+          "seeded": "en"
+        }
+      ],
+      "ax_replacements": []
+    }
+  ],
+  "transition": null,
+  "draft_review": {
+    "status": "review-pending",
+    "preparation_method": "observed-clean-seeded-exact-draft-v1",
+    "derived_from": {
+      "authoritative_profile": "checkout-co-sem-138",
+      "clean_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch2-targeted-clean-67be4357-v1\\physical-clean-captures\\checkout-clean-co-sem-138-v1",
+      "seeded_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch2-27-1e715fdf-v1\\fresh-evidence\\co-sem-138\\seeded",
+      "clean_source_state": "state_0003",
+      "seeded_source_state": "state_0003"
+    },
+    "seeded_artifact_consulted": true,
+    "clean_first_provenance_claimed": false,
+    "formal_approval_created": false,
+    "unsupported_effects": [],
+    "unresolved_expectations": [],
+    "manual_decisions": [
+      "The draft binds exact observed DOM and accessibility differences to the authoritative mutation metadata.",
+      "Seeded evidence was consulted during scaled preparation; no clean-first or formal-approval claim is made."
+    ],
+    "preparation_validation": {
+      "status": "PASS"
+    }
+  }
+}

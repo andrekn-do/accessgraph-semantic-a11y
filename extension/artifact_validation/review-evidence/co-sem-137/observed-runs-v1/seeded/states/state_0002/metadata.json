@@ -1,0 +1,122 @@
+{
+  "state_id": "state_0002",
+  "url": "http://127.0.0.1:64065/products",
+  "depth": 2,
+  "parent_state": "state_0001",
+  "action_from_parent": {
+    "type": "focused_script_step",
+    "text": "Choose English products language",
+    "primary_trigger": {
+      "type": "click",
+      "selector": "[data-testid=\"products-language-en\"]",
+      "data_testid": "products-language-en",
+      "dom_path": "button#products-language-en",
+      "text": "Inglés",
+      "accessible_name": "Inglés",
+      "button_type": "button",
+      "role": "button",
+      "tag_name": "button"
+    }
+  },
+  "route": "/products",
+  "title": "Products | Brightlane Checkout",
+  "html_hash": "cfad535304c61e3542c1240dac64ffdf503c5c76de18943c3017e7682cb2aa36",
+  "dom_identity_hash": "1ae990ca2713a1f09afca829fda527e52e6444eb313c05f4f16e2232d70837de",
+  "html": "dom.html",
+  "screenshot": "screenshot.png",
+  "screenshot_mode": "full_page",
+  "aria_snapshot": {
+    "status": "ok",
+    "path": "aria_snapshot.json"
+  },
+  "accessibility_context": "accessibility_context.json",
+  "screenshot_tiles": [],
+  "coordinate_space": {
+    "schema_version": "coordinate_space_v1",
+    "bounding_boxes": {
+      "units": "css_pixels",
+      "origin": "viewport",
+      "source": "Element.getBoundingClientRect",
+      "captured_with": "accessibility_context"
+    },
+    "screenshot": {
+      "units": "image_pixels",
+      "mode": "full_page",
+      "image": {
+        "status": "ok",
+        "width": 1280,
+        "height": 1134,
+        "mode": "RGB"
+      }
+    },
+    "screenshot_capture": {
+      "viewport": {
+        "width": 1280,
+        "height": 720,
+        "client_width": 1280,
+        "client_height": 720
+      },
+      "device_pixel_ratio": 1,
+      "scroll_offset": {
+        "x": 0,
+        "y": 0
+      },
+      "document": {
+        "scroll_width": 1280,
+        "scroll_height": 1134
+      },
+      "captured_at_utc": "2026-11-30T13:29:19.743891Z",
+      "status": "ok"
+    },
+    "evidence_capture": {
+      "viewport": {
+        "width": 1280,
+        "height": 720,
+        "client_width": 1280,
+        "client_height": 720
+      },
+      "device_pixel_ratio": 1,
+      "scroll_offset": {
+        "x": 0,
+        "y": 0
+      },
+      "document": {
+        "scroll_width": 1280,
+        "scroll_height": 1134
+      },
+      "captured_at_utc": "2026-11-30T13:29:19.953895Z",
+      "status": "ok"
+    },
+    "capture_order": [
+      "dom_snapshot",
+      "screenshot_coordinate_metrics",
+      "primary_screenshot",
+      "tile_screenshots",
+      "aria_snapshot",
+      "accessibility_context",
+      "evidence_coordinate_metrics"
+    ],
+    "transform_note": "Bounding boxes use viewport-relative CSS pixels. Full-page screenshot coordinates require scroll-offset and image-scale handling; viewport screenshots require image-to-viewport scaling.",
+    "warnings": []
+  },
+  "focused_acquisition": {
+    "schema_version": "1",
+    "method": "focused_scripted",
+    "app_name": "checkout-flow",
+    "benchmark_name": "controlled-local-spas-checkout-flow",
+    "benchmark_state_id": "CO-S020",
+    "focused_state_name": "products_english_restored",
+    "action_path": [
+      "Products",
+      "Spanish language",
+      "English language"
+    ],
+    "active_test_id": "products-language-en",
+    "key_validated_selectors": [
+      "[data-testid=\"products-language-switcher\"]",
+      "[data-testid=\"products-language-en\"]",
+      "[data-testid=\"product-list\"]"
+    ],
+    "source_script": "scripts\\benchmarks\\checkout\\runner.py"
+  }
+}

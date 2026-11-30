@@ -1,0 +1,121 @@
+{
+  "state_id": "state_0001",
+  "url": "http://127.0.0.1:56502/products",
+  "depth": 1,
+  "parent_state": "state_0000",
+  "action_from_parent": {
+    "type": "focused_script_step",
+    "text": "Activate Office supplies",
+    "primary_trigger": {
+      "type": "click",
+      "selector": "[data-testid=\"product-category-tab-office-supplies\"]",
+      "data_testid": "product-category-tab-office-supplies",
+      "dom_path": "button#office-supplies-tab",
+      "text": "Office supplies",
+      "accessible_name": "Office supplies",
+      "button_type": "button",
+      "role": "tab",
+      "tag_name": "button"
+    }
+  },
+  "route": "/products",
+  "title": "Products | Brightlane Checkout",
+  "html_hash": "a1a7f6d9a989de8fe3dd1057a924f1c1e08f06276ddab1e768f6b9693beceaed",
+  "dom_identity_hash": "01d2eefc1fd02edaca5608a6bc033f47addf2e8a42ad59955162b84c6daa71aa",
+  "html": "dom.html",
+  "screenshot": "screenshot.png",
+  "screenshot_mode": "full_page",
+  "aria_snapshot": {
+    "status": "ok",
+    "path": "aria_snapshot.json"
+  },
+  "accessibility_context": "accessibility_context.json",
+  "screenshot_tiles": [],
+  "coordinate_space": {
+    "schema_version": "coordinate_space_v1",
+    "bounding_boxes": {
+      "units": "css_pixels",
+      "origin": "viewport",
+      "source": "Element.getBoundingClientRect",
+      "captured_with": "accessibility_context"
+    },
+    "screenshot": {
+      "units": "image_pixels",
+      "mode": "full_page",
+      "image": {
+        "status": "ok",
+        "width": 1280,
+        "height": 1109,
+        "mode": "RGB"
+      }
+    },
+    "screenshot_capture": {
+      "viewport": {
+        "width": 1280,
+        "height": 720,
+        "client_width": 1280,
+        "client_height": 720
+      },
+      "device_pixel_ratio": 1,
+      "scroll_offset": {
+        "x": 0,
+        "y": 22
+      },
+      "document": {
+        "scroll_width": 1280,
+        "scroll_height": 1109
+      },
+      "captured_at_utc": "2026-11-30T22:51:18.223045Z",
+      "status": "ok"
+    },
+    "evidence_capture": {
+      "viewport": {
+        "width": 1280,
+        "height": 720,
+        "client_width": 1280,
+        "client_height": 720
+      },
+      "device_pixel_ratio": 1,
+      "scroll_offset": {
+        "x": 0,
+        "y": 362
+      },
+      "document": {
+        "scroll_width": 1280,
+        "scroll_height": 1109
+      },
+      "captured_at_utc": "2026-11-30T22:51:18.503907Z",
+      "status": "ok"
+    },
+    "capture_order": [
+      "dom_snapshot",
+      "screenshot_coordinate_metrics",
+      "primary_screenshot",
+      "tile_screenshots",
+      "aria_snapshot",
+      "accessibility_context",
+      "evidence_coordinate_metrics"
+    ],
+    "transform_note": "Bounding boxes use viewport-relative CSS pixels. Full-page screenshot coordinates require scroll-offset and image-scale handling; viewport screenshots require image-to-viewport scaling.",
+    "warnings": []
+  },
+  "focused_acquisition": {
+    "schema_version": "1",
+    "method": "focused_scripted",
+    "app_name": "checkout-flow",
+    "benchmark_name": "controlled-local-spas-checkout-flow",
+    "benchmark_state_id": "CO-S012",
+    "focused_state_name": "products_office_supplies",
+    "action_path": [
+      "Products",
+      "Office supplies"
+    ],
+    "active_test_id": "product-category-tab-office-supplies",
+    "key_validated_selectors": [
+      "[data-testid=\"product-category-tab-desk-accessories\"]",
+      "[data-testid=\"product-category-tab-office-supplies\"]",
+      "[data-testid=\"product-category-panel-office-supplies\"]"
+    ],
+    "source_script": "scripts\\benchmarks\\checkout\\runner.py"
+  }
+}

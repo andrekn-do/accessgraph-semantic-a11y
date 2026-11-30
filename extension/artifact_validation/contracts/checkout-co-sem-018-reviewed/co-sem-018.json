@@ -1,0 +1,87 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "co-sem-018",
+  "application": "checkout-flow",
+  "profile": "checkout-co-sem-018",
+  "effects": [
+    {
+      "seed_id": "co-sem-018",
+      "subject_id": "checkout.cart.description",
+      "property": "lang",
+      "value": {
+        "seeded_behavior": "After navigating to Cart, keep the Cart page in English with document language en, but declare the Cart instruction paragraph itself as French with lang=fr.",
+        "expected_candidate": {
+          "candidate_type": "language-of-parts-mismatch",
+          "selection_reason": "visible_passage_with_local_language_declaration",
+          "type": "language-of-parts-mismatch",
+          "local_lang": "fr",
+          "root_lang": "en",
+          "effective_lang": "fr"
+        },
+        "expected_evidence": {
+          "attributes": {
+            "tag": "p",
+            "text": "Review selected products before entering checkout details.",
+            "root_lang": "en",
+            "local_lang": "fr",
+            "effective_lang": "fr"
+          },
+          "bucket": "language_samples",
+          "primary_evidence_key": "language_sample",
+          "selector_hint": "[data-testid=\"cart-description\"]",
+          "content_markers": {
+            "english": [
+              "Review selected products before entering checkout details."
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "mutation_targets": [
+    "cart-description"
+  ],
+  "states": [
+    {
+      "label": "cart",
+      "clean_state": "state_0001",
+      "seeded_state": "state_0001",
+      "expected_route": "/cart",
+      "expected_canonical_state": "CO-S002",
+      "dom_differences": [
+        {
+          "path": "testid:cart-description",
+          "kind": "attribute",
+          "field": "lang",
+          "clean": null,
+          "seeded": "fr"
+        }
+      ],
+      "ax_replacements": []
+    }
+  ],
+  "transition": null,
+  "draft_review": {
+    "status": "review-pending",
+    "preparation_method": "observed-clean-seeded-exact-draft-v1",
+    "derived_from": {
+      "authoritative_profile": "checkout-co-sem-018",
+      "clean_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch2-27-1e715fdf-v1\\fresh-evidence\\co-sem-018\\clean",
+      "seeded_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch2-27-1e715fdf-v1\\fresh-evidence\\co-sem-018\\seeded",
+      "clean_source_state": "state_0001",
+      "seeded_source_state": "state_0001"
+    },
+    "seeded_artifact_consulted": true,
+    "clean_first_provenance_claimed": false,
+    "formal_approval_created": false,
+    "unsupported_effects": [],
+    "unresolved_expectations": [],
+    "manual_decisions": [
+      "The draft binds exact observed DOM and accessibility differences to the authoritative mutation metadata.",
+      "Seeded evidence was consulted during scaled preparation; no clean-first or formal-approval claim is made."
+    ],
+    "preparation_validation": {
+      "status": "PASS"
+    }
+  }
+}

@@ -1,0 +1,181 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "co-sem-067",
+  "application": "checkout-flow",
+  "profile": "checkout-co-sem-067",
+  "effects": [
+    {
+      "seed_id": "co-sem-067",
+      "subject_id": "checkout.products.categoryTabs.deskAccessories",
+      "property": "aria_selected",
+      "value": {
+        "seeded_behavior": "After activating Office supplies, keep Office supplies functionally selected with selected styling, roving tabindex 0, and its controlled panel visible, but leave aria-selected=\"true\" on Desk accessories and aria-selected=\"false\" on Office supplies.",
+        "expected_candidate": {
+          "candidate_type": "aria-state-mismatch",
+          "selection_reason": "element_with_observable_aria_state_attribute",
+          "type": "aria-state-mismatch",
+          "selector_hint": "[data-testid=\"product-category-tab-office-supplies\"]",
+          "text": "Office supplies",
+          "role": "tab",
+          "declared_state": {
+            "aria_selected": "false"
+          },
+          "peer_state": {
+            "selector_hint": "button#desk-accessories-tab",
+            "declared_state": {
+              "aria_selected": "true"
+            }
+          }
+        },
+        "expected_evidence": {
+          "bucket": "buttons",
+          "selector_hint": "[data-testid=\"product-category-tab-office-supplies\"]",
+          "attributes": {
+            "tag": "button",
+            "role": "tab",
+            "text": "Office supplies",
+            "accessible_name": "Office supplies"
+          },
+          "primary_evidence_key": "aria_state",
+          "state_attributes": {
+            "aria_selected": "false"
+          },
+          "peer_state": {
+            "selector_hint": "button#desk-accessories-tab",
+            "attributes": {
+              "text": "Desk accessories",
+              "accessible_name": "Desk accessories"
+            },
+            "state_attributes": {
+              "aria_selected": "true"
+            }
+          },
+          "context": {
+            "route": "/products",
+            "declared_state": "Office supplies carries aria-selected false while Desk accessories carries aria-selected true.",
+            "actual_state_evidence": "Office supplies has selected styling and tabindex 0 while Desk accessories is inactive with tabindex -1.",
+            "controlled_panel_evidence": "The office-supplies-panel is visible and labelled by the Office supplies tab while the desk-accessories-panel is hidden.",
+            "peer_state_evidence": "Desk accessories remains declared selected despite its inactive styling, tabindex -1, and hidden panel."
+          }
+        }
+      }
+    },
+    {
+      "seed_id": "co-sem-067",
+      "subject_id": "checkout.products.categoryTabs.officeSupplies",
+      "property": "aria_selected",
+      "value": {
+        "seeded_behavior": "After activating Office supplies, keep Office supplies functionally selected with selected styling, roving tabindex 0, and its controlled panel visible, but leave aria-selected=\"true\" on Desk accessories and aria-selected=\"false\" on Office supplies.",
+        "expected_candidate": {
+          "candidate_type": "aria-state-mismatch",
+          "selection_reason": "element_with_observable_aria_state_attribute",
+          "type": "aria-state-mismatch",
+          "selector_hint": "[data-testid=\"product-category-tab-office-supplies\"]",
+          "text": "Office supplies",
+          "role": "tab",
+          "declared_state": {
+            "aria_selected": "false"
+          },
+          "peer_state": {
+            "selector_hint": "button#desk-accessories-tab",
+            "declared_state": {
+              "aria_selected": "true"
+            }
+          }
+        },
+        "expected_evidence": {
+          "bucket": "buttons",
+          "selector_hint": "[data-testid=\"product-category-tab-office-supplies\"]",
+          "attributes": {
+            "tag": "button",
+            "role": "tab",
+            "text": "Office supplies",
+            "accessible_name": "Office supplies"
+          },
+          "primary_evidence_key": "aria_state",
+          "state_attributes": {
+            "aria_selected": "false"
+          },
+          "peer_state": {
+            "selector_hint": "button#desk-accessories-tab",
+            "attributes": {
+              "text": "Desk accessories",
+              "accessible_name": "Desk accessories"
+            },
+            "state_attributes": {
+              "aria_selected": "true"
+            }
+          },
+          "context": {
+            "route": "/products",
+            "declared_state": "Office supplies carries aria-selected false while Desk accessories carries aria-selected true.",
+            "actual_state_evidence": "Office supplies has selected styling and tabindex 0 while Desk accessories is inactive with tabindex -1.",
+            "controlled_panel_evidence": "The office-supplies-panel is visible and labelled by the Office supplies tab while the desk-accessories-panel is hidden.",
+            "peer_state_evidence": "Desk accessories remains declared selected despite its inactive styling, tabindex -1, and hidden panel."
+          }
+        }
+      }
+    }
+  ],
+  "mutation_targets": [
+    "product-category-tab-desk-accessories",
+    "product-category-tab-office-supplies"
+  ],
+  "states": [
+    {
+      "label": "products_office_supplies",
+      "clean_state": "state_0001",
+      "seeded_state": "state_0001",
+      "expected_route": "/products",
+      "expected_canonical_state": "CO-S012",
+      "dom_differences": [
+        {
+          "path": "testid:product-category-tab-desk-accessories",
+          "kind": "attribute",
+          "field": "aria-selected",
+          "clean": "false",
+          "seeded": "true"
+        },
+        {
+          "path": "testid:product-category-tab-office-supplies",
+          "kind": "attribute",
+          "field": "aria-selected",
+          "clean": "true",
+          "seeded": "false"
+        }
+      ],
+      "ax_replacements": [
+        {
+          "clean": "      - tab \"Desk accessories\"\n      - tab \"Office supplies\" [selected]",
+          "seeded": "      - tab \"Desk accessories\" [selected]\n      - tab \"Office supplies\""
+        }
+      ]
+    }
+  ],
+  "transition": null,
+  "draft_review": {
+    "status": "review-pending",
+    "preparation_method": "coordinated-manual-contract-v1",
+    "derived_from": {
+      "authoritative_profile": "checkout-co-sem-067",
+      "clean_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch2-targeted-clean-67be4357-v1\\physical-clean-captures\\checkout-clean-co-sem-067-v1",
+      "seeded_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch2-27-1e715fdf-v1\\fresh-evidence\\co-sem-067\\seeded",
+      "clean_source_state": "state_0001",
+      "seeded_source_state": "state_0001"
+    },
+    "seeded_artifact_consulted": true,
+    "clean_first_provenance_claimed": false,
+    "formal_approval_created": false,
+    "unsupported_effects": [],
+    "unresolved_expectations": [],
+    "manual_decisions": [
+      "The draft binds exact observed DOM and accessibility differences to the authoritative mutation metadata.",
+      "Seeded evidence was consulted during scaled preparation; no clean-first or formal-approval claim is made.",
+      "The scorer match remains the single primary candidate; the coordinated peer is required contract evidence, not a second primary candidate.",
+      "Every observed primary and peer mutation is bound as an exact authorized DOM difference and target."
+    ],
+    "preparation_validation": {
+      "status": "PASS"
+    }
+  }
+}

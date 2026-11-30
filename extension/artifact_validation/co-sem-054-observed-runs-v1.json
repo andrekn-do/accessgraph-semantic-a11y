@@ -1,0 +1,131 @@
+{
+  "schema_version": "versioned-observed-evidence-map-v2",
+  "version_label": "co-sem-054-batch2-v1",
+  "status": "inactive",
+  "description": "Inactive digest-pinned co-sem-054 evidence for a future formal decision.",
+  "accepted_current_policy_membership": 179,
+  "reviewed_sources": {
+    "original_acquisition": {
+      "name": "accessgraph-checkout-batch2-27-1e715fdf-v1",
+      "path": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch2-27-1e715fdf-v1",
+      "package_manifest_sha256": "1bf1e11d6f009a82d6990a4355b94ef991af4f331972d012f08dab0d92e23046",
+      "package_tree_sha256": "76f6ad45cfc9be421e404bd2185fe519f388c623158687f40485146ba02a79fe"
+    },
+    "state_correction": {
+      "name": "accessgraph-checkout-batch2-state-correction-44b7d2bf-v2",
+      "path": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch2-state-correction-44b7d2bf-v2",
+      "package_manifest_sha256": "06fe6b1f52be216fb6ff9d4ec8e2caad40a9f46f33837e0fafca6890684db725",
+      "package_tree_sha256": "bb40089ab3b0f47cb5fb4a6271b4940fe8974419a3e51f05e485a9b9f5221eac"
+    }
+  },
+  "case_evidence": {
+    "candidate_id": "cand_5abd2fe14374",
+    "candidate_type": "landmark-purpose-mismatch",
+    "clean_summary_sha256": "5734484097ba598f6cc7f1995f0bb7f816a46a4b837853b6fbea37d018597f33",
+    "seeded_summary_sha256": "92de9e0ca94a73948b41b89baf2e9578067196461623bdeda334ee0caa4a9cd3",
+    "complete_clean_tree_sha256": "9e5e7b9862eca38a0cf53f0ef792aa3c8ff96b79a2a1f53a3af38d1a30a162fc",
+    "complete_seeded_tree_sha256": "0d03db6fd4fef631754cd39726f35678c59fb2bb8f5830ee42c98d8861e46384",
+    "package_level_control_status": "NOT_CONFIGURED",
+    "configured_control_count": 0
+  },
+  "limitations": [
+    "Seeded evidence was consulted; no clean-first provenance is claimed.",
+    "Package-level independent controls are NOT_CONFIGURED.",
+    "Historical absolute paths are provenance only.",
+    "Complete evidence remains externally retained.",
+    "Candidate recovery is taxonomy-guided and is not LLM confirmation.",
+    "This technical recommendation is not formal approval or activation."
+  ],
+  "runs": [
+    {
+      "case_id": "co-sem-054",
+      "application": "checkout-flow",
+      "role": "clean",
+      "source_path": "extension/artifact_validation/review-evidence/co-sem-054/observed-runs-v1/clean",
+      "runtime_path": "versioned-observed-runs/checkout-batch2-18-v1/co-sem-054/clean",
+      "file_count": 8,
+      "size_bytes": 246325,
+      "tree_sha256": "27134fefe15b4cb19b284c5bf1d8443b8a98931d940f8795554a8a2b5e20878b",
+      "original_complete_run": {
+        "external_path": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch2-27-1e715fdf-v1\\fresh-evidence\\co-sem-054\\clean",
+        "file_count": 48,
+        "size_bytes": 2132281,
+        "tree_sha256": "9e5e7b9862eca38a0cf53f0ef792aa3c8ff96b79a2a1f53a3af38d1a30a162fc",
+        "run_metadata_sha256": "5d3219c19b1fee5f69600bf401393298f2f4ea6206a47084fdc5274dcc296719"
+      },
+      "capture_baseline": {
+        "commit": "658b692329057a7b2b54be76cfcca276a6e3d594",
+        "tree": "b97fe0741cad849159bd80172a7ec9603439adb2"
+      },
+      "frozen_source": {
+        "root": "benchmarks/local-spas/checkout-flow",
+        "git_tree": "cd3a2dcc9c15912a3bb6c654f83a1cfa0376f4ad",
+        "sha256": "0840940e56679baa5379126f4b997e7e57c41da6bb64a7a16a74b92f3def29be",
+        "lockfile_sha256": "d8b9e7a5ee06bf0697540cb441e955bdc48c1ffb5679e8cddc2aec2315d54d67"
+      },
+      "profile": "checkout-clean-v1",
+      "route": "/cart",
+      "canonical_state": "CO-S002",
+      "focused_state": "cart",
+      "captured_state_ids": [
+        "state_0001"
+      ],
+      "acquisition": {
+        "schema_version": "1",
+        "generated_at_utc": "2026-11-30T13:26:51.510357+00:00",
+        "generator": "focused_scripted_state_normalizer",
+        "acquisition_method": "focused_scripted",
+        "source_script": "scripts\\benchmarks\\checkout\\runner.py",
+        "semantic_judgments_included": false,
+        "state_count": 5,
+        "transition_count": 4
+      },
+      "transition": null
+    },
+    {
+      "case_id": "co-sem-054",
+      "application": "checkout-flow",
+      "role": "seeded",
+      "source_path": "extension/artifact_validation/review-evidence/co-sem-054/observed-runs-v1/seeded",
+      "runtime_path": "versioned-observed-runs/checkout-batch2-18-v1/co-sem-054/seeded",
+      "file_count": 8,
+      "size_bytes": 247068,
+      "tree_sha256": "f0edcee0bb496157210be41d15a16ddca89479d8c45f2ad889504e8850c52e72",
+      "original_complete_run": {
+        "external_path": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch2-27-1e715fdf-v1\\fresh-evidence\\co-sem-054\\seeded",
+        "file_count": 48,
+        "size_bytes": 2137151,
+        "tree_sha256": "0d03db6fd4fef631754cd39726f35678c59fb2bb8f5830ee42c98d8861e46384",
+        "run_metadata_sha256": "0323b10655c907236326c0f11ef86961f3cbb43a80cab271432c363ab28d09d9"
+      },
+      "capture_baseline": {
+        "commit": "658b692329057a7b2b54be76cfcca276a6e3d594",
+        "tree": "b97fe0741cad849159bd80172a7ec9603439adb2"
+      },
+      "frozen_source": {
+        "root": "benchmarks/local-spas/checkout-flow",
+        "git_tree": "cd3a2dcc9c15912a3bb6c654f83a1cfa0376f4ad",
+        "sha256": "0840940e56679baa5379126f4b997e7e57c41da6bb64a7a16a74b92f3def29be",
+        "lockfile_sha256": "d8b9e7a5ee06bf0697540cb441e955bdc48c1ffb5679e8cddc2aec2315d54d67"
+      },
+      "profile": "checkout-co-sem-054",
+      "route": "/cart",
+      "canonical_state": "CO-S002",
+      "focused_state": "cart",
+      "captured_state_ids": [
+        "state_0001"
+      ],
+      "acquisition": {
+        "schema_version": "1",
+        "generated_at_utc": "2026-11-30T13:26:55.127499+00:00",
+        "generator": "focused_scripted_state_normalizer",
+        "acquisition_method": "focused_scripted",
+        "source_script": "scripts\\benchmarks\\checkout\\runner.py",
+        "semantic_judgments_included": false,
+        "state_count": 5,
+        "transition_count": 4
+      },
+      "transition": null
+    }
+  ]
+}

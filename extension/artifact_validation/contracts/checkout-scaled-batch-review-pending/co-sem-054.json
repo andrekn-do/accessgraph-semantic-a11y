@@ -1,0 +1,100 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "co-sem-054",
+  "application": "checkout-flow",
+  "profile": "checkout-co-sem-054",
+  "effects": [
+    {
+      "seed_id": "co-sem-054",
+      "subject_id": "checkout.cart.orderTotals",
+      "property": "role",
+      "value": {
+        "seeded_behavior": "On the Cart route, keep the order-totals aside with aria-label Order totals, unchanged order summary content, preferences, and checkout controls, but expose the landmark with explicit role search.",
+        "expected_candidate": {
+          "candidate_type": "landmark-purpose-mismatch",
+          "selection_reason": "visible_landmark_with_role_and_context_evidence",
+          "type": "landmark-purpose-mismatch",
+          "selector_hint": "[data-testid=\"cart-totals-region\"]",
+          "tag": "aside",
+          "role": "search",
+          "accessible_name": "Order totals",
+          "aria_label": "Order totals"
+        },
+        "expected_evidence": {
+          "selector_hint": "[data-testid=\"cart-totals-region\"]",
+          "attributes": {
+            "tag": "aside",
+            "role": "search",
+            "accessible_name": "Order totals",
+            "aria_label": "Order totals"
+          },
+          "attribute_contains": {
+            "text": "Order total"
+          },
+          "bucket": "landmarks",
+          "primary_evidence_key": "landmark",
+          "context": {
+            "route": "/cart",
+            "document_title": "Cart | Brightlane Checkout",
+            "baseline_implicit_role": "complementary",
+            "contained_order_summary": "Cart summary with items, subtotal, shipping, and order total.",
+            "contained_controls": "Gift receipt, Save cart, Delivery estimate, Shipping information, and Continue to address controls.",
+            "non_search_evidence": "The landmark contains order-total and checkout controls only, with no search input, query behavior, or search results.",
+            "actual_purpose": "Cart order totals and checkout summary"
+          }
+        }
+      }
+    }
+  ],
+  "mutation_targets": [
+    "cart-totals-region"
+  ],
+  "states": [
+    {
+      "label": "cart",
+      "clean_state": "state_0001",
+      "seeded_state": "state_0001",
+      "expected_route": "/cart",
+      "expected_canonical_state": "CO-S002",
+      "dom_differences": [
+        {
+          "path": "testid:cart-totals-region",
+          "kind": "attribute",
+          "field": "role",
+          "clean": null,
+          "seeded": "search"
+        }
+      ],
+      "ax_replacements": [
+        {
+          "clean": "  - complementary \"Order totals\":",
+          "seeded": "  - search \"Order totals\":"
+        }
+      ]
+    }
+  ],
+  "transition": null,
+  "draft_review": {
+    "status": "review-pending",
+    "preparation_method": "observed-clean-seeded-exact-draft-v1",
+    "derived_from": {
+      "authoritative_profile": "checkout-co-sem-054",
+      "clean_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch2-27-1e715fdf-v1\\fresh-evidence\\co-sem-054\\clean",
+      "seeded_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch2-27-1e715fdf-v1\\fresh-evidence\\co-sem-054\\seeded",
+      "clean_source_state": "state_0001",
+      "seeded_source_state": "state_0001"
+    },
+    "seeded_artifact_consulted": true,
+    "clean_first_provenance_claimed": false,
+    "formal_approval_created": false,
+    "unsupported_effects": [],
+    "unresolved_expectations": [],
+    "manual_decisions": [
+      "The draft binds exact observed DOM and accessibility differences to the authoritative mutation metadata.",
+      "Seeded evidence was consulted during scaled preparation; no clean-first or formal-approval claim is made."
+    ],
+    "preparation_validation": {
+      "status": "PASS"
+    }
+  }
+}

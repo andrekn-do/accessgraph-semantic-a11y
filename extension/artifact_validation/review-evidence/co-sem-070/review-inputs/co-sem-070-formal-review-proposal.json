@@ -1,0 +1,187 @@
+{
+  "schema_version": "artifact-contract-review-proposal-v1",
+  "target_review_schema": "artifact-contract-review-v1",
+  "record_status": "pending-formal-decision",
+  "affirmative_formal_review_decision_recorded": false,
+  "active_policy_acceptance_performed": false,
+  "case_id": "co-sem-070",
+  "taxonomy": "aria-state-mismatch",
+  "application": "checkout-flow",
+  "cohort": "checkout-co-sem-070-reviewed",
+  "proposed_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+  "repository": {
+    "branch": "feature/checkout-scaled-batch",
+    "commit": "67be43574dc21d024f83326c41bd9915a2bf9d56",
+    "tree": "f834fad0e3b772552751fd44ca3b83ba00ed19d0"
+  },
+  "capture_baseline": {
+    "commit": "658b692329057a7b2b54be76cfcca276a6e3d594",
+    "tree": "b97fe0741cad849159bd80172a7ec9603439adb2"
+  },
+  "frozen_application_source": {
+    "root": "benchmarks/local-spas/checkout-flow",
+    "git_tree": "cd3a2dcc9c15912a3bb6c654f83a1cfa0376f4ad",
+    "sha256": "0840940e56679baa5379126f4b997e7e57c41da6bb64a7a16a74b92f3def29be",
+    "lockfile_sha256": "d8b9e7a5ee06bf0697540cb441e955bdc48c1ffb5679e8cddc2aec2315d54d67"
+  },
+  "contract": {
+    "review_pending_path": "extension/artifact_validation/contracts/checkout-scaled-batch-review-pending/co-sem-070.json",
+    "proposed_reviewed_path": "extension/artifact_validation/contracts/checkout-co-sem-070-reviewed/co-sem-070.json",
+    "sha256": "10225c6d366d5921fb6f0b0cc96b33977d571a4e0c4ce50d29d8dc0e87125e1c",
+    "byte_identical_copy_required": true,
+    "current_status": "review-pending",
+    "proposed_copy_active": false
+  },
+  "proposed_inactive_inputs": {
+    "manifest": "extension/artifact_validation/checkout-co-sem-070-reviewed-proposal-manifest.json",
+    "cohort": "extension/artifact_validation/cohorts/checkout-co-sem-070-reviewed-proposal.json",
+    "observed_evidence_mapping": "extension/artifact_validation/co-sem-070-observed-runs-v1.json"
+  },
+  "evidence_packages": {
+    "original_seeded_acquisition": {
+      "name": "accessgraph-checkout-batch2-27-1e715fdf-v1",
+      "path": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch2-27-1e715fdf-v1",
+      "package_manifest_sha256": "1bf1e11d6f009a82d6990a4355b94ef991af4f331972d012f08dab0d92e23046",
+      "package_tree_sha256": "76f6ad45cfc9be421e404bd2185fe519f388c623158687f40485146ba02a79fe"
+    },
+    "targeted_clean_acquisition": {
+      "name": "accessgraph-checkout-batch2-targeted-clean-67be4357-v1",
+      "path": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch2-targeted-clean-67be4357-v1",
+      "package_manifest_sha256": "f85ad378a4565ea974a8d79344b335f27d6e7cfcfdc9ac080445704a1286c879",
+      "package_tree_sha256": "1743830cf495de408c3f3f1dcfcdc253934c5c9308fe6d94203103cfdbaaa769",
+      "batch_summary_sha256": "99b8cef266adb8777e22139b4f8ce74f01cfe9ce4b3775b270f972412b750b19"
+    }
+  },
+  "observed_runs": {
+    "clean": {
+      "profile": "checkout-clean-v1",
+      "source_path": "extension/artifact_validation/review-evidence/co-sem-070/observed-runs-v1/clean",
+      "runtime_path": "versioned-observed-runs/checkout-batch2-18-v1/co-sem-070/clean",
+      "retained_file_count": 8,
+      "retained_size_bytes": 249026,
+      "retained_tree_sha256": "6cd7fe88d2cb03343bf43c06dfbefd7a2044ad8d7811f8bde0e0184b3acdbde0",
+      "complete_external_run": {
+        "external_path": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch2-targeted-clean-67be4357-v1\\physical-clean-captures\\checkout-clean-co-sem-070-v1",
+        "file_count": 38,
+        "size_bytes": 2391328,
+        "tree_sha256": "57a5f87945bacdd8e5fdb4eb9e317747331e72bb6b5ea417bc5b51875e07c90d",
+        "run_metadata_sha256": "bc84230804be5a53d411c22c5e3232e043e0d97095ad12d6699b8c4f4651df6a"
+      }
+    },
+    "seeded": {
+      "profile": "checkout-co-sem-070",
+      "source_path": "extension/artifact_validation/review-evidence/co-sem-070/observed-runs-v1/seeded",
+      "runtime_path": "versioned-observed-runs/checkout-batch2-18-v1/co-sem-070/seeded",
+      "retained_file_count": 8,
+      "retained_size_bytes": 254629,
+      "retained_tree_sha256": "b8bda292d3a3efbaf94f899cf4f779d580e50d871a4a3ba6ad2ef6e321d469af",
+      "complete_external_run": {
+        "external_path": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch2-27-1e715fdf-v1\\fresh-evidence\\co-sem-070\\seeded",
+        "file_count": 53,
+        "size_bytes": 1877101,
+        "tree_sha256": "b9d0bd8488adddf90294fa047f4fe0dbf9b6f5b110729301e0261e8c9c634cdd",
+        "run_metadata_sha256": "6846cfe788c6ec5a23415b82532c3f9bc2dd0443516c5b9287a32bc911003bd7"
+      }
+    }
+  },
+  "scenario": {
+    "routes": [
+      "/cart"
+    ],
+    "canonical_states": [
+      "CO-S014"
+    ],
+    "contract_state_labels": [
+      "cart_gift_receipt_enabled"
+    ],
+    "clean_profile": "checkout-clean-v1",
+    "seeded_profile": "checkout-co-sem-070",
+    "mutation_targets": [
+      "gift-receipt-switch"
+    ],
+    "effects": [
+      {
+        "seed_id": "co-sem-070",
+        "subject_id": "checkout.cart.giftReceipt",
+        "property": "aria_checked",
+        "value": {
+          "seeded_behavior": "After activating Gift receipt on the Cart route, keep the switch functionally enabled with is-on styling and its enabled helper text, but render aria-checked=\"false\" on the switch.",
+          "expected_candidate": {
+            "candidate_type": "aria-state-mismatch",
+            "selection_reason": "element_with_observable_aria_state_attribute",
+            "type": "aria-state-mismatch",
+            "selector_hint": "[data-testid=\"gift-receipt-switch\"]",
+            "text": "Gift receipt",
+            "role": "switch",
+            "declared_state": {
+              "aria_checked": "false"
+            }
+          },
+          "expected_evidence": {
+            "bucket": "buttons",
+            "selector_hint": "[data-testid=\"gift-receipt-switch\"]",
+            "attributes": {
+              "tag": "button",
+              "role": "switch",
+              "text": "Gift receipt",
+              "accessible_name": "Gift receipt"
+            },
+            "primary_evidence_key": "aria_state",
+            "state_attributes": {
+              "aria_checked": "false"
+            },
+            "context": {
+              "route": "/cart",
+              "declared_state": "Gift receipt carries aria-checked false.",
+              "actual_state_evidence": "The switch remains functionally enabled with its cart-switch is-on classes.",
+              "helper_state_evidence": "The helper text A gift receipt will be included. remains visible, confirming the enabled functional state."
+            }
+          }
+        }
+      }
+    ],
+    "graph_context_needed": "not_required",
+    "graph_transition": null
+  },
+  "technical_evidence_review": {
+    "status": "completed",
+    "verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+    "decision_recommendation": "APPROVABLE_WITH_DOCUMENTED_LIMITATIONS",
+    "critical_findings": 0,
+    "major_findings": 0,
+    "minor_findings": 0,
+    "does_not_constitute_formal_contract_approval": true,
+    "case_specific_rationale": "After activating Gift receipt on the Cart route, keep the switch functionally enabled with is-on styling and its enabled helper text, but render aria-checked=\"false\" on the switch."
+  },
+  "evidence_results": {
+    "retained_candidate_id": "cand_21733b48d7b7",
+    "candidate_type": "aria-state-mismatch",
+    "candidate_cardinality": 1,
+    "clean_recovery": "0/1",
+    "seeded_recovery": "1/1",
+    "browser_integration": "PASSED",
+    "mutation_isolation": "PASS",
+    "target_state_binding": "PASS",
+    "clean_state": "state_0002",
+    "seeded_state": "state_0002",
+    "package_level_control_status": "NOT_CONFIGURED",
+    "configured_controls": [],
+    "seeded_artifact_consulted": true,
+    "clean_first_provenance_claimed": false,
+    "llm_judgment_performed": false
+  },
+  "limitations": [
+    "Seeded evidence was consulted; no clean-first provenance is claimed.",
+    "Package-level independent controls are NOT_CONFIGURED.",
+    "Historical absolute paths are provenance only.",
+    "Complete evidence remains externally retained.",
+    "Candidate recovery is taxonomy-guided and is not LLM confirmation.",
+    "This technical recommendation is not formal approval or activation."
+  ],
+  "formal_contract_review": {
+    "decision": null,
+    "reviewer_identity": null,
+    "signature": null,
+    "review_completed_on": null
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "co-sem-061",
+  "application": "checkout-flow",
+  "profile": "checkout-co-sem-061",
+  "effects": [
+    {
+      "seed_id": "co-sem-061",
+      "subject_id": "checkout.address.fullName",
+      "property": "autocomplete",
+      "value": {
+        "seeded_behavior": "On the Address route, keep the Full name control in place with unchanged label, accessible name, id, name, type, validation, value handling, and focus order, but change its autocomplete value from name to organization-title.",
+        "expected_candidate": {
+          "candidate_type": "autocomplete-purpose-mismatch",
+          "selection_reason": "control_with_autocomplete_and_purpose_context",
+          "type": "autocomplete-purpose-mismatch",
+          "selector_hint": "[data-testid=\"address-full-name\"]",
+          "label": "Full name",
+          "autocomplete": "organization-title"
+        },
+        "expected_evidence": {
+          "bucket": "form_controls",
+          "selector_hint": "[data-testid=\"address-full-name\"]",
+          "control": {
+            "id": "address-fullName",
+            "name": "fullName"
+          },
+          "attributes": {
+            "type": "text",
+            "autocomplete": "organization-title"
+          },
+          "attribute_contains": {
+            "label": "Full name"
+          },
+          "primary_evidence_key": "form_control",
+          "context": {
+            "route": "/checkout/address",
+            "document_title": "Shipping address | Brightlane Checkout",
+            "form_context": "Shipping details form.",
+            "purpose_evidence": "Full name keeps id address-fullName, name fullName, type text, and visible label Full name while its autocomplete value says organization-title."
+          }
+        }
+      }
+    }
+  ],
+  "mutation_targets": [
+    "address-full-name"
+  ],
+  "states": [
+    {
+      "label": "address",
+      "clean_state": "state_0002",
+      "seeded_state": "state_0002",
+      "expected_route": "/checkout/address",
+      "expected_canonical_state": "CO-S003",
+      "dom_differences": [
+        {
+          "path": "testid:address-full-name",
+          "kind": "attribute",
+          "field": "autocomplete",
+          "clean": "name",
+          "seeded": "organization-title"
+        }
+      ],
+      "ax_replacements": []
+    }
+  ],
+  "transition": null,
+  "draft_review": {
+    "status": "review-pending",
+    "preparation_method": "observed-clean-seeded-exact-draft-v1",
+    "derived_from": {
+      "authoritative_profile": "checkout-co-sem-061",
+      "clean_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch2-27-1e715fdf-v1\\fresh-evidence\\co-sem-061\\clean",
+      "seeded_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch2-27-1e715fdf-v1\\fresh-evidence\\co-sem-061\\seeded",
+      "clean_source_state": "state_0002",
+      "seeded_source_state": "state_0002"
+    },
+    "seeded_artifact_consulted": true,
+    "clean_first_provenance_claimed": false,
+    "formal_approval_created": false,
+    "unsupported_effects": [],
+    "unresolved_expectations": [],
+    "manual_decisions": [
+      "The draft binds exact observed DOM and accessibility differences to the authoritative mutation metadata.",
+      "Seeded evidence was consulted during scaled preparation; no clean-first or formal-approval claim is made."
+    ],
+    "preparation_validation": {
+      "status": "PASS"
+    }
+  }
+}

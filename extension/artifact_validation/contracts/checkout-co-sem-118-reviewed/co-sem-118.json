@@ -1,0 +1,97 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "co-sem-118",
+  "application": "checkout-flow",
+  "profile": "checkout-co-sem-118",
+  "effects": [
+    {
+      "seed_id": "co-sem-118",
+      "subject_id": "checkout.address.orderTotals",
+      "property": "accessible_name",
+      "value": {
+        "seeded_behavior": "After normal Products to Cart to Shipping address navigation, keep the Address order-totals aside as a complementary landmark containing the unchanged Cart summary, item count, subtotal, shipping, and order total, but change its aria-label and computed accessible name from Order totals to Shipping details. Keep the separate Shipping details region, address form, and page structure unchanged.",
+        "expected_candidate": {
+          "candidate_type": "landmark-purpose-mismatch",
+          "selection_reason": "visible_landmark_with_role_and_context_evidence",
+          "type": "landmark-purpose-mismatch",
+          "selector_hint": "[data-testid=\"address-totals-region\"]",
+          "tag": "aside",
+          "accessible_name": "Shipping details",
+          "aria_label": "Shipping details"
+        },
+        "expected_evidence": {
+          "selector_hint": "[data-testid=\"address-totals-region\"]",
+          "attributes": {
+            "tag": "aside",
+            "accessible_name": "Shipping details",
+            "aria_label": "Shipping details"
+          },
+          "attribute_contains": {
+            "text": "Cart summary"
+          },
+          "bucket": "landmarks",
+          "primary_evidence_key": "landmark",
+          "context": {
+            "route": "/checkout/address",
+            "document_title": "Shipping address | Brightlane Checkout",
+            "implicit_role": "complementary",
+            "contained_order_summary": "Cart summary with 1 item, Subtotal $32.00, Shipping $5.00, and Order total $37.00.",
+            "neighboring_shipping_details_landmark": "A separate section/region named Shipping details contains the shipping-address form and Full name, Email, Street address, City, State, and ZIP code fields.",
+            "actual_purpose": "Address-step order totals and checkout pricing summary"
+          }
+        }
+      }
+    }
+  ],
+  "mutation_targets": [
+    "address-totals-region"
+  ],
+  "states": [
+    {
+      "label": "address",
+      "clean_state": "state_0002",
+      "seeded_state": "state_0002",
+      "expected_route": "/checkout/address",
+      "expected_canonical_state": "CO-S003",
+      "dom_differences": [
+        {
+          "path": "testid:address-totals-region",
+          "kind": "attribute",
+          "field": "aria-label",
+          "clean": "Order totals",
+          "seeded": "Shipping details"
+        }
+      ],
+      "ax_replacements": [
+        {
+          "clean": "  - complementary \"Order totals\":",
+          "seeded": "  - complementary \"Shipping details\":"
+        }
+      ]
+    }
+  ],
+  "transition": null,
+  "draft_review": {
+    "status": "review-pending",
+    "preparation_method": "observed-clean-seeded-exact-draft-v1",
+    "derived_from": {
+      "authoritative_profile": "checkout-co-sem-118",
+      "clean_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch2-27-1e715fdf-v1\\fresh-evidence\\co-sem-118\\clean",
+      "seeded_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch2-27-1e715fdf-v1\\fresh-evidence\\co-sem-118\\seeded",
+      "clean_source_state": "state_0002",
+      "seeded_source_state": "state_0002"
+    },
+    "seeded_artifact_consulted": true,
+    "clean_first_provenance_claimed": false,
+    "formal_approval_created": false,
+    "unsupported_effects": [],
+    "unresolved_expectations": [],
+    "manual_decisions": [
+      "The draft binds exact observed DOM and accessibility differences to the authoritative mutation metadata.",
+      "Seeded evidence was consulted during scaled preparation; no clean-first or formal-approval claim is made."
+    ],
+    "preparation_validation": {
+      "status": "PASS"
+    }
+  }
+}
