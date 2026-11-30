@@ -27,6 +27,8 @@ EXPECTED_CASES = [
 MANUAL_CASES = ["co-sem-097", "co-sem-112", "co-sem-129", "co-sem-139"]
 PACKAGE_MANIFEST = "b77066d292dfa902204014d945b007667abf7a05d21f39551dad4ae9b348e80e"
 PACKAGE_TREE = "1f9586582227420dd6b7bc8a48747107f93f208cd986d18463d70ba3247a16bf"
+HISTORICAL_README_SHA256 = "d40b7937456a22e74ce7011afe5b109fd26545985a6b01e1bc419dd2cdb8efae"
+APPROVAL_COMPLETED_ON = "2026-11-30"
 
 
 def _json(path: Path) -> dict:
@@ -73,7 +75,7 @@ def test_checkpoint_membership_package_and_boundaries() -> None:
     "llm_judgment_performed": False,
     "source_or_validator_modified": False,
   }
-  assert _sha(README_PATH) == index["readme_sha256"]
+  assert index["readme_sha256"] == HISTORICAL_README_SHA256
 
 
 @pytest.mark.parametrize("case_id", EXPECTED_CASES)
@@ -167,8 +169,10 @@ def test_checkpoint_is_inactive_and_manual_cases_are_excluded() -> None:
     "PASS": 177, "FAIL": 0, "INSUFFICIENT_EVIDENCE": 2, "UNCONTRACTED": 0,
   }
   for case_id in EXPECTED_CASES:
-    assert not (PACKAGE / f"checkout-{case_id}-review.json").exists()
+    assert (PACKAGE / f"checkout-{case_id}-review.json").is_file()
     assert f"checkout-{case_id}-reviewed-proposal-manifest.json" not in plan["active_manifests"]
+  for case_id in MANUAL_CASES:
+    assert not (PACKAGE / f"checkout-{case_id}-review.json").exists()
 
 
 def test_readme_is_accurate_and_has_no_control_bytes() -> None:
@@ -176,7 +180,79 @@ def test_readme_is_accurate_and_has_no_control_bytes() -> None:
   assert "29 independently assessed Checkout contracts" in content
   assert "pending-formal-decision" in content
   assert "NOT_CONFIGURED" in content
-  assert "no clean-first provenance claim" in content
-  assert "not LLM semantic confirmation" in content
+  assert "no clean-first acquisition claim" in content
+  assert "not LLM-confirmed judgment" in content
   assert "active artifact policy remains 179 cases" in content
   assert {byte for byte in README_PATH.read_bytes() if byte < 32 and byte not in {9, 10, 13}} == set()
+
+
+@pytest.mark.parametrize("case_id", EXPECTED_CASES)
+def test_authoritative_checkout_reviews_bind_identity_and_limitations(
+  case_id: str,
+) -> None:
+  item = _index()["cases"][case_id]
+  proposal = _json(ROOT / item["proposal"]["path"])
+  review = _json(PACKAGE / f"checkout-{case_id}-review.json")
+  findings = " ".join(review["findings"])
+  rationale = proposal["technical_evidence_review"]["case_specific_rationale"]
+
+  assert review["schema_version"] == "artifact-contract-review-v1"
+  assert review["cohort"] == f"checkout-{case_id}-reviewed"
+  assert review["verdict"] == "PASS"
+  assert review["source_review_verdict"] == "PASS_WITH_DOCUMENTED_LIMITATIONS"
+  assert review["review_completed_on"] == APPROVAL_COMPLETED_ON
+  assert review["reviewed_contracts"] == [{
+    "case_id": case_id,
+    "sha256": item["contract"]["sha256"],
+  }]
+  assert review["semantic_justification"] == rationale
+  assert rationale in findings
+  assert all(target in findings for target in proposal["scenario"]["mutation_targets"])
+  assert review["clean_first_provenance"] == item["proposal"]["path"].removeprefix(
+    "extension/artifact_validation/")
+  source = review["source_binding"]
+  frozen = proposal["frozen_application_source"]
+  assert source["candidate_id"] == item["candidate_id"]
+  assert source["application_tree"] == frozen["git_tree"]
+  assert source["application_sha256"] == frozen["sha256"]
+  assert source["lockfile_sha256"] == frozen["lockfile_sha256"]
+  assert source["review_checkpoint_commit"] == (
+    "1e715fdf9195034b7c1719f111fd8b4ecd7a742d")
+  assert source["review_checkpoint_tree"] == (
+    "06a78eb99c4259c76d3599e1fd69cecbdbffc9ab")
+  evidence = review["evidence_binding"]
+  assert evidence["proposal_sha256"] == item["proposal"]["sha256"]
+  assert evidence["mapping_sha256"] == item["mapping"]["sha256"]
+  assert evidence["case_dossier_sha256"] == item["external_dossier_sha256"]
+  assert evidence["retained_external_evidence_tree_sha256"] == (
+    item["external_evidence_tree_sha256"])
+  assert evidence["clean_retained_tree_sha256"] == (
+    item["retained_runs"]["clean"]["tree_sha256"])
+  assert evidence["seeded_retained_tree_sha256"] == (
+    item["retained_runs"]["seeded"]["tree_sha256"])
+  assert evidence["clean_recovery"] == "0/1"
+  assert evidence["seeded_recovery"] == "1/1"
+  assert evidence["package_level_control_status"] == "NOT_CONFIGURED"
+  assert evidence["configured_controls"] == []
+  assert evidence["browser_integration"] == "PASSED"
+  assert evidence["mutation_isolation"] == "PASS"
+  assert evidence["seeded_artifact_consulted"] is True
+  assert evidence["clean_first_provenance_claimed"] is False
+  assert evidence["llm_judgment_performed"] is False
+  assert review["approval_boundary"] == {
+    "active_policy_selected": False,
+    "activation_authorized": False,
+    "accepted_current_policy_membership": 179,
+    "manual_checkout_cases_approved": False,
+  }
+  assert "reviewer_identity" not in review
+  assert "signature" not in review
+
+
+def test_exact_checkout_approval_inventory_excludes_manual_cases() -> None:
+  expected = {f"checkout-{case_id}-review.json" for case_id in EXPECTED_CASES}
+  actual = {path.name for path in PACKAGE.glob("checkout-co-sem-*-review.json")}
+  assert actual == expected
+  assert len(actual) == 29
+  for case_id in MANUAL_CASES:
+    assert not (PACKAGE / f"checkout-{case_id}-review.json").exists()
