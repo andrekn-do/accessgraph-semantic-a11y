@@ -41,6 +41,27 @@ REQUIRED_STATE_FILES = (
   "dom.html", "screenshot.png", "aria_snapshot.json",
   "accessibility_context.json", "metadata.json",
 )
+GRAPH_REQUIRED_CONTEXTS = frozenset({
+  "required", "required_destination_state_evidence",
+})
+CHECKOUT_PARTITION_SPECS = {
+  "1-initial-ordinary": (
+    "extension/artifact_validation/batch-specs/"
+    "checkout-33-initial-ordinary-preparation-v1.json"
+  ),
+  "2-early-post-interaction": (
+    "extension/artifact_validation/batch-specs/"
+    "checkout-27-early-post-interaction-preparation-v1.json"
+  ),
+  "3-late-post-interaction": (
+    "extension/artifact_validation/batch-specs/"
+    "checkout-27-late-post-interaction-preparation-v1.json"
+  ),
+  "4-graph-relevant-helpful": (
+    "extension/artifact_validation/batch-specs/"
+    "checkout-21-graph-preparation-v1.json"
+  ),
+}
 
 
 class BatchSpecError(ValueError):
@@ -180,13 +201,62 @@ def _expected_case_ids(repository: Path, spec: dict[str, Any]) -> frozenset[str]
       repository, "show", f"{spec['source']['commit']}:{plan_relative}")))
     active = build_combined_manifest(pinned_plan)
     selected -= {item["case_id"] for item in active["cases"]}
-  return frozenset(selected)
+
+  partition = selection.get("partition")
+  if partition is None:
+    return frozenset(selected)
+  if selection.get("application") != "checkout":
+    raise BatchSpecError("partitioned selection is only supported for Checkout")
+  if partition not in CHECKOUT_PARTITION_SPECS:
+    raise BatchSpecError(f"unknown Checkout partition: {partition!r}")
+
+  memberships: dict[str, frozenset[str]] = {}
+  observed: set[str] = set()
+  for name, relative in CHECKOUT_PARTITION_SPECS.items():
+    path = _within(
+      repository, _relative_path(relative, f"Checkout partition {name}"),
+      f"Checkout partition {name}",
+    )
+    authoritative = _read_json(path)
+    authoritative_selection = authoritative.get("selection") or {}
+    if (
+      authoritative.get("schema_version") != SCHEMA_VERSION
+      or authoritative.get("status") != "preparation-pending"
+      or authoritative_selection.get("application") != selection.get("application")
+      or authoritative_selection.get("status") != selection.get("status")
+      or authoritative_selection.get("partition") != name
+    ):
+      raise BatchSpecError(f"invalid authoritative Checkout partition: {name}")
+    case_ids = [item.get("case_id") for item in authoritative.get("cases", [])]
+    if (
+      any(not isinstance(case_id, str) or not CASE_ID_RE.fullmatch(case_id)
+          for case_id in case_ids)
+      or len(case_ids) != len(set(case_ids))
+    ):
+      raise BatchSpecError(
+        f"authoritative Checkout partition has invalid or duplicate cases: {name}")
+    membership = frozenset(case_ids)
+    if observed & membership:
+      raise BatchSpecError("authoritative Checkout partitions overlap")
+    if not membership <= selected:
+      raise BatchSpecError(
+        f"Checkout partition references inactive or nonimplemented cases: {name}")
+    memberships[name] = membership
+    observed.update(membership)
+  if observed != selected:
+    raise BatchSpecError(
+      "authoritative Checkout partitions do not cover the implemented cohort")
+  return memberships[partition]
 
 
 def _validate_digest(value: object, label: str, pattern: re.Pattern[str] = SHA256_RE) -> str:
   if not isinstance(value, str) or not pattern.fullmatch(value):
     raise BatchSpecError(f"{label} has an invalid digest")
   return value
+
+
+def graph_evidence_required(variant: dict[str, Any]) -> bool:
+  return variant.get("graph_context_needed") in GRAPH_REQUIRED_CONTEXTS
 
 
 def validate_spec(spec_path: Path, repository: Path) -> dict[str, Any]:
@@ -296,7 +366,7 @@ def validate_spec(spec_path: Path, repository: Path) -> dict[str, Any]:
     if case.get("candidate_type") != variant.get("candidate_type"):
       raise BatchSpecError(f"candidate type mismatch: {case_id}")
     graph = case.get("graph_evidence") or {}
-    graph_required = variant.get("graph_context_needed") == "required"
+    graph_required = graph_evidence_required(variant)
     if bool(graph.get("required")) != graph_required:
       raise BatchSpecError(f"graph requirement mismatch: {case_id}")
 
@@ -311,6 +381,12 @@ def validate_spec(spec_path: Path, repository: Path) -> dict[str, Any]:
       raise BatchSpecError(f"contract identity mismatch: {case_id}")
     if (contract.get("draft_review") or {}).get("status") != "review-pending":
       raise BatchSpecError(f"contract is not review-pending: {case_id}")
+    if (
+      variant.get("graph_context_needed") == "required_destination_state_evidence"
+      and contract.get("transition") is None
+    ):
+      raise BatchSpecError(
+        f"destination-state contract has no transition binding: {case_id}")
     if _sha256_file(contract_path) != _validate_digest(
       contract_binding.get("sha256"), f"{label}.contract.sha256"):
       raise BatchSpecError(f"contract digest mismatch: {case_id}")
@@ -382,7 +458,12 @@ def validate_spec(spec_path: Path, repository: Path) -> dict[str, Any]:
   }
   if not isinstance(smoke, list) or len(smoke) != 2 or not set(smoke) <= executable:
     raise BatchSpecError("smoke_cases must identify two batch members")
-  if not any((case.get("graph_evidence") or {}).get("required") for case in cases if case["case_id"] in smoke):
+  executable_graph_cases = {
+    case["case_id"] for case in cases
+    if case["case_id"] in executable
+    and (case.get("graph_evidence") or {}).get("required")
+  }
+  if executable_graph_cases and not set(smoke) & executable_graph_cases:
     raise BatchSpecError("smoke_cases must include the graph-required execution path")
   if not any(not (case.get("graph_evidence") or {}).get("required") for case in cases if case["case_id"] in smoke):
     raise BatchSpecError("smoke_cases must include an ordinary execution path")

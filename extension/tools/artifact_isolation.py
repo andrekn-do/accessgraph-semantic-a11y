@@ -19,6 +19,24 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import urlsplit
 
+from src.analysis.evaluation.benchmark_registry import load_benchmark_registry
+
+
+CHECKOUT_VALIDATION_TARGETS = {
+  "checkout.page.root": "document>html[0]",
+  "checkout.page.products": "document>html[0]>head[0]>title[0]>#text[0]",
+  "checkout.page.address": "document>html[0]>head[0]>title[0]>#text[0]",
+  "checkout.page.payment": "document>html[0]>head[0]>title[0]>#text[0]",
+  "checkout.navigation.routes": "checkout-benchmark-app",
+  "checkout.products.pageHeading": "route-products",
+  "checkout.products.pageSummary": "route-products",
+  "checkout.products.featuredProductsHeading": "products-list-region",
+  "checkout.cart.pageHeading": "route-cart",
+  "checkout.cart.pageSummary": "route-cart",
+  "checkout.cart.emptyHeading": "route-cart",
+  "checkout.payment.methodHeading": "route-payment",
+}
+
 
 class Status(str, Enum):
   PASS = "PASS"
@@ -288,7 +306,7 @@ def _index_dom(html: str) -> tuple[dict[str, _Node | _Text], list[str]]:
         visit(child, key, descendant_scopes, index)
       else:
         child.key = f"{key}>#text[{index}]"
-        child.scopes = descendant_scopes
+        child.scopes = descendant_scopes + (child.key,)
         child.parent_key, child.child_index = key, index
         indexed[child.key] = child
 
@@ -370,7 +388,7 @@ def _read_json(path: Path) -> dict[str, Any]:
 
 
 _RESOLVE_MUTATION_JS = r"""
-const [application, profilesUrl, effectsUrl, subjectsUrl, profileId] = process.argv.slice(1);
+const [application, profilesUrl, effectsUrl, subjectsUrl, profileId, checkoutEffectsJson] = process.argv.slice(1);
 let profilesModule, effectsModule, subjectsModule, seeds, effects, subjects;
 if (application === "course-portal") {
   profilesModule = await import(profilesUrl);
@@ -402,6 +420,12 @@ if (application === "course-portal") {
   subjects = Object.fromEntries(
     subjectsModule.BOOKING_SUBJECT_LIST.map((subject) => [subject.id, subject]),
   );
+} else if (application === "checkout-flow") {
+  profilesModule = await import(profilesUrl);
+  subjectsModule = await import(subjectsUrl);
+  seeds = profilesModule.getActiveSeeds(profileId);
+  effects = JSON.parse(checkoutEffectsJson);
+  subjects = subjectsModule.CHECKOUT_SUBJECT_BY_ID;
 } else {
   throw new Error(`Unsupported application: ${application}`);
 }
@@ -414,9 +438,11 @@ const active = effects.filter((item) => seeds.includes(item.seedId)).map((item) 
     value: item.value,
     subject_exists: Boolean(subject),
     has_validation_target: subject
-      ? Object.prototype.hasOwnProperty.call(subject, "validationTargetTestId")
+      ? (Object.prototype.hasOwnProperty.call(subject, "validationTargetTestId")
+        || Boolean(item.validationTarget))
       : false,
-    validation_target: subject?.validationTargetTestId ?? null,
+    validation_target: (subject?.validationTargetTestId ?? subject?.testId)
+      || item.validationTarget || null,
     has_validation_targets: subject
       ? Object.prototype.hasOwnProperty.call(subject, "validationTargetTestIds")
       : false,
@@ -463,20 +489,68 @@ def _resolved_subject_targets(item: dict[str, Any]) -> tuple[tuple[str, ...], st
 
 def _resolve_authoritative_mutation(application: str, profile: str,
                                     repository_root: Path) -> AuthoritativeMutation:
-  if application == "booking-scheduler":
+  checkout_effects: list[dict[str, Any]] = []
+  if application == "checkout-flow":
+    registry = load_benchmark_registry(
+      repository_root / "benchmarks" / "registry" / "benchmark-case-registry.json")
+    variants = {
+      item["variant_id"]: item for item in registry["variants"]
+      if item.get("app") == application
+    }
+    case_id = profile.removeprefix("checkout-")
+    variant = variants.get(case_id)
+    if variant is None or variant.get("profile") != profile:
+      raise ValueError(f"Checkout profile has no authoritative registry variant: {profile}")
+    for target in variant.get("mutation_targets", []):
+      subject_id = target.get("subject")
+      property_name = target.get("mutation_property")
+      if not isinstance(subject_id, str) or not isinstance(property_name, str):
+        raise ValueError(f"Checkout mutation target is incomplete: {case_id}")
+      candidate = variant.get("expected_candidate") or {}
+      evidence = variant.get("expected_evidence") or {}
+      selector = candidate.get("selector_hint") or evidence.get("selector_hint")
+      fallback_target = CHECKOUT_VALIDATION_TARGETS.get(subject_id)
+      if fallback_target is None and (
+        isinstance(selector, str) and selector.startswith('[data-testid="')
+        and selector.endswith('"]')
+      ):
+        fallback_target = selector[len('[data-testid="'):-2]
+      elif fallback_target is None and isinstance(selector, str) and "#" in selector:
+        fallback_target = f"id:{selector.rsplit('#', 1)[1]}"
+      elif fallback_target is None and selector == "html":
+        fallback_target = "document>html[0]"
+      checkout_effects.append({
+        "seedId": case_id,
+        "subjectId": subject_id,
+        "property": property_name,
+        "validationTarget": fallback_target,
+        "value": {
+          "seeded_behavior": variant.get("seeded_behavior"),
+          "expected_candidate": variant.get("expected_candidate"),
+          "expected_evidence": variant.get("expected_evidence"),
+        },
+      })
+
+  if application in {"booking-scheduler", "checkout-flow"}:
     app_dir = (
-      repository_root / "benchmarks" / "local-spas" / "booking-scheduler"
+      repository_root / "benchmarks" / "local-spas" / application
     )
   else:
     app_dir = repository_root / "extension" / "apps" / application
   benchmark_dir = app_dir / "src" / "benchmark"
+  effects_path = (
+    benchmark_dir / "profiles.js"
+    if application == "checkout-flow"
+    else benchmark_dir / "effects.js"
+  )
   result = subprocess.run(
     [
       "node", "--input-type=module", "-e", _RESOLVE_MUTATION_JS, application,
       (benchmark_dir / "profiles.js").as_uri(),
-      (benchmark_dir / "effects.js").as_uri(),
+      effects_path.as_uri(),
       (benchmark_dir / "subjects.js").as_uri(),
       profile,
+      json.dumps(checkout_effects, ensure_ascii=False),
     ],
     cwd=app_dir,
     capture_output=True,
@@ -510,6 +584,7 @@ def _canonical_effect(effect: ApprovedEffect) -> str:
 def _check_provenance(contract: IsolationContract, repository_root: Path) -> dict[str, Any]:
   profile_prefix = {
     "booking-scheduler": "booking",
+    "checkout-flow": "checkout",
   }.get(contract.application, contract.application)
   expected_profile = f"{profile_prefix}-{contract.case_id}"
   if contract.profile != expected_profile:
@@ -519,7 +594,8 @@ def _check_provenance(contract: IsolationContract, repository_root: Path) -> dic
   try:
     authoritative = _resolve_authoritative_mutation(
       contract.application, contract.profile, repository_root)
-  except (FileNotFoundError, subprocess.SubprocessError, json.JSONDecodeError, KeyError) as exc:
+  except (FileNotFoundError, subprocess.SubprocessError, json.JSONDecodeError, KeyError,
+          ValueError) as exc:
     return _status_result(Status.INSUFFICIENT_EVIDENCE,
                           errors=[f"could not resolve authoritative mutation: {exc}"])
   errors = []

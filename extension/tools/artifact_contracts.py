@@ -44,11 +44,13 @@ from extension.tools.artifact_isolation import (
 
 REPOSITORY_ROOT = Path(__file__).resolve().parents[2]
 SUPPORTED_APPLICATIONS = (
-  "booking-scheduler", "course-portal", "finance-portal", "task-manager",
+  "booking-scheduler", "checkout-flow", "course-portal", "finance-portal",
+  "task-manager",
 )
 LEGACY_INVENTORY_APPLICATIONS = ("course-portal", "finance-portal")
 TRACKER = REPOSITORY_ROOT / "extension" / "benchmarks" / "case-tracker-extension.csv"
 CONTRACT_ROOT = REPOSITORY_ROOT / "extension" / "artifact_validation" / "contracts"
+ZERO_CONTROL_OUTCOME = {"recovered": 0, "matched": 0}
 
 DIRECT_ATTRIBUTE_EFFECTS = {
   "accessibleName": "aria-label",
@@ -315,8 +317,11 @@ def draft_observed_contract(
   intended for scaled preparation, not an affirmative contract decision.
   """
   clean_run, seeded_run = clean_run.resolve(), seeded_run.resolve()
-  profile = f"booking-{case_id}" if application == "booking-scheduler" else (
-    f"{application}-{case_id}")
+  profile_prefix = {
+    "booking-scheduler": "booking",
+    "checkout-flow": "checkout",
+  }.get(application, application)
+  profile = f"{profile_prefix}-{case_id}"
   mutation = _resolve_authoritative_mutation(application, profile, REPOSITORY_ROOT)
   if mutation.seeds != (case_id,):
     raise ValueError(f"profile {profile!r} is not an independent single-seed profile")
@@ -528,6 +533,79 @@ def draft_state_local_contract(application: str, case_id: str, clean_run: Path,
 def _write_json(path: Path, value: Any) -> None:
   path.parent.mkdir(parents=True, exist_ok=True)
   path.write_text(json.dumps(value, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
+def validate_control_expectations(
+  declared: dict[str, dict[str, int]],
+  summaries: dict[str, dict[str, Any]],
+) -> tuple[list[str], dict[str, dict[str, int]], dict[str, Any]]:
+  """Compare scorer controls with independent declarations.
+
+  Observed output is never promoted into an expectation. Missing declarations
+  and missing executions remain distinguishable from failed configured checks.
+  """
+  observed_labels = set(summaries) - {"clean", "seeded"}
+  declared_labels = set(declared)
+  undeclared = sorted(observed_labels - declared_labels)
+  missing = sorted(declared_labels - observed_labels)
+  checks = []
+  mismatched = []
+
+  for label in sorted(declared_labels | observed_labels):
+    expected = declared.get(label)
+    summary = summaries.get(label)
+    counts = (summary or {}).get("counts") or {}
+    observed = None if summary is None else {
+      "recovered": counts.get("recovered_seeds"),
+      "matched": counts.get("matched_candidates"),
+    }
+    if expected is None:
+      status = "NOT_CONFIGURED"
+    elif observed is None:
+      status = "NOT_RUN"
+    elif observed != expected:
+      status = "FAIL"
+      mismatched.append(label)
+    else:
+      status = "PASS"
+    checks.append({
+      "label": label,
+      "status": status,
+      "expected": expected,
+      "observed": observed,
+    })
+
+  errors = []
+  if undeclared:
+    errors.append(
+      "observed controls lack independently declared expectations: "
+      + ", ".join(undeclared))
+  if missing:
+    errors.append("declared controls were not executed: " + ", ".join(missing))
+  if mismatched:
+    errors.append("control outcomes did not match expectations: " + ", ".join(mismatched))
+
+  if undeclared:
+    status = "NOT_CONFIGURED"
+  elif missing:
+    status = "NOT_RUN"
+  elif mismatched:
+    status = "FAIL"
+  elif declared:
+    status = "PASS"
+  else:
+    status = "NOT_CONFIGURED"
+
+  overrides = {
+    label: dict(expected)
+    for label, expected in sorted(declared.items())
+    if expected != ZERO_CONTROL_OUTCOME
+  }
+  return sorted(declared), overrides, {
+    "status": status,
+    "checks": checks,
+    "errors": errors,
+  }
 
 
 def main() -> None:

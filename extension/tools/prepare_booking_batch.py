@@ -13,7 +13,11 @@ from typing import Any
 
 from src.analysis.evaluation.benchmark_registry import load_benchmark_registry
 
-from extension.tools.artifact_contracts import draft_observed_contract
+from extension.tools.artifact_contracts import (
+  ZERO_CONTROL_OUTCOME,
+  draft_observed_contract,
+  validate_control_expectations,
+)
 from extension.tools.artifact_isolation import (
   _resolve_authoritative_mutation,
   contract_from_dict,
@@ -47,8 +51,6 @@ TEST_MODULE = "tests/test_booking_accessgraph_integration.py"
 APP_ROOT = "benchmarks/local-spas/booking-scheduler"
 REGISTRY = "benchmarks/registry/benchmark-case-registry.json"
 TRACKER = "benchmarks/case-tracker.csv"
-ZERO_CONTROL_OUTCOME = {"recovered": 0, "matched": 0}
-
 # These expectations come from the focused tests that author the retained
 # control runs. Scorer output is evidence to compare, never an expectation.
 CONTROL_EXPECTATIONS: dict[str, dict[str, dict[str, int]]] = {
@@ -116,69 +118,8 @@ def _control_configuration(
   case_id: str,
   summaries: dict[str, dict[str, Any]],
 ) -> tuple[list[str], dict[str, dict[str, int]], dict[str, Any]]:
-  declared = CONTROL_EXPECTATIONS.get(case_id, {})
-  observed_labels = set(summaries) - {"clean", "seeded"}
-  declared_labels = set(declared)
-  undeclared = sorted(observed_labels - declared_labels)
-  missing = sorted(declared_labels - observed_labels)
-  checks = []
-  mismatched = []
-
-  for label in sorted(declared_labels | observed_labels):
-    expected = declared.get(label)
-    summary = summaries.get(label)
-    counts = (summary or {}).get("counts") or {}
-    observed = None if summary is None else {
-      "recovered": counts.get("recovered_seeds"),
-      "matched": counts.get("matched_candidates"),
-    }
-    if expected is None:
-      status = "NOT_CONFIGURED"
-    elif observed is None:
-      status = "NOT_RUN"
-    elif observed != expected:
-      status = "FAIL"
-      mismatched.append(label)
-    else:
-      status = "PASS"
-    checks.append({
-      "label": label,
-      "status": status,
-      "expected": expected,
-      "observed": observed,
-    })
-
-  errors = []
-  if undeclared:
-    errors.append(
-      "observed controls lack independently declared expectations: "
-      + ", ".join(undeclared))
-  if missing:
-    errors.append("declared controls were not executed: " + ", ".join(missing))
-  if mismatched:
-    errors.append("control outcomes did not match expectations: " + ", ".join(mismatched))
-
-  if undeclared:
-    status = "NOT_CONFIGURED"
-  elif missing:
-    status = "NOT_RUN"
-  elif mismatched:
-    status = "FAIL"
-  elif declared:
-    status = "PASS"
-  else:
-    status = "NOT_CONFIGURED"
-
-  overrides = {
-    label: dict(expected)
-    for label, expected in sorted(declared.items())
-    if expected != ZERO_CONTROL_OUTCOME
-  }
-  return sorted(declared), overrides, {
-    "status": status,
-    "checks": checks,
-    "errors": errors,
-  }
+  return validate_control_expectations(
+    CONTROL_EXPECTATIONS.get(case_id, {}), summaries)
 
 
 def _unresolved_contract(case_id: str, variant: dict[str, Any], reason: str) -> dict[str, Any]:
