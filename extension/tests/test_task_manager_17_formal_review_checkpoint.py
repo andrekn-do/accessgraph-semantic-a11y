@@ -43,9 +43,9 @@ PACKAGE_IDENTITIES = {
 }
 ACTIVE_IDENTITIES = {
   "current-policy-validation-plan.json": (
-    "0d7784a602990f6983e37e4f43aa108348eac3d811e9f1e0143eac00ae6b3228"),
+    "a55620e950462883cb6d3bfed9ef21eb18d5f136ee78d99e5a78c6ef17d9da19"),
   "implemented-current-policy-status.json": (
-    "1a88d7d9e17349b019b4321421f447e729075b6aaac4981c56ba021d8e34dfe2"),
+    "28ab9a4eb21d75fdab6551eb84f1c28bac786d36cf435e4b7adc99635745c185"),
   "graph-validation-requirements.json": (
     "5b463965f4ae81ce2a152ee682839e83b312fc9e80336b0e56f2342a7ef259a1"),
 }
@@ -493,7 +493,7 @@ def test_active_policy_selects_authoritatively_reviewed_task_manager_cases() -> 
     case["case_id"]
     for case in current_policy_validation.build_combined_manifest(plan)["cases"]
   ]
-  assert len(accepted) == len(set(accepted)) == 206
+  assert len(accepted) == len(set(accepted)) == 233
   assert set(EXPECTED_CASES).issubset(accepted)
   selected = {
     f"task-manager-{case_id}-reviewed-proposal-manifest.json"
@@ -502,15 +502,15 @@ def test_active_policy_selects_authoritatively_reviewed_task_manager_cases() -> 
   assert selected.issubset(plan["active_manifests"])
   assert "task-manager-tm-sem-015-reviewed-proposal-manifest.json" not in (
     plan["active_manifests"])
-  assert status["implemented_case_count"] == 206
+  assert status["implemented_case_count"] == 233
   assert status["status_counts"] == {
-    "PASS": 204,
+    "PASS": 231,
     "FAIL": 0,
     "INSUFFICIENT_EVIDENCE": 2,
     "UNCONTRACTED": 0,
   }
   assert status["status_count_basis"] == (
-    "post-activation-checkout-batch2-27-206-case-validation")
+    "prospective-checkout-batch3-27-233-case-validation")
   expected_reviews = {
     case_id: (
       "tm-sem-015-graph-v2-artifact-contract-review.json"

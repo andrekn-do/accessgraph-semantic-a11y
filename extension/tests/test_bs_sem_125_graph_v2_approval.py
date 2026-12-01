@@ -288,14 +288,14 @@ def test_active_policy_selects_all_approved_booking_cases() -> None:
     item["case_id"] for item in combined["cases"]
     if item["case_id"].startswith("bs-sem-")
   }
-  assert len(combined["cases"]) == 206
+  assert len(combined["cases"]) == 233
   assert len(active_booking) == 33
   assert CASE_ID in active_booking
   assert REVIEWED_MANIFEST.name in plan["active_manifests"]
   assert "booking-bs-sem-125-reviewed-proposal-manifest.json" not in (
     plan["active_manifests"])
   status = _json(PACKAGE / "implemented-current-policy-status.json")
-  assert status["implemented_case_count"] == 206
+  assert status["implemented_case_count"] == 233
   assert status["status_counts"] == {
-    "PASS": 204, "FAIL": 0, "INSUFFICIENT_EVIDENCE": 2, "UNCONTRACTED": 0,
+    "PASS": 231, "FAIL": 0, "INSUFFICIENT_EVIDENCE": 2, "UNCONTRACTED": 0,
   }

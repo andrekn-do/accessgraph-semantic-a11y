@@ -122,9 +122,9 @@ def test_batch2_approvals_are_selected_without_rewriting_review_history() -> Non
   index = _json(INDEX)
   plan = _json(PACKAGE / "current-policy-validation-plan.json")
   status = _json(PACKAGE / "implemented-current-policy-status.json")
-  assert status["implemented_case_count"] == 206
+  assert status["implemented_case_count"] == 233
   assert status["status_counts"] == {
-    "PASS": 204, "FAIL": 0, "INSUFFICIENT_EVIDENCE": 2, "UNCONTRACTED": 0}
+    "PASS": 231, "FAIL": 0, "INSUFFICIENT_EVIDENCE": 2, "UNCONTRACTED": 0}
   for case_id in index["case_ids"]:
     assert f"checkout-{case_id}-reviewed-proposal-manifest.json" in plan["active_manifests"]
     assert (PACKAGE / f"checkout-{case_id}-review.json").is_file()

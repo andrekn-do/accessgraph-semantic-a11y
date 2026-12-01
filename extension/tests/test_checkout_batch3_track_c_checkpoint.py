@@ -200,14 +200,14 @@ def test_wrong_state_binding_and_broader_error_parent_are_rejected() -> None:
   )["overall_status"] == Status.FAIL.value
 
 
-def test_track_c_remains_inactive_and_unapproved() -> None:
+def test_track_c_is_active_and_approved_without_rewriting_checkpoint() -> None:
   plan = _json(PACKAGE / "current-policy-validation-plan.json")
-  assert len(plan["active_manifests"]) == 94
+  assert len(plan["active_manifests"]) == 121
   active = set()
   for relative in plan["active_manifests"]:
     active.update(
       item["case_id"] for item in _json(PACKAGE / relative)["cases"])
-  assert len(active) == 206
-  assert not active.intersection(CASES)
+  assert len(active) == 233
+  assert active.intersection(CASES) == set(CASES)
   for case_id in CASES:
-    assert not (PACKAGE / f"checkout-{case_id}-review.json").exists()
+    assert (PACKAGE / f"checkout-{case_id}-review.json").is_file()

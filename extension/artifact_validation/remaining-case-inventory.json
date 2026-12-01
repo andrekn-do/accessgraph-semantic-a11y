@@ -1,6 +1,6 @@
 {
   "schema_version": "artifact-contract-inventory-v1",
-  "description": "No active current-policy case remains uncontracted after formal Checkout Batch 2 27-case promotion; six insufficient-evidence contracts remain review-pending.",
-  "summary": {"case_count": 0, "completed_contract_count": 200, "authored_contract_count": 206, "reviewed_contract_count": 200, "review_pending_contract_count": 6, "by_application": {}, "by_taxonomy": {}, "by_graph_dependency": {}, "by_draft_classification": {}},
+  "description": "No active current-policy case remains uncontracted after formal Checkout Batch 3 27-case promotion; six insufficient-evidence contracts remain review-pending.",
+  "summary": {"case_count": 0, "completed_contract_count": 227, "authored_contract_count": 233, "reviewed_contract_count": 227, "review_pending_contract_count": 6, "by_application": {}, "by_taxonomy": {}, "by_graph_dependency": {}, "by_draft_classification": {}},
   "cases": []
 }

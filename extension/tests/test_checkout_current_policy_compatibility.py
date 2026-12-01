@@ -23,10 +23,15 @@ CHECKPOINT = (
 TARGET_CASES = frozenset({
   "co-sem-012", "co-sem-013", "co-sem-014", "co-sem-015", "co-sem-018",
   "co-sem-019", "co-sem-054", "co-sem-061", "co-sem-062", "co-sem-063",
-  "co-sem-067", "co-sem-068", "co-sem-069", "co-sem-070", "co-sem-071",
-  "co-sem-072", "co-sem-073", "co-sem-090", "co-sem-107", "co-sem-108",
-  "co-sem-109", "co-sem-118", "co-sem-119", "co-sem-127", "co-sem-130",
-  "co-sem-137", "co-sem-138",
+  "co-sem-064", "co-sem-065", "co-sem-067", "co-sem-068", "co-sem-069",
+  "co-sem-070", "co-sem-071", "co-sem-072", "co-sem-073", "co-sem-074",
+  "co-sem-075", "co-sem-076", "co-sem-077", "co-sem-078", "co-sem-079",
+  "co-sem-080", "co-sem-081", "co-sem-086", "co-sem-090", "co-sem-093",
+  "co-sem-107", "co-sem-108", "co-sem-109", "co-sem-110", "co-sem-111",
+  "co-sem-118", "co-sem-119", "co-sem-120", "co-sem-121", "co-sem-122",
+  "co-sem-123", "co-sem-124", "co-sem-125", "co-sem-126", "co-sem-127",
+  "co-sem-128", "co-sem-130", "co-sem-131", "co-sem-132", "co-sem-134",
+  "co-sem-135", "co-sem-136", "co-sem-137", "co-sem-138",
 })
 TRACKER_FIELDS = (
   "case_id", "violation_type", "app", "short_description", "pattern", "tier",
@@ -80,16 +85,16 @@ def test_checkout_tracker_membership_is_narrow_and_normalized() -> None:
   assert all(case_id.startswith("co-sem-") for case_id in checkout)
 
 
-def test_active_policy_matches_validated_206_case_membership() -> None:
+def test_active_policy_matches_validated_233_case_membership() -> None:
   active = current_policy.build_combined_manifest(_read_json(ACTIVE_PLAN))
   prospective = current_policy.build_combined_manifest(_prospective_plan())
   active_ids = {item["case_id"] for item in active["cases"]}
   prospective_ids = {item["case_id"] for item in prospective["cases"]}
 
-  assert len(active_ids) == 206
+  assert len(active_ids) == 233
   assert {case_id for case_id in active_ids if case_id.startswith("co-sem-")} == (
     TARGET_CASES)
-  assert len(prospective_ids) == 206
+  assert len(prospective_ids) == 233
   assert prospective_ids == active_ids
 
 

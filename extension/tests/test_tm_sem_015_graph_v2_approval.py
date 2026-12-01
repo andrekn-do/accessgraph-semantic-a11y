@@ -214,11 +214,11 @@ def test_v2_matches_the_registered_task_manager_graph_requirement() -> None:
   assert [entry["case_id"] for entry in entries] == [CASE_ID]
 
 
-def test_active_206_case_selection_uses_only_graph_v2_for_tm_sem_015() -> None:
+def test_active_233_case_selection_uses_only_graph_v2_for_tm_sem_015() -> None:
   plan = _json(PACKAGE / "current-policy-validation-plan.json")
   combined = build_combined_manifest(plan)
   entries = {item["case_id"]: item for item in combined["cases"]}
-  assert len(entries) == len(combined["cases"]) == 206
+  assert len(entries) == len(combined["cases"]) == 233
   assert entries[CASE_ID]["contract"].endswith(
     "task-manager-tm-sem-015-graph-v2-reviewed/tm-sem-015.json")
   assert all(
@@ -232,9 +232,9 @@ def test_v2_approval_is_selected_by_current_policy_without_selecting_v1() -> Non
   assert "task-manager-tm-sem-015-reviewed-proposal-manifest.json" not in (
     plan["active_manifests"])
   status = _json(PACKAGE / "implemented-current-policy-status.json")
-  assert status["implemented_case_count"] == 206
+  assert status["implemented_case_count"] == 233
   assert status["status_counts"] == {
-    "PASS": 204,
+    "PASS": 231,
     "FAIL": 0,
     "INSUFFICIENT_EVIDENCE": 2,
     "UNCONTRACTED": 0,

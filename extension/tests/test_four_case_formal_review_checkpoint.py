@@ -162,8 +162,8 @@ CHECKPOINT_TREE = "6232d5e325c493193f9ed687017a93b6b63d9842"
 HISTORICAL_PLAN_SHA = (
   "4a8adb878e3a536b5178bceea9dcde954077f009b1829ff32fd09ba389fba5ac")
 CURRENT_PLAN_SHA = (
-  "0d7784a602990f6983e37e4f43aa108348eac3d811e9f1e0143eac00ae6b3228")
-STATUS_SHA = "1a88d7d9e17349b019b4321421f447e729075b6aaac4981c56ba021d8e34dfe2"
+  "a55620e950462883cb6d3bfed9ef21eb18d5f136ee78d99e5a78c6ef17d9da19")
+STATUS_SHA = "28ab9a4eb21d75fdab6551eb84f1c28bac786d36cf435e4b7adc99635745c185"
 HISTORICAL_GRAPH_SHA = "b71d401b99bce986b40c88b7667aafa29943deb8889e53cefabeb75bdfac4183"
 CURRENT_GRAPH_SHA = "8120743a95a9910ac22d4def974e3c7fd1df538d2c775dfeb29deadb5b12584e"
 ACTIVATION_RESULTS = PACKAGE / "four-case-artifact-policy-activation-results.json"
@@ -345,12 +345,12 @@ def test_active_policy_selects_all_four_cases_without_rewriting_history() -> Non
   plan, status = _json(plan_path), _json(status_path)
   accepted = [case["case_id"] for case in current_policy_validation.build_combined_manifest(plan)["cases"]]
   selected = {f"{item['reviewed']}-proposal-manifest.json" for item in CASES.values()}
-  assert len(accepted) == len(set(accepted)) == 206
+  assert len(accepted) == len(set(accepted)) == 233
   assert set(CASES).issubset(accepted) and selected.issubset(plan["active_manifests"])
-  assert status["implemented_case_count"] == 206
-  assert status["status_counts"] == {"PASS": 204, "FAIL": 0, "INSUFFICIENT_EVIDENCE": 2, "UNCONTRACTED": 0}
+  assert status["implemented_case_count"] == 233
+  assert status["status_counts"] == {"PASS": 231, "FAIL": 0, "INSUFFICIENT_EVIDENCE": 2, "UNCONTRACTED": 0}
   assert status["status_count_basis"] == (
-    "post-activation-checkout-batch2-27-206-case-validation")
+    "prospective-checkout-batch3-27-233-case-validation")
   assert status["four_case_activation"] == {
     "review_status": "active-validation-complete-with-documented-limitations",
     "case_ids": ["fp-sem-036", "fp-sem-039", "cp-sem-077", "cp-sem-010"],

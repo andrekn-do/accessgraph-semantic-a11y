@@ -39,6 +39,8 @@ RESULTS_RECORD_SHA = (
 ACTIVE_PLAN_SHA = (
   "0d7784a602990f6983e37e4f43aa108348eac3d811e9f1e0143eac00ae6b3228")
 STATUS_SHA = "1a88d7d9e17349b019b4321421f447e729075b6aaac4981c56ba021d8e34dfe2"
+CURRENT_PLAN_SHA = "a55620e950462883cb6d3bfed9ef21eb18d5f136ee78d99e5a78c6ef17d9da19"
+CURRENT_STATUS_SHA = "28ab9a4eb21d75fdab6551eb84f1c28bac786d36cf435e4b7adc99635745c185"
 
 
 def _json(path: Path) -> dict:
@@ -255,11 +257,11 @@ def test_all_27_cases_are_partitioned_once_and_selected() -> None:
   active = {
     item["case_id"] for item in current_policy_validation.build_combined_manifest(plan)["cases"]
   }
-  assert len(active) == 206
+  assert len(active) == 233
   assert set(combined).issubset(active)
-  assert status["implemented_case_count"] == 206
+  assert status["implemented_case_count"] == 233
   assert status["status_counts"] == {
-    "PASS": 204, "FAIL": 0, "INSUFFICIENT_EVIDENCE": 2, "UNCONTRACTED": 0,
+    "PASS": 231, "FAIL": 0, "INSUFFICIENT_EVIDENCE": 2, "UNCONTRACTED": 0,
   }
   for case_id in combined:
     assert (PACKAGE / f"checkout-{case_id}-review.json").is_file()
@@ -278,8 +280,8 @@ def test_post_activation_result_binds_complete_committed_run() -> None:
   outcomes = validation["all_case_outcomes"]
 
   assert _sha(RESULTS_RECORD) == RESULTS_RECORD_SHA
-  assert _sha(PACKAGE / "current-policy-validation-plan.json") == ACTIVE_PLAN_SHA
-  assert _sha(PACKAGE / "implemented-current-policy-status.json") == STATUS_SHA
+  assert _sha(PACKAGE / "current-policy-validation-plan.json") == CURRENT_PLAN_SHA
+  assert _sha(PACKAGE / "implemented-current-policy-status.json") == CURRENT_STATUS_SHA
   assert record["review_status"] == "implementation-pending-independent-review"
   assert record["activation"] == {
     "status": "active-and-post-activation-validated",
@@ -301,7 +303,7 @@ def test_post_activation_result_binds_complete_committed_run() -> None:
     "path": "extension/artifact_validation/graph-validation-requirements.json",
     "sha256": _sha(PACKAGE / "graph-validation-requirements.json"),
   }
-  assert policy_binding["active_manifests"] == plan["active_manifests"]
+  assert policy_binding["active_manifests"] == plan["active_manifests"][:94]
   assert len(policy_binding["active_manifests"]) == 94
   for case_id in A_CASES + MANUAL_CASES + MAPPING_CASES:
     approval = record["formal_approvals"][case_id]
@@ -320,7 +322,12 @@ def test_post_activation_result_binds_complete_committed_run() -> None:
       "clean_first_provenance_claimed": False,
       "llm_judgment_performed": False,
     }
-  assert set(outcomes) == selected
+  batch3 = set(_json(
+    PACKAGE / "review-evidence/checkout-batch3-27-approval-preparation/"
+    "checkpoint-index.json")["case_ids"])
+  assert len(batch3) == 27
+  assert set(outcomes) == selected - batch3
+  assert batch3.issubset(selected)
   assert len(outcomes) == cohort["case_count"] == cohort["report_count"] == 206
   assert cohort["executed_case_count"] == 205
   assert cohort["preclassified_case_count"] == 1
@@ -349,7 +356,7 @@ def test_post_activation_result_binds_complete_committed_run() -> None:
     "payload_file_count": 950,
   }
   assert status["status_count_basis"] == (
-    "post-activation-checkout-batch2-27-206-case-validation")
+    "prospective-checkout-batch3-27-233-case-validation")
   assert record["boundaries"]["claims_independent_review_of_this_record"] is False
 
 
