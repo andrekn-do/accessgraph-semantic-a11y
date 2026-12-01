@@ -14,6 +14,21 @@ ROOT = Path(__file__).resolve().parents[2]
 PACKAGE = ROOT / "extension" / "artifact_validation"
 INDEX = PACKAGE / "review-evidence/checkout-batch3-27-approval-preparation/checkpoint-index.json"
 README = INDEX.with_name("README.md")
+ARTIFACT_README = PACKAGE / "README.md"
+ACTIVATION_RESULTS = (
+  PACKAGE / "checkout-batch3-27-artifact-policy-activation-results.json")
+HISTORICAL_206_RESULTS = (
+  PACKAGE / "checkout-batch2-27-artifact-policy-activation-results.json")
+ACTIVATION_RESULTS_SHA256 = (
+  "e84cf539baf740ff45f8bca5db4e8a55b0717a6e30998539b2f13d4582d93ed1")
+HISTORICAL_206_RESULTS_SHA256 = (
+  "23d096da6d369331977245f7bc58af26285033c71e3e5b17ccccc3768692a38c")
+CURRENT_PLAN_SHA256 = (
+  "a55620e950462883cb6d3bfed9ef21eb18d5f136ee78d99e5a78c6ef17d9da19")
+CURRENT_STATUS_SHA256 = (
+  "5e7b48bde54dfd56d5a1aabd91dd7d63eaded1b209ff7e8fa51907db4af2808c")
+POST_ACTIVATION_RESULTS_SHA256 = (
+  "292751842ab31c133fe3919c3469bd90e658ed218a8a175acc307448c9ccb770")
 APPROVAL_COMPLETED_ON = "2026-12-01"
 REVIEW_CHECKPOINT_COMMIT = "b22dc6acfa6e9a7f192537199a5b611631ae29e0"
 REVIEW_CHECKPOINT_TREE = "951e09674670f935dfcc1bec3d154cfd2e0de302"
@@ -289,4 +304,163 @@ def test_batch3_approvals_are_selected_without_rewriting_preparation_history() -
   assert "not LLM confirmation" in content
   assert "neither establishes LLM detection correctness nor activates a case" in content
   assert {byte for byte in README.read_bytes()
+          if byte < 32 and byte not in {9, 10, 13}} == set()
+
+
+def test_post_activation_record_binds_completed_233_case_run() -> None:
+  record = _json(ACTIVATION_RESULTS)
+  plan = _json(PACKAGE / "current-policy-validation-plan.json")
+  status = _json(PACKAGE / "implemented-current-policy-status.json")
+  validation = record["post_activation_validation"]
+  cohort = validation["cohort_result"]
+
+  assert _sha(ACTIVATION_RESULTS) == ACTIVATION_RESULTS_SHA256
+  assert _sha(PACKAGE / "current-policy-validation-plan.json") == (
+    CURRENT_PLAN_SHA256)
+  assert _sha(PACKAGE / "implemented-current-policy-status.json") == (
+    CURRENT_STATUS_SHA256)
+  assert record["schema_version"] == "artifact-policy-case-activation-results-v1"
+  assert record["review_status"] == "implementation-pending-independent-review"
+  assert record["activation"] == {
+    "status": "active-and-post-activation-validated",
+    "commit": "a6d9fae74c604074e5f456bcbadcb67090bb376f",
+    "tree": "850c276813109cb3940963196ab56ee252cbc573",
+    "parent_commit": "6bbe97ab48fadf144d70fa3662f0a5ec74b3fdb7",
+    "patch_sha256": (
+      "5cef083c0da487fa43d9cf07c2aadff47effd3126f2cf39967a303d721baada0"),
+    "accepted_current_policy_membership": 233,
+    "validated_branch": "feature/checkout-batch3-late",
+    "local_main_at_validation": "1233e77d55d3d0e9d8f5624feb8e4b4da2d4cd72",
+  }
+  assert record["active_policy_binding"]["current_policy_plan"] == {
+    "path": "extension/artifact_validation/current-policy-validation-plan.json",
+    "sha256": CURRENT_PLAN_SHA256,
+  }
+  assert record["active_policy_binding"]["active_manifests"] == (
+    plan["active_manifests"])
+  assert record["active_policy_binding"]["active_manifest_count"] == 121
+  assert record["active_policy_binding"]["active_checkout_case_count"] == 54
+  assert record["active_policy_binding"]["active_reference_id_count"] == 46
+  assert record["active_policy_binding"]["graph_requirement_case_count"] == 30
+  assert cohort == {
+    "case_count": 233,
+    "unique_case_count": 233,
+    "report_count": 233,
+    "executed_case_count": 232,
+    "preclassified_case_count": 1,
+    "status_counts": {
+      "PASS": 231, "FAIL": 0, "INSUFFICIENT_EVIDENCE": 2,
+      "NOT_APPLICABLE": 0,
+    },
+    "insufficient_evidence_cases": ["fp-sem-029", "fp-sem-063"],
+    "missing_reports": [],
+    "unexpected_reports": [],
+    "duplicate_case_ids": [],
+    "prospective_membership_identical": True,
+    "prospective_status_map_identical": True,
+    "prior_206_statuses_unchanged": True,
+    "accepted_current_policy_membership": 233,
+  }
+  assert validation["production_output"]["results_sha256"] == (
+    POST_ACTIVATION_RESULTS_SHA256)
+  assert validation["execution"]["exit_code"] == 0
+  assert status["status_count_basis"] == (
+    "post-activation-checkout-batch3-27-233-case-validation")
+
+
+def test_post_activation_record_preserves_all_outcomes_and_preclassification() -> None:
+  record = _json(ACTIVATION_RESULTS)
+  historical = _json(HISTORICAL_206_RESULTS)
+  validation = record["post_activation_validation"]
+  outcomes = validation["all_case_outcomes"]
+  historical_outcomes = historical["post_activation_validation"][
+    "all_case_outcomes"]
+
+  assert len(outcomes) == len(set(outcomes)) == 233
+  assert list(outcomes.values()).count("PASS") == 231
+  assert list(outcomes.values()).count("FAIL") == 0
+  assert list(outcomes.values()).count("INSUFFICIENT_EVIDENCE") == 2
+  assert {case_id for case_id, outcome in outcomes.items()
+          if outcome == "INSUFFICIENT_EVIDENCE"} == {
+            "fp-sem-029", "fp-sem-063"}
+  assert all(outcomes[case_id] == "PASS" for case_id in _index()["case_ids"])
+  assert {case_id: outcomes[case_id] for case_id in historical_outcomes} == (
+    historical_outcomes)
+  assert _sha(HISTORICAL_206_RESULTS) == HISTORICAL_206_RESULTS_SHA256
+  assert validation["preclassified_result"]["case_id"] == "fp-sem-029"
+  assert validation["preclassified_result"]["executed_by_validator"] is False
+  assert validation["preclassified_result"]["reported_by_cli"] is True
+  assert record["prior_result_bindings"][
+    "historical_206_case_record_sha256"] == HISTORICAL_206_RESULTS_SHA256
+  assert record["prior_result_bindings"][
+    "prospective_results_sha256"] == (
+      "71c8435c9cc78e3ecd2d0ee5658646a0eee945a416063ad60de5b6d4c73676a6")
+
+
+@pytest.mark.parametrize("case_id", _index()["case_ids"])
+def test_post_activation_record_binds_each_batch3_approval(case_id: str) -> None:
+  index_item = _index()["cases"][case_id]
+  record = _json(ACTIVATION_RESULTS)
+  approval = record["formal_approvals"][case_id]
+  result = record["activated_cases"][case_id]
+
+  approval_path = PACKAGE / f"checkout-{case_id}-review.json"
+  approval_source = _json(approval_path)
+  assert _sha(approval_path) == approval["sha256"]
+  assert approval["verdict"] == "PASS"
+  assert approval["source_review_verdict"] == "PASS_WITH_DOCUMENTED_LIMITATIONS"
+  assert approval["reviewed_contract"]["sha256"] == (
+    index_item["contract"]["sha256"])
+  assert approval["formal_review_proposal"] == index_item["proposal"]
+  assert approval["observed_run_mapping"] == index_item["mapping"]
+  assert approval["candidate_id"] == index_item["candidate_id"]
+  assert approval["candidate_ids"] == index_item["candidate_ids"]
+  assert approval_source["source_binding"]["candidate_ids"] == (
+    approval["candidate_ids"])
+  assert approval["retained_evidence"] == {
+    "clean_tree_sha256": index_item["evidence"]["clean_tree_sha256"],
+    "seeded_tree_sha256": index_item["evidence"]["seeded_tree_sha256"],
+  }
+  assert approval["provenance"] == {
+    "seeded_artifact_consulted": True,
+    "clean_first_provenance_claimed": False,
+    "llm_judgment_performed": False,
+  }
+  assert result["status"] == "PASS"
+  assert len(result["report_sha256"]) == 64
+
+
+def test_post_activation_package_comparison_and_boundaries_are_truthful() -> None:
+  record = _json(ACTIVATION_RESULTS)
+  package = record["post_activation_validation"]["package"]
+  correction = record["package_verification"][
+    "resolved_integrity_manifest_correction"]
+  content = ARTIFACT_README.read_text(encoding="utf-8")
+
+  assert package == {
+    "path": (
+      "D:\\Thesis\\checkpoint-reviews\\"
+      "accessgraph-checkout-batch3-27-233-post-activation-a6d9fae-v1"),
+    "manifest_sha256": (
+      "e22769efd2d05337d48985bc91c329b112359fed7d3282c73401d1ed2b0b1b37"),
+    "package_tree_sha256": (
+      "fec7d12375695f0485be8952cafe412c1bd2f30e399522a9aa0fdcd57e9e1511"),
+    "payload_manifest_sha256": (
+      "cab4d40da633485f002be2b47b974d83baecabac1553d0cc3d1f0e63a928211e"),
+    "payload_file_count": 1036,
+  }
+  assert correction["initial_status"] == "FAIL"
+  assert correction["case_level_results_modified"] is False
+  assert correction["final_status"] == "PASS"
+  assert record["comparisons"]["prospective"]["changed_verdicts"] == []
+  assert record["comparisons"]["prospective"][
+    "evidence_binding_difference_count"] == 0
+  assert record["comparisons"]["historical_206"][
+    "all_individual_outcomes_preserved"] is True
+  assert record["boundaries"]["modifies_active_policy"] is False
+  assert record["boundaries"]["claims_independent_review_of_this_record"] is False
+  assert "232 executed cases" in content
+  assert "All 27 newly selected Checkout Batch 3 cases passed" in content
+  assert POST_ACTIVATION_RESULTS_SHA256 in content
+  assert {byte for byte in ARTIFACT_README.read_bytes()
           if byte < 32 and byte not in {9, 10, 13}} == set()

@@ -12,7 +12,7 @@
     "INSUFFICIENT_EVIDENCE": 2,
     "UNCONTRACTED": 0
   },
-  "status_count_basis": "prospective-checkout-batch3-27-233-case-validation",
+  "status_count_basis": "post-activation-checkout-batch3-27-233-case-validation",
   "insufficient_evidence": [
     "fp-sem-029",
     "fp-sem-063"

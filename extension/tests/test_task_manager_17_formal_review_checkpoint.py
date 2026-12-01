@@ -45,7 +45,7 @@ ACTIVE_IDENTITIES = {
   "current-policy-validation-plan.json": (
     "a55620e950462883cb6d3bfed9ef21eb18d5f136ee78d99e5a78c6ef17d9da19"),
   "implemented-current-policy-status.json": (
-    "28ab9a4eb21d75fdab6551eb84f1c28bac786d36cf435e4b7adc99635745c185"),
+    "5e7b48bde54dfd56d5a1aabd91dd7d63eaded1b209ff7e8fa51907db4af2808c"),
   "graph-validation-requirements.json": (
     "5b463965f4ae81ce2a152ee682839e83b312fc9e80336b0e56f2342a7ef259a1"),
 }
@@ -510,7 +510,7 @@ def test_active_policy_selects_authoritatively_reviewed_task_manager_cases() -> 
     "UNCONTRACTED": 0,
   }
   assert status["status_count_basis"] == (
-    "prospective-checkout-batch3-27-233-case-validation")
+    "post-activation-checkout-batch3-27-233-case-validation")
   expected_reviews = {
     case_id: (
       "tm-sem-015-graph-v2-artifact-contract-review.json"

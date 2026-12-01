@@ -12,15 +12,16 @@ recipes, inventory, and digest-pinned permanent reference archives belong here.
 
 All 233 active Course, Finance, Task Manager, Booking Scheduler, and Checkout
 cases have one contract selected through the 121 manifests in
-`current-policy-validation-plan.json`. Verified prospective validation of this
-configuration produced 231 PASS, zero FAIL, and two `INSUFFICIENT_EVIDENCE`
-outcomes: `fp-sem-029` and `fp-sem-063`. All 27 newly selected Checkout Batch 3
-cases passed. The CLI executed 232 cases and emitted 233 reports because
-`fp-sem-029` retains its source-controlled preclassification under established
-policy semantics. This is a prospective result, not post-activation validation.
-The latest completed post-activation result remains the 206-case validation
-bound by `checkout-batch2-27-artifact-policy-activation-results.json`; historical
-179-case, 146-case, 129-case, 125-case, and 122-case results remain unchanged.
+`current-policy-validation-plan.json`. Completed post-activation validation of
+activation commit `a6d9fae74c604074e5f456bcbadcb67090bb376f` produced 231 PASS,
+zero FAIL, and two `INSUFFICIENT_EVIDENCE` outcomes: `fp-sem-029` and
+`fp-sem-063`. All 27 newly selected Checkout Batch 3 cases passed, and all 206
+historical outcomes remained unchanged. The CLI executed 232 cases and emitted
+233 reports because `fp-sem-029` retains its source-controlled preclassification
+under established policy semantics. The result is bound by
+`checkout-batch3-27-artifact-policy-activation-results.json`; the prospective
+233-case result and historical 206-case, 179-case, 146-case, 129-case, 125-case,
+and 122-case results remain unchanged.
 Artifact isolation is separate from deterministic candidate recovery and
 semantic judgment; none of these results claims LLM-confirmed
 semantic-violation detection.
@@ -181,7 +182,7 @@ separately human-approved initialized clean reference, while `fp-sem-063`
 remains insufficient. `batch-c-group-5-review.json` preserves the historical
 partial-promotion result. All 233 active cases remain contracted: 227 in
 reviewed directories and six in review-pending directories retained for
-provenance. Verified prospective validation produces 231 PASS, zero FAIL,
+provenance. Completed post-activation validation produces 231 PASS, zero FAIL,
 and two insufficient results. Four graph contracts use transformed-reference
 evidence; `cp-sem-066` and `fp-sem-061` use initialized-reference evidence,
 and `tm-sem-015` and `bs-sem-125` use their approved paired-transition graph-v2
@@ -212,13 +213,24 @@ The output directory must not already exist. It contains the generated exact
 manifest, copied references, merged recipes, one report per case, and
 `results.json`. The CLI derives the expected cohort from the selected plan and
 returns success only when every selected case has exactly one recognized result
-and no case fails. The verified prospective 233-case result is retained outside the repository in
-`accessgraph-checkout-batch3-27-233-prospective-6bbe97ab-v3`; it is not a
-post-activation result. The latest completed post-activation run remains the
-206-case result bound by `checkout-batch2-27-artifact-policy-activation-results.json`.
-Re-running the command creates a separate validation result and does not rewrite
-that record, the prospective 233-case package, or the historical 179-case,
-146-case, 129-case, 125-case, and 122-case records.
+and no case fails. The completed 233-case post-activation run is retained
+outside the repository in
+`accessgraph-checkout-batch3-27-233-post-activation-a6d9fae-v1` and bound by
+`checkout-batch3-27-artifact-policy-activation-results.json`. Its package
+manifest is `e22769efd2d05337d48985bc91c329b112359fed7d3282c73401d1ed2b0b1b37`,
+its package tree is
+`fec7d12375695f0485be8952cafe412c1bd2f30e399522a9aa0fdcd57e9e1511`,
+and its results SHA-256 is
+`292751842ab31c133fe3919c3469bd90e658ed218a8a175acc307448c9ccb770`.
+It reports 232 executed cases plus the authorized `fp-sem-029`
+preclassification. The independently reviewed prospective package remains
+`accessgraph-checkout-batch3-27-233-prospective-6bbe97ab-v3`; all 233 verdicts
+agree, with only recorded runtime paths differing. Re-running the command
+creates a separate validation result and does not rewrite either 233-case
+package or the historical 206-case, 179-case, 146-case, 129-case, 125-case, and
+122-case records. The external package is not standalone: reproduction depends
+on retained historical evidence and committed mappings, and its absolute
+Windows paths are provenance rather than portable locations.
 Every implemented case must produce an explicit
 `PASS`, `FAIL`, or `INSUFFICIENT_EVIDENCE` result. The active selection uses the
 independently reviewed metadata-only
