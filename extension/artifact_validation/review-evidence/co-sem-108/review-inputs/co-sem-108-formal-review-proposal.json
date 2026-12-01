@@ -1,0 +1,238 @@
+{
+  "schema_version": "artifact-contract-review-proposal-v1",
+  "target_review_schema": "artifact-contract-review-v1",
+  "record_status": "pending-formal-decision",
+  "affirmative_formal_review_decision_recorded": false,
+  "active_policy_acceptance_performed": false,
+  "case_id": "co-sem-108",
+  "taxonomy": "form-label-mismatch",
+  "application": "checkout-flow",
+  "cohort": "checkout-co-sem-108-reviewed",
+  "proposed_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+  "repository": {
+    "branch": "feature/checkout-scaled-batch",
+    "commit": "75e767346265c20af6369e7f7f70ecef5bee2565",
+    "tree": "9a707afea3c31714846678713f41c6a693cb5137"
+  },
+  "source_checkpoint": {
+    "commit": "75e767346265c20af6369e7f7f70ecef5bee2565",
+    "tree": "9a707afea3c31714846678713f41c6a693cb5137",
+    "index_path": "extension/artifact_validation/review-evidence/checkout-batch2-track-c-target-mappings/checkpoint-index.json",
+    "index_sha256": "5854c612d853da28e889eefab676973cd9276dec835739fe2dccd19c003edfc0"
+  },
+  "capture_baseline": {
+    "commit": "658b692329057a7b2b54be76cfcca276a6e3d594",
+    "tree": "b97fe0741cad849159bd80172a7ec9603439adb2"
+  },
+  "frozen_application_source": {
+    "root": "benchmarks/local-spas/checkout-flow",
+    "git_tree": "cd3a2dcc9c15912a3bb6c654f83a1cfa0376f4ad",
+    "sha256": "0840940e56679baa5379126f4b997e7e57c41da6bb64a7a16a74b92f3def29be",
+    "lockfile_sha256": "d8b9e7a5ee06bf0697540cb441e955bdc48c1ffb5679e8cddc2aec2315d54d67"
+  },
+  "contract": {
+    "review_pending_path": "extension/artifact_validation/contracts/checkout-batch2-track-c-review-pending/co-sem-108.json",
+    "proposed_reviewed_path": "extension/artifact_validation/contracts/checkout-co-sem-108-reviewed/co-sem-108.json",
+    "sha256": "a99317bd5ddef015c36593ada80f6c0ee8de912843da994fc007596519b308fe",
+    "byte_identical_copy_required": true,
+    "current_status": "review-pending",
+    "proposed_copy_active": false
+  },
+  "proposed_inactive_inputs": {
+    "manifest": "extension/artifact_validation/checkout-co-sem-108-reviewed-proposal-manifest.json",
+    "cohort": "extension/artifact_validation/cohorts/checkout-co-sem-108-reviewed-proposal.json",
+    "observed_evidence_mapping": "extension/artifact_validation/co-sem-108-observed-runs-v1.json"
+  },
+  "evidence_packages": {
+    "original_acquisition": {
+      "path": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch2-27-1e715fdf-v1",
+      "package_manifest_sha256": "1bf1e11d6f009a82d6990a4355b94ef991af4f331972d012f08dab0d92e23046",
+      "package_tree_sha256": "76f6ad45cfc9be421e404bd2185fe519f388c623158687f40485146ba02a79fe",
+      "name": "accessgraph-checkout-batch2-27-1e715fdf-v1"
+    },
+    "state_correction": {
+      "path": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch2-state-correction-44b7d2bf-v2",
+      "package_manifest_sha256": "06fe6b1f52be216fb6ff9d4ec8e2caad40a9f46f33837e0fafca6890684db725",
+      "package_tree_sha256": "bb40089ab3b0f47cb5fb4a6271b4940fe8974419a3e51f05e485a9b9f5221eac",
+      "name": "accessgraph-checkout-batch2-state-correction-44b7d2bf-v2"
+    },
+    "targeted_clean": {
+      "path": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch2-targeted-clean-67be4357-v1",
+      "package_manifest_sha256": "f85ad378a4565ea974a8d79344b335f27d6e7cfcfdc9ac080445704a1286c879",
+      "package_tree_sha256": "1743830cf495de408c3f3f1dcfcdc253934c5c9308fe6d94203103cfdbaaa769",
+      "batch_summary_sha256": "99b8cef266adb8777e22139b4f8ce74f01cfe9ce4b3775b270f972412b750b19",
+      "name": "accessgraph-checkout-batch2-targeted-clean-67be4357-v1"
+    }
+  },
+  "observed_runs": {
+    "clean": {
+      "profile": "checkout-clean-v1",
+      "source_path": "extension/artifact_validation/review-evidence/checkout-batch2-track-c-target-mappings/observed-runs-v1/co-sem-108/clean",
+      "runtime_path": "versioned-observed-runs/checkout-batch2-27-approval-v1/co-sem-108/clean",
+      "retained_file_count": 8,
+      "retained_size_bytes": 335555,
+      "retained_tree_sha256": "d6f0beacc989c40e229e7faabf560fff5eed1f782a5e633483d815b46d5fb6c3",
+      "external_source": {
+        "path": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch2-27-1e715fdf-v1\\fresh-evidence\\co-sem-108\\clean",
+        "recovery_summary_sha256": "9dc4f680e7aabec2ce45830afbb178efcae3b781229ee7b9d86a5ecfa830a0d7"
+      }
+    },
+    "seeded": {
+      "profile": "checkout-co-sem-108",
+      "source_path": "extension/artifact_validation/review-evidence/checkout-batch2-track-c-target-mappings/observed-runs-v1/co-sem-108/seeded",
+      "runtime_path": "versioned-observed-runs/checkout-batch2-27-approval-v1/co-sem-108/seeded",
+      "retained_file_count": 8,
+      "retained_size_bytes": 334365,
+      "retained_tree_sha256": "ca6246e2df5a87ae93ca5f34a423dbec5129613109779b16378628b3e9654b75",
+      "external_source": {
+        "path": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch2-27-1e715fdf-v1\\fresh-evidence\\co-sem-108\\seeded",
+        "recovery_summary_sha256": "387eb5ba57238c02e5e949278b134762f52368336805ac18ebd28f88d8e54e01"
+      }
+    }
+  },
+  "scenario": {
+    "routes": [
+      "/checkout/address"
+    ],
+    "canonical_states": [
+      "CO-S003"
+    ],
+    "contract_state_labels": [
+      "address"
+    ],
+    "clean_profile": "checkout-clean-v1",
+    "seeded_profile": "checkout-co-sem-108",
+    "mutation_targets": [
+      "testid:address-form>div[0]>div[7]>label[0]>span[0]>#text[0]"
+    ],
+    "effects": [
+      {
+        "seed_id": "co-sem-108",
+        "subject_id": "checkout.address.deliveryInstructions",
+        "property": "label_text",
+        "value": {
+          "seeded_behavior": "On the Address route, keep the optional Delivery instructions textarea in place with unchanged name, rows, hint relationship, value handling, persistence, validation, and focus order, but change its visible native label text to Street address while the genuine Street address input remains unchanged.",
+          "expected_candidate": {
+            "candidate_type": "form-label-mismatch",
+            "selection_reason": "form_control_with_label_and_context_evidence",
+            "type": "form-label-mismatch",
+            "tag": "textarea",
+            "label": "Street address",
+            "accessible_name": "Street address"
+          },
+          "expected_evidence": {
+            "bucket": "form_controls",
+            "control": {
+              "name": "deliveryInstructions"
+            },
+            "attributes": {
+              "tag": "textarea",
+              "required": false,
+              "accessible_name": "Street address"
+            },
+            "primary_evidence_key": "form_control",
+            "candidate_evidence": {
+              "supporting": {
+                "form_label_context_v1": {
+                  "schema_version": "form_label_context_v1",
+                  "control": {
+                    "tag": "textarea",
+                    "name": "deliveryInstructions",
+                    "required": false
+                  },
+                  "field_purpose_evidence": {
+                    "name": "deliveryInstructions",
+                    "descriptions": [
+                      {
+                        "text": "Optional. Add gate codes, safe-place details, or delivery notes.",
+                        "relationship_type": "describes",
+                        "method": "aria-describedby"
+                      }
+                    ]
+                  },
+                  "labeling": {
+                    "visible_label": "Street address",
+                    "computed_accessible_name": "Street address",
+                    "label_sources": [
+                      {
+                        "relationship_type": "labels",
+                        "method": "for",
+                        "text_segments": [
+                          "Street address"
+                        ]
+                      }
+                    ]
+                  }
+                }
+              }
+            },
+            "context": {
+              "route": "/checkout/address",
+              "document_title": "Shipping address | Brightlane Checkout",
+              "form_context": "Shipping details form.",
+              "purpose_evidence": "The mutated optional textarea keeps name deliveryInstructions and the delivery-notes hint while its native label and computed accessible name say Street address; the separate input with name streetAddress remains the genuine Street address field."
+            }
+          }
+        }
+      }
+    ],
+    "graph_context_needed": "not_required",
+    "graph_transition": null
+  },
+  "technical_evidence_review": {
+    "status": "completed",
+    "verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+    "decision_recommendation": "APPROVABLE_WITH_DOCUMENTED_LIMITATIONS",
+    "critical_findings": 0,
+    "major_findings": 0,
+    "minor_findings": 0,
+    "does_not_constitute_formal_contract_approval": true,
+    "case_specific_rationale": "On the Address route, keep the optional Delivery instructions textarea in place with unchanged name, rows, hint relationship, value handling, persistence, validation, and focus order, but change its visible native label text to Street address while the genuine Street address input remains unchanged."
+  },
+  "formal_semantic_assessment": {
+    "status": "completed-read-only",
+    "decision_recommendation": "APPROVABLE_WITH_DOCUMENTED_LIMITATIONS",
+    "standalone_record": null,
+    "authoritative_approval_created": false,
+    "case_specific_rationale": "On the Address route, keep the optional Delivery instructions textarea in place with unchanged name, rows, hint relationship, value handling, persistence, validation, and focus order, but change its visible native label text to Street address while the genuine Street address input remains unchanged."
+  },
+  "evidence_results": {
+    "retained_candidate_id": "cand_40d10cccf845",
+    "candidate_type": "form-label-mismatch",
+    "candidate_cardinality": 1,
+    "clean_recovery": "0/1",
+    "seeded_recovery": "1/1",
+    "contract_validation": "PASS",
+    "mutation_isolation": "PASS",
+    "target_state_binding": "PASS",
+    "clean_state": "state_0002",
+    "seeded_state": "state_0002",
+    "package_level_control_status": "NOT_CONFIGURED",
+    "configured_controls": [],
+    "seeded_artifact_consulted": true,
+    "clean_first_provenance_claimed": false,
+    "llm_judgment_performed": false,
+    "target_declaration": {
+      "subject": "checkout.address.deliveryInstructions",
+      "property": "label_text",
+      "authorized_dom_path": "testid:address-form>div[0]>div[7]>label[0]>span[0]>#text[0]",
+      "semantic_context": "The authorized text node is the label associated with address-delivery-instructions."
+    }
+  },
+  "limitations": [
+    "Control purpose is supported by its stable delivery-instructions name and description plus the genuine Street address field.",
+    "Seeded evidence was consulted; no clean-first provenance is claimed.",
+    "Package-level independent controls are NOT_CONFIGURED.",
+    "Historical absolute paths are provenance only.",
+    "Complete evidence remains externally retained and digest-bound by the source checkpoint.",
+    "Candidate recovery is deterministic taxonomy-guided evidence matching, not LLM confirmation.",
+    "Formal approvability is not authoritative approval or activation."
+  ],
+  "formal_contract_review": {
+    "status": "pending-separate-authorization-and-decision",
+    "decision": null,
+    "reviewer_identity": null,
+    "signature": null,
+    "review_completed_on": null
+  }
+}

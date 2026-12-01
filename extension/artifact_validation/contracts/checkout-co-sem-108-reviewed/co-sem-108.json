@@ -1,0 +1,129 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "co-sem-108",
+  "application": "checkout-flow",
+  "profile": "checkout-co-sem-108",
+  "effects": [
+    {
+      "seed_id": "co-sem-108",
+      "subject_id": "checkout.address.deliveryInstructions",
+      "property": "label_text",
+      "value": {
+        "seeded_behavior": "On the Address route, keep the optional Delivery instructions textarea in place with unchanged name, rows, hint relationship, value handling, persistence, validation, and focus order, but change its visible native label text to Street address while the genuine Street address input remains unchanged.",
+        "expected_candidate": {
+          "candidate_type": "form-label-mismatch",
+          "selection_reason": "form_control_with_label_and_context_evidence",
+          "type": "form-label-mismatch",
+          "tag": "textarea",
+          "label": "Street address",
+          "accessible_name": "Street address"
+        },
+        "expected_evidence": {
+          "bucket": "form_controls",
+          "control": {
+            "name": "deliveryInstructions"
+          },
+          "attributes": {
+            "tag": "textarea",
+            "required": false,
+            "accessible_name": "Street address"
+          },
+          "primary_evidence_key": "form_control",
+          "candidate_evidence": {
+            "supporting": {
+              "form_label_context_v1": {
+                "schema_version": "form_label_context_v1",
+                "control": {
+                  "tag": "textarea",
+                  "name": "deliveryInstructions",
+                  "required": false
+                },
+                "field_purpose_evidence": {
+                  "name": "deliveryInstructions",
+                  "descriptions": [
+                    {
+                      "text": "Optional. Add gate codes, safe-place details, or delivery notes.",
+                      "relationship_type": "describes",
+                      "method": "aria-describedby"
+                    }
+                  ]
+                },
+                "labeling": {
+                  "visible_label": "Street address",
+                  "computed_accessible_name": "Street address",
+                  "label_sources": [
+                    {
+                      "relationship_type": "labels",
+                      "method": "for",
+                      "text_segments": [
+                        "Street address"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "context": {
+            "route": "/checkout/address",
+            "document_title": "Shipping address | Brightlane Checkout",
+            "form_context": "Shipping details form.",
+            "purpose_evidence": "The mutated optional textarea keeps name deliveryInstructions and the delivery-notes hint while its native label and computed accessible name say Street address; the separate input with name streetAddress remains the genuine Street address field."
+          }
+        }
+      }
+    }
+  ],
+  "mutation_targets": [
+    "testid:address-form>div[0]>div[7]>label[0]>span[0]>#text[0]"
+  ],
+  "states": [
+    {
+      "label": "address",
+      "clean_state": "state_0002",
+      "seeded_state": "state_0002",
+      "expected_route": "/checkout/address",
+      "expected_canonical_state": "CO-S003",
+      "dom_differences": [
+        {
+          "path": "testid:address-form>div[0]>div[7]>label[0]>span[0]>#text[0]",
+          "kind": "text",
+          "field": "value",
+          "clean": "Delivery instructions",
+          "seeded": "Street address"
+        }
+      ],
+      "ax_replacements": [
+        {
+          "clean": "    - text: Delivery instructions\n    - paragraph: Optional. Add gate codes, safe-place details, or delivery notes.\n    - textbox \"Delivery instructions\"",
+          "seeded": "    - text: Street address\n    - paragraph: Optional. Add gate codes, safe-place details, or delivery notes.\n    - textbox \"Street address\""
+        }
+      ]
+    }
+  ],
+  "transition": null,
+  "draft_review": {
+    "status": "review-pending",
+    "preparation_method": "observed-clean-seeded-exact-draft-v1",
+    "derived_from": {
+      "authoritative_profile": "checkout-co-sem-108",
+      "clean_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch2-27-1e715fdf-v1\\fresh-evidence\\co-sem-108\\clean",
+      "seeded_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch2-27-1e715fdf-v1\\fresh-evidence\\co-sem-108\\seeded",
+      "clean_source_state": "state_0002",
+      "seeded_source_state": "state_0002"
+    },
+    "seeded_artifact_consulted": true,
+    "clean_first_provenance_claimed": false,
+    "formal_approval_created": false,
+    "unsupported_effects": [],
+    "unresolved_expectations": [],
+    "manual_decisions": [
+      "The draft binds exact observed DOM and accessibility differences to the authoritative mutation metadata.",
+      "Seeded evidence was consulted during scaled preparation; no clean-first or formal-approval claim is made.",
+      "The authorized text node is the label associated with address-delivery-instructions."
+    ],
+    "preparation_validation": {
+      "status": "PASS"
+    }
+  }
+}

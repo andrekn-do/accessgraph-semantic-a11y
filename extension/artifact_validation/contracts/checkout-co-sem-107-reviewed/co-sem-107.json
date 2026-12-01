@@ -1,0 +1,124 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "co-sem-107",
+  "application": "checkout-flow",
+  "profile": "checkout-co-sem-107",
+  "effects": [
+    {
+      "seed_id": "co-sem-107",
+      "subject_id": "checkout.address.country",
+      "property": "label_text",
+      "value": {
+        "seeded_behavior": "On the Address route, keep the Country/region native select in place with unchanged name, options, selected value, autocomplete, validation, required state, value handling, submission, and Review persistence, but change its visible label text to State while the separate State input remains correctly labelled State.",
+        "expected_candidate": {
+          "candidate_type": "form-label-mismatch",
+          "selection_reason": "form_control_with_label_and_context_evidence",
+          "type": "form-label-mismatch",
+          "tag": "select",
+          "label": "State",
+          "autocomplete": "country-name"
+        },
+        "expected_evidence": {
+          "bucket": "form_controls",
+          "control": {
+            "name": "country"
+          },
+          "attributes": {
+            "tag": "select",
+            "autocomplete": "country-name",
+            "required": true,
+            "has_value": true
+          },
+          "primary_evidence_key": "form_control",
+          "candidate_evidence": {
+            "supporting": {
+              "form_label_context_v1": {
+                "schema_version": "form_label_context_v1",
+                "control": {
+                  "tag": "select",
+                  "name": "country",
+                  "autocomplete": "country-name",
+                  "required": true,
+                  "value_state": "filled"
+                },
+                "field_purpose_evidence": {
+                  "name": "country",
+                  "autocomplete": "country-name"
+                },
+                "labeling": {
+                  "label_sources": [
+                    {
+                      "relationship_type": "labels",
+                      "method": "for",
+                      "text_segments": [
+                        "State"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "context": {
+            "route": "/checkout/address",
+            "document_title": "Shipping address | Brightlane Checkout",
+            "form_context": "Shipping details form.",
+            "purpose_evidence": "The mutated native select keeps name country, autocomplete country-name, a filled country value, and the United States, Canada, and Germany options while its label says State; the separate input with name state and autocomplete address-level1 also remains correctly labelled State."
+          }
+        }
+      }
+    }
+  ],
+  "mutation_targets": [
+    "testid:address-form>div[0]>div[5]>label[0]>span[0]>#text[0]"
+  ],
+  "states": [
+    {
+      "label": "address",
+      "clean_state": "state_0002",
+      "seeded_state": "state_0002",
+      "expected_route": "/checkout/address",
+      "expected_canonical_state": "CO-S003",
+      "dom_differences": [
+        {
+          "path": "testid:address-form>div[0]>div[5]>label[0]>span[0]>#text[0]",
+          "kind": "text",
+          "field": "value",
+          "clean": "Country/region",
+          "seeded": "State"
+        }
+      ],
+      "ax_replacements": [
+        {
+          "clean": "    - text: Country/region Required\n    - combobox \"Country/region Required\":",
+          "seeded": "    - text: State Required\n    - combobox \"State Required\":"
+        }
+      ]
+    }
+  ],
+  "transition": null,
+  "draft_review": {
+    "status": "review-pending",
+    "preparation_method": "observed-clean-seeded-exact-draft-v1",
+    "derived_from": {
+      "authoritative_profile": "checkout-co-sem-107",
+      "clean_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch2-27-1e715fdf-v1\\fresh-evidence\\co-sem-107\\clean",
+      "seeded_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch2-27-1e715fdf-v1\\fresh-evidence\\co-sem-107\\seeded",
+      "clean_source_state": "state_0002",
+      "seeded_source_state": "state_0002"
+    },
+    "seeded_artifact_consulted": true,
+    "clean_first_provenance_claimed": false,
+    "formal_approval_created": false,
+    "unsupported_effects": [],
+    "unresolved_expectations": [],
+    "manual_decisions": [
+      "The draft binds exact observed DOM and accessibility differences to the authoritative mutation metadata.",
+      "Seeded evidence was consulted during scaled preparation; no clean-first or formal-approval claim is made.",
+      "The authorized text node is the label associated with address-country."
+    ],
+    "preparation_validation": {
+      "status": "PASS"
+    }
+  }
+}

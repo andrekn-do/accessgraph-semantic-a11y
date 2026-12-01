@@ -1,0 +1,176 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "co-sem-127",
+  "application": "checkout-flow",
+  "profile": "checkout-co-sem-127",
+  "effects": [
+    {
+      "seed_id": "co-sem-127",
+      "subject_id": "checkout.progress.cart",
+      "property": "aria_current",
+      "value": {
+        "seeded_behavior": "After navigating from Products to Cart, keep the route, title, Cart heading and content, progress labels, visible current-step styling, and progress status text unchanged, but move the single aria-current=\"step\" declaration from Cart to Shipping address.",
+        "expected_candidate": {
+          "candidate_type": "aria-state-mismatch",
+          "selection_reason": "element_with_observable_aria_state_attribute",
+          "type": "aria-state-mismatch",
+          "selector_hint": "[data-testid=\"checkout-progress-address\"]",
+          "declared_state": {
+            "aria_current": "step"
+          },
+          "peer_state": {
+            "selector_hint": "[data-testid=\"checkout-progress-cart\"]",
+            "absent_state_attributes": [
+              "aria_current"
+            ]
+          }
+        },
+        "expected_evidence": {
+          "bucket": "visual_cues",
+          "selector_hint": "[data-testid=\"checkout-progress-address\"]",
+          "attributes": {
+            "tag": "li"
+          },
+          "attribute_contains": {
+            "text": "Shipping address"
+          },
+          "state_attributes": {
+            "aria_current": "step"
+          },
+          "peer_state": {
+            "selector_hint": "[data-testid=\"checkout-progress-cart\"]",
+            "attributes": {
+              "tag": "li"
+            },
+            "attribute_contains": {
+              "text": "Cart"
+            },
+            "absent_state_attributes": [
+              "aria_current"
+            ]
+          },
+          "primary_evidence_key": "aria_state",
+          "context": {
+            "route": "/cart",
+            "document_title": "Cart | Brightlane Checkout",
+            "declared_state": "Shipping address carries aria-current step while the Cart peer has no aria-current declaration.",
+            "actual_state_evidence": "The /cart route, Cart document title, visible Cart h1, cart items, quantity controls, order totals, Cart is-current styling, and Current step status text identify Cart as the actual workflow step.",
+            "unchanged_progress_evidence": "The progress landmark remains Checkout progress and keeps the Cart, Shipping address, Payment, and Review labels in their normal order."
+          }
+        }
+      }
+    },
+    {
+      "seed_id": "co-sem-127",
+      "subject_id": "checkout.progress.address",
+      "property": "aria_current",
+      "value": {
+        "seeded_behavior": "After navigating from Products to Cart, keep the route, title, Cart heading and content, progress labels, visible current-step styling, and progress status text unchanged, but move the single aria-current=\"step\" declaration from Cart to Shipping address.",
+        "expected_candidate": {
+          "candidate_type": "aria-state-mismatch",
+          "selection_reason": "element_with_observable_aria_state_attribute",
+          "type": "aria-state-mismatch",
+          "selector_hint": "[data-testid=\"checkout-progress-address\"]",
+          "declared_state": {
+            "aria_current": "step"
+          },
+          "peer_state": {
+            "selector_hint": "[data-testid=\"checkout-progress-cart\"]",
+            "absent_state_attributes": [
+              "aria_current"
+            ]
+          }
+        },
+        "expected_evidence": {
+          "bucket": "visual_cues",
+          "selector_hint": "[data-testid=\"checkout-progress-address\"]",
+          "attributes": {
+            "tag": "li"
+          },
+          "attribute_contains": {
+            "text": "Shipping address"
+          },
+          "state_attributes": {
+            "aria_current": "step"
+          },
+          "peer_state": {
+            "selector_hint": "[data-testid=\"checkout-progress-cart\"]",
+            "attributes": {
+              "tag": "li"
+            },
+            "attribute_contains": {
+              "text": "Cart"
+            },
+            "absent_state_attributes": [
+              "aria_current"
+            ]
+          },
+          "primary_evidence_key": "aria_state",
+          "context": {
+            "route": "/cart",
+            "document_title": "Cart | Brightlane Checkout",
+            "declared_state": "Shipping address carries aria-current step while the Cart peer has no aria-current declaration.",
+            "actual_state_evidence": "The /cart route, Cart document title, visible Cart h1, cart items, quantity controls, order totals, Cart is-current styling, and Current step status text identify Cart as the actual workflow step.",
+            "unchanged_progress_evidence": "The progress landmark remains Checkout progress and keeps the Cart, Shipping address, Payment, and Review labels in their normal order."
+          }
+        }
+      }
+    }
+  ],
+  "mutation_targets": [
+    "checkout-progress-address",
+    "checkout-progress-cart"
+  ],
+  "states": [
+    {
+      "label": "cart",
+      "clean_state": "state_0001",
+      "seeded_state": "state_0001",
+      "expected_route": "/cart",
+      "expected_canonical_state": "CO-S002",
+      "dom_differences": [
+        {
+          "path": "testid:checkout-progress-address",
+          "kind": "attribute",
+          "field": "aria-current",
+          "clean": null,
+          "seeded": "step"
+        },
+        {
+          "path": "testid:checkout-progress-cart",
+          "kind": "attribute",
+          "field": "aria-current",
+          "clean": "step",
+          "seeded": null
+        }
+      ],
+      "ax_replacements": []
+    }
+  ],
+  "transition": null,
+  "draft_review": {
+    "status": "review-pending",
+    "preparation_method": "coordinated-manual-contract-v1",
+    "derived_from": {
+      "authoritative_profile": "checkout-co-sem-127",
+      "clean_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch2-27-1e715fdf-v1\\fresh-evidence\\co-sem-127\\clean",
+      "seeded_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch2-27-1e715fdf-v1\\fresh-evidence\\co-sem-127\\seeded",
+      "clean_source_state": "state_0001",
+      "seeded_source_state": "state_0001"
+    },
+    "seeded_artifact_consulted": true,
+    "clean_first_provenance_claimed": false,
+    "formal_approval_created": false,
+    "unsupported_effects": [],
+    "unresolved_expectations": [],
+    "manual_decisions": [
+      "The draft binds exact observed DOM and accessibility differences to the authoritative mutation metadata.",
+      "Seeded evidence was consulted during scaled preparation; no clean-first or formal-approval claim is made.",
+      "The scorer match remains the single primary candidate; the coordinated peer is required contract evidence, not a second primary candidate.",
+      "Every observed primary and peer mutation is bound as an exact authorized DOM difference and target."
+    ],
+    "preparation_validation": {
+      "status": "PASS"
+    }
+  }
+}

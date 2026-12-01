@@ -1,0 +1,1348 @@
+{
+  "schema_version": "checkout-batch2-27-approval-preparation-v1",
+  "status": "inactive-pending-authoritative-approval",
+  "description": "Combined approval-layer preparation for 27 independently reviewed and formally assessed Checkout Batch 2 cases.",
+  "repository": {
+    "branch": "feature/checkout-scaled-batch",
+    "commit": "75e767346265c20af6369e7f7f70ecef5bee2565",
+    "tree": "9a707afea3c31714846678713f41c6a693cb5137"
+  },
+  "capture_baseline": {
+    "commit": "658b692329057a7b2b54be76cfcca276a6e3d594",
+    "tree": "b97fe0741cad849159bd80172a7ec9603439adb2"
+  },
+  "source_checkpoints": {
+    "track_a": {
+      "commit": "3447f2b25b4b334f15ac04e17c61b00cbb991a81",
+      "tree": "6b317fe9905f371c0de00d510ddea9ce223e26c2",
+      "index_path": "extension/artifact_validation/review-evidence/checkout-batch2-18-formal-review/checkpoint-index.json",
+      "index_sha256": "8897d3712a85a68550b95129841f6e4d6726f5724121bdca1f10e164efaa7617"
+    },
+    "track_b": {
+      "commit": "3447f2b25b4b334f15ac04e17c61b00cbb991a81",
+      "tree": "6b317fe9905f371c0de00d510ddea9ce223e26c2",
+      "index_path": "extension/artifact_validation/review-evidence/checkout-batch2-manual-contracts/manual-contract-index.json",
+      "index_sha256": "0f250be4d8f5ac0a6b3b4ae967725d934deb5fbf23176bac8eadbad457eab5b6"
+    },
+    "track_c": {
+      "commit": "75e767346265c20af6369e7f7f70ecef5bee2565",
+      "tree": "9a707afea3c31714846678713f41c6a693cb5137",
+      "index_path": "extension/artifact_validation/review-evidence/checkout-batch2-track-c-target-mappings/checkpoint-index.json",
+      "index_sha256": "5854c612d853da28e889eefab676973cd9276dec835739fe2dccd19c003edfc0"
+    }
+  },
+  "case_count": 27,
+  "case_ids": [
+    "co-sem-013",
+    "co-sem-018",
+    "co-sem-054",
+    "co-sem-061",
+    "co-sem-062",
+    "co-sem-063",
+    "co-sem-069",
+    "co-sem-071",
+    "co-sem-073",
+    "co-sem-118",
+    "co-sem-119",
+    "co-sem-015",
+    "co-sem-019",
+    "co-sem-068",
+    "co-sem-070",
+    "co-sem-072",
+    "co-sem-137",
+    "co-sem-138",
+    "co-sem-067",
+    "co-sem-090",
+    "co-sem-127",
+    "co-sem-130",
+    "co-sem-012",
+    "co-sem-014",
+    "co-sem-107",
+    "co-sem-108",
+    "co-sem-109"
+  ],
+  "tracks": {
+    "A": [
+      "co-sem-013",
+      "co-sem-018",
+      "co-sem-054",
+      "co-sem-061",
+      "co-sem-062",
+      "co-sem-063",
+      "co-sem-069",
+      "co-sem-071",
+      "co-sem-073",
+      "co-sem-118",
+      "co-sem-119",
+      "co-sem-015",
+      "co-sem-019",
+      "co-sem-068",
+      "co-sem-070",
+      "co-sem-072",
+      "co-sem-137",
+      "co-sem-138"
+    ],
+    "B": [
+      "co-sem-067",
+      "co-sem-090",
+      "co-sem-127",
+      "co-sem-130"
+    ],
+    "C": [
+      "co-sem-012",
+      "co-sem-014",
+      "co-sem-107",
+      "co-sem-108",
+      "co-sem-109"
+    ]
+  },
+  "assessment_counts": {
+    "APPROVABLE_WITH_DOCUMENTED_LIMITATIONS": 27,
+    "NEEDS_ADDITIONAL_EVIDENCE": 0,
+    "REJECT": 0,
+    "BLOCKED": 0
+  },
+  "approval_counts": {
+    "authoritative_pass": 0,
+    "pending_formal_decision": 27
+  },
+  "active_policy": {
+    "accepted_unique_cases": 179,
+    "PASS": 177,
+    "FAIL": 0,
+    "INSUFFICIENT_EVIDENCE": 2,
+    "checkout_batch2_selected": false
+  },
+  "readme_sha256": "d23a984009a96f4f7f757aa1fafc5965f397089be6029397ac58add30e6beb43",
+  "limitations": [
+    "Seeded evidence was consulted; no clean-first provenance is claimed.",
+    "Package-level independent controls are NOT_CONFIGURED.",
+    "Historical absolute paths are provenance only.",
+    "Complete evidence remains externally retained and digest-bound by the source checkpoint.",
+    "Candidate recovery is deterministic taxonomy-guided evidence matching, not LLM confirmation.",
+    "Formal approvability is not authoritative approval or activation."
+  ],
+  "boundaries": {
+    "authoritative_approval_created": false,
+    "active_policy_changed": false,
+    "evidence_regenerated": false,
+    "existing_track_artifacts_modified": false
+  },
+  "cases": {
+    "co-sem-013": {
+      "track": "A",
+      "taxonomy": "lang-mismatch",
+      "formal_assessment_decision": "APPROVABLE_WITH_DOCUMENTED_LIMITATIONS",
+      "semantic_justification": "After navigating to Cart, keep the Cart UI in English but declare the document language as Danish.",
+      "contract": {
+        "pending_path": "extension/artifact_validation/contracts/checkout-scaled-batch-review-pending/co-sem-013.json",
+        "reviewed_path": "extension/artifact_validation/contracts/checkout-co-sem-013-reviewed/co-sem-013.json",
+        "sha256": "cdc9610d36d6dd685e6b4c26168e77222bb8813c6da2739b9fe584c298294d23"
+      },
+      "proposal": {
+        "path": "extension/artifact_validation/review-evidence/co-sem-013/review-inputs/co-sem-013-formal-review-proposal.json",
+        "sha256": "73d6615db11d7460ba4c0e390316c84a7e746a43201df92069e11803343a77eb"
+      },
+      "cohort": {
+        "path": "extension/artifact_validation/cohorts/checkout-co-sem-013-reviewed-proposal.json",
+        "sha256": "fcc64c09e6bb844e3d8854ebb33b5f5ba3061aadaf670bb28faa7b9e055fb7c4"
+      },
+      "manifest": {
+        "path": "extension/artifact_validation/checkout-co-sem-013-reviewed-proposal-manifest.json",
+        "sha256": "12e9046ffc5920125e571cc45579cedfbf1a5bf6c9c57b908efbc77476ed1cd2"
+      },
+      "mapping": {
+        "path": "extension/artifact_validation/co-sem-013-observed-runs-v1.json",
+        "sha256": "1ac17248a3c520bab5edcbabc174206f8b18f982ea4bf6885bc68405e1fef185"
+      },
+      "candidate_id": "cand_c75fd5a8dc25",
+      "state": {
+        "clean": "state_0001",
+        "seeded": "state_0001"
+      },
+      "evidence": {
+        "clean_tree_sha256": "24a7fa57c1b909754f4780605b7f4881d1032a6c75eea20fc6ad1c0a68862410",
+        "seeded_tree_sha256": "145fffd5ed429adcfa36448ea01db65b6933658770c0994db7a6fa40e376dd91",
+        "clean_recovery": "0/1",
+        "seeded_recovery": "1/1",
+        "mutation_isolation": "PASS",
+        "controls": "NOT_CONFIGURED"
+      },
+      "authoritative_approval_created": false,
+      "active_policy_selected": false
+    },
+    "co-sem-018": {
+      "track": "A",
+      "taxonomy": "language-of-parts-mismatch",
+      "formal_assessment_decision": "APPROVABLE_WITH_DOCUMENTED_LIMITATIONS",
+      "semantic_justification": "After navigating to Cart, keep the Cart page in English with document language en, but declare the Cart instruction paragraph itself as French with lang=fr.",
+      "contract": {
+        "pending_path": "extension/artifact_validation/contracts/checkout-scaled-batch-review-pending/co-sem-018.json",
+        "reviewed_path": "extension/artifact_validation/contracts/checkout-co-sem-018-reviewed/co-sem-018.json",
+        "sha256": "6dff05f71715a82b7301199c69387f4cbdd47d49b24da407151308fa600ea8a9"
+      },
+      "proposal": {
+        "path": "extension/artifact_validation/review-evidence/co-sem-018/review-inputs/co-sem-018-formal-review-proposal.json",
+        "sha256": "8ba5da222ffac119f507785d098fbc6cc2d54c0c1ce7eb8f51820cb9b2ed21a4"
+      },
+      "cohort": {
+        "path": "extension/artifact_validation/cohorts/checkout-co-sem-018-reviewed-proposal.json",
+        "sha256": "ea1c97a49e55fbd215f0ba098af0c05b1d427f3c73668d68b079d2a43fc99a15"
+      },
+      "manifest": {
+        "path": "extension/artifact_validation/checkout-co-sem-018-reviewed-proposal-manifest.json",
+        "sha256": "c899a476286ffa3d55d3a3c92025ab820491697651bde44617b65dcca7155d9d"
+      },
+      "mapping": {
+        "path": "extension/artifact_validation/co-sem-018-observed-runs-v1.json",
+        "sha256": "6d262550f40efadcb99d1ee412794ad36f0730905b64007d1da68ced659c9ed0"
+      },
+      "candidate_id": "cand_dab4337fb892",
+      "state": {
+        "clean": "state_0001",
+        "seeded": "state_0001"
+      },
+      "evidence": {
+        "clean_tree_sha256": "89138cb0f377231b0ccf149fe6e2d30a75034e034b83a5909390efae6e513262",
+        "seeded_tree_sha256": "34157882781310fceebc364ac911bfa79d51bbdcd9a0221901d5e9a45e41aa6f",
+        "clean_recovery": "0/1",
+        "seeded_recovery": "1/1",
+        "mutation_isolation": "PASS",
+        "controls": "NOT_CONFIGURED"
+      },
+      "authoritative_approval_created": false,
+      "active_policy_selected": false
+    },
+    "co-sem-054": {
+      "track": "A",
+      "taxonomy": "landmark-purpose-mismatch",
+      "formal_assessment_decision": "APPROVABLE_WITH_DOCUMENTED_LIMITATIONS",
+      "semantic_justification": "On the Cart route, keep the order-totals aside with aria-label Order totals, unchanged order summary content, preferences, and checkout controls, but expose the landmark with explicit role search.",
+      "contract": {
+        "pending_path": "extension/artifact_validation/contracts/checkout-scaled-batch-review-pending/co-sem-054.json",
+        "reviewed_path": "extension/artifact_validation/contracts/checkout-co-sem-054-reviewed/co-sem-054.json",
+        "sha256": "9ccf73fff263f213313d63478ef69c9bd827f0609e722dc488758aae384c0349"
+      },
+      "proposal": {
+        "path": "extension/artifact_validation/review-evidence/co-sem-054/review-inputs/co-sem-054-formal-review-proposal.json",
+        "sha256": "a5e59c6c0f0a5ce236b8bdf7ec92bcf61d352cb62ec4eb284e06edba3b1f2e36"
+      },
+      "cohort": {
+        "path": "extension/artifact_validation/cohorts/checkout-co-sem-054-reviewed-proposal.json",
+        "sha256": "fe46b676a498866dd44a28059bdfeecf5db27a137660da6113ff693009605c9d"
+      },
+      "manifest": {
+        "path": "extension/artifact_validation/checkout-co-sem-054-reviewed-proposal-manifest.json",
+        "sha256": "6065aecd264a564d152482bf506fec1e4c6af352898ecbe97bb4547315262083"
+      },
+      "mapping": {
+        "path": "extension/artifact_validation/co-sem-054-observed-runs-v1.json",
+        "sha256": "5db532a08661d7eb45c57548c30ff4c96559cd0ddecbe57fbc1b1d7325265e28"
+      },
+      "candidate_id": "cand_5abd2fe14374",
+      "state": {
+        "clean": "state_0001",
+        "seeded": "state_0001"
+      },
+      "evidence": {
+        "clean_tree_sha256": "27134fefe15b4cb19b284c5bf1d8443b8a98931d940f8795554a8a2b5e20878b",
+        "seeded_tree_sha256": "f0edcee0bb496157210be41d15a16ddca89479d8c45f2ad889504e8850c52e72",
+        "clean_recovery": "0/1",
+        "seeded_recovery": "1/1",
+        "mutation_isolation": "PASS",
+        "controls": "NOT_CONFIGURED"
+      },
+      "authoritative_approval_created": false,
+      "active_policy_selected": false
+    },
+    "co-sem-061": {
+      "track": "A",
+      "taxonomy": "autocomplete-purpose-mismatch",
+      "formal_assessment_decision": "APPROVABLE_WITH_DOCUMENTED_LIMITATIONS",
+      "semantic_justification": "On the Address route, keep the Full name control in place with unchanged label, accessible name, id, name, type, validation, value handling, and focus order, but change its autocomplete value from name to organization-title.",
+      "contract": {
+        "pending_path": "extension/artifact_validation/contracts/checkout-scaled-batch-review-pending/co-sem-061.json",
+        "reviewed_path": "extension/artifact_validation/contracts/checkout-co-sem-061-reviewed/co-sem-061.json",
+        "sha256": "6b16f8fcfb63c8920bd815b75ac5272a7c5ca6fb56026788adb84c42c674b4b8"
+      },
+      "proposal": {
+        "path": "extension/artifact_validation/review-evidence/co-sem-061/review-inputs/co-sem-061-formal-review-proposal.json",
+        "sha256": "769265f470cd6e4a241f1e565ea23e09ba23b65465d0dc8195e725875d7766c5"
+      },
+      "cohort": {
+        "path": "extension/artifact_validation/cohorts/checkout-co-sem-061-reviewed-proposal.json",
+        "sha256": "13fcf331482cfdda60636805243d346e7a9af56f3757aa1ea544ffc6ea72625e"
+      },
+      "manifest": {
+        "path": "extension/artifact_validation/checkout-co-sem-061-reviewed-proposal-manifest.json",
+        "sha256": "644dbb65c327ba959da1aec0e6137b891aeb0511c0b01510ee443988c364342f"
+      },
+      "mapping": {
+        "path": "extension/artifact_validation/co-sem-061-observed-runs-v1.json",
+        "sha256": "01e5d1561dcccab9b7ffefa3779d58eca8fbec82749015fd47f0e5cd12e24fb2"
+      },
+      "candidate_id": "cand_32a8f5c9ff8e",
+      "state": {
+        "clean": "state_0002",
+        "seeded": "state_0002"
+      },
+      "evidence": {
+        "clean_tree_sha256": "993311913cace8660651980b8a03cb31d09cf8e221d58041187da16b9131f479",
+        "seeded_tree_sha256": "ec526a1e78264782a9e38f79f161174323788779a0a42cb09c0997491a4e89f7",
+        "clean_recovery": "0/1",
+        "seeded_recovery": "1/1",
+        "mutation_isolation": "PASS",
+        "controls": "NOT_CONFIGURED"
+      },
+      "authoritative_approval_created": false,
+      "active_policy_selected": false
+    },
+    "co-sem-062": {
+      "track": "A",
+      "taxonomy": "autocomplete-purpose-mismatch",
+      "formal_assessment_decision": "APPROVABLE_WITH_DOCUMENTED_LIMITATIONS",
+      "semantic_justification": "On the Address route, keep the Street address control in place with unchanged label, accessible name, id, name, type, validation, value handling, and focus order, but change its autocomplete value from shipping address-line1 to email.",
+      "contract": {
+        "pending_path": "extension/artifact_validation/contracts/checkout-scaled-batch-review-pending/co-sem-062.json",
+        "reviewed_path": "extension/artifact_validation/contracts/checkout-co-sem-062-reviewed/co-sem-062.json",
+        "sha256": "8dbeb35f00c020835c3c953213b5837a39183c36ce682efe5de3b91f02e873ba"
+      },
+      "proposal": {
+        "path": "extension/artifact_validation/review-evidence/co-sem-062/review-inputs/co-sem-062-formal-review-proposal.json",
+        "sha256": "fc2d40bed921f68277ad2c8502d359c962a1d8b2979a855088e9069ca64d9516"
+      },
+      "cohort": {
+        "path": "extension/artifact_validation/cohorts/checkout-co-sem-062-reviewed-proposal.json",
+        "sha256": "6750162b5ee05e42f4efe1d7b3470d5025acf8ecd7239d208c49e2ed38d36830"
+      },
+      "manifest": {
+        "path": "extension/artifact_validation/checkout-co-sem-062-reviewed-proposal-manifest.json",
+        "sha256": "4f9b008e171f79aeebc71752b30431ce21042abb037336e2e1a711b1c536cb2c"
+      },
+      "mapping": {
+        "path": "extension/artifact_validation/co-sem-062-observed-runs-v1.json",
+        "sha256": "88e98d8150668780e5bae435bd5510324324679891b2634ef6303ad66dc66098"
+      },
+      "candidate_id": "cand_d53bccfcf510",
+      "state": {
+        "clean": "state_0002",
+        "seeded": "state_0002"
+      },
+      "evidence": {
+        "clean_tree_sha256": "4d901a2243a6d68b5abf1f9aa66f4d246296a7772e0051ebda6b330b5a65228c",
+        "seeded_tree_sha256": "d9eff5218ba1c0d16662fadbf9d003875b0d242cf84b5dc5d5a181b3e1692d15",
+        "clean_recovery": "0/1",
+        "seeded_recovery": "1/1",
+        "mutation_isolation": "PASS",
+        "controls": "NOT_CONFIGURED"
+      },
+      "authoritative_approval_created": false,
+      "active_policy_selected": false
+    },
+    "co-sem-063": {
+      "track": "A",
+      "taxonomy": "autocomplete-purpose-mismatch",
+      "formal_assessment_decision": "APPROVABLE_WITH_DOCUMENTED_LIMITATIONS",
+      "semantic_justification": "On the Address route, keep the ZIP code control in place with unchanged label, accessible name, id, name, type, validation, value handling, and focus order, but change its autocomplete value from postal-code to address-level2.",
+      "contract": {
+        "pending_path": "extension/artifact_validation/contracts/checkout-scaled-batch-review-pending/co-sem-063.json",
+        "reviewed_path": "extension/artifact_validation/contracts/checkout-co-sem-063-reviewed/co-sem-063.json",
+        "sha256": "cf35eb6ecf628ce17bda3a6f113214327d7b9f3d60a85f64ac173e6ab13a0ba0"
+      },
+      "proposal": {
+        "path": "extension/artifact_validation/review-evidence/co-sem-063/review-inputs/co-sem-063-formal-review-proposal.json",
+        "sha256": "ae31cc4d870c3620bb42d82b2da748286981e1a1ad9b311373ed40b7699d4de7"
+      },
+      "cohort": {
+        "path": "extension/artifact_validation/cohorts/checkout-co-sem-063-reviewed-proposal.json",
+        "sha256": "5b34d06a481b72f6c2ec31ac1b78919d8d220bbce7ccbcaf56d275e9a2a441ea"
+      },
+      "manifest": {
+        "path": "extension/artifact_validation/checkout-co-sem-063-reviewed-proposal-manifest.json",
+        "sha256": "ff1983de9a1fc6e254511a8e8e97ec01db3d17f2494c4e68ad80f5516f8c5714"
+      },
+      "mapping": {
+        "path": "extension/artifact_validation/co-sem-063-observed-runs-v1.json",
+        "sha256": "0aa8a2ad7f994eeaf42ff8354ea855efc33e0d5dd4b19875ce30935c26a07123"
+      },
+      "candidate_id": "cand_66664608e40f",
+      "state": {
+        "clean": "state_0002",
+        "seeded": "state_0002"
+      },
+      "evidence": {
+        "clean_tree_sha256": "0774373daaac4f849b246a8f039f1cbcfaf860c9fe6132640d76b64c6b870da6",
+        "seeded_tree_sha256": "523bb104d3d686758e508ef1f95f4ad6d31d3da27d6c206207016749ac9ff2cd",
+        "clean_recovery": "0/1",
+        "seeded_recovery": "1/1",
+        "mutation_isolation": "PASS",
+        "controls": "NOT_CONFIGURED"
+      },
+      "authoritative_approval_created": false,
+      "active_policy_selected": false
+    },
+    "co-sem-069": {
+      "track": "A",
+      "taxonomy": "aria-state-mismatch",
+      "formal_assessment_decision": "APPROVABLE_WITH_DOCUMENTED_LIMITATIONS",
+      "semantic_justification": "On the Cart route, keep the Delivery estimate disclosure functionally collapsed with its controlled panel hidden, but render aria-expanded=\"true\" on the trigger.",
+      "contract": {
+        "pending_path": "extension/artifact_validation/contracts/checkout-scaled-batch-review-pending/co-sem-069.json",
+        "reviewed_path": "extension/artifact_validation/contracts/checkout-co-sem-069-reviewed/co-sem-069.json",
+        "sha256": "186086d3d8af5efc4479602431be57d388476bf914009af9eb0a840da2acadc9"
+      },
+      "proposal": {
+        "path": "extension/artifact_validation/review-evidence/co-sem-069/review-inputs/co-sem-069-formal-review-proposal.json",
+        "sha256": "a6b2d0b55036cd7a3191caa4b206894e2e7863cbbe4acbe0f8781fa262dd9e77"
+      },
+      "cohort": {
+        "path": "extension/artifact_validation/cohorts/checkout-co-sem-069-reviewed-proposal.json",
+        "sha256": "6a7252945c914e0a9eb9d20518752a6bc5c9c36732b51ddeec6f115f23dae445"
+      },
+      "manifest": {
+        "path": "extension/artifact_validation/checkout-co-sem-069-reviewed-proposal-manifest.json",
+        "sha256": "979bde022b258631f40792a4ea14797fe898eb8c18be1ca34198e3ecf731a805"
+      },
+      "mapping": {
+        "path": "extension/artifact_validation/co-sem-069-observed-runs-v1.json",
+        "sha256": "967440623d1d546a8e8014e4eed72be195e6d0a08958d7fc2faaef338216186f"
+      },
+      "candidate_id": "cand_bf9b30cab113",
+      "state": {
+        "clean": "state_0001",
+        "seeded": "state_0001"
+      },
+      "evidence": {
+        "clean_tree_sha256": "f2f06ed502e87e0a98f04a7d4f5f9c2b0a89c1e98bd45e56072b8557ff5beec1",
+        "seeded_tree_sha256": "d6794a4b124e8374c7eb86784dd79e0e310394cd672831ff6d564c54283b9bf4",
+        "clean_recovery": "0/1",
+        "seeded_recovery": "1/1",
+        "mutation_isolation": "PASS",
+        "controls": "NOT_CONFIGURED"
+      },
+      "authoritative_approval_created": false,
+      "active_policy_selected": false
+    },
+    "co-sem-071": {
+      "track": "A",
+      "taxonomy": "aria-state-mismatch",
+      "formal_assessment_decision": "APPROVABLE_WITH_DOCUMENTED_LIMITATIONS",
+      "semantic_justification": "On the Cart route, keep Gift receipt functionally off with its normal off styling and no enabled helper text, but render aria-checked=\"true\" on the switch.",
+      "contract": {
+        "pending_path": "extension/artifact_validation/contracts/checkout-scaled-batch-review-pending/co-sem-071.json",
+        "reviewed_path": "extension/artifact_validation/contracts/checkout-co-sem-071-reviewed/co-sem-071.json",
+        "sha256": "b00bff99435a45b580d88379a61e4d8adee52c5ac102692f85494015ad97c4e8"
+      },
+      "proposal": {
+        "path": "extension/artifact_validation/review-evidence/co-sem-071/review-inputs/co-sem-071-formal-review-proposal.json",
+        "sha256": "e1cf60af586c5cb8b1b9e808dafb2f5e2c9f454688d5e0c8581d0388fc74554b"
+      },
+      "cohort": {
+        "path": "extension/artifact_validation/cohorts/checkout-co-sem-071-reviewed-proposal.json",
+        "sha256": "2f1bf44f8fbda9fbea417004bd528a5e221702ba60e46820a6ca3308dba2eb80"
+      },
+      "manifest": {
+        "path": "extension/artifact_validation/checkout-co-sem-071-reviewed-proposal-manifest.json",
+        "sha256": "5a9ac260c9db2a73197594d62a07da593be2d91a68534c4ca91af3499bea75b9"
+      },
+      "mapping": {
+        "path": "extension/artifact_validation/co-sem-071-observed-runs-v1.json",
+        "sha256": "7fb3bfb124c4570c2fc8db3b9cc176c4ab4e9acde83070cb681ded6b0d5bdf51"
+      },
+      "candidate_id": "cand_f5b79ef82b7e",
+      "state": {
+        "clean": "state_0001",
+        "seeded": "state_0001"
+      },
+      "evidence": {
+        "clean_tree_sha256": "1c27408575b7fea6dfe576291a2e52bd8b11edfe88508a8a873240ef78ddf7be",
+        "seeded_tree_sha256": "58f2b8f6578286fdae7f9bf86576be1a16a7ef7b0fb9b6ba2866cd349d919374",
+        "clean_recovery": "0/1",
+        "seeded_recovery": "1/1",
+        "mutation_isolation": "PASS",
+        "controls": "NOT_CONFIGURED"
+      },
+      "authoritative_approval_created": false,
+      "active_policy_selected": false
+    },
+    "co-sem-073": {
+      "track": "A",
+      "taxonomy": "aria-state-mismatch",
+      "formal_assessment_decision": "APPROVABLE_WITH_DOCUMENTED_LIMITATIONS",
+      "semantic_justification": "On the Cart route, keep Save cart functionally unsaved with its normal inactive styling and no saved helper text, but render aria-pressed=\"true\" on the toggle button.",
+      "contract": {
+        "pending_path": "extension/artifact_validation/contracts/checkout-scaled-batch-review-pending/co-sem-073.json",
+        "reviewed_path": "extension/artifact_validation/contracts/checkout-co-sem-073-reviewed/co-sem-073.json",
+        "sha256": "9aa1adc26880bbfb99ed16c6d5df82720db2a5465f84013df48b612f68f81cc4"
+      },
+      "proposal": {
+        "path": "extension/artifact_validation/review-evidence/co-sem-073/review-inputs/co-sem-073-formal-review-proposal.json",
+        "sha256": "a38813fd368c29be2ca13468c9fd0d6d4bfe469294fb18f498d8213cde82d4b6"
+      },
+      "cohort": {
+        "path": "extension/artifact_validation/cohorts/checkout-co-sem-073-reviewed-proposal.json",
+        "sha256": "771482ec72b3f4836f9432926fb70f2d93648b55050b8c6e9ea6410661869933"
+      },
+      "manifest": {
+        "path": "extension/artifact_validation/checkout-co-sem-073-reviewed-proposal-manifest.json",
+        "sha256": "92c5177791ed52fd7a2e36b930bd1ec3b8172aaedb8a86096aa72123e3182518"
+      },
+      "mapping": {
+        "path": "extension/artifact_validation/co-sem-073-observed-runs-v1.json",
+        "sha256": "63682ff06da01220840c95b6991707b4bd7971502617110a575a42e9cbd4eb05"
+      },
+      "candidate_id": "cand_df11997f7d89",
+      "state": {
+        "clean": "state_0001",
+        "seeded": "state_0001"
+      },
+      "evidence": {
+        "clean_tree_sha256": "98fb7bd7f61b9d584a1faaa4e08b4fc64f13128b0868bf51d7b212593088ad8e",
+        "seeded_tree_sha256": "b173cbd3b0b9bcbedd83ed1f05b4b238e83eb742282275842a687b1af913c03d",
+        "clean_recovery": "0/1",
+        "seeded_recovery": "1/1",
+        "mutation_isolation": "PASS",
+        "controls": "NOT_CONFIGURED"
+      },
+      "authoritative_approval_created": false,
+      "active_policy_selected": false
+    },
+    "co-sem-118": {
+      "track": "A",
+      "taxonomy": "landmark-purpose-mismatch",
+      "formal_assessment_decision": "APPROVABLE_WITH_DOCUMENTED_LIMITATIONS",
+      "semantic_justification": "After normal Products to Cart to Shipping address navigation, keep the Address order-totals aside as a complementary landmark containing the unchanged Cart summary, item count, subtotal, shipping, and order total, but change its aria-label and computed accessible name from Order totals to Shipping details. Keep the separate Shipping details region, address form, and page structure unchanged.",
+      "contract": {
+        "pending_path": "extension/artifact_validation/contracts/checkout-scaled-batch-review-pending/co-sem-118.json",
+        "reviewed_path": "extension/artifact_validation/contracts/checkout-co-sem-118-reviewed/co-sem-118.json",
+        "sha256": "5abcd4ba63e0516a91c949340ec0aef2fbcbd759026a427f6012a7dfa464f935"
+      },
+      "proposal": {
+        "path": "extension/artifact_validation/review-evidence/co-sem-118/review-inputs/co-sem-118-formal-review-proposal.json",
+        "sha256": "ace09364874926c82c8ad0e3b58ded5568f237463f4f53ca454b54db445d8326"
+      },
+      "cohort": {
+        "path": "extension/artifact_validation/cohorts/checkout-co-sem-118-reviewed-proposal.json",
+        "sha256": "3231e1ff2cbe40c3e31b454fe850bd976b3017052a8dc48553eee42be71e8c58"
+      },
+      "manifest": {
+        "path": "extension/artifact_validation/checkout-co-sem-118-reviewed-proposal-manifest.json",
+        "sha256": "3771b9540c0b52943622ccc0a3ec7761c1b06a92e9571827e0b6b0a48d269e42"
+      },
+      "mapping": {
+        "path": "extension/artifact_validation/co-sem-118-observed-runs-v1.json",
+        "sha256": "f1bb255acf2a4c302e598df017b2275b15ee0ac7ae5d3350072e042aa81f94c3"
+      },
+      "candidate_id": "cand_f4a5a8c5f21a",
+      "state": {
+        "clean": "state_0002",
+        "seeded": "state_0002"
+      },
+      "evidence": {
+        "clean_tree_sha256": "ecb1e7829f78ece1f2642aa8d57625fe2752887ade28408fc68670ed16bb1095",
+        "seeded_tree_sha256": "1317bb207ed3fd0271defa08530bd67109f5b9862379a1ca6142517b14326f94",
+        "clean_recovery": "0/1",
+        "seeded_recovery": "1/1",
+        "mutation_isolation": "PASS",
+        "controls": "NOT_CONFIGURED"
+      },
+      "authoritative_approval_created": false,
+      "active_policy_selected": false
+    },
+    "co-sem-119": {
+      "track": "A",
+      "taxonomy": "page-title-not-descriptive",
+      "formal_assessment_decision": "APPROVABLE_WITH_DOCUMENTED_LIMITATIONS",
+      "semantic_justification": "Keep Cart correct before navigation. After activating Continue to address, keep the Address route, h1, checkout progress, shipping form fields, validation, focus behavior, and Continue to payment action unchanged, but retain the previous Cart | Brightlane Checkout document title.",
+      "contract": {
+        "pending_path": "extension/artifact_validation/contracts/checkout-scaled-batch-review-pending/co-sem-119.json",
+        "reviewed_path": "extension/artifact_validation/contracts/checkout-co-sem-119-reviewed/co-sem-119.json",
+        "sha256": "85f2f6f5239315131d37c0e76d95a582480a3060a32473248c71579f0cfece38"
+      },
+      "proposal": {
+        "path": "extension/artifact_validation/review-evidence/co-sem-119/review-inputs/co-sem-119-formal-review-proposal.json",
+        "sha256": "6bfb6a62ae0f7d2f4f9841039864644ea0e9282d3b0ad2bf7a64b0145f1b9607"
+      },
+      "cohort": {
+        "path": "extension/artifact_validation/cohorts/checkout-co-sem-119-reviewed-proposal.json",
+        "sha256": "058cb43cd8f32fbbee6e0f07a11faaf23c9e7e83670de10a4dc6b77e590419aa"
+      },
+      "manifest": {
+        "path": "extension/artifact_validation/checkout-co-sem-119-reviewed-proposal-manifest.json",
+        "sha256": "d3dc43ffeaf9a75036cbc100a0e77bd2dfb070b328d48f9a46709517e57cd38d"
+      },
+      "mapping": {
+        "path": "extension/artifact_validation/co-sem-119-observed-runs-v1.json",
+        "sha256": "18d0fb6017db68e9249fe45443bacb1beaefbe162404b11f4c423c28488455f7"
+      },
+      "candidate_id": "cand_7eac3fcb8eda",
+      "state": {
+        "clean": "state_0002",
+        "seeded": "state_0002"
+      },
+      "evidence": {
+        "clean_tree_sha256": "24c7a14448c1950d2cd72ebbab77e49dec434abf9a652859e41279092720bbec",
+        "seeded_tree_sha256": "f855942c9bea4e721f0cc904a97d3405501c78fc2803c7212657a2a77a7d6de0",
+        "clean_recovery": "0/1",
+        "seeded_recovery": "1/1",
+        "mutation_isolation": "PASS",
+        "controls": "NOT_CONFIGURED"
+      },
+      "authoritative_approval_created": false,
+      "active_policy_selected": false
+    },
+    "co-sem-015": {
+      "track": "A",
+      "taxonomy": "lang-mismatch",
+      "formal_assessment_decision": "APPROVABLE_WITH_DOCUMENTED_LIMITATIONS",
+      "semantic_justification": "Start on the normal English Products page, choose Spanish with the normal language control, keep the Spanish Products UI, and leave the document language as English instead of updating it to Spanish.",
+      "contract": {
+        "pending_path": "extension/artifact_validation/contracts/checkout-scaled-batch-review-pending/co-sem-015.json",
+        "reviewed_path": "extension/artifact_validation/contracts/checkout-co-sem-015-reviewed/co-sem-015.json",
+        "sha256": "dc23161240dd3cf520bc1ac9c18d068de1fd8da36c4a674ddeeafb8066a74422"
+      },
+      "proposal": {
+        "path": "extension/artifact_validation/review-evidence/co-sem-015/review-inputs/co-sem-015-formal-review-proposal.json",
+        "sha256": "dfef6246db4951663032051d0effe89674973af9fcbc379dd6eafea66dd48b8c"
+      },
+      "cohort": {
+        "path": "extension/artifact_validation/cohorts/checkout-co-sem-015-reviewed-proposal.json",
+        "sha256": "f1da2bb92b840a3cbafd7aa2b67d0a855dbd14072ef634bf63ee26dd3154c9ce"
+      },
+      "manifest": {
+        "path": "extension/artifact_validation/checkout-co-sem-015-reviewed-proposal-manifest.json",
+        "sha256": "5d9d40579fabc4c54d6d639385224ac881321fe62b65dd02316d65ce0e6d3f5a"
+      },
+      "mapping": {
+        "path": "extension/artifact_validation/co-sem-015-observed-runs-v1.json",
+        "sha256": "b9c55c3dda21831ea6d20a304b4ca949e72091e99f7820f3cdc08aab5b528d09"
+      },
+      "candidate_id": "cand_c75fd5a8dc25",
+      "state": {
+        "clean": "state_0001",
+        "seeded": "state_0001"
+      },
+      "evidence": {
+        "clean_tree_sha256": "0af13f9d126ba781f0bd7eb1e5cc0dcb8dd07026b7f7693e723300dc049f6ffd",
+        "seeded_tree_sha256": "cf12b24ea2c0ac4dbca31d71593457fe38e3a672a379eb2ac933c47ffaeee380",
+        "clean_recovery": "0/1",
+        "seeded_recovery": "1/1",
+        "mutation_isolation": "PASS",
+        "controls": "NOT_CONFIGURED"
+      },
+      "authoritative_approval_created": false,
+      "active_policy_selected": false
+    },
+    "co-sem-019": {
+      "track": "A",
+      "taxonomy": "language-of-parts-mismatch",
+      "formal_assessment_decision": "APPROVABLE_WITH_DOCUMENTED_LIMITATIONS",
+      "semantic_justification": "After choosing Spanish on Products, keep the normal Spanish Products content and document language es, but leave the Products explanatory paragraph declared as English with lang=en.",
+      "contract": {
+        "pending_path": "extension/artifact_validation/contracts/checkout-scaled-batch-review-pending/co-sem-019.json",
+        "reviewed_path": "extension/artifact_validation/contracts/checkout-co-sem-019-reviewed/co-sem-019.json",
+        "sha256": "4ee1983daa0509bedfc9479a9f31d2011ad5ae8c02adc5485b03bcb7e84b0583"
+      },
+      "proposal": {
+        "path": "extension/artifact_validation/review-evidence/co-sem-019/review-inputs/co-sem-019-formal-review-proposal.json",
+        "sha256": "8e066055744fda706a1940726d399e5b8862d21a550d5c74c159e29a31c4e8f1"
+      },
+      "cohort": {
+        "path": "extension/artifact_validation/cohorts/checkout-co-sem-019-reviewed-proposal.json",
+        "sha256": "c0ffae8d7c4e9aedc945facad957c6980f7af6adf5c5c1acf1eab3406179513c"
+      },
+      "manifest": {
+        "path": "extension/artifact_validation/checkout-co-sem-019-reviewed-proposal-manifest.json",
+        "sha256": "7e315179425dcfd18ff6e9eb44ed59befcebe8494f29b74dc2feaf9811158459"
+      },
+      "mapping": {
+        "path": "extension/artifact_validation/co-sem-019-observed-runs-v1.json",
+        "sha256": "615f0500bac48acbeec4abb9a2ddcf5cf04019c78cdd2d63a7a6f3ca849a0fc1"
+      },
+      "candidate_id": "cand_f40eca834acb",
+      "state": {
+        "clean": "state_0001",
+        "seeded": "state_0001"
+      },
+      "evidence": {
+        "clean_tree_sha256": "0af13f9d126ba781f0bd7eb1e5cc0dcb8dd07026b7f7693e723300dc049f6ffd",
+        "seeded_tree_sha256": "66b366cecb634849fb29992571bdd43da27282012b7ef79578c17a6d48ddd0de",
+        "clean_recovery": "0/1",
+        "seeded_recovery": "1/1",
+        "mutation_isolation": "PASS",
+        "controls": "NOT_CONFIGURED"
+      },
+      "authoritative_approval_created": false,
+      "active_policy_selected": false
+    },
+    "co-sem-068": {
+      "track": "A",
+      "taxonomy": "aria-state-mismatch",
+      "formal_assessment_decision": "APPROVABLE_WITH_DOCUMENTED_LIMITATIONS",
+      "semantic_justification": "After activating Delivery estimate on the Cart route, keep the disclosure functionally expanded with its controlled panel visible, but render aria-expanded=\"false\" on the trigger.",
+      "contract": {
+        "pending_path": "extension/artifact_validation/contracts/checkout-scaled-batch-review-pending/co-sem-068.json",
+        "reviewed_path": "extension/artifact_validation/contracts/checkout-co-sem-068-reviewed/co-sem-068.json",
+        "sha256": "d264c7710d85ac793af1a74094588d4c3241715517b6da42995349d145ccd27e"
+      },
+      "proposal": {
+        "path": "extension/artifact_validation/review-evidence/co-sem-068/review-inputs/co-sem-068-formal-review-proposal.json",
+        "sha256": "dfdac8d7f0e2731053ccdfe45d590f51c0f955e22ec4df9f46b82bc422cb3f52"
+      },
+      "cohort": {
+        "path": "extension/artifact_validation/cohorts/checkout-co-sem-068-reviewed-proposal.json",
+        "sha256": "b43e8fda78695c3d095f95c24deff3df3455d678905098318bcb796bf72c952a"
+      },
+      "manifest": {
+        "path": "extension/artifact_validation/checkout-co-sem-068-reviewed-proposal-manifest.json",
+        "sha256": "8f41c83cbfe7d516181d998bf2d1a261efc1b61320de565849f98614bcd2ce70"
+      },
+      "mapping": {
+        "path": "extension/artifact_validation/co-sem-068-observed-runs-v1.json",
+        "sha256": "8c8e2081695584e6596dda0cb8e2a4e177c51ca021bb721955f62e21e7e6563f"
+      },
+      "candidate_id": "cand_748a49dba049",
+      "state": {
+        "clean": "state_0002",
+        "seeded": "state_0002"
+      },
+      "evidence": {
+        "clean_tree_sha256": "568def72e8448aa3f3a3c35f0c07b6e3591eb5f984fbd1fb9ebb60bc3bfcb61d",
+        "seeded_tree_sha256": "025d446d12a6b638197c304e69f071f9fa249dfae3c6588eb249beebdaf69ddd",
+        "clean_recovery": "0/1",
+        "seeded_recovery": "1/1",
+        "mutation_isolation": "PASS",
+        "controls": "NOT_CONFIGURED"
+      },
+      "authoritative_approval_created": false,
+      "active_policy_selected": false
+    },
+    "co-sem-070": {
+      "track": "A",
+      "taxonomy": "aria-state-mismatch",
+      "formal_assessment_decision": "APPROVABLE_WITH_DOCUMENTED_LIMITATIONS",
+      "semantic_justification": "After activating Gift receipt on the Cart route, keep the switch functionally enabled with is-on styling and its enabled helper text, but render aria-checked=\"false\" on the switch.",
+      "contract": {
+        "pending_path": "extension/artifact_validation/contracts/checkout-scaled-batch-review-pending/co-sem-070.json",
+        "reviewed_path": "extension/artifact_validation/contracts/checkout-co-sem-070-reviewed/co-sem-070.json",
+        "sha256": "10225c6d366d5921fb6f0b0cc96b33977d571a4e0c4ce50d29d8dc0e87125e1c"
+      },
+      "proposal": {
+        "path": "extension/artifact_validation/review-evidence/co-sem-070/review-inputs/co-sem-070-formal-review-proposal.json",
+        "sha256": "f8de9813c6ecb1e9753d449d9b06003f07d52b79cd8dfcb2dea1817101cb23b4"
+      },
+      "cohort": {
+        "path": "extension/artifact_validation/cohorts/checkout-co-sem-070-reviewed-proposal.json",
+        "sha256": "4277c6640d23687cf1a1100d43a1fc843376426c986e37a7e8faff98ff840806"
+      },
+      "manifest": {
+        "path": "extension/artifact_validation/checkout-co-sem-070-reviewed-proposal-manifest.json",
+        "sha256": "13faef8d6f17698dc51e11cc098280d752bfad5a4200f9dac6cdd483a092c513"
+      },
+      "mapping": {
+        "path": "extension/artifact_validation/co-sem-070-observed-runs-v1.json",
+        "sha256": "7b54df7c3373134571652abd02de1b28ac5fd054f48367fdf9415a273638d806"
+      },
+      "candidate_id": "cand_21733b48d7b7",
+      "state": {
+        "clean": "state_0002",
+        "seeded": "state_0002"
+      },
+      "evidence": {
+        "clean_tree_sha256": "6cd7fe88d2cb03343bf43c06dfbefd7a2044ad8d7811f8bde0e0184b3acdbde0",
+        "seeded_tree_sha256": "b8bda292d3a3efbaf94f899cf4f779d580e50d871a4a3ba6ad2ef6e321d469af",
+        "clean_recovery": "0/1",
+        "seeded_recovery": "1/1",
+        "mutation_isolation": "PASS",
+        "controls": "NOT_CONFIGURED"
+      },
+      "authoritative_approval_created": false,
+      "active_policy_selected": false
+    },
+    "co-sem-072": {
+      "track": "A",
+      "taxonomy": "aria-state-mismatch",
+      "formal_assessment_decision": "APPROVABLE_WITH_DOCUMENTED_LIMITATIONS",
+      "semantic_justification": "After activating Save cart on the Cart route, keep the cart functionally saved with is-saved styling and the saved helper text, but render aria-pressed=\"false\" on the toggle button.",
+      "contract": {
+        "pending_path": "extension/artifact_validation/contracts/checkout-scaled-batch-review-pending/co-sem-072.json",
+        "reviewed_path": "extension/artifact_validation/contracts/checkout-co-sem-072-reviewed/co-sem-072.json",
+        "sha256": "b09524713a679813918fcc0f556875932bac75fe102190aafacf7c50e48546a0"
+      },
+      "proposal": {
+        "path": "extension/artifact_validation/review-evidence/co-sem-072/review-inputs/co-sem-072-formal-review-proposal.json",
+        "sha256": "3f774915171b10578807f29c4d447e78f52ec975af7dcf906cd101398b8d4f13"
+      },
+      "cohort": {
+        "path": "extension/artifact_validation/cohorts/checkout-co-sem-072-reviewed-proposal.json",
+        "sha256": "80926cee659f57d31de50fca020de39fbdf267faf62deb20a029302266c3a138"
+      },
+      "manifest": {
+        "path": "extension/artifact_validation/checkout-co-sem-072-reviewed-proposal-manifest.json",
+        "sha256": "be0af84f3c1f982892809594021183cea5b7122febbad6c38f8946768dd1f29e"
+      },
+      "mapping": {
+        "path": "extension/artifact_validation/co-sem-072-observed-runs-v1.json",
+        "sha256": "66996bb7c58cf122cb7d4a41b52ce67cb42ddd5a81c95bab3b06bcb5b259f4b3"
+      },
+      "candidate_id": "cand_2ebccfa9fe19",
+      "state": {
+        "clean": "state_0002",
+        "seeded": "state_0002"
+      },
+      "evidence": {
+        "clean_tree_sha256": "83f3443fe09d2fec0232b009f9d478e92acab940c4df0c0b0656b8da21f62c83",
+        "seeded_tree_sha256": "c75c8f318557d8cb4ed40a7affc9b96811901b7b1dc0ca7bac3f688afd6c9ec9",
+        "clean_recovery": "0/1",
+        "seeded_recovery": "1/1",
+        "mutation_isolation": "PASS",
+        "controls": "NOT_CONFIGURED"
+      },
+      "authoritative_approval_created": false,
+      "active_policy_selected": false
+    },
+    "co-sem-137": {
+      "track": "A",
+      "taxonomy": "lang-mismatch",
+      "formal_assessment_decision": "APPROVABLE_WITH_DOCUMENTED_LIMITATIONS",
+      "semantic_justification": "Start with the correct English Products state and lang=en, switch normally to Spanish with lang=es, then switch visibly back to English while retaining the previous Spanish document language declaration lang=es.",
+      "contract": {
+        "pending_path": "extension/artifact_validation/contracts/checkout-scaled-batch-review-pending/co-sem-137.json",
+        "reviewed_path": "extension/artifact_validation/contracts/checkout-co-sem-137-reviewed/co-sem-137.json",
+        "sha256": "42f9f7ea544816d84ac9ecd1e219a59e6cec298000b4ac962245ddf4ac3bd845"
+      },
+      "proposal": {
+        "path": "extension/artifact_validation/review-evidence/co-sem-137/review-inputs/co-sem-137-formal-review-proposal.json",
+        "sha256": "09e202be88bf9be187c7f0ad4c84daa9bb5826308f33209c9b817bce6106ba72"
+      },
+      "cohort": {
+        "path": "extension/artifact_validation/cohorts/checkout-co-sem-137-reviewed-proposal.json",
+        "sha256": "60e665d4c66e3f7e8e55f4760db1e711190e45e75be1540ecdd08727a809d232"
+      },
+      "manifest": {
+        "path": "extension/artifact_validation/checkout-co-sem-137-reviewed-proposal-manifest.json",
+        "sha256": "ce9b179cff399b9447f7ec6c239cecf29984d3ecd07529870fa6968f1c4082d0"
+      },
+      "mapping": {
+        "path": "extension/artifact_validation/co-sem-137-observed-runs-v1.json",
+        "sha256": "4a49905909ca8c10ac6d3b0bbd4c5850feb4361e4c1156e28de0c481bfeb4feb"
+      },
+      "candidate_id": "cand_ddc499a30348",
+      "state": {
+        "clean": "state_0002",
+        "seeded": "state_0002"
+      },
+      "evidence": {
+        "clean_tree_sha256": "34e16db703e4e7d088062fbdac16eee9453c4ce287bade06253387ba7a390e7a",
+        "seeded_tree_sha256": "3d19ccd3a538ac87fd6db3da20f0d90a0f123977e2e242fe5cc05b4b0d90183a",
+        "clean_recovery": "0/1",
+        "seeded_recovery": "1/1",
+        "mutation_isolation": "PASS",
+        "controls": "NOT_CONFIGURED"
+      },
+      "authoritative_approval_created": false,
+      "active_policy_selected": false
+    },
+    "co-sem-138": {
+      "track": "A",
+      "taxonomy": "language-of-parts-mismatch",
+      "formal_assessment_decision": "APPROVABLE_WITH_DOCUMENTED_LIMITATIONS",
+      "semantic_justification": "After choosing Spanish and opening Shipping information on Cart, keep the Spanish root, dialog title, body copy, and modal behavior, but declare the dialog body itself as English with lang=en.",
+      "contract": {
+        "pending_path": "extension/artifact_validation/contracts/checkout-scaled-batch-review-pending/co-sem-138.json",
+        "reviewed_path": "extension/artifact_validation/contracts/checkout-co-sem-138-reviewed/co-sem-138.json",
+        "sha256": "277a7a7cee44b143dab50e37a976b37a1e24234c167310709d32be28699dc732"
+      },
+      "proposal": {
+        "path": "extension/artifact_validation/review-evidence/co-sem-138/review-inputs/co-sem-138-formal-review-proposal.json",
+        "sha256": "da2f1001aaa99221bc2889a43ca61b602484f9a0669d9e6f232912164af99ba6"
+      },
+      "cohort": {
+        "path": "extension/artifact_validation/cohorts/checkout-co-sem-138-reviewed-proposal.json",
+        "sha256": "4bad17d713805773280185bd0986a4f6d35075c3d47129e1b284f76cda5c8b95"
+      },
+      "manifest": {
+        "path": "extension/artifact_validation/checkout-co-sem-138-reviewed-proposal-manifest.json",
+        "sha256": "adbcc9f55f11520e20090ad673954026587a09eaca0f6843b182f833d2336e23"
+      },
+      "mapping": {
+        "path": "extension/artifact_validation/co-sem-138-observed-runs-v1.json",
+        "sha256": "279351c77c87b679e4b3a599d1cce4b7ceece3e5eb4189f9a4d97283576d7ff6"
+      },
+      "candidate_id": "cand_6d669ea04f69",
+      "state": {
+        "clean": "state_0003",
+        "seeded": "state_0003"
+      },
+      "evidence": {
+        "clean_tree_sha256": "22da706fdfcf01b5b08e221e353316929f114ffb6e1630c7f5f15ceca6a37f7a",
+        "seeded_tree_sha256": "b2e3513328e281f136b9248312051b3d4016378efe215034f20ae86274e5458a",
+        "clean_recovery": "0/1",
+        "seeded_recovery": "1/1",
+        "mutation_isolation": "PASS",
+        "controls": "NOT_CONFIGURED"
+      },
+      "authoritative_approval_created": false,
+      "active_policy_selected": false
+    },
+    "co-sem-067": {
+      "track": "B",
+      "taxonomy": "aria-state-mismatch",
+      "formal_assessment_decision": "APPROVABLE_WITH_DOCUMENTED_LIMITATIONS",
+      "semantic_justification": "After activating Office supplies, keep Office supplies functionally selected with selected styling, roving tabindex 0, and its controlled panel visible, but leave aria-selected=\"true\" on Desk accessories and aria-selected=\"false\" on Office supplies.",
+      "contract": {
+        "pending_path": "extension/artifact_validation/contracts/checkout-batch2-manual-review-pending/co-sem-067.json",
+        "reviewed_path": "extension/artifact_validation/contracts/checkout-co-sem-067-reviewed/co-sem-067.json",
+        "sha256": "5e0961e6d3abade08dc2dab5c9b06d15e6d987529408e27828cc4ba9266f5710"
+      },
+      "proposal": {
+        "path": "extension/artifact_validation/review-evidence/co-sem-067/review-inputs/co-sem-067-formal-review-proposal.json",
+        "sha256": "12967a9949d86736dcf14fb734710c456547f45a1b506bfa14df90e65b2f43bd"
+      },
+      "cohort": {
+        "path": "extension/artifact_validation/cohorts/checkout-co-sem-067-reviewed-proposal.json",
+        "sha256": "94699003f309a5775d1f8aacecfad7ca00cf93f6bf09f67b0923b4b1f436183f"
+      },
+      "manifest": {
+        "path": "extension/artifact_validation/checkout-co-sem-067-reviewed-proposal-manifest.json",
+        "sha256": "71d203aab32b7e2b98d411fb921fbb913058688f0563fe05895e810739124065"
+      },
+      "mapping": {
+        "path": "extension/artifact_validation/co-sem-067-observed-runs-v1.json",
+        "sha256": "b506f8e30f65c34735bc0a4c82593e33f9b6d090e7697d1ff437b0b3c362a2c3"
+      },
+      "candidate_id": "cand_f97b323cd00c",
+      "required_peer": {
+        "selector_hint": "button#desk-accessories-tab",
+        "declared_state": {
+          "aria_selected": "true"
+        }
+      },
+      "target_declaration": null,
+      "state": {
+        "clean": "state_0001",
+        "seeded": "state_0001",
+        "route": "/products",
+        "canonical_state": "CO-S012"
+      },
+      "evidence": {
+        "clean_tree_sha256": "a8b8a1c4e6d214f1c1a8d6c7cf24c0f6a73401b94ec44e321352e49afa872709",
+        "seeded_tree_sha256": "9cc6d4af6cda24b324c4acb9fa2e5e24b5020041a40f2b908223e7b4a11cf431",
+        "clean_recovery": "0/1",
+        "seeded_recovery": "1/1",
+        "mutation_isolation": "PASS",
+        "controls": "NOT_CONFIGURED"
+      },
+      "authoritative_approval_created": false,
+      "active_policy_selected": false
+    },
+    "co-sem-090": {
+      "track": "B",
+      "taxonomy": "aria-state-mismatch",
+      "formal_assessment_decision": "APPROVABLE_WITH_DOCUMENTED_LIMITATIONS",
+      "semantic_justification": "After navigating from Products to Cart, keep the route, visible Cart heading, nav link text, hrefs, DOM order, and active styling unchanged, but leave aria-current=\"page\" on the Products nav link and omit aria-current from the Cart nav link.",
+      "contract": {
+        "pending_path": "extension/artifact_validation/contracts/checkout-batch2-manual-review-pending/co-sem-090.json",
+        "reviewed_path": "extension/artifact_validation/contracts/checkout-co-sem-090-reviewed/co-sem-090.json",
+        "sha256": "1d64dba8a4999d469e6ff1c154303e1a1bd5298a84e8385ccc6914763b19eddf"
+      },
+      "proposal": {
+        "path": "extension/artifact_validation/review-evidence/co-sem-090/review-inputs/co-sem-090-formal-review-proposal.json",
+        "sha256": "2b09ec814818ccd7dbcf2e912a1dd9f9c982283cdbdcb370cb43125f4b0501ad"
+      },
+      "cohort": {
+        "path": "extension/artifact_validation/cohorts/checkout-co-sem-090-reviewed-proposal.json",
+        "sha256": "af6c3e8e8a607ae90efd93e38ae7948bac05fbc404af76be67e21752f88cfbf2"
+      },
+      "manifest": {
+        "path": "extension/artifact_validation/checkout-co-sem-090-reviewed-proposal-manifest.json",
+        "sha256": "274c2426a4edcc54b2e517f1e07bde74fed47976158b5fb4027d9ef90ff45511"
+      },
+      "mapping": {
+        "path": "extension/artifact_validation/co-sem-090-observed-runs-v1.json",
+        "sha256": "51ab8155de8174e2cd8f8b1c3486287d0221181dd02828909d3ad85b53fe385a"
+      },
+      "candidate_id": "cand_5eb12f09d6b3",
+      "required_peer": {
+        "selector_hint": "[data-testid=\"nav-cart\"]",
+        "absent_state_attributes": [
+          "aria_current"
+        ]
+      },
+      "target_declaration": null,
+      "state": {
+        "clean": "state_0001",
+        "seeded": "state_0001",
+        "route": "/cart",
+        "canonical_state": "CO-S002"
+      },
+      "evidence": {
+        "clean_tree_sha256": "8a83a72caf0b3472a1780d29c00adbdfb309f0bcc666a96556782d2e0ac89fc0",
+        "seeded_tree_sha256": "001da3778898c37fe080972497c2ad75274284a5dbe46a8b983a04d37604b125",
+        "clean_recovery": "0/1",
+        "seeded_recovery": "1/1",
+        "mutation_isolation": "PASS",
+        "controls": "NOT_CONFIGURED"
+      },
+      "authoritative_approval_created": false,
+      "active_policy_selected": false
+    },
+    "co-sem-127": {
+      "track": "B",
+      "taxonomy": "aria-state-mismatch",
+      "formal_assessment_decision": "APPROVABLE_WITH_DOCUMENTED_LIMITATIONS",
+      "semantic_justification": "After navigating from Products to Cart, keep the route, title, Cart heading and content, progress labels, visible current-step styling, and progress status text unchanged, but move the single aria-current=\"step\" declaration from Cart to Shipping address.",
+      "contract": {
+        "pending_path": "extension/artifact_validation/contracts/checkout-batch2-manual-review-pending/co-sem-127.json",
+        "reviewed_path": "extension/artifact_validation/contracts/checkout-co-sem-127-reviewed/co-sem-127.json",
+        "sha256": "d1256270be303927351139acc17c112bac9842c2eea45006c9faa806dba89bbb"
+      },
+      "proposal": {
+        "path": "extension/artifact_validation/review-evidence/co-sem-127/review-inputs/co-sem-127-formal-review-proposal.json",
+        "sha256": "25e18dfc5d242b58ca904800462ee7637b8d91bef4bc75d352cbab5969c37908"
+      },
+      "cohort": {
+        "path": "extension/artifact_validation/cohorts/checkout-co-sem-127-reviewed-proposal.json",
+        "sha256": "0bb65b731adba43b979f71fa9f64cf9d55b54be73032ffef37fe5261ed8e7a1d"
+      },
+      "manifest": {
+        "path": "extension/artifact_validation/checkout-co-sem-127-reviewed-proposal-manifest.json",
+        "sha256": "1fa9a3a171d563d8e1be1526bbed821c34d62d2673a5351a70172dd5e345a5fe"
+      },
+      "mapping": {
+        "path": "extension/artifact_validation/co-sem-127-observed-runs-v1.json",
+        "sha256": "23de2334fad7b566cd2e1406a4ddbe75ea4929a157e39bb96bd97dfaf53948f7"
+      },
+      "candidate_id": "cand_70561b44e725",
+      "required_peer": {
+        "selector_hint": "[data-testid=\"checkout-progress-cart\"]",
+        "absent_state_attributes": [
+          "aria_current"
+        ]
+      },
+      "target_declaration": null,
+      "state": {
+        "clean": "state_0001",
+        "seeded": "state_0001",
+        "route": "/cart",
+        "canonical_state": "CO-S002"
+      },
+      "evidence": {
+        "clean_tree_sha256": "50d649d802536266bfba7a453e309d5692d462278d7aa79543bce2563c72071a",
+        "seeded_tree_sha256": "095e2113070e34efd7f0ad7a756115f6de64ed0d3409fe55139e9d193b5779d3",
+        "clean_recovery": "0/1",
+        "seeded_recovery": "1/1",
+        "mutation_isolation": "PASS",
+        "controls": "NOT_CONFIGURED"
+      },
+      "authoritative_approval_created": false,
+      "active_policy_selected": false
+    },
+    "co-sem-130": {
+      "track": "B",
+      "taxonomy": "aria-state-mismatch",
+      "formal_assessment_decision": "APPROVABLE_WITH_DOCUMENTED_LIMITATIONS",
+      "semantic_justification": "Begin on the correct English Products state, activate Spanish through the normal language control, and keep the resulting Spanish content, root lang=es, selected-language styling, route, and behavior correct, but retain the previous pressed-state mapping with English aria-pressed=\"true\" and Spanish aria-pressed=\"false\".",
+      "contract": {
+        "pending_path": "extension/artifact_validation/contracts/checkout-batch2-manual-review-pending/co-sem-130.json",
+        "reviewed_path": "extension/artifact_validation/contracts/checkout-co-sem-130-reviewed/co-sem-130.json",
+        "sha256": "1a381d1e0943f0f6bc4ea50008d78cef5af0755f631502b85051745bab1c0502"
+      },
+      "proposal": {
+        "path": "extension/artifact_validation/review-evidence/co-sem-130/review-inputs/co-sem-130-formal-review-proposal.json",
+        "sha256": "0346e9cc1678fdf668162db1ecd241e5405363b1668519cc966c7807ec0b351b"
+      },
+      "cohort": {
+        "path": "extension/artifact_validation/cohorts/checkout-co-sem-130-reviewed-proposal.json",
+        "sha256": "9a15ad38cb7b50bc4d4a18db87ac93beeb72c3b33bc28f319e7569e8ada9577e"
+      },
+      "manifest": {
+        "path": "extension/artifact_validation/checkout-co-sem-130-reviewed-proposal-manifest.json",
+        "sha256": "b2102c672d950335adc8762f8a9eac07f4d250c6dc555f2c799c1e0603fa881c"
+      },
+      "mapping": {
+        "path": "extension/artifact_validation/co-sem-130-observed-runs-v1.json",
+        "sha256": "9c7bc52dbc0579dbfd19e296b7da6450489e75fedb1a5f87ee30765be5ebf8b2"
+      },
+      "candidate_id": "cand_575cff792d92",
+      "required_peer": {
+        "selector_hint": "button#products-language-es",
+        "declared_state": {
+          "aria_pressed": "false"
+        }
+      },
+      "target_declaration": null,
+      "state": {
+        "clean": "state_0001",
+        "seeded": "state_0001",
+        "route": "/products",
+        "canonical_state": "CO-S007"
+      },
+      "evidence": {
+        "clean_tree_sha256": "0af13f9d126ba781f0bd7eb1e5cc0dcb8dd07026b7f7693e723300dc049f6ffd",
+        "seeded_tree_sha256": "d6f4c6cc489b930eb26bc54264538164adb17e904660807722a18200bf360b0d",
+        "clean_recovery": "0/1",
+        "seeded_recovery": "1/1",
+        "mutation_isolation": "PASS",
+        "controls": "NOT_CONFIGURED"
+      },
+      "authoritative_approval_created": false,
+      "active_policy_selected": false
+    },
+    "co-sem-012": {
+      "track": "C",
+      "taxonomy": "lang-mismatch",
+      "formal_assessment_decision": "APPROVABLE_WITH_DOCUMENTED_LIMITATIONS",
+      "semantic_justification": "Start on the normal English Products page, choose Spanish with the normal language control, render the Products page in Spanish, and keep the document language as English.",
+      "contract": {
+        "pending_path": "extension/artifact_validation/contracts/checkout-batch2-track-c-review-pending/co-sem-012.json",
+        "reviewed_path": "extension/artifact_validation/contracts/checkout-co-sem-012-reviewed/co-sem-012.json",
+        "sha256": "1068ffda421f0f9f05cfa91ef867898f4fa9f094da2f27bfa8872b4c4ccfefe3"
+      },
+      "proposal": {
+        "path": "extension/artifact_validation/review-evidence/co-sem-012/review-inputs/co-sem-012-formal-review-proposal.json",
+        "sha256": "a3a76f75a531f5e43ec1145db66143c89ba29542609101cded1d45a19fecbc5b"
+      },
+      "cohort": {
+        "path": "extension/artifact_validation/cohorts/checkout-co-sem-012-reviewed-proposal.json",
+        "sha256": "00b915e2066548be314e0ac9c4f5fc2ae549fbfe266f453e857ca2fbd341ba2e"
+      },
+      "manifest": {
+        "path": "extension/artifact_validation/checkout-co-sem-012-reviewed-proposal-manifest.json",
+        "sha256": "07eac03593ca72d91d010b7a6d708685db049704e681792ba78727b222a53f92"
+      },
+      "mapping": {
+        "path": "extension/artifact_validation/co-sem-012-observed-runs-v1.json",
+        "sha256": "2715f20afdc11b4cc61d5571a237941ecaa53783e29036a4dddc1d2fef5d4576"
+      },
+      "candidate_id": "cand_c75fd5a8dc25",
+      "required_peer": null,
+      "target_declaration": {
+        "subject": "checkout.page.root",
+        "property": "lang",
+        "authorized_dom_path": "document>html[0]",
+        "semantic_context": "The Spanish product-list state is semantic context; only html@lang is authorized."
+      },
+      "state": {
+        "clean": "state_0001",
+        "seeded": "state_0001",
+        "route": "/products",
+        "canonical_state": "CO-S007"
+      },
+      "evidence": {
+        "clean_tree_sha256": "0af13f9d126ba781f0bd7eb1e5cc0dcb8dd07026b7f7693e723300dc049f6ffd",
+        "seeded_tree_sha256": "37a2ff33a548ef8d48e80f827828db38c47185743e32b64fc392b1fca7c2c987",
+        "clean_recovery": "0/1",
+        "seeded_recovery": "1/1",
+        "mutation_isolation": "PASS",
+        "controls": "NOT_CONFIGURED"
+      },
+      "authoritative_approval_created": false,
+      "active_policy_selected": false
+    },
+    "co-sem-014": {
+      "track": "C",
+      "taxonomy": "lang-mismatch",
+      "formal_assessment_decision": "APPROVABLE_WITH_DOCUMENTED_LIMITATIONS",
+      "semantic_justification": "Choose Spanish with the normal language control, navigate to Cart, render the Cart page in Spanish, and keep the document language as English.",
+      "contract": {
+        "pending_path": "extension/artifact_validation/contracts/checkout-batch2-track-c-review-pending/co-sem-014.json",
+        "reviewed_path": "extension/artifact_validation/contracts/checkout-co-sem-014-reviewed/co-sem-014.json",
+        "sha256": "9402c787d1cf406554ff0f582e92a1a77345b76527cbd274b1038e22f7f9268e"
+      },
+      "proposal": {
+        "path": "extension/artifact_validation/review-evidence/co-sem-014/review-inputs/co-sem-014-formal-review-proposal.json",
+        "sha256": "fa81c79ee2e1c57ddd6f6345be47b390ef37aa5e785c9a94df5c29c3e8a87f6f"
+      },
+      "cohort": {
+        "path": "extension/artifact_validation/cohorts/checkout-co-sem-014-reviewed-proposal.json",
+        "sha256": "8d09d78a461566bb97a77eaf1278339051ba842a3046054583f7c1a85cc4e130"
+      },
+      "manifest": {
+        "path": "extension/artifact_validation/checkout-co-sem-014-reviewed-proposal-manifest.json",
+        "sha256": "33d16135f6c5b3c6d9ed310a30330688af850b451683f68bef82627d0217234a"
+      },
+      "mapping": {
+        "path": "extension/artifact_validation/co-sem-014-observed-runs-v1.json",
+        "sha256": "53c2ececb3b1284f5cc3d65b524efdb3b541d65f5151746f268a2c89ec6b5565"
+      },
+      "candidate_id": "cand_ddc499a30348",
+      "required_peer": null,
+      "target_declaration": {
+        "subject": "checkout.page.root",
+        "property": "lang",
+        "authorized_dom_path": "document>html[0]",
+        "semantic_context": "The Spanish cart-list state is semantic context; only html@lang is authorized."
+      },
+      "state": {
+        "clean": "state_0002",
+        "seeded": "state_0002",
+        "route": "/cart",
+        "canonical_state": "CO-S002"
+      },
+      "evidence": {
+        "clean_tree_sha256": "d9bbc03d5d74040c6773c83eeab80286cbf5456e0144399ddbb70ee4812cd47c",
+        "seeded_tree_sha256": "b840e3a008693506398983db85dbf6b4b17e97b81d1fce3e3275398d68ad8d53",
+        "clean_recovery": "0/1",
+        "seeded_recovery": "1/1",
+        "mutation_isolation": "PASS",
+        "controls": "NOT_CONFIGURED"
+      },
+      "authoritative_approval_created": false,
+      "active_policy_selected": false
+    },
+    "co-sem-107": {
+      "track": "C",
+      "taxonomy": "form-label-mismatch",
+      "formal_assessment_decision": "APPROVABLE_WITH_DOCUMENTED_LIMITATIONS",
+      "semantic_justification": "On the Address route, keep the Country/region native select in place with unchanged name, options, selected value, autocomplete, validation, required state, value handling, submission, and Review persistence, but change its visible label text to State while the separate State input remains correctly labelled State.",
+      "contract": {
+        "pending_path": "extension/artifact_validation/contracts/checkout-batch2-track-c-review-pending/co-sem-107.json",
+        "reviewed_path": "extension/artifact_validation/contracts/checkout-co-sem-107-reviewed/co-sem-107.json",
+        "sha256": "e27ac705672dee1522e46db3b5185a886e73df6259f6e02d4012f30279373d7a"
+      },
+      "proposal": {
+        "path": "extension/artifact_validation/review-evidence/co-sem-107/review-inputs/co-sem-107-formal-review-proposal.json",
+        "sha256": "dd273983d2a5f56f6cf031c98e6928458f65fdd636f1b580f8b988b72eaed2d4"
+      },
+      "cohort": {
+        "path": "extension/artifact_validation/cohorts/checkout-co-sem-107-reviewed-proposal.json",
+        "sha256": "05c6507538f1b9fc56abc3775e710cd9b1677b5f68128c22927769b39761681c"
+      },
+      "manifest": {
+        "path": "extension/artifact_validation/checkout-co-sem-107-reviewed-proposal-manifest.json",
+        "sha256": "bb1bc7540e9aad642470010e99c3df7ea0d3aae410143783b44b624f87fff33d"
+      },
+      "mapping": {
+        "path": "extension/artifact_validation/co-sem-107-observed-runs-v1.json",
+        "sha256": "efe3bd4cb2f0f7d898b54e1c9a719725145b00901836c5a908ccc05080685519"
+      },
+      "candidate_id": "cand_7f9e76a93a98",
+      "required_peer": null,
+      "target_declaration": {
+        "subject": "checkout.address.country",
+        "property": "label_text",
+        "authorized_dom_path": "testid:address-form>div[0]>div[5]>label[0]>span[0]>#text[0]",
+        "semantic_context": "The authorized text node is the label associated with address-country."
+      },
+      "state": {
+        "clean": "state_0002",
+        "seeded": "state_0002",
+        "route": "/checkout/address",
+        "canonical_state": "CO-S003"
+      },
+      "evidence": {
+        "clean_tree_sha256": "e6d67246266e3de0f9772e94fbaf9a4ae489998999e6fce01f08303b24386945",
+        "seeded_tree_sha256": "b60609969150211da245c19c3596e567db34ab56b8b2f3c2db151deb4861ae1a",
+        "clean_recovery": "0/1",
+        "seeded_recovery": "1/1",
+        "mutation_isolation": "PASS",
+        "controls": "NOT_CONFIGURED"
+      },
+      "authoritative_approval_created": false,
+      "active_policy_selected": false
+    },
+    "co-sem-108": {
+      "track": "C",
+      "taxonomy": "form-label-mismatch",
+      "formal_assessment_decision": "APPROVABLE_WITH_DOCUMENTED_LIMITATIONS",
+      "semantic_justification": "On the Address route, keep the optional Delivery instructions textarea in place with unchanged name, rows, hint relationship, value handling, persistence, validation, and focus order, but change its visible native label text to Street address while the genuine Street address input remains unchanged.",
+      "contract": {
+        "pending_path": "extension/artifact_validation/contracts/checkout-batch2-track-c-review-pending/co-sem-108.json",
+        "reviewed_path": "extension/artifact_validation/contracts/checkout-co-sem-108-reviewed/co-sem-108.json",
+        "sha256": "a99317bd5ddef015c36593ada80f6c0ee8de912843da994fc007596519b308fe"
+      },
+      "proposal": {
+        "path": "extension/artifact_validation/review-evidence/co-sem-108/review-inputs/co-sem-108-formal-review-proposal.json",
+        "sha256": "111e92c6eb16cd3d8b96eef0d2cc2fbf5c1006de8597dd23310b213651ab22ce"
+      },
+      "cohort": {
+        "path": "extension/artifact_validation/cohorts/checkout-co-sem-108-reviewed-proposal.json",
+        "sha256": "fc442810172717f9f8418a927477b87d91b71a68d4f48ba8573c65d1c67596eb"
+      },
+      "manifest": {
+        "path": "extension/artifact_validation/checkout-co-sem-108-reviewed-proposal-manifest.json",
+        "sha256": "aaffe15422684aa9bd895247c9ea6d5fdbcf7ad549a8eb28032e1767415ebd85"
+      },
+      "mapping": {
+        "path": "extension/artifact_validation/co-sem-108-observed-runs-v1.json",
+        "sha256": "55896872bcea2bc542f2b6f2e682f83ba0571b42e9fd1bd3f2aea528db159be8"
+      },
+      "candidate_id": "cand_40d10cccf845",
+      "required_peer": null,
+      "target_declaration": {
+        "subject": "checkout.address.deliveryInstructions",
+        "property": "label_text",
+        "authorized_dom_path": "testid:address-form>div[0]>div[7]>label[0]>span[0]>#text[0]",
+        "semantic_context": "The authorized text node is the label associated with address-delivery-instructions."
+      },
+      "state": {
+        "clean": "state_0002",
+        "seeded": "state_0002",
+        "route": "/checkout/address",
+        "canonical_state": "CO-S003"
+      },
+      "evidence": {
+        "clean_tree_sha256": "d6f0beacc989c40e229e7faabf560fff5eed1f782a5e633483d815b46d5fb6c3",
+        "seeded_tree_sha256": "ca6246e2df5a87ae93ca5f34a423dbec5129613109779b16378628b3e9654b75",
+        "clean_recovery": "0/1",
+        "seeded_recovery": "1/1",
+        "mutation_isolation": "PASS",
+        "controls": "NOT_CONFIGURED"
+      },
+      "authoritative_approval_created": false,
+      "active_policy_selected": false
+    },
+    "co-sem-109": {
+      "track": "C",
+      "taxonomy": "form-label-mismatch",
+      "formal_assessment_decision": "APPROVABLE_WITH_DOCUMENTED_LIMITATIONS",
+      "semantic_justification": "On the Address route, keep the City control in place with unchanged id, name, type, autocomplete, validation, value handling, required state, and focus order, but change its visible label text to State while the separate State control remains correctly labelled State.",
+      "contract": {
+        "pending_path": "extension/artifact_validation/contracts/checkout-batch2-track-c-review-pending/co-sem-109.json",
+        "reviewed_path": "extension/artifact_validation/contracts/checkout-co-sem-109-reviewed/co-sem-109.json",
+        "sha256": "e008eabeb44902a9c4cb3dfb79ac16583d33bca46e27b78fb5b3871529ec2ca6"
+      },
+      "proposal": {
+        "path": "extension/artifact_validation/review-evidence/co-sem-109/review-inputs/co-sem-109-formal-review-proposal.json",
+        "sha256": "19f37f1c54c54664f8f1ef4afcb37e79e506699c94cdd07a4213ae3fa321c4e5"
+      },
+      "cohort": {
+        "path": "extension/artifact_validation/cohorts/checkout-co-sem-109-reviewed-proposal.json",
+        "sha256": "92c27511316ca2261bc0c1fd092396ee19ad3bb03337f07d72e791147bee80ca"
+      },
+      "manifest": {
+        "path": "extension/artifact_validation/checkout-co-sem-109-reviewed-proposal-manifest.json",
+        "sha256": "c4d89e57f0dc975c212367812a307c0102261f2b17c2a0bbbfcc010169ead84f"
+      },
+      "mapping": {
+        "path": "extension/artifact_validation/co-sem-109-observed-runs-v1.json",
+        "sha256": "2e9974f0663f04a0a66932d443e5910907dc22ba7f5c833fb925883b0b1b2d39"
+      },
+      "candidate_id": "cand_5c89039fac29",
+      "required_peer": null,
+      "target_declaration": {
+        "subject": "checkout.address.city",
+        "property": "label_text",
+        "authorized_dom_path": "testid:address-form>div[0]>div[3]>label[0]>span[0]>#text[0]",
+        "semantic_context": "The authorized text node is the label associated with address-city."
+      },
+      "state": {
+        "clean": "state_0002",
+        "seeded": "state_0002",
+        "route": "/checkout/address",
+        "canonical_state": "CO-S003"
+      },
+      "evidence": {
+        "clean_tree_sha256": "4eb8b61166df83ddd3f7223ccbfb6a8c56342c77db828a7ba9c10d4522c6b3a7",
+        "seeded_tree_sha256": "26330bea8248fbd93cdbfe110400dfb66d84643dc4e8a927feb1a0d5225cce4d",
+        "clean_recovery": "0/1",
+        "seeded_recovery": "1/1",
+        "mutation_isolation": "PASS",
+        "controls": "NOT_CONFIGURED"
+      },
+      "authoritative_approval_created": false,
+      "active_policy_selected": false
+    }
+  }
+}
