@@ -1,0 +1,131 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "co-sem-135",
+  "application": "checkout-flow",
+  "profile": "checkout-co-sem-135",
+  "effects": [
+    {
+      "seed_id": "co-sem-135",
+      "subject_id": "checkout.address.email",
+      "property": "error_message_text",
+      "value": {
+        "seeded_behavior": "On the Shipping address route, submitting the Email control empty first produces the correct Email is required. message. After replacing the empty value with malformed non-empty text, keep the same Email control, label, accessible name, id, name, type, autocomplete, required state, aria-invalid state, aria-describedby relationship, route, focus behavior, validation rules, and all other fields unchanged, but retain Email is required. even though the active native validity failure is now email format mismatch rather than value missing.",
+        "expected_candidate": {
+          "candidate_type": "error-message-mismatch",
+          "selection_reason": "invalid_form_control_with_associated_message_evidence",
+          "type": "error-message-mismatch",
+          "selector_hint": "[data-testid=\"address-email\"]",
+          "label": "Email",
+          "error_text": "Email is required."
+        },
+        "expected_evidence": {
+          "bucket": "form_controls",
+          "selector_hint": "[data-testid=\"address-email\"]",
+          "all_of": [
+            {
+              "selector_hint": "[data-testid=\"address-email\"]",
+              "control": {
+                "id": "address-email",
+                "name": "email"
+              },
+              "attributes": {
+                "type": "email",
+                "autocomplete": "email",
+                "required": true,
+                "aria_invalid": "true",
+                "aria_describedby": "address-email-error",
+                "invalid": true,
+                "has_value": true,
+                "native_validity": {
+                  "valid": false,
+                  "value_missing": false,
+                  "type_mismatch": true,
+                  "pattern_mismatch": true,
+                  "too_long": false,
+                  "too_short": false,
+                  "range_underflow": false,
+                  "range_overflow": false,
+                  "step_mismatch": false,
+                  "bad_input": false,
+                  "custom_error": false
+                }
+              },
+              "attribute_contains": {
+                "label": "Email"
+              },
+              "bucket": "form_controls",
+              "primary_evidence_key": "form_control"
+            },
+            {
+              "bucket": "referenced_elements",
+              "attributes": {
+                "text": "Email is required."
+              },
+              "primary_evidence_key": "error_message"
+            }
+          ],
+          "context": {
+            "route": "/checkout/address",
+            "document_title": "Shipping address | Brightlane Checkout",
+            "form_context": "Shipping details form after an initially empty Email submission and a subsequent malformed non-empty Email entry.",
+            "purpose_evidence": "Email keeps id address-email, name email, type email, autocomplete email, required state, aria-invalid true, and aria-describedby address-email-error. The final control is filled with value_missing false and type_mismatch plus pattern_mismatch true, while its associated error text remains Email is required."
+          }
+        }
+      }
+    }
+  ],
+  "mutation_targets": [
+    "id:address-email-error>#text[0]"
+  ],
+  "states": [
+    {
+      "label": "address_email_format_error",
+      "clean_state": "state_0004",
+      "seeded_state": "state_0004",
+      "expected_route": "/checkout/address",
+      "expected_canonical_state": "CO-S021",
+      "dom_differences": [
+        {
+          "path": "id:address-email-error>#text[0]",
+          "kind": "text",
+          "field": "value",
+          "clean": "Enter a valid email address.",
+          "seeded": "Email is required."
+        }
+      ],
+      "ax_replacements": [
+        {
+          "clean": "    - paragraph: Enter a valid email address.",
+          "seeded": "    - paragraph: Email is required."
+        }
+      ]
+    }
+  ],
+  "transition": null,
+  "draft_review": {
+    "status": "review-pending",
+    "preparation_method": "observed-clean-seeded-exact-draft-v1",
+    "derived_from": {
+      "authoritative_profile": "checkout-co-sem-135",
+      "clean_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch3-targeted-clean-709383be-v1\\physical-clean-captures\\checkout-clean-co-sem-135-v1",
+      "seeded_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch3-seeded-27-709383be-v1\\physical-seeded-captures\\checkout-co-sem-135-seeded-v1",
+      "clean_source_state": "state_0004",
+      "seeded_source_state": "state_0004"
+    },
+    "seeded_artifact_consulted": true,
+    "clean_first_provenance_claimed": false,
+    "formal_approval_created": false,
+    "unsupported_effects": [],
+    "unresolved_expectations": [],
+    "manual_decisions": [
+      "The draft binds exact observed DOM and accessibility differences to the authoritative mutation metadata.",
+      "Seeded evidence was consulted during scaled preparation; no clean-first or formal-approval claim is made."
+    ],
+    "preparation_validation": {
+      "status": "PASS",
+      "source": "track-c-targeted-correction-verification-v1",
+      "dom_isolation": "PASS",
+      "ax_isolation": "PASS"
+    }
+  }
+}

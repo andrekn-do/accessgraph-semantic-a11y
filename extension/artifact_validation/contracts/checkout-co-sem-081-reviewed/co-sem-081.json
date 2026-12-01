@@ -1,0 +1,115 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "co-sem-081",
+  "application": "checkout-flow",
+  "profile": "checkout-co-sem-081",
+  "effects": [
+    {
+      "seed_id": "co-sem-081",
+      "subject_id": "checkout.payment.expiry",
+      "property": "error_message_text",
+      "value": {
+        "seeded_behavior": "After progressing to the Payment route, keep the Expiry control empty and invalid with unchanged label, accessible name, id, name, type, autocomplete, input mode, required state, aria-invalid, aria-describedby relationship, focus behavior, validation rule, and route behavior, but change only its associated error message text from Expiry is required. to Cardholder name is required.",
+        "expected_candidate": {
+          "candidate_type": "error-message-mismatch",
+          "selection_reason": "invalid_form_control_with_associated_message_evidence",
+          "type": "error-message-mismatch",
+          "selector_hint": "[data-testid=\"payment-expiry\"]",
+          "label": "Expiry",
+          "error_text": "Cardholder name is required."
+        },
+        "expected_evidence": {
+          "bucket": "form_controls",
+          "selector_hint": "[data-testid=\"payment-expiry\"]",
+          "all_of": [
+            {
+              "selector_hint": "[data-testid=\"payment-expiry\"]",
+              "control": {
+                "id": "payment-expiry",
+                "name": "expiry"
+              },
+              "attributes": {
+                "type": "text",
+                "autocomplete": "cc-exp",
+                "aria_invalid": "true",
+                "aria_describedby": "payment-expiry-error"
+              },
+              "attribute_contains": {
+                "label": "Expiry"
+              },
+              "bucket": "form_controls",
+              "primary_evidence_key": "form_control"
+            },
+            {
+              "bucket": "referenced_elements",
+              "attributes": {
+                "text": "Cardholder name is required."
+              },
+              "primary_evidence_key": "error_message"
+            }
+          ],
+          "context": {
+            "route": "/checkout/payment",
+            "document_title": "Payment | Brightlane Checkout",
+            "form_context": "Payment method form after submitting with Expiry empty and all other required Payment fields filled.",
+            "purpose_evidence": "Expiry keeps id payment-expiry, name expiry, type text, autocomplete cc-exp, numeric input mode, required state, aria-invalid true, and aria-describedby payment-expiry-error while its associated error text says Cardholder name is required."
+          }
+        }
+      }
+    }
+  ],
+  "mutation_targets": [
+    "id:payment-expiry-error>#text[0]"
+  ],
+  "states": [
+    {
+      "label": "payment_expiry_error",
+      "clean_state": "state_0004",
+      "seeded_state": "state_0004",
+      "expected_route": "/checkout/payment",
+      "expected_canonical_state": "CO-S011",
+      "dom_differences": [
+        {
+          "path": "id:payment-expiry-error>#text[0]",
+          "kind": "text",
+          "field": "value",
+          "clean": "Expiry is required.",
+          "seeded": "Cardholder name is required."
+        }
+      ],
+      "ax_replacements": [
+        {
+          "clean": "      - paragraph: Expiry is required.",
+          "seeded": "      - paragraph: Cardholder name is required."
+        }
+      ]
+    }
+  ],
+  "transition": null,
+  "draft_review": {
+    "status": "review-pending",
+    "preparation_method": "observed-clean-seeded-exact-draft-v1",
+    "derived_from": {
+      "authoritative_profile": "checkout-co-sem-081",
+      "clean_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch3-targeted-clean-709383be-v1\\physical-clean-captures\\checkout-clean-co-sem-081-v1",
+      "seeded_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch3-seeded-27-709383be-v1\\physical-seeded-captures\\checkout-co-sem-081-seeded-v1",
+      "clean_source_state": "state_0004",
+      "seeded_source_state": "state_0004"
+    },
+    "seeded_artifact_consulted": true,
+    "clean_first_provenance_claimed": false,
+    "formal_approval_created": false,
+    "unsupported_effects": [],
+    "unresolved_expectations": [],
+    "manual_decisions": [
+      "The draft binds exact observed DOM and accessibility differences to the authoritative mutation metadata.",
+      "Seeded evidence was consulted during scaled preparation; no clean-first or formal-approval claim is made."
+    ],
+    "preparation_validation": {
+      "status": "PASS",
+      "source": "track-c-targeted-correction-verification-v1",
+      "dom_isolation": "PASS",
+      "ax_isolation": "PASS"
+    }
+  }
+}

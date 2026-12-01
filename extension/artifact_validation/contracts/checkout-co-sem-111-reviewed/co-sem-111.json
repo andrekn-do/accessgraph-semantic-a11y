@@ -1,0 +1,104 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "co-sem-111",
+  "application": "checkout-flow",
+  "profile": "checkout-co-sem-111",
+  "effects": [
+    {
+      "seed_id": "co-sem-111",
+      "subject_id": "checkout.payment.cardholder",
+      "property": "label_text",
+      "value": {
+        "seeded_behavior": "On the Payment route, keep the Cardholder name control in place with unchanged id, name, type, autocomplete, required state, validation, value handling, and focus order, but change its visible native label text to Card number so its computed accessible name naturally becomes Card number Required while the genuine Card number control remains unchanged.",
+        "expected_candidate": {
+          "candidate_type": "form-label-mismatch",
+          "selection_reason": "form_control_with_label_and_context_evidence",
+          "type": "form-label-mismatch",
+          "selector_hint": "[data-testid=\"payment-cardholder\"]",
+          "label": "Card numberRequired",
+          "accessible_name": "Card numberRequired",
+          "autocomplete": "cc-name"
+        },
+        "expected_evidence": {
+          "bucket": "form_controls",
+          "selector_hint": "[data-testid=\"payment-cardholder\"]",
+          "control": {
+            "id": "payment-cardholder",
+            "name": "cardholder"
+          },
+          "attributes": {
+            "type": "text",
+            "autocomplete": "cc-name",
+            "required": true,
+            "aria_label": "",
+            "accessible_name": "Card numberRequired"
+          },
+          "attribute_contains": {
+            "label": "Card number"
+          },
+          "primary_evidence_key": "form_control",
+          "context": {
+            "route": "/checkout/payment",
+            "document_title": "Payment | Brightlane Checkout",
+            "form_context": "Payment method form with Card details fieldset.",
+            "purpose_evidence": "The target keeps selector payment-cardholder, id payment-cardholder, name cardholder, and autocomplete cc-name while its native visible label and computed accessible name say Card number; the separate input payment-cardNumber remains the genuine Card number field with autocomplete cc-number."
+          }
+        }
+      }
+    }
+  ],
+  "mutation_targets": [
+    "testid:payment-form>fieldset[0]>div[0]>div[0]>label[0]>span[0]>#text[0]"
+  ],
+  "states": [
+    {
+      "label": "payment",
+      "clean_state": "state_0003",
+      "seeded_state": "state_0003",
+      "expected_route": "/checkout/payment",
+      "expected_canonical_state": "CO-S004",
+      "dom_differences": [
+        {
+          "path": "testid:payment-form>fieldset[0]>div[0]>div[0]>label[0]>span[0]>#text[0]",
+          "kind": "text",
+          "field": "value",
+          "clean": "Cardholder name",
+          "seeded": "Card number"
+        }
+      ],
+      "ax_replacements": [
+        {
+          "clean": "      - text: Card details Cardholder name Required\n      - textbox \"Cardholder name Required\"",
+          "seeded": "      - text: Card details Card number Required\n      - textbox \"Card number Required\""
+        }
+      ]
+    }
+  ],
+  "transition": null,
+  "draft_review": {
+    "status": "review-pending",
+    "preparation_method": "observed-clean-seeded-exact-draft-v1",
+    "derived_from": {
+      "authoritative_profile": "checkout-co-sem-111",
+      "clean_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch1-33-f81989d-v3\\runner-package\\cases\\co-sem-006\\evidence\\clean",
+      "seeded_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch3-seeded-27-709383be-v1\\physical-seeded-captures\\checkout-co-sem-111-seeded-v1",
+      "clean_source_state": "state_0003",
+      "seeded_source_state": "state_0003"
+    },
+    "seeded_artifact_consulted": true,
+    "clean_first_provenance_claimed": false,
+    "formal_approval_created": false,
+    "unsupported_effects": [],
+    "unresolved_expectations": [],
+    "manual_decisions": [
+      "The draft binds exact observed DOM and accessibility differences to the authoritative mutation metadata.",
+      "Seeded evidence was consulted during scaled preparation; no clean-first or formal-approval claim is made."
+    ],
+    "preparation_validation": {
+      "status": "PASS",
+      "source": "track-c-targeted-correction-verification-v1",
+      "dom_isolation": "PASS",
+      "ax_isolation": "PASS"
+    }
+  }
+}

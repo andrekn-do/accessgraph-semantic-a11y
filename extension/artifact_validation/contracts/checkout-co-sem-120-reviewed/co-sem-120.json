@@ -1,0 +1,90 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "co-sem-120",
+  "application": "checkout-flow",
+  "profile": "checkout-co-sem-120",
+  "effects": [
+    {
+      "seed_id": "co-sem-120",
+      "subject_id": "checkout.page.address",
+      "property": "document_title",
+      "value": {
+        "seeded_behavior": "On the Shipping address route, keep the route, h1, shipping form fields, autocomplete values, checkout progress, validation, focus behavior, and Continue to payment action unchanged, but change the document title to Billing address | Brightlane Checkout.",
+        "expected_candidate": {
+          "candidate_type": "page-title-not-descriptive",
+          "selection_reason": "page_title_with_route_and_content_context",
+          "type": "page-title-not-descriptive",
+          "title": "Billing address | Brightlane Checkout",
+          "route": "/checkout/address",
+          "primary_heading": "Shipping address"
+        },
+        "expected_evidence": {
+          "bucket": "page",
+          "primary_evidence_key": "page",
+          "attributes": {
+            "title": "Billing address | Brightlane Checkout"
+          },
+          "context": {
+            "route": "/checkout/address",
+            "expected_visible_heading": "Shipping address",
+            "expected_shipping_context": "Shipping details form with shipping-address fields is visible.",
+            "expected_progress_state": "Shipping address is the current checkout step.",
+            "next_step_action": "Continue to payment"
+          }
+        }
+      }
+    }
+  ],
+  "mutation_targets": [
+    "document>html[0]>head[0]>title[0]>#text[0]"
+  ],
+  "states": [
+    {
+      "label": "address",
+      "clean_state": "state_0002",
+      "seeded_state": "state_0002",
+      "expected_route": "/checkout/address",
+      "expected_canonical_state": "CO-S003",
+      "dom_differences": [
+        {
+          "path": "document>html[0]>head[0]>title[0]>#text[0]",
+          "kind": "text",
+          "field": "value",
+          "clean": "Shipping address | Brightlane Checkout",
+          "seeded": "Billing address | Brightlane Checkout"
+        }
+      ],
+      "ax_replacements": []
+    }
+  ],
+  "transition": null,
+  "draft_review": {
+    "status": "review-pending",
+    "preparation_method": "observed-clean-seeded-exact-draft-v1",
+    "derived_from": {
+      "authoritative_profile": "checkout-co-sem-120",
+      "clean_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch1-33-f81989d-v3\\runner-package\\cases\\co-sem-006\\evidence\\clean",
+      "seeded_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch3-seeded-27-709383be-v1\\physical-seeded-captures\\checkout-co-sem-120-seeded-v1",
+      "clean_source_state": "state_0002",
+      "seeded_source_state": "state_0002",
+      "offline_case_result": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch3-offline-validation-27-709383be-v1\\case-results\\co-sem-120.json",
+      "offline_case_result_sha256": "d4add265cb0f59fddbd882236313dbe152b945cd0eba45cc88abc8b6b8404883"
+    },
+    "seeded_artifact_consulted": true,
+    "clean_first_provenance_claimed": false,
+    "formal_approval_created": false,
+    "unsupported_effects": [],
+    "unresolved_expectations": [],
+    "manual_decisions": [
+      "The draft binds exact observed DOM and accessibility differences to the authoritative mutation metadata.",
+      "Seeded evidence was consulted during preparation; no clean-first or formal-approval claim is made.",
+      "Candidate recovery is deterministic pipeline output, not LLM-confirmed semantic judgment."
+    ],
+    "preparation_validation": {
+      "status": "PASS",
+      "source": "verified-checkout-batch3-offline-validation-v1",
+      "dom_isolation": "PASS",
+      "ax_isolation": "PASS"
+    }
+  }
+}
