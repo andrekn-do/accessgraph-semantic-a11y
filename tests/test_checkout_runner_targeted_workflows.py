@@ -93,10 +93,171 @@ EXPECTED_WORKFLOWS = {
     ),
     "cases": ("co-sem-138",),
   },
+  "address-email-required-error": {
+    "state": "CO-S010",
+    "route": "/checkout/address",
+    "actions": (
+      "goto /products",
+      "click [data-testid=nav-cart]",
+      "click [data-testid=continue-to-address]",
+      "fill valid address fields except address-email",
+      "click [data-testid=continue-to-payment]",
+    ),
+    "cases": ("co-sem-076",),
+    "scenario_profile": "checkout-co-sem-076",
+  },
+  "address-postal-code-required-error": {
+    "state": "CO-S010",
+    "route": "/checkout/address",
+    "actions": (
+      "goto /products",
+      "click [data-testid=nav-cart]",
+      "click [data-testid=continue-to-address]",
+      "fill valid address fields except address-postal-code",
+      "click [data-testid=continue-to-payment]",
+    ),
+    "cases": ("co-sem-077",),
+    "scenario_profile": "checkout-co-sem-077",
+  },
+  "address-full-name-required-error": {
+    "state": "CO-S010",
+    "route": "/checkout/address",
+    "actions": (
+      "goto /products",
+      "click [data-testid=nav-cart]",
+      "click [data-testid=continue-to-address]",
+      "fill valid address fields except address-full-name",
+      "click [data-testid=continue-to-payment]",
+    ),
+    "cases": ("co-sem-078",),
+    "scenario_profile": "checkout-co-sem-078",
+  },
+  "payment-card-number-required-error": {
+    "state": "CO-S011",
+    "route": "/checkout/payment",
+    "actions": (
+      "goto /products",
+      "click [data-testid=nav-cart]",
+      "click [data-testid=continue-to-address]",
+      "fill valid address fields",
+      "click [data-testid=continue-to-payment]",
+      "fill valid payment fields except payment-card-number",
+      "click [data-testid=continue-to-review]",
+    ),
+    "cases": ("co-sem-079",),
+    "scenario_profile": "checkout-co-sem-079",
+  },
+  "payment-security-code-required-error": {
+    "state": "CO-S011",
+    "route": "/checkout/payment",
+    "actions": (
+      "goto /products",
+      "click [data-testid=nav-cart]",
+      "click [data-testid=continue-to-address]",
+      "fill valid address fields",
+      "click [data-testid=continue-to-payment]",
+      "fill valid payment fields except payment-security-code",
+      "click [data-testid=continue-to-review]",
+    ),
+    "cases": ("co-sem-080",),
+    "scenario_profile": "checkout-co-sem-080",
+  },
+  "payment-expiry-required-error": {
+    "state": "CO-S011",
+    "route": "/checkout/payment",
+    "actions": (
+      "goto /products",
+      "click [data-testid=nav-cart]",
+      "click [data-testid=continue-to-address]",
+      "fill valid address fields",
+      "click [data-testid=continue-to-payment]",
+      "fill valid payment fields except payment-expiry",
+      "click [data-testid=continue-to-review]",
+    ),
+    "cases": ("co-sem-081",),
+    "scenario_profile": "checkout-co-sem-081",
+  },
+  "review-two-items": {
+    "state": "CO-S005",
+    "route": "/checkout/review",
+    "actions": (
+      "goto /products",
+      "click [data-testid=product-add-prod-notebook-set]",
+      "click [data-testid=nav-cart]",
+      "click [data-testid=continue-to-address]",
+      "fill valid address fields",
+      "click [data-testid=continue-to-payment]",
+      "fill valid payment fields",
+      "click [data-testid=continue-to-review]",
+    ),
+    "cases": ("co-sem-131", "co-sem-132"),
+    "two_item_review": True,
+  },
+  "address-postal-code-format-error": {
+    "state": "CO-S022",
+    "route": "/checkout/address",
+    "actions": (
+      "goto /products",
+      "click [data-testid=nav-cart]",
+      "click [data-testid=continue-to-address]",
+      "fill valid address fields except address-postal-code",
+      "click [data-testid=continue-to-payment]",
+      "fill address-postal-code with malformed value 1234",
+    ),
+    "cases": ("co-sem-134",),
+    "scenario_profile": "checkout-co-sem-134",
+    "clean_changed_error_text": "Enter a valid 5-digit ZIP code.",
+  },
+  "address-email-format-error": {
+    "state": "CO-S021",
+    "route": "/checkout/address",
+    "actions": (
+      "goto /products",
+      "click [data-testid=nav-cart]",
+      "click [data-testid=continue-to-address]",
+      "fill valid address fields except address-email",
+      "click [data-testid=continue-to-payment]",
+      "fill address-email with malformed value invalid-email",
+    ),
+    "cases": ("co-sem-135",),
+    "scenario_profile": "checkout-co-sem-135",
+    "clean_changed_error_text": "Enter a valid email address.",
+  },
+  "payment-security-code-format-error": {
+    "state": "CO-S023",
+    "route": "/checkout/payment",
+    "actions": (
+      "goto /products",
+      "click [data-testid=nav-cart]",
+      "click [data-testid=continue-to-address]",
+      "fill valid address fields",
+      "click [data-testid=continue-to-payment]",
+      "fill valid payment fields except payment-security-code",
+      "click [data-testid=continue-to-review]",
+      "fill payment-security-code with malformed value 12",
+    ),
+    "cases": ("co-sem-136",),
+    "scenario_profile": "checkout-co-sem-136",
+    "clean_changed_error_text": "Enter a 3 or 4 digit security code.",
+  },
+}
+
+BATCH3_CASE_WORKFLOWS = {
+  "co-sem-076": "address-email-required-error",
+  "co-sem-077": "address-postal-code-required-error",
+  "co-sem-078": "address-full-name-required-error",
+  "co-sem-079": "payment-card-number-required-error",
+  "co-sem-080": "payment-security-code-required-error",
+  "co-sem-081": "payment-expiry-required-error",
+  "co-sem-131": "review-two-items",
+  "co-sem-132": "review-two-items",
+  "co-sem-134": "address-postal-code-format-error",
+  "co-sem-135": "address-email-format-error",
+  "co-sem-136": "payment-security-code-format-error",
 }
 
 
-def test_targeted_workflows_match_the_reviewed_eight_workflow_plan():
+def test_targeted_workflows_include_the_reviewed_batch3_plan():
   assert set(checkout_runner.TARGETED_CLEAN_WORKFLOWS) == set(EXPECTED_WORKFLOWS)
   bound_cases = []
   for workflow_id, expected in EXPECTED_WORKFLOWS.items():
@@ -106,14 +267,18 @@ def test_targeted_workflows_match_the_reviewed_eight_workflow_plan():
     assert workflow.expected_route == expected["route"]
     assert workflow.actions == expected["actions"]
     assert workflow.case_bindings == expected["cases"]
+    assert workflow.scenario_profile == expected.get("scenario_profile")
+    assert workflow.clean_changed_error_text == expected.get(
+      "clean_changed_error_text")
+    assert workflow.two_item_review is expected.get("two_item_review", False)
     assert checkout_runner._resolve_interaction_workflow(
       checkout_runner.CLEAN_PROFILE,
       workflow_id,
     ) is workflow
     bound_cases.extend(workflow.case_bindings)
 
-  assert len(bound_cases) == 11
-  assert len(set(bound_cases)) == 11
+  assert len(bound_cases) == 22
+  assert len(set(bound_cases)) == 22
   assert set(bound_cases) == {
     "co-sem-012",
     "co-sem-014",
@@ -123,7 +288,18 @@ def test_targeted_workflows_match_the_reviewed_eight_workflow_plan():
     "co-sem-068",
     "co-sem-070",
     "co-sem-072",
+    "co-sem-076",
+    "co-sem-077",
+    "co-sem-078",
+    "co-sem-079",
+    "co-sem-080",
+    "co-sem-081",
     "co-sem-130",
+    "co-sem-131",
+    "co-sem-132",
+    "co-sem-134",
+    "co-sem-135",
+    "co-sem-136",
     "co-sem-137",
     "co-sem-138",
   }
@@ -131,6 +307,108 @@ def test_targeted_workflows_match_the_reviewed_eight_workflow_plan():
     checkout_runner.TARGETED_CLEAN_WORKFLOWS["products-spanish"].case_bindings
     == ("co-sem-012", "co-sem-015", "co-sem-019", "co-sem-130")
   )
+
+
+def test_batch3_maps_eleven_cases_to_exactly_ten_clean_workflows():
+  assert len(BATCH3_CASE_WORKFLOWS) == 11
+  assert len(set(BATCH3_CASE_WORKFLOWS.values())) == 10
+  for case_id, workflow_id in BATCH3_CASE_WORKFLOWS.items():
+    assert case_id in (
+      checkout_runner.TARGETED_CLEAN_WORKFLOWS[workflow_id].case_bindings)
+
+
+@pytest.mark.parametrize(
+  ("workflow_id", "kind"),
+  [
+    ("address-email-required-error", "address"),
+    ("address-postal-code-required-error", "address"),
+    ("address-full-name-required-error", "address"),
+    ("payment-card-number-required-error", "payment"),
+    ("payment-security-code-required-error", "payment"),
+    ("payment-expiry-required-error", "payment"),
+    ("address-postal-code-format-error", "address"),
+    ("address-email-format-error", "address"),
+    ("payment-security-code-format-error", "payment"),
+  ],
+)
+def test_batch3_error_workflows_reuse_seeded_scenarios(workflow_id, kind):
+  workflow = checkout_runner.TARGETED_CLEAN_WORKFLOWS[workflow_id]
+  resolver = (
+    checkout_runner._invalid_address_submit_scenario
+    if kind == "address"
+    else checkout_runner._invalid_payment_submit_scenario
+  )
+  clean_scenario = resolver(checkout_runner.CLEAN_PROFILE, workflow)
+  seeded_scenario = resolver(workflow.scenario_profile)
+
+  assert clean_scenario is not None
+  assert seeded_scenario is not None
+  for key in (
+    "empty_test_id",
+    "error_selector",
+    "benchmark_state_id",
+    "focused_state_name",
+    "action_path",
+    "transition_text",
+    "changed_value",
+    "changed_benchmark_state_id",
+    "changed_focused_state_name",
+    "changed_action_path",
+    "changed_transition_text",
+    "changed_native_validity",
+  ):
+    assert clean_scenario.get(key) == seeded_scenario.get(key)
+
+  final_state = clean_scenario.get(
+    "changed_benchmark_state_id", clean_scenario["benchmark_state_id"])
+  assert final_state == workflow.expected_benchmark_state_id
+  if workflow.clean_changed_error_text is None:
+    assert clean_scenario is seeded_scenario
+  else:
+    assert clean_scenario["changed_error_text"] == (
+      workflow.clean_changed_error_text)
+    assert clean_scenario["changed_error_text"] != (
+      seeded_scenario["changed_error_text"])
+
+
+def test_batch3_required_error_workflows_keep_distinct_missing_fields():
+  address_fields = {
+    checkout_runner._invalid_address_submit_scenario(
+      checkout_runner.CLEAN_PROFILE,
+      checkout_runner.TARGETED_CLEAN_WORKFLOWS[workflow_id],
+    )["empty_test_id"]
+    for workflow_id in (
+      "address-email-required-error",
+      "address-postal-code-required-error",
+      "address-full-name-required-error",
+    )
+  }
+  payment_fields = {
+    checkout_runner._invalid_payment_submit_scenario(
+      checkout_runner.CLEAN_PROFILE,
+      checkout_runner.TARGETED_CLEAN_WORKFLOWS[workflow_id],
+    )["empty_test_id"]
+    for workflow_id in (
+      "payment-card-number-required-error",
+      "payment-security-code-required-error",
+      "payment-expiry-required-error",
+    )
+  }
+  assert address_fields == {
+    "address-email", "address-postal-code", "address-full-name"}
+  assert payment_fields == {
+    "payment-card-number", "payment-security-code", "payment-expiry"}
+
+
+def test_batch3_two_item_review_workflow_is_shared_without_changing_seeded_rules():
+  workflow = checkout_runner.TARGETED_CLEAN_WORKFLOWS["review-two-items"]
+  assert workflow.case_bindings == ("co-sem-131", "co-sem-132")
+  assert checkout_runner._requires_two_item_review(
+    checkout_runner.CLEAN_PROFILE, workflow)
+  assert checkout_runner._requires_two_item_review("checkout-co-sem-131")
+  assert checkout_runner._requires_two_item_review("checkout-co-sem-132")
+  assert not checkout_runner._requires_two_item_review(
+    checkout_runner.CLEAN_PROFILE)
 
 
 @pytest.mark.parametrize("profile", [None, "", "checkout-co-sem-012"])

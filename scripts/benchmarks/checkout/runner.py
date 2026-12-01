@@ -329,6 +329,9 @@ class CheckoutInteractionWorkflow:
   gift_receipt_enabled: bool = False
   save_cart_active: bool = False
   shipping_information_dialog: bool = False
+  scenario_profile: str | None = None
+  clean_changed_error_text: str | None = None
+  two_item_review: bool = False
 
 
 TARGETED_CLEAN_WORKFLOWS = {
@@ -428,6 +431,163 @@ TARGETED_CLEAN_WORKFLOWS = {
     case_bindings=("co-sem-138",),
     language_switch=True,
     shipping_information_dialog=True,
+  ),
+  "address-email-required-error": CheckoutInteractionWorkflow(
+    workflow_id="address-email-required-error",
+    expected_benchmark_state_id="CO-S010",
+    expected_route="/checkout/address",
+    actions=(
+      "goto /products",
+      "click [data-testid=nav-cart]",
+      "click [data-testid=continue-to-address]",
+      "fill valid address fields except address-email",
+      "click [data-testid=continue-to-payment]",
+    ),
+    case_bindings=("co-sem-076",),
+    scenario_profile="checkout-co-sem-076",
+  ),
+  "address-postal-code-required-error": CheckoutInteractionWorkflow(
+    workflow_id="address-postal-code-required-error",
+    expected_benchmark_state_id="CO-S010",
+    expected_route="/checkout/address",
+    actions=(
+      "goto /products",
+      "click [data-testid=nav-cart]",
+      "click [data-testid=continue-to-address]",
+      "fill valid address fields except address-postal-code",
+      "click [data-testid=continue-to-payment]",
+    ),
+    case_bindings=("co-sem-077",),
+    scenario_profile="checkout-co-sem-077",
+  ),
+  "address-full-name-required-error": CheckoutInteractionWorkflow(
+    workflow_id="address-full-name-required-error",
+    expected_benchmark_state_id="CO-S010",
+    expected_route="/checkout/address",
+    actions=(
+      "goto /products",
+      "click [data-testid=nav-cart]",
+      "click [data-testid=continue-to-address]",
+      "fill valid address fields except address-full-name",
+      "click [data-testid=continue-to-payment]",
+    ),
+    case_bindings=("co-sem-078",),
+    scenario_profile="checkout-co-sem-078",
+  ),
+  "payment-card-number-required-error": CheckoutInteractionWorkflow(
+    workflow_id="payment-card-number-required-error",
+    expected_benchmark_state_id="CO-S011",
+    expected_route="/checkout/payment",
+    actions=(
+      "goto /products",
+      "click [data-testid=nav-cart]",
+      "click [data-testid=continue-to-address]",
+      "fill valid address fields",
+      "click [data-testid=continue-to-payment]",
+      "fill valid payment fields except payment-card-number",
+      "click [data-testid=continue-to-review]",
+    ),
+    case_bindings=("co-sem-079",),
+    scenario_profile="checkout-co-sem-079",
+  ),
+  "payment-security-code-required-error": CheckoutInteractionWorkflow(
+    workflow_id="payment-security-code-required-error",
+    expected_benchmark_state_id="CO-S011",
+    expected_route="/checkout/payment",
+    actions=(
+      "goto /products",
+      "click [data-testid=nav-cart]",
+      "click [data-testid=continue-to-address]",
+      "fill valid address fields",
+      "click [data-testid=continue-to-payment]",
+      "fill valid payment fields except payment-security-code",
+      "click [data-testid=continue-to-review]",
+    ),
+    case_bindings=("co-sem-080",),
+    scenario_profile="checkout-co-sem-080",
+  ),
+  "payment-expiry-required-error": CheckoutInteractionWorkflow(
+    workflow_id="payment-expiry-required-error",
+    expected_benchmark_state_id="CO-S011",
+    expected_route="/checkout/payment",
+    actions=(
+      "goto /products",
+      "click [data-testid=nav-cart]",
+      "click [data-testid=continue-to-address]",
+      "fill valid address fields",
+      "click [data-testid=continue-to-payment]",
+      "fill valid payment fields except payment-expiry",
+      "click [data-testid=continue-to-review]",
+    ),
+    case_bindings=("co-sem-081",),
+    scenario_profile="checkout-co-sem-081",
+  ),
+  "review-two-items": CheckoutInteractionWorkflow(
+    workflow_id="review-two-items",
+    expected_benchmark_state_id="CO-S005",
+    expected_route="/checkout/review",
+    actions=(
+      "goto /products",
+      "click [data-testid=product-add-prod-notebook-set]",
+      "click [data-testid=nav-cart]",
+      "click [data-testid=continue-to-address]",
+      "fill valid address fields",
+      "click [data-testid=continue-to-payment]",
+      "fill valid payment fields",
+      "click [data-testid=continue-to-review]",
+    ),
+    case_bindings=("co-sem-131", "co-sem-132"),
+    two_item_review=True,
+  ),
+  "address-postal-code-format-error": CheckoutInteractionWorkflow(
+    workflow_id="address-postal-code-format-error",
+    expected_benchmark_state_id=POSTAL_CODE_FORMAT_INVALID_BENCHMARK_STATE_ID,
+    expected_route="/checkout/address",
+    actions=(
+      "goto /products",
+      "click [data-testid=nav-cart]",
+      "click [data-testid=continue-to-address]",
+      "fill valid address fields except address-postal-code",
+      "click [data-testid=continue-to-payment]",
+      "fill address-postal-code with malformed value 1234",
+    ),
+    case_bindings=("co-sem-134",),
+    scenario_profile="checkout-co-sem-134",
+    clean_changed_error_text="Enter a valid 5-digit ZIP code.",
+  ),
+  "address-email-format-error": CheckoutInteractionWorkflow(
+    workflow_id="address-email-format-error",
+    expected_benchmark_state_id=EMAIL_FORMAT_INVALID_BENCHMARK_STATE_ID,
+    expected_route="/checkout/address",
+    actions=(
+      "goto /products",
+      "click [data-testid=nav-cart]",
+      "click [data-testid=continue-to-address]",
+      "fill valid address fields except address-email",
+      "click [data-testid=continue-to-payment]",
+      "fill address-email with malformed value invalid-email",
+    ),
+    case_bindings=("co-sem-135",),
+    scenario_profile="checkout-co-sem-135",
+    clean_changed_error_text="Enter a valid email address.",
+  ),
+  "payment-security-code-format-error": CheckoutInteractionWorkflow(
+    workflow_id="payment-security-code-format-error",
+    expected_benchmark_state_id=SECURITY_CODE_FORMAT_INVALID_BENCHMARK_STATE_ID,
+    expected_route="/checkout/payment",
+    actions=(
+      "goto /products",
+      "click [data-testid=nav-cart]",
+      "click [data-testid=continue-to-address]",
+      "fill valid address fields",
+      "click [data-testid=continue-to-payment]",
+      "fill valid payment fields except payment-security-code",
+      "click [data-testid=continue-to-review]",
+      "fill payment-security-code with malformed value 12",
+    ),
+    case_bindings=("co-sem-136",),
+    scenario_profile="checkout-co-sem-136",
+    clean_changed_error_text="Enter a 3 or 4 digit security code.",
   ),
 }
 
@@ -840,16 +1000,53 @@ def _requires_office_category_capture(profile: str | None) -> bool:
   return profile == OFFICE_CATEGORY_CAPTURE_PROFILE
 
 
-def _requires_two_item_review(profile: str | None) -> bool:
-  return profile in TWO_ITEM_REVIEW_PROFILES
+def _requires_two_item_review(
+  profile: str | None,
+  workflow: CheckoutInteractionWorkflow | None = None,
+) -> bool:
+  return profile in TWO_ITEM_REVIEW_PROFILES or bool(
+    workflow and workflow.two_item_review)
 
 
-def _invalid_address_submit_scenario(profile: str | None) -> dict[str, object] | None:
-  return INVALID_ADDRESS_SUBMIT_SCENARIOS.get(profile or "")
+def _scenario_profile(
+  profile: str | None,
+  workflow: CheckoutInteractionWorkflow | None,
+) -> str:
+  if workflow and workflow.scenario_profile:
+    return workflow.scenario_profile
+  return profile or ""
 
 
-def _invalid_payment_submit_scenario(profile: str | None) -> dict[str, object] | None:
-  return INVALID_PAYMENT_SUBMIT_SCENARIOS.get(profile or "")
+def _scenario_for_capture(
+  scenarios: dict[str, dict[str, object]],
+  profile: str | None,
+  workflow: CheckoutInteractionWorkflow | None,
+) -> dict[str, object] | None:
+  scenario = scenarios.get(_scenario_profile(profile, workflow))
+  if scenario is None:
+    return None
+  if workflow and workflow.clean_changed_error_text is not None:
+    return {
+      **scenario,
+      "changed_error_text": workflow.clean_changed_error_text,
+    }
+  return scenario
+
+
+def _invalid_address_submit_scenario(
+  profile: str | None,
+  workflow: CheckoutInteractionWorkflow | None = None,
+) -> dict[str, object] | None:
+  return _scenario_for_capture(
+    INVALID_ADDRESS_SUBMIT_SCENARIOS, profile, workflow)
+
+
+def _invalid_payment_submit_scenario(
+  profile: str | None,
+  workflow: CheckoutInteractionWorkflow | None = None,
+) -> dict[str, object] | None:
+  return _scenario_for_capture(
+    INVALID_PAYMENT_SUBMIT_SCENARIOS, profile, workflow)
 
 
 async def _assert_visible(page: Page, selector: str, message: str) -> None:
@@ -2336,7 +2533,7 @@ async def _run_capture(
             application_source=application_source,
           )
 
-    if _requires_two_item_review(profile) or quantity_result_trigger_selector:
+    if _requires_two_item_review(profile, workflow) or quantity_result_trigger_selector:
       await page.locator(NOTEBOOK_SET_ADD_SELECTOR).click()
       await _assert_text(
         page,
@@ -2357,7 +2554,11 @@ async def _run_capture(
     await page.locator('[data-testid="nav-cart"]').click()
     await page.wait_for_url("**/cart")
     await _assert_cart_workflow_ready(page)
-    if should_assert_clean_baseline and not quantity_result_trigger_selector:
+    if (
+      should_assert_clean_baseline
+      and not quantity_result_trigger_selector
+      and not _requires_two_item_review(profile, workflow)
+    ):
       if workflow and workflow.language_switch:
         await _assert_spanish_cart_clean_baseline(page)
       else:
@@ -2491,7 +2692,7 @@ async def _run_capture(
       transition_trigger=continue_to_address_trigger,
     )
 
-    invalid_address_scenario = _invalid_address_submit_scenario(profile)
+    invalid_address_scenario = _invalid_address_submit_scenario(profile, workflow)
     if invalid_address_scenario:
       skipped_test_id = str(invalid_address_scenario["empty_test_id"])
       await _fill_values_except(
@@ -2504,6 +2705,17 @@ async def _run_capture(
         recorder,
         scenario=invalid_address_scenario,
       )
+      if (
+        workflow
+        and workflow.scenario_profile in INVALID_ADDRESS_SUBMIT_SCENARIOS
+      ):
+        await browser.close()
+        return _write_capture_artifacts(
+          recorder,
+          profile=profile,
+          workflow=workflow,
+          application_source=application_source,
+        )
       await page.locator(f'[data-testid="{skipped_test_id}"]').fill(
         VALID_ADDRESS_VALUES[skipped_test_id],
       )
@@ -2573,7 +2785,7 @@ async def _run_capture(
       transition_trigger=continue_to_payment_trigger,
     )
 
-    invalid_payment_scenario = _invalid_payment_submit_scenario(profile)
+    invalid_payment_scenario = _invalid_payment_submit_scenario(profile, workflow)
     if invalid_payment_scenario:
       skipped_test_id = str(invalid_payment_scenario["empty_test_id"])
       await _fill_values_except(
@@ -2586,6 +2798,17 @@ async def _run_capture(
         recorder,
         scenario=invalid_payment_scenario,
       )
+      if (
+        workflow
+        and workflow.scenario_profile in INVALID_PAYMENT_SUBMIT_SCENARIOS
+      ):
+        await browser.close()
+        return _write_capture_artifacts(
+          recorder,
+          profile=profile,
+          workflow=workflow,
+          application_source=application_source,
+        )
       await page.locator(f'[data-testid="{skipped_test_id}"]').fill(
         VALID_PAYMENT_VALUES[skipped_test_id],
       )
@@ -2599,7 +2822,7 @@ async def _run_capture(
     await page.locator('[data-testid="continue-to-review"]').click()
     await page.wait_for_url("**/checkout/review")
     await _assert_review_workflow_ready(page)
-    if _requires_two_item_review(profile):
+    if _requires_two_item_review(profile, workflow):
       await _assert_two_item_review_ready(page)
     if should_assert_clean_baseline:
       await _assert_review_clean_baseline(page)
