@@ -1,0 +1,101 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "co-sem-052",
+  "application": "checkout-flow",
+  "profile": "checkout-co-sem-052",
+  "effects": [
+    {
+      "property": "accessible_name",
+      "seed_id": "co-sem-052",
+      "subject_id": "checkout.navigation.routes",
+      "value": {
+        "expected_candidate": {
+          "accessible_name": "Order totals",
+          "aria_label": "Order totals",
+          "candidate_type": "landmark-purpose-mismatch",
+          "selection_reason": "visible_landmark_with_role_and_context_evidence",
+          "selector_hint": "nav:nth-of-type(1)",
+          "tag": "nav",
+          "type": "landmark-purpose-mismatch"
+        },
+        "expected_evidence": {
+          "attributes": {
+            "accessible_name": "Order totals",
+            "aria_label": "Order totals",
+            "tag": "nav",
+            "text": "Products Cart"
+          },
+          "bucket": "landmarks",
+          "context": {
+            "actual_purpose": "Checkout route navigation",
+            "contained_links": "Products link href /products with aria-current page; Cart link href /cart.",
+            "document_title": "Products | Brightlane Checkout",
+            "implicit_role": "navigation",
+            "non_order_totals_evidence": "The landmark contains route-navigation links only, with no subtotal, total, cart-summary, or checkout-action content.",
+            "route": "/products"
+          },
+          "primary_evidence_key": "landmark",
+          "selector_hint": "nav:nth-of-type(1)"
+        },
+        "seeded_behavior": "On the Products route, keep AppNav as a native nav landmark containing Products and Cart route links with unchanged hrefs and current-route behavior, but change its aria-label and computed accessible name to Order totals."
+      }
+    }
+  ],
+  "mutation_targets": [
+    "checkout-benchmark-app"
+  ],
+  "states": [
+    {
+      "ax_replacements": [
+        {
+          "clean": "  - navigation \"Checkout routes\":",
+          "seeded": "  - navigation \"Order totals\":"
+        }
+      ],
+      "clean_state": "state_0000",
+      "dom_differences": [
+        {
+          "clean": "Checkout routes",
+          "field": "aria-label",
+          "kind": "attribute",
+          "path": "testid:checkout-benchmark-app>header[0]>nav[0]",
+          "seeded": "Order totals"
+        }
+      ],
+      "expected_canonical_state": "CO-S001",
+      "expected_route": "/products",
+      "label": "products-source-mutation",
+      "seeded_state": "state_0000"
+    }
+  ],
+  "transition": null,
+  "draft_review": {
+    "status": "review-pending",
+    "preparation_method": "observed-clean-seeded-exact-draft-v1",
+    "derived_from": {
+      "authoritative_profile": "checkout-co-sem-052",
+      "clean_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-group1-products-0ff5eccb-v1\\payload\\clean\\products",
+      "seeded_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-group1-products-0ff5eccb-v1\\payload\\seeded\\co-sem-052",
+      "clean_source_state": "state_0000",
+      "seeded_source_state": "state_0000",
+      "offline_case_result": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-group1-offline-0ff5eccb-v1\\payload\\case-results\\co-sem-052.json",
+      "offline_case_result_sha256": "c538eb043dac520d26f73bfb1668d5a1d06c76ab92cbaca4183e558be8522173"
+    },
+    "seeded_artifact_consulted": true,
+    "clean_first_provenance_claimed": false,
+    "formal_approval_created": false,
+    "unsupported_effects": [],
+    "unresolved_expectations": [],
+    "manual_decisions": [
+      "The draft binds exact observed DOM and accessibility differences to authoritative mutation metadata.",
+      "Seeded evidence was consulted during preparation; no clean-first or formal-approval claim is made.",
+      "Candidate recovery is deterministic pipeline output, not LLM-confirmed semantic judgment."
+    ],
+    "preparation_validation": {
+      "status": "PASS",
+      "source": "verified-checkout-batch4-group1-offline-v1",
+      "dom_isolation": "PASS",
+      "ax_isolation": "PASS"
+    }
+  }
+}

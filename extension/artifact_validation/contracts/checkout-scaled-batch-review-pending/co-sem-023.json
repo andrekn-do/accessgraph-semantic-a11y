@@ -1,0 +1,101 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "co-sem-023",
+  "application": "checkout-flow",
+  "profile": "checkout-co-sem-023",
+  "effects": [
+    {
+      "property": "text",
+      "seed_id": "co-sem-023",
+      "subject_id": "checkout.navigation.cart",
+      "value": {
+        "expected_candidate": {
+          "accessible_name": "Shipping address",
+          "candidate_type": "link-text-mismatch",
+          "href": "/cart",
+          "selection_reason": "visible_link_with_text_destination_and_context",
+          "selector_hint": "[data-testid=\"nav-cart\"]",
+          "text": "Shipping address",
+          "type": "link-text-mismatch"
+        },
+        "expected_evidence": {
+          "attributes": {
+            "accessible_name": "Shipping address",
+            "href": "/cart",
+            "tag": "a",
+            "text": "Shipping address"
+          },
+          "bucket": "links",
+          "destination_context": {
+            "match_status": "matched_state",
+            "raw_href": "/cart",
+            "target_benchmark_state_id": "CO-S002",
+            "target_heading": "Cart",
+            "target_route": "/cart",
+            "target_title": "Cart | Brightlane Checkout"
+          },
+          "primary_evidence_key": "link",
+          "selector_hint": "[data-testid=\"nav-cart\"]"
+        },
+        "seeded_behavior": "On the Products route, keep the Cart navigation link href as /cart but change its visible and computed accessible name to Shipping address."
+      }
+    }
+  ],
+  "mutation_targets": [
+    "nav-cart"
+  ],
+  "states": [
+    {
+      "ax_replacements": [
+        {
+          "clean": "        - link \"Cart\":",
+          "seeded": "        - link \"Shipping address\":"
+        }
+      ],
+      "clean_state": "state_0000",
+      "dom_differences": [
+        {
+          "clean": "Cart",
+          "field": "value",
+          "kind": "text",
+          "path": "testid:nav-cart>#text[0]",
+          "seeded": "Shipping address"
+        }
+      ],
+      "expected_canonical_state": "CO-S001",
+      "expected_route": "/products",
+      "label": "products-source-mutation",
+      "seeded_state": "state_0000"
+    }
+  ],
+  "transition": null,
+  "draft_review": {
+    "status": "review-pending",
+    "preparation_method": "observed-clean-seeded-exact-draft-v1",
+    "derived_from": {
+      "authoritative_profile": "checkout-co-sem-023",
+      "clean_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-group1-products-0ff5eccb-v1\\payload\\clean\\products",
+      "seeded_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-group1-products-0ff5eccb-v1\\payload\\seeded\\co-sem-023",
+      "clean_source_state": "state_0000",
+      "seeded_source_state": "state_0000",
+      "offline_case_result": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-group1-offline-0ff5eccb-v1\\payload\\case-results\\co-sem-023.json",
+      "offline_case_result_sha256": "45ac9c8d504b702ef67e7fdff5f5eca8c9fafa44fbea4d749fba481b567db910"
+    },
+    "seeded_artifact_consulted": true,
+    "clean_first_provenance_claimed": false,
+    "formal_approval_created": false,
+    "unsupported_effects": [],
+    "unresolved_expectations": [],
+    "manual_decisions": [
+      "The draft binds exact observed DOM and accessibility differences to authoritative mutation metadata.",
+      "Seeded evidence was consulted during preparation; no clean-first or formal-approval claim is made.",
+      "Candidate recovery is deterministic pipeline output, not LLM-confirmed semantic judgment."
+    ],
+    "preparation_validation": {
+      "status": "PASS",
+      "source": "verified-checkout-batch4-group1-offline-v1",
+      "dom_isolation": "PASS",
+      "ax_isolation": "PASS"
+    }
+  }
+}

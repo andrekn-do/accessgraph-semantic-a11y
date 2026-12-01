@@ -1,0 +1,103 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "co-sem-021",
+  "application": "checkout-flow",
+  "profile": "checkout-co-sem-021",
+  "effects": [
+    {
+      "property": "accessible_name",
+      "seed_id": "co-sem-021",
+      "subject_id": "checkout.navigation.cart",
+      "value": {
+        "expected_candidate": {
+          "accessible_name": "Weather forecast",
+          "aria_label": "Weather forecast",
+          "candidate_type": "link-text-mismatch",
+          "href": "/cart",
+          "selection_reason": "visible_link_with_text_destination_and_context",
+          "selector_hint": "[data-testid=\"nav-cart\"]",
+          "text": "Cart",
+          "type": "link-text-mismatch"
+        },
+        "expected_evidence": {
+          "attributes": {
+            "accessible_name": "Weather forecast",
+            "aria_label": "Weather forecast",
+            "href": "/cart",
+            "tag": "a",
+            "text": "Cart"
+          },
+          "bucket": "links",
+          "destination_context": {
+            "match_status": "matched_state",
+            "raw_href": "/cart",
+            "target_benchmark_state_id": "CO-S002",
+            "target_heading": "Cart",
+            "target_route": "/cart",
+            "target_title": "Cart | Brightlane Checkout"
+          },
+          "primary_evidence_key": "link",
+          "selector_hint": "[data-testid=\"nav-cart\"]"
+        },
+        "seeded_behavior": "On the Products route, keep the Cart navigation link visible text and href as Cart and /cart, but set its accessible name to Weather forecast with aria-label."
+      }
+    }
+  ],
+  "mutation_targets": [
+    "nav-cart"
+  ],
+  "states": [
+    {
+      "ax_replacements": [
+        {
+          "clean": "        - link \"Cart\":\n          - /url: /cart",
+          "seeded": "        - link \"Weather forecast\":\n          - /url: /cart\n          - text: Cart"
+        }
+      ],
+      "clean_state": "state_0000",
+      "dom_differences": [
+        {
+          "clean": null,
+          "field": "aria-label",
+          "kind": "attribute",
+          "path": "testid:nav-cart",
+          "seeded": "Weather forecast"
+        }
+      ],
+      "expected_canonical_state": "CO-S001",
+      "expected_route": "/products",
+      "label": "products-source-mutation",
+      "seeded_state": "state_0000"
+    }
+  ],
+  "transition": null,
+  "draft_review": {
+    "status": "review-pending",
+    "preparation_method": "observed-clean-seeded-exact-draft-v1",
+    "derived_from": {
+      "authoritative_profile": "checkout-co-sem-021",
+      "clean_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-group1-products-0ff5eccb-v1\\payload\\clean\\products",
+      "seeded_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-group1-products-0ff5eccb-v1\\payload\\seeded\\co-sem-021",
+      "clean_source_state": "state_0000",
+      "seeded_source_state": "state_0000",
+      "offline_case_result": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-group1-offline-0ff5eccb-v1\\payload\\case-results\\co-sem-021.json",
+      "offline_case_result_sha256": "655087e4225d27ef0c5e763623836372b7dae434ccf07b30022e088399048202"
+    },
+    "seeded_artifact_consulted": true,
+    "clean_first_provenance_claimed": false,
+    "formal_approval_created": false,
+    "unsupported_effects": [],
+    "unresolved_expectations": [],
+    "manual_decisions": [
+      "The draft binds exact observed DOM and accessibility differences to authoritative mutation metadata.",
+      "Seeded evidence was consulted during preparation; no clean-first or formal-approval claim is made.",
+      "Candidate recovery is deterministic pipeline output, not LLM-confirmed semantic judgment."
+    ],
+    "preparation_validation": {
+      "status": "PASS",
+      "source": "verified-checkout-batch4-group1-offline-v1",
+      "dom_isolation": "PASS",
+      "ax_isolation": "PASS"
+    }
+  }
+}
