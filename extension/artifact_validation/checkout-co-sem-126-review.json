@@ -1,0 +1,94 @@
+{
+  "schema_version": "artifact-contract-review-v1",
+  "cohort": "checkout-co-sem-126-reviewed",
+  "verdict": "PASS",
+  "source_review_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+  "findings": [
+    "Seeded evidence was consulted; no clean-first provenance is claimed.",
+    "Package-level independent controls are NOT_CONFIGURED.",
+    "Historical absolute paths are provenance references only and are not guaranteed portable locations.",
+    "Complete evidence remains retained and digest-bound by the committed source checkpoint.",
+    "Candidate recovery is deterministic taxonomy-guided evidence matching, not LLM confirmation.",
+    "The ordinary clean state relies on verified enclosing-package provenance; missing per-state profile metadata was not invented.",
+    "No independent human accessibility-expert confirmation is claimed.",
+    "The formal semantic assessment is a prior Codex read-only report in task context; no standalone assessment artifact or digest is claimed.",
+    "The immutable formal-review proposal is bound at SHA-256 86c76991b70b1bf7cfc6c68cef9276c6ee0ad735906d3279cbc8391611638373; the combined inactive approval checkpoint is commit b22dc6acfa6e9a7f192537199a5b611631ae29e0 with tree 951e09674670f935dfcc1bec3d154cfd2e0de302 and index SHA-256 d3d044194472da1cd0d6d1c6f1f71aebd1376754fd5f7f5fa791f1eee623fb9f.",
+    "The approved evidence binds frozen Checkout source tree cd3a2dcc9c15912a3bb6c654f83a1cfa0376f4ad, content SHA-256 0840940e56679baa5379126f4b997e7e57c41da6bb64a7a16a74b92f3def29be, lockfile SHA-256 d8b9e7a5ee06bf0697540cb441e955bdc48c1ffb5679e8cddc2aec2315d54d67; source checkpoint commit 3ed5494ca19df3439cd8bd4da6b1c54cb6bd7d3f, tree fcf8f940fa7bf22f1cc4d245c44da2d3bee16feb, index SHA-256 a25e88da40556d3310118ad77b445c2851659991c1e3d5224e3e1dc73e29306e.",
+    "Retained evidence is bound by clean tree 749e8a7b76c2a92932652f6543c79a11419ae5157a7dd452e2db338118195019 and seeded tree a7f5d29b1b136a0e3a3df0f1711bcdc0e8eb6aff0e6ca0ec218ca8c379970616; candidate identity or identities cand_16ab9a8dc5ee use clean state state_0002 and seeded state state_0002 on /checkout/address, canonical state CO-S003.",
+    "Production candidate recovery is clean 0/1 and seeded 1/1; package-level controls remain NOT_CONFIGURED, mutation isolation is PASS, and no result is represented as LLM confirmation.",
+    "This approval accepts the benchmark contract under the documented artifact-policy procedure; it does not independently establish LLM detection correctness.",
+    "This authoritative artifact-contract approval is separate from active-policy selection; the case remains inactive and excluded from the 206-case policy.",
+    "The Country/region select retains its name, options, and country purpose while autocomplete changes from country-name to address-level1. Mutation target(s): address-country."
+  ],
+  "semantic_justification": "The Country/region select retains its name, options, and country purpose while autocomplete changes from country-name to address-level1.",
+  "contract_count": 1,
+  "contract_directory": "contracts/checkout-co-sem-126-reviewed",
+  "manifest": "checkout-co-sem-126-reviewed-proposal-manifest.json",
+  "expected_cohort": "cohorts/checkout-co-sem-126-reviewed-proposal.json",
+  "clean_first_provenance": "extension/artifact_validation/review-evidence/co-sem-126/review-inputs/co-sem-126-formal-review-proposal.json",
+  "review_completed_on": "2026-12-01",
+  "validation_policy": "Digest-bound case-specific semantic isolation, exact candidate and state binding, production candidate recovery, and truthfully classified package controls.",
+  "completion_marker": "ACCESSGRAPH_EXTENSION_CO_SEM_126_FORMAL_REVIEW_READY",
+  "reviewed_contracts": [
+    {
+      "case_id": "co-sem-126",
+      "sha256": "3ff9f66b465d4ea3b281eff900395a9670e3b496e59d901560261ad03987efa1"
+    }
+  ],
+  "source_binding": {
+    "application_root": "benchmarks/local-spas/checkout-flow",
+    "application_tree": "cd3a2dcc9c15912a3bb6c654f83a1cfa0376f4ad",
+    "application_sha256": "0840940e56679baa5379126f4b997e7e57c41da6bb64a7a16a74b92f3def29be",
+    "lockfile_sha256": "d8b9e7a5ee06bf0697540cb441e955bdc48c1ffb5679e8cddc2aec2315d54d67",
+    "candidate_id": "cand_16ab9a8dc5ee",
+    "candidate_ids": [
+      "cand_16ab9a8dc5ee"
+    ],
+    "candidate_identity_scope": "case-and-run-local",
+    "capture_baseline_commit": "658b692329057a7b2b54be76cfcca276a6e3d594",
+    "capture_baseline_tree": "b97fe0741cad849159bd80172a7ec9603439adb2",
+    "review_checkpoint_commit": "b22dc6acfa6e9a7f192537199a5b611631ae29e0",
+    "review_checkpoint_tree": "951e09674670f935dfcc1bec3d154cfd2e0de302",
+    "review_checkpoint_index_sha256": "d3d044194472da1cd0d6d1c6f1f71aebd1376754fd5f7f5fa791f1eee623fb9f",
+    "source_checkpoint_commit": "3ed5494ca19df3439cd8bd4da6b1c54cb6bd7d3f",
+    "source_checkpoint_tree": "fcf8f940fa7bf22f1cc4d245c44da2d3bee16feb",
+    "source_checkpoint_index_path": "extension/artifact_validation/review-evidence/checkout-batch3-14-provisional/checkpoint-index.json",
+    "source_checkpoint_index_sha256": "a25e88da40556d3310118ad77b445c2851659991c1e3d5224e3e1dc73e29306e"
+  },
+  "formal_assessment_provenance": {
+    "kind": "prior-codex-read-only-report-in-task-context",
+    "standalone_committed_artifact": null,
+    "standalone_digest": null
+  },
+  "evidence_binding": {
+    "proposal_path": "extension/artifact_validation/review-evidence/co-sem-126/review-inputs/co-sem-126-formal-review-proposal.json",
+    "proposal_sha256": "86c76991b70b1bf7cfc6c68cef9276c6ee0ad735906d3279cbc8391611638373",
+    "mapping_path": "extension/artifact_validation/co-sem-126-observed-runs-v1.json",
+    "mapping_sha256": "a57464d13202dcdad5218a424714597ebcc014500b5ab6873a99d1bea81f47fb",
+    "clean_retained_tree_sha256": "749e8a7b76c2a92932652f6543c79a11419ae5157a7dd452e2db338118195019",
+    "seeded_retained_tree_sha256": "a7f5d29b1b136a0e3a3df0f1711bcdc0e8eb6aff0e6ca0ec218ca8c379970616",
+    "clean_recovery": "0/1",
+    "seeded_recovery": "1/1",
+    "candidate_cardinality": 1,
+    "clean_state": "state_0002",
+    "seeded_state": "state_0002",
+    "route": "/checkout/address",
+    "canonical_state": "CO-S003",
+    "package_level_control_status": "NOT_CONFIGURED",
+    "configured_controls": [],
+    "contract_validation": "PASS",
+    "mutation_isolation": "PASS",
+    "target_state_binding": "PASS",
+    "dom_isolation": "PASS",
+    "ax_isolation": "PASS",
+    "seeded_artifact_consulted": true,
+    "clean_first_provenance_claimed": false,
+    "llm_judgment_performed": false,
+    "raw_evidence_projection_cardinality": 1
+  },
+  "approval_boundary": {
+    "active_policy_selected": false,
+    "activation_authorized": false,
+    "accepted_current_policy_membership": 206
+  }
+}

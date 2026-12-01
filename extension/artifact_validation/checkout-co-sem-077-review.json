@@ -1,0 +1,126 @@
+{
+  "schema_version": "artifact-contract-review-v1",
+  "cohort": "checkout-co-sem-077-reviewed",
+  "verdict": "PASS",
+  "source_review_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+  "findings": [
+    "Seeded evidence was consulted; no clean-first provenance is claimed.",
+    "Package-level independent controls are NOT_CONFIGURED.",
+    "Historical absolute paths are provenance references only and are not guaranteed portable locations.",
+    "Complete evidence remains retained and digest-bound by the committed source checkpoint.",
+    "Candidate recovery is deterministic taxonomy-guided evidence matching, not LLM confirmation.",
+    "No independent human accessibility-expert confirmation is claimed.",
+    "The formal semantic assessment is a prior Codex read-only report in task context; no standalone assessment artifact or digest is claimed.",
+    "The immutable formal-review proposal is bound at SHA-256 ea6ffeed5a5ae7174edbfe8faeb85b089090f2a02b215fff5570b0b93cb10dd0; the combined inactive approval checkpoint is commit b22dc6acfa6e9a7f192537199a5b611631ae29e0 with tree 951e09674670f935dfcc1bec3d154cfd2e0de302 and index SHA-256 d3d044194472da1cd0d6d1c6f1f71aebd1376754fd5f7f5fa791f1eee623fb9f.",
+    "The approved evidence binds frozen Checkout source tree cd3a2dcc9c15912a3bb6c654f83a1cfa0376f4ad, content SHA-256 0840940e56679baa5379126f4b997e7e57c41da6bb64a7a16a74b92f3def29be, lockfile SHA-256 d8b9e7a5ee06bf0697540cb441e955bdc48c1ffb5679e8cddc2aec2315d54d67; source checkpoint commit 5ea7861e76f61f7ee98af4f65326bfad97144fcc, tree 0bb675c233e156064768c5f75a9dd02ef9ad55cd, index SHA-256 cbdfedf0523a64ca3ee1e86bcd6c15c01ea2b176bc52c71f8bb5bbc426a76ddd.",
+    "Retained evidence is bound by clean tree 9c67647ded724b396ee5b00e65533259b4955e5733e9e72b917476a482d78895 and seeded tree 1c6dd8f8febe1060daad2a5cd6369c9b76d830a64f231d82811abea604350817; candidate identity or identities cand_533dcae452f7 use clean state state_0003 and seeded state state_0003 on /checkout/address, canonical state CO-S010.",
+    "Production candidate recovery is clean 0/1 and seeded 1/1; package-level controls remain NOT_CONFIGURED, mutation isolation is PASS, and no result is represented as LLM confirmation.",
+    "The error-message binding preserves semantic input checkout.address.postalCode, exact target id:address-postalCode-error>#text[0], aria-describedby address-postalCode-error, and both mandatory evidence projections as one logical candidate.",
+    "This approval accepts the benchmark contract under the documented artifact-policy procedure; it does not independently establish LLM detection correctness.",
+    "This authoritative artifact-contract approval is separate from active-policy selection; the case remains inactive and excluded from the 206-case policy.",
+    "ZIP code is the only empty required field, but its associated current error says Email is required. Mutation target(s): id:address-postalCode-error>#text[0]."
+  ],
+  "semantic_justification": "ZIP code is the only empty required field, but its associated current error says Email is required.",
+  "contract_count": 1,
+  "contract_directory": "contracts/checkout-co-sem-077-reviewed",
+  "manifest": "checkout-co-sem-077-reviewed-proposal-manifest.json",
+  "expected_cohort": "cohorts/checkout-co-sem-077-reviewed-proposal.json",
+  "clean_first_provenance": "extension/artifact_validation/review-evidence/co-sem-077/review-inputs/co-sem-077-formal-review-proposal.json",
+  "review_completed_on": "2026-12-01",
+  "validation_policy": "Digest-bound case-specific semantic isolation, exact candidate and state binding, production candidate recovery, and truthfully classified package controls.",
+  "completion_marker": "ACCESSGRAPH_EXTENSION_CO_SEM_077_FORMAL_REVIEW_READY",
+  "reviewed_contracts": [
+    {
+      "case_id": "co-sem-077",
+      "sha256": "30d85ebaefd5b38515a0d7ccb98d610d2e11ed72c9456bd3c2ad1ffb9345ee41"
+    }
+  ],
+  "source_binding": {
+    "application_root": "benchmarks/local-spas/checkout-flow",
+    "application_tree": "cd3a2dcc9c15912a3bb6c654f83a1cfa0376f4ad",
+    "application_sha256": "0840940e56679baa5379126f4b997e7e57c41da6bb64a7a16a74b92f3def29be",
+    "lockfile_sha256": "d8b9e7a5ee06bf0697540cb441e955bdc48c1ffb5679e8cddc2aec2315d54d67",
+    "candidate_id": "cand_533dcae452f7",
+    "candidate_ids": [
+      "cand_533dcae452f7"
+    ],
+    "candidate_identity_scope": "case-and-run-local",
+    "capture_baseline_commit": "658b692329057a7b2b54be76cfcca276a6e3d594",
+    "capture_baseline_tree": "b97fe0741cad849159bd80172a7ec9603439adb2",
+    "review_checkpoint_commit": "b22dc6acfa6e9a7f192537199a5b611631ae29e0",
+    "review_checkpoint_tree": "951e09674670f935dfcc1bec3d154cfd2e0de302",
+    "review_checkpoint_index_sha256": "d3d044194472da1cd0d6d1c6f1f71aebd1376754fd5f7f5fa791f1eee623fb9f",
+    "source_checkpoint_commit": "5ea7861e76f61f7ee98af4f65326bfad97144fcc",
+    "source_checkpoint_tree": "0bb675c233e156064768c5f75a9dd02ef9ad55cd",
+    "source_checkpoint_index_path": "extension/artifact_validation/review-evidence/checkout-batch3-track-c-11-provisional/checkpoint-index.json",
+    "source_checkpoint_index_sha256": "cbdfedf0523a64ca3ee1e86bcd6c15c01ea2b176bc52c71f8bb5bbc426a76ddd"
+  },
+  "formal_assessment_provenance": {
+    "kind": "prior-codex-read-only-report-in-task-context",
+    "standalone_committed_artifact": null,
+    "standalone_digest": null
+  },
+  "evidence_binding": {
+    "proposal_path": "extension/artifact_validation/review-evidence/co-sem-077/review-inputs/co-sem-077-formal-review-proposal.json",
+    "proposal_sha256": "ea6ffeed5a5ae7174edbfe8faeb85b089090f2a02b215fff5570b0b93cb10dd0",
+    "mapping_path": "extension/artifact_validation/co-sem-077-observed-runs-v1.json",
+    "mapping_sha256": "2ab90ddd1f507f456a2387efe396bd317955cd39aa586176502e8ec718373d31",
+    "clean_retained_tree_sha256": "9c67647ded724b396ee5b00e65533259b4955e5733e9e72b917476a482d78895",
+    "seeded_retained_tree_sha256": "1c6dd8f8febe1060daad2a5cd6369c9b76d830a64f231d82811abea604350817",
+    "clean_recovery": "0/1",
+    "seeded_recovery": "1/1",
+    "candidate_cardinality": 1,
+    "clean_state": "state_0003",
+    "seeded_state": "state_0003",
+    "route": "/checkout/address",
+    "canonical_state": "CO-S010",
+    "package_level_control_status": "NOT_CONFIGURED",
+    "configured_controls": [],
+    "contract_validation": "PASS",
+    "mutation_isolation": "PASS",
+    "target_state_binding": "PASS",
+    "dom_isolation": "PASS",
+    "ax_isolation": "PASS",
+    "seeded_artifact_consulted": true,
+    "clean_first_provenance_claimed": false,
+    "llm_judgment_performed": false,
+    "raw_evidence_projection_cardinality": 2,
+    "mandatory_evidence_projections": [
+      {
+        "selector_hint": "[data-testid=\"address-postal-code\"]",
+        "control": {
+          "id": "address-postalCode",
+          "name": "postalCode"
+        },
+        "attributes": {
+          "type": "text",
+          "autocomplete": "postal-code",
+          "aria_invalid": "true",
+          "aria_describedby": "address-postalCode-error"
+        },
+        "attribute_contains": {
+          "label": "ZIP code"
+        },
+        "bucket": "form_controls",
+        "primary_evidence_key": "form_control"
+      },
+      {
+        "bucket": "referenced_elements",
+        "attributes": {
+          "text": "Email is required."
+        },
+        "primary_evidence_key": "error_message"
+      }
+    ],
+    "evidence_group_validation": "PASS",
+    "one_logical_candidate_after_grouping": true,
+    "error_message_target": "id:address-postalCode-error>#text[0]",
+    "semantic_input_target": "checkout.address.postalCode",
+    "aria_describedby": "address-postalCode-error"
+  },
+  "approval_boundary": {
+    "active_policy_selected": false,
+    "activation_authorized": false,
+    "accepted_current_policy_membership": 206
+  }
+}
