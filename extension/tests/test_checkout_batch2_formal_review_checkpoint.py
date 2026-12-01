@@ -33,6 +33,12 @@ PEER_TARGETS = {
   "co-sem-127": "checkout-progress-cart",
   "co-sem-130": "products-language-es",
 }
+RESULTS_RECORD = PACKAGE / "checkout-batch2-27-artifact-policy-activation-results.json"
+RESULTS_RECORD_SHA = (
+  "23d096da6d369331977245f7bc58af26285033c71e3e5b17ccccc3768692a38c")
+ACTIVE_PLAN_SHA = (
+  "0d7784a602990f6983e37e4f43aa108348eac3d811e9f1e0143eac00ae6b3228")
+STATUS_SHA = "1a88d7d9e17349b019b4321421f447e729075b6aaac4981c56ba021d8e34dfe2"
 
 
 def _json(path: Path) -> dict:
@@ -257,6 +263,136 @@ def test_all_27_cases_are_partitioned_once_and_selected() -> None:
   }
   for case_id in combined:
     assert (PACKAGE / f"checkout-{case_id}-review.json").is_file()
+
+
+def test_post_activation_result_binds_complete_committed_run() -> None:
+  record = _json(RESULTS_RECORD)
+  plan = _json(PACKAGE / "current-policy-validation-plan.json")
+  status = _json(PACKAGE / "implemented-current-policy-status.json")
+  selected = {
+    item["case_id"]
+    for item in current_policy_validation.build_combined_manifest(plan)["cases"]
+  }
+  validation = record["post_activation_validation"]
+  cohort = validation["cohort_result"]
+  outcomes = validation["all_case_outcomes"]
+
+  assert _sha(RESULTS_RECORD) == RESULTS_RECORD_SHA
+  assert _sha(PACKAGE / "current-policy-validation-plan.json") == ACTIVE_PLAN_SHA
+  assert _sha(PACKAGE / "implemented-current-policy-status.json") == STATUS_SHA
+  assert record["review_status"] == "implementation-pending-independent-review"
+  assert record["activation"] == {
+    "status": "active-and-post-activation-validated",
+    "commit": "c3c0199e91c27ad4efe012e55f26c6e95b8801db",
+    "tree": "b90b40a7f8f8085b645e4581fd8a745dd773a191",
+    "parent_commit": "b3de23f7ba5c0a0f197193671ac80d4664541376",
+    "patch_sha256": (
+      "faaa10bd946914c1f8759d7694b2e3cecaf42e2c7a197fbc92e41c80a5b62b04"),
+    "accepted_current_policy_membership": 206,
+    "validated_branch": "feature/checkout-scaled-batch",
+    "local_main_at_validation": "658b692329057a7b2b54be76cfcca276a6e3d594",
+  }
+  policy_binding = record["active_policy_binding"]
+  assert policy_binding["current_policy_plan"] == {
+    "path": "extension/artifact_validation/current-policy-validation-plan.json",
+    "sha256": ACTIVE_PLAN_SHA,
+  }
+  assert policy_binding["graph_validation_requirements"] == {
+    "path": "extension/artifact_validation/graph-validation-requirements.json",
+    "sha256": _sha(PACKAGE / "graph-validation-requirements.json"),
+  }
+  assert policy_binding["active_manifests"] == plan["active_manifests"]
+  assert len(policy_binding["active_manifests"]) == 94
+  for case_id in A_CASES + MANUAL_CASES + MAPPING_CASES:
+    approval = record["formal_approvals"][case_id]
+    assert _sha(ROOT / approval["path"]) == approval["sha256"]
+    assert approval["verdict"] == "PASS"
+    assert approval["source_review_verdict"] == (
+      "PASS_WITH_DOCUMENTED_LIMITATIONS")
+    assert _sha(ROOT / approval["reviewed_contract"]["path"]) == (
+      approval["reviewed_contract"]["sha256"])
+    assert _sha(ROOT / approval["formal_review_proposal"]["path"]) == (
+      approval["formal_review_proposal"]["sha256"])
+    assert _sha(ROOT / approval["observed_run_mapping"]["path"]) == (
+      approval["observed_run_mapping"]["sha256"])
+    assert approval["provenance"] == {
+      "seeded_artifact_consulted": True,
+      "clean_first_provenance_claimed": False,
+      "llm_judgment_performed": False,
+    }
+  assert set(outcomes) == selected
+  assert len(outcomes) == cohort["case_count"] == cohort["report_count"] == 206
+  assert cohort["executed_case_count"] == 205
+  assert cohort["preclassified_case_count"] == 1
+  assert cohort["status_counts"] == {
+    "PASS": 204, "FAIL": 0, "INSUFFICIENT_EVIDENCE": 2, "NOT_APPLICABLE": 0,
+  }
+  assert {case_id for case_id, value in outcomes.items()
+          if value == "INSUFFICIENT_EVIDENCE"} == {"fp-sem-029", "fp-sem-063"}
+  assert all(outcomes[case_id] == "PASS"
+             for case_id in A_CASES + MANUAL_CASES + MAPPING_CASES)
+  assert validation["execution"]["exit_code"] == 0
+  assert validation["execution"]["production_cli_used"] is True
+  assert validation["execution"]["external_validation_helper_used"] is False
+  assert validation["production_output"]["results_sha256"] == (
+    "b21e116dd8733acadf5f65dc5ed13fabc52edbfcbc1bc73be34d65b877eb0999")
+  assert validation["package"] == {
+    "path": (
+      "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch2-27-206-"
+      "postactivation-c3c0199e-v1"),
+    "manifest_sha256": (
+      "219b53d1ad52eac1c6534423963abf52d9128e32bffd27d355bcd5ff0db0440e"),
+    "package_tree_sha256": (
+      "c2c72c4e4fba7597712141def08632da1d28159954890d2262b01044459e977d"),
+    "payload_manifest_sha256": (
+      "90ae57ec9925ff30150f86cea79667deb5ba4d5e5d456f733055de6218148ffe"),
+    "payload_file_count": 950,
+  }
+  assert status["status_count_basis"] == (
+    "post-activation-checkout-batch2-27-206-case-validation")
+  assert record["boundaries"]["claims_independent_review_of_this_record"] is False
+
+
+def test_post_activation_result_preserves_track_and_historical_bindings() -> None:
+  record = _json(RESULTS_RECORD)
+  track = record["checkout_track_validation"]
+  assert track["status"] == "PASS"
+  assert track["track_b_cases"] == MANUAL_CASES
+  assert track["track_c_cases"] == MAPPING_CASES
+  for case_id, item in track["cases"].items():
+    assert case_id in set(MANUAL_CASES + MAPPING_CASES)
+    assert item["overall_status"] == "PASS"
+    assert item["provenance_status"] == "PASS"
+    assert item["target_coverage_status"] == "PASS"
+    assert item["dom_isolation_status"] == "PASS"
+    assert item["ax_isolation_status"] == "PASS"
+    assert item["mutation_targets"]
+    assert item["unexpected_differences"] == []
+    assert item["missing_evidence"] == []
+
+  prior = record["prior_result_bindings"]
+  expected = {
+    "historical_179_case_record": (
+      "extension/artifact_validation/booking-33-artifact-policy-activation-results.json",
+      "23276af19f7371f63651f54bf5c72c70f72185bdfdcca1b4ddadaf3a119d3b60"),
+    "historical_146_case_record": (
+      "extension/artifact_validation/task-manager-17-artifact-policy-activation-results.json",
+      "4ccf16f6ee2c17bf9df6cd32292d3e53624cf111f2c992962b607fda712ecaa6"),
+    "historical_129_case_record": (
+      "extension/artifact_validation/four-case-artifact-policy-activation-results.json",
+      "9c3d50a5554a6abdbc6450285ceaf6d75a9828eb1bfdbafe882c63e2e64f6a95"),
+    "historical_125_case_record": (
+      "extension/artifact_validation/finance-three-case-artifact-policy-activation-results.json",
+      "4e9aaa3059654d2b4bd948e592ddfd08f9ba3956d11c0b87b9e493e358e80106"),
+    "historical_122_case_record": (
+      "extension/artifact_validation/fp-sem-069-artifact-policy-activation-results.json",
+      "6773e8c0ab6ccf62501b42707104c5d778bc0cab8a4fcac03990bba9e4ddf32f"),
+  }
+  for key, (path, digest) in expected.items():
+    assert prior[key] == path
+    assert prior[f"{key}_sha256"] == digest
+    assert prior[f"{key}_unchanged"] is True
+    assert _sha(ROOT / path) == digest
 
 
 def test_documentation_is_truthful_and_has_no_control_bytes() -> None:

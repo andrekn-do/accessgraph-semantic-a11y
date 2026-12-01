@@ -1,0 +1,1647 @@
+{
+  "schema_version": "artifact-policy-case-activation-results-v1",
+  "record_id": "accessgraph-checkout-batch2-27-206-post-activation-result-c3c0199e",
+  "recorded_date": "2026-12-01",
+  "review_status": "implementation-pending-independent-review",
+  "case_ids": [
+    "co-sem-012",
+    "co-sem-013",
+    "co-sem-014",
+    "co-sem-015",
+    "co-sem-018",
+    "co-sem-019",
+    "co-sem-054",
+    "co-sem-061",
+    "co-sem-062",
+    "co-sem-063",
+    "co-sem-067",
+    "co-sem-068",
+    "co-sem-069",
+    "co-sem-070",
+    "co-sem-071",
+    "co-sem-072",
+    "co-sem-073",
+    "co-sem-090",
+    "co-sem-107",
+    "co-sem-108",
+    "co-sem-109",
+    "co-sem-118",
+    "co-sem-119",
+    "co-sem-127",
+    "co-sem-130",
+    "co-sem-137",
+    "co-sem-138"
+  ],
+  "applications": [
+    "checkout-flow"
+  ],
+  "application_names": [
+    "Checkout"
+  ],
+  "activation": {
+    "status": "active-and-post-activation-validated",
+    "commit": "c3c0199e91c27ad4efe012e55f26c6e95b8801db",
+    "tree": "b90b40a7f8f8085b645e4581fd8a745dd773a191",
+    "parent_commit": "b3de23f7ba5c0a0f197193671ac80d4664541376",
+    "patch_sha256": "faaa10bd946914c1f8759d7694b2e3cecaf42e2c7a197fbc92e41c80a5b62b04",
+    "accepted_current_policy_membership": 206,
+    "validated_branch": "feature/checkout-scaled-batch",
+    "local_main_at_validation": "658b692329057a7b2b54be76cfcca276a6e3d594"
+  },
+  "formal_approvals": {
+    "co-sem-012": {
+      "track": "C",
+      "path": "extension/artifact_validation/checkout-co-sem-012-review.json",
+      "sha256": "595bfe9c1896393841a94489c224f2fc63c5eded1708e50b650facbc11e6f161",
+      "verdict": "PASS",
+      "source_review_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+      "reviewed_contract": {
+        "path": "extension/artifact_validation/contracts/checkout-co-sem-012-reviewed/co-sem-012.json",
+        "sha256": "1068ffda421f0f9f05cfa91ef867898f4fa9f094da2f27bfa8872b4c4ccfefe3"
+      },
+      "formal_review_proposal": {
+        "path": "extension/artifact_validation/review-evidence/co-sem-012/review-inputs/co-sem-012-formal-review-proposal.json",
+        "sha256": "a3a76f75a531f5e43ec1145db66143c89ba29542609101cded1d45a19fecbc5b"
+      },
+      "observed_run_mapping": {
+        "path": "extension/artifact_validation/co-sem-012-observed-runs-v1.json",
+        "sha256": "2715f20afdc11b4cc61d5571a237941ecaa53783e29036a4dddc1d2fef5d4576"
+      },
+      "candidate_id": "cand_c75fd5a8dc25",
+      "retained_evidence": {
+        "clean_tree_sha256": "0af13f9d126ba781f0bd7eb1e5cc0dcb8dd07026b7f7693e723300dc049f6ffd",
+        "seeded_tree_sha256": "37a2ff33a548ef8d48e80f827828db38c47185743e32b64fc392b1fca7c2c987"
+      },
+      "provenance": {
+        "seeded_artifact_consulted": true,
+        "clean_first_provenance_claimed": false,
+        "llm_judgment_performed": false
+      }
+    },
+    "co-sem-013": {
+      "track": "A",
+      "path": "extension/artifact_validation/checkout-co-sem-013-review.json",
+      "sha256": "3f02e07f5622c9c4048fa8115fc11638680c81c970f3e20b7bc076ac00acbdd2",
+      "verdict": "PASS",
+      "source_review_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+      "reviewed_contract": {
+        "path": "extension/artifact_validation/contracts/checkout-co-sem-013-reviewed/co-sem-013.json",
+        "sha256": "cdc9610d36d6dd685e6b4c26168e77222bb8813c6da2739b9fe584c298294d23"
+      },
+      "formal_review_proposal": {
+        "path": "extension/artifact_validation/review-evidence/co-sem-013/review-inputs/co-sem-013-formal-review-proposal.json",
+        "sha256": "73d6615db11d7460ba4c0e390316c84a7e746a43201df92069e11803343a77eb"
+      },
+      "observed_run_mapping": {
+        "path": "extension/artifact_validation/co-sem-013-observed-runs-v1.json",
+        "sha256": "1ac17248a3c520bab5edcbabc174206f8b18f982ea4bf6885bc68405e1fef185"
+      },
+      "candidate_id": "cand_c75fd5a8dc25",
+      "retained_evidence": {
+        "clean_tree_sha256": "24a7fa57c1b909754f4780605b7f4881d1032a6c75eea20fc6ad1c0a68862410",
+        "seeded_tree_sha256": "145fffd5ed429adcfa36448ea01db65b6933658770c0994db7a6fa40e376dd91"
+      },
+      "provenance": {
+        "seeded_artifact_consulted": true,
+        "clean_first_provenance_claimed": false,
+        "llm_judgment_performed": false
+      }
+    },
+    "co-sem-014": {
+      "track": "C",
+      "path": "extension/artifact_validation/checkout-co-sem-014-review.json",
+      "sha256": "3f51fa5f5aac7fdd97da81237c0c0b1093c31e3e7cbfba69751f73555a8b0654",
+      "verdict": "PASS",
+      "source_review_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+      "reviewed_contract": {
+        "path": "extension/artifact_validation/contracts/checkout-co-sem-014-reviewed/co-sem-014.json",
+        "sha256": "9402c787d1cf406554ff0f582e92a1a77345b76527cbd274b1038e22f7f9268e"
+      },
+      "formal_review_proposal": {
+        "path": "extension/artifact_validation/review-evidence/co-sem-014/review-inputs/co-sem-014-formal-review-proposal.json",
+        "sha256": "fa81c79ee2e1c57ddd6f6345be47b390ef37aa5e785c9a94df5c29c3e8a87f6f"
+      },
+      "observed_run_mapping": {
+        "path": "extension/artifact_validation/co-sem-014-observed-runs-v1.json",
+        "sha256": "53c2ececb3b1284f5cc3d65b524efdb3b541d65f5151746f268a2c89ec6b5565"
+      },
+      "candidate_id": "cand_ddc499a30348",
+      "retained_evidence": {
+        "clean_tree_sha256": "d9bbc03d5d74040c6773c83eeab80286cbf5456e0144399ddbb70ee4812cd47c",
+        "seeded_tree_sha256": "b840e3a008693506398983db85dbf6b4b17e97b81d1fce3e3275398d68ad8d53"
+      },
+      "provenance": {
+        "seeded_artifact_consulted": true,
+        "clean_first_provenance_claimed": false,
+        "llm_judgment_performed": false
+      }
+    },
+    "co-sem-015": {
+      "track": "A",
+      "path": "extension/artifact_validation/checkout-co-sem-015-review.json",
+      "sha256": "2dca496ed4544beefd55ac3ec7fe8d8fe1123ee1ee1bb8bd4f948d80598f325b",
+      "verdict": "PASS",
+      "source_review_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+      "reviewed_contract": {
+        "path": "extension/artifact_validation/contracts/checkout-co-sem-015-reviewed/co-sem-015.json",
+        "sha256": "dc23161240dd3cf520bc1ac9c18d068de1fd8da36c4a674ddeeafb8066a74422"
+      },
+      "formal_review_proposal": {
+        "path": "extension/artifact_validation/review-evidence/co-sem-015/review-inputs/co-sem-015-formal-review-proposal.json",
+        "sha256": "dfef6246db4951663032051d0effe89674973af9fcbc379dd6eafea66dd48b8c"
+      },
+      "observed_run_mapping": {
+        "path": "extension/artifact_validation/co-sem-015-observed-runs-v1.json",
+        "sha256": "b9c55c3dda21831ea6d20a304b4ca949e72091e99f7820f3cdc08aab5b528d09"
+      },
+      "candidate_id": "cand_c75fd5a8dc25",
+      "retained_evidence": {
+        "clean_tree_sha256": "0af13f9d126ba781f0bd7eb1e5cc0dcb8dd07026b7f7693e723300dc049f6ffd",
+        "seeded_tree_sha256": "cf12b24ea2c0ac4dbca31d71593457fe38e3a672a379eb2ac933c47ffaeee380"
+      },
+      "provenance": {
+        "seeded_artifact_consulted": true,
+        "clean_first_provenance_claimed": false,
+        "llm_judgment_performed": false
+      }
+    },
+    "co-sem-018": {
+      "track": "A",
+      "path": "extension/artifact_validation/checkout-co-sem-018-review.json",
+      "sha256": "906d5fd096c0e52be13674896b4e6a54d22e21461fae78e7da0c1332d22fa25e",
+      "verdict": "PASS",
+      "source_review_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+      "reviewed_contract": {
+        "path": "extension/artifact_validation/contracts/checkout-co-sem-018-reviewed/co-sem-018.json",
+        "sha256": "6dff05f71715a82b7301199c69387f4cbdd47d49b24da407151308fa600ea8a9"
+      },
+      "formal_review_proposal": {
+        "path": "extension/artifact_validation/review-evidence/co-sem-018/review-inputs/co-sem-018-formal-review-proposal.json",
+        "sha256": "8ba5da222ffac119f507785d098fbc6cc2d54c0c1ce7eb8f51820cb9b2ed21a4"
+      },
+      "observed_run_mapping": {
+        "path": "extension/artifact_validation/co-sem-018-observed-runs-v1.json",
+        "sha256": "6d262550f40efadcb99d1ee412794ad36f0730905b64007d1da68ced659c9ed0"
+      },
+      "candidate_id": "cand_dab4337fb892",
+      "retained_evidence": {
+        "clean_tree_sha256": "89138cb0f377231b0ccf149fe6e2d30a75034e034b83a5909390efae6e513262",
+        "seeded_tree_sha256": "34157882781310fceebc364ac911bfa79d51bbdcd9a0221901d5e9a45e41aa6f"
+      },
+      "provenance": {
+        "seeded_artifact_consulted": true,
+        "clean_first_provenance_claimed": false,
+        "llm_judgment_performed": false
+      }
+    },
+    "co-sem-019": {
+      "track": "A",
+      "path": "extension/artifact_validation/checkout-co-sem-019-review.json",
+      "sha256": "9cb593cef66f4454c85610218d251ef1ecf6a979b919032cc2cc8c43f1f0a8ad",
+      "verdict": "PASS",
+      "source_review_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+      "reviewed_contract": {
+        "path": "extension/artifact_validation/contracts/checkout-co-sem-019-reviewed/co-sem-019.json",
+        "sha256": "4ee1983daa0509bedfc9479a9f31d2011ad5ae8c02adc5485b03bcb7e84b0583"
+      },
+      "formal_review_proposal": {
+        "path": "extension/artifact_validation/review-evidence/co-sem-019/review-inputs/co-sem-019-formal-review-proposal.json",
+        "sha256": "8e066055744fda706a1940726d399e5b8862d21a550d5c74c159e29a31c4e8f1"
+      },
+      "observed_run_mapping": {
+        "path": "extension/artifact_validation/co-sem-019-observed-runs-v1.json",
+        "sha256": "615f0500bac48acbeec4abb9a2ddcf5cf04019c78cdd2d63a7a6f3ca849a0fc1"
+      },
+      "candidate_id": "cand_f40eca834acb",
+      "retained_evidence": {
+        "clean_tree_sha256": "0af13f9d126ba781f0bd7eb1e5cc0dcb8dd07026b7f7693e723300dc049f6ffd",
+        "seeded_tree_sha256": "66b366cecb634849fb29992571bdd43da27282012b7ef79578c17a6d48ddd0de"
+      },
+      "provenance": {
+        "seeded_artifact_consulted": true,
+        "clean_first_provenance_claimed": false,
+        "llm_judgment_performed": false
+      }
+    },
+    "co-sem-054": {
+      "track": "A",
+      "path": "extension/artifact_validation/checkout-co-sem-054-review.json",
+      "sha256": "e9aac4f4a66309eaa39a9218114384b9050ac01a2fc554ddc79012be4c207be8",
+      "verdict": "PASS",
+      "source_review_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+      "reviewed_contract": {
+        "path": "extension/artifact_validation/contracts/checkout-co-sem-054-reviewed/co-sem-054.json",
+        "sha256": "9ccf73fff263f213313d63478ef69c9bd827f0609e722dc488758aae384c0349"
+      },
+      "formal_review_proposal": {
+        "path": "extension/artifact_validation/review-evidence/co-sem-054/review-inputs/co-sem-054-formal-review-proposal.json",
+        "sha256": "a5e59c6c0f0a5ce236b8bdf7ec92bcf61d352cb62ec4eb284e06edba3b1f2e36"
+      },
+      "observed_run_mapping": {
+        "path": "extension/artifact_validation/co-sem-054-observed-runs-v1.json",
+        "sha256": "5db532a08661d7eb45c57548c30ff4c96559cd0ddecbe57fbc1b1d7325265e28"
+      },
+      "candidate_id": "cand_5abd2fe14374",
+      "retained_evidence": {
+        "clean_tree_sha256": "27134fefe15b4cb19b284c5bf1d8443b8a98931d940f8795554a8a2b5e20878b",
+        "seeded_tree_sha256": "f0edcee0bb496157210be41d15a16ddca89479d8c45f2ad889504e8850c52e72"
+      },
+      "provenance": {
+        "seeded_artifact_consulted": true,
+        "clean_first_provenance_claimed": false,
+        "llm_judgment_performed": false
+      }
+    },
+    "co-sem-061": {
+      "track": "A",
+      "path": "extension/artifact_validation/checkout-co-sem-061-review.json",
+      "sha256": "3d443a1959b43edcb9f05fe70f7f0fa05d30f5a32ebe428c8995b2a33cca692f",
+      "verdict": "PASS",
+      "source_review_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+      "reviewed_contract": {
+        "path": "extension/artifact_validation/contracts/checkout-co-sem-061-reviewed/co-sem-061.json",
+        "sha256": "6b16f8fcfb63c8920bd815b75ac5272a7c5ca6fb56026788adb84c42c674b4b8"
+      },
+      "formal_review_proposal": {
+        "path": "extension/artifact_validation/review-evidence/co-sem-061/review-inputs/co-sem-061-formal-review-proposal.json",
+        "sha256": "769265f470cd6e4a241f1e565ea23e09ba23b65465d0dc8195e725875d7766c5"
+      },
+      "observed_run_mapping": {
+        "path": "extension/artifact_validation/co-sem-061-observed-runs-v1.json",
+        "sha256": "01e5d1561dcccab9b7ffefa3779d58eca8fbec82749015fd47f0e5cd12e24fb2"
+      },
+      "candidate_id": "cand_32a8f5c9ff8e",
+      "retained_evidence": {
+        "clean_tree_sha256": "993311913cace8660651980b8a03cb31d09cf8e221d58041187da16b9131f479",
+        "seeded_tree_sha256": "ec526a1e78264782a9e38f79f161174323788779a0a42cb09c0997491a4e89f7"
+      },
+      "provenance": {
+        "seeded_artifact_consulted": true,
+        "clean_first_provenance_claimed": false,
+        "llm_judgment_performed": false
+      }
+    },
+    "co-sem-062": {
+      "track": "A",
+      "path": "extension/artifact_validation/checkout-co-sem-062-review.json",
+      "sha256": "276d3bc88468e35c51049accae0a798948d3e063107afa099e57851032766703",
+      "verdict": "PASS",
+      "source_review_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+      "reviewed_contract": {
+        "path": "extension/artifact_validation/contracts/checkout-co-sem-062-reviewed/co-sem-062.json",
+        "sha256": "8dbeb35f00c020835c3c953213b5837a39183c36ce682efe5de3b91f02e873ba"
+      },
+      "formal_review_proposal": {
+        "path": "extension/artifact_validation/review-evidence/co-sem-062/review-inputs/co-sem-062-formal-review-proposal.json",
+        "sha256": "fc2d40bed921f68277ad2c8502d359c962a1d8b2979a855088e9069ca64d9516"
+      },
+      "observed_run_mapping": {
+        "path": "extension/artifact_validation/co-sem-062-observed-runs-v1.json",
+        "sha256": "88e98d8150668780e5bae435bd5510324324679891b2634ef6303ad66dc66098"
+      },
+      "candidate_id": "cand_d53bccfcf510",
+      "retained_evidence": {
+        "clean_tree_sha256": "4d901a2243a6d68b5abf1f9aa66f4d246296a7772e0051ebda6b330b5a65228c",
+        "seeded_tree_sha256": "d9eff5218ba1c0d16662fadbf9d003875b0d242cf84b5dc5d5a181b3e1692d15"
+      },
+      "provenance": {
+        "seeded_artifact_consulted": true,
+        "clean_first_provenance_claimed": false,
+        "llm_judgment_performed": false
+      }
+    },
+    "co-sem-063": {
+      "track": "A",
+      "path": "extension/artifact_validation/checkout-co-sem-063-review.json",
+      "sha256": "bac9e4e5551e58fa5cdf36f7b568c9e37cad9e3261f955bcc53b57e6ea557152",
+      "verdict": "PASS",
+      "source_review_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+      "reviewed_contract": {
+        "path": "extension/artifact_validation/contracts/checkout-co-sem-063-reviewed/co-sem-063.json",
+        "sha256": "cf35eb6ecf628ce17bda3a6f113214327d7b9f3d60a85f64ac173e6ab13a0ba0"
+      },
+      "formal_review_proposal": {
+        "path": "extension/artifact_validation/review-evidence/co-sem-063/review-inputs/co-sem-063-formal-review-proposal.json",
+        "sha256": "ae31cc4d870c3620bb42d82b2da748286981e1a1ad9b311373ed40b7699d4de7"
+      },
+      "observed_run_mapping": {
+        "path": "extension/artifact_validation/co-sem-063-observed-runs-v1.json",
+        "sha256": "0aa8a2ad7f994eeaf42ff8354ea855efc33e0d5dd4b19875ce30935c26a07123"
+      },
+      "candidate_id": "cand_66664608e40f",
+      "retained_evidence": {
+        "clean_tree_sha256": "0774373daaac4f849b246a8f039f1cbcfaf860c9fe6132640d76b64c6b870da6",
+        "seeded_tree_sha256": "523bb104d3d686758e508ef1f95f4ad6d31d3da27d6c206207016749ac9ff2cd"
+      },
+      "provenance": {
+        "seeded_artifact_consulted": true,
+        "clean_first_provenance_claimed": false,
+        "llm_judgment_performed": false
+      }
+    },
+    "co-sem-067": {
+      "track": "B",
+      "path": "extension/artifact_validation/checkout-co-sem-067-review.json",
+      "sha256": "f95a85a6231e5357d2decb27ebf72a298ee23266d7a5794b78e8058fd2335c87",
+      "verdict": "PASS",
+      "source_review_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+      "reviewed_contract": {
+        "path": "extension/artifact_validation/contracts/checkout-co-sem-067-reviewed/co-sem-067.json",
+        "sha256": "5e0961e6d3abade08dc2dab5c9b06d15e6d987529408e27828cc4ba9266f5710"
+      },
+      "formal_review_proposal": {
+        "path": "extension/artifact_validation/review-evidence/co-sem-067/review-inputs/co-sem-067-formal-review-proposal.json",
+        "sha256": "12967a9949d86736dcf14fb734710c456547f45a1b506bfa14df90e65b2f43bd"
+      },
+      "observed_run_mapping": {
+        "path": "extension/artifact_validation/co-sem-067-observed-runs-v1.json",
+        "sha256": "b506f8e30f65c34735bc0a4c82593e33f9b6d090e7697d1ff437b0b3c362a2c3"
+      },
+      "candidate_id": "cand_f97b323cd00c",
+      "retained_evidence": {
+        "clean_tree_sha256": "a8b8a1c4e6d214f1c1a8d6c7cf24c0f6a73401b94ec44e321352e49afa872709",
+        "seeded_tree_sha256": "9cc6d4af6cda24b324c4acb9fa2e5e24b5020041a40f2b908223e7b4a11cf431"
+      },
+      "provenance": {
+        "seeded_artifact_consulted": true,
+        "clean_first_provenance_claimed": false,
+        "llm_judgment_performed": false
+      }
+    },
+    "co-sem-068": {
+      "track": "A",
+      "path": "extension/artifact_validation/checkout-co-sem-068-review.json",
+      "sha256": "21c9dae423543938bff3edc9cbba11073b3538db982d01663332b6bb475714ca",
+      "verdict": "PASS",
+      "source_review_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+      "reviewed_contract": {
+        "path": "extension/artifact_validation/contracts/checkout-co-sem-068-reviewed/co-sem-068.json",
+        "sha256": "d264c7710d85ac793af1a74094588d4c3241715517b6da42995349d145ccd27e"
+      },
+      "formal_review_proposal": {
+        "path": "extension/artifact_validation/review-evidence/co-sem-068/review-inputs/co-sem-068-formal-review-proposal.json",
+        "sha256": "dfdac8d7f0e2731053ccdfe45d590f51c0f955e22ec4df9f46b82bc422cb3f52"
+      },
+      "observed_run_mapping": {
+        "path": "extension/artifact_validation/co-sem-068-observed-runs-v1.json",
+        "sha256": "8c8e2081695584e6596dda0cb8e2a4e177c51ca021bb721955f62e21e7e6563f"
+      },
+      "candidate_id": "cand_748a49dba049",
+      "retained_evidence": {
+        "clean_tree_sha256": "568def72e8448aa3f3a3c35f0c07b6e3591eb5f984fbd1fb9ebb60bc3bfcb61d",
+        "seeded_tree_sha256": "025d446d12a6b638197c304e69f071f9fa249dfae3c6588eb249beebdaf69ddd"
+      },
+      "provenance": {
+        "seeded_artifact_consulted": true,
+        "clean_first_provenance_claimed": false,
+        "llm_judgment_performed": false
+      }
+    },
+    "co-sem-069": {
+      "track": "A",
+      "path": "extension/artifact_validation/checkout-co-sem-069-review.json",
+      "sha256": "36447db679659053eeb1a1d03fb1501baeca17ebed21a69835fe1a259c005442",
+      "verdict": "PASS",
+      "source_review_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+      "reviewed_contract": {
+        "path": "extension/artifact_validation/contracts/checkout-co-sem-069-reviewed/co-sem-069.json",
+        "sha256": "186086d3d8af5efc4479602431be57d388476bf914009af9eb0a840da2acadc9"
+      },
+      "formal_review_proposal": {
+        "path": "extension/artifact_validation/review-evidence/co-sem-069/review-inputs/co-sem-069-formal-review-proposal.json",
+        "sha256": "a6b2d0b55036cd7a3191caa4b206894e2e7863cbbe4acbe0f8781fa262dd9e77"
+      },
+      "observed_run_mapping": {
+        "path": "extension/artifact_validation/co-sem-069-observed-runs-v1.json",
+        "sha256": "967440623d1d546a8e8014e4eed72be195e6d0a08958d7fc2faaef338216186f"
+      },
+      "candidate_id": "cand_bf9b30cab113",
+      "retained_evidence": {
+        "clean_tree_sha256": "f2f06ed502e87e0a98f04a7d4f5f9c2b0a89c1e98bd45e56072b8557ff5beec1",
+        "seeded_tree_sha256": "d6794a4b124e8374c7eb86784dd79e0e310394cd672831ff6d564c54283b9bf4"
+      },
+      "provenance": {
+        "seeded_artifact_consulted": true,
+        "clean_first_provenance_claimed": false,
+        "llm_judgment_performed": false
+      }
+    },
+    "co-sem-070": {
+      "track": "A",
+      "path": "extension/artifact_validation/checkout-co-sem-070-review.json",
+      "sha256": "f836b948cc071889f91cb16e921d18416658ea914782543b882964aeab4ed7de",
+      "verdict": "PASS",
+      "source_review_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+      "reviewed_contract": {
+        "path": "extension/artifact_validation/contracts/checkout-co-sem-070-reviewed/co-sem-070.json",
+        "sha256": "10225c6d366d5921fb6f0b0cc96b33977d571a4e0c4ce50d29d8dc0e87125e1c"
+      },
+      "formal_review_proposal": {
+        "path": "extension/artifact_validation/review-evidence/co-sem-070/review-inputs/co-sem-070-formal-review-proposal.json",
+        "sha256": "f8de9813c6ecb1e9753d449d9b06003f07d52b79cd8dfcb2dea1817101cb23b4"
+      },
+      "observed_run_mapping": {
+        "path": "extension/artifact_validation/co-sem-070-observed-runs-v1.json",
+        "sha256": "7b54df7c3373134571652abd02de1b28ac5fd054f48367fdf9415a273638d806"
+      },
+      "candidate_id": "cand_21733b48d7b7",
+      "retained_evidence": {
+        "clean_tree_sha256": "6cd7fe88d2cb03343bf43c06dfbefd7a2044ad8d7811f8bde0e0184b3acdbde0",
+        "seeded_tree_sha256": "b8bda292d3a3efbaf94f899cf4f779d580e50d871a4a3ba6ad2ef6e321d469af"
+      },
+      "provenance": {
+        "seeded_artifact_consulted": true,
+        "clean_first_provenance_claimed": false,
+        "llm_judgment_performed": false
+      }
+    },
+    "co-sem-071": {
+      "track": "A",
+      "path": "extension/artifact_validation/checkout-co-sem-071-review.json",
+      "sha256": "975507e5a784181300bd76d22f191602d0a9bc45730deb4d13ed1b6db7b065f9",
+      "verdict": "PASS",
+      "source_review_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+      "reviewed_contract": {
+        "path": "extension/artifact_validation/contracts/checkout-co-sem-071-reviewed/co-sem-071.json",
+        "sha256": "b00bff99435a45b580d88379a61e4d8adee52c5ac102692f85494015ad97c4e8"
+      },
+      "formal_review_proposal": {
+        "path": "extension/artifact_validation/review-evidence/co-sem-071/review-inputs/co-sem-071-formal-review-proposal.json",
+        "sha256": "e1cf60af586c5cb8b1b9e808dafb2f5e2c9f454688d5e0c8581d0388fc74554b"
+      },
+      "observed_run_mapping": {
+        "path": "extension/artifact_validation/co-sem-071-observed-runs-v1.json",
+        "sha256": "7fb3bfb124c4570c2fc8db3b9cc176c4ab4e9acde83070cb681ded6b0d5bdf51"
+      },
+      "candidate_id": "cand_f5b79ef82b7e",
+      "retained_evidence": {
+        "clean_tree_sha256": "1c27408575b7fea6dfe576291a2e52bd8b11edfe88508a8a873240ef78ddf7be",
+        "seeded_tree_sha256": "58f2b8f6578286fdae7f9bf86576be1a16a7ef7b0fb9b6ba2866cd349d919374"
+      },
+      "provenance": {
+        "seeded_artifact_consulted": true,
+        "clean_first_provenance_claimed": false,
+        "llm_judgment_performed": false
+      }
+    },
+    "co-sem-072": {
+      "track": "A",
+      "path": "extension/artifact_validation/checkout-co-sem-072-review.json",
+      "sha256": "df301fd09f9250538e29cbe3eca28a4d7b0b99c7d3d590cdf363ec61b7139cd7",
+      "verdict": "PASS",
+      "source_review_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+      "reviewed_contract": {
+        "path": "extension/artifact_validation/contracts/checkout-co-sem-072-reviewed/co-sem-072.json",
+        "sha256": "b09524713a679813918fcc0f556875932bac75fe102190aafacf7c50e48546a0"
+      },
+      "formal_review_proposal": {
+        "path": "extension/artifact_validation/review-evidence/co-sem-072/review-inputs/co-sem-072-formal-review-proposal.json",
+        "sha256": "3f774915171b10578807f29c4d447e78f52ec975af7dcf906cd101398b8d4f13"
+      },
+      "observed_run_mapping": {
+        "path": "extension/artifact_validation/co-sem-072-observed-runs-v1.json",
+        "sha256": "66996bb7c58cf122cb7d4a41b52ce67cb42ddd5a81c95bab3b06bcb5b259f4b3"
+      },
+      "candidate_id": "cand_2ebccfa9fe19",
+      "retained_evidence": {
+        "clean_tree_sha256": "83f3443fe09d2fec0232b009f9d478e92acab940c4df0c0b0656b8da21f62c83",
+        "seeded_tree_sha256": "c75c8f318557d8cb4ed40a7affc9b96811901b7b1dc0ca7bac3f688afd6c9ec9"
+      },
+      "provenance": {
+        "seeded_artifact_consulted": true,
+        "clean_first_provenance_claimed": false,
+        "llm_judgment_performed": false
+      }
+    },
+    "co-sem-073": {
+      "track": "A",
+      "path": "extension/artifact_validation/checkout-co-sem-073-review.json",
+      "sha256": "bbb5d612c96cbd87e926404781fc66a7996f914b1be50888516c7853466f3175",
+      "verdict": "PASS",
+      "source_review_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+      "reviewed_contract": {
+        "path": "extension/artifact_validation/contracts/checkout-co-sem-073-reviewed/co-sem-073.json",
+        "sha256": "9aa1adc26880bbfb99ed16c6d5df82720db2a5465f84013df48b612f68f81cc4"
+      },
+      "formal_review_proposal": {
+        "path": "extension/artifact_validation/review-evidence/co-sem-073/review-inputs/co-sem-073-formal-review-proposal.json",
+        "sha256": "a38813fd368c29be2ca13468c9fd0d6d4bfe469294fb18f498d8213cde82d4b6"
+      },
+      "observed_run_mapping": {
+        "path": "extension/artifact_validation/co-sem-073-observed-runs-v1.json",
+        "sha256": "63682ff06da01220840c95b6991707b4bd7971502617110a575a42e9cbd4eb05"
+      },
+      "candidate_id": "cand_df11997f7d89",
+      "retained_evidence": {
+        "clean_tree_sha256": "98fb7bd7f61b9d584a1faaa4e08b4fc64f13128b0868bf51d7b212593088ad8e",
+        "seeded_tree_sha256": "b173cbd3b0b9bcbedd83ed1f05b4b238e83eb742282275842a687b1af913c03d"
+      },
+      "provenance": {
+        "seeded_artifact_consulted": true,
+        "clean_first_provenance_claimed": false,
+        "llm_judgment_performed": false
+      }
+    },
+    "co-sem-090": {
+      "track": "B",
+      "path": "extension/artifact_validation/checkout-co-sem-090-review.json",
+      "sha256": "543019302193467dedbffb0996a47b8779aac52aa9dcf0275129584365e475ba",
+      "verdict": "PASS",
+      "source_review_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+      "reviewed_contract": {
+        "path": "extension/artifact_validation/contracts/checkout-co-sem-090-reviewed/co-sem-090.json",
+        "sha256": "1d64dba8a4999d469e6ff1c154303e1a1bd5298a84e8385ccc6914763b19eddf"
+      },
+      "formal_review_proposal": {
+        "path": "extension/artifact_validation/review-evidence/co-sem-090/review-inputs/co-sem-090-formal-review-proposal.json",
+        "sha256": "2b09ec814818ccd7dbcf2e912a1dd9f9c982283cdbdcb370cb43125f4b0501ad"
+      },
+      "observed_run_mapping": {
+        "path": "extension/artifact_validation/co-sem-090-observed-runs-v1.json",
+        "sha256": "51ab8155de8174e2cd8f8b1c3486287d0221181dd02828909d3ad85b53fe385a"
+      },
+      "candidate_id": "cand_5eb12f09d6b3",
+      "retained_evidence": {
+        "clean_tree_sha256": "8a83a72caf0b3472a1780d29c00adbdfb309f0bcc666a96556782d2e0ac89fc0",
+        "seeded_tree_sha256": "001da3778898c37fe080972497c2ad75274284a5dbe46a8b983a04d37604b125"
+      },
+      "provenance": {
+        "seeded_artifact_consulted": true,
+        "clean_first_provenance_claimed": false,
+        "llm_judgment_performed": false
+      }
+    },
+    "co-sem-107": {
+      "track": "C",
+      "path": "extension/artifact_validation/checkout-co-sem-107-review.json",
+      "sha256": "6ba23c1c1d80fdfab20eaf4750426c18ff9ca9aa2520e3774af18ff3200aa195",
+      "verdict": "PASS",
+      "source_review_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+      "reviewed_contract": {
+        "path": "extension/artifact_validation/contracts/checkout-co-sem-107-reviewed/co-sem-107.json",
+        "sha256": "e27ac705672dee1522e46db3b5185a886e73df6259f6e02d4012f30279373d7a"
+      },
+      "formal_review_proposal": {
+        "path": "extension/artifact_validation/review-evidence/co-sem-107/review-inputs/co-sem-107-formal-review-proposal.json",
+        "sha256": "dd273983d2a5f56f6cf031c98e6928458f65fdd636f1b580f8b988b72eaed2d4"
+      },
+      "observed_run_mapping": {
+        "path": "extension/artifact_validation/co-sem-107-observed-runs-v1.json",
+        "sha256": "efe3bd4cb2f0f7d898b54e1c9a719725145b00901836c5a908ccc05080685519"
+      },
+      "candidate_id": "cand_7f9e76a93a98",
+      "retained_evidence": {
+        "clean_tree_sha256": "e6d67246266e3de0f9772e94fbaf9a4ae489998999e6fce01f08303b24386945",
+        "seeded_tree_sha256": "b60609969150211da245c19c3596e567db34ab56b8b2f3c2db151deb4861ae1a"
+      },
+      "provenance": {
+        "seeded_artifact_consulted": true,
+        "clean_first_provenance_claimed": false,
+        "llm_judgment_performed": false
+      }
+    },
+    "co-sem-108": {
+      "track": "C",
+      "path": "extension/artifact_validation/checkout-co-sem-108-review.json",
+      "sha256": "c5ac8ff8b8a6da303e5363c1eec33290233c9171b93cfd2c806834c3bf8e29f3",
+      "verdict": "PASS",
+      "source_review_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+      "reviewed_contract": {
+        "path": "extension/artifact_validation/contracts/checkout-co-sem-108-reviewed/co-sem-108.json",
+        "sha256": "a99317bd5ddef015c36593ada80f6c0ee8de912843da994fc007596519b308fe"
+      },
+      "formal_review_proposal": {
+        "path": "extension/artifact_validation/review-evidence/co-sem-108/review-inputs/co-sem-108-formal-review-proposal.json",
+        "sha256": "111e92c6eb16cd3d8b96eef0d2cc2fbf5c1006de8597dd23310b213651ab22ce"
+      },
+      "observed_run_mapping": {
+        "path": "extension/artifact_validation/co-sem-108-observed-runs-v1.json",
+        "sha256": "55896872bcea2bc542f2b6f2e682f83ba0571b42e9fd1bd3f2aea528db159be8"
+      },
+      "candidate_id": "cand_40d10cccf845",
+      "retained_evidence": {
+        "clean_tree_sha256": "d6f0beacc989c40e229e7faabf560fff5eed1f782a5e633483d815b46d5fb6c3",
+        "seeded_tree_sha256": "ca6246e2df5a87ae93ca5f34a423dbec5129613109779b16378628b3e9654b75"
+      },
+      "provenance": {
+        "seeded_artifact_consulted": true,
+        "clean_first_provenance_claimed": false,
+        "llm_judgment_performed": false
+      }
+    },
+    "co-sem-109": {
+      "track": "C",
+      "path": "extension/artifact_validation/checkout-co-sem-109-review.json",
+      "sha256": "9f2c6547491e6db949dc882d88274bee788391b7d47851c2621c80d00c46f820",
+      "verdict": "PASS",
+      "source_review_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+      "reviewed_contract": {
+        "path": "extension/artifact_validation/contracts/checkout-co-sem-109-reviewed/co-sem-109.json",
+        "sha256": "e008eabeb44902a9c4cb3dfb79ac16583d33bca46e27b78fb5b3871529ec2ca6"
+      },
+      "formal_review_proposal": {
+        "path": "extension/artifact_validation/review-evidence/co-sem-109/review-inputs/co-sem-109-formal-review-proposal.json",
+        "sha256": "19f37f1c54c54664f8f1ef4afcb37e79e506699c94cdd07a4213ae3fa321c4e5"
+      },
+      "observed_run_mapping": {
+        "path": "extension/artifact_validation/co-sem-109-observed-runs-v1.json",
+        "sha256": "2e9974f0663f04a0a66932d443e5910907dc22ba7f5c833fb925883b0b1b2d39"
+      },
+      "candidate_id": "cand_5c89039fac29",
+      "retained_evidence": {
+        "clean_tree_sha256": "4eb8b61166df83ddd3f7223ccbfb6a8c56342c77db828a7ba9c10d4522c6b3a7",
+        "seeded_tree_sha256": "26330bea8248fbd93cdbfe110400dfb66d84643dc4e8a927feb1a0d5225cce4d"
+      },
+      "provenance": {
+        "seeded_artifact_consulted": true,
+        "clean_first_provenance_claimed": false,
+        "llm_judgment_performed": false
+      }
+    },
+    "co-sem-118": {
+      "track": "A",
+      "path": "extension/artifact_validation/checkout-co-sem-118-review.json",
+      "sha256": "f6e66b099ce7b1c776bebbac21f074f66f7aa2ac99863696d0974ae74dd6a9df",
+      "verdict": "PASS",
+      "source_review_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+      "reviewed_contract": {
+        "path": "extension/artifact_validation/contracts/checkout-co-sem-118-reviewed/co-sem-118.json",
+        "sha256": "5abcd4ba63e0516a91c949340ec0aef2fbcbd759026a427f6012a7dfa464f935"
+      },
+      "formal_review_proposal": {
+        "path": "extension/artifact_validation/review-evidence/co-sem-118/review-inputs/co-sem-118-formal-review-proposal.json",
+        "sha256": "ace09364874926c82c8ad0e3b58ded5568f237463f4f53ca454b54db445d8326"
+      },
+      "observed_run_mapping": {
+        "path": "extension/artifact_validation/co-sem-118-observed-runs-v1.json",
+        "sha256": "f1bb255acf2a4c302e598df017b2275b15ee0ac7ae5d3350072e042aa81f94c3"
+      },
+      "candidate_id": "cand_f4a5a8c5f21a",
+      "retained_evidence": {
+        "clean_tree_sha256": "ecb1e7829f78ece1f2642aa8d57625fe2752887ade28408fc68670ed16bb1095",
+        "seeded_tree_sha256": "1317bb207ed3fd0271defa08530bd67109f5b9862379a1ca6142517b14326f94"
+      },
+      "provenance": {
+        "seeded_artifact_consulted": true,
+        "clean_first_provenance_claimed": false,
+        "llm_judgment_performed": false
+      }
+    },
+    "co-sem-119": {
+      "track": "A",
+      "path": "extension/artifact_validation/checkout-co-sem-119-review.json",
+      "sha256": "926d734285cfff9374632996be3c9a134f229392aac80ca184f5bdb3fb5ab510",
+      "verdict": "PASS",
+      "source_review_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+      "reviewed_contract": {
+        "path": "extension/artifact_validation/contracts/checkout-co-sem-119-reviewed/co-sem-119.json",
+        "sha256": "85f2f6f5239315131d37c0e76d95a582480a3060a32473248c71579f0cfece38"
+      },
+      "formal_review_proposal": {
+        "path": "extension/artifact_validation/review-evidence/co-sem-119/review-inputs/co-sem-119-formal-review-proposal.json",
+        "sha256": "6bfb6a62ae0f7d2f4f9841039864644ea0e9282d3b0ad2bf7a64b0145f1b9607"
+      },
+      "observed_run_mapping": {
+        "path": "extension/artifact_validation/co-sem-119-observed-runs-v1.json",
+        "sha256": "18d0fb6017db68e9249fe45443bacb1beaefbe162404b11f4c423c28488455f7"
+      },
+      "candidate_id": "cand_7eac3fcb8eda",
+      "retained_evidence": {
+        "clean_tree_sha256": "24c7a14448c1950d2cd72ebbab77e49dec434abf9a652859e41279092720bbec",
+        "seeded_tree_sha256": "f855942c9bea4e721f0cc904a97d3405501c78fc2803c7212657a2a77a7d6de0"
+      },
+      "provenance": {
+        "seeded_artifact_consulted": true,
+        "clean_first_provenance_claimed": false,
+        "llm_judgment_performed": false
+      }
+    },
+    "co-sem-127": {
+      "track": "B",
+      "path": "extension/artifact_validation/checkout-co-sem-127-review.json",
+      "sha256": "26bd360d2b0ff66923810142af2a7522f2b9c91832f5d3dbce4838b37b2d1597",
+      "verdict": "PASS",
+      "source_review_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+      "reviewed_contract": {
+        "path": "extension/artifact_validation/contracts/checkout-co-sem-127-reviewed/co-sem-127.json",
+        "sha256": "d1256270be303927351139acc17c112bac9842c2eea45006c9faa806dba89bbb"
+      },
+      "formal_review_proposal": {
+        "path": "extension/artifact_validation/review-evidence/co-sem-127/review-inputs/co-sem-127-formal-review-proposal.json",
+        "sha256": "25e18dfc5d242b58ca904800462ee7637b8d91bef4bc75d352cbab5969c37908"
+      },
+      "observed_run_mapping": {
+        "path": "extension/artifact_validation/co-sem-127-observed-runs-v1.json",
+        "sha256": "23de2334fad7b566cd2e1406a4ddbe75ea4929a157e39bb96bd97dfaf53948f7"
+      },
+      "candidate_id": "cand_70561b44e725",
+      "retained_evidence": {
+        "clean_tree_sha256": "50d649d802536266bfba7a453e309d5692d462278d7aa79543bce2563c72071a",
+        "seeded_tree_sha256": "095e2113070e34efd7f0ad7a756115f6de64ed0d3409fe55139e9d193b5779d3"
+      },
+      "provenance": {
+        "seeded_artifact_consulted": true,
+        "clean_first_provenance_claimed": false,
+        "llm_judgment_performed": false
+      }
+    },
+    "co-sem-130": {
+      "track": "B",
+      "path": "extension/artifact_validation/checkout-co-sem-130-review.json",
+      "sha256": "0bebf91bc51a2f12b023148f12ec8191edd83d80c49ef318464583242af426cb",
+      "verdict": "PASS",
+      "source_review_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+      "reviewed_contract": {
+        "path": "extension/artifact_validation/contracts/checkout-co-sem-130-reviewed/co-sem-130.json",
+        "sha256": "1a381d1e0943f0f6bc4ea50008d78cef5af0755f631502b85051745bab1c0502"
+      },
+      "formal_review_proposal": {
+        "path": "extension/artifact_validation/review-evidence/co-sem-130/review-inputs/co-sem-130-formal-review-proposal.json",
+        "sha256": "0346e9cc1678fdf668162db1ecd241e5405363b1668519cc966c7807ec0b351b"
+      },
+      "observed_run_mapping": {
+        "path": "extension/artifact_validation/co-sem-130-observed-runs-v1.json",
+        "sha256": "9c7bc52dbc0579dbfd19e296b7da6450489e75fedb1a5f87ee30765be5ebf8b2"
+      },
+      "candidate_id": "cand_575cff792d92",
+      "retained_evidence": {
+        "clean_tree_sha256": "0af13f9d126ba781f0bd7eb1e5cc0dcb8dd07026b7f7693e723300dc049f6ffd",
+        "seeded_tree_sha256": "d6f4c6cc489b930eb26bc54264538164adb17e904660807722a18200bf360b0d"
+      },
+      "provenance": {
+        "seeded_artifact_consulted": true,
+        "clean_first_provenance_claimed": false,
+        "llm_judgment_performed": false
+      }
+    },
+    "co-sem-137": {
+      "track": "A",
+      "path": "extension/artifact_validation/checkout-co-sem-137-review.json",
+      "sha256": "28ccc9d02736f7466afe2538051f554e04b46b646bf0ac6b5f82c8fdcf1a6a5a",
+      "verdict": "PASS",
+      "source_review_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+      "reviewed_contract": {
+        "path": "extension/artifact_validation/contracts/checkout-co-sem-137-reviewed/co-sem-137.json",
+        "sha256": "42f9f7ea544816d84ac9ecd1e219a59e6cec298000b4ac962245ddf4ac3bd845"
+      },
+      "formal_review_proposal": {
+        "path": "extension/artifact_validation/review-evidence/co-sem-137/review-inputs/co-sem-137-formal-review-proposal.json",
+        "sha256": "09e202be88bf9be187c7f0ad4c84daa9bb5826308f33209c9b817bce6106ba72"
+      },
+      "observed_run_mapping": {
+        "path": "extension/artifact_validation/co-sem-137-observed-runs-v1.json",
+        "sha256": "4a49905909ca8c10ac6d3b0bbd4c5850feb4361e4c1156e28de0c481bfeb4feb"
+      },
+      "candidate_id": "cand_ddc499a30348",
+      "retained_evidence": {
+        "clean_tree_sha256": "34e16db703e4e7d088062fbdac16eee9453c4ce287bade06253387ba7a390e7a",
+        "seeded_tree_sha256": "3d19ccd3a538ac87fd6db3da20f0d90a0f123977e2e242fe5cc05b4b0d90183a"
+      },
+      "provenance": {
+        "seeded_artifact_consulted": true,
+        "clean_first_provenance_claimed": false,
+        "llm_judgment_performed": false
+      }
+    },
+    "co-sem-138": {
+      "track": "A",
+      "path": "extension/artifact_validation/checkout-co-sem-138-review.json",
+      "sha256": "ebbc97be1bd05ed8ef46ef742626152c16c3113f3d5f0686e289e71fc21eff30",
+      "verdict": "PASS",
+      "source_review_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+      "reviewed_contract": {
+        "path": "extension/artifact_validation/contracts/checkout-co-sem-138-reviewed/co-sem-138.json",
+        "sha256": "277a7a7cee44b143dab50e37a976b37a1e24234c167310709d32be28699dc732"
+      },
+      "formal_review_proposal": {
+        "path": "extension/artifact_validation/review-evidence/co-sem-138/review-inputs/co-sem-138-formal-review-proposal.json",
+        "sha256": "da2f1001aaa99221bc2889a43ca61b602484f9a0669d9e6f232912164af99ba6"
+      },
+      "observed_run_mapping": {
+        "path": "extension/artifact_validation/co-sem-138-observed-runs-v1.json",
+        "sha256": "279351c77c87b679e4b3a599d1cce4b7ceece3e5eb4189f9a4d97283576d7ff6"
+      },
+      "candidate_id": "cand_6d669ea04f69",
+      "retained_evidence": {
+        "clean_tree_sha256": "22da706fdfcf01b5b08e221e353316929f114ffb6e1630c7f5f15ceca6a37f7a",
+        "seeded_tree_sha256": "b2e3513328e281f136b9248312051b3d4016378efe215034f20ae86274e5458a"
+      },
+      "provenance": {
+        "seeded_artifact_consulted": true,
+        "clean_first_provenance_claimed": false,
+        "llm_judgment_performed": false
+      }
+    }
+  },
+  "active_policy_binding": {
+    "current_policy_plan": {
+      "path": "extension/artifact_validation/current-policy-validation-plan.json",
+      "sha256": "0d7784a602990f6983e37e4f43aa108348eac3d811e9f1e0143eac00ae6b3228"
+    },
+    "graph_validation_requirements": {
+      "path": "extension/artifact_validation/graph-validation-requirements.json",
+      "sha256": "8120743a95a9910ac22d4def974e3c7fd1df538d2c775dfeb29deadb5b12584e"
+    },
+    "active_manifests": [
+      "approved-manifest.json",
+      "pilot-manifest-v2.json",
+      "batch-a-manifest.json",
+      "batch-b-manifest.json",
+      "batch-c-group-1-manifest.json",
+      "batch-c-group-2-manifest.json",
+      "batch-c-group-3-manifest.json",
+      "batch-c-group-4-manifest-v2.json",
+      "batch-c-group-5-manifest-v2.json",
+      "finance-fp-sem-069-reviewed-proposal-manifest.json",
+      "finance-fp-sem-033-reviewed-proposal-manifest.json",
+      "finance-fp-sem-065-reviewed-proposal-manifest.json",
+      "finance-fp-sem-024-reviewed-proposal-manifest.json",
+      "finance-fp-sem-036-reviewed-proposal-manifest.json",
+      "finance-fp-sem-039-reviewed-proposal-manifest.json",
+      "course-cp-sem-077-reviewed-proposal-manifest.json",
+      "course-cp-sem-010-reviewed-proposal-manifest.json",
+      "task-manager-tm-sem-004-reviewed-proposal-manifest.json",
+      "task-manager-tm-sem-005-reviewed-proposal-manifest.json",
+      "task-manager-tm-sem-006-reviewed-proposal-manifest.json",
+      "task-manager-tm-sem-010-reviewed-proposal-manifest.json",
+      "task-manager-tm-sem-014-reviewed-proposal-manifest.json",
+      "task-manager-tm-sem-015-graph-v2-reviewed-manifest.json",
+      "task-manager-tm-sem-101-reviewed-proposal-manifest.json",
+      "task-manager-tm-sem-102-reviewed-proposal-manifest.json",
+      "task-manager-tm-sem-103-reviewed-proposal-manifest.json",
+      "task-manager-tm-sem-104-reviewed-proposal-manifest.json",
+      "task-manager-tm-sem-107-reviewed-proposal-manifest.json",
+      "task-manager-tm-sem-109-reviewed-proposal-manifest.json",
+      "task-manager-tm-sem-110-reviewed-proposal-manifest.json",
+      "task-manager-tm-sem-111-reviewed-proposal-manifest.json",
+      "task-manager-tm-sem-112-reviewed-proposal-manifest.json",
+      "task-manager-tm-sem-113-reviewed-proposal-manifest.json",
+      "task-manager-tm-sem-114-reviewed-proposal-manifest.json",
+      "booking-bs-sem-112-reviewed-proposal-manifest.json",
+      "booking-bs-sem-113-reviewed-proposal-manifest.json",
+      "booking-bs-sem-114-reviewed-proposal-manifest.json",
+      "booking-bs-sem-117-reviewed-proposal-manifest.json",
+      "booking-bs-sem-120-reviewed-proposal-manifest.json",
+      "booking-bs-sem-121-reviewed-proposal-manifest.json",
+      "booking-bs-sem-122-reviewed-proposal-manifest.json",
+      "booking-bs-sem-123-reviewed-proposal-manifest.json",
+      "booking-bs-sem-125-graph-v2-reviewed-manifest.json",
+      "booking-bs-sem-126-reviewed-proposal-manifest.json",
+      "booking-bs-sem-127-reviewed-proposal-manifest.json",
+      "booking-bs-sem-131-reviewed-proposal-manifest.json",
+      "booking-bs-sem-132-reviewed-proposal-manifest.json",
+      "booking-bs-sem-135-reviewed-proposal-manifest.json",
+      "booking-bs-sem-136-reviewed-proposal-manifest.json",
+      "booking-bs-sem-137-reviewed-proposal-manifest.json",
+      "booking-bs-sem-141-reviewed-proposal-manifest.json",
+      "booking-bs-sem-142-reviewed-proposal-manifest.json",
+      "booking-bs-sem-143-reviewed-proposal-manifest.json",
+      "booking-bs-sem-144-reviewed-proposal-manifest.json",
+      "booking-bs-sem-145-reviewed-proposal-manifest.json",
+      "booking-bs-sem-147-reviewed-proposal-manifest.json",
+      "booking-bs-sem-148-reviewed-proposal-manifest.json",
+      "booking-bs-sem-149-reviewed-proposal-manifest.json",
+      "booking-bs-sem-150-reviewed-proposal-manifest.json",
+      "booking-bs-sem-151-reviewed-proposal-manifest.json",
+      "booking-bs-sem-152-reviewed-proposal-manifest.json",
+      "booking-bs-sem-153-reviewed-proposal-manifest.json",
+      "booking-bs-sem-154-reviewed-proposal-manifest.json",
+      "booking-bs-sem-155-reviewed-proposal-manifest.json",
+      "booking-bs-sem-156-reviewed-proposal-manifest.json",
+      "booking-bs-sem-157-reviewed-proposal-manifest.json",
+      "booking-bs-sem-158-reviewed-proposal-manifest.json",
+      "checkout-co-sem-013-reviewed-proposal-manifest.json",
+      "checkout-co-sem-018-reviewed-proposal-manifest.json",
+      "checkout-co-sem-054-reviewed-proposal-manifest.json",
+      "checkout-co-sem-061-reviewed-proposal-manifest.json",
+      "checkout-co-sem-062-reviewed-proposal-manifest.json",
+      "checkout-co-sem-063-reviewed-proposal-manifest.json",
+      "checkout-co-sem-069-reviewed-proposal-manifest.json",
+      "checkout-co-sem-071-reviewed-proposal-manifest.json",
+      "checkout-co-sem-073-reviewed-proposal-manifest.json",
+      "checkout-co-sem-118-reviewed-proposal-manifest.json",
+      "checkout-co-sem-119-reviewed-proposal-manifest.json",
+      "checkout-co-sem-015-reviewed-proposal-manifest.json",
+      "checkout-co-sem-019-reviewed-proposal-manifest.json",
+      "checkout-co-sem-068-reviewed-proposal-manifest.json",
+      "checkout-co-sem-070-reviewed-proposal-manifest.json",
+      "checkout-co-sem-072-reviewed-proposal-manifest.json",
+      "checkout-co-sem-137-reviewed-proposal-manifest.json",
+      "checkout-co-sem-138-reviewed-proposal-manifest.json",
+      "checkout-co-sem-067-reviewed-proposal-manifest.json",
+      "checkout-co-sem-090-reviewed-proposal-manifest.json",
+      "checkout-co-sem-127-reviewed-proposal-manifest.json",
+      "checkout-co-sem-130-reviewed-proposal-manifest.json",
+      "checkout-co-sem-012-reviewed-proposal-manifest.json",
+      "checkout-co-sem-014-reviewed-proposal-manifest.json",
+      "checkout-co-sem-107-reviewed-proposal-manifest.json",
+      "checkout-co-sem-108-reviewed-proposal-manifest.json",
+      "checkout-co-sem-109-reviewed-proposal-manifest.json"
+    ],
+    "active_manifest_count": 94,
+    "active_reference_id_count": 46,
+    "unique_reference_id_count": 46,
+    "duplicate_reference_ids": [],
+    "graph_requirement_case_count": 30,
+    "prior_policy_case_count": 179,
+    "only_cases_added_to_prior_policy": [
+      "co-sem-012",
+      "co-sem-013",
+      "co-sem-014",
+      "co-sem-015",
+      "co-sem-018",
+      "co-sem-019",
+      "co-sem-054",
+      "co-sem-061",
+      "co-sem-062",
+      "co-sem-063",
+      "co-sem-067",
+      "co-sem-068",
+      "co-sem-069",
+      "co-sem-070",
+      "co-sem-071",
+      "co-sem-072",
+      "co-sem-073",
+      "co-sem-090",
+      "co-sem-107",
+      "co-sem-108",
+      "co-sem-109",
+      "co-sem-118",
+      "co-sem-119",
+      "co-sem-127",
+      "co-sem-130",
+      "co-sem-137",
+      "co-sem-138"
+    ],
+    "all_prior_case_configurations_unchanged": true,
+    "other_checkout_approval_count": 29,
+    "other_checkout_approvals_selected": false
+  },
+  "post_activation_validation": {
+    "package": {
+      "path": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch2-27-206-postactivation-c3c0199e-v1",
+      "manifest_sha256": "219b53d1ad52eac1c6534423963abf52d9128e32bffd27d355bcd5ff0db0440e",
+      "package_tree_sha256": "c2c72c4e4fba7597712141def08632da1d28159954890d2262b01044459e977d",
+      "payload_manifest_sha256": "90ae57ec9925ff30150f86cea79667deb5ba4d5e5d456f733055de6218148ffe",
+      "payload_file_count": 950
+    },
+    "execution": {
+      "method": "production-current-policy-cli",
+      "command": "python -B -m extension.tools.current_policy_validation",
+      "exit_code": 0,
+      "started_utc": "2026-12-01T10:53:59.9731085Z",
+      "ended_utc": "2026-12-01T10:54:18.1483175Z",
+      "duration_seconds": 18.175,
+      "production_cli_used": true,
+      "external_validation_helper_used": false
+    },
+    "input_corpus": {
+      "path": "D:\\ag206-b3de-v1\\corpus",
+      "file_count": 8917,
+      "size_bytes": 179254632,
+      "inventory_sha256": "da8117e07da3a97e8eafd3c66fceb9ee6b352b7636d90e8854c967a2c69d534f",
+      "tree_sha256": "5f51487cfe539224c1d37381bce35f12f9a62a129834730947a07a0a95a94e2a"
+    },
+    "production_output": {
+      "file_count": 922,
+      "size_bytes": 38503385,
+      "inventory_sha256": "6c49d1f1b0c1127339271191ac87906072078f8f0ce3970bc71eb23817ab9b91",
+      "tree_sha256": "530e97ef4328c62e7f8ec0926094978138e199583fa3015568d523b399d01a09",
+      "results_sha256": "b21e116dd8733acadf5f65dc5ed13fabc52edbfcbc1bc73be34d65b877eb0999",
+      "report_count": 206
+    },
+    "cohort_result": {
+      "case_count": 206,
+      "unique_case_count": 206,
+      "report_count": 206,
+      "executed_case_count": 205,
+      "preclassified_case_count": 1,
+      "status_counts": {
+        "PASS": 204,
+        "FAIL": 0,
+        "INSUFFICIENT_EVIDENCE": 2,
+        "NOT_APPLICABLE": 0
+      },
+      "insufficient_evidence_cases": [
+        "fp-sem-029",
+        "fp-sem-063"
+      ],
+      "missing_reports": [],
+      "unexpected_reports": [],
+      "duplicate_case_ids": [],
+      "prospective_membership_identical": true,
+      "prospective_status_map_identical": true,
+      "prior_179_statuses_unchanged": true,
+      "accepted_current_policy_membership": 206
+    },
+    "preclassified_result": {
+      "case_id": "fp-sem-029",
+      "status": "INSUFFICIENT_EVIDENCE",
+      "executed_by_validator": false,
+      "reported_by_cli": true,
+      "report_path": "validation-output/reports/fp-sem-029.json",
+      "report_sha256": "581960e01d53b259b96bee46673490538508bc59eb472fc8f7bf91f3aa4b787e",
+      "authority_path": "extension/artifact_validation/legacy-graph-reference-backfill.json",
+      "authority_sha256": "83fbdb7586ac9c3aecf39a6331f086b6fc167ba8db5b3a4f84ec439d9d6e6da3",
+      "reason": "No independently reproducible exact clean destination establishes the seeded cancelled-card and replacement-order state.",
+      "established_policy_semantics": true
+    },
+    "all_case_outcomes": {
+      "bs-sem-112": "PASS",
+      "bs-sem-113": "PASS",
+      "bs-sem-114": "PASS",
+      "bs-sem-117": "PASS",
+      "bs-sem-120": "PASS",
+      "bs-sem-121": "PASS",
+      "bs-sem-122": "PASS",
+      "bs-sem-123": "PASS",
+      "bs-sem-125": "PASS",
+      "bs-sem-126": "PASS",
+      "bs-sem-127": "PASS",
+      "bs-sem-131": "PASS",
+      "bs-sem-132": "PASS",
+      "bs-sem-135": "PASS",
+      "bs-sem-136": "PASS",
+      "bs-sem-137": "PASS",
+      "bs-sem-141": "PASS",
+      "bs-sem-142": "PASS",
+      "bs-sem-143": "PASS",
+      "bs-sem-144": "PASS",
+      "bs-sem-145": "PASS",
+      "bs-sem-147": "PASS",
+      "bs-sem-148": "PASS",
+      "bs-sem-149": "PASS",
+      "bs-sem-150": "PASS",
+      "bs-sem-151": "PASS",
+      "bs-sem-152": "PASS",
+      "bs-sem-153": "PASS",
+      "bs-sem-154": "PASS",
+      "bs-sem-155": "PASS",
+      "bs-sem-156": "PASS",
+      "bs-sem-157": "PASS",
+      "bs-sem-158": "PASS",
+      "co-sem-012": "PASS",
+      "co-sem-013": "PASS",
+      "co-sem-014": "PASS",
+      "co-sem-015": "PASS",
+      "co-sem-018": "PASS",
+      "co-sem-019": "PASS",
+      "co-sem-054": "PASS",
+      "co-sem-061": "PASS",
+      "co-sem-062": "PASS",
+      "co-sem-063": "PASS",
+      "co-sem-067": "PASS",
+      "co-sem-068": "PASS",
+      "co-sem-069": "PASS",
+      "co-sem-070": "PASS",
+      "co-sem-071": "PASS",
+      "co-sem-072": "PASS",
+      "co-sem-073": "PASS",
+      "co-sem-090": "PASS",
+      "co-sem-107": "PASS",
+      "co-sem-108": "PASS",
+      "co-sem-109": "PASS",
+      "co-sem-118": "PASS",
+      "co-sem-119": "PASS",
+      "co-sem-127": "PASS",
+      "co-sem-130": "PASS",
+      "co-sem-137": "PASS",
+      "co-sem-138": "PASS",
+      "cp-sem-001": "PASS",
+      "cp-sem-002": "PASS",
+      "cp-sem-003": "PASS",
+      "cp-sem-004": "PASS",
+      "cp-sem-005": "PASS",
+      "cp-sem-006": "PASS",
+      "cp-sem-007": "PASS",
+      "cp-sem-008": "PASS",
+      "cp-sem-010": "PASS",
+      "cp-sem-011": "PASS",
+      "cp-sem-012": "PASS",
+      "cp-sem-013": "PASS",
+      "cp-sem-014": "PASS",
+      "cp-sem-015": "PASS",
+      "cp-sem-016": "PASS",
+      "cp-sem-017": "PASS",
+      "cp-sem-018": "PASS",
+      "cp-sem-019": "PASS",
+      "cp-sem-020": "PASS",
+      "cp-sem-021": "PASS",
+      "cp-sem-022": "PASS",
+      "cp-sem-023": "PASS",
+      "cp-sem-024": "PASS",
+      "cp-sem-025": "PASS",
+      "cp-sem-026": "PASS",
+      "cp-sem-027": "PASS",
+      "cp-sem-028": "PASS",
+      "cp-sem-029": "PASS",
+      "cp-sem-031": "PASS",
+      "cp-sem-032": "PASS",
+      "cp-sem-033": "PASS",
+      "cp-sem-034": "PASS",
+      "cp-sem-035": "PASS",
+      "cp-sem-036": "PASS",
+      "cp-sem-037": "PASS",
+      "cp-sem-038": "PASS",
+      "cp-sem-039": "PASS",
+      "cp-sem-040": "PASS",
+      "cp-sem-041": "PASS",
+      "cp-sem-042": "PASS",
+      "cp-sem-043": "PASS",
+      "cp-sem-044": "PASS",
+      "cp-sem-045": "PASS",
+      "cp-sem-046": "PASS",
+      "cp-sem-047": "PASS",
+      "cp-sem-048": "PASS",
+      "cp-sem-049": "PASS",
+      "cp-sem-050": "PASS",
+      "cp-sem-051": "PASS",
+      "cp-sem-052": "PASS",
+      "cp-sem-054": "PASS",
+      "cp-sem-055": "PASS",
+      "cp-sem-056": "PASS",
+      "cp-sem-057": "PASS",
+      "cp-sem-058": "PASS",
+      "cp-sem-059": "PASS",
+      "cp-sem-060": "PASS",
+      "cp-sem-061": "PASS",
+      "cp-sem-062": "PASS",
+      "cp-sem-063": "PASS",
+      "cp-sem-064": "PASS",
+      "cp-sem-065": "PASS",
+      "cp-sem-066": "PASS",
+      "cp-sem-067": "PASS",
+      "cp-sem-068": "PASS",
+      "cp-sem-069": "PASS",
+      "cp-sem-070": "PASS",
+      "cp-sem-071": "PASS",
+      "cp-sem-072": "PASS",
+      "cp-sem-077": "PASS",
+      "fp-sem-001": "PASS",
+      "fp-sem-002": "PASS",
+      "fp-sem-003": "PASS",
+      "fp-sem-004": "PASS",
+      "fp-sem-005": "PASS",
+      "fp-sem-007": "PASS",
+      "fp-sem-008": "PASS",
+      "fp-sem-010": "PASS",
+      "fp-sem-011": "PASS",
+      "fp-sem-012": "PASS",
+      "fp-sem-013": "PASS",
+      "fp-sem-014": "PASS",
+      "fp-sem-015": "PASS",
+      "fp-sem-016": "PASS",
+      "fp-sem-017": "PASS",
+      "fp-sem-018": "PASS",
+      "fp-sem-019": "PASS",
+      "fp-sem-020": "PASS",
+      "fp-sem-021": "PASS",
+      "fp-sem-022": "PASS",
+      "fp-sem-023": "PASS",
+      "fp-sem-024": "PASS",
+      "fp-sem-025": "PASS",
+      "fp-sem-026": "PASS",
+      "fp-sem-027": "PASS",
+      "fp-sem-028": "PASS",
+      "fp-sem-029": "INSUFFICIENT_EVIDENCE",
+      "fp-sem-030": "PASS",
+      "fp-sem-031": "PASS",
+      "fp-sem-032": "PASS",
+      "fp-sem-033": "PASS",
+      "fp-sem-034": "PASS",
+      "fp-sem-035": "PASS",
+      "fp-sem-036": "PASS",
+      "fp-sem-037": "PASS",
+      "fp-sem-038": "PASS",
+      "fp-sem-039": "PASS",
+      "fp-sem-044": "PASS",
+      "fp-sem-045": "PASS",
+      "fp-sem-046": "PASS",
+      "fp-sem-047": "PASS",
+      "fp-sem-048": "PASS",
+      "fp-sem-049": "PASS",
+      "fp-sem-050": "PASS",
+      "fp-sem-051": "PASS",
+      "fp-sem-052": "PASS",
+      "fp-sem-053": "PASS",
+      "fp-sem-054": "PASS",
+      "fp-sem-055": "PASS",
+      "fp-sem-056": "PASS",
+      "fp-sem-057": "PASS",
+      "fp-sem-058": "PASS",
+      "fp-sem-059": "PASS",
+      "fp-sem-060": "PASS",
+      "fp-sem-061": "PASS",
+      "fp-sem-062": "PASS",
+      "fp-sem-063": "INSUFFICIENT_EVIDENCE",
+      "fp-sem-065": "PASS",
+      "fp-sem-069": "PASS",
+      "tm-sem-004": "PASS",
+      "tm-sem-005": "PASS",
+      "tm-sem-006": "PASS",
+      "tm-sem-010": "PASS",
+      "tm-sem-014": "PASS",
+      "tm-sem-015": "PASS",
+      "tm-sem-101": "PASS",
+      "tm-sem-102": "PASS",
+      "tm-sem-103": "PASS",
+      "tm-sem-104": "PASS",
+      "tm-sem-107": "PASS",
+      "tm-sem-109": "PASS",
+      "tm-sem-110": "PASS",
+      "tm-sem-111": "PASS",
+      "tm-sem-112": "PASS",
+      "tm-sem-113": "PASS",
+      "tm-sem-114": "PASS"
+    }
+  },
+  "activated_cases": {
+    "co-sem-012": {
+      "track": "C",
+      "status": "PASS",
+      "report_path": "validation-output/reports/co-sem-012.json",
+      "report_sha256": "1665c71d59fbc6ff183fb0edfee253cf848ae4a91274347d00c058bab7d1ed17"
+    },
+    "co-sem-013": {
+      "track": "A",
+      "status": "PASS",
+      "report_path": "validation-output/reports/co-sem-013.json",
+      "report_sha256": "289c45c8c6086defc7a7d8ddea650a02128d53445b7c07b4ddcfddc88f3420ee"
+    },
+    "co-sem-014": {
+      "track": "C",
+      "status": "PASS",
+      "report_path": "validation-output/reports/co-sem-014.json",
+      "report_sha256": "a08005321747f61edc6f0062ccef48f7583b0ac1f0bdc88644a4357e9bb2e9dc"
+    },
+    "co-sem-015": {
+      "track": "A",
+      "status": "PASS",
+      "report_path": "validation-output/reports/co-sem-015.json",
+      "report_sha256": "3900a189d8857d20a29f98e593838f160fa44319c79359c0d7d19cb426b3f9a5"
+    },
+    "co-sem-018": {
+      "track": "A",
+      "status": "PASS",
+      "report_path": "validation-output/reports/co-sem-018.json",
+      "report_sha256": "294582afb62b7a0741c63a225d552fa7a290a6bfd29e662dcd8544f49a5df127"
+    },
+    "co-sem-019": {
+      "track": "A",
+      "status": "PASS",
+      "report_path": "validation-output/reports/co-sem-019.json",
+      "report_sha256": "a1df039bd85535b3a47f1fc1241cfb532a0fec3d801843e05a034a9d5b2358a9"
+    },
+    "co-sem-054": {
+      "track": "A",
+      "status": "PASS",
+      "report_path": "validation-output/reports/co-sem-054.json",
+      "report_sha256": "2effdfcaaa3d5a44c478c1eeddc6cfca3849e7f4ff4e4daad691f88c582e2ae5"
+    },
+    "co-sem-061": {
+      "track": "A",
+      "status": "PASS",
+      "report_path": "validation-output/reports/co-sem-061.json",
+      "report_sha256": "9db8e9559e0b40fd5b8379ee8bae1c3be07519a092be714c008dbcdb90e91e65"
+    },
+    "co-sem-062": {
+      "track": "A",
+      "status": "PASS",
+      "report_path": "validation-output/reports/co-sem-062.json",
+      "report_sha256": "55810aec6adb0e12f179730bd5b97d01dafaafdd1c3c29a8c9ee8e2b8fc5b9b8"
+    },
+    "co-sem-063": {
+      "track": "A",
+      "status": "PASS",
+      "report_path": "validation-output/reports/co-sem-063.json",
+      "report_sha256": "d6b1428355b9c67f28089472b3d599f26fc5ae3a198d99271a11d26b3a69d2b7"
+    },
+    "co-sem-067": {
+      "track": "B",
+      "status": "PASS",
+      "report_path": "validation-output/reports/co-sem-067.json",
+      "report_sha256": "f37f90908eed8694c9b092788c38c7d7011d063bda706c4e507ef8cddf334e87"
+    },
+    "co-sem-068": {
+      "track": "A",
+      "status": "PASS",
+      "report_path": "validation-output/reports/co-sem-068.json",
+      "report_sha256": "0c5f7c65ecbbb3ec6356634d028bc5e4ca37e14daed7d445d174a523595f4dba"
+    },
+    "co-sem-069": {
+      "track": "A",
+      "status": "PASS",
+      "report_path": "validation-output/reports/co-sem-069.json",
+      "report_sha256": "7b01dd84e1d677a1adbffd7c4936ef18cff560d4476bbb5dc0cf7936cd4b5ea4"
+    },
+    "co-sem-070": {
+      "track": "A",
+      "status": "PASS",
+      "report_path": "validation-output/reports/co-sem-070.json",
+      "report_sha256": "0009da4de72914dbf65a711ef9a51a2ad18ba9b170896f23d291bf693d713320"
+    },
+    "co-sem-071": {
+      "track": "A",
+      "status": "PASS",
+      "report_path": "validation-output/reports/co-sem-071.json",
+      "report_sha256": "395187acf1d81c3e89f6a553762e67d525e71a9ffcb7daf719b66efbcd08e0af"
+    },
+    "co-sem-072": {
+      "track": "A",
+      "status": "PASS",
+      "report_path": "validation-output/reports/co-sem-072.json",
+      "report_sha256": "3aa7a8f540771fea886dfac7c20fb9028a84058cf665aa86583bc3fc01c81910"
+    },
+    "co-sem-073": {
+      "track": "A",
+      "status": "PASS",
+      "report_path": "validation-output/reports/co-sem-073.json",
+      "report_sha256": "489cde45dbd853f594743e1752c575d2191814f21d2cd057cbe0a14fbb6130f8"
+    },
+    "co-sem-090": {
+      "track": "B",
+      "status": "PASS",
+      "report_path": "validation-output/reports/co-sem-090.json",
+      "report_sha256": "38892b4965e28d30eebc5e8da5a8d2f5203e6d7597fac694e59c20d94753cd04"
+    },
+    "co-sem-107": {
+      "track": "C",
+      "status": "PASS",
+      "report_path": "validation-output/reports/co-sem-107.json",
+      "report_sha256": "d880e0d52acee01317aa8d2f0544b3aea4529dcadeabdd39615047668ab3dad7"
+    },
+    "co-sem-108": {
+      "track": "C",
+      "status": "PASS",
+      "report_path": "validation-output/reports/co-sem-108.json",
+      "report_sha256": "23d0826cd16853b39bc1dd2898ff9bb8ee8d750bd5552b594a5c41ebad9163a9"
+    },
+    "co-sem-109": {
+      "track": "C",
+      "status": "PASS",
+      "report_path": "validation-output/reports/co-sem-109.json",
+      "report_sha256": "8e59ee00f8bc917cf2df3ce862be4e6dfcc722cb1f6126759a863221bc498db1"
+    },
+    "co-sem-118": {
+      "track": "A",
+      "status": "PASS",
+      "report_path": "validation-output/reports/co-sem-118.json",
+      "report_sha256": "3d1aa582d8b920a71bdc8a619746ae7ff021cd2325f3deac7ecf875d5163a94c"
+    },
+    "co-sem-119": {
+      "track": "A",
+      "status": "PASS",
+      "report_path": "validation-output/reports/co-sem-119.json",
+      "report_sha256": "39be96587105ca4df190ca14e78a398869aaa312fcbb1ce37ca588f0376b3749"
+    },
+    "co-sem-127": {
+      "track": "B",
+      "status": "PASS",
+      "report_path": "validation-output/reports/co-sem-127.json",
+      "report_sha256": "caf228580c31fb56c3a3d30f6b680d175045838a745318f674f7bf2e949018bf"
+    },
+    "co-sem-130": {
+      "track": "B",
+      "status": "PASS",
+      "report_path": "validation-output/reports/co-sem-130.json",
+      "report_sha256": "7c6055d2602c760bdc7a07a5aa174a551b83ba0b5775958fb6ba146feb6f48f3"
+    },
+    "co-sem-137": {
+      "track": "A",
+      "status": "PASS",
+      "report_path": "validation-output/reports/co-sem-137.json",
+      "report_sha256": "fed670fb5df26aadaf3683f2fbc792d8e2a7e32acf79c056feccf594f3d92d07"
+    },
+    "co-sem-138": {
+      "track": "A",
+      "status": "PASS",
+      "report_path": "validation-output/reports/co-sem-138.json",
+      "report_sha256": "506ee119241bbebb248544994500cdcced18fe96922c829a5eee7ff0f1cb5904"
+    }
+  },
+  "checkout_track_validation": {
+    "status": "PASS",
+    "track_b_cases": [
+      "co-sem-067",
+      "co-sem-090",
+      "co-sem-127",
+      "co-sem-130"
+    ],
+    "track_c_cases": [
+      "co-sem-012",
+      "co-sem-014",
+      "co-sem-107",
+      "co-sem-108",
+      "co-sem-109"
+    ],
+    "cases": {
+      "co-sem-067": {
+        "track": "B",
+        "overall_status": "PASS",
+        "provenance_status": "PASS",
+        "target_coverage_status": "PASS",
+        "dom_isolation_status": "PASS",
+        "ax_isolation_status": "PASS",
+        "mutation_targets": [
+          "product-category-tab-desk-accessories",
+          "product-category-tab-office-supplies"
+        ],
+        "unexpected_differences": [],
+        "missing_evidence": [],
+        "report_path": "validation-output/reports/co-sem-067.json",
+        "report_sha256": "f37f90908eed8694c9b092788c38c7d7011d063bda706c4e507ef8cddf334e87"
+      },
+      "co-sem-090": {
+        "track": "B",
+        "overall_status": "PASS",
+        "provenance_status": "PASS",
+        "target_coverage_status": "PASS",
+        "dom_isolation_status": "PASS",
+        "ax_isolation_status": "PASS",
+        "mutation_targets": [
+          "nav-cart",
+          "nav-products"
+        ],
+        "unexpected_differences": [],
+        "missing_evidence": [],
+        "report_path": "validation-output/reports/co-sem-090.json",
+        "report_sha256": "38892b4965e28d30eebc5e8da5a8d2f5203e6d7597fac694e59c20d94753cd04"
+      },
+      "co-sem-127": {
+        "track": "B",
+        "overall_status": "PASS",
+        "provenance_status": "PASS",
+        "target_coverage_status": "PASS",
+        "dom_isolation_status": "PASS",
+        "ax_isolation_status": "PASS",
+        "mutation_targets": [
+          "checkout-progress-address",
+          "checkout-progress-cart"
+        ],
+        "unexpected_differences": [],
+        "missing_evidence": [],
+        "report_path": "validation-output/reports/co-sem-127.json",
+        "report_sha256": "caf228580c31fb56c3a3d30f6b680d175045838a745318f674f7bf2e949018bf"
+      },
+      "co-sem-130": {
+        "track": "B",
+        "overall_status": "PASS",
+        "provenance_status": "PASS",
+        "target_coverage_status": "PASS",
+        "dom_isolation_status": "PASS",
+        "ax_isolation_status": "PASS",
+        "mutation_targets": [
+          "products-language-en",
+          "products-language-es"
+        ],
+        "unexpected_differences": [],
+        "missing_evidence": [],
+        "report_path": "validation-output/reports/co-sem-130.json",
+        "report_sha256": "7c6055d2602c760bdc7a07a5aa174a551b83ba0b5775958fb6ba146feb6f48f3"
+      },
+      "co-sem-012": {
+        "track": "C",
+        "overall_status": "PASS",
+        "provenance_status": "PASS",
+        "target_coverage_status": "PASS",
+        "dom_isolation_status": "PASS",
+        "ax_isolation_status": "PASS",
+        "mutation_targets": [
+          "document>html[0]"
+        ],
+        "unexpected_differences": [],
+        "missing_evidence": [],
+        "report_path": "validation-output/reports/co-sem-012.json",
+        "report_sha256": "1665c71d59fbc6ff183fb0edfee253cf848ae4a91274347d00c058bab7d1ed17"
+      },
+      "co-sem-014": {
+        "track": "C",
+        "overall_status": "PASS",
+        "provenance_status": "PASS",
+        "target_coverage_status": "PASS",
+        "dom_isolation_status": "PASS",
+        "ax_isolation_status": "PASS",
+        "mutation_targets": [
+          "document>html[0]"
+        ],
+        "unexpected_differences": [],
+        "missing_evidence": [],
+        "report_path": "validation-output/reports/co-sem-014.json",
+        "report_sha256": "a08005321747f61edc6f0062ccef48f7583b0ac1f0bdc88644a4357e9bb2e9dc"
+      },
+      "co-sem-107": {
+        "track": "C",
+        "overall_status": "PASS",
+        "provenance_status": "PASS",
+        "target_coverage_status": "PASS",
+        "dom_isolation_status": "PASS",
+        "ax_isolation_status": "PASS",
+        "mutation_targets": [
+          "testid:address-form>div[0]>div[5]>label[0]>span[0]>#text[0]"
+        ],
+        "unexpected_differences": [],
+        "missing_evidence": [],
+        "report_path": "validation-output/reports/co-sem-107.json",
+        "report_sha256": "d880e0d52acee01317aa8d2f0544b3aea4529dcadeabdd39615047668ab3dad7"
+      },
+      "co-sem-108": {
+        "track": "C",
+        "overall_status": "PASS",
+        "provenance_status": "PASS",
+        "target_coverage_status": "PASS",
+        "dom_isolation_status": "PASS",
+        "ax_isolation_status": "PASS",
+        "mutation_targets": [
+          "testid:address-form>div[0]>div[7]>label[0]>span[0]>#text[0]"
+        ],
+        "unexpected_differences": [],
+        "missing_evidence": [],
+        "report_path": "validation-output/reports/co-sem-108.json",
+        "report_sha256": "23d0826cd16853b39bc1dd2898ff9bb8ee8d750bd5552b594a5c41ebad9163a9"
+      },
+      "co-sem-109": {
+        "track": "C",
+        "overall_status": "PASS",
+        "provenance_status": "PASS",
+        "target_coverage_status": "PASS",
+        "dom_isolation_status": "PASS",
+        "ax_isolation_status": "PASS",
+        "mutation_targets": [
+          "testid:address-form>div[0]>div[3]>label[0]>span[0]>#text[0]"
+        ],
+        "unexpected_differences": [],
+        "missing_evidence": [],
+        "report_path": "validation-output/reports/co-sem-109.json",
+        "report_sha256": "8e59ee00f8bc917cf2df3ce862be4e6dfcc722cb1f6126759a863221bc498db1"
+      }
+    }
+  },
+  "prior_result_bindings": {
+    "prospective_results_sha256": "5499c3c27849c2ddfa337fa0b3dddfb9d25119db40a28c5d3f8c540484f75465",
+    "prospective_package_manifest_sha256": "6f22eb05e3eeebd0de0d4d2f96770c3909d275c2c8535a04324f66c6995bd1bf",
+    "prospective_package_tree_sha256": "03402f66a36d523e2724393a9dd87c1378ae49a07c228af7610827f23183e81b",
+    "historical_179_case_record": "extension/artifact_validation/booking-33-artifact-policy-activation-results.json",
+    "historical_179_case_record_sha256": "23276af19f7371f63651f54bf5c72c70f72185bdfdcca1b4ddadaf3a119d3b60",
+    "historical_179_case_record_unchanged": true,
+    "historical_146_case_record": "extension/artifact_validation/task-manager-17-artifact-policy-activation-results.json",
+    "historical_146_case_record_sha256": "4ccf16f6ee2c17bf9df6cd32292d3e53624cf111f2c992962b607fda712ecaa6",
+    "historical_146_case_record_unchanged": true,
+    "historical_129_case_record": "extension/artifact_validation/four-case-artifact-policy-activation-results.json",
+    "historical_129_case_record_sha256": "9c3d50a5554a6abdbc6450285ceaf6d75a9828eb1bfdbafe882c63e2e64f6a95",
+    "historical_129_case_record_unchanged": true,
+    "historical_125_case_record": "extension/artifact_validation/finance-three-case-artifact-policy-activation-results.json",
+    "historical_125_case_record_sha256": "4e9aaa3059654d2b4bd948e592ddfd08f9ba3956d11c0b87b9e493e358e80106",
+    "historical_125_case_record_unchanged": true,
+    "historical_122_case_record": "extension/artifact_validation/fp-sem-069-artifact-policy-activation-results.json",
+    "historical_122_case_record_sha256": "6773e8c0ab6ccf62501b42707104c5d778bc0cab8a4fcac03990bba9e4ddf32f",
+    "historical_122_case_record_unchanged": true
+  },
+  "package_verification": {
+    "packaged_verifier": {
+      "status": "PASS",
+      "package_digest": "219b53d1ad52eac1c6534423963abf52d9128e32bffd27d355bcd5ff0db0440e",
+      "payload_files": 950,
+      "package_tree_sha256": "c2c72c4e4fba7597712141def08632da1d28159954890d2262b01044459e977d",
+      "errors": []
+    }
+  },
+  "limitations": [
+    "Validation was performed against the committed feature branch, not local main.",
+    "The CLI executed 205 cases; fp-sem-029 retained its established source-controlled INSUFFICIENT_EVIDENCE preclassification while still receiving a report and classification.",
+    "fp-sem-029 and fp-sem-063 remain INSUFFICIENT_EVIDENCE under established policy semantics.",
+    "Checkout evidence review consulted seeded evidence; no unsupported clean-first provenance is claimed.",
+    "Package-level independent controls remain NOT_CONFIGURED where no control was declared.",
+    "Historical absolute acquisition paths remain provenance only; immutable evidence stays external and digest-bound.",
+    "Candidate recovery and artifact-policy validation are deterministic checks, not LLM confirmation or independent accessibility-expert validation.",
+    "Inherited missing-copy, historical source-pin, browser-sandbox, and environment limitations are unchanged."
+  ],
+  "status_distinctions": {
+    "formal_contract_reviews": "PASS",
+    "case_activations": "successful",
+    "activated_case_post_activation_results": "PASS",
+    "current_policy_post_activation_result": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+    "current_policy_all_cases_pass": false,
+    "local_main_validated": false,
+    "llm_confirmed_semantic_violation_detection": false,
+    "unresolved_historical_reproducibility_limitations": true
+  },
+  "boundaries": {
+    "modifies_active_policy": false,
+    "modifies_graph_requirements": false,
+    "modifies_accepted_policy_membership": false,
+    "accepted_current_policy_membership": 206,
+    "rewrites_historical_179_case_results": false,
+    "rewrites_historical_146_case_results": false,
+    "rewrites_historical_129_case_results": false,
+    "rewrites_historical_125_case_results": false,
+    "rewrites_historical_122_case_results": false,
+    "rewrites_historical_evidence": false,
+    "modifies_reference_identities": false,
+    "claims_main_branch_validation": false,
+    "claims_all_implemented_benchmark_cases_validated": false,
+    "claims_206_pass_results": false,
+    "claims_llm_confirmation": false,
+    "claims_independent_review_of_this_record": false
+  },
+  "verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS"
+}

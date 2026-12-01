@@ -287,7 +287,7 @@ def test_active_policy_selects_all_three_cases_without_rewriting_history() -> No
   assert status["status_counts"] == {
     "PASS": 204, "FAIL": 0, "INSUFFICIENT_EVIDENCE": 2, "UNCONTRACTED": 0}
   assert status["status_count_basis"] == (
-    "prospective-checkout-batch2-27-206-case-validation")
+    "post-activation-checkout-batch2-27-206-case-validation")
   assert status["finance_three_case_activation"] == {
     "review_status": "active-validation-complete-with-documented-limitations",
     "case_ids": ["fp-sem-024", "fp-sem-033", "fp-sem-065"],

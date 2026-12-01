@@ -163,7 +163,7 @@ HISTORICAL_PLAN_SHA = (
   "4a8adb878e3a536b5178bceea9dcde954077f009b1829ff32fd09ba389fba5ac")
 CURRENT_PLAN_SHA = (
   "0d7784a602990f6983e37e4f43aa108348eac3d811e9f1e0143eac00ae6b3228")
-STATUS_SHA = "b63867aed403773e162e62677ced84105c70e6ed62fa34e04cee48ca62b37433"
+STATUS_SHA = "1a88d7d9e17349b019b4321421f447e729075b6aaac4981c56ba021d8e34dfe2"
 HISTORICAL_GRAPH_SHA = "b71d401b99bce986b40c88b7667aafa29943deb8889e53cefabeb75bdfac4183"
 CURRENT_GRAPH_SHA = "8120743a95a9910ac22d4def974e3c7fd1df538d2c775dfeb29deadb5b12584e"
 ACTIVATION_RESULTS = PACKAGE / "four-case-artifact-policy-activation-results.json"
@@ -350,7 +350,7 @@ def test_active_policy_selects_all_four_cases_without_rewriting_history() -> Non
   assert status["implemented_case_count"] == 206
   assert status["status_counts"] == {"PASS": 204, "FAIL": 0, "INSUFFICIENT_EVIDENCE": 2, "UNCONTRACTED": 0}
   assert status["status_count_basis"] == (
-    "prospective-checkout-batch2-27-206-case-validation")
+    "post-activation-checkout-batch2-27-206-case-validation")
   assert status["four_case_activation"] == {
     "review_status": "active-validation-complete-with-documented-limitations",
     "case_ids": ["fp-sem-036", "fp-sem-039", "cp-sem-077", "cp-sem-010"],
