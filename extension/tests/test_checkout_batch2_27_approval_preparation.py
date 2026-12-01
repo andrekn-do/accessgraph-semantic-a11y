@@ -10,8 +10,16 @@ import pytest
 ROOT = Path(__file__).resolve().parents[2]
 PACKAGE = ROOT / "extension" / "artifact_validation"
 INDEX = PACKAGE / "review-evidence/checkout-batch2-27-approval-preparation/checkpoint-index.json"
+README = INDEX.with_name("README.md")
 TRACK_B = {"co-sem-067", "co-sem-090", "co-sem-127", "co-sem-130"}
 TRACK_C = {"co-sem-012", "co-sem-014", "co-sem-107", "co-sem-108", "co-sem-109"}
+APPROVAL_COMPLETED_ON = "2026-12-01"
+REVIEW_CHECKPOINT_COMMIT = "2feda04ae3670dfecc2d33b93fa7c96c5cac11e1"
+REVIEW_CHECKPOINT_TREE = "716013b199f2e3a24030d8fdd2584fe06c611a58"
+REVIEW_CHECKPOINT_INDEX_SHA256 = (
+  "73a0a3bd2b6f7421357792fb1be82af554551595f1e0d5617981bf8d3c0b8885")
+HISTORICAL_README_SHA256 = (
+  "d23a984009a96f4f7f757aa1fafc5965f397089be6029397ac58add30e6beb43")
 
 
 def _json(path: Path) -> dict:
@@ -110,7 +118,7 @@ def test_all_27_proposals_remain_pending_without_decisions() -> None:
     assert proposal["formal_contract_review"]["decision"] is None
 
 
-def test_no_batch2_approval_or_activation_is_introduced() -> None:
+def test_batch2_approvals_do_not_activate_cases() -> None:
   index = _json(INDEX)
   plan = _json(PACKAGE / "current-policy-validation-plan.json")
   status = _json(PACKAGE / "implemented-current-policy-status.json")
@@ -119,4 +127,112 @@ def test_no_batch2_approval_or_activation_is_introduced() -> None:
     "PASS": 177, "FAIL": 0, "INSUFFICIENT_EVIDENCE": 2, "UNCONTRACTED": 0}
   for case_id in index["case_ids"]:
     assert f"checkout-{case_id}-reviewed-proposal-manifest.json" not in plan["active_manifests"]
-    assert not (PACKAGE / f"checkout-{case_id}-review.json").exists()
+    assert (PACKAGE / f"checkout-{case_id}-review.json").is_file()
+
+
+@pytest.mark.parametrize("case_id", _json(INDEX)["case_ids"])
+def test_authoritative_reviews_bind_contract_candidate_state_and_limitations(
+  case_id: str,
+) -> None:
+  index = _json(INDEX)
+  item = index["cases"][case_id]
+  proposal = _json(ROOT / item["proposal"]["path"])
+  review = _json(PACKAGE / f"checkout-{case_id}-review.json")
+  findings = " ".join(review["findings"])
+  route = item["state"].get("route", proposal["scenario"]["routes"][0])
+  canonical = item["state"].get(
+    "canonical_state", proposal["scenario"]["canonical_states"][0])
+  source_checkpoint = index["source_checkpoints"][f"track_{item['track'].lower()}"]
+
+  assert review["schema_version"] == "artifact-contract-review-v1"
+  assert review["cohort"] == f"checkout-{case_id}-reviewed"
+  assert review["verdict"] == "PASS"
+  assert review["source_review_verdict"] == "PASS_WITH_DOCUMENTED_LIMITATIONS"
+  assert review["review_completed_on"] == APPROVAL_COMPLETED_ON
+  assert review["reviewed_contracts"] == [{
+    "case_id": case_id,
+    "sha256": item["contract"]["sha256"],
+  }]
+  assert review["semantic_justification"] == item["semantic_justification"]
+  assert item["semantic_justification"] in findings
+  assert all(target in findings for target in proposal["scenario"]["mutation_targets"])
+  assert "no clean-first provenance is claimed" in findings
+  assert "NOT_CONFIGURED" in findings
+  assert "not LLM confirmation" in findings
+  assert "does not independently establish LLM detection correctness" in findings
+  assert "remains inactive" in findings
+
+  source = review["source_binding"]
+  frozen = proposal["frozen_application_source"]
+  assert source["application_tree"] == frozen["git_tree"]
+  assert source["application_sha256"] == frozen["sha256"]
+  assert source["lockfile_sha256"] == frozen["lockfile_sha256"]
+  assert source["candidate_id"] == item["candidate_id"]
+  assert source["review_checkpoint_commit"] == REVIEW_CHECKPOINT_COMMIT
+  assert source["review_checkpoint_tree"] == REVIEW_CHECKPOINT_TREE
+  assert source["review_checkpoint_index_sha256"] == REVIEW_CHECKPOINT_INDEX_SHA256
+  assert source["source_checkpoint_commit"] == source_checkpoint["commit"]
+  assert source["source_checkpoint_tree"] == source_checkpoint["tree"]
+  assert source["source_checkpoint_index_path"] == source_checkpoint["index_path"]
+  assert source["source_checkpoint_index_sha256"] == source_checkpoint["index_sha256"]
+
+  evidence = review["evidence_binding"]
+  assert evidence["proposal_path"] == item["proposal"]["path"]
+  assert evidence["proposal_sha256"] == item["proposal"]["sha256"]
+  assert evidence["mapping_path"] == item["mapping"]["path"]
+  assert evidence["mapping_sha256"] == item["mapping"]["sha256"]
+  assert evidence["clean_retained_tree_sha256"] == item["evidence"]["clean_tree_sha256"]
+  assert evidence["seeded_retained_tree_sha256"] == item["evidence"]["seeded_tree_sha256"]
+  assert evidence["clean_state"] == item["state"]["clean"]
+  assert evidence["seeded_state"] == item["state"]["seeded"]
+  assert evidence["route"] == route
+  assert evidence["canonical_state"] == canonical
+  assert evidence["clean_recovery"] == "0/1"
+  assert evidence["seeded_recovery"] == "1/1"
+  assert evidence["package_level_control_status"] == "NOT_CONFIGURED"
+  assert evidence["configured_controls"] == []
+  assert evidence["mutation_isolation"] == "PASS"
+  assert evidence["target_state_binding"] == "PASS"
+  assert evidence["seeded_artifact_consulted"] is True
+  assert evidence["clean_first_provenance_claimed"] is False
+  assert evidence["llm_judgment_performed"] is False
+  if case_id in TRACK_B:
+    assert evidence["required_peer"] == item["required_peer"]
+    assert evidence["missing_peer_probe"] == "REJECTED"
+    assert evidence["wrong_peer_probe"] == "REJECTED"
+  if case_id in TRACK_C:
+    assert evidence["target_declaration"] == item["target_declaration"]
+  assert review["approval_boundary"] == {
+    "active_policy_selected": False,
+    "activation_authorized": False,
+    "accepted_current_policy_membership": 179,
+  }
+  assert "reviewer_identity" not in review
+  assert "signature" not in review
+
+
+def test_exact_checkout_approval_inventory_is_batch1_plus_batch2() -> None:
+  batch1 = _json(
+    PACKAGE / "review-evidence/checkout-batch1-29-formal-review/checkpoint-index.json")
+  batch2 = _json(INDEX)
+  expected = {
+    f"checkout-{case_id}-review.json"
+    for case_id in batch1["case_ids"] + batch2["case_ids"]
+  }
+  actual = {path.name for path in PACKAGE.glob("checkout-co-sem-*-review.json")}
+  assert actual == expected
+  assert len(actual) == 56
+
+
+def test_approval_documentation_is_truthful_and_preserves_history() -> None:
+  index = _json(INDEX)
+  content = README.read_text(encoding="utf-8")
+  assert index["readme_sha256"] == HISTORICAL_README_SHA256
+  assert "authoritative `PASS` decisions" in content
+  assert "proposals remain `pending-formal-decision`" in content
+  assert "No manifest is selected by the 179-case active policy" in content
+  assert "no clean-first provenance is claimed" in content
+  assert "controls remain `NOT_CONFIGURED`" in content
+  assert "not LLM confirmation" in content
+  assert "neither establishes LLM detection correctness nor activates a case" in content
+  assert {byte for byte in README.read_bytes() if byte < 32 and byte not in {9, 10, 13}} == set()

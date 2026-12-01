@@ -255,8 +255,8 @@ def test_all_27_cases_are_partitioned_once_and_remain_inactive() -> None:
   assert status["status_counts"] == {
     "PASS": 177, "FAIL": 0, "INSUFFICIENT_EVIDENCE": 2, "UNCONTRACTED": 0,
   }
-  for case_id in A_CASES + MANUAL_CASES:
-    assert not (PACKAGE / f"checkout-{case_id}-review.json").exists()
+  for case_id in combined:
+    assert (PACKAGE / f"checkout-{case_id}-review.json").is_file()
 
 
 def test_documentation_is_truthful_and_has_no_control_bytes() -> None:
