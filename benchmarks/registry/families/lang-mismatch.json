@@ -66,8 +66,8 @@
       "candidate_type": "lang-mismatch",
       "mutation_targets": [
         {
-          "mutation_property": "visible_content_language",
-          "subject": "checkout.products.list"
+          "mutation_property": "lang",
+          "subject": "checkout.page.root"
         }
       ],
       "variant_id": "co-sem-012",
@@ -185,8 +185,8 @@
       "candidate_type": "lang-mismatch",
       "mutation_targets": [
         {
-          "mutation_property": "visible_content_language",
-          "subject": "checkout.cart.items"
+          "mutation_property": "lang",
+          "subject": "checkout.page.root"
         }
       ],
       "variant_id": "co-sem-014",

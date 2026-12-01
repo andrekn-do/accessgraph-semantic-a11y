@@ -1,0 +1,100 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "co-sem-014",
+  "application": "checkout-flow",
+  "profile": "checkout-co-sem-014",
+  "effects": [
+    {
+      "seed_id": "co-sem-014",
+      "subject_id": "checkout.page.root",
+      "property": "lang",
+      "value": {
+        "seeded_behavior": "Choose Spanish with the normal language control, navigate to Cart, render the Cart page in Spanish, and keep the document language as English.",
+        "expected_candidate": {
+          "candidate_type": "lang-mismatch",
+          "selection_reason": "page_language_declaration_with_visible_text_evidence",
+          "type": "lang-mismatch",
+          "html_lang": "en",
+          "document_lang": "en",
+          "strongest_marker_language_hint": "es"
+        },
+        "expected_evidence": {
+          "attributes": {
+            "html_lang": "en",
+            "document_lang": "en"
+          },
+          "bucket": "page",
+          "candidate_evidence": {
+            "supporting": {
+              "lang_mismatch_context_v1": {
+                "declared_page_language": {
+                  "route": "/cart",
+                  "html_lang": "en",
+                  "document_lang": "en"
+                },
+                "page_text_evidence": {
+                  "strongest_marker_language_hint": "es"
+                }
+              }
+            }
+          },
+          "content_markers": {
+            "spanish": [
+              "Carrito",
+              "Art\u00c3\u00adculos del carrito",
+              "Resumen del carrito",
+              "Continuar a direcci\u00c3\u00b3n"
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "mutation_targets": [
+    "document>html[0]"
+  ],
+  "states": [
+    {
+      "label": "cart",
+      "clean_state": "state_0002",
+      "seeded_state": "state_0002",
+      "expected_route": "/cart",
+      "expected_canonical_state": "CO-S002",
+      "dom_differences": [
+        {
+          "path": "document>html[0]",
+          "kind": "attribute",
+          "field": "lang",
+          "clean": "es",
+          "seeded": "en"
+        }
+      ],
+      "ax_replacements": []
+    }
+  ],
+  "transition": null,
+  "draft_review": {
+    "status": "review-pending",
+    "preparation_method": "observed-clean-seeded-exact-draft-v1",
+    "derived_from": {
+      "authoritative_profile": "checkout-co-sem-014",
+      "clean_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch2-targeted-clean-67be4357-v1\\physical-clean-captures\\checkout-clean-co-sem-014-v1",
+      "seeded_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch2-27-1e715fdf-v1\\fresh-evidence\\co-sem-014\\seeded",
+      "clean_source_state": "state_0002",
+      "seeded_source_state": "state_0002"
+    },
+    "seeded_artifact_consulted": true,
+    "clean_first_provenance_claimed": false,
+    "formal_approval_created": false,
+    "unsupported_effects": [],
+    "unresolved_expectations": [],
+    "manual_decisions": [
+      "The draft binds exact observed DOM and accessibility differences to the authoritative mutation metadata.",
+      "Seeded evidence was consulted during scaled preparation; no clean-first or formal-approval claim is made.",
+      "The Spanish cart-list state is semantic context; only html@lang is authorized."
+    ],
+    "preparation_validation": {
+      "status": "PASS"
+    }
+  }
+}

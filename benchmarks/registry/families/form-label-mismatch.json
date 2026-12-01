@@ -777,7 +777,8 @@
       "mutation_targets": [
         {
           "subject": "checkout.address.country",
-          "mutation_property": "label_text"
+          "mutation_property": "label_text",
+          "validation_target_dom_path": "testid:address-form>div[0]>div[5]>label[0]>span[0]>#text[0]"
         }
       ],
       "candidate_type": "form-label-mismatch",
@@ -875,7 +876,8 @@
       "mutation_targets": [
         {
           "subject": "checkout.address.deliveryInstructions",
-          "mutation_property": "label_text"
+          "mutation_property": "label_text",
+          "validation_target_dom_path": "testid:address-form>div[0]>div[7]>label[0]>span[0]>#text[0]"
         }
       ],
       "candidate_type": "form-label-mismatch",
@@ -942,7 +944,8 @@
       "mutation_targets": [
         {
           "subject": "checkout.address.city",
-          "mutation_property": "label_text"
+          "mutation_property": "label_text",
+          "validation_target_dom_path": "testid:address-form>div[0]>div[3]>label[0]>span[0]>#text[0]"
         }
       ],
       "candidate_type": "form-label-mismatch",

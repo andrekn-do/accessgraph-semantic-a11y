@@ -433,6 +433,11 @@ const active = effects.filter((item) => seeds.includes(item.seedId)).map((item) 
   const subject = subjects[item.subjectId] ?? null;
   const hasValidationTargetOverride = Object.prototype.hasOwnProperty.call(
     item, "validationTargetOverride");
+  const hasValidationTargetDomPathOverride = Object.prototype.hasOwnProperty.call(
+    item, "validationTargetDomPathOverride");
+  const hasValidationTargetDomPath = hasValidationTargetDomPathOverride || (subject
+    ? Object.prototype.hasOwnProperty.call(subject, "validationTargetDomPath")
+    : false);
   return {
     seed_id: item.seedId,
     subject_id: item.subjectId,
@@ -440,22 +445,23 @@ const active = effects.filter((item) => seeds.includes(item.seedId)).map((item) 
     value: item.value,
     subject_exists: Boolean(subject),
     has_validation_target: subject
-      ? (hasValidationTargetOverride
+      ? (!hasValidationTargetDomPath && (hasValidationTargetOverride
         || Object.prototype.hasOwnProperty.call(subject, "validationTargetTestId")
-        || Boolean(item.validationTarget))
+        || Boolean(item.validationTarget)))
       : false,
     validation_target: hasValidationTargetOverride
       ? item.validationTargetOverride
       : (subject?.validationTargetTestId ?? subject?.testId)
         || item.validationTarget || null,
     has_validation_targets: subject
-      ? Object.prototype.hasOwnProperty.call(subject, "validationTargetTestIds")
+      ? (!hasValidationTargetDomPath
+        && Object.prototype.hasOwnProperty.call(subject, "validationTargetTestIds"))
       : false,
     validation_targets: subject?.validationTargetTestIds ?? null,
-    has_validation_target_dom_path: subject
-      ? Object.prototype.hasOwnProperty.call(subject, "validationTargetDomPath")
-      : false,
-    validation_target_dom_path: subject?.validationTargetDomPath ?? null,
+    has_validation_target_dom_path: Boolean(subject) && hasValidationTargetDomPath,
+    validation_target_dom_path: hasValidationTargetDomPathOverride
+      ? item.validationTargetDomPathOverride
+      : (subject?.validationTargetDomPath ?? null),
     test_id: subject?.testId ?? null,
   };
 });
@@ -472,8 +478,9 @@ def _resolved_subject_targets(item: dict[str, Any]) -> tuple[tuple[str, ...], st
     target = item.get("validation_target_dom_path")
     if not isinstance(target, str) or not target.strip():
       return (), "validationTargetDomPath must be a nonempty string"
-    if target != target.strip() or not target.startswith("document>"):
-      return (), "validationTargetDomPath must be a canonical document path"
+    if target != target.strip() or not target.startswith(("document>", "testid:")):
+      return (), (
+        "validationTargetDomPath must be a canonical document path or testid path")
     return (target,), None
   if item.get("has_validation_targets"):
     values = item.get("validation_targets")
@@ -515,6 +522,10 @@ def _resolve_authoritative_mutation(application: str, profile: str,
       evidence = variant.get("expected_evidence") or {}
       selector = candidate.get("selector_hint") or evidence.get("selector_hint")
       validation_target_override = target.get("validation_target_test_id")
+      validation_target_dom_path = target.get("validation_target_dom_path")
+      if validation_target_override is not None and validation_target_dom_path is not None:
+        raise ValueError(
+          f"Checkout validation target overrides conflict: {case_id}")
       if validation_target_override is not None and (
         not isinstance(validation_target_override, str)
         or not validation_target_override.strip()
@@ -522,6 +533,14 @@ def _resolve_authoritative_mutation(application: str, profile: str,
       ):
         raise ValueError(
           f"Checkout validation target override is invalid: {case_id}")
+      if validation_target_dom_path is not None and (
+        not isinstance(validation_target_dom_path, str)
+        or not validation_target_dom_path.strip()
+        or validation_target_dom_path != validation_target_dom_path.strip()
+        or not validation_target_dom_path.startswith(("document>", "testid:"))
+      ):
+        raise ValueError(
+          f"Checkout validation DOM-path override is invalid: {case_id}")
       fallback_target = CHECKOUT_VALIDATION_TARGETS.get(subject_id)
       if fallback_target is None and (
         isinstance(selector, str) and selector.startswith('[data-testid="')
@@ -532,19 +551,23 @@ def _resolve_authoritative_mutation(application: str, profile: str,
         fallback_target = f"id:{selector.rsplit('#', 1)[1]}"
       elif fallback_target is None and selector == "html":
         fallback_target = "document>html[0]"
-      checkout_effects.append({
+      resolved_effect = {
         "seedId": case_id,
         "subjectId": subject_id,
         "property": property_name,
-        "validationTarget": fallback_target,
         **({"validationTargetOverride": validation_target_override}
            if validation_target_override is not None else {}),
+        **({"validationTargetDomPathOverride": validation_target_dom_path}
+           if validation_target_dom_path is not None else {}),
         "value": {
           "seeded_behavior": variant.get("seeded_behavior"),
           "expected_candidate": variant.get("expected_candidate"),
           "expected_evidence": variant.get("expected_evidence"),
         },
-      })
+      }
+      if validation_target_dom_path is None:
+        resolved_effect["validationTarget"] = fallback_target
+      checkout_effects.append(resolved_effect)
 
   if application in {"booking-scheduler", "checkout-flow"}:
     app_dir = (

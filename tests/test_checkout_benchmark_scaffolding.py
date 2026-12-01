@@ -1690,6 +1690,9 @@ def test_registry_describes_city_labelled_as_state_case():
     {
       "subject": "checkout.address.city",
       "mutation_property": "label_text",
+      "validation_target_dom_path": (
+        "testid:address-form>div[0]>div[3]>label[0]>span[0]>#text[0]"
+      ),
     }
   ]
   assert variant["expected_candidate"] == {
@@ -1738,6 +1741,9 @@ def test_registry_describes_country_select_labelled_as_state_case():
     {
       "subject": "checkout.address.country",
       "mutation_property": "label_text",
+      "validation_target_dom_path": (
+        "testid:address-form>div[0]>div[5]>label[0]>span[0]>#text[0]"
+      ),
     }
   ]
   assert variant["expected_candidate"] == {
@@ -1813,6 +1819,9 @@ def test_registry_describes_delivery_instructions_labelled_as_street_address_cas
     {
       "subject": "checkout.address.deliveryInstructions",
       "mutation_property": "label_text",
+      "validation_target_dom_path": (
+        "testid:address-form>div[0]>div[7]>label[0]>span[0]>#text[0]"
+      ),
     }
   ]
   assert variant["expected_candidate"] == {

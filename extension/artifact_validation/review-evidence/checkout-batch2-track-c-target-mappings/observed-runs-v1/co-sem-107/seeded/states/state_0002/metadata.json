@@ -1,0 +1,121 @@
+{
+  "state_id": "state_0002",
+  "url": "http://127.0.0.1:64209/checkout/address",
+  "depth": 2,
+  "parent_state": "state_0001",
+  "action_from_parent": {
+    "type": "focused_script_step",
+    "text": "Continue to address",
+    "primary_trigger": {
+      "type": "click",
+      "selector": "[data-testid=\"continue-to-address\"]",
+      "data_testid": "continue-to-address",
+      "dom_path": "div#root>div>main>div:nth-of-type(2)>div>aside>button:nth-of-type(3)",
+      "text": "Continue to address",
+      "accessible_name": "Continue to address",
+      "button_type": "button",
+      "tag_name": "button"
+    }
+  },
+  "route": "/checkout/address",
+  "title": "Shipping address | Brightlane Checkout",
+  "html_hash": "3da3661be7f1d9cd6e271c615b4ceccf8cf55d354c6456bd9f4582ef396b7728",
+  "dom_identity_hash": "9b89d6e32cb52e03be67b150c0564c03176ff73ef6f55fea912aefe37ae15e30",
+  "html": "dom.html",
+  "screenshot": "screenshot.png",
+  "screenshot_mode": "full_page",
+  "aria_snapshot": {
+    "status": "ok",
+    "path": "aria_snapshot.json"
+  },
+  "accessibility_context": "accessibility_context.json",
+  "screenshot_tiles": [],
+  "coordinate_space": {
+    "schema_version": "coordinate_space_v1",
+    "bounding_boxes": {
+      "units": "css_pixels",
+      "origin": "viewport",
+      "source": "Element.getBoundingClientRect",
+      "captured_with": "accessibility_context"
+    },
+    "screenshot": {
+      "units": "image_pixels",
+      "mode": "full_page",
+      "image": {
+        "status": "ok",
+        "width": 1280,
+        "height": 1057,
+        "mode": "RGB"
+      }
+    },
+    "screenshot_capture": {
+      "viewport": {
+        "width": 1280,
+        "height": 720,
+        "client_width": 1280,
+        "client_height": 720
+      },
+      "device_pixel_ratio": 1,
+      "scroll_offset": {
+        "x": 0,
+        "y": 267
+      },
+      "document": {
+        "scroll_width": 1280,
+        "scroll_height": 1057
+      },
+      "captured_at_utc": "2026-11-30T13:28:26.262818Z",
+      "status": "ok"
+    },
+    "evidence_capture": {
+      "viewport": {
+        "width": 1280,
+        "height": 720,
+        "client_width": 1280,
+        "client_height": 720
+      },
+      "device_pixel_ratio": 1,
+      "scroll_offset": {
+        "x": 0,
+        "y": 0
+      },
+      "document": {
+        "scroll_width": 1280,
+        "scroll_height": 1057
+      },
+      "captured_at_utc": "2026-11-30T13:28:26.465896Z",
+      "status": "ok"
+    },
+    "capture_order": [
+      "dom_snapshot",
+      "screenshot_coordinate_metrics",
+      "primary_screenshot",
+      "tile_screenshots",
+      "aria_snapshot",
+      "accessibility_context",
+      "evidence_coordinate_metrics"
+    ],
+    "transform_note": "Bounding boxes use viewport-relative CSS pixels. Full-page screenshot coordinates require scroll-offset and image-scale handling; viewport screenshots require image-to-viewport scaling.",
+    "warnings": []
+  },
+  "focused_acquisition": {
+    "schema_version": "1",
+    "method": "focused_scripted",
+    "app_name": "checkout-flow",
+    "benchmark_name": "controlled-local-spas-checkout-flow",
+    "benchmark_state_id": "CO-S003",
+    "focused_state_name": "address",
+    "action_path": [
+      "Products",
+      "Cart",
+      "Address"
+    ],
+    "active_test_id": null,
+    "key_validated_selectors": [
+      "[data-testid=\"address-form\"]",
+      "[data-testid=\"address-street\"]",
+      "[data-testid=\"continue-to-payment\"]"
+    ],
+    "source_script": "scripts\\benchmarks\\checkout\\runner.py"
+  }
+}

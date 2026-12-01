@@ -317,6 +317,42 @@ def test_task_manager_authoritative_mutation_is_resolved_generically(
   )]
 
 
+@pytest.mark.parametrize(("profile", "subject", "property_name", "target"), [
+  ("checkout-co-sem-012", "checkout.page.root", "lang", "document>html[0]"),
+  ("checkout-co-sem-014", "checkout.page.root", "lang", "document>html[0]"),
+  (
+    "checkout-co-sem-107",
+    "checkout.address.country",
+    "label_text",
+    "testid:address-form>div[0]>div[5]>label[0]>span[0]>#text[0]",
+  ),
+  (
+    "checkout-co-sem-108",
+    "checkout.address.deliveryInstructions",
+    "label_text",
+    "testid:address-form>div[0]>div[7]>label[0]>span[0]>#text[0]",
+  ),
+  (
+    "checkout-co-sem-109",
+    "checkout.address.city",
+    "label_text",
+    "testid:address-form>div[0]>div[3]>label[0]>span[0]>#text[0]",
+  ),
+])
+def test_checkout_track_c_targets_resolve_to_exact_mutation_nodes(
+  profile: str, subject: str, property_name: str, target: str,
+) -> None:
+  mutation = isolation._resolve_authoritative_mutation(
+    "checkout-flow", profile, REPOSITORY_ROOT)
+
+  assert mutation.targets == (target,)
+  assert len(mutation.effects) == len(mutation.subject_resolutions) == 1
+  assert mutation.effects[0].subject_id == subject
+  assert mutation.effects[0].property == property_name
+  assert mutation.subject_resolutions[0].targets == (target,)
+  assert mutation.subject_resolutions[0].metadata_error is None
+
+
 def test_booking_authoritative_mutation_is_resolved_generically() -> None:
   mutation = isolation._resolve_authoritative_mutation(
     "booking-scheduler", "booking-bs-sem-142", REPOSITORY_ROOT

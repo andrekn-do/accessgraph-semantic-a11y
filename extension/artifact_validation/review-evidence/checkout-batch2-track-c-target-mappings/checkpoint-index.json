@@ -1,0 +1,685 @@
+{
+  "schema_version": "checkout-batch2-track-c-target-mapping-checkpoint-v1",
+  "status": "provisional-contracts-pending-independent-review",
+  "case_count": 5,
+  "case_ids": [
+    "co-sem-012",
+    "co-sem-014",
+    "co-sem-107",
+    "co-sem-108",
+    "co-sem-109"
+  ],
+  "repository": {
+    "branch": "feature/checkout-scaled-batch",
+    "commit": "3447f2b25b4b334f15ac04e17c61b00cbb991a81",
+    "tree": "6b317fe9905f371c0de00d510ddea9ce223e26c2"
+  },
+  "source_packages": {
+    "original_acquisition": {
+      "path": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch2-27-1e715fdf-v1",
+      "package_manifest_sha256": "1bf1e11d6f009a82d6990a4355b94ef991af4f331972d012f08dab0d92e23046",
+      "package_tree_sha256": "76f6ad45cfc9be421e404bd2185fe519f388c623158687f40485146ba02a79fe"
+    },
+    "state_correction": {
+      "path": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch2-state-correction-44b7d2bf-v2",
+      "package_manifest_sha256": "06fe6b1f52be216fb6ff9d4ec8e2caad40a9f46f33837e0fafca6890684db725",
+      "package_tree_sha256": "bb40089ab3b0f47cb5fb4a6271b4940fe8974419a3e51f05e485a9b9f5221eac"
+    },
+    "targeted_clean": {
+      "path": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch2-targeted-clean-67be4357-v1",
+      "package_manifest_sha256": "f85ad378a4565ea974a8d79344b335f27d6e7cfcfdc9ac080445704a1286c879",
+      "package_tree_sha256": "1743830cf495de408c3f3f1dcfcdc253934c5c9308fe6d94203103cfdbaaa769",
+      "batch_summary_sha256": "99b8cef266adb8777e22139b4f8ce74f01cfe9ce4b3775b270f972412b750b19"
+    }
+  },
+  "preserved_checkpoints": {
+    "track_a_index_sha256": "8897d3712a85a68550b95129841f6e4d6726f5724121bdca1f10e164efaa7617",
+    "track_b_index_sha256": "0f250be4d8f5ac0a6b3b4ae967725d934deb5fbf23176bac8eadbad457eab5b6"
+  },
+  "cases": {
+    "co-sem-012": {
+      "taxonomy": "lang-mismatch",
+      "status": "provisional-target-mapping-contract",
+      "formal_approval_created": false,
+      "contract": {
+        "path": "extension/artifact_validation/contracts/checkout-batch2-track-c-review-pending/co-sem-012.json",
+        "sha256": "1068ffda421f0f9f05cfa91ef867898f4fa9f094da2f27bfa8872b4c4ccfefe3"
+      },
+      "target_declaration": {
+        "subject": "checkout.page.root",
+        "property": "lang",
+        "authorized_dom_path": "document>html[0]",
+        "semantic_context": "The Spanish product-list state is semantic context; only html@lang is authorized."
+      },
+      "candidate": {
+        "id": "cand_c75fd5a8dc25",
+        "primary_cardinality": 1,
+        "clean_recovery": "0/1",
+        "seeded_recovery": "1/1",
+        "clean_summary_sha256": "c243cab73c103b9ae89efa6ee5e74a36f7e7cd79dc5c9cb0e32a847418e177f3",
+        "seeded_summary_sha256": "97699410ac5e00dc3875aca34dbf7b699e37a694d79597950a45fb7a196c3656"
+      },
+      "state": {
+        "clean": "state_0001",
+        "seeded": "state_0001",
+        "route": "/products",
+        "canonical_state": "CO-S007"
+      },
+      "source_runs": {
+        "clean": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch2-targeted-clean-67be4357-v1\\physical-clean-captures\\checkout-clean-co-s007-spanish-v1",
+        "seeded": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch2-27-1e715fdf-v1\\fresh-evidence\\co-sem-012\\seeded",
+        "clean_tree_sha256": "f375fa0dc0ac4a1b15e607a5f3dbfa303b01c771016e17d3ce983c9d32e06021",
+        "seeded_tree_sha256": "4f35413932476d6c48ff375fd345714b4e96d4f281724c182f0a2be871586ac2"
+      },
+      "strict_mutation_isolation": "PASS",
+      "negative_probes": {
+        "unrelated_root_attribute": "FAIL",
+        "unrelated_page_mutation": "FAIL",
+        "context_list_mutation": "FAIL",
+        "incorrect_state_selection": "INSUFFICIENT_EVIDENCE"
+      },
+      "controls": "NOT_CONFIGURED",
+      "seeded_artifact_consulted": true,
+      "clean_first_provenance_claimed": false,
+      "llm_confirmation_performed": false,
+      "retained_runs": {
+        "clean": {
+          "file_count": 8,
+          "size_bytes": 401701,
+          "tree_sha256": "0af13f9d126ba781f0bd7eb1e5cc0dcb8dd07026b7f7693e723300dc049f6ffd",
+          "files": [
+            {
+              "path": "graph.json",
+              "sha256": "060d2aaee1d2120ed0b8c0c5e592e907f7f57f2d2d84bd048e0de6c5daf6f92e"
+            },
+            {
+              "path": "run_metadata.json",
+              "sha256": "2a48581f7728b7ffd371cdd47d6c7191e89ebab179a9dfdc0359dd9a583d2359"
+            },
+            {
+              "path": "states/state_0001/accessibility_context.json",
+              "sha256": "c21bac0f45aff7a5e92212058c7371af649ebfc6bce413942a55c9e919360c7e"
+            },
+            {
+              "path": "states/state_0001/aria_snapshot.json",
+              "sha256": "390be8e215cf8d7f428b2900fa9c989958b504e211189275b34e261ee93638cc"
+            },
+            {
+              "path": "states/state_0001/dom.html",
+              "sha256": "44a1adb633d11ff0148303c7e8edb37a228b65cad251407fc6b9511cb001b990"
+            },
+            {
+              "path": "states/state_0001/metadata.json",
+              "sha256": "e42e2b64bd036684376ae7d665008c00875adcac4a0290c672aaddb347c2108b"
+            },
+            {
+              "path": "states/state_0001/screenshot.png",
+              "sha256": "fd54f354c9f1e8bcb8d564359214a489b3fc1a7f1f46053a7a83c7059252dcfd"
+            },
+            {
+              "path": "transitions.json",
+              "sha256": "5e2f3ed0c132bf12dba2d85efd0f12dd11a1d0b51be824402de9734634140438"
+            }
+          ]
+        },
+        "seeded": {
+          "file_count": 8,
+          "size_bytes": 409583,
+          "tree_sha256": "37a2ff33a548ef8d48e80f827828db38c47185743e32b64fc392b1fca7c2c987",
+          "files": [
+            {
+              "path": "graph.json",
+              "sha256": "3ece5637f6755cb983da2e8635f180083299b196eac8e376801206bec394f8ea"
+            },
+            {
+              "path": "run_metadata.json",
+              "sha256": "8732ce71f86aa17ca8d98d90b2b48d0976a872281c0fad361d984378305687ef"
+            },
+            {
+              "path": "states/state_0001/accessibility_context.json",
+              "sha256": "1a7463b1c2c77d8bc4a90a0d931c1e0f51623bb625f46a8eb7f1d8953ff91734"
+            },
+            {
+              "path": "states/state_0001/aria_snapshot.json",
+              "sha256": "390be8e215cf8d7f428b2900fa9c989958b504e211189275b34e261ee93638cc"
+            },
+            {
+              "path": "states/state_0001/dom.html",
+              "sha256": "ebe3a23e09f938c30dce6f5f1817474d7aff978a5bb8b1de88e25540e2ce8bfc"
+            },
+            {
+              "path": "states/state_0001/metadata.json",
+              "sha256": "148434d8ab6c1e124486e62d9b932a3c45766fef5efd27bd76a3dd40c735605c"
+            },
+            {
+              "path": "states/state_0001/screenshot.png",
+              "sha256": "eeabd495b189c815e128447a5f0a470a176c9574445ae63cff78c6039f0d543a"
+            },
+            {
+              "path": "transitions.json",
+              "sha256": "b89d5948f1f0b07ef28c14d7b27df8d2d1320cdb5a278879cd0156fb2c26e374"
+            }
+          ]
+        }
+      }
+    },
+    "co-sem-014": {
+      "taxonomy": "lang-mismatch",
+      "status": "provisional-target-mapping-contract",
+      "formal_approval_created": false,
+      "contract": {
+        "path": "extension/artifact_validation/contracts/checkout-batch2-track-c-review-pending/co-sem-014.json",
+        "sha256": "9402c787d1cf406554ff0f582e92a1a77345b76527cbd274b1038e22f7f9268e"
+      },
+      "target_declaration": {
+        "subject": "checkout.page.root",
+        "property": "lang",
+        "authorized_dom_path": "document>html[0]",
+        "semantic_context": "The Spanish cart-list state is semantic context; only html@lang is authorized."
+      },
+      "candidate": {
+        "id": "cand_ddc499a30348",
+        "primary_cardinality": 1,
+        "clean_recovery": "0/1",
+        "seeded_recovery": "1/1",
+        "clean_summary_sha256": "475b9f2492b8b3ae1c26e8391afc5ab479cb152520feb8cb195ae4ebe6b40fd0",
+        "seeded_summary_sha256": "f4cd013bf8b79d518132ae42a618a5b0e1308ae9e90b989518771ba619c7df39"
+      },
+      "state": {
+        "clean": "state_0002",
+        "seeded": "state_0002",
+        "route": "/cart",
+        "canonical_state": "CO-S002"
+      },
+      "source_runs": {
+        "clean": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch2-targeted-clean-67be4357-v1\\physical-clean-captures\\checkout-clean-co-sem-014-v1",
+        "seeded": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch2-27-1e715fdf-v1\\fresh-evidence\\co-sem-014\\seeded",
+        "clean_tree_sha256": "0cd4cc1876a36305b161fc619ab35aad502d304de78fdd7dadb4ded62af40a0c",
+        "seeded_tree_sha256": "e1a88e91990f802f76651731397fb8f9bf6f595806930690f1987688c6d929ef"
+      },
+      "strict_mutation_isolation": "PASS",
+      "negative_probes": {
+        "unrelated_root_attribute": "FAIL",
+        "unrelated_page_mutation": "FAIL",
+        "context_list_mutation": "FAIL",
+        "incorrect_state_selection": "INSUFFICIENT_EVIDENCE"
+      },
+      "controls": "NOT_CONFIGURED",
+      "seeded_artifact_consulted": true,
+      "clean_first_provenance_claimed": false,
+      "llm_confirmation_performed": false,
+      "retained_runs": {
+        "clean": {
+          "file_count": 8,
+          "size_bytes": 255237,
+          "tree_sha256": "d9bbc03d5d74040c6773c83eeab80286cbf5456e0144399ddbb70ee4812cd47c",
+          "files": [
+            {
+              "path": "graph.json",
+              "sha256": "a2b852d4ba9f7dcf82a4c38e7a29f8c9d0a6d39e42b3cc6a51f584ac4799198d"
+            },
+            {
+              "path": "run_metadata.json",
+              "sha256": "72ef3967e01d295aa71e602302aa7851141334d673cf164a1b5dab931225767d"
+            },
+            {
+              "path": "states/state_0002/accessibility_context.json",
+              "sha256": "cf5ec9f38597dac2bde72c4a52bf957a87d9ab7ca95a90f3959a5d12617cf4d0"
+            },
+            {
+              "path": "states/state_0002/aria_snapshot.json",
+              "sha256": "1339a75bc285f17a235c158f76441f2d04ec10a972d1a4bed0d4b83f29d4a644"
+            },
+            {
+              "path": "states/state_0002/dom.html",
+              "sha256": "90b546f413efab766a28692a969768033446119ccc72ecfcba0ef78a019920c1"
+            },
+            {
+              "path": "states/state_0002/metadata.json",
+              "sha256": "0b7e3e12e68f2909c796a2c28f006252efca41f982a8b3f553b33f3260c12186"
+            },
+            {
+              "path": "states/state_0002/screenshot.png",
+              "sha256": "f99ad053dc029c6a00315b376862597c53cf65877226da0b0ffe5de08ef38fd4"
+            },
+            {
+              "path": "transitions.json",
+              "sha256": "21a61a84558d50fac050108e12107421844e1ee07230f4ebd9f55fdf9733c479"
+            }
+          ]
+        },
+        "seeded": {
+          "file_count": 8,
+          "size_bytes": 260853,
+          "tree_sha256": "b840e3a008693506398983db85dbf6b4b17e97b81d1fce3e3275398d68ad8d53",
+          "files": [
+            {
+              "path": "graph.json",
+              "sha256": "a26e16628c50d68eb3613e44ebce85fb08c1292f34e8756af8d1c1c2466ae3ee"
+            },
+            {
+              "path": "run_metadata.json",
+              "sha256": "731e18991fab2a56e3f2f3a146fdf625c136f1a834f686417cc4557a1571174a"
+            },
+            {
+              "path": "states/state_0002/accessibility_context.json",
+              "sha256": "8fa48cf6042aeb9d5863b26648667ce56b7a741445bbe6e86a940b9e18212a70"
+            },
+            {
+              "path": "states/state_0002/aria_snapshot.json",
+              "sha256": "1339a75bc285f17a235c158f76441f2d04ec10a972d1a4bed0d4b83f29d4a644"
+            },
+            {
+              "path": "states/state_0002/dom.html",
+              "sha256": "fd30907c1d7230e774b7f2f482c24e4fe9ed2edd61241f15b6aac85e00330647"
+            },
+            {
+              "path": "states/state_0002/metadata.json",
+              "sha256": "5ce0f4e624b715d16e6a04a6aa238b3ba82748384a431a889a12166e83688183"
+            },
+            {
+              "path": "states/state_0002/screenshot.png",
+              "sha256": "f99ad053dc029c6a00315b376862597c53cf65877226da0b0ffe5de08ef38fd4"
+            },
+            {
+              "path": "transitions.json",
+              "sha256": "b89d5948f1f0b07ef28c14d7b27df8d2d1320cdb5a278879cd0156fb2c26e374"
+            }
+          ]
+        }
+      }
+    },
+    "co-sem-107": {
+      "taxonomy": "form-label-mismatch",
+      "status": "provisional-target-mapping-contract",
+      "formal_approval_created": false,
+      "contract": {
+        "path": "extension/artifact_validation/contracts/checkout-batch2-track-c-review-pending/co-sem-107.json",
+        "sha256": "e27ac705672dee1522e46db3b5185a886e73df6259f6e02d4012f30279373d7a"
+      },
+      "target_declaration": {
+        "subject": "checkout.address.country",
+        "property": "label_text",
+        "authorized_dom_path": "testid:address-form>div[0]>div[5]>label[0]>span[0]>#text[0]",
+        "semantic_context": "The authorized text node is the label associated with address-country."
+      },
+      "candidate": {
+        "id": "cand_7f9e76a93a98",
+        "primary_cardinality": 1,
+        "clean_recovery": "0/1",
+        "seeded_recovery": "1/1",
+        "clean_summary_sha256": "e10d187540c6ef2a55c26aae5e3dc99bdb280e25b04a825a245404792ceef5ed",
+        "seeded_summary_sha256": "53b24edb2f9e30a4f61860825cda5368f0ce709324b98afa496042f3668a0b59"
+      },
+      "state": {
+        "clean": "state_0002",
+        "seeded": "state_0002",
+        "route": "/checkout/address",
+        "canonical_state": "CO-S003"
+      },
+      "source_runs": {
+        "clean": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch2-27-1e715fdf-v1\\fresh-evidence\\co-sem-107\\clean",
+        "seeded": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch2-27-1e715fdf-v1\\fresh-evidence\\co-sem-107\\seeded",
+        "clean_tree_sha256": "206d3e360cfcfbd364b73fd92d7a74a45af7b2f6a78c92b21890b287dbed2db7",
+        "seeded_tree_sha256": "c1f5245a87d8730bbae60a2e4c5f0a93853dac3d0859ba5a659268e4534a2348"
+      },
+      "strict_mutation_isolation": "PASS",
+      "negative_probes": {
+        "different_label_mutation": "FAIL",
+        "unrelated_input_mutation": "FAIL",
+        "unrelated_form_mutation": "FAIL",
+        "incorrect_state_selection": "INSUFFICIENT_EVIDENCE"
+      },
+      "controls": "NOT_CONFIGURED",
+      "seeded_artifact_consulted": true,
+      "clean_first_provenance_claimed": false,
+      "llm_confirmation_performed": false,
+      "retained_runs": {
+        "clean": {
+          "file_count": 8,
+          "size_bytes": 335555,
+          "tree_sha256": "e6d67246266e3de0f9772e94fbaf9a4ae489998999e6fce01f08303b24386945",
+          "files": [
+            {
+              "path": "graph.json",
+              "sha256": "7fe5647be25daad425714fe86031974c85086e908ef133062d0311bfeaa3e57d"
+            },
+            {
+              "path": "run_metadata.json",
+              "sha256": "5417a21711f210c428f5f8321970e6f14cfd498e0178e445e130896b386de2c1"
+            },
+            {
+              "path": "states/state_0002/accessibility_context.json",
+              "sha256": "88c3ac1c63e2a22ece1fb813c7b292fbbcd2493a5474b003d55f66740c55291b"
+            },
+            {
+              "path": "states/state_0002/aria_snapshot.json",
+              "sha256": "c8efcc53000fe95b1ff17548eedcf3cba60dac3814b64257bfcdf5c79eaa2da8"
+            },
+            {
+              "path": "states/state_0002/dom.html",
+              "sha256": "1fb52aff454bd6d821ebc79a4a260bbd1faa1f015831d8c8279233a2cf1a93ec"
+            },
+            {
+              "path": "states/state_0002/metadata.json",
+              "sha256": "b20dbb2582c263e11a4545980d8bb073dff35400de4e8494770c99f50f1bc71b"
+            },
+            {
+              "path": "states/state_0002/screenshot.png",
+              "sha256": "21982499a5c79cfde8543dff96f134c80dd8a70230b8fd52fa58509b16a7d258"
+            },
+            {
+              "path": "transitions.json",
+              "sha256": "4dc495e7ecc62fc8b0594ba1bf1a96a6244c1109985e35787146f50b02f9b907"
+            }
+          ]
+        },
+        "seeded": {
+          "file_count": 8,
+          "size_bytes": 333447,
+          "tree_sha256": "b60609969150211da245c19c3596e567db34ab56b8b2f3c2db151deb4861ae1a",
+          "files": [
+            {
+              "path": "graph.json",
+              "sha256": "4f187d31eb24b934a1b2012d2391e917c5c4bc0e265f101251bee7719dde80ce"
+            },
+            {
+              "path": "run_metadata.json",
+              "sha256": "01e16a25c3cb2f8739ce9e89dde7eab3359d83fd85af587157a7714384266d13"
+            },
+            {
+              "path": "states/state_0002/accessibility_context.json",
+              "sha256": "4100871756434944d671c7dc927c9813c8d11cc31bde8dd6b925233e3402ce03"
+            },
+            {
+              "path": "states/state_0002/aria_snapshot.json",
+              "sha256": "abd7bf74432ae68460a1d25b6a945a22f122a6b15f7de73834f01232e3f0f758"
+            },
+            {
+              "path": "states/state_0002/dom.html",
+              "sha256": "be32fafa97a3d0fb14e822dd38efa3658ce1fb883613da99b6b6b73beaacab08"
+            },
+            {
+              "path": "states/state_0002/metadata.json",
+              "sha256": "b5ae8927257617274fd97828e22bb17bc6eb2e1c9cc69117b83cb80d72f27a5d"
+            },
+            {
+              "path": "states/state_0002/screenshot.png",
+              "sha256": "05a318140a21fdd91fb0d38b153be3bdf4434d786e5ba9a3894104de081d1f56"
+            },
+            {
+              "path": "transitions.json",
+              "sha256": "4dc495e7ecc62fc8b0594ba1bf1a96a6244c1109985e35787146f50b02f9b907"
+            }
+          ]
+        }
+      }
+    },
+    "co-sem-108": {
+      "taxonomy": "form-label-mismatch",
+      "status": "provisional-target-mapping-contract",
+      "formal_approval_created": false,
+      "contract": {
+        "path": "extension/artifact_validation/contracts/checkout-batch2-track-c-review-pending/co-sem-108.json",
+        "sha256": "a99317bd5ddef015c36593ada80f6c0ee8de912843da994fc007596519b308fe"
+      },
+      "target_declaration": {
+        "subject": "checkout.address.deliveryInstructions",
+        "property": "label_text",
+        "authorized_dom_path": "testid:address-form>div[0]>div[7]>label[0]>span[0]>#text[0]",
+        "semantic_context": "The authorized text node is the label associated with address-delivery-instructions."
+      },
+      "candidate": {
+        "id": "cand_40d10cccf845",
+        "primary_cardinality": 1,
+        "clean_recovery": "0/1",
+        "seeded_recovery": "1/1",
+        "clean_summary_sha256": "9dc4f680e7aabec2ce45830afbb178efcae3b781229ee7b9d86a5ecfa830a0d7",
+        "seeded_summary_sha256": "387eb5ba57238c02e5e949278b134762f52368336805ac18ebd28f88d8e54e01"
+      },
+      "state": {
+        "clean": "state_0002",
+        "seeded": "state_0002",
+        "route": "/checkout/address",
+        "canonical_state": "CO-S003"
+      },
+      "source_runs": {
+        "clean": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch2-27-1e715fdf-v1\\fresh-evidence\\co-sem-108\\clean",
+        "seeded": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch2-27-1e715fdf-v1\\fresh-evidence\\co-sem-108\\seeded",
+        "clean_tree_sha256": "ddd75edf78631251031ae87a0bc8f5e46be79df9fa1ad3629ea3554994cad6bd",
+        "seeded_tree_sha256": "92cb4e00ec175c45ba3d68228db051b32f4ca79290db3e4164e02e92100c0c2c"
+      },
+      "strict_mutation_isolation": "PASS",
+      "negative_probes": {
+        "different_label_mutation": "FAIL",
+        "unrelated_input_mutation": "FAIL",
+        "unrelated_form_mutation": "FAIL",
+        "incorrect_state_selection": "INSUFFICIENT_EVIDENCE"
+      },
+      "controls": "NOT_CONFIGURED",
+      "seeded_artifact_consulted": true,
+      "clean_first_provenance_claimed": false,
+      "llm_confirmation_performed": false,
+      "retained_runs": {
+        "clean": {
+          "file_count": 8,
+          "size_bytes": 335555,
+          "tree_sha256": "d6f0beacc989c40e229e7faabf560fff5eed1f782a5e633483d815b46d5fb6c3",
+          "files": [
+            {
+              "path": "graph.json",
+              "sha256": "e31ff259598dc81a876009ec5ffcf958a79740fdfe0a147385ce5eb21da4e0c3"
+            },
+            {
+              "path": "run_metadata.json",
+              "sha256": "ccc91e24ff5ebd481edf2ce89db1f4576c468e316ddcdb1a53671ea5f85ff699"
+            },
+            {
+              "path": "states/state_0002/accessibility_context.json",
+              "sha256": "4ab0cc78ded6b7d1110425df8e854a9cccf0717f6a19d8e28f54214a736bc0fc"
+            },
+            {
+              "path": "states/state_0002/aria_snapshot.json",
+              "sha256": "c8efcc53000fe95b1ff17548eedcf3cba60dac3814b64257bfcdf5c79eaa2da8"
+            },
+            {
+              "path": "states/state_0002/dom.html",
+              "sha256": "1fb52aff454bd6d821ebc79a4a260bbd1faa1f015831d8c8279233a2cf1a93ec"
+            },
+            {
+              "path": "states/state_0002/metadata.json",
+              "sha256": "a3d6f1118961ea5bec0ddd122c198983bebbf3b4a09f9cf4a12f9183ad060b78"
+            },
+            {
+              "path": "states/state_0002/screenshot.png",
+              "sha256": "21982499a5c79cfde8543dff96f134c80dd8a70230b8fd52fa58509b16a7d258"
+            },
+            {
+              "path": "transitions.json",
+              "sha256": "4dc495e7ecc62fc8b0594ba1bf1a96a6244c1109985e35787146f50b02f9b907"
+            }
+          ]
+        },
+        "seeded": {
+          "file_count": 8,
+          "size_bytes": 334365,
+          "tree_sha256": "ca6246e2df5a87ae93ca5f34a423dbec5129613109779b16378628b3e9654b75",
+          "files": [
+            {
+              "path": "graph.json",
+              "sha256": "c1a2f470ef3e27601b8c2803bd134de3c5c640c2b76a57f972df04dbab480c15"
+            },
+            {
+              "path": "run_metadata.json",
+              "sha256": "9aa57b155d57b6de40f46ed24cb9e99ca6581823e60a51cd9c9e04dc87f74ba4"
+            },
+            {
+              "path": "states/state_0002/accessibility_context.json",
+              "sha256": "b20bee437bdbd1bd8dc4f4e9b656067550bbce662e006ae4a16508900e64bfa7"
+            },
+            {
+              "path": "states/state_0002/aria_snapshot.json",
+              "sha256": "f9d19e5a1e5d16f7058e3da194e6fec5c0ccb21bdeed371b6956836146ed5bef"
+            },
+            {
+              "path": "states/state_0002/dom.html",
+              "sha256": "7a59006fa531cadac855adb6c161d1d4c5550d34bdf314f7ddd4121629cfdf25"
+            },
+            {
+              "path": "states/state_0002/metadata.json",
+              "sha256": "0db339453c0f795ea10343793a9a43e3ca54334d09df4b9981ff31cee5c7e220"
+            },
+            {
+              "path": "states/state_0002/screenshot.png",
+              "sha256": "35cd18fe5d90a7bd9e66ba8923843cc77913b579939a37c2478293ee4d3cbc2c"
+            },
+            {
+              "path": "transitions.json",
+              "sha256": "4dc495e7ecc62fc8b0594ba1bf1a96a6244c1109985e35787146f50b02f9b907"
+            }
+          ]
+        }
+      }
+    },
+    "co-sem-109": {
+      "taxonomy": "form-label-mismatch",
+      "status": "provisional-target-mapping-contract",
+      "formal_approval_created": false,
+      "contract": {
+        "path": "extension/artifact_validation/contracts/checkout-batch2-track-c-review-pending/co-sem-109.json",
+        "sha256": "e008eabeb44902a9c4cb3dfb79ac16583d33bca46e27b78fb5b3871529ec2ca6"
+      },
+      "target_declaration": {
+        "subject": "checkout.address.city",
+        "property": "label_text",
+        "authorized_dom_path": "testid:address-form>div[0]>div[3]>label[0]>span[0]>#text[0]",
+        "semantic_context": "The authorized text node is the label associated with address-city."
+      },
+      "candidate": {
+        "id": "cand_5c89039fac29",
+        "primary_cardinality": 1,
+        "clean_recovery": "0/1",
+        "seeded_recovery": "1/1",
+        "clean_summary_sha256": "729b0ace266818d56f6ee5d68c11c202e199fe6d7aaeda078bb923a85e862228",
+        "seeded_summary_sha256": "38f34cd049bfabf3f7cee9eba2aa9db7e97e131647f61da767845b34182aaf97"
+      },
+      "state": {
+        "clean": "state_0002",
+        "seeded": "state_0002",
+        "route": "/checkout/address",
+        "canonical_state": "CO-S003"
+      },
+      "source_runs": {
+        "clean": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch2-27-1e715fdf-v1\\fresh-evidence\\co-sem-109\\clean",
+        "seeded": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch2-27-1e715fdf-v1\\fresh-evidence\\co-sem-109\\seeded",
+        "clean_tree_sha256": "e92ce2f584650999756029507366d23760233c24327d12b8bf6d9c87d87bcc60",
+        "seeded_tree_sha256": "ab3958ed9cf298c7ea84a7a7165547421114c534c62865a1197828e6cfd2b222"
+      },
+      "strict_mutation_isolation": "PASS",
+      "negative_probes": {
+        "different_label_mutation": "FAIL",
+        "unrelated_input_mutation": "FAIL",
+        "unrelated_form_mutation": "FAIL",
+        "incorrect_state_selection": "INSUFFICIENT_EVIDENCE"
+      },
+      "controls": "NOT_CONFIGURED",
+      "seeded_artifact_consulted": true,
+      "clean_first_provenance_claimed": false,
+      "llm_confirmation_performed": false,
+      "retained_runs": {
+        "clean": {
+          "file_count": 8,
+          "size_bytes": 335555,
+          "tree_sha256": "4eb8b61166df83ddd3f7223ccbfb6a8c56342c77db828a7ba9c10d4522c6b3a7",
+          "files": [
+            {
+              "path": "graph.json",
+              "sha256": "e6db495700ce6fea5dd8de0073629c53685bb8d9910017ef34c8ca54b4ff5061"
+            },
+            {
+              "path": "run_metadata.json",
+              "sha256": "9df635e10334f33e937beee12798f7292997012bdbe05e6aeab9a8302baf097e"
+            },
+            {
+              "path": "states/state_0002/accessibility_context.json",
+              "sha256": "181f22c5e82446e22ce2f548f114d98b59353406f5b8134c109af7c9ed27c688"
+            },
+            {
+              "path": "states/state_0002/aria_snapshot.json",
+              "sha256": "c8efcc53000fe95b1ff17548eedcf3cba60dac3814b64257bfcdf5c79eaa2da8"
+            },
+            {
+              "path": "states/state_0002/dom.html",
+              "sha256": "1fb52aff454bd6d821ebc79a4a260bbd1faa1f015831d8c8279233a2cf1a93ec"
+            },
+            {
+              "path": "states/state_0002/metadata.json",
+              "sha256": "af373f8f70f5ed7c5169d9d4e2c32ae1fdf7584cfad236d62efa124b292c2f53"
+            },
+            {
+              "path": "states/state_0002/screenshot.png",
+              "sha256": "21982499a5c79cfde8543dff96f134c80dd8a70230b8fd52fa58509b16a7d258"
+            },
+            {
+              "path": "transitions.json",
+              "sha256": "4dc495e7ecc62fc8b0594ba1bf1a96a6244c1109985e35787146f50b02f9b907"
+            }
+          ]
+        },
+        "seeded": {
+          "file_count": 8,
+          "size_bytes": 335502,
+          "tree_sha256": "26330bea8248fbd93cdbfe110400dfb66d84643dc4e8a927feb1a0d5225cce4d",
+          "files": [
+            {
+              "path": "graph.json",
+              "sha256": "ee7598dba5e06c5f8661f1aae1c3ac2b5a8b44d6281c3a32d881066e0a76bacd"
+            },
+            {
+              "path": "run_metadata.json",
+              "sha256": "aabb2b2f39f553a748a5c9721cd953a38b075e44dc544a37e9e12c28212ecc7f"
+            },
+            {
+              "path": "states/state_0002/accessibility_context.json",
+              "sha256": "36a23af1004eefb7d06fdd807c54b97206bd6c216e98723adf7208702419bdbe"
+            },
+            {
+              "path": "states/state_0002/aria_snapshot.json",
+              "sha256": "a83dd8d2e18bb35acbde0e84cf368ad470d250c0661702f2c7575a5acbdb4ad3"
+            },
+            {
+              "path": "states/state_0002/dom.html",
+              "sha256": "ed4f237cfc8180e7f52bf28b68fd1d7920e12e0a9c72a8f940205634c954e052"
+            },
+            {
+              "path": "states/state_0002/metadata.json",
+              "sha256": "68e7b38c3727861d280d75bf1dd7e43fe6b0abd0e58a8df893adbc5046758061"
+            },
+            {
+              "path": "states/state_0002/screenshot.png",
+              "sha256": "5f4860fc0af471e7895336794ef57418606a8ce6edb69438085f3304d9458267"
+            },
+            {
+              "path": "transitions.json",
+              "sha256": "4dc495e7ecc62fc8b0594ba1bf1a96a6244c1109985e35787146f50b02f9b907"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "readme_sha256": "40c75331d127152f21850b6dfaa365a27d32b3bd7eb538422cb4b577676fbfbf",
+  "boundaries": {
+    "formal_approvals_created": false,
+    "active_policy_modified": false,
+    "browser_acquisition_performed": false,
+    "candidate_generation_performed": false,
+    "llm_judgment_performed": false
+  },
+  "limitations": [
+    "Seeded evidence was consulted; no clean-first provenance claim is made.",
+    "Historical external source paths are retained for provenance.",
+    "Counterfactual controls are not configured for these five cases.",
+    "Candidate recovery is not LLM-confirmed semantic judgment."
+  ]
+}
