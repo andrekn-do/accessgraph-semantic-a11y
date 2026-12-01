@@ -1,0 +1,103 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "co-sem-093",
+  "application": "checkout-flow",
+  "profile": "checkout-co-sem-093",
+  "effects": [
+    {
+      "seed_id": "co-sem-093",
+      "subject_id": "checkout.payment.methodHeading",
+      "property": "visible_text",
+      "value": {
+        "seeded_behavior": "On the Payment route, keep the native h2 element, heading level, payment section, aria-labelledby relationship, document title, Payment h1, checkout progress, form fields, validation, route behavior, and Continue to review action unchanged but change the payment method section h2 visible text and natural accessible name to Card number.",
+        "expected_candidate": {
+          "candidate_type": "heading-not-descriptive",
+          "selection_reason": "heading_with_section_context_evidence",
+          "type": "heading-not-descriptive",
+          "selector_hint": "h2#payment-form-heading",
+          "tag": "h2",
+          "level": 2,
+          "text": "Card number",
+          "accessible_name": "Card number"
+        },
+        "expected_evidence": {
+          "selector_hint": "h2#payment-form-heading",
+          "attributes": {
+            "tag": "h2",
+            "text": "Card number",
+            "level": 2,
+            "accessible_name": "Card number"
+          },
+          "bucket": "headings",
+          "primary_evidence_key": "heading",
+          "context": {
+            "route": "/checkout/payment",
+            "document_title": "Payment | Brightlane Checkout",
+            "outline_context": "h1 Payment, h2 Checkout progress, h2 Card number, h2 Cart summary",
+            "section_selector": "section[aria-labelledby='payment-form-heading']",
+            "section_accessible_name": "Card number",
+            "section_aria_labelledby": "payment-form-heading",
+            "section_content_evidence": "Add card details before reviewing the order; Card details; Cardholder name; Card number; Expiry; Security code; Continue to review."
+          }
+        }
+      }
+    }
+  ],
+  "mutation_targets": [
+    "route-payment"
+  ],
+  "states": [
+    {
+      "label": "payment",
+      "clean_state": "state_0003",
+      "seeded_state": "state_0003",
+      "expected_route": "/checkout/payment",
+      "expected_canonical_state": "CO-S004",
+      "dom_differences": [
+        {
+          "path": "id:payment-form-heading>#text[0]",
+          "kind": "text",
+          "field": "value",
+          "clean": "Payment method",
+          "seeded": "Card number"
+        }
+      ],
+      "ax_replacements": [
+        {
+          "clean": "  - region \"Payment method\":\n    - heading \"Payment method\" [level=2]",
+          "seeded": "  - region \"Card number\":\n    - heading \"Card number\" [level=2]"
+        }
+      ]
+    }
+  ],
+  "transition": null,
+  "draft_review": {
+    "status": "review-pending",
+    "preparation_method": "observed-clean-seeded-exact-draft-v1",
+    "derived_from": {
+      "authoritative_profile": "checkout-co-sem-093",
+      "clean_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch1-33-f81989d-v3\\runner-package\\cases\\co-sem-006\\evidence\\clean",
+      "seeded_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch3-seeded-27-709383be-v1\\physical-seeded-captures\\checkout-co-sem-093-seeded-v1",
+      "clean_source_state": "state_0003",
+      "seeded_source_state": "state_0003",
+      "offline_case_result": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch3-offline-validation-27-709383be-v1\\case-results\\co-sem-093.json",
+      "offline_case_result_sha256": "f8ef945c8699269756e4db214d01430270d46fe7960360b0c44ca47fc3889d41"
+    },
+    "seeded_artifact_consulted": true,
+    "clean_first_provenance_claimed": false,
+    "formal_approval_created": false,
+    "unsupported_effects": [],
+    "unresolved_expectations": [],
+    "manual_decisions": [
+      "The draft binds exact observed DOM and accessibility differences to the authoritative mutation metadata.",
+      "Seeded evidence was consulted during preparation; no clean-first or formal-approval claim is made.",
+      "Candidate recovery is deterministic pipeline output, not LLM-confirmed semantic judgment."
+    ],
+    "preparation_validation": {
+      "status": "PASS",
+      "source": "verified-checkout-batch3-offline-validation-v1",
+      "dom_isolation": "PASS",
+      "ax_isolation": "PASS"
+    }
+  }
+}

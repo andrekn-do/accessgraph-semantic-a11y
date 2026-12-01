@@ -1,0 +1,119 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "co-sem-074",
+  "application": "checkout-flow",
+  "profile": "checkout-co-sem-074",
+  "effects": [
+    {
+      "seed_id": "co-sem-074",
+      "subject_id": "checkout.review.orderItems.deskLamp.lineTotalCell",
+      "property": "table_header_association",
+      "value": {
+        "seeded_behavior": "After progressing to Review, keep the Review order table caption, headers, row header, row count, column count, visible values, and route behavior unchanged, but change only the Desk lamp line-total data cell headers value from review-item-header-prod-desk-lamp review-line-total-header to review-item-header-prod-desk-lamp review-quantity-header.",
+        "expected_candidate": {
+          "candidate_type": "table-header-association-mismatch",
+          "selection_reason": "table_with_structural_header_associations",
+          "type": "table-header-association-mismatch",
+          "selector_hint": "[data-testid=\"review-order-line-total-prod-desk-lamp\"]",
+          "target_text": "$32.00",
+          "header_ids": [
+            "review-item-header-prod-desk-lamp",
+            "review-quantity-header"
+          ],
+          "associated_headers": [
+            "Desk lamp",
+            "Quantity"
+          ]
+        },
+        "expected_evidence": {
+          "bucket": "tables",
+          "selector_hint": "[data-testid=\"review-order-table\"]",
+          "primary_evidence_key": "table",
+          "attributes": {
+            "caption": "Product quantities and totals",
+            "header_count": 4,
+            "data_cell_count": 2
+          },
+          "data_cell": {
+            "text": "$32.00",
+            "header_ids": [
+              "review-item-header-prod-desk-lamp",
+              "review-quantity-header"
+            ],
+            "headers_all_resolved": true,
+            "row_index": 1,
+            "column_index": 2
+          },
+          "context": {
+            "route": "/checkout/review",
+            "document_title": "Review | Brightlane Checkout",
+            "table_caption": "Product quantities and totals",
+            "target_cell": "review-order-line-total-prod-desk-lamp",
+            "target_text": "$32.00",
+            "seeded_header_ids": [
+              "review-item-header-prod-desk-lamp",
+              "review-quantity-header"
+            ],
+            "associated_headers": [
+              "Desk lamp",
+              "Quantity"
+            ],
+            "purpose_evidence": "The visible monetary line total remains $32.00 in the Line total column while its resolved column header is Quantity."
+          }
+        }
+      }
+    }
+  ],
+  "mutation_targets": [
+    "review-order-line-total-prod-desk-lamp"
+  ],
+  "states": [
+    {
+      "label": "review",
+      "clean_state": "state_0004",
+      "seeded_state": "state_0004",
+      "expected_route": "/checkout/review",
+      "expected_canonical_state": "CO-S005",
+      "dom_differences": [
+        {
+          "path": "testid:review-order-line-total-prod-desk-lamp",
+          "kind": "attribute",
+          "field": "headers",
+          "clean": "review-item-header-prod-desk-lamp review-line-total-header",
+          "seeded": "review-item-header-prod-desk-lamp review-quantity-header"
+        }
+      ],
+      "ax_replacements": []
+    }
+  ],
+  "transition": null,
+  "draft_review": {
+    "status": "review-pending",
+    "preparation_method": "observed-clean-seeded-exact-draft-v1",
+    "derived_from": {
+      "authoritative_profile": "checkout-co-sem-074",
+      "clean_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch1-33-f81989d-v3\\runner-package\\cases\\co-sem-006\\evidence\\clean",
+      "seeded_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch3-seeded-27-709383be-v1\\physical-seeded-captures\\checkout-co-sem-074-seeded-v1",
+      "clean_source_state": "state_0004",
+      "seeded_source_state": "state_0004",
+      "offline_case_result": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch3-offline-validation-27-709383be-v1\\case-results\\co-sem-074.json",
+      "offline_case_result_sha256": "7a8463ee6ff7e737064b4009a2968511f6acc2a3740987c841f0482a1a2b94c5"
+    },
+    "seeded_artifact_consulted": true,
+    "clean_first_provenance_claimed": false,
+    "formal_approval_created": false,
+    "unsupported_effects": [],
+    "unresolved_expectations": [],
+    "manual_decisions": [
+      "The draft binds exact observed DOM and accessibility differences to the authoritative mutation metadata.",
+      "Seeded evidence was consulted during preparation; no clean-first or formal-approval claim is made.",
+      "Candidate recovery is deterministic pipeline output, not LLM-confirmed semantic judgment."
+    ],
+    "preparation_validation": {
+      "status": "PASS",
+      "source": "verified-checkout-batch3-offline-validation-v1",
+      "dom_isolation": "PASS",
+      "ax_isolation": "PASS"
+    }
+  }
+}

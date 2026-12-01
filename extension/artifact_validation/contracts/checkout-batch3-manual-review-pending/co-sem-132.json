@@ -1,0 +1,260 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "co-sem-132",
+  "application": "checkout-flow",
+  "profile": "checkout-co-sem-132",
+  "effects": [
+    {
+      "seed_id": "co-sem-132",
+      "subject_id": "checkout.review.orderItems.deskLamp.lineTotalCell",
+      "property": "table_header_association",
+      "value": {
+        "seeded_behavior": "After adding Notebook set and progressing to Review, keep the table caption, column headers, product row order, product names, quantities, prices, line-total values, and route behavior unchanged, but swap the two line-total data cells' product-row header associations: Desk lamp resolves to Notebook set and Line total, while Notebook set resolves to Desk lamp and Line total.",
+        "expected_candidate": {
+          "candidate_type": "table-header-association-mismatch",
+          "selection_reason": "table_with_structural_header_associations",
+          "type": "table-header-association-mismatch",
+          "paired_targets": [
+            {
+              "selector_hint": "[data-testid=\"review-order-line-total-prod-desk-lamp\"]",
+              "target_text": "$32.00",
+              "header_ids": [
+                "review-item-header-prod-notebook-set",
+                "review-line-total-header"
+              ],
+              "associated_headers": [
+                "Notebook set",
+                "Line total"
+              ]
+            },
+            {
+              "selector_hint": "[data-testid=\"review-order-line-total-prod-notebook-set\"]",
+              "target_text": "$18.00",
+              "header_ids": [
+                "review-item-header-prod-desk-lamp",
+                "review-line-total-header"
+              ],
+              "associated_headers": [
+                "Desk lamp",
+                "Line total"
+              ]
+            }
+          ]
+        },
+        "expected_evidence": {
+          "bucket": "tables",
+          "selector_hint": "[data-testid=\"review-order-table\"]",
+          "all_of": [
+            {
+              "bucket": "tables",
+              "selector_hint": "[data-testid=\"review-order-table\"]",
+              "primary_evidence_key": "table",
+              "attributes": {
+                "caption": "Product quantities and totals",
+                "header_count": 5,
+                "data_cell_count": 4
+              },
+              "data_cell": {
+                "text": "$32.00",
+                "header_ids": [
+                  "review-item-header-prod-notebook-set",
+                  "review-line-total-header"
+                ],
+                "headers_all_resolved": true,
+                "row_index": 1,
+                "column_index": 2
+              }
+            },
+            {
+              "bucket": "tables",
+              "selector_hint": "[data-testid=\"review-order-table\"]",
+              "primary_evidence_key": "table",
+              "attributes": {
+                "caption": "Product quantities and totals",
+                "header_count": 5,
+                "data_cell_count": 4
+              },
+              "data_cell": {
+                "text": "$18.00",
+                "header_ids": [
+                  "review-item-header-prod-desk-lamp",
+                  "review-line-total-header"
+                ],
+                "headers_all_resolved": true,
+                "row_index": 2,
+                "column_index": 2
+              }
+            }
+          ],
+          "context": {
+            "route": "/checkout/review",
+            "document_title": "Review | Brightlane Checkout",
+            "table_caption": "Product quantities and totals",
+            "paired_targets": [
+              "review-order-line-total-prod-desk-lamp",
+              "review-order-line-total-prod-notebook-set"
+            ],
+            "purpose_evidence": "The visible $32.00 and $18.00 cells remain in the Desk lamp and Notebook set rows respectively, while their resolved product row headers are reciprocally exchanged and both retain Line total."
+          }
+        }
+      }
+    },
+    {
+      "seed_id": "co-sem-132",
+      "subject_id": "checkout.review.orderItems.notebookSet.lineTotalCell",
+      "property": "table_header_association",
+      "value": {
+        "seeded_behavior": "After adding Notebook set and progressing to Review, keep the table caption, column headers, product row order, product names, quantities, prices, line-total values, and route behavior unchanged, but swap the two line-total data cells' product-row header associations: Desk lamp resolves to Notebook set and Line total, while Notebook set resolves to Desk lamp and Line total.",
+        "expected_candidate": {
+          "candidate_type": "table-header-association-mismatch",
+          "selection_reason": "table_with_structural_header_associations",
+          "type": "table-header-association-mismatch",
+          "paired_targets": [
+            {
+              "selector_hint": "[data-testid=\"review-order-line-total-prod-desk-lamp\"]",
+              "target_text": "$32.00",
+              "header_ids": [
+                "review-item-header-prod-notebook-set",
+                "review-line-total-header"
+              ],
+              "associated_headers": [
+                "Notebook set",
+                "Line total"
+              ]
+            },
+            {
+              "selector_hint": "[data-testid=\"review-order-line-total-prod-notebook-set\"]",
+              "target_text": "$18.00",
+              "header_ids": [
+                "review-item-header-prod-desk-lamp",
+                "review-line-total-header"
+              ],
+              "associated_headers": [
+                "Desk lamp",
+                "Line total"
+              ]
+            }
+          ]
+        },
+        "expected_evidence": {
+          "bucket": "tables",
+          "selector_hint": "[data-testid=\"review-order-table\"]",
+          "all_of": [
+            {
+              "bucket": "tables",
+              "selector_hint": "[data-testid=\"review-order-table\"]",
+              "primary_evidence_key": "table",
+              "attributes": {
+                "caption": "Product quantities and totals",
+                "header_count": 5,
+                "data_cell_count": 4
+              },
+              "data_cell": {
+                "text": "$32.00",
+                "header_ids": [
+                  "review-item-header-prod-notebook-set",
+                  "review-line-total-header"
+                ],
+                "headers_all_resolved": true,
+                "row_index": 1,
+                "column_index": 2
+              }
+            },
+            {
+              "bucket": "tables",
+              "selector_hint": "[data-testid=\"review-order-table\"]",
+              "primary_evidence_key": "table",
+              "attributes": {
+                "caption": "Product quantities and totals",
+                "header_count": 5,
+                "data_cell_count": 4
+              },
+              "data_cell": {
+                "text": "$18.00",
+                "header_ids": [
+                  "review-item-header-prod-desk-lamp",
+                  "review-line-total-header"
+                ],
+                "headers_all_resolved": true,
+                "row_index": 2,
+                "column_index": 2
+              }
+            }
+          ],
+          "context": {
+            "route": "/checkout/review",
+            "document_title": "Review | Brightlane Checkout",
+            "table_caption": "Product quantities and totals",
+            "paired_targets": [
+              "review-order-line-total-prod-desk-lamp",
+              "review-order-line-total-prod-notebook-set"
+            ],
+            "purpose_evidence": "The visible $32.00 and $18.00 cells remain in the Desk lamp and Notebook set rows respectively, while their resolved product row headers are reciprocally exchanged and both retain Line total."
+          }
+        }
+      }
+    }
+  ],
+  "mutation_targets": [
+    "review-order-line-total-prod-desk-lamp",
+    "review-order-line-total-prod-notebook-set"
+  ],
+  "states": [
+    {
+      "label": "review",
+      "clean_state": "state_0004",
+      "seeded_state": "state_0004",
+      "expected_route": "/checkout/review",
+      "expected_canonical_state": "CO-S005",
+      "dom_differences": [
+        {
+          "path": "testid:review-order-line-total-prod-desk-lamp",
+          "kind": "attribute",
+          "field": "headers",
+          "clean": "review-item-header-prod-desk-lamp review-line-total-header",
+          "seeded": "review-item-header-prod-notebook-set review-line-total-header"
+        },
+        {
+          "path": "testid:review-order-line-total-prod-notebook-set",
+          "kind": "attribute",
+          "field": "headers",
+          "clean": "review-item-header-prod-notebook-set review-line-total-header",
+          "seeded": "review-item-header-prod-desk-lamp review-line-total-header"
+        }
+      ],
+      "ax_replacements": []
+    }
+  ],
+  "transition": null,
+  "draft_review": {
+    "status": "review-pending",
+    "preparation_method": "coordinated-manual-contract-v1",
+    "derived_from": {
+      "authoritative_profile": "checkout-co-sem-132",
+      "clean_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch3-targeted-clean-709383be-v1\\physical-clean-captures\\checkout-clean-co-s005-two-items-v1",
+      "seeded_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch3-seeded-27-709383be-v1\\physical-seeded-captures\\checkout-co-sem-132-seeded-v1",
+      "clean_source_state": "state_0004",
+      "seeded_source_state": "state_0004",
+      "offline_case_result": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch3-offline-validation-27-709383be-v1\\case-results\\co-sem-132.json",
+      "offline_case_result_sha256": "81ec998ef600e08c8307c96bf57487804bbe357b2cac7a375657614146d22e09"
+    },
+    "seeded_artifact_consulted": true,
+    "clean_first_provenance_claimed": false,
+    "formal_approval_created": false,
+    "unsupported_effects": [],
+    "unresolved_expectations": [],
+    "manual_decisions": [
+      "The draft binds exact observed DOM and accessibility differences to the authoritative mutation metadata.",
+      "Seeded evidence was consulted during preparation; no clean-first or formal-approval claim is made.",
+      "Candidate recovery is deterministic pipeline output, not LLM-confirmed semantic judgment.",
+      "The scorer match remains one primary candidate; the coordinated peer is required contract evidence, not a manufactured second candidate.",
+      "Both authorized peer mutations are bound as exact DOM differences and both are required for validation."
+    ],
+    "preparation_validation": {
+      "status": "PASS",
+      "source": "verified-checkout-batch3-offline-validation-v1",
+      "dom_isolation": "PASS",
+      "ax_isolation": "PASS"
+    }
+  }
+}

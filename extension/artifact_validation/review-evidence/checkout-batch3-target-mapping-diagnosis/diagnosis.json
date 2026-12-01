@@ -1,0 +1,1537 @@
+{
+  "schema_version": "checkout-batch3-target-mapping-diagnosis-v1",
+  "status": "diagnosis-only-no-corrections-implemented",
+  "case_count": 11,
+  "case_ids": [
+    "co-sem-076",
+    "co-sem-077",
+    "co-sem-078",
+    "co-sem-079",
+    "co-sem-080",
+    "co-sem-081",
+    "co-sem-086",
+    "co-sem-111",
+    "co-sem-134",
+    "co-sem-135",
+    "co-sem-136"
+  ],
+  "offline_validation": {
+    "path": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch3-offline-validation-27-709383be-v1",
+    "package_manifest_sha256": "b0f3209091cd7efcd3ce8ed1653ec4723b1f768db82e1885d534ee374e82f610",
+    "package_tree_sha256": "2cf57984afd603abb18ea1815a5d10c7e721d9040f4e1d811b8589fd47f70ca6"
+  },
+  "shared_findings": {
+    "error_candidate_projection_duplication": {
+      "cases": [
+        "co-sem-076",
+        "co-sem-077",
+        "co-sem-078",
+        "co-sem-079",
+        "co-sem-080",
+        "co-sem-081",
+        "co-sem-134",
+        "co-sem-135",
+        "co-sem-136"
+      ],
+      "root_cause": "matched_candidates contains two element projections of one candidate_id because the full records differ",
+      "case_specific_cardinality_override_recommended": false,
+      "shared_scorer_correction_required": true
+    },
+    "sibling_dom_target_closure": {
+      "cases": [
+        "co-sem-076",
+        "co-sem-077",
+        "co-sem-078",
+        "co-sem-079",
+        "co-sem-080",
+        "co-sem-081",
+        "co-sem-086",
+        "co-sem-111",
+        "co-sem-134",
+        "co-sem-135",
+        "co-sem-136"
+      ],
+      "existing_validation_target_dom_path_schema_suffices": false,
+      "dom_index_supports_unique_id_anchors": true,
+      "id_anchor_cases": [
+        "co-sem-076",
+        "co-sem-077",
+        "co-sem-078",
+        "co-sem-079",
+        "co-sem-080",
+        "co-sem-081",
+        "co-sem-134",
+        "co-sem-135",
+        "co-sem-136"
+      ],
+      "existing_supported_prefix_cases": [
+        "co-sem-086",
+        "co-sem-111"
+      ],
+      "currently_supported_resolver_prefixes": [
+        "document>",
+        "testid:"
+      ],
+      "id_anchor_compatibility_extension_required": true,
+      "production_validator_change_required": true,
+      "association_evidence": "For the nine error-text cases, both clean and seeded DOM associate each exact error element with its intended input through aria-describedby.",
+      "compatibility_requirements": [
+        "Accept only canonical nonempty id: anchors.",
+        "Reject missing, ambiguous, malformed, or conflicting targets.",
+        "Authorize only the exact associated error-text node, never an entire form or unrelated error-text subtree."
+      ]
+    }
+  },
+  "boundaries": {
+    "registry_modified": false,
+    "resolver_modified": false,
+    "scorer_modified": false,
+    "validator_modified": false,
+    "formal_approval_created": false
+  },
+  "cases": {
+    "co-sem-076": {
+      "candidate": {
+        "ids": [
+          "cand_b3a64ff672cc"
+        ],
+        "expected_cardinality": 1,
+        "raw_match_cardinality": 2,
+        "unique_candidate_cardinality": 1,
+        "clean_recovery": "0/1",
+        "seeded_recovery": "1/1"
+      },
+      "state_resolution": {
+        "status": "PASS",
+        "declared_target": {
+          "routes": [
+            "/checkout/address"
+          ],
+          "states": [
+            "CO-S010"
+          ]
+        },
+        "clean": {
+          "state_id": "state_0003",
+          "route": "/checkout/address",
+          "benchmark_state_id": null,
+          "focused_state_name": null,
+          "files": {
+            "metadata.json": {
+              "sha256": "ff45d7e7b7a6c3aa475d6132d4b4103f0be5894f5451a6e3c2749d29221c95f4",
+              "size_bytes": 3736
+            },
+            "dom.html": {
+              "sha256": "30f1ed2161d8799db617bc2d3527defe4c180ed7ddcfde9b4acccc1b51b21a50",
+              "size_bytes": 6141
+            },
+            "aria_snapshot.json": {
+              "sha256": "6dfc18cec7cf3351a73534c2c8643ec8803d6a206c765fc80cde03cdaaafc9ea",
+              "size_bytes": 2251
+            },
+            "accessibility_context.json": {
+              "sha256": "70400b09b7cf114464485a1e173fbef66d0bcb9167ae4878964abad453d4dfba",
+              "size_bytes": 280569
+            },
+            "screenshot.png": {
+              "sha256": "48ebf85b6ab8f71a1566de47e3c1b8172901e82820a4cc154aad76f37f5df538",
+              "size_bytes": 69634
+            }
+          }
+        },
+        "seeded": {
+          "state_id": "state_0003",
+          "route": "/checkout/address",
+          "benchmark_state_id": null,
+          "focused_state_name": null,
+          "files": {
+            "metadata.json": {
+              "sha256": "af53d07c22a2a8f73b819ee4e7ea593109eb7ef6029a5e9f0772138899b3cd9c",
+              "size_bytes": 3736
+            },
+            "dom.html": {
+              "sha256": "64f8024871f6e7489fcbf18c46fb263a7bbec83e2697eda3f1baa47f8725e761",
+              "size_bytes": 6144
+            },
+            "aria_snapshot.json": {
+              "sha256": "f15e587e3f20da0af9b90552308f43d57beacc65c0345a62f33dbf7befd3efca",
+              "size_bytes": 2244
+            },
+            "accessibility_context.json": {
+              "sha256": "08cf7cb1a45994b6b4061d9c63da0e83310a72b934c92cb2e9d1d266920b06f5",
+              "size_bytes": 280993
+            },
+            "screenshot.png": {
+              "sha256": "1188ae2eb194d04fee3a2077726fe38f28c830ae3ba18aa5abd77ce2bd9c69a5",
+              "size_bytes": 69837
+            }
+          }
+        }
+      },
+      "dom_isolation": "INSUFFICIENT_EVIDENCE",
+      "ax_isolation": "PASS",
+      "unauthorized_dom_differences": [
+        {
+          "path": "id:address-email-error>#text[0]",
+          "kind": "text",
+          "field": "value",
+          "clean": "Email is required.",
+          "seeded": "ZIP code is required."
+        }
+      ],
+      "semantic_target": "address-email",
+      "root_cause": "The candidate has one case-local candidate_id, but expected_evidence.all_of projects it once as the control and once as its aria-describedby error element. The scorer's full-record dedupe retains both projections, producing raw=2 and unique=1. Separately, the changed error text node is outside the input test-id ancestry used by strict isolation.",
+      "minimum_correction": {
+        "registry": {
+          "mutation_target_subject": "checkout.address.email",
+          "semantic_target_remains": "address-email",
+          "add_validation_target_dom_path": "id:address-email-error>#text[0]"
+        },
+        "shared_scorer": "Normalize final matched_candidates by case/run candidate identity (candidate_id plus state_id), while retaining both matched_evidence projections and requiring every all_of group to match.",
+        "case_specific_expected_cardinality_change": false
+      },
+      "existing_schema_suffices_for_target_mapping": false,
+      "shared_code_change_required": true,
+      "focused_checks": {
+        "positive": [
+          "one candidate satisfying both control and associated-error all_of groups counts once",
+          "exact error-text DOM path is accepted"
+        ],
+        "negative": [
+          "candidate satisfying only one all_of group remains missing",
+          "two distinct candidate IDs still count as two",
+          "wrong error element, unrelated sibling error, or unrelated form mutation is rejected"
+        ]
+      },
+      "remaining_evidence_limitations": [],
+      "implementation_performed": false,
+      "interaction_history": [
+        "Open cart",
+        "Continue to address",
+        "Submit address with Email empty"
+      ],
+      "target_relationships": [
+        {
+          "semantic_input_target": "address-email",
+          "associated_error_element_id": "address-email-error",
+          "relationship": "aria-describedby",
+          "authorized_changed_node": "id:address-email-error>#text[0]"
+        }
+      ]
+    },
+    "co-sem-077": {
+      "candidate": {
+        "ids": [
+          "cand_533dcae452f7"
+        ],
+        "expected_cardinality": 1,
+        "raw_match_cardinality": 2,
+        "unique_candidate_cardinality": 1,
+        "clean_recovery": "0/1",
+        "seeded_recovery": "1/1"
+      },
+      "state_resolution": {
+        "status": "PASS",
+        "declared_target": {
+          "routes": [
+            "/checkout/address"
+          ],
+          "states": [
+            "CO-S010"
+          ]
+        },
+        "clean": {
+          "state_id": "state_0003",
+          "route": "/checkout/address",
+          "benchmark_state_id": null,
+          "focused_state_name": null,
+          "files": {
+            "metadata.json": {
+              "sha256": "6a4e8d476ff8bf451e2ee9e8bd406a7016fe5f29eebf647657fb044c69f13770",
+              "size_bytes": 3765
+            },
+            "dom.html": {
+              "sha256": "acbf231cd01c4a3dfe5a98478cb87c26401e106187279c33856921438f7d01f7",
+              "size_bytes": 6172
+            },
+            "aria_snapshot.json": {
+              "sha256": "5ad40481ff72cb87efa08c8152162ba4259fd81514bdfb2ea9375abd59a50935",
+              "size_bytes": 2258
+            },
+            "accessibility_context.json": {
+              "sha256": "eec78c670fd3292e848c567bd0a542b6d45cd330bfd53a4e05030e28ae63d8dc",
+              "size_bytes": 281128
+            },
+            "screenshot.png": {
+              "sha256": "c15996ae788b3c677c729e95d6bddb6249061d3ff9ae0f517c79fd12a7c1154c",
+              "size_bytes": 70052
+            }
+          }
+        },
+        "seeded": {
+          "state_id": "state_0003",
+          "route": "/checkout/address",
+          "benchmark_state_id": null,
+          "focused_state_name": null,
+          "files": {
+            "metadata.json": {
+              "sha256": "5db5369e18f778dac01175c7ebeaf358c80d7da4896a3bef67a95411a2e61031",
+              "size_bytes": 3765
+            },
+            "dom.html": {
+              "sha256": "a9f110cafa09cfe4e59d4241f0768bb623710ddaa94373d4a1261124f62d575b",
+              "size_bytes": 6169
+            },
+            "aria_snapshot.json": {
+              "sha256": "2e0596d336acf8d90ff8f273f6e04d0365ac19acf27ef7797244dd79631884e3",
+              "size_bytes": 2255
+            },
+            "accessibility_context.json": {
+              "sha256": "66a2f3da566942c2f399a6541196393abbe3d7759c06f4638fa9fd05a7c3070b",
+              "size_bytes": 280710
+            },
+            "screenshot.png": {
+              "sha256": "7f87c7b32fea2fd317be145b4e9014d928c2bb22c464be57e55eada0f6eb6407",
+              "size_bytes": 69859
+            }
+          }
+        }
+      },
+      "dom_isolation": "INSUFFICIENT_EVIDENCE",
+      "ax_isolation": "PASS",
+      "unauthorized_dom_differences": [
+        {
+          "path": "id:address-postalCode-error>#text[0]",
+          "kind": "text",
+          "field": "value",
+          "clean": "ZIP code is required.",
+          "seeded": "Email is required."
+        }
+      ],
+      "semantic_target": "address-postal-code",
+      "root_cause": "The candidate has one case-local candidate_id, but expected_evidence.all_of projects it once as the control and once as its aria-describedby error element. The scorer's full-record dedupe retains both projections, producing raw=2 and unique=1. Separately, the changed error text node is outside the input test-id ancestry used by strict isolation.",
+      "minimum_correction": {
+        "registry": {
+          "mutation_target_subject": "checkout.address.postalCode",
+          "semantic_target_remains": "address-postal-code",
+          "add_validation_target_dom_path": "id:address-postalCode-error>#text[0]"
+        },
+        "shared_scorer": "Normalize final matched_candidates by case/run candidate identity (candidate_id plus state_id), while retaining both matched_evidence projections and requiring every all_of group to match.",
+        "case_specific_expected_cardinality_change": false
+      },
+      "existing_schema_suffices_for_target_mapping": false,
+      "shared_code_change_required": true,
+      "focused_checks": {
+        "positive": [
+          "one candidate satisfying both control and associated-error all_of groups counts once",
+          "exact error-text DOM path is accepted"
+        ],
+        "negative": [
+          "candidate satisfying only one all_of group remains missing",
+          "two distinct candidate IDs still count as two",
+          "wrong error element, unrelated sibling error, or unrelated form mutation is rejected"
+        ]
+      },
+      "remaining_evidence_limitations": [],
+      "implementation_performed": false,
+      "interaction_history": [
+        "Open cart",
+        "Continue to address",
+        "Submit address with ZIP code empty"
+      ],
+      "target_relationships": [
+        {
+          "semantic_input_target": "address-postal-code",
+          "associated_error_element_id": "address-postalCode-error",
+          "relationship": "aria-describedby",
+          "authorized_changed_node": "id:address-postalCode-error>#text[0]"
+        }
+      ]
+    },
+    "co-sem-078": {
+      "candidate": {
+        "ids": [
+          "cand_874c7c496b61"
+        ],
+        "expected_cardinality": 1,
+        "raw_match_cardinality": 2,
+        "unique_candidate_cardinality": 1,
+        "clean_recovery": "0/1",
+        "seeded_recovery": "1/1"
+      },
+      "state_resolution": {
+        "status": "PASS",
+        "declared_target": {
+          "routes": [
+            "/checkout/address"
+          ],
+          "states": [
+            "CO-S010"
+          ]
+        },
+        "clean": {
+          "state_id": "state_0003",
+          "route": "/checkout/address",
+          "benchmark_state_id": null,
+          "focused_state_name": null,
+          "files": {
+            "metadata.json": {
+              "sha256": "071d60fecc295a2a44d6dca4bf87b906e76d896659407895745b62ed766a3cd9",
+              "size_bytes": 3759
+            },
+            "dom.html": {
+              "sha256": "c092ac012f207ad0f9aef95cef108eae0541336a7c1787a3ce8baadd1017456a",
+              "size_bytes": 6164
+            },
+            "aria_snapshot.json": {
+              "sha256": "8ffd6b95a8fcfdeb7f86985166f07eed9f7feed244f64b5bc4375dc274c2bf3c",
+              "size_bytes": 2258
+            },
+            "accessibility_context.json": {
+              "sha256": "48df85738ec67128d193a9f93bc5a5cb8f8bd1d8b151165381a1325077acdfa5",
+              "size_bytes": 281192
+            },
+            "screenshot.png": {
+              "sha256": "d86b19bbbbcf6b4eb68659e4ba312d869d873d3d5f91455c1b21dc608ed21057",
+              "size_bytes": 71128
+            }
+          }
+        },
+        "seeded": {
+          "state_id": "state_0003",
+          "route": "/checkout/address",
+          "benchmark_state_id": null,
+          "focused_state_name": null,
+          "files": {
+            "metadata.json": {
+              "sha256": "97628ae418e037a84c930a1f01059c0b4fe6f66dd6f38bcf4fdd8e13be9569a6",
+              "size_bytes": 3759
+            },
+            "dom.html": {
+              "sha256": "26136972240f0d261f6a844ab973804b2bafd819a1a69090d4023d2acfeac583",
+              "size_bytes": 6169
+            },
+            "aria_snapshot.json": {
+              "sha256": "e79f1281ae4526484bb814818398fd5c998132dd6f9000da044e523dc914d9e0",
+              "size_bytes": 2263
+            },
+            "accessibility_context.json": {
+              "sha256": "22c4f51fdf7ca9410d7803c083939d00e4759e825455ddf167f2b6be1bfd279c",
+              "size_bytes": 281900
+            },
+            "screenshot.png": {
+              "sha256": "05975038b72cccec1aff19c0612f5b91ee7ec58e69f1db0527f05bdef37d0294",
+              "size_bytes": 71612
+            }
+          }
+        }
+      },
+      "dom_isolation": "INSUFFICIENT_EVIDENCE",
+      "ax_isolation": "PASS",
+      "unauthorized_dom_differences": [
+        {
+          "path": "id:address-fullName-error>#text[0]",
+          "kind": "text",
+          "field": "value",
+          "clean": "Full name is required.",
+          "seeded": "Street address is required."
+        }
+      ],
+      "semantic_target": "address-full-name",
+      "root_cause": "The candidate has one case-local candidate_id, but expected_evidence.all_of projects it once as the control and once as its aria-describedby error element. The scorer's full-record dedupe retains both projections, producing raw=2 and unique=1. Separately, the changed error text node is outside the input test-id ancestry used by strict isolation.",
+      "minimum_correction": {
+        "registry": {
+          "mutation_target_subject": "checkout.address.fullName",
+          "semantic_target_remains": "address-full-name",
+          "add_validation_target_dom_path": "id:address-fullName-error>#text[0]"
+        },
+        "shared_scorer": "Normalize final matched_candidates by case/run candidate identity (candidate_id plus state_id), while retaining both matched_evidence projections and requiring every all_of group to match.",
+        "case_specific_expected_cardinality_change": false
+      },
+      "existing_schema_suffices_for_target_mapping": false,
+      "shared_code_change_required": true,
+      "focused_checks": {
+        "positive": [
+          "one candidate satisfying both control and associated-error all_of groups counts once",
+          "exact error-text DOM path is accepted"
+        ],
+        "negative": [
+          "candidate satisfying only one all_of group remains missing",
+          "two distinct candidate IDs still count as two",
+          "wrong error element, unrelated sibling error, or unrelated form mutation is rejected"
+        ]
+      },
+      "remaining_evidence_limitations": [],
+      "implementation_performed": false,
+      "interaction_history": [
+        "Open cart",
+        "Continue to address",
+        "Submit address with Full name empty"
+      ],
+      "target_relationships": [
+        {
+          "semantic_input_target": "address-full-name",
+          "associated_error_element_id": "address-fullName-error",
+          "relationship": "aria-describedby",
+          "authorized_changed_node": "id:address-fullName-error>#text[0]"
+        }
+      ]
+    },
+    "co-sem-079": {
+      "candidate": {
+        "ids": [
+          "cand_6ac74bfd4304"
+        ],
+        "expected_cardinality": 1,
+        "raw_match_cardinality": 2,
+        "unique_candidate_cardinality": 1,
+        "clean_recovery": "0/1",
+        "seeded_recovery": "1/1"
+      },
+      "state_resolution": {
+        "status": "PASS",
+        "declared_target": {
+          "routes": [
+            "/checkout/payment"
+          ],
+          "states": [
+            "CO-S011"
+          ]
+        },
+        "clean": {
+          "state_id": "state_0004",
+          "route": "/checkout/payment",
+          "benchmark_state_id": null,
+          "focused_state_name": null,
+          "files": {
+            "metadata.json": {
+              "sha256": "c95bf1a077a7793fa8495c2f1083f8dca589ada1e550047147541e01e39ef3f3",
+              "size_bytes": 3769
+            },
+            "dom.html": {
+              "sha256": "550c1923df1ef35d06ee5baa7466566173b3be5af5ceb5d5ae0b4e21885dec0a",
+              "size_bytes": 4775
+            },
+            "aria_snapshot.json": {
+              "sha256": "ce951cfbed4b50b781180698150f30d51ecae83904289855fd285ba2cb17f6b2",
+              "size_bytes": 1809
+            },
+            "accessibility_context.json": {
+              "sha256": "d2ebfe36f65efd3e5bb0ebb52f1d038c46d9801cfb84209b43ab718b0caad846",
+              "size_bytes": 203470
+            },
+            "screenshot.png": {
+              "sha256": "2eeafb2300d8decd3e3156e4a3d4dff8eca4109dbb1e15aa85145573c0ffb3a8",
+              "size_bytes": 55851
+            }
+          }
+        },
+        "seeded": {
+          "state_id": "state_0004",
+          "route": "/checkout/payment",
+          "benchmark_state_id": null,
+          "focused_state_name": null,
+          "files": {
+            "metadata.json": {
+              "sha256": "4b55da90912dc01c2d693ad298299fd534f41412a03f8619b2844b17ccc2121f",
+              "size_bytes": 3769
+            },
+            "dom.html": {
+              "sha256": "9482b861de63bf80680ebceec5902d4b8f6827b53cd6b2c00ea7244b25944eb1",
+              "size_bytes": 4777
+            },
+            "aria_snapshot.json": {
+              "sha256": "a438952e6f93f2c66d8fdf136e18ba6b880e9cd1a884121995fb67f3e34b06b3",
+              "size_bytes": 1811
+            },
+            "accessibility_context.json": {
+              "sha256": "21074b0d135e128ff0066393cddc17312f77f01b57fbb380e257ab373b702499",
+              "size_bytes": 203706
+            },
+            "screenshot.png": {
+              "sha256": "87ca9a2ef4e44197831618e4207971306b21d57eb15db3694d357956aedf9946",
+              "size_bytes": 56040
+            }
+          }
+        }
+      },
+      "dom_isolation": "INSUFFICIENT_EVIDENCE",
+      "ax_isolation": "PASS",
+      "unauthorized_dom_differences": [
+        {
+          "path": "id:payment-cardNumber-error>#text[0]",
+          "kind": "text",
+          "field": "value",
+          "clean": "Card number is required.",
+          "seeded": "Security code is required."
+        }
+      ],
+      "semantic_target": "payment-card-number",
+      "root_cause": "The candidate has one case-local candidate_id, but expected_evidence.all_of projects it once as the control and once as its aria-describedby error element. The scorer's full-record dedupe retains both projections, producing raw=2 and unique=1. Separately, the changed error text node is outside the input test-id ancestry used by strict isolation.",
+      "minimum_correction": {
+        "registry": {
+          "mutation_target_subject": "checkout.payment.cardNumber",
+          "semantic_target_remains": "payment-card-number",
+          "add_validation_target_dom_path": "id:payment-cardNumber-error>#text[0]"
+        },
+        "shared_scorer": "Normalize final matched_candidates by case/run candidate identity (candidate_id plus state_id), while retaining both matched_evidence projections and requiring every all_of group to match.",
+        "case_specific_expected_cardinality_change": false
+      },
+      "existing_schema_suffices_for_target_mapping": false,
+      "shared_code_change_required": true,
+      "focused_checks": {
+        "positive": [
+          "one candidate satisfying both control and associated-error all_of groups counts once",
+          "exact error-text DOM path is accepted"
+        ],
+        "negative": [
+          "candidate satisfying only one all_of group remains missing",
+          "two distinct candidate IDs still count as two",
+          "wrong error element, unrelated sibling error, or unrelated form mutation is rejected"
+        ]
+      },
+      "remaining_evidence_limitations": [],
+      "implementation_performed": false,
+      "interaction_history": [
+        "Open cart",
+        "Continue to address",
+        "Submit shipping address",
+        "Submit payment with Card number empty"
+      ],
+      "target_relationships": [
+        {
+          "semantic_input_target": "payment-card-number",
+          "associated_error_element_id": "payment-cardNumber-error",
+          "relationship": "aria-describedby",
+          "authorized_changed_node": "id:payment-cardNumber-error>#text[0]"
+        }
+      ]
+    },
+    "co-sem-080": {
+      "candidate": {
+        "ids": [
+          "cand_f0d16d53c001"
+        ],
+        "expected_cardinality": 1,
+        "raw_match_cardinality": 2,
+        "unique_candidate_cardinality": 1,
+        "clean_recovery": "0/1",
+        "seeded_recovery": "1/1"
+      },
+      "state_resolution": {
+        "status": "PASS",
+        "declared_target": {
+          "routes": [
+            "/checkout/payment"
+          ],
+          "states": [
+            "CO-S011"
+          ]
+        },
+        "clean": {
+          "state_id": "state_0004",
+          "route": "/checkout/payment",
+          "benchmark_state_id": null,
+          "focused_state_name": null,
+          "files": {
+            "metadata.json": {
+              "sha256": "33a2712a646971f80cb78746debaa3ea9ad984b9c1528d7a27418c1b1e29072e",
+              "size_bytes": 3781
+            },
+            "dom.html": {
+              "sha256": "0816b16df8d7043901d6331820dc0af6ae8fa1959779c2d9b8eace6b55c11245",
+              "size_bytes": 4794
+            },
+            "aria_snapshot.json": {
+              "sha256": "7aa72d5136e3fef9424408ded84d4d944fe059b4b10bcbbbbee9ca379166f109",
+              "size_bytes": 1824
+            },
+            "accessibility_context.json": {
+              "sha256": "944bb275b62df45b837add91079d5cda13894b9fc51c2d4a18ce4a4a6a33cad7",
+              "size_bytes": 203706
+            },
+            "screenshot.png": {
+              "sha256": "916403b165f352bfacfa01c8daf335f8e7a30dc08d895558806c11a24a7a02a6",
+              "size_bytes": 56572
+            }
+          }
+        },
+        "seeded": {
+          "state_id": "state_0004",
+          "route": "/checkout/payment",
+          "benchmark_state_id": null,
+          "focused_state_name": null,
+          "files": {
+            "metadata.json": {
+              "sha256": "2efaf57b98adf1b13bf5e8ad35d4e3f3b14e31568fe88e817f520c15cd221c99",
+              "size_bytes": 3781
+            },
+            "dom.html": {
+              "sha256": "4eb2126eb7ee0231ab74c86e1f9d0ffc68fbaac168961c644340ebd2039c67ed",
+              "size_bytes": 4792
+            },
+            "aria_snapshot.json": {
+              "sha256": "0d36db541f34c748dd8653788e33e63a068d01bd620a85ae21051a22d5a1e719",
+              "size_bytes": 1822
+            },
+            "accessibility_context.json": {
+              "sha256": "5e0432b596f29528cc77f0efd6b5e3a9a33658b3060d3460874ae59789e22648",
+              "size_bytes": 203474
+            },
+            "screenshot.png": {
+              "sha256": "e8a89e67a7546bf4fa277f01c56dd4dfceafda8aa7d4870ce1996c66a5d916b9",
+              "size_bytes": 56415
+            }
+          }
+        }
+      },
+      "dom_isolation": "INSUFFICIENT_EVIDENCE",
+      "ax_isolation": "PASS",
+      "unauthorized_dom_differences": [
+        {
+          "path": "id:payment-securityCode-error>#text[0]",
+          "kind": "text",
+          "field": "value",
+          "clean": "Security code is required.",
+          "seeded": "Card number is required."
+        }
+      ],
+      "semantic_target": "payment-security-code",
+      "root_cause": "The candidate has one case-local candidate_id, but expected_evidence.all_of projects it once as the control and once as its aria-describedby error element. The scorer's full-record dedupe retains both projections, producing raw=2 and unique=1. Separately, the changed error text node is outside the input test-id ancestry used by strict isolation.",
+      "minimum_correction": {
+        "registry": {
+          "mutation_target_subject": "checkout.payment.securityCode",
+          "semantic_target_remains": "payment-security-code",
+          "add_validation_target_dom_path": "id:payment-securityCode-error>#text[0]"
+        },
+        "shared_scorer": "Normalize final matched_candidates by case/run candidate identity (candidate_id plus state_id), while retaining both matched_evidence projections and requiring every all_of group to match.",
+        "case_specific_expected_cardinality_change": false
+      },
+      "existing_schema_suffices_for_target_mapping": false,
+      "shared_code_change_required": true,
+      "focused_checks": {
+        "positive": [
+          "one candidate satisfying both control and associated-error all_of groups counts once",
+          "exact error-text DOM path is accepted"
+        ],
+        "negative": [
+          "candidate satisfying only one all_of group remains missing",
+          "two distinct candidate IDs still count as two",
+          "wrong error element, unrelated sibling error, or unrelated form mutation is rejected"
+        ]
+      },
+      "remaining_evidence_limitations": [],
+      "implementation_performed": false,
+      "interaction_history": [
+        "Open cart",
+        "Continue to address",
+        "Submit shipping address",
+        "Submit payment with Security code empty"
+      ],
+      "target_relationships": [
+        {
+          "semantic_input_target": "payment-security-code",
+          "associated_error_element_id": "payment-securityCode-error",
+          "relationship": "aria-describedby",
+          "authorized_changed_node": "id:payment-securityCode-error>#text[0]"
+        }
+      ]
+    },
+    "co-sem-081": {
+      "candidate": {
+        "ids": [
+          "cand_dfca3d41e556"
+        ],
+        "expected_cardinality": 1,
+        "raw_match_cardinality": 2,
+        "unique_candidate_cardinality": 1,
+        "clean_recovery": "0/1",
+        "seeded_recovery": "1/1"
+      },
+      "state_resolution": {
+        "status": "PASS",
+        "declared_target": {
+          "routes": [
+            "/checkout/payment"
+          ],
+          "states": [
+            "CO-S011"
+          ]
+        },
+        "clean": {
+          "state_id": "state_0004",
+          "route": "/checkout/payment",
+          "benchmark_state_id": null,
+          "focused_state_name": null,
+          "files": {
+            "metadata.json": {
+              "sha256": "a7e78bb94d7039adc53f66b378e444f5a6e157054a94d81e813b13a6f49bab84",
+              "size_bytes": 3740
+            },
+            "dom.html": {
+              "sha256": "4aa1f38c2655b5060c0fd7c2c232cae080d97df4947da4eb661b7b371ae00ca0",
+              "size_bytes": 4773
+            },
+            "aria_snapshot.json": {
+              "sha256": "1d358a8e1c7f78f42fa32ee72f859f9588f4eb97f11e6efb6f29e085e3e3262c",
+              "size_bytes": 1819
+            },
+            "accessibility_context.json": {
+              "sha256": "0484324a10da05a89c7eafadcf3cbf0f8ebeda555ec6ef147bc87afd48a2d2f7",
+              "size_bytes": 202797
+            },
+            "screenshot.png": {
+              "sha256": "b527676e4fc07c63fa1eed736ef9d763d5f256261b45f948c8ce4daa43fc6dd2",
+              "size_bytes": 56513
+            }
+          }
+        },
+        "seeded": {
+          "state_id": "state_0004",
+          "route": "/checkout/payment",
+          "benchmark_state_id": null,
+          "focused_state_name": null,
+          "files": {
+            "metadata.json": {
+              "sha256": "b183d214e52606e92bffc3f39a29ba8f6f782570d33e9c5f3320aec11afea390",
+              "size_bytes": 3740
+            },
+            "dom.html": {
+              "sha256": "5e21c63373c8c0c19b709e34da50449254e6d8db5b9913cba7588231d09f43d1",
+              "size_bytes": 4782
+            },
+            "aria_snapshot.json": {
+              "sha256": "c45205af100481d7c063f985ef09176dfecfc6e7c50a49a54aaa4f765f9dc752",
+              "size_bytes": 1828
+            },
+            "accessibility_context.json": {
+              "sha256": "f68424a570a30857f380521ae68f3a5c18ba1b6004a1570cb36db8862f063234",
+              "size_bytes": 203841
+            },
+            "screenshot.png": {
+              "sha256": "35b8351bc905898f4df021a01e6a02d6423f310a28105292957804e487a9f5da",
+              "size_bytes": 56805
+            }
+          }
+        }
+      },
+      "dom_isolation": "INSUFFICIENT_EVIDENCE",
+      "ax_isolation": "PASS",
+      "unauthorized_dom_differences": [
+        {
+          "path": "id:payment-expiry-error>#text[0]",
+          "kind": "text",
+          "field": "value",
+          "clean": "Expiry is required.",
+          "seeded": "Cardholder name is required."
+        }
+      ],
+      "semantic_target": "payment-expiry",
+      "root_cause": "The candidate has one case-local candidate_id, but expected_evidence.all_of projects it once as the control and once as its aria-describedby error element. The scorer's full-record dedupe retains both projections, producing raw=2 and unique=1. Separately, the changed error text node is outside the input test-id ancestry used by strict isolation.",
+      "minimum_correction": {
+        "registry": {
+          "mutation_target_subject": "checkout.payment.expiry",
+          "semantic_target_remains": "payment-expiry",
+          "add_validation_target_dom_path": "id:payment-expiry-error>#text[0]"
+        },
+        "shared_scorer": "Normalize final matched_candidates by case/run candidate identity (candidate_id plus state_id), while retaining both matched_evidence projections and requiring every all_of group to match.",
+        "case_specific_expected_cardinality_change": false
+      },
+      "existing_schema_suffices_for_target_mapping": false,
+      "shared_code_change_required": true,
+      "focused_checks": {
+        "positive": [
+          "one candidate satisfying both control and associated-error all_of groups counts once",
+          "exact error-text DOM path is accepted"
+        ],
+        "negative": [
+          "candidate satisfying only one all_of group remains missing",
+          "two distinct candidate IDs still count as two",
+          "wrong error element, unrelated sibling error, or unrelated form mutation is rejected"
+        ]
+      },
+      "remaining_evidence_limitations": [],
+      "implementation_performed": false,
+      "interaction_history": [
+        "Open cart",
+        "Continue to address",
+        "Submit shipping address",
+        "Submit payment with Expiry empty"
+      ],
+      "target_relationships": [
+        {
+          "semantic_input_target": "payment-expiry",
+          "associated_error_element_id": "payment-expiry-error",
+          "relationship": "aria-describedby",
+          "authorized_changed_node": "id:payment-expiry-error>#text[0]"
+        }
+      ]
+    },
+    "co-sem-086": {
+      "candidate": {
+        "ids": [
+          "cand_13c3c2136b52",
+          "cand_fd2ab532e459"
+        ],
+        "expected_cardinality": 2,
+        "raw_match_cardinality": 2,
+        "unique_candidate_cardinality": 2,
+        "clean_recovery": "0/1",
+        "seeded_recovery": "1/1"
+      },
+      "state_resolution": {
+        "status": "PASS",
+        "declared_target": {
+          "routes": [
+            "/checkout/payment"
+          ],
+          "states": [
+            "CO-S004"
+          ]
+        },
+        "clean": {
+          "state_id": "state_0003",
+          "route": "/checkout/payment",
+          "benchmark_state_id": null,
+          "focused_state_name": null,
+          "files": {
+            "metadata.json": {
+              "sha256": "6a77a9324dcb008c5a92f5a481987083846940e32b9a391936ed5ee5922ade2b",
+              "size_bytes": 3641
+            },
+            "dom.html": {
+              "sha256": "d57389b2826ef6cfdde79eaffd83f775876049b73234942ed88561224edd0c2d",
+              "size_bytes": 4498
+            },
+            "aria_snapshot.json": {
+              "sha256": "ef50a768aa85787d590d7b31e4986353c890826fc67f1b0401062a4ac4482523",
+              "size_bytes": 1647
+            },
+            "accessibility_context.json": {
+              "sha256": "f12d122405ac991ceb166407be6a1eff762cc4317f81f9c752b2ae442998ef12",
+              "size_bytes": 181082
+            },
+            "screenshot.png": {
+              "sha256": "27d663126e69f0cc861f2b21e63ecb8b8f81d6bd2ab27361fb1c918435bf5c44",
+              "size_bytes": 46608
+            }
+          }
+        },
+        "seeded": {
+          "state_id": "state_0003",
+          "route": "/checkout/payment",
+          "benchmark_state_id": null,
+          "focused_state_name": null,
+          "files": {
+            "metadata.json": {
+              "sha256": "bfacfe837566f3c03a8430d1fc7864d9ec89ed46c679e67748fcef12d86f9a67",
+              "size_bytes": 3641
+            },
+            "dom.html": {
+              "sha256": "99b854ed90ed68e46bb4b715d2973b2af2d3e811f9f08a59f4c272309e7c41e6",
+              "size_bytes": 4498
+            },
+            "aria_snapshot.json": {
+              "sha256": "fcc4e9925b8ffc329e16faa296223531d18eb0308541fad4d264e20e1e59ac95",
+              "size_bytes": 1647
+            },
+            "accessibility_context.json": {
+              "sha256": "38dd7dfe8fa49672d38ddd730c231650fbb2d49a4af05ad7214c88630787529f",
+              "size_bytes": 181090
+            },
+            "screenshot.png": {
+              "sha256": "bc11d8fbe084ee51c2af7c745a48f449c0224006c6eb4b5ada646d6b962ac40b",
+              "size_bytes": 46645
+            }
+          }
+        }
+      },
+      "dom_isolation": "INSUFFICIENT_EVIDENCE",
+      "ax_isolation": "PASS",
+      "unauthorized_dom_differences": [
+        {
+          "path": "testid:payment-form>fieldset[0]>div[0]>div[1]>label[0]>span[0]>#text[0]",
+          "kind": "text",
+          "field": "value",
+          "clean": "Card number",
+          "seeded": "Security code"
+        },
+        {
+          "path": "testid:payment-form>fieldset[0]>div[0]>div[3]>label[0]>span[0]>#text[0]",
+          "kind": "text",
+          "field": "value",
+          "clean": "Security code",
+          "seeded": "Card number"
+        }
+      ],
+      "semantic_target": [
+        "payment-card-number",
+        "payment-security-code"
+      ],
+      "root_cause": "Both native labels use label[for] associations, but their nested text nodes are siblings of the two input test-id nodes and are outside both current target ancestries.",
+      "minimum_correction": {
+        "registry": [
+          {
+            "mutation_target_subject": "checkout.payment.cardNumber",
+            "semantic_target_remains": "payment-card-number",
+            "add_validation_target_dom_path": "testid:payment-form>fieldset[0]>div[0]>div[1]>label[0]>span[0]>#text[0]"
+          },
+          {
+            "mutation_target_subject": "checkout.payment.securityCode",
+            "semantic_target_remains": "payment-security-code",
+            "add_validation_target_dom_path": "testid:payment-form>fieldset[0]>div[0]>div[3]>label[0]>span[0]>#text[0]"
+          }
+        ],
+        "shared_code": false,
+        "manual_coordinated_contract_still_required": true
+      },
+      "existing_schema_suffices_for_target_mapping": true,
+      "shared_code_change_required": false,
+      "focused_checks": {
+        "positive": [
+          "both exact swapped label-text paths are present and accepted"
+        ],
+        "negative": [
+          "either missing path, reversed/incorrect text, unrelated label, input attribute, or form mutation is rejected"
+        ]
+      },
+      "remaining_evidence_limitations": [],
+      "implementation_performed": false,
+      "interaction_history": [
+        "Open cart",
+        "Continue to address",
+        "Submit shipping address"
+      ],
+      "target_relationships": [
+        {
+          "semantic_input_target": "payment-card-number",
+          "input_id": "payment-cardNumber",
+          "relationship": "label[for=payment-cardNumber]",
+          "authorized_changed_node": "testid:payment-form>fieldset[0]>div[0]>div[1]>label[0]>span[0]>#text[0]"
+        },
+        {
+          "semantic_input_target": "payment-security-code",
+          "input_id": "payment-securityCode",
+          "relationship": "label[for=payment-securityCode]",
+          "authorized_changed_node": "testid:payment-form>fieldset[0]>div[0]>div[3]>label[0]>span[0]>#text[0]"
+        }
+      ]
+    },
+    "co-sem-111": {
+      "candidate": {
+        "ids": [
+          "cand_185698049d28"
+        ],
+        "expected_cardinality": 1,
+        "raw_match_cardinality": 1,
+        "unique_candidate_cardinality": 1,
+        "clean_recovery": "0/1",
+        "seeded_recovery": "1/1"
+      },
+      "state_resolution": {
+        "status": "PASS",
+        "declared_target": {
+          "routes": [
+            "/checkout/payment"
+          ],
+          "states": [
+            "CO-S004"
+          ]
+        },
+        "clean": {
+          "state_id": "state_0003",
+          "route": "/checkout/payment",
+          "benchmark_state_id": null,
+          "focused_state_name": null,
+          "files": {
+            "metadata.json": {
+              "sha256": "6a77a9324dcb008c5a92f5a481987083846940e32b9a391936ed5ee5922ade2b",
+              "size_bytes": 3641
+            },
+            "dom.html": {
+              "sha256": "d57389b2826ef6cfdde79eaffd83f775876049b73234942ed88561224edd0c2d",
+              "size_bytes": 4498
+            },
+            "aria_snapshot.json": {
+              "sha256": "ef50a768aa85787d590d7b31e4986353c890826fc67f1b0401062a4ac4482523",
+              "size_bytes": 1647
+            },
+            "accessibility_context.json": {
+              "sha256": "f12d122405ac991ceb166407be6a1eff762cc4317f81f9c752b2ae442998ef12",
+              "size_bytes": 181082
+            },
+            "screenshot.png": {
+              "sha256": "27d663126e69f0cc861f2b21e63ecb8b8f81d6bd2ab27361fb1c918435bf5c44",
+              "size_bytes": 46608
+            }
+          }
+        },
+        "seeded": {
+          "state_id": "state_0003",
+          "route": "/checkout/payment",
+          "benchmark_state_id": null,
+          "focused_state_name": null,
+          "files": {
+            "metadata.json": {
+              "sha256": "9bb4f9ec547391d24f1dd5318fdd5fefd3a24bc4df595dfb84ca580ff11eec8d",
+              "size_bytes": 3641
+            },
+            "dom.html": {
+              "sha256": "7f1063e9d3a90095fd33fadb9af00d3736764b8fedbd57bbbf234a615c738278",
+              "size_bytes": 4494
+            },
+            "aria_snapshot.json": {
+              "sha256": "0bca79eca2e112e84ae3a81c2eb9328d85cd9a67eb490d449d99da9cd23704fd",
+              "size_bytes": 1639
+            },
+            "accessibility_context.json": {
+              "sha256": "7d3992e787f9c4b2a534880b77b3bb8463e35a1b161e146ea65817f772ccb770",
+              "size_bytes": 180624
+            },
+            "screenshot.png": {
+              "sha256": "d126d7a823516bca4f807774e0afaa30013b312a91cd0217f783591ace9d36f6",
+              "size_bytes": 46116
+            }
+          }
+        }
+      },
+      "dom_isolation": "INSUFFICIENT_EVIDENCE",
+      "ax_isolation": "PASS",
+      "unauthorized_dom_differences": [
+        {
+          "path": "testid:payment-form>fieldset[0]>div[0]>div[0]>label[0]>span[0]>#text[0]",
+          "kind": "text",
+          "field": "value",
+          "clean": "Cardholder name",
+          "seeded": "Card number"
+        }
+      ],
+      "semantic_target": "payment-cardholder",
+      "root_cause": "The native label is associated to input#payment-cardholder with label[for], but its nested text node is a sibling of the input and therefore outside the input test-id ancestry.",
+      "minimum_correction": {
+        "registry": {
+          "mutation_target_subject": "checkout.payment.cardholder",
+          "semantic_target_remains": "payment-cardholder",
+          "add_validation_target_dom_path": "testid:payment-form>fieldset[0]>div[0]>div[0]>label[0]>span[0]>#text[0]"
+        },
+        "shared_code": false
+      },
+      "existing_schema_suffices_for_target_mapping": true,
+      "shared_code_change_required": false,
+      "focused_checks": {
+        "positive": [
+          "only the exact Cardholder label text change is accepted"
+        ],
+        "negative": [
+          "wrong label path, input attribute change, other label, and unrelated form mutation are rejected"
+        ]
+      },
+      "remaining_evidence_limitations": [],
+      "implementation_performed": false,
+      "interaction_history": [
+        "Open cart",
+        "Continue to address",
+        "Submit shipping address"
+      ],
+      "target_relationships": [
+        {
+          "semantic_input_target": "payment-cardholder",
+          "input_id": "payment-cardholder",
+          "relationship": "label[for=payment-cardholder]",
+          "authorized_changed_node": "testid:payment-form>fieldset[0]>div[0]>div[0]>label[0]>span[0]>#text[0]"
+        }
+      ]
+    },
+    "co-sem-134": {
+      "candidate": {
+        "ids": [
+          "cand_480063a211e7"
+        ],
+        "expected_cardinality": 1,
+        "raw_match_cardinality": 2,
+        "unique_candidate_cardinality": 1,
+        "clean_recovery": "0/1",
+        "seeded_recovery": "1/1"
+      },
+      "state_resolution": {
+        "status": "PASS",
+        "declared_target": {
+          "routes": [
+            "/checkout/address"
+          ],
+          "states": [
+            "CO-S022"
+          ]
+        },
+        "clean": {
+          "state_id": "state_0004",
+          "route": "/checkout/address",
+          "benchmark_state_id": null,
+          "focused_state_name": null,
+          "files": {
+            "metadata.json": {
+              "sha256": "108978138a3903fe7694d7ecf2767ffd21646b8af3b662c67008c36bebfb192b",
+              "size_bytes": 3699
+            },
+            "dom.html": {
+              "sha256": "9883c510dc0cad87edc6dfeb57d027c3b567aadea6b36961a1aca38a6f7cb8d3",
+              "size_bytes": 6191
+            },
+            "aria_snapshot.json": {
+              "sha256": "16d1442c4aa72dd22539aedbbd8259a3e9c88d7f6dad1673df87d070f566d157",
+              "size_bytes": 2283
+            },
+            "accessibility_context.json": {
+              "sha256": "6240af320249453665b7066eb75aa8dde0a90183a5ce5b741dea00325f9894ed",
+              "size_bytes": 282531
+            },
+            "screenshot.png": {
+              "sha256": "1110205eef1d5379dfaab00a86a0ac555766d0e0c0b1cdfc42e7488e6e0c771d",
+              "size_bytes": 71271
+            }
+          }
+        },
+        "seeded": {
+          "state_id": "state_0004",
+          "route": "/checkout/address",
+          "benchmark_state_id": null,
+          "focused_state_name": null,
+          "files": {
+            "metadata.json": {
+              "sha256": "355293490eec699faae941da84a7cc8e81463100198ae90b163b4ace4e9997a5",
+              "size_bytes": 3699
+            },
+            "dom.html": {
+              "sha256": "4eb724ab6df0cbf9c6f341ef2a55ebd2b00d24fbf6eb08ea18770ceff85d1bcf",
+              "size_bytes": 6181
+            },
+            "aria_snapshot.json": {
+              "sha256": "fd33f41e414ab379bcedc0d366834d57f92479648b9b12b0e6c84b4cc0f03bc4",
+              "size_bytes": 2273
+            },
+            "accessibility_context.json": {
+              "sha256": "97248b1b3e162ec42c828318c9a2c984521b09471502e5b01582fe5c2aaa4e4e",
+              "size_bytes": 281133
+            },
+            "screenshot.png": {
+              "sha256": "399952935ed87f2ed12756f6a279dc0dc6d9ade874fc3e89ca8591f9f4a9e54e",
+              "size_bytes": 70827
+            }
+          }
+        }
+      },
+      "dom_isolation": "INSUFFICIENT_EVIDENCE",
+      "ax_isolation": "PASS",
+      "unauthorized_dom_differences": [
+        {
+          "path": "id:address-postalCode-error>#text[0]",
+          "kind": "text",
+          "field": "value",
+          "clean": "Enter a valid 5-digit ZIP code.",
+          "seeded": "ZIP code is required."
+        }
+      ],
+      "semantic_target": "address-postal-code",
+      "root_cause": "The candidate has one case-local candidate_id, but expected_evidence.all_of projects it once as the control and once as its aria-describedby error element. The scorer's full-record dedupe retains both projections, producing raw=2 and unique=1. Separately, the changed error text node is outside the input test-id ancestry used by strict isolation.",
+      "minimum_correction": {
+        "registry": {
+          "mutation_target_subject": "checkout.address.postalCode",
+          "semantic_target_remains": "address-postal-code",
+          "add_validation_target_dom_path": "id:address-postalCode-error>#text[0]"
+        },
+        "shared_scorer": "Normalize final matched_candidates by case/run candidate identity (candidate_id plus state_id), while retaining both matched_evidence projections and requiring every all_of group to match.",
+        "case_specific_expected_cardinality_change": false
+      },
+      "existing_schema_suffices_for_target_mapping": false,
+      "shared_code_change_required": true,
+      "focused_checks": {
+        "positive": [
+          "one candidate satisfying both control and associated-error all_of groups counts once",
+          "exact error-text DOM path is accepted"
+        ],
+        "negative": [
+          "candidate satisfying only one all_of group remains missing",
+          "two distinct candidate IDs still count as two",
+          "wrong error element, unrelated sibling error, or unrelated form mutation is rejected"
+        ]
+      },
+      "remaining_evidence_limitations": [],
+      "implementation_performed": false,
+      "interaction_history": [
+        "Open cart",
+        "Continue to address",
+        "Submit address with ZIP code empty",
+        "Enter malformed ZIP code"
+      ],
+      "target_relationships": [
+        {
+          "semantic_input_target": "address-postal-code",
+          "associated_error_element_id": "address-postalCode-error",
+          "relationship": "aria-describedby",
+          "authorized_changed_node": "id:address-postalCode-error>#text[0]"
+        }
+      ]
+    },
+    "co-sem-135": {
+      "candidate": {
+        "ids": [
+          "cand_f83abc00eb21"
+        ],
+        "expected_cardinality": 1,
+        "raw_match_cardinality": 2,
+        "unique_candidate_cardinality": 1,
+        "clean_recovery": "0/1",
+        "seeded_recovery": "1/1"
+      },
+      "state_resolution": {
+        "status": "PASS",
+        "declared_target": {
+          "routes": [
+            "/checkout/address"
+          ],
+          "states": [
+            "CO-S021"
+          ]
+        },
+        "clean": {
+          "state_id": "state_0004",
+          "route": "/checkout/address",
+          "benchmark_state_id": null,
+          "focused_state_name": null,
+          "files": {
+            "metadata.json": {
+              "sha256": "3c4454211a8f686103df2c25a9f11a9013f981489b043acf6d552b4b21036391",
+              "size_bytes": 3652
+            },
+            "dom.html": {
+              "sha256": "51080d4ef618ebcf5d1901898c4fadef3510ba7c52c2521168978467300867b3",
+              "size_bytes": 6169
+            },
+            "aria_snapshot.json": {
+              "sha256": "0c2e1ac9a89eb5d7b6adf1542fde38d546c12b5115c42842d10a0d5cb01a9c4b",
+              "size_bytes": 2271
+            },
+            "accessibility_context.json": {
+              "sha256": "efd5666df59993c0c1f2a5b1171c0d70e519ce013d3e6140f1bdeb887f54dcdb",
+              "size_bytes": 282001
+            },
+            "screenshot.png": {
+              "sha256": "571210428f867371aefbc91639d93a358a5e0c5dcbac847f37a3fb8d3c095b30",
+              "size_bytes": 71066
+            }
+          }
+        },
+        "seeded": {
+          "state_id": "state_0004",
+          "route": "/checkout/address",
+          "benchmark_state_id": null,
+          "focused_state_name": null,
+          "files": {
+            "metadata.json": {
+              "sha256": "67696e91c66cd8472287fbaa0fdf34db8ed505e9de87e07bcb83c3e6c3c2c726",
+              "size_bytes": 3652
+            },
+            "dom.html": {
+              "sha256": "7674bd86f53d98b1e96d41a0f7180849649934f1b3fe72b844c901dffa549308",
+              "size_bytes": 6159
+            },
+            "aria_snapshot.json": {
+              "sha256": "5cff87d35ec7f0a70c0a49bbcd43a2cc6c842f88125d233cecb495a1e6522f28",
+              "size_bytes": 2261
+            },
+            "accessibility_context.json": {
+              "sha256": "047eb60c2fb0b63985ff252e2b44e138c3eebb7bc2902cb698a8a268e19e8595",
+              "size_bytes": 280581
+            },
+            "screenshot.png": {
+              "sha256": "7c1fc7589053cd79d76b22557c474558e65c5e4fa46b9ab3c627e9234379a1d4",
+              "size_bytes": 70584
+            }
+          }
+        }
+      },
+      "dom_isolation": "INSUFFICIENT_EVIDENCE",
+      "ax_isolation": "PASS",
+      "unauthorized_dom_differences": [
+        {
+          "path": "id:address-email-error>#text[0]",
+          "kind": "text",
+          "field": "value",
+          "clean": "Enter a valid email address.",
+          "seeded": "Email is required."
+        }
+      ],
+      "semantic_target": "address-email",
+      "root_cause": "The candidate has one case-local candidate_id, but expected_evidence.all_of projects it once as the control and once as its aria-describedby error element. The scorer's full-record dedupe retains both projections, producing raw=2 and unique=1. Separately, the changed error text node is outside the input test-id ancestry used by strict isolation.",
+      "minimum_correction": {
+        "registry": {
+          "mutation_target_subject": "checkout.address.email",
+          "semantic_target_remains": "address-email",
+          "add_validation_target_dom_path": "id:address-email-error>#text[0]"
+        },
+        "shared_scorer": "Normalize final matched_candidates by case/run candidate identity (candidate_id plus state_id), while retaining both matched_evidence projections and requiring every all_of group to match.",
+        "case_specific_expected_cardinality_change": false
+      },
+      "existing_schema_suffices_for_target_mapping": false,
+      "shared_code_change_required": true,
+      "focused_checks": {
+        "positive": [
+          "one candidate satisfying both control and associated-error all_of groups counts once",
+          "exact error-text DOM path is accepted"
+        ],
+        "negative": [
+          "candidate satisfying only one all_of group remains missing",
+          "two distinct candidate IDs still count as two",
+          "wrong error element, unrelated sibling error, or unrelated form mutation is rejected"
+        ]
+      },
+      "remaining_evidence_limitations": [],
+      "implementation_performed": false,
+      "interaction_history": [
+        "Open cart",
+        "Continue to address",
+        "Submit address with Email empty",
+        "Enter malformed Email"
+      ],
+      "target_relationships": [
+        {
+          "semantic_input_target": "address-email",
+          "associated_error_element_id": "address-email-error",
+          "relationship": "aria-describedby",
+          "authorized_changed_node": "id:address-email-error>#text[0]"
+        }
+      ]
+    },
+    "co-sem-136": {
+      "candidate": {
+        "ids": [
+          "cand_fcb61f80c445"
+        ],
+        "expected_cardinality": 1,
+        "raw_match_cardinality": 2,
+        "unique_candidate_cardinality": 1,
+        "clean_recovery": "0/1",
+        "seeded_recovery": "1/1"
+      },
+      "state_resolution": {
+        "status": "PASS",
+        "declared_target": {
+          "routes": [
+            "/checkout/payment"
+          ],
+          "states": [
+            "CO-S023"
+          ]
+        },
+        "clean": {
+          "state_id": "state_0005",
+          "route": "/checkout/payment",
+          "benchmark_state_id": null,
+          "focused_state_name": null,
+          "files": {
+            "metadata.json": {
+              "sha256": "750415930d6551a66def813f9f6f91dca5c23e18489f05a58fb2567065da4f2e",
+              "size_bytes": 3731
+            },
+            "dom.html": {
+              "sha256": "4bbddad022e2b99599036635655ed7bab6bba98b8e970be4b1bcb2a1a0165b11",
+              "size_bytes": 4810
+            },
+            "aria_snapshot.json": {
+              "sha256": "0b4e75ba1dfa8112c1d5ad9f4b7b6a6e026eb91f040929aabbce18c82b2a5aa0",
+              "size_bytes": 1846
+            },
+            "accessibility_context.json": {
+              "sha256": "0160cff8857a7f2fc6125fbe79bc3f244892393535d0eb90807399a1f18bf6c2",
+              "size_bytes": 204764
+            },
+            "screenshot.png": {
+              "sha256": "b9e88454f6b57f548aac60eadf9dff2b4b0ab4882ab6c7e84e0895ad576b6f61",
+              "size_bytes": 57220
+            }
+          }
+        },
+        "seeded": {
+          "state_id": "state_0005",
+          "route": "/checkout/payment",
+          "benchmark_state_id": null,
+          "focused_state_name": null,
+          "files": {
+            "metadata.json": {
+              "sha256": "5ae6b2d4cfedee4dff35316271b2b9507e563d3a14b4714cea34db1a8924b987",
+              "size_bytes": 3731
+            },
+            "dom.html": {
+              "sha256": "a8a7370c36e7fc0bcda21f3e55e86456f649ed88de7d1f1fccba7b996f9b6fcb",
+              "size_bytes": 4801
+            },
+            "aria_snapshot.json": {
+              "sha256": "a673f259b92238c0b861052995a559f7a886084b6a9486b678923d255f68fa7c",
+              "size_bytes": 1837
+            },
+            "accessibility_context.json": {
+              "sha256": "b5d1ae781ec9ffcdfc6d9a761c1ffef6999f81424cfee5db996e19426ae6339c",
+              "size_bytes": 203720
+            },
+            "screenshot.png": {
+              "sha256": "2a673df404f7430b3b16237a0a9fb0942088501f3d4cc2d2e371170eab27baf4",
+              "size_bytes": 56969
+            }
+          }
+        }
+      },
+      "dom_isolation": "INSUFFICIENT_EVIDENCE",
+      "ax_isolation": "PASS",
+      "unauthorized_dom_differences": [
+        {
+          "path": "id:payment-securityCode-error>#text[0]",
+          "kind": "text",
+          "field": "value",
+          "clean": "Enter a 3 or 4 digit security code.",
+          "seeded": "Security code is required."
+        }
+      ],
+      "semantic_target": "payment-security-code",
+      "root_cause": "The candidate has one case-local candidate_id, but expected_evidence.all_of projects it once as the control and once as its aria-describedby error element. The scorer's full-record dedupe retains both projections, producing raw=2 and unique=1. Separately, the changed error text node is outside the input test-id ancestry used by strict isolation.",
+      "minimum_correction": {
+        "registry": {
+          "mutation_target_subject": "checkout.payment.securityCode",
+          "semantic_target_remains": "payment-security-code",
+          "add_validation_target_dom_path": "id:payment-securityCode-error>#text[0]"
+        },
+        "shared_scorer": "Normalize final matched_candidates by case/run candidate identity (candidate_id plus state_id), while retaining both matched_evidence projections and requiring every all_of group to match.",
+        "case_specific_expected_cardinality_change": false
+      },
+      "existing_schema_suffices_for_target_mapping": false,
+      "shared_code_change_required": true,
+      "focused_checks": {
+        "positive": [
+          "one candidate satisfying both control and associated-error all_of groups counts once",
+          "exact error-text DOM path is accepted"
+        ],
+        "negative": [
+          "candidate satisfying only one all_of group remains missing",
+          "two distinct candidate IDs still count as two",
+          "wrong error element, unrelated sibling error, or unrelated form mutation is rejected"
+        ]
+      },
+      "remaining_evidence_limitations": [],
+      "implementation_performed": false,
+      "interaction_history": [
+        "Open cart",
+        "Continue to address",
+        "Submit shipping address",
+        "Submit payment with Security code empty",
+        "Enter malformed Security code"
+      ],
+      "target_relationships": [
+        {
+          "semantic_input_target": "payment-security-code",
+          "associated_error_element_id": "payment-securityCode-error",
+          "relationship": "aria-describedby",
+          "authorized_changed_node": "id:payment-securityCode-error>#text[0]"
+        }
+      ]
+    }
+  }
+}

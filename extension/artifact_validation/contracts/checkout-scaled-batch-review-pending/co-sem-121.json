@@ -1,0 +1,90 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "co-sem-121",
+  "application": "checkout-flow",
+  "profile": "checkout-co-sem-121",
+  "effects": [
+    {
+      "seed_id": "co-sem-121",
+      "subject_id": "checkout.page.payment",
+      "property": "document_title",
+      "value": {
+        "seeded_behavior": "After progressing from Address to Payment, keep the Payment route, h1, payment form fields, checkout progress, validation, focus behavior, and Continue to review action unchanged, but change the document title to Review | Brightlane Checkout.",
+        "expected_candidate": {
+          "candidate_type": "page-title-not-descriptive",
+          "selection_reason": "page_title_with_route_and_content_context",
+          "type": "page-title-not-descriptive",
+          "title": "Review | Brightlane Checkout",
+          "route": "/checkout/payment",
+          "primary_heading": "Payment"
+        },
+        "expected_evidence": {
+          "bucket": "page",
+          "primary_evidence_key": "page",
+          "attributes": {
+            "title": "Review | Brightlane Checkout"
+          },
+          "context": {
+            "route": "/checkout/payment",
+            "expected_visible_heading": "Payment",
+            "expected_payment_context": "Payment method form with card fields is visible.",
+            "expected_progress_state": "Payment is the current checkout step.",
+            "next_step_action": "Continue to review"
+          }
+        }
+      }
+    }
+  ],
+  "mutation_targets": [
+    "document>html[0]>head[0]>title[0]>#text[0]"
+  ],
+  "states": [
+    {
+      "label": "payment",
+      "clean_state": "state_0003",
+      "seeded_state": "state_0003",
+      "expected_route": "/checkout/payment",
+      "expected_canonical_state": "CO-S004",
+      "dom_differences": [
+        {
+          "path": "document>html[0]>head[0]>title[0]>#text[0]",
+          "kind": "text",
+          "field": "value",
+          "clean": "Payment | Brightlane Checkout",
+          "seeded": "Review | Brightlane Checkout"
+        }
+      ],
+      "ax_replacements": []
+    }
+  ],
+  "transition": null,
+  "draft_review": {
+    "status": "review-pending",
+    "preparation_method": "observed-clean-seeded-exact-draft-v1",
+    "derived_from": {
+      "authoritative_profile": "checkout-co-sem-121",
+      "clean_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch1-33-f81989d-v3\\runner-package\\cases\\co-sem-006\\evidence\\clean",
+      "seeded_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch3-seeded-27-709383be-v1\\physical-seeded-captures\\checkout-co-sem-121-seeded-v1",
+      "clean_source_state": "state_0003",
+      "seeded_source_state": "state_0003",
+      "offline_case_result": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch3-offline-validation-27-709383be-v1\\case-results\\co-sem-121.json",
+      "offline_case_result_sha256": "56aa71d36352859edd0a0b0fe6489c3449f34b019c6c1c06e0daecc75b4754af"
+    },
+    "seeded_artifact_consulted": true,
+    "clean_first_provenance_claimed": false,
+    "formal_approval_created": false,
+    "unsupported_effects": [],
+    "unresolved_expectations": [],
+    "manual_decisions": [
+      "The draft binds exact observed DOM and accessibility differences to the authoritative mutation metadata.",
+      "Seeded evidence was consulted during preparation; no clean-first or formal-approval claim is made.",
+      "Candidate recovery is deterministic pipeline output, not LLM-confirmed semantic judgment."
+    ],
+    "preparation_validation": {
+      "status": "PASS",
+      "source": "verified-checkout-batch3-offline-validation-v1",
+      "dom_isolation": "PASS",
+      "ax_isolation": "PASS"
+    }
+  }
+}

@@ -1,0 +1,136 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "co-sem-126",
+  "application": "checkout-flow",
+  "profile": "checkout-co-sem-126",
+  "effects": [
+    {
+      "seed_id": "co-sem-126",
+      "subject_id": "checkout.address.country",
+      "property": "autocomplete",
+      "value": {
+        "seeded_behavior": "On the Shipping address route, keep the Country/region native select in place with unchanged label, accessible name, name, options, selected value, validation, required state, value handling, submission, and Review persistence, but change its autocomplete value from country-name to the syntactically valid sibling address purpose address-level1 while the separate State control remains unchanged.",
+        "expected_candidate": {
+          "candidate_type": "autocomplete-purpose-mismatch",
+          "selection_reason": "control_with_autocomplete_and_purpose_context",
+          "type": "autocomplete-purpose-mismatch",
+          "tag": "select",
+          "label": "Country/region",
+          "autocomplete": "address-level1"
+        },
+        "expected_evidence": {
+          "bucket": "form_controls",
+          "control": {
+            "name": "country"
+          },
+          "attributes": {
+            "tag": "select",
+            "autocomplete": "address-level1",
+            "required": true,
+            "has_value": true
+          },
+          "primary_evidence_key": "form_control",
+          "candidate_evidence": {
+            "supporting": {
+              "autocomplete_purpose_context_v1": {
+                "schema_version": "autocomplete_purpose_context_v1",
+                "control": {
+                  "tag": "select",
+                  "name": "country",
+                  "autocomplete": "address-level1",
+                  "required": true,
+                  "value_state": "filled"
+                },
+                "labeling": {
+                  "label_sources": [
+                    {
+                      "relationship_type": "labels",
+                      "method": "for",
+                      "text_segments": [
+                        "Country/region"
+                      ]
+                    }
+                  ]
+                },
+                "field_purpose_evidence": {
+                  "name": "country"
+                },
+                "autocomplete_evidence": {
+                  "raw_value": "address-level1",
+                  "tokens": [
+                    "address-level1"
+                  ],
+                  "section_tokens": [],
+                  "context_tokens": [],
+                  "purpose_token": "address-level1",
+                  "recognized_purpose": "address administrative level 1",
+                  "token_category": "address",
+                  "is_known_token": true,
+                  "unknown_tokens": []
+                }
+              }
+            }
+          },
+          "context": {
+            "route": "/checkout/address",
+            "document_title": "Shipping address | Brightlane Checkout",
+            "form_context": "Shipping details form.",
+            "purpose_evidence": "The mutated native select keeps name country, the exact associated Country/region label segment, a filled country value, and country options while its autocomplete purpose says address-level1; the separate input with name state and autocomplete address-level1 remains correctly labelled State."
+          }
+        }
+      }
+    }
+  ],
+  "mutation_targets": [
+    "address-country"
+  ],
+  "states": [
+    {
+      "label": "address",
+      "clean_state": "state_0002",
+      "seeded_state": "state_0002",
+      "expected_route": "/checkout/address",
+      "expected_canonical_state": "CO-S003",
+      "dom_differences": [
+        {
+          "path": "testid:address-country",
+          "kind": "attribute",
+          "field": "autocomplete",
+          "clean": "country-name",
+          "seeded": "address-level1"
+        }
+      ],
+      "ax_replacements": []
+    }
+  ],
+  "transition": null,
+  "draft_review": {
+    "status": "review-pending",
+    "preparation_method": "observed-clean-seeded-exact-draft-v1",
+    "derived_from": {
+      "authoritative_profile": "checkout-co-sem-126",
+      "clean_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch1-33-f81989d-v3\\runner-package\\cases\\co-sem-006\\evidence\\clean",
+      "seeded_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch3-seeded-27-709383be-v1\\physical-seeded-captures\\checkout-co-sem-126-seeded-v1",
+      "clean_source_state": "state_0002",
+      "seeded_source_state": "state_0002",
+      "offline_case_result": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch3-offline-validation-27-709383be-v1\\case-results\\co-sem-126.json",
+      "offline_case_result_sha256": "aa396018024b754b5143626a6bbc32bfa29c4a5d290068710d04870e1800209c"
+    },
+    "seeded_artifact_consulted": true,
+    "clean_first_provenance_claimed": false,
+    "formal_approval_created": false,
+    "unsupported_effects": [],
+    "unresolved_expectations": [],
+    "manual_decisions": [
+      "The draft binds exact observed DOM and accessibility differences to the authoritative mutation metadata.",
+      "Seeded evidence was consulted during preparation; no clean-first or formal-approval claim is made.",
+      "Candidate recovery is deterministic pipeline output, not LLM-confirmed semantic judgment."
+    ],
+    "preparation_validation": {
+      "status": "PASS",
+      "source": "verified-checkout-batch3-offline-validation-v1",
+      "dom_isolation": "PASS",
+      "ax_isolation": "PASS"
+    }
+  }
+}

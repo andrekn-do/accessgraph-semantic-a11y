@@ -1,0 +1,98 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "co-sem-122",
+  "application": "checkout-flow",
+  "profile": "checkout-co-sem-122",
+  "effects": [
+    {
+      "seed_id": "co-sem-122",
+      "subject_id": "checkout.address.city",
+      "property": "autocomplete",
+      "value": {
+        "seeded_behavior": "On the Shipping address route, keep the City control in place with unchanged label, accessible name, id, name, type, validation, value handling, required state, and field order, but change its autocomplete value from address-level2 to the syntactically valid sibling purpose address-level1 while the separate State control remains unchanged.",
+        "expected_candidate": {
+          "candidate_type": "autocomplete-purpose-mismatch",
+          "selection_reason": "control_with_autocomplete_and_purpose_context",
+          "type": "autocomplete-purpose-mismatch",
+          "selector_hint": "[data-testid=\"address-city\"]",
+          "label": "City",
+          "autocomplete": "address-level1"
+        },
+        "expected_evidence": {
+          "bucket": "form_controls",
+          "selector_hint": "[data-testid=\"address-city\"]",
+          "control": {
+            "id": "address-city",
+            "name": "city"
+          },
+          "attributes": {
+            "type": "text",
+            "autocomplete": "address-level1"
+          },
+          "attribute_contains": {
+            "label": "City"
+          },
+          "primary_evidence_key": "form_control",
+          "context": {
+            "route": "/checkout/address",
+            "document_title": "Shipping address | Brightlane Checkout",
+            "form_context": "Shipping details form.",
+            "purpose_evidence": "The mutated control keeps selector address-city, id address-city, name city, type text, and visible label City while its autocomplete purpose says address-level1; the separate State control keeps selector address-state, name state, label State, and autocomplete address-level1."
+          }
+        }
+      }
+    }
+  ],
+  "mutation_targets": [
+    "address-city"
+  ],
+  "states": [
+    {
+      "label": "address",
+      "clean_state": "state_0002",
+      "seeded_state": "state_0002",
+      "expected_route": "/checkout/address",
+      "expected_canonical_state": "CO-S003",
+      "dom_differences": [
+        {
+          "path": "testid:address-city",
+          "kind": "attribute",
+          "field": "autocomplete",
+          "clean": "address-level2",
+          "seeded": "address-level1"
+        }
+      ],
+      "ax_replacements": []
+    }
+  ],
+  "transition": null,
+  "draft_review": {
+    "status": "review-pending",
+    "preparation_method": "observed-clean-seeded-exact-draft-v1",
+    "derived_from": {
+      "authoritative_profile": "checkout-co-sem-122",
+      "clean_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch1-33-f81989d-v3\\runner-package\\cases\\co-sem-006\\evidence\\clean",
+      "seeded_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch3-seeded-27-709383be-v1\\physical-seeded-captures\\checkout-co-sem-122-seeded-v1",
+      "clean_source_state": "state_0002",
+      "seeded_source_state": "state_0002",
+      "offline_case_result": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch3-offline-validation-27-709383be-v1\\case-results\\co-sem-122.json",
+      "offline_case_result_sha256": "695eab40ab6e534aa86aa75a3b3017d6d3668ab85f14c4eed90978cf65a7d61c"
+    },
+    "seeded_artifact_consulted": true,
+    "clean_first_provenance_claimed": false,
+    "formal_approval_created": false,
+    "unsupported_effects": [],
+    "unresolved_expectations": [],
+    "manual_decisions": [
+      "The draft binds exact observed DOM and accessibility differences to the authoritative mutation metadata.",
+      "Seeded evidence was consulted during preparation; no clean-first or formal-approval claim is made.",
+      "Candidate recovery is deterministic pipeline output, not LLM-confirmed semantic judgment."
+    ],
+    "preparation_validation": {
+      "status": "PASS",
+      "source": "verified-checkout-batch3-offline-validation-v1",
+      "dom_isolation": "PASS",
+      "ax_isolation": "PASS"
+    }
+  }
+}

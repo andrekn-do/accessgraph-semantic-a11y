@@ -1,0 +1,98 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "co-sem-125",
+  "application": "checkout-flow",
+  "profile": "checkout-co-sem-125",
+  "effects": [
+    {
+      "seed_id": "co-sem-125",
+      "subject_id": "checkout.payment.expiry",
+      "property": "autocomplete",
+      "value": {
+        "seeded_behavior": "After progressing from Address to Payment, keep the Expiry control in place with unchanged label, accessible name, id, name, type, input mode, validation, value handling, required state, and field order, but change its autocomplete value from cc-exp to the syntactically valid sibling purpose cc-csc while the separate Security code control remains unchanged.",
+        "expected_candidate": {
+          "candidate_type": "autocomplete-purpose-mismatch",
+          "selection_reason": "control_with_autocomplete_and_purpose_context",
+          "type": "autocomplete-purpose-mismatch",
+          "selector_hint": "[data-testid=\"payment-expiry\"]",
+          "label": "Expiry",
+          "autocomplete": "cc-csc"
+        },
+        "expected_evidence": {
+          "bucket": "form_controls",
+          "selector_hint": "[data-testid=\"payment-expiry\"]",
+          "control": {
+            "id": "payment-expiry",
+            "name": "expiry"
+          },
+          "attributes": {
+            "type": "text",
+            "autocomplete": "cc-csc"
+          },
+          "attribute_contains": {
+            "label": "Expiry"
+          },
+          "primary_evidence_key": "form_control",
+          "context": {
+            "route": "/checkout/payment",
+            "document_title": "Payment | Brightlane Checkout",
+            "form_context": "Payment method form, Card details fieldset.",
+            "purpose_evidence": "Expiry keeps selector payment-expiry, id payment-expiry, name expiry, type text, input mode numeric, and visible label Expiry while its autocomplete purpose says cc-csc; the separate Security code control keeps selector payment-security-code, id payment-securityCode, name securityCode, label Security code, and autocomplete cc-csc."
+          }
+        }
+      }
+    }
+  ],
+  "mutation_targets": [
+    "payment-expiry"
+  ],
+  "states": [
+    {
+      "label": "payment",
+      "clean_state": "state_0003",
+      "seeded_state": "state_0003",
+      "expected_route": "/checkout/payment",
+      "expected_canonical_state": "CO-S004",
+      "dom_differences": [
+        {
+          "path": "testid:payment-expiry",
+          "kind": "attribute",
+          "field": "autocomplete",
+          "clean": "cc-exp",
+          "seeded": "cc-csc"
+        }
+      ],
+      "ax_replacements": []
+    }
+  ],
+  "transition": null,
+  "draft_review": {
+    "status": "review-pending",
+    "preparation_method": "observed-clean-seeded-exact-draft-v1",
+    "derived_from": {
+      "authoritative_profile": "checkout-co-sem-125",
+      "clean_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch1-33-f81989d-v3\\runner-package\\cases\\co-sem-006\\evidence\\clean",
+      "seeded_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch3-seeded-27-709383be-v1\\physical-seeded-captures\\checkout-co-sem-125-seeded-v1",
+      "clean_source_state": "state_0003",
+      "seeded_source_state": "state_0003",
+      "offline_case_result": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch3-offline-validation-27-709383be-v1\\case-results\\co-sem-125.json",
+      "offline_case_result_sha256": "548685fe99eb8a5e3ad8d2f6a54e8610ae48a0a9382e5fec0e14f385377e585e"
+    },
+    "seeded_artifact_consulted": true,
+    "clean_first_provenance_claimed": false,
+    "formal_approval_created": false,
+    "unsupported_effects": [],
+    "unresolved_expectations": [],
+    "manual_decisions": [
+      "The draft binds exact observed DOM and accessibility differences to the authoritative mutation metadata.",
+      "Seeded evidence was consulted during preparation; no clean-first or formal-approval claim is made.",
+      "Candidate recovery is deterministic pipeline output, not LLM-confirmed semantic judgment."
+    ],
+    "preparation_validation": {
+      "status": "PASS",
+      "source": "verified-checkout-batch3-offline-validation-v1",
+      "dom_isolation": "PASS",
+      "ax_isolation": "PASS"
+    }
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "co-sem-064",
+  "application": "checkout-flow",
+  "profile": "checkout-co-sem-064",
+  "effects": [
+    {
+      "seed_id": "co-sem-064",
+      "subject_id": "checkout.payment.cardNumber",
+      "property": "autocomplete",
+      "value": {
+        "seeded_behavior": "After progressing from Address to Payment, keep the Card number control in place with unchanged label, accessible name, id, name, type, input mode, validation, value handling, and focus order, but change its autocomplete value from cc-number to cc-name.",
+        "expected_candidate": {
+          "candidate_type": "autocomplete-purpose-mismatch",
+          "selection_reason": "control_with_autocomplete_and_purpose_context",
+          "type": "autocomplete-purpose-mismatch",
+          "selector_hint": "[data-testid=\"payment-card-number\"]",
+          "label": "Card number",
+          "autocomplete": "cc-name"
+        },
+        "expected_evidence": {
+          "bucket": "form_controls",
+          "selector_hint": "[data-testid=\"payment-card-number\"]",
+          "control": {
+            "id": "payment-cardNumber",
+            "name": "cardNumber"
+          },
+          "attributes": {
+            "type": "text",
+            "autocomplete": "cc-name"
+          },
+          "attribute_contains": {
+            "label": "Card number"
+          },
+          "primary_evidence_key": "form_control",
+          "context": {
+            "route": "/checkout/payment",
+            "document_title": "Payment | Brightlane Checkout",
+            "form_context": "Payment method form, Card details fieldset.",
+            "purpose_evidence": "Card number keeps id payment-cardNumber, name cardNumber, type text, input mode numeric, and visible label Card number while its autocomplete value says cc-name."
+          }
+        }
+      }
+    }
+  ],
+  "mutation_targets": [
+    "payment-card-number"
+  ],
+  "states": [
+    {
+      "label": "payment",
+      "clean_state": "state_0003",
+      "seeded_state": "state_0003",
+      "expected_route": "/checkout/payment",
+      "expected_canonical_state": "CO-S004",
+      "dom_differences": [
+        {
+          "path": "testid:payment-card-number",
+          "kind": "attribute",
+          "field": "autocomplete",
+          "clean": "cc-number",
+          "seeded": "cc-name"
+        }
+      ],
+      "ax_replacements": []
+    }
+  ],
+  "transition": null,
+  "draft_review": {
+    "status": "review-pending",
+    "preparation_method": "observed-clean-seeded-exact-draft-v1",
+    "derived_from": {
+      "authoritative_profile": "checkout-co-sem-064",
+      "clean_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch1-33-f81989d-v3\\runner-package\\cases\\co-sem-006\\evidence\\clean",
+      "seeded_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch3-seeded-27-709383be-v1\\physical-seeded-captures\\checkout-co-sem-064-seeded-v1",
+      "clean_source_state": "state_0003",
+      "seeded_source_state": "state_0003",
+      "offline_case_result": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch3-offline-validation-27-709383be-v1\\case-results\\co-sem-064.json",
+      "offline_case_result_sha256": "0b509dcddcd84292c11c6f5bddb39fc397ac3ae7d7904e01945daea95eced91d"
+    },
+    "seeded_artifact_consulted": true,
+    "clean_first_provenance_claimed": false,
+    "formal_approval_created": false,
+    "unsupported_effects": [],
+    "unresolved_expectations": [],
+    "manual_decisions": [
+      "The draft binds exact observed DOM and accessibility differences to the authoritative mutation metadata.",
+      "Seeded evidence was consulted during preparation; no clean-first or formal-approval claim is made.",
+      "Candidate recovery is deterministic pipeline output, not LLM-confirmed semantic judgment."
+    ],
+    "preparation_validation": {
+      "status": "PASS",
+      "source": "verified-checkout-batch3-offline-validation-v1",
+      "dom_isolation": "PASS",
+      "ax_isolation": "PASS"
+    }
+  }
+}
