@@ -4,6 +4,8 @@ import json
 from datetime import datetime, timezone
 from pathlib import Path
 
+import pytest
+
 from scripts.evaluation.score_seeded_experiment import main as scorer_script_main
 from src.analysis.evaluation.seeded_scorer import (
   DEFAULT_REGISTRY_PATH,
@@ -727,6 +729,65 @@ def test_co_sem_134_recovery_requires_filled_zip_pattern_failure(tmp_path):
       candidate["candidate_id"]
       for candidate in seed_result["matched_candidates"]
     }) == scenario["expected_candidate_ids"]
+    assert len(seed_result["matched_candidates"]) == len(
+      scenario["expected_candidate_ids"])
+
+
+@pytest.mark.parametrize(
+  ("candidate_change", "expected_status", "expected_count"),
+  [
+    ("unchanged", "recovered_to_candidate", 1),
+    ("missing_error_projection", "candidate_missing", 1),
+    ("wrong_state", "candidate_missing", 0),
+    ("wrong_semantic_target", "candidate_missing", 1),
+  ],
+)
+def test_error_message_logical_candidate_deduplication_preserves_all_of_requirements(
+  tmp_path, candidate_change, expected_status, expected_count,
+):
+  registry_path = (
+    Path(__file__).resolve().parents[1]
+    / "benchmarks"
+    / "registry"
+    / "benchmark-case-registry.json"
+  )
+  run_dir = _write_error_message_recovery_run(
+    tmp_path,
+    benchmark_state_id="CO-S022",
+    control_id="address-postalCode",
+    control_name="postalCode",
+    has_value=True,
+    native_validity=_postal_code_native_validity(format_mismatch=True),
+    error_text="ZIP code is required.",
+  )
+  candidate_path = run_dir / "candidates" / "candidates.jsonl"
+  candidate = json.loads(candidate_path.read_text(encoding="utf-8"))
+  if candidate_change == "missing_error_projection":
+    candidate["evidence"]["primary"].pop("error_message")
+  elif candidate_change == "wrong_state":
+    candidate["state_id"] = "state_9999"
+  elif candidate_change == "wrong_semantic_target":
+    form_control = candidate["evidence"]["primary"]["form_control"]
+    form_control["id"] = "address-email"
+    form_control["name"] = "email"
+    form_control["selector"] = '[data-testid="address-email"]'
+  candidate_path.write_text(json.dumps(candidate) + "\n", encoding="utf-8")
+
+  result = score_seeded_experiment(
+    SeededScorerOptions(
+      run_dir=run_dir,
+      config_id="checkout-co-sem-134",
+      registry_path=registry_path,
+      score_run_id=f"score_{candidate_change}",
+    ),
+    generated_at=datetime(2026, 12, 1, tzinfo=timezone.utc),
+  )
+  seed_result = result.summary["results"][0]
+
+  assert seed_result["status"] == expected_status
+  assert len(seed_result["matched_candidates"]) == expected_count
+  if candidate_change != "unchanged":
+    assert seed_result["candidate_status"] == "candidate_missing"
 
 
 def test_co_sem_136_recovery_requires_filled_security_code_pattern_failure(tmp_path):
@@ -803,6 +864,8 @@ def test_co_sem_136_recovery_requires_filled_security_code_pattern_failure(tmp_p
       candidate["candidate_id"]
       for candidate in seed_result["matched_candidates"]
     }) == scenario["expected_candidate_ids"]
+    assert len(seed_result["matched_candidates"]) == len(
+      scenario["expected_candidate_ids"])
 
 
 def test_co_sem_135_recovery_requires_final_filled_email_format_failure(tmp_path):
@@ -889,6 +952,8 @@ def test_co_sem_135_recovery_requires_final_filled_email_format_failure(tmp_path
       candidate["candidate_id"]
       for candidate in seed_result["matched_candidates"]
     }) == scenario["expected_candidate_ids"]
+    assert len(seed_result["matched_candidates"]) == len(
+      scenario["expected_candidate_ids"])
 
 
 def test_co_sem_119_recovery_requires_cart_title_in_address_state(tmp_path):
@@ -1430,6 +1495,7 @@ def test_scores_seeded_case_with_paired_evidence_targets(tmp_path):
     candidate["candidate_id"]
     for candidate in seed_result["matched_candidates"]
   } == {"cand_card_number", "cand_security_code"}
+  assert len(seed_result["matched_candidates"]) == 2
 
 
 def test_paired_evidence_requires_card_number_target(tmp_path):

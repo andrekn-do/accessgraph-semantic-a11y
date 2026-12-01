@@ -1,0 +1,131 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "co-sem-136",
+  "application": "checkout-flow",
+  "profile": "checkout-co-sem-136",
+  "effects": [
+    {
+      "seed_id": "co-sem-136",
+      "subject_id": "checkout.payment.securityCode",
+      "property": "error_message_text",
+      "value": {
+        "seeded_behavior": "On the Payment route, keep the Security code control filled with malformed non-empty text and invalid because it does not match the three-or-four-digit format. Preserve its label, accessible name, id, name, type, autocomplete, required state, aria-invalid state, aria-describedby relationship, route, focus behavior, validation rule, and all other fields, but change only its associated error message from Enter a 3 or 4 digit security code. to Security code is required.",
+        "expected_candidate": {
+          "candidate_type": "error-message-mismatch",
+          "selection_reason": "invalid_form_control_with_associated_message_evidence",
+          "type": "error-message-mismatch",
+          "selector_hint": "[data-testid=\"payment-security-code\"]",
+          "label": "Security code",
+          "error_text": "Security code is required."
+        },
+        "expected_evidence": {
+          "bucket": "form_controls",
+          "selector_hint": "[data-testid=\"payment-security-code\"]",
+          "all_of": [
+            {
+              "selector_hint": "[data-testid=\"payment-security-code\"]",
+              "control": {
+                "id": "payment-securityCode",
+                "name": "securityCode"
+              },
+              "attributes": {
+                "type": "text",
+                "autocomplete": "cc-csc",
+                "required": true,
+                "aria_invalid": "true",
+                "aria_describedby": "payment-securityCode-error",
+                "invalid": true,
+                "has_value": true,
+                "native_validity": {
+                  "valid": false,
+                  "value_missing": false,
+                  "type_mismatch": false,
+                  "pattern_mismatch": true,
+                  "too_long": false,
+                  "too_short": false,
+                  "range_underflow": false,
+                  "range_overflow": false,
+                  "step_mismatch": false,
+                  "bad_input": false,
+                  "custom_error": false
+                }
+              },
+              "attribute_contains": {
+                "label": "Security code"
+              },
+              "bucket": "form_controls",
+              "primary_evidence_key": "form_control"
+            },
+            {
+              "bucket": "referenced_elements",
+              "attributes": {
+                "text": "Security code is required."
+              },
+              "primary_evidence_key": "error_message"
+            }
+          ],
+          "context": {
+            "route": "/checkout/payment",
+            "document_title": "Payment | Brightlane Checkout",
+            "form_context": "Payment details form after submitting with malformed non-empty Security code text and all other required Payment fields valid.",
+            "purpose_evidence": "Security code keeps id payment-securityCode, name securityCode, type text, autocomplete cc-csc, required state, aria-invalid true, and aria-describedby payment-securityCode-error. The control is filled with value_missing false and pattern_mismatch true, while its associated error text says Security code is required."
+          }
+        }
+      }
+    }
+  ],
+  "mutation_targets": [
+    "id:payment-securityCode-error>#text[0]"
+  ],
+  "states": [
+    {
+      "label": "payment_security_code_format_error",
+      "clean_state": "state_0005",
+      "seeded_state": "state_0005",
+      "expected_route": "/checkout/payment",
+      "expected_canonical_state": "CO-S023",
+      "dom_differences": [
+        {
+          "path": "id:payment-securityCode-error>#text[0]",
+          "kind": "text",
+          "field": "value",
+          "clean": "Enter a 3 or 4 digit security code.",
+          "seeded": "Security code is required."
+        }
+      ],
+      "ax_replacements": [
+        {
+          "clean": "      - paragraph: Enter a 3 or 4 digit security code.",
+          "seeded": "      - paragraph: Security code is required."
+        }
+      ]
+    }
+  ],
+  "transition": null,
+  "draft_review": {
+    "status": "review-pending",
+    "preparation_method": "observed-clean-seeded-exact-draft-v1",
+    "derived_from": {
+      "authoritative_profile": "checkout-co-sem-136",
+      "clean_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch3-targeted-clean-709383be-v1\\physical-clean-captures\\checkout-clean-co-sem-136-v1",
+      "seeded_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch3-seeded-27-709383be-v1\\physical-seeded-captures\\checkout-co-sem-136-seeded-v1",
+      "clean_source_state": "state_0005",
+      "seeded_source_state": "state_0005"
+    },
+    "seeded_artifact_consulted": true,
+    "clean_first_provenance_claimed": false,
+    "formal_approval_created": false,
+    "unsupported_effects": [],
+    "unresolved_expectations": [],
+    "manual_decisions": [
+      "The draft binds exact observed DOM and accessibility differences to the authoritative mutation metadata.",
+      "Seeded evidence was consulted during scaled preparation; no clean-first or formal-approval claim is made."
+    ],
+    "preparation_validation": {
+      "status": "PASS",
+      "source": "track-c-targeted-correction-verification-v1",
+      "dom_isolation": "PASS",
+      "ax_isolation": "PASS"
+    }
+  }
+}

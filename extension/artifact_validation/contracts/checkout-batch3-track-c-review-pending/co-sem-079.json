@@ -1,0 +1,115 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "co-sem-079",
+  "application": "checkout-flow",
+  "profile": "checkout-co-sem-079",
+  "effects": [
+    {
+      "seed_id": "co-sem-079",
+      "subject_id": "checkout.payment.cardNumber",
+      "property": "error_message_text",
+      "value": {
+        "seeded_behavior": "After progressing to the Payment route, keep the Card number control empty and invalid with unchanged label, accessible name, id, name, type, autocomplete, input mode, required state, aria-invalid, aria-describedby relationship, focus behavior, validation rule, and route behavior, but change only its associated error message text from Card number is required. to Security code is required.",
+        "expected_candidate": {
+          "candidate_type": "error-message-mismatch",
+          "selection_reason": "invalid_form_control_with_associated_message_evidence",
+          "type": "error-message-mismatch",
+          "selector_hint": "[data-testid=\"payment-card-number\"]",
+          "label": "Card number",
+          "error_text": "Security code is required."
+        },
+        "expected_evidence": {
+          "bucket": "form_controls",
+          "selector_hint": "[data-testid=\"payment-card-number\"]",
+          "all_of": [
+            {
+              "selector_hint": "[data-testid=\"payment-card-number\"]",
+              "control": {
+                "id": "payment-cardNumber",
+                "name": "cardNumber"
+              },
+              "attributes": {
+                "type": "text",
+                "autocomplete": "cc-number",
+                "aria_invalid": "true",
+                "aria_describedby": "payment-cardNumber-error"
+              },
+              "attribute_contains": {
+                "label": "Card number"
+              },
+              "bucket": "form_controls",
+              "primary_evidence_key": "form_control"
+            },
+            {
+              "bucket": "referenced_elements",
+              "attributes": {
+                "text": "Security code is required."
+              },
+              "primary_evidence_key": "error_message"
+            }
+          ],
+          "context": {
+            "route": "/checkout/payment",
+            "document_title": "Payment | Brightlane Checkout",
+            "form_context": "Payment method form after submitting with Card number empty and all other required Payment fields filled.",
+            "purpose_evidence": "Card number keeps id payment-cardNumber, name cardNumber, type text, autocomplete cc-number, numeric input mode, required state, aria-invalid true, and aria-describedby payment-cardNumber-error while its associated error text says Security code is required."
+          }
+        }
+      }
+    }
+  ],
+  "mutation_targets": [
+    "id:payment-cardNumber-error>#text[0]"
+  ],
+  "states": [
+    {
+      "label": "payment_card_number_error",
+      "clean_state": "state_0004",
+      "seeded_state": "state_0004",
+      "expected_route": "/checkout/payment",
+      "expected_canonical_state": "CO-S011",
+      "dom_differences": [
+        {
+          "path": "id:payment-cardNumber-error>#text[0]",
+          "kind": "text",
+          "field": "value",
+          "clean": "Card number is required.",
+          "seeded": "Security code is required."
+        }
+      ],
+      "ax_replacements": [
+        {
+          "clean": "      - paragraph: Card number is required.",
+          "seeded": "      - paragraph: Security code is required."
+        }
+      ]
+    }
+  ],
+  "transition": null,
+  "draft_review": {
+    "status": "review-pending",
+    "preparation_method": "observed-clean-seeded-exact-draft-v1",
+    "derived_from": {
+      "authoritative_profile": "checkout-co-sem-079",
+      "clean_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch3-targeted-clean-709383be-v1\\physical-clean-captures\\checkout-clean-co-sem-079-v1",
+      "seeded_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch3-seeded-27-709383be-v1\\physical-seeded-captures\\checkout-co-sem-079-seeded-v1",
+      "clean_source_state": "state_0004",
+      "seeded_source_state": "state_0004"
+    },
+    "seeded_artifact_consulted": true,
+    "clean_first_provenance_claimed": false,
+    "formal_approval_created": false,
+    "unsupported_effects": [],
+    "unresolved_expectations": [],
+    "manual_decisions": [
+      "The draft binds exact observed DOM and accessibility differences to the authoritative mutation metadata.",
+      "Seeded evidence was consulted during scaled preparation; no clean-first or formal-approval claim is made."
+    ],
+    "preparation_validation": {
+      "status": "PASS",
+      "source": "track-c-targeted-correction-verification-v1",
+      "dom_isolation": "PASS",
+      "ax_isolation": "PASS"
+    }
+  }
+}

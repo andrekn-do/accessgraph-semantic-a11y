@@ -1,0 +1,588 @@
+{
+  "schema_version": "checkout-batch3-track-c-targeted-validation-v1",
+  "status": "PASS",
+  "source_head": "3ed5494ca19df3439cd8bd4da6b1c54cb6bd7d3f",
+  "case_count": 11,
+  "case_ids": [
+    "co-sem-076",
+    "co-sem-077",
+    "co-sem-078",
+    "co-sem-079",
+    "co-sem-080",
+    "co-sem-081",
+    "co-sem-086",
+    "co-sem-111",
+    "co-sem-134",
+    "co-sem-135",
+    "co-sem-136"
+  ],
+  "diagnosis": {
+    "path": "extension/artifact_validation/review-evidence/checkout-batch3-target-mapping-diagnosis/diagnosis.json",
+    "sha256": "2fdbfde1d0fd391e1244fdea9ac281f0e847d7dddf76feab4f999b0e24f2e8c9"
+  },
+  "shared_changes": {
+    "id_dom_path_support": true,
+    "logical_candidate_deduplication_after_all_of": true
+  },
+  "cases": {
+    "co-sem-076": {
+      "contract_sha256": "2e498a5737c0da2e7f4592f0e96202a6a90ec7dbe4efe08a9fd24e0a798a2a56",
+      "candidate": {
+        "ids": [
+          "cand_b3a64ff672cc"
+        ],
+        "identity_scope": "case-and-run-local",
+        "expected_cardinality": 1,
+        "raw_evidence_projection_cardinality": 2,
+        "logical_candidate_cardinality": 1,
+        "clean_recovery": "0/1",
+        "seeded_recovery": "1/1",
+        "clean_summary_sha256": "f857e0ac61bacb6bb6e2c44a584e139129bf57ef990fec9b788a97842d32663d",
+        "seeded_summary_sha256": "4b5e1704485ca8b546d87d56d24fe1373fcada7f64e7c18f91c0aa9c48030420"
+      },
+      "state": {
+        "clean": "state_0003",
+        "seeded": "state_0003",
+        "route": "/checkout/address",
+        "canonical_state": "CO-S010"
+      },
+      "authorized_dom_paths": [
+        "id:address-email-error>#text[0]"
+      ],
+      "clean": {
+        "status": "evidence_missing",
+        "matched_candidate_ids": [],
+        "logical_candidate_count": 0,
+        "matched_evidence_projection_count": 1,
+        "selected_states": [
+          "state_0003"
+        ],
+        "candidate_input_sha256": "db9f427e2077da3162464591c289f313ad1d26343a0864a8831dfa661ffa8606"
+      },
+      "seeded": {
+        "status": "recovered_to_candidate",
+        "matched_candidate_ids": [
+          "cand_b3a64ff672cc"
+        ],
+        "logical_candidate_count": 1,
+        "matched_evidence_projection_count": 2,
+        "selected_states": [
+          "state_0003"
+        ],
+        "candidate_input_sha256": "11fa992951fde3b5fd671370a76cf9872c9c3a0aa362ac92846e6fab3ddd8640"
+      },
+      "dom_isolation": "PASS",
+      "ax_isolation": "PASS",
+      "contract_validation": "PASS"
+    },
+    "co-sem-077": {
+      "contract_sha256": "30d85ebaefd5b38515a0d7ccb98d610d2e11ed72c9456bd3c2ad1ffb9345ee41",
+      "candidate": {
+        "ids": [
+          "cand_533dcae452f7"
+        ],
+        "identity_scope": "case-and-run-local",
+        "expected_cardinality": 1,
+        "raw_evidence_projection_cardinality": 2,
+        "logical_candidate_cardinality": 1,
+        "clean_recovery": "0/1",
+        "seeded_recovery": "1/1",
+        "clean_summary_sha256": "d957090a83f8bcdde4921e4b6de5561d9d9a1962b772e047231da0a3cb066ffa",
+        "seeded_summary_sha256": "3d379ba6742150fc6afcc28c2a2da36f20a770da8e6775dfc4ec610eaf0443c8"
+      },
+      "state": {
+        "clean": "state_0003",
+        "seeded": "state_0003",
+        "route": "/checkout/address",
+        "canonical_state": "CO-S010"
+      },
+      "authorized_dom_paths": [
+        "id:address-postalCode-error>#text[0]"
+      ],
+      "clean": {
+        "status": "evidence_missing",
+        "matched_candidate_ids": [],
+        "logical_candidate_count": 0,
+        "matched_evidence_projection_count": 1,
+        "selected_states": [
+          "state_0003"
+        ],
+        "candidate_input_sha256": "76aaef0d2c6ccbad5a4642020269b45ef4fe3df2868c70b2a825ade1d6bb80f4"
+      },
+      "seeded": {
+        "status": "recovered_to_candidate",
+        "matched_candidate_ids": [
+          "cand_533dcae452f7"
+        ],
+        "logical_candidate_count": 1,
+        "matched_evidence_projection_count": 2,
+        "selected_states": [
+          "state_0003"
+        ],
+        "candidate_input_sha256": "15a90c0f9c9f286a6abbb04091d8da5a15a0a1d68417542748e9b7f3770c8876"
+      },
+      "dom_isolation": "PASS",
+      "ax_isolation": "PASS",
+      "contract_validation": "PASS"
+    },
+    "co-sem-078": {
+      "contract_sha256": "969aaaf122a05f222ae84c374a085b12afbe60c7961d911b36f5f640614f920b",
+      "candidate": {
+        "ids": [
+          "cand_874c7c496b61"
+        ],
+        "identity_scope": "case-and-run-local",
+        "expected_cardinality": 1,
+        "raw_evidence_projection_cardinality": 2,
+        "logical_candidate_cardinality": 1,
+        "clean_recovery": "0/1",
+        "seeded_recovery": "1/1",
+        "clean_summary_sha256": "719f08f5ec6a6f1aa48550eca1e5a8449046ab2c3f1fbcff785f2a0fd2e9e0d3",
+        "seeded_summary_sha256": "064c6a6250851ffae103e1ab219d5bf48d52ffb941c669a948ecc0fa479fa781"
+      },
+      "state": {
+        "clean": "state_0003",
+        "seeded": "state_0003",
+        "route": "/checkout/address",
+        "canonical_state": "CO-S010"
+      },
+      "authorized_dom_paths": [
+        "id:address-fullName-error>#text[0]"
+      ],
+      "clean": {
+        "status": "evidence_missing",
+        "matched_candidate_ids": [],
+        "logical_candidate_count": 0,
+        "matched_evidence_projection_count": 1,
+        "selected_states": [
+          "state_0003"
+        ],
+        "candidate_input_sha256": "14d43906feecc6ddc830e26255c27689743b3aad90dbb02a73dfe5187b96331e"
+      },
+      "seeded": {
+        "status": "recovered_to_candidate",
+        "matched_candidate_ids": [
+          "cand_874c7c496b61"
+        ],
+        "logical_candidate_count": 1,
+        "matched_evidence_projection_count": 2,
+        "selected_states": [
+          "state_0003"
+        ],
+        "candidate_input_sha256": "2839b750dec7c59e455ad668309a919449ac06c34b78a0db7fd74c77f7e56d64"
+      },
+      "dom_isolation": "PASS",
+      "ax_isolation": "PASS",
+      "contract_validation": "PASS"
+    },
+    "co-sem-079": {
+      "contract_sha256": "2cf12a96328922d86cc48361efcb2854be9801af4ede77acb3a6339a7689b30d",
+      "candidate": {
+        "ids": [
+          "cand_6ac74bfd4304"
+        ],
+        "identity_scope": "case-and-run-local",
+        "expected_cardinality": 1,
+        "raw_evidence_projection_cardinality": 2,
+        "logical_candidate_cardinality": 1,
+        "clean_recovery": "0/1",
+        "seeded_recovery": "1/1",
+        "clean_summary_sha256": "d84341e4e922ae5468a1b6fc8bae859b32ca5360d217e729bf84e3f839c91eb5",
+        "seeded_summary_sha256": "b7b57e1aae6562acd7f2010d593a57e40cea3be9d2a09364db0b0545b5591066"
+      },
+      "state": {
+        "clean": "state_0004",
+        "seeded": "state_0004",
+        "route": "/checkout/payment",
+        "canonical_state": "CO-S011"
+      },
+      "authorized_dom_paths": [
+        "id:payment-cardNumber-error>#text[0]"
+      ],
+      "clean": {
+        "status": "evidence_missing",
+        "matched_candidate_ids": [],
+        "logical_candidate_count": 0,
+        "matched_evidence_projection_count": 1,
+        "selected_states": [
+          "state_0004"
+        ],
+        "candidate_input_sha256": "bdec0d1bd57378efe91053e40d821c2314d82b89951e9d9568b09f4c8f7472a9"
+      },
+      "seeded": {
+        "status": "recovered_to_candidate",
+        "matched_candidate_ids": [
+          "cand_6ac74bfd4304"
+        ],
+        "logical_candidate_count": 1,
+        "matched_evidence_projection_count": 2,
+        "selected_states": [
+          "state_0004"
+        ],
+        "candidate_input_sha256": "b5bb59ef1a0fe8ba8102f8c43133d32340ee6b07f11b3e746887f7f7f9862280"
+      },
+      "dom_isolation": "PASS",
+      "ax_isolation": "PASS",
+      "contract_validation": "PASS"
+    },
+    "co-sem-080": {
+      "contract_sha256": "476a54cc2587cb4ee0fa936d835b79d592c933611f470d37326fb6cfd1a2ee9e",
+      "candidate": {
+        "ids": [
+          "cand_f0d16d53c001"
+        ],
+        "identity_scope": "case-and-run-local",
+        "expected_cardinality": 1,
+        "raw_evidence_projection_cardinality": 2,
+        "logical_candidate_cardinality": 1,
+        "clean_recovery": "0/1",
+        "seeded_recovery": "1/1",
+        "clean_summary_sha256": "1642d33fe1eadb3b1dda3ca6e8a09f0c25872d87ab3750fd4791047fdfc97cb9",
+        "seeded_summary_sha256": "1fc8fcc2c7cf16fc3e6d112c82fc3f166abe428a9a90e8596b2a05c0a576fd17"
+      },
+      "state": {
+        "clean": "state_0004",
+        "seeded": "state_0004",
+        "route": "/checkout/payment",
+        "canonical_state": "CO-S011"
+      },
+      "authorized_dom_paths": [
+        "id:payment-securityCode-error>#text[0]"
+      ],
+      "clean": {
+        "status": "evidence_missing",
+        "matched_candidate_ids": [],
+        "logical_candidate_count": 0,
+        "matched_evidence_projection_count": 1,
+        "selected_states": [
+          "state_0004"
+        ],
+        "candidate_input_sha256": "62689ab7e1afd73dd4c947eaaabb9763ac64e50cf1c6059da73fe79aa5522e4c"
+      },
+      "seeded": {
+        "status": "recovered_to_candidate",
+        "matched_candidate_ids": [
+          "cand_f0d16d53c001"
+        ],
+        "logical_candidate_count": 1,
+        "matched_evidence_projection_count": 2,
+        "selected_states": [
+          "state_0004"
+        ],
+        "candidate_input_sha256": "6db3fbed5cb82e9d866cc285814ea609fe701a016cf822af0f362e11ca94ab33"
+      },
+      "dom_isolation": "PASS",
+      "ax_isolation": "PASS",
+      "contract_validation": "PASS"
+    },
+    "co-sem-081": {
+      "contract_sha256": "719d40e7f6d5f5bed82d00daeb6a488c725d405e09f0a88c84d38f8d082cc9ca",
+      "candidate": {
+        "ids": [
+          "cand_dfca3d41e556"
+        ],
+        "identity_scope": "case-and-run-local",
+        "expected_cardinality": 1,
+        "raw_evidence_projection_cardinality": 2,
+        "logical_candidate_cardinality": 1,
+        "clean_recovery": "0/1",
+        "seeded_recovery": "1/1",
+        "clean_summary_sha256": "7fc7a55f76d67f65762642f06ed8046fee5e583971a4af42d41403ad91c56fa9",
+        "seeded_summary_sha256": "2340ece4ef76048b99a3e6c5cf8da8ca1d0bfd1b7cc537e3821f810555678571"
+      },
+      "state": {
+        "clean": "state_0004",
+        "seeded": "state_0004",
+        "route": "/checkout/payment",
+        "canonical_state": "CO-S011"
+      },
+      "authorized_dom_paths": [
+        "id:payment-expiry-error>#text[0]"
+      ],
+      "clean": {
+        "status": "evidence_missing",
+        "matched_candidate_ids": [],
+        "logical_candidate_count": 0,
+        "matched_evidence_projection_count": 1,
+        "selected_states": [
+          "state_0004"
+        ],
+        "candidate_input_sha256": "b0e1d75209fcd1a33dc3d69845931057234b631a2562a96cdc1f46033ca01920"
+      },
+      "seeded": {
+        "status": "recovered_to_candidate",
+        "matched_candidate_ids": [
+          "cand_dfca3d41e556"
+        ],
+        "logical_candidate_count": 1,
+        "matched_evidence_projection_count": 2,
+        "selected_states": [
+          "state_0004"
+        ],
+        "candidate_input_sha256": "3e84006ef5a61cf811d7e525b6937313d4c6521bcb6041b82698b7bde75e0311"
+      },
+      "dom_isolation": "PASS",
+      "ax_isolation": "PASS",
+      "contract_validation": "PASS"
+    },
+    "co-sem-086": {
+      "contract_sha256": "810b3f6fea1c635cce02c0c548121e53b1e28f6f2d343fca505e37b86a222d9a",
+      "candidate": {
+        "ids": [
+          "cand_13c3c2136b52",
+          "cand_fd2ab532e459"
+        ],
+        "identity_scope": "case-and-run-local",
+        "expected_cardinality": 2,
+        "raw_evidence_projection_cardinality": 2,
+        "logical_candidate_cardinality": 2,
+        "clean_recovery": "0/2",
+        "seeded_recovery": "2/2",
+        "clean_summary_sha256": "a859d8d9255caee89fb845707678983adc49c895389cf4e1aea265dae34e5cee",
+        "seeded_summary_sha256": "8cfcb151833154df338a7be7b37ac018418d64d0f3d2e5911cfbe1cb0526b09d"
+      },
+      "state": {
+        "clean": "state_0003",
+        "seeded": "state_0003",
+        "route": "/checkout/payment",
+        "canonical_state": "CO-S004"
+      },
+      "authorized_dom_paths": [
+        "testid:payment-form>fieldset[0]>div[0]>div[1]>label[0]>span[0]>#text[0]",
+        "testid:payment-form>fieldset[0]>div[0]>div[3]>label[0]>span[0]>#text[0]"
+      ],
+      "clean": {
+        "status": "evidence_missing",
+        "matched_candidate_ids": [],
+        "logical_candidate_count": 0,
+        "matched_evidence_projection_count": 0,
+        "selected_states": [
+          "state_0003"
+        ],
+        "candidate_input_sha256": "70fafb6782c698aafc05ffe5d19e413161795cb26f7354747b0a2e13ca5b7c47"
+      },
+      "seeded": {
+        "status": "recovered_to_candidate",
+        "matched_candidate_ids": [
+          "cand_13c3c2136b52",
+          "cand_fd2ab532e459"
+        ],
+        "logical_candidate_count": 2,
+        "matched_evidence_projection_count": 2,
+        "selected_states": [
+          "state_0003"
+        ],
+        "candidate_input_sha256": "a2208679a7630d9d533c98834e39302697e0b8324ea04d2df35d7ebb68cd2448"
+      },
+      "dom_isolation": "PASS",
+      "ax_isolation": "PASS",
+      "contract_validation": "PASS"
+    },
+    "co-sem-111": {
+      "contract_sha256": "ec415026cee416b6ed6337c1de7fe300bac91d107405765b268fa43ccaeb47ec",
+      "candidate": {
+        "ids": [
+          "cand_185698049d28"
+        ],
+        "identity_scope": "case-and-run-local",
+        "expected_cardinality": 1,
+        "raw_evidence_projection_cardinality": 1,
+        "logical_candidate_cardinality": 1,
+        "clean_recovery": "0/1",
+        "seeded_recovery": "1/1",
+        "clean_summary_sha256": "a6ce744a3b739a47b495773cbb60ecc033a22fe3eb3fe511e85ffd58d11b8307",
+        "seeded_summary_sha256": "85b7ec81fb93077898ee0a2e0997c36766578a195757bc7bc0d95be658bc78c7"
+      },
+      "state": {
+        "clean": "state_0003",
+        "seeded": "state_0003",
+        "route": "/checkout/payment",
+        "canonical_state": "CO-S004"
+      },
+      "authorized_dom_paths": [
+        "testid:payment-form>fieldset[0]>div[0]>div[0]>label[0]>span[0]>#text[0]"
+      ],
+      "clean": {
+        "status": "evidence_missing",
+        "matched_candidate_ids": [],
+        "logical_candidate_count": 0,
+        "matched_evidence_projection_count": 0,
+        "selected_states": [
+          "state_0003"
+        ],
+        "candidate_input_sha256": "70fafb6782c698aafc05ffe5d19e413161795cb26f7354747b0a2e13ca5b7c47"
+      },
+      "seeded": {
+        "status": "recovered_to_candidate",
+        "matched_candidate_ids": [
+          "cand_185698049d28"
+        ],
+        "logical_candidate_count": 1,
+        "matched_evidence_projection_count": 1,
+        "selected_states": [
+          "state_0003"
+        ],
+        "candidate_input_sha256": "5b69d2c513ef67aa532bfa4bbc98e8c14e8ebdf6b71552a488623eab557ef3cb"
+      },
+      "dom_isolation": "PASS",
+      "ax_isolation": "PASS",
+      "contract_validation": "PASS"
+    },
+    "co-sem-134": {
+      "contract_sha256": "9fdf61e971d6b64813aeb0f3db51f90471c4ee75b4059f6c2d687f7ec2d16c20",
+      "candidate": {
+        "ids": [
+          "cand_480063a211e7"
+        ],
+        "identity_scope": "case-and-run-local",
+        "expected_cardinality": 1,
+        "raw_evidence_projection_cardinality": 2,
+        "logical_candidate_cardinality": 1,
+        "clean_recovery": "0/1",
+        "seeded_recovery": "1/1",
+        "clean_summary_sha256": "47ff74500530ede65a9aa8cd99427e1cc76c18fb4047811ef5f72156a08c368b",
+        "seeded_summary_sha256": "ca9cb735be0e094b4b8e8380383fbde298d34972d9ae66db7764eb9e840961d6"
+      },
+      "state": {
+        "clean": "state_0004",
+        "seeded": "state_0004",
+        "route": "/checkout/address",
+        "canonical_state": "CO-S022"
+      },
+      "authorized_dom_paths": [
+        "id:address-postalCode-error>#text[0]"
+      ],
+      "clean": {
+        "status": "evidence_missing",
+        "matched_candidate_ids": [],
+        "logical_candidate_count": 0,
+        "matched_evidence_projection_count": 1,
+        "selected_states": [
+          "state_0004"
+        ],
+        "candidate_input_sha256": "fbba0e38957fdafe81e3a9ac80261ba1900d4d185c926daf500dc372f09a6866"
+      },
+      "seeded": {
+        "status": "recovered_to_candidate",
+        "matched_candidate_ids": [
+          "cand_480063a211e7"
+        ],
+        "logical_candidate_count": 1,
+        "matched_evidence_projection_count": 2,
+        "selected_states": [
+          "state_0004"
+        ],
+        "candidate_input_sha256": "857899e06be7c9542c0ae12e5bcd0e9bc7042d41ec92463aefbd35266ff6eeba"
+      },
+      "dom_isolation": "PASS",
+      "ax_isolation": "PASS",
+      "contract_validation": "PASS"
+    },
+    "co-sem-135": {
+      "contract_sha256": "31e764b503654f5322f73917bff9163a265aa94cb2b377898f92da2214cd690f",
+      "candidate": {
+        "ids": [
+          "cand_f83abc00eb21"
+        ],
+        "identity_scope": "case-and-run-local",
+        "expected_cardinality": 1,
+        "raw_evidence_projection_cardinality": 2,
+        "logical_candidate_cardinality": 1,
+        "clean_recovery": "0/1",
+        "seeded_recovery": "1/1",
+        "clean_summary_sha256": "b68aae99c9cd8fe24ddab3cd49c186cc76d372fc57e728eaad6a10961510b883",
+        "seeded_summary_sha256": "6b3f93144d0d1dc1b2f3006c401dd6537631aafd69f0a0eaa6d396a2aca04c38"
+      },
+      "state": {
+        "clean": "state_0004",
+        "seeded": "state_0004",
+        "route": "/checkout/address",
+        "canonical_state": "CO-S021"
+      },
+      "authorized_dom_paths": [
+        "id:address-email-error>#text[0]"
+      ],
+      "clean": {
+        "status": "evidence_missing",
+        "matched_candidate_ids": [],
+        "logical_candidate_count": 0,
+        "matched_evidence_projection_count": 1,
+        "selected_states": [
+          "state_0004"
+        ],
+        "candidate_input_sha256": "b369238dd8961d808d4ce4d21e1a341a251fc8c75411bae98ab4fc6b43ad3707"
+      },
+      "seeded": {
+        "status": "recovered_to_candidate",
+        "matched_candidate_ids": [
+          "cand_f83abc00eb21"
+        ],
+        "logical_candidate_count": 1,
+        "matched_evidence_projection_count": 2,
+        "selected_states": [
+          "state_0004"
+        ],
+        "candidate_input_sha256": "6fa9ca7d1464bb23962c0ce1ac600db33913cf91ea4f51096a75c051bf267088"
+      },
+      "dom_isolation": "PASS",
+      "ax_isolation": "PASS",
+      "contract_validation": "PASS"
+    },
+    "co-sem-136": {
+      "contract_sha256": "9590fa2050bda78ae1ac8293bd1e943c59f199782a68f27b1cfc4b52fe2cfa05",
+      "candidate": {
+        "ids": [
+          "cand_fcb61f80c445"
+        ],
+        "identity_scope": "case-and-run-local",
+        "expected_cardinality": 1,
+        "raw_evidence_projection_cardinality": 2,
+        "logical_candidate_cardinality": 1,
+        "clean_recovery": "0/1",
+        "seeded_recovery": "1/1",
+        "clean_summary_sha256": "800fa9c47821af165b560a2890dd7e9d0796945b57d3af59ad2d082551f93aee",
+        "seeded_summary_sha256": "cac953c9bc9bd763310b1bd9df8cb4e46a07c65e507f6f166cfd7dbd34e79977"
+      },
+      "state": {
+        "clean": "state_0005",
+        "seeded": "state_0005",
+        "route": "/checkout/payment",
+        "canonical_state": "CO-S023"
+      },
+      "authorized_dom_paths": [
+        "id:payment-securityCode-error>#text[0]"
+      ],
+      "clean": {
+        "status": "evidence_missing",
+        "matched_candidate_ids": [],
+        "logical_candidate_count": 0,
+        "matched_evidence_projection_count": 1,
+        "selected_states": [
+          "state_0005"
+        ],
+        "candidate_input_sha256": "09f31f2fa939d5b70fea3fc88f9e784b7575add0eeefca974774d9df85598bbe"
+      },
+      "seeded": {
+        "status": "recovered_to_candidate",
+        "matched_candidate_ids": [
+          "cand_fcb61f80c445"
+        ],
+        "logical_candidate_count": 1,
+        "matched_evidence_projection_count": 2,
+        "selected_states": [
+          "state_0005"
+        ],
+        "candidate_input_sha256": "3a10000528cb2aba92ceb4d871272bfb09418585de8498f70dc76ae14dc4cb14"
+      },
+      "dom_isolation": "PASS",
+      "ax_isolation": "PASS",
+      "contract_validation": "PASS"
+    }
+  },
+  "boundaries": {
+    "browser_acquisition_performed": false,
+    "candidate_generation_performed": false,
+    "formal_approval_created": false,
+    "active_policy_modified": false
+  }
+}

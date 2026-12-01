@@ -1,0 +1,207 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "co-sem-086",
+  "application": "checkout-flow",
+  "profile": "checkout-co-sem-086",
+  "effects": [
+    {
+      "seed_id": "co-sem-086",
+      "subject_id": "checkout.payment.cardNumber",
+      "property": "label_text",
+      "value": {
+        "seeded_behavior": "On the Payment route, keep the Card number and Security code controls in place with unchanged ids, names, input modes, autocomplete values, validation, and focus order, but swap their visible label text so Card number is labelled Security code and Security code is labelled Card number.",
+        "expected_candidate": {
+          "candidate_type": "form-label-mismatch",
+          "selection_reason": "form_control_with_label_and_context_evidence",
+          "type": "form-label-mismatch",
+          "paired_targets": [
+            {
+              "selector_hint": "[data-testid=\"payment-card-number\"]",
+              "label": "Security code",
+              "autocomplete": "cc-number"
+            },
+            {
+              "selector_hint": "[data-testid=\"payment-security-code\"]",
+              "label": "Card number",
+              "autocomplete": "cc-csc"
+            }
+          ]
+        },
+        "expected_evidence": {
+          "bucket": "form_controls",
+          "selector_hint": "[data-testid=\"payment-card-number\"]",
+          "all_of": [
+            {
+              "selector_hint": "[data-testid=\"payment-card-number\"]",
+              "control": {
+                "id": "payment-cardNumber",
+                "name": "cardNumber"
+              },
+              "attributes": {
+                "autocomplete": "cc-number"
+              },
+              "attribute_contains": {
+                "label": "Security code"
+              },
+              "bucket": "form_controls",
+              "primary_evidence_key": "form_control"
+            },
+            {
+              "selector_hint": "[data-testid=\"payment-security-code\"]",
+              "control": {
+                "id": "payment-securityCode",
+                "name": "securityCode"
+              },
+              "attributes": {
+                "autocomplete": "cc-csc"
+              },
+              "attribute_contains": {
+                "label": "Card number"
+              },
+              "bucket": "form_controls",
+              "primary_evidence_key": "form_control"
+            }
+          ],
+          "context": {
+            "route": "/checkout/payment",
+            "document_title": "Payment | Brightlane Checkout",
+            "form_context": "Payment method form with Card details fieldset.",
+            "purpose_evidence": "Card number keeps name cardNumber and autocomplete cc-number; Security code keeps name securityCode and autocomplete cc-csc."
+          }
+        }
+      }
+    },
+    {
+      "seed_id": "co-sem-086",
+      "subject_id": "checkout.payment.securityCode",
+      "property": "label_text",
+      "value": {
+        "seeded_behavior": "On the Payment route, keep the Card number and Security code controls in place with unchanged ids, names, input modes, autocomplete values, validation, and focus order, but swap their visible label text so Card number is labelled Security code and Security code is labelled Card number.",
+        "expected_candidate": {
+          "candidate_type": "form-label-mismatch",
+          "selection_reason": "form_control_with_label_and_context_evidence",
+          "type": "form-label-mismatch",
+          "paired_targets": [
+            {
+              "selector_hint": "[data-testid=\"payment-card-number\"]",
+              "label": "Security code",
+              "autocomplete": "cc-number"
+            },
+            {
+              "selector_hint": "[data-testid=\"payment-security-code\"]",
+              "label": "Card number",
+              "autocomplete": "cc-csc"
+            }
+          ]
+        },
+        "expected_evidence": {
+          "bucket": "form_controls",
+          "selector_hint": "[data-testid=\"payment-card-number\"]",
+          "all_of": [
+            {
+              "selector_hint": "[data-testid=\"payment-card-number\"]",
+              "control": {
+                "id": "payment-cardNumber",
+                "name": "cardNumber"
+              },
+              "attributes": {
+                "autocomplete": "cc-number"
+              },
+              "attribute_contains": {
+                "label": "Security code"
+              },
+              "bucket": "form_controls",
+              "primary_evidence_key": "form_control"
+            },
+            {
+              "selector_hint": "[data-testid=\"payment-security-code\"]",
+              "control": {
+                "id": "payment-securityCode",
+                "name": "securityCode"
+              },
+              "attributes": {
+                "autocomplete": "cc-csc"
+              },
+              "attribute_contains": {
+                "label": "Card number"
+              },
+              "bucket": "form_controls",
+              "primary_evidence_key": "form_control"
+            }
+          ],
+          "context": {
+            "route": "/checkout/payment",
+            "document_title": "Payment | Brightlane Checkout",
+            "form_context": "Payment method form with Card details fieldset.",
+            "purpose_evidence": "Card number keeps name cardNumber and autocomplete cc-number; Security code keeps name securityCode and autocomplete cc-csc."
+          }
+        }
+      }
+    }
+  ],
+  "mutation_targets": [
+    "testid:payment-form>fieldset[0]>div[0]>div[1]>label[0]>span[0]>#text[0]",
+    "testid:payment-form>fieldset[0]>div[0]>div[3]>label[0]>span[0]>#text[0]"
+  ],
+  "states": [
+    {
+      "label": "payment",
+      "clean_state": "state_0003",
+      "seeded_state": "state_0003",
+      "expected_route": "/checkout/payment",
+      "expected_canonical_state": "CO-S004",
+      "dom_differences": [
+        {
+          "path": "testid:payment-form>fieldset[0]>div[0]>div[1]>label[0]>span[0]>#text[0]",
+          "kind": "text",
+          "field": "value",
+          "clean": "Card number",
+          "seeded": "Security code"
+        },
+        {
+          "path": "testid:payment-form>fieldset[0]>div[0]>div[3]>label[0]>span[0]>#text[0]",
+          "kind": "text",
+          "field": "value",
+          "clean": "Security code",
+          "seeded": "Card number"
+        }
+      ],
+      "ax_replacements": [
+        {
+          "clean": "      - text: Card number Required\n      - textbox \"Card number Required\"\n      - text: Expiry Required\n      - textbox \"Expiry Required\"\n      - text: Security code Required\n      - textbox \"Security code Required\"",
+          "seeded": "      - text: Security code Required\n      - textbox \"Security code Required\"\n      - text: Expiry Required\n      - textbox \"Expiry Required\"\n      - text: Card number Required\n      - textbox \"Card number Required\""
+        }
+      ]
+    }
+  ],
+  "transition": null,
+  "draft_review": {
+    "status": "review-pending",
+    "preparation_method": "coordinated-manual-contract-v1",
+    "derived_from": {
+      "authoritative_profile": "checkout-co-sem-086",
+      "clean_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch1-33-f81989d-v3\\runner-package\\cases\\co-sem-006\\evidence\\clean",
+      "seeded_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch3-seeded-27-709383be-v1\\physical-seeded-captures\\checkout-co-sem-086-seeded-v1",
+      "clean_source_state": "state_0003",
+      "seeded_source_state": "state_0003"
+    },
+    "seeded_artifact_consulted": true,
+    "clean_first_provenance_claimed": false,
+    "formal_approval_created": false,
+    "unsupported_effects": [],
+    "unresolved_expectations": [],
+    "manual_decisions": [
+      "The draft binds exact observed DOM and accessibility differences to the authoritative mutation metadata.",
+      "Seeded evidence was consulted during scaled preparation; no clean-first or formal-approval claim is made.",
+      "Both recovered candidate identities, cand_13c3c2136b52 and cand_fd2ab532e459, are required and bound by the checkpoint index.",
+      "Both exact label-text mutations and both label/control relationships are required; either mutation alone is insufficient.",
+      "Candidate cardinality remains two distinct case-and-run-local identities."
+    ],
+    "preparation_validation": {
+      "status": "PASS",
+      "source": "track-c-targeted-correction-verification-v1",
+      "dom_isolation": "PASS",
+      "ax_isolation": "PASS"
+    }
+  }
+}

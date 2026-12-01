@@ -331,7 +331,7 @@ def _score_seed(
             matched_evidence_state_ids=matched_evidence_state_ids,
           )
         )
-    matched_candidates = _dedupe_match_records(
+    matched_candidates = _dedupe_candidate_matches(
       item
       for group in matched_candidate_groups
       for item in group
@@ -1329,6 +1329,29 @@ def _dedupe_match_records(records: Any) -> list[dict[str, object]]:
     if not isinstance(record, dict):
       continue
     key = json.dumps(record, sort_keys=True, default=str)
+    if key in seen:
+      continue
+    seen.add(key)
+    deduped.append(record)
+  return deduped
+
+
+def _dedupe_candidate_matches(records: Any) -> list[dict[str, object]]:
+  deduped: list[dict[str, object]] = []
+  seen: set[tuple[str, str, str] | tuple[str, str]] = set()
+  for record in records:
+    if not isinstance(record, dict):
+      continue
+    identity = (
+      str(record.get("candidate_id") or ""),
+      str(record.get("candidate_type") or ""),
+      str(record.get("state_id") or ""),
+    )
+    key: tuple[str, str, str] | tuple[str, str]
+    if all(identity):
+      key = identity
+    else:
+      key = ("record", json.dumps(record, sort_keys=True, default=str))
     if key in seen:
       continue
     seen.add(key)

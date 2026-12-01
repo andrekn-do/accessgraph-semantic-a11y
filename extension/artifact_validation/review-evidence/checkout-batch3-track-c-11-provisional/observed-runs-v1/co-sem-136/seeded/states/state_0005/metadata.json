@@ -1,0 +1,124 @@
+{
+  "state_id": "state_0005",
+  "url": "http://127.0.0.1:54657/checkout/payment",
+  "depth": 5,
+  "parent_state": "state_0004",
+  "action_from_parent": {
+    "type": "focused_script_step",
+    "text": "Enter malformed Security code",
+    "primary_trigger": {
+      "type": "fill",
+      "selector": "[data-testid=\"payment-security-code\"]",
+      "data_testid": "payment-security-code",
+      "dom_path": "input#payment-securityCode",
+      "button_type": "text",
+      "input_type": "text",
+      "tag_name": "input"
+    }
+  },
+  "route": "/checkout/payment",
+  "title": "Payment | Brightlane Checkout",
+  "html_hash": "3158f1aad09490c622cf6a447a746922a894a44ba2eb533dc977ab658c3404f9",
+  "dom_identity_hash": "feb095e76f3150e4a8422af70f1611c59972ede1d3a0271d9631c93ddd51dec2",
+  "html": "dom.html",
+  "screenshot": "screenshot.png",
+  "screenshot_mode": "full_page",
+  "aria_snapshot": {
+    "status": "ok",
+    "path": "aria_snapshot.json"
+  },
+  "accessibility_context": "accessibility_context.json",
+  "screenshot_tiles": [],
+  "coordinate_space": {
+    "schema_version": "coordinate_space_v1",
+    "bounding_boxes": {
+      "units": "css_pixels",
+      "origin": "viewport",
+      "source": "Element.getBoundingClientRect",
+      "captured_with": "accessibility_context"
+    },
+    "screenshot": {
+      "units": "image_pixels",
+      "mode": "full_page",
+      "image": {
+        "status": "ok",
+        "width": 1280,
+        "height": 973,
+        "mode": "RGB"
+      }
+    },
+    "screenshot_capture": {
+      "viewport": {
+        "width": 1280,
+        "height": 720,
+        "client_width": 1280,
+        "client_height": 720
+      },
+      "device_pixel_ratio": 1,
+      "scroll_offset": {
+        "x": 0,
+        "y": 15
+      },
+      "document": {
+        "scroll_width": 1280,
+        "scroll_height": 973
+      },
+      "captured_at_utc": "2026-12-01T12:38:02.151145Z",
+      "status": "ok"
+    },
+    "evidence_capture": {
+      "viewport": {
+        "width": 1280,
+        "height": 720,
+        "client_width": 1280,
+        "client_height": 720
+      },
+      "device_pixel_ratio": 1,
+      "scroll_offset": {
+        "x": 0,
+        "y": 15
+      },
+      "document": {
+        "scroll_width": 1280,
+        "scroll_height": 973
+      },
+      "captured_at_utc": "2026-12-01T12:38:02.359410Z",
+      "status": "ok"
+    },
+    "capture_order": [
+      "dom_snapshot",
+      "screenshot_coordinate_metrics",
+      "primary_screenshot",
+      "tile_screenshots",
+      "aria_snapshot",
+      "accessibility_context",
+      "evidence_coordinate_metrics"
+    ],
+    "transform_note": "Bounding boxes use viewport-relative CSS pixels. Full-page screenshot coordinates require scroll-offset and image-scale handling; viewport screenshots require image-to-viewport scaling.",
+    "warnings": []
+  },
+  "focused_acquisition": {
+    "schema_version": "1",
+    "method": "focused_scripted",
+    "app_name": "checkout-flow",
+    "benchmark_name": "controlled-local-spas-checkout-flow",
+    "benchmark_state_id": "CO-S023",
+    "focused_state_name": "payment_security_code_format_error",
+    "action_path": [
+      "Products",
+      "Cart",
+      "Address",
+      "Payment",
+      "Submit payment with Security code empty",
+      "Enter malformed Security code"
+    ],
+    "active_test_id": "payment-security-code",
+    "key_validated_selectors": [
+      "[data-testid=\"payment-form\"]",
+      "[data-testid=\"payment-security-code\"]",
+      "#payment-securityCode-error",
+      "[data-testid=\"continue-to-review\"]"
+    ],
+    "source_script": "scripts\\benchmarks\\checkout\\runner.py"
+  }
+}

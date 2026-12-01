@@ -9,6 +9,7 @@ from __future__ import annotations
 import argparse
 import difflib
 import json
+import re
 import subprocess
 from collections import Counter
 from collections.abc import Mapping
@@ -36,6 +37,18 @@ CHECKOUT_VALIDATION_TARGETS = {
   "checkout.cart.emptyHeading": "route-cart",
   "checkout.payment.methodHeading": "route-payment",
 }
+
+
+_ID_DOM_PATH = re.compile(
+  r"id:[^>\s]+(?:>(?:[a-z][a-z0-9:-]*\[\d+\]|#text\[\d+\]))*"
+)
+
+
+def _is_supported_dom_path(value: str) -> bool:
+  return (
+    value.startswith(("document>", "testid:"))
+    or _ID_DOM_PATH.fullmatch(value) is not None
+  )
 
 
 class Status(str, Enum):
@@ -478,9 +491,9 @@ def _resolved_subject_targets(item: dict[str, Any]) -> tuple[tuple[str, ...], st
     target = item.get("validation_target_dom_path")
     if not isinstance(target, str) or not target.strip():
       return (), "validationTargetDomPath must be a nonempty string"
-    if target != target.strip() or not target.startswith(("document>", "testid:")):
+    if target != target.strip() or not _is_supported_dom_path(target):
       return (), (
-        "validationTargetDomPath must be a canonical document path or testid path")
+        "validationTargetDomPath must be a canonical document, testid, or id path")
     return (target,), None
   if item.get("has_validation_targets"):
     values = item.get("validation_targets")
@@ -537,7 +550,7 @@ def _resolve_authoritative_mutation(application: str, profile: str,
         not isinstance(validation_target_dom_path, str)
         or not validation_target_dom_path.strip()
         or validation_target_dom_path != validation_target_dom_path.strip()
-        or not validation_target_dom_path.startswith(("document>", "testid:"))
+        or not _is_supported_dom_path(validation_target_dom_path)
       ):
         raise ValueError(
           f"Checkout validation DOM-path override is invalid: {case_id}")

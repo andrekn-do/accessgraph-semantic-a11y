@@ -346,13 +346,29 @@ def test_invalid_plural_subject_metadata_is_a_provenance_failure(
     "has_validation_targets": False, "has_validation_target": False},
    ("testid:address-form>label[0]>#text[0]",), None),
   ({"subject_exists": True, "has_validation_target_dom_path": True,
+    "validation_target_dom_path": "id:address-email-error>#text[0]",
+    "has_validation_targets": False, "has_validation_target": False},
+   ("id:address-email-error>#text[0]",), None),
+  ({"subject_exists": True, "has_validation_target_dom_path": True,
     "validation_target_dom_path": "", "has_validation_targets": False,
     "has_validation_target": False},
    (), "nonempty string"),
   ({"subject_exists": True, "has_validation_target_dom_path": True,
     "validation_target_dom_path": " html[0]", "has_validation_targets": False,
     "has_validation_target": False},
-   (), "canonical document path"),
+   (), "canonical document"),
+  ({"subject_exists": True, "has_validation_target_dom_path": True,
+    "validation_target_dom_path": "id:", "has_validation_targets": False,
+    "has_validation_target": False},
+   (), "canonical document"),
+  ({"subject_exists": True, "has_validation_target_dom_path": True,
+    "validation_target_dom_path": "id:error >#text[0]",
+    "has_validation_targets": False, "has_validation_target": False},
+   (), "canonical document"),
+  ({"subject_exists": True, "has_validation_target_dom_path": True,
+    "validation_target_dom_path": "id:error>#text", "has_validation_targets": False,
+    "has_validation_target": False},
+   (), "canonical document"),
   ({"subject_exists": True, "has_validation_target_dom_path": True,
     "validation_target_dom_path": "document>html[0]",
     "has_validation_targets": False, "has_validation_target": True,
@@ -402,6 +418,112 @@ def test_natural_dom_path_scope_does_not_authorize_its_descendants() -> None:
   assert root_path in scopes[root_path]
   assert root_path not in scopes[paragraph_path]
   assert {item.path for item in differences} == {root_path, paragraph_path}
+
+
+def test_exact_id_text_target_passes_without_authorizing_parent_or_sibling(
+  tmp_path: Path, monkeypatch,
+) -> None:
+  target = "id:email-error>#text[0]"
+  clean_html = (
+    '<html><body><label>Email<input id="email"></label>'
+    '<p id="email-error">Email is required.</p><p id="other">Other</p></body></html>')
+  seeded_html = clean_html.replace("Email is required.", "ZIP code is required.")
+  clean = _write_run(tmp_path / "clean", [_state(
+    "source", clean_html, '- textbox "Email"\n- text: Email is required.')])
+  seeded = _write_run(tmp_path / "seeded", [_state(
+    "source", seeded_html, '- textbox "Email"\n- text: ZIP code is required.')])
+  base = _name_contract()
+  contract = replace(
+    base,
+    mutation_targets=(target,),
+    states=(replace(
+      base.states[0],
+      dom_differences=(DomDifference(
+        target, "text", "value", "Email is required.", "ZIP code is required."),),
+      ax_replacements=(AxReplacement(
+        "- text: Email is required.", "- text: ZIP code is required."),),
+    ),),
+  )
+  effect = contract.effects[0]
+  monkeypatch.setattr(
+    artifact_isolation, "_resolve_authoritative_mutation",
+    lambda application, profile, repository_root: AuthoritativeMutation(
+      contract.profile, (contract.case_id,), contract.effects, (target,),
+      (SubjectResolution(effect.seed_id, effect.subject_id, True, (target,)),),
+    ),
+  )
+
+  report = validate_case(clean, seeded, contract)
+
+  assert report["overall_status"] == Status.PASS.value
+  assert report["states_compared"][0]["dom"]["accounted_targets"] == [target]
+
+  for incorrect in (
+    "id:email-error",
+    "id:email-error>#text[1]",
+    "id:missing-error>#text[0]",
+    "id:other>#text[0]",
+  ):
+    monkeypatch.setattr(
+      artifact_isolation, "_resolve_authoritative_mutation",
+      lambda application, profile, repository_root, chosen=incorrect:
+        AuthoritativeMutation(
+          contract.profile, (contract.case_id,), contract.effects, (chosen,),
+          (SubjectResolution(
+            effect.seed_id, effect.subject_id, True, (chosen,)),),
+        ),
+    )
+    incorrect_contract = replace(contract, mutation_targets=(incorrect,))
+    incorrect_report = validate_case(clean, seeded, incorrect_contract)
+    assert incorrect_report["overall_status"] != Status.PASS.value
+
+  monkeypatch.setattr(
+    artifact_isolation, "_resolve_authoritative_mutation",
+    lambda application, profile, repository_root: AuthoritativeMutation(
+      contract.profile, (contract.case_id,), contract.effects, (target,),
+      (SubjectResolution(effect.seed_id, effect.subject_id, True, (target,)),),
+    ),
+  )
+  unrelated_seeded = seeded_html.replace("Other", "Changed")
+  unrelated = _write_run(tmp_path / "unrelated", [_state(
+    "source", unrelated_seeded,
+    '- textbox "Email"\n- text: ZIP code is required.\n- text: Changed')])
+  unrelated_report = validate_case(clean, unrelated, contract)
+  assert unrelated_report["overall_status"] == Status.FAIL.value
+
+
+def test_duplicate_id_anchor_is_ambiguous(tmp_path: Path, monkeypatch) -> None:
+  target = "id:email-error>#text[0]"
+  clean_html = '<html><body><p id="email-error">Clean</p></body></html>'
+  seeded_html = (
+    '<html><body><p id="email-error">Seeded</p>'
+    '<p id="email-error">Duplicate</p></body></html>')
+  clean = _write_run(tmp_path / "clean", [_state("source", clean_html, "- text: Clean")])
+  seeded = _write_run(tmp_path / "seeded", [_state("source", seeded_html, "- text: Seeded")])
+  base = _name_contract()
+  contract = replace(
+    base,
+    mutation_targets=(target,),
+    states=(replace(
+      base.states[0],
+      dom_differences=(DomDifference(target, "text", "value", "Clean", "Seeded"),),
+      ax_replacements=(AxReplacement("- text: Clean", "- text: Seeded"),),
+    ),),
+  )
+  effect = contract.effects[0]
+  monkeypatch.setattr(
+    artifact_isolation, "_resolve_authoritative_mutation",
+    lambda application, profile, repository_root: AuthoritativeMutation(
+      contract.profile, (contract.case_id,), contract.effects, (target,),
+      (SubjectResolution(effect.seed_id, effect.subject_id, True, (target,)),),
+    ),
+  )
+
+  report = validate_case(clean, seeded, contract)
+
+  assert report["overall_status"] == Status.INSUFFICIENT_EVIDENCE.value
+  assert any("ambiguous DOM identity" in error
+             for error in report["states_compared"][0]["dom"]["errors"])
 
 
 @pytest.mark.parametrize("mismatch", ["profile", "seed", "effect", "subject"])
