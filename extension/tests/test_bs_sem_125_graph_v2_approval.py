@@ -256,7 +256,8 @@ def test_v2_is_active_and_dual_selection_is_rejected() -> None:
   assert "booking-bs-sem-125-reviewed-proposal-manifest.json" not in (
     plan["active_manifests"])
   assert CURRENT_POLICY_APPLICATIONS == frozenset({
-    "booking-scheduler", "course-portal", "finance-portal", "task-manager",
+    "booking-scheduler", "checkout-flow", "course-portal", "finance-portal",
+    "task-manager",
   })
   dual_plan = {
     "schema_version": "artifact-current-policy-validation-plan-v1",

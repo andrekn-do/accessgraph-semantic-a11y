@@ -101,6 +101,8 @@ def load_expected_case_ids(
       "finance-portal": re.compile(r"^fp-sem-[0-9]{3}$"),
       "task-manager": re.compile(r"^tm-sem-[0-9]{3}$"),
     }
+    if applications is not None and "checkout" in applications:
+      patterns["checkout"] = re.compile(r"^co-sem-[0-9]{3}$")
     for row in rows:
       if row.get("status", "").strip() != "implemented":
         continue
@@ -110,10 +112,10 @@ def load_expected_case_ids(
       pattern = patterns.get(application)
       if pattern is None:
         raise ManifestIntegrityError(
-          f"implemented extension case {case_id!r} has unsupported app {application!r}")
+          f"implemented tracker case {case_id!r} has unsupported app {application!r}")
       if pattern.fullmatch(case_id) is None:
         raise ManifestIntegrityError(
-          f"implemented extension case {case_id!r} contradicts app {application!r}")
+          f"implemented tracker case {case_id!r} contradicts app {application!r}")
       values.append(case_id)
     return _unique_case_ids(values, f"implemented cohort from {path}")
 

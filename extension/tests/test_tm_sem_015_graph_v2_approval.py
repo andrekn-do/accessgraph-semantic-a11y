@@ -171,7 +171,8 @@ def test_v2_is_isolated_and_dual_version_selection_is_rejected() -> None:
   assert "task-manager-tm-sem-015-reviewed" not in (
     manifest["cases"][0]["contract"])
   assert CURRENT_POLICY_APPLICATIONS == frozenset({
-    "booking-scheduler", "course-portal", "finance-portal", "task-manager",
+    "booking-scheduler", "checkout-flow", "course-portal", "finance-portal",
+    "task-manager",
   })
   v2_plan = {
     "schema_version": "artifact-current-policy-validation-plan-v1",

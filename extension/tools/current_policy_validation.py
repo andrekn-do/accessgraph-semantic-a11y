@@ -31,9 +31,15 @@ from extension.tools.validate_artifact_contracts import (
 
 REPOSITORY_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_PLAN = ARTIFACT_VALIDATION_ROOT / "current-policy-validation-plan.json"
+DEFAULT_CHECKOUT_TRACKER = REPOSITORY_ROOT / "benchmarks" / "case-tracker.csv"
+CHECKOUT_POLICY_APPLICATION = "checkout-flow"
+CHECKOUT_TRACKER_APPLICATION = "checkout"
 CURRENT_POLICY_APPLICATIONS = frozenset({
-  "booking-scheduler", "course-portal", "finance-portal", "task-manager",
+  "booking-scheduler", CHECKOUT_POLICY_APPLICATION, "course-portal",
+  "finance-portal", "task-manager",
 })
+EXTENSION_TRACKER_APPLICATIONS = (
+  CURRENT_POLICY_APPLICATIONS - {CHECKOUT_POLICY_APPLICATION})
 
 
 def _read_json(path: Path) -> dict[str, Any]:
@@ -74,8 +80,26 @@ def _resolve_within(root: Path, value: object, label: str) -> Path:
   return path
 
 
+def load_current_policy_implemented_case_ids(
+  extension_tracker_path: Path = DEFAULT_TRACKER,
+  checkout_tracker_path: Path = DEFAULT_CHECKOUT_TRACKER,
+) -> frozenset[str]:
+  """Load implemented membership from the two authoritative policy trackers."""
+  extension_cases = load_expected_case_ids(
+    extension_tracker_path, applications=EXTENSION_TRACKER_APPLICATIONS)
+  checkout_cases = load_expected_case_ids(
+    checkout_tracker_path, applications=frozenset({CHECKOUT_TRACKER_APPLICATION}))
+  conflicts = sorted(extension_cases & checkout_cases)
+  if conflicts:
+    raise ManifestIntegrityError(
+      "current-policy trackers contain conflicting case ids: "
+      f"{conflicts}")
+  return extension_cases | checkout_cases
+
+
 def build_combined_manifest(
   plan: dict[str, Any], tracker_path: Path = DEFAULT_TRACKER,
+  checkout_tracker_path: Path = DEFAULT_CHECKOUT_TRACKER,
 ) -> dict[str, Any]:
   """Combine accepted cohort manifests and ensure every selected case is implemented."""
   if plan.get("schema_version") != "artifact-current-policy-validation-plan-v1":
@@ -115,8 +139,8 @@ def build_combined_manifest(
       seen_contracts.add(contract_path)
       entries.append(dict(item))
 
-  implemented = load_expected_case_ids(
-    tracker_path, applications=CURRENT_POLICY_APPLICATIONS)
+  implemented = load_current_policy_implemented_case_ids(
+    tracker_path, checkout_tracker_path)
   actual = frozenset(seen_cases)
   unimplemented = sorted(actual - implemented)
   if unimplemented:

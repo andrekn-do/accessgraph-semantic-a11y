@@ -505,8 +505,9 @@ def test_booking_confirmation_document_title_mutation_uses_explicit_title_target
   )]
 
 
-def test_task_manager_and_booking_extend_tracker_and_current_policy() -> None:
+def test_checkout_task_manager_and_booking_extend_tracker_and_current_policy() -> None:
   tracker = REPOSITORY_ROOT / "extension/benchmarks/case-tracker-extension.csv"
+  checkout_tracker = REPOSITORY_ROOT / "benchmarks/case-tracker.csv"
   plan = json.loads((
     PACKAGE / "current-policy-validation-plan.json"
   ).read_text(encoding="utf-8"))
@@ -521,19 +522,26 @@ def test_task_manager_and_booking_extend_tracker_and_current_policy() -> None:
     tracker, applications=frozenset({"task-manager"}))
   implemented_booking = batch.load_expected_case_ids(
     tracker, applications=frozenset({"booking-scheduler"}))
+  implemented_checkout = batch.load_expected_case_ids(
+    checkout_tracker, applications=frozenset({"checkout"}))
 
   assert len(batch.load_expected_case_ids(tracker)) == 179
   assert len(implemented_course_finance) == 129
   assert len(implemented_task_manager) == 17
   assert len(implemented_booking) == 33
+  assert len(implemented_checkout) == 108
   assert all(case_id.startswith("tm-sem-") for case_id in implemented_task_manager)
   assert all(case_id.startswith("bs-sem-") for case_id in implemented_booking)
+  assert all(case_id.startswith("co-sem-") for case_id in implemented_checkout)
   assert current_policy.CURRENT_POLICY_APPLICATIONS == frozenset({
-    "booking-scheduler", "course-portal", "finance-portal", "task-manager",
+    "booking-scheduler", "checkout-flow", "course-portal", "finance-portal",
+    "task-manager",
   })
   assert len(accepted) == 179
   assert accepted == (
     implemented_course_finance | implemented_task_manager | implemented_booking)
+  assert current_policy.load_current_policy_implemented_case_ids() == (
+    accepted | implemented_checkout)
 
 
 def test_direct_draft_accepts_relative_clean_run_and_uses_clean_dom(
