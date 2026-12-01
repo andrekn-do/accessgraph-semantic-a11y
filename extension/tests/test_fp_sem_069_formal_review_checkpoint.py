@@ -280,8 +280,8 @@ def test_current_policy_selects_reviewed_case_without_rewriting_historical_mappi
   accepted = [item["case_id"] for item in combined["cases"]]
 
   assert MANIFEST.name in plan["active_manifests"]
-  assert len(accepted) == 179
-  assert len(set(accepted)) == 179
+  assert len(accepted) == 206
+  assert len(set(accepted)) == 206
   assert "fp-sem-069" in accepted
   assert {
     "cp-sem-010",
@@ -290,15 +290,15 @@ def test_current_policy_selects_reviewed_case_without_rewriting_historical_mappi
     "fp-sem-039",
   }.issubset(accepted)
   assert {"fp-sem-024", "fp-sem-033", "fp-sem-065"}.issubset(accepted)
-  assert status["implemented_case_count"] == 179
+  assert status["implemented_case_count"] == 206
   assert status["status_counts"] == {
-    "PASS": 177,
+    "PASS": 204,
     "FAIL": 0,
     "INSUFFICIENT_EVIDENCE": 2,
     "UNCONTRACTED": 0,
   }
   assert status["status_count_basis"] == (
-    "post-activation-booking-33-179-case-validation")
+    "prospective-checkout-batch2-27-206-case-validation")
   assert status["fp_sem_069_activation"] == {
     "review_status": "active-validation-complete-with-documented-limitations",
     "case_id": "fp-sem-069",

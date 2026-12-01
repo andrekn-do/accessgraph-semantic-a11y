@@ -8,6 +8,7 @@ from pathlib import Path
 
 import pytest
 
+from extension.tools import current_policy_validation
 from extension.tools.artifact_isolation import Status, contract_from_dict, validate_case
 from extension.tools.transformed_references import tree_sha256
 
@@ -193,11 +194,16 @@ def test_label_paths_preserve_control_associations() -> None:
       assert f'id="{control_id}"' in dom
 
 
-def test_current_policy_and_results_exclude_track_c_cases() -> None:
+def test_current_policy_selects_track_c_without_rewriting_historical_results() -> None:
   status = _json(ROOT / "extension/artifact_validation/implemented-current-policy-status.json")
-  assert status["implemented_case_count"] == 179
+  plan = _json(ROOT / "extension/artifact_validation/current-policy-validation-plan.json")
+  active = {
+    item["case_id"] for item in current_policy_validation.build_combined_manifest(plan)["cases"]
+  }
+  assert set(CASES).issubset(active)
+  assert status["implemented_case_count"] == 206
   assert status["status_counts"] == {
-    "PASS": 177,
+    "PASS": 204,
     "FAIL": 0,
     "INSUFFICIENT_EVIDENCE": 2,
     "UNCONTRACTED": 0,

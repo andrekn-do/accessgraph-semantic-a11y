@@ -537,9 +537,12 @@ def test_checkout_task_manager_and_booking_extend_tracker_and_current_policy() -
     "booking-scheduler", "checkout-flow", "course-portal", "finance-portal",
     "task-manager",
   })
-  assert len(accepted) == 179
+  active_checkout = accepted & implemented_checkout
+  assert len(accepted) == 206
+  assert len(active_checkout) == 27
   assert accepted == (
-    implemented_course_finance | implemented_task_manager | implemented_booking)
+    implemented_course_finance | implemented_task_manager | implemented_booking
+    | active_checkout)
   assert current_policy.load_current_policy_implemented_case_ids() == (
     accepted | implemented_checkout)
 
@@ -1222,9 +1225,9 @@ def test_batch_c_group_5_package_tracks_all_final_finance_cases() -> None:
   assert all(item["status"] == "INSUFFICIENT_EVIDENCE"
              for item in review["exceptions"])
   assert remaining["summary"]["case_count"] == 0
-  assert remaining["summary"]["reviewed_contract_count"] == 173
-  assert remaining["summary"]["completed_contract_count"] == 173
-  assert remaining["summary"]["authored_contract_count"] == 179
+  assert remaining["summary"]["reviewed_contract_count"] == 200
+  assert remaining["summary"]["completed_contract_count"] == 200
+  assert remaining["summary"]["authored_contract_count"] == 206
   assert remaining["summary"]["review_pending_contract_count"] == 6
   assert remaining["cases"] == []
 
@@ -1244,14 +1247,14 @@ def test_reviewed_current_policy_status_is_explicit() -> None:
   status = json.loads((
     PACKAGE / "reviewed-current-policy-status.json"
   ).read_text(encoding="utf-8"))
-  assert status["reviewed_contract_count"] == 173
+  assert status["reviewed_contract_count"] == 200
   assert status["status_counts"] == {
-    "PASS": 172,
+    "PASS": 199,
     "FAIL": 0,
     "INSUFFICIENT_EVIDENCE": 1,
     "NOT_APPLICABLE": 0,
   }
-  assert status["state_local"] == {"contract_count": 149, "PASS": 149}
+  assert status["state_local"] == {"contract_count": 176, "PASS": 176}
   assert set(status["graph_dependent"]["reference_backfill_required"]) == {
     "fp-sem-029",
   }
@@ -1262,18 +1265,18 @@ def test_reviewed_current_policy_status_is_explicit() -> None:
   assert status["historical_review_records_preserved"] is True
 
 
-def test_implemented_current_policy_status_reconciles_all_179_cases() -> None:
+def test_implemented_current_policy_status_reconciles_all_206_cases() -> None:
   status = json.loads((
     PACKAGE / "implemented-current-policy-status.json"
   ).read_text(encoding="utf-8"))
-  assert status["implemented_case_count"] == 179
+  assert status["implemented_case_count"] == 206
   assert status["coverage"] == {
-    "reviewed_contracts": 173,
+    "reviewed_contracts": 200,
     "review_pending_contracts": 6,
     "uncontracted_cases": 0,
   }
   assert status["status_counts"] == {
-    "PASS": 177,
+    "PASS": 204,
     "FAIL": 0,
     "INSUFFICIENT_EVIDENCE": 2,
     "UNCONTRACTED": 0,
@@ -1296,8 +1299,8 @@ def test_current_policy_plan_selects_one_active_contract_for_every_case() -> Non
   cases = manifest["cases"]
   by_id = {item["case_id"]: item for item in cases}
 
-  assert len(cases) == 179
-  assert len(by_id) == 179
+  assert len(cases) == 206
+  assert len(by_id) == 206
   assert by_id["cp-sem-014"]["contract"] == (
     "contracts/transformed-reference-reviewed/cp-sem-014.json")
   assert by_id["fp-sem-044"]["contract"] == (
@@ -1720,7 +1723,7 @@ def _cli_summary(
   }
 
 
-@pytest.mark.parametrize("case_count", [122, 125, 129, 146, 179])
+@pytest.mark.parametrize("case_count", [122, 125, 129, 146, 179, 206])
 def test_current_policy_cli_accepts_complete_valid_cohorts(
   tmp_path: Path, monkeypatch: pytest.MonkeyPatch, case_count: int,
 ) -> None:

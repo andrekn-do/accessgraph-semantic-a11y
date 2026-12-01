@@ -43,9 +43,9 @@ PACKAGE_IDENTITIES = {
 }
 ACTIVE_IDENTITIES = {
   "current-policy-validation-plan.json": (
-    "f707d9625321975dd657eb7c5aa9bbc4d71968c07cfb88c16aafe9f99b803865"),
+    "0d7784a602990f6983e37e4f43aa108348eac3d811e9f1e0143eac00ae6b3228"),
   "implemented-current-policy-status.json": (
-    "feaa96c90f57868688581a5e7edbe1af774ff8840a47ad8267fcdbcbff567f36"),
+    "b63867aed403773e162e62677ced84105c70e6ed62fa34e04cee48ca62b37433"),
   "graph-validation-requirements.json": (
     "5b463965f4ae81ce2a152ee682839e83b312fc9e80336b0e56f2342a7ef259a1"),
 }
@@ -493,7 +493,7 @@ def test_active_policy_selects_authoritatively_reviewed_task_manager_cases() -> 
     case["case_id"]
     for case in current_policy_validation.build_combined_manifest(plan)["cases"]
   ]
-  assert len(accepted) == len(set(accepted)) == 179
+  assert len(accepted) == len(set(accepted)) == 206
   assert set(EXPECTED_CASES).issubset(accepted)
   selected = {
     f"task-manager-{case_id}-reviewed-proposal-manifest.json"
@@ -502,15 +502,15 @@ def test_active_policy_selects_authoritatively_reviewed_task_manager_cases() -> 
   assert selected.issubset(plan["active_manifests"])
   assert "task-manager-tm-sem-015-reviewed-proposal-manifest.json" not in (
     plan["active_manifests"])
-  assert status["implemented_case_count"] == 179
+  assert status["implemented_case_count"] == 206
   assert status["status_counts"] == {
-    "PASS": 177,
+    "PASS": 204,
     "FAIL": 0,
     "INSUFFICIENT_EVIDENCE": 2,
     "UNCONTRACTED": 0,
   }
   assert status["status_count_basis"] == (
-    "post-activation-booking-33-179-case-validation")
+    "prospective-checkout-batch2-27-206-case-validation")
   expected_reviews = {
     case_id: (
       "tm-sem-015-graph-v2-artifact-contract-review.json"
@@ -608,7 +608,8 @@ def test_post_activation_result_binds_complete_committed_run() -> None:
     for item in current_policy_validation.build_combined_manifest(plan)["cases"]
   }
   assert set(outcomes) == {
-    case_id for case_id in selected if not case_id.startswith("bs-sem-")
+    case_id for case_id in selected
+    if not case_id.startswith(("bs-sem-", "co-sem-"))
   }
   assert Counter(outcomes.values()) == Counter({
     "PASS": 144,

@@ -10,16 +10,17 @@ recipes, inventory, and digest-pinned permanent reference archives belong here.
 
 ## Current release status
 
-All 179 active Course, Finance, Task Manager, and Booking Scheduler cases have
-one contract selected through the 67 manifests in
-`current-policy-validation-plan.json`. Completed post-activation validation of
-the committed feature-branch configuration produced 177 PASS, zero FAIL, and
-two `INSUFFICIENT_EVIDENCE` outcomes: `fp-sem-029` and `fp-sem-063`. All 33
-newly selected Booking Scheduler cases passed. The CLI executed 178 cases and
-emitted 179 reports because `fp-sem-029` retains its source-controlled
-preclassification under established policy semantics. The result is bound by
-`booking-33-artifact-policy-activation-results.json`; historical 146-case,
-129-case, 125-case, and 122-case results remain unchanged.
+All 206 active Course, Finance, Task Manager, Booking Scheduler, and Checkout
+cases have one contract selected through the 94 manifests in
+`current-policy-validation-plan.json`. Verified prospective validation of this
+configuration produced 204 PASS, zero FAIL, and two `INSUFFICIENT_EVIDENCE`
+outcomes: `fp-sem-029` and `fp-sem-063`. All 27 newly selected Checkout Batch 2
+cases passed. The CLI executed 205 cases and emitted 206 reports because
+`fp-sem-029` retains its source-controlled preclassification under established
+policy semantics. This is a prospective result, not post-activation validation.
+The latest completed post-activation result remains the 179-case validation
+bound by `booking-33-artifact-policy-activation-results.json`; historical
+146-case, 129-case, 125-case, and 122-case results remain unchanged.
 Artifact isolation is separate from deterministic candidate recovery and
 semantic judgment; none of these results claims LLM-confirmed
 semantic-violation detection.
@@ -167,7 +168,7 @@ destination isolation. Two PTI contracts (`cp-sem-066` and `cp-sem-067`) remain
 in `contracts/batch-c-group-4-review-pending` with `INSUFFICIENT_EVIDENCE`
 because their effect-specific success states cannot be reproduced through a
 clean workflow. `batch-c-group-4-review.json` records the partial promotion and
-the original `PASS_WITH_EXCEPTIONS` verdict. The complete 179-case current
+the original `PASS_WITH_EXCEPTIONS` verdict. The complete 206-case current
 policy reconciliation is in `implemented-current-policy-status.json`.
 
 Batch C Group 5 retains its authoritative five-case inventory and historical
@@ -178,9 +179,9 @@ isolation. Four contracts remain physically in
 `contracts/batch-c-group-5-review-pending`; `fp-sem-061` now passes using its
 separately human-approved initialized clean reference, while `fp-sem-063`
 remains insufficient. `batch-c-group-5-review.json` preserves the historical
-partial-promotion result. All 179 active cases remain contracted: 173 in
+partial-promotion result. All 206 active cases remain contracted: 200 in
 reviewed directories and six in review-pending directories retained for
-provenance. Verified prospective validation produces 177 PASS, zero FAIL, and
+provenance. Verified prospective validation produces 204 PASS, zero FAIL, and
 two insufficient results. Four graph contracts use transformed-reference
 evidence; `cp-sem-066` and `fp-sem-061` use initialized-reference evidence,
 and `tm-sem-015` and `bs-sem-125` use their approved paired-transition graph-v2
@@ -188,16 +189,16 @@ contracts.
 
 ## Complete current-policy validation
 
-`current-policy-validation-plan.json` declares the 67 active cohort manifests
+`current-policy-validation-plan.json` declares the 94 active cohort manifests
 and the digest-pinned natural reference catalog. The command below derives the
-exact 179-case cohort from those manifests, verifies every selected case is
+exact 206-case cohort from those manifests, verifies every selected case is
 implemented in the authoritative tracker, rejects duplicate or historical
 active contracts, copies every required reference into a fresh bundle, merges
 its reviewed recipes, and executes the frozen validator once:
 
 ```powershell
 $Repository = 'D:\Thesis\accessgraph-semantic-a11y'
-$Output = 'D:\ag-policy\current-policy-179-20261129-01'
+$Output = 'D:\ag-policy\current-policy-206-20261201-01'
 Set-Location -LiteralPath $Repository
 $env:PYTHONPATH = $Repository
 python -m extension.tools.current_policy_validation `
@@ -211,13 +212,13 @@ The output directory must not already exist. It contains the generated exact
 manifest, copied references, merged recipes, one report per case, and
 `results.json`. The CLI derives the expected cohort from the selected plan and
 returns success only when every selected case has exactly one recognized result
-and no case fails. The completed 179-case post-activation run is retained
-outside the repository in
-`accessgraph-booking-33-179-postactivation-9bbcf5e0-v1` and bound by
-`booking-33-artifact-policy-activation-results.json`. It reports 178 executed
-cases plus the authorized `fp-sem-029` preclassification. Re-running the command
-creates a separate validation result and does not rewrite that record or the
-historical 146-case, 129-case, 125-case, and 122-case records.
+and no case fails. The verified prospective 206-case result is retained outside
+the repository in
+`accessgraph-checkout-batch2-27-206-prospective-b3de23f7-v1`; it is not a
+post-activation result. The latest completed post-activation run remains the
+179-case result bound by `booking-33-artifact-policy-activation-results.json`.
+Re-running the command creates a separate validation result and does not rewrite
+that record or the historical 146-case, 129-case, 125-case, and 122-case records.
 Every implemented case must produce an explicit
 `PASS`, `FAIL`, or `INSUFFICIENT_EVIDENCE` result. The active selection uses the
 independently reviewed metadata-only
@@ -395,7 +396,7 @@ active `pilot-manifest-v2.json`, `batch-c-group-4-manifest-v2.json`, and
 remain unchanged and available for rollback.
 
 These trees support the active v2 policy selection without altering reference
-identity for the accepted 179-case cohort. Their selection is not itself a
+identity for the accepted 206-case cohort. Their selection is not itself a
 post-activation result. The mapping records the capture-package limitations, including the
 unarchived inline capture driver, reconstructed pytest command, junctioned
 dependencies, incomplete historical environment, and the dirty historical

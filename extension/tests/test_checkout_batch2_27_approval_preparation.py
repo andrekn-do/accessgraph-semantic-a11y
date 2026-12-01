@@ -118,15 +118,15 @@ def test_all_27_proposals_remain_pending_without_decisions() -> None:
     assert proposal["formal_contract_review"]["decision"] is None
 
 
-def test_batch2_approvals_do_not_activate_cases() -> None:
+def test_batch2_approvals_are_selected_without_rewriting_review_history() -> None:
   index = _json(INDEX)
   plan = _json(PACKAGE / "current-policy-validation-plan.json")
   status = _json(PACKAGE / "implemented-current-policy-status.json")
-  assert status["implemented_case_count"] == 179
+  assert status["implemented_case_count"] == 206
   assert status["status_counts"] == {
-    "PASS": 177, "FAIL": 0, "INSUFFICIENT_EVIDENCE": 2, "UNCONTRACTED": 0}
+    "PASS": 204, "FAIL": 0, "INSUFFICIENT_EVIDENCE": 2, "UNCONTRACTED": 0}
   for case_id in index["case_ids"]:
-    assert f"checkout-{case_id}-reviewed-proposal-manifest.json" not in plan["active_manifests"]
+    assert f"checkout-{case_id}-reviewed-proposal-manifest.json" in plan["active_manifests"]
     assert (PACKAGE / f"checkout-{case_id}-review.json").is_file()
 
 

@@ -63,12 +63,7 @@ def _row(case_id: str, *, app: str = "checkout",
 
 
 def _prospective_plan() -> dict:
-  plan = deepcopy(_read_json(ACTIVE_PLAN))
-  checkpoint = _read_json(CHECKPOINT)
-  plan["active_manifests"].extend(
-    Path(checkpoint["cases"][case_id]["manifest"]["path"]).name
-    for case_id in checkpoint["case_ids"])
-  return plan
+  return deepcopy(_read_json(ACTIVE_PLAN))
 
 
 def test_checkout_tracker_membership_is_narrow_and_normalized() -> None:
@@ -85,17 +80,17 @@ def test_checkout_tracker_membership_is_narrow_and_normalized() -> None:
   assert all(case_id.startswith("co-sem-") for case_id in checkout)
 
 
-def test_current_and_prospective_policy_membership_preflight() -> None:
+def test_active_policy_matches_validated_206_case_membership() -> None:
   active = current_policy.build_combined_manifest(_read_json(ACTIVE_PLAN))
   prospective = current_policy.build_combined_manifest(_prospective_plan())
   active_ids = {item["case_id"] for item in active["cases"]}
   prospective_ids = {item["case_id"] for item in prospective["cases"]}
 
-  assert len(active_ids) == 179
-  assert not any(case_id.startswith("co-sem-") for case_id in active_ids)
+  assert len(active_ids) == 206
+  assert {case_id for case_id in active_ids if case_id.startswith("co-sem-")} == (
+    TARGET_CASES)
   assert len(prospective_ids) == 206
-  assert prospective_ids - active_ids == TARGET_CASES
-  assert active_ids <= prospective_ids
+  assert prospective_ids == active_ids
 
 
 @pytest.mark.parametrize("status", ["planned", "blocked", "rejected"])
@@ -165,11 +160,12 @@ def test_unrelated_root_tracker_records_are_not_extension_members(
   assert observed == frozenset({"co-sem-014"})
 
 
-def test_implemented_checkout_membership_does_not_activate_cases() -> None:
+def test_only_selected_checkout_membership_is_active() -> None:
   implemented = current_policy.load_current_policy_implemented_case_ids()
   active = current_policy.build_combined_manifest(_read_json(ACTIVE_PLAN))
   active_ids = {item["case_id"] for item in active["cases"]}
 
   assert "co-sem-020" in implemented
   assert "co-sem-020" not in active_ids
-  assert not any(case_id.startswith("co-sem-") for case_id in active_ids)
+  assert {case_id for case_id in active_ids if case_id.startswith("co-sem-")} == (
+    TARGET_CASES)

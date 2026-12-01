@@ -241,7 +241,7 @@ def test_track_b_manual_primary_peer_contract_and_negative_probes(case_id: str) 
   assert item["missing_peer_probe"] == item["wrong_peer_probe"] == "FAIL"
 
 
-def test_all_27_cases_are_partitioned_once_and_remain_inactive() -> None:
+def test_all_27_cases_are_partitioned_once_and_selected() -> None:
   combined = A_CASES + MANUAL_CASES + MAPPING_CASES
   assert len(combined) == len(set(combined)) == 27
   plan = _json(PACKAGE / "current-policy-validation-plan.json")
@@ -249,11 +249,11 @@ def test_all_27_cases_are_partitioned_once_and_remain_inactive() -> None:
   active = {
     item["case_id"] for item in current_policy_validation.build_combined_manifest(plan)["cases"]
   }
-  assert len(active) == 179
-  assert not set(combined) & active
-  assert status["implemented_case_count"] == 179
+  assert len(active) == 206
+  assert set(combined).issubset(active)
+  assert status["implemented_case_count"] == 206
   assert status["status_counts"] == {
-    "PASS": 177, "FAIL": 0, "INSUFFICIENT_EVIDENCE": 2, "UNCONTRACTED": 0,
+    "PASS": 204, "FAIL": 0, "INSUFFICIENT_EVIDENCE": 2, "UNCONTRACTED": 0,
   }
   for case_id in combined:
     assert (PACKAGE / f"checkout-{case_id}-review.json").is_file()
