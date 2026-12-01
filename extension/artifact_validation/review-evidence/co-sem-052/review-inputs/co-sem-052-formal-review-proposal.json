@@ -1,0 +1,253 @@
+{
+  "schema_version": "artifact-contract-review-proposal-v1",
+  "target_review_schema": "artifact-contract-review-v1",
+  "record_status": "pending-formal-decision",
+  "affirmative_formal_review_decision_recorded": false,
+  "active_policy_acceptance_performed": false,
+  "case_id": "co-sem-052",
+  "taxonomy": "landmark-purpose-mismatch",
+  "application": "checkout-flow",
+  "cohort": "checkout-co-sem-052-reviewed",
+  "proposed_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+  "repository": {
+    "branch": "feature/checkout-batch4-graph",
+    "commit": "c7158078c5c1411c5173e0f40f4c513baee20e64",
+    "tree": "fcc246081f7b2908aacae33f31b69e29a3f32c14",
+    "local_main": "0ff5eccb5f0561512d9fa616cfa4438dd59f1124"
+  },
+  "source_checkpoint": {
+    "index_path": "extension/artifact_validation/review-evidence/checkout-batch4-group1-provisional/checkpoint-index.json",
+    "index_sha256": "ef440a7ececb0499b0d793fe56141aef3c8e4329ea1877f65c6414a672f40c68",
+    "commit": "c7158078c5c1411c5173e0f40f4c513baee20e64",
+    "tree": "fcc246081f7b2908aacae33f31b69e29a3f32c14"
+  },
+  "capture_baseline": {
+    "commit": "0ff5eccb5f0561512d9fa616cfa4438dd59f1124",
+    "tree": "920ef47eaf969086efdf5ac1ee1f67389206baa4"
+  },
+  "frozen_application_source": {
+    "root": "benchmarks/local-spas/checkout-flow",
+    "git_tree": "cd3a2dcc9c15912a3bb6c654f83a1cfa0376f4ad",
+    "sha256": "0840940e56679baa5379126f4b997e7e57c41da6bb64a7a16a74b92f3def29be",
+    "lockfile_sha256": "d8b9e7a5ee06bf0697540cb441e955bdc48c1ffb5679e8cddc2aec2315d54d67"
+  },
+  "contract": {
+    "review_pending_path": "extension/artifact_validation/contracts/checkout-scaled-batch-review-pending/co-sem-052.json",
+    "proposed_reviewed_path": "extension/artifact_validation/contracts/checkout-co-sem-052-reviewed/co-sem-052.json",
+    "sha256": "d25ce26d7e1a6bab840321fe65422755c701d6141387b1e2e1ce129bac1f789a",
+    "byte_identical_copy_required": true,
+    "current_status": "review-pending",
+    "proposed_copy_active": false
+  },
+  "proposed_inactive_inputs": {
+    "manifest": "extension/artifact_validation/checkout-co-sem-052-reviewed-proposal-manifest.json",
+    "cohort": "extension/artifact_validation/cohorts/checkout-co-sem-052-reviewed-proposal.json",
+    "observed_evidence_mapping": "extension/artifact_validation/co-sem-052-observed-runs-v1.json"
+  },
+  "evidence_packages": {
+    "acquisition": {
+      "path": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-group1-products-0ff5eccb-v1",
+      "package_manifest_sha256": "998c941b19857eaec66373c5bdc4a4f0466ff551f62fd19a537e49631ec4440d",
+      "package_tree_sha256": "472ebd0a88095c4546f35c39e2f56b3c3b32534287a6471930f59062b9b170a1",
+      "payload_manifest_sha256": "258bb3940a7a2e609be6909aab520978a2cdcd8114b8e2ec20f37a15b934ab8c",
+      "payload_tree_sha256": "2c9f1ccf10fea52ee371af67682a2304b569bd247dc7b16b25071709b4a7677f"
+    },
+    "offline_validation": {
+      "path": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-group1-offline-0ff5eccb-v1",
+      "package_manifest_sha256": "f16cd6ae39e97ae820b284e426d405f10f7df34b86d3ee6303c0144c6b871853",
+      "package_tree_sha256": "21150a2aea6c0d81bf43cfab862f297d06e5780304e7b84ac0688e58c8487fcb",
+      "payload_manifest_sha256": "23e620ceec523afc5918c04aab3aa16fa1e45a0fbfd68e46bca21d149eef836a",
+      "payload_tree_sha256": "2a50092b09dd4917623d8a7df789a479da3756b8f665b2cd11e56b47cb82b632"
+    }
+  },
+  "observed_runs": {
+    "clean": {
+      "profile": "checkout-clean-v1",
+      "source_path": "extension/artifact_validation/review-evidence/checkout-batch4-group1-provisional/observed-runs-v1/co-sem-052/clean",
+      "runtime_path": "versioned-observed-runs/checkout-batch4-group1-approval-v1/co-sem-052/clean",
+      "retained_file_count": 8,
+      "retained_size_bytes": 368072,
+      "retained_tree_sha256": "2ca7c0317d8295a71a02f99761fb813527fd3016c2608eb2dea5826f25940423",
+      "external_source": {
+        "kind": "verified-shared-products-clean-state",
+        "package_path": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-group1-products-0ff5eccb-v1",
+        "package_manifest_sha256": "998c941b19857eaec66373c5bdc4a4f0466ff551f62fd19a537e49631ec4440d",
+        "package_tree_sha256": "472ebd0a88095c4546f35c39e2f56b3c3b32534287a6471930f59062b9b170a1",
+        "run_path": "payload/clean/products",
+        "physical_run_tree_sha256": "4a3ca077850c8568c389da251163b91d2d6ce8d327e523b0886de35f83d4c86d",
+        "profile": "checkout-clean-v1",
+        "state_id": "state_0000",
+        "scenario": "CO-S001",
+        "route": "/products",
+        "shared_physical_acquisition": true,
+        "bounded_copy_path": "observed-runs-v1/co-sem-052/clean"
+      }
+    },
+    "seeded": {
+      "profile": "checkout-co-sem-052",
+      "source_path": "extension/artifact_validation/review-evidence/checkout-batch4-group1-provisional/observed-runs-v1/co-sem-052/seeded",
+      "runtime_path": "versioned-observed-runs/checkout-batch4-group1-approval-v1/co-sem-052/seeded",
+      "retained_file_count": 8,
+      "retained_size_bytes": 368231,
+      "retained_tree_sha256": "aebb89302dc792b4063ff05063527b8dec5a5c32c333332e5ca28f8c622ea125",
+      "external_source": {
+        "kind": "verified-case-seeded-products-state",
+        "package_path": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-group1-products-0ff5eccb-v1",
+        "package_manifest_sha256": "998c941b19857eaec66373c5bdc4a4f0466ff551f62fd19a537e49631ec4440d",
+        "package_tree_sha256": "472ebd0a88095c4546f35c39e2f56b3c3b32534287a6471930f59062b9b170a1",
+        "run_path": "payload/seeded/co-sem-052",
+        "physical_run_tree_sha256": "7553bdfc2b251893692fda8f63c4abc2f59116a8714e520cb71d32003d7486fa",
+        "profile": "checkout-co-sem-052",
+        "state_id": "state_0000",
+        "scenario": "CO-S001",
+        "route": "/products",
+        "bounded_copy_path": "observed-runs-v1/co-sem-052/seeded"
+      }
+    }
+  },
+  "scenario": {
+    "routes": [
+      "/products"
+    ],
+    "canonical_states": [
+      "CO-S001"
+    ],
+    "contract_state_labels": [
+      "products-source-mutation"
+    ],
+    "clean_profile": "checkout-clean-v1",
+    "seeded_profile": "checkout-co-sem-052",
+    "mutation_targets": [
+      "checkout-benchmark-app"
+    ],
+    "effects": [
+      {
+        "property": "accessible_name",
+        "seed_id": "co-sem-052",
+        "subject_id": "checkout.navigation.routes",
+        "value": {
+          "expected_candidate": {
+            "accessible_name": "Order totals",
+            "aria_label": "Order totals",
+            "candidate_type": "landmark-purpose-mismatch",
+            "selection_reason": "visible_landmark_with_role_and_context_evidence",
+            "selector_hint": "nav:nth-of-type(1)",
+            "tag": "nav",
+            "type": "landmark-purpose-mismatch"
+          },
+          "expected_evidence": {
+            "attributes": {
+              "accessible_name": "Order totals",
+              "aria_label": "Order totals",
+              "tag": "nav",
+              "text": "Products Cart"
+            },
+            "bucket": "landmarks",
+            "context": {
+              "actual_purpose": "Checkout route navigation",
+              "contained_links": "Products link href /products with aria-current page; Cart link href /cart.",
+              "document_title": "Products | Brightlane Checkout",
+              "implicit_role": "navigation",
+              "non_order_totals_evidence": "The landmark contains route-navigation links only, with no subtotal, total, cart-summary, or checkout-action content.",
+              "route": "/products"
+            },
+            "primary_evidence_key": "landmark",
+            "selector_hint": "nav:nth-of-type(1)"
+          },
+          "seeded_behavior": "On the Products route, keep AppNav as a native nav landmark containing Products and Cart route links with unchanged hrefs and current-route behavior, but change its aria-label and computed accessible name to Order totals."
+        }
+      }
+    ],
+    "authorized_dom_paths": [
+      "testid:checkout-benchmark-app>header[0]>nav[0]@aria-label"
+    ],
+    "graph_context_needed": "not_required",
+    "graph_transition": null
+  },
+  "technical_evidence_review": {
+    "status": "completed",
+    "verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+    "decision_recommendation": "APPROVABLE_WITH_DOCUMENTED_LIMITATIONS",
+    "critical_findings": 0,
+    "major_findings": 0,
+    "minor_findings": 0,
+    "checks_reused": {
+      "contract_validation": "PASS",
+      "dom_isolation": "PASS",
+      "ax_isolation": "PASS",
+      "state_resolution": "PASS"
+    },
+    "does_not_constitute_formal_contract_approval": true,
+    "case_specific_rationale": "The route-navigation landmark retains its contained Products and Cart links while its accessible name changes from Primary to Order totals, which misidentifies the landmark purpose; the links are contextual references, not additional violation candidates."
+  },
+  "formal_semantic_assessment": {
+    "status": "completed-read-only",
+    "decision_recommendation": "APPROVABLE_WITH_DOCUMENTED_LIMITATIONS",
+    "provenance": {
+      "kind": "prior-codex-read-only-report-in-task-context",
+      "standalone_committed_artifact": null,
+      "standalone_digest": null
+    },
+    "authoritative_approval_created": false,
+    "human_expert_confirmation_claimed": false,
+    "case_specific_rationale": "The route-navigation landmark retains its contained Products and Cart links while its accessible name changes from Primary to Order totals, which misidentifies the landmark purpose; the links are contextual references, not additional violation candidates."
+  },
+  "evidence_results": {
+    "retained_candidate_id": "cand_d121cd0c8aea",
+    "retained_candidate_ids": [
+      "cand_d121cd0c8aea"
+    ],
+    "semantic_element_id": "e_c8c07f72",
+    "candidate_type": "landmark-purpose-mismatch",
+    "candidate_identity_scope": "case-and-run-local",
+    "candidate_cardinality": 1,
+    "raw_evidence_projection_cardinality": 1,
+    "clean_recovery": "0/1",
+    "seeded_recovery": "1/1",
+    "clean_summary_sha256": "586a9cf005f80c0fa9d9207bba9a5415b7e4c4d323caefa27f57e5a311c8178a",
+    "seeded_summary_sha256": "0baeb3f89574449524e2669d4fd7e3210060117dc5ed767acdd99ff751e6be33",
+    "contract_validation": "PASS",
+    "mutation_isolation": "PASS",
+    "target_state_binding": "PASS",
+    "dom_isolation": "PASS",
+    "ax_isolation": "PASS",
+    "clean_state": "state_0000",
+    "seeded_state": "state_0000",
+    "route": "/products",
+    "canonical_state": "CO-S001",
+    "authorized_dom_paths": [
+      "testid:checkout-benchmark-app>header[0]>nav[0]@aria-label"
+    ],
+    "package_level_control_status": "NOT_CONFIGURED",
+    "configured_controls": [],
+    "seeded_artifact_consulted": true,
+    "clean_first_provenance_claimed": false,
+    "llm_judgment_performed": false,
+    "mutation_targets": [
+      "checkout-benchmark-app"
+    ],
+    "authorized_effects": [
+      {
+        "subject_id": "checkout.navigation.routes",
+        "property": "accessible_name"
+      }
+    ]
+  },
+  "limitations": [
+    "Seeded evidence was consulted during assessment; no independent clean-first semantic-review provenance is claimed.",
+    "Candidate recovery is deterministic taxonomy-guided evidence matching, not LLM-confirmed semantic violation detection.",
+    "One physical clean acquisition supports all seven cases; per-case bounded clean copies are not independent acquisitions.",
+    "Focused-run state metadata does not independently embed every selected profile; the sealed acquisition command provenance and case binding are authoritative.",
+    "Historical absolute Windows paths are retained as truthful provenance and are not guaranteed portable locations.",
+    "No independent human accessibility-expert confirmation is claimed.",
+    "Formal semantic approvability is not an authoritative approval decision.",
+    "Approval preparation is not activation."
+  ],
+  "formal_contract_review": {
+    "status": "pending-separate-authorization-and-decision",
+    "decision": null,
+    "reviewer_identity": null,
+    "signature": null,
+    "review_completed_on": null
+  }
+}

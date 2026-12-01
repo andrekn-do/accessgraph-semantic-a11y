@@ -1,0 +1,255 @@
+{
+  "schema_version": "artifact-contract-review-proposal-v1",
+  "target_review_schema": "artifact-contract-review-v1",
+  "record_status": "pending-formal-decision",
+  "affirmative_formal_review_decision_recorded": false,
+  "active_policy_acceptance_performed": false,
+  "case_id": "co-sem-021",
+  "taxonomy": "link-text-mismatch",
+  "application": "checkout-flow",
+  "cohort": "checkout-co-sem-021-reviewed",
+  "proposed_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+  "repository": {
+    "branch": "feature/checkout-batch4-graph",
+    "commit": "c7158078c5c1411c5173e0f40f4c513baee20e64",
+    "tree": "fcc246081f7b2908aacae33f31b69e29a3f32c14",
+    "local_main": "0ff5eccb5f0561512d9fa616cfa4438dd59f1124"
+  },
+  "source_checkpoint": {
+    "index_path": "extension/artifact_validation/review-evidence/checkout-batch4-group1-provisional/checkpoint-index.json",
+    "index_sha256": "ef440a7ececb0499b0d793fe56141aef3c8e4329ea1877f65c6414a672f40c68",
+    "commit": "c7158078c5c1411c5173e0f40f4c513baee20e64",
+    "tree": "fcc246081f7b2908aacae33f31b69e29a3f32c14"
+  },
+  "capture_baseline": {
+    "commit": "0ff5eccb5f0561512d9fa616cfa4438dd59f1124",
+    "tree": "920ef47eaf969086efdf5ac1ee1f67389206baa4"
+  },
+  "frozen_application_source": {
+    "root": "benchmarks/local-spas/checkout-flow",
+    "git_tree": "cd3a2dcc9c15912a3bb6c654f83a1cfa0376f4ad",
+    "sha256": "0840940e56679baa5379126f4b997e7e57c41da6bb64a7a16a74b92f3def29be",
+    "lockfile_sha256": "d8b9e7a5ee06bf0697540cb441e955bdc48c1ffb5679e8cddc2aec2315d54d67"
+  },
+  "contract": {
+    "review_pending_path": "extension/artifact_validation/contracts/checkout-scaled-batch-review-pending/co-sem-021.json",
+    "proposed_reviewed_path": "extension/artifact_validation/contracts/checkout-co-sem-021-reviewed/co-sem-021.json",
+    "sha256": "2e1f54db8a1b5fa9d2666cfd96cbd129e26212072d8c58c0bdb8f7213aff66ea",
+    "byte_identical_copy_required": true,
+    "current_status": "review-pending",
+    "proposed_copy_active": false
+  },
+  "proposed_inactive_inputs": {
+    "manifest": "extension/artifact_validation/checkout-co-sem-021-reviewed-proposal-manifest.json",
+    "cohort": "extension/artifact_validation/cohorts/checkout-co-sem-021-reviewed-proposal.json",
+    "observed_evidence_mapping": "extension/artifact_validation/co-sem-021-observed-runs-v1.json"
+  },
+  "evidence_packages": {
+    "acquisition": {
+      "path": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-group1-products-0ff5eccb-v1",
+      "package_manifest_sha256": "998c941b19857eaec66373c5bdc4a4f0466ff551f62fd19a537e49631ec4440d",
+      "package_tree_sha256": "472ebd0a88095c4546f35c39e2f56b3c3b32534287a6471930f59062b9b170a1",
+      "payload_manifest_sha256": "258bb3940a7a2e609be6909aab520978a2cdcd8114b8e2ec20f37a15b934ab8c",
+      "payload_tree_sha256": "2c9f1ccf10fea52ee371af67682a2304b569bd247dc7b16b25071709b4a7677f"
+    },
+    "offline_validation": {
+      "path": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-group1-offline-0ff5eccb-v1",
+      "package_manifest_sha256": "f16cd6ae39e97ae820b284e426d405f10f7df34b86d3ee6303c0144c6b871853",
+      "package_tree_sha256": "21150a2aea6c0d81bf43cfab862f297d06e5780304e7b84ac0688e58c8487fcb",
+      "payload_manifest_sha256": "23e620ceec523afc5918c04aab3aa16fa1e45a0fbfd68e46bca21d149eef836a",
+      "payload_tree_sha256": "2a50092b09dd4917623d8a7df789a479da3756b8f665b2cd11e56b47cb82b632"
+    }
+  },
+  "observed_runs": {
+    "clean": {
+      "profile": "checkout-clean-v1",
+      "source_path": "extension/artifact_validation/review-evidence/checkout-batch4-group1-provisional/observed-runs-v1/co-sem-021/clean",
+      "runtime_path": "versioned-observed-runs/checkout-batch4-group1-approval-v1/co-sem-021/clean",
+      "retained_file_count": 8,
+      "retained_size_bytes": 368072,
+      "retained_tree_sha256": "2ca7c0317d8295a71a02f99761fb813527fd3016c2608eb2dea5826f25940423",
+      "external_source": {
+        "kind": "verified-shared-products-clean-state",
+        "package_path": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-group1-products-0ff5eccb-v1",
+        "package_manifest_sha256": "998c941b19857eaec66373c5bdc4a4f0466ff551f62fd19a537e49631ec4440d",
+        "package_tree_sha256": "472ebd0a88095c4546f35c39e2f56b3c3b32534287a6471930f59062b9b170a1",
+        "run_path": "payload/clean/products",
+        "physical_run_tree_sha256": "4a3ca077850c8568c389da251163b91d2d6ce8d327e523b0886de35f83d4c86d",
+        "profile": "checkout-clean-v1",
+        "state_id": "state_0000",
+        "scenario": "CO-S001",
+        "route": "/products",
+        "shared_physical_acquisition": true,
+        "bounded_copy_path": "observed-runs-v1/co-sem-021/clean"
+      }
+    },
+    "seeded": {
+      "profile": "checkout-co-sem-021",
+      "source_path": "extension/artifact_validation/review-evidence/checkout-batch4-group1-provisional/observed-runs-v1/co-sem-021/seeded",
+      "runtime_path": "versioned-observed-runs/checkout-batch4-group1-approval-v1/co-sem-021/seeded",
+      "retained_file_count": 8,
+      "retained_size_bytes": 368612,
+      "retained_tree_sha256": "95488459158d21060a351348574943bb4c0800c85358665ec28e41f931905efb",
+      "external_source": {
+        "kind": "verified-case-seeded-products-state",
+        "package_path": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-group1-products-0ff5eccb-v1",
+        "package_manifest_sha256": "998c941b19857eaec66373c5bdc4a4f0466ff551f62fd19a537e49631ec4440d",
+        "package_tree_sha256": "472ebd0a88095c4546f35c39e2f56b3c3b32534287a6471930f59062b9b170a1",
+        "run_path": "payload/seeded/co-sem-021",
+        "physical_run_tree_sha256": "710d8157fb01ebe098229a4c2bb85f580c818e631ca6524dda1ae34f9b93ca9a",
+        "profile": "checkout-co-sem-021",
+        "state_id": "state_0000",
+        "scenario": "CO-S001",
+        "route": "/products",
+        "bounded_copy_path": "observed-runs-v1/co-sem-021/seeded"
+      }
+    }
+  },
+  "scenario": {
+    "routes": [
+      "/products"
+    ],
+    "canonical_states": [
+      "CO-S001"
+    ],
+    "contract_state_labels": [
+      "products-source-mutation"
+    ],
+    "clean_profile": "checkout-clean-v1",
+    "seeded_profile": "checkout-co-sem-021",
+    "mutation_targets": [
+      "nav-cart"
+    ],
+    "effects": [
+      {
+        "property": "accessible_name",
+        "seed_id": "co-sem-021",
+        "subject_id": "checkout.navigation.cart",
+        "value": {
+          "expected_candidate": {
+            "accessible_name": "Weather forecast",
+            "aria_label": "Weather forecast",
+            "candidate_type": "link-text-mismatch",
+            "href": "/cart",
+            "selection_reason": "visible_link_with_text_destination_and_context",
+            "selector_hint": "[data-testid=\"nav-cart\"]",
+            "text": "Cart",
+            "type": "link-text-mismatch"
+          },
+          "expected_evidence": {
+            "attributes": {
+              "accessible_name": "Weather forecast",
+              "aria_label": "Weather forecast",
+              "href": "/cart",
+              "tag": "a",
+              "text": "Cart"
+            },
+            "bucket": "links",
+            "destination_context": {
+              "match_status": "matched_state",
+              "raw_href": "/cart",
+              "target_benchmark_state_id": "CO-S002",
+              "target_heading": "Cart",
+              "target_route": "/cart",
+              "target_title": "Cart | Brightlane Checkout"
+            },
+            "primary_evidence_key": "link",
+            "selector_hint": "[data-testid=\"nav-cart\"]"
+          },
+          "seeded_behavior": "On the Products route, keep the Cart navigation link visible text and href as Cart and /cart, but set its accessible name to Weather forecast with aria-label."
+        }
+      }
+    ],
+    "authorized_dom_paths": [
+      "testid:nav-cart@aria-label"
+    ],
+    "graph_context_needed": "not_required",
+    "graph_transition": null
+  },
+  "technical_evidence_review": {
+    "status": "completed",
+    "verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+    "decision_recommendation": "APPROVABLE_WITH_DOCUMENTED_LIMITATIONS",
+    "critical_findings": 0,
+    "major_findings": 0,
+    "minor_findings": 0,
+    "checks_reused": {
+      "contract_validation": "PASS",
+      "dom_isolation": "PASS",
+      "ax_isolation": "PASS",
+      "state_resolution": "PASS"
+    },
+    "does_not_constitute_formal_contract_approval": true,
+    "case_specific_rationale": "The Cart navigation link retains visible Cart text and its /cart destination while aria-label changes its accessible name to Weather forecast, which misrepresents the link purpose."
+  },
+  "formal_semantic_assessment": {
+    "status": "completed-read-only",
+    "decision_recommendation": "APPROVABLE_WITH_DOCUMENTED_LIMITATIONS",
+    "provenance": {
+      "kind": "prior-codex-read-only-report-in-task-context",
+      "standalone_committed_artifact": null,
+      "standalone_digest": null
+    },
+    "authoritative_approval_created": false,
+    "human_expert_confirmation_claimed": false,
+    "case_specific_rationale": "The Cart navigation link retains visible Cart text and its /cart destination while aria-label changes its accessible name to Weather forecast, which misrepresents the link purpose."
+  },
+  "evidence_results": {
+    "retained_candidate_id": "cand_bf2ad161918a",
+    "retained_candidate_ids": [
+      "cand_bf2ad161918a"
+    ],
+    "semantic_element_id": "e_8ec4fe36",
+    "candidate_type": "link-text-mismatch",
+    "candidate_identity_scope": "case-and-run-local",
+    "candidate_cardinality": 1,
+    "raw_evidence_projection_cardinality": 1,
+    "clean_recovery": "0/1",
+    "seeded_recovery": "1/1",
+    "clean_summary_sha256": "44d7f415f1827565b7d319ba79ce5b4f5b98a20bfc08eb31c7bc0c27e72609d5",
+    "seeded_summary_sha256": "ea7dc5c1d36d6d053871f68bb08f68a2bcf090b0bb808083ec4cd0062dc1c3f1",
+    "contract_validation": "PASS",
+    "mutation_isolation": "PASS",
+    "target_state_binding": "PASS",
+    "dom_isolation": "PASS",
+    "ax_isolation": "PASS",
+    "clean_state": "state_0000",
+    "seeded_state": "state_0000",
+    "route": "/products",
+    "canonical_state": "CO-S001",
+    "authorized_dom_paths": [
+      "testid:nav-cart@aria-label"
+    ],
+    "package_level_control_status": "NOT_CONFIGURED",
+    "configured_controls": [],
+    "seeded_artifact_consulted": true,
+    "clean_first_provenance_claimed": false,
+    "llm_judgment_performed": false,
+    "mutation_targets": [
+      "nav-cart"
+    ],
+    "authorized_effects": [
+      {
+        "subject_id": "checkout.navigation.cart",
+        "property": "accessible_name"
+      }
+    ]
+  },
+  "limitations": [
+    "Seeded evidence was consulted during assessment; no independent clean-first semantic-review provenance is claimed.",
+    "Candidate recovery is deterministic taxonomy-guided evidence matching, not LLM-confirmed semantic violation detection.",
+    "One physical clean acquisition supports all seven cases; per-case bounded clean copies are not independent acquisitions.",
+    "Focused-run state metadata does not independently embed every selected profile; the sealed acquisition command provenance and case binding are authoritative.",
+    "Historical absolute Windows paths are retained as truthful provenance and are not guaranteed portable locations.",
+    "No independent human accessibility-expert confirmation is claimed.",
+    "Formal semantic approvability is not an authoritative approval decision.",
+    "Approval preparation is not activation."
+  ],
+  "formal_contract_review": {
+    "status": "pending-separate-authorization-and-decision",
+    "decision": null,
+    "reviewer_identity": null,
+    "signature": null,
+    "review_completed_on": null
+  }
+}
