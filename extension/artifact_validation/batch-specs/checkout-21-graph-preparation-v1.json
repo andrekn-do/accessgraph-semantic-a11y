@@ -703,7 +703,7 @@
         "required": false,
         "helpful": true
       },
-      "expected_candidate_cardinality": 2,
+      "expected_candidate_cardinality": 1,
       "controls": [],
       "contract": {
         "status": "pending-fresh-evidence",
@@ -721,7 +721,8 @@
         "destination-state"
       ],
       "limitations": [
-        "candidate cardinality and control outcomes require later observed-run verification"
+        "one logical heading candidate is expected; both coordinated pageHeading and pageSummary effects remain mandatory in the later manual contract",
+        "control outcomes require later observed-run verification"
       ],
       "scorer_run_ids": {
         "clean": "checkout-co-sem-094-clean",

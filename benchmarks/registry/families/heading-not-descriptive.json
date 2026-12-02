@@ -844,7 +844,7 @@
       "seeded_behavior": "After normal Products to Cart navigation, keep the Cart route, native h1 element, heading level, document title, cart content, quantity controls, order totals, checkout progress, and continue-to-address action unchanged but change the Cart page h1 visible text and natural accessible name to Products.",
       "expected_candidate": {
         "candidate_type": "heading-not-descriptive",
-        "selection_reason": "heading_with_cart_state_context_evidence",
+        "selection_reason": "heading_with_section_context_evidence",
         "type": "heading-not-descriptive",
         "selector_hint": "h1:nth-of-type(1)",
         "tag": "h1",
