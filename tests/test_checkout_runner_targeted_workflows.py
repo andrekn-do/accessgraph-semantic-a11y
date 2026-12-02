@@ -72,6 +72,17 @@ EXPECTED_WORKFLOWS = {
     ),
     "cases": ("co-sem-072",),
   },
+  "cart-empty": {
+    "state": "CO-S017",
+    "route": "/cart",
+    "actions": (
+      "goto /products",
+      "click [data-testid=nav-cart]",
+      "click [data-testid=cart-decrement-prod-desk-lamp]",
+    ),
+    "cases": ("co-sem-092",),
+    "empty_cart": True,
+  },
   "products-spanish-english": {
     "state": "CO-S020",
     "route": "/products",
@@ -257,7 +268,7 @@ BATCH3_CASE_WORKFLOWS = {
 }
 
 
-def test_targeted_workflows_include_the_reviewed_batch3_plan():
+def test_targeted_workflows_include_the_reviewed_plan():
   assert set(checkout_runner.TARGETED_CLEAN_WORKFLOWS) == set(EXPECTED_WORKFLOWS)
   bound_cases = []
   for workflow_id, expected in EXPECTED_WORKFLOWS.items():
@@ -270,6 +281,7 @@ def test_targeted_workflows_include_the_reviewed_batch3_plan():
     assert workflow.scenario_profile == expected.get("scenario_profile")
     assert workflow.clean_changed_error_text == expected.get(
       "clean_changed_error_text")
+    assert workflow.empty_cart is expected.get("empty_cart", False)
     assert workflow.two_item_review is expected.get("two_item_review", False)
     assert checkout_runner._resolve_interaction_workflow(
       checkout_runner.CLEAN_PROFILE,
@@ -277,8 +289,8 @@ def test_targeted_workflows_include_the_reviewed_batch3_plan():
     ) is workflow
     bound_cases.extend(workflow.case_bindings)
 
-  assert len(bound_cases) == 22
-  assert len(set(bound_cases)) == 22
+  assert len(bound_cases) == 23
+  assert len(set(bound_cases)) == 23
   assert set(bound_cases) == {
     "co-sem-012",
     "co-sem-014",
@@ -294,6 +306,7 @@ def test_targeted_workflows_include_the_reviewed_batch3_plan():
     "co-sem-079",
     "co-sem-080",
     "co-sem-081",
+    "co-sem-092",
     "co-sem-130",
     "co-sem-131",
     "co-sem-132",
@@ -408,6 +421,29 @@ def test_batch3_two_item_review_workflow_is_shared_without_changing_seeded_rules
   assert checkout_runner._requires_two_item_review("checkout-co-sem-131")
   assert checkout_runner._requires_two_item_review("checkout-co-sem-132")
   assert not checkout_runner._requires_two_item_review(
+    checkout_runner.CLEAN_PROFILE)
+
+
+def test_clean_empty_cart_workflow_is_explicit_and_mutation_isolated():
+  workflow = checkout_runner.TARGETED_CLEAN_WORKFLOWS["cart-empty"]
+
+  assert checkout_runner._resolve_interaction_workflow(
+    checkout_runner.CLEAN_PROFILE, "cart-empty") is workflow
+  assert workflow.case_bindings == ("co-sem-092",)
+  assert workflow.expected_benchmark_state_id == "CO-S017"
+  assert workflow.actions[-1] == (
+    "click [data-testid=cart-decrement-prod-desk-lamp]")
+  assert checkout_runner._requires_empty_cart_capture(
+    checkout_runner.CLEAN_PROFILE, workflow)
+  assert not checkout_runner._requires_empty_cart_capture(
+    checkout_runner.CLEAN_PROFILE)
+  assert not checkout_runner._requires_empty_cart_capture(
+    checkout_runner.CLEAN_PROFILE,
+    checkout_runner.TARGETED_CLEAN_WORKFLOWS["cart-save-cart"],
+  )
+  assert checkout_runner._requires_empty_cart_capture("checkout-co-sem-092")
+  assert not checkout_runner._requires_empty_cart_capture("checkout-co-sem-091")
+  assert "checkout-co-sem-092" not in checkout_runner._profile_init_script(
     checkout_runner.CLEAN_PROFILE)
 
 
@@ -678,6 +714,71 @@ class _SyntheticPage:
 
   def locator(self, selector):
     return self.locators[selector]
+
+
+def test_empty_cart_capture_stops_clean_target_and_preserves_seeded_restore(monkeypatch):
+  events = []
+
+  class Locator:
+    def __init__(self, selector):
+      self.selector = selector
+
+    async def click(self):
+      events.append(("click", self.selector))
+
+    async def wait_for(self, *, state):
+      events.append(("wait", self.selector, state))
+
+    async def count(self):
+      return 0
+
+  class Page:
+    def locator(self, selector):
+      return Locator(selector)
+
+    async def wait_for_url(self, url):
+      events.append(("url", url))
+
+  async def capture_trigger(_page, selector):
+    return {"selector": selector}
+
+  async def no_op(*_args, **_kwargs):
+    return None
+
+  async def capture_state(*_args, **kwargs):
+    events.append(("capture", kwargs))
+
+  monkeypatch.setattr(checkout_runner, "_capture_click_trigger", capture_trigger)
+  monkeypatch.setattr(checkout_runner, "_assert_visible", no_op)
+  monkeypatch.setattr(checkout_runner, "_assert_text_contains", no_op)
+  monkeypatch.setattr(checkout_runner, "_assert_text", no_op)
+  monkeypatch.setattr(checkout_runner, "_assert_cart_workflow_ready", no_op)
+  monkeypatch.setattr(checkout_runner, "_capture_state", capture_state)
+
+  asyncio.run(checkout_runner._capture_empty_cart(
+    Page(),
+    object(),
+    restore_for_checkout=False,
+  ))
+
+  assert events[0] == (
+    "click", checkout_runner.EMPTY_CART_DECREMENT_SELECTOR)
+  assert events[1] == (
+    "wait", checkout_runner.EMPTY_CART_HEADING_SELECTOR, "visible")
+  capture = next(event[1] for event in events if event[0] == "capture")
+  assert capture["benchmark_state_id"] == "CO-S017"
+  assert capture["transition_trigger"] == {
+    "selector": checkout_runner.EMPTY_CART_DECREMENT_SELECTOR}
+  assert ("click", '[data-testid="empty-cart-continue"]') not in events
+  assert ("click", '[data-testid="product-add-prod-desk-lamp"]') not in events
+
+  events.clear()
+  asyncio.run(checkout_runner._capture_empty_cart(Page(), object()))
+  assert ("click", '[data-testid="empty-cart-continue"]') in events
+  assert ("url", "**/products") in events
+  assert ("click", '[data-testid="product-add-prod-desk-lamp"]') in events
+  assert ("click", '[data-testid="nav-cart"]') in events
+  assert ("url", "**/cart") in events
 
 
 def test_missing_workflow_control_rejects():

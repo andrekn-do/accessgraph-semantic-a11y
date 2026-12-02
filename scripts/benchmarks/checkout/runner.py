@@ -329,6 +329,7 @@ class CheckoutInteractionWorkflow:
   gift_receipt_enabled: bool = False
   save_cart_active: bool = False
   shipping_information_dialog: bool = False
+  empty_cart: bool = False
   scenario_profile: str | None = None
   clean_changed_error_text: str | None = None
   two_item_review: bool = False
@@ -404,6 +405,18 @@ TARGETED_CLEAN_WORKFLOWS = {
     ),
     case_bindings=("co-sem-072",),
     save_cart_active=True,
+  ),
+  "cart-empty": CheckoutInteractionWorkflow(
+    workflow_id="cart-empty",
+    expected_benchmark_state_id=EMPTY_CART_BENCHMARK_STATE_ID,
+    expected_route="/cart",
+    actions=(
+      "goto /products",
+      "click [data-testid=nav-cart]",
+      "click [data-testid=cart-decrement-prod-desk-lamp]",
+    ),
+    case_bindings=("co-sem-092",),
+    empty_cart=True,
   ),
   "products-spanish-english": CheckoutInteractionWorkflow(
     workflow_id="products-spanish-english",
@@ -992,8 +1005,11 @@ def _requires_shipping_information_dialog_capture(profile: str | None) -> bool:
   return profile == SHIPPING_INFORMATION_DIALOG_PROFILE
 
 
-def _requires_empty_cart_capture(profile: str | None) -> bool:
-  return profile == EMPTY_CART_CAPTURE_PROFILE
+def _requires_empty_cart_capture(
+  profile: str | None,
+  workflow: CheckoutInteractionWorkflow | None = None,
+) -> bool:
+  return profile == EMPTY_CART_CAPTURE_PROFILE or bool(workflow and workflow.empty_cart)
 
 
 def _requires_office_category_capture(profile: str | None) -> bool:
@@ -2265,6 +2281,8 @@ async def _capture_shipping_information_dialog(
 async def _capture_empty_cart(
   page: Page,
   recorder: FocusedRunRecorder,
+  *,
+  restore_for_checkout: bool = True,
 ) -> None:
   empty_cart_trigger = await _capture_click_trigger(
     page,
@@ -2302,6 +2320,9 @@ async def _capture_empty_cart(
     transition_text="Decrease Desk lamp quantity to zero",
     transition_trigger=empty_cart_trigger,
   )
+
+  if not restore_for_checkout:
+    return
 
   await page.locator('[data-testid="empty-cart-continue"]').click()
   await page.wait_for_url("**/products")
@@ -2664,8 +2685,22 @@ async def _run_capture(
           application_source=application_source,
         )
 
-    if _requires_empty_cart_capture(profile):
-      await _capture_empty_cart(page, recorder)
+    if _requires_empty_cart_capture(profile, workflow):
+      empty_cart_is_target = _workflow_targets(
+        workflow, EMPTY_CART_BENCHMARK_STATE_ID)
+      await _capture_empty_cart(
+        page,
+        recorder,
+        restore_for_checkout=not empty_cart_is_target,
+      )
+      if empty_cart_is_target:
+        await browser.close()
+        return _write_capture_artifacts(
+          recorder,
+          profile=profile,
+          workflow=workflow,
+          application_source=application_source,
+        )
 
     continue_to_address_trigger = await _capture_click_trigger(
       page,
