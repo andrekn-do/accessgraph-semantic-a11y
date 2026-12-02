@@ -1,0 +1,92 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "co-sem-060",
+  "application": "checkout-flow",
+  "profile": "checkout-co-sem-060",
+  "effects": [
+    {
+      "seed_id": "co-sem-060",
+      "subject_id": "checkout.page.payment",
+      "property": "document_title",
+      "value": {
+        "seeded_behavior": "After progressing from Address to Payment, keep the Payment route, h1, payment form fields, checkout progress, validation, and focus behavior unchanged, but leave the document title at Shipping address | Brightlane Checkout.",
+        "expected_candidate": {
+          "candidate_type": "page-title-not-descriptive",
+          "selection_reason": "page_title_with_route_and_content_context",
+          "type": "page-title-not-descriptive",
+          "title": "Shipping address | Brightlane Checkout",
+          "route": "/checkout/payment",
+          "primary_heading": "Payment"
+        },
+        "expected_evidence": {
+          "bucket": "page",
+          "primary_evidence_key": "page",
+          "attributes": {
+            "title": "Shipping address | Brightlane Checkout"
+          },
+          "context": {
+            "route": "/checkout/payment",
+            "expected_visible_heading": "Payment",
+            "expected_payment_context": "Payment method form with card fields is visible.",
+            "previous_state_title": "Shipping address | Brightlane Checkout"
+          }
+        }
+      }
+    }
+  ],
+  "mutation_targets": [
+    "document>html[0]>head[0]>title[0]>#text[0]"
+  ],
+  "states": [
+    {
+      "label": "payment-source-mutation",
+      "clean_state": "state_0003",
+      "seeded_state": "state_0003",
+      "expected_route": "/checkout/payment",
+      "expected_canonical_state": "CO-S004",
+      "dom_differences": [
+        {
+          "path": "document>html[0]>head[0]>title[0]>#text[0]",
+          "kind": "text",
+          "field": "value",
+          "clean": "Payment | Brightlane Checkout",
+          "seeded": "Shipping address | Brightlane Checkout"
+        }
+      ],
+      "ax_replacements": []
+    }
+  ],
+  "transition": null,
+  "draft_review": {
+    "status": "review-pending",
+    "preparation_method": "observed-clean-seeded-exact-draft-v1",
+    "derived_from": {
+      "authoritative_profile": "checkout-co-sem-060",
+      "clean_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-group3-address-payment-acquisition-655993c8-v1\\payload\\clean\\address-payment",
+      "seeded_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-group3-address-payment-acquisition-655993c8-v1\\payload\\seeded\\co-sem-060",
+      "clean_source_state": "state_0003",
+      "seeded_source_state": "state_0003",
+      "offline_case_result": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-group3-address-payment-offline-655993c8-v1\\payload\\case-results.json",
+      "offline_case_result_sha256": "be009e8e184c059f69ff6af65306c394f85da252a06e95205b7e21c0c846494b",
+      "strict_isolation_report": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-group3-address-payment-offline-655993c8-v1\\payload\\strict-isolation\\co-sem-060.json",
+      "strict_isolation_report_sha256": "c34bcbe31eb572c8b07108308dc8879a7798edd24dde65ef6e24178556ccce90"
+    },
+    "seeded_artifact_consulted": true,
+    "clean_first_provenance_claimed": false,
+    "formal_approval_created": false,
+    "unsupported_effects": [],
+    "unresolved_expectations": [],
+    "manual_decisions": [
+      "The draft binds the exact observed document-title mutation to the authoritative page-level target.",
+      "The captured accessibility snapshots are equal, so no synthetic AX replacement is declared.",
+      "Seeded evidence was consulted during preparation; no clean-first or formal-approval claim is made.",
+      "Candidate recovery is deterministic pipeline output, not LLM-confirmed semantic judgment."
+    ],
+    "preparation_validation": {
+      "status": "PASS",
+      "source": "verified-checkout-batch4-group3-offline-and-correction-v1",
+      "dom_isolation": "PASS",
+      "ax_isolation": "PASS"
+    }
+  }
+}

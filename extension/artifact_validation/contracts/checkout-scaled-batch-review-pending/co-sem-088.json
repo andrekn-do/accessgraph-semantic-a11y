@@ -1,0 +1,110 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "co-sem-088",
+  "application": "checkout-flow",
+  "profile": "checkout-co-sem-088",
+  "effects": [
+    {
+      "seed_id": "co-sem-088",
+      "subject_id": "checkout.payment.cardNumber",
+      "property": "label_text",
+      "value": {
+        "seeded_behavior": "After progressing from Address to Payment, keep the Payment Card number control in place with unchanged id, name, type, input mode, autocomplete, validation, value handling, and focus order, but change its visible label text to Street address.",
+        "expected_candidate": {
+          "candidate_type": "form-label-mismatch",
+          "selection_reason": "form_control_with_label_and_context_evidence",
+          "type": "form-label-mismatch",
+          "selector_hint": "[data-testid=\"payment-card-number\"]",
+          "label": "Street address",
+          "autocomplete": "cc-number"
+        },
+        "expected_evidence": {
+          "bucket": "form_controls",
+          "selector_hint": "[data-testid=\"payment-card-number\"]",
+          "control": {
+            "id": "payment-cardNumber",
+            "name": "cardNumber"
+          },
+          "attributes": {
+            "type": "text",
+            "autocomplete": "cc-number"
+          },
+          "attribute_contains": {
+            "label": "Street address"
+          },
+          "primary_evidence_key": "form_control",
+          "context": {
+            "route": "/checkout/payment",
+            "document_title": "Payment | Brightlane Checkout",
+            "form_context": "Payment method form with Card details fieldset.",
+            "purpose_evidence": "Card number keeps id payment-cardNumber, name cardNumber, input mode numeric, and autocomplete cc-number while its label says Street address."
+          }
+        }
+      }
+    }
+  ],
+  "mutation_targets": [
+    "testid:payment-form>fieldset[0]>div[0]>div[1]>label[0]>span[0]>#text[0]"
+  ],
+  "states": [
+    {
+      "label": "payment-source-mutation",
+      "clean_state": "state_0003",
+      "seeded_state": "state_0003",
+      "expected_route": "/checkout/payment",
+      "expected_canonical_state": "CO-S004",
+      "dom_differences": [
+        {
+          "path": "testid:payment-form>fieldset[0]>div[0]>div[1]>label[0]>span[0]>#text[0]",
+          "kind": "text",
+          "field": "value",
+          "clean": "Card number",
+          "seeded": "Street address"
+        }
+      ],
+      "ax_replacements": [
+        {
+          "clean": "      - text: Card number Required\n      - textbox \"Card number Required\"",
+          "seeded": "      - text: Street address Required\n      - textbox \"Street address Required\""
+        }
+      ]
+    }
+  ],
+  "transition": null,
+  "draft_review": {
+    "status": "review-pending",
+    "preparation_method": "observed-clean-seeded-exact-draft-v1",
+    "derived_from": {
+      "authoritative_profile": "checkout-co-sem-088",
+      "clean_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-group3-address-payment-acquisition-655993c8-v1\\payload\\clean\\address-payment",
+      "seeded_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-group3-address-payment-acquisition-655993c8-v1\\payload\\seeded\\co-sem-088",
+      "clean_source_state": "state_0003",
+      "seeded_source_state": "state_0003",
+      "offline_case_result": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-group3-address-payment-offline-655993c8-v1\\payload\\case-results.json",
+      "offline_case_result_sha256": "be009e8e184c059f69ff6af65306c394f85da252a06e95205b7e21c0c846494b",
+      "original_isolation_report": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-group3-address-payment-offline-655993c8-v1\\payload\\strict-isolation\\co-sem-088.json",
+      "original_isolation_report_sha256": "2fdaca7e2891b052a1a5339847901d439a37a6210824b3d0971f440ef85420f3",
+      "corrected_isolation_report": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-group3-label-target-corrections-655993c8-v1\\payload\\corrected-isolation\\co-sem-088.json",
+      "corrected_isolation_report_sha256": "6697e8f2ab2c75a98810f6900d237fd4c208dcc8b4ec273e4ab8ac193f240d2f",
+      "correction_commit": "5ae22a04ce50aca82c9240c9748037eeed081652"
+    },
+    "seeded_artifact_consulted": true,
+    "clean_first_provenance_claimed": false,
+    "formal_approval_created": false,
+    "unsupported_effects": [],
+    "unresolved_expectations": [],
+    "manual_decisions": [
+      "The semantic candidate remains the Card number input control while the source mutation is its exact associated label-text node.",
+      "The label/control relationship is established by matching for and id values plus candidate supporting-label evidence.",
+      "The original insufficient DOM-isolation result remains historical; the draft uses the separately corrected PASS result.",
+      "Seeded evidence was consulted during preparation; no clean-first or formal-approval claim is made.",
+      "Candidate recovery is deterministic pipeline output, not LLM-confirmed semantic judgment."
+    ],
+    "preparation_validation": {
+      "status": "PASS",
+      "source": "verified-checkout-batch4-group3-offline-and-correction-v1",
+      "dom_isolation": "PASS",
+      "ax_isolation": "PASS"
+    }
+  }
+}

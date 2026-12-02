@@ -1,0 +1,110 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "co-sem-087",
+  "application": "checkout-flow",
+  "profile": "checkout-co-sem-087",
+  "effects": [
+    {
+      "seed_id": "co-sem-087",
+      "subject_id": "checkout.address.email",
+      "property": "label_text",
+      "value": {
+        "seeded_behavior": "On the Address route, keep the Email control in place with unchanged id, name, type, autocomplete, validation, value handling, and focus order, but change its visible label text to Full name.",
+        "expected_candidate": {
+          "candidate_type": "form-label-mismatch",
+          "selection_reason": "form_control_with_label_and_context_evidence",
+          "type": "form-label-mismatch",
+          "selector_hint": "[data-testid=\"address-email\"]",
+          "label": "Full name",
+          "autocomplete": "email"
+        },
+        "expected_evidence": {
+          "bucket": "form_controls",
+          "selector_hint": "[data-testid=\"address-email\"]",
+          "control": {
+            "id": "address-email",
+            "name": "email"
+          },
+          "attributes": {
+            "type": "email",
+            "autocomplete": "email"
+          },
+          "attribute_contains": {
+            "label": "Full name"
+          },
+          "primary_evidence_key": "form_control",
+          "context": {
+            "route": "/checkout/address",
+            "document_title": "Shipping address | Brightlane Checkout",
+            "form_context": "Shipping details form.",
+            "purpose_evidence": "Email keeps id address-email, name email, type email, and autocomplete email while its label says Full name."
+          }
+        }
+      }
+    }
+  ],
+  "mutation_targets": [
+    "testid:address-form>div[0]>div[1]>label[0]>span[0]>#text[0]"
+  ],
+  "states": [
+    {
+      "label": "address-source-mutation",
+      "clean_state": "state_0002",
+      "seeded_state": "state_0002",
+      "expected_route": "/checkout/address",
+      "expected_canonical_state": "CO-S003",
+      "dom_differences": [
+        {
+          "path": "testid:address-form>div[0]>div[1]>label[0]>span[0]>#text[0]",
+          "kind": "text",
+          "field": "value",
+          "clean": "Email",
+          "seeded": "Full name"
+        }
+      ],
+      "ax_replacements": [
+        {
+          "clean": "    - text: Email Required\n    - textbox \"Email Required\"",
+          "seeded": "    - text: Full name Required\n    - textbox \"Full name Required\""
+        }
+      ]
+    }
+  ],
+  "transition": null,
+  "draft_review": {
+    "status": "review-pending",
+    "preparation_method": "observed-clean-seeded-exact-draft-v1",
+    "derived_from": {
+      "authoritative_profile": "checkout-co-sem-087",
+      "clean_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-group3-address-payment-acquisition-655993c8-v1\\payload\\clean\\address-payment",
+      "seeded_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-group3-address-payment-acquisition-655993c8-v1\\payload\\seeded\\co-sem-087",
+      "clean_source_state": "state_0002",
+      "seeded_source_state": "state_0002",
+      "offline_case_result": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-group3-address-payment-offline-655993c8-v1\\payload\\case-results.json",
+      "offline_case_result_sha256": "be009e8e184c059f69ff6af65306c394f85da252a06e95205b7e21c0c846494b",
+      "original_isolation_report": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-group3-address-payment-offline-655993c8-v1\\payload\\strict-isolation\\co-sem-087.json",
+      "original_isolation_report_sha256": "adbdd79408859d2c380548df75eee2ab30843671a165d583a3e750e36a652e3f",
+      "corrected_isolation_report": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-group3-label-target-corrections-655993c8-v1\\payload\\corrected-isolation\\co-sem-087.json",
+      "corrected_isolation_report_sha256": "d2d0b45ff621787744734758933caaf192f9c419333734baa9596e20bd373e12",
+      "correction_commit": "5ae22a04ce50aca82c9240c9748037eeed081652"
+    },
+    "seeded_artifact_consulted": true,
+    "clean_first_provenance_claimed": false,
+    "formal_approval_created": false,
+    "unsupported_effects": [],
+    "unresolved_expectations": [],
+    "manual_decisions": [
+      "The semantic candidate remains the Email input control while the source mutation is its exact associated label-text node.",
+      "The label/control relationship is established by matching for and id values plus candidate supporting-label evidence.",
+      "The original insufficient DOM-isolation result remains historical; the draft uses the separately corrected PASS result.",
+      "Seeded evidence was consulted during preparation; no clean-first or formal-approval claim is made.",
+      "Candidate recovery is deterministic pipeline output, not LLM-confirmed semantic judgment."
+    ],
+    "preparation_validation": {
+      "status": "PASS",
+      "source": "verified-checkout-batch4-group3-offline-and-correction-v1",
+      "dom_isolation": "PASS",
+      "ax_isolation": "PASS"
+    }
+  }
+}
