@@ -374,11 +374,14 @@ def test_no_orphans_activation_or_raw_evidence_duplication() -> None:
     "UNCONTRACTED": 0,
   }
   approvals = sorted(PACKAGE.glob("checkout-co-sem-*-review.json"))
-  assert len(approvals) == 95
-  later_index = _json(PACKAGE / (
+  assert len(approvals) == 98
+  group2_index = _json(PACKAGE / (
     "review-evidence/checkout-batch4-group2-approval-preparation/"
     "checkpoint-index.json"))
-  later_cases = set(later_index["case_ids"])
+  group3_index = _json(PACKAGE / (
+    "review-evidence/checkout-batch4-group3-approval-preparation/"
+    "checkpoint-index.json"))
+  later_cases = set(group2_index["case_ids"] + group3_index["case_ids"])
   historical = [path for path in approvals if path.stem.removeprefix(
     "checkout-").removesuffix("-review") not in later_cases]
   assert len(historical) == 90

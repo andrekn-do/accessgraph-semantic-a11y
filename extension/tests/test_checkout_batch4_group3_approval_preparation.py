@@ -23,8 +23,17 @@ SOURCE_INDEX_SHA256 = (
   "b26853f532c557ff6c2897ec3f010c6f3b6b13ea0100fddcfce8741473e780f9")
 CURRENT_PLAN_SHA256 = (
   "a55620e950462883cb6d3bfed9ef21eb18d5f136ee78d99e5a78c6ef17d9da19")
+HISTORICAL_README_SHA256 = (
+  "c4ada916624d916cee5f801ec7af30832f04dac6c6c6a603e2b7bb412f6716ee")
+HISTORICAL_APPROVAL_INVENTORY_SHA256 = (
+  "ab7a75a53d48ba678b8ce92f93d8764781a9887265b045688b6e8455da970e5f")
 
 CASES = ["co-sem-060", "co-sem-087", "co-sem-088"]
+APPROVALS = {
+  "co-sem-060": "2e4048120a6d5297842d541b2f46b16338766ccacc13088c1b038b845643afc2",
+  "co-sem-087": "d6454c2bc39031286ff13cb6723fce50c40fe036b93d44ccaf247c3e8548e36b",
+  "co-sem-088": "16bd59a442f4ce4a932de3a670926d3183a75ea9af0b0e3a0d974271cbc1490d",
+}
 CONTRACTS = {
   "co-sem-060": "860a57cad6c2a3cf22e7d8111c1fc51a7da12341252bccc52a2f7a08321067c7",
   "co-sem-087": "8b812fdf3530633269dea7f87e90e9a1366e24709241ba143ef1dc6d0934bf1f",
@@ -149,6 +158,150 @@ def _validate_preparation_binding(
     assert item["semantic_target"]["mutated_text_node"] == TARGETS[case_id][0]
 
 
+def _validate_authoritative_review_binding(case_id: str, review: dict) -> None:
+  index = _index()
+  item = index["cases"][case_id]
+  proposal = _json(ROOT / item["proposal"]["path"])
+  mapping = _json(ROOT / item["mapping"]["path"])
+  state, route, canonical = STATES[case_id]
+  assert review["schema_version"] == "artifact-contract-review-v1"
+  assert review["cohort"] == f"checkout-{case_id}-reviewed"
+  assert review["verdict"] == "PASS"
+  assert review["source_review_verdict"] == (
+    "PASS_WITH_DOCUMENTED_LIMITATIONS")
+  assert review["semantic_justification"] == item["semantic_justification"]
+  assert review["reviewed_contracts"] == [{
+    "case_id": case_id, "sha256": CONTRACTS[case_id]}]
+  source = review["source_binding"]
+  assert source["candidate_id"] == CANDIDATES[case_id]
+  assert source["candidate_ids"] == [CANDIDATES[case_id]]
+  assert source["semantic_element_id"] == SEMANTIC_ELEMENTS[case_id]
+  assert source["candidate_identity_scope"] == "case-and-run-local"
+  assert source["review_checkpoint_commit"] == (
+    "2381fc0d56642e3d6cd63a7933dca27cab7e8a36")
+  assert source["review_checkpoint_tree"] == (
+    "e124b319f9540fada68ea323819ef9922e4639b0")
+  assert source["review_checkpoint_index_sha256"] == (
+    "9df88cd8d0fa506d9d207a5071476fc390a9977cac04129353f2c2ecbfdd9ce9")
+  assert source["source_checkpoint_commit"] == index["source_checkpoint"][
+    "commit"]
+  assert source["source_checkpoint_tree"] == index["source_checkpoint"]["tree"]
+  assert source["source_checkpoint_index_sha256"] == SOURCE_INDEX_SHA256
+  assert source["application_tree"] == index["frozen_application_source"][
+    "git_tree"]
+  assert source["capture_baseline_commit"] == index["capture_baseline"][
+    "commit"]
+  evidence = review["evidence_binding"]
+  assert evidence["proposal_path"] == item["proposal"]["path"]
+  assert evidence["proposal_sha256"] == item["proposal"]["sha256"]
+  assert evidence["mapping_path"] == item["mapping"]["path"]
+  assert evidence["mapping_sha256"] == item["mapping"]["sha256"]
+  assert evidence["clean_retained_tree_sha256"] == item["evidence"][
+    "clean_tree_sha256"]
+  assert evidence["seeded_retained_tree_sha256"] == item["evidence"][
+    "seeded_tree_sha256"]
+  assert evidence["clean_recovery"] == "0/1"
+  assert evidence["seeded_recovery"] == "1/1"
+  assert evidence["candidate_cardinality"] == 1
+  assert evidence["clean_state"] == evidence["seeded_state"] == state
+  assert evidence["route"] == route
+  assert evidence["canonical_state"] == canonical
+  assert evidence["taxonomy"] == item["taxonomy"]
+  assert evidence["package_level_control_status"] == "NOT_CONFIGURED"
+  assert evidence["configured_controls"] == []
+  assert evidence["contract_validation"] == "PASS"
+  assert evidence["mutation_isolation"] == "PASS"
+  assert evidence["target_state_binding"] == "PASS"
+  assert evidence["dom_isolation"] == evidence["ax_isolation"] == "PASS"
+  assert evidence["seeded_artifact_consulted"] is True
+  assert evidence["clean_first_provenance_claimed"] is False
+  assert evidence["llm_judgment_performed"] is False
+  assert evidence["authoritative_effect_count"] == item["evidence"][
+    "authoritative_effect_count"]
+  target = evidence["semantic_target"]
+  assert target["semantic_element_id"] == SEMANTIC_ELEMENTS[case_id]
+  assert target["authorized_dom_path"] == TARGETS[case_id][0]
+  if case_id == "co-sem-060":
+    assert target == {
+      "kind": "page-level-document-title",
+      "semantic_element_id": None,
+      "element_id_intentionally_absent": True,
+      "authorized_dom_path": TARGETS[case_id][0],
+      "clean_title": "Payment | Brightlane Checkout",
+      "seeded_title": "Shipping address | Brightlane Checkout",
+      "ax_snapshots_equal": True,
+      "ax_replacements": [],
+    }
+  else:
+    expected_control = (
+      "address-email" if case_id == "co-sem-087" else "payment-cardNumber")
+    expected_selector = (
+      "input#address-email" if case_id == "co-sem-087"
+      else "input#payment-cardNumber")
+    assert target["kind"] == "form-control-with-associated-label"
+    assert target["control_id"] == expected_control
+    assert target["control_selector"] == expected_selector
+    assert target["associated_label_for"] == expected_control
+    assert target["association_method"] == "for"
+  history = evidence["isolation_history"]
+  source_history = item["isolation_history"]
+  assert history["original_report_sha256"] == source_history[
+    "original_isolation_report_sha256"]
+  assert history["original_dom_isolation"] == source_history[
+    "original_dom_isolation"]
+  assert history["original_ax_isolation"] == source_history[
+    "original_ax_isolation"]
+  assert history["corrected_report_sha256"] == source_history[
+    "corrected_isolation_report_sha256"]
+  assert history["corrected_dom_isolation"] == "PASS"
+  assert history["corrected_ax_isolation"] == "PASS"
+  assert history["correction_commit"] == source_history["correction_commit"]
+  manifests = evidence["source_package_manifests"]
+  assert manifests["acquisition"] == index["source_packages"]["acquisition"][
+    "package_manifest_sha256"]
+  assert manifests["original_offline_validation"] == index[
+    "source_packages"]["original_offline_validation"]["package_manifest_sha256"]
+  expected_correction = None if case_id == "co-sem-060" else index[
+    "source_packages"]["corrected_isolation"]["package_manifest_sha256"]
+  assert manifests["corrected_isolation"] == expected_correction
+  assert evidence["shared_physical_clean_tree_sha256"] == index[
+    "shared_clean"]["physical_run_tree_sha256"]
+  assert review["formal_assessment_provenance"] == item[
+    "formal_assessment_provenance"]
+  assert review["approval_boundary"] == {
+    "active_policy_selected": False,
+    "activation_authorized": False,
+    "accepted_current_policy_membership": 233,
+  }
+  assert proposal["record_status"] == "pending-formal-decision"
+  assert mapping["status"] == "inactive"
+  assert "reviewer_identity" not in review
+  assert "signature" not in review
+  findings = "\n".join(review["findings"])
+  for required in (
+    "Seeded evidence was consulted",
+    "no clean-first provenance is claimed",
+    "not LLM confirmation",
+    "No independent human accessibility-expert confirmation is claimed",
+    item["taxonomy"],
+    TARGETS[case_id][0],
+  ):
+    assert required in findings
+  if SEMANTIC_ELEMENTS[case_id] is None:
+    assert "no semantic element ID" in findings
+  else:
+    assert SEMANTIC_ELEMENTS[case_id] in findings
+
+
+def _validate_authoritative_review_set(reviews: list[dict]) -> None:
+  identities = [review["reviewed_contracts"][0]["case_id"]
+                for review in reviews]
+  assert identities == CASES
+  assert len(identities) == len(set(identities)) == 3
+  for case_id, review in zip(CASES, reviews, strict=True):
+    _validate_authoritative_review_binding(case_id, review)
+
+
 def test_exact_membership_assessment_and_boundaries() -> None:
   index = _index()
   assert index["case_ids"] == CASES
@@ -177,7 +330,8 @@ def test_exact_membership_assessment_and_boundaries() -> None:
     "commit": "2823dbfc5f28c5d9130a40f359c396e167821664",
     "tree": "dcbb27f1848a30dd34555cd1fde9107227106e51",
   }
-  assert index["readme_sha256"] == _sha(README)
+  assert index["readme_sha256"] == HISTORICAL_README_SHA256
+  assert _sha(README) != HISTORICAL_README_SHA256
 
 
 @pytest.mark.parametrize("case_id", CASES)
@@ -206,6 +360,81 @@ def test_approval_layer_is_digest_bound_pending_and_inactive(case_id: str) -> No
   }
   cohort = _json(ROOT / item["cohort"]["path"])
   assert cohort["case_ids"] == [case_id]
+
+
+@pytest.mark.parametrize("case_id", CASES)
+def test_authoritative_approval_is_digest_bound_and_inactive(case_id: str) -> None:
+  review_path = PACKAGE / f"checkout-{case_id}-review.json"
+  assert _sha(review_path) == APPROVALS[case_id]
+  _validate_authoritative_review_binding(case_id, _json(review_path))
+  item = _index()["cases"][case_id]
+  assert Path(item["manifest"]["path"]).name not in _json(
+    PACKAGE / "current-policy-validation-plan.json")["active_manifests"]
+
+
+@pytest.mark.parametrize(
+  "mutation",
+  [
+    "wrong-contract-digest",
+    "wrong-candidate",
+    "wrong-semantic-element",
+    "wrong-state",
+    "wrong-route",
+    "wrong-proposal-digest",
+    "wrong-mapping-digest",
+    "missing-required-limitation",
+    "duplicate-approval-identity",
+    "unrelated-approval-identity",
+    "incorrect-source-checkpoint",
+    "premature-active-policy-claim",
+    "fabricated-page-element-id",
+    "incorrect-label-control-binding",
+  ],
+)
+def test_invalid_authoritative_review_bindings_are_rejected(
+  mutation: str,
+) -> None:
+  reviews = [copy.deepcopy(_json(
+    PACKAGE / f"checkout-{case_id}-review.json")) for case_id in CASES]
+  if mutation == "wrong-contract-digest":
+    reviews[0]["reviewed_contracts"][0]["sha256"] = "0" * 64
+  elif mutation == "wrong-candidate":
+    reviews[0]["source_binding"]["candidate_id"] = "cand_wrong"
+  elif mutation == "wrong-semantic-element":
+    reviews[1]["source_binding"]["semantic_element_id"] = "e_wrong"
+  elif mutation == "wrong-state":
+    reviews[0]["evidence_binding"]["clean_state"] = "state_9999"
+  elif mutation == "wrong-route":
+    reviews[1]["evidence_binding"]["route"] = "/wrong"
+  elif mutation == "wrong-proposal-digest":
+    reviews[0]["evidence_binding"]["proposal_sha256"] = "0" * 64
+  elif mutation == "wrong-mapping-digest":
+    reviews[0]["evidence_binding"]["mapping_sha256"] = "0" * 64
+  elif mutation == "missing-required-limitation":
+    reviews[0]["findings"] = [finding for finding in reviews[0]["findings"]
+                              if "Seeded evidence" not in finding]
+  elif mutation == "duplicate-approval-identity":
+    reviews[-1] = copy.deepcopy(reviews[0])
+  elif mutation == "unrelated-approval-identity":
+    reviews[-1]["reviewed_contracts"][0]["case_id"] = "co-sem-999"
+  elif mutation == "incorrect-source-checkpoint":
+    reviews[0]["source_binding"]["review_checkpoint_commit"] = "0" * 40
+  elif mutation == "premature-active-policy-claim":
+    reviews[0]["approval_boundary"]["active_policy_selected"] = True
+  elif mutation == "fabricated-page-element-id":
+    reviews[0]["evidence_binding"]["semantic_target"][
+      "semantic_element_id"] = "e_fabricated"
+  elif mutation == "incorrect-label-control-binding":
+    reviews[1]["evidence_binding"]["semantic_target"][
+      "associated_label_for"] = "unrelated-control"
+  with pytest.raises(AssertionError):
+    _validate_authoritative_review_set(reviews)
+
+
+def test_exact_authoritative_review_membership() -> None:
+  reviews = [_json(PACKAGE / f"checkout-{case_id}-review.json")
+             for case_id in CASES]
+  _validate_authoritative_review_set(reviews)
 
 
 @pytest.mark.parametrize("case_id", CASES)
@@ -330,16 +559,26 @@ def test_no_orphans_approvals_activation_or_raw_evidence_duplication() -> None:
     "PASS": 231, "FAIL": 0, "INSUFFICIENT_EVIDENCE": 2,
     "UNCONTRACTED": 0,
   }
-  assert len(list(PACKAGE.glob("checkout-co-sem-*-review.json"))) == 95
+  approvals = sorted(PACKAGE.glob("checkout-co-sem-*-review.json"))
+  assert len(approvals) == 98
+  predecessor = [path for path in approvals if path.stem.removeprefix(
+    "checkout-").removesuffix("-review") not in CASES]
+  assert len(predecessor) == 95
+  inventory = "".join(
+    f"{path.name}\t{_sha(path)}\n" for path in predecessor).encode("utf-8")
+  assert hashlib.sha256(inventory).hexdigest() == (
+    HISTORICAL_APPROVAL_INVENTORY_SHA256)
   for case_id in CASES:
     item = index["cases"][case_id]
-    assert not (PACKAGE / f"checkout-{case_id}-review.json").exists()
+    assert (PACKAGE / f"checkout-{case_id}-review.json").is_file()
     assert Path(item["manifest"]["path"]).name not in plan["active_manifests"]
   prep_files = [path for path in INDEX.parent.rglob("*") if path.is_file()]
   assert {path.suffix.lower() for path in prep_files} <= {".json", ".md"}
   content = README.read_text(encoding="utf-8")
   assert "pending-formal-decision" in content
-  assert "not authoritative" in content
+  assert "uncommitted" in content
+  assert "95 committed Checkout approvals" in content
+  assert "raise that inventory to 98" in content
   assert "No Group 3 manifest is selected" in content
   assert {byte for byte in README.read_bytes()
           if byte < 32 and byte not in {9, 10, 13}} == set()

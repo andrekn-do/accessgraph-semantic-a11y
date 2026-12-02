@@ -27,6 +27,8 @@ HISTORICAL_README_SHA256 = (
   "3bef38bf3e7db7365d429ff8ee3c551c41d59593a4f3e81d25a364ecfa75b37f")
 EXISTING_APPROVAL_INVENTORY_SHA256 = (
   "07483a266beef72bc59a095862e37b8fb737557a7630ce044775305679913f0c")
+CURRENT_GROUP2_APPROVAL_INVENTORY_SHA256 = (
+  "ab7a75a53d48ba678b8ce92f93d8764781a9887265b045688b6e8455da970e5f")
 
 CASES = ["co-sem-047", "co-sem-091", "co-sem-094", "co-sem-116", "co-sem-117"]
 APPROVALS = {
@@ -496,8 +498,19 @@ def test_no_orphans_activation_or_raw_evidence_duplication() -> None:
     "UNCONTRACTED": 0,
   }
   approvals = sorted(PACKAGE.glob("checkout-co-sem-*-review.json"))
-  assert len(approvals) == 95
-  predecessor = [path for path in approvals if path.stem.removeprefix(
+  assert len(approvals) == 98
+  group3_index = _json(PACKAGE / (
+    "review-evidence/checkout-batch4-group3-approval-preparation/"
+    "checkpoint-index.json"))
+  group3_cases = set(group3_index["case_ids"])
+  historical = [path for path in approvals if path.stem.removeprefix(
+    "checkout-").removesuffix("-review") not in group3_cases]
+  assert len(historical) == 95
+  current_inventory = "".join(
+    f"{path.name}\t{_sha(path)}\n" for path in historical).encode("utf-8")
+  assert hashlib.sha256(current_inventory).hexdigest() == (
+    CURRENT_GROUP2_APPROVAL_INVENTORY_SHA256)
+  predecessor = [path for path in historical if path.stem.removeprefix(
     "checkout-").removesuffix("-review") not in CASES]
   assert len(predecessor) == 90
   inventory = "".join(
