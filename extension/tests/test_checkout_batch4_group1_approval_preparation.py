@@ -23,11 +23,24 @@ SOURCE_INDEX_SHA256 = (
   "ef440a7ececb0499b0d793fe56141aef3c8e4329ea1877f65c6414a672f40c68")
 CURRENT_PLAN_SHA256 = (
   "a55620e950462883cb6d3bfed9ef21eb18d5f136ee78d99e5a78c6ef17d9da19")
+HISTORICAL_README_SHA256 = (
+  "7d6d7ebcbbe27923a3a53e1df776bca121d6b0328bb1711de950035ac25c407b")
+EXISTING_APPROVAL_INVENTORY_SHA256 = (
+  "64fa9cfa199368d5628c49532688d053a94c809c2606d8dca3834d9769160489")
 
 CASES = [
   "co-sem-020", "co-sem-021", "co-sem-023", "co-sem-024",
   "co-sem-052", "co-sem-100", "co-sem-101",
 ]
+APPROVALS = {
+  "co-sem-020": "04d798e5f1b7511fab460975e1c07dc8543835cfe8ee21bca17bae7974407d92",
+  "co-sem-021": "9abce31369898149f9d745f35aaa49c0cd1d647a09abe6c76e495bc5551c463c",
+  "co-sem-023": "a55c5d8a676c0bfc8743bb59014543ebafb7e5f2d83ec1b545ea72dfc05ffe30",
+  "co-sem-024": "dbcd9d9a8e60b75ff4815b8a682a0c4f1cc1665bb6d962d1996373bf6e5203a7",
+  "co-sem-052": "e30f5b1e5c23dc3b49547bc7ec629823ab290ebea3bd9cfa86b101eff2829b24",
+  "co-sem-100": "1d07231bd8abdb1406f03437f2b551b7052a98e8ca35bc79ef56297694e7f99a",
+  "co-sem-101": "e2a3c014c2f4574fedb44b4a9162820550327810b2ec484d127280ce8e0f1a3d",
+}
 CONTRACTS = {
   "co-sem-020": "1fcef9a7ac51fd3b5734a8ec784940dda3335b187e1b3b35232f13d31e2f8556",
   "co-sem-021": "2e1f54db8a1b5fa9d2666cfd96cbd129e26212072d8c58c0bdb8f7213aff66ea",
@@ -150,7 +163,8 @@ def test_exact_membership_assessment_and_boundaries() -> None:
     "commit": "c7158078c5c1411c5173e0f40f4c513baee20e64",
     "tree": "fcc246081f7b2908aacae33f31b69e29a3f32c14",
   }
-  assert index["readme_sha256"] == _sha(README)
+  assert index["readme_sha256"] == HISTORICAL_README_SHA256
+  assert _sha(README) != HISTORICAL_README_SHA256
 
 
 @pytest.mark.parametrize("case_id", CASES)
@@ -249,6 +263,78 @@ def test_invalid_approval_layer_bindings_are_rejected(
       case_id, index, proposal, mapping, manifest, reviewed)
 
 
+@pytest.mark.parametrize("case_id", CASES)
+def test_authoritative_approval_is_digest_bound_and_inactive(case_id: str) -> None:
+  index, proposal, mapping, manifest, reviewed = _documents(case_id)
+  item = index["cases"][case_id]
+  review_path = PACKAGE / f"checkout-{case_id}-review.json"
+  review = _json(review_path)
+  assert _sha(review_path) == APPROVALS[case_id]
+  assert review["schema_version"] == "artifact-contract-review-v1"
+  assert review["cohort"] == f"checkout-{case_id}-reviewed"
+  assert review["verdict"] == "PASS"
+  assert review["source_review_verdict"] == (
+    "PASS_WITH_DOCUMENTED_LIMITATIONS")
+  assert review["reviewed_contracts"] == [{
+    "case_id": case_id, "sha256": CONTRACTS[case_id]}]
+  source = review["source_binding"]
+  assert source["candidate_id"] == CANDIDATES[case_id]
+  assert source["candidate_ids"] == [CANDIDATES[case_id]]
+  assert source["candidate_identity_scope"] == "case-and-run-local"
+  assert source["review_checkpoint_commit"] == (
+    "30e181428fed04c509b8a94bb2d6a1cd7829ab62")
+  assert source["review_checkpoint_tree"] == (
+    "642cb84cd17f3b7b11099e41d796246e22fccd96")
+  assert source["review_checkpoint_index_sha256"] == (
+    "e5d0eb8b6436807a3d5f020a72f743e91dbca59441475d1f5689bca2f31dfb5d")
+  assert source["source_checkpoint_commit"] == index["source_checkpoint"][
+    "commit"]
+  assert source["source_checkpoint_tree"] == index["source_checkpoint"]["tree"]
+  assert source["source_checkpoint_index_sha256"] == SOURCE_INDEX_SHA256
+  assert source["application_tree"] == index["frozen_application_source"][
+    "git_tree"]
+  evidence = review["evidence_binding"]
+  assert evidence["proposal_path"] == item["proposal"]["path"]
+  assert evidence["proposal_sha256"] == item["proposal"]["sha256"]
+  assert evidence["mapping_path"] == item["mapping"]["path"]
+  assert evidence["mapping_sha256"] == item["mapping"]["sha256"]
+  assert evidence["clean_retained_tree_sha256"] == item["evidence"][
+    "clean_tree_sha256"]
+  assert evidence["seeded_retained_tree_sha256"] == item["evidence"][
+    "seeded_tree_sha256"]
+  assert evidence["clean_recovery"] == "0/1"
+  assert evidence["seeded_recovery"] == "1/1"
+  assert evidence["candidate_cardinality"] == 1
+  assert evidence["clean_state"] == evidence["seeded_state"] == "state_0000"
+  assert evidence["route"] == "/products"
+  assert evidence["canonical_state"] == "CO-S001"
+  assert evidence["package_level_control_status"] == "NOT_CONFIGURED"
+  assert evidence["configured_controls"] == []
+  assert evidence["contract_validation"] == "PASS"
+  assert evidence["mutation_isolation"] == "PASS"
+  assert evidence["target_state_binding"] == "PASS"
+  assert evidence["dom_isolation"] == evidence["ax_isolation"] == "PASS"
+  assert evidence["seeded_artifact_consulted"] is True
+  assert evidence["clean_first_provenance_claimed"] is False
+  assert evidence["llm_judgment_performed"] is False
+  assert review["formal_assessment_provenance"] == item[
+    "formal_assessment_provenance"]
+  assert review["approval_boundary"] == {
+    "active_policy_selected": False,
+    "activation_authorized": False,
+    "accepted_current_policy_membership": 233,
+  }
+  assert mapping["status"] == "inactive"
+  assert Path(item["manifest"]["path"]).name not in _json(
+    PACKAGE / "current-policy-validation-plan.json")["active_manifests"]
+  assert "reviewer_identity" not in review
+  assert "signature" not in review
+  findings = "\n".join(review["findings"])
+  assert item["taxonomy"] in findings
+  assert item["semantic_element_id"] in findings
+  assert TARGETS[case_id] in findings
+
+
 def test_special_context_and_destination_limitations_are_preserved() -> None:
   index = _index()
   assert "contextual references" in index["cases"]["co-sem-052"][
@@ -261,9 +347,21 @@ def test_special_context_and_destination_limitations_are_preserved() -> None:
              for limitation in proposal_101["limitations"])
   assert all(proposal["scenario"]["graph_transition"] is None
              for proposal in (proposal_100, proposal_101))
+  findings_052 = "\n".join(_json(
+    PACKAGE / "checkout-co-sem-052-review.json")["findings"])
+  findings_100 = "\n".join(_json(
+    PACKAGE / "checkout-co-sem-100-review.json")["findings"])
+  findings_101 = "\n".join(_json(
+    PACKAGE / "checkout-co-sem-101-review.json")["findings"])
+  assert "single intended candidate" in findings_052
+  assert "two contained links are contextual references" in findings_052
+  assert "mutated Products link itself was not activated" in findings_100
+  assert "no observed transition through that link is claimed" in findings_100
+  assert "external Returns destination was not visited" in findings_101
+  assert "no destination-content or observed-transition claim" in findings_101
 
 
-def test_no_orphans_approvals_activation_or_raw_evidence_duplication() -> None:
+def test_no_orphans_activation_or_raw_evidence_duplication() -> None:
   index = _index()
   plan = _json(PACKAGE / "current-policy-validation-plan.json")
   status = _json(PACKAGE / "implemented-current-policy-status.json")
@@ -275,12 +373,23 @@ def test_no_orphans_approvals_activation_or_raw_evidence_duplication() -> None:
     "PASS": 231, "FAIL": 0, "INSUFFICIENT_EVIDENCE": 2,
     "UNCONTRACTED": 0,
   }
-  assert len(list(PACKAGE.glob("checkout-co-sem-*-review.json"))) == 83
+  approvals = sorted(PACKAGE.glob("checkout-co-sem-*-review.json"))
+  assert len(approvals) == 90
+  predecessor = [path for path in approvals if path.stem.removeprefix(
+    "checkout-").removesuffix("-review") not in CASES]
+  inventory = "".join(
+    f"{path.name}\t{_sha(path)}\n" for path in predecessor).encode("utf-8")
+  assert hashlib.sha256(inventory).hexdigest() == EXISTING_APPROVAL_INVENTORY_SHA256
   for case_id in CASES:
     item = index["cases"][case_id]
-    assert not (PACKAGE / f"checkout-{case_id}-review.json").exists()
+    assert (PACKAGE / f"checkout-{case_id}-review.json").is_file()
     assert Path(item["manifest"]["path"]).name not in plan["active_manifests"]
   prep_files = [path for path in INDEX.parent.rglob("*") if path.is_file()]
   assert {path.suffix.lower() for path in prep_files} <= {".json", ".md"}
+  content = README.read_text(encoding="utf-8")
+  assert "authoritative `PASS` decisions" in content
+  assert "proposals remain `pending-formal-decision`" in content
+  assert "exactly 90 records" in content
+  assert "None of the seven Batch 4 Group 1 manifests is selected" in content
   assert {byte for byte in README.read_bytes()
           if byte < 32 and byte not in {9, 10, 13}} == set()
