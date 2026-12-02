@@ -1,0 +1,119 @@
+{
+  "state_id": "state_0005",
+  "url": "http://127.0.0.1:8771/returns-and-refunds.html",
+  "depth": 1,
+  "parent_state": "state_0000",
+  "action_from_parent": {
+    "type": "focused_script_step",
+    "text": "Open controlled support destination",
+    "primary_trigger": {
+      "type": "click",
+      "selector": "[data-testid=\"support-returns\"]",
+      "data_testid": "support-returns",
+      "dom_path": "div#root>div>main>div:nth-of-type(2)>aside>section:nth-of-type(2)>a",
+      "href": "http://127.0.0.1:8771/returns-and-refunds.html",
+      "text": "Shipping information",
+      "accessible_name": "Shipping information",
+      "tag_name": "a"
+    }
+  },
+  "route": "/returns-and-refunds.html",
+  "title": "Returns and refunds",
+  "html_hash": "47b9a10797ac48e6941aa93393f2c4c7fb2a8fe379c4fd8894c64f6b6fdd7794",
+  "dom_identity_hash": "9a33f959e0f689e0c115c203b89e504a88ef077ce1a893c27e9f752249928256",
+  "html": "dom.html",
+  "screenshot": "screenshot.png",
+  "screenshot_mode": "full_page",
+  "aria_snapshot": {
+    "status": "ok",
+    "path": "aria_snapshot.json"
+  },
+  "accessibility_context": "accessibility_context.json",
+  "screenshot_tiles": [],
+  "coordinate_space": {
+    "schema_version": "coordinate_space_v1",
+    "bounding_boxes": {
+      "units": "css_pixels",
+      "origin": "viewport",
+      "source": "Element.getBoundingClientRect",
+      "captured_with": "accessibility_context"
+    },
+    "screenshot": {
+      "units": "image_pixels",
+      "mode": "full_page",
+      "image": {
+        "status": "ok",
+        "width": 1280,
+        "height": 720,
+        "mode": "RGB"
+      }
+    },
+    "screenshot_capture": {
+      "viewport": {
+        "width": 1280,
+        "height": 720,
+        "client_width": 1280,
+        "client_height": 720
+      },
+      "device_pixel_ratio": 1,
+      "scroll_offset": {
+        "x": 0,
+        "y": 0
+      },
+      "document": {
+        "scroll_width": 1280,
+        "scroll_height": 720
+      },
+      "captured_at_utc": "2026-12-02T17:51:04.189896Z",
+      "status": "ok"
+    },
+    "evidence_capture": {
+      "viewport": {
+        "width": 1280,
+        "height": 720,
+        "client_width": 1280,
+        "client_height": 720
+      },
+      "device_pixel_ratio": 1,
+      "scroll_offset": {
+        "x": 0,
+        "y": 0
+      },
+      "document": {
+        "scroll_width": 1280,
+        "scroll_height": 720
+      },
+      "captured_at_utc": "2026-12-02T17:51:04.272162Z",
+      "status": "ok"
+    },
+    "capture_order": [
+      "dom_snapshot",
+      "screenshot_coordinate_metrics",
+      "primary_screenshot",
+      "tile_screenshots",
+      "aria_snapshot",
+      "accessibility_context",
+      "evidence_coordinate_metrics"
+    ],
+    "transform_note": "Bounding boxes use viewport-relative CSS pixels. Full-page screenshot coordinates require scroll-offset and image-scale handling; viewport screenshots require image-to-viewport scaling.",
+    "warnings": []
+  },
+  "focused_acquisition": {
+    "schema_version": "1",
+    "method": "focused_scripted",
+    "app_name": "checkout-flow",
+    "benchmark_name": "controlled-local-spas-checkout-flow",
+    "benchmark_state_id": "CO-S008",
+    "focused_state_name": "controlled_support_destination",
+    "action_path": [
+      "Products",
+      "Controlled support destination"
+    ],
+    "active_test_id": null,
+    "key_validated_selectors": [
+      "main",
+      "h1"
+    ],
+    "source_script": "scripts\\benchmarks\\checkout\\runner.py"
+  }
+}

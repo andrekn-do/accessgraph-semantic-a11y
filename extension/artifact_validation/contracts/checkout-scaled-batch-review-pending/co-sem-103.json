@@ -1,0 +1,262 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "co-sem-103",
+  "application": "checkout-flow",
+  "profile": "checkout-co-sem-103",
+  "effects": [
+    {
+      "seed_id": "co-sem-103",
+      "subject_id": "checkout.address.continueToPayment",
+      "property": "activation_destination",
+      "value": {
+        "seeded_behavior": "On the Shipping address route, keep the Continue to payment submit button and valid address form unchanged, but route a valid submission to the existing Cart page instead of Payment.",
+        "expected_candidate": {
+          "candidate_type": "button-label-mismatch",
+          "selection_reason": "visible_button_with_label_and_context_evidence",
+          "type": "button-label-mismatch",
+          "selector_hint": "[data-testid=\"continue-to-payment\"]",
+          "visible_text": "Continue to payment",
+          "accessible_name": "Continue to payment",
+          "destination_route": "/cart",
+          "destination_heading": "Cart"
+        },
+        "expected_evidence": {
+          "bucket": "buttons",
+          "selector_hint": "[data-testid=\"continue-to-payment\"]",
+          "attributes": {
+            "tag": "button",
+            "type": "submit",
+            "text": "Continue to payment",
+            "accessible_name": "Continue to payment"
+          },
+          "primary_evidence_key": "button",
+          "context": {
+            "route": "/checkout/address",
+            "document_title": "Shipping address | Brightlane Checkout",
+            "source_purpose": "Continue to payment is the Shipping address form submit control.",
+            "destination_state_context_v1": "The uniquely matched outgoing transition leads to a saved /cart state with title Cart | Brightlane Checkout and h1 Cart."
+          }
+        }
+      }
+    }
+  ],
+  "mutation_targets": [
+    "continue-to-payment"
+  ],
+  "states": [
+    {
+      "label": "address",
+      "clean_state": "state_0002",
+      "seeded_state": "state_0002",
+      "expected_route": "/checkout/address",
+      "expected_canonical_state": "CO-S003",
+      "dom_differences": [],
+      "ax_replacements": []
+    }
+  ],
+  "transition": {
+    "source_clean_state": "state_0002",
+    "source_seeded_state": "state_0002",
+    "clean": {
+      "destination_state": "state_0003",
+      "expected_route": "/checkout/payment",
+      "expected_canonical_state": "CO-S004",
+      "trigger": {
+        "type": "click",
+        "selector": "[data-testid=\"continue-to-payment\"]",
+        "data_testid": "continue-to-payment",
+        "dom_path": "div#root>div>main>div:nth-of-type(2)>div>section>form>button",
+        "text": "Continue to payment",
+        "accessible_name": "Continue to payment",
+        "button_type": "submit",
+        "tag_name": "button"
+      },
+      "expected_url": "http://127.0.0.1:51492/checkout/payment"
+    },
+    "seeded": {
+      "destination_state": "state_0003",
+      "expected_route": "/cart",
+      "expected_canonical_state": "CO-S018",
+      "trigger": {
+        "type": "click",
+        "selector": "[data-testid=\"continue-to-payment\"]",
+        "data_testid": "continue-to-payment",
+        "dom_path": "div#root>div>main>div:nth-of-type(2)>div>section>form>button",
+        "text": "Continue to payment",
+        "accessible_name": "Continue to payment",
+        "button_type": "submit",
+        "tag_name": "button"
+      },
+      "expected_url": "http://127.0.0.1:53292/cart"
+    },
+    "destinations_equivalent": false,
+    "destination_comparison_label": null,
+    "clean_invariant": {
+      "state": "state_0003",
+      "dom_facts": [
+        {
+          "path": "testid:route-payment>div[0]>h1[0]>#text[0]",
+          "field": "text",
+          "value": "Payment"
+        }
+      ],
+      "ax_fragments": [
+        "  - heading \"Payment\" [level=1]"
+      ]
+    },
+    "seeded_invariant": {
+      "state": "state_0003",
+      "dom_facts": [
+        {
+          "path": "testid:route-cart>div[0]>h1[0]>#text[0]",
+          "field": "text",
+          "value": "Cart"
+        }
+      ],
+      "ax_fragments": [
+        "  - heading \"Cart\" [level=1]"
+      ]
+    }
+  },
+  "draft_review": {
+    "status": "review-pending",
+    "preparation_method": "observed-clean-seeded-exact-draft-v1",
+    "derived_from": {
+      "authoritative_profile": "checkout-co-sem-103",
+      "clean_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-remaining-graph-acquisition-8041469-v1\\payload\\clean\\co-sem-103",
+      "seeded_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-remaining-graph-acquisition-8041469-v1\\payload\\seeded\\co-sem-103",
+      "clean_source_state": "state_0002",
+      "seeded_source_state": "state_0002",
+      "acquisition_package": {
+        "path": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-remaining-graph-acquisition-8041469-v1",
+        "package_manifest_sha256": "06c1d6d62064f1e55411b747b3fa9e53cf59ae03069005357025d41bc465bd87",
+        "package_tree_sha256": "6169e9ba948d34dce4a12dd73cdecb9fab8436ceb7e0c34bc3339718002bdaa1",
+        "payload_manifest_sha256": "88104e10719de325d6823e79e70f5e6edef30d8b3fa4583e37c1d11d3a22195f",
+        "payload_tree_sha256": "d5e19e9ed33b7c79054048e5abaddaf3c79fbd2cc60b0925bb66cb3b767fbd8b"
+      },
+      "offline_package": {
+        "path": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-remaining-graph-offline-8041469-v1",
+        "package_manifest_sha256": "f4eeab956f32beb1fd6f03ae2f7fae6c3e56cb45ac907f74deedf2f0498120f4",
+        "package_tree_sha256": "06e09aa94f9f61096868207f1bf1321457d1185b215b264aa9b18ddfcc354bbe",
+        "payload_manifest_sha256": "5e09f7ab4ace2bb52b1f972c99b1745885e070d39cacc096e69dfe3b05ca407f",
+        "payload_tree_sha256": "a93d4aea15cc97a65a35f4413f70f25ae338bb4767ece7fb492557ed81baf5f7"
+      },
+      "offline_case_results": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-remaining-graph-offline-8041469-v1\\payload\\case-results.json",
+      "offline_case_results_sha256": "1eda638c3d90598d429962635e64ccc57a58efd747581691d068d2610f014068",
+      "graph_context_validation": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-remaining-graph-offline-8041469-v1\\payload\\graph-context-validation.json",
+      "graph_context_validation_sha256": "9e71cd88bd2f8b07f95f228b5daa89ba32bdbe2ba3df63ea39f82db193cb94f5"
+    },
+    "seeded_artifact_consulted": true,
+    "clean_first_provenance_claimed": false,
+    "formal_approval_created": false,
+    "unsupported_effects": [],
+    "unresolved_expectations": [
+      "Complete production destination isolation requires independently reviewed clean destination references before activation."
+    ],
+    "manual_decisions": [
+      "The draft binds exact observed source DOM and accessibility differences to authoritative mutation metadata.",
+      "The required transition and destination evidence are bound separately from candidate recovery.",
+      "Seeded evidence was consulted; no clean-first semantic-review or formal-approval claim is made.",
+      "Candidate recovery is deterministic pipeline output, not LLM-confirmed semantic judgment."
+    ],
+    "preparation_validation": {
+      "status": "PASS_WITH_DESTINATION_REFERENCE_BINDING_PENDING",
+      "dom_isolation": "PASS",
+      "ax_isolation": "PASS",
+      "transition_validation": "PASS",
+      "destination_isolation": "INSUFFICIENT_EVIDENCE",
+      "external_graph_validation": "PASS"
+    },
+    "candidate_binding": {
+      "candidate_id": "cand_113eac03307e",
+      "semantic_element_id": "e_8079e32f",
+      "selector": "[data-testid=\"continue-to-payment\"]",
+      "candidate_type": "button-label-mismatch",
+      "selection_reason": "visible_button_with_label_and_context_evidence",
+      "expected_logical_cardinality": 1,
+      "actual_logical_cardinality": {
+        "clean": 0,
+        "seeded": 1
+      },
+      "clean_recovery": "0/1",
+      "seeded_recovery": "1/1",
+      "raw_candidate_counts": {
+        "clean_all": 17,
+        "clean_applicable_type_all_states": 17,
+        "clean_logical_target_matches": 0,
+        "clean_relevant_source_state": 1,
+        "seeded_all": 22,
+        "seeded_applicable_type_all_states": 22,
+        "seeded_logical_target_matches": 1,
+        "seeded_relevant_source_state": 1
+      },
+      "candidate_source_path": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-remaining-graph-offline-8041469-v1\\payload\\candidate-recovery\\co-sem-103\\seeded-candidates\\candidates.jsonl",
+      "candidate_source_sha256": "9d1a4a2b53642cdfde2e457507b6360a7d98442c96dc95f427d387889259376c",
+      "clean_score_summary_sha256": "605279d8a1a4231b68b553bf7d90e36712af6b1da0b3d5fb90727af1e4437a7a",
+      "seeded_score_summary_sha256": "16c46db996eab924a94043a56b79be6a817ca137ec62a0ca2f7aaa78b09719cb"
+    },
+    "graph_binding": {
+      "clean_destination": {
+        "canonical_state": "CO-S004",
+        "route": "/checkout/payment",
+        "state": "state_0003"
+      },
+      "clean_transition": {
+        "action": {
+          "primary_trigger": {
+            "accessible_name": "Continue to payment",
+            "button_type": "submit",
+            "data_testid": "continue-to-payment",
+            "dom_path": "div#root>div>main>div:nth-of-type(2)>div>section>form>button",
+            "selector": "[data-testid=\"continue-to-payment\"]",
+            "tag_name": "button",
+            "text": "Continue to payment",
+            "type": "click"
+          },
+          "text": "Submit shipping address",
+          "type": "focused_script_step"
+        },
+        "from": "state_0002",
+        "to": "state_0003"
+      },
+      "destination_validation": {
+        "clean": "payment-route",
+        "mode": "distinct_destination_invariants",
+        "seeded": "cart-route-CO-S018",
+        "status": "PASS"
+      },
+      "required_graph_check_not_applicable": false,
+      "seeded_destination": {
+        "canonical_state": "CO-S018",
+        "route": "/cart",
+        "state": "state_0003"
+      },
+      "seeded_transition": {
+        "action": {
+          "primary_trigger": {
+            "accessible_name": "Continue to payment",
+            "button_type": "submit",
+            "data_testid": "continue-to-payment",
+            "dom_path": "div#root>div>main>div:nth-of-type(2)>div>section>form>button",
+            "selector": "[data-testid=\"continue-to-payment\"]",
+            "tag_name": "button",
+            "text": "Continue to payment",
+            "type": "click"
+          },
+          "text": "Submit shipping address",
+          "type": "focused_script_step"
+        },
+        "from": "state_0002",
+        "to": "state_0003"
+      },
+      "source": {
+        "canonical_state": "CO-S003",
+        "route": "/checkout/address",
+        "state": "state_0002"
+      },
+      "source_ax_isolation": "PASS",
+      "source_dom_isolation": "PASS",
+      "status": "PASS"
+    }
+  }
+}

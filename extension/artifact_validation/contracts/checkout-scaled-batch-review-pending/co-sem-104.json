@@ -1,0 +1,304 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "co-sem-104",
+  "application": "checkout-flow",
+  "profile": "checkout-co-sem-104",
+  "effects": [
+    {
+      "seed_id": "co-sem-104",
+      "subject_id": "checkout.cart.deskLamp.increment",
+      "property": "activation_target",
+      "value": {
+        "seeded_behavior": "In a two-item Cart, keep the Desk lamp increment button's visible label, accessible name, native semantics, and row placement unchanged, but bind its activation to the Notebook set so Desk lamp remains at quantity 1 and Notebook set increases to quantity 2.",
+        "expected_candidate": {
+          "candidate_type": "button-label-mismatch",
+          "selection_reason": "visible_button_with_label_and_context_evidence",
+          "type": "button-label-mismatch",
+          "selector_hint": "[data-testid=\"cart-increment-prod-desk-lamp\"]",
+          "visible_text": "+",
+          "accessible_name": "Increase Desk lamp quantity",
+          "destination_route": "/cart",
+          "destination_heading": "Cart",
+          "destination_elements": [
+            {
+              "bucket": "visual_cues",
+              "accessible_name": "Desk lamp quantity controls",
+              "text": "- 1 +"
+            },
+            {
+              "bucket": "visual_cues",
+              "accessible_name": "Notebook set quantity controls",
+              "text": "- 2 +"
+            }
+          ]
+        },
+        "expected_evidence": {
+          "bucket": "buttons",
+          "selector_hint": "[data-testid=\"cart-increment-prod-desk-lamp\"]",
+          "attributes": {
+            "tag": "button",
+            "type": "button",
+            "text": "+",
+            "accessible_name": "Increase Desk lamp quantity"
+          },
+          "primary_evidence_key": "button",
+          "context": {
+            "route": "/cart",
+            "document_title": "Cart | Brightlane Checkout",
+            "nearest_heading": "Desk lamp",
+            "source_purpose": "Increase Desk lamp quantity is the increment control in the Desk lamp row.",
+            "destination_state_context_v1": "The uniquely matched outgoing transition stays on Cart and exposes Desk lamp quantity controls at 1 and Notebook set quantity controls at 2."
+          }
+        }
+      }
+    }
+  ],
+  "mutation_targets": [
+    "cart-increment-prod-desk-lamp"
+  ],
+  "states": [
+    {
+      "label": "cart",
+      "clean_state": "state_0001",
+      "seeded_state": "state_0001",
+      "expected_route": "/cart",
+      "expected_canonical_state": "CO-S002",
+      "dom_differences": [],
+      "ax_replacements": []
+    }
+  ],
+  "transition": {
+    "source_clean_state": "state_0001",
+    "source_seeded_state": "state_0001",
+    "clean": {
+      "destination_state": "state_0002",
+      "expected_route": "/cart",
+      "expected_canonical_state": "CO-S019",
+      "trigger": {
+        "type": "click",
+        "selector": "[data-testid=\"cart-increment-prod-desk-lamp\"]",
+        "data_testid": "cart-increment-prod-desk-lamp",
+        "dom_path": "main>div:nth-of-type(2)>div>section>ul>li:nth-of-type(1)>div:nth-of-type(2)>button:nth-of-type(2)",
+        "text": "+",
+        "accessible_name": "Increase Desk lamp quantity",
+        "button_type": "button",
+        "tag_name": "button"
+      },
+      "expected_url": "http://127.0.0.1:58444/cart"
+    },
+    "seeded": {
+      "destination_state": "state_0002",
+      "expected_route": "/cart",
+      "expected_canonical_state": "CO-S019",
+      "trigger": {
+        "type": "click",
+        "selector": "[data-testid=\"cart-increment-prod-desk-lamp\"]",
+        "data_testid": "cart-increment-prod-desk-lamp",
+        "dom_path": "main>div:nth-of-type(2)>div>section>ul>li:nth-of-type(1)>div:nth-of-type(2)>button:nth-of-type(2)",
+        "text": "+",
+        "accessible_name": "Increase Desk lamp quantity",
+        "button_type": "button",
+        "tag_name": "button"
+      },
+      "expected_url": "http://127.0.0.1:60051/cart"
+    },
+    "destinations_equivalent": false,
+    "destination_comparison_label": null,
+    "clean_invariant": {
+      "state": "state_0002",
+      "dom_facts": [
+        {
+          "path": "testid:cart-quantity-prod-desk-lamp>#text[0]",
+          "field": "text",
+          "value": "2"
+        },
+        {
+          "path": "testid:cart-quantity-prod-notebook-set>#text[0]",
+          "field": "text",
+          "value": "1"
+        }
+      ],
+      "ax_fragments": [
+        "          - status \"Desk lamp quantity\": \"2\"",
+        "          - status \"Notebook set quantity\": \"1\""
+      ]
+    },
+    "seeded_invariant": {
+      "state": "state_0002",
+      "dom_facts": [
+        {
+          "path": "testid:cart-quantity-prod-desk-lamp>#text[0]",
+          "field": "text",
+          "value": "1"
+        },
+        {
+          "path": "testid:cart-quantity-prod-notebook-set>#text[0]",
+          "field": "text",
+          "value": "2"
+        }
+      ],
+      "ax_fragments": [
+        "          - status \"Desk lamp quantity\": \"1\"",
+        "          - status \"Notebook set quantity\": \"2\""
+      ]
+    }
+  },
+  "draft_review": {
+    "status": "review-pending",
+    "preparation_method": "observed-clean-seeded-exact-draft-v1",
+    "derived_from": {
+      "authoritative_profile": "checkout-co-sem-104",
+      "clean_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-graph-102-104-acquisition-17f75a7-v1\\payload\\clean\\co-sem-104",
+      "seeded_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-graph-102-104-acquisition-17f75a7-v1\\payload\\seeded\\co-sem-104",
+      "clean_source_state": "state_0001",
+      "seeded_source_state": "state_0001",
+      "acquisition_package": {
+        "path": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-graph-102-104-acquisition-17f75a7-v1",
+        "package_manifest_sha256": "72100d388eb6082f5c6ea87a4e925444ba24aaaad6437df02286d9cb7847eae7",
+        "package_tree_sha256": "bcf1330386aa484eccee14b81aa04822a6780d897867c95673527512f41aa459",
+        "payload_manifest_sha256": "a17bd2ce217f1865d09c7c10d25d299678a6d5115a66cb27103f586acb94be67",
+        "payload_tree_sha256": "e0bb3ed83051bd5f7b3abb5b1426f2d0a7b5467731ee3818e6228a442a6337fe"
+      },
+      "offline_package": {
+        "path": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-graph-102-104-offline-17f75a7-v1",
+        "package_manifest_sha256": "45419c31d0a36e304ce043022b20092dfc81251e44321323c8f2903426972e23",
+        "package_tree_sha256": "0e0e15b98ddd59f1da8d919497caf61d3dd9e5fab6e59374665c0d7c0183f014",
+        "payload_manifest_sha256": "9c5476ef7a900a3e8f9a922735683f945554091dfe196aa8e522c44e5458fd6b",
+        "payload_tree_sha256": "cac6ec6bb3e47521b1100b6fecd48b30e2a4ac85704ae9c9e195910d04debaa2"
+      },
+      "offline_case_results": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-graph-102-104-offline-17f75a7-v1\\payload\\case-results.json",
+      "offline_case_results_sha256": "b275004a01a8130ecd31baf2297bd253ad026af8cc0f8d38dec56fa875fd0419",
+      "graph_context_validation": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-graph-102-104-offline-17f75a7-v1\\payload\\graph-context-validation.json",
+      "graph_context_validation_sha256": "66a0299946f452375c1869b74caf7be93344d46d5ff021cd8e415301e0229773"
+    },
+    "seeded_artifact_consulted": true,
+    "clean_first_provenance_claimed": false,
+    "formal_approval_created": false,
+    "unsupported_effects": [],
+    "unresolved_expectations": [
+      "Complete production destination isolation requires independently reviewed clean destination references before activation."
+    ],
+    "manual_decisions": [
+      "The draft binds exact observed source DOM and accessibility differences to authoritative mutation metadata.",
+      "The required transition and destination evidence are bound separately from candidate recovery.",
+      "Seeded evidence was consulted; no clean-first semantic-review or formal-approval claim is made.",
+      "Candidate recovery is deterministic pipeline output, not LLM-confirmed semantic judgment."
+    ],
+    "preparation_validation": {
+      "status": "PASS_WITH_DESTINATION_REFERENCE_BINDING_PENDING",
+      "dom_isolation": "PASS",
+      "ax_isolation": "PASS",
+      "transition_validation": "PASS",
+      "destination_isolation": "INSUFFICIENT_EVIDENCE",
+      "external_graph_validation": "PASS"
+    },
+    "candidate_binding": {
+      "candidate_id": "cand_6424c2229c4d",
+      "semantic_element_id": "e_12d0953f",
+      "selector": "[data-testid=\"cart-increment-prod-desk-lamp\"]",
+      "candidate_type": "button-label-mismatch",
+      "selection_reason": "visible_button_with_label_and_context_evidence",
+      "expected_logical_cardinality": 1,
+      "actual_logical_cardinality": {
+        "clean": 0,
+        "seeded": 1
+      },
+      "clean_recovery": "0/1",
+      "seeded_recovery": "1/1",
+      "raw_candidate_counts": {
+        "clean_all": 25,
+        "clean_applicable_type_all_states": 25,
+        "clean_logical_target_matches": 0,
+        "clean_relevant_source_state": 9,
+        "seeded_all": 25,
+        "seeded_applicable_type_all_states": 25,
+        "seeded_logical_target_matches": 1,
+        "seeded_relevant_source_state": 9
+      },
+      "candidate_source_path": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-graph-102-104-offline-17f75a7-v1\\payload\\candidate-recovery\\co-sem-104\\seeded-candidates\\candidates.jsonl",
+      "candidate_source_sha256": "370e56b70f46f6d8bf3e4b2ee3383f6ebc2130fda3feefa924a9be07e6d46a51",
+      "clean_score_summary_sha256": "ff645c8e0397829738791139bd8c0f76b4dd7f884c5c7f980957fdfecbb2abe2",
+      "seeded_score_summary_sha256": "d8cd3404fb01448d3bb273a76a20b6d0e588823d23dbdca3499d71f6696737cb"
+    },
+    "graph_binding": {
+      "clean_destination": {
+        "canonical_state": "CO-S019",
+        "route": "/cart",
+        "state": "state_0002",
+        "title": "Cart | Brightlane Checkout"
+      },
+      "clean_transition": {
+        "action": {
+          "primary_trigger": {
+            "accessible_name": "Increase Desk lamp quantity",
+            "button_type": "button",
+            "data_testid": "cart-increment-prod-desk-lamp",
+            "dom_path": "main>div:nth-of-type(2)>div>section>ul>li:nth-of-type(1)>div:nth-of-type(2)>button:nth-of-type(2)",
+            "selector": "[data-testid=\"cart-increment-prod-desk-lamp\"]",
+            "tag_name": "button",
+            "text": "+",
+            "type": "click"
+          },
+          "text": "Activate Increase Desk lamp quantity",
+          "type": "focused_script_step"
+        },
+        "from": "state_0001",
+        "to": "state_0002"
+      },
+      "destination_ax_isolation": "PASS",
+      "destination_dom_isolation": "PASS",
+      "destination_validation": {
+        "clean_quantities": {
+          "desk_lamp": 2,
+          "notebook_set": 1
+        },
+        "mode": "distinct_quantity_result_invariants",
+        "seeded_quantities": {
+          "desk_lamp": 1,
+          "notebook_set": 2
+        },
+        "status": "PASS"
+      },
+      "required_graph_check_not_applicable": false,
+      "seeded_destination": {
+        "canonical_state": "CO-S019",
+        "route": "/cart",
+        "state": "state_0002",
+        "title": "Cart | Brightlane Checkout"
+      },
+      "seeded_transition": {
+        "action": {
+          "primary_trigger": {
+            "accessible_name": "Increase Desk lamp quantity",
+            "button_type": "button",
+            "data_testid": "cart-increment-prod-desk-lamp",
+            "dom_path": "main>div:nth-of-type(2)>div>section>ul>li:nth-of-type(1)>div:nth-of-type(2)>button:nth-of-type(2)",
+            "selector": "[data-testid=\"cart-increment-prod-desk-lamp\"]",
+            "tag_name": "button",
+            "text": "+",
+            "type": "click"
+          },
+          "text": "Activate Increase Desk lamp quantity",
+          "type": "focused_script_step"
+        },
+        "from": "state_0001",
+        "to": "state_0002"
+      },
+      "source": {
+        "canonical_state": "CO-S002",
+        "route": "/cart",
+        "state": "state_0001"
+      },
+      "source_ax_isolation": "PASS",
+      "source_dom_isolation": "PASS",
+      "source_validation": {
+        "mode": "identical_two_item_cart",
+        "quantities": {
+          "desk_lamp": 1,
+          "notebook_set": 1
+        }
+      },
+      "status": "PASS"
+    }
+  }
+}
