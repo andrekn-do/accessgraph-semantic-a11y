@@ -1,0 +1,205 @@
+{
+  "application": "checkout-flow",
+  "case_id": "co-sem-092",
+  "effects": [
+    {
+      "seed_id": "co-sem-092",
+      "subject_id": "checkout.cart.emptyHeading",
+      "property": "visible_text",
+      "value": {
+        "seeded_behavior": "After the sole Desk lamp item is removed through its normal decrement control, keep the /cart route, Cart document title, Cart h1, native empty-state h2, empty-cart description, Browse products action, zero-item state, navigation, and behavior unchanged but change the empty-state h2 visible text and natural accessible name to Cart items.",
+        "expected_candidate": {
+          "candidate_type": "heading-not-descriptive",
+          "selection_reason": "heading_with_section_context_evidence",
+          "type": "heading-not-descriptive",
+          "selector_hint": "h2#empty-cart-heading",
+          "tag": "h2",
+          "level": 2,
+          "text": "Cart items",
+          "accessible_name": "Cart items"
+        },
+        "expected_evidence": {
+          "selector_hint": "h2#empty-cart-heading",
+          "attributes": {
+            "tag": "h2",
+            "text": "Cart items",
+            "level": 2,
+            "accessible_name": "Cart items"
+          },
+          "bucket": "headings",
+          "primary_evidence_key": "heading",
+          "context": {
+            "route": "/cart",
+            "document_title": "Cart | Brightlane Checkout",
+            "outline_context": "h1 Cart, h2 Cart items",
+            "current_state_purpose_evidence": "Review cart items and quantity controls; Add a product before continuing checkout; Browse products; no Cart item list is present.",
+            "incoming_transition_evidence": "Non-empty Cart state -> activate Decrease Desk lamp quantity at quantity one -> empty Cart state.",
+            "state_identity_note": "The final state remains /cart but contains zero cart-item elements and the empty-cart description and Browse products action, distinguishing this conditional h2 from the Cart route h1 and the non-empty Cart items h2."
+          }
+        }
+      }
+    }
+  ],
+  "mutation_targets": [
+    "route-cart"
+  ],
+  "profile": "checkout-co-sem-092",
+  "states": [
+    {
+      "ax_replacements": [
+        {
+          "clean": "  - region \"Your cart is empty\":\n    - heading \"Your cart is empty\" [level=2]",
+          "seeded": "  - region \"Cart items\":\n    - heading \"Cart items\" [level=2]"
+        }
+      ],
+      "clean_state": "state_0002",
+      "dom_differences": [
+        {
+          "clean": "Your cart is empty",
+          "field": "value",
+          "kind": "text",
+          "path": "id:empty-cart-heading>#text[0]",
+          "seeded": "Cart items"
+        }
+      ],
+      "expected_canonical_state": "CO-S017",
+      "expected_route": "/cart",
+      "label": "empty-cart-heading-mutation",
+      "seeded_state": "state_0002"
+    }
+  ],
+  "transition": null,
+  "schema_version": "artifact-isolation-contract-v1",
+  "draft_review": {
+    "status": "review-pending",
+    "preparation_method": "observed-clean-seeded-exact-draft-v1",
+    "derived_from": {
+      "authoritative_profile": "checkout-co-sem-092",
+      "clean_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-group4-clean-co-s017-acquisition-2cc0d0d-v1\\payload\\clean\\co-sem-092",
+      "seeded_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-group4-empty-cart-acquisition-f726c619-v1\\payload\\seeded\\co-sem-092",
+      "clean_source_state": "state_0002",
+      "seeded_source_state": "state_0002",
+      "clean_acquisition_package_manifest_sha256": "ca6944450a5c38f71ba247a23f4e86c3558a1e8aaa2735e5fa1194297a6b57a0",
+      "seeded_acquisition_package_manifest_sha256": "6abe8766f6468dfcf7633183e5f1df5448c4e62b37aaee55adbce7c361dd3b06",
+      "offline_case_result": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-group4-empty-cart-offline-corrected-2cc0d0d-v1\\payload\\case-result.json",
+      "offline_case_result_sha256": "c3325897f208640798e32fc420ea8bdd1be564112e78b0e83a7b0d187da94dac",
+      "recovery_summary": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-group4-empty-cart-offline-corrected-2cc0d0d-v1\\payload\\candidate-recovery\\co-sem-092\\recovery-summary.json",
+      "recovery_summary_sha256": "791bf16f7ec1ae6773629b057ddd83c8944fe6c2b25fc70dddbdc087e8a3dac6",
+      "strict_isolation_report": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-group4-empty-cart-offline-corrected-2cc0d0d-v1\\payload\\isolation\\co-sem-092-strict-isolation.json",
+      "strict_isolation_report_sha256": "b06f62da7311d78dc2bcb530674b924945efba9633cf912fb369c016008002d7",
+      "workflow_correction_commit": "2cc0d0d924e4fbdf799ad9b2d5819847673361e2"
+    },
+    "candidate_binding": {
+      "candidate_id": "cand_1d84f47849cf",
+      "semantic_element_id": "e_c61bed2b",
+      "selector": "h2#empty-cart-heading",
+      "candidate_type": "heading-not-descriptive",
+      "selection_reason": "heading_with_section_context_evidence",
+      "expected_logical_cardinality": 1,
+      "clean_recovery": "0/1",
+      "seeded_recovery": "1/1",
+      "recovered_candidate_evidence": {
+        "supporting": {
+          "context": {
+            "nearby_text": "Add a product before continuing checkout.",
+            "parent_text": "Cart itemsAdd a product before continuing checkout.Browse products",
+            "section_heading": "Cart items"
+          },
+          "heading_outline": {
+            "schema_version": "heading_outline_v1",
+            "state_heading_count": 2,
+            "normalized_text_duplicate_count": 1,
+            "window": [
+              {
+                "position": "previous",
+                "element_id": "e_4a6f2fea",
+                "level": 1,
+                "tag": "h1",
+                "text": "Cart",
+                "accessible_name": "Cart"
+              },
+              {
+                "position": "current",
+                "element_id": "e_c61bed2b",
+                "level": 2,
+                "tag": "h2",
+                "text": "Cart items",
+                "accessible_name": "Cart items"
+              }
+            ]
+          },
+          "heading_scope": {
+            "schema_version": "heading_scope_v1",
+            "strategy": "within_nearest_scope_root_until_next_same_or_higher_heading",
+            "text_excerpt": "Add a product before continuing checkout. Browse products",
+            "truncated": false,
+            "content_counts": {
+              "paragraphs": 1,
+              "list_items": 0,
+              "buttons": 1,
+              "links": 0,
+              "form_controls": 0,
+              "labels": 0,
+              "legends": 0,
+              "figcaptions": 0,
+              "blockquotes": 0,
+              "cards": 0,
+              "other_text_blocks": 0,
+              "sampled_items": 2,
+              "omitted_items": 0
+            },
+            "sampled_items": [
+              {
+                "kind": "paragraph",
+                "element_id": "e_52f7229f",
+                "tag": "p",
+                "selector": "p:nth-of-type(1)",
+                "text": "Add a product before continuing checkout."
+              },
+              {
+                "kind": "button",
+                "element_id": "e_d1671d41",
+                "tag": "button",
+                "selector": "button:nth-of-type(1)",
+                "text": "Browse products"
+              }
+            ]
+          },
+          "heading_scoped_content": {
+            "schema_version": "heading_scoped_content_v1",
+            "source": "labelledby_landmark_text_sample",
+            "source_element_ref": {
+              "bucket": "landmarks",
+              "element_id": "e_ec5bd521",
+              "selector": "section:nth-of-type(1)",
+              "tag": "section"
+            },
+            "text_excerpt": "Cart items Add a product before continuing checkout. Browse products",
+            "truncated": false
+          }
+        }
+      }
+    },
+    "seeded_artifact_consulted": true,
+    "clean_first_provenance_claimed": false,
+    "formal_approval_created": false,
+    "unsupported_effects": [],
+    "unresolved_expectations": [],
+    "manual_decisions": [
+      "The draft binds the exact observed empty-cart H2 DOM and accessibility-name differences to authoritative mutation metadata.",
+      "The ordinary Cart H1 is supporting outline context and is not the mutation target.",
+      "The empty-cart explanation and Browse products action are required unchanged section context and are not authorized mutations.",
+      "Seeded evidence was consulted during preparation; no clean-first semantic-review or formal-approval claim is made.",
+      "Candidate recovery is deterministic pipeline output, not LLM-confirmed semantic judgment.",
+      "The state-local CO-S017 evidence is graph-helpful, not graph-required; transition validation remains NOT_APPLICABLE.",
+      "The clean graph stops at the target while the seeded graph continues; only independently selected state_0002 evidence is compared."
+    ],
+    "preparation_validation": {
+      "status": "PASS",
+      "source": "verified-checkout-batch4-group4-corrected-offline-v1",
+      "dom_isolation": "PASS",
+      "ax_isolation": "PASS",
+      "transition_validation": "NOT_APPLICABLE"
+    }
+  }
+}

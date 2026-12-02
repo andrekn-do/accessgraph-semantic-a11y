@@ -1,0 +1,121 @@
+{
+  "state_id": "state_0002",
+  "url": "http://127.0.0.1:56014/cart",
+  "depth": 2,
+  "parent_state": "state_0001",
+  "action_from_parent": {
+    "type": "focused_script_step",
+    "text": "Decrease Desk lamp quantity to zero",
+    "primary_trigger": {
+      "type": "click",
+      "selector": "[data-testid=\"cart-decrement-prod-desk-lamp\"]",
+      "data_testid": "cart-decrement-prod-desk-lamp",
+      "dom_path": "main>div:nth-of-type(2)>div>section>ul>li>div:nth-of-type(2)>button:nth-of-type(1)",
+      "text": "-",
+      "accessible_name": "Decrease Desk lamp quantity",
+      "button_type": "button",
+      "tag_name": "button"
+    }
+  },
+  "route": "/cart",
+  "title": "Cart | Brightlane Checkout",
+  "html_hash": "7471df4a86825751341605e466b6086ed52e61d5eb7be4adb08c084c6c957d73",
+  "dom_identity_hash": "10d945d2015e33622cc151655022967fc6c85784235b91274781e337e061456d",
+  "html": "dom.html",
+  "screenshot": "screenshot.png",
+  "screenshot_mode": "full_page",
+  "aria_snapshot": {
+    "status": "ok",
+    "path": "aria_snapshot.json"
+  },
+  "accessibility_context": "accessibility_context.json",
+  "screenshot_tiles": [],
+  "coordinate_space": {
+    "schema_version": "coordinate_space_v1",
+    "bounding_boxes": {
+      "units": "css_pixels",
+      "origin": "viewport",
+      "source": "Element.getBoundingClientRect",
+      "captured_with": "accessibility_context"
+    },
+    "screenshot": {
+      "units": "image_pixels",
+      "mode": "full_page",
+      "image": {
+        "status": "ok",
+        "width": 1280,
+        "height": 720,
+        "mode": "RGB"
+      }
+    },
+    "screenshot_capture": {
+      "viewport": {
+        "width": 1280,
+        "height": 720,
+        "client_width": 1280,
+        "client_height": 720
+      },
+      "device_pixel_ratio": 1,
+      "scroll_offset": {
+        "x": 0,
+        "y": 0
+      },
+      "document": {
+        "scroll_width": 1280,
+        "scroll_height": 720
+      },
+      "captured_at_utc": "2026-12-02T15:40:45.149296Z",
+      "status": "ok"
+    },
+    "evidence_capture": {
+      "viewport": {
+        "width": 1280,
+        "height": 720,
+        "client_width": 1280,
+        "client_height": 720
+      },
+      "device_pixel_ratio": 1,
+      "scroll_offset": {
+        "x": 0,
+        "y": 0
+      },
+      "document": {
+        "scroll_width": 1280,
+        "scroll_height": 720
+      },
+      "captured_at_utc": "2026-12-02T15:40:45.225933Z",
+      "status": "ok"
+    },
+    "capture_order": [
+      "dom_snapshot",
+      "screenshot_coordinate_metrics",
+      "primary_screenshot",
+      "tile_screenshots",
+      "aria_snapshot",
+      "accessibility_context",
+      "evidence_coordinate_metrics"
+    ],
+    "transform_note": "Bounding boxes use viewport-relative CSS pixels. Full-page screenshot coordinates require scroll-offset and image-scale handling; viewport screenshots require image-to-viewport scaling.",
+    "warnings": []
+  },
+  "focused_acquisition": {
+    "schema_version": "1",
+    "method": "focused_scripted",
+    "app_name": "checkout-flow",
+    "benchmark_name": "controlled-local-spas-checkout-flow",
+    "benchmark_state_id": "CO-S017",
+    "focused_state_name": "cart_empty",
+    "action_path": [
+      "Products",
+      "Cart",
+      "Decrease Desk lamp quantity"
+    ],
+    "active_test_id": "empty-cart-continue",
+    "key_validated_selectors": [
+      "[data-testid=\"route-cart\"]",
+      "#empty-cart-heading",
+      "[data-testid=\"empty-cart-continue\"]"
+    ],
+    "source_script": "scripts\\benchmarks\\checkout\\runner.py"
+  }
+}

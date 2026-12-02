@@ -1,0 +1,3 @@
+{
+  "raw": "- banner:\n  - paragraph: Brightlane Shop\n  - paragraph: Checkout Flow\n  - navigation \"Checkout routes\":\n    - list:\n      - listitem:\n        - link \"Products\":\n          - /url: /products\n      - listitem:\n        - link \"Cart\":\n          - /url: /cart\n- main:\n  - heading \"Cart\" [level=1]\n  - paragraph: Review cart items and quantity controls.\n  - region \"Your cart is empty\":\n    - heading \"Your cart is empty\" [level=2]\n    - paragraph: Add a product before continuing checkout.\n    - button \"Browse products\"\n- status: Desk lamp removed from cart.\n- contentinfo:\n  - paragraph: AccessGraph Shop\n  - paragraph: Demo checkout experience\n  - paragraph: © 2026 AccessGraph Shop"
+}
