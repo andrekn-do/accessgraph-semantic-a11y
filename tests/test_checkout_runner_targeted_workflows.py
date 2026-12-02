@@ -42,6 +42,16 @@ EXPECTED_WORKFLOWS = {
     ),
     "cases": ("co-sem-067",),
   },
+  "products-support-shipping": {
+    "state": "CO-S008",
+    "route": "/shipping-information.html",
+    "actions": (
+      "goto /products",
+      "click [data-testid=support-shipping]",
+    ),
+    "cases": ("co-sem-102",),
+    "controlled_support_destination": True,
+  },
   "cart-delivery-estimate": {
     "state": "CO-S013",
     "route": "/cart",
@@ -82,6 +92,21 @@ EXPECTED_WORKFLOWS = {
     ),
     "cases": ("co-sem-092",),
     "empty_cart": True,
+  },
+  "cart-desk-lamp-increment": {
+    "state": "CO-S019",
+    "route": "/cart",
+    "actions": (
+      "goto /products",
+      "click [data-testid=product-add-prod-notebook-set]",
+      "click [data-testid=nav-cart]",
+      "click [data-testid=cart-increment-prod-desk-lamp]",
+    ),
+    "cases": ("co-sem-104",),
+    "cart_quantity_trigger_selector": (
+      checkout_runner.DESK_LAMP_INCREMENT_SELECTOR
+    ),
+    "cart_quantity_expected_result": ("2", "1"),
   },
   "products-spanish-english": {
     "state": "CO-S020",
@@ -283,14 +308,20 @@ def test_targeted_workflows_include_the_reviewed_plan():
       "clean_changed_error_text")
     assert workflow.empty_cart is expected.get("empty_cart", False)
     assert workflow.two_item_review is expected.get("two_item_review", False)
+    assert workflow.controlled_support_destination is expected.get(
+      "controlled_support_destination", False)
+    assert workflow.cart_quantity_trigger_selector == expected.get(
+      "cart_quantity_trigger_selector")
+    assert workflow.cart_quantity_expected_result == expected.get(
+      "cart_quantity_expected_result")
     assert checkout_runner._resolve_interaction_workflow(
       checkout_runner.CLEAN_PROFILE,
       workflow_id,
     ) is workflow
     bound_cases.extend(workflow.case_bindings)
 
-  assert len(bound_cases) == 23
-  assert len(set(bound_cases)) == 23
+  assert len(bound_cases) == 25
+  assert len(set(bound_cases)) == 25
   assert set(bound_cases) == {
     "co-sem-012",
     "co-sem-014",
@@ -307,6 +338,8 @@ def test_targeted_workflows_include_the_reviewed_plan():
     "co-sem-080",
     "co-sem-081",
     "co-sem-092",
+    "co-sem-102",
+    "co-sem-104",
     "co-sem-130",
     "co-sem-131",
     "co-sem-132",
@@ -447,6 +480,63 @@ def test_clean_empty_cart_workflow_is_explicit_and_mutation_isolated():
     checkout_runner.CLEAN_PROFILE)
 
 
+def test_graph_case_clean_workflows_select_exact_helpers_and_keep_seeded_results():
+  shipping = checkout_runner.TARGETED_CLEAN_WORKFLOWS[
+    "products-support-shipping"]
+  quantity = checkout_runner.TARGETED_CLEAN_WORKFLOWS[
+    "cart-desk-lamp-increment"]
+
+  assert checkout_runner._resolve_interaction_workflow(
+    checkout_runner.CLEAN_PROFILE,
+    shipping.workflow_id,
+  ) is shipping
+  shipping_spec = checkout_runner._controlled_support_capture_spec(
+    checkout_runner.CLEAN_PROFILE,
+    shipping,
+  )
+  assert shipping_spec == {
+    "link_selector": checkout_runner.CONTROLLED_SUPPORT_SHIPPING_LINK_SELECTOR,
+    "source_url": checkout_runner.CONTROLLED_SUPPORT_SHIPPING_URL,
+    "destination_url": checkout_runner.CONTROLLED_SUPPORT_SHIPPING_URL,
+    "destination_title": "Shipping information",
+  }
+  assert checkout_runner._controlled_support_capture_spec(
+    "checkout-co-sem-027") == {
+      "link_selector": checkout_runner.CONTROLLED_SUPPORT_LINK_SELECTOR,
+      "source_url": checkout_runner.CONTROLLED_SUPPORT_RETURNS_URL,
+      "destination_url": checkout_runner.CONTROLLED_SUPPORT_RETURNS_URL,
+      "destination_title": "Returns and refunds",
+    }
+  assert checkout_runner._controlled_support_capture_spec(
+    "checkout-co-sem-102") == {
+      "link_selector": checkout_runner.CONTROLLED_SUPPORT_SHIPPING_LINK_SELECTOR,
+      "source_url": checkout_runner.CONTROLLED_SUPPORT_RESOURCE_URL,
+      "destination_url": checkout_runner.CONTROLLED_SUPPORT_RETURNS_URL,
+      "destination_title": "Returns and refunds",
+    }
+
+  assert checkout_runner._resolve_cart_quantity_result_capture(
+    checkout_runner.CLEAN_PROFILE,
+    quantity,
+    None,
+  ) == (checkout_runner.DESK_LAMP_INCREMENT_SELECTOR, ("2", "1"))
+  assert checkout_runner._resolve_cart_quantity_result_capture(
+    "checkout-co-sem-104",
+    None,
+    None,
+  ) == (checkout_runner.DESK_LAMP_INCREMENT_SELECTOR, ("1", "2"))
+  with pytest.raises(ValueError, match="does not match"):
+    checkout_runner._resolve_cart_quantity_result_capture(
+      checkout_runner.CLEAN_PROFILE,
+      quantity,
+      checkout_runner.NOTEBOOK_SET_INCREMENT_SELECTOR,
+    )
+
+  clean_init = checkout_runner._profile_init_script(checkout_runner.CLEAN_PROFILE)
+  assert "checkout-co-sem-102" not in clean_init
+  assert "checkout-co-sem-104" not in clean_init
+
+
 @pytest.mark.parametrize("profile", [None, "", "checkout-co-sem-012"])
 def test_explicit_workflows_reject_non_clean_application_profiles(profile, tmp_path):
   with pytest.raises(ValueError, match="requires application profile"):
@@ -550,6 +640,75 @@ def test_cli_passes_profile_workflow_and_source_independently(monkeypatch, tmp_p
   assert captured["run_dir"] == tmp_path / "run"
   assert captured["application_source"] is application_source
   assert preview_arguments["checkout_dir"] == application_source.checkout_dir
+
+
+def test_cli_shipping_workflow_auto_enables_controlled_destination(
+  monkeypatch,
+  tmp_path,
+):
+  captured = {}
+  waited_urls = []
+  stopped = []
+  preview = object()
+  support = object()
+  application_source = _synthetic_application_source(tmp_path)
+  monkeypatch.setattr(
+    checkout_runner,
+    "_parse_args",
+    lambda: SimpleNamespace(
+      profile=checkout_runner.CLEAN_PROFILE,
+      workflow="products-support-shipping",
+      source_root=application_source.repository_root,
+      run_dir=tmp_path / "run",
+      skip_build=True,
+      capture_controlled_support_destination=False,
+    ),
+  )
+  monkeypatch.setattr(
+    checkout_runner,
+    "_resolve_application_source",
+    lambda *_args, **_kwargs: application_source,
+  )
+  monkeypatch.setattr(
+    checkout_runner,
+    "_assert_application_source_unchanged",
+    lambda _source: None,
+  )
+  monkeypatch.setattr(
+    checkout_runner,
+    "_start_controlled_support_server",
+    lambda **_kwargs: support,
+  )
+  monkeypatch.setattr(checkout_runner, "_find_free_port", lambda: 43123)
+  monkeypatch.setattr(
+    checkout_runner,
+    "_start_vite_preview",
+    lambda **_kwargs: preview,
+  )
+  monkeypatch.setattr(
+    checkout_runner,
+    "_wait_for_url",
+    lambda url, **_kwargs: waited_urls.append(url),
+  )
+  monkeypatch.setattr(
+    checkout_runner,
+    "_stop_process",
+    lambda process: stopped.append(process),
+  )
+
+  async def run_capture(**kwargs):
+    captured.update(kwargs)
+    return {"status": "synthetic-success"}
+
+  monkeypatch.setattr(checkout_runner, "_run_capture", run_capture)
+  assert checkout_runner.main() == 0
+  assert waited_urls == [
+    checkout_runner.CONTROLLED_SUPPORT_SHIPPING_URL,
+    "http://127.0.0.1:43123/products",
+  ]
+  assert captured["capture_controlled_support_destination"] is True
+  assert captured["workflow_id"] == "products-support-shipping"
+  assert stopped == [preview, support]
 
 
 def test_cli_build_preview_and_public_fixtures_use_selected_source(
@@ -716,6 +875,177 @@ class _SyntheticPage:
     return self.locators[selector]
 
 
+def test_shipping_workflow_captures_real_link_destination_edge(monkeypatch):
+  events = []
+  workflow = checkout_runner.TARGETED_CLEAN_WORKFLOWS[
+    "products-support-shipping"]
+
+  class Locator:
+    def __init__(self, selector):
+      self.selector = selector
+
+    async def click(self):
+      events.append(("click", self.selector))
+
+  class Page:
+    def locator(self, selector):
+      return Locator(selector)
+
+    async def goto(self, url, *, wait_until):
+      events.append(("goto", url, wait_until))
+
+    async def wait_for_url(self, url):
+      events.append(("wait_for_url", url))
+
+    async def wait_for_load_state(self, state):
+      events.append(("load_state", state))
+
+    async def title(self):
+      return "Shipping information"
+
+  async def no_op(*_args, **_kwargs):
+    return None
+
+  async def assert_attribute(_page, selector, name, value, _message):
+    events.append(("attribute", selector, name, value))
+
+  async def capture_trigger(_page, selector):
+    return {
+      "selector": selector,
+      "data_testid": "support-shipping",
+      "accessible_name": "Shipping information",
+    }
+
+  async def capture_state(*_args, **kwargs):
+    events.append(("capture", kwargs))
+
+  monkeypatch.setattr(checkout_runner, "_assert_products_workflow_ready", no_op)
+  monkeypatch.setattr(checkout_runner, "_assert_attribute", assert_attribute)
+  monkeypatch.setattr(checkout_runner, "_assert_text", no_op)
+  monkeypatch.setattr(checkout_runner, "_capture_click_trigger", capture_trigger)
+  monkeypatch.setattr(checkout_runner, "_capture_state", capture_state)
+
+  asyncio.run(
+    checkout_runner._capture_controlled_support_destination(
+      Page(),
+      object(),
+      base_url="http://127.0.0.1:43123",
+      profile=checkout_runner.CLEAN_PROFILE,
+      workflow=workflow,
+    )
+  )
+
+  assert events[:4] == [
+    ("goto", "http://127.0.0.1:43123/products", "networkidle"),
+    (
+      "attribute",
+      checkout_runner.CONTROLLED_SUPPORT_SHIPPING_LINK_SELECTOR,
+      "href",
+      checkout_runner.CONTROLLED_SUPPORT_SHIPPING_URL,
+    ),
+    ("click", checkout_runner.CONTROLLED_SUPPORT_SHIPPING_LINK_SELECTOR),
+    ("wait_for_url", checkout_runner.CONTROLLED_SUPPORT_SHIPPING_URL),
+  ]
+  capture = next(event[1] for event in events if event[0] == "capture")
+  assert capture["benchmark_state_id"] == "CO-S008"
+  assert capture["parent_focused_state_name"] == "products"
+  assert capture["transition_trigger"] == {
+    "selector": checkout_runner.CONTROLLED_SUPPORT_SHIPPING_LINK_SELECTOR,
+    "data_testid": "support-shipping",
+    "accessible_name": "Shipping information",
+  }
+
+
+def test_cart_quantity_capture_enforces_source_result_and_real_trigger(monkeypatch):
+  captures = []
+
+  class Locator:
+    def __init__(self, page, selector):
+      self.page = page
+      self.selector = selector
+
+    async def click(self):
+      if self.selector == checkout_runner.DESK_LAMP_INCREMENT_SELECTOR:
+        self.page.quantities[
+          checkout_runner.DESK_LAMP_CART_QUANTITY_SELECTOR
+        ] += 1
+      elif self.selector == checkout_runner.NOTEBOOK_SET_INCREMENT_SELECTOR:
+        self.page.quantities[
+          checkout_runner.NOTEBOOK_SET_CART_QUANTITY_SELECTOR
+        ] += 1
+
+  class Page:
+    def __init__(self, *, desk=1, notebook=1):
+      self.quantities = {
+        checkout_runner.DESK_LAMP_CART_QUANTITY_SELECTOR: desk,
+        checkout_runner.NOTEBOOK_SET_CART_QUANTITY_SELECTOR: notebook,
+      }
+
+    def locator(self, selector):
+      return Locator(self, selector)
+
+    async def title(self):
+      return "Cart | Brightlane Checkout"
+
+  async def assert_text(page, selector, expected, message):
+    actual = "Cart" if selector == "h1" else str(page.quantities[selector])
+    if actual != expected:
+      raise AssertionError(f"{message}: expected {expected!r}, got {actual!r}")
+
+  async def no_op(*_args, **_kwargs):
+    return None
+
+  async def capture_trigger(_page, selector):
+    return {
+      "selector": selector,
+      "accessible_name": "Increase Desk lamp quantity",
+    }
+
+  async def capture_state(*_args, **kwargs):
+    captures.append(kwargs)
+
+  monkeypatch.setattr(checkout_runner, "_assert_text", assert_text)
+  monkeypatch.setattr(checkout_runner, "_assert_visible", no_op)
+  monkeypatch.setattr(checkout_runner, "_assert_cart_workflow_ready", no_op)
+  monkeypatch.setattr(checkout_runner, "_capture_click_trigger", capture_trigger)
+  monkeypatch.setattr(checkout_runner, "_capture_state", capture_state)
+
+  asyncio.run(
+    checkout_runner._capture_cart_quantity_result(
+      Page(),
+      object(),
+      trigger_selector=checkout_runner.DESK_LAMP_INCREMENT_SELECTOR,
+      action_path=["Products", "Add Notebook set", "Cart"],
+      expected_result=("2", "1"),
+    )
+  )
+  assert captures[0]["benchmark_state_id"] == "CO-S019"
+  assert captures[0]["parent_focused_state_name"] == "cart"
+  assert captures[0]["transition_trigger"]["selector"] == (
+    checkout_runner.DESK_LAMP_INCREMENT_SELECTOR)
+
+  with pytest.raises(AssertionError, match="start at quantity one"):
+    asyncio.run(
+      checkout_runner._capture_cart_quantity_result(
+        Page(desk=2),
+        object(),
+        trigger_selector=checkout_runner.DESK_LAMP_INCREMENT_SELECTOR,
+        action_path=["Products", "Add Notebook set", "Cart"],
+        expected_result=("2", "1"),
+      )
+    )
+  with pytest.raises(AssertionError, match="post-interaction result"):
+    asyncio.run(
+      checkout_runner._capture_cart_quantity_result(
+        Page(),
+        object(),
+        trigger_selector=checkout_runner.DESK_LAMP_INCREMENT_SELECTOR,
+        action_path=["Products", "Add Notebook set", "Cart"],
+        expected_result=("1", "2"),
+      )
+    )
+
+
 def test_empty_cart_capture_stops_clean_target_and_preserves_seeded_restore(monkeypatch):
   events = []
 
@@ -864,6 +1194,24 @@ def test_targeted_capture_rejects_unverified_source_before_browser(tmp_path):
         profile=checkout_runner.CLEAN_PROFILE,
         workflow_id="products-spanish",
         application_source=source,
+      )
+    )
+  assert not (tmp_path / "must-not-start").exists()
+
+
+def test_targeted_quantity_workflow_rejects_wrong_control_before_browser(tmp_path):
+  source = _synthetic_application_source(tmp_path)
+  with pytest.raises(ValueError, match="does not match"):
+    asyncio.run(
+      checkout_runner._run_capture(
+        base_url="http://127.0.0.1:1",
+        run_dir=tmp_path / "must-not-start",
+        profile=checkout_runner.CLEAN_PROFILE,
+        workflow_id="cart-desk-lamp-increment",
+        application_source=source,
+        cart_quantity_result_trigger_selector=(
+          checkout_runner.NOTEBOOK_SET_INCREMENT_SELECTOR
+        ),
       )
     )
   assert not (tmp_path / "must-not-start").exists()

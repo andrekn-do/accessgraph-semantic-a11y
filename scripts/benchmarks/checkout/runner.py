@@ -73,14 +73,30 @@ CHECKOUT_PROFILE_GLOBAL = "__ACCESSGRAPH_CHECKOUT_PROFILE__"
 CHECKOUT_SUPPORT_ORIGIN_GLOBAL = "__ACCESSGRAPH_CHECKOUT_SUPPORT_ORIGIN__"
 CONTROLLED_SUPPORT_LINK_SELECTOR = '[data-testid="support-returns"]'
 CONTROLLED_SUPPORT_SHIPPING_LINK_SELECTOR = '[data-testid="support-shipping"]'
+CONTROLLED_SUPPORT_SHIPPING_PATH = "/shipping-information.html"
+CONTROLLED_SUPPORT_SHIPPING_URL = (
+  f"{CONTROLLED_SUPPORT_ORIGIN}{CONTROLLED_SUPPORT_SHIPPING_PATH}"
+)
 CONTROLLED_SUPPORT_CAPTURE_BY_PROFILE = {
   "checkout-co-sem-027": {
     "link_selector": CONTROLLED_SUPPORT_LINK_SELECTOR,
     "source_url": CONTROLLED_SUPPORT_RETURNS_URL,
+    "destination_url": CONTROLLED_SUPPORT_RETURNS_URL,
+    "destination_title": "Returns and refunds",
   },
   "checkout-co-sem-102": {
     "link_selector": CONTROLLED_SUPPORT_SHIPPING_LINK_SELECTOR,
     "source_url": CONTROLLED_SUPPORT_RESOURCE_URL,
+    "destination_url": CONTROLLED_SUPPORT_RETURNS_URL,
+    "destination_title": "Returns and refunds",
+  },
+}
+CONTROLLED_SUPPORT_CAPTURE_BY_WORKFLOW = {
+  "products-support-shipping": {
+    "link_selector": CONTROLLED_SUPPORT_SHIPPING_LINK_SELECTOR,
+    "source_url": CONTROLLED_SUPPORT_SHIPPING_URL,
+    "destination_url": CONTROLLED_SUPPORT_SHIPPING_URL,
+    "destination_title": "Shipping information",
   },
 }
 CONTROLLED_SUPPORT_DESTINATION_BENCHMARK_STATE_ID = "CO-S008"
@@ -333,6 +349,9 @@ class CheckoutInteractionWorkflow:
   scenario_profile: str | None = None
   clean_changed_error_text: str | None = None
   two_item_review: bool = False
+  controlled_support_destination: bool = False
+  cart_quantity_trigger_selector: str | None = None
+  cart_quantity_expected_result: tuple[str, str] | None = None
 
 
 TARGETED_CLEAN_WORKFLOWS = {
@@ -369,6 +388,17 @@ TARGETED_CLEAN_WORKFLOWS = {
     ),
     case_bindings=("co-sem-067",),
     office_category=True,
+  ),
+  "products-support-shipping": CheckoutInteractionWorkflow(
+    workflow_id="products-support-shipping",
+    expected_benchmark_state_id=CONTROLLED_SUPPORT_DESTINATION_BENCHMARK_STATE_ID,
+    expected_route=CONTROLLED_SUPPORT_SHIPPING_PATH,
+    actions=(
+      "goto /products",
+      "click [data-testid=support-shipping]",
+    ),
+    case_bindings=("co-sem-102",),
+    controlled_support_destination=True,
   ),
   "cart-delivery-estimate": CheckoutInteractionWorkflow(
     workflow_id="cart-delivery-estimate",
@@ -417,6 +447,20 @@ TARGETED_CLEAN_WORKFLOWS = {
     ),
     case_bindings=("co-sem-092",),
     empty_cart=True,
+  ),
+  "cart-desk-lamp-increment": CheckoutInteractionWorkflow(
+    workflow_id="cart-desk-lamp-increment",
+    expected_benchmark_state_id=CART_QUANTITY_RESULT_BENCHMARK_STATE_ID,
+    expected_route="/cart",
+    actions=(
+      "goto /products",
+      "click [data-testid=product-add-prod-notebook-set]",
+      "click [data-testid=nav-cart]",
+      "click [data-testid=cart-increment-prod-desk-lamp]",
+    ),
+    case_bindings=("co-sem-104",),
+    cart_quantity_trigger_selector=DESK_LAMP_INCREMENT_SELECTOR,
+    cart_quantity_expected_result=("2", "1"),
   ),
   "products-spanish-english": CheckoutInteractionWorkflow(
     workflow_id="products-spanish-english",
@@ -660,6 +704,25 @@ def _workflow_targets(
 ) -> bool:
   return bool(
     workflow and workflow.expected_benchmark_state_id == benchmark_state_id
+  )
+
+
+def _controlled_support_capture_spec(
+  profile: str | None,
+  workflow: CheckoutInteractionWorkflow | None = None,
+) -> dict[str, str]:
+  if workflow and workflow.controlled_support_destination:
+    capture_spec = CONTROLLED_SUPPORT_CAPTURE_BY_WORKFLOW.get(
+      workflow.workflow_id)
+    if capture_spec is None:
+      raise ValueError(
+        "controlled support destination workflow has no capture specification: "
+        f"{workflow.workflow_id!r}"
+      )
+    return capture_spec
+  return CONTROLLED_SUPPORT_CAPTURE_BY_PROFILE.get(
+    profile,
+    CONTROLLED_SUPPORT_CAPTURE_BY_PROFILE["checkout-co-sem-027"],
   )
 
 
@@ -987,6 +1050,38 @@ def _requires_address_continue_wrong_result_capture(profile: str | None) -> bool
 
 def _requires_cart_quantity_result_capture(profile: str | None) -> bool:
   return profile == CART_QUANTITY_WRONG_OBJECT_PROFILE
+
+
+def _resolve_cart_quantity_result_capture(
+  profile: str | None,
+  workflow: CheckoutInteractionWorkflow | None,
+  configured_trigger_selector: str | None,
+) -> tuple[str | None, tuple[str, str] | None]:
+  expected_trigger_selector: str | None = None
+  expected_result: tuple[str, str] | None = None
+  if workflow and workflow.cart_quantity_trigger_selector:
+    expected_trigger_selector = workflow.cart_quantity_trigger_selector
+    expected_result = workflow.cart_quantity_expected_result
+  elif _requires_cart_quantity_result_capture(profile):
+    expected_trigger_selector = DESK_LAMP_INCREMENT_SELECTOR
+    expected_result = ("1", "2")
+
+  if expected_trigger_selector is None:
+    return configured_trigger_selector, None
+  if (
+    configured_trigger_selector is not None
+    and configured_trigger_selector != expected_trigger_selector
+  ):
+    raise ValueError(
+      "configured Cart quantity trigger does not match the selected "
+      f"workflow/profile: expected {expected_trigger_selector!r}, "
+      f"got {configured_trigger_selector!r}"
+    )
+  if expected_result is None:
+    raise ValueError(
+      "Cart quantity workflow must declare its expected post-interaction result"
+    )
+  return expected_trigger_selector, expected_result
 
 
 def _requires_delivery_estimate_expanded_capture(profile: str | None) -> bool:
@@ -1837,13 +1932,13 @@ async def _capture_controlled_support_destination(
   *,
   base_url: str,
   profile: str | None,
+  workflow: CheckoutInteractionWorkflow | None = None,
 ) -> None:
-  capture_spec = CONTROLLED_SUPPORT_CAPTURE_BY_PROFILE.get(
-    profile,
-    CONTROLLED_SUPPORT_CAPTURE_BY_PROFILE["checkout-co-sem-027"],
-  )
+  capture_spec = _controlled_support_capture_spec(profile, workflow)
   link_selector = capture_spec["link_selector"]
   source_url = capture_spec["source_url"]
+  destination_url = capture_spec["destination_url"]
+  destination_title = capture_spec["destination_title"]
   await page.goto(f"{base_url}/products", wait_until="networkidle")
   await _assert_products_workflow_ready(page)
   await _assert_attribute(
@@ -1859,19 +1954,19 @@ async def _capture_controlled_support_destination(
     link_selector,
   )
   await page.locator(link_selector).click()
-  await page.wait_for_url(CONTROLLED_SUPPORT_RETURNS_URL)
+  await page.wait_for_url(destination_url)
   await page.wait_for_load_state("networkidle")
 
   actual_title = await page.title()
-  if actual_title != "Returns and refunds":
+  if actual_title != destination_title:
     raise AssertionError(
       "Controlled support destination title should be "
-      f"'Returns and refunds', got {actual_title!r}"
+      f"{destination_title!r}, got {actual_title!r}"
     )
   await _assert_text(
     page,
     "h1",
-    "Returns and refunds",
+    destination_title,
     "Controlled support destination should expose the expected h1",
   )
 
@@ -1969,6 +2064,7 @@ async def _capture_cart_quantity_result(
   *,
   trigger_selector: str,
   action_path: list[str],
+  expected_result: tuple[str, str] | None = None,
 ) -> None:
   await _assert_text(
     page,
@@ -1998,6 +2094,20 @@ async def _capture_cart_quantity_result(
     raise AssertionError(
       "Cart quantity result title should remain "
       f"'Cart | Brightlane Checkout', got {actual_title!r}"
+    )
+  if expected_result is not None:
+    expected_desk_lamp, expected_notebook_set = expected_result
+    await _assert_text(
+      page,
+      DESK_LAMP_CART_QUANTITY_SELECTOR,
+      expected_desk_lamp,
+      "Desk lamp quantity should match the configured post-interaction result",
+    )
+    await _assert_text(
+      page,
+      NOTEBOOK_SET_CART_QUANTITY_SELECTOR,
+      expected_notebook_set,
+      "Notebook set quantity should match the configured post-interaction result",
     )
 
   await _capture_state(
@@ -2357,16 +2467,22 @@ async def _run_capture(
       "targeted Checkout acquisition requires a verified application source "
       "before browser startup"
     )
+  capture_controlled_support_destination = (
+    capture_controlled_support_destination
+    or bool(workflow and workflow.controlled_support_destination)
+  )
+  (
+    quantity_result_trigger_selector,
+    quantity_result_expected_result,
+  ) = _resolve_cart_quantity_result_capture(
+    profile,
+    workflow,
+    cart_quantity_result_trigger_selector,
+  )
   async with async_playwright() as playwright:
     browser = await playwright.chromium.launch()
     context = await browser.new_context(viewport=VIEWPORT)
     should_assert_clean_baseline = _is_clean_profile(profile)
-    quantity_result_trigger_selector = cart_quantity_result_trigger_selector
-    if (
-      quantity_result_trigger_selector is None
-      and _requires_cart_quantity_result_capture(profile)
-    ):
-      quantity_result_trigger_selector = DESK_LAMP_INCREMENT_SELECTOR
     if profile:
       await context.add_init_script(_profile_init_script(profile))
     if capture_controlled_support_destination:
@@ -2399,6 +2515,22 @@ async def _run_capture(
         '[data-testid="product-add-prod-desk-lamp"]',
       ],
     )
+
+    if workflow and workflow.controlled_support_destination:
+      await _capture_controlled_support_destination(
+        page,
+        recorder,
+        base_url=base_url,
+        profile=profile,
+        workflow=workflow,
+      )
+      await browser.close()
+      return _write_capture_artifacts(
+        recorder,
+        profile=profile,
+        workflow=workflow,
+        application_source=application_source,
+      )
 
     cart_parent_state = "products"
     cart_action_path = ["Products", "Cart"]
@@ -2615,6 +2747,7 @@ async def _run_capture(
         recorder,
         trigger_selector=quantity_result_trigger_selector,
         action_path=cart_action_path,
+        expected_result=quantity_result_expected_result,
       )
       await browser.close()
       return _write_capture_artifacts(
@@ -2883,6 +3016,7 @@ async def _run_capture(
         recorder,
         base_url=base_url,
         profile=profile,
+        workflow=workflow,
       )
 
     await browser.close()
@@ -2981,13 +3115,21 @@ def main() -> int:
   capture_controlled_support_destination = (
     args.capture_controlled_support_destination
     or _requires_controlled_support_destination_capture(args.profile)
+    or bool(workflow and workflow.controlled_support_destination)
   )
   support_server: subprocess.Popen[str] | None = None
   if capture_controlled_support_destination:
     support_server = _start_controlled_support_server(
       public_dir=application_source.public_dir,
     )
-    _wait_for_url(CONTROLLED_SUPPORT_RETURNS_URL, timeout_seconds=20)
+    support_capture_spec = _controlled_support_capture_spec(
+      args.profile,
+      workflow,
+    )
+    _wait_for_url(
+      support_capture_spec["destination_url"],
+      timeout_seconds=20,
+    )
 
   preview: subprocess.Popen[str] | None = None
   try:
