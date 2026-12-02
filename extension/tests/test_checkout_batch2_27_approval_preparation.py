@@ -219,14 +219,17 @@ def test_exact_checkout_approval_inventory_includes_batch3() -> None:
     PACKAGE / "review-evidence/checkout-batch3-27-approval-preparation/checkpoint-index.json")
   batch4_group1 = _json(
     PACKAGE / "review-evidence/checkout-batch4-group1-approval-preparation/checkpoint-index.json")
+  batch4_group2 = _json(
+    PACKAGE / "review-evidence/checkout-batch4-group2-approval-preparation/checkpoint-index.json")
   expected = {
     f"checkout-{case_id}-review.json"
     for case_id in (batch1["case_ids"] + batch2["case_ids"] +
-                    batch3["case_ids"] + batch4_group1["case_ids"])
+                    batch3["case_ids"] + batch4_group1["case_ids"] +
+                    batch4_group2["case_ids"])
   }
   actual = {path.name for path in PACKAGE.glob("checkout-co-sem-*-review.json")}
   assert actual == expected
-  assert len(actual) == 90
+  assert len(actual) == 95
 
 
 def test_approval_documentation_is_truthful_and_preserves_history() -> None:
