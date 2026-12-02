@@ -26,9 +26,11 @@ from extension.tools.artifact_isolation import (
 REPOSITORY_ROOT = Path(__file__).resolve().parents[2]
 COURSE_CLEAN_PROFILE = "course-portal-clean"
 FINANCE_CLEAN_PROFILE = "finance-portal-clean"
+CHECKOUT_CLEAN_PROFILE = "checkout-clean-v1"
 SUPPORTED_CLEAN_PROFILES = {
   "course-portal": COURSE_CLEAN_PROFILE,
   "finance-portal": FINANCE_CLEAN_PROFILE,
+  "checkout-flow": CHECKOUT_CLEAN_PROFILE,
 }
 
 APPLICATION_SOURCE_REVISION_FIELDS = {
@@ -107,6 +109,28 @@ class GraphReferenceError(ValueError):
   """Raised when a recipe or clean reference is unsafe or inconsistent."""
 
 
+def _checkout_preview_url_matches(
+  observed: str,
+  expected: str,
+  *,
+  verified_preview_origin: str,
+) -> bool:
+  """Match one Checkout page URL while allowing only the historical preview port."""
+  observed_identity = normalized_url_identity(observed)
+  expected_identity = normalized_url_identity(expected)
+  preview_identity = normalized_url_identity(verified_preview_origin)
+  if preview_identity[0] != "absolute" or preview_identity[4:] != ("/", "", ""):
+    raise ValueError("verified Checkout preview origin must be an absolute origin URL")
+  if observed_identity[0] != "absolute":
+    return False
+  if observed_identity[1:4] != preview_identity[1:4]:
+    return False
+  if expected_identity[0] == "absolute":
+    if expected_identity[1:3] != preview_identity[1:3]:
+      return False
+  return observed_identity[4:] == expected_identity[4:]
+
+
 def _read_json(path: Path) -> dict[str, Any]:
   return json.loads(path.read_text(encoding="utf-8"))
 
@@ -145,13 +169,21 @@ def _safe_relative_path(value: str, label: str) -> Path:
 
 def _offline_https_response(
   item: dict[str, Any], recipe_path: Path, destination: dict[str, Any],
-  trigger: dict[str, Any], label: str,
+  trigger: dict[str, Any], label: str, application: str,
 ) -> dict[str, Any] | None:
   destination_url = destination.get("url")
   destination_identity = (
     normalized_url_identity(destination_url) if destination_url is not None else None)
   raw = item.get("offline_https_response")
-  if destination_identity is not None and destination_identity[0] == "absolute" and raw is None:
+  checkout_local_http = (
+    application == "checkout-flow"
+    and destination_identity is not None
+    and destination_identity[:3] == ("absolute", "http", "127.0.0.1")
+  )
+  if (destination_identity is not None
+      and destination_identity[0] == "absolute"
+      and raw is None
+      and not checkout_local_http):
     raise GraphReferenceError(
       f"{label} absolute destination URL requires offline_https_response")
   if raw is None:
@@ -258,6 +290,9 @@ def load_graph_reference_recipes(
     if initial_state is not None:
       if not isinstance(initial_state, dict):
         raise GraphReferenceError(f"{label}.initial_state must be an object")
+      if application == "checkout-flow":
+        raise GraphReferenceError(
+          f"{label}.initial_state is not permitted for Checkout clean-reference capture")
     case_id = _required_string(item, "case_id", label)
     side = _required_string(item, "contract_invariant", label)
     if side not in {"clean", "seeded"}:
@@ -285,6 +320,12 @@ def load_graph_reference_recipes(
     trigger = _required_object(item, "trigger", label)
     for key in ("runner_state", "focused_state", "route", "canonical_state", "h1"):
       _required_string(source, key, f"{label}.source")
+    if application == "checkout-flow":
+      from scripts.benchmarks.checkout.runner import CHECKOUT_REFERENCE_SOURCE_ACTIONS
+      if source["runner_state"] not in CHECKOUT_REFERENCE_SOURCE_ACTIONS:
+        raise GraphReferenceError(
+          f"{label}.source.runner_state is not a supported Checkout "
+          "clean-reference source state")
     for key in ("focused_state", "route", "h1"):
       _required_string(destination, key, f"{label}.destination")
     _canonical_state(destination, "canonical_state", f"{label}.destination")
@@ -295,7 +336,7 @@ def load_graph_reference_recipes(
     _action_selector(trigger)
     try:
       offline_response = _offline_https_response(
-        item, recipe_root / recipe_path.name, destination, trigger, label)
+        item, recipe_root / recipe_path.name, destination, trigger, label, application)
     except ValueError as exc:
       raise GraphReferenceError(f"{label} has invalid URL identity: {exc}") from exc
     reference_invariant = _required_object(item, "reference_invariant", label)
@@ -338,6 +379,149 @@ def _combined_status(*statuses: str) -> str:
   if Status.INSUFFICIENT_EVIDENCE.value in statuses:
     return Status.INSUFFICIENT_EVIDENCE.value
   return Status.PASS.value
+
+
+def _is_lower_hex(value: Any, length: int) -> bool:
+  return (
+    isinstance(value, str)
+    and len(value) == length
+    and all(character in "0123456789abcdef" for character in value)
+  )
+
+
+def _checkout_reference_provenance_errors(
+  captured: Any,
+  recipe: dict[str, Any],
+) -> list[str]:
+  from scripts.benchmarks.checkout.runner import (
+    CHECKOUT_REFERENCE_SOURCE_ACTIONS,
+    CONTROLLED_SUPPORT_ORIGIN,
+    TARGETED_CLEAN_FROZEN_SOURCE,
+    checkout_reference_requires_controlled_support,
+  )
+
+  if not isinstance(captured, dict):
+    return ["provenance checkout_reference_acquisition is missing or invalid"]
+  expected_fields = {
+    "application_profile", "contract_invariant", "source_runner_state",
+    "executed_actions", "reached_route", "controlled_support_origin",
+    "source_and_tooling", "verified_preview_origin", "actual_source_url",
+    "actual_destination_url", "destination_origin_role",
+  }
+  errors = []
+  if set(captured) != expected_fields:
+    errors.append(
+      "provenance checkout_reference_acquisition fields are incomplete or unexpected")
+  expected_values = {
+    "application_profile": CHECKOUT_CLEAN_PROFILE,
+    "contract_invariant": recipe["contract_invariant"],
+    "source_runner_state": recipe["source"]["runner_state"],
+    "executed_actions": list(CHECKOUT_REFERENCE_SOURCE_ACTIONS[
+      recipe["source"]["runner_state"]]),
+    "reached_route": recipe["source"]["route"],
+    "controlled_support_origin": (
+      CONTROLLED_SUPPORT_ORIGIN
+      if checkout_reference_requires_controlled_support(recipe)
+      else None
+    ),
+  }
+  for key, value in expected_values.items():
+    if captured.get(key) != value:
+      errors.append(
+        f"provenance checkout_reference_acquisition {key} "
+        f"{captured.get(key)!r} != {value!r}")
+
+  preview_origin = captured.get("verified_preview_origin")
+  actual_source_url = captured.get("actual_source_url")
+  actual_destination_url = captured.get("actual_destination_url")
+  requires_support = checkout_reference_requires_controlled_support(recipe)
+  expected_role = "controlled_support" if requires_support else "checkout_preview"
+  if captured.get("destination_origin_role") != expected_role:
+    errors.append(
+      "provenance checkout_reference_acquisition destination_origin_role "
+      f"{captured.get('destination_origin_role')!r} != {expected_role!r}")
+  try:
+    if not _checkout_preview_url_matches(
+      actual_source_url,
+      recipe["source"].get("url", recipe["source"]["route"]),
+      verified_preview_origin=preview_origin,
+    ):
+      errors.append("provenance Checkout source URL is outside the verified preview origin")
+  except (TypeError, ValueError) as exc:
+    errors.append(f"provenance Checkout source URL identity is invalid: {exc}")
+  destination_requirement = recipe["destination"].get("url")
+  if destination_requirement is None:
+    destination_requirement = recipe["destination"]["route"]
+  try:
+    destination_matches = (
+      url_matches_expected(actual_destination_url, destination_requirement)
+      if requires_support
+      else _checkout_preview_url_matches(
+        actual_destination_url,
+        destination_requirement,
+        verified_preview_origin=preview_origin,
+      )
+    )
+  except (TypeError, ValueError) as exc:
+    errors.append(f"provenance Checkout destination URL identity is invalid: {exc}")
+  else:
+    if not destination_matches:
+      errors.append(
+        "provenance Checkout destination URL does not satisfy its declared origin and route")
+
+  source_and_tooling = captured.get("source_and_tooling")
+  if not isinstance(source_and_tooling, dict):
+    errors.append("provenance Checkout source_and_tooling is missing or invalid")
+    return errors
+  if source_and_tooling.get("reviewed_frozen_application_source") != (
+    TARGETED_CLEAN_FROZEN_SOURCE
+  ):
+    errors.append("provenance Checkout frozen application identity is incorrect")
+  if source_and_tooling.get("reviewed_application_content_match") is not True:
+    errors.append("provenance Checkout application content was not verified")
+
+  application_source = source_and_tooling.get("application_source")
+  if not isinstance(application_source, dict):
+    errors.append("provenance Checkout application_source is missing or invalid")
+  else:
+    expected_source = {
+      "checkout_subtree": TARGETED_CLEAN_FROZEN_SOURCE["checkout_subtree"],
+      "tracked_file_count": TARGETED_CLEAN_FROZEN_SOURCE["tracked_file_count"],
+      "canonical_content_sha256": (
+        TARGETED_CLEAN_FROZEN_SOURCE["canonical_content_sha256"]),
+      "checkout_lockfile_sha256": TARGETED_CLEAN_FROZEN_SOURCE["lockfile_sha256"],
+      "checkout_source_worktree_clean": True,
+    }
+    for key, value in expected_source.items():
+      if application_source.get(key) != value:
+        errors.append(
+          f"provenance Checkout application_source {key} "
+          f"{application_source.get(key)!r} != {value!r}")
+    for key in ("repository_commit", "repository_tree", "checkout_subtree"):
+      if not _is_lower_hex(application_source.get(key), 40):
+        errors.append(f"provenance Checkout application_source {key} is invalid")
+    if not isinstance(application_source.get("exact_frozen_repository_match"), bool):
+      errors.append(
+        "provenance Checkout application_source exact_frozen_repository_match is invalid")
+    for key in ("repository_root", "checkout_source_root"):
+      if not isinstance(application_source.get(key), str) or not application_source[key]:
+        errors.append(f"provenance Checkout application_source {key} is invalid")
+
+  tooling = source_and_tooling.get("tooling")
+  if not isinstance(tooling, dict):
+    errors.append("provenance Checkout tooling is missing or invalid")
+  else:
+    if tooling.get("runner_path") != "scripts/benchmarks/checkout/runner.py":
+      errors.append("provenance Checkout runner path is incorrect")
+    if not _is_lower_hex(tooling.get("repository_commit"), 40):
+      errors.append("provenance Checkout tooling repository_commit is invalid")
+    if not _is_lower_hex(tooling.get("repository_tree"), 40):
+      errors.append("provenance Checkout tooling repository_tree is invalid")
+    if not _is_lower_hex(tooling.get("runner_sha256"), 64):
+      errors.append("provenance Checkout runner_sha256 is invalid")
+    if not isinstance(tooling.get("repository_root"), str) or not tooling["repository_root"]:
+      errors.append("provenance Checkout tooling repository_root is invalid")
+  return errors
 
 
 def _validate_reference_provenance(run: Path, recipe: dict[str, Any]) -> dict[str, Any]:
@@ -392,6 +576,8 @@ def _validate_reference_provenance(run: Path, recipe: dict[str, Any]) -> dict[st
     "trigger": recipe["trigger"],
     "seeded_mutations_activated": False,
   }
+  if recipe["application"] == "checkout-flow":
+    expected["contract_invariant"] = recipe["contract_invariant"]
   expected_initialization = None
   if recipe.get("initial_state") is not None:
     expected_initialization = {
@@ -438,6 +624,9 @@ def _validate_reference_provenance(run: Path, recipe: dict[str, Any]) -> dict[st
       ))
   if offline_response is None and "offline_https_response" in capture:
     errors.append("provenance contains an undeclared offline HTTPS response")
+  if recipe["application"] == "checkout-flow":
+    errors.extend(_checkout_reference_provenance_errors(
+      capture.get("checkout_reference_acquisition"), recipe))
   if metadata.get("app_name") != recipe["application"]:
     errors.append(
       f"run metadata app {metadata.get('app_name')!r} != {recipe['application']!r}")
@@ -494,13 +683,60 @@ def validate_graph_reference(recipes: dict[str, dict[str, Any]], reference_id: s
     raise GraphReferenceError(
       f"contract {contract.case_id} has no approved {side_name} destination invariant")
   destination = recipe["destination"]
+  run = _reference_run_path(reference_root, recipe)
+  provenance = _validate_reference_provenance(run, recipe)
+  checkout_acquisition: dict[str, Any] = {}
+  if recipe["application"] == "checkout-flow" and provenance["status"] == Status.PASS.value:
+    checkout_acquisition = _read_json(run / "reference_capture.json").get(
+      "checkout_reference_acquisition", {})
   if destination["route"] != approved_side.expected_route:
     raise GraphReferenceError(
       f"recipe {reference_id} route differs from the approved {side_name} destination")
   if _canonical_state(destination, "canonical_state", "destination") != approved_side.expected_canonical_state:
     raise GraphReferenceError(
       f"recipe {reference_id} canonical state differs from the approved {side_name} destination")
-  if destination.get("url") != approved_side.expected_url:
+  recipe_url = destination.get("url")
+  reference_expected_url = recipe_url
+  if recipe["application"] == "checkout-flow":
+    from scripts.benchmarks.checkout.runner import (
+      checkout_reference_requires_controlled_support,
+    )
+    requires_support = checkout_reference_requires_controlled_support(recipe)
+    if requires_support:
+      url_matches_contract = recipe_url == approved_side.expected_url
+    elif recipe_url == approved_side.expected_url:
+      url_matches_contract = True
+    else:
+      actual_url = checkout_acquisition.get("actual_destination_url")
+      preview_origin = checkout_acquisition.get("verified_preview_origin")
+      try:
+        url_matches_contract = (
+          actual_url == recipe_url
+          and _checkout_preview_url_matches(
+            actual_url,
+            approved_side.expected_url,
+            verified_preview_origin=preview_origin,
+          )
+        )
+      except (TypeError, ValueError):
+        url_matches_contract = False
+    if checkout_acquisition and not requires_support:
+      actual_url = checkout_acquisition["actual_destination_url"]
+      try:
+        actual_matches_contract = _checkout_preview_url_matches(
+          actual_url,
+          approved_side.expected_url,
+          verified_preview_origin=checkout_acquisition["verified_preview_origin"],
+        )
+      except (TypeError, ValueError):
+        actual_matches_contract = False
+      if not actual_matches_contract:
+        url_matches_contract = False
+      else:
+        reference_expected_url = actual_url
+  else:
+    url_matches_contract = recipe_url == approved_side.expected_url
+  if not url_matches_contract:
     raise GraphReferenceError(
       f"recipe {reference_id} URL differs from the approved {side_name} destination")
   trigger = recipe["trigger"]
@@ -516,7 +752,7 @@ def validate_graph_reference(recipes: dict[str, dict[str, Any]], reference_id: s
     expected_route=destination["route"],
     expected_canonical_state=_canonical_state(destination, "canonical_state", "destination"),
     trigger=expected_trigger,
-    expected_url=destination.get("url"),
+    expected_url=reference_expected_url,
   )
   raw_reference_invariant = recipe["reference_invariant"]
   try:
@@ -556,8 +792,6 @@ def validate_graph_reference(recipes: dict[str, dict[str, Any]], reference_id: s
     raise GraphReferenceError(
       f"graph-reference recipe {reference_id} does not bind to its approved invariant: "
       + "; ".join(binding_errors))
-  run = _reference_run_path(reference_root, recipe)
-  provenance = _validate_reference_provenance(run, recipe)
   result = validate_destination_reference(
     run,
     recipe["source"]["focused_state"],
@@ -717,6 +951,7 @@ async def _apply_waits(page, waits: list[dict[str, Any]]) -> None:
 
 async def _assert_page_identity(
   page, expected: dict[str, Any], label: str, *, base_url: str,
+  checkout_preview_origin: bool = False,
 ) -> None:
   route = urlsplit(page.url).path
   if route != expected["route"]:
@@ -724,15 +959,22 @@ async def _assert_page_identity(
   h1 = (await page.locator("main h1").inner_text()).strip()
   if h1 != expected["h1"]:
     raise GraphReferenceError(f"{label} h1 {h1!r} != {expected['h1']!r}")
-  if expected.get("url") is not None:
+  expected_url = expected.get("url")
+  if checkout_preview_origin:
+    expected_url = expected_url or expected["route"]
+  if expected_url is not None:
     try:
-      matches_url = url_matches_expected(
-        page.url, expected["url"], base_url=base_url)
+      matches_url = (
+        _checkout_preview_url_matches(
+          page.url, expected_url, verified_preview_origin=base_url)
+        if checkout_preview_origin
+        else url_matches_expected(page.url, expected_url, base_url=base_url)
+      )
     except ValueError as exc:
       raise GraphReferenceError(f"{label} has invalid URL identity: {exc}") from exc
     if not matches_url:
       raise GraphReferenceError(
-        f"{label} URL {page.url!r} != {expected['url']!r}")
+        f"{label} URL {page.url!r} != {expected_url!r}")
 
 
 async def install_offline_https_response(page, recipe: dict[str, Any]) -> dict[str, Any] | None:
@@ -789,7 +1031,9 @@ async def _assert_destination_dom(page, assertions: list[dict[str, Any]]) -> Non
 
 @asynccontextmanager
 async def _open_clean_run(browser, base_url: str,
-                          recipe: dict[str, Any]) -> AsyncIterator[Any]:
+                          recipe: dict[str, Any], *,
+                          checkout_application_source: Any = None,
+                          controlled_support_origin: str | None = None) -> AsyncIterator[Any]:
   if recipe["application"] == "course-portal":
     from extension.scripts.course_portal.runner import open_course_portal_run
     context = open_course_portal_run(
@@ -802,14 +1046,130 @@ async def _open_clean_run(browser, base_url: str,
       browser, base_url=base_url, profile=recipe["clean_profile"],
       target_state=recipe["source"]["runner_state"],
       initial_state=recipe.get("initial_state"))
+  elif recipe["application"] == "checkout-flow":
+    from scripts.benchmarks.checkout.runner import open_checkout_run
+    context = open_checkout_run(
+      browser, base_url=base_url, profile=recipe["clean_profile"],
+      target_state=recipe["source"]["runner_state"],
+      initial_state=recipe.get("initial_state"),
+      application_source=checkout_application_source,
+      controlled_support_origin=controlled_support_origin)
   else:
     raise GraphReferenceError(f"unsupported application: {recipe['application']}")
   async with context as run:
     yield run
 
 
+def _build_reference_capture(
+  recipe: dict[str, Any],
+  run: Any,
+  offline_state: dict[str, Any] | None,
+  *,
+  actual_source_url: str,
+  actual_destination_url: str,
+) -> dict[str, Any]:
+  source = recipe["source"]
+  destination = recipe["destination"]
+  captured_destination = {
+    "focused_state": destination["focused_state"],
+    "route": destination["route"],
+    "canonical_state": destination["canonical_state"],
+  }
+  if "url" in destination:
+    captured_destination["url"] = destination["url"]
+  capture_provenance = {
+    "schema_version": (
+      "clean-graph-reference-capture-v2"
+      if recipe.get("initial_state") is not None
+      else "clean-graph-reference-capture-v1"
+    ),
+    "reference_id": recipe["reference_id"],
+    "case_id": recipe["case_id"],
+    "application": recipe["application"],
+    "profile": recipe["clean_profile"],
+    "source": {
+      "focused_state": source["focused_state"],
+      "route": source["route"],
+      "canonical_state": source["canonical_state"],
+    },
+    "destination": captured_destination,
+    "trigger": recipe["trigger"],
+    "seeded_mutations_activated": False,
+  }
+  if recipe["application"] == "checkout-flow":
+    from scripts.benchmarks.checkout.runner import (
+      checkout_reference_requires_controlled_support,
+    )
+    requires_support = checkout_reference_requires_controlled_support(recipe)
+    capture_provenance["contract_invariant"] = recipe["contract_invariant"]
+    capture_provenance["checkout_reference_acquisition"] = {
+      "application_profile": recipe["clean_profile"],
+      "contract_invariant": recipe["contract_invariant"],
+      "source_runner_state": source["runner_state"],
+      "executed_actions": list(run.executed_actions),
+      "reached_route": run.reached_route,
+      "controlled_support_origin": run.controlled_support_origin,
+      "verified_preview_origin": run.verified_preview_origin,
+      "actual_source_url": actual_source_url,
+      "actual_destination_url": actual_destination_url,
+      "destination_origin_role": (
+        "controlled_support" if requires_support else "checkout_preview"),
+      "source_and_tooling": run.source_and_tooling,
+    }
+  if recipe.get("initial_state") is not None:
+    capture_provenance["clean_state_initialization"] = {
+      "requested": run.requested_initial_state,
+      "normalized": run.normalized_initial_state,
+      "sha256": _canonical_json_sha256(run.normalized_initial_state),
+      "application_source_revision": _application_source_revision(recipe["application"]),
+      "applied_route": destination["route"],
+      "applied_canonical_state": destination["canonical_state"],
+    }
+  if destination.get("actions"):
+    capture_provenance["destination_actions"] = destination["actions"]
+  offline_response = recipe.get("_offline_https_response")
+  if offline_response is not None:
+    capture_provenance["offline_https_response"] = {
+      "url": offline_response["url"],
+      "fixture": offline_response["fixture"],
+      "content_type": offline_response["content_type"],
+      "sha256": offline_response["sha256"],
+      "request_count": offline_state["request_count"],
+      "unexpected_request_count": len(offline_state["unexpected_urls"]),
+      "fulfilled_locally": True,
+    }
+  return capture_provenance
+
+
+def _write_reference_capture(
+  run_dir: Path,
+  recipe: dict[str, Any],
+  run: Any,
+  offline_state: dict[str, Any] | None,
+  *,
+  actual_source_url: str,
+  actual_destination_url: str,
+) -> Path:
+  path = run_dir / "reference_capture.json"
+  path.write_text(
+    json.dumps(
+      _build_reference_capture(
+        recipe, run, offline_state,
+        actual_source_url=actual_source_url,
+        actual_destination_url=actual_destination_url,
+      ),
+      indent=2,
+      ensure_ascii=False,
+    ) + "\n",
+    encoding="utf-8",
+  )
+  return path
+
+
 async def _capture_recipe(browser, base_url: str, output_root: Path,
-                          recipe: dict[str, Any]) -> Path:
+                          recipe: dict[str, Any], *,
+                          checkout_application_source: Any = None,
+                          controlled_support_origin: str | None = None) -> Path:
   from src.crawler.state.focused_run import (
     FocusedRunRecorder,
     FocusedStateSpec,
@@ -821,10 +1181,24 @@ async def _capture_recipe(browser, base_url: str, output_root: Path,
     raise GraphReferenceError(
       f"reference output already exists; choose a fresh output root: {run_dir}")
   source, destination, trigger_recipe = recipe["source"], recipe["destination"], recipe["trigger"]
-  async with _open_clean_run(browser, base_url, recipe) as run:
+  checkout_preview_source = recipe["application"] == "checkout-flow"
+  checkout_preview_destination = checkout_preview_source
+  if checkout_preview_source:
+    from scripts.benchmarks.checkout.runner import (
+      checkout_reference_requires_controlled_support,
+    )
+    checkout_preview_destination = not checkout_reference_requires_controlled_support(recipe)
+  async with _open_clean_run(
+    browser, base_url, recipe,
+    checkout_application_source=checkout_application_source,
+    controlled_support_origin=controlled_support_origin,
+  ) as run:
     offline_state = await install_offline_https_response(run.page, recipe)
     await apply_declared_actions(run.page, source.get("pre_actions", []))
-    await _assert_page_identity(run.page, source, "source", base_url=base_url)
+    await _assert_page_identity(
+      run.page, source, "source", base_url=base_url,
+      checkout_preview_origin=checkout_preview_source)
+    actual_source_url = run.page.url
     recorder = FocusedRunRecorder(
       run_dir=run_dir,
       app_name=recipe["application"],
@@ -852,7 +1226,9 @@ async def _capture_recipe(browser, base_url: str, output_root: Path,
       target, action_type="click", selector=trigger_selector)
     await target.click()
     await _apply_waits(run.page, destination.get("waits", []))
-    await _assert_page_identity(run.page, destination, "destination", base_url=base_url)
+    await _assert_page_identity(
+      run.page, destination, "destination", base_url=base_url,
+      checkout_preview_origin=checkout_preview_destination)
     await apply_declared_actions(run.page, destination.get("actions", []))
     if offline_state is not None and offline_state["request_count"] != 1:
       raise GraphReferenceError(
@@ -863,6 +1239,7 @@ async def _capture_recipe(browser, base_url: str, output_root: Path,
         "offline HTTPS fixture requested undeclared same-origin resources: "
         + ", ".join(offline_state["unexpected_urls"]))
     await _assert_destination_dom(run.page, destination.get("dom_assertions", []))
+    actual_destination_url = run.page.url
     await recorder.capture_page_state(
       run.page,
       FocusedStateSpec(
@@ -876,67 +1253,34 @@ async def _capture_recipe(browser, base_url: str, output_root: Path,
       ),
     )
     recorder.write_run_artifacts()
-  captured_destination = {
-    "focused_state": destination["focused_state"],
-    "route": destination["route"],
-    "canonical_state": destination["canonical_state"],
-  }
-  if "url" in destination:
-    captured_destination["url"] = destination["url"]
-  capture_provenance = {
-    "schema_version": (
-      "clean-graph-reference-capture-v2"
-      if recipe.get("initial_state") is not None
-      else "clean-graph-reference-capture-v1"
-    ),
-    "reference_id": recipe["reference_id"],
-    "case_id": recipe["case_id"],
-    "application": recipe["application"],
-    "profile": recipe["clean_profile"],
-    "source": {
-      "focused_state": source["focused_state"],
-      "route": source["route"],
-      "canonical_state": source["canonical_state"],
-    },
-    "destination": captured_destination,
-    "trigger": trigger_recipe,
-    "seeded_mutations_activated": False,
-  }
-  if recipe.get("initial_state") is not None:
-    capture_provenance["clean_state_initialization"] = {
-      "requested": run.requested_initial_state,
-      "normalized": run.normalized_initial_state,
-      "sha256": _canonical_json_sha256(run.normalized_initial_state),
-      "application_source_revision": _application_source_revision(recipe["application"]),
-      "applied_route": destination["route"],
-      "applied_canonical_state": destination["canonical_state"],
-    }
-  if destination.get("actions"):
-    capture_provenance["destination_actions"] = destination["actions"]
-  offline_response = recipe.get("_offline_https_response")
-  if offline_response is not None:
-    capture_provenance["offline_https_response"] = {
-      "url": offline_response["url"],
-      "fixture": offline_response["fixture"],
-      "content_type": offline_response["content_type"],
-      "sha256": offline_response["sha256"],
-      "request_count": offline_state["request_count"],
-      "unexpected_request_count": len(offline_state["unexpected_urls"]),
-      "fulfilled_locally": True,
-    }
-  (run_dir / "reference_capture.json").write_text(
-    json.dumps(capture_provenance, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+  _write_reference_capture(
+    run_dir, recipe, run, offline_state,
+    actual_source_url=actual_source_url,
+    actual_destination_url=actual_destination_url,
+  )
   return run_dir
 
 
 async def _capture_application(recipes: list[dict[str, Any]], base_url: str,
-                               output_root: Path) -> None:
+                               output_root: Path, *,
+                               checkout_application_source: Any = None,
+                               controlled_support_origin: str | None = None) -> None:
   from playwright.async_api import async_playwright
   async with async_playwright() as manager:
     browser = await manager.chromium.launch(headless=True)
     try:
       for recipe in recipes:
-        await _capture_recipe(browser, base_url, output_root, recipe)
+        recipe_support_origin = controlled_support_origin
+        if recipe["application"] == "checkout-flow":
+          from scripts.benchmarks.checkout.runner import (
+            checkout_reference_requires_controlled_support,
+          )
+          if not checkout_reference_requires_controlled_support(recipe):
+            recipe_support_origin = None
+        await _capture_recipe(
+          browser, base_url, output_root, recipe,
+          checkout_application_source=checkout_application_source,
+          controlled_support_origin=recipe_support_origin)
     finally:
       await browser.close()
 
@@ -953,7 +1297,11 @@ def capture_graph_references(recipes: dict[str, dict[str, Any]], output_root: Pa
     raise GraphReferenceError("reference ids must be unique")
   output_root = output_root.resolve()
   output_root.mkdir(parents=True, exist_ok=True)
-  by_app: dict[str, list[dict[str, Any]]] = {"course-portal": [], "finance-portal": []}
+  by_app: dict[str, list[dict[str, Any]]] = {
+    "course-portal": [],
+    "finance-portal": [],
+    "checkout-flow": [],
+  }
   for recipe in selected:
     by_app[recipe["application"]].append(recipe)
 
@@ -965,6 +1313,22 @@ def capture_graph_references(recipes: dict[str, dict[str, Any]], output_root: Pa
     from extension.scripts.finance_portal.spa_process import open_finance_spa
     with open_finance_spa() as server:
       asyncio.run(_capture_application(by_app["finance-portal"], server.base_url, output_root))
+  if by_app["checkout-flow"]:
+    from scripts.benchmarks.checkout.runner import (
+      checkout_reference_requires_controlled_support,
+      open_checkout_reference_spa,
+    )
+    require_controlled_support = any(
+      checkout_reference_requires_controlled_support(recipe)
+      for recipe in by_app["checkout-flow"]
+    )
+    with open_checkout_reference_spa(
+      require_controlled_support=require_controlled_support,
+    ) as server:
+      asyncio.run(_capture_application(
+        by_app["checkout-flow"], server.base_url, output_root,
+        checkout_application_source=server.application_source,
+        controlled_support_origin=server.controlled_support_origin))
 
   results = {}
   for recipe in selected:

@@ -6,9 +6,11 @@ import hashlib
 import json
 import subprocess
 import sys
+from contextlib import asynccontextmanager, contextmanager
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
+from typing import Any, AsyncIterator, Iterator
 
 from playwright.async_api import Page, async_playwright
 
@@ -674,6 +676,66 @@ class CheckoutApplicationSource:
   identities: dict[str, object]
 
 
+@dataclass(frozen=True)
+class CheckoutReferenceSpa:
+  base_url: str
+  application_source: CheckoutApplicationSource
+  controlled_support_origin: str | None
+
+
+@dataclass(frozen=True)
+class CheckoutCleanReferenceRun:
+  page: Page
+  context: Any
+  profile: str
+  target_state: str
+  reached_route: str
+  executed_actions: tuple[str, ...]
+  source_and_tooling: dict[str, object]
+  controlled_support_origin: str | None
+  verified_preview_origin: str
+  requested_initial_state: None = None
+  normalized_initial_state: None = None
+
+
+CHECKOUT_REFERENCE_SOURCE_ACTIONS = {
+  "products": ("goto /products",),
+  "cart": (
+    "goto /products",
+    "click [data-testid=nav-cart]",
+  ),
+  "cart-two-items": (
+    "goto /products",
+    "click [data-testid=product-add-prod-notebook-set]",
+    "click [data-testid=nav-cart]",
+  ),
+  "address-valid": (
+    "goto /products",
+    "click [data-testid=nav-cart]",
+    "click [data-testid=continue-to-address]",
+    "fill valid address fields",
+  ),
+}
+
+
+def checkout_reference_requires_controlled_support(recipe: dict[str, Any]) -> bool:
+  """Return whether a clean-reference recipe needs the local support origin."""
+  destination = recipe.get("destination", {})
+  trigger = recipe.get("trigger", {})
+  destination_url = destination.get("url")
+  if isinstance(destination_url, str) and destination_url.startswith(
+    f"{CONTROLLED_SUPPORT_ORIGIN}/"
+  ):
+    return True
+  if destination.get("route") in {
+    CONTROLLED_SUPPORT_RESOURCE_PATH,
+    CONTROLLED_SUPPORT_RETURNS_PATH,
+    CONTROLLED_SUPPORT_SHIPPING_PATH,
+  }:
+    return True
+  return trigger.get("data_testid") in {"support-shipping", "support-returns"}
+
+
 def _resolve_interaction_workflow(
   profile: str | None,
   workflow_id: str | None,
@@ -975,6 +1037,52 @@ def _targeted_workflow_provenance(
     "reviewed_frozen_application_source": TARGETED_CLEAN_FROZEN_SOURCE,
     "reviewed_application_content_match": True,
   }
+
+
+@contextmanager
+def open_checkout_reference_spa(
+  *,
+  require_controlled_support: bool = False,
+  source_root: Path | None = None,
+  skip_build: bool = False,
+) -> Iterator[CheckoutReferenceSpa]:
+  """Start the verified Checkout application for clean-reference capture."""
+  application_source = _resolve_application_source(
+    source_root,
+    workflow_requested=True,
+  )
+  preview: subprocess.Popen[str] | None = None
+  support_server: subprocess.Popen[str] | None = None
+  try:
+    if not skip_build:
+      _build_app(checkout_dir=application_source.checkout_dir)
+      _assert_application_source_unchanged(application_source)
+    if require_controlled_support:
+      support_server = _start_controlled_support_server(
+        public_dir=application_source.public_dir,
+      )
+      _wait_for_url(CONTROLLED_SUPPORT_RESOURCE_URL, timeout_seconds=20)
+
+    port = _find_free_port()
+    preview = _start_vite_preview(
+      port=port,
+      checkout_dir=application_source.checkout_dir,
+    )
+    base_url = f"http://127.0.0.1:{port}"
+    _wait_for_url(f"{base_url}/products", timeout_seconds=20)
+    yield CheckoutReferenceSpa(
+      base_url=base_url,
+      application_source=application_source,
+      controlled_support_origin=(
+        CONTROLLED_SUPPORT_ORIGIN if require_controlled_support else None
+      ),
+    )
+  finally:
+    if preview is not None:
+      _stop_process(preview)
+    if support_server is not None:
+      _stop_process(support_server)
+    _assert_application_source_unchanged(application_source)
 
 
 def _write_capture_artifacts(
@@ -2446,6 +2554,147 @@ async def _capture_empty_cart(
   await page.locator('[data-testid="nav-cart"]').click()
   await page.wait_for_url("**/cart")
   await _assert_cart_workflow_ready(page)
+
+
+async def _prepare_checkout_reference_source(
+  page: Page,
+  *,
+  base_url: str,
+  target_state: str,
+) -> tuple[str, ...]:
+  actions = CHECKOUT_REFERENCE_SOURCE_ACTIONS.get(target_state)
+  if actions is None:
+    supported = ", ".join(sorted(CHECKOUT_REFERENCE_SOURCE_ACTIONS))
+    raise ValueError(
+      f"unsupported Checkout clean-reference source state {target_state!r}; "
+      f"expected one of: {supported}"
+    )
+
+  await page.goto(f"{base_url}/products", wait_until="networkidle")
+  await _assert_products_workflow_ready(page)
+  await _assert_products_clean_baseline(page)
+  if target_state == "products":
+    return actions
+
+  if target_state == "cart-two-items":
+    await page.locator(NOTEBOOK_SET_ADD_SELECTOR).click()
+    await _assert_text(
+      page,
+      NOTEBOOK_SET_QUANTITY_SELECTOR,
+      "In cart: 1 item",
+      "Notebook set should be added exactly once for the reference source",
+    )
+
+  await page.locator('[data-testid="nav-cart"]').click()
+  await page.wait_for_url("**/cart")
+  await _assert_cart_workflow_ready(page)
+  if target_state == "cart":
+    await _assert_cart_clean_baseline(page)
+    return actions
+  if target_state == "cart-two-items":
+    await _assert_text(
+      page,
+      DESK_LAMP_CART_QUANTITY_SELECTOR,
+      "1",
+      "Desk lamp quantity should be one at the two-item reference source",
+    )
+    await _assert_text(
+      page,
+      NOTEBOOK_SET_CART_QUANTITY_SELECTOR,
+      "1",
+      "Notebook set quantity should be one at the two-item reference source",
+    )
+    return actions
+
+  await _assert_cart_clean_baseline(page)
+  await page.locator('[data-testid="continue-to-address"]').click()
+  await page.wait_for_url("**/checkout/address")
+  await _assert_address_workflow_ready(page)
+  await _assert_address_clean_baseline(page)
+  await _fill_values(page, VALID_ADDRESS_VALUES)
+  for test_id, expected in VALID_ADDRESS_VALUES.items():
+    actual = await page.locator(f'[data-testid="{test_id}"]').input_value()
+    if actual != expected:
+      raise AssertionError(
+        f"Checkout clean-reference source field {test_id!r} is {actual!r}, "
+        f"expected {expected!r}"
+      )
+  return actions
+
+
+@asynccontextmanager
+async def open_checkout_run(
+  browser: Any,
+  *,
+  base_url: str,
+  profile: str,
+  target_state: str,
+  initial_state: dict[str, Any] | None = None,
+  application_source: CheckoutApplicationSource | None = None,
+  controlled_support_origin: str | None = None,
+) -> AsyncIterator[CheckoutCleanReferenceRun]:
+  """Open a verified clean Checkout source state for graph-reference capture."""
+  if profile != CLEAN_PROFILE:
+    raise ValueError(
+      f"Checkout clean-reference capture requires profile {CLEAN_PROFILE!r}; "
+      f"got {profile!r}"
+    )
+  if initial_state is not None:
+    raise ValueError("Checkout clean-reference capture does not permit initialized state")
+  if target_state not in CHECKOUT_REFERENCE_SOURCE_ACTIONS:
+    supported = ", ".join(sorted(CHECKOUT_REFERENCE_SOURCE_ACTIONS))
+    raise ValueError(
+      f"unsupported Checkout clean-reference source state {target_state!r}; "
+      f"expected one of: {supported}"
+    )
+  if controlled_support_origin not in {None, CONTROLLED_SUPPORT_ORIGIN}:
+    raise ValueError(
+      "Checkout clean-reference capture only permits the controlled local support origin"
+    )
+  source = application_source or _resolve_application_source(
+    None,
+    workflow_requested=True,
+  )
+  if not source.frozen_source_verified:
+    raise RuntimeError(
+      "Checkout clean-reference capture requires a verified frozen application source"
+    )
+
+  context = await browser.new_context(viewport=VIEWPORT)
+  await context.add_init_script(_profile_init_script(profile))
+  if controlled_support_origin is not None:
+    await context.add_init_script(
+      f"window[{json.dumps(CHECKOUT_SUPPORT_ORIGIN_GLOBAL)}] = "
+      f"{json.dumps(controlled_support_origin)};"
+    )
+  page = await context.new_page()
+  try:
+    actions = await _prepare_checkout_reference_source(
+      page,
+      base_url=base_url,
+      target_state=target_state,
+    )
+    observed_profile = await page.evaluate(
+      f"window[{json.dumps(CHECKOUT_PROFILE_GLOBAL)}]"
+    )
+    if observed_profile != CLEAN_PROFILE:
+      raise AssertionError(
+        f"Checkout page profile is {observed_profile!r}, expected {CLEAN_PROFILE!r}"
+      )
+    yield CheckoutCleanReferenceRun(
+      page=page,
+      context=context,
+      profile=profile,
+      target_state=target_state,
+      reached_route=page.url.removeprefix(base_url) or "/",
+      executed_actions=actions,
+      source_and_tooling=_targeted_workflow_provenance(source),
+      controlled_support_origin=controlled_support_origin,
+      verified_preview_origin=base_url,
+    )
+  finally:
+    await context.close()
+    _assert_application_source_unchanged(source)
 
 
 async def _run_capture(
