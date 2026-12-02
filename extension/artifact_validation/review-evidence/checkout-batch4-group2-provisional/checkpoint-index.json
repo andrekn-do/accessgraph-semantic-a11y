@@ -1,0 +1,1266 @@
+{
+  "schema_version": "checkout-batch4-group2-provisional-contracts-v1",
+  "status": "provisional-contracts-pending-independent-review",
+  "case_count": 5,
+  "case_ids": [
+    "co-sem-047",
+    "co-sem-091",
+    "co-sem-094",
+    "co-sem-116",
+    "co-sem-117"
+  ],
+  "repository": {
+    "branch": "feature/checkout-batch4-graph",
+    "commit": "e8af2b8b157a5aef2d93a4e8e6d9898af022395f",
+    "tree": "1e6c27f4cf370235b3f0813f11398825f8722d1b"
+  },
+  "frozen_source": {
+    "commit": "658b692329057a7b2b54be76cfcca276a6e3d594",
+    "checkout_subtree": "cd3a2dcc9c15912a3bb6c654f83a1cfa0376f4ad"
+  },
+  "source_packages": {
+    "acquisition": {
+      "path": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-group2-cart-acquisition-02b792e-v1",
+      "package_manifest_sha256": "30efdcbb1f8ff34ab72271c7e02bc64ef2dff363b05b70e5654e5162a6641417",
+      "package_tree_sha256": "aec9cf7fb400c3e3f54785f4568fe3c5bf2b4bd1ab0a09e4bcf91300683dafaa",
+      "payload_manifest_sha256": "0b1d9267e30ac1c7f7e8685ccb57604e69e8a5d595a0835c48d29dbe9cc841ce",
+      "payload_tree_sha256": "e39829aac0f614992bff54a7cb805cc6bc4b89ea336d69901ab68e4d61e2a51b"
+    },
+    "original_offline_validation": {
+      "path": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-group2-cart-offline-02b792e-v1",
+      "package_manifest_sha256": "2da084d612df4a49553ebe59a303cc311cd6648143a43b59d8d68dcb29b33740",
+      "package_tree_sha256": "b81dcaf5be762d3ac18aa6710d39cba8f6b085d602d62b2051f0261dc9852fd1",
+      "payload_manifest_sha256": "e6d8c3eaa402a2ea734aea3f3a0f843bb88f66506cf507dbb30b6b15ad1424af",
+      "payload_tree_sha256": "620c3f2a099f9d4c05aaf49088a8c56d9c738adc94d420a021f5e04052e3ffff"
+    },
+    "corrected_recovery": {
+      "path": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-group2-corrections-02b792e-v1",
+      "package_manifest_sha256": "5ad973fcd7b0f3a3288316149a11abbb792ef9943cd9cdc33b30156d1a6bf2f1",
+      "package_tree_sha256": "9091d68b094e6d5b16ad5ca0690db71a752272362d8d325103d2d1bd21db7e6f",
+      "payload_manifest_sha256": "3aa9c0421d404e34062b7256742296ff424a139ada3c1076eb6a246a5cd5e964",
+      "payload_tree_sha256": "3d4676a05d44ab9735aec8ecce5c4028ec4203f0adaad245d262d99b1ff0e0e1"
+    }
+  },
+  "shared_clean": {
+    "profile": "checkout-clean-v1",
+    "route": "/cart",
+    "scenario": "CO-S002",
+    "state": "state_0001",
+    "physical_run_tree_sha256": "4a3ca077850c8568c389da251163b91d2d6ce8d327e523b0886de35f83d4c86d",
+    "physical_acquisition_count": 1,
+    "bounded_per_case_copies": 5,
+    "reason": "existing validator and review conventions consume per-case clean/seeded run directories"
+  },
+  "readme_sha256": "bbcd844bc58c2ca360ff680e4b7452521dc974ca24df76972a6e518a8d167c0f",
+  "boundaries": {
+    "formal_approvals_created": false,
+    "active_policy_modified": false,
+    "production_validator_modified": false,
+    "llm_judgment_performed": false
+  },
+  "cases": {
+    "co-sem-047": {
+      "taxonomy": "heading-not-descriptive",
+      "status": "provisional-evidence-first-contract",
+      "formal_approval_created": false,
+      "contract": {
+        "path": "extension/artifact_validation/contracts/checkout-scaled-batch-review-pending/co-sem-047.json",
+        "sha256": "3b04eb40c3a53d9e3d6bd4c96a6f8685db2391a3a59dc6d6ef97a8bca339dcee"
+      },
+      "candidate": {
+        "ids": [
+          "cand_2804963c2532"
+        ],
+        "semantic_element_id": "e_dcf0d55b",
+        "identity_scope": "case-and-run-local",
+        "expected_cardinality": 1,
+        "raw_match_cardinality": 1,
+        "unique_candidate_cardinality": 1,
+        "authoritative_effect_count": 1,
+        "clean_recovery": "0/1",
+        "seeded_recovery": "1/1",
+        "selection_reason": "heading_with_section_context_evidence",
+        "candidate_source_path": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-group2-cart-offline-02b792e-v1\\payload\\candidate-recovery\\co-sem-047\\seeded-candidates\\candidates.jsonl",
+        "candidate_source_sha256": "fcb0691d74ffaebd8c62d25756ef65cdb7d5f0e93fdc74644752e2643fe427d9",
+        "clean_summary_sha256": "994e92c6e5ecfab6810112e02fbdc5adfd40dfef9f86d291ac2f3949db1ecdd0",
+        "seeded_summary_sha256": "48dbaf16b20539a0950b83335e8c95e460352cc68914f85ce596801811e52d94"
+      },
+      "state": {
+        "clean": "state_0001",
+        "seeded": "state_0001",
+        "route": "/cart",
+        "canonical_state": "CO-S002",
+        "graph_requirement": "helpful_not_required"
+      },
+      "authorized_scope": {
+        "mutation_targets": [
+          "route-cart"
+        ],
+        "effects": [
+          {
+            "subject_id": "checkout.cart.pageHeading",
+            "property": "visible_text"
+          }
+        ],
+        "dom_differences": [
+          {
+            "clean": "Cart",
+            "field": "value",
+            "kind": "text",
+            "path": "testid:route-cart>div[0]>h1[0]>#text[0]",
+            "seeded": "Products"
+          }
+        ],
+        "ax_replacements": [
+          {
+            "clean": "  - heading \"Cart\" [level=1]",
+            "seeded": "  - heading \"Products\" [level=1]"
+          }
+        ]
+      },
+      "source_binding": {
+        "clean": {
+          "kind": "verified-shared-cart-clean-state",
+          "package_path": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-group2-cart-acquisition-02b792e-v1",
+          "package_manifest_sha256": "30efdcbb1f8ff34ab72271c7e02bc64ef2dff363b05b70e5654e5162a6641417",
+          "package_tree_sha256": "aec9cf7fb400c3e3f54785f4568fe3c5bf2b4bd1ab0a09e4bcf91300683dafaa",
+          "run_path": "payload/clean/cart",
+          "physical_run_tree_sha256": "4a3ca077850c8568c389da251163b91d2d6ce8d327e523b0886de35f83d4c86d",
+          "profile": "checkout-clean-v1",
+          "state_id": "state_0001",
+          "scenario": "CO-S002",
+          "route": "/cart",
+          "shared_physical_acquisition": true,
+          "bounded_copy_path": "observed-runs-v1/co-sem-047/clean"
+        },
+        "seeded": {
+          "kind": "verified-case-seeded-cart-state",
+          "package_path": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-group2-cart-acquisition-02b792e-v1",
+          "package_manifest_sha256": "30efdcbb1f8ff34ab72271c7e02bc64ef2dff363b05b70e5654e5162a6641417",
+          "package_tree_sha256": "aec9cf7fb400c3e3f54785f4568fe3c5bf2b4bd1ab0a09e4bcf91300683dafaa",
+          "run_path": "payload/seeded/co-sem-047",
+          "physical_run_tree_sha256": "785d76541399b886803d6374cfe5cb3555683f65c74840295179cfb419388efe",
+          "profile": "checkout-co-sem-047",
+          "state_id": "state_0001",
+          "scenario": "CO-S002",
+          "route": "/cart",
+          "bounded_copy_path": "observed-runs-v1/co-sem-047/seeded"
+        },
+        "profile_binding_limitation": "Focused-run state metadata does not independently embed every selected profile; sealed acquisition command provenance and case binding are authoritative.",
+        "acquisition_case_binding": {
+          "acquisition_status": "PASS",
+          "application_profile": "checkout-co-sem-047",
+          "candidate_generation": "NOT_PERFORMED",
+          "case_id": "co-sem-047",
+          "clean": {
+            "canonical_state": "CO-S002",
+            "reuse_source_package": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-group1-products-0ff5eccb-v1",
+            "route": "/cart",
+            "run": "payload/clean/cart",
+            "run_id": "cart-reused-from-group1",
+            "state_id": "state_0001",
+            "tree_sha256": "4a3ca077850c8568c389da251163b91d2d6ce8d327e523b0886de35f83d4c86d"
+          },
+          "raw_dom_differences": [
+            {
+              "clean": "Cart",
+              "field": "value",
+              "kind": "text",
+              "path": "testid:route-cart>div[0]>h1[0]>#text[0]",
+              "seeded": "Products"
+            }
+          ],
+          "seeded": {
+            "canonical_state": "CO-S002",
+            "route": "/cart",
+            "run": "payload/seeded/co-sem-047",
+            "run_id": "co-sem-047",
+            "state_id": "state_0001",
+            "tree_sha256": "785d76541399b886803d6374cfe5cb3555683f65c74840295179cfb419388efe"
+          },
+          "semantic_verdict": "NOT_PERFORMED",
+          "strict_isolation": "NOT_PERFORMED",
+          "target": "checkout.cart.pageHeading"
+        }
+      },
+      "offline_validation": {
+        "original_package_path": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-group2-cart-offline-02b792e-v1",
+        "original_package_manifest_sha256": "2da084d612df4a49553ebe59a303cc311cd6648143a43b59d8d68dcb29b33740",
+        "original_package_tree_sha256": "b81dcaf5be762d3ac18aa6710d39cba8f6b085d602d62b2051f0261dc9852fd1",
+        "case_result_path": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-group2-cart-offline-02b792e-v1\\payload\\case-results\\co-sem-047.json",
+        "case_result_sha256": "04d7902cde8d027870c1df4b6c8b729e2a46e95145622d9cd95151feea0a0b06",
+        "target_mapping_path": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-group2-cart-offline-02b792e-v1\\payload\\target-mapping\\co-sem-047.json",
+        "target_mapping_sha256": "7a0dc01c23d2c71a06c7c9cb244a8dcd0af416944975e1ae88a3fc5b46b7c825",
+        "isolation_report_path": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-group2-cart-offline-02b792e-v1\\payload\\isolation\\co-sem-047-strict-isolation.json",
+        "isolation_report_sha256": "4e0122a77213eceb08f34ef4a86d42956902f840e19c2d919b48c9f98c3354fa",
+        "state_resolution": "PASS",
+        "dom_isolation": "PASS",
+        "ax_isolation": "PASS",
+        "overall_isolation": "PASS",
+        "historical_original_result": "FAIL_RETAINED",
+        "correction_package_path": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-group2-corrections-02b792e-v1",
+        "correction_package_manifest_sha256": "5ad973fcd7b0f3a3288316149a11abbb792ef9943cd9cdc33b30156d1a6bf2f1",
+        "correction_package_tree_sha256": "9091d68b094e6d5b16ad5ca0690db71a752272362d8d325103d2d1bd21db7e6f",
+        "corrected_recovery": "PASS"
+      },
+      "retained_runs": {
+        "clean": {
+          "file_count": 8,
+          "size_bytes": 246363,
+          "tree_sha256": "384ae05b82dba0d0f190834f3b4f9ce370ba654f2382d60af76866b0ff6d3aba",
+          "files": [
+            {
+              "path": "graph.json",
+              "sha256": "702ac59ba6730c525716d8fb7e6580296b063663d2e11d291327ccba7ad0b20d"
+            },
+            {
+              "path": "run_metadata.json",
+              "sha256": "d6ce5afec12c7b5787e6061c237f13d058aefdadb80a680d3875681e51a6c626"
+            },
+            {
+              "path": "states/state_0001/accessibility_context.json",
+              "sha256": "f111a78831840951349d548395302e8ee3badee5bf23a6e5b61d3752e7584376"
+            },
+            {
+              "path": "states/state_0001/aria_snapshot.json",
+              "sha256": "0d91a3685c29387b799e52f52b4ee2d43e87e50199fe3838167f38f2d3728fbb"
+            },
+            {
+              "path": "states/state_0001/dom.html",
+              "sha256": "8cf7f1653a5bf84a3dc18bfc823db98b1f15231e8b5b49b5cc1935835f8e2cf2"
+            },
+            {
+              "path": "states/state_0001/metadata.json",
+              "sha256": "5446eaf232f3bf1adb68380abb4b1d234726b7b0a6c3102df6b9f946df223870"
+            },
+            {
+              "path": "states/state_0001/screenshot.png",
+              "sha256": "8d3ff37e782886a88e369c29e189e88972eed6b091cd8c935b09e03c6038d2ad"
+            },
+            {
+              "path": "transitions.json",
+              "sha256": "4dc495e7ecc62fc8b0594ba1bf1a96a6244c1109985e35787146f50b02f9b907"
+            }
+          ]
+        },
+        "seeded": {
+          "file_count": 8,
+          "size_bytes": 247438,
+          "tree_sha256": "b5eebf608faa29c102eaf5d472158e7745e6a56b46832e173e168696f3476dae",
+          "files": [
+            {
+              "path": "graph.json",
+              "sha256": "09a541c04eb65ccd52c2d72d01046e986f549158649d685bf404ac27b17b0ed7"
+            },
+            {
+              "path": "run_metadata.json",
+              "sha256": "d678828494279561e5ca805a4f05f4bcacf6a7255a53c469bf39651f3b9b69d8"
+            },
+            {
+              "path": "states/state_0001/accessibility_context.json",
+              "sha256": "3245cd829c0a1656e3d270a6838bacf8b4dc64a267bd0b166783386c494d2b65"
+            },
+            {
+              "path": "states/state_0001/aria_snapshot.json",
+              "sha256": "5d4c1c46773393aee4e0c6bfb9dc2dc49e5443eb11c505bc20ea6a8703d18711"
+            },
+            {
+              "path": "states/state_0001/dom.html",
+              "sha256": "b1fb20e6c5acd1e45328fa223f59efd995dea5a0b68c7b1ce865a581149bebc4"
+            },
+            {
+              "path": "states/state_0001/metadata.json",
+              "sha256": "79dc8ec12a81d4357b40843087d1b056a48c7f34be303ba7454acc2d08e16b43"
+            },
+            {
+              "path": "states/state_0001/screenshot.png",
+              "sha256": "9f00fa913f59ba60cf1b7a012e24f3d38354d0b4162e88680f996ae6edd4bf5f"
+            },
+            {
+              "path": "transitions.json",
+              "sha256": "4dc495e7ecc62fc8b0594ba1bf1a96a6244c1109985e35787146f50b02f9b907"
+            }
+          ]
+        }
+      },
+      "limitations": [
+        "Seeded evidence was consulted; no clean-first semantic-review provenance is claimed.",
+        "Candidate recovery is deterministic pipeline output, not LLM-confirmed semantic violation detection.",
+        "This is a provisional inactive contract pending independent review and formal assessment.",
+        "One physical clean Cart acquisition is reused across all five bounded clean copies.",
+        "Focused-run state metadata does not independently embed every selected profile; exact command provenance and case-to-run bindings provide the profile identity.",
+        "Historical absolute acquisition and disposable-work paths are retained as truthful provenance.",
+        "No independent human accessibility-expert confirmation has occurred."
+      ]
+    },
+    "co-sem-091": {
+      "taxonomy": "heading-not-descriptive",
+      "status": "provisional-evidence-first-contract",
+      "formal_approval_created": false,
+      "contract": {
+        "path": "extension/artifact_validation/contracts/checkout-scaled-batch-review-pending/co-sem-091.json",
+        "sha256": "8ba21a44adf63f458ab3dc84c85fd330e2c256ef466331f59d961577990bb5bc"
+      },
+      "candidate": {
+        "ids": [
+          "cand_4c257b9bc9b0"
+        ],
+        "semantic_element_id": "e_70df8cb5",
+        "identity_scope": "case-and-run-local",
+        "expected_cardinality": 1,
+        "raw_match_cardinality": 1,
+        "unique_candidate_cardinality": 1,
+        "authoritative_effect_count": 1,
+        "clean_recovery": "0/1",
+        "seeded_recovery": "1/1",
+        "selection_reason": "heading_with_section_context_evidence",
+        "candidate_source_path": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-group2-cart-offline-02b792e-v1\\payload\\candidate-recovery\\co-sem-091\\seeded-candidates\\candidates.jsonl",
+        "candidate_source_sha256": "413c62124ee0bf88fcf2e968f954c3a28fcacc8d0f9dd1669ad25e644a31345c",
+        "clean_summary_sha256": "1c4136923fc77773b71f6fb403a60ce890f0bccb7d170dd488581148d25d5d0d",
+        "seeded_summary_sha256": "5f436a8c66d049fe1a181f03ab1f3c011b85153bb4b3bdc4da12317dc5a90012"
+      },
+      "state": {
+        "clean": "state_0001",
+        "seeded": "state_0001",
+        "route": "/cart",
+        "canonical_state": "CO-S002",
+        "graph_requirement": "helpful_not_required"
+      },
+      "authorized_scope": {
+        "mutation_targets": [
+          "route-cart"
+        ],
+        "effects": [
+          {
+            "subject_id": "checkout.cart.pageHeading",
+            "property": "visible_text"
+          }
+        ],
+        "dom_differences": [
+          {
+            "clean": "Cart",
+            "field": "value",
+            "kind": "text",
+            "path": "testid:route-cart>div[0]>h1[0]>#text[0]",
+            "seeded": "Shipping address"
+          }
+        ],
+        "ax_replacements": [
+          {
+            "clean": "  - heading \"Cart\" [level=1]",
+            "seeded": "  - heading \"Shipping address\" [level=1]"
+          }
+        ]
+      },
+      "source_binding": {
+        "clean": {
+          "kind": "verified-shared-cart-clean-state",
+          "package_path": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-group2-cart-acquisition-02b792e-v1",
+          "package_manifest_sha256": "30efdcbb1f8ff34ab72271c7e02bc64ef2dff363b05b70e5654e5162a6641417",
+          "package_tree_sha256": "aec9cf7fb400c3e3f54785f4568fe3c5bf2b4bd1ab0a09e4bcf91300683dafaa",
+          "run_path": "payload/clean/cart",
+          "physical_run_tree_sha256": "4a3ca077850c8568c389da251163b91d2d6ce8d327e523b0886de35f83d4c86d",
+          "profile": "checkout-clean-v1",
+          "state_id": "state_0001",
+          "scenario": "CO-S002",
+          "route": "/cart",
+          "shared_physical_acquisition": true,
+          "bounded_copy_path": "observed-runs-v1/co-sem-091/clean"
+        },
+        "seeded": {
+          "kind": "verified-case-seeded-cart-state",
+          "package_path": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-group2-cart-acquisition-02b792e-v1",
+          "package_manifest_sha256": "30efdcbb1f8ff34ab72271c7e02bc64ef2dff363b05b70e5654e5162a6641417",
+          "package_tree_sha256": "aec9cf7fb400c3e3f54785f4568fe3c5bf2b4bd1ab0a09e4bcf91300683dafaa",
+          "run_path": "payload/seeded/co-sem-091",
+          "physical_run_tree_sha256": "c14c33b856aa969c259c00187d779e19e2338e6b200093c2a389f832f90a6f7e",
+          "profile": "checkout-co-sem-091",
+          "state_id": "state_0001",
+          "scenario": "CO-S002",
+          "route": "/cart",
+          "bounded_copy_path": "observed-runs-v1/co-sem-091/seeded"
+        },
+        "profile_binding_limitation": "Focused-run state metadata does not independently embed every selected profile; sealed acquisition command provenance and case binding are authoritative.",
+        "acquisition_case_binding": {
+          "acquisition_status": "PASS",
+          "application_profile": "checkout-co-sem-091",
+          "candidate_generation": "NOT_PERFORMED",
+          "case_id": "co-sem-091",
+          "clean": {
+            "canonical_state": "CO-S002",
+            "reuse_source_package": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-group1-products-0ff5eccb-v1",
+            "route": "/cart",
+            "run": "payload/clean/cart",
+            "run_id": "cart-reused-from-group1",
+            "state_id": "state_0001",
+            "tree_sha256": "4a3ca077850c8568c389da251163b91d2d6ce8d327e523b0886de35f83d4c86d"
+          },
+          "raw_dom_differences": [
+            {
+              "clean": "Cart",
+              "field": "value",
+              "kind": "text",
+              "path": "testid:route-cart>div[0]>h1[0]>#text[0]",
+              "seeded": "Shipping address"
+            }
+          ],
+          "seeded": {
+            "canonical_state": "CO-S002",
+            "route": "/cart",
+            "run": "payload/seeded/co-sem-091",
+            "run_id": "co-sem-091",
+            "state_id": "state_0001",
+            "tree_sha256": "c14c33b856aa969c259c00187d779e19e2338e6b200093c2a389f832f90a6f7e"
+          },
+          "semantic_verdict": "NOT_PERFORMED",
+          "strict_isolation": "NOT_PERFORMED",
+          "target": "checkout.cart.pageHeading"
+        }
+      },
+      "offline_validation": {
+        "original_package_path": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-group2-cart-offline-02b792e-v1",
+        "original_package_manifest_sha256": "2da084d612df4a49553ebe59a303cc311cd6648143a43b59d8d68dcb29b33740",
+        "original_package_tree_sha256": "b81dcaf5be762d3ac18aa6710d39cba8f6b085d602d62b2051f0261dc9852fd1",
+        "case_result_path": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-group2-cart-offline-02b792e-v1\\payload\\case-results\\co-sem-091.json",
+        "case_result_sha256": "27d00764176155068be75da20da172c08856d8a502b4dbe0ad94d96e09cabb41",
+        "target_mapping_path": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-group2-cart-offline-02b792e-v1\\payload\\target-mapping\\co-sem-091.json",
+        "target_mapping_sha256": "6af80c0ea4be4c72c83416309e0d808c4cbf35f077714095302f247e937c5fd3",
+        "isolation_report_path": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-group2-cart-offline-02b792e-v1\\payload\\isolation\\co-sem-091-strict-isolation.json",
+        "isolation_report_sha256": "afb83e8a4721f7f5ba41a64b6c6af0a5fa328c98a4903d01443a68ac7ba48f02",
+        "state_resolution": "PASS",
+        "dom_isolation": "PASS",
+        "ax_isolation": "PASS",
+        "overall_isolation": "PASS"
+      },
+      "retained_runs": {
+        "clean": {
+          "file_count": 8,
+          "size_bytes": 246363,
+          "tree_sha256": "384ae05b82dba0d0f190834f3b4f9ce370ba654f2382d60af76866b0ff6d3aba",
+          "files": [
+            {
+              "path": "graph.json",
+              "sha256": "702ac59ba6730c525716d8fb7e6580296b063663d2e11d291327ccba7ad0b20d"
+            },
+            {
+              "path": "run_metadata.json",
+              "sha256": "d6ce5afec12c7b5787e6061c237f13d058aefdadb80a680d3875681e51a6c626"
+            },
+            {
+              "path": "states/state_0001/accessibility_context.json",
+              "sha256": "f111a78831840951349d548395302e8ee3badee5bf23a6e5b61d3752e7584376"
+            },
+            {
+              "path": "states/state_0001/aria_snapshot.json",
+              "sha256": "0d91a3685c29387b799e52f52b4ee2d43e87e50199fe3838167f38f2d3728fbb"
+            },
+            {
+              "path": "states/state_0001/dom.html",
+              "sha256": "8cf7f1653a5bf84a3dc18bfc823db98b1f15231e8b5b49b5cc1935835f8e2cf2"
+            },
+            {
+              "path": "states/state_0001/metadata.json",
+              "sha256": "5446eaf232f3bf1adb68380abb4b1d234726b7b0a6c3102df6b9f946df223870"
+            },
+            {
+              "path": "states/state_0001/screenshot.png",
+              "sha256": "8d3ff37e782886a88e369c29e189e88972eed6b091cd8c935b09e03c6038d2ad"
+            },
+            {
+              "path": "transitions.json",
+              "sha256": "4dc495e7ecc62fc8b0594ba1bf1a96a6244c1109985e35787146f50b02f9b907"
+            }
+          ]
+        },
+        "seeded": {
+          "file_count": 8,
+          "size_bytes": 251813,
+          "tree_sha256": "aab4664a9d1f944bf2702396bbd77a8cd723b9e7e8436c3fe13a90628782d9cd",
+          "files": [
+            {
+              "path": "graph.json",
+              "sha256": "363c18743b0b1a69ae154f713b82b1f849ffe0669141527cf994545a63267aa3"
+            },
+            {
+              "path": "run_metadata.json",
+              "sha256": "79da34776242c9039440510ccda40174445be4eb21d686f876ffe791f7e15f5a"
+            },
+            {
+              "path": "states/state_0001/accessibility_context.json",
+              "sha256": "868c78d68a0e14490c359ecedd6786309ee0d11a82b5212fdf3c6fd285315088"
+            },
+            {
+              "path": "states/state_0001/aria_snapshot.json",
+              "sha256": "acd040b67a6e5e0cd9bc8b15116870cad5af2d9e53f328e7792204374751350c"
+            },
+            {
+              "path": "states/state_0001/dom.html",
+              "sha256": "c8f23af0db558ae9d9af24aa8f7c9bec7866ac4556a78ce5a38f766da3a727ab"
+            },
+            {
+              "path": "states/state_0001/metadata.json",
+              "sha256": "0009963ab0409803c167c48ee8c74bd2edbaefacb17b495ad5ff0b2e96394fa9"
+            },
+            {
+              "path": "states/state_0001/screenshot.png",
+              "sha256": "da101f06f823a64a03f0dedbddea1660cfc23ba16aa70da633ca59891ba1b1cc"
+            },
+            {
+              "path": "transitions.json",
+              "sha256": "4dc495e7ecc62fc8b0594ba1bf1a96a6244c1109985e35787146f50b02f9b907"
+            }
+          ]
+        }
+      },
+      "limitations": [
+        "Seeded evidence was consulted; no clean-first semantic-review provenance is claimed.",
+        "Candidate recovery is deterministic pipeline output, not LLM-confirmed semantic violation detection.",
+        "This is a provisional inactive contract pending independent review and formal assessment.",
+        "One physical clean Cart acquisition is reused across all five bounded clean copies.",
+        "Focused-run state metadata does not independently embed every selected profile; exact command provenance and case-to-run bindings provide the profile identity.",
+        "Historical absolute acquisition and disposable-work paths are retained as truthful provenance.",
+        "No independent human accessibility-expert confirmation has occurred."
+      ]
+    },
+    "co-sem-094": {
+      "taxonomy": "heading-not-descriptive",
+      "status": "provisional-coordinated-manual-contract",
+      "formal_approval_created": false,
+      "contract": {
+        "path": "extension/artifact_validation/contracts/checkout-batch4-group2-manual-review-pending/co-sem-094.json",
+        "sha256": "0859db21ba8a12ac3a290245fcfaea736abe237256a6d7c3747d0662686c67aa"
+      },
+      "candidate": {
+        "ids": [
+          "cand_0864f2e3c245"
+        ],
+        "semantic_element_id": "e_dcf0d55b",
+        "identity_scope": "case-and-run-local",
+        "expected_cardinality": 1,
+        "raw_match_cardinality": 1,
+        "unique_candidate_cardinality": 1,
+        "authoritative_effect_count": 2,
+        "clean_recovery": "0/1",
+        "seeded_recovery": "1/1",
+        "selection_reason": "heading_with_section_context_evidence",
+        "candidate_source_path": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-group2-cart-offline-02b792e-v1\\payload\\candidate-recovery\\co-sem-094\\seeded-candidates\\candidates.jsonl",
+        "candidate_source_sha256": "c0982d25f858ff40b83769ba82630a8cf7d0cb93c39836ef82fcb7f63981194f",
+        "clean_summary_sha256": "d01d60acccfd344c8893b9d682d051bf9bcdcfa9ffc66fcff6cae8ea5ba382ae",
+        "seeded_summary_sha256": "4e3d5742d5d07b8359416690316864efbf9a3e624b06889088e3ce28ff386e87"
+      },
+      "state": {
+        "clean": "state_0001",
+        "seeded": "state_0001",
+        "route": "/cart",
+        "canonical_state": "CO-S002",
+        "graph_requirement": "helpful_not_required"
+      },
+      "authorized_scope": {
+        "mutation_targets": [
+          "route-cart"
+        ],
+        "effects": [
+          {
+            "subject_id": "checkout.cart.pageHeading",
+            "property": "visible_text"
+          },
+          {
+            "subject_id": "checkout.cart.pageSummary",
+            "property": "visible_text"
+          }
+        ],
+        "dom_differences": [
+          {
+            "clean": "Cart",
+            "field": "value",
+            "kind": "text",
+            "path": "testid:route-cart>div[0]>h1[0]>#text[0]",
+            "seeded": "Products"
+          },
+          {
+            "clean": "Review cart items and quantity controls.",
+            "field": "value",
+            "kind": "text",
+            "path": "testid:route-cart>div[0]>p[0]>#text[0]",
+            "seeded": "Browse featured products and update the cart summary."
+          }
+        ],
+        "ax_replacements": [
+          {
+            "clean": "  - heading \"Cart\" [level=1]\n  - paragraph: Review cart items and quantity controls.",
+            "seeded": "  - heading \"Products\" [level=1]\n  - paragraph: Browse featured products and update the cart summary."
+          }
+        ]
+      },
+      "source_binding": {
+        "clean": {
+          "kind": "verified-shared-cart-clean-state",
+          "package_path": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-group2-cart-acquisition-02b792e-v1",
+          "package_manifest_sha256": "30efdcbb1f8ff34ab72271c7e02bc64ef2dff363b05b70e5654e5162a6641417",
+          "package_tree_sha256": "aec9cf7fb400c3e3f54785f4568fe3c5bf2b4bd1ab0a09e4bcf91300683dafaa",
+          "run_path": "payload/clean/cart",
+          "physical_run_tree_sha256": "4a3ca077850c8568c389da251163b91d2d6ce8d327e523b0886de35f83d4c86d",
+          "profile": "checkout-clean-v1",
+          "state_id": "state_0001",
+          "scenario": "CO-S002",
+          "route": "/cart",
+          "shared_physical_acquisition": true,
+          "bounded_copy_path": "observed-runs-v1/co-sem-094/clean"
+        },
+        "seeded": {
+          "kind": "verified-case-seeded-cart-state",
+          "package_path": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-group2-cart-acquisition-02b792e-v1",
+          "package_manifest_sha256": "30efdcbb1f8ff34ab72271c7e02bc64ef2dff363b05b70e5654e5162a6641417",
+          "package_tree_sha256": "aec9cf7fb400c3e3f54785f4568fe3c5bf2b4bd1ab0a09e4bcf91300683dafaa",
+          "run_path": "payload/seeded/co-sem-094",
+          "physical_run_tree_sha256": "89a41134cc2cbc42550ff93e1f12584ccf3250991746891a1e3a28052e8468c5",
+          "profile": "checkout-co-sem-094",
+          "state_id": "state_0001",
+          "scenario": "CO-S002",
+          "route": "/cart",
+          "bounded_copy_path": "observed-runs-v1/co-sem-094/seeded"
+        },
+        "profile_binding_limitation": "Focused-run state metadata does not independently embed every selected profile; sealed acquisition command provenance and case binding are authoritative.",
+        "acquisition_case_binding": {
+          "acquisition_status": "PASS",
+          "application_profile": "checkout-co-sem-094",
+          "candidate_generation": "NOT_PERFORMED",
+          "case_id": "co-sem-094",
+          "clean": {
+            "canonical_state": "CO-S002",
+            "reuse_source_package": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-group1-products-0ff5eccb-v1",
+            "route": "/cart",
+            "run": "payload/clean/cart",
+            "run_id": "cart-reused-from-group1",
+            "state_id": "state_0001",
+            "tree_sha256": "4a3ca077850c8568c389da251163b91d2d6ce8d327e523b0886de35f83d4c86d"
+          },
+          "raw_dom_differences": [
+            {
+              "clean": "Cart",
+              "field": "value",
+              "kind": "text",
+              "path": "testid:route-cart>div[0]>h1[0]>#text[0]",
+              "seeded": "Products"
+            },
+            {
+              "clean": "Review cart items and quantity controls.",
+              "field": "value",
+              "kind": "text",
+              "path": "testid:route-cart>div[0]>p[0]>#text[0]",
+              "seeded": "Browse featured products and update the cart summary."
+            }
+          ],
+          "seeded": {
+            "canonical_state": "CO-S002",
+            "route": "/cart",
+            "run": "payload/seeded/co-sem-094",
+            "run_id": "co-sem-094",
+            "state_id": "state_0001",
+            "tree_sha256": "89a41134cc2cbc42550ff93e1f12584ccf3250991746891a1e3a28052e8468c5"
+          },
+          "semantic_verdict": "NOT_PERFORMED",
+          "strict_isolation": "NOT_PERFORMED",
+          "target": [
+            "checkout.cart.pageHeading",
+            "checkout.cart.pageSummary"
+          ]
+        }
+      },
+      "offline_validation": {
+        "original_package_path": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-group2-cart-offline-02b792e-v1",
+        "original_package_manifest_sha256": "2da084d612df4a49553ebe59a303cc311cd6648143a43b59d8d68dcb29b33740",
+        "original_package_tree_sha256": "b81dcaf5be762d3ac18aa6710d39cba8f6b085d602d62b2051f0261dc9852fd1",
+        "case_result_path": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-group2-cart-offline-02b792e-v1\\payload\\case-results\\co-sem-094.json",
+        "case_result_sha256": "4020830279d401224326b9d1e51d6c516a0a2887f4a930a5ed20a8a3b4dd3ed3",
+        "target_mapping_path": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-group2-cart-offline-02b792e-v1\\payload\\target-mapping\\co-sem-094.json",
+        "target_mapping_sha256": "9348291dd338e7416ef4389aabd556a20e95aac01fc131e3ab4b2cae0d5e5772",
+        "isolation_report_path": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-group2-cart-offline-02b792e-v1\\payload\\isolation\\co-sem-094-strict-isolation.json",
+        "isolation_report_sha256": "139951ef0793659b3ef75d17228b26c37f67d0e3549675174a4bbbc8cf409ada",
+        "state_resolution": "PASS",
+        "dom_isolation": "PASS",
+        "ax_isolation": "PASS",
+        "overall_isolation": "PASS",
+        "historical_original_result": "FAIL_RETAINED",
+        "correction_package_path": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-group2-corrections-02b792e-v1",
+        "correction_package_manifest_sha256": "5ad973fcd7b0f3a3288316149a11abbb792ef9943cd9cdc33b30156d1a6bf2f1",
+        "correction_package_tree_sha256": "9091d68b094e6d5b16ad5ca0690db71a752272362d8d325103d2d1bd21db7e6f",
+        "corrected_recovery": "PASS"
+      },
+      "retained_runs": {
+        "clean": {
+          "file_count": 8,
+          "size_bytes": 246363,
+          "tree_sha256": "384ae05b82dba0d0f190834f3b4f9ce370ba654f2382d60af76866b0ff6d3aba",
+          "files": [
+            {
+              "path": "graph.json",
+              "sha256": "702ac59ba6730c525716d8fb7e6580296b063663d2e11d291327ccba7ad0b20d"
+            },
+            {
+              "path": "run_metadata.json",
+              "sha256": "d6ce5afec12c7b5787e6061c237f13d058aefdadb80a680d3875681e51a6c626"
+            },
+            {
+              "path": "states/state_0001/accessibility_context.json",
+              "sha256": "f111a78831840951349d548395302e8ee3badee5bf23a6e5b61d3752e7584376"
+            },
+            {
+              "path": "states/state_0001/aria_snapshot.json",
+              "sha256": "0d91a3685c29387b799e52f52b4ee2d43e87e50199fe3838167f38f2d3728fbb"
+            },
+            {
+              "path": "states/state_0001/dom.html",
+              "sha256": "8cf7f1653a5bf84a3dc18bfc823db98b1f15231e8b5b49b5cc1935835f8e2cf2"
+            },
+            {
+              "path": "states/state_0001/metadata.json",
+              "sha256": "5446eaf232f3bf1adb68380abb4b1d234726b7b0a6c3102df6b9f946df223870"
+            },
+            {
+              "path": "states/state_0001/screenshot.png",
+              "sha256": "8d3ff37e782886a88e369c29e189e88972eed6b091cd8c935b09e03c6038d2ad"
+            },
+            {
+              "path": "transitions.json",
+              "sha256": "4dc495e7ecc62fc8b0594ba1bf1a96a6244c1109985e35787146f50b02f9b907"
+            }
+          ]
+        },
+        "seeded": {
+          "file_count": 8,
+          "size_bytes": 248118,
+          "tree_sha256": "d57d47d773bc42b3d4e7f37b2a9d287e282ee3fde6eb425fd6eccf4e90f00b1b",
+          "files": [
+            {
+              "path": "graph.json",
+              "sha256": "78a237dcdab1fd8ea191c61adfbcf7cccf2698a0ad931fa08f5b435edf466d63"
+            },
+            {
+              "path": "run_metadata.json",
+              "sha256": "80ad71c15d62740f2c8995cadedf4893e8ff1c638f016dad0a2d25686ea4e25a"
+            },
+            {
+              "path": "states/state_0001/accessibility_context.json",
+              "sha256": "4a8ae993dc5dd84e56a24c61381d01e9b2b32eebf45e7cab79d098a3061aaf3e"
+            },
+            {
+              "path": "states/state_0001/aria_snapshot.json",
+              "sha256": "a9c594448eb60b737c028bb2ceead8bcbd069729914b56a021c59bbf0b0b0966"
+            },
+            {
+              "path": "states/state_0001/dom.html",
+              "sha256": "b73d1bff65889ccd95ae1dd470e32f683e22d5c78b22bc18e946d6a716ffcd30"
+            },
+            {
+              "path": "states/state_0001/metadata.json",
+              "sha256": "291328cb8a7c7e38430079d2274425104dd781f6a9e00ab91d11a2d2cdffa536"
+            },
+            {
+              "path": "states/state_0001/screenshot.png",
+              "sha256": "79d9a9ef42f68b65cf574b3a050db8e0a69fd9b4dc38eb33e9d736f416f59317"
+            },
+            {
+              "path": "transitions.json",
+              "sha256": "4dc495e7ecc62fc8b0594ba1bf1a96a6244c1109985e35787146f50b02f9b907"
+            }
+          ]
+        }
+      },
+      "limitations": [
+        "Seeded evidence was consulted; no clean-first semantic-review provenance is claimed.",
+        "Candidate recovery is deterministic pipeline output, not LLM-confirmed semantic violation detection.",
+        "This is a provisional inactive contract pending independent review and formal assessment.",
+        "One physical clean Cart acquisition is reused across all five bounded clean copies.",
+        "Focused-run state metadata does not independently embed every selected profile; exact command provenance and case-to-run bindings provide the profile identity.",
+        "Historical absolute acquisition and disposable-work paths are retained as truthful provenance.",
+        "No independent human accessibility-expert confirmation has occurred."
+      ],
+      "coordination": {
+        "logical_candidate_count": 1,
+        "required_effect_count": 2,
+        "paragraph_role": "supporting.heading_scope.sampled_items",
+        "relationship": "associated scoped paragraph immediately beneath the Cart page H1",
+        "exact_dom_paths": [
+          "testid:route-cart>div[0]>h1[0]>#text[0]",
+          "testid:route-cart>div[0]>p[0]>#text[0]"
+        ],
+        "both_effects_required": true,
+        "subtree_authorization": false,
+        "negative_test_requirement": "includes separate unrelated paragraph mutation"
+      }
+    },
+    "co-sem-116": {
+      "taxonomy": "landmark-purpose-mismatch",
+      "status": "provisional-evidence-first-contract",
+      "formal_approval_created": false,
+      "contract": {
+        "path": "extension/artifact_validation/contracts/checkout-scaled-batch-review-pending/co-sem-116.json",
+        "sha256": "7ba4865b671fef9588fafbd7acbaa22aa1cfe2c8dc65f81e94d459d5bd52afd8"
+      },
+      "candidate": {
+        "ids": [
+          "cand_e745925b2c8c"
+        ],
+        "semantic_element_id": "e_4ff67b81",
+        "identity_scope": "case-and-run-local",
+        "expected_cardinality": 1,
+        "raw_match_cardinality": 1,
+        "unique_candidate_cardinality": 1,
+        "authoritative_effect_count": 1,
+        "clean_recovery": "0/1",
+        "seeded_recovery": "1/1",
+        "selection_reason": "visible_landmark_with_role_and_context_evidence",
+        "candidate_source_path": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-group2-cart-offline-02b792e-v1\\payload\\candidate-recovery\\co-sem-116\\seeded-candidates\\candidates.jsonl",
+        "candidate_source_sha256": "9e8b34b7f96d9bae8c53b37673ccecea6c241b8382c31e61025fe30e3147947c",
+        "clean_summary_sha256": "f027e87ee8b801506014ece8c2d326752cbee3187aefba57a0110879785c0e5e",
+        "seeded_summary_sha256": "75755fd7da4bb6a5e14e966c2e6f9f6b4aec5266a31ee3fae94dec9596767233"
+      },
+      "state": {
+        "clean": "state_0001",
+        "seeded": "state_0001",
+        "route": "/cart",
+        "canonical_state": "CO-S002",
+        "graph_requirement": "helpful_not_required"
+      },
+      "authorized_scope": {
+        "mutation_targets": [
+          "checkout-benchmark-app"
+        ],
+        "effects": [
+          {
+            "subject_id": "checkout.navigation.routes",
+            "property": "accessible_name"
+          }
+        ],
+        "dom_differences": [
+          {
+            "clean": "Checkout routes",
+            "field": "aria-label",
+            "kind": "attribute",
+            "path": "testid:checkout-benchmark-app>header[0]>nav[0]",
+            "seeded": "Checkout progress"
+          }
+        ],
+        "ax_replacements": [
+          {
+            "clean": "  - navigation \"Checkout routes\":",
+            "seeded": "  - navigation \"Checkout progress\":"
+          }
+        ]
+      },
+      "source_binding": {
+        "clean": {
+          "kind": "verified-shared-cart-clean-state",
+          "package_path": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-group2-cart-acquisition-02b792e-v1",
+          "package_manifest_sha256": "30efdcbb1f8ff34ab72271c7e02bc64ef2dff363b05b70e5654e5162a6641417",
+          "package_tree_sha256": "aec9cf7fb400c3e3f54785f4568fe3c5bf2b4bd1ab0a09e4bcf91300683dafaa",
+          "run_path": "payload/clean/cart",
+          "physical_run_tree_sha256": "4a3ca077850c8568c389da251163b91d2d6ce8d327e523b0886de35f83d4c86d",
+          "profile": "checkout-clean-v1",
+          "state_id": "state_0001",
+          "scenario": "CO-S002",
+          "route": "/cart",
+          "shared_physical_acquisition": true,
+          "bounded_copy_path": "observed-runs-v1/co-sem-116/clean"
+        },
+        "seeded": {
+          "kind": "verified-case-seeded-cart-state",
+          "package_path": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-group2-cart-acquisition-02b792e-v1",
+          "package_manifest_sha256": "30efdcbb1f8ff34ab72271c7e02bc64ef2dff363b05b70e5654e5162a6641417",
+          "package_tree_sha256": "aec9cf7fb400c3e3f54785f4568fe3c5bf2b4bd1ab0a09e4bcf91300683dafaa",
+          "run_path": "payload/seeded/co-sem-116",
+          "physical_run_tree_sha256": "31eb95f51c3fd1247b8134f0196894a7e79d8cd810d8c847bdda2df30130f0c7",
+          "profile": "checkout-co-sem-116",
+          "state_id": "state_0001",
+          "scenario": "CO-S002",
+          "route": "/cart",
+          "bounded_copy_path": "observed-runs-v1/co-sem-116/seeded"
+        },
+        "profile_binding_limitation": "Focused-run state metadata does not independently embed every selected profile; sealed acquisition command provenance and case binding are authoritative.",
+        "acquisition_case_binding": {
+          "acquisition_status": "PASS",
+          "application_profile": "checkout-co-sem-116",
+          "candidate_generation": "NOT_PERFORMED",
+          "case_id": "co-sem-116",
+          "clean": {
+            "canonical_state": "CO-S002",
+            "reuse_source_package": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-group1-products-0ff5eccb-v1",
+            "route": "/cart",
+            "run": "payload/clean/cart",
+            "run_id": "cart-reused-from-group1",
+            "state_id": "state_0001",
+            "tree_sha256": "4a3ca077850c8568c389da251163b91d2d6ce8d327e523b0886de35f83d4c86d"
+          },
+          "raw_dom_differences": [
+            {
+              "clean": "Checkout routes",
+              "field": "aria-label",
+              "kind": "attribute",
+              "path": "testid:checkout-benchmark-app>header[0]>nav[0]",
+              "seeded": "Checkout progress"
+            }
+          ],
+          "seeded": {
+            "canonical_state": "CO-S002",
+            "route": "/cart",
+            "run": "payload/seeded/co-sem-116",
+            "run_id": "co-sem-116",
+            "state_id": "state_0001",
+            "tree_sha256": "31eb95f51c3fd1247b8134f0196894a7e79d8cd810d8c847bdda2df30130f0c7"
+          },
+          "semantic_verdict": "NOT_PERFORMED",
+          "strict_isolation": "NOT_PERFORMED",
+          "target": "checkout.navigation.routes"
+        }
+      },
+      "offline_validation": {
+        "original_package_path": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-group2-cart-offline-02b792e-v1",
+        "original_package_manifest_sha256": "2da084d612df4a49553ebe59a303cc311cd6648143a43b59d8d68dcb29b33740",
+        "original_package_tree_sha256": "b81dcaf5be762d3ac18aa6710d39cba8f6b085d602d62b2051f0261dc9852fd1",
+        "case_result_path": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-group2-cart-offline-02b792e-v1\\payload\\case-results\\co-sem-116.json",
+        "case_result_sha256": "56234453b090cbd77e5033e25bf733e15d0854fb775994664416a8866195ce80",
+        "target_mapping_path": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-group2-cart-offline-02b792e-v1\\payload\\target-mapping\\co-sem-116.json",
+        "target_mapping_sha256": "6732ca35d0de2f16feb254ff0405252053b369aff28e40bc9ef77235e9713be5",
+        "isolation_report_path": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-group2-cart-offline-02b792e-v1\\payload\\isolation\\co-sem-116-strict-isolation.json",
+        "isolation_report_sha256": "ed8e647c16d45d2229452585d55c693e4c24decad6e7b7daf85fc3c75b8d72bd",
+        "state_resolution": "PASS",
+        "dom_isolation": "PASS",
+        "ax_isolation": "PASS",
+        "overall_isolation": "PASS"
+      },
+      "retained_runs": {
+        "clean": {
+          "file_count": 8,
+          "size_bytes": 246363,
+          "tree_sha256": "384ae05b82dba0d0f190834f3b4f9ce370ba654f2382d60af76866b0ff6d3aba",
+          "files": [
+            {
+              "path": "graph.json",
+              "sha256": "702ac59ba6730c525716d8fb7e6580296b063663d2e11d291327ccba7ad0b20d"
+            },
+            {
+              "path": "run_metadata.json",
+              "sha256": "d6ce5afec12c7b5787e6061c237f13d058aefdadb80a680d3875681e51a6c626"
+            },
+            {
+              "path": "states/state_0001/accessibility_context.json",
+              "sha256": "f111a78831840951349d548395302e8ee3badee5bf23a6e5b61d3752e7584376"
+            },
+            {
+              "path": "states/state_0001/aria_snapshot.json",
+              "sha256": "0d91a3685c29387b799e52f52b4ee2d43e87e50199fe3838167f38f2d3728fbb"
+            },
+            {
+              "path": "states/state_0001/dom.html",
+              "sha256": "8cf7f1653a5bf84a3dc18bfc823db98b1f15231e8b5b49b5cc1935835f8e2cf2"
+            },
+            {
+              "path": "states/state_0001/metadata.json",
+              "sha256": "5446eaf232f3bf1adb68380abb4b1d234726b7b0a6c3102df6b9f946df223870"
+            },
+            {
+              "path": "states/state_0001/screenshot.png",
+              "sha256": "8d3ff37e782886a88e369c29e189e88972eed6b091cd8c935b09e03c6038d2ad"
+            },
+            {
+              "path": "transitions.json",
+              "sha256": "4dc495e7ecc62fc8b0594ba1bf1a96a6244c1109985e35787146f50b02f9b907"
+            }
+          ]
+        },
+        "seeded": {
+          "file_count": 8,
+          "size_bytes": 246397,
+          "tree_sha256": "5b0ae6d97cf7bb4d5cc0ea74c136e980d2fc22f530f2feef9d2e295b294fec56",
+          "files": [
+            {
+              "path": "graph.json",
+              "sha256": "8ee74ef3142a2aa4ea8dfb1b0f6448001aa0fcc4a7e08840068e56eae95cfbed"
+            },
+            {
+              "path": "run_metadata.json",
+              "sha256": "ba31e8d2c5b479f83fbc29ce3262f9b9cd89805dd3a9b44adb41e2ad67298ff4"
+            },
+            {
+              "path": "states/state_0001/accessibility_context.json",
+              "sha256": "b68d9391c3515511f32cafa5eb4de80e317c143f22fc4c2389e29490d7d1d34a"
+            },
+            {
+              "path": "states/state_0001/aria_snapshot.json",
+              "sha256": "eef4043a281c8d6af8df6ced92a675e64a4c731fe12032604b5f71afd95f0cd2"
+            },
+            {
+              "path": "states/state_0001/dom.html",
+              "sha256": "582ce46567d19bd14c974d491abc7ce2217e584be2bf063dc67beac173480042"
+            },
+            {
+              "path": "states/state_0001/metadata.json",
+              "sha256": "c5fc3b207e349b66ca8a4031a3fa4482330fc530aded07d813841f5d693260d6"
+            },
+            {
+              "path": "states/state_0001/screenshot.png",
+              "sha256": "8d3ff37e782886a88e369c29e189e88972eed6b091cd8c935b09e03c6038d2ad"
+            },
+            {
+              "path": "transitions.json",
+              "sha256": "4dc495e7ecc62fc8b0594ba1bf1a96a6244c1109985e35787146f50b02f9b907"
+            }
+          ]
+        }
+      },
+      "limitations": [
+        "Seeded evidence was consulted; no clean-first semantic-review provenance is claimed.",
+        "Candidate recovery is deterministic pipeline output, not LLM-confirmed semantic violation detection.",
+        "This is a provisional inactive contract pending independent review and formal assessment.",
+        "One physical clean Cart acquisition is reused across all five bounded clean copies.",
+        "Focused-run state metadata does not independently embed every selected profile; exact command provenance and case-to-run bindings provide the profile identity.",
+        "Historical absolute acquisition and disposable-work paths are retained as truthful provenance.",
+        "No independent human accessibility-expert confirmation has occurred."
+      ]
+    },
+    "co-sem-117": {
+      "taxonomy": "landmark-purpose-mismatch",
+      "status": "provisional-evidence-first-contract",
+      "formal_approval_created": false,
+      "contract": {
+        "path": "extension/artifact_validation/contracts/checkout-scaled-batch-review-pending/co-sem-117.json",
+        "sha256": "49f7a4d184def325a4dfe4a32d9d079e7dcc1f60fce9c75a7005916c99be87b5"
+      },
+      "candidate": {
+        "ids": [
+          "cand_1fd8be7b223a"
+        ],
+        "semantic_element_id": "e_6b9b0279",
+        "identity_scope": "case-and-run-local",
+        "expected_cardinality": 1,
+        "raw_match_cardinality": 1,
+        "unique_candidate_cardinality": 1,
+        "authoritative_effect_count": 1,
+        "clean_recovery": "0/1",
+        "seeded_recovery": "1/1",
+        "selection_reason": "visible_landmark_with_role_and_context_evidence",
+        "candidate_source_path": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-group2-cart-offline-02b792e-v1\\payload\\candidate-recovery\\co-sem-117\\seeded-candidates\\candidates.jsonl",
+        "candidate_source_sha256": "7323c22b50d10d8ffda1883ade275817098ed877f233b845ff99850968500ddc",
+        "clean_summary_sha256": "cdace723b649a52f4d504bc0be5d3f8da45e8ec9310d2974a71aef3672a02387",
+        "seeded_summary_sha256": "e1a410b2d083243063d967673f0b1b29afde6f0c5c97ea974b13ffa4eca43f4e"
+      },
+      "state": {
+        "clean": "state_0001",
+        "seeded": "state_0001",
+        "route": "/cart",
+        "canonical_state": "CO-S002",
+        "graph_requirement": "helpful_not_required"
+      },
+      "authorized_scope": {
+        "mutation_targets": [
+          "checkout-progress"
+        ],
+        "effects": [
+          {
+            "subject_id": "checkout.progress",
+            "property": "accessible_name"
+          }
+        ],
+        "dom_differences": [
+          {
+            "clean": null,
+            "field": "aria-label",
+            "kind": "attribute",
+            "path": "testid:checkout-progress",
+            "seeded": "Order totals"
+          },
+          {
+            "clean": "checkout-progress-heading",
+            "field": "aria-labelledby",
+            "kind": "attribute",
+            "path": "testid:checkout-progress",
+            "seeded": null
+          }
+        ],
+        "ax_replacements": [
+          {
+            "clean": "  - region \"Checkout progress\":",
+            "seeded": "  - region \"Order totals\":"
+          }
+        ]
+      },
+      "source_binding": {
+        "clean": {
+          "kind": "verified-shared-cart-clean-state",
+          "package_path": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-group2-cart-acquisition-02b792e-v1",
+          "package_manifest_sha256": "30efdcbb1f8ff34ab72271c7e02bc64ef2dff363b05b70e5654e5162a6641417",
+          "package_tree_sha256": "aec9cf7fb400c3e3f54785f4568fe3c5bf2b4bd1ab0a09e4bcf91300683dafaa",
+          "run_path": "payload/clean/cart",
+          "physical_run_tree_sha256": "4a3ca077850c8568c389da251163b91d2d6ce8d327e523b0886de35f83d4c86d",
+          "profile": "checkout-clean-v1",
+          "state_id": "state_0001",
+          "scenario": "CO-S002",
+          "route": "/cart",
+          "shared_physical_acquisition": true,
+          "bounded_copy_path": "observed-runs-v1/co-sem-117/clean"
+        },
+        "seeded": {
+          "kind": "verified-case-seeded-cart-state",
+          "package_path": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-group2-cart-acquisition-02b792e-v1",
+          "package_manifest_sha256": "30efdcbb1f8ff34ab72271c7e02bc64ef2dff363b05b70e5654e5162a6641417",
+          "package_tree_sha256": "aec9cf7fb400c3e3f54785f4568fe3c5bf2b4bd1ab0a09e4bcf91300683dafaa",
+          "run_path": "payload/seeded/co-sem-117",
+          "physical_run_tree_sha256": "2bbf07ee61fe47b7fd48e174cdd84ace9c7179ddc0344db35c86816151c63e53",
+          "profile": "checkout-co-sem-117",
+          "state_id": "state_0001",
+          "scenario": "CO-S002",
+          "route": "/cart",
+          "bounded_copy_path": "observed-runs-v1/co-sem-117/seeded"
+        },
+        "profile_binding_limitation": "Focused-run state metadata does not independently embed every selected profile; sealed acquisition command provenance and case binding are authoritative.",
+        "acquisition_case_binding": {
+          "acquisition_status": "PASS",
+          "application_profile": "checkout-co-sem-117",
+          "candidate_generation": "NOT_PERFORMED",
+          "case_id": "co-sem-117",
+          "clean": {
+            "canonical_state": "CO-S002",
+            "reuse_source_package": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-group1-products-0ff5eccb-v1",
+            "route": "/cart",
+            "run": "payload/clean/cart",
+            "run_id": "cart-reused-from-group1",
+            "state_id": "state_0001",
+            "tree_sha256": "4a3ca077850c8568c389da251163b91d2d6ce8d327e523b0886de35f83d4c86d"
+          },
+          "raw_dom_differences": [
+            {
+              "clean": null,
+              "field": "aria-label",
+              "kind": "attribute",
+              "path": "testid:checkout-progress",
+              "seeded": "Order totals"
+            },
+            {
+              "clean": "checkout-progress-heading",
+              "field": "aria-labelledby",
+              "kind": "attribute",
+              "path": "testid:checkout-progress",
+              "seeded": null
+            }
+          ],
+          "seeded": {
+            "canonical_state": "CO-S002",
+            "route": "/cart",
+            "run": "payload/seeded/co-sem-117",
+            "run_id": "co-sem-117",
+            "state_id": "state_0001",
+            "tree_sha256": "2bbf07ee61fe47b7fd48e174cdd84ace9c7179ddc0344db35c86816151c63e53"
+          },
+          "semantic_verdict": "NOT_PERFORMED",
+          "strict_isolation": "NOT_PERFORMED",
+          "target": "checkout.progress"
+        }
+      },
+      "offline_validation": {
+        "original_package_path": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-group2-cart-offline-02b792e-v1",
+        "original_package_manifest_sha256": "2da084d612df4a49553ebe59a303cc311cd6648143a43b59d8d68dcb29b33740",
+        "original_package_tree_sha256": "b81dcaf5be762d3ac18aa6710d39cba8f6b085d602d62b2051f0261dc9852fd1",
+        "case_result_path": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-group2-cart-offline-02b792e-v1\\payload\\case-results\\co-sem-117.json",
+        "case_result_sha256": "5eb59f81236c446da9471717237ffd49fe462cfd170afdd7291d4b5ecc9759cc",
+        "target_mapping_path": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-group2-cart-offline-02b792e-v1\\payload\\target-mapping\\co-sem-117.json",
+        "target_mapping_sha256": "b771c3d9b5264c22c615e569c6f4a75028ac41b3419c719c5015682d1a428791",
+        "isolation_report_path": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-group2-cart-offline-02b792e-v1\\payload\\isolation\\co-sem-117-strict-isolation.json",
+        "isolation_report_sha256": "199f957c2a117b5eb6a97032731faf554e14c95abd70036dc6132a02e96f7326",
+        "state_resolution": "PASS",
+        "dom_isolation": "PASS",
+        "ax_isolation": "PASS",
+        "overall_isolation": "PASS"
+      },
+      "retained_runs": {
+        "clean": {
+          "file_count": 8,
+          "size_bytes": 246363,
+          "tree_sha256": "384ae05b82dba0d0f190834f3b4f9ce370ba654f2382d60af76866b0ff6d3aba",
+          "files": [
+            {
+              "path": "graph.json",
+              "sha256": "702ac59ba6730c525716d8fb7e6580296b063663d2e11d291327ccba7ad0b20d"
+            },
+            {
+              "path": "run_metadata.json",
+              "sha256": "d6ce5afec12c7b5787e6061c237f13d058aefdadb80a680d3875681e51a6c626"
+            },
+            {
+              "path": "states/state_0001/accessibility_context.json",
+              "sha256": "f111a78831840951349d548395302e8ee3badee5bf23a6e5b61d3752e7584376"
+            },
+            {
+              "path": "states/state_0001/aria_snapshot.json",
+              "sha256": "0d91a3685c29387b799e52f52b4ee2d43e87e50199fe3838167f38f2d3728fbb"
+            },
+            {
+              "path": "states/state_0001/dom.html",
+              "sha256": "8cf7f1653a5bf84a3dc18bfc823db98b1f15231e8b5b49b5cc1935835f8e2cf2"
+            },
+            {
+              "path": "states/state_0001/metadata.json",
+              "sha256": "5446eaf232f3bf1adb68380abb4b1d234726b7b0a6c3102df6b9f946df223870"
+            },
+            {
+              "path": "states/state_0001/screenshot.png",
+              "sha256": "8d3ff37e782886a88e369c29e189e88972eed6b091cd8c935b09e03c6038d2ad"
+            },
+            {
+              "path": "transitions.json",
+              "sha256": "4dc495e7ecc62fc8b0594ba1bf1a96a6244c1109985e35787146f50b02f9b907"
+            }
+          ]
+        },
+        "seeded": {
+          "file_count": 8,
+          "size_bytes": 244305,
+          "tree_sha256": "4fb63393e2ec39107a0640e5424e91d508cec660924e32d3621c004989ce7c4a",
+          "files": [
+            {
+              "path": "graph.json",
+              "sha256": "2b73668c2a7757746f45ad5b34e9b91a73e036661f199bbe91ac1c763f7f90a1"
+            },
+            {
+              "path": "run_metadata.json",
+              "sha256": "6019431b8be39b7f408c9a99a119fd0fe3405541fcfb2376860224392804146c"
+            },
+            {
+              "path": "states/state_0001/accessibility_context.json",
+              "sha256": "773c565f83a1c965312590c6d64fc334b7b649f876478cacb41103510e4a64fd"
+            },
+            {
+              "path": "states/state_0001/aria_snapshot.json",
+              "sha256": "341aa4080208ba2b1a081e1bf105d50649704f43323da63cf65ac79e7aa8b19c"
+            },
+            {
+              "path": "states/state_0001/dom.html",
+              "sha256": "66f305b6ba563210a9fdbbfcc5ede74474f1bb706cb478cd135c1a69fe29c35e"
+            },
+            {
+              "path": "states/state_0001/metadata.json",
+              "sha256": "e4f30d94b5457f3cf57beedc2dc807979da67dc4c2b8ea02e275f82ad07c37cd"
+            },
+            {
+              "path": "states/state_0001/screenshot.png",
+              "sha256": "8d3ff37e782886a88e369c29e189e88972eed6b091cd8c935b09e03c6038d2ad"
+            },
+            {
+              "path": "transitions.json",
+              "sha256": "4dc495e7ecc62fc8b0594ba1bf1a96a6244c1109985e35787146f50b02f9b907"
+            }
+          ]
+        }
+      },
+      "limitations": [
+        "Seeded evidence was consulted; no clean-first semantic-review provenance is claimed.",
+        "Candidate recovery is deterministic pipeline output, not LLM-confirmed semantic violation detection.",
+        "This is a provisional inactive contract pending independent review and formal assessment.",
+        "One physical clean Cart acquisition is reused across all five bounded clean copies.",
+        "Focused-run state metadata does not independently embed every selected profile; exact command provenance and case-to-run bindings provide the profile identity.",
+        "Historical absolute acquisition and disposable-work paths are retained as truthful provenance.",
+        "No independent human accessibility-expert confirmation has occurred."
+      ]
+    }
+  }
+}

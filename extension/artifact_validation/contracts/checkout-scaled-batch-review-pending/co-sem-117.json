@@ -1,0 +1,111 @@
+{
+  "application": "checkout-flow",
+  "case_id": "co-sem-117",
+  "effects": [
+    {
+      "property": "accessible_name",
+      "seed_id": "co-sem-117",
+      "subject_id": "checkout.progress",
+      "value": {
+        "expected_candidate": {
+          "accessible_name": "Order totals",
+          "aria_label": "Order totals",
+          "candidate_type": "landmark-purpose-mismatch",
+          "selection_reason": "visible_landmark_with_role_and_context_evidence",
+          "selector_hint": "[data-testid=\"checkout-progress\"]",
+          "tag": "section",
+          "type": "landmark-purpose-mismatch"
+        },
+        "expected_evidence": {
+          "attribute_contains": {
+            "text": "Cart"
+          },
+          "attributes": {
+            "accessible_name": "Order totals",
+            "aria_label": "Order totals",
+            "tag": "section"
+          },
+          "bucket": "landmarks",
+          "context": {
+            "actual_purpose": "Checkout workflow progress",
+            "contained_progress_steps": "Cart Current step; Shipping address Not started; Payment Not started; Review Not started.",
+            "document_title": "Cart | Brightlane Checkout",
+            "implicit_role": "region",
+            "neighboring_order_totals_landmark": "A separate aside/complementary landmark named Order totals contains Cart summary, Items, Subtotal, Shipping, Order total, and checkout controls.",
+            "route": "/cart"
+          },
+          "primary_evidence_key": "landmark",
+          "selector_hint": "[data-testid=\"checkout-progress\"]"
+        },
+        "seeded_behavior": "After normal Products to Cart navigation, keep the Checkout progress section as a region containing unchanged Cart, Shipping address, Payment, and Review step states with Cart as the current step, but change its computed accessible name from Checkout progress to Order totals. Keep the separate Order totals complementary landmark and route navigation unchanged."
+      }
+    }
+  ],
+  "mutation_targets": [
+    "checkout-progress"
+  ],
+  "profile": "checkout-co-sem-117",
+  "schema_version": "artifact-isolation-contract-v1",
+  "states": [
+    {
+      "ax_replacements": [
+        {
+          "clean": "  - region \"Checkout progress\":",
+          "seeded": "  - region \"Order totals\":"
+        }
+      ],
+      "clean_state": "state_0001",
+      "dom_differences": [
+        {
+          "clean": null,
+          "field": "aria-label",
+          "kind": "attribute",
+          "path": "testid:checkout-progress",
+          "seeded": "Order totals"
+        },
+        {
+          "clean": "checkout-progress-heading",
+          "field": "aria-labelledby",
+          "kind": "attribute",
+          "path": "testid:checkout-progress",
+          "seeded": null
+        }
+      ],
+      "expected_canonical_state": "CO-S002",
+      "expected_route": "/cart",
+      "label": "cart-state-mutation",
+      "seeded_state": "state_0001"
+    }
+  ],
+  "transition": null,
+  "draft_review": {
+    "status": "review-pending",
+    "preparation_method": "observed-clean-seeded-exact-draft-v1",
+    "derived_from": {
+      "authoritative_profile": "checkout-co-sem-117",
+      "clean_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-group2-cart-acquisition-02b792e-v1\\payload\\clean\\cart",
+      "seeded_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-group2-cart-acquisition-02b792e-v1\\payload\\seeded\\co-sem-117",
+      "clean_source_state": "state_0001",
+      "seeded_source_state": "state_0001",
+      "offline_case_result": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-group2-cart-offline-02b792e-v1\\payload\\case-results\\co-sem-117.json",
+      "offline_case_result_sha256": "5eb59f81236c446da9471717237ffd49fe462cfd170afdd7291d4b5ecc9759cc"
+    },
+    "seeded_artifact_consulted": true,
+    "clean_first_provenance_claimed": false,
+    "formal_approval_created": false,
+    "unsupported_effects": [],
+    "unresolved_expectations": [],
+    "manual_decisions": [
+      "The draft binds exact observed DOM and accessibility differences to authoritative mutation metadata.",
+      "Seeded evidence was consulted during preparation; no clean-first or formal-approval claim is made.",
+      "Candidate recovery is deterministic pipeline output, not LLM-confirmed semantic judgment.",
+      "The state-local Cart evidence is graph-helpful, not graph-required."
+    ],
+    "preparation_validation": {
+      "status": "PASS",
+      "source": "verified-checkout-batch4-group2-offline-and-corrections-v1",
+      "dom_isolation": "PASS",
+      "ax_isolation": "PASS"
+    }
+  }
+}

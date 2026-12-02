@@ -1,0 +1,189 @@
+{
+  "application": "checkout-flow",
+  "case_id": "co-sem-094",
+  "effects": [
+    {
+      "property": "visible_text",
+      "seed_id": "co-sem-094",
+      "subject_id": "checkout.cart.pageHeading",
+      "value": {
+        "expected_candidate": {
+          "accessible_name": "Products",
+          "candidate_type": "heading-not-descriptive",
+          "level": 1,
+          "selection_reason": "heading_with_section_context_evidence",
+          "tag": "h1",
+          "text": "Products",
+          "type": "heading-not-descriptive"
+        },
+        "expected_evidence": {
+          "attributes": {
+            "accessible_name": "Products",
+            "level": 1,
+            "tag": "h1",
+            "text": "Products"
+          },
+          "bucket": "headings",
+          "candidate_evidence": {
+            "supporting": {
+              "heading_scope": {
+                "sampled_items": [
+                  {
+                    "kind": "paragraph",
+                    "text": "Browse featured products and update the cart summary."
+                  }
+                ]
+              },
+              "heading_scoped_content": {
+                "schema_version": "heading_scoped_content_v1",
+                "source_element_ref": {
+                  "bucket": "landmarks",
+                  "tag": "main"
+                },
+                "truncated": false
+              }
+            }
+          },
+          "context": {
+            "current_state_purpose_evidence": "Cart is current in navigation and checkout progress; Cart items; Desk lamp quantity controls; Cart summary; Order totals; Continue to address.",
+            "document_title": "Cart | Brightlane Checkout",
+            "incoming_transition_evidence": "Products state -> activate Cart navigation link -> Cart state.",
+            "outline_context": "h1 Products, h2 Checkout progress, h2 Cart items, h2 Desk lamp, h2 Cart summary",
+            "route": "/cart",
+            "state_identity_note": "The Products source state contains the same heading and introduction, so recovery must bind the stale Products block to the Cart route and CO-S002 destination state."
+          },
+          "primary_evidence_key": "heading"
+        },
+        "seeded_behavior": "After normal Products to Cart navigation, retain the Products route header block on the Cart destination by keeping the native Cart h1 position and level but rendering Products together with Browse featured products and update the cart summary. Keep the /cart route, Cart document title, current Cart navigation and checkout step, cart items, quantity controls, order totals, and Continue to address action correct."
+      }
+    },
+    {
+      "property": "visible_text",
+      "seed_id": "co-sem-094",
+      "subject_id": "checkout.cart.pageSummary",
+      "value": {
+        "expected_candidate": {
+          "accessible_name": "Products",
+          "candidate_type": "heading-not-descriptive",
+          "level": 1,
+          "selection_reason": "heading_with_section_context_evidence",
+          "tag": "h1",
+          "text": "Products",
+          "type": "heading-not-descriptive"
+        },
+        "expected_evidence": {
+          "attributes": {
+            "accessible_name": "Products",
+            "level": 1,
+            "tag": "h1",
+            "text": "Products"
+          },
+          "bucket": "headings",
+          "candidate_evidence": {
+            "supporting": {
+              "heading_scope": {
+                "sampled_items": [
+                  {
+                    "kind": "paragraph",
+                    "text": "Browse featured products and update the cart summary."
+                  }
+                ]
+              },
+              "heading_scoped_content": {
+                "schema_version": "heading_scoped_content_v1",
+                "source_element_ref": {
+                  "bucket": "landmarks",
+                  "tag": "main"
+                },
+                "truncated": false
+              }
+            }
+          },
+          "context": {
+            "current_state_purpose_evidence": "Cart is current in navigation and checkout progress; Cart items; Desk lamp quantity controls; Cart summary; Order totals; Continue to address.",
+            "document_title": "Cart | Brightlane Checkout",
+            "incoming_transition_evidence": "Products state -> activate Cart navigation link -> Cart state.",
+            "outline_context": "h1 Products, h2 Checkout progress, h2 Cart items, h2 Desk lamp, h2 Cart summary",
+            "route": "/cart",
+            "state_identity_note": "The Products source state contains the same heading and introduction, so recovery must bind the stale Products block to the Cart route and CO-S002 destination state."
+          },
+          "primary_evidence_key": "heading"
+        },
+        "seeded_behavior": "After normal Products to Cart navigation, retain the Products route header block on the Cart destination by keeping the native Cart h1 position and level but rendering Products together with Browse featured products and update the cart summary. Keep the /cart route, Cart document title, current Cart navigation and checkout step, cart items, quantity controls, order totals, and Continue to address action correct."
+      }
+    }
+  ],
+  "mutation_targets": [
+    "route-cart"
+  ],
+  "profile": "checkout-co-sem-094",
+  "schema_version": "artifact-isolation-contract-v1",
+  "states": [
+    {
+      "ax_replacements": [
+        {
+          "clean": "  - heading \"Cart\" [level=1]\n  - paragraph: Review cart items and quantity controls.",
+          "seeded": "  - heading \"Products\" [level=1]\n  - paragraph: Browse featured products and update the cart summary."
+        }
+      ],
+      "clean_state": "state_0001",
+      "dom_differences": [
+        {
+          "clean": "Cart",
+          "field": "value",
+          "kind": "text",
+          "path": "testid:route-cart>div[0]>h1[0]>#text[0]",
+          "seeded": "Products"
+        },
+        {
+          "clean": "Review cart items and quantity controls.",
+          "field": "value",
+          "kind": "text",
+          "path": "testid:route-cart>div[0]>p[0]>#text[0]",
+          "seeded": "Browse featured products and update the cart summary."
+        }
+      ],
+      "expected_canonical_state": "CO-S002",
+      "expected_route": "/cart",
+      "label": "cart-state-mutation",
+      "seeded_state": "state_0001"
+    }
+  ],
+  "transition": null,
+  "draft_review": {
+    "status": "review-pending",
+    "preparation_method": "coordinated-manual-contract-v1",
+    "derived_from": {
+      "authoritative_profile": "checkout-co-sem-094",
+      "clean_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-group2-cart-acquisition-02b792e-v1\\payload\\clean\\cart",
+      "seeded_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-group2-cart-acquisition-02b792e-v1\\payload\\seeded\\co-sem-094",
+      "clean_source_state": "state_0001",
+      "seeded_source_state": "state_0001",
+      "offline_case_result": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-group2-cart-offline-02b792e-v1\\payload\\case-results\\co-sem-094.json",
+      "offline_case_result_sha256": "4020830279d401224326b9d1e51d6c516a0a2887f4a930a5ed20a8a3b4dd3ed3",
+      "corrected_recovery_result": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-group2-corrections-02b792e-v1\\payload\\corrected-results.json",
+      "corrected_recovery_result_sha256": "54272974eefb6285b95d246cfd151f6fafd9700f6c078da244ffb5f047e3eb42",
+      "recovery_correction_commit": "e8af2b8b157a5aef2d93a4e8e6d9898af022395f"
+    },
+    "seeded_artifact_consulted": true,
+    "clean_first_provenance_claimed": false,
+    "formal_approval_created": false,
+    "unsupported_effects": [],
+    "unresolved_expectations": [],
+    "manual_decisions": [
+      "The draft binds exact observed DOM and accessibility differences to authoritative mutation metadata.",
+      "Seeded evidence was consulted during preparation; no clean-first or formal-approval claim is made.",
+      "Candidate recovery is deterministic pipeline output, not LLM-confirmed semantic judgment.",
+      "The state-local Cart evidence is graph-helpful, not graph-required.",
+      "Exactly one logical heading candidate is bound; the associated summary paragraph is required supporting scope evidence, not a second candidate.",
+      "Both exact text mutations are mandatory; omitting either effect fails validation.",
+      "The route-cart mutation target is only the resolver anchor; authorization is limited to the two exact DOM paths in the contract."
+    ],
+    "preparation_validation": {
+      "status": "PASS",
+      "source": "verified-checkout-batch4-group2-offline-and-corrections-v1",
+      "dom_isolation": "PASS",
+      "ax_isolation": "PASS"
+    }
+  }
+}
