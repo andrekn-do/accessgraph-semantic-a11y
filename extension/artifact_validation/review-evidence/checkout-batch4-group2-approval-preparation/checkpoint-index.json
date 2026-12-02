@@ -1,0 +1,977 @@
+{
+    "schema_version":  "checkout-batch4-group2-approval-preparation-v1",
+    "status":  "inactive-approval-preparation-pending-formal-decision",
+    "description":  "Inactive approval-preparation bindings for five formally assessed Checkout Batch 4 Group 2 contracts.",
+    "repository":  {
+                       "branch":  "feature/checkout-batch4-graph",
+                       "commit":  "f8eacf4e1bce81d5afb29818fd3c431e87dc3c4d",
+                       "tree":  "76b951c5e38036913f49eb58a5d6bce3732cbfbd",
+                       "local_main":  "0ff5eccb5f0561512d9fa616cfa4438dd59f1124"
+                   },
+    "capture_baseline":  {
+                             "commit":  "658b692329057a7b2b54be76cfcca276a6e3d594",
+                             "tree":  "b97fe0741cad849159bd80172a7ec9603439adb2",
+                             "role":  "frozen-checkout-evidence-source"
+                         },
+    "source_checkpoint":  {
+                              "index_path":  "extension/artifact_validation/review-evidence/checkout-batch4-group2-provisional/checkpoint-index.json",
+                              "index_sha256":  "ccff5f8f2dbede9c2c7e50fe9d3ec62dc6d7f7768f66373adfa24119ee8ab428",
+                              "commit":  "f8eacf4e1bce81d5afb29818fd3c431e87dc3c4d",
+                              "tree":  "76b951c5e38036913f49eb58a5d6bce3732cbfbd"
+                          },
+    "frozen_application_source":  {
+                                      "root":  "benchmarks/local-spas/checkout-flow",
+                                      "git_tree":  "cd3a2dcc9c15912a3bb6c654f83a1cfa0376f4ad",
+                                      "sha256":  "0840940e56679baa5379126f4b997e7e57c41da6bb64a7a16a74b92f3def29be",
+                                      "lockfile_sha256":  "d8b9e7a5ee06bf0697540cb441e955bdc48c1ffb5679e8cddc2aec2315d54d67"
+                                  },
+    "case_count":  5,
+    "case_ids":  [
+                     "co-sem-047",
+                     "co-sem-091",
+                     "co-sem-094",
+                     "co-sem-116",
+                     "co-sem-117"
+                 ],
+    "assessment_counts":  {
+                              "APPROVABLE_WITH_DOCUMENTED_LIMITATIONS":  5,
+                              "NEEDS_ADDITIONAL_EVIDENCE":  0,
+                              "REJECT":  0,
+                              "BLOCKED":  0
+                          },
+    "approval_counts":  {
+                            "authoritative_pass":  0,
+                            "pending_formal_decision":  5
+                        },
+    "shared_clean":  {
+                         "physical_run_tree_sha256":  "4a3ca077850c8568c389da251163b91d2d6ce8d327e523b0886de35f83d4c86d",
+                         "bounded_tree_sha256":  "384ae05b82dba0d0f190834f3b4f9ce370ba654f2382d60af76866b0ff6d3aba",
+                         "physical_acquisition_count":  1,
+                         "bounded_copy_count":  5
+                     },
+    "source_packages":  {
+                            "acquisition":  {
+                                                "path":  "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-group2-cart-acquisition-02b792e-v1",
+                                                "package_manifest_sha256":  "30efdcbb1f8ff34ab72271c7e02bc64ef2dff363b05b70e5654e5162a6641417",
+                                                "package_tree_sha256":  "aec9cf7fb400c3e3f54785f4568fe3c5bf2b4bd1ab0a09e4bcf91300683dafaa",
+                                                "payload_manifest_sha256":  "0b1d9267e30ac1c7f7e8685ccb57604e69e8a5d595a0835c48d29dbe9cc841ce",
+                                                "payload_tree_sha256":  "e39829aac0f614992bff54a7cb805cc6bc4b89ea336d69901ab68e4d61e2a51b"
+                                            },
+                            "original_offline_validation":  {
+                                                                "path":  "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-group2-cart-offline-02b792e-v1",
+                                                                "package_manifest_sha256":  "2da084d612df4a49553ebe59a303cc311cd6648143a43b59d8d68dcb29b33740",
+                                                                "package_tree_sha256":  "b81dcaf5be762d3ac18aa6710d39cba8f6b085d602d62b2051f0261dc9852fd1",
+                                                                "payload_manifest_sha256":  "e6d8c3eaa402a2ea734aea3f3a0f843bb88f66506cf507dbb30b6b15ad1424af",
+                                                                "payload_tree_sha256":  "620c3f2a099f9d4c05aaf49088a8c56d9c738adc94d420a021f5e04052e3ffff"
+                                                            },
+                            "corrected_recovery":  {
+                                                       "path":  "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-group2-corrections-02b792e-v1",
+                                                       "package_manifest_sha256":  "5ad973fcd7b0f3a3288316149a11abbb792ef9943cd9cdc33b30156d1a6bf2f1",
+                                                       "package_tree_sha256":  "9091d68b094e6d5b16ad5ca0690db71a752272362d8d325103d2d1bd21db7e6f",
+                                                       "payload_manifest_sha256":  "3aa9c0421d404e34062b7256742296ff424a139ada3c1076eb6a246a5cd5e964",
+                                                       "payload_tree_sha256":  "3d4676a05d44ab9735aec8ecce5c4028ec4203f0adaad245d262d99b1ff0e0e1"
+                                                   }
+                        },
+    "readme_sha256":  "3bef38bf3e7db7365d429ff8ee3c551c41d59593a4f3e81d25a364ecfa75b37f",
+    "boundaries":  {
+                       "authoritative_approval_created":  false,
+                       "active_policy_changed":  false,
+                       "evidence_duplicated":  false,
+                       "llm_judgment_performed":  false,
+                       "human_expert_confirmation_claimed":  false
+                   },
+    "cases":  {
+                  "co-sem-047":  {
+                                     "taxonomy":  "heading-not-descriptive",
+                                     "formal_assessment_decision":  "APPROVABLE_WITH_DOCUMENTED_LIMITATIONS",
+                                     "formal_assessment_provenance":  {
+                                                                          "kind":  "prior-codex-read-only-report-in-task-context",
+                                                                          "standalone_committed_artifact":  null,
+                                                                          "standalone_digest":  null
+                                                                      },
+                                     "semantic_justification":  "Products misidentifies a Cart-management page containing selected items, quantity controls, totals, and checkout continuation.",
+                                     "contract":  {
+                                                      "pending_path":  "extension/artifact_validation/contracts/checkout-scaled-batch-review-pending/co-sem-047.json",
+                                                      "reviewed_path":  "extension/artifact_validation/contracts/checkout-co-sem-047-reviewed/co-sem-047.json",
+                                                      "sha256":  "3b04eb40c3a53d9e3d6bd4c96a6f8685db2391a3a59dc6d6ef97a8bca339dcee",
+                                                      "byte_identical":  true
+                                                  },
+                                     "proposal":  {
+                                                      "path":  "extension/artifact_validation/review-evidence/co-sem-047/review-inputs/co-sem-047-formal-review-proposal.json",
+                                                      "sha256":  "c11be25cea93191328c5ebe574d628565051935d24a82e6d1b539f0cbaa23350"
+                                                  },
+                                     "cohort":  {
+                                                    "path":  "extension/artifact_validation/cohorts/checkout-co-sem-047-reviewed-proposal.json",
+                                                    "sha256":  "2825049611d50cf8c544a999f099310bfe2e5191050d8a66c85b9aad8b7460a9"
+                                                },
+                                     "manifest":  {
+                                                      "path":  "extension/artifact_validation/checkout-co-sem-047-reviewed-proposal-manifest.json",
+                                                      "sha256":  "9b2a1153b5462d9f4688ba16e002789b8df5236bada04d106a49b5e6394a37c7"
+                                                  },
+                                     "mapping":  {
+                                                     "path":  "extension/artifact_validation/co-sem-047-observed-runs-v1.json",
+                                                     "sha256":  "b3d33a20e6017c4b1832f446e0ab20eeac1ec5223bee3ff13306c52aff7e8e4c"
+                                                 },
+                                     "candidate_id":  "cand_2804963c2532",
+                                     "candidate_ids":  [
+                                                           "cand_2804963c2532"
+                                                       ],
+                                     "semantic_element_id":  "e_dcf0d55b",
+                                     "candidate_identity_scope":  "case-and-run-local",
+                                     "state":  {
+                                                   "clean":  "state_0001",
+                                                   "seeded":  "state_0001",
+                                                   "route":  "/cart",
+                                                   "canonical_state":  "CO-S002"
+                                               },
+                                     "authorized_scope":  {
+                                                              "mutation_targets":  [
+                                                                                       "route-cart"
+                                                                                   ],
+                                                              "effects":  [
+                                                                              {
+                                                                                  "subject_id":  "checkout.cart.pageHeading",
+                                                                                  "property":  "visible_text"
+                                                                              }
+                                                                          ],
+                                                              "dom_differences":  [
+                                                                                      {
+                                                                                          "clean":  "Cart",
+                                                                                          "field":  "value",
+                                                                                          "kind":  "text",
+                                                                                          "path":  "testid:route-cart\u003ediv[0]\u003eh1[0]\u003e#text[0]",
+                                                                                          "seeded":  "Products"
+                                                                                      }
+                                                                                  ],
+                                                              "ax_replacements":  [
+                                                                                      {
+                                                                                          "clean":  "  - heading \"Cart\" [level=1]",
+                                                                                          "seeded":  "  - heading \"Products\" [level=1]"
+                                                                                      }
+                                                                                  ]
+                                                          },
+                                     "authorized_dom_paths":  [
+                                                                  "testid:route-cart\u003ediv[0]\u003eh1[0]\u003e#text[0]"
+                                                              ],
+                                     "source_binding":  {
+                                                            "clean":  {
+                                                                          "kind":  "verified-shared-cart-clean-state",
+                                                                          "package_path":  "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-group2-cart-acquisition-02b792e-v1",
+                                                                          "package_manifest_sha256":  "30efdcbb1f8ff34ab72271c7e02bc64ef2dff363b05b70e5654e5162a6641417",
+                                                                          "package_tree_sha256":  "aec9cf7fb400c3e3f54785f4568fe3c5bf2b4bd1ab0a09e4bcf91300683dafaa",
+                                                                          "run_path":  "payload/clean/cart",
+                                                                          "physical_run_tree_sha256":  "4a3ca077850c8568c389da251163b91d2d6ce8d327e523b0886de35f83d4c86d",
+                                                                          "profile":  "checkout-clean-v1",
+                                                                          "state_id":  "state_0001",
+                                                                          "scenario":  "CO-S002",
+                                                                          "route":  "/cart",
+                                                                          "shared_physical_acquisition":  true,
+                                                                          "bounded_copy_path":  "observed-runs-v1/co-sem-047/clean"
+                                                                      },
+                                                            "seeded":  {
+                                                                           "kind":  "verified-case-seeded-cart-state",
+                                                                           "package_path":  "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-group2-cart-acquisition-02b792e-v1",
+                                                                           "package_manifest_sha256":  "30efdcbb1f8ff34ab72271c7e02bc64ef2dff363b05b70e5654e5162a6641417",
+                                                                           "package_tree_sha256":  "aec9cf7fb400c3e3f54785f4568fe3c5bf2b4bd1ab0a09e4bcf91300683dafaa",
+                                                                           "run_path":  "payload/seeded/co-sem-047",
+                                                                           "physical_run_tree_sha256":  "785d76541399b886803d6374cfe5cb3555683f65c74840295179cfb419388efe",
+                                                                           "profile":  "checkout-co-sem-047",
+                                                                           "state_id":  "state_0001",
+                                                                           "scenario":  "CO-S002",
+                                                                           "route":  "/cart",
+                                                                           "bounded_copy_path":  "observed-runs-v1/co-sem-047/seeded"
+                                                                       },
+                                                            "profile_binding_limitation":  "Focused-run state metadata does not independently embed every selected profile; sealed acquisition command provenance and case binding are authoritative.",
+                                                            "acquisition_case_binding":  {
+                                                                                             "acquisition_status":  "PASS",
+                                                                                             "application_profile":  "checkout-co-sem-047",
+                                                                                             "candidate_generation":  "NOT_PERFORMED",
+                                                                                             "case_id":  "co-sem-047",
+                                                                                             "clean":  {
+                                                                                                           "canonical_state":  "CO-S002",
+                                                                                                           "reuse_source_package":  "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-group1-products-0ff5eccb-v1",
+                                                                                                           "route":  "/cart",
+                                                                                                           "run":  "payload/clean/cart",
+                                                                                                           "run_id":  "cart-reused-from-group1",
+                                                                                                           "state_id":  "state_0001",
+                                                                                                           "tree_sha256":  "4a3ca077850c8568c389da251163b91d2d6ce8d327e523b0886de35f83d4c86d"
+                                                                                                       },
+                                                                                             "raw_dom_differences":  [
+                                                                                                                         {
+                                                                                                                             "clean":  "Cart",
+                                                                                                                             "field":  "value",
+                                                                                                                             "kind":  "text",
+                                                                                                                             "path":  "testid:route-cart\u003ediv[0]\u003eh1[0]\u003e#text[0]",
+                                                                                                                             "seeded":  "Products"
+                                                                                                                         }
+                                                                                                                     ],
+                                                                                             "seeded":  {
+                                                                                                            "canonical_state":  "CO-S002",
+                                                                                                            "route":  "/cart",
+                                                                                                            "run":  "payload/seeded/co-sem-047",
+                                                                                                            "run_id":  "co-sem-047",
+                                                                                                            "state_id":  "state_0001",
+                                                                                                            "tree_sha256":  "785d76541399b886803d6374cfe5cb3555683f65c74840295179cfb419388efe"
+                                                                                                        },
+                                                                                             "semantic_verdict":  "NOT_PERFORMED",
+                                                                                             "strict_isolation":  "NOT_PERFORMED",
+                                                                                             "target":  "checkout.cart.pageHeading"
+                                                                                         }
+                                                        },
+                                     "evidence":  {
+                                                      "clean_tree_sha256":  "384ae05b82dba0d0f190834f3b4f9ce370ba654f2382d60af76866b0ff6d3aba",
+                                                      "seeded_tree_sha256":  "b5eebf608faa29c102eaf5d472158e7745e6a56b46832e173e168696f3476dae",
+                                                      "clean_recovery":  "0/1",
+                                                      "seeded_recovery":  "1/1",
+                                                      "contract_validation":  "PASS",
+                                                      "mutation_isolation":  "PASS",
+                                                      "state_resolution":  "PASS",
+                                                      "dom_isolation":  "PASS",
+                                                      "ax_isolation":  "PASS",
+                                                      "candidate_cardinality":  1,
+                                                      "authoritative_effect_count":  1
+                                                  },
+                                     "recovery_history":  {
+                                                              "original_case_result_path":  "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-group2-cart-offline-02b792e-v1\\payload\\case-results\\co-sem-047.json",
+                                                              "original_case_result_sha256":  "04d7902cde8d027870c1df4b6c8b729e2a46e95145622d9cd95151feea0a0b06",
+                                                              "original_result":  "FAIL_RETAINED",
+                                                              "corrected_recovery":  "PASS",
+                                                              "correction_commit":  "e8af2b8b157a5aef2d93a4e8e6d9898af022395f"
+                                                          },
+                                     "limitations":  [
+                                                         "Seeded evidence was consulted during assessment; no independent clean-first semantic-review provenance is claimed.",
+                                                         "Candidate recovery is deterministic taxonomy-guided evidence matching, not LLM-confirmed semantic violation detection.",
+                                                         "One physical clean acquisition supports all five cases; per-case bounded clean copies are not independent acquisitions.",
+                                                         "Focused-run state metadata does not independently embed every selected profile; sealed acquisition command and package provenance provide the profile identity.",
+                                                         "Historical absolute Windows paths are retained as truthful provenance and are not guaranteed portable locations.",
+                                                         "No independent human accessibility-expert confirmation is claimed.",
+                                                         "Formal semantic approvability is not an authoritative approval decision.",
+                                                         "Approval preparation is not activation.",
+                                                         "The original offline scoring result failed and remains historical; only the separately reviewed corrected recovery is treated as PASS."
+                                                     ],
+                                     "authoritative_approval_created":  false,
+                                     "active_policy_selected":  false
+                                 },
+                  "co-sem-091":  {
+                                     "taxonomy":  "heading-not-descriptive",
+                                     "formal_assessment_decision":  "APPROVABLE_WITH_DOCUMENTED_LIMITATIONS",
+                                     "formal_assessment_provenance":  {
+                                                                          "kind":  "prior-codex-read-only-report-in-task-context",
+                                                                          "standalone_committed_artifact":  null,
+                                                                          "standalone_digest":  null
+                                                                      },
+                                     "semantic_justification":  "Shipping address misidentifies the Cart page while Shipping address remains a later checkout step marked Not started.",
+                                     "contract":  {
+                                                      "pending_path":  "extension/artifact_validation/contracts/checkout-scaled-batch-review-pending/co-sem-091.json",
+                                                      "reviewed_path":  "extension/artifact_validation/contracts/checkout-co-sem-091-reviewed/co-sem-091.json",
+                                                      "sha256":  "8ba21a44adf63f458ab3dc84c85fd330e2c256ef466331f59d961577990bb5bc",
+                                                      "byte_identical":  true
+                                                  },
+                                     "proposal":  {
+                                                      "path":  "extension/artifact_validation/review-evidence/co-sem-091/review-inputs/co-sem-091-formal-review-proposal.json",
+                                                      "sha256":  "a60542da2ca26b7ad689bb8340b900015c1a66b22c67ab5eebae26323e469c3c"
+                                                  },
+                                     "cohort":  {
+                                                    "path":  "extension/artifact_validation/cohorts/checkout-co-sem-091-reviewed-proposal.json",
+                                                    "sha256":  "8bd6b72c1577c3373e852eeb60b6e5d6fff7c0b05fe0c8e234b0ff8921eedfb1"
+                                                },
+                                     "manifest":  {
+                                                      "path":  "extension/artifact_validation/checkout-co-sem-091-reviewed-proposal-manifest.json",
+                                                      "sha256":  "631474655c224358853259530d95aaf9f68c233f79cf7a927e5d004f492353e1"
+                                                  },
+                                     "mapping":  {
+                                                     "path":  "extension/artifact_validation/co-sem-091-observed-runs-v1.json",
+                                                     "sha256":  "3da753b1711502d629b8e673458c10fcc5fb243996a139ae9cec7cbcb20d046e"
+                                                 },
+                                     "candidate_id":  "cand_4c257b9bc9b0",
+                                     "candidate_ids":  [
+                                                           "cand_4c257b9bc9b0"
+                                                       ],
+                                     "semantic_element_id":  "e_70df8cb5",
+                                     "candidate_identity_scope":  "case-and-run-local",
+                                     "state":  {
+                                                   "clean":  "state_0001",
+                                                   "seeded":  "state_0001",
+                                                   "route":  "/cart",
+                                                   "canonical_state":  "CO-S002"
+                                               },
+                                     "authorized_scope":  {
+                                                              "mutation_targets":  [
+                                                                                       "route-cart"
+                                                                                   ],
+                                                              "effects":  [
+                                                                              {
+                                                                                  "subject_id":  "checkout.cart.pageHeading",
+                                                                                  "property":  "visible_text"
+                                                                              }
+                                                                          ],
+                                                              "dom_differences":  [
+                                                                                      {
+                                                                                          "clean":  "Cart",
+                                                                                          "field":  "value",
+                                                                                          "kind":  "text",
+                                                                                          "path":  "testid:route-cart\u003ediv[0]\u003eh1[0]\u003e#text[0]",
+                                                                                          "seeded":  "Shipping address"
+                                                                                      }
+                                                                                  ],
+                                                              "ax_replacements":  [
+                                                                                      {
+                                                                                          "clean":  "  - heading \"Cart\" [level=1]",
+                                                                                          "seeded":  "  - heading \"Shipping address\" [level=1]"
+                                                                                      }
+                                                                                  ]
+                                                          },
+                                     "authorized_dom_paths":  [
+                                                                  "testid:route-cart\u003ediv[0]\u003eh1[0]\u003e#text[0]"
+                                                              ],
+                                     "source_binding":  {
+                                                            "clean":  {
+                                                                          "kind":  "verified-shared-cart-clean-state",
+                                                                          "package_path":  "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-group2-cart-acquisition-02b792e-v1",
+                                                                          "package_manifest_sha256":  "30efdcbb1f8ff34ab72271c7e02bc64ef2dff363b05b70e5654e5162a6641417",
+                                                                          "package_tree_sha256":  "aec9cf7fb400c3e3f54785f4568fe3c5bf2b4bd1ab0a09e4bcf91300683dafaa",
+                                                                          "run_path":  "payload/clean/cart",
+                                                                          "physical_run_tree_sha256":  "4a3ca077850c8568c389da251163b91d2d6ce8d327e523b0886de35f83d4c86d",
+                                                                          "profile":  "checkout-clean-v1",
+                                                                          "state_id":  "state_0001",
+                                                                          "scenario":  "CO-S002",
+                                                                          "route":  "/cart",
+                                                                          "shared_physical_acquisition":  true,
+                                                                          "bounded_copy_path":  "observed-runs-v1/co-sem-091/clean"
+                                                                      },
+                                                            "seeded":  {
+                                                                           "kind":  "verified-case-seeded-cart-state",
+                                                                           "package_path":  "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-group2-cart-acquisition-02b792e-v1",
+                                                                           "package_manifest_sha256":  "30efdcbb1f8ff34ab72271c7e02bc64ef2dff363b05b70e5654e5162a6641417",
+                                                                           "package_tree_sha256":  "aec9cf7fb400c3e3f54785f4568fe3c5bf2b4bd1ab0a09e4bcf91300683dafaa",
+                                                                           "run_path":  "payload/seeded/co-sem-091",
+                                                                           "physical_run_tree_sha256":  "c14c33b856aa969c259c00187d779e19e2338e6b200093c2a389f832f90a6f7e",
+                                                                           "profile":  "checkout-co-sem-091",
+                                                                           "state_id":  "state_0001",
+                                                                           "scenario":  "CO-S002",
+                                                                           "route":  "/cart",
+                                                                           "bounded_copy_path":  "observed-runs-v1/co-sem-091/seeded"
+                                                                       },
+                                                            "profile_binding_limitation":  "Focused-run state metadata does not independently embed every selected profile; sealed acquisition command provenance and case binding are authoritative.",
+                                                            "acquisition_case_binding":  {
+                                                                                             "acquisition_status":  "PASS",
+                                                                                             "application_profile":  "checkout-co-sem-091",
+                                                                                             "candidate_generation":  "NOT_PERFORMED",
+                                                                                             "case_id":  "co-sem-091",
+                                                                                             "clean":  {
+                                                                                                           "canonical_state":  "CO-S002",
+                                                                                                           "reuse_source_package":  "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-group1-products-0ff5eccb-v1",
+                                                                                                           "route":  "/cart",
+                                                                                                           "run":  "payload/clean/cart",
+                                                                                                           "run_id":  "cart-reused-from-group1",
+                                                                                                           "state_id":  "state_0001",
+                                                                                                           "tree_sha256":  "4a3ca077850c8568c389da251163b91d2d6ce8d327e523b0886de35f83d4c86d"
+                                                                                                       },
+                                                                                             "raw_dom_differences":  [
+                                                                                                                         {
+                                                                                                                             "clean":  "Cart",
+                                                                                                                             "field":  "value",
+                                                                                                                             "kind":  "text",
+                                                                                                                             "path":  "testid:route-cart\u003ediv[0]\u003eh1[0]\u003e#text[0]",
+                                                                                                                             "seeded":  "Shipping address"
+                                                                                                                         }
+                                                                                                                     ],
+                                                                                             "seeded":  {
+                                                                                                            "canonical_state":  "CO-S002",
+                                                                                                            "route":  "/cart",
+                                                                                                            "run":  "payload/seeded/co-sem-091",
+                                                                                                            "run_id":  "co-sem-091",
+                                                                                                            "state_id":  "state_0001",
+                                                                                                            "tree_sha256":  "c14c33b856aa969c259c00187d779e19e2338e6b200093c2a389f832f90a6f7e"
+                                                                                                        },
+                                                                                             "semantic_verdict":  "NOT_PERFORMED",
+                                                                                             "strict_isolation":  "NOT_PERFORMED",
+                                                                                             "target":  "checkout.cart.pageHeading"
+                                                                                         }
+                                                        },
+                                     "evidence":  {
+                                                      "clean_tree_sha256":  "384ae05b82dba0d0f190834f3b4f9ce370ba654f2382d60af76866b0ff6d3aba",
+                                                      "seeded_tree_sha256":  "aab4664a9d1f944bf2702396bbd77a8cd723b9e7e8436c3fe13a90628782d9cd",
+                                                      "clean_recovery":  "0/1",
+                                                      "seeded_recovery":  "1/1",
+                                                      "contract_validation":  "PASS",
+                                                      "mutation_isolation":  "PASS",
+                                                      "state_resolution":  "PASS",
+                                                      "dom_isolation":  "PASS",
+                                                      "ax_isolation":  "PASS",
+                                                      "candidate_cardinality":  1,
+                                                      "authoritative_effect_count":  1
+                                                  },
+                                     "recovery_history":  {
+                                                              "original_case_result_path":  "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-group2-cart-offline-02b792e-v1\\payload\\case-results\\co-sem-091.json",
+                                                              "original_case_result_sha256":  "27d00764176155068be75da20da172c08856d8a502b4dbe0ad94d96e09cabb41",
+                                                              "original_result":  "PASS",
+                                                              "corrected_recovery":  "NOT_REQUIRED",
+                                                              "correction_commit":  null
+                                                          },
+                                     "limitations":  [
+                                                         "Seeded evidence was consulted during assessment; no independent clean-first semantic-review provenance is claimed.",
+                                                         "Candidate recovery is deterministic taxonomy-guided evidence matching, not LLM-confirmed semantic violation detection.",
+                                                         "One physical clean acquisition supports all five cases; per-case bounded clean copies are not independent acquisitions.",
+                                                         "Focused-run state metadata does not independently embed every selected profile; sealed acquisition command and package provenance provide the profile identity.",
+                                                         "Historical absolute Windows paths are retained as truthful provenance and are not guaranteed portable locations.",
+                                                         "No independent human accessibility-expert confirmation is claimed.",
+                                                         "Formal semantic approvability is not an authoritative approval decision.",
+                                                         "Approval preparation is not activation."
+                                                     ],
+                                     "authoritative_approval_created":  false,
+                                     "active_policy_selected":  false
+                                 },
+                  "co-sem-094":  {
+                                     "taxonomy":  "heading-not-descriptive",
+                                     "formal_assessment_decision":  "APPROVABLE_WITH_DOCUMENTED_LIMITATIONS",
+                                     "formal_assessment_provenance":  {
+                                                                          "kind":  "prior-codex-read-only-report-in-task-context",
+                                                                          "standalone_committed_artifact":  null,
+                                                                          "standalone_digest":  null
+                                                                      },
+                                     "semantic_justification":  "The coordinated Products heading and featured-product paragraph falsely frame the Cart interface as a product catalog while Cart content and behavior remain current.",
+                                     "contract":  {
+                                                      "pending_path":  "extension/artifact_validation/contracts/checkout-batch4-group2-manual-review-pending/co-sem-094.json",
+                                                      "reviewed_path":  "extension/artifact_validation/contracts/checkout-co-sem-094-reviewed/co-sem-094.json",
+                                                      "sha256":  "0859db21ba8a12ac3a290245fcfaea736abe237256a6d7c3747d0662686c67aa",
+                                                      "byte_identical":  true
+                                                  },
+                                     "proposal":  {
+                                                      "path":  "extension/artifact_validation/review-evidence/co-sem-094/review-inputs/co-sem-094-formal-review-proposal.json",
+                                                      "sha256":  "564de1e1b96e53bd5ef34159455ce95df67a99b05180bc2248dd3d4370916c47"
+                                                  },
+                                     "cohort":  {
+                                                    "path":  "extension/artifact_validation/cohorts/checkout-co-sem-094-reviewed-proposal.json",
+                                                    "sha256":  "a361804e79737efc74c56c053386d580e351238de27c0f6647160b9512385b90"
+                                                },
+                                     "manifest":  {
+                                                      "path":  "extension/artifact_validation/checkout-co-sem-094-reviewed-proposal-manifest.json",
+                                                      "sha256":  "3248fe750984cc93e437dd5023365dafd82f5867d5e10d86538d1a826ca6b51f"
+                                                  },
+                                     "mapping":  {
+                                                     "path":  "extension/artifact_validation/co-sem-094-observed-runs-v1.json",
+                                                     "sha256":  "d4ddb2835c135b270c89be233b4f34b7dd0c7fad364e5320355626c110be0704"
+                                                 },
+                                     "candidate_id":  "cand_0864f2e3c245",
+                                     "candidate_ids":  [
+                                                           "cand_0864f2e3c245"
+                                                       ],
+                                     "semantic_element_id":  "e_dcf0d55b",
+                                     "candidate_identity_scope":  "case-and-run-local",
+                                     "state":  {
+                                                   "clean":  "state_0001",
+                                                   "seeded":  "state_0001",
+                                                   "route":  "/cart",
+                                                   "canonical_state":  "CO-S002"
+                                               },
+                                     "authorized_scope":  {
+                                                              "mutation_targets":  [
+                                                                                       "route-cart"
+                                                                                   ],
+                                                              "effects":  [
+                                                                              {
+                                                                                  "subject_id":  "checkout.cart.pageHeading",
+                                                                                  "property":  "visible_text"
+                                                                              },
+                                                                              {
+                                                                                  "subject_id":  "checkout.cart.pageSummary",
+                                                                                  "property":  "visible_text"
+                                                                              }
+                                                                          ],
+                                                              "dom_differences":  [
+                                                                                      {
+                                                                                          "clean":  "Cart",
+                                                                                          "field":  "value",
+                                                                                          "kind":  "text",
+                                                                                          "path":  "testid:route-cart\u003ediv[0]\u003eh1[0]\u003e#text[0]",
+                                                                                          "seeded":  "Products"
+                                                                                      },
+                                                                                      {
+                                                                                          "clean":  "Review cart items and quantity controls.",
+                                                                                          "field":  "value",
+                                                                                          "kind":  "text",
+                                                                                          "path":  "testid:route-cart\u003ediv[0]\u003ep[0]\u003e#text[0]",
+                                                                                          "seeded":  "Browse featured products and update the cart summary."
+                                                                                      }
+                                                                                  ],
+                                                              "ax_replacements":  [
+                                                                                      {
+                                                                                          "clean":  "  - heading \"Cart\" [level=1]\n  - paragraph: Review cart items and quantity controls.",
+                                                                                          "seeded":  "  - heading \"Products\" [level=1]\n  - paragraph: Browse featured products and update the cart summary."
+                                                                                      }
+                                                                                  ]
+                                                          },
+                                     "authorized_dom_paths":  [
+                                                                  "testid:route-cart\u003ediv[0]\u003eh1[0]\u003e#text[0]",
+                                                                  "testid:route-cart\u003ediv[0]\u003ep[0]\u003e#text[0]"
+                                                              ],
+                                     "source_binding":  {
+                                                            "clean":  {
+                                                                          "kind":  "verified-shared-cart-clean-state",
+                                                                          "package_path":  "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-group2-cart-acquisition-02b792e-v1",
+                                                                          "package_manifest_sha256":  "30efdcbb1f8ff34ab72271c7e02bc64ef2dff363b05b70e5654e5162a6641417",
+                                                                          "package_tree_sha256":  "aec9cf7fb400c3e3f54785f4568fe3c5bf2b4bd1ab0a09e4bcf91300683dafaa",
+                                                                          "run_path":  "payload/clean/cart",
+                                                                          "physical_run_tree_sha256":  "4a3ca077850c8568c389da251163b91d2d6ce8d327e523b0886de35f83d4c86d",
+                                                                          "profile":  "checkout-clean-v1",
+                                                                          "state_id":  "state_0001",
+                                                                          "scenario":  "CO-S002",
+                                                                          "route":  "/cart",
+                                                                          "shared_physical_acquisition":  true,
+                                                                          "bounded_copy_path":  "observed-runs-v1/co-sem-094/clean"
+                                                                      },
+                                                            "seeded":  {
+                                                                           "kind":  "verified-case-seeded-cart-state",
+                                                                           "package_path":  "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-group2-cart-acquisition-02b792e-v1",
+                                                                           "package_manifest_sha256":  "30efdcbb1f8ff34ab72271c7e02bc64ef2dff363b05b70e5654e5162a6641417",
+                                                                           "package_tree_sha256":  "aec9cf7fb400c3e3f54785f4568fe3c5bf2b4bd1ab0a09e4bcf91300683dafaa",
+                                                                           "run_path":  "payload/seeded/co-sem-094",
+                                                                           "physical_run_tree_sha256":  "89a41134cc2cbc42550ff93e1f12584ccf3250991746891a1e3a28052e8468c5",
+                                                                           "profile":  "checkout-co-sem-094",
+                                                                           "state_id":  "state_0001",
+                                                                           "scenario":  "CO-S002",
+                                                                           "route":  "/cart",
+                                                                           "bounded_copy_path":  "observed-runs-v1/co-sem-094/seeded"
+                                                                       },
+                                                            "profile_binding_limitation":  "Focused-run state metadata does not independently embed every selected profile; sealed acquisition command provenance and case binding are authoritative.",
+                                                            "acquisition_case_binding":  {
+                                                                                             "acquisition_status":  "PASS",
+                                                                                             "application_profile":  "checkout-co-sem-094",
+                                                                                             "candidate_generation":  "NOT_PERFORMED",
+                                                                                             "case_id":  "co-sem-094",
+                                                                                             "clean":  {
+                                                                                                           "canonical_state":  "CO-S002",
+                                                                                                           "reuse_source_package":  "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-group1-products-0ff5eccb-v1",
+                                                                                                           "route":  "/cart",
+                                                                                                           "run":  "payload/clean/cart",
+                                                                                                           "run_id":  "cart-reused-from-group1",
+                                                                                                           "state_id":  "state_0001",
+                                                                                                           "tree_sha256":  "4a3ca077850c8568c389da251163b91d2d6ce8d327e523b0886de35f83d4c86d"
+                                                                                                       },
+                                                                                             "raw_dom_differences":  [
+                                                                                                                         {
+                                                                                                                             "clean":  "Cart",
+                                                                                                                             "field":  "value",
+                                                                                                                             "kind":  "text",
+                                                                                                                             "path":  "testid:route-cart\u003ediv[0]\u003eh1[0]\u003e#text[0]",
+                                                                                                                             "seeded":  "Products"
+                                                                                                                         },
+                                                                                                                         {
+                                                                                                                             "clean":  "Review cart items and quantity controls.",
+                                                                                                                             "field":  "value",
+                                                                                                                             "kind":  "text",
+                                                                                                                             "path":  "testid:route-cart\u003ediv[0]\u003ep[0]\u003e#text[0]",
+                                                                                                                             "seeded":  "Browse featured products and update the cart summary."
+                                                                                                                         }
+                                                                                                                     ],
+                                                                                             "seeded":  {
+                                                                                                            "canonical_state":  "CO-S002",
+                                                                                                            "route":  "/cart",
+                                                                                                            "run":  "payload/seeded/co-sem-094",
+                                                                                                            "run_id":  "co-sem-094",
+                                                                                                            "state_id":  "state_0001",
+                                                                                                            "tree_sha256":  "89a41134cc2cbc42550ff93e1f12584ccf3250991746891a1e3a28052e8468c5"
+                                                                                                        },
+                                                                                             "semantic_verdict":  "NOT_PERFORMED",
+                                                                                             "strict_isolation":  "NOT_PERFORMED",
+                                                                                             "target":  [
+                                                                                                            "checkout.cart.pageHeading",
+                                                                                                            "checkout.cart.pageSummary"
+                                                                                                        ]
+                                                                                         }
+                                                        },
+                                     "evidence":  {
+                                                      "clean_tree_sha256":  "384ae05b82dba0d0f190834f3b4f9ce370ba654f2382d60af76866b0ff6d3aba",
+                                                      "seeded_tree_sha256":  "d57d47d773bc42b3d4e7f37b2a9d287e282ee3fde6eb425fd6eccf4e90f00b1b",
+                                                      "clean_recovery":  "0/1",
+                                                      "seeded_recovery":  "1/1",
+                                                      "contract_validation":  "PASS",
+                                                      "mutation_isolation":  "PASS",
+                                                      "state_resolution":  "PASS",
+                                                      "dom_isolation":  "PASS",
+                                                      "ax_isolation":  "PASS",
+                                                      "candidate_cardinality":  1,
+                                                      "authoritative_effect_count":  2
+                                                  },
+                                     "recovery_history":  {
+                                                              "original_case_result_path":  "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-group2-cart-offline-02b792e-v1\\payload\\case-results\\co-sem-094.json",
+                                                              "original_case_result_sha256":  "4020830279d401224326b9d1e51d6c516a0a2887f4a930a5ed20a8a3b4dd3ed3",
+                                                              "original_result":  "FAIL_RETAINED",
+                                                              "corrected_recovery":  "PASS",
+                                                              "correction_commit":  "e8af2b8b157a5aef2d93a4e8e6d9898af022395f"
+                                                          },
+                                     "limitations":  [
+                                                         "Seeded evidence was consulted during assessment; no independent clean-first semantic-review provenance is claimed.",
+                                                         "Candidate recovery is deterministic taxonomy-guided evidence matching, not LLM-confirmed semantic violation detection.",
+                                                         "One physical clean acquisition supports all five cases; per-case bounded clean copies are not independent acquisitions.",
+                                                         "Focused-run state metadata does not independently embed every selected profile; sealed acquisition command and package provenance provide the profile identity.",
+                                                         "Historical absolute Windows paths are retained as truthful provenance and are not guaranteed portable locations.",
+                                                         "No independent human accessibility-expert confirmation is claimed.",
+                                                         "Formal semantic approvability is not an authoritative approval decision.",
+                                                         "Approval preparation is not activation.",
+                                                         "The original offline scoring result failed and remains historical; only the separately reviewed corrected recovery is treated as PASS.",
+                                                         "One logical heading candidate requires both exact coordinated text effects; the paragraph is supporting heading_scope evidence, not a second candidate or broad subtree authorization."
+                                                     ],
+                                     "authoritative_approval_created":  false,
+                                     "active_policy_selected":  false
+                                 },
+                  "co-sem-116":  {
+                                     "taxonomy":  "landmark-purpose-mismatch",
+                                     "formal_assessment_decision":  "APPROVABLE_WITH_DOCUMENTED_LIMITATIONS",
+                                     "formal_assessment_provenance":  {
+                                                                          "kind":  "prior-codex-read-only-report-in-task-context",
+                                                                          "standalone_committed_artifact":  null,
+                                                                          "standalone_digest":  null
+                                                                      },
+                                     "semantic_justification":  "Checkout progress misidentifies Products/Cart route navigation and duplicates the accessible name of the separate actual checkout-progress region.",
+                                     "contract":  {
+                                                      "pending_path":  "extension/artifact_validation/contracts/checkout-scaled-batch-review-pending/co-sem-116.json",
+                                                      "reviewed_path":  "extension/artifact_validation/contracts/checkout-co-sem-116-reviewed/co-sem-116.json",
+                                                      "sha256":  "7ba4865b671fef9588fafbd7acbaa22aa1cfe2c8dc65f81e94d459d5bd52afd8",
+                                                      "byte_identical":  true
+                                                  },
+                                     "proposal":  {
+                                                      "path":  "extension/artifact_validation/review-evidence/co-sem-116/review-inputs/co-sem-116-formal-review-proposal.json",
+                                                      "sha256":  "52e6928a23258efc0b8141a4a25366f64d6ba379730a64232a6cf0e59c6268b6"
+                                                  },
+                                     "cohort":  {
+                                                    "path":  "extension/artifact_validation/cohorts/checkout-co-sem-116-reviewed-proposal.json",
+                                                    "sha256":  "a6f575e42ce863ba534e2542c7fbc45fa82d7a1cb4cdaf36abe7d023904bfe61"
+                                                },
+                                     "manifest":  {
+                                                      "path":  "extension/artifact_validation/checkout-co-sem-116-reviewed-proposal-manifest.json",
+                                                      "sha256":  "92cffbde6cc6e5811b86c43219ed6af916c54f8fb9961abcdd042a73583b1469"
+                                                  },
+                                     "mapping":  {
+                                                     "path":  "extension/artifact_validation/co-sem-116-observed-runs-v1.json",
+                                                     "sha256":  "56fd2c717767b71429b76cdb885c1b255c5bf917f984276d050d550090c94b6d"
+                                                 },
+                                     "candidate_id":  "cand_e745925b2c8c",
+                                     "candidate_ids":  [
+                                                           "cand_e745925b2c8c"
+                                                       ],
+                                     "semantic_element_id":  "e_4ff67b81",
+                                     "candidate_identity_scope":  "case-and-run-local",
+                                     "state":  {
+                                                   "clean":  "state_0001",
+                                                   "seeded":  "state_0001",
+                                                   "route":  "/cart",
+                                                   "canonical_state":  "CO-S002"
+                                               },
+                                     "authorized_scope":  {
+                                                              "mutation_targets":  [
+                                                                                       "checkout-benchmark-app"
+                                                                                   ],
+                                                              "effects":  [
+                                                                              {
+                                                                                  "subject_id":  "checkout.navigation.routes",
+                                                                                  "property":  "accessible_name"
+                                                                              }
+                                                                          ],
+                                                              "dom_differences":  [
+                                                                                      {
+                                                                                          "clean":  "Checkout routes",
+                                                                                          "field":  "aria-label",
+                                                                                          "kind":  "attribute",
+                                                                                          "path":  "testid:checkout-benchmark-app\u003eheader[0]\u003enav[0]",
+                                                                                          "seeded":  "Checkout progress"
+                                                                                      }
+                                                                                  ],
+                                                              "ax_replacements":  [
+                                                                                      {
+                                                                                          "clean":  "  - navigation \"Checkout routes\":",
+                                                                                          "seeded":  "  - navigation \"Checkout progress\":"
+                                                                                      }
+                                                                                  ]
+                                                          },
+                                     "authorized_dom_paths":  [
+                                                                  "testid:checkout-benchmark-app\u003eheader[0]\u003enav[0]@aria-label"
+                                                              ],
+                                     "source_binding":  {
+                                                            "clean":  {
+                                                                          "kind":  "verified-shared-cart-clean-state",
+                                                                          "package_path":  "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-group2-cart-acquisition-02b792e-v1",
+                                                                          "package_manifest_sha256":  "30efdcbb1f8ff34ab72271c7e02bc64ef2dff363b05b70e5654e5162a6641417",
+                                                                          "package_tree_sha256":  "aec9cf7fb400c3e3f54785f4568fe3c5bf2b4bd1ab0a09e4bcf91300683dafaa",
+                                                                          "run_path":  "payload/clean/cart",
+                                                                          "physical_run_tree_sha256":  "4a3ca077850c8568c389da251163b91d2d6ce8d327e523b0886de35f83d4c86d",
+                                                                          "profile":  "checkout-clean-v1",
+                                                                          "state_id":  "state_0001",
+                                                                          "scenario":  "CO-S002",
+                                                                          "route":  "/cart",
+                                                                          "shared_physical_acquisition":  true,
+                                                                          "bounded_copy_path":  "observed-runs-v1/co-sem-116/clean"
+                                                                      },
+                                                            "seeded":  {
+                                                                           "kind":  "verified-case-seeded-cart-state",
+                                                                           "package_path":  "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-group2-cart-acquisition-02b792e-v1",
+                                                                           "package_manifest_sha256":  "30efdcbb1f8ff34ab72271c7e02bc64ef2dff363b05b70e5654e5162a6641417",
+                                                                           "package_tree_sha256":  "aec9cf7fb400c3e3f54785f4568fe3c5bf2b4bd1ab0a09e4bcf91300683dafaa",
+                                                                           "run_path":  "payload/seeded/co-sem-116",
+                                                                           "physical_run_tree_sha256":  "31eb95f51c3fd1247b8134f0196894a7e79d8cd810d8c847bdda2df30130f0c7",
+                                                                           "profile":  "checkout-co-sem-116",
+                                                                           "state_id":  "state_0001",
+                                                                           "scenario":  "CO-S002",
+                                                                           "route":  "/cart",
+                                                                           "bounded_copy_path":  "observed-runs-v1/co-sem-116/seeded"
+                                                                       },
+                                                            "profile_binding_limitation":  "Focused-run state metadata does not independently embed every selected profile; sealed acquisition command provenance and case binding are authoritative.",
+                                                            "acquisition_case_binding":  {
+                                                                                             "acquisition_status":  "PASS",
+                                                                                             "application_profile":  "checkout-co-sem-116",
+                                                                                             "candidate_generation":  "NOT_PERFORMED",
+                                                                                             "case_id":  "co-sem-116",
+                                                                                             "clean":  {
+                                                                                                           "canonical_state":  "CO-S002",
+                                                                                                           "reuse_source_package":  "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-group1-products-0ff5eccb-v1",
+                                                                                                           "route":  "/cart",
+                                                                                                           "run":  "payload/clean/cart",
+                                                                                                           "run_id":  "cart-reused-from-group1",
+                                                                                                           "state_id":  "state_0001",
+                                                                                                           "tree_sha256":  "4a3ca077850c8568c389da251163b91d2d6ce8d327e523b0886de35f83d4c86d"
+                                                                                                       },
+                                                                                             "raw_dom_differences":  [
+                                                                                                                         {
+                                                                                                                             "clean":  "Checkout routes",
+                                                                                                                             "field":  "aria-label",
+                                                                                                                             "kind":  "attribute",
+                                                                                                                             "path":  "testid:checkout-benchmark-app\u003eheader[0]\u003enav[0]",
+                                                                                                                             "seeded":  "Checkout progress"
+                                                                                                                         }
+                                                                                                                     ],
+                                                                                             "seeded":  {
+                                                                                                            "canonical_state":  "CO-S002",
+                                                                                                            "route":  "/cart",
+                                                                                                            "run":  "payload/seeded/co-sem-116",
+                                                                                                            "run_id":  "co-sem-116",
+                                                                                                            "state_id":  "state_0001",
+                                                                                                            "tree_sha256":  "31eb95f51c3fd1247b8134f0196894a7e79d8cd810d8c847bdda2df30130f0c7"
+                                                                                                        },
+                                                                                             "semantic_verdict":  "NOT_PERFORMED",
+                                                                                             "strict_isolation":  "NOT_PERFORMED",
+                                                                                             "target":  "checkout.navigation.routes"
+                                                                                         }
+                                                        },
+                                     "evidence":  {
+                                                      "clean_tree_sha256":  "384ae05b82dba0d0f190834f3b4f9ce370ba654f2382d60af76866b0ff6d3aba",
+                                                      "seeded_tree_sha256":  "5b0ae6d97cf7bb4d5cc0ea74c136e980d2fc22f530f2feef9d2e295b294fec56",
+                                                      "clean_recovery":  "0/1",
+                                                      "seeded_recovery":  "1/1",
+                                                      "contract_validation":  "PASS",
+                                                      "mutation_isolation":  "PASS",
+                                                      "state_resolution":  "PASS",
+                                                      "dom_isolation":  "PASS",
+                                                      "ax_isolation":  "PASS",
+                                                      "candidate_cardinality":  1,
+                                                      "authoritative_effect_count":  1
+                                                  },
+                                     "recovery_history":  {
+                                                              "original_case_result_path":  "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-group2-cart-offline-02b792e-v1\\payload\\case-results\\co-sem-116.json",
+                                                              "original_case_result_sha256":  "56234453b090cbd77e5033e25bf733e15d0854fb775994664416a8866195ce80",
+                                                              "original_result":  "PASS",
+                                                              "corrected_recovery":  "NOT_REQUIRED",
+                                                              "correction_commit":  null
+                                                          },
+                                     "limitations":  [
+                                                         "Seeded evidence was consulted during assessment; no independent clean-first semantic-review provenance is claimed.",
+                                                         "Candidate recovery is deterministic taxonomy-guided evidence matching, not LLM-confirmed semantic violation detection.",
+                                                         "One physical clean acquisition supports all five cases; per-case bounded clean copies are not independent acquisitions.",
+                                                         "Focused-run state metadata does not independently embed every selected profile; sealed acquisition command and package provenance provide the profile identity.",
+                                                         "Historical absolute Windows paths are retained as truthful provenance and are not guaranteed portable locations.",
+                                                         "No independent human accessibility-expert confirmation is claimed.",
+                                                         "Formal semantic approvability is not an authoritative approval decision.",
+                                                         "Approval preparation is not activation.",
+                                                         "The separate checkout-progress region is semantic context supporting the navigation-purpose distinction, not an additional mutation."
+                                                     ],
+                                     "authoritative_approval_created":  false,
+                                     "active_policy_selected":  false
+                                 },
+                  "co-sem-117":  {
+                                     "taxonomy":  "landmark-purpose-mismatch",
+                                     "formal_assessment_decision":  "APPROVABLE_WITH_DOCUMENTED_LIMITATIONS",
+                                     "formal_assessment_provenance":  {
+                                                                          "kind":  "prior-codex-read-only-report-in-task-context",
+                                                                          "standalone_committed_artifact":  null,
+                                                                          "standalone_digest":  null
+                                                                      },
+                                     "semantic_justification":  "Order totals misidentifies a region containing checkout workflow steps rather than monetary totals and duplicates the separate totals landmark name.",
+                                     "contract":  {
+                                                      "pending_path":  "extension/artifact_validation/contracts/checkout-scaled-batch-review-pending/co-sem-117.json",
+                                                      "reviewed_path":  "extension/artifact_validation/contracts/checkout-co-sem-117-reviewed/co-sem-117.json",
+                                                      "sha256":  "49f7a4d184def325a4dfe4a32d9d079e7dcc1f60fce9c75a7005916c99be87b5",
+                                                      "byte_identical":  true
+                                                  },
+                                     "proposal":  {
+                                                      "path":  "extension/artifact_validation/review-evidence/co-sem-117/review-inputs/co-sem-117-formal-review-proposal.json",
+                                                      "sha256":  "82e21dc9954d7182384391e170da74e03a557deeea6d4d01cf93f9db464e61c7"
+                                                  },
+                                     "cohort":  {
+                                                    "path":  "extension/artifact_validation/cohorts/checkout-co-sem-117-reviewed-proposal.json",
+                                                    "sha256":  "e253d4de0839e2cfe656cf49a8a8625e11bf38134dfad36b8b7d307ec633ef8b"
+                                                },
+                                     "manifest":  {
+                                                      "path":  "extension/artifact_validation/checkout-co-sem-117-reviewed-proposal-manifest.json",
+                                                      "sha256":  "a577fbb4c3c32fffee03479f6ae431003ae384f561c914e3a011803cfc0b54fe"
+                                                  },
+                                     "mapping":  {
+                                                     "path":  "extension/artifact_validation/co-sem-117-observed-runs-v1.json",
+                                                     "sha256":  "460a7d8bc0e7ba6dcf2ca049cca13978568cbe90019dcfd85387216210c8e319"
+                                                 },
+                                     "candidate_id":  "cand_1fd8be7b223a",
+                                     "candidate_ids":  [
+                                                           "cand_1fd8be7b223a"
+                                                       ],
+                                     "semantic_element_id":  "e_6b9b0279",
+                                     "candidate_identity_scope":  "case-and-run-local",
+                                     "state":  {
+                                                   "clean":  "state_0001",
+                                                   "seeded":  "state_0001",
+                                                   "route":  "/cart",
+                                                   "canonical_state":  "CO-S002"
+                                               },
+                                     "authorized_scope":  {
+                                                              "mutation_targets":  [
+                                                                                       "checkout-progress"
+                                                                                   ],
+                                                              "effects":  [
+                                                                              {
+                                                                                  "subject_id":  "checkout.progress",
+                                                                                  "property":  "accessible_name"
+                                                                              }
+                                                                          ],
+                                                              "dom_differences":  [
+                                                                                      {
+                                                                                          "clean":  null,
+                                                                                          "field":  "aria-label",
+                                                                                          "kind":  "attribute",
+                                                                                          "path":  "testid:checkout-progress",
+                                                                                          "seeded":  "Order totals"
+                                                                                      },
+                                                                                      {
+                                                                                          "clean":  "checkout-progress-heading",
+                                                                                          "field":  "aria-labelledby",
+                                                                                          "kind":  "attribute",
+                                                                                          "path":  "testid:checkout-progress",
+                                                                                          "seeded":  null
+                                                                                      }
+                                                                                  ],
+                                                              "ax_replacements":  [
+                                                                                      {
+                                                                                          "clean":  "  - region \"Checkout progress\":",
+                                                                                          "seeded":  "  - region \"Order totals\":"
+                                                                                      }
+                                                                                  ]
+                                                          },
+                                     "authorized_dom_paths":  [
+                                                                  "testid:checkout-progress@aria-label",
+                                                                  "testid:checkout-progress@aria-labelledby"
+                                                              ],
+                                     "source_binding":  {
+                                                            "clean":  {
+                                                                          "kind":  "verified-shared-cart-clean-state",
+                                                                          "package_path":  "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-group2-cart-acquisition-02b792e-v1",
+                                                                          "package_manifest_sha256":  "30efdcbb1f8ff34ab72271c7e02bc64ef2dff363b05b70e5654e5162a6641417",
+                                                                          "package_tree_sha256":  "aec9cf7fb400c3e3f54785f4568fe3c5bf2b4bd1ab0a09e4bcf91300683dafaa",
+                                                                          "run_path":  "payload/clean/cart",
+                                                                          "physical_run_tree_sha256":  "4a3ca077850c8568c389da251163b91d2d6ce8d327e523b0886de35f83d4c86d",
+                                                                          "profile":  "checkout-clean-v1",
+                                                                          "state_id":  "state_0001",
+                                                                          "scenario":  "CO-S002",
+                                                                          "route":  "/cart",
+                                                                          "shared_physical_acquisition":  true,
+                                                                          "bounded_copy_path":  "observed-runs-v1/co-sem-117/clean"
+                                                                      },
+                                                            "seeded":  {
+                                                                           "kind":  "verified-case-seeded-cart-state",
+                                                                           "package_path":  "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-group2-cart-acquisition-02b792e-v1",
+                                                                           "package_manifest_sha256":  "30efdcbb1f8ff34ab72271c7e02bc64ef2dff363b05b70e5654e5162a6641417",
+                                                                           "package_tree_sha256":  "aec9cf7fb400c3e3f54785f4568fe3c5bf2b4bd1ab0a09e4bcf91300683dafaa",
+                                                                           "run_path":  "payload/seeded/co-sem-117",
+                                                                           "physical_run_tree_sha256":  "2bbf07ee61fe47b7fd48e174cdd84ace9c7179ddc0344db35c86816151c63e53",
+                                                                           "profile":  "checkout-co-sem-117",
+                                                                           "state_id":  "state_0001",
+                                                                           "scenario":  "CO-S002",
+                                                                           "route":  "/cart",
+                                                                           "bounded_copy_path":  "observed-runs-v1/co-sem-117/seeded"
+                                                                       },
+                                                            "profile_binding_limitation":  "Focused-run state metadata does not independently embed every selected profile; sealed acquisition command provenance and case binding are authoritative.",
+                                                            "acquisition_case_binding":  {
+                                                                                             "acquisition_status":  "PASS",
+                                                                                             "application_profile":  "checkout-co-sem-117",
+                                                                                             "candidate_generation":  "NOT_PERFORMED",
+                                                                                             "case_id":  "co-sem-117",
+                                                                                             "clean":  {
+                                                                                                           "canonical_state":  "CO-S002",
+                                                                                                           "reuse_source_package":  "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-group1-products-0ff5eccb-v1",
+                                                                                                           "route":  "/cart",
+                                                                                                           "run":  "payload/clean/cart",
+                                                                                                           "run_id":  "cart-reused-from-group1",
+                                                                                                           "state_id":  "state_0001",
+                                                                                                           "tree_sha256":  "4a3ca077850c8568c389da251163b91d2d6ce8d327e523b0886de35f83d4c86d"
+                                                                                                       },
+                                                                                             "raw_dom_differences":  [
+                                                                                                                         {
+                                                                                                                             "clean":  null,
+                                                                                                                             "field":  "aria-label",
+                                                                                                                             "kind":  "attribute",
+                                                                                                                             "path":  "testid:checkout-progress",
+                                                                                                                             "seeded":  "Order totals"
+                                                                                                                         },
+                                                                                                                         {
+                                                                                                                             "clean":  "checkout-progress-heading",
+                                                                                                                             "field":  "aria-labelledby",
+                                                                                                                             "kind":  "attribute",
+                                                                                                                             "path":  "testid:checkout-progress",
+                                                                                                                             "seeded":  null
+                                                                                                                         }
+                                                                                                                     ],
+                                                                                             "seeded":  {
+                                                                                                            "canonical_state":  "CO-S002",
+                                                                                                            "route":  "/cart",
+                                                                                                            "run":  "payload/seeded/co-sem-117",
+                                                                                                            "run_id":  "co-sem-117",
+                                                                                                            "state_id":  "state_0001",
+                                                                                                            "tree_sha256":  "2bbf07ee61fe47b7fd48e174cdd84ace9c7179ddc0344db35c86816151c63e53"
+                                                                                                        },
+                                                                                             "semantic_verdict":  "NOT_PERFORMED",
+                                                                                             "strict_isolation":  "NOT_PERFORMED",
+                                                                                             "target":  "checkout.progress"
+                                                                                         }
+                                                        },
+                                     "evidence":  {
+                                                      "clean_tree_sha256":  "384ae05b82dba0d0f190834f3b4f9ce370ba654f2382d60af76866b0ff6d3aba",
+                                                      "seeded_tree_sha256":  "4fb63393e2ec39107a0640e5424e91d508cec660924e32d3621c004989ce7c4a",
+                                                      "clean_recovery":  "0/1",
+                                                      "seeded_recovery":  "1/1",
+                                                      "contract_validation":  "PASS",
+                                                      "mutation_isolation":  "PASS",
+                                                      "state_resolution":  "PASS",
+                                                      "dom_isolation":  "PASS",
+                                                      "ax_isolation":  "PASS",
+                                                      "candidate_cardinality":  1,
+                                                      "authoritative_effect_count":  1
+                                                  },
+                                     "recovery_history":  {
+                                                              "original_case_result_path":  "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-group2-cart-offline-02b792e-v1\\payload\\case-results\\co-sem-117.json",
+                                                              "original_case_result_sha256":  "5eb59f81236c446da9471717237ffd49fe462cfd170afdd7291d4b5ecc9759cc",
+                                                              "original_result":  "PASS",
+                                                              "corrected_recovery":  "NOT_REQUIRED",
+                                                              "correction_commit":  null
+                                                          },
+                                     "limitations":  [
+                                                         "Seeded evidence was consulted during assessment; no independent clean-first semantic-review provenance is claimed.",
+                                                         "Candidate recovery is deterministic taxonomy-guided evidence matching, not LLM-confirmed semantic violation detection.",
+                                                         "One physical clean acquisition supports all five cases; per-case bounded clean copies are not independent acquisitions.",
+                                                         "Focused-run state metadata does not independently embed every selected profile; sealed acquisition command and package provenance provide the profile identity.",
+                                                         "Historical absolute Windows paths are retained as truthful provenance and are not guaranteed portable locations.",
+                                                         "No independent human accessibility-expert confirmation is claimed.",
+                                                         "Formal semantic approvability is not an authoritative approval decision.",
+                                                         "Approval preparation is not activation.",
+                                                         "Both removal of aria-labelledby and addition of aria-label Order totals are required to establish the intended accessible-name mutation."
+                                                     ],
+                                     "authoritative_approval_created":  false,
+                                     "active_policy_selected":  false
+                                 }
+              }
+}

@@ -1,0 +1,102 @@
+{
+  "application": "checkout-flow",
+  "case_id": "co-sem-116",
+  "effects": [
+    {
+      "property": "accessible_name",
+      "seed_id": "co-sem-116",
+      "subject_id": "checkout.navigation.routes",
+      "value": {
+        "expected_candidate": {
+          "accessible_name": "Checkout progress",
+          "aria_label": "Checkout progress",
+          "candidate_type": "landmark-purpose-mismatch",
+          "selection_reason": "visible_landmark_with_role_and_context_evidence",
+          "selector_hint": "nav:nth-of-type(1)",
+          "tag": "nav",
+          "type": "landmark-purpose-mismatch"
+        },
+        "expected_evidence": {
+          "attributes": {
+            "accessible_name": "Checkout progress",
+            "aria_label": "Checkout progress",
+            "tag": "nav",
+            "text": "Products Cart"
+          },
+          "bucket": "landmarks",
+          "context": {
+            "actual_purpose": "Checkout route navigation",
+            "contained_links": "Products link href /products; Cart link href /cart with aria-current page.",
+            "document_title": "Cart | Brightlane Checkout",
+            "implicit_role": "navigation",
+            "neighboring_progress_landmark": "A separate region named Checkout progress contains Cart Current step, Shipping address Not started, Payment Not started, and Review Not started.",
+            "route": "/cart"
+          },
+          "primary_evidence_key": "landmark",
+          "selector_hint": "nav:nth-of-type(1)"
+        },
+        "seeded_behavior": "After normal Products to Cart navigation, keep AppNav as a native nav landmark containing unchanged Products and Cart route links with normal current-route behavior, but change its aria-label and computed accessible name to Checkout progress. Keep the separate Checkout progress named region, heading, workflow steps, and current-step semantics unchanged."
+      }
+    }
+  ],
+  "mutation_targets": [
+    "checkout-benchmark-app"
+  ],
+  "profile": "checkout-co-sem-116",
+  "schema_version": "artifact-isolation-contract-v1",
+  "states": [
+    {
+      "ax_replacements": [
+        {
+          "clean": "  - navigation \"Checkout routes\":",
+          "seeded": "  - navigation \"Checkout progress\":"
+        }
+      ],
+      "clean_state": "state_0001",
+      "dom_differences": [
+        {
+          "clean": "Checkout routes",
+          "field": "aria-label",
+          "kind": "attribute",
+          "path": "testid:checkout-benchmark-app>header[0]>nav[0]",
+          "seeded": "Checkout progress"
+        }
+      ],
+      "expected_canonical_state": "CO-S002",
+      "expected_route": "/cart",
+      "label": "cart-state-mutation",
+      "seeded_state": "state_0001"
+    }
+  ],
+  "transition": null,
+  "draft_review": {
+    "status": "review-pending",
+    "preparation_method": "observed-clean-seeded-exact-draft-v1",
+    "derived_from": {
+      "authoritative_profile": "checkout-co-sem-116",
+      "clean_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-group2-cart-acquisition-02b792e-v1\\payload\\clean\\cart",
+      "seeded_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-group2-cart-acquisition-02b792e-v1\\payload\\seeded\\co-sem-116",
+      "clean_source_state": "state_0001",
+      "seeded_source_state": "state_0001",
+      "offline_case_result": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-group2-cart-offline-02b792e-v1\\payload\\case-results\\co-sem-116.json",
+      "offline_case_result_sha256": "56234453b090cbd77e5033e25bf733e15d0854fb775994664416a8866195ce80"
+    },
+    "seeded_artifact_consulted": true,
+    "clean_first_provenance_claimed": false,
+    "formal_approval_created": false,
+    "unsupported_effects": [],
+    "unresolved_expectations": [],
+    "manual_decisions": [
+      "The draft binds exact observed DOM and accessibility differences to authoritative mutation metadata.",
+      "Seeded evidence was consulted during preparation; no clean-first or formal-approval claim is made.",
+      "Candidate recovery is deterministic pipeline output, not LLM-confirmed semantic judgment.",
+      "The state-local Cart evidence is graph-helpful, not graph-required."
+    ],
+    "preparation_validation": {
+      "status": "PASS",
+      "source": "verified-checkout-batch4-group2-offline-and-corrections-v1",
+      "dom_isolation": "PASS",
+      "ax_isolation": "PASS"
+    }
+  }
+}

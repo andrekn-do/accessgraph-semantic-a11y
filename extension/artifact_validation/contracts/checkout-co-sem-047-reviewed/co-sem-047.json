@@ -1,0 +1,106 @@
+{
+  "application": "checkout-flow",
+  "case_id": "co-sem-047",
+  "effects": [
+    {
+      "property": "visible_text",
+      "seed_id": "co-sem-047",
+      "subject_id": "checkout.cart.pageHeading",
+      "value": {
+        "expected_candidate": {
+          "accessible_name": "Products",
+          "candidate_type": "heading-not-descriptive",
+          "level": 1,
+          "selection_reason": "heading_with_section_context_evidence",
+          "selector_hint": "h1:nth-of-type(1)",
+          "tag": "h1",
+          "text": "Products",
+          "type": "heading-not-descriptive"
+        },
+        "expected_evidence": {
+          "attributes": {
+            "accessible_name": "Products",
+            "level": 1,
+            "tag": "h1",
+            "text": "Products"
+          },
+          "bucket": "headings",
+          "context": {
+            "current_state_purpose_evidence": "Review cart items and quantity controls; Checkout progress; Cart items; Desk lamp quantity controls; Cart summary; Order totals; Continue to address.",
+            "document_title": "Cart | Brightlane Checkout",
+            "incoming_transition_evidence": "Products state -> activate Cart navigation link -> Cart state.",
+            "outline_context": "h1 Products, h2 Checkout progress, h2 Cart items, h2 Desk lamp, h2 Cart summary",
+            "route": "/cart",
+            "state_identity_note": "The Products state can also expose h1 Products, so recovery must ground this candidate in the Cart state route and surrounding Cart content."
+          },
+          "primary_evidence_key": "heading",
+          "selector_hint": "h1:nth-of-type(1)"
+        },
+        "seeded_behavior": "After normal Products to Cart navigation, keep the Cart route, native h1 element, heading level, document title, cart content, quantity controls, order totals, checkout progress, and continue-to-address action unchanged but change the Cart page h1 visible text and natural accessible name to Products."
+      }
+    }
+  ],
+  "mutation_targets": [
+    "route-cart"
+  ],
+  "profile": "checkout-co-sem-047",
+  "schema_version": "artifact-isolation-contract-v1",
+  "states": [
+    {
+      "ax_replacements": [
+        {
+          "clean": "  - heading \"Cart\" [level=1]",
+          "seeded": "  - heading \"Products\" [level=1]"
+        }
+      ],
+      "clean_state": "state_0001",
+      "dom_differences": [
+        {
+          "clean": "Cart",
+          "field": "value",
+          "kind": "text",
+          "path": "testid:route-cart>div[0]>h1[0]>#text[0]",
+          "seeded": "Products"
+        }
+      ],
+      "expected_canonical_state": "CO-S002",
+      "expected_route": "/cart",
+      "label": "cart-state-mutation",
+      "seeded_state": "state_0001"
+    }
+  ],
+  "transition": null,
+  "draft_review": {
+    "status": "review-pending",
+    "preparation_method": "observed-clean-seeded-exact-draft-v1",
+    "derived_from": {
+      "authoritative_profile": "checkout-co-sem-047",
+      "clean_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-group2-cart-acquisition-02b792e-v1\\payload\\clean\\cart",
+      "seeded_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-group2-cart-acquisition-02b792e-v1\\payload\\seeded\\co-sem-047",
+      "clean_source_state": "state_0001",
+      "seeded_source_state": "state_0001",
+      "offline_case_result": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-group2-cart-offline-02b792e-v1\\payload\\case-results\\co-sem-047.json",
+      "offline_case_result_sha256": "04d7902cde8d027870c1df4b6c8b729e2a46e95145622d9cd95151feea0a0b06",
+      "corrected_recovery_result": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-group2-corrections-02b792e-v1\\payload\\corrected-results.json",
+      "corrected_recovery_result_sha256": "54272974eefb6285b95d246cfd151f6fafd9700f6c078da244ffb5f047e3eb42",
+      "recovery_correction_commit": "e8af2b8b157a5aef2d93a4e8e6d9898af022395f"
+    },
+    "seeded_artifact_consulted": true,
+    "clean_first_provenance_claimed": false,
+    "formal_approval_created": false,
+    "unsupported_effects": [],
+    "unresolved_expectations": [],
+    "manual_decisions": [
+      "The draft binds exact observed DOM and accessibility differences to authoritative mutation metadata.",
+      "Seeded evidence was consulted during preparation; no clean-first or formal-approval claim is made.",
+      "Candidate recovery is deterministic pipeline output, not LLM-confirmed semantic judgment.",
+      "The state-local Cart evidence is graph-helpful, not graph-required."
+    ],
+    "preparation_validation": {
+      "status": "PASS",
+      "source": "verified-checkout-batch4-group2-offline-and-corrections-v1",
+      "dom_isolation": "PASS",
+      "ax_isolation": "PASS"
+    }
+  }
+}
