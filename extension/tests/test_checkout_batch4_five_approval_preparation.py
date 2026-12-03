@@ -7,9 +7,8 @@ from pathlib import Path
 
 import pytest
 
-from extension.tools.artifact_isolation import Status, contract_from_dict, validate_case
 from extension.tools.materialize_observed_evidence import materialize_observed_evidence
-from extension.tools.validate_artifact_contracts import validate_manifest
+from extension.tools.validate_artifact_contracts import ManifestIntegrityError, validate_manifest
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -46,6 +45,11 @@ def _json(path: Path) -> dict:
 
 def _sha(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def _write_json(path: Path, value: dict) -> Path:
+    path.write_text(json.dumps(value, indent=2) + "\n", encoding="utf-8")
+    return path
 
 
 def _index() -> dict:
@@ -143,32 +147,70 @@ def test_focused_materialization_and_contract_validation(case_id: str, tmp_path:
     result = materialize_observed_evidence(ROOT / item["mapping"]["path"], artifact_root)
     assert result["status"] == "PASS"
     assert len(result["runs"]) == 2
+    output_dir = tmp_path / "reports"
+    summary = validate_manifest(
+        ROOT / item["manifest"]["path"], artifact_root, {case_id},
+        output_dir=output_dir,
+        graph_reference_root=PACKAGE / "reference-archives/checkout-batch4-four-graph-reference-binding-v1",
+        graph_recipes_path=PACKAGE / "checkout-batch4-four-graph-reference-recipes.json",
+        graph_requirements_path=GRAPH_REQUIREMENTS,
+    )
+    assert summary["case_count"] == 1
+    assert summary["cases"] == {case_id: "PASS"}
+    assert summary["status_counts"] == {
+        "PASS": 1, "FAIL": 0, "INSUFFICIENT_EVIDENCE": 0,
+        "NOT_APPLICABLE": 0,
+    }
+    report = _json(output_dir / f"{case_id}.json")
+    assert report["batch_status"] == "PASS"
+    assert report["transition"]["status"] == "PASS"
+    assert report["destination_isolation"]["status"] == "PASS"
     if case_id == "co-sem-027":
-        manifest = _json(ROOT / item["manifest"]["path"])["cases"][0]
-        report = validate_case(
-            artifact_root / manifest["clean_run"],
-            artifact_root / manifest["seeded_run"],
-            contract_from_dict(_json(ROOT / item["contract"]["reviewed_path"])),
-        )
-        assert report["overall_status"] == Status.PASS.value, report
-        assert report["transition"]["status"] == Status.PASS.value
-        assert report["destination_isolation"]["status"] == Status.PASS.value
+        assert case_id not in summary["destination_graph_references"]
+        assert report["destination_graph_references"] is None
         assert item["graph_binding"]["production_manifest_compatibility"] == "REQUIRES_AUTHORITATIVE_GRAPH_REQUIREMENT_BEFORE_ACTIVATION"
     else:
-        summary = validate_manifest(
-            ROOT / item["manifest"]["path"], artifact_root, {case_id},
-            graph_reference_root=PACKAGE / "reference-archives/checkout-batch4-four-graph-reference-binding-v1",
-            graph_recipes_path=PACKAGE / "checkout-batch4-four-graph-reference-recipes.json",
-            graph_requirements_path=GRAPH_REQUIREMENTS,
-        )
-        assert summary["case_count"] == 1
-        assert summary["cases"] == {case_id: "PASS"}
-        assert summary["status_counts"] == {
-            "PASS": 1, "FAIL": 0, "INSUFFICIENT_EVIDENCE": 0,
-            "NOT_APPLICABLE": 0,
-        }
         assert set(summary["destination_graph_references"][case_id]) == {"clean", "seeded"}
         assert all(result["status"] == "PASS" for result in summary["destination_graph_references"][case_id].values())
+
+
+@pytest.mark.parametrize(
+    ("mutation", "message"),
+    [
+        ("missing", "declares a graph transition absent from authoritative requirements"),
+        ("trigger", "clean destination contradicts authoritative requirements"),
+        ("source", "source states contradict authoritative requirements"),
+        ("route", "clean destination contradicts authoritative requirements"),
+        ("canonical", "clean destination contradicts authoritative requirements"),
+        ("relation", "destination relation contradicts authoritative requirements"),
+    ],
+)
+def test_co_sem_027_manifest_rejects_invalid_requirement(
+    tmp_path: Path, mutation: str, message: str,
+) -> None:
+    requirements = _json(GRAPH_REQUIREMENTS)
+    requirement = next(
+        item for item in requirements["cases"] if item["case_id"] == "co-sem-027")
+    if mutation == "missing":
+        requirements["cases"].remove(requirement)
+    elif mutation == "trigger":
+        requirement["clean_destination"]["trigger"]["data_testid"] = "wrong-trigger"
+    elif mutation == "source":
+        requirement["source"]["clean_state"] = "state_9999"
+    elif mutation == "route":
+        requirement["clean_destination"]["route"] = "/shipping-information.html"
+    elif mutation == "canonical":
+        requirement["clean_destination"]["canonical_state"] = "CO-S999"
+    else:
+        requirement["destination_relation"] = "different"
+    requirement_path = _write_json(tmp_path / "requirements.json", requirements)
+
+    with pytest.raises(ManifestIntegrityError, match=message):
+        validate_manifest(
+            ROOT / _index()["cases"]["co-sem-027"]["manifest"]["path"],
+            tmp_path / "unused-artifacts", {"co-sem-027"},
+            graph_requirements_path=requirement_path,
+        )
 
 
 def test_committed_semantic_assessments_and_case_specific_reasoning() -> None:

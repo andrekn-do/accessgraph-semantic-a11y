@@ -1398,6 +1398,51 @@
         "clean": "checkout-co-sem-103-clean-payment",
         "seeded": "checkout-co-sem-103-seeded-cart"
       }
+    },
+    {
+      "case_id": "co-sem-027",
+      "application": "checkout-flow",
+      "destination_relation": "equivalent",
+      "strategy": "paired_transition_invariants",
+      "source": {
+        "clean_state": "state_0000",
+        "seeded_state": "state_0000",
+        "route": "/products",
+        "canonical_state": "CO-S001"
+      },
+      "clean_destination": {
+        "state": "state_0005",
+        "route": "/returns-and-refunds.html",
+        "canonical_state": "CO-S008",
+        "url": "http://127.0.0.1:8771/returns-and-refunds.html",
+        "trigger": {
+          "type": "click",
+          "selector": "[data-testid=\"support-returns\"]",
+          "data_testid": "support-returns",
+          "dom_path": "div#root>div>main>div:nth-of-type(2)>aside>section:nth-of-type(2)>a",
+          "href": "http://127.0.0.1:8771/returns-and-refunds.html",
+          "text": "Returns and refunds",
+          "accessible_name": "Returns and refunds",
+          "tag_name": "a"
+        }
+      },
+      "seeded_destination": {
+        "state": "state_0005",
+        "route": "/returns-and-refunds.html",
+        "canonical_state": "CO-S008",
+        "url": "http://127.0.0.1:8771/returns-and-refunds.html",
+        "trigger": {
+          "type": "click",
+          "selector": "[data-testid=\"support-returns\"]",
+          "data_testid": "support-returns",
+          "dom_path": "div#root>div>main>div:nth-of-type(2)>aside>section:nth-of-type(2)>a",
+          "href": "http://127.0.0.1:8771/returns-and-refunds.html",
+          "text": "Shipping information",
+          "accessible_name": "Shipping information",
+          "tag_name": "a"
+        }
+      },
+      "inventory_membership": "contracted"
     }
   ]
 }

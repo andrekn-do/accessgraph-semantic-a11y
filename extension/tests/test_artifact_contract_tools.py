@@ -1812,17 +1812,17 @@ def test_current_policy_materializes_only_authorized_transformed_references(
 def test_graph_requirements_cover_the_authoritative_inventory() -> None:
   requirements = batch.load_graph_validation_requirements()
 
-  assert len(requirements) == 34
+  assert len(requirements) == 35
   assert sum(item["application"] == "booking-scheduler"
              for item in requirements.values()) == 2
   assert sum(item["application"] == "course-portal" for item in requirements.values()) == 14
   assert sum(item["application"] == "finance-portal" for item in requirements.values()) == 13
   assert sum(item["application"] == "task-manager" for item in requirements.values()) == 1
-  assert sum(item["application"] == "checkout-flow" for item in requirements.values()) == 4
+  assert sum(item["application"] == "checkout-flow" for item in requirements.values()) == 5
   assert sum(item["strategy"] == "independent_clean_reference"
              for item in requirements.values()) == 10
   assert sum(item["strategy"] == "paired_transition_invariants"
-             for item in requirements.values()) == 19
+             for item in requirements.values()) == 20
   assert sum(item["strategy"] == "transformed_clean_reference"
              for item in requirements.values()) == 4
   assert sum(item["strategy"] == "review_required"

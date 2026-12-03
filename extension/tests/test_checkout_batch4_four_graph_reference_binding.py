@@ -107,18 +107,23 @@ def test_four_case_binding_passes_production_validation() -> None:
       assert result["invariant"]["status"] == Status.PASS.value
 
 
-def test_requirements_add_exactly_four_checkout_cases() -> None:
+def test_requirements_preserve_the_four_reference_bound_checkout_cases() -> None:
   requirements = load_graph_validation_requirements(REQUIREMENTS)
   checkout = {
     case_id: item for case_id, item in requirements.items()
     if item["application"] == "checkout-flow"
   }
+  historical = _json(CHECKPOINT)["binding_files"]["graph_requirements"]
 
-  assert len(requirements) == 34
-  assert set(checkout) == set(CASE_IDS)
-  for case_id, requirement in checkout.items():
+  assert historical["previous_count"] == 30
+  assert historical["current_count"] == 34
+  assert len(requirements) == 35
+  assert set(checkout) == {*CASE_IDS, "co-sem-027"}
+  for case_id in CASE_IDS:
+    requirement = checkout[case_id]
     assert requirement["strategy"] == "paired_transition_invariants"
     assert requirement["destination_references"] == REFERENCE_IDS[case_id]
+  assert "destination_references" not in checkout["co-sem-027"]
 
 
 def test_reference_recipes_preserve_case_specific_independent_actions() -> None:
@@ -291,7 +296,9 @@ def test_checkpoint_binds_immutable_reference_and_validation_identities() -> Non
       "runner_path"] == "scripts\\benchmarks\\checkout\\runner.py"
   for name, metadata in index["binding_files"].items():
     if name == "graph_requirements":
-      path = REQUIREMENTS
+      assert metadata["sha256"] == (
+        "fd5e15dd65b4cab2cdf9d15c831d7c883d9deb4f87f44a7a7a6be4107a66e41f")
+      continue
     elif name == "cohort":
       path = COHORT
     elif name == "manifest":

@@ -19,6 +19,55 @@ from extension.tools.validate_artifact_contracts import (
 CHECKOUT_CASES = (
   "co-sem-027", "co-sem-089", "co-sem-102", "co-sem-103", "co-sem-104",
 )
+PACKAGE = Path(__file__).resolve().parents[1] / "artifact_validation"
+REQUIREMENTS = PACKAGE / "graph-validation-requirements.json"
+CO_SEM_027_REQUIREMENT = {
+  "case_id": "co-sem-027",
+  "application": "checkout-flow",
+  "destination_relation": "equivalent",
+  "strategy": "paired_transition_invariants",
+  "source": {
+    "clean_state": "state_0000",
+    "seeded_state": "state_0000",
+    "route": "/products",
+    "canonical_state": "CO-S001",
+  },
+  "clean_destination": {
+    "state": "state_0005",
+    "route": "/returns-and-refunds.html",
+    "canonical_state": "CO-S008",
+    "url": "http://127.0.0.1:8771/returns-and-refunds.html",
+    "trigger": {
+      "type": "click",
+      "selector": "[data-testid=\"support-returns\"]",
+      "data_testid": "support-returns",
+      "dom_path": (
+        "div#root>div>main>div:nth-of-type(2)>aside>section:nth-of-type(2)>a"),
+      "href": "http://127.0.0.1:8771/returns-and-refunds.html",
+      "text": "Returns and refunds",
+      "accessible_name": "Returns and refunds",
+      "tag_name": "a",
+    },
+  },
+  "seeded_destination": {
+    "state": "state_0005",
+    "route": "/returns-and-refunds.html",
+    "canonical_state": "CO-S008",
+    "url": "http://127.0.0.1:8771/returns-and-refunds.html",
+    "trigger": {
+      "type": "click",
+      "selector": "[data-testid=\"support-returns\"]",
+      "data_testid": "support-returns",
+      "dom_path": (
+        "div#root>div>main>div:nth-of-type(2)>aside>section:nth-of-type(2)>a"),
+      "href": "http://127.0.0.1:8771/returns-and-refunds.html",
+      "text": "Shipping information",
+      "accessible_name": "Shipping information",
+      "tag_name": "a",
+    },
+  },
+  "inventory_membership": "contracted",
+}
 
 
 def _requirement(case_id: str, application: str = CHECKOUT_GRAPH_APPLICATION) -> dict:
@@ -75,10 +124,7 @@ def _write_extension_tracker_without_graph_cases(tmp_path: Path) -> Path:
 def _write_combined_requirements(
   tmp_path: Path, *checkout_items: dict, omit_case_id: str | None = None,
 ) -> Path:
-  current_path = (
-    Path(__file__).resolve().parents[1]
-    / "artifact_validation" / "graph-validation-requirements.json")
-  current = json.loads(current_path.read_text(encoding="utf-8"))
+  current = json.loads(REQUIREMENTS.read_text(encoding="utf-8"))
   replacement_ids = {item["case_id"] for item in checkout_items}
   if omit_case_id is not None:
     current["cases"] = [
@@ -106,13 +152,20 @@ def test_loader_accepts_authoritative_checkout_case(
   assert "co-sem-092" not in loaded
 
 
+def test_co_sem_027_requirement_matches_retained_equivalent_transition() -> None:
+  loaded = load_graph_validation_requirements()
+
+  assert loaded["co-sem-027"] == CO_SEM_027_REQUIREMENT
+  assert "destination_references" not in loaded["co-sem-027"]
+
+
 def test_loader_accepts_checkout_alongside_existing_requirements(
   tmp_path: Path,
 ) -> None:
   loaded = load_graph_validation_requirements(
     _write_combined_requirements(tmp_path, _requirement("co-sem-102")))
 
-  assert len(loaded) == 34
+  assert len(loaded) == 35
   assert loaded["co-sem-102"]["application"] == CHECKOUT_GRAPH_APPLICATION
 
 
@@ -150,7 +203,7 @@ def test_loader_rejects_checkout_case_owned_by_another_application(
 ) -> None:
   with pytest.raises(ManifestIntegrityError, match="contradicts app"):
     load_graph_validation_requirements(
-      _write_requirements(tmp_path, _requirement("co-sem-102", application)))
+      _write_requirements(tmp_path, _requirement("co-sem-027", application)))
 
 
 @pytest.mark.parametrize("case_id", ["cp-sem-014", "fp-sem-024"])
@@ -191,7 +244,7 @@ def test_loader_rejects_checkout_case_not_marked_implemented(tmp_path: Path) -> 
     rows = list(reader)
     fieldnames = reader.fieldnames
   assert fieldnames is not None
-  next(row for row in rows if row["case_id"] == "co-sem-102")["status"] = "planned"
+  next(row for row in rows if row["case_id"] == "co-sem-027")["status"] = "planned"
   tracker = tmp_path / "checkout-tracker.csv"
   with tracker.open("w", encoding="utf-8", newline="") as handle:
     writer = csv.DictWriter(handle, fieldnames=fieldnames)
@@ -200,9 +253,40 @@ def test_loader_rejects_checkout_case_not_marked_implemented(tmp_path: Path) -> 
 
   with pytest.raises(ManifestIntegrityError, match="not implemented"):
     load_graph_validation_requirements(
-      _write_requirements(tmp_path, _requirement("co-sem-102")),
+      _write_requirements(tmp_path, CO_SEM_027_REQUIREMENT),
       tracker_path=_write_extension_tracker_without_graph_cases(tmp_path),
       checkout_tracker_path=tracker)
+
+
+def test_loader_rejects_co_sem_027_owned_by_wrong_tracker_application(
+  tmp_path: Path,
+) -> None:
+  with DEFAULT_CHECKOUT_TRACKER.open(encoding="utf-8-sig", newline="") as handle:
+    reader = csv.DictReader(handle)
+    rows = list(reader)
+    fieldnames = reader.fieldnames
+  assert fieldnames is not None
+  next(row for row in rows if row["case_id"] == "co-sem-027")["app"] = "checkout-other"
+  tracker = tmp_path / "checkout-tracker.csv"
+  with tracker.open("w", encoding="utf-8", newline="") as handle:
+    writer = csv.DictWriter(handle, fieldnames=fieldnames)
+    writer.writeheader()
+    writer.writerows(rows)
+
+  with pytest.raises(ManifestIntegrityError, match="absent from.*Checkout tracker"):
+    load_graph_validation_requirements(
+      _write_requirements(tmp_path, CO_SEM_027_REQUIREMENT),
+      tracker_path=_write_extension_tracker_without_graph_cases(tmp_path),
+      checkout_tracker_path=tracker)
+
+
+def test_loader_rejects_duplicate_co_sem_027_requirement(tmp_path: Path) -> None:
+  current = json.loads(REQUIREMENTS.read_text(encoding="utf-8"))
+  current["cases"].append(deepcopy(CO_SEM_027_REQUIREMENT))
+
+  with pytest.raises(ManifestIntegrityError, match="duplicate graph requirement"):
+    load_graph_validation_requirements(
+      _write_requirements(tmp_path, *current["cases"]))
 
 
 def test_loader_rejects_invalid_destination_reference_sides(tmp_path: Path) -> None:
@@ -216,7 +300,7 @@ def test_loader_rejects_invalid_destination_reference_sides(tmp_path: Path) -> N
 def test_existing_graph_requirements_retain_application_isolation() -> None:
   requirements = load_graph_validation_requirements()
 
-  assert len(requirements) == 34
+  assert len(requirements) == 35
   assert sum(
     item["application"] == "booking-scheduler" for item in requirements.values()) == 2
   assert sum(
@@ -229,5 +313,5 @@ def test_existing_graph_requirements_retain_application_isolation() -> None:
     case_id for case_id, item in requirements.items()
     if item["application"] == CHECKOUT_GRAPH_APPLICATION
   }
-  assert checkout == {"co-sem-089", "co-sem-102", "co-sem-103", "co-sem-104"}
+  assert checkout == set(CHECKOUT_CASES)
   assert CHECKOUT_TRACKER_APPLICATION == "checkout"
