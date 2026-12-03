@@ -42,7 +42,7 @@ ACTIVE_GRAPH_REQUIREMENTS_SHA = (
   "8120743a95a9910ac22d4def974e3c7fd1df538d2c775dfeb29deadb5b12584e")
 STATUS_SHA = "1a88d7d9e17349b019b4321421f447e729075b6aaac4981c56ba021d8e34dfe2"
 CURRENT_PLAN_SHA = "a338e400010ef7836f058a5e7dfceb9c1d5a5f88d6611bd8a01ede5cd0a9d6cf"
-CURRENT_STATUS_SHA = "9ab9e2414218c952101a7050a54194b4f3d5eef5c38a056f8dc35cf8ac14be5b"
+CURRENT_STATUS_SHA = "b9ae176e795f17791cd5dd832cfc7f5d7a37fd98aef145f5d92002bbd2ed4ac5"
 
 
 def _json(path: Path) -> dict:
@@ -365,7 +365,7 @@ def test_post_activation_result_binds_complete_committed_run() -> None:
     "payload_file_count": 950,
   }
   assert status["status_count_basis"] == (
-    "prospective-checkout-batch4-20-253-case-validation")
+    "post-activation-checkout-batch4-20-253-case-validation")
   assert record["boundaries"]["claims_independent_review_of_this_record"] is False
 
 

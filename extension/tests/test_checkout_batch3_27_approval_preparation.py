@@ -30,7 +30,7 @@ CURRENT_STATUS_SHA256 = (
 LIVE_PLAN_SHA256 = (
   "a338e400010ef7836f058a5e7dfceb9c1d5a5f88d6611bd8a01ede5cd0a9d6cf")
 LIVE_STATUS_SHA256 = (
-  "9ab9e2414218c952101a7050a54194b4f3d5eef5c38a056f8dc35cf8ac14be5b")
+  "b9ae176e795f17791cd5dd832cfc7f5d7a37fd98aef145f5d92002bbd2ed4ac5")
 POST_ACTIVATION_RESULTS_SHA256 = (
   "292751842ab31c133fe3919c3469bd90e658ed218a8a175acc307448c9ccb770")
 APPROVAL_COMPLETED_ON = "2026-12-01"
@@ -390,7 +390,7 @@ def test_post_activation_record_binds_completed_233_case_run() -> None:
     POST_ACTIVATION_RESULTS_SHA256)
   assert validation["execution"]["exit_code"] == 0
   assert status["status_count_basis"] == (
-    "prospective-checkout-batch4-20-253-case-validation")
+    "post-activation-checkout-batch4-20-253-case-validation")
 
 
 def test_post_activation_record_preserves_all_outcomes_and_preclassification() -> None:

@@ -10,22 +10,20 @@ recipes, inventory, and digest-pinned permanent reference archives belong here.
 
 ## Current release status
 
-The proposed policy selects 253 Course, Finance, Task Manager, Booking Scheduler,
-and Checkout cases through 141 manifests in
-`current-policy-validation-plan.json`. Verified prospective production validation
+All 253 active Course, Finance, Task Manager, Booking Scheduler, and Checkout
+cases are selected through 141 manifests in
+`current-policy-validation-plan.json`. Independently accepted post-activation
+production validation of commit `9eed198053a6ee95f9b0a344b4445bc987f71083`
 produced 251 PASS, zero FAIL, and two `INSUFFICIENT_EVIDENCE` outcomes:
 `fp-sem-029` and `fp-sem-063`. All 20 approved Checkout Batch 4 additions passed,
-all 233 historical classifications remained unchanged, and `co-sem-092` remains
+all 233 prior classifications remained unchanged, and `co-sem-092` remains
 unapproved and excluded. The CLI executed 252 cases and emitted 253 reports
-because `fp-sem-029` retains its source-controlled preclassification. This is a
-prospective result, not post-activation validation. The latest committed
-post-activation result remains the 233-case run bound by
-`checkout-batch3-27-artifact-policy-activation-results.json`; historical
-206-case, 179-case, 146-case, 129-case, 125-case, and 122-case results remain
-unchanged.
-Forty-seven benchmark cases remain outside the proposed 253-case policy.
-Artifact isolation is separate from deterministic candidate recovery and
-semantic judgment; none of these results claims LLM-confirmed
+because `fp-sem-029` retains its source-controlled preclassification. The result
+is bound by `checkout-batch4-20-artifact-policy-activation-results.json`;
+historical 233-case, 206-case, 179-case, 146-case, 129-case, 125-case, and
+122-case records remain unchanged. Forty-seven benchmark cases remain outside
+the active policy. Artifact isolation is separate from deterministic candidate
+recovery and semantic judgment; none of these results claims LLM-confirmed
 semantic-violation detection.
 
 Four cases use reviewed and human-authorized transformed clean references:
@@ -192,7 +190,7 @@ contracts.
 
 ## Complete current-policy validation
 
-`current-policy-validation-plan.json` declares the 141 proposed cohort manifests
+`current-policy-validation-plan.json` declares the 141 active cohort manifests
 and the digest-pinned natural reference catalog. The command below derives the
 exact 253-case cohort from those manifests, verifies every selected case is
 implemented in the authoritative tracker, rejects duplicate or historical
@@ -215,31 +213,30 @@ The output directory must not already exist. It contains the generated exact
 manifest, copied references, merged recipes, one report per case, and
 `results.json`. The CLI derives the expected cohort from the selected plan and
 returns success only when every selected case has exactly one recognized result
-and no case fails. The verified prospective 253-case run is retained outside the
+and no case fails. The independently reviewed prospective 253-case run is retained outside the
 repository in `accessgraph-checkout-batch4-20-253-prospective-v1`; its package
 manifest is `60650e4879a04b396ff33d0354a6a33f61812677d849ecba2dcbd406a67a32ce`,
 package tree is `1acf268713e6449e9be46425c656a92382251606e59c334e72c0f855147d6bab`,
 and results SHA-256 is
 `2fd2a8fb83e6ac83037a9511d1658eba887fad7413240ebe79994dfc6b0acdaf`.
-This package is not a post-activation result. The latest completed
-post-activation run remains the 233-case package
-`accessgraph-checkout-batch3-27-233-post-activation-a6d9fae-v1` and bound by
-`checkout-batch3-27-artifact-policy-activation-results.json`. Its package
-manifest is `e22769efd2d05337d48985bc91c329b112359fed7d3282c73401d1ed2b0b1b37`,
-its package tree is
-`fec7d12375695f0485be8952cafe412c1bd2f30e399522a9aa0fdcd57e9e1511`,
-and its results SHA-256 is
-`292751842ab31c133fe3919c3469bd90e658ed218a8a175acc307448c9ccb770`.
-That run reports 232 executed cases plus the authorized `fp-sem-029`
-preclassification. All 27 newly selected Checkout Batch 3 cases passed. The
-independently reviewed prospective package remains
-`accessgraph-checkout-batch3-27-233-prospective-6bbe97ab-v3`; all 233 verdicts
-agree, with only recorded runtime paths differing. Re-running the command
-creates a separate validation result and does not rewrite the prospective
-253-case package, either 233-case package, or the historical 206-case, 179-case,
-146-case, 129-case, 125-case, and 122-case records. The external package is not standalone: reproduction depends
-on retained historical evidence and committed mappings, and its absolute
-Windows paths are provenance rather than portable locations.
+The accepted post-activation run is retained in
+`accessgraph-checkout-batch4-20-253-post-activation-v1`; its package manifest is
+`a481c6f9733602bc3a11136474fc7e8ca44035cd9d4fce6de1827ed18b8b0bbe`,
+package tree is `cac4e84517cb1f3434417beedce04df92c958eedb92dffd3f8eab3960b88aab8`,
+and results SHA-256 is
+`f46e201fd9a1fd84be8c72a98d47f90a98dd1467ad9c78def6ae3e1580baa136`.
+Both runs report 251 PASS, zero FAIL, and two insufficient outcomes. Their 253
+classifications and normalized reports are identical; 252 raw reports differ
+only in run-specific corpus and output paths. The post-activation CLI executed
+252 cases plus the authorized `fp-sem-029` preclassification. Its initial exit-2
+attempt was rejected before validation because the output directory already
+existed; the successful second attempt changed only the output path. The
+recorded LF/CRLF correction changed inventory serialization only, not corpus
+content. Re-running the command creates a separate result and does not rewrite
+either 253-case package or any historical result record. External packages are
+not bundled with the repository: complete payload verification requires the
+retained archives, and their absolute Windows paths are audit provenance rather
+than portable dependencies.
 Every implemented case must produce an explicit
 `PASS`, `FAIL`, or `INSUFFICIENT_EVIDENCE` result. The active selection uses the
 independently reviewed metadata-only

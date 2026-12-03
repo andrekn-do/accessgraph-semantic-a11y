@@ -259,7 +259,7 @@ def test_active_policy_selects_all_approved_booking_checkpoint_cases() -> None:
     "PASS": 251, "FAIL": 0, "INSUFFICIENT_EVIDENCE": 2, "UNCONTRACTED": 0,
   }
   assert status["status_count_basis"] == (
-    "prospective-checkout-batch4-20-253-case-validation")
+    "post-activation-checkout-batch4-20-253-case-validation")
   for case_id in APPROVED_CASES:
     assert (PACKAGE / f"booking-{case_id}-review.json").is_file()
   assert not (PACKAGE / "booking-bs-sem-125-review.json").exists()
