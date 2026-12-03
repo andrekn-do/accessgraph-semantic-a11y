@@ -1,0 +1,183 @@
+{
+  "schema_version": "checkout-batch4-six-semantic-assessment-index-v1",
+  "status": "model-generated-assessment-corrected-pending-independent-delta-review",
+  "description": "Corrected combined semantic-assessment checkpoint for six technically complete, unapproved Checkout Batch 4 cases: five supported judgments and one unresolved judgment.",
+  "repository": {
+    "branch": "feature/checkout-batch4-graph",
+    "commit": "c6f401401303662b6a5427c35cba861da33e88d9",
+    "tree": "2bf8103a381f45a66377620f5a7abc337b715e99",
+    "local_main": "0ff5eccb5f0561512d9fa616cfa4438dd59f1124"
+  },
+  "frozen_application_source": {
+    "root": "benchmarks/local-spas/checkout-flow",
+    "git_tree": "cd3a2dcc9c15912a3bb6c654f83a1cfa0376f4ad"
+  },
+  "assessment_convention": {
+    "basis": "Checkout Batch 3 and Batch 4 approval-preparation indexes",
+    "standalone_predecessor_schema": null,
+    "explanation": "Prior semantic assessments were read-only task-context reports later summarized in approval-preparation indexes. These standalone records serialize the same decision, reasoning, evidence-binding, limitation, and recommendation fields without replacing artifact-contract-review-v1.",
+    "record_schema_version": "checkout-semantic-assessment-v1",
+    "supported_judgments": [
+      "EVIDENCE_SUPPORTS_ASSIGNED_VIOLATION",
+      "EVIDENCE_DOES_NOT_SUPPORT_ASSIGNED_VIOLATION",
+      "INSUFFICIENT_EVIDENCE",
+      "TAXONOMY_MISMATCH"
+    ],
+    "approval_recommendation_vocabulary": "Established Checkout approval-preparation vocabulary"
+  },
+  "independent_review_correction": {
+    "case_id": "co-sem-092",
+    "finding": "The original assessment did not rule out the reasonable interpretation that Cart items names the empty region's general topic and therefore overstated a positive heading-not-descriptive judgment.",
+    "previous_semantic_judgment": "EVIDENCE_SUPPORTS_ASSIGNED_VIOLATION",
+    "corrected_semantic_judgment": "INSUFFICIENT_EVIDENCE",
+    "raw_evidence_complete": true,
+    "semantic_ambiguity_unresolved": true,
+    "authoritative_review_event_claimed": false
+  },
+  "source_checkpoints": {
+    "empty_cart_provisional": {
+      "path": "extension/artifact_validation/review-evidence/checkout-batch4-group4-provisional/checkpoint-index.json",
+      "sha256": "3f8764fb6703d5c027c8d181e9701aa276625ca7a567f095dff76e9147b03e10"
+    },
+    "five_graph_provisional": {
+      "path": "extension/artifact_validation/review-evidence/checkout-batch4-five-graph-provisional/checkpoint-index.json",
+      "sha256": "606613b37fef74e697728f98ea52ca8d9ac19cb534b657ed60c8130ed9ad271f"
+    },
+    "four_graph_reference_binding": {
+      "path": "extension/artifact_validation/review-evidence/checkout-batch4-four-graph-reference-binding/checkpoint-index.json",
+      "sha256": "35970c39993ed13513db7c2191ed7724dba6070648f735357894ef834f60ff31"
+    }
+  },
+  "case_count": 6,
+  "case_ids": [
+    "co-sem-092",
+    "co-sem-027",
+    "co-sem-102",
+    "co-sem-089",
+    "co-sem-104",
+    "co-sem-103"
+  ],
+  "judgment_counts": {
+    "EVIDENCE_SUPPORTS_ASSIGNED_VIOLATION": 5,
+    "EVIDENCE_DOES_NOT_SUPPORT_ASSIGNED_VIOLATION": 0,
+    "INSUFFICIENT_EVIDENCE": 1,
+    "TAXONOMY_MISMATCH": 0
+  },
+  "evidence_sufficiency_counts": {
+    "SUFFICIENT": 5,
+    "INSUFFICIENT": 1
+  },
+  "raw_evidence_completeness_counts": {
+    "SUFFICIENT": 6,
+    "INSUFFICIENT": 0
+  },
+  "confidence_counts": {
+    "HIGH": 4,
+    "MODERATE": 1,
+    "LOW": 1
+  },
+  "recommendation_counts": {
+    "APPROVABLE_WITH_DOCUMENTED_LIMITATIONS": 5,
+    "NEEDS_ADDITIONAL_EVIDENCE": 1,
+    "REJECT": 0,
+    "BLOCKED": 0
+  },
+  "cases": {
+    "co-sem-092": {
+      "taxonomy": "heading-not-descriptive",
+      "technical_status": "PASS",
+      "semantic_judgment": "INSUFFICIENT_EVIDENCE",
+      "evidence_sufficiency": "INSUFFICIENT",
+      "raw_evidence_completeness": "SUFFICIENT",
+      "semantic_evidence_sufficiency": "INSUFFICIENT",
+      "confidence": "LOW",
+      "confidence_scope": "Confidence that the evidence establishes the assigned semantic violation, not confidence in the observed heading or empty-cart state.",
+      "approval_recommendation": "NEEDS_ADDITIONAL_EVIDENCE",
+      "required_follow_up": "Additional independent semantic adjudication of whether the generic heading adequately describes the region's topic or purpose.",
+      "assessment_path": "extension/artifact_validation/review-evidence/checkout-batch4-six-semantic-assessment/assessments/co-sem-092.json",
+      "assessment_sha256": "181f14df4e054640ae9ddf874cf7142b47ab95d1d8ec61154c163a179fc2e671"
+    },
+    "co-sem-027": {
+      "taxonomy": "link-text-mismatch",
+      "technical_status": "PASS",
+      "semantic_judgment": "EVIDENCE_SUPPORTS_ASSIGNED_VIOLATION",
+      "evidence_sufficiency": "SUFFICIENT",
+      "confidence": "HIGH",
+      "approval_recommendation": "APPROVABLE_WITH_DOCUMENTED_LIMITATIONS",
+      "assessment_path": "extension/artifact_validation/review-evidence/checkout-batch4-six-semantic-assessment/assessments/co-sem-027.json",
+      "assessment_sha256": "82133c52c93393fe2965ee8c5147ce4ebcf0f28b5b890f2c7b2c576e1b3dcca3"
+    },
+    "co-sem-102": {
+      "taxonomy": "link-text-mismatch",
+      "technical_status": "PASS",
+      "semantic_judgment": "EVIDENCE_SUPPORTS_ASSIGNED_VIOLATION",
+      "evidence_sufficiency": "SUFFICIENT",
+      "confidence": "HIGH",
+      "approval_recommendation": "APPROVABLE_WITH_DOCUMENTED_LIMITATIONS",
+      "assessment_path": "extension/artifact_validation/review-evidence/checkout-batch4-six-semantic-assessment/assessments/co-sem-102.json",
+      "assessment_sha256": "177895be11c92a04be24adc1adccc6c2a2f62f7cab970e63f0fbaac874458ae9"
+    },
+    "co-sem-089": {
+      "taxonomy": "button-label-mismatch",
+      "technical_status": "PASS",
+      "semantic_judgment": "EVIDENCE_SUPPORTS_ASSIGNED_VIOLATION",
+      "evidence_sufficiency": "SUFFICIENT",
+      "confidence": "MODERATE",
+      "approval_recommendation": "APPROVABLE_WITH_DOCUMENTED_LIMITATIONS",
+      "assessment_path": "extension/artifact_validation/review-evidence/checkout-batch4-six-semantic-assessment/assessments/co-sem-089.json",
+      "assessment_sha256": "c47a25a8f1680c2f935c3c4988d2e1f869441c5f80f01b78dabc167c4b78334c"
+    },
+    "co-sem-104": {
+      "taxonomy": "button-label-mismatch",
+      "technical_status": "PASS",
+      "semantic_judgment": "EVIDENCE_SUPPORTS_ASSIGNED_VIOLATION",
+      "evidence_sufficiency": "SUFFICIENT",
+      "confidence": "HIGH",
+      "approval_recommendation": "APPROVABLE_WITH_DOCUMENTED_LIMITATIONS",
+      "assessment_path": "extension/artifact_validation/review-evidence/checkout-batch4-six-semantic-assessment/assessments/co-sem-104.json",
+      "assessment_sha256": "9d8a981f045e898161602939dab78dda4b64df10d24f153ba47434f53d91ea50"
+    },
+    "co-sem-103": {
+      "taxonomy": "button-label-mismatch",
+      "technical_status": "PASS",
+      "semantic_judgment": "EVIDENCE_SUPPORTS_ASSIGNED_VIOLATION",
+      "evidence_sufficiency": "SUFFICIENT",
+      "confidence": "HIGH",
+      "approval_recommendation": "APPROVABLE_WITH_DOCUMENTED_LIMITATIONS",
+      "assessment_path": "extension/artifact_validation/review-evidence/checkout-batch4-six-semantic-assessment/assessments/co-sem-103.json",
+      "assessment_sha256": "d42cb09fb7e68b5a8772a1b0f218777d555f87d078ae12104a0064e6b16c791b"
+    }
+  },
+  "readme": {
+    "path": "extension/artifact_validation/review-evidence/checkout-batch4-six-semantic-assessment/README.md",
+    "sha256": "20c01a70c8748965b2a5a7b2db2e17e8510562b940dd60514898219e28f96cea"
+  },
+  "shared_limitations": [
+    "co-sem-092 has complete raw state evidence but remains semantically unresolved because a general-topic heading interpretation is reasonable.",
+    "Seeded evidence was consulted during technical preparation and semantic assessment; no blinded or clean-first claim is made.",
+    "Technical candidate recovery, isolation, graph validation, and production PASS do not constitute semantic confirmation.",
+    "Historical absolute package paths remain truthful but potentially non-portable provenance.",
+    "Historical reference-acquisition CLI attempts exited 2; retained references later passed production validation.",
+    "Observed graph actions and independent reference actions remain distinct.",
+    "No independent human accessibility-expert confirmation or separate LLM-provider confirmation is claimed."
+  ],
+  "policy_snapshot": {
+    "active_cases": 233,
+    "selected_manifests": 121,
+    "pass": 231,
+    "fail": 0,
+    "insufficient_evidence": 2,
+    "checkout_approvals": 98,
+    "batch4_approved_inactive": 15,
+    "assessed_cases_approved": 0,
+    "assessed_cases_active": 0
+  },
+  "boundaries": {
+    "model_generated_evidence_review": true,
+    "independent_human_confirmation": false,
+    "llm_provider_confirmation": false,
+    "authoritative_approvals_created": false,
+    "active_policy_changed": false,
+    "evidence_duplicated": false
+  }
+}

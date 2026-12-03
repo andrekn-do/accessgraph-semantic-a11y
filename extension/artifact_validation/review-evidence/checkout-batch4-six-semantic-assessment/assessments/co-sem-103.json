@@ -1,0 +1,49 @@
+{
+  "schema_version": "checkout-semantic-assessment-v1",
+  "status": "model-generated-assessment-complete-pending-independent-review",
+  "case_id": "co-sem-103",
+  "application": "checkout-flow",
+  "taxonomy": "button-label-mismatch",
+  "technical_status": "PASS",
+  "semantic_judgment": "EVIDENCE_SUPPORTS_ASSIGNED_VIOLATION",
+  "evidence_sufficiency": "SUFFICIENT",
+  "confidence": "HIGH",
+  "approval_recommendation": "APPROVABLE_WITH_DOCUMENTED_LIMITATIONS",
+  "repository_binding": {"branch": "feature/checkout-batch4-graph", "commit": "c6f401401303662b6a5427c35cba861da33e88d9", "tree": "2bf8103a381f45a66377620f5a7abc337b715e99", "frozen_checkout_tree": "cd3a2dcc9c15912a3bb6c654f83a1cfa0376f4ad"},
+  "authoritative_definition": {
+    "tracker": {"path": "benchmarks/case-tracker.csv", "sha256": "7279aa0348aefddbb3ab055e2c2fc754fd07440f9fe39cee8ec10bf59ecd4d8d"},
+    "taxonomy": {"path": "benchmarks/registry/families/button-label-mismatch.json", "sha256": "1a1e9451b4ec833642f8f3680046b4c7c5385fad0a18c0dcfec330c7ff6e3808"},
+    "mutation_seed": {"path": "benchmarks/local-spas/checkout-flow/src/benchmark/seeds.js", "sha256": "f90f5de1b1fa293d7f8d5bd9964e09f6330bbb125efec1d68825c51a050e65a7"},
+    "profile": {"path": "benchmarks/local-spas/checkout-flow/src/benchmark/profiles.js", "sha256": "843633c9d396e1d8a47925110a1234300732254fdff35368ea5aa2395c70313f"}
+  },
+  "scenario": {"source_state": "state_0002", "route": "/checkout/address", "canonical_state": "CO-S003", "form_context": "Valid address values are filled by the committed focused runner before activation", "action": "Activate continue-to-payment"},
+  "target": {"element": "[data-testid=\"continue-to-payment\"]", "candidate_id": "cand_113eac03307e", "semantic_element_id": "e_8079e32f", "visible_text": "Continue to payment", "accessible_name": "Continue to payment", "button_type": "submit"},
+  "clean_behavior": {"destination_state": "state_0003", "route": "/checkout/payment", "canonical_state": "CO-S004", "destination_title_and_h1": "Payment"},
+  "seeded_behavior": {"destination_state": "state_0003", "route": "/cart", "canonical_state": "CO-S018", "destination_title_and_h1": "Cart", "intervening_explanation": "None observed"},
+  "evidence": {
+    "contract": {"path": "extension/artifact_validation/contracts/checkout-scaled-batch-review-pending/co-sem-103.json", "sha256": "158a6a334c588825a0f38ac39309d19984817cd56194a9f981b531c8c3dac5c9"},
+    "technical_validation": {"path": "extension/artifact_validation/review-evidence/checkout-batch4-four-graph-reference-binding/production-validation/reports/co-sem-103.json", "sha256": "8696b463fc8993e541462f241a590a5bd67c85dfb9b5fca4193551038162ad10", "overall": "PASS"},
+    "workflow_implementation": {"path": "scripts/benchmarks/checkout/runner.py", "sha256": "fc0a1773c080a81aeec553dd85ac335daef39922121af18b7f06a363b39beb5b", "behavior": "The focused runner fills VALID_ADDRESS_VALUES, captures the Continue to payment trigger, clicks it, and asserts the resulting clean Payment or seeded Cart route."},
+    "clean_run": {"root": "extension/artifact_validation/review-evidence/checkout-batch4-five-graph-provisional/observed-runs-v1/co-sem-103/clean", "tree_sha256": "e910d27a8482b7176573b76e96c845845b8fe4cb3945931369853ed6147f6873", "source_state": "state_0002", "destination_state": "state_0003", "state_artifacts": ["dom.html", "aria_snapshot.json", "accessibility_context.json", "screenshot.png"]},
+    "seeded_run": {"root": "extension/artifact_validation/review-evidence/checkout-batch4-five-graph-provisional/observed-runs-v1/co-sem-103/seeded", "tree_sha256": "a4143b5fc256e7c2f3d94e6f61f6a9335ac5b49bcadce831f5ac8f2a21d0e5a8", "source_state": "state_0002", "destination_state": "state_0003", "state_artifacts": ["dom.html", "aria_snapshot.json", "accessibility_context.json", "screenshot.png"]},
+    "graph": {"required": true, "source": "state_0002 /checkout/address CO-S003", "trigger": "continue-to-payment", "clean_destination": "state_0003 /checkout/payment CO-S004", "seeded_destination": "state_0003 /cart CO-S018", "transition_validation": "PASS", "destination_validation": "PASS", "required_check_not_applicable": false},
+    "independent_references": {"report_index": {"path": "extension/artifact_validation/review-evidence/checkout-batch4-four-graph-reference-binding/checkpoint-index.json", "sha256": "35970c39993ed13513db7c2191ed7724dba6070648f735357894ef834f60ff31"}, "clean_reference": "checkout-co-sem-103-clean-payment", "seeded_reference": "checkout-co-sem-103-seeded-cart", "reference_validation": "PASS"}
+  },
+  "taxonomy_criterion_applied": "A workflow button labelled Continue to payment promises progression from Shipping address to Payment. After a valid form submission, navigating to Cart makes the label inaccurate for the action actually performed.",
+  "semantic_reasoning": [
+    "The visible and accessible names, submit semantics, Address page context, and checkout progress all identify Payment as the promised next step.",
+    "The focused runner fills the same valid address values before both activations; clean reaches Payment while seeded reaches Cart.",
+    "The saved seeded result is unmistakably Cart and contains no intervening validation error or explanation that would reinterpret Continue to payment as a return-to-cart action."
+  ],
+  "strongest_alternative_interpretation": "The Cart result could be a valid recovery path caused by invalid or incomplete address input rather than a label/action mismatch.",
+  "alternative_resolution": {"ruled_out": true, "reason": "The committed runner fills the validated address fixture before clicking, the clean run with the same workflow reaches Payment, and the seeded run navigates away to Cart rather than remaining on Address with validation errors."},
+  "limitations": [
+    "The saved source screenshot is captured before field entry; valid form entry is established by the committed focused runner and successful transition rather than by persisted source-field values.",
+    "Seeded evidence was consulted; no blinded or clean-first semantic-review provenance is claimed.",
+    "An earlier reference-acquisition CLI invocation exited 2; retained references later passed production validation.",
+    "Observed continue-to-payment and independent nav-cart reference actions remain distinct.",
+    "No independent human accessibility-expert or LLM-provider confirmation is claimed."
+  ],
+  "assessment_provenance": {"kind": "model-generated-evidence-review", "agent_label": "Codex", "independent_human_confirmation": false, "llm_provider_confirmation": false, "seeded_evidence_consulted": true, "clean_first_claimed": false},
+  "approval_boundary": {"authoritative_approval_created": false, "active_policy_selected": false, "recommendation_is_approval": false}
+}

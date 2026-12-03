@@ -1,0 +1,53 @@
+{
+  "schema_version": "checkout-semantic-assessment-v1",
+  "status": "model-generated-assessment-complete-pending-independent-review",
+  "case_id": "co-sem-102",
+  "application": "checkout-flow",
+  "taxonomy": "link-text-mismatch",
+  "technical_status": "PASS",
+  "semantic_judgment": "EVIDENCE_SUPPORTS_ASSIGNED_VIOLATION",
+  "evidence_sufficiency": "SUFFICIENT",
+  "confidence": "HIGH",
+  "approval_recommendation": "APPROVABLE_WITH_DOCUMENTED_LIMITATIONS",
+  "repository_binding": {"branch": "feature/checkout-batch4-graph", "commit": "c6f401401303662b6a5427c35cba861da33e88d9", "tree": "2bf8103a381f45a66377620f5a7abc337b715e99", "frozen_checkout_tree": "cd3a2dcc9c15912a3bb6c654f83a1cfa0376f4ad"},
+  "authoritative_definition": {
+    "tracker": {"path": "benchmarks/case-tracker.csv", "sha256": "7279aa0348aefddbb3ab055e2c2fc754fd07440f9fe39cee8ec10bf59ecd4d8d"},
+    "taxonomy": {"path": "benchmarks/registry/families/link-text-mismatch.json", "sha256": "389af5dd00f1840372560532729d5304fc96e542035321083e26f780ccb6d475"},
+    "mutation_seed": {"path": "benchmarks/local-spas/checkout-flow/src/benchmark/seeds.js", "sha256": "f90f5de1b1fa293d7f8d5bd9964e09f6330bbb125efec1d68825c51a050e65a7"},
+    "profile": {"path": "benchmarks/local-spas/checkout-flow/src/benchmark/profiles.js", "sha256": "843633c9d396e1d8a47925110a1234300732254fdff35368ea5aa2395c70313f"}
+  },
+  "scenario": {"source_state": "state_0000", "route": "/products", "canonical_state": "CO-S001", "action": "Activate support-shipping"},
+  "target": {"element": "[data-testid=\"support-shipping\"]", "candidate_id": "cand_7dda73bffe32", "semantic_element_id": "e_ba5b7c56", "selection_reason": "visible_link_with_text_destination_and_context"},
+  "clean_behavior": {"link_text": "Shipping information", "accessible_name": "Shipping information", "source_href": "/shipping-information.html", "observed_destination": "/shipping-information.html", "destination_title_and_h1": "Shipping information"},
+  "seeded_behavior": {"link_text": "Shipping information", "accessible_name": "Shipping information", "source_href": "/resource.html", "observed_destination": "/returns-and-refunds.html", "destination_title_and_h1": "Returns and refunds"},
+  "evidence": {
+    "contract": {"path": "extension/artifact_validation/contracts/checkout-scaled-batch-review-pending/co-sem-102.json", "sha256": "740a9a218f27addda6aa9b46567fa527ebc8c4281363b89a1d0b32c9c7db506c"},
+    "technical_validation": {"path": "extension/artifact_validation/review-evidence/checkout-batch4-four-graph-reference-binding/production-validation/reports/co-sem-102.json", "sha256": "7d8021b3d809d9196367f79e606b546205741a0601ab45099e34c0062e17bccd", "overall": "PASS"},
+    "clean_run": {"root": "extension/artifact_validation/review-evidence/checkout-batch4-five-graph-provisional/observed-runs-v1/co-sem-102/clean", "tree_sha256": "77e75212f35b163b3084b94d18dec39ef40f882c2e757077c43c3f396ae2fc22", "source_state": "state_0000", "destination_state": "state_0001", "state_artifacts": ["dom.html", "aria_snapshot.json", "accessibility_context.json", "screenshot.png"]},
+    "seeded_run": {"root": "extension/artifact_validation/review-evidence/checkout-batch4-five-graph-provisional/observed-runs-v1/co-sem-102/seeded", "tree_sha256": "494135c51f13870f16100c9e0479131ccaf53169be8b507e1fa77172121b8172", "source_state": "state_0000", "destination_state": "state_0005", "state_artifacts": ["dom.html", "aria_snapshot.json", "accessibility_context.json", "screenshot.png"]},
+    "graph": {"required": true, "source": "state_0000 /products CO-S001", "trigger": "support-shipping", "clean_destination": "state_0001 /shipping-information.html CO-S008", "seeded_destination": "state_0005 /returns-and-refunds.html CO-S008", "transition_validation": "PASS", "destination_validation": "PASS", "required_check_not_applicable": false},
+    "independent_references": {
+      "report_index": {"path": "extension/artifact_validation/review-evidence/checkout-batch4-four-graph-reference-binding/checkpoint-index.json", "sha256": "35970c39993ed13513db7c2191ed7724dba6070648f735357894ef834f60ff31"},
+      "clean_reference": "checkout-co-sem-102-clean-shipping",
+      "seeded_reference": "checkout-co-sem-102-seeded-returns",
+      "reference_validation": "PASS"
+    }
+  },
+  "taxonomy_criterion_applied": "A link label must communicate the purpose of the destination actually reached. Source-side Shipping information remains coherent, but the seeded activation reaches a Returns and refunds page.",
+  "semantic_reasoning": [
+    "The source label, accessible name, and Shipping help context consistently promise shipping information.",
+    "The seeded browser transition follows the non-purpose-revealing resource target to a saved Returns and refunds destination whose title, h1, and body establish a different purpose.",
+    "Independent shipping and Returns reference captures match the respective observed destinations, so the judgment does not infer purpose from the source href."
+  ],
+  "strongest_alternative_interpretation": "The resource URL could be an implementation redirect or alias that still serves shipping information despite its non-descriptive path.",
+  "alternative_resolution": {"ruled_out": true, "reason": "The actual final page, not the intermediate source attribute, is captured with Returns and refunds title, h1, and refund content, and matches the independent Returns reference."},
+  "limitations": [
+    "Seeded evidence was consulted; no blinded or clean-first semantic-review provenance is claimed.",
+    "Candidate recovery and graph-reference validation are not semantic confirmation.",
+    "An earlier reference-acquisition CLI invocation exited 2; retained references later passed production validation.",
+    "Observed support-shipping and independent support-returns actions are intentionally distinct and are not represented as the same trigger.",
+    "No independent human accessibility-expert or LLM-provider confirmation is claimed."
+  ],
+  "assessment_provenance": {"kind": "model-generated-evidence-review", "agent_label": "Codex", "independent_human_confirmation": false, "llm_provider_confirmation": false, "seeded_evidence_consulted": true, "clean_first_claimed": false},
+  "approval_boundary": {"authoritative_approval_created": false, "active_policy_selected": false, "recommendation_is_approval": false}
+}

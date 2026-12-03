@@ -1,0 +1,62 @@
+{
+  "schema_version": "checkout-semantic-assessment-v1",
+  "status": "model-generated-assessment-complete-pending-independent-review",
+  "case_id": "co-sem-027",
+  "application": "checkout-flow",
+  "taxonomy": "link-text-mismatch",
+  "technical_status": "PASS",
+  "semantic_judgment": "EVIDENCE_SUPPORTS_ASSIGNED_VIOLATION",
+  "evidence_sufficiency": "SUFFICIENT",
+  "confidence": "HIGH",
+  "approval_recommendation": "APPROVABLE_WITH_DOCUMENTED_LIMITATIONS",
+  "repository_binding": {
+    "branch": "feature/checkout-batch4-graph",
+    "commit": "c6f401401303662b6a5427c35cba861da33e88d9",
+    "tree": "2bf8103a381f45a66377620f5a7abc337b715e99",
+    "frozen_checkout_tree": "cd3a2dcc9c15912a3bb6c654f83a1cfa0376f4ad"
+  },
+  "authoritative_definition": {
+    "tracker": {"path": "benchmarks/case-tracker.csv", "sha256": "7279aa0348aefddbb3ab055e2c2fc754fd07440f9fe39cee8ec10bf59ecd4d8d"},
+    "taxonomy": {"path": "benchmarks/registry/families/link-text-mismatch.json", "sha256": "389af5dd00f1840372560532729d5304fc96e542035321083e26f780ccb6d475"},
+    "mutation_seed": {"path": "benchmarks/local-spas/checkout-flow/src/benchmark/seeds.js", "sha256": "f90f5de1b1fa293d7f8d5bd9964e09f6330bbb125efec1d68825c51a050e65a7"},
+    "profile": {"path": "benchmarks/local-spas/checkout-flow/src/benchmark/profiles.js", "sha256": "843633c9d396e1d8a47925110a1234300732254fdff35368ea5aa2395c70313f"}
+  },
+  "scenario": {"source_state": "state_0000", "route": "/products", "canonical_state": "CO-S001", "action": "Activate support-returns"},
+  "target": {"element": "[data-testid=\"support-returns\"]", "candidate_id": "cand_25d9625c1eed", "semantic_element_id": "e_bd63f685", "selection_reason": "visible_link_with_text_destination_and_context"},
+  "clean_behavior": {"link_text": "Returns and refunds", "accessible_name": "Returns and refunds", "destination_route": "/returns-and-refunds.html", "destination_title_and_h1": "Returns and refunds"},
+  "seeded_behavior": {"link_text": "Shipping information", "accessible_name": "Shipping information", "destination_route": "/returns-and-refunds.html", "destination_title_and_h1": "Returns and refunds", "destination_content": "Return eligible checkout items within 30 days for a refund to the original payment method."},
+  "evidence": {
+    "contract": {"path": "extension/artifact_validation/contracts/checkout-scaled-batch-review-pending/co-sem-027.json", "sha256": "8de438b6cac5f10ba1653bba735b375d020459a2ac9796d17f1f94de8f34bc0f"},
+    "technical_validation": {"path": "extension/artifact_validation/review-evidence/checkout-batch4-five-graph-provisional/checkpoint-index.json", "sha256": "606613b37fef74e697728f98ea52ca8d9ac19cb534b657ed60c8130ed9ad271f", "json_pointer": "/cases/co-sem-027/technical_validation", "overall": "PASS"},
+    "clean_run": {"root": "extension/artifact_validation/review-evidence/checkout-batch4-five-graph-provisional/observed-runs-v1/co-sem-027/clean", "tree_sha256": "43a0489af786f7ae239f301ecd7d259039f4c57a77fb35d65352d6eea6d6ef3c", "source_state": "state_0000", "destination_state": "state_0005", "state_artifacts": ["dom.html", "aria_snapshot.json", "accessibility_context.json", "screenshot.png"]},
+    "seeded_run": {"root": "extension/artifact_validation/review-evidence/checkout-batch4-five-graph-provisional/observed-runs-v1/co-sem-027/seeded", "tree_sha256": "a733c3d9d9007910331202931000db950e66dfa2a4d3b2022d7b12972768c50e", "source_state": "state_0000", "destination_state": "state_0005", "state_artifacts": ["dom.html", "aria_snapshot.json", "accessibility_context.json", "screenshot.png"]},
+    "graph": {
+      "required": true,
+      "source": "state_0000 /products CO-S001",
+      "trigger": "support-returns",
+      "clean_destination": "state_0005 /returns-and-refunds.html CO-S008",
+      "seeded_destination": "state_0005 /returns-and-refunds.html CO-S008",
+      "transition_validation": "PASS",
+      "destination_validation": "PASS",
+      "required_check_not_applicable": false,
+      "independent_destination_reference_required": false,
+      "reference_reason": "Both retained runs directly capture the same controlled destination and its Returns title, h1, and refund content."
+    }
+  },
+  "taxonomy_criterion_applied": "A link's text and accessible name should identify its purpose or destination. The seeded name promises Shipping information while activation reaches a page exclusively identified as Returns and refunds.",
+  "semantic_reasoning": [
+    "The changed source text and computed name are both Shipping information, so the mismatch affects visible and accessibility-tree users.",
+    "The observed support-returns activation retains the Returns URL and reaches a saved destination whose title, h1, and body concern refunds.",
+    "The Products support panel already contains the genuine Shipping information link, reinforcing that Shipping information and Returns and refunds are distinct destinations."
+  ],
+  "strongest_alternative_interpretation": "Returns and refunds could be treated as part of broad post-purchase shipping support, making Shipping information an imprecise but related umbrella label.",
+  "alternative_resolution": {"ruled_out": true, "reason": "The captured destination contains no shipping-options or delivery-time content and is explicitly titled Returns and refunds. The adjacent genuine Shipping information link demonstrates the application's own distinct purpose vocabulary."},
+  "limitations": [
+    "Seeded evidence was consulted; no blinded or clean-first semantic-review provenance is claimed.",
+    "Candidate recovery, source isolation, and graph validation are not semantic confirmation.",
+    "Historical absolute package paths remain provenance references and may not be portable.",
+    "No independent human accessibility-expert or LLM-provider confirmation is claimed."
+  ],
+  "assessment_provenance": {"kind": "model-generated-evidence-review", "agent_label": "Codex", "independent_human_confirmation": false, "llm_provider_confirmation": false, "seeded_evidence_consulted": true, "clean_first_claimed": false},
+  "approval_boundary": {"authoritative_approval_created": false, "active_policy_selected": false, "recommendation_is_approval": false}
+}

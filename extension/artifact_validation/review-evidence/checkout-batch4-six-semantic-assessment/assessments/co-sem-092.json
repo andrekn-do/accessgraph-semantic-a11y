@@ -1,0 +1,80 @@
+{
+  "schema_version": "checkout-semantic-assessment-v1",
+  "status": "model-generated-assessment-corrected-pending-independent-delta-review",
+  "correction_history": {
+    "reason": "Independent review found that the original positive judgment did not rule out the reasonable general-topic interpretation of Cart items.",
+    "previous_semantic_judgment": "EVIDENCE_SUPPORTS_ASSIGNED_VIOLATION",
+    "previous_confidence": "HIGH",
+    "previous_approval_recommendation": "APPROVABLE_WITH_DOCUMENTED_LIMITATIONS",
+    "independent_human_review_claimed": false
+  },
+  "case_id": "co-sem-092",
+  "application": "checkout-flow",
+  "taxonomy": "heading-not-descriptive",
+  "technical_status": "PASS",
+  "semantic_judgment": "INSUFFICIENT_EVIDENCE",
+  "evidence_sufficiency": "INSUFFICIENT",
+  "raw_evidence_completeness": "SUFFICIENT",
+  "semantic_evidence_sufficiency": "INSUFFICIENT",
+  "confidence": "LOW",
+  "confidence_scope": "Confidence that the retained evidence establishes the assigned semantic violation; this does not express doubt about the observed heading or empty-cart state.",
+  "approval_recommendation": "NEEDS_ADDITIONAL_EVIDENCE",
+  "repository_binding": {
+    "branch": "feature/checkout-batch4-graph",
+    "commit": "c6f401401303662b6a5427c35cba861da33e88d9",
+    "tree": "2bf8103a381f45a66377620f5a7abc337b715e99",
+    "frozen_checkout_tree": "cd3a2dcc9c15912a3bb6c654f83a1cfa0376f4ad"
+  },
+  "authoritative_definition": {
+    "tracker": {"path": "benchmarks/case-tracker.csv", "sha256": "7279aa0348aefddbb3ab055e2c2fc754fd07440f9fe39cee8ec10bf59ecd4d8d"},
+    "taxonomy": {"path": "benchmarks/registry/families/heading-not-descriptive.json", "sha256": "190df47565842b61d95837fa0b633db76d62b898168699e39d726f71a6c6e39e"},
+    "mutation_seed": {"path": "benchmarks/local-spas/checkout-flow/src/benchmark/seeds.js", "sha256": "f90f5de1b1fa293d7f8d5bd9964e09f6330bbb125efec1d68825c51a050e65a7"},
+    "profile": {"path": "benchmarks/local-spas/checkout-flow/src/benchmark/profiles.js", "sha256": "843633c9d396e1d8a47925110a1234300732254fdff35368ea5aa2395c70313f"}
+  },
+  "scenario": {"source_state": "state_0002", "route": "/cart", "canonical_state": "CO-S017", "context": "Empty Cart after removing the sole Desk lamp item"},
+  "target": {"element": "h2#empty-cart-heading", "candidate_id": "cand_1d84f47849cf", "semantic_element_id": "e_c61bed2b", "selection_reason": "heading_with_section_context_evidence"},
+  "clean_behavior": {"heading": "Your cart is empty", "region_accessible_name": "Your cart is empty", "associated_content": "Add a product before continuing checkout.", "action": "Browse products"},
+  "seeded_behavior": {"heading": "Cart items", "region_accessible_name": "Cart items", "associated_content": "Add a product before continuing checkout.", "action": "Browse products", "cart_contents": "No product remains"},
+  "evidence": {
+    "contract": {"path": "extension/artifact_validation/contracts/checkout-scaled-batch-review-pending/co-sem-092.json", "sha256": "ddfd86f07bb5669d1e24683b3546f917f9cd851660283ce29f20e17cb6b8263d"},
+    "technical_validation": {"path": "extension/artifact_validation/review-evidence/checkout-batch4-group4-provisional/checkpoint-index.json", "sha256": "3f8764fb6703d5c027c8d181e9701aa276625ca7a567f095dff76e9147b03e10", "json_pointer": "/cases/co-sem-092/offline_validation", "overall": "PASS"},
+    "clean_run": {
+      "root": "extension/artifact_validation/review-evidence/checkout-batch4-group4-provisional/observed-runs-v1/co-sem-092/clean",
+      "tree_sha256": "2cef851eca6fdab24ae0bdb3993ccddb40c453671e6dabc156ff24cf595adb5b",
+      "state": "state_0002",
+      "artifacts": ["dom.html", "aria_snapshot.json", "accessibility_context.json", "screenshot.png"]
+    },
+    "seeded_run": {
+      "root": "extension/artifact_validation/review-evidence/checkout-batch4-group4-provisional/observed-runs-v1/co-sem-092/seeded",
+      "tree_sha256": "27717dd2d635222d6053ce1a95dad0521a05f1a5de77604a6a795307428c8de3",
+      "state": "state_0002",
+      "artifacts": ["dom.html", "aria_snapshot.json", "accessibility_context.json", "screenshot.png"]
+    },
+    "graph": {"required": false, "transition_validation": "NOT_APPLICABLE", "reason": "The claim concerns the saved empty-cart state's heading and associated section content."}
+  },
+  "taxonomy_criterion_applied": "A heading should describe the topic or purpose of the content it labels. The evidence establishes an empty-cart state, but the criterion permits a heading to identify a section's general topic without asserting that instances are currently present.",
+  "semantic_reasoning": [
+    "The h2 labels the empty-state region for both visible and accessibility-tree users, and the retained DOM, AX, and screenshot evidence completely establishes that the cart contains no products.",
+    "Your cart is empty communicates the immediately relevant state more clearly than Cart items, so the seeded heading is less specific and less informative in context.",
+    "However, Cart items can reasonably name the section's general topic while the unchanged explanation communicates its current empty status. The retained evidence does not resolve that normative interpretation strongly enough to establish a heading-not-descriptive violation."
+  ],
+  "strongest_alternative_interpretation": "Cart items could be read as a generic name for the cart-content area even when the area displays an empty-state message.",
+  "alternative_resolution": {"ruled_out": false, "reason": "A heading can describe a section's topic or purpose without asserting that items currently exist. The empty-state explanation and Browse products action remain about cart items, so the generic-purpose interpretation is reasonable and is not eliminated by the retained state evidence."},
+  "limitations": [
+    "Raw evidence is complete for the displayed heading and empty-cart context; the insufficiency is semantic and normative rather than an artifact-availability gap.",
+    "Seeded evidence was consulted; no blinded or clean-first semantic-review provenance is claimed.",
+    "Candidate recovery and technical isolation are not semantic confirmation.",
+    "The original clean acquisition exited 2; the later reviewed clean workflow and corrected offline validation supply the evidence assessed here.",
+    "No independent human accessibility-expert or LLM-provider confirmation is claimed."
+  ],
+  "required_follow_up": {
+    "status": "ADDITIONAL_INDEPENDENT_SEMANTIC_REVIEW_REQUIRED",
+    "potential_resolutions": [
+      "Independent accessibility-expert adjudication using the complete region context and the taxonomy's heading-descriptiveness criterion.",
+      "A separately authorized benchmark-design review if the seeded heading is too ambiguous for a controlled positive case."
+    ],
+    "not_required_by_this_finding": "Additional screenshots or recapture of the same state are not expected to resolve the normative ambiguity."
+  },
+  "assessment_provenance": {"kind": "model-generated-evidence-review", "agent_label": "Codex", "independent_human_confirmation": false, "llm_provider_confirmation": false, "seeded_evidence_consulted": true, "clean_first_claimed": false},
+  "approval_boundary": {"authoritative_approval_created": false, "active_policy_selected": false, "recommendation_is_approval": false}
+}

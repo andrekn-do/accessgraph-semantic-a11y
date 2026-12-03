@@ -1,0 +1,47 @@
+{
+  "schema_version": "checkout-semantic-assessment-v1",
+  "status": "model-generated-assessment-complete-pending-independent-review",
+  "case_id": "co-sem-104",
+  "application": "checkout-flow",
+  "taxonomy": "button-label-mismatch",
+  "technical_status": "PASS",
+  "semantic_judgment": "EVIDENCE_SUPPORTS_ASSIGNED_VIOLATION",
+  "evidence_sufficiency": "SUFFICIENT",
+  "confidence": "HIGH",
+  "approval_recommendation": "APPROVABLE_WITH_DOCUMENTED_LIMITATIONS",
+  "repository_binding": {"branch": "feature/checkout-batch4-graph", "commit": "c6f401401303662b6a5427c35cba861da33e88d9", "tree": "2bf8103a381f45a66377620f5a7abc337b715e99", "frozen_checkout_tree": "cd3a2dcc9c15912a3bb6c654f83a1cfa0376f4ad"},
+  "authoritative_definition": {
+    "tracker": {"path": "benchmarks/case-tracker.csv", "sha256": "7279aa0348aefddbb3ab055e2c2fc754fd07440f9fe39cee8ec10bf59ecd4d8d"},
+    "taxonomy": {"path": "benchmarks/registry/families/button-label-mismatch.json", "sha256": "1a1e9451b4ec833642f8f3680046b4c7c5385fad0a18c0dcfec330c7ff6e3808"},
+    "mutation_seed": {"path": "benchmarks/local-spas/checkout-flow/src/benchmark/seeds.js", "sha256": "f90f5de1b1fa293d7f8d5bd9964e09f6330bbb125efec1d68825c51a050e65a7"},
+    "profile": {"path": "benchmarks/local-spas/checkout-flow/src/benchmark/profiles.js", "sha256": "843633c9d396e1d8a47925110a1234300732254fdff35368ea5aa2395c70313f"}
+  },
+  "scenario": {"source_state": "state_0001", "route": "/cart", "canonical_state": "CO-S002", "source_quantities": {"desk_lamp": 1, "notebook_set": 1}, "action": "Activate cart-increment-prod-desk-lamp"},
+  "target": {"element": "[data-testid=\"cart-increment-prod-desk-lamp\"]", "candidate_id": "cand_6424c2229c4d", "semantic_element_id": "e_12d0953f", "visible_text": "+", "accessible_name": "Increase Desk lamp quantity", "row_context": "Desk lamp"},
+  "clean_behavior": {"destination_state": "state_0002", "quantities": {"desk_lamp": 2, "notebook_set": 1}, "order_total": "$87.00", "status_text": "Desk lamp quantity updated to 2."},
+  "seeded_behavior": {"destination_state": "state_0002", "quantities": {"desk_lamp": 1, "notebook_set": 2}, "order_total": "$73.00", "status_text": "Notebook set quantity updated to 2."},
+  "evidence": {
+    "contract": {"path": "extension/artifact_validation/contracts/checkout-scaled-batch-review-pending/co-sem-104.json", "sha256": "cf50345b05b8e92cc53f3b6d87eed98a5d0f09e8fa19e4adb2962d2a297a9c7e"},
+    "technical_validation": {"path": "extension/artifact_validation/review-evidence/checkout-batch4-four-graph-reference-binding/production-validation/reports/co-sem-104.json", "sha256": "8a6130e2ba30ddf0dff5737910ed6eb3f5f9a5b28a7b211eade09a1b059b4753", "overall": "PASS"},
+    "clean_run": {"root": "extension/artifact_validation/review-evidence/checkout-batch4-five-graph-provisional/observed-runs-v1/co-sem-104/clean", "tree_sha256": "4905fe7c00cdba60dd993ce4651e3be2533e972fbc198568d7fe60bab9e470e3", "source_state": "state_0001", "destination_state": "state_0002", "state_artifacts": ["dom.html", "aria_snapshot.json", "accessibility_context.json", "screenshot.png"]},
+    "seeded_run": {"root": "extension/artifact_validation/review-evidence/checkout-batch4-five-graph-provisional/observed-runs-v1/co-sem-104/seeded", "tree_sha256": "8845be8e884b32e5e6b20fc36daa77f2d139d50e468033913637b6947a52bea9", "source_state": "state_0001", "destination_state": "state_0002", "state_artifacts": ["dom.html", "aria_snapshot.json", "accessibility_context.json", "screenshot.png"]},
+    "graph": {"required": true, "source": "state_0001 /cart CO-S002", "trigger": "cart-increment-prod-desk-lamp", "clean_destination": "state_0002 /cart CO-S019", "seeded_destination": "state_0002 /cart CO-S019", "transition_validation": "PASS", "destination_validation": "PASS", "required_check_not_applicable": false},
+    "independent_references": {"report_index": {"path": "extension/artifact_validation/review-evidence/checkout-batch4-four-graph-reference-binding/checkpoint-index.json", "sha256": "35970c39993ed13513db7c2191ed7724dba6070648f735357894ef834f60ff31"}, "clean_reference": "checkout-co-sem-104-clean-desk-increment", "seeded_reference": "checkout-co-sem-104-seeded-notebook-increment", "reference_validation": "PASS"}
+  },
+  "taxonomy_criterion_applied": "A button's accessible name and row context identify the object its action affects. Increase Desk lamp quantity is incorrect when the observed activation changes Notebook set and leaves Desk lamp unchanged.",
+  "semantic_reasoning": [
+    "The activated control is the Desk lamp row's increment button and explicitly names Desk lamp as its action target.",
+    "Both source runs start at quantity 1 for both products, ruling out a different starting cart as the explanation.",
+    "The seeded quantities, line totals, order total, and status text consistently show a Notebook set increment, while the clean run consistently shows the promised Desk lamp increment."
+  ],
+  "strongest_alternative_interpretation": "The button action could be correct while the destination quantities or total are independently miscalculated or rendered against the wrong rows.",
+  "alternative_resolution": {"ruled_out": true, "reason": "The seeded result is internally coherent with a Notebook set increment: Notebook changes from 1 to 2, Desk lamp remains 1, the total rises by the Notebook price, and the live status names Notebook set. This is a wrong action target, not an isolated arithmetic defect."},
+  "limitations": [
+    "Seeded evidence was consulted; no blinded or clean-first semantic-review provenance is claimed.",
+    "An earlier reference-acquisition CLI invocation exited 2; retained references later passed production validation.",
+    "Observed Desk lamp activation and independent Notebook set reference activation are distinct actions and remain separately identified.",
+    "No independent human accessibility-expert or LLM-provider confirmation is claimed."
+  ],
+  "assessment_provenance": {"kind": "model-generated-evidence-review", "agent_label": "Codex", "independent_human_confirmation": false, "llm_provider_confirmation": false, "seeded_evidence_consulted": true, "clean_first_claimed": false},
+  "approval_boundary": {"authoritative_approval_created": false, "active_policy_selected": false, "recommendation_is_approval": false}
+}
