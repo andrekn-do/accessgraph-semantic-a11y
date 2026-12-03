@@ -1,0 +1,657 @@
+{
+    "schema":  "accessgraph-graph-reference-recipes-v1",
+    "recipes":  [
+                    {
+                        "reference_id":  "checkout-co-sem-102-clean-shipping",
+                        "case_id":  "co-sem-102",
+                        "application":  "checkout-flow",
+                        "clean_profile":  "checkout-clean-v1",
+                        "contract":  "contracts/checkout-scaled-batch-review-pending/co-sem-102.json",
+                        "contract_invariant":  "clean",
+                        "requires_contract_declaration":  false,
+                        "source_invariant":  {
+                                                 "dom_facts":  [
+                                                                   {
+                                                                       "path":  "testid:route-products\u003ediv[0]\u003eh1[0]\u003e#text[0]",
+                                                                       "field":  "text",
+                                                                       "value":  "Products"
+                                                                   }
+                                                               ],
+                                                 "ax_fragments":  [
+                                                                      "  - heading \"Products\" [level=1]"
+                                                                  ]
+                                             },
+                        "reference_invariant":  {
+                                                    "state":  "state_0001",
+                                                    "dom_facts":  [
+                                                                      {
+                                                                          "path":  "document\u003ehtml[0]\u003ebody[0]\u003emain[0]\u003eh1[0]\u003e#text[0]",
+                                                                          "field":  "text",
+                                                                          "value":  "Shipping information"
+                                                                      }
+                                                                  ],
+                                                    "ax_fragments":  [
+                                                                         "  - heading \"Shipping information\" [level=1]"
+                                                                     ]
+                                                },
+                        "contract_binding":  {
+                                                 "dom_fact_paths":  [
+                                                                        "document\u003ehtml[0]\u003ebody[0]\u003emain[0]\u003eh1[0]\u003e#text[0]"
+                                                                    ],
+                                                 "ax_fragments":  [
+                                                                      "  - heading \"Shipping information\" [level=1]"
+                                                                  ]
+                                             },
+                        "output_subdir":  "checkout-co-sem-102-clean-shipping",
+                        "source":  {
+                                       "runner_state":  "products",
+                                       "focused_state":  "products-source",
+                                       "route":  "/products",
+                                       "canonical_state":  "CO-S001",
+                                       "h1":  "Products"
+                                   },
+                        "trigger":  {
+                                        "text":  "Shipping information",
+                                        "data_testid":  "support-shipping",
+                                        "action_text":  "Open Shipping information",
+                                        "href":  "http://127.0.0.1:8771/shipping-information.html"
+                                    },
+                        "destination":  {
+                                            "focused_state":  "shipping-destination",
+                                            "route":  "/shipping-information.html",
+                                            "canonical_state":  "CO-S008",
+                                            "h1":  "Shipping information",
+                                            "url":  "http://127.0.0.1:8771/shipping-information.html",
+                                            "waits":  [
+                                                          {
+                                                              "type":  "url_contains",
+                                                              "value":  "/shipping-information.html"
+                                                          }
+                                                      ],
+                                            "dom_assertions":  [
+                                                                   {
+                                                                       "selector":  "title",
+                                                                       "count":  1,
+                                                                       "text":  "Shipping information"
+                                                                   },
+                                                                   {
+                                                                       "selector":  "main h1",
+                                                                       "count":  1,
+                                                                       "text":  "Shipping information"
+                                                                   },
+                                                                   {
+                                                                       "selector":  "main p",
+                                                                       "count":  1,
+                                                                       "text":  "Review available shipping options and estimated delivery times before completing checkout."
+                                                                   }
+                                                               ]
+                                        }
+                    },
+                    {
+                        "reference_id":  "checkout-co-sem-102-seeded-returns",
+                        "case_id":  "co-sem-102",
+                        "application":  "checkout-flow",
+                        "clean_profile":  "checkout-clean-v1",
+                        "contract":  "contracts/checkout-scaled-batch-review-pending/co-sem-102.json",
+                        "contract_invariant":  "seeded",
+                        "requires_contract_declaration":  false,
+                        "source_invariant":  {
+                                                 "dom_facts":  [
+                                                                   {
+                                                                       "path":  "testid:route-products\u003ediv[0]\u003eh1[0]\u003e#text[0]",
+                                                                       "field":  "text",
+                                                                       "value":  "Products"
+                                                                   }
+                                                               ],
+                                                 "ax_fragments":  [
+                                                                      "  - heading \"Products\" [level=1]"
+                                                                  ]
+                                             },
+                        "reference_invariant":  {
+                                                    "state":  "state_0005",
+                                                    "dom_facts":  [
+                                                                      {
+                                                                          "path":  "document\u003ehtml[0]\u003ebody[0]\u003emain[0]\u003eh1[0]\u003e#text[0]",
+                                                                          "field":  "text",
+                                                                          "value":  "Returns and refunds"
+                                                                      }
+                                                                  ],
+                                                    "ax_fragments":  [
+                                                                         "  - heading \"Returns and refunds\" [level=1]"
+                                                                     ]
+                                                },
+                        "contract_binding":  {
+                                                 "dom_fact_paths":  [
+                                                                        "document\u003ehtml[0]\u003ebody[0]\u003emain[0]\u003eh1[0]\u003e#text[0]"
+                                                                    ],
+                                                 "ax_fragments":  [
+                                                                      "  - heading \"Returns and refunds\" [level=1]"
+                                                                  ]
+                                             },
+                        "output_subdir":  "checkout-co-sem-102-seeded-returns",
+                        "source":  {
+                                       "runner_state":  "products",
+                                       "focused_state":  "products-source",
+                                       "route":  "/products",
+                                       "canonical_state":  "CO-S001",
+                                       "h1":  "Products"
+                                   },
+                        "trigger":  {
+                                        "text":  "Returns and refunds",
+                                        "data_testid":  "support-returns",
+                                        "action_text":  "Open Returns and refunds",
+                                        "href":  "http://127.0.0.1:8771/returns-and-refunds.html"
+                                    },
+                        "destination":  {
+                                            "focused_state":  "returns-destination",
+                                            "route":  "/returns-and-refunds.html",
+                                            "canonical_state":  "CO-S008",
+                                            "h1":  "Returns and refunds",
+                                            "url":  "http://127.0.0.1:8771/returns-and-refunds.html",
+                                            "waits":  [
+                                                          {
+                                                              "type":  "url_contains",
+                                                              "value":  "/returns-and-refunds.html"
+                                                          }
+                                                      ],
+                                            "dom_assertions":  [
+                                                                   {
+                                                                       "selector":  "title",
+                                                                       "count":  1,
+                                                                       "text":  "Returns and refunds"
+                                                                   },
+                                                                   {
+                                                                       "selector":  "main h1",
+                                                                       "count":  1,
+                                                                       "text":  "Returns and refunds"
+                                                                   },
+                                                                   {
+                                                                       "selector":  "main p",
+                                                                       "count":  1,
+                                                                       "text":  "Return eligible checkout items within 30 days for a refund to the original payment method."
+                                                                   }
+                                                               ]
+                                        }
+                    },
+                    {
+                        "reference_id":  "checkout-co-sem-089-clean-delivery-estimate",
+                        "case_id":  "co-sem-089",
+                        "application":  "checkout-flow",
+                        "clean_profile":  "checkout-clean-v1",
+                        "contract":  "contracts/checkout-scaled-batch-review-pending/co-sem-089.json",
+                        "contract_invariant":  "clean",
+                        "requires_contract_declaration":  false,
+                        "source_invariant":  {
+                                                 "dom_facts":  [
+                                                                   {
+                                                                       "path":  "testid:route-cart\u003ediv[0]\u003eh1[0]\u003e#text[0]",
+                                                                       "field":  "text",
+                                                                       "value":  "Cart"
+                                                                   }
+                                                               ],
+                                                 "ax_fragments":  [
+                                                                      "  - heading \"Cart\" [level=1]"
+                                                                  ]
+                                             },
+                        "reference_invariant":  {
+                                                    "state":  "state_0002",
+                                                    "dom_facts":  [
+                                                                      {
+                                                                          "path":  "testid:delivery-estimate-panel\u003ep[0]\u003e#text[0]",
+                                                                          "field":  "text",
+                                                                          "value":  "Standard delivery usually arrives in 3-5 business days after dispatch."
+                                                                      }
+                                                                  ],
+                                                    "ax_fragments":  [
+                                                                         "    - paragraph: Standard delivery usually arrives in 3-5 business days after dispatch."
+                                                                     ]
+                                                },
+                        "contract_binding":  {
+                                                 "dom_fact_paths":  [
+                                                                        "testid:delivery-estimate-panel\u003ep[0]\u003e#text[0]"
+                                                                    ],
+                                                 "ax_fragments":  [
+                                                                      "    - paragraph: Standard delivery usually arrives in 3-5 business days after dispatch."
+                                                                  ]
+                                             },
+                        "output_subdir":  "checkout-co-sem-089-clean-delivery-estimate",
+                        "source":  {
+                                       "runner_state":  "cart",
+                                       "focused_state":  "cart-source",
+                                       "route":  "/cart",
+                                       "canonical_state":  "CO-S002",
+                                       "h1":  "Cart"
+                                   },
+                        "trigger":  {
+                                        "text":  "Delivery estimate",
+                                        "data_testid":  "delivery-estimate-trigger",
+                                        "action_text":  "Expand Delivery estimate"
+                                    },
+                        "destination":  {
+                                            "focused_state":  "delivery-estimate-destination",
+                                            "route":  "/cart",
+                                            "canonical_state":  "CO-S013",
+                                            "h1":  "Cart",
+                                            "url":  "http://127.0.0.1:50475/cart",
+                                            "waits":  [
+                                                          {
+                                                              "type":  "selector_state",
+                                                              "selector":  "[data-testid=\"delivery-estimate-panel\"]",
+                                                              "state":  "visible"
+                                                          }
+                                                      ],
+                                            "dom_assertions":  [
+                                                                   {
+                                                                       "selector":  "[data-testid=\"delivery-estimate-panel\"] p",
+                                                                       "count":  1,
+                                                                       "text":  "Standard delivery usually arrives in 3-5 business days after dispatch."
+                                                                   }
+                                                               ]
+                                        }
+                    },
+                    {
+                        "reference_id":  "checkout-co-sem-089-seeded-shipping-dialog",
+                        "case_id":  "co-sem-089",
+                        "application":  "checkout-flow",
+                        "clean_profile":  "checkout-clean-v1",
+                        "contract":  "contracts/checkout-scaled-batch-review-pending/co-sem-089.json",
+                        "contract_invariant":  "seeded",
+                        "requires_contract_declaration":  false,
+                        "source_invariant":  {
+                                                 "dom_facts":  [
+                                                                   {
+                                                                       "path":  "testid:route-cart\u003ediv[0]\u003eh1[0]\u003e#text[0]",
+                                                                       "field":  "text",
+                                                                       "value":  "Cart"
+                                                                   }
+                                                               ],
+                                                 "ax_fragments":  [
+                                                                      "  - heading \"Cart\" [level=1]"
+                                                                  ]
+                                             },
+                        "reference_invariant":  {
+                                                    "state":  "state_0002",
+                                                    "dom_facts":  [
+                                                                      {
+                                                                          "path":  "id:shipping-information-title\u003e#text[0]",
+                                                                          "field":  "text",
+                                                                          "value":  "Shipping information"
+                                                                      }
+                                                                  ],
+                                                    "ax_fragments":  [
+                                                                         "    - heading \"Shipping information\" [level=2]"
+                                                                     ]
+                                                },
+                        "contract_binding":  {
+                                                 "dom_fact_paths":  [
+                                                                        "id:shipping-information-title\u003e#text[0]"
+                                                                    ],
+                                                 "ax_fragments":  [
+                                                                      "    - heading \"Shipping information\" [level=2]"
+                                                                  ]
+                                             },
+                        "output_subdir":  "checkout-co-sem-089-seeded-shipping-dialog",
+                        "source":  {
+                                       "runner_state":  "cart",
+                                       "focused_state":  "cart-source",
+                                       "route":  "/cart",
+                                       "canonical_state":  "CO-S002",
+                                       "h1":  "Cart"
+                                   },
+                        "trigger":  {
+                                        "text":  "Shipping information",
+                                        "data_testid":  "shipping-information-trigger",
+                                        "action_text":  "Open Shipping information dialog"
+                                    },
+                        "destination":  {
+                                            "focused_state":  "shipping-dialog-destination",
+                                            "route":  "/cart",
+                                            "canonical_state":  "CO-S009",
+                                            "h1":  "Cart",
+                                            "url":  "http://127.0.0.1:56129/cart",
+                                            "waits":  [
+                                                          {
+                                                              "type":  "selector_state",
+                                                              "selector":  "[data-testid=\"shipping-information-dialog\"]",
+                                                              "state":  "visible"
+                                                          }
+                                                      ],
+                                            "dom_assertions":  [
+                                                                   {
+                                                                       "selector":  "[data-testid=\"shipping-information-dialog\"]",
+                                                                       "count":  1
+                                                                   },
+                                                                   {
+                                                                       "selector":  "#shipping-information-title",
+                                                                       "count":  1,
+                                                                       "text":  "Shipping information"
+                                                                   },
+                                                                   {
+                                                                       "selector":  "[data-testid=\"shipping-information-body\"]",
+                                                                       "count":  1,
+                                                                       "text":  "Standard shipping is calculated during checkout. Delivery details are confirmed after you enter the shipping address."
+                                                                   }
+                                                               ]
+                                        }
+                    },
+                    {
+                        "reference_id":  "checkout-co-sem-104-clean-desk-increment",
+                        "case_id":  "co-sem-104",
+                        "application":  "checkout-flow",
+                        "clean_profile":  "checkout-clean-v1",
+                        "contract":  "contracts/checkout-scaled-batch-review-pending/co-sem-104.json",
+                        "contract_invariant":  "clean",
+                        "requires_contract_declaration":  false,
+                        "source_invariant":  {
+                                                 "dom_facts":  [
+                                                                   {
+                                                                       "path":  "testid:route-cart\u003ediv[0]\u003eh1[0]\u003e#text[0]",
+                                                                       "field":  "text",
+                                                                       "value":  "Cart"
+                                                                   }
+                                                               ],
+                                                 "ax_fragments":  [
+                                                                      "  - heading \"Cart\" [level=1]"
+                                                                  ]
+                                             },
+                        "reference_invariant":  {
+                                                    "state":  "state_0002",
+                                                    "dom_facts":  [
+                                                                      {
+                                                                          "path":  "testid:cart-quantity-prod-desk-lamp\u003e#text[0]",
+                                                                          "field":  "text",
+                                                                          "value":  "2"
+                                                                      },
+                                                                      {
+                                                                          "path":  "testid:cart-quantity-prod-notebook-set\u003e#text[0]",
+                                                                          "field":  "text",
+                                                                          "value":  "1"
+                                                                      }
+                                                                  ],
+                                                    "ax_fragments":  [
+                                                                         "          - status \"Desk lamp quantity\": \"2\"",
+                                                                         "          - status \"Notebook set quantity\": \"1\""
+                                                                     ]
+                                                },
+                        "contract_binding":  {
+                                                 "dom_fact_paths":  [
+                                                                        "testid:cart-quantity-prod-desk-lamp\u003e#text[0]",
+                                                                        "testid:cart-quantity-prod-notebook-set\u003e#text[0]"
+                                                                    ],
+                                                 "ax_fragments":  [
+                                                                      "          - status \"Desk lamp quantity\": \"2\"",
+                                                                      "          - status \"Notebook set quantity\": \"1\""
+                                                                  ]
+                                             },
+                        "output_subdir":  "checkout-co-sem-104-clean-desk-increment",
+                        "source":  {
+                                       "runner_state":  "cart-two-items",
+                                       "focused_state":  "cart-two-items-source",
+                                       "route":  "/cart",
+                                       "canonical_state":  "CO-S002",
+                                       "h1":  "Cart"
+                                   },
+                        "trigger":  {
+                                        "text":  "+",
+                                        "data_testid":  "cart-increment-prod-desk-lamp",
+                                        "action_text":  "Increase Desk lamp quantity"
+                                    },
+                        "destination":  {
+                                            "focused_state":  "desk-increment-destination",
+                                            "route":  "/cart",
+                                            "canonical_state":  "CO-S019",
+                                            "h1":  "Cart",
+                                            "url":  "http://127.0.0.1:58444/cart",
+                                            "dom_assertions":  [
+                                                                   {
+                                                                       "selector":  "[data-testid=\"cart-quantity-prod-desk-lamp\"]",
+                                                                       "count":  1,
+                                                                       "text":  "2"
+                                                                   },
+                                                                   {
+                                                                       "selector":  "[data-testid=\"cart-quantity-prod-notebook-set\"]",
+                                                                       "count":  1,
+                                                                       "text":  "1"
+                                                                   }
+                                                               ]
+                                        }
+                    },
+                    {
+                        "reference_id":  "checkout-co-sem-104-seeded-notebook-increment",
+                        "case_id":  "co-sem-104",
+                        "application":  "checkout-flow",
+                        "clean_profile":  "checkout-clean-v1",
+                        "contract":  "contracts/checkout-scaled-batch-review-pending/co-sem-104.json",
+                        "contract_invariant":  "seeded",
+                        "requires_contract_declaration":  false,
+                        "source_invariant":  {
+                                                 "dom_facts":  [
+                                                                   {
+                                                                       "path":  "testid:route-cart\u003ediv[0]\u003eh1[0]\u003e#text[0]",
+                                                                       "field":  "text",
+                                                                       "value":  "Cart"
+                                                                   }
+                                                               ],
+                                                 "ax_fragments":  [
+                                                                      "  - heading \"Cart\" [level=1]"
+                                                                  ]
+                                             },
+                        "reference_invariant":  {
+                                                    "state":  "state_0002",
+                                                    "dom_facts":  [
+                                                                      {
+                                                                          "path":  "testid:cart-quantity-prod-desk-lamp\u003e#text[0]",
+                                                                          "field":  "text",
+                                                                          "value":  "1"
+                                                                      },
+                                                                      {
+                                                                          "path":  "testid:cart-quantity-prod-notebook-set\u003e#text[0]",
+                                                                          "field":  "text",
+                                                                          "value":  "2"
+                                                                      }
+                                                                  ],
+                                                    "ax_fragments":  [
+                                                                         "          - status \"Desk lamp quantity\": \"1\"",
+                                                                         "          - status \"Notebook set quantity\": \"2\""
+                                                                     ]
+                                                },
+                        "contract_binding":  {
+                                                 "dom_fact_paths":  [
+                                                                        "testid:cart-quantity-prod-desk-lamp\u003e#text[0]",
+                                                                        "testid:cart-quantity-prod-notebook-set\u003e#text[0]"
+                                                                    ],
+                                                 "ax_fragments":  [
+                                                                      "          - status \"Desk lamp quantity\": \"1\"",
+                                                                      "          - status \"Notebook set quantity\": \"2\""
+                                                                  ]
+                                             },
+                        "output_subdir":  "checkout-co-sem-104-seeded-notebook-increment",
+                        "source":  {
+                                       "runner_state":  "cart-two-items",
+                                       "focused_state":  "cart-two-items-source",
+                                       "route":  "/cart",
+                                       "canonical_state":  "CO-S002",
+                                       "h1":  "Cart"
+                                   },
+                        "trigger":  {
+                                        "text":  "+",
+                                        "data_testid":  "cart-increment-prod-notebook-set",
+                                        "action_text":  "Increase Notebook set quantity"
+                                    },
+                        "destination":  {
+                                            "focused_state":  "notebook-increment-destination",
+                                            "route":  "/cart",
+                                            "canonical_state":  "CO-S019",
+                                            "h1":  "Cart",
+                                            "url":  "http://127.0.0.1:60051/cart",
+                                            "dom_assertions":  [
+                                                                   {
+                                                                       "selector":  "[data-testid=\"cart-quantity-prod-desk-lamp\"]",
+                                                                       "count":  1,
+                                                                       "text":  "1"
+                                                                   },
+                                                                   {
+                                                                       "selector":  "[data-testid=\"cart-quantity-prod-notebook-set\"]",
+                                                                       "count":  1,
+                                                                       "text":  "2"
+                                                                   }
+                                                               ]
+                                        }
+                    },
+                    {
+                        "reference_id":  "checkout-co-sem-103-clean-payment",
+                        "case_id":  "co-sem-103",
+                        "application":  "checkout-flow",
+                        "clean_profile":  "checkout-clean-v1",
+                        "contract":  "contracts/checkout-scaled-batch-review-pending/co-sem-103.json",
+                        "contract_invariant":  "clean",
+                        "requires_contract_declaration":  false,
+                        "source_invariant":  {
+                                                 "dom_facts":  [
+                                                                   {
+                                                                       "path":  "testid:route-address\u003ediv[0]\u003eh1[0]\u003e#text[0]",
+                                                                       "field":  "text",
+                                                                       "value":  "Shipping address"
+                                                                   }
+                                                               ],
+                                                 "ax_fragments":  [
+                                                                      "  - heading \"Shipping address\" [level=1]"
+                                                                  ]
+                                             },
+                        "reference_invariant":  {
+                                                    "state":  "state_0003",
+                                                    "dom_facts":  [
+                                                                      {
+                                                                          "path":  "testid:route-payment\u003ediv[0]\u003eh1[0]\u003e#text[0]",
+                                                                          "field":  "text",
+                                                                          "value":  "Payment"
+                                                                      }
+                                                                  ],
+                                                    "ax_fragments":  [
+                                                                         "  - heading \"Payment\" [level=1]"
+                                                                     ]
+                                                },
+                        "contract_binding":  {
+                                                 "dom_fact_paths":  [
+                                                                        "testid:route-payment\u003ediv[0]\u003eh1[0]\u003e#text[0]"
+                                                                    ],
+                                                 "ax_fragments":  [
+                                                                      "  - heading \"Payment\" [level=1]"
+                                                                  ]
+                                             },
+                        "output_subdir":  "checkout-co-sem-103-clean-payment",
+                        "source":  {
+                                       "runner_state":  "address-valid",
+                                       "focused_state":  "address-valid-source",
+                                       "route":  "/checkout/address",
+                                       "canonical_state":  "CO-S003",
+                                       "h1":  "Shipping address"
+                                   },
+                        "trigger":  {
+                                        "text":  "Continue to payment",
+                                        "data_testid":  "continue-to-payment",
+                                        "action_text":  "Continue to payment"
+                                    },
+                        "destination":  {
+                                            "focused_state":  "payment-destination",
+                                            "route":  "/checkout/payment",
+                                            "canonical_state":  "CO-S004",
+                                            "h1":  "Payment",
+                                            "url":  "http://127.0.0.1:51492/checkout/payment",
+                                            "waits":  [
+                                                          {
+                                                              "type":  "url_contains",
+                                                              "value":  "/checkout/payment"
+                                                          }
+                                                      ],
+                                            "dom_assertions":  [
+                                                                   {
+                                                                       "selector":  "main[data-testid=\"route-payment\"] h1",
+                                                                       "count":  1,
+                                                                       "text":  "Payment"
+                                                                   }
+                                                               ]
+                                        }
+                    },
+                    {
+                        "reference_id":  "checkout-co-sem-103-seeded-cart",
+                        "case_id":  "co-sem-103",
+                        "application":  "checkout-flow",
+                        "clean_profile":  "checkout-clean-v1",
+                        "contract":  "contracts/checkout-scaled-batch-review-pending/co-sem-103.json",
+                        "contract_invariant":  "seeded",
+                        "requires_contract_declaration":  false,
+                        "source_invariant":  {
+                                                 "dom_facts":  [
+                                                                   {
+                                                                       "path":  "testid:route-products\u003ediv[0]\u003eh1[0]\u003e#text[0]",
+                                                                       "field":  "text",
+                                                                       "value":  "Products"
+                                                                   }
+                                                               ],
+                                                 "ax_fragments":  [
+                                                                      "  - heading \"Products\" [level=1]"
+                                                                  ]
+                                             },
+                        "reference_invariant":  {
+                                                    "state":  "state_0003",
+                                                    "dom_facts":  [
+                                                                      {
+                                                                          "path":  "testid:route-cart\u003ediv[0]\u003eh1[0]\u003e#text[0]",
+                                                                          "field":  "text",
+                                                                          "value":  "Cart"
+                                                                      }
+                                                                  ],
+                                                    "ax_fragments":  [
+                                                                         "  - heading \"Cart\" [level=1]"
+                                                                     ]
+                                                },
+                        "contract_binding":  {
+                                                 "dom_fact_paths":  [
+                                                                        "testid:route-cart\u003ediv[0]\u003eh1[0]\u003e#text[0]"
+                                                                    ],
+                                                 "ax_fragments":  [
+                                                                      "  - heading \"Cart\" [level=1]"
+                                                                  ]
+                                             },
+                        "output_subdir":  "checkout-co-sem-103-seeded-cart",
+                        "source":  {
+                                       "runner_state":  "products",
+                                       "focused_state":  "products-source",
+                                       "route":  "/products",
+                                       "canonical_state":  "CO-S001",
+                                       "h1":  "Products"
+                                   },
+                        "trigger":  {
+                                        "text":  "Cart",
+                                        "data_testid":  "nav-cart",
+                                        "action_text":  "Open Cart"
+                                    },
+                        "destination":  {
+                                            "focused_state":  "cart-destination",
+                                            "route":  "/cart",
+                                            "canonical_state":  "CO-S018",
+                                            "h1":  "Cart",
+                                            "url":  "http://127.0.0.1:53292/cart",
+                                            "waits":  [
+                                                          {
+                                                              "type":  "url_contains",
+                                                              "value":  "/cart"
+                                                          }
+                                                      ],
+                                            "dom_assertions":  [
+                                                                   {
+                                                                       "selector":  "main[data-testid=\"route-cart\"] h1",
+                                                                       "count":  1,
+                                                                       "text":  "Cart"
+                                                                   },
+                                                                   {
+                                                                       "selector":  "[data-testid=\"cart-quantity-prod-desk-lamp\"]",
+                                                                       "count":  1,
+                                                                       "text":  "1"
+                                                                   }
+                                                               ]
+                                        }
+                    }
+                ]
+}

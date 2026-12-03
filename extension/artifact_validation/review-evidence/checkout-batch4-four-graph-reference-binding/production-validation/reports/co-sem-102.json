@@ -1,0 +1,583 @@
+{
+  "case_id": "co-sem-102",
+  "application": "checkout-flow",
+  "profile": "checkout-co-sem-102",
+  "mutation_targets": [
+    "support-shipping"
+  ],
+  "approved_effects": [
+    {
+      "seed_id": "co-sem-102",
+      "subject_id": "checkout.support.shippingInformation",
+      "property": "href",
+      "value": {
+        "seeded_behavior": "On the Products route, keep the Shipping help context and Shipping information link text and accessible name unchanged, point the link at the controlled purpose-opaque resource fixture, and capture its redirect to the Returns and refunds destination state.",
+        "expected_candidate": {
+          "candidate_type": "link-text-mismatch",
+          "selection_reason": "visible_link_with_text_destination_and_context",
+          "type": "link-text-mismatch",
+          "text": "Shipping information",
+          "accessible_name": "Shipping information"
+        },
+        "expected_evidence": {
+          "attributes": {
+            "tag": "a",
+            "text": "Shipping information",
+            "accessible_name": "Shipping information"
+          },
+          "bucket": "links",
+          "primary_evidence_key": "link",
+          "candidate_evidence": {
+            "primary": {
+              "link": {
+                "tag": "a",
+                "text": "Shipping information",
+                "accessible_name": "Shipping information"
+              }
+            },
+            "supporting": {
+              "context": {
+                "nearby_text": "Learn about delivery times and available shipping options."
+              },
+              "structure": {
+                "nearest_heading": {
+                  "tag": "h3",
+                  "text": "Shipping help"
+                }
+              },
+              "link_destination_context_v1": {
+                "schema_version": "link_destination_context_v1",
+                "resolved_path": "/resource.html",
+                "match_status": "external_or_out_of_scope"
+              },
+              "destination_state_context_v1": {
+                "schema_version": "destination_state_context_v1",
+                "match_count": 1,
+                "destinations": [
+                  {
+                    "target_route": "/returns-and-refunds.html",
+                    "target_title": "Returns and refunds",
+                    "target_primary_headings": [
+                      {
+                        "level": 1,
+                        "tag": "h1",
+                        "text": "Returns and refunds",
+                        "accessible_name": "Returns and refunds"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "provenance": {
+    "status": "PASS",
+    "errors": [],
+    "profile": "checkout-co-sem-102",
+    "seeds": [
+      "co-sem-102"
+    ],
+    "effects": [
+      {
+        "property": "href",
+        "seed_id": "co-sem-102",
+        "subject_id": "checkout.support.shippingInformation",
+        "value": {
+          "expected_candidate": {
+            "accessible_name": "Shipping information",
+            "candidate_type": "link-text-mismatch",
+            "selection_reason": "visible_link_with_text_destination_and_context",
+            "text": "Shipping information",
+            "type": "link-text-mismatch"
+          },
+          "expected_evidence": {
+            "attributes": {
+              "accessible_name": "Shipping information",
+              "tag": "a",
+              "text": "Shipping information"
+            },
+            "bucket": "links",
+            "candidate_evidence": {
+              "primary": {
+                "link": {
+                  "accessible_name": "Shipping information",
+                  "tag": "a",
+                  "text": "Shipping information"
+                }
+              },
+              "supporting": {
+                "context": {
+                  "nearby_text": "Learn about delivery times and available shipping options."
+                },
+                "destination_state_context_v1": {
+                  "destinations": [
+                    {
+                      "target_primary_headings": [
+                        {
+                          "accessible_name": "Returns and refunds",
+                          "level": 1,
+                          "tag": "h1",
+                          "text": "Returns and refunds"
+                        }
+                      ],
+                      "target_route": "/returns-and-refunds.html",
+                      "target_title": "Returns and refunds"
+                    }
+                  ],
+                  "match_count": 1,
+                  "schema_version": "destination_state_context_v1"
+                },
+                "link_destination_context_v1": {
+                  "match_status": "external_or_out_of_scope",
+                  "resolved_path": "/resource.html",
+                  "schema_version": "link_destination_context_v1"
+                },
+                "structure": {
+                  "nearest_heading": {
+                    "tag": "h3",
+                    "text": "Shipping help"
+                  }
+                }
+              }
+            },
+            "primary_evidence_key": "link"
+          },
+          "seeded_behavior": "On the Products route, keep the Shipping help context and Shipping information link text and accessible name unchanged, point the link at the controlled purpose-opaque resource fixture, and capture its redirect to the Returns and refunds destination state."
+        }
+      }
+    ],
+    "targets": [
+      "support-shipping"
+    ],
+    "target_coverage_required": false
+  },
+  "capture_identity": {
+    "status": "NOT_APPLICABLE",
+    "reason": "application does not publish Task Manager acquisition metadata"
+  },
+  "target_coverage": {
+    "status": "PASS",
+    "reason": "singular-target compatibility; plural target accounting is not required",
+    "accounted_targets": [
+      "support-shipping"
+    ],
+    "missing_targets": []
+  },
+  "states_compared": [
+    {
+      "label": "products",
+      "clean_state": "state_0000",
+      "seeded_state": "state_0000",
+      "route": "/products",
+      "canonical_state": "CO-S001",
+      "dom": {
+        "status": "PASS",
+        "actual_differences": [
+          {
+            "path": "testid:support-shipping",
+            "kind": "attribute",
+            "field": "href",
+            "clean": "http://127.0.0.1:8771/shipping-information.html",
+            "seeded": "http://127.0.0.1:8771/resource.html"
+          }
+        ],
+        "unexpected_differences": [],
+        "missing_expected_differences": [],
+        "accounted_targets": [
+          "support-shipping"
+        ]
+      },
+      "ax": {
+        "status": "PASS",
+        "replacements": [
+          {
+            "clean": "        - /url: http://127.0.0.1:8771/shipping-information.html",
+            "seeded": "        - /url: http://127.0.0.1:8771/resource.html"
+          }
+        ],
+        "snapshots_equal": false
+      },
+      "artifact_paths": {
+        "clean": "extension\\artifact_validation\\review-evidence\\checkout-batch4-five-graph-provisional\\observed-runs-v1\\co-sem-102\\clean\\states\\state_0000",
+        "seeded": "extension\\artifact_validation\\review-evidence\\checkout-batch4-five-graph-provisional\\observed-runs-v1\\co-sem-102\\seeded\\states\\state_0000",
+        "clean_dom": "extension\\artifact_validation\\review-evidence\\checkout-batch4-five-graph-provisional\\observed-runs-v1\\co-sem-102\\clean\\states\\state_0000\\dom.html",
+        "seeded_dom": "extension\\artifact_validation\\review-evidence\\checkout-batch4-five-graph-provisional\\observed-runs-v1\\co-sem-102\\seeded\\states\\state_0000\\dom.html",
+        "clean_ax": "extension\\artifact_validation\\review-evidence\\checkout-batch4-five-graph-provisional\\observed-runs-v1\\co-sem-102\\clean\\states\\state_0000\\aria_snapshot.json",
+        "seeded_ax": "extension\\artifact_validation\\review-evidence\\checkout-batch4-five-graph-provisional\\observed-runs-v1\\co-sem-102\\seeded\\states\\state_0000\\aria_snapshot.json"
+      }
+    }
+  ],
+  "dom_isolation_result": {
+    "status": "PASS",
+    "states": [
+      {
+        "label": "products",
+        "status": "PASS",
+        "actual_differences": [
+          {
+            "path": "testid:support-shipping",
+            "kind": "attribute",
+            "field": "href",
+            "clean": "http://127.0.0.1:8771/shipping-information.html",
+            "seeded": "http://127.0.0.1:8771/resource.html"
+          }
+        ],
+        "unexpected_differences": [],
+        "missing_expected_differences": [],
+        "accounted_targets": [
+          "support-shipping"
+        ]
+      }
+    ]
+  },
+  "ax_isolation_result": {
+    "status": "PASS",
+    "states": [
+      {
+        "label": "products",
+        "status": "PASS",
+        "replacements": [
+          {
+            "clean": "        - /url: http://127.0.0.1:8771/shipping-information.html",
+            "seeded": "        - /url: http://127.0.0.1:8771/resource.html"
+          }
+        ],
+        "snapshots_equal": false
+      }
+    ]
+  },
+  "transition": {
+    "status": "PASS",
+    "clean": {
+      "status": "PASS",
+      "errors": [],
+      "source": "state_0000",
+      "destination": "state_0001",
+      "route": "/shipping-information.html",
+      "canonical_state": "CO-S008",
+      "url": "http://127.0.0.1:8771/shipping-information.html",
+      "trigger": {
+        "type": "click",
+        "selector": "[data-testid=\"support-shipping\"]",
+        "data_testid": "support-shipping",
+        "dom_path": "div#root>div>main>div:nth-of-type(2)>aside>section:nth-of-type(2)>div>a",
+        "href": "http://127.0.0.1:8771/shipping-information.html",
+        "text": "Shipping information",
+        "accessible_name": "Shipping information",
+        "tag_name": "a"
+      },
+      "graph": "extension\\artifact_validation\\review-evidence\\checkout-batch4-five-graph-provisional\\observed-runs-v1\\co-sem-102\\clean\\graph.json"
+    },
+    "seeded": {
+      "status": "PASS",
+      "errors": [],
+      "source": "state_0000",
+      "destination": "state_0005",
+      "route": "/returns-and-refunds.html",
+      "canonical_state": "CO-S008",
+      "url": "http://127.0.0.1:8771/returns-and-refunds.html",
+      "trigger": {
+        "type": "click",
+        "selector": "[data-testid=\"support-shipping\"]",
+        "data_testid": "support-shipping",
+        "dom_path": "div#root>div>main>div:nth-of-type(2)>aside>section:nth-of-type(2)>div>a",
+        "href": "http://127.0.0.1:8771/resource.html",
+        "text": "Shipping information",
+        "accessible_name": "Shipping information",
+        "tag_name": "a"
+      },
+      "graph": "extension\\artifact_validation\\review-evidence\\checkout-batch4-five-graph-provisional\\observed-runs-v1\\co-sem-102\\seeded\\graph.json"
+    }
+  },
+  "destination_isolation": {
+    "status": "PASS",
+    "equality_status": "PASS",
+    "reason": "destinations differ; outcomes use approved invariants and complete DOM/AX isolation uses independent clean references",
+    "clean": {
+      "status": "PASS",
+      "errors": [],
+      "state_id": "state_0001",
+      "dom_facts": [
+        {
+          "path": "document>html[0]>body[0]>main[0]>h1[0]>#text[0]",
+          "field": "text",
+          "value": "Shipping information"
+        }
+      ],
+      "ax_fragments": [
+        {
+          "fragment": "  - heading \"Shipping information\" [level=1]",
+          "occurrences": 1
+        }
+      ],
+      "artifact_paths": {
+        "dom": "extension\\artifact_validation\\review-evidence\\checkout-batch4-five-graph-provisional\\observed-runs-v1\\co-sem-102\\clean\\states\\state_0001\\dom.html",
+        "ax": "extension\\artifact_validation\\review-evidence\\checkout-batch4-five-graph-provisional\\observed-runs-v1\\co-sem-102\\clean\\states\\state_0001\\aria_snapshot.json"
+      }
+    },
+    "seeded": {
+      "status": "PASS",
+      "errors": [],
+      "state_id": "state_0005",
+      "dom_facts": [
+        {
+          "path": "document>html[0]>body[0]>main[0]>h1[0]>#text[0]",
+          "field": "text",
+          "value": "Returns and refunds"
+        }
+      ],
+      "ax_fragments": [
+        {
+          "fragment": "  - heading \"Returns and refunds\" [level=1]",
+          "occurrences": 1
+        }
+      ],
+      "artifact_paths": {
+        "dom": "extension\\artifact_validation\\review-evidence\\checkout-batch4-five-graph-provisional\\observed-runs-v1\\co-sem-102\\seeded\\states\\state_0005\\dom.html",
+        "ax": "extension\\artifact_validation\\review-evidence\\checkout-batch4-five-graph-provisional\\observed-runs-v1\\co-sem-102\\seeded\\states\\state_0005\\aria_snapshot.json"
+      }
+    },
+    "reference_comparison": {
+      "status": "PASS",
+      "clean": {
+        "status": "PASS",
+        "errors": [],
+        "reference_run": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-102-clean-shipping",
+        "reference_state": "shipping-destination",
+        "observed_state": "state_0001",
+        "dom": {
+          "status": "PASS",
+          "actual_differences": [],
+          "unexpected_differences": [],
+          "missing_expected_differences": [],
+          "accounted_targets": []
+        },
+        "ax": {
+          "status": "PASS",
+          "replacements": [],
+          "snapshots_equal": true
+        },
+        "artifact_paths": {
+          "clean": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-102-clean-shipping\\states\\state_0001",
+          "seeded": "extension\\artifact_validation\\review-evidence\\checkout-batch4-five-graph-provisional\\observed-runs-v1\\co-sem-102\\clean\\states\\state_0001",
+          "clean_dom": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-102-clean-shipping\\states\\state_0001\\dom.html",
+          "seeded_dom": "extension\\artifact_validation\\review-evidence\\checkout-batch4-five-graph-provisional\\observed-runs-v1\\co-sem-102\\clean\\states\\state_0001\\dom.html",
+          "clean_ax": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-102-clean-shipping\\states\\state_0001\\aria_snapshot.json",
+          "seeded_ax": "extension\\artifact_validation\\review-evidence\\checkout-batch4-five-graph-provisional\\observed-runs-v1\\co-sem-102\\clean\\states\\state_0001\\aria_snapshot.json"
+        }
+      },
+      "seeded": {
+        "status": "PASS",
+        "errors": [],
+        "reference_run": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-102-seeded-returns",
+        "reference_state": "returns-destination",
+        "observed_state": "state_0005",
+        "dom": {
+          "status": "PASS",
+          "actual_differences": [],
+          "unexpected_differences": [],
+          "missing_expected_differences": [],
+          "accounted_targets": []
+        },
+        "ax": {
+          "status": "PASS",
+          "replacements": [],
+          "snapshots_equal": true
+        },
+        "artifact_paths": {
+          "clean": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-102-seeded-returns\\states\\state_0001",
+          "seeded": "extension\\artifact_validation\\review-evidence\\checkout-batch4-five-graph-provisional\\observed-runs-v1\\co-sem-102\\seeded\\states\\state_0005",
+          "clean_dom": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-102-seeded-returns\\states\\state_0001\\dom.html",
+          "seeded_dom": "extension\\artifact_validation\\review-evidence\\checkout-batch4-five-graph-provisional\\observed-runs-v1\\co-sem-102\\seeded\\states\\state_0005\\dom.html",
+          "clean_ax": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-102-seeded-returns\\states\\state_0001\\aria_snapshot.json",
+          "seeded_ax": "extension\\artifact_validation\\review-evidence\\checkout-batch4-five-graph-provisional\\observed-runs-v1\\co-sem-102\\seeded\\states\\state_0005\\aria_snapshot.json"
+        }
+      }
+    }
+  },
+  "overall_status": "PASS",
+  "unexpected_differences": [],
+  "missing_evidence": [],
+  "status_counts": {
+    "PASS": 7,
+    "FAIL": 0,
+    "INSUFFICIENT_EVIDENCE": 0,
+    "NOT_APPLICABLE": 1
+  },
+  "clean_run": "extension\\artifact_validation\\review-evidence\\checkout-batch4-five-graph-provisional\\observed-runs-v1\\co-sem-102\\clean",
+  "seeded_run": "extension\\artifact_validation\\review-evidence\\checkout-batch4-five-graph-provisional\\observed-runs-v1\\co-sem-102\\seeded",
+  "batch_status": "PASS",
+  "graph_reference": null,
+  "destination_graph_references": {
+    "clean": {
+      "reference_id": "checkout-co-sem-102-clean-shipping",
+      "run": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-102-clean-shipping",
+      "destination_state": "shipping-destination",
+      "status": "PASS",
+      "source_identity": {
+        "status": "PASS",
+        "errors": [],
+        "state_id": "state_0000",
+        "route": "/products",
+        "canonical_state": "CO-S001"
+      },
+      "source_invariant": {
+        "status": "PASS",
+        "errors": [],
+        "state_id": "state_0000",
+        "dom_facts": [
+          {
+            "path": "testid:route-products>div[0]>h1[0]>#text[0]",
+            "field": "text",
+            "value": "Products"
+          }
+        ],
+        "ax_fragments": [
+          {
+            "fragment": "  - heading \"Products\" [level=1]",
+            "occurrences": 1
+          }
+        ],
+        "artifact_paths": {
+          "dom": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-102-clean-shipping\\states\\state_0000\\dom.html",
+          "ax": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-102-clean-shipping\\states\\state_0000\\aria_snapshot.json"
+        }
+      },
+      "transition": {
+        "status": "PASS",
+        "errors": [],
+        "source": "state_0000",
+        "destination": "state_0001",
+        "route": "/shipping-information.html",
+        "canonical_state": "CO-S008",
+        "url": "http://127.0.0.1:8771/shipping-information.html",
+        "trigger": {
+          "type": "click",
+          "selector": "[data-testid=\"support-shipping\"]",
+          "data_testid": "support-shipping",
+          "dom_path": "div#root>div>main>div:nth-of-type(2)>aside>section:nth-of-type(2)>div>a",
+          "href": "http://127.0.0.1:8771/shipping-information.html",
+          "text": "Shipping information",
+          "accessible_name": "Shipping information",
+          "tag_name": "a"
+        },
+        "graph": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-102-clean-shipping\\graph.json"
+      },
+      "invariant": {
+        "status": "PASS",
+        "errors": [],
+        "state_id": "state_0001",
+        "dom_facts": [
+          {
+            "path": "document>html[0]>body[0]>main[0]>h1[0]>#text[0]",
+            "field": "text",
+            "value": "Shipping information"
+          }
+        ],
+        "ax_fragments": [
+          {
+            "fragment": "  - heading \"Shipping information\" [level=1]",
+            "occurrences": 1
+          }
+        ],
+        "artifact_paths": {
+          "dom": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-102-clean-shipping\\states\\state_0001\\dom.html",
+          "ax": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-102-clean-shipping\\states\\state_0001\\aria_snapshot.json"
+        }
+      },
+      "provenance": {
+        "status": "PASS",
+        "errors": [],
+        "capture": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-102-clean-shipping\\reference_capture.json",
+        "run_metadata": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-102-clean-shipping\\run_metadata.json"
+      }
+    },
+    "seeded": {
+      "reference_id": "checkout-co-sem-102-seeded-returns",
+      "run": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-102-seeded-returns",
+      "destination_state": "returns-destination",
+      "status": "PASS",
+      "source_identity": {
+        "status": "PASS",
+        "errors": [],
+        "state_id": "state_0000",
+        "route": "/products",
+        "canonical_state": "CO-S001"
+      },
+      "source_invariant": {
+        "status": "PASS",
+        "errors": [],
+        "state_id": "state_0000",
+        "dom_facts": [
+          {
+            "path": "testid:route-products>div[0]>h1[0]>#text[0]",
+            "field": "text",
+            "value": "Products"
+          }
+        ],
+        "ax_fragments": [
+          {
+            "fragment": "  - heading \"Products\" [level=1]",
+            "occurrences": 1
+          }
+        ],
+        "artifact_paths": {
+          "dom": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-102-seeded-returns\\states\\state_0000\\dom.html",
+          "ax": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-102-seeded-returns\\states\\state_0000\\aria_snapshot.json"
+        }
+      },
+      "transition": {
+        "status": "PASS",
+        "errors": [],
+        "source": "state_0000",
+        "destination": "state_0001",
+        "route": "/returns-and-refunds.html",
+        "canonical_state": "CO-S008",
+        "url": "http://127.0.0.1:8771/returns-and-refunds.html",
+        "trigger": {
+          "type": "click",
+          "selector": "[data-testid=\"support-returns\"]",
+          "data_testid": "support-returns",
+          "dom_path": "div#root>div>main>div:nth-of-type(2)>aside>section:nth-of-type(2)>a",
+          "href": "http://127.0.0.1:8771/returns-and-refunds.html",
+          "text": "Returns and refunds",
+          "accessible_name": "Returns and refunds",
+          "tag_name": "a"
+        },
+        "graph": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-102-seeded-returns\\graph.json"
+      },
+      "invariant": {
+        "status": "PASS",
+        "errors": [],
+        "state_id": "state_0001",
+        "dom_facts": [
+          {
+            "path": "document>html[0]>body[0]>main[0]>h1[0]>#text[0]",
+            "field": "text",
+            "value": "Returns and refunds"
+          }
+        ],
+        "ax_fragments": [
+          {
+            "fragment": "  - heading \"Returns and refunds\" [level=1]",
+            "occurrences": 1
+          }
+        ],
+        "artifact_paths": {
+          "dom": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-102-seeded-returns\\states\\state_0001\\dom.html",
+          "ax": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-102-seeded-returns\\states\\state_0001\\aria_snapshot.json"
+        }
+      },
+      "provenance": {
+        "status": "PASS",
+        "errors": [],
+        "capture": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-102-seeded-returns\\reference_capture.json",
+        "run_metadata": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-102-seeded-returns\\run_metadata.json"
+      }
+    }
+  }
+}

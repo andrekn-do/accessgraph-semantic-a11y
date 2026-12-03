@@ -79,10 +79,14 @@ def _write_combined_requirements(
     Path(__file__).resolve().parents[1]
     / "artifact_validation" / "graph-validation-requirements.json")
   current = json.loads(current_path.read_text(encoding="utf-8"))
+  replacement_ids = {item["case_id"] for item in checkout_items}
   if omit_case_id is not None:
     current["cases"] = [
       item for item in current["cases"] if item["case_id"] != omit_case_id
     ]
+  current["cases"] = [
+    item for item in current["cases"] if item["case_id"] not in replacement_ids
+  ]
   current["cases"].extend(checkout_items)
   path = tmp_path / "combined-graph-requirements.json"
   path.write_text(json.dumps(current), encoding="utf-8")
@@ -108,7 +112,7 @@ def test_loader_accepts_checkout_alongside_existing_requirements(
   loaded = load_graph_validation_requirements(
     _write_combined_requirements(tmp_path, _requirement("co-sem-102")))
 
-  assert len(loaded) == 31
+  assert len(loaded) == 34
   assert loaded["co-sem-102"]["application"] == CHECKOUT_GRAPH_APPLICATION
 
 
@@ -212,7 +216,7 @@ def test_loader_rejects_invalid_destination_reference_sides(tmp_path: Path) -> N
 def test_existing_graph_requirements_retain_application_isolation() -> None:
   requirements = load_graph_validation_requirements()
 
-  assert len(requirements) == 30
+  assert len(requirements) == 34
   assert sum(
     item["application"] == "booking-scheduler" for item in requirements.values()) == 2
   assert sum(
@@ -221,7 +225,9 @@ def test_existing_graph_requirements_retain_application_isolation() -> None:
     item["application"] == "finance-portal" for item in requirements.values()) == 13
   assert sum(
     item["application"] == "task-manager" for item in requirements.values()) == 1
-  assert CHECKOUT_GRAPH_APPLICATION not in {
-    item["application"] for item in requirements.values()
+  checkout = {
+    case_id for case_id, item in requirements.items()
+    if item["application"] == CHECKOUT_GRAPH_APPLICATION
   }
+  assert checkout == {"co-sem-089", "co-sem-102", "co-sem-103", "co-sem-104"}
   assert CHECKOUT_TRACKER_APPLICATION == "checkout"

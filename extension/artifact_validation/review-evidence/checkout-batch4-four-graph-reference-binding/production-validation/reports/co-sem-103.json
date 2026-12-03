@@ -1,0 +1,487 @@
+{
+  "case_id": "co-sem-103",
+  "application": "checkout-flow",
+  "profile": "checkout-co-sem-103",
+  "mutation_targets": [
+    "continue-to-payment"
+  ],
+  "approved_effects": [
+    {
+      "seed_id": "co-sem-103",
+      "subject_id": "checkout.address.continueToPayment",
+      "property": "activation_destination",
+      "value": {
+        "seeded_behavior": "On the Shipping address route, keep the Continue to payment submit button and valid address form unchanged, but route a valid submission to the existing Cart page instead of Payment.",
+        "expected_candidate": {
+          "candidate_type": "button-label-mismatch",
+          "selection_reason": "visible_button_with_label_and_context_evidence",
+          "type": "button-label-mismatch",
+          "selector_hint": "[data-testid=\"continue-to-payment\"]",
+          "visible_text": "Continue to payment",
+          "accessible_name": "Continue to payment",
+          "destination_route": "/cart",
+          "destination_heading": "Cart"
+        },
+        "expected_evidence": {
+          "bucket": "buttons",
+          "selector_hint": "[data-testid=\"continue-to-payment\"]",
+          "attributes": {
+            "tag": "button",
+            "type": "submit",
+            "text": "Continue to payment",
+            "accessible_name": "Continue to payment"
+          },
+          "primary_evidence_key": "button",
+          "context": {
+            "route": "/checkout/address",
+            "document_title": "Shipping address | Brightlane Checkout",
+            "source_purpose": "Continue to payment is the Shipping address form submit control.",
+            "destination_state_context_v1": "The uniquely matched outgoing transition leads to a saved /cart state with title Cart | Brightlane Checkout and h1 Cart."
+          }
+        }
+      }
+    }
+  ],
+  "provenance": {
+    "status": "PASS",
+    "errors": [],
+    "profile": "checkout-co-sem-103",
+    "seeds": [
+      "co-sem-103"
+    ],
+    "effects": [
+      {
+        "property": "activation_destination",
+        "seed_id": "co-sem-103",
+        "subject_id": "checkout.address.continueToPayment",
+        "value": {
+          "expected_candidate": {
+            "accessible_name": "Continue to payment",
+            "candidate_type": "button-label-mismatch",
+            "destination_heading": "Cart",
+            "destination_route": "/cart",
+            "selection_reason": "visible_button_with_label_and_context_evidence",
+            "selector_hint": "[data-testid=\"continue-to-payment\"]",
+            "type": "button-label-mismatch",
+            "visible_text": "Continue to payment"
+          },
+          "expected_evidence": {
+            "attributes": {
+              "accessible_name": "Continue to payment",
+              "tag": "button",
+              "text": "Continue to payment",
+              "type": "submit"
+            },
+            "bucket": "buttons",
+            "context": {
+              "destination_state_context_v1": "The uniquely matched outgoing transition leads to a saved /cart state with title Cart | Brightlane Checkout and h1 Cart.",
+              "document_title": "Shipping address | Brightlane Checkout",
+              "route": "/checkout/address",
+              "source_purpose": "Continue to payment is the Shipping address form submit control."
+            },
+            "primary_evidence_key": "button",
+            "selector_hint": "[data-testid=\"continue-to-payment\"]"
+          },
+          "seeded_behavior": "On the Shipping address route, keep the Continue to payment submit button and valid address form unchanged, but route a valid submission to the existing Cart page instead of Payment."
+        }
+      }
+    ],
+    "targets": [
+      "continue-to-payment"
+    ],
+    "target_coverage_required": false
+  },
+  "capture_identity": {
+    "status": "NOT_APPLICABLE",
+    "reason": "application does not publish Task Manager acquisition metadata"
+  },
+  "target_coverage": {
+    "status": "PASS",
+    "reason": "singular-target compatibility; plural target accounting is not required",
+    "accounted_targets": [],
+    "missing_targets": []
+  },
+  "states_compared": [
+    {
+      "label": "address",
+      "clean_state": "state_0002",
+      "seeded_state": "state_0002",
+      "route": "/checkout/address",
+      "canonical_state": "CO-S003",
+      "dom": {
+        "status": "PASS",
+        "actual_differences": [],
+        "unexpected_differences": [],
+        "missing_expected_differences": [],
+        "accounted_targets": []
+      },
+      "ax": {
+        "status": "PASS",
+        "replacements": [],
+        "snapshots_equal": true
+      },
+      "artifact_paths": {
+        "clean": "extension\\artifact_validation\\review-evidence\\checkout-batch4-five-graph-provisional\\observed-runs-v1\\co-sem-103\\clean\\states\\state_0002",
+        "seeded": "extension\\artifact_validation\\review-evidence\\checkout-batch4-five-graph-provisional\\observed-runs-v1\\co-sem-103\\seeded\\states\\state_0002",
+        "clean_dom": "extension\\artifact_validation\\review-evidence\\checkout-batch4-five-graph-provisional\\observed-runs-v1\\co-sem-103\\clean\\states\\state_0002\\dom.html",
+        "seeded_dom": "extension\\artifact_validation\\review-evidence\\checkout-batch4-five-graph-provisional\\observed-runs-v1\\co-sem-103\\seeded\\states\\state_0002\\dom.html",
+        "clean_ax": "extension\\artifact_validation\\review-evidence\\checkout-batch4-five-graph-provisional\\observed-runs-v1\\co-sem-103\\clean\\states\\state_0002\\aria_snapshot.json",
+        "seeded_ax": "extension\\artifact_validation\\review-evidence\\checkout-batch4-five-graph-provisional\\observed-runs-v1\\co-sem-103\\seeded\\states\\state_0002\\aria_snapshot.json"
+      }
+    }
+  ],
+  "dom_isolation_result": {
+    "status": "PASS",
+    "states": [
+      {
+        "label": "address",
+        "status": "PASS",
+        "actual_differences": [],
+        "unexpected_differences": [],
+        "missing_expected_differences": [],
+        "accounted_targets": []
+      }
+    ]
+  },
+  "ax_isolation_result": {
+    "status": "PASS",
+    "states": [
+      {
+        "label": "address",
+        "status": "PASS",
+        "replacements": [],
+        "snapshots_equal": true
+      }
+    ]
+  },
+  "transition": {
+    "status": "PASS",
+    "clean": {
+      "status": "PASS",
+      "errors": [],
+      "source": "state_0002",
+      "destination": "state_0003",
+      "route": "/checkout/payment",
+      "canonical_state": "CO-S004",
+      "url": "http://127.0.0.1:51492/checkout/payment",
+      "trigger": {
+        "type": "click",
+        "selector": "[data-testid=\"continue-to-payment\"]",
+        "data_testid": "continue-to-payment",
+        "dom_path": "div#root>div>main>div:nth-of-type(2)>div>section>form>button",
+        "text": "Continue to payment",
+        "accessible_name": "Continue to payment",
+        "button_type": "submit",
+        "tag_name": "button"
+      },
+      "graph": "extension\\artifact_validation\\review-evidence\\checkout-batch4-five-graph-provisional\\observed-runs-v1\\co-sem-103\\clean\\graph.json"
+    },
+    "seeded": {
+      "status": "PASS",
+      "errors": [],
+      "source": "state_0002",
+      "destination": "state_0003",
+      "route": "/cart",
+      "canonical_state": "CO-S018",
+      "url": "http://127.0.0.1:53292/cart",
+      "trigger": {
+        "type": "click",
+        "selector": "[data-testid=\"continue-to-payment\"]",
+        "data_testid": "continue-to-payment",
+        "dom_path": "div#root>div>main>div:nth-of-type(2)>div>section>form>button",
+        "text": "Continue to payment",
+        "accessible_name": "Continue to payment",
+        "button_type": "submit",
+        "tag_name": "button"
+      },
+      "graph": "extension\\artifact_validation\\review-evidence\\checkout-batch4-five-graph-provisional\\observed-runs-v1\\co-sem-103\\seeded\\graph.json"
+    }
+  },
+  "destination_isolation": {
+    "status": "PASS",
+    "equality_status": "PASS",
+    "reason": "destinations differ; outcomes use approved invariants and complete DOM/AX isolation uses independent clean references",
+    "clean": {
+      "status": "PASS",
+      "errors": [],
+      "state_id": "state_0003",
+      "dom_facts": [
+        {
+          "path": "testid:route-payment>div[0]>h1[0]>#text[0]",
+          "field": "text",
+          "value": "Payment"
+        }
+      ],
+      "ax_fragments": [
+        {
+          "fragment": "  - heading \"Payment\" [level=1]",
+          "occurrences": 1
+        }
+      ],
+      "artifact_paths": {
+        "dom": "extension\\artifact_validation\\review-evidence\\checkout-batch4-five-graph-provisional\\observed-runs-v1\\co-sem-103\\clean\\states\\state_0003\\dom.html",
+        "ax": "extension\\artifact_validation\\review-evidence\\checkout-batch4-five-graph-provisional\\observed-runs-v1\\co-sem-103\\clean\\states\\state_0003\\aria_snapshot.json"
+      }
+    },
+    "seeded": {
+      "status": "PASS",
+      "errors": [],
+      "state_id": "state_0003",
+      "dom_facts": [
+        {
+          "path": "testid:route-cart>div[0]>h1[0]>#text[0]",
+          "field": "text",
+          "value": "Cart"
+        }
+      ],
+      "ax_fragments": [
+        {
+          "fragment": "  - heading \"Cart\" [level=1]",
+          "occurrences": 1
+        }
+      ],
+      "artifact_paths": {
+        "dom": "extension\\artifact_validation\\review-evidence\\checkout-batch4-five-graph-provisional\\observed-runs-v1\\co-sem-103\\seeded\\states\\state_0003\\dom.html",
+        "ax": "extension\\artifact_validation\\review-evidence\\checkout-batch4-five-graph-provisional\\observed-runs-v1\\co-sem-103\\seeded\\states\\state_0003\\aria_snapshot.json"
+      }
+    },
+    "reference_comparison": {
+      "status": "PASS",
+      "clean": {
+        "status": "PASS",
+        "errors": [],
+        "reference_run": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-103-clean-payment",
+        "reference_state": "payment-destination",
+        "observed_state": "state_0003",
+        "dom": {
+          "status": "PASS",
+          "actual_differences": [],
+          "unexpected_differences": [],
+          "missing_expected_differences": [],
+          "accounted_targets": []
+        },
+        "ax": {
+          "status": "PASS",
+          "replacements": [],
+          "snapshots_equal": true
+        },
+        "artifact_paths": {
+          "clean": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-103-clean-payment\\states\\state_0001",
+          "seeded": "extension\\artifact_validation\\review-evidence\\checkout-batch4-five-graph-provisional\\observed-runs-v1\\co-sem-103\\clean\\states\\state_0003",
+          "clean_dom": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-103-clean-payment\\states\\state_0001\\dom.html",
+          "seeded_dom": "extension\\artifact_validation\\review-evidence\\checkout-batch4-five-graph-provisional\\observed-runs-v1\\co-sem-103\\clean\\states\\state_0003\\dom.html",
+          "clean_ax": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-103-clean-payment\\states\\state_0001\\aria_snapshot.json",
+          "seeded_ax": "extension\\artifact_validation\\review-evidence\\checkout-batch4-five-graph-provisional\\observed-runs-v1\\co-sem-103\\clean\\states\\state_0003\\aria_snapshot.json"
+        }
+      },
+      "seeded": {
+        "status": "PASS",
+        "errors": [],
+        "reference_run": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-103-seeded-cart",
+        "reference_state": "cart-destination",
+        "observed_state": "state_0003",
+        "dom": {
+          "status": "PASS",
+          "actual_differences": [],
+          "unexpected_differences": [],
+          "missing_expected_differences": [],
+          "accounted_targets": []
+        },
+        "ax": {
+          "status": "PASS",
+          "replacements": [],
+          "snapshots_equal": true
+        },
+        "artifact_paths": {
+          "clean": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-103-seeded-cart\\states\\state_0001",
+          "seeded": "extension\\artifact_validation\\review-evidence\\checkout-batch4-five-graph-provisional\\observed-runs-v1\\co-sem-103\\seeded\\states\\state_0003",
+          "clean_dom": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-103-seeded-cart\\states\\state_0001\\dom.html",
+          "seeded_dom": "extension\\artifact_validation\\review-evidence\\checkout-batch4-five-graph-provisional\\observed-runs-v1\\co-sem-103\\seeded\\states\\state_0003\\dom.html",
+          "clean_ax": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-103-seeded-cart\\states\\state_0001\\aria_snapshot.json",
+          "seeded_ax": "extension\\artifact_validation\\review-evidence\\checkout-batch4-five-graph-provisional\\observed-runs-v1\\co-sem-103\\seeded\\states\\state_0003\\aria_snapshot.json"
+        }
+      }
+    }
+  },
+  "overall_status": "PASS",
+  "unexpected_differences": [],
+  "missing_evidence": [],
+  "status_counts": {
+    "PASS": 7,
+    "FAIL": 0,
+    "INSUFFICIENT_EVIDENCE": 0,
+    "NOT_APPLICABLE": 1
+  },
+  "clean_run": "extension\\artifact_validation\\review-evidence\\checkout-batch4-five-graph-provisional\\observed-runs-v1\\co-sem-103\\clean",
+  "seeded_run": "extension\\artifact_validation\\review-evidence\\checkout-batch4-five-graph-provisional\\observed-runs-v1\\co-sem-103\\seeded",
+  "batch_status": "PASS",
+  "graph_reference": null,
+  "destination_graph_references": {
+    "clean": {
+      "reference_id": "checkout-co-sem-103-clean-payment",
+      "run": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-103-clean-payment",
+      "destination_state": "payment-destination",
+      "status": "PASS",
+      "source_identity": {
+        "status": "PASS",
+        "errors": [],
+        "state_id": "state_0000",
+        "route": "/checkout/address",
+        "canonical_state": "CO-S003"
+      },
+      "source_invariant": {
+        "status": "PASS",
+        "errors": [],
+        "state_id": "state_0000",
+        "dom_facts": [
+          {
+            "path": "testid:route-address>div[0]>h1[0]>#text[0]",
+            "field": "text",
+            "value": "Shipping address"
+          }
+        ],
+        "ax_fragments": [
+          {
+            "fragment": "  - heading \"Shipping address\" [level=1]",
+            "occurrences": 1
+          }
+        ],
+        "artifact_paths": {
+          "dom": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-103-clean-payment\\states\\state_0000\\dom.html",
+          "ax": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-103-clean-payment\\states\\state_0000\\aria_snapshot.json"
+        }
+      },
+      "transition": {
+        "status": "PASS",
+        "errors": [],
+        "source": "state_0000",
+        "destination": "state_0001",
+        "route": "/checkout/payment",
+        "canonical_state": "CO-S004",
+        "url": "http://127.0.0.1:50938/checkout/payment",
+        "trigger": {
+          "type": "click",
+          "selector": "[data-testid=\"continue-to-payment\"]",
+          "data_testid": "continue-to-payment",
+          "dom_path": "div#root>div>main>div:nth-of-type(2)>div>section>form>button",
+          "text": "Continue to payment",
+          "accessible_name": "Continue to payment",
+          "button_type": "submit",
+          "tag_name": "button"
+        },
+        "graph": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-103-clean-payment\\graph.json"
+      },
+      "invariant": {
+        "status": "PASS",
+        "errors": [],
+        "state_id": "state_0001",
+        "dom_facts": [
+          {
+            "path": "testid:route-payment>div[0]>h1[0]>#text[0]",
+            "field": "text",
+            "value": "Payment"
+          }
+        ],
+        "ax_fragments": [
+          {
+            "fragment": "  - heading \"Payment\" [level=1]",
+            "occurrences": 1
+          }
+        ],
+        "artifact_paths": {
+          "dom": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-103-clean-payment\\states\\state_0001\\dom.html",
+          "ax": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-103-clean-payment\\states\\state_0001\\aria_snapshot.json"
+        }
+      },
+      "provenance": {
+        "status": "PASS",
+        "errors": [],
+        "capture": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-103-clean-payment\\reference_capture.json",
+        "run_metadata": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-103-clean-payment\\run_metadata.json"
+      }
+    },
+    "seeded": {
+      "reference_id": "checkout-co-sem-103-seeded-cart",
+      "run": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-103-seeded-cart",
+      "destination_state": "cart-destination",
+      "status": "PASS",
+      "source_identity": {
+        "status": "PASS",
+        "errors": [],
+        "state_id": "state_0000",
+        "route": "/products",
+        "canonical_state": "CO-S001"
+      },
+      "source_invariant": {
+        "status": "PASS",
+        "errors": [],
+        "state_id": "state_0000",
+        "dom_facts": [
+          {
+            "path": "testid:route-products>div[0]>h1[0]>#text[0]",
+            "field": "text",
+            "value": "Products"
+          }
+        ],
+        "ax_fragments": [
+          {
+            "fragment": "  - heading \"Products\" [level=1]",
+            "occurrences": 1
+          }
+        ],
+        "artifact_paths": {
+          "dom": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-103-seeded-cart\\states\\state_0000\\dom.html",
+          "ax": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-103-seeded-cart\\states\\state_0000\\aria_snapshot.json"
+        }
+      },
+      "transition": {
+        "status": "PASS",
+        "errors": [],
+        "source": "state_0000",
+        "destination": "state_0001",
+        "route": "/cart",
+        "canonical_state": "CO-S018",
+        "url": "http://127.0.0.1:60201/cart",
+        "trigger": {
+          "type": "click",
+          "selector": "[data-testid=\"nav-cart\"]",
+          "data_testid": "nav-cart",
+          "dom_path": "div#root>div>header>nav>ul>li:nth-of-type(2)>a",
+          "href": "/cart",
+          "text": "Cart",
+          "accessible_name": "Cart",
+          "tag_name": "a"
+        },
+        "graph": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-103-seeded-cart\\graph.json"
+      },
+      "invariant": {
+        "status": "PASS",
+        "errors": [],
+        "state_id": "state_0001",
+        "dom_facts": [
+          {
+            "path": "testid:route-cart>div[0]>h1[0]>#text[0]",
+            "field": "text",
+            "value": "Cart"
+          }
+        ],
+        "ax_fragments": [
+          {
+            "fragment": "  - heading \"Cart\" [level=1]",
+            "occurrences": 1
+          }
+        ],
+        "artifact_paths": {
+          "dom": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-103-seeded-cart\\states\\state_0001\\dom.html",
+          "ax": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-103-seeded-cart\\states\\state_0001\\aria_snapshot.json"
+        }
+      },
+      "provenance": {
+        "status": "PASS",
+        "errors": [],
+        "capture": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-103-seeded-cart\\reference_capture.json",
+        "run_metadata": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-103-seeded-cart\\run_metadata.json"
+      }
+    }
+  }
+}

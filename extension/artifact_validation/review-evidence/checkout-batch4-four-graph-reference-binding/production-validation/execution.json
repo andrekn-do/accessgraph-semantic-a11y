@@ -1,0 +1,12 @@
+{
+    "schema_version":  "production-validation-execution-v1",
+    "command":  "python -m extension.tools.validate_artifact_contracts --manifest extension/artifact_validation/checkout-batch4-four-graph-reference-binding-manifest.json --expected-cohort extension/artifact_validation/checkout-batch4-four-graph-reference-binding-cohort.json --artifact-root extension/artifact_validation/review-evidence/checkout-batch4-five-graph-provisional/observed-runs-v1 --graph-reference-root extension/artifact_validation/reference-archives/checkout-batch4-four-graph-reference-binding-v1 --graph-recipes extension/artifact_validation/checkout-batch4-four-graph-reference-recipes.json --graph-requirements extension/artifact_validation/graph-validation-requirements.json --output-dir extension/artifact_validation/review-evidence/checkout-batch4-four-graph-reference-binding/production-validation/reports",
+    "working_directory":  "D:\\Thesis\\accessgraph-semantic-a11y",
+    "python":  "Python 3.12.3",
+    "start_utc":  "2026-12-03T08:29:00.9723306Z",
+    "end_utc":  "2026-12-03T08:29:02.0132419Z",
+    "native_exit_code":  0,
+    "stdout":  "stdout.json",
+    "stderr":  "stderr.txt",
+    "reports":  "reports"
+}

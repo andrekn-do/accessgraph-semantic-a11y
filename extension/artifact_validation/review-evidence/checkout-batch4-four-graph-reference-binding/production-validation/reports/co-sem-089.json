@@ -1,0 +1,485 @@
+{
+  "case_id": "co-sem-089",
+  "application": "checkout-flow",
+  "profile": "checkout-co-sem-089",
+  "mutation_targets": [
+    "delivery-estimate-trigger"
+  ],
+  "approved_effects": [
+    {
+      "seed_id": "co-sem-089",
+      "subject_id": "checkout.cart.deliveryEstimate",
+      "property": "activation_result",
+      "value": {
+        "seeded_behavior": "On the Cart route, keep the Delivery estimate button labelled Delivery estimate with valid button semantics, but route its activation to the existing Shipping information dialog instead of the delivery-estimate panel.",
+        "expected_candidate": {
+          "candidate_type": "button-label-mismatch",
+          "selection_reason": "visible_button_with_label_and_context_evidence",
+          "type": "button-label-mismatch",
+          "selector_hint": "[data-testid=\"delivery-estimate-trigger\"]",
+          "visible_text": "Delivery estimate",
+          "accessible_name": "Delivery estimate",
+          "destination_heading": "Shipping information"
+        },
+        "expected_evidence": {
+          "bucket": "buttons",
+          "selector_hint": "[data-testid=\"delivery-estimate-trigger\"]",
+          "attributes": {
+            "tag": "button",
+            "type": "button",
+            "text": "Delivery estimate",
+            "accessible_name": "Delivery estimate"
+          },
+          "primary_evidence_key": "button",
+          "context": {
+            "route": "/cart",
+            "document_title": "Cart | Brightlane Checkout",
+            "source_purpose": "Delivery estimate is the source control.",
+            "destination_state_context_v1": "The matched outgoing transition destination is a saved Cart state with the Shipping information dialog title and body visible."
+          }
+        }
+      }
+    }
+  ],
+  "provenance": {
+    "status": "PASS",
+    "errors": [],
+    "profile": "checkout-co-sem-089",
+    "seeds": [
+      "co-sem-089"
+    ],
+    "effects": [
+      {
+        "property": "activation_result",
+        "seed_id": "co-sem-089",
+        "subject_id": "checkout.cart.deliveryEstimate",
+        "value": {
+          "expected_candidate": {
+            "accessible_name": "Delivery estimate",
+            "candidate_type": "button-label-mismatch",
+            "destination_heading": "Shipping information",
+            "selection_reason": "visible_button_with_label_and_context_evidence",
+            "selector_hint": "[data-testid=\"delivery-estimate-trigger\"]",
+            "type": "button-label-mismatch",
+            "visible_text": "Delivery estimate"
+          },
+          "expected_evidence": {
+            "attributes": {
+              "accessible_name": "Delivery estimate",
+              "tag": "button",
+              "text": "Delivery estimate",
+              "type": "button"
+            },
+            "bucket": "buttons",
+            "context": {
+              "destination_state_context_v1": "The matched outgoing transition destination is a saved Cart state with the Shipping information dialog title and body visible.",
+              "document_title": "Cart | Brightlane Checkout",
+              "route": "/cart",
+              "source_purpose": "Delivery estimate is the source control."
+            },
+            "primary_evidence_key": "button",
+            "selector_hint": "[data-testid=\"delivery-estimate-trigger\"]"
+          },
+          "seeded_behavior": "On the Cart route, keep the Delivery estimate button labelled Delivery estimate with valid button semantics, but route its activation to the existing Shipping information dialog instead of the delivery-estimate panel."
+        }
+      }
+    ],
+    "targets": [
+      "delivery-estimate-trigger"
+    ],
+    "target_coverage_required": false
+  },
+  "capture_identity": {
+    "status": "NOT_APPLICABLE",
+    "reason": "application does not publish Task Manager acquisition metadata"
+  },
+  "target_coverage": {
+    "status": "PASS",
+    "reason": "singular-target compatibility; plural target accounting is not required",
+    "accounted_targets": [],
+    "missing_targets": []
+  },
+  "states_compared": [
+    {
+      "label": "cart",
+      "clean_state": "state_0001",
+      "seeded_state": "state_0001",
+      "route": "/cart",
+      "canonical_state": "CO-S002",
+      "dom": {
+        "status": "PASS",
+        "actual_differences": [],
+        "unexpected_differences": [],
+        "missing_expected_differences": [],
+        "accounted_targets": []
+      },
+      "ax": {
+        "status": "PASS",
+        "replacements": [],
+        "snapshots_equal": true
+      },
+      "artifact_paths": {
+        "clean": "extension\\artifact_validation\\review-evidence\\checkout-batch4-five-graph-provisional\\observed-runs-v1\\co-sem-089\\clean\\states\\state_0001",
+        "seeded": "extension\\artifact_validation\\review-evidence\\checkout-batch4-five-graph-provisional\\observed-runs-v1\\co-sem-089\\seeded\\states\\state_0001",
+        "clean_dom": "extension\\artifact_validation\\review-evidence\\checkout-batch4-five-graph-provisional\\observed-runs-v1\\co-sem-089\\clean\\states\\state_0001\\dom.html",
+        "seeded_dom": "extension\\artifact_validation\\review-evidence\\checkout-batch4-five-graph-provisional\\observed-runs-v1\\co-sem-089\\seeded\\states\\state_0001\\dom.html",
+        "clean_ax": "extension\\artifact_validation\\review-evidence\\checkout-batch4-five-graph-provisional\\observed-runs-v1\\co-sem-089\\clean\\states\\state_0001\\aria_snapshot.json",
+        "seeded_ax": "extension\\artifact_validation\\review-evidence\\checkout-batch4-five-graph-provisional\\observed-runs-v1\\co-sem-089\\seeded\\states\\state_0001\\aria_snapshot.json"
+      }
+    }
+  ],
+  "dom_isolation_result": {
+    "status": "PASS",
+    "states": [
+      {
+        "label": "cart",
+        "status": "PASS",
+        "actual_differences": [],
+        "unexpected_differences": [],
+        "missing_expected_differences": [],
+        "accounted_targets": []
+      }
+    ]
+  },
+  "ax_isolation_result": {
+    "status": "PASS",
+    "states": [
+      {
+        "label": "cart",
+        "status": "PASS",
+        "replacements": [],
+        "snapshots_equal": true
+      }
+    ]
+  },
+  "transition": {
+    "status": "PASS",
+    "clean": {
+      "status": "PASS",
+      "errors": [],
+      "source": "state_0001",
+      "destination": "state_0002",
+      "route": "/cart",
+      "canonical_state": "CO-S013",
+      "url": "http://127.0.0.1:50475/cart",
+      "trigger": {
+        "type": "click",
+        "selector": "[data-testid=\"delivery-estimate-trigger\"]",
+        "data_testid": "delivery-estimate-trigger",
+        "dom_path": "div#root>div>main>div:nth-of-type(2)>div>aside>button:nth-of-type(1)",
+        "text": "Delivery estimate",
+        "accessible_name": "Delivery estimate",
+        "button_type": "button",
+        "tag_name": "button"
+      },
+      "graph": "extension\\artifact_validation\\review-evidence\\checkout-batch4-five-graph-provisional\\observed-runs-v1\\co-sem-089\\clean\\graph.json"
+    },
+    "seeded": {
+      "status": "PASS",
+      "errors": [],
+      "source": "state_0001",
+      "destination": "state_0002",
+      "route": "/cart",
+      "canonical_state": "CO-S009",
+      "url": "http://127.0.0.1:56129/cart",
+      "trigger": {
+        "type": "click",
+        "selector": "[data-testid=\"delivery-estimate-trigger\"]",
+        "data_testid": "delivery-estimate-trigger",
+        "dom_path": "div#root>div>main>div:nth-of-type(2)>div>aside>button:nth-of-type(1)",
+        "text": "Delivery estimate",
+        "accessible_name": "Delivery estimate",
+        "button_type": "button",
+        "tag_name": "button"
+      },
+      "graph": "extension\\artifact_validation\\review-evidence\\checkout-batch4-five-graph-provisional\\observed-runs-v1\\co-sem-089\\seeded\\graph.json"
+    }
+  },
+  "destination_isolation": {
+    "status": "PASS",
+    "equality_status": "PASS",
+    "reason": "destinations differ; outcomes use approved invariants and complete DOM/AX isolation uses independent clean references",
+    "clean": {
+      "status": "PASS",
+      "errors": [],
+      "state_id": "state_0002",
+      "dom_facts": [
+        {
+          "path": "testid:delivery-estimate-panel>p[0]>#text[0]",
+          "field": "text",
+          "value": "Standard delivery usually arrives in 3-5 business days after dispatch."
+        }
+      ],
+      "ax_fragments": [
+        {
+          "fragment": "    - paragraph: Standard delivery usually arrives in 3-5 business days after dispatch.",
+          "occurrences": 1
+        }
+      ],
+      "artifact_paths": {
+        "dom": "extension\\artifact_validation\\review-evidence\\checkout-batch4-five-graph-provisional\\observed-runs-v1\\co-sem-089\\clean\\states\\state_0002\\dom.html",
+        "ax": "extension\\artifact_validation\\review-evidence\\checkout-batch4-five-graph-provisional\\observed-runs-v1\\co-sem-089\\clean\\states\\state_0002\\aria_snapshot.json"
+      }
+    },
+    "seeded": {
+      "status": "PASS",
+      "errors": [],
+      "state_id": "state_0002",
+      "dom_facts": [
+        {
+          "path": "id:shipping-information-title>#text[0]",
+          "field": "text",
+          "value": "Shipping information"
+        }
+      ],
+      "ax_fragments": [
+        {
+          "fragment": "    - heading \"Shipping information\" [level=2]",
+          "occurrences": 1
+        }
+      ],
+      "artifact_paths": {
+        "dom": "extension\\artifact_validation\\review-evidence\\checkout-batch4-five-graph-provisional\\observed-runs-v1\\co-sem-089\\seeded\\states\\state_0002\\dom.html",
+        "ax": "extension\\artifact_validation\\review-evidence\\checkout-batch4-five-graph-provisional\\observed-runs-v1\\co-sem-089\\seeded\\states\\state_0002\\aria_snapshot.json"
+      }
+    },
+    "reference_comparison": {
+      "status": "PASS",
+      "clean": {
+        "status": "PASS",
+        "errors": [],
+        "reference_run": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-089-clean-delivery-estimate",
+        "reference_state": "delivery-estimate-destination",
+        "observed_state": "state_0002",
+        "dom": {
+          "status": "PASS",
+          "actual_differences": [],
+          "unexpected_differences": [],
+          "missing_expected_differences": [],
+          "accounted_targets": []
+        },
+        "ax": {
+          "status": "PASS",
+          "replacements": [],
+          "snapshots_equal": true
+        },
+        "artifact_paths": {
+          "clean": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-089-clean-delivery-estimate\\states\\state_0001",
+          "seeded": "extension\\artifact_validation\\review-evidence\\checkout-batch4-five-graph-provisional\\observed-runs-v1\\co-sem-089\\clean\\states\\state_0002",
+          "clean_dom": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-089-clean-delivery-estimate\\states\\state_0001\\dom.html",
+          "seeded_dom": "extension\\artifact_validation\\review-evidence\\checkout-batch4-five-graph-provisional\\observed-runs-v1\\co-sem-089\\clean\\states\\state_0002\\dom.html",
+          "clean_ax": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-089-clean-delivery-estimate\\states\\state_0001\\aria_snapshot.json",
+          "seeded_ax": "extension\\artifact_validation\\review-evidence\\checkout-batch4-five-graph-provisional\\observed-runs-v1\\co-sem-089\\clean\\states\\state_0002\\aria_snapshot.json"
+        }
+      },
+      "seeded": {
+        "status": "PASS",
+        "errors": [],
+        "reference_run": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-089-seeded-shipping-dialog",
+        "reference_state": "shipping-dialog-destination",
+        "observed_state": "state_0002",
+        "dom": {
+          "status": "PASS",
+          "actual_differences": [],
+          "unexpected_differences": [],
+          "missing_expected_differences": [],
+          "accounted_targets": []
+        },
+        "ax": {
+          "status": "PASS",
+          "replacements": [],
+          "snapshots_equal": true
+        },
+        "artifact_paths": {
+          "clean": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-089-seeded-shipping-dialog\\states\\state_0001",
+          "seeded": "extension\\artifact_validation\\review-evidence\\checkout-batch4-five-graph-provisional\\observed-runs-v1\\co-sem-089\\seeded\\states\\state_0002",
+          "clean_dom": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-089-seeded-shipping-dialog\\states\\state_0001\\dom.html",
+          "seeded_dom": "extension\\artifact_validation\\review-evidence\\checkout-batch4-five-graph-provisional\\observed-runs-v1\\co-sem-089\\seeded\\states\\state_0002\\dom.html",
+          "clean_ax": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-089-seeded-shipping-dialog\\states\\state_0001\\aria_snapshot.json",
+          "seeded_ax": "extension\\artifact_validation\\review-evidence\\checkout-batch4-five-graph-provisional\\observed-runs-v1\\co-sem-089\\seeded\\states\\state_0002\\aria_snapshot.json"
+        }
+      }
+    }
+  },
+  "overall_status": "PASS",
+  "unexpected_differences": [],
+  "missing_evidence": [],
+  "status_counts": {
+    "PASS": 7,
+    "FAIL": 0,
+    "INSUFFICIENT_EVIDENCE": 0,
+    "NOT_APPLICABLE": 1
+  },
+  "clean_run": "extension\\artifact_validation\\review-evidence\\checkout-batch4-five-graph-provisional\\observed-runs-v1\\co-sem-089\\clean",
+  "seeded_run": "extension\\artifact_validation\\review-evidence\\checkout-batch4-five-graph-provisional\\observed-runs-v1\\co-sem-089\\seeded",
+  "batch_status": "PASS",
+  "graph_reference": null,
+  "destination_graph_references": {
+    "clean": {
+      "reference_id": "checkout-co-sem-089-clean-delivery-estimate",
+      "run": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-089-clean-delivery-estimate",
+      "destination_state": "delivery-estimate-destination",
+      "status": "PASS",
+      "source_identity": {
+        "status": "PASS",
+        "errors": [],
+        "state_id": "state_0000",
+        "route": "/cart",
+        "canonical_state": "CO-S002"
+      },
+      "source_invariant": {
+        "status": "PASS",
+        "errors": [],
+        "state_id": "state_0000",
+        "dom_facts": [
+          {
+            "path": "testid:route-cart>div[0]>h1[0]>#text[0]",
+            "field": "text",
+            "value": "Cart"
+          }
+        ],
+        "ax_fragments": [
+          {
+            "fragment": "  - heading \"Cart\" [level=1]",
+            "occurrences": 1
+          }
+        ],
+        "artifact_paths": {
+          "dom": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-089-clean-delivery-estimate\\states\\state_0000\\dom.html",
+          "ax": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-089-clean-delivery-estimate\\states\\state_0000\\aria_snapshot.json"
+        }
+      },
+      "transition": {
+        "status": "PASS",
+        "errors": [],
+        "source": "state_0000",
+        "destination": "state_0001",
+        "route": "/cart",
+        "canonical_state": "CO-S013",
+        "url": "http://127.0.0.1:64149/cart",
+        "trigger": {
+          "type": "click",
+          "selector": "[data-testid=\"delivery-estimate-trigger\"]",
+          "data_testid": "delivery-estimate-trigger",
+          "dom_path": "div#root>div>main>div:nth-of-type(2)>div>aside>button:nth-of-type(1)",
+          "text": "Delivery estimate",
+          "accessible_name": "Delivery estimate",
+          "button_type": "button",
+          "tag_name": "button"
+        },
+        "graph": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-089-clean-delivery-estimate\\graph.json"
+      },
+      "invariant": {
+        "status": "PASS",
+        "errors": [],
+        "state_id": "state_0001",
+        "dom_facts": [
+          {
+            "path": "testid:delivery-estimate-panel>p[0]>#text[0]",
+            "field": "text",
+            "value": "Standard delivery usually arrives in 3-5 business days after dispatch."
+          }
+        ],
+        "ax_fragments": [
+          {
+            "fragment": "    - paragraph: Standard delivery usually arrives in 3-5 business days after dispatch.",
+            "occurrences": 1
+          }
+        ],
+        "artifact_paths": {
+          "dom": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-089-clean-delivery-estimate\\states\\state_0001\\dom.html",
+          "ax": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-089-clean-delivery-estimate\\states\\state_0001\\aria_snapshot.json"
+        }
+      },
+      "provenance": {
+        "status": "PASS",
+        "errors": [],
+        "capture": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-089-clean-delivery-estimate\\reference_capture.json",
+        "run_metadata": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-089-clean-delivery-estimate\\run_metadata.json"
+      }
+    },
+    "seeded": {
+      "reference_id": "checkout-co-sem-089-seeded-shipping-dialog",
+      "run": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-089-seeded-shipping-dialog",
+      "destination_state": "shipping-dialog-destination",
+      "status": "PASS",
+      "source_identity": {
+        "status": "PASS",
+        "errors": [],
+        "state_id": "state_0000",
+        "route": "/cart",
+        "canonical_state": "CO-S002"
+      },
+      "source_invariant": {
+        "status": "PASS",
+        "errors": [],
+        "state_id": "state_0000",
+        "dom_facts": [
+          {
+            "path": "testid:route-cart>div[0]>h1[0]>#text[0]",
+            "field": "text",
+            "value": "Cart"
+          }
+        ],
+        "ax_fragments": [
+          {
+            "fragment": "  - heading \"Cart\" [level=1]",
+            "occurrences": 1
+          }
+        ],
+        "artifact_paths": {
+          "dom": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-089-seeded-shipping-dialog\\states\\state_0000\\dom.html",
+          "ax": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-089-seeded-shipping-dialog\\states\\state_0000\\aria_snapshot.json"
+        }
+      },
+      "transition": {
+        "status": "PASS",
+        "errors": [],
+        "source": "state_0000",
+        "destination": "state_0001",
+        "route": "/cart",
+        "canonical_state": "CO-S009",
+        "url": "http://127.0.0.1:64610/cart",
+        "trigger": {
+          "type": "click",
+          "selector": "[data-testid=\"shipping-information-trigger\"]",
+          "data_testid": "shipping-information-trigger",
+          "dom_path": "div#root>div>main>div:nth-of-type(2)>div>aside>button:nth-of-type(2)",
+          "text": "Shipping information",
+          "accessible_name": "Shipping information",
+          "button_type": "button",
+          "tag_name": "button"
+        },
+        "graph": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-089-seeded-shipping-dialog\\graph.json"
+      },
+      "invariant": {
+        "status": "PASS",
+        "errors": [],
+        "state_id": "state_0001",
+        "dom_facts": [
+          {
+            "path": "id:shipping-information-title>#text[0]",
+            "field": "text",
+            "value": "Shipping information"
+          }
+        ],
+        "ax_fragments": [
+          {
+            "fragment": "    - heading \"Shipping information\" [level=2]",
+            "occurrences": 1
+          }
+        ],
+        "artifact_paths": {
+          "dom": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-089-seeded-shipping-dialog\\states\\state_0001\\dom.html",
+          "ax": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-089-seeded-shipping-dialog\\states\\state_0001\\aria_snapshot.json"
+        }
+      },
+      "provenance": {
+        "status": "PASS",
+        "errors": [],
+        "capture": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-089-seeded-shipping-dialog\\reference_capture.json",
+        "run_metadata": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-089-seeded-shipping-dialog\\run_metadata.json"
+      }
+    }
+  }
+}

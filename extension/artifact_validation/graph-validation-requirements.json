@@ -1202,6 +1202,202 @@
         }
       },
       "inventory_membership": "contracted"
+    },
+    {
+      "case_id": "co-sem-102",
+      "application": "checkout-flow",
+      "destination_relation": "different",
+      "strategy": "paired_transition_invariants",
+      "source": {
+        "clean_state": "state_0000",
+        "seeded_state": "state_0000",
+        "route": "/products",
+        "canonical_state": "CO-S001"
+      },
+      "clean_destination": {
+        "state": "state_0001",
+        "route": "/shipping-information.html",
+        "canonical_state": "CO-S008",
+        "url": "http://127.0.0.1:8771/shipping-information.html",
+        "trigger": {
+          "type": "click",
+          "selector": "[data-testid=\"support-shipping\"]",
+          "data_testid": "support-shipping",
+          "dom_path": "div#root>div>main>div:nth-of-type(2)>aside>section:nth-of-type(2)>div>a",
+          "href": "http://127.0.0.1:8771/shipping-information.html",
+          "text": "Shipping information",
+          "accessible_name": "Shipping information",
+          "tag_name": "a"
+        }
+      },
+      "seeded_destination": {
+        "state": "state_0005",
+        "route": "/returns-and-refunds.html",
+        "canonical_state": "CO-S008",
+        "url": "http://127.0.0.1:8771/returns-and-refunds.html",
+        "trigger": {
+          "type": "click",
+          "selector": "[data-testid=\"support-shipping\"]",
+          "data_testid": "support-shipping",
+          "dom_path": "div#root>div>main>div:nth-of-type(2)>aside>section:nth-of-type(2)>div>a",
+          "href": "http://127.0.0.1:8771/resource.html",
+          "text": "Shipping information",
+          "accessible_name": "Shipping information",
+          "tag_name": "a"
+        }
+      },
+      "inventory_membership": "contracted",
+      "destination_references": {
+        "clean": "checkout-co-sem-102-clean-shipping",
+        "seeded": "checkout-co-sem-102-seeded-returns"
+      }
+    },
+    {
+      "case_id": "co-sem-089",
+      "application": "checkout-flow",
+      "destination_relation": "different",
+      "strategy": "paired_transition_invariants",
+      "source": {
+        "clean_state": "state_0001",
+        "seeded_state": "state_0001",
+        "route": "/cart",
+        "canonical_state": "CO-S002"
+      },
+      "clean_destination": {
+        "state": "state_0002",
+        "route": "/cart",
+        "canonical_state": "CO-S013",
+        "url": "http://127.0.0.1:50475/cart",
+        "trigger": {
+          "type": "click",
+          "selector": "[data-testid=\"delivery-estimate-trigger\"]",
+          "data_testid": "delivery-estimate-trigger",
+          "dom_path": "div#root>div>main>div:nth-of-type(2)>div>aside>button:nth-of-type(1)",
+          "text": "Delivery estimate",
+          "accessible_name": "Delivery estimate",
+          "button_type": "button",
+          "tag_name": "button"
+        }
+      },
+      "seeded_destination": {
+        "state": "state_0002",
+        "route": "/cart",
+        "canonical_state": "CO-S009",
+        "url": "http://127.0.0.1:56129/cart",
+        "trigger": {
+          "type": "click",
+          "selector": "[data-testid=\"delivery-estimate-trigger\"]",
+          "data_testid": "delivery-estimate-trigger",
+          "dom_path": "div#root>div>main>div:nth-of-type(2)>div>aside>button:nth-of-type(1)",
+          "text": "Delivery estimate",
+          "accessible_name": "Delivery estimate",
+          "button_type": "button",
+          "tag_name": "button"
+        }
+      },
+      "inventory_membership": "contracted",
+      "destination_references": {
+        "clean": "checkout-co-sem-089-clean-delivery-estimate",
+        "seeded": "checkout-co-sem-089-seeded-shipping-dialog"
+      }
+    },
+    {
+      "case_id": "co-sem-104",
+      "application": "checkout-flow",
+      "destination_relation": "different",
+      "strategy": "paired_transition_invariants",
+      "source": {
+        "clean_state": "state_0001",
+        "seeded_state": "state_0001",
+        "route": "/cart",
+        "canonical_state": "CO-S002"
+      },
+      "clean_destination": {
+        "state": "state_0002",
+        "route": "/cart",
+        "canonical_state": "CO-S019",
+        "url": "http://127.0.0.1:58444/cart",
+        "trigger": {
+          "type": "click",
+          "selector": "[data-testid=\"cart-increment-prod-desk-lamp\"]",
+          "data_testid": "cart-increment-prod-desk-lamp",
+          "dom_path": "main>div:nth-of-type(2)>div>section>ul>li:nth-of-type(1)>div:nth-of-type(2)>button:nth-of-type(2)",
+          "text": "+",
+          "accessible_name": "Increase Desk lamp quantity",
+          "button_type": "button",
+          "tag_name": "button"
+        }
+      },
+      "seeded_destination": {
+        "state": "state_0002",
+        "route": "/cart",
+        "canonical_state": "CO-S019",
+        "url": "http://127.0.0.1:60051/cart",
+        "trigger": {
+          "type": "click",
+          "selector": "[data-testid=\"cart-increment-prod-desk-lamp\"]",
+          "data_testid": "cart-increment-prod-desk-lamp",
+          "dom_path": "main>div:nth-of-type(2)>div>section>ul>li:nth-of-type(1)>div:nth-of-type(2)>button:nth-of-type(2)",
+          "text": "+",
+          "accessible_name": "Increase Desk lamp quantity",
+          "button_type": "button",
+          "tag_name": "button"
+        }
+      },
+      "inventory_membership": "contracted",
+      "destination_references": {
+        "clean": "checkout-co-sem-104-clean-desk-increment",
+        "seeded": "checkout-co-sem-104-seeded-notebook-increment"
+      }
+    },
+    {
+      "case_id": "co-sem-103",
+      "application": "checkout-flow",
+      "destination_relation": "different",
+      "strategy": "paired_transition_invariants",
+      "source": {
+        "clean_state": "state_0002",
+        "seeded_state": "state_0002",
+        "route": "/checkout/address",
+        "canonical_state": "CO-S003"
+      },
+      "clean_destination": {
+        "state": "state_0003",
+        "route": "/checkout/payment",
+        "canonical_state": "CO-S004",
+        "url": "http://127.0.0.1:51492/checkout/payment",
+        "trigger": {
+          "type": "click",
+          "selector": "[data-testid=\"continue-to-payment\"]",
+          "data_testid": "continue-to-payment",
+          "dom_path": "div#root>div>main>div:nth-of-type(2)>div>section>form>button",
+          "text": "Continue to payment",
+          "accessible_name": "Continue to payment",
+          "button_type": "submit",
+          "tag_name": "button"
+        }
+      },
+      "seeded_destination": {
+        "state": "state_0003",
+        "route": "/cart",
+        "canonical_state": "CO-S018",
+        "url": "http://127.0.0.1:53292/cart",
+        "trigger": {
+          "type": "click",
+          "selector": "[data-testid=\"continue-to-payment\"]",
+          "data_testid": "continue-to-payment",
+          "dom_path": "div#root>div>main>div:nth-of-type(2)>div>section>form>button",
+          "text": "Continue to payment",
+          "accessible_name": "Continue to payment",
+          "button_type": "submit",
+          "tag_name": "button"
+        }
+      },
+      "inventory_membership": "contracted",
+      "destination_references": {
+        "clean": "checkout-co-sem-103-clean-payment",
+        "seeded": "checkout-co-sem-103-seeded-cart"
+      }
     }
   ]
 }

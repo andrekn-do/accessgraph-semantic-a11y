@@ -1,0 +1,183 @@
+{
+  "schema_version": "checkout-batch4-four-graph-reference-binding-v1",
+  "status": "implementation-pending-independent-review",
+  "case_count": 4,
+  "case_ids": [
+    "co-sem-102",
+    "co-sem-089",
+    "co-sem-104",
+    "co-sem-103"
+  ],
+  "repository_baseline": {
+    "branch": "feature/checkout-batch4-graph",
+    "commit": "22890ea4cbce2d0bed43d7316506c4c81cba13a9",
+    "tree": "d049bece8a2db2af99a8220441c2abf3a4618bcf",
+    "local_main": "0ff5eccb5f0561512d9fa616cfa4438dd59f1124",
+    "checkout_subtree": "cd3a2dcc9c15912a3bb6c654f83a1cfa0376f4ad"
+  },
+  "source_package": {
+    "path": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-eight-graph-references-00e587d-v1",
+    "package_manifest_sha256": "5af22a4b32e5ed2f7e4c44da37517dcb0ed93854dce8d255c0067ed8b716e39a",
+    "package_tree_sha256": "c75c873142332c80e97cc335203b8a647e4f2b49d7ca21fb7e1d60067d0b7aa2",
+    "payload_manifest_sha256": "753e3f47daedbf98237cf5ae721f4d3c2313a82c4d40582dccde8cd154c1a203",
+    "payload_tree_sha256": "cf91b9696f31a2aaf6e81c22e12635deeb77011c7cbf3500f17f4eb94d3e1e31",
+    "historical_batch_verdict": "BLOCKED",
+    "historical_blocker": "The acquisition-era validator rejected the captured Windows runner_path spelling and preview-origin ports.",
+    "reference_payload_modified": false
+  },
+  "binding_files": {
+    "cohort": {
+      "path": "extension/artifact_validation/checkout-batch4-four-graph-reference-binding-cohort.json",
+      "sha256": "5d049f76c0572b9edae1cd19472854b1089cb3886a4fd976cf067c5cd0dffd28"
+    },
+    "manifest": {
+      "path": "extension/artifact_validation/checkout-batch4-four-graph-reference-binding-manifest.json",
+      "sha256": "52e02cfa912c38e482aca2e5005001b91a428b26b51abf3b7968d57097a2fc93"
+    },
+    "recipes": {
+      "path": "extension/artifact_validation/checkout-batch4-four-graph-reference-recipes.json",
+      "sha256": "5195309db31ae21b37a4b747ef3e8a9d1dc4c5c9354cd5b1fbfa681e51b00d98",
+      "recipe_count": 8,
+      "contract_paths_repository_relative": true
+    },
+    "graph_requirements": {
+      "path": "extension/artifact_validation/graph-validation-requirements.json",
+      "sha256": "fd5e15dd65b4cab2cdf9d15c831d7c883d9deb4f87f44a7a7a6be4107a66e41f",
+      "previous_count": 30,
+      "current_count": 34,
+      "existing_requirements_preserved": true,
+      "checkout_application": "checkout-flow",
+      "checkout_tracker_application": "checkout"
+    }
+  },
+  "reference_archive": {
+    "path": "extension/artifact_validation/reference-archives/checkout-batch4-four-graph-reference-binding-v1",
+    "file_count": 112,
+    "size_bytes": 4096250,
+    "tree_sha256": "324adee3993676f0f17aadc0e2e6bb91641f5690e854ad55f622020ce0267f01",
+    "file_manifest": {
+      "path": "extension/artifact_validation/review-evidence/checkout-batch4-four-graph-reference-binding/reference-files.sha256",
+      "sha256": "1bee8fdf654fc1d6fb9b1ac0806d2798c0fb5bd411b27f4ee2e768a98a0d414d",
+      "entry_count": 112
+    },
+    "all_source_trees_match": true,
+    "references": {
+      "checkout-co-sem-089-clean-delivery-estimate": "ba72377fae57a799ed1672c87af1a8e5c2fa0fa23a4c410ccfb57f2fa9036c5f",
+      "checkout-co-sem-089-seeded-shipping-dialog": "81ebe0013c9777ee9ca3af33a1a87e6e19939ed4dbfaea76382aa2b0c14c9c5e",
+      "checkout-co-sem-102-clean-shipping": "3ddf4a240e41fe7e8ef0ef47787da874ac02cbb832ebbbcfe3c2af143dccef0c",
+      "checkout-co-sem-102-seeded-returns": "7b1f0cace4b575cd568c82843318e6429c990eb27b124b8d065c57b3ed42c6ee",
+      "checkout-co-sem-103-clean-payment": "3e1cf2e0fc964eece2c43aa0e4512c1b8bd7685ae8b8556fd25f6638ea2c3e92",
+      "checkout-co-sem-103-seeded-cart": "6b0a341edc83e7ad1cd65b2da591acdd83682569e518efa21b4b4a9627874c76",
+      "checkout-co-sem-104-clean-desk-increment": "e292039d8d2a5b1232c2f98e40c2384fe7fdcbc0f81e4f723eac2281e99a949e",
+      "checkout-co-sem-104-seeded-notebook-increment": "1b52a7b3280f3cee3016c137210837a6823f28ceea0554925e21fe92bc7288ce"
+    }
+  },
+  "cases": {
+    "co-sem-102": {
+      "original_contract_sha256": "740a9a218f27addda6aa9b46567fa527ebc8c4281363b89a1d0b32c9c7db506c",
+      "final_contract_sha256": "740a9a218f27addda6aa9b46567fa527ebc8c4281363b89a1d0b32c9c7db506c",
+      "candidate_id": "cand_7dda73bffe32",
+      "semantic_element_id": "e_ba5b7c56",
+      "clean_run": "co-sem-102/clean",
+      "seeded_run": "co-sem-102/seeded",
+      "clean_reference": "checkout-co-sem-102-clean-shipping",
+      "seeded_reference": "checkout-co-sem-102-seeded-returns",
+      "observed_trigger": "support-shipping",
+      "independent_seeded_reference_trigger": "support-returns",
+      "production_status": "PASS"
+    },
+    "co-sem-089": {
+      "original_contract_sha256": "5f03d2f41efcbe2b28035b8b612e631770fdd04a8011b2f2d7636b9460891296",
+      "final_contract_sha256": "5f03d2f41efcbe2b28035b8b612e631770fdd04a8011b2f2d7636b9460891296",
+      "candidate_id": "cand_fe645c58a91c",
+      "semantic_element_id": "e_42938aaf",
+      "clean_run": "co-sem-089/clean",
+      "seeded_run": "co-sem-089/seeded",
+      "clean_reference": "checkout-co-sem-089-clean-delivery-estimate",
+      "seeded_reference": "checkout-co-sem-089-seeded-shipping-dialog",
+      "observed_trigger": "delivery-estimate-trigger",
+      "independent_seeded_reference_trigger": "shipping-information-trigger",
+      "production_status": "PASS"
+    },
+    "co-sem-104": {
+      "original_contract_sha256": "cf50345b05b8e92cc53f3b6d87eed98a5d0f09e8fa19e4adb2962d2a297a9c7e",
+      "final_contract_sha256": "cf50345b05b8e92cc53f3b6d87eed98a5d0f09e8fa19e4adb2962d2a297a9c7e",
+      "candidate_id": "cand_6424c2229c4d",
+      "semantic_element_id": "e_12d0953f",
+      "clean_run": "co-sem-104/clean",
+      "seeded_run": "co-sem-104/seeded",
+      "clean_reference": "checkout-co-sem-104-clean-desk-increment",
+      "seeded_reference": "checkout-co-sem-104-seeded-notebook-increment",
+      "observed_trigger": "cart-increment-prod-desk-lamp",
+      "independent_seeded_reference_trigger": "cart-increment-prod-notebook-set",
+      "production_status": "PASS"
+    },
+    "co-sem-103": {
+      "original_contract_sha256": "158a6a334c588825a0f38ac39309d19984817cd56194a9f981b531c8c3dac5c9",
+      "final_contract_sha256": "158a6a334c588825a0f38ac39309d19984817cd56194a9f981b531c8c3dac5c9",
+      "candidate_id": "cand_113eac03307e",
+      "semantic_element_id": "e_8079e32f",
+      "clean_run": "co-sem-103/clean",
+      "seeded_run": "co-sem-103/seeded",
+      "clean_reference": "checkout-co-sem-103-clean-payment",
+      "seeded_reference": "checkout-co-sem-103-seeded-cart",
+      "observed_trigger": "continue-to-payment",
+      "independent_seeded_reference_trigger": "nav-cart",
+      "production_status": "PASS"
+    }
+  },
+  "production_validation": {
+    "native_exit_code": 0,
+    "case_count": 4,
+    "status_counts": {
+      "PASS": 4,
+      "FAIL": 0,
+      "INSUFFICIENT_EVIDENCE": 0,
+      "NOT_APPLICABLE": 0
+    },
+    "destination_reference_count": 8,
+    "destination_reference_pass_count": 8,
+    "execution_sha256": "2be6bb10612392f2eb4cc246d55be8220ad365e6ae8408772aebe720353ef295",
+    "stdout_sha256": "ff0b0843f1847eec1ad5a647f09a1be54fc865081a3df80ecdd1fcb4c842a667",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "reports": {
+      "co-sem-089": "49fde91ff5c43f5ab46bfab24dcefe485bfb30e20d47d3ccef3ba2f3854fc3ab",
+      "co-sem-102": "7d8021b3d809d9196367f79e606b546205741a0601ab45099e34c0062e17bccd",
+      "co-sem-103": "8696b463fc8993e541462f241a590a5bd67c85dfb9b5fca4193551038162ad10",
+      "co-sem-104": "8a6130e2ba30ddf0dff5737910ed6eb3f5f9a5b28a7b211eade09a1b059b4753"
+    }
+  },
+  "verification": {
+    "focused_command": "python -m pytest extension/tests/test_checkout_batch4_four_graph_reference_binding.py extension/tests/test_checkout_graph_requirement_loader.py -q",
+    "focused_result": "38 passed",
+    "broader_offline_command": "python -m pytest extension/tests/test_checkout_batch4_four_graph_reference_binding.py extension/tests/test_checkout_graph_requirement_loader.py extension/tests/test_checkout_graph_reference_support.py extension/tests/test_artifact_isolation.py extension/tests/test_artifact_contract_tools.py -q",
+    "broader_offline_result": "326 passed, 2 inherited failures",
+    "inherited_failures": [
+      "Missing historical initial-contract copy .validation-artifacts/batch-c-group-4-initial-contracts/cp-sem-066.json",
+      "Missing historical initial-contract copy .validation-artifacts/batch-c-group-5-initial-contracts/fp-sem-058.json"
+    ]
+  },
+  "policy_preservation": {
+    "active_case_count": 233,
+    "active_manifest_count": 121,
+    "recorded_status_counts": {
+      "PASS": 231,
+      "FAIL": 0,
+      "INSUFFICIENT_EVIDENCE": 2
+    },
+    "insufficient_evidence_cases": [
+      "fp-sem-029",
+      "fp-sem-063"
+    ],
+    "four_bound_cases_active": false
+  },
+  "boundaries": {
+    "contracts_modified": false,
+    "formal_approvals_created": false,
+    "active_policy_modified": false,
+    "browser_acquisition_performed": false,
+    "production_validator_modified": false,
+    "llm_judgment_performed": false,
+    "cases_remain_provisional_and_inactive": true
+  }
+}

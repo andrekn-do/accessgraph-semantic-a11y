@@ -1,0 +1,709 @@
+{
+  "schema_version": "artifact-isolation-batch-report-v1",
+  "case_count": 4,
+  "status_counts": {
+    "PASS": 4,
+    "FAIL": 0,
+    "INSUFFICIENT_EVIDENCE": 0,
+    "NOT_APPLICABLE": 0
+  },
+  "cases": {
+    "co-sem-102": "PASS",
+    "co-sem-089": "PASS",
+    "co-sem-104": "PASS",
+    "co-sem-103": "PASS"
+  },
+  "graph_references": {},
+  "destination_graph_references": {
+    "co-sem-102": {
+      "clean": {
+        "reference_id": "checkout-co-sem-102-clean-shipping",
+        "run": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-102-clean-shipping",
+        "destination_state": "shipping-destination",
+        "status": "PASS",
+        "source_identity": {
+          "status": "PASS",
+          "errors": [],
+          "state_id": "state_0000",
+          "route": "/products",
+          "canonical_state": "CO-S001"
+        },
+        "source_invariant": {
+          "status": "PASS",
+          "errors": [],
+          "state_id": "state_0000",
+          "dom_facts": [
+            {
+              "path": "testid:route-products>div[0]>h1[0]>#text[0]",
+              "field": "text",
+              "value": "Products"
+            }
+          ],
+          "ax_fragments": [
+            {
+              "fragment": "  - heading \"Products\" [level=1]",
+              "occurrences": 1
+            }
+          ],
+          "artifact_paths": {
+            "dom": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-102-clean-shipping\\states\\state_0000\\dom.html",
+            "ax": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-102-clean-shipping\\states\\state_0000\\aria_snapshot.json"
+          }
+        },
+        "transition": {
+          "status": "PASS",
+          "errors": [],
+          "source": "state_0000",
+          "destination": "state_0001",
+          "route": "/shipping-information.html",
+          "canonical_state": "CO-S008",
+          "url": "http://127.0.0.1:8771/shipping-information.html",
+          "trigger": {
+            "type": "click",
+            "selector": "[data-testid=\"support-shipping\"]",
+            "data_testid": "support-shipping",
+            "dom_path": "div#root>div>main>div:nth-of-type(2)>aside>section:nth-of-type(2)>div>a",
+            "href": "http://127.0.0.1:8771/shipping-information.html",
+            "text": "Shipping information",
+            "accessible_name": "Shipping information",
+            "tag_name": "a"
+          },
+          "graph": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-102-clean-shipping\\graph.json"
+        },
+        "invariant": {
+          "status": "PASS",
+          "errors": [],
+          "state_id": "state_0001",
+          "dom_facts": [
+            {
+              "path": "document>html[0]>body[0]>main[0]>h1[0]>#text[0]",
+              "field": "text",
+              "value": "Shipping information"
+            }
+          ],
+          "ax_fragments": [
+            {
+              "fragment": "  - heading \"Shipping information\" [level=1]",
+              "occurrences": 1
+            }
+          ],
+          "artifact_paths": {
+            "dom": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-102-clean-shipping\\states\\state_0001\\dom.html",
+            "ax": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-102-clean-shipping\\states\\state_0001\\aria_snapshot.json"
+          }
+        },
+        "provenance": {
+          "status": "PASS",
+          "errors": [],
+          "capture": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-102-clean-shipping\\reference_capture.json",
+          "run_metadata": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-102-clean-shipping\\run_metadata.json"
+        }
+      },
+      "seeded": {
+        "reference_id": "checkout-co-sem-102-seeded-returns",
+        "run": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-102-seeded-returns",
+        "destination_state": "returns-destination",
+        "status": "PASS",
+        "source_identity": {
+          "status": "PASS",
+          "errors": [],
+          "state_id": "state_0000",
+          "route": "/products",
+          "canonical_state": "CO-S001"
+        },
+        "source_invariant": {
+          "status": "PASS",
+          "errors": [],
+          "state_id": "state_0000",
+          "dom_facts": [
+            {
+              "path": "testid:route-products>div[0]>h1[0]>#text[0]",
+              "field": "text",
+              "value": "Products"
+            }
+          ],
+          "ax_fragments": [
+            {
+              "fragment": "  - heading \"Products\" [level=1]",
+              "occurrences": 1
+            }
+          ],
+          "artifact_paths": {
+            "dom": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-102-seeded-returns\\states\\state_0000\\dom.html",
+            "ax": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-102-seeded-returns\\states\\state_0000\\aria_snapshot.json"
+          }
+        },
+        "transition": {
+          "status": "PASS",
+          "errors": [],
+          "source": "state_0000",
+          "destination": "state_0001",
+          "route": "/returns-and-refunds.html",
+          "canonical_state": "CO-S008",
+          "url": "http://127.0.0.1:8771/returns-and-refunds.html",
+          "trigger": {
+            "type": "click",
+            "selector": "[data-testid=\"support-returns\"]",
+            "data_testid": "support-returns",
+            "dom_path": "div#root>div>main>div:nth-of-type(2)>aside>section:nth-of-type(2)>a",
+            "href": "http://127.0.0.1:8771/returns-and-refunds.html",
+            "text": "Returns and refunds",
+            "accessible_name": "Returns and refunds",
+            "tag_name": "a"
+          },
+          "graph": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-102-seeded-returns\\graph.json"
+        },
+        "invariant": {
+          "status": "PASS",
+          "errors": [],
+          "state_id": "state_0001",
+          "dom_facts": [
+            {
+              "path": "document>html[0]>body[0]>main[0]>h1[0]>#text[0]",
+              "field": "text",
+              "value": "Returns and refunds"
+            }
+          ],
+          "ax_fragments": [
+            {
+              "fragment": "  - heading \"Returns and refunds\" [level=1]",
+              "occurrences": 1
+            }
+          ],
+          "artifact_paths": {
+            "dom": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-102-seeded-returns\\states\\state_0001\\dom.html",
+            "ax": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-102-seeded-returns\\states\\state_0001\\aria_snapshot.json"
+          }
+        },
+        "provenance": {
+          "status": "PASS",
+          "errors": [],
+          "capture": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-102-seeded-returns\\reference_capture.json",
+          "run_metadata": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-102-seeded-returns\\run_metadata.json"
+        }
+      }
+    },
+    "co-sem-089": {
+      "clean": {
+        "reference_id": "checkout-co-sem-089-clean-delivery-estimate",
+        "run": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-089-clean-delivery-estimate",
+        "destination_state": "delivery-estimate-destination",
+        "status": "PASS",
+        "source_identity": {
+          "status": "PASS",
+          "errors": [],
+          "state_id": "state_0000",
+          "route": "/cart",
+          "canonical_state": "CO-S002"
+        },
+        "source_invariant": {
+          "status": "PASS",
+          "errors": [],
+          "state_id": "state_0000",
+          "dom_facts": [
+            {
+              "path": "testid:route-cart>div[0]>h1[0]>#text[0]",
+              "field": "text",
+              "value": "Cart"
+            }
+          ],
+          "ax_fragments": [
+            {
+              "fragment": "  - heading \"Cart\" [level=1]",
+              "occurrences": 1
+            }
+          ],
+          "artifact_paths": {
+            "dom": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-089-clean-delivery-estimate\\states\\state_0000\\dom.html",
+            "ax": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-089-clean-delivery-estimate\\states\\state_0000\\aria_snapshot.json"
+          }
+        },
+        "transition": {
+          "status": "PASS",
+          "errors": [],
+          "source": "state_0000",
+          "destination": "state_0001",
+          "route": "/cart",
+          "canonical_state": "CO-S013",
+          "url": "http://127.0.0.1:64149/cart",
+          "trigger": {
+            "type": "click",
+            "selector": "[data-testid=\"delivery-estimate-trigger\"]",
+            "data_testid": "delivery-estimate-trigger",
+            "dom_path": "div#root>div>main>div:nth-of-type(2)>div>aside>button:nth-of-type(1)",
+            "text": "Delivery estimate",
+            "accessible_name": "Delivery estimate",
+            "button_type": "button",
+            "tag_name": "button"
+          },
+          "graph": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-089-clean-delivery-estimate\\graph.json"
+        },
+        "invariant": {
+          "status": "PASS",
+          "errors": [],
+          "state_id": "state_0001",
+          "dom_facts": [
+            {
+              "path": "testid:delivery-estimate-panel>p[0]>#text[0]",
+              "field": "text",
+              "value": "Standard delivery usually arrives in 3-5 business days after dispatch."
+            }
+          ],
+          "ax_fragments": [
+            {
+              "fragment": "    - paragraph: Standard delivery usually arrives in 3-5 business days after dispatch.",
+              "occurrences": 1
+            }
+          ],
+          "artifact_paths": {
+            "dom": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-089-clean-delivery-estimate\\states\\state_0001\\dom.html",
+            "ax": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-089-clean-delivery-estimate\\states\\state_0001\\aria_snapshot.json"
+          }
+        },
+        "provenance": {
+          "status": "PASS",
+          "errors": [],
+          "capture": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-089-clean-delivery-estimate\\reference_capture.json",
+          "run_metadata": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-089-clean-delivery-estimate\\run_metadata.json"
+        }
+      },
+      "seeded": {
+        "reference_id": "checkout-co-sem-089-seeded-shipping-dialog",
+        "run": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-089-seeded-shipping-dialog",
+        "destination_state": "shipping-dialog-destination",
+        "status": "PASS",
+        "source_identity": {
+          "status": "PASS",
+          "errors": [],
+          "state_id": "state_0000",
+          "route": "/cart",
+          "canonical_state": "CO-S002"
+        },
+        "source_invariant": {
+          "status": "PASS",
+          "errors": [],
+          "state_id": "state_0000",
+          "dom_facts": [
+            {
+              "path": "testid:route-cart>div[0]>h1[0]>#text[0]",
+              "field": "text",
+              "value": "Cart"
+            }
+          ],
+          "ax_fragments": [
+            {
+              "fragment": "  - heading \"Cart\" [level=1]",
+              "occurrences": 1
+            }
+          ],
+          "artifact_paths": {
+            "dom": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-089-seeded-shipping-dialog\\states\\state_0000\\dom.html",
+            "ax": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-089-seeded-shipping-dialog\\states\\state_0000\\aria_snapshot.json"
+          }
+        },
+        "transition": {
+          "status": "PASS",
+          "errors": [],
+          "source": "state_0000",
+          "destination": "state_0001",
+          "route": "/cart",
+          "canonical_state": "CO-S009",
+          "url": "http://127.0.0.1:64610/cart",
+          "trigger": {
+            "type": "click",
+            "selector": "[data-testid=\"shipping-information-trigger\"]",
+            "data_testid": "shipping-information-trigger",
+            "dom_path": "div#root>div>main>div:nth-of-type(2)>div>aside>button:nth-of-type(2)",
+            "text": "Shipping information",
+            "accessible_name": "Shipping information",
+            "button_type": "button",
+            "tag_name": "button"
+          },
+          "graph": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-089-seeded-shipping-dialog\\graph.json"
+        },
+        "invariant": {
+          "status": "PASS",
+          "errors": [],
+          "state_id": "state_0001",
+          "dom_facts": [
+            {
+              "path": "id:shipping-information-title>#text[0]",
+              "field": "text",
+              "value": "Shipping information"
+            }
+          ],
+          "ax_fragments": [
+            {
+              "fragment": "    - heading \"Shipping information\" [level=2]",
+              "occurrences": 1
+            }
+          ],
+          "artifact_paths": {
+            "dom": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-089-seeded-shipping-dialog\\states\\state_0001\\dom.html",
+            "ax": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-089-seeded-shipping-dialog\\states\\state_0001\\aria_snapshot.json"
+          }
+        },
+        "provenance": {
+          "status": "PASS",
+          "errors": [],
+          "capture": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-089-seeded-shipping-dialog\\reference_capture.json",
+          "run_metadata": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-089-seeded-shipping-dialog\\run_metadata.json"
+        }
+      }
+    },
+    "co-sem-104": {
+      "clean": {
+        "reference_id": "checkout-co-sem-104-clean-desk-increment",
+        "run": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-104-clean-desk-increment",
+        "destination_state": "desk-increment-destination",
+        "status": "PASS",
+        "source_identity": {
+          "status": "PASS",
+          "errors": [],
+          "state_id": "state_0000",
+          "route": "/cart",
+          "canonical_state": "CO-S002"
+        },
+        "source_invariant": {
+          "status": "PASS",
+          "errors": [],
+          "state_id": "state_0000",
+          "dom_facts": [
+            {
+              "path": "testid:route-cart>div[0]>h1[0]>#text[0]",
+              "field": "text",
+              "value": "Cart"
+            }
+          ],
+          "ax_fragments": [
+            {
+              "fragment": "  - heading \"Cart\" [level=1]",
+              "occurrences": 1
+            }
+          ],
+          "artifact_paths": {
+            "dom": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-104-clean-desk-increment\\states\\state_0000\\dom.html",
+            "ax": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-104-clean-desk-increment\\states\\state_0000\\aria_snapshot.json"
+          }
+        },
+        "transition": {
+          "status": "PASS",
+          "errors": [],
+          "source": "state_0000",
+          "destination": "state_0001",
+          "route": "/cart",
+          "canonical_state": "CO-S019",
+          "url": "http://127.0.0.1:62880/cart",
+          "trigger": {
+            "type": "click",
+            "selector": "[data-testid=\"cart-increment-prod-desk-lamp\"]",
+            "data_testid": "cart-increment-prod-desk-lamp",
+            "dom_path": "main>div:nth-of-type(2)>div>section>ul>li:nth-of-type(1)>div:nth-of-type(2)>button:nth-of-type(2)",
+            "text": "+",
+            "accessible_name": "Increase Desk lamp quantity",
+            "button_type": "button",
+            "tag_name": "button"
+          },
+          "graph": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-104-clean-desk-increment\\graph.json"
+        },
+        "invariant": {
+          "status": "PASS",
+          "errors": [],
+          "state_id": "state_0001",
+          "dom_facts": [
+            {
+              "path": "testid:cart-quantity-prod-desk-lamp>#text[0]",
+              "field": "text",
+              "value": "2"
+            },
+            {
+              "path": "testid:cart-quantity-prod-notebook-set>#text[0]",
+              "field": "text",
+              "value": "1"
+            }
+          ],
+          "ax_fragments": [
+            {
+              "fragment": "          - status \"Desk lamp quantity\": \"2\"",
+              "occurrences": 1
+            },
+            {
+              "fragment": "          - status \"Notebook set quantity\": \"1\"",
+              "occurrences": 1
+            }
+          ],
+          "artifact_paths": {
+            "dom": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-104-clean-desk-increment\\states\\state_0001\\dom.html",
+            "ax": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-104-clean-desk-increment\\states\\state_0001\\aria_snapshot.json"
+          }
+        },
+        "provenance": {
+          "status": "PASS",
+          "errors": [],
+          "capture": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-104-clean-desk-increment\\reference_capture.json",
+          "run_metadata": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-104-clean-desk-increment\\run_metadata.json"
+        }
+      },
+      "seeded": {
+        "reference_id": "checkout-co-sem-104-seeded-notebook-increment",
+        "run": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-104-seeded-notebook-increment",
+        "destination_state": "notebook-increment-destination",
+        "status": "PASS",
+        "source_identity": {
+          "status": "PASS",
+          "errors": [],
+          "state_id": "state_0000",
+          "route": "/cart",
+          "canonical_state": "CO-S002"
+        },
+        "source_invariant": {
+          "status": "PASS",
+          "errors": [],
+          "state_id": "state_0000",
+          "dom_facts": [
+            {
+              "path": "testid:route-cart>div[0]>h1[0]>#text[0]",
+              "field": "text",
+              "value": "Cart"
+            }
+          ],
+          "ax_fragments": [
+            {
+              "fragment": "  - heading \"Cart\" [level=1]",
+              "occurrences": 1
+            }
+          ],
+          "artifact_paths": {
+            "dom": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-104-seeded-notebook-increment\\states\\state_0000\\dom.html",
+            "ax": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-104-seeded-notebook-increment\\states\\state_0000\\aria_snapshot.json"
+          }
+        },
+        "transition": {
+          "status": "PASS",
+          "errors": [],
+          "source": "state_0000",
+          "destination": "state_0001",
+          "route": "/cart",
+          "canonical_state": "CO-S019",
+          "url": "http://127.0.0.1:49290/cart",
+          "trigger": {
+            "type": "click",
+            "selector": "[data-testid=\"cart-increment-prod-notebook-set\"]",
+            "data_testid": "cart-increment-prod-notebook-set",
+            "dom_path": "main>div:nth-of-type(2)>div>section>ul>li:nth-of-type(2)>div:nth-of-type(2)>button:nth-of-type(2)",
+            "text": "+",
+            "accessible_name": "Increase Notebook set quantity",
+            "button_type": "button",
+            "tag_name": "button"
+          },
+          "graph": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-104-seeded-notebook-increment\\graph.json"
+        },
+        "invariant": {
+          "status": "PASS",
+          "errors": [],
+          "state_id": "state_0001",
+          "dom_facts": [
+            {
+              "path": "testid:cart-quantity-prod-desk-lamp>#text[0]",
+              "field": "text",
+              "value": "1"
+            },
+            {
+              "path": "testid:cart-quantity-prod-notebook-set>#text[0]",
+              "field": "text",
+              "value": "2"
+            }
+          ],
+          "ax_fragments": [
+            {
+              "fragment": "          - status \"Desk lamp quantity\": \"1\"",
+              "occurrences": 1
+            },
+            {
+              "fragment": "          - status \"Notebook set quantity\": \"2\"",
+              "occurrences": 1
+            }
+          ],
+          "artifact_paths": {
+            "dom": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-104-seeded-notebook-increment\\states\\state_0001\\dom.html",
+            "ax": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-104-seeded-notebook-increment\\states\\state_0001\\aria_snapshot.json"
+          }
+        },
+        "provenance": {
+          "status": "PASS",
+          "errors": [],
+          "capture": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-104-seeded-notebook-increment\\reference_capture.json",
+          "run_metadata": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-104-seeded-notebook-increment\\run_metadata.json"
+        }
+      }
+    },
+    "co-sem-103": {
+      "clean": {
+        "reference_id": "checkout-co-sem-103-clean-payment",
+        "run": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-103-clean-payment",
+        "destination_state": "payment-destination",
+        "status": "PASS",
+        "source_identity": {
+          "status": "PASS",
+          "errors": [],
+          "state_id": "state_0000",
+          "route": "/checkout/address",
+          "canonical_state": "CO-S003"
+        },
+        "source_invariant": {
+          "status": "PASS",
+          "errors": [],
+          "state_id": "state_0000",
+          "dom_facts": [
+            {
+              "path": "testid:route-address>div[0]>h1[0]>#text[0]",
+              "field": "text",
+              "value": "Shipping address"
+            }
+          ],
+          "ax_fragments": [
+            {
+              "fragment": "  - heading \"Shipping address\" [level=1]",
+              "occurrences": 1
+            }
+          ],
+          "artifact_paths": {
+            "dom": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-103-clean-payment\\states\\state_0000\\dom.html",
+            "ax": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-103-clean-payment\\states\\state_0000\\aria_snapshot.json"
+          }
+        },
+        "transition": {
+          "status": "PASS",
+          "errors": [],
+          "source": "state_0000",
+          "destination": "state_0001",
+          "route": "/checkout/payment",
+          "canonical_state": "CO-S004",
+          "url": "http://127.0.0.1:50938/checkout/payment",
+          "trigger": {
+            "type": "click",
+            "selector": "[data-testid=\"continue-to-payment\"]",
+            "data_testid": "continue-to-payment",
+            "dom_path": "div#root>div>main>div:nth-of-type(2)>div>section>form>button",
+            "text": "Continue to payment",
+            "accessible_name": "Continue to payment",
+            "button_type": "submit",
+            "tag_name": "button"
+          },
+          "graph": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-103-clean-payment\\graph.json"
+        },
+        "invariant": {
+          "status": "PASS",
+          "errors": [],
+          "state_id": "state_0001",
+          "dom_facts": [
+            {
+              "path": "testid:route-payment>div[0]>h1[0]>#text[0]",
+              "field": "text",
+              "value": "Payment"
+            }
+          ],
+          "ax_fragments": [
+            {
+              "fragment": "  - heading \"Payment\" [level=1]",
+              "occurrences": 1
+            }
+          ],
+          "artifact_paths": {
+            "dom": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-103-clean-payment\\states\\state_0001\\dom.html",
+            "ax": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-103-clean-payment\\states\\state_0001\\aria_snapshot.json"
+          }
+        },
+        "provenance": {
+          "status": "PASS",
+          "errors": [],
+          "capture": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-103-clean-payment\\reference_capture.json",
+          "run_metadata": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-103-clean-payment\\run_metadata.json"
+        }
+      },
+      "seeded": {
+        "reference_id": "checkout-co-sem-103-seeded-cart",
+        "run": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-103-seeded-cart",
+        "destination_state": "cart-destination",
+        "status": "PASS",
+        "source_identity": {
+          "status": "PASS",
+          "errors": [],
+          "state_id": "state_0000",
+          "route": "/products",
+          "canonical_state": "CO-S001"
+        },
+        "source_invariant": {
+          "status": "PASS",
+          "errors": [],
+          "state_id": "state_0000",
+          "dom_facts": [
+            {
+              "path": "testid:route-products>div[0]>h1[0]>#text[0]",
+              "field": "text",
+              "value": "Products"
+            }
+          ],
+          "ax_fragments": [
+            {
+              "fragment": "  - heading \"Products\" [level=1]",
+              "occurrences": 1
+            }
+          ],
+          "artifact_paths": {
+            "dom": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-103-seeded-cart\\states\\state_0000\\dom.html",
+            "ax": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-103-seeded-cart\\states\\state_0000\\aria_snapshot.json"
+          }
+        },
+        "transition": {
+          "status": "PASS",
+          "errors": [],
+          "source": "state_0000",
+          "destination": "state_0001",
+          "route": "/cart",
+          "canonical_state": "CO-S018",
+          "url": "http://127.0.0.1:60201/cart",
+          "trigger": {
+            "type": "click",
+            "selector": "[data-testid=\"nav-cart\"]",
+            "data_testid": "nav-cart",
+            "dom_path": "div#root>div>header>nav>ul>li:nth-of-type(2)>a",
+            "href": "/cart",
+            "text": "Cart",
+            "accessible_name": "Cart",
+            "tag_name": "a"
+          },
+          "graph": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-103-seeded-cart\\graph.json"
+        },
+        "invariant": {
+          "status": "PASS",
+          "errors": [],
+          "state_id": "state_0001",
+          "dom_facts": [
+            {
+              "path": "testid:route-cart>div[0]>h1[0]>#text[0]",
+              "field": "text",
+              "value": "Cart"
+            }
+          ],
+          "ax_fragments": [
+            {
+              "fragment": "  - heading \"Cart\" [level=1]",
+              "occurrences": 1
+            }
+          ],
+          "artifact_paths": {
+            "dom": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-103-seeded-cart\\states\\state_0001\\dom.html",
+            "ax": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-103-seeded-cart\\states\\state_0001\\aria_snapshot.json"
+          }
+        },
+        "provenance": {
+          "status": "PASS",
+          "errors": [],
+          "capture": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-103-seeded-cart\\reference_capture.json",
+          "run_metadata": "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\reference-archives\\checkout-batch4-four-graph-reference-binding-v1\\checkout-co-sem-103-seeded-cart\\run_metadata.json"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "schema_version": "clean-graph-reference-capture-v1",
+  "reference_id": "checkout-co-sem-103-seeded-cart",
+  "case_id": "co-sem-103",
+  "application": "checkout-flow",
+  "profile": "checkout-clean-v1",
+  "source": {
+    "focused_state": "products-source",
+    "route": "/products",
+    "canonical_state": "CO-S001"
+  },
+  "destination": {
+    "focused_state": "cart-destination",
+    "route": "/cart",
+    "canonical_state": "CO-S018",
+    "url": "http://127.0.0.1:53292/cart"
+  },
+  "trigger": {
+    "text": "Cart",
+    "data_testid": "nav-cart",
+    "action_text": "Open Cart"
+  },
+  "seeded_mutations_activated": false,
+  "contract_invariant": "seeded",
+  "checkout_reference_acquisition": {
+    "application_profile": "checkout-clean-v1",
+    "contract_invariant": "seeded",
+    "source_runner_state": "products",
+    "executed_actions": [
+      "goto /products"
+    ],
+    "reached_route": "/products",
+    "controlled_support_origin": null,
+    "verified_preview_origin": "http://127.0.0.1:60201",
+    "actual_source_url": "http://127.0.0.1:60201/products",
+    "actual_destination_url": "http://127.0.0.1:60201/cart",
+    "destination_origin_role": "checkout_preview",
+    "source_and_tooling": {
+      "tooling": {
+        "repository_root": "D:\\Thesis\\accessgraph-semantic-a11y",
+        "repository_commit": "00e587d337a49aa9faf48dbbaf1bb0cbcf88b7ae",
+        "repository_tree": "5cd6378d13e0154c4a13d67af036bd35246a06e5",
+        "runner_path": "scripts\\benchmarks\\checkout\\runner.py",
+        "runner_sha256": "71c1138617aafee84c8362e471790a63f6db12218fb8d702eda711aa13edba45"
+      },
+      "application_source": {
+        "repository_root": "D:\\Thesis\\accessgraph-semantic-a11y",
+        "repository_commit": "00e587d337a49aa9faf48dbbaf1bb0cbcf88b7ae",
+        "repository_tree": "5cd6378d13e0154c4a13d67af036bd35246a06e5",
+        "checkout_subtree": "cd3a2dcc9c15912a3bb6c654f83a1cfa0376f4ad",
+        "checkout_source_root": "D:\\Thesis\\accessgraph-semantic-a11y\\benchmarks\\local-spas\\checkout-flow",
+        "tracked_file_count": 52,
+        "canonical_content_sha256": "0840940e56679baa5379126f4b997e7e57c41da6bb64a7a16a74b92f3def29be",
+        "checkout_lockfile_sha256": "d8b9e7a5ee06bf0697540cb441e955bdc48c1ffb5679e8cddc2aec2315d54d67",
+        "checkout_source_worktree_clean": true,
+        "exact_frozen_repository_match": false
+      },
+      "reviewed_frozen_application_source": {
+        "commit": "658b692329057a7b2b54be76cfcca276a6e3d594",
+        "root_tree": "b97fe0741cad849159bd80172a7ec9603439adb2",
+        "checkout_subtree": "cd3a2dcc9c15912a3bb6c654f83a1cfa0376f4ad",
+        "canonical_content_sha256": "0840940e56679baa5379126f4b997e7e57c41da6bb64a7a16a74b92f3def29be",
+        "lockfile_sha256": "d8b9e7a5ee06bf0697540cb441e955bdc48c1ffb5679e8cddc2aec2315d54d67",
+        "tracked_file_count": 52
+      },
+      "reviewed_application_content_match": true
+    }
+  }
+}

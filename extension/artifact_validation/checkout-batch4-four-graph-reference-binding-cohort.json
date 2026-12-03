@@ -1,0 +1,10 @@
+{
+  "schema_version": "artifact-validation-expected-cohort-v1",
+  "description": "Checkout Batch 4 cases with independently captured paired destination references.",
+  "case_ids": [
+    "co-sem-102",
+    "co-sem-089",
+    "co-sem-104",
+    "co-sem-103"
+  ]
+}
