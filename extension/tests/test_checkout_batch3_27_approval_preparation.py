@@ -281,6 +281,9 @@ def test_exact_checkout_approval_inventory_includes_batch3() -> None:
     PACKAGE / "review-evidence/checkout-batch4-group2-approval-preparation/checkpoint-index.json")
   batch4_group3 = _json(
     PACKAGE / "review-evidence/checkout-batch4-group3-approval-preparation/checkpoint-index.json")
+  prospective = _json(PACKAGE / (
+    "review-evidence/checkout-batch4-five-authoritative-approval/"
+    "checkpoint-index.json"))
   expected = {
     f"checkout-{case_id}-review.json"
     for case_id in (batch1["case_ids"] + batch2["case_ids"] +
@@ -288,8 +291,11 @@ def test_exact_checkout_approval_inventory_includes_batch3() -> None:
                     batch4_group2["case_ids"] + batch4_group3["case_ids"])
   }
   actual = {path.name for path in PACKAGE.glob("checkout-co-sem-*-review.json")}
-  assert actual == expected
-  assert len(actual) == 98
+  prospective_files = {
+    f"checkout-{case_id}-review.json" for case_id in prospective["case_ids"]}
+  assert actual == expected | prospective_files
+  assert len(expected) == 98
+  assert len(actual) == 103
 
 
 def test_batch3_approvals_are_selected_without_rewriting_preparation_history() -> None:
@@ -303,7 +309,14 @@ def test_batch3_approvals_are_selected_without_rewriting_preparation_history() -
     assert f"checkout-{case_id}-reviewed-proposal-manifest.json" in (
       plan["active_manifests"])
     assert (PACKAGE / f"checkout-{case_id}-review.json").is_file()
-  assert len(list(PACKAGE.glob("checkout-co-sem-*-review.json"))) == 98
+  prospective = _json(PACKAGE / (
+    "review-evidence/checkout-batch4-five-authoritative-approval/"
+    "checkpoint-index.json"))
+  reviews = list(PACKAGE.glob("checkout-co-sem-*-review.json"))
+  historical = [path for path in reviews if path.stem.removeprefix(
+    "checkout-").removesuffix("-review") not in prospective["case_ids"]]
+  assert len(historical) == 98
+  assert len(reviews) == 103
   content = README.read_text(encoding="utf-8")
   assert "authoritative `PASS` review record" in content
   assert "proposals remain `pending-formal-decision`" in content

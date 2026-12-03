@@ -296,11 +296,15 @@ def test_current_policy_and_committed_approval_inventory_are_preserved() -> None
         "PASS": 231, "FAIL": 0, "INSUFFICIENT_EVIDENCE": 2, "UNCONTRACTED": 0,
     }
     approvals = sorted(PACKAGE.glob("checkout-co-sem-*-review.json"), key=lambda p: p.name)
-    assert len(approvals) == 98
-    inventory = "".join(f"{path.name}\t{_sha(path)}\n" for path in approvals).encode("utf-8")
+    assert len(approvals) == 103
+    predecessor = [path for path in approvals if path.stem.removeprefix(
+        "checkout-").removesuffix("-review") not in CASES]
+    assert len(predecessor) == 98
+    inventory = "".join(
+        f"{path.name}\t{_sha(path)}\n" for path in predecessor).encode("utf-8")
     assert hashlib.sha256(inventory).hexdigest() == index["predecessor_approval_inventory"]["inventory_sha256"]
     for case_id in CASES:
         item = index["cases"][case_id]
-        assert not (PACKAGE / f"checkout-{case_id}-review.json").exists()
+        assert (PACKAGE / f"checkout-{case_id}-review.json").is_file()
         assert Path(item["manifest"]["path"]).name not in plan["active_manifests"]
     assert "checkout-co-sem-092-reviewed-proposal-manifest.json" not in plan["active_manifests"]
