@@ -33,9 +33,12 @@ REPOSITORY_ROOT = Path(__file__).resolve().parents[2]
 ARTIFACT_VALIDATION_ROOT = REPOSITORY_ROOT / "extension" / "artifact_validation"
 DEFAULT_GRAPH_REQUIREMENTS = ARTIFACT_VALIDATION_ROOT / "graph-validation-requirements.json"
 DEFAULT_TRACKER = REPOSITORY_ROOT / "extension" / "benchmarks" / "case-tracker-extension.csv"
+DEFAULT_CHECKOUT_TRACKER = REPOSITORY_ROOT / "benchmarks" / "case-tracker.csv"
 DEFAULT_GRAPH_INVENTORY = ARTIFACT_VALIDATION_ROOT / "remaining-case-inventory.json"
 DEFAULT_TRANSFORMED_REQUIREMENTS = (
   ARTIFACT_VALIDATION_ROOT / "transformed-reference-requirements.json")
+CHECKOUT_GRAPH_APPLICATION = "checkout-flow"
+CHECKOUT_TRACKER_APPLICATION = "checkout"
 
 
 def _read_json(path: Path) -> dict:
@@ -132,6 +135,7 @@ def load_graph_validation_requirements(
   path: Path = DEFAULT_GRAPH_REQUIREMENTS,
   tracker_path: Path = DEFAULT_TRACKER,
   inventory_path: Path = DEFAULT_GRAPH_INVENTORY,
+  checkout_tracker_path: Path = DEFAULT_CHECKOUT_TRACKER,
 ) -> dict[str, dict]:
   """Load graph requirements and cross-check tracker and inventory coverage."""
   try:
@@ -144,6 +148,7 @@ def load_graph_validation_requirements(
 
   patterns = {
     "booking-scheduler": re.compile(r"^bs-sem-[0-9]{3}$"),
+    CHECKOUT_GRAPH_APPLICATION: re.compile(r"^co-sem-[0-9]{3}$"),
     "course-portal": re.compile(r"^cp-sem-[0-9]{3}$"),
     "finance-portal": re.compile(r"^fp-sem-[0-9]{3}$"),
     "task-manager": re.compile(r"^tm-sem-[0-9]{3}$"),
@@ -284,16 +289,53 @@ def load_graph_validation_requirements(
     and row.get("app", "").strip() in patterns
     and "graph-context: required" in row.get("notes", "").casefold()
   }
-  if set(tracker_graph) != set(requirements):
-    missing = sorted(set(tracker_graph) - set(requirements))
-    unexpected = sorted(set(requirements) - set(tracker_graph))
+  extension_requirements = {
+    case_id: item for case_id, item in requirements.items()
+    if item["application"] != CHECKOUT_GRAPH_APPLICATION
+  }
+  if set(tracker_graph) != set(extension_requirements):
+    missing = sorted(set(tracker_graph) - set(extension_requirements))
+    unexpected = sorted(set(extension_requirements) - set(tracker_graph))
     raise ManifestIntegrityError(
       "graph requirements do not match authoritative tracker: "
       f"missing={missing}, unexpected={unexpected}")
   for case_id, row in tracker_graph.items():
-    if requirements[case_id]["application"] != row["app"].strip():
+    if (case_id in extension_requirements
+        and extension_requirements[case_id]["application"] != row["app"].strip()):
       raise ManifestIntegrityError(
         f"graph requirement application for {case_id} contradicts the tracker")
+
+  checkout_rows = _load_tracker_rows(checkout_tracker_path)
+  checkout_cases = {
+    row["case_id"].strip(): row
+    for row in checkout_rows
+    if row.get("app", "").strip() == CHECKOUT_TRACKER_APPLICATION
+  }
+  conflicts = sorted(set(checkout_cases) & {
+    row["case_id"].strip() for row in tracker_rows
+  })
+  if conflicts:
+    raise ManifestIntegrityError(
+      f"authoritative trackers contain conflicting case ids: {conflicts}")
+  checkout_pattern = patterns[CHECKOUT_GRAPH_APPLICATION]
+  malformed_checkout = sorted(
+    case_id for case_id in checkout_cases
+    if checkout_pattern.fullmatch(case_id) is None)
+  if malformed_checkout:
+    raise ManifestIntegrityError(
+      "authoritative Checkout tracker contains malformed case ids: "
+      f"{malformed_checkout}")
+  for case_id, requirement in requirements.items():
+    if requirement["application"] != CHECKOUT_GRAPH_APPLICATION:
+      continue
+    row = checkout_cases.get(case_id)
+    if row is None:
+      raise ManifestIntegrityError(
+        f"graph requirement {case_id!r} is absent from the authoritative Checkout tracker")
+    if row.get("status", "").strip() != "implemented":
+      raise ManifestIntegrityError(
+        f"graph requirement {case_id!r} is not implemented in the authoritative "
+        "Checkout tracker")
 
   try:
     inventory = _read_json(inventory_path.resolve(strict=True))
@@ -411,6 +453,9 @@ def _load_manifest_entries(manifest_path: Path, expected_case_ids: Collection[st
       raise ManifestIntegrityError(
         f"manifest case id {case_id!r} does not match contract case id {contract.case_id!r}")
     requirement = graph_requirements.get(case_id)
+    if requirement is not None and contract.application != requirement["application"]:
+      raise ManifestIntegrityError(
+        f"contract {case_id} application contradicts authoritative requirements")
     transition = contract.transition
     if requirement is None and transition is not None:
       raise ManifestIntegrityError(
@@ -525,10 +570,11 @@ def validate_manifest(manifest_path: Path, artifact_root: Path,
                       transformed_reference_root: Path | None = None,
                       transformed_source_root: Path | None = None,
                       transformed_approval_path: Path | None = None,
-                      graph_recipe_root: Path | None = None) -> dict:
+                      graph_recipe_root: Path | None = None,
+                      checkout_tracker_path: Path = DEFAULT_CHECKOUT_TRACKER) -> dict:
   manifest_path = manifest_path.resolve()
   graph_requirements = load_graph_validation_requirements(
-    graph_requirements_path, tracker_path, graph_inventory_path)
+    graph_requirements_path, tracker_path, graph_inventory_path, checkout_tracker_path)
   entries = _load_manifest_entries(manifest_path, expected_case_ids, graph_requirements)
   recipes = None
   has_natural_references = any(
@@ -673,6 +719,7 @@ def main() -> None:
     help="Base directory for contract and fixture paths in a generated recipe file.")
   parser.add_argument("--graph-requirements", type=Path, default=DEFAULT_GRAPH_REQUIREMENTS)
   parser.add_argument("--tracker", type=Path, default=DEFAULT_TRACKER)
+  parser.add_argument("--checkout-tracker", type=Path, default=DEFAULT_CHECKOUT_TRACKER)
   parser.add_argument("--graph-inventory", type=Path, default=DEFAULT_GRAPH_INVENTORY)
   parser.add_argument("--transformed-requirements", type=Path)
   parser.add_argument("--transformed-approval", type=Path)
@@ -687,7 +734,7 @@ def main() -> None:
       args.graph_reference_root, args.graph_recipes, args.graph_requirements,
       args.tracker, args.graph_inventory, args.transformed_requirements,
       args.transformed_reference_root, args.transformed_source_root,
-      args.transformed_approval, args.graph_recipe_root)
+      args.transformed_approval, args.graph_recipe_root, args.checkout_tracker)
   except (ManifestIntegrityError, FileNotFoundError) as exc:
     parser.error(str(exc))
   print(json.dumps(summary, indent=2, ensure_ascii=False))
