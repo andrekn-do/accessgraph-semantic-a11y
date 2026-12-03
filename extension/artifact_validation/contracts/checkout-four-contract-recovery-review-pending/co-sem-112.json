@@ -1,0 +1,240 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "co-sem-112",
+  "application": "checkout-flow",
+  "profile": "checkout-co-sem-112",
+  "effects": [
+    {
+      "seed_id": "co-sem-112",
+      "subject_id": "checkout.products.categoryTabs.deskAccessories",
+      "property": "visible_text",
+      "value": {
+        "seeded_behavior": "On the initial Products route, keep both tab identities, roles, states, aria-controls relationships, keyboard behavior, and panel contents unchanged, but swap the visible and computed accessible labels so the Desk accessories tab reads Office supplies and the Office supplies tab reads Desk accessories.",
+        "expected_candidate": {
+          "candidate_type": "widget-label-purpose-mismatch",
+          "selection_reason": "interactive_widget_with_label_role_or_state_evidence",
+          "type": "widget-label-purpose-mismatch",
+          "paired_targets": [
+            {
+              "selector_hint": "[data-testid=\"product-category-tab-desk-accessories\"]",
+              "visible_text": "Office supplies",
+              "accessible_name": "Office supplies"
+            },
+            {
+              "selector_hint": "[data-testid=\"product-category-tab-office-supplies\"]",
+              "visible_text": "Desk accessories",
+              "accessible_name": "Desk accessories"
+            }
+          ]
+        },
+        "expected_evidence": {
+          "bucket": "buttons",
+          "selector_hint": "[data-testid=\"product-category-tab-desk-accessories\"]",
+          "all_of": [
+            {
+              "bucket": "buttons",
+              "selector_hint": "[data-testid=\"product-category-tab-desk-accessories\"]",
+              "primary_evidence_key": "widget",
+              "attributes": {
+                "tag": "button",
+                "role": "tab",
+                "text": "Office supplies",
+                "accessible_name": "Office supplies",
+                "aria_controls": "desk-accessories-panel",
+                "aria_selected": "true"
+              },
+              "context": {
+                "controlled_panel": "desk-accessories-panel",
+                "controlled_panel_content": "Lighting and cable tools for a tidy workspace. Desk lamp Cable organizer",
+                "controlled_panel_visible": true,
+                "tablist_name": "Product categories",
+                "data_testid": "product-category-tab-desk-accessories"
+              }
+            },
+            {
+              "bucket": "buttons",
+              "selector_hint": "[data-testid=\"product-category-tab-office-supplies\"]",
+              "primary_evidence_key": "widget",
+              "attributes": {
+                "tag": "button",
+                "role": "tab",
+                "text": "Desk accessories",
+                "accessible_name": "Desk accessories",
+                "aria_controls": "office-supplies-panel",
+                "aria_selected": "false"
+              },
+              "context": {
+                "controlled_panel": "office-supplies-panel",
+                "controlled_panel_content": "Everyday supplies for notes and planning.Notebook set",
+                "controlled_panel_visible": false,
+                "tablist_name": "Product categories",
+                "data_testid": "product-category-tab-office-supplies"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "seed_id": "co-sem-112",
+      "subject_id": "checkout.products.categoryTabs.officeSupplies",
+      "property": "visible_text",
+      "value": {
+        "seeded_behavior": "On the initial Products route, keep both tab identities, roles, states, aria-controls relationships, keyboard behavior, and panel contents unchanged, but swap the visible and computed accessible labels so the Desk accessories tab reads Office supplies and the Office supplies tab reads Desk accessories.",
+        "expected_candidate": {
+          "candidate_type": "widget-label-purpose-mismatch",
+          "selection_reason": "interactive_widget_with_label_role_or_state_evidence",
+          "type": "widget-label-purpose-mismatch",
+          "paired_targets": [
+            {
+              "selector_hint": "[data-testid=\"product-category-tab-desk-accessories\"]",
+              "visible_text": "Office supplies",
+              "accessible_name": "Office supplies"
+            },
+            {
+              "selector_hint": "[data-testid=\"product-category-tab-office-supplies\"]",
+              "visible_text": "Desk accessories",
+              "accessible_name": "Desk accessories"
+            }
+          ]
+        },
+        "expected_evidence": {
+          "bucket": "buttons",
+          "selector_hint": "[data-testid=\"product-category-tab-desk-accessories\"]",
+          "all_of": [
+            {
+              "bucket": "buttons",
+              "selector_hint": "[data-testid=\"product-category-tab-desk-accessories\"]",
+              "primary_evidence_key": "widget",
+              "attributes": {
+                "tag": "button",
+                "role": "tab",
+                "text": "Office supplies",
+                "accessible_name": "Office supplies",
+                "aria_controls": "desk-accessories-panel",
+                "aria_selected": "true"
+              },
+              "context": {
+                "controlled_panel": "desk-accessories-panel",
+                "controlled_panel_content": "Lighting and cable tools for a tidy workspace. Desk lamp Cable organizer",
+                "controlled_panel_visible": true,
+                "tablist_name": "Product categories",
+                "data_testid": "product-category-tab-desk-accessories"
+              }
+            },
+            {
+              "bucket": "buttons",
+              "selector_hint": "[data-testid=\"product-category-tab-office-supplies\"]",
+              "primary_evidence_key": "widget",
+              "attributes": {
+                "tag": "button",
+                "role": "tab",
+                "text": "Desk accessories",
+                "accessible_name": "Desk accessories",
+                "aria_controls": "office-supplies-panel",
+                "aria_selected": "false"
+              },
+              "context": {
+                "controlled_panel": "office-supplies-panel",
+                "controlled_panel_content": "Everyday supplies for notes and planning.Notebook set",
+                "controlled_panel_visible": false,
+                "tablist_name": "Product categories",
+                "data_testid": "product-category-tab-office-supplies"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "mutation_targets": [
+    "product-category-tab-desk-accessories",
+    "product-category-tab-office-supplies"
+  ],
+  "states": [
+    {
+      "label": "products",
+      "clean_state": "state_0000",
+      "seeded_state": "state_0000",
+      "expected_route": "/products",
+      "expected_canonical_state": "CO-S001",
+      "dom_differences": [
+        {
+          "path": "testid:product-category-tab-desk-accessories>#text[0]",
+          "kind": "text",
+          "field": "value",
+          "clean": "Desk accessories",
+          "seeded": "Office supplies"
+        },
+        {
+          "path": "testid:product-category-tab-office-supplies>#text[0]",
+          "kind": "text",
+          "field": "value",
+          "clean": "Office supplies",
+          "seeded": "Desk accessories"
+        }
+      ],
+      "ax_replacements": [
+        {
+          "clean": "      - tab \"Desk accessories\" [selected]\n      - tab \"Office supplies\"\n    - tabpanel \"Desk accessories\":",
+          "seeded": "      - tab \"Office supplies\" [selected]\n      - tab \"Desk accessories\"\n    - tabpanel \"Office supplies\":"
+        }
+      ]
+    }
+  ],
+  "transition": null,
+  "draft_review": {
+    "status": "review-pending",
+    "preparation_method": "observed-clean-seeded-exact-draft-v1",
+    "derived_from": {
+      "authoritative_profile": "checkout-co-sem-112",
+      "clean_profile": "checkout-clean-v1",
+      "seeded_profile": "checkout-co-sem-112",
+      "clean_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch1-33-f81989d-v3\\runner-package\\cases\\co-sem-112\\evidence\\clean",
+      "seeded_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch1-33-f81989d-v3\\runner-package\\cases\\co-sem-112\\evidence\\seeded",
+      "clean_source_state": "state_0000",
+      "seeded_source_state": "state_0000"
+    },
+    "seeded_artifact_consulted": true,
+    "clean_first_provenance_claimed": false,
+    "formal_approval_created": false,
+    "unsupported_effects": [],
+    "unresolved_expectations": [],
+    "candidate_binding": {
+      "candidate_type": "widget-label-purpose-mismatch",
+      "identity_scope": "case-and-run-local",
+      "clean_recovery": "0/2",
+      "seeded_recovery": "2/2",
+      "expected_clean_cardinality": 0,
+      "expected_seeded_cardinality": 2,
+      "candidate_ids": [
+        "cand_ea1fa35aaed7",
+        "cand_800c32d2bb81"
+      ],
+      "semantic_element_ids": [
+        "e_4ef8e9ad",
+        "e_1b93087a"
+      ],
+      "target_testids": [
+        "product-category-tab-desk-accessories",
+        "product-category-tab-office-supplies"
+      ],
+      "clean_summary_sha256": "a131b5e66ecbecf60e229ef86ed2c6ef29910559a3f1bbb853abb4cfe0faa390",
+      "seeded_summary_sha256": "9ef08b3ee310d541ac4f3a88d3414cfadc7a861b73c7bcce4dce36ea3c194384"
+    },
+    "manual_decisions": [
+      "The draft binds exact observed DOM and accessibility differences to the authoritative mutation metadata.",
+      "Seeded evidence was consulted during scaled preparation; no clean-first or formal-approval claim is made.",
+      "Both reciprocal tab-label changes and both case-local candidate identities are mandatory; either side alone is insufficient.",
+      "The selected states, aria-controls relationships, controlled panel identities, panel visibility, and panel content remain outside the authorized mutation scope.",
+      "Technical isolation records the label swap; whether each swapped label misrepresents the controlled category remains pending semantic assessment."
+    ],
+    "preparation_validation": {
+      "status": "PASS",
+      "source": "production-artifact-isolation-validator",
+      "dom_isolation": "PASS",
+      "ax_isolation": "PASS",
+      "transition_validation": "NOT_APPLICABLE"
+    }
+  }
+}

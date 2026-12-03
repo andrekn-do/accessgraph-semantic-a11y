@@ -1,0 +1,168 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "co-sem-097",
+  "application": "checkout-flow",
+  "profile": "checkout-co-sem-097",
+  "effects": [
+    {
+      "seed_id": "co-sem-097",
+      "subject_id": "checkout.products.deskLamp.image",
+      "property": "alt",
+      "value": {
+        "seeded_behavior": "Swap the Desk lamp and Notebook set alternative text while keeping both visible product images and cards correct.",
+        "expected_candidate": {
+          "candidate_type": "image-alt-not-descriptive",
+          "selection_reason": "visible_image_with_text_alternative_and_context",
+          "type": "image-alt-not-descriptive"
+        },
+        "expected_evidence": {
+          "all_of": [
+            {
+              "bucket": "images",
+              "attributes": {
+                "alt": "Three notebooks with blue, teal, and coral covers"
+              },
+              "attribute_contains": {
+                "src": "/desk-lamp.svg"
+              }
+            },
+            {
+              "bucket": "images",
+              "attributes": {
+                "alt": "Desk lamp with adjustable brass shade"
+              },
+              "attribute_contains": {
+                "src": "/notebook-set.svg"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "seed_id": "co-sem-097",
+      "subject_id": "checkout.products.notebookSet.image",
+      "property": "alt",
+      "value": {
+        "seeded_behavior": "Swap the Desk lamp and Notebook set alternative text while keeping both visible product images and cards correct.",
+        "expected_candidate": {
+          "candidate_type": "image-alt-not-descriptive",
+          "selection_reason": "visible_image_with_text_alternative_and_context",
+          "type": "image-alt-not-descriptive"
+        },
+        "expected_evidence": {
+          "all_of": [
+            {
+              "bucket": "images",
+              "attributes": {
+                "alt": "Three notebooks with blue, teal, and coral covers"
+              },
+              "attribute_contains": {
+                "src": "/desk-lamp.svg"
+              }
+            },
+            {
+              "bucket": "images",
+              "attributes": {
+                "alt": "Desk lamp with adjustable brass shade"
+              },
+              "attribute_contains": {
+                "src": "/notebook-set.svg"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "mutation_targets": [
+    "product-image-prod-desk-lamp",
+    "product-image-prod-notebook-set"
+  ],
+  "states": [
+    {
+      "label": "products",
+      "clean_state": "state_0000",
+      "seeded_state": "state_0000",
+      "expected_route": "/products",
+      "expected_canonical_state": "CO-S001",
+      "dom_differences": [
+        {
+          "path": "testid:product-image-prod-desk-lamp",
+          "kind": "attribute",
+          "field": "alt",
+          "clean": "Desk lamp with adjustable brass shade",
+          "seeded": "Three notebooks with blue, teal, and coral covers"
+        },
+        {
+          "path": "testid:product-image-prod-notebook-set",
+          "kind": "attribute",
+          "field": "alt",
+          "clean": "Three notebooks with blue, teal, and coral covers",
+          "seeded": "Desk lamp with adjustable brass shade"
+        }
+      ],
+      "ax_replacements": [
+        {
+          "clean": "      - listitem \"Desk lamp\":\n        - img \"Desk lamp with adjustable brass shade\"\n        - paragraph: Home office\n        - heading \"Desk lamp\" [level=2]\n        - paragraph: $32.00\n        - paragraph: \"In cart: 1 item\"\n        - button \"Add Desk lamp\"\n      - listitem \"Notebook set\":\n        - img \"Three notebooks with blue, teal, and coral covers\"\n        - paragraph: Stationery\n        - heading \"Notebook set\" [level=2]\n        - paragraph: $18.00\n        - paragraph: Not in cart\n        - button \"Add Notebook set\"",
+          "seeded": "      - listitem \"Desk lamp\":\n        - img \"Three notebooks with blue, teal, and coral covers\"\n        - paragraph: Home office\n        - heading \"Desk lamp\" [level=2]\n        - paragraph: $32.00\n        - paragraph: \"In cart: 1 item\"\n        - button \"Add Desk lamp\"\n      - listitem \"Notebook set\":\n        - img \"Desk lamp with adjustable brass shade\"\n        - paragraph: Stationery\n        - heading \"Notebook set\" [level=2]\n        - paragraph: $18.00\n        - paragraph: Not in cart\n        - button \"Add Notebook set\""
+        }
+      ]
+    }
+  ],
+  "transition": null,
+  "draft_review": {
+    "status": "review-pending",
+    "preparation_method": "observed-clean-seeded-exact-draft-v1",
+    "derived_from": {
+      "authoritative_profile": "checkout-co-sem-097",
+      "clean_profile": "checkout-clean-v1",
+      "seeded_profile": "checkout-co-sem-097",
+      "clean_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch1-33-f81989d-v3\\runner-package\\cases\\co-sem-097\\evidence\\clean",
+      "seeded_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch1-33-f81989d-v3\\runner-package\\cases\\co-sem-097\\evidence\\seeded",
+      "clean_source_state": "state_0000",
+      "seeded_source_state": "state_0000"
+    },
+    "seeded_artifact_consulted": true,
+    "clean_first_provenance_claimed": false,
+    "formal_approval_created": false,
+    "unsupported_effects": [],
+    "unresolved_expectations": [],
+    "candidate_binding": {
+      "candidate_type": "image-alt-not-descriptive",
+      "identity_scope": "case-and-run-local",
+      "clean_recovery": "0/2",
+      "seeded_recovery": "2/2",
+      "expected_clean_cardinality": 0,
+      "expected_seeded_cardinality": 2,
+      "candidate_ids": [
+        "cand_5bd5c9b01562",
+        "cand_556f99f43c9a"
+      ],
+      "semantic_element_ids": [
+        "e_84ca65c6",
+        "e_bc961bb3"
+      ],
+      "target_testids": [
+        "product-image-prod-desk-lamp",
+        "product-image-prod-notebook-set"
+      ],
+      "clean_summary_sha256": "2484897e59285e5db14a6bb382b789636e4303ce8266a888f97d03edbd2fc9bd",
+      "seeded_summary_sha256": "bc3ee9e25c021908f436a27f1cf387c5982c986e6ebd0ad46e236488330f2f85"
+    },
+    "manual_decisions": [
+      "The draft binds exact observed DOM and accessibility differences to the authoritative mutation metadata.",
+      "Seeded evidence was consulted during scaled preparation; no clean-first or formal-approval claim is made.",
+      "Both reciprocal image-alt changes and both case-local candidate identities are mandatory; either side alone is insufficient.",
+      "The image sources, product-card labels, prices, cart state, and all unrelated image alternatives remain outside the authorized mutation scope.",
+      "Technical isolation records what changed; semantic adequacy of the swapped descriptions remains pending independent assessment."
+    ],
+    "preparation_validation": {
+      "status": "PASS",
+      "source": "production-artifact-isolation-validator",
+      "dom_isolation": "PASS",
+      "ax_isolation": "PASS",
+      "transition_validation": "NOT_APPLICABLE"
+    }
+  }
+}

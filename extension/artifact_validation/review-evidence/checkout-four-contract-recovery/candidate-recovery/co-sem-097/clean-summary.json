@@ -1,0 +1,65 @@
+{
+  "app": "checkout-flow",
+  "config_id": "checkout-co-sem-097",
+  "counts": {
+    "candidate_recovered": 0,
+    "confirmation_scored": 0,
+    "evidence_found": 0,
+    "expectation_invalid": 0,
+    "expected_seeds": 1,
+    "matched_candidates": 0,
+    "recovered_seeds": 0,
+    "report_scored": 0,
+    "state_acquired": 1
+  },
+  "generated_at_utc": "2026-11-30T10:45:21.436133Z",
+  "inputs": {
+    "candidates": "D:/Thesis/checkpoint-reviews/accessgraph-checkout-batch1-33-f81989d-v3/runner-package/cases/co-sem-097/evidence/clean/candidates/candidates.jsonl",
+    "registry": "D:/agco1-f819/benchmarks/registry/benchmark-case-registry.json",
+    "run_dir": "D:/Thesis/checkpoint-reviews/accessgraph-checkout-batch1-33-f81989d-v3/runner-package/cases/co-sem-097/evidence/clean"
+  },
+  "notes": [
+    "Candidate-level recovery is counted per seed, not per matched state or candidate.",
+    "Confirmation, report, static-baseline, graph-ablation, and baseline-negative scoring are not included in this MVP.",
+    "This private evaluation output may contain seed IDs and expected labels; do not copy it into crawler artifacts, candidates, review packets, confirmations, or reports."
+  ],
+  "outputs": {
+    "manifest": "manifest.json",
+    "output_dir": "D:/Thesis/checkpoint-reviews/accessgraph-checkout-batch1-33-f81989d-v3/runner-package/cases/co-sem-097/evidence/clean/evaluation/seeded_recovery/co-sem-097-clean",
+    "summary_json": "seeded_recovery_summary.json",
+    "summary_markdown": "seeded_recovery_summary.md"
+  },
+  "rates": {
+    "candidate_recovery_rate": 0.0,
+    "confirmation_recovery_rate": null,
+    "report_recovery_rate": null
+  },
+  "results": [
+    {
+      "candidate_status": "candidate_missing",
+      "candidate_type": "image-alt-not-descriptive",
+      "confirmation_status": "not_scored",
+      "evidence_status": "evidence_missing",
+      "matched_candidates": [],
+      "matched_evidence": [],
+      "matched_states": [
+        {
+          "benchmark_state_id": "CO-S001",
+          "focused_state_name": "products",
+          "route": "/products",
+          "state_id": "state_0000",
+          "title": "Products | Brightlane Checkout",
+          "url": "http://127.0.0.1:50976/products"
+        }
+      ],
+      "report_status": "not_scored",
+      "seed_id": "co-sem-097",
+      "state_status": "state_acquired",
+      "status": "evidence_missing",
+      "warnings": []
+    }
+  ],
+  "schema_version": "1",
+  "score_run_id": "co-sem-097-clean",
+  "seed_count": 1
+}
