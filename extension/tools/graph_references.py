@@ -27,6 +27,7 @@ REPOSITORY_ROOT = Path(__file__).resolve().parents[2]
 COURSE_CLEAN_PROFILE = "course-portal-clean"
 FINANCE_CLEAN_PROFILE = "finance-portal-clean"
 CHECKOUT_CLEAN_PROFILE = "checkout-clean-v1"
+CHECKOUT_LEGACY_WINDOWS_RUNNER_PATH = r"scripts\benchmarks\checkout\runner.py"
 SUPPORTED_CLEAN_PROFILES = {
   "course-portal": COURSE_CLEAN_PROFILE,
   "finance-portal": FINANCE_CLEAN_PROFILE,
@@ -394,6 +395,7 @@ def _checkout_reference_provenance_errors(
   recipe: dict[str, Any],
 ) -> list[str]:
   from scripts.benchmarks.checkout.runner import (
+    CHECKOUT_RUNNER_REPOSITORY_PATH,
     CHECKOUT_REFERENCE_SOURCE_ACTIONS,
     CONTROLLED_SUPPORT_ORIGIN,
     TARGETED_CLEAN_FROZEN_SOURCE,
@@ -511,7 +513,10 @@ def _checkout_reference_provenance_errors(
   if not isinstance(tooling, dict):
     errors.append("provenance Checkout tooling is missing or invalid")
   else:
-    if tooling.get("runner_path") != "scripts/benchmarks/checkout/runner.py":
+    if tooling.get("runner_path") not in {
+      CHECKOUT_RUNNER_REPOSITORY_PATH,
+      CHECKOUT_LEGACY_WINDOWS_RUNNER_PATH,
+    }:
       errors.append("provenance Checkout runner path is incorrect")
     if not _is_lower_hex(tooling.get("repository_commit"), 40):
       errors.append("provenance Checkout tooling repository_commit is invalid")

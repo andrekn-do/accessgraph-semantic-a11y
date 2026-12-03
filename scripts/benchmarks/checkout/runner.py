@@ -18,6 +18,8 @@ REPO_ROOT = Path(__file__).resolve().parents[3]
 if str(REPO_ROOT) not in sys.path:
   sys.path.insert(0, str(REPO_ROOT))
 
+CHECKOUT_RUNNER_REPOSITORY_PATH = "scripts/benchmarks/checkout/runner.py"
+
 from src.crawler.state.focused_run import (
   FocusedRunRecorder,
   FocusedStateSpec,
@@ -1030,7 +1032,7 @@ def _targeted_workflow_provenance(
       "repository_root": str(REPO_ROOT),
       "repository_commit": _git_identity(REPO_ROOT, "HEAD"),
       "repository_tree": _git_identity(REPO_ROOT, "HEAD^{tree}"),
-      "runner_path": str(Path(__file__).relative_to(REPO_ROOT)),
+      "runner_path": Path(__file__).resolve().relative_to(REPO_ROOT).as_posix(),
       "runner_sha256": _sha256_file(Path(__file__)),
     },
     "application_source": application_source.identities,

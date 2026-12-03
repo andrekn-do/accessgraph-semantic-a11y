@@ -95,14 +95,16 @@ def _write_recipes(tmp_path: Path, recipe: dict) -> Path:
   return path
 
 
-def _source_and_tooling() -> dict:
+def _source_and_tooling(
+  runner_path: str = checkout_runner.CHECKOUT_RUNNER_REPOSITORY_PATH,
+) -> dict:
   frozen = checkout_runner.TARGETED_CLEAN_FROZEN_SOURCE
   return {
     "tooling": {
       "repository_root": "D:/tooling",
       "repository_commit": "a" * 40,
       "repository_tree": "b" * 40,
-      "runner_path": "scripts/benchmarks/checkout/runner.py",
+      "runner_path": runner_path,
       "runner_sha256": "c" * 64,
     },
     "application_source": {
@@ -122,18 +124,28 @@ def _source_and_tooling() -> dict:
   }
 
 
-def _fake_run(recipe: dict, *, support_origin: str | None = None) -> SimpleNamespace:
+def _fake_run(
+  recipe: dict,
+  *,
+  support_origin: str | None = None,
+  runner_path: str = checkout_runner.CHECKOUT_RUNNER_REPOSITORY_PATH,
+) -> SimpleNamespace:
   return SimpleNamespace(
     executed_actions=checkout_runner.CHECKOUT_REFERENCE_SOURCE_ACTIONS[
       recipe["source"]["runner_state"]],
     reached_route=recipe["source"]["route"],
     controlled_support_origin=support_origin,
     verified_preview_origin=CURRENT_PREVIEW_ORIGIN,
-    source_and_tooling=_source_and_tooling(),
+    source_and_tooling=_source_and_tooling(runner_path),
   )
 
 
-def _complete_provenance_run(tmp_path: Path, recipe: dict) -> Path:
+def _complete_provenance_run(
+  tmp_path: Path,
+  recipe: dict,
+  *,
+  runner_path: str = checkout_runner.CHECKOUT_RUNNER_REPOSITORY_PATH,
+) -> Path:
   run_dir = tmp_path / recipe["output_subdir"]
   run_dir.mkdir()
   support = checkout_runner.checkout_reference_requires_controlled_support(recipe)
@@ -148,6 +160,7 @@ def _complete_provenance_run(tmp_path: Path, recipe: dict) -> Path:
     _fake_run(
       recipe,
       support_origin=(checkout_runner.CONTROLLED_SUPPORT_ORIGIN if support else None),
+      runner_path=runner_path,
     ),
     None,
     actual_source_url=f"{CURRENT_PREVIEW_ORIGIN}{recipe['source']['route']}",
@@ -259,6 +272,108 @@ def test_reference_capture_writer_preserves_case_side_and_checkout_provenance(
   assert capture["checkout_reference_acquisition"]["source_and_tooling"] == (
     _source_and_tooling())
   assert path.read_bytes().endswith(b"\n")
+
+
+def test_checkout_writer_serializes_portable_runner_path() -> None:
+  source = SimpleNamespace(
+    frozen_source_verified=True,
+    identities={"source": "preserved"},
+  )
+
+  provenance = checkout_runner._targeted_workflow_provenance(source)
+
+  assert provenance["tooling"]["runner_path"] == (
+    checkout_runner.CHECKOUT_RUNNER_REPOSITORY_PATH)
+  assert "\\" not in provenance["tooling"]["runner_path"]
+  assert provenance["application_source"] == source.identities
+
+
+def test_checkout_provenance_accepts_legacy_windows_runner_path_read_only(
+  tmp_path: Path,
+) -> None:
+  recipe = _recipe(side="seeded")
+  run_dir = _complete_provenance_run(
+    tmp_path,
+    recipe,
+    runner_path=graph_references.CHECKOUT_LEGACY_WINDOWS_RUNNER_PATH,
+  )
+  capture_path = run_dir / "reference_capture.json"
+  original = capture_path.read_bytes()
+
+  result = _validate_reference_provenance(run_dir, recipe)
+
+  assert result["status"] == Status.PASS.value, result
+  assert capture_path.read_bytes() == original
+  capture = json.loads(original)
+  assert capture["checkout_reference_acquisition"]["source_and_tooling"][
+    "tooling"]["runner_path"] == graph_references.CHECKOUT_LEGACY_WINDOWS_RUNNER_PATH
+  assert capture["case_id"] == recipe["case_id"]
+  assert capture["contract_invariant"] == recipe["contract_invariant"]
+  assert capture["profile"] == CHECKOUT_CLEAN_PROFILE
+
+
+@pytest.mark.parametrize(
+  "runner_path",
+  [
+    "scripts/benchmarks/checkout/other.py",
+    "scripts/benchmarks/other/runner.py",
+    "D:\\scripts\\benchmarks\\checkout\\runner.py",
+    r"\\server\share\scripts\benchmarks\checkout\runner.py",
+    "../scripts/benchmarks/checkout/runner.py",
+    "scripts/./benchmarks/checkout/runner.py",
+    "/scripts/benchmarks/checkout/runner.py",
+    r"scripts\benchmarks/checkout\runner.py",
+    "Scripts/benchmarks/checkout/runner.py",
+  ],
+)
+def test_checkout_provenance_rejects_unrelated_runner_paths(
+  tmp_path: Path,
+  runner_path: str,
+) -> None:
+  recipe = _recipe()
+  run_dir = _complete_provenance_run(
+    tmp_path,
+    recipe,
+    runner_path=runner_path,
+  )
+
+  result = _validate_reference_provenance(run_dir, recipe)
+
+  assert result["status"] == Status.FAIL.value
+  assert "provenance Checkout runner path is incorrect" in result["errors"]
+
+
+@pytest.mark.parametrize(
+  "tamper",
+  ["missing-tooling-field", "seeded-profile", "incorrect-frozen-source"],
+)
+def test_checkout_runner_compatibility_preserves_other_provenance_checks(
+  tmp_path: Path,
+  tamper: str,
+) -> None:
+  recipe = _recipe()
+  run_dir = _complete_provenance_run(
+    tmp_path,
+    recipe,
+    runner_path=graph_references.CHECKOUT_LEGACY_WINDOWS_RUNNER_PATH,
+  )
+  capture_path = run_dir / "reference_capture.json"
+  capture = json.loads(capture_path.read_text(encoding="utf-8"))
+  acquisition = capture["checkout_reference_acquisition"]
+  if tamper == "missing-tooling-field":
+    acquisition["source_and_tooling"]["tooling"].pop("runner_sha256")
+  elif tamper == "seeded-profile":
+    acquisition["application_profile"] = "checkout-co-sem-104"
+  else:
+    acquisition["source_and_tooling"]["reviewed_frozen_application_source"] = {
+      **checkout_runner.TARGETED_CLEAN_FROZEN_SOURCE,
+      "checkout_subtree": "0" * 40,
+    }
+  capture_path.write_text(json.dumps(capture) + "\n", encoding="utf-8")
+
+  result = _validate_reference_provenance(run_dir, recipe)
+
+  assert result["status"] == Status.FAIL.value
 
 
 def test_checkout_provenance_round_trip_and_ownership_rejection(tmp_path: Path) -> None:
@@ -689,6 +804,7 @@ def _production_reference_fixture(
   tmp_path: Path,
   *,
   recipe_uses_current_url: bool = False,
+  runner_path: str = checkout_runner.CHECKOUT_RUNNER_REPOSITORY_PATH,
 ) -> tuple[dict, str, Path, dict]:
   contract_path = CONTRACT_ROOT / "co-sem-104.json"
   contract_data = json.loads(contract_path.read_text(encoding="utf-8"))
@@ -805,7 +921,7 @@ def _production_reference_fixture(
   _write_reference_capture(
     run_dir,
     recipe,
-    _fake_run(recipe),
+    _fake_run(recipe, runner_path=runner_path),
     None,
     actual_source_url=source_url,
     actual_destination_url=destination_url,
@@ -835,6 +951,32 @@ def test_real_validate_graph_reference_accepts_verified_preview_portability(
   assert result["status"] == Status.PASS.value, result
   assert result["provenance"]["status"] == Status.PASS.value
   assert result["transition"]["url"] == f"{CURRENT_PREVIEW_ORIGIN}/cart"
+
+
+def test_real_validate_graph_reference_accepts_legacy_windows_runner_path(
+  tmp_path: Path,
+) -> None:
+  recipes, reference_id, reference_root, contract_data = _production_reference_fixture(
+    tmp_path,
+    runner_path=graph_references.CHECKOUT_LEGACY_WINDOWS_RUNNER_PATH,
+  )
+  capture_path = reference_root / reference_id / "reference_capture.json"
+  original = capture_path.read_bytes()
+
+  result = validate_graph_reference(
+    recipes,
+    reference_id,
+    reference_root,
+    contract_from_dict(contract_data),
+    contract_data,
+    require_contract_declaration=False,
+  )
+
+  assert result["status"] == Status.PASS.value, result
+  assert result["provenance"]["status"] == Status.PASS.value
+  assert result["transition"]["status"] == Status.PASS.value
+  assert result["transition"]["url"] == f"{CURRENT_PREVIEW_ORIGIN}/cart"
+  assert capture_path.read_bytes() == original
 
 
 def test_real_validate_graph_reference_rejects_unverified_runtime_port(
