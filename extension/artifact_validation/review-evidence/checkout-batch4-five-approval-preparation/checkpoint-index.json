@@ -1,0 +1,829 @@
+{
+  "schema_version": "checkout-batch4-five-approval-preparation-v1",
+  "status": "inactive-pending-authoritative-formal-decision",
+  "description": "Inactive approval-preparation bindings for five semantically supported Checkout Batch 4 graph cases.",
+  "repository": {
+    "branch": "feature/checkout-batch4-graph",
+    "commit": "74c5d00f0a7cfea591944d3663d35d4c9764a11a",
+    "tree": "b350e785275bba8157d0258f034f254479cadff4",
+    "local_main": "0ff5eccb5f0561512d9fa616cfa4438dd59f1124"
+  },
+  "capture_baseline": {
+    "commit": "658b692329057a7b2b54be76cfcca276a6e3d594",
+    "tree": "b97fe0741cad849159bd80172a7ec9603439adb2",
+    "role": "frozen-checkout-evidence-source"
+  },
+  "source_checkpoint": {
+    "index_path": "extension/artifact_validation/review-evidence/checkout-batch4-five-graph-provisional/checkpoint-index.json",
+    "index_sha256": "606613b37fef74e697728f98ea52ca8d9ac19cb534b657ed60c8130ed9ad271f",
+    "commit": "17f75a7f44839860cee71045e1df8d08f4dce5ae",
+    "tree": "6777f9b35cf92525a90280491b873357e62a6b6d"
+  },
+  "semantic_assessment_checkpoint": {
+    "index_path": "extension/artifact_validation/review-evidence/checkout-batch4-six-semantic-assessment/checkpoint-index.json",
+    "index_sha256": "56a6932cb30a8833966fa6eb0e08cf967103966461eacc6e8432a0085dcc9fd8",
+    "commit": "74c5d00f0a7cfea591944d3663d35d4c9764a11a",
+    "tree": "b350e785275bba8157d0258f034f254479cadff4",
+    "readme_path": "extension/artifact_validation/review-evidence/checkout-batch4-six-semantic-assessment/README.md",
+    "readme_sha256": "20c01a70c8748965b2a5a7b2db2e17e8510562b940dd60514898219e28f96cea"
+  },
+  "graph_reference_checkpoint": {
+    "index_path": "extension/artifact_validation/review-evidence/checkout-batch4-four-graph-reference-binding/checkpoint-index.json",
+    "index_sha256": "35970c39993ed13513db7c2191ed7724dba6070648f735357894ef834f60ff31",
+    "commit": "c6f401401303662b6a5427c35cba861da33e88d9",
+    "tree": "2bf8103a381f45a66377620f5a7abc337b715e99",
+    "requirements_path": "extension/artifact_validation/graph-validation-requirements.json",
+    "requirements_sha256": "fd5e15dd65b4cab2cdf9d15c831d7c883d9deb4f87f44a7a7a6be4107a66e41f"
+  },
+  "frozen_application_source": {
+    "root": "benchmarks/local-spas/checkout-flow",
+    "git_tree": "cd3a2dcc9c15912a3bb6c654f83a1cfa0376f4ad",
+    "sha256": "0840940e56679baa5379126f4b997e7e57c41da6bb64a7a16a74b92f3def29be",
+    "lockfile_sha256": "d8b9e7a5ee06bf0697540cb441e955bdc48c1ffb5679e8cddc2aec2315d54d67"
+  },
+  "case_count": 5,
+  "case_ids": [
+    "co-sem-027",
+    "co-sem-089",
+    "co-sem-102",
+    "co-sem-103",
+    "co-sem-104"
+  ],
+  "excluded_cases": {
+    "co-sem-092": {
+      "semantic_judgment": "INSUFFICIENT_EVIDENCE",
+      "raw_evidence_completeness": "SUFFICIENT",
+      "semantic_evidence_sufficiency": "INSUFFICIENT",
+      "confidence": "LOW",
+      "approval_recommendation": "NEEDS_ADDITIONAL_EVIDENCE",
+      "reason": "A reasonable general-topic heading interpretation remains unresolved."
+    }
+  },
+  "assessment_counts": {
+    "APPROVABLE_WITH_DOCUMENTED_LIMITATIONS": 5,
+    "NEEDS_ADDITIONAL_EVIDENCE": 0,
+    "REJECT": 0,
+    "BLOCKED": 0
+  },
+  "approval_counts": {
+    "authoritative_pass": 0,
+    "pending_formal_decision": 5
+  },
+  "predecessor_approval_inventory": {
+    "committed_checkout_approval_count": 98,
+    "batch4_approved_inactive_count": 15,
+    "inventory_format": "filename<TAB>sha256<LF>, ordinal filename order",
+    "inventory_sha256": "f4897a5e7f7587549862081ed07d3ce0646de4147421ef15460ea09a568b49fa",
+    "prospective_checkout_approval_count_after_separate_authorization": 103,
+    "prospective_batch4_approved_count_after_separate_authorization": 20
+  },
+  "policy_snapshot": {
+    "active_cases": 233,
+    "selected_manifests": 121,
+    "pass": 231,
+    "fail": 0,
+    "insufficient_evidence": 2,
+    "prepared_cases_active": 0
+  },
+  "focused_validation": {
+    "command": "python -m pytest extension/tests/test_checkout_batch4_five_approval_preparation.py -q",
+    "result": "24 passed",
+    "contract_materialization": "PASS (5/5)",
+    "contract_validation": "PASS (5/5: one equivalent captured destination, four production destination-reference bindings)",
+    "graph_report_binding": "PASS (4 reports and 8 case-owned references)",
+    "negative_binding_checks": "PASS (10 mutations rejected)"
+  },
+  "boundaries": {
+    "authoritative_approval_created": false,
+    "active_policy_changed": false,
+    "evidence_duplicated": false,
+    "semantic_assessment_repeated": false,
+    "llm_provider_confirmation_performed": false,
+    "human_expert_confirmation_claimed": false
+  },
+  "readme": {
+    "path": "extension/artifact_validation/review-evidence/checkout-batch4-five-approval-preparation/README.md",
+    "sha256": "3dd0e3dd4af6eadd8ee1806af363aea1815ac0921fd84504e642f9a19ade1303"
+  },
+  "cases": {
+    "co-sem-027": {
+      "taxonomy": "link-text-mismatch",
+      "candidate_id": "cand_25d9625c1eed",
+      "semantic_element_id": "e_bd63f685",
+      "target_testid": "support-returns",
+      "contract": {
+        "pending_path": "extension/artifact_validation/contracts/checkout-scaled-batch-review-pending/co-sem-027.json",
+        "reviewed_path": "extension/artifact_validation/contracts/checkout-co-sem-027-reviewed/co-sem-027.json",
+        "sha256": "8de438b6cac5f10ba1653bba735b375d020459a2ac9796d17f1f94de8f34bc0f"
+      },
+      "semantic_assessment": {
+        "path": "extension/artifact_validation/review-evidence/checkout-batch4-six-semantic-assessment/assessments/co-sem-027.json",
+        "sha256": "82133c52c93393fe2965ee8c5147ce4ebcf0f28b5b890f2c7b2c576e1b3dcca3",
+        "semantic_judgment": "EVIDENCE_SUPPORTS_ASSIGNED_VIOLATION",
+        "confidence": "HIGH",
+        "approval_recommendation": "APPROVABLE_WITH_DOCUMENTED_LIMITATIONS"
+      },
+      "proposal": {
+        "path": "extension/artifact_validation/review-evidence/co-sem-027/review-inputs/co-sem-027-formal-review-proposal.json",
+        "sha256": "b3f8ec2a73dbcb11cbf1211735db6d1ec0be9975d60ed0bbab03b734f435858f"
+      },
+      "cohort": {
+        "path": "extension/artifact_validation/cohorts/checkout-co-sem-027-reviewed-proposal.json",
+        "sha256": "a4b3c6e68f84f1d847ebf52b9cff5e47b63b38eeeeb5cf0683ea9172289e56ed"
+      },
+      "manifest": {
+        "path": "extension/artifact_validation/checkout-co-sem-027-reviewed-proposal-manifest.json",
+        "sha256": "9b67d2066b5a76c731a0f6dbafbb4176b7923645e26241b1b0b8e38c033c40d6"
+      },
+      "mapping": {
+        "path": "extension/artifact_validation/co-sem-027-observed-runs-v1.json",
+        "sha256": "c7e74dbeefb596708bc72740e46b9c15dd5e46f38bab2478d195603960577d49"
+      },
+      "evidence": {
+        "clean_tree_sha256": "43a0489af786f7ae239f301ecd7d259039f4c57a77fb35d65352d6eea6d6ef3c",
+        "seeded_tree_sha256": "a733c3d9d9007910331202931000db950e66dfa2a4d3b2022d7b12972768c50e",
+        "clean_recovery": "0/1",
+        "seeded_recovery": "1/1",
+        "dom_isolation": "PASS",
+        "ax_isolation": "PASS",
+        "transition_validation": "PASS",
+        "destination_validation": "PASS"
+      },
+      "graph_binding": {
+        "required": true,
+        "technical_status": "PASS",
+        "source": {
+          "canonical_state": "CO-S001",
+          "route": "/products",
+          "state": "state_0000"
+        },
+        "clean_transition": {
+          "action": {
+            "primary_trigger": {
+              "accessible_name": "Returns and refunds",
+              "data_testid": "support-returns",
+              "dom_path": "div#root>div>main>div:nth-of-type(2)>aside>section:nth-of-type(2)>a",
+              "href": "http://127.0.0.1:8771/returns-and-refunds.html",
+              "selector": "[data-testid=\"support-returns\"]",
+              "tag_name": "a",
+              "text": "Returns and refunds",
+              "type": "click"
+            },
+            "text": "Open controlled support destination",
+            "type": "focused_script_step"
+          },
+          "from": "state_0000",
+          "to": "state_0005"
+        },
+        "seeded_transition": {
+          "action": {
+            "primary_trigger": {
+              "accessible_name": "Shipping information",
+              "data_testid": "support-returns",
+              "dom_path": "div#root>div>main>div:nth-of-type(2)>aside>section:nth-of-type(2)>a",
+              "href": "http://127.0.0.1:8771/returns-and-refunds.html",
+              "selector": "[data-testid=\"support-returns\"]",
+              "tag_name": "a",
+              "text": "Shipping information",
+              "type": "click"
+            },
+            "text": "Open controlled support destination",
+            "type": "focused_script_step"
+          },
+          "from": "state_0000",
+          "to": "state_0005"
+        },
+        "clean_destination": {
+          "canonical_state": "CO-S008",
+          "route": "/returns-and-refunds.html",
+          "state": "state_0005"
+        },
+        "seeded_destination": {
+          "canonical_state": "CO-S008",
+          "route": "/returns-and-refunds.html",
+          "state": "state_0005"
+        },
+        "destination_validation": {
+          "ax": "PASS",
+          "dom": "PASS",
+          "heading": "Returns and refunds",
+          "mode": "equivalent_destination"
+        },
+        "required_check_not_applicable": false,
+        "mode": "equivalent-captured-destination",
+        "destination_references": null,
+        "independent_destination_reference_required": false,
+        "production_manifest_compatibility": "REQUIRES_AUTHORITATIVE_GRAPH_REQUIREMENT_BEFORE_ACTIVATION"
+      },
+      "semantic_justification": "A link's text and accessible name should identify its purpose or destination. The seeded name promises Shipping information while activation reaches a page exclusively identified as Returns and refunds.",
+      "semantic_reasoning": [
+        "The changed source text and computed name are both Shipping information, so the mismatch affects visible and accessibility-tree users.",
+        "The observed support-returns activation retains the Returns URL and reaches a saved destination whose title, h1, and body concern refunds.",
+        "The Products support panel already contains the genuine Shipping information link, reinforcing that Shipping information and Returns and refunds are distinct destinations."
+      ],
+      "strongest_alternative_interpretation": "Returns and refunds could be treated as part of broad post-purchase shipping support, making Shipping information an imprecise but related umbrella label.",
+      "alternative_resolution": {
+        "ruled_out": true,
+        "reason": "The captured destination contains no shipping-options or delivery-time content and is explicitly titled Returns and refunds. The adjacent genuine Shipping information link demonstrates the application's own distinct purpose vocabulary."
+      },
+      "limitations": [
+        "Seeded evidence was consulted; no clean-first provenance is claimed.",
+        "Historical absolute package paths are retained as truthful but potentially non-portable provenance.",
+        "Full source evidence remains externally sealed and digest-bound.",
+        "Candidate recovery is deterministic pipeline output, not LLM-confirmed semantic judgment.",
+        "No formal semantic assessment, authoritative approval, policy acceptance, or activation is claimed.",
+        "Seeded evidence was consulted; no blinded or clean-first semantic-review provenance is claimed.",
+        "Candidate recovery, source isolation, and graph validation are not semantic confirmation.",
+        "Historical absolute package paths remain provenance references and may not be portable.",
+        "No independent human accessibility-expert or LLM-provider confirmation is claimed.",
+        "Technical PASS and model-generated semantic assessment do not constitute independent human-expert confirmation.",
+        "This pending proposal is not an authoritative approval record.",
+        "Approval preparation is not activation; the case remains outside the current policy.",
+        "co-sem-027 has a validated equivalent-destination transition, but production manifest loading requires an authoritative graph-requirement entry before future activation."
+      ],
+      "authoritative_approval_created": false,
+      "active_policy_selected": false
+    },
+    "co-sem-089": {
+      "taxonomy": "button-label-mismatch",
+      "candidate_id": "cand_fe645c58a91c",
+      "semantic_element_id": "e_42938aaf",
+      "target_testid": "delivery-estimate-trigger",
+      "contract": {
+        "pending_path": "extension/artifact_validation/contracts/checkout-scaled-batch-review-pending/co-sem-089.json",
+        "reviewed_path": "extension/artifact_validation/contracts/checkout-co-sem-089-reviewed/co-sem-089.json",
+        "sha256": "5f03d2f41efcbe2b28035b8b612e631770fdd04a8011b2f2d7636b9460891296"
+      },
+      "semantic_assessment": {
+        "path": "extension/artifact_validation/review-evidence/checkout-batch4-six-semantic-assessment/assessments/co-sem-089.json",
+        "sha256": "c47a25a8f1680c2f935c3c4988d2e1f869441c5f80f01b78dabc167c4b78334c",
+        "semantic_judgment": "EVIDENCE_SUPPORTS_ASSIGNED_VIOLATION",
+        "confidence": "MODERATE",
+        "approval_recommendation": "APPROVABLE_WITH_DOCUMENTED_LIMITATIONS"
+      },
+      "proposal": {
+        "path": "extension/artifact_validation/review-evidence/co-sem-089/review-inputs/co-sem-089-formal-review-proposal.json",
+        "sha256": "4f543119f872ae9bf898cc073bab88cb5a32e4867e3f2eff4d6fa8abe9f751d4"
+      },
+      "cohort": {
+        "path": "extension/artifact_validation/cohorts/checkout-co-sem-089-reviewed-proposal.json",
+        "sha256": "ecf478bdc47ace894a70e816abc6b38f817f550165d2ceaec7e673c363c7fc0d"
+      },
+      "manifest": {
+        "path": "extension/artifact_validation/checkout-co-sem-089-reviewed-proposal-manifest.json",
+        "sha256": "6f9bd5c5fc6c4f6bbcfc14d5b36bf5adad204e0a4bad65d6c11ca0ff44c09f03"
+      },
+      "mapping": {
+        "path": "extension/artifact_validation/co-sem-089-observed-runs-v1.json",
+        "sha256": "4cd7f1fb4278b2a49e29b349dc37549671cc1ae9c9acc11b9b1973689620325b"
+      },
+      "evidence": {
+        "clean_tree_sha256": "b5e66cf0def42a3441978ce0227d973cfd36e2944410562eb2f9334ba919d2b6",
+        "seeded_tree_sha256": "93232014c85f84bc91cec069f722d880de7b356885c9714203ac918ba2c0bf07",
+        "clean_recovery": "0/1",
+        "seeded_recovery": "1/1",
+        "dom_isolation": "PASS",
+        "ax_isolation": "PASS",
+        "transition_validation": "PASS",
+        "destination_validation": "PASS"
+      },
+      "graph_binding": {
+        "required": true,
+        "technical_status": "PASS",
+        "source": {
+          "canonical_state": "CO-S002",
+          "route": "/cart",
+          "state": "state_0001"
+        },
+        "clean_transition": {
+          "action": {
+            "primary_trigger": {
+              "accessible_name": "Delivery estimate",
+              "button_type": "button",
+              "data_testid": "delivery-estimate-trigger",
+              "dom_path": "div#root>div>main>div:nth-of-type(2)>div>aside>button:nth-of-type(1)",
+              "selector": "[data-testid=\"delivery-estimate-trigger\"]",
+              "tag_name": "button",
+              "text": "Delivery estimate",
+              "type": "click"
+            },
+            "text": "Activate Delivery estimate",
+            "type": "focused_script_step"
+          },
+          "from": "state_0001",
+          "to": "state_0002"
+        },
+        "seeded_transition": {
+          "action": {
+            "primary_trigger": {
+              "accessible_name": "Delivery estimate",
+              "button_type": "button",
+              "data_testid": "delivery-estimate-trigger",
+              "dom_path": "div#root>div>main>div:nth-of-type(2)>div>aside>button:nth-of-type(1)",
+              "selector": "[data-testid=\"delivery-estimate-trigger\"]",
+              "tag_name": "button",
+              "text": "Delivery estimate",
+              "type": "click"
+            },
+            "text": "Activate Delivery estimate",
+            "type": "focused_script_step"
+          },
+          "from": "state_0001",
+          "to": "state_0002"
+        },
+        "clean_destination": {
+          "canonical_state": "CO-S013",
+          "route": "/cart",
+          "state": "state_0002"
+        },
+        "seeded_destination": {
+          "canonical_state": "CO-S009",
+          "route": "/cart",
+          "state": "state_0002"
+        },
+        "destination_validation": {
+          "clean": "delivery-estimate-expanded",
+          "mode": "distinct_destination_invariants",
+          "seeded": "shipping-information-dialog",
+          "status": "PASS"
+        },
+        "required_check_not_applicable": false,
+        "mode": "independent-destination-reference-binding",
+        "requirement_strategy": "paired_transition_invariants",
+        "destination_relation": "different",
+        "destination_references": {
+          "clean": "checkout-co-sem-089-clean-delivery-estimate",
+          "seeded": "checkout-co-sem-089-seeded-shipping-dialog"
+        },
+        "production_report_path": "extension/artifact_validation/review-evidence/checkout-batch4-four-graph-reference-binding/production-validation/reports/co-sem-089.json",
+        "production_report_sha256": "49fde91ff5c43f5ab46bfab24dcefe485bfb30e20d47d3ccef3ba2f3854fc3ab"
+      },
+      "semantic_justification": "A button label should describe the action or result users receive. Delivery estimate promises timing information; the seeded activation opens the separate Shipping information dialog without an estimate.",
+      "semantic_reasoning": [
+        "The button's visible and accessible names remain Delivery estimate and the source Cart provides a separate Shipping information button.",
+        "The clean activation exposes a concrete 3-5 business day estimate, establishing the labelled action's normal purpose.",
+        "The seeded dialog is titled Shipping information and says only that details will be confirmed later; it does not provide an estimated date or range."
+      ],
+      "strongest_alternative_interpretation": "The Shipping information dialog is delivery-related and explains when delivery details are confirmed, so it might be considered relevant to a request for a delivery estimate.",
+      "alternative_resolution": {
+        "ruled_out": true,
+        "reason": "Related subject matter is not the promised result: the dialog supplies no estimate and duplicates the purpose of a distinct adjacent control, while the clean result demonstrates the specific timing information users are led to expect."
+      },
+      "limitations": [
+        "Seeded evidence was consulted; no clean-first provenance is claimed.",
+        "Historical absolute package paths are retained as truthful but potentially non-portable provenance.",
+        "Full source evidence remains externally sealed and digest-bound.",
+        "Candidate recovery is deterministic pipeline output, not LLM-confirmed semantic judgment.",
+        "No formal semantic assessment, authoritative approval, policy acceptance, or activation is claimed.",
+        "This is the most semantically subjective case in the set because the wrong dialog remains delivery-related; confidence is therefore MODERATE.",
+        "Seeded evidence was consulted; no blinded or clean-first semantic-review provenance is claimed.",
+        "An earlier reference-acquisition CLI invocation exited 2; retained references later passed production validation.",
+        "Observed delivery-estimate-trigger and independent shipping-information-trigger actions remain distinct.",
+        "No independent human accessibility-expert or LLM-provider confirmation is claimed.",
+        "Technical PASS and model-generated semantic assessment do not constitute independent human-expert confirmation.",
+        "This pending proposal is not an authoritative approval record.",
+        "Approval preparation is not activation; the case remains outside the current policy."
+      ],
+      "authoritative_approval_created": false,
+      "active_policy_selected": false
+    },
+    "co-sem-102": {
+      "taxonomy": "link-text-mismatch",
+      "candidate_id": "cand_7dda73bffe32",
+      "semantic_element_id": "e_ba5b7c56",
+      "target_testid": "support-shipping",
+      "contract": {
+        "pending_path": "extension/artifact_validation/contracts/checkout-scaled-batch-review-pending/co-sem-102.json",
+        "reviewed_path": "extension/artifact_validation/contracts/checkout-co-sem-102-reviewed/co-sem-102.json",
+        "sha256": "740a9a218f27addda6aa9b46567fa527ebc8c4281363b89a1d0b32c9c7db506c"
+      },
+      "semantic_assessment": {
+        "path": "extension/artifact_validation/review-evidence/checkout-batch4-six-semantic-assessment/assessments/co-sem-102.json",
+        "sha256": "177895be11c92a04be24adc1adccc6c2a2f62f7cab970e63f0fbaac874458ae9",
+        "semantic_judgment": "EVIDENCE_SUPPORTS_ASSIGNED_VIOLATION",
+        "confidence": "HIGH",
+        "approval_recommendation": "APPROVABLE_WITH_DOCUMENTED_LIMITATIONS"
+      },
+      "proposal": {
+        "path": "extension/artifact_validation/review-evidence/co-sem-102/review-inputs/co-sem-102-formal-review-proposal.json",
+        "sha256": "f29e00973dd51ca66d066cb496ccb849b00fb461b26dcb1f1180d34dfa49c6ac"
+      },
+      "cohort": {
+        "path": "extension/artifact_validation/cohorts/checkout-co-sem-102-reviewed-proposal.json",
+        "sha256": "cd22be18373207f147ee5157d44d44de6cb6c39ad268d1cdf12ff5201036e2f8"
+      },
+      "manifest": {
+        "path": "extension/artifact_validation/checkout-co-sem-102-reviewed-proposal-manifest.json",
+        "sha256": "96c05bdf9db4348bdd6e6e78596608430cfba08bccf4f8708aadfecaf612a969"
+      },
+      "mapping": {
+        "path": "extension/artifact_validation/co-sem-102-observed-runs-v1.json",
+        "sha256": "32cce07530c23dbda06f04233e76215fe511c0217212d81da137b87ffa73aaf0"
+      },
+      "evidence": {
+        "clean_tree_sha256": "77e75212f35b163b3084b94d18dec39ef40f882c2e757077c43c3f396ae2fc22",
+        "seeded_tree_sha256": "494135c51f13870f16100c9e0479131ccaf53169be8b507e1fa77172121b8172",
+        "clean_recovery": "0/1",
+        "seeded_recovery": "1/1",
+        "dom_isolation": "PASS",
+        "ax_isolation": "PASS",
+        "transition_validation": "PASS",
+        "destination_validation": "PASS"
+      },
+      "graph_binding": {
+        "required": true,
+        "technical_status": "PASS",
+        "source": {
+          "canonical_state": "CO-S001",
+          "route": "/products",
+          "state": "state_0000"
+        },
+        "clean_transition": {
+          "action": {
+            "primary_trigger": {
+              "accessible_name": "Shipping information",
+              "data_testid": "support-shipping",
+              "dom_path": "div#root>div>main>div:nth-of-type(2)>aside>section:nth-of-type(2)>div>a",
+              "href": "http://127.0.0.1:8771/shipping-information.html",
+              "selector": "[data-testid=\"support-shipping\"]",
+              "tag_name": "a",
+              "text": "Shipping information",
+              "type": "click"
+            },
+            "text": "Open controlled support destination",
+            "type": "focused_script_step"
+          },
+          "from": "state_0000",
+          "to": "state_0001"
+        },
+        "seeded_transition": {
+          "action": {
+            "primary_trigger": {
+              "accessible_name": "Shipping information",
+              "data_testid": "support-shipping",
+              "dom_path": "div#root>div>main>div:nth-of-type(2)>aside>section:nth-of-type(2)>div>a",
+              "href": "http://127.0.0.1:8771/resource.html",
+              "selector": "[data-testid=\"support-shipping\"]",
+              "tag_name": "a",
+              "text": "Shipping information",
+              "type": "click"
+            },
+            "text": "Open controlled support destination",
+            "type": "focused_script_step"
+          },
+          "from": "state_0000",
+          "to": "state_0005"
+        },
+        "clean_destination": {
+          "canonical_state": "CO-S008",
+          "route": "/shipping-information.html",
+          "state": "state_0001",
+          "title": "Shipping information"
+        },
+        "seeded_destination": {
+          "canonical_state": "CO-S008",
+          "route": "/returns-and-refunds.html",
+          "state": "state_0005",
+          "title": "Returns and refunds"
+        },
+        "destination_validation": {
+          "clean": "shipping-information",
+          "mode": "distinct_destination_invariants",
+          "seeded": "returns-and-refunds-via-resource-redirect",
+          "status": "PASS"
+        },
+        "required_check_not_applicable": false,
+        "mode": "independent-destination-reference-binding",
+        "requirement_strategy": "paired_transition_invariants",
+        "destination_relation": "different",
+        "destination_references": {
+          "clean": "checkout-co-sem-102-clean-shipping",
+          "seeded": "checkout-co-sem-102-seeded-returns"
+        },
+        "production_report_path": "extension/artifact_validation/review-evidence/checkout-batch4-four-graph-reference-binding/production-validation/reports/co-sem-102.json",
+        "production_report_sha256": "7d8021b3d809d9196367f79e606b546205741a0601ab45099e34c0062e17bccd"
+      },
+      "semantic_justification": "A link label must communicate the purpose of the destination actually reached. Source-side Shipping information remains coherent, but the seeded activation reaches a Returns and refunds page.",
+      "semantic_reasoning": [
+        "The source label, accessible name, and Shipping help context consistently promise shipping information.",
+        "The seeded browser transition follows the non-purpose-revealing resource target to a saved Returns and refunds destination whose title, h1, and body establish a different purpose.",
+        "Independent shipping and Returns reference captures match the respective observed destinations, so the judgment does not infer purpose from the source href."
+      ],
+      "strongest_alternative_interpretation": "The resource URL could be an implementation redirect or alias that still serves shipping information despite its non-descriptive path.",
+      "alternative_resolution": {
+        "ruled_out": true,
+        "reason": "The actual final page, not the intermediate source attribute, is captured with Returns and refunds title, h1, and refund content, and matches the independent Returns reference."
+      },
+      "limitations": [
+        "Seeded evidence was consulted; no clean-first provenance is claimed.",
+        "Historical absolute package paths are retained as truthful but potentially non-portable provenance.",
+        "Full source evidence remains externally sealed and digest-bound.",
+        "Candidate recovery is deterministic pipeline output, not LLM-confirmed semantic judgment.",
+        "No formal semantic assessment, authoritative approval, policy acceptance, or activation is claimed.",
+        "Seeded evidence was consulted; no blinded or clean-first semantic-review provenance is claimed.",
+        "Candidate recovery and graph-reference validation are not semantic confirmation.",
+        "An earlier reference-acquisition CLI invocation exited 2; retained references later passed production validation.",
+        "Observed support-shipping and independent support-returns actions are intentionally distinct and are not represented as the same trigger.",
+        "No independent human accessibility-expert or LLM-provider confirmation is claimed.",
+        "Technical PASS and model-generated semantic assessment do not constitute independent human-expert confirmation.",
+        "This pending proposal is not an authoritative approval record.",
+        "Approval preparation is not activation; the case remains outside the current policy."
+      ],
+      "authoritative_approval_created": false,
+      "active_policy_selected": false
+    },
+    "co-sem-103": {
+      "taxonomy": "button-label-mismatch",
+      "candidate_id": "cand_113eac03307e",
+      "semantic_element_id": "e_8079e32f",
+      "target_testid": "continue-to-payment",
+      "contract": {
+        "pending_path": "extension/artifact_validation/contracts/checkout-scaled-batch-review-pending/co-sem-103.json",
+        "reviewed_path": "extension/artifact_validation/contracts/checkout-co-sem-103-reviewed/co-sem-103.json",
+        "sha256": "158a6a334c588825a0f38ac39309d19984817cd56194a9f981b531c8c3dac5c9"
+      },
+      "semantic_assessment": {
+        "path": "extension/artifact_validation/review-evidence/checkout-batch4-six-semantic-assessment/assessments/co-sem-103.json",
+        "sha256": "d42cb09fb7e68b5a8772a1b0f218777d555f87d078ae12104a0064e6b16c791b",
+        "semantic_judgment": "EVIDENCE_SUPPORTS_ASSIGNED_VIOLATION",
+        "confidence": "HIGH",
+        "approval_recommendation": "APPROVABLE_WITH_DOCUMENTED_LIMITATIONS"
+      },
+      "proposal": {
+        "path": "extension/artifact_validation/review-evidence/co-sem-103/review-inputs/co-sem-103-formal-review-proposal.json",
+        "sha256": "1de5e9b29761428497858678f4e8488912bef42245f11f102f03bcb13eec4d8c"
+      },
+      "cohort": {
+        "path": "extension/artifact_validation/cohorts/checkout-co-sem-103-reviewed-proposal.json",
+        "sha256": "a310e0b2ee4cec814c0dde67ceea8344fc38b31128eea4f5cc6175b5bf34f74c"
+      },
+      "manifest": {
+        "path": "extension/artifact_validation/checkout-co-sem-103-reviewed-proposal-manifest.json",
+        "sha256": "4a816ca8aacd626770a94359ec077a14f64b46f1074c996e1cb242199c497675"
+      },
+      "mapping": {
+        "path": "extension/artifact_validation/co-sem-103-observed-runs-v1.json",
+        "sha256": "6c0d95747d451e5bbfa79f074caf19d0f808c8f56428f3739ddfa5471fc78808"
+      },
+      "evidence": {
+        "clean_tree_sha256": "e910d27a8482b7176573b76e96c845845b8fe4cb3945931369853ed6147f6873",
+        "seeded_tree_sha256": "a4143b5fc256e7c2f3d94e6f61f6a9335ac5b49bcadce831f5ac8f2a21d0e5a8",
+        "clean_recovery": "0/1",
+        "seeded_recovery": "1/1",
+        "dom_isolation": "PASS",
+        "ax_isolation": "PASS",
+        "transition_validation": "PASS",
+        "destination_validation": "PASS"
+      },
+      "graph_binding": {
+        "required": true,
+        "technical_status": "PASS",
+        "source": {
+          "canonical_state": "CO-S003",
+          "route": "/checkout/address",
+          "state": "state_0002"
+        },
+        "clean_transition": {
+          "action": {
+            "primary_trigger": {
+              "accessible_name": "Continue to payment",
+              "button_type": "submit",
+              "data_testid": "continue-to-payment",
+              "dom_path": "div#root>div>main>div:nth-of-type(2)>div>section>form>button",
+              "selector": "[data-testid=\"continue-to-payment\"]",
+              "tag_name": "button",
+              "text": "Continue to payment",
+              "type": "click"
+            },
+            "text": "Submit shipping address",
+            "type": "focused_script_step"
+          },
+          "from": "state_0002",
+          "to": "state_0003"
+        },
+        "seeded_transition": {
+          "action": {
+            "primary_trigger": {
+              "accessible_name": "Continue to payment",
+              "button_type": "submit",
+              "data_testid": "continue-to-payment",
+              "dom_path": "div#root>div>main>div:nth-of-type(2)>div>section>form>button",
+              "selector": "[data-testid=\"continue-to-payment\"]",
+              "tag_name": "button",
+              "text": "Continue to payment",
+              "type": "click"
+            },
+            "text": "Submit shipping address",
+            "type": "focused_script_step"
+          },
+          "from": "state_0002",
+          "to": "state_0003"
+        },
+        "clean_destination": {
+          "canonical_state": "CO-S004",
+          "route": "/checkout/payment",
+          "state": "state_0003"
+        },
+        "seeded_destination": {
+          "canonical_state": "CO-S018",
+          "route": "/cart",
+          "state": "state_0003"
+        },
+        "destination_validation": {
+          "clean": "payment-route",
+          "mode": "distinct_destination_invariants",
+          "seeded": "cart-route-CO-S018",
+          "status": "PASS"
+        },
+        "required_check_not_applicable": false,
+        "mode": "independent-destination-reference-binding",
+        "requirement_strategy": "paired_transition_invariants",
+        "destination_relation": "different",
+        "destination_references": {
+          "clean": "checkout-co-sem-103-clean-payment",
+          "seeded": "checkout-co-sem-103-seeded-cart"
+        },
+        "production_report_path": "extension/artifact_validation/review-evidence/checkout-batch4-four-graph-reference-binding/production-validation/reports/co-sem-103.json",
+        "production_report_sha256": "8696b463fc8993e541462f241a590a5bd67c85dfb9b5fca4193551038162ad10"
+      },
+      "semantic_justification": "A workflow button labelled Continue to payment promises progression from Shipping address to Payment. After a valid form submission, navigating to Cart makes the label inaccurate for the action actually performed.",
+      "semantic_reasoning": [
+        "The visible and accessible names, submit semantics, Address page context, and checkout progress all identify Payment as the promised next step.",
+        "The focused runner fills the same valid address values before both activations; clean reaches Payment while seeded reaches Cart.",
+        "The saved seeded result is unmistakably Cart and contains no intervening validation error or explanation that would reinterpret Continue to payment as a return-to-cart action."
+      ],
+      "strongest_alternative_interpretation": "The Cart result could be a valid recovery path caused by invalid or incomplete address input rather than a label/action mismatch.",
+      "alternative_resolution": {
+        "ruled_out": true,
+        "reason": "The committed runner fills the validated address fixture before clicking, the clean run with the same workflow reaches Payment, and the seeded run navigates away to Cart rather than remaining on Address with validation errors."
+      },
+      "limitations": [
+        "Seeded evidence was consulted; no clean-first provenance is claimed.",
+        "Historical absolute package paths are retained as truthful but potentially non-portable provenance.",
+        "Full source evidence remains externally sealed and digest-bound.",
+        "Candidate recovery is deterministic pipeline output, not LLM-confirmed semantic judgment.",
+        "No formal semantic assessment, authoritative approval, policy acceptance, or activation is claimed.",
+        "The saved source screenshot is captured before field entry; valid form entry is established by the committed focused runner and successful transition rather than by persisted source-field values.",
+        "Seeded evidence was consulted; no blinded or clean-first semantic-review provenance is claimed.",
+        "An earlier reference-acquisition CLI invocation exited 2; retained references later passed production validation.",
+        "Observed continue-to-payment and independent nav-cart reference actions remain distinct.",
+        "No independent human accessibility-expert or LLM-provider confirmation is claimed.",
+        "Technical PASS and model-generated semantic assessment do not constitute independent human-expert confirmation.",
+        "This pending proposal is not an authoritative approval record.",
+        "Approval preparation is not activation; the case remains outside the current policy."
+      ],
+      "authoritative_approval_created": false,
+      "active_policy_selected": false
+    },
+    "co-sem-104": {
+      "taxonomy": "button-label-mismatch",
+      "candidate_id": "cand_6424c2229c4d",
+      "semantic_element_id": "e_12d0953f",
+      "target_testid": "cart-increment-prod-desk-lamp",
+      "contract": {
+        "pending_path": "extension/artifact_validation/contracts/checkout-scaled-batch-review-pending/co-sem-104.json",
+        "reviewed_path": "extension/artifact_validation/contracts/checkout-co-sem-104-reviewed/co-sem-104.json",
+        "sha256": "cf50345b05b8e92cc53f3b6d87eed98a5d0f09e8fa19e4adb2962d2a297a9c7e"
+      },
+      "semantic_assessment": {
+        "path": "extension/artifact_validation/review-evidence/checkout-batch4-six-semantic-assessment/assessments/co-sem-104.json",
+        "sha256": "9d8a981f045e898161602939dab78dda4b64df10d24f153ba47434f53d91ea50",
+        "semantic_judgment": "EVIDENCE_SUPPORTS_ASSIGNED_VIOLATION",
+        "confidence": "HIGH",
+        "approval_recommendation": "APPROVABLE_WITH_DOCUMENTED_LIMITATIONS"
+      },
+      "proposal": {
+        "path": "extension/artifact_validation/review-evidence/co-sem-104/review-inputs/co-sem-104-formal-review-proposal.json",
+        "sha256": "1e18890ec3d1cbfd583fb25117a1cd70faa59340d6eed8e9cca4430f12bcc064"
+      },
+      "cohort": {
+        "path": "extension/artifact_validation/cohorts/checkout-co-sem-104-reviewed-proposal.json",
+        "sha256": "7b7492b5733e9ab8464b2ab66e117adf583762ac5e6c4c0d5567493c41db2749"
+      },
+      "manifest": {
+        "path": "extension/artifact_validation/checkout-co-sem-104-reviewed-proposal-manifest.json",
+        "sha256": "9668965b3fc8eba05bc187f3b669c7c1840d7061de48e698b6392c5d7e913f0d"
+      },
+      "mapping": {
+        "path": "extension/artifact_validation/co-sem-104-observed-runs-v1.json",
+        "sha256": "700744d1246dcdaf9da31a0f514be9bba666eb40f68f87a77e08478fd118feea"
+      },
+      "evidence": {
+        "clean_tree_sha256": "4905fe7c00cdba60dd993ce4651e3be2533e972fbc198568d7fe60bab9e470e3",
+        "seeded_tree_sha256": "8845be8e884b32e5e6b20fc36daa77f2d139d50e468033913637b6947a52bea9",
+        "clean_recovery": "0/1",
+        "seeded_recovery": "1/1",
+        "dom_isolation": "PASS",
+        "ax_isolation": "PASS",
+        "transition_validation": "PASS",
+        "destination_validation": "PASS"
+      },
+      "graph_binding": {
+        "required": true,
+        "technical_status": "PASS",
+        "source": {
+          "canonical_state": "CO-S002",
+          "route": "/cart",
+          "state": "state_0001"
+        },
+        "clean_transition": {
+          "action": {
+            "primary_trigger": {
+              "accessible_name": "Increase Desk lamp quantity",
+              "button_type": "button",
+              "data_testid": "cart-increment-prod-desk-lamp",
+              "dom_path": "main>div:nth-of-type(2)>div>section>ul>li:nth-of-type(1)>div:nth-of-type(2)>button:nth-of-type(2)",
+              "selector": "[data-testid=\"cart-increment-prod-desk-lamp\"]",
+              "tag_name": "button",
+              "text": "+",
+              "type": "click"
+            },
+            "text": "Activate Increase Desk lamp quantity",
+            "type": "focused_script_step"
+          },
+          "from": "state_0001",
+          "to": "state_0002"
+        },
+        "seeded_transition": {
+          "action": {
+            "primary_trigger": {
+              "accessible_name": "Increase Desk lamp quantity",
+              "button_type": "button",
+              "data_testid": "cart-increment-prod-desk-lamp",
+              "dom_path": "main>div:nth-of-type(2)>div>section>ul>li:nth-of-type(1)>div:nth-of-type(2)>button:nth-of-type(2)",
+              "selector": "[data-testid=\"cart-increment-prod-desk-lamp\"]",
+              "tag_name": "button",
+              "text": "+",
+              "type": "click"
+            },
+            "text": "Activate Increase Desk lamp quantity",
+            "type": "focused_script_step"
+          },
+          "from": "state_0001",
+          "to": "state_0002"
+        },
+        "clean_destination": {
+          "canonical_state": "CO-S019",
+          "route": "/cart",
+          "state": "state_0002",
+          "title": "Cart | Brightlane Checkout"
+        },
+        "seeded_destination": {
+          "canonical_state": "CO-S019",
+          "route": "/cart",
+          "state": "state_0002",
+          "title": "Cart | Brightlane Checkout"
+        },
+        "destination_validation": {
+          "clean_quantities": {
+            "desk_lamp": 2,
+            "notebook_set": 1
+          },
+          "mode": "distinct_quantity_result_invariants",
+          "seeded_quantities": {
+            "desk_lamp": 1,
+            "notebook_set": 2
+          },
+          "status": "PASS"
+        },
+        "required_check_not_applicable": false,
+        "mode": "independent-destination-reference-binding",
+        "requirement_strategy": "paired_transition_invariants",
+        "destination_relation": "different",
+        "destination_references": {
+          "clean": "checkout-co-sem-104-clean-desk-increment",
+          "seeded": "checkout-co-sem-104-seeded-notebook-increment"
+        },
+        "production_report_path": "extension/artifact_validation/review-evidence/checkout-batch4-four-graph-reference-binding/production-validation/reports/co-sem-104.json",
+        "production_report_sha256": "8a6130e2ba30ddf0dff5737910ed6eb3f5f9a5b28a7b211eade09a1b059b4753"
+      },
+      "semantic_justification": "A button's accessible name and row context identify the object its action affects. Increase Desk lamp quantity is incorrect when the observed activation changes Notebook set and leaves Desk lamp unchanged.",
+      "semantic_reasoning": [
+        "The activated control is the Desk lamp row's increment button and explicitly names Desk lamp as its action target.",
+        "Both source runs start at quantity 1 for both products, ruling out a different starting cart as the explanation.",
+        "The seeded quantities, line totals, order total, and status text consistently show a Notebook set increment, while the clean run consistently shows the promised Desk lamp increment."
+      ],
+      "strongest_alternative_interpretation": "The button action could be correct while the destination quantities or total are independently miscalculated or rendered against the wrong rows.",
+      "alternative_resolution": {
+        "ruled_out": true,
+        "reason": "The seeded result is internally coherent with a Notebook set increment: Notebook changes from 1 to 2, Desk lamp remains 1, the total rises by the Notebook price, and the live status names Notebook set. This is a wrong action target, not an isolated arithmetic defect."
+      },
+      "limitations": [
+        "Seeded evidence was consulted; no clean-first provenance is claimed.",
+        "Historical absolute package paths are retained as truthful but potentially non-portable provenance.",
+        "Full source evidence remains externally sealed and digest-bound.",
+        "Candidate recovery is deterministic pipeline output, not LLM-confirmed semantic judgment.",
+        "No formal semantic assessment, authoritative approval, policy acceptance, or activation is claimed.",
+        "Seeded evidence was consulted; no blinded or clean-first semantic-review provenance is claimed.",
+        "An earlier reference-acquisition CLI invocation exited 2; retained references later passed production validation.",
+        "Observed Desk lamp activation and independent Notebook set reference activation are distinct actions and remain separately identified.",
+        "No independent human accessibility-expert or LLM-provider confirmation is claimed.",
+        "Technical PASS and model-generated semantic assessment do not constitute independent human-expert confirmation.",
+        "This pending proposal is not an authoritative approval record.",
+        "Approval preparation is not activation; the case remains outside the current policy."
+      ],
+      "authoritative_approval_created": false,
+      "active_policy_selected": false
+    }
+  }
+}

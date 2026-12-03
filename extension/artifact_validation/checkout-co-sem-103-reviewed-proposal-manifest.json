@@ -1,0 +1,16 @@
+{
+  "schema_version": "artifact-isolation-manifest-v1",
+  "description": "Inactive formal-review proposal for Checkout co-sem-103; not selected by current policy.",
+  "cases": [
+    {
+      "case_id": "co-sem-103",
+      "contract": "contracts/checkout-co-sem-103-reviewed/co-sem-103.json",
+      "clean_run": "versioned-observed-runs/checkout-batch4-five-approval-v1/co-sem-103/clean",
+      "seeded_run": "versioned-observed-runs/checkout-batch4-five-approval-v1/co-sem-103/seeded",
+      "destination_references": {
+        "clean": "checkout-co-sem-103-clean-payment",
+        "seeded": "checkout-co-sem-103-seeded-cart"
+      }
+    }
+  ]
+}

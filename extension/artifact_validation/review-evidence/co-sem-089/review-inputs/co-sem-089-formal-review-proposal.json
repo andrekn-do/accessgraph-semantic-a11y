@@ -1,0 +1,624 @@
+{
+  "schema_version": "artifact-contract-review-proposal-v1",
+  "target_review_schema": "artifact-contract-review-v1",
+  "record_status": "pending-formal-decision",
+  "affirmative_formal_review_decision_recorded": false,
+  "active_policy_acceptance_performed": false,
+  "case_id": "co-sem-089",
+  "taxonomy": "button-label-mismatch",
+  "application": "checkout-flow",
+  "cohort": "checkout-co-sem-089-reviewed",
+  "proposed_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+  "repository": {
+    "branch": "feature/checkout-batch4-graph",
+    "commit": "74c5d00f0a7cfea591944d3663d35d4c9764a11a",
+    "tree": "b350e785275bba8157d0258f034f254479cadff4",
+    "local_main": "0ff5eccb5f0561512d9fa616cfa4438dd59f1124"
+  },
+  "source_checkpoint": {
+    "index_path": "extension/artifact_validation/review-evidence/checkout-batch4-five-graph-provisional/checkpoint-index.json",
+    "index_sha256": "606613b37fef74e697728f98ea52ca8d9ac19cb534b657ed60c8130ed9ad271f",
+    "commit": "17f75a7f44839860cee71045e1df8d08f4dce5ae",
+    "tree": "6777f9b35cf92525a90280491b873357e62a6b6d"
+  },
+  "semantic_assessment_checkpoint": {
+    "index_path": "extension/artifact_validation/review-evidence/checkout-batch4-six-semantic-assessment/checkpoint-index.json",
+    "index_sha256": "56a6932cb30a8833966fa6eb0e08cf967103966461eacc6e8432a0085dcc9fd8",
+    "commit": "74c5d00f0a7cfea591944d3663d35d4c9764a11a",
+    "tree": "b350e785275bba8157d0258f034f254479cadff4",
+    "readme_path": "extension/artifact_validation/review-evidence/checkout-batch4-six-semantic-assessment/README.md",
+    "readme_sha256": "20c01a70c8748965b2a5a7b2db2e17e8510562b940dd60514898219e28f96cea"
+  },
+  "graph_reference_checkpoint": {
+    "index_path": "extension/artifact_validation/review-evidence/checkout-batch4-four-graph-reference-binding/checkpoint-index.json",
+    "index_sha256": "35970c39993ed13513db7c2191ed7724dba6070648f735357894ef834f60ff31",
+    "commit": "c6f401401303662b6a5427c35cba861da33e88d9",
+    "tree": "2bf8103a381f45a66377620f5a7abc337b715e99",
+    "requirements_path": "extension/artifact_validation/graph-validation-requirements.json",
+    "requirements_sha256": "fd5e15dd65b4cab2cdf9d15c831d7c883d9deb4f87f44a7a7a6be4107a66e41f"
+  },
+  "capture_baseline": {
+    "commit": "658b692329057a7b2b54be76cfcca276a6e3d594",
+    "tree": "b97fe0741cad849159bd80172a7ec9603439adb2",
+    "role": "frozen-checkout-evidence-source"
+  },
+  "frozen_application_source": {
+    "root": "benchmarks/local-spas/checkout-flow",
+    "git_tree": "cd3a2dcc9c15912a3bb6c654f83a1cfa0376f4ad",
+    "sha256": "0840940e56679baa5379126f4b997e7e57c41da6bb64a7a16a74b92f3def29be",
+    "lockfile_sha256": "d8b9e7a5ee06bf0697540cb441e955bdc48c1ffb5679e8cddc2aec2315d54d67"
+  },
+  "contract": {
+    "review_pending_path": "extension/artifact_validation/contracts/checkout-scaled-batch-review-pending/co-sem-089.json",
+    "proposed_reviewed_path": "extension/artifact_validation/contracts/checkout-co-sem-089-reviewed/co-sem-089.json",
+    "sha256": "5f03d2f41efcbe2b28035b8b612e631770fdd04a8011b2f2d7636b9460891296",
+    "byte_identical_copy_required": true,
+    "current_status": "review-pending",
+    "proposed_copy_active": false
+  },
+  "proposed_inactive_inputs": {
+    "manifest": "extension/artifact_validation/checkout-co-sem-089-reviewed-proposal-manifest.json",
+    "cohort": "extension/artifact_validation/cohorts/checkout-co-sem-089-reviewed-proposal.json",
+    "observed_evidence_mapping": "extension/artifact_validation/co-sem-089-observed-runs-v1.json"
+  },
+  "evidence_packages": {
+    "original_three_acquisition": {
+      "path": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-remaining-graph-acquisition-8041469-v1",
+      "package_manifest_sha256": "06c1d6d62064f1e55411b747b3fa9e53cf59ae03069005357025d41bc465bd87",
+      "package_tree_sha256": "6169e9ba948d34dce4a12dd73cdecb9fab8436ceb7e0c34bc3339718002bdaa1",
+      "payload_manifest_sha256": "88104e10719de325d6823e79e70f5e6edef30d8b3fa4583e37c1d11d3a22195f",
+      "payload_tree_sha256": "d5e19e9ed33b7c79054048e5abaddaf3c79fbd2cc60b0925bb66cb3b767fbd8b"
+    },
+    "original_three_offline": {
+      "path": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-remaining-graph-offline-8041469-v1",
+      "package_manifest_sha256": "f4eeab956f32beb1fd6f03ae2f7fae6c3e56cb45ac907f74deedf2f0498120f4",
+      "package_tree_sha256": "06e09aa94f9f61096868207f1bf1321457d1185b215b264aa9b18ddfcc354bbe",
+      "payload_manifest_sha256": "5e09f7ab4ace2bb52b1f972c99b1745885e070d39cacc096e69dfe3b05ca407f",
+      "payload_tree_sha256": "a93d4aea15cc97a65a35f4413f70f25ae338bb4767ece7fb492557ed81baf5f7"
+    },
+    "final_two_acquisition": {
+      "path": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-graph-102-104-acquisition-17f75a7-v1",
+      "package_manifest_sha256": "72100d388eb6082f5c6ea87a4e925444ba24aaaad6437df02286d9cb7847eae7",
+      "package_tree_sha256": "bcf1330386aa484eccee14b81aa04822a6780d897867c95673527512f41aa459",
+      "payload_manifest_sha256": "a17bd2ce217f1865d09c7c10d25d299678a6d5115a66cb27103f586acb94be67",
+      "payload_tree_sha256": "e0bb3ed83051bd5f7b3abb5b1426f2d0a7b5467731ee3818e6228a442a6337fe"
+    },
+    "final_two_offline": {
+      "path": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-graph-102-104-offline-17f75a7-v1",
+      "package_manifest_sha256": "45419c31d0a36e304ce043022b20092dfc81251e44321323c8f2903426972e23",
+      "package_tree_sha256": "0e0e15b98ddd59f1da8d919497caf61d3dd9e5fab6e59374665c0d7c0183f014",
+      "payload_manifest_sha256": "9c5476ef7a900a3e8f9a922735683f945554091dfe196aa8e522c44e5458fd6b",
+      "payload_tree_sha256": "cac6ec6bb3e47521b1100b6fecd48b30e2a4ac85704ae9c9e195910d04debaa2"
+    }
+  },
+  "observed_runs": {
+    "clean": {
+      "profile": "checkout-clean-v1",
+      "source_path": "extension/artifact_validation/review-evidence/checkout-batch4-five-graph-provisional/observed-runs-v1/co-sem-089/clean",
+      "runtime_path": "versioned-observed-runs/checkout-batch4-five-approval-v1/co-sem-089/clean",
+      "retained_file_count": 13,
+      "retained_size_bytes": 487437,
+      "retained_tree_sha256": "b5e66cf0def42a3441978ce0227d973cfd36e2944410562eb2f9334ba919d2b6",
+      "complete_external_run": {
+        "file_count": 18,
+        "size_bytes": 843600,
+        "tree_sha256": "bd85a10c3ad90a630ec674ebfacf4a18c047facbc19dfcab8e75775ccb4c72c5",
+        "files": [
+          {
+            "path": "graph.json",
+            "sha256": "168b6c689b154d691c17411316041771d025a216b62e3f804bcd8201954ee186"
+          },
+          {
+            "path": "run_metadata.json",
+            "sha256": "524d6eab68ac96c45a4578c96bf2b483179415f0c28bb03bce02218664511257"
+          },
+          {
+            "path": "states/state_0000/accessibility_context.json",
+            "sha256": "80a6830bcb97ae22dbbe71bc82404c6b7a5d3048b2e47b0cc59a4891682bd498"
+          },
+          {
+            "path": "states/state_0000/aria_snapshot.json",
+            "sha256": "865deb7f6c409bc02c52a69f660db8a64099c3e694c84639f37b1c52b9d0804c"
+          },
+          {
+            "path": "states/state_0000/dom.html",
+            "sha256": "a963752b0d3f01a368164423714fd7fcb8afec72fcc95a257334bde512f66ac3"
+          },
+          {
+            "path": "states/state_0000/metadata.json",
+            "sha256": "1461dbb1f4981bba45a223f61fd3154bbd06126a4e1be6229c3d17ff82bfbb32"
+          },
+          {
+            "path": "states/state_0000/screenshot.png",
+            "sha256": "11e1853afe49778b22785e9fbc40841a9a260d3dce13990b6ed0e8f6020e05f9"
+          },
+          {
+            "path": "states/state_0001/accessibility_context.json",
+            "sha256": "9578f79eba3bf795e56264df54411251a3289a62182756561dadb6bfe047fb5a"
+          },
+          {
+            "path": "states/state_0001/aria_snapshot.json",
+            "sha256": "0d91a3685c29387b799e52f52b4ee2d43e87e50199fe3838167f38f2d3728fbb"
+          },
+          {
+            "path": "states/state_0001/dom.html",
+            "sha256": "8cf7f1653a5bf84a3dc18bfc823db98b1f15231e8b5b49b5cc1935835f8e2cf2"
+          },
+          {
+            "path": "states/state_0001/metadata.json",
+            "sha256": "6845da1c77f3aa3857a96c8bd643dd5fa640a93af01f41b13e1fb12d3cded3cf"
+          },
+          {
+            "path": "states/state_0001/screenshot.png",
+            "sha256": "8d3ff37e782886a88e369c29e189e88972eed6b091cd8c935b09e03c6038d2ad"
+          },
+          {
+            "path": "states/state_0002/accessibility_context.json",
+            "sha256": "acb0ce8acf1127f99a700c3980d6723908211d5effbbd1428bf473c2a9c4ae5b"
+          },
+          {
+            "path": "states/state_0002/aria_snapshot.json",
+            "sha256": "2ea6acc077977b658d312996e17bf5c47ce18a5642dd7dc5a184fd6093ed74b0"
+          },
+          {
+            "path": "states/state_0002/dom.html",
+            "sha256": "af017067fa953c5882d785869769d99974fa5d79cd8c50d12b5b1ee594173cae"
+          },
+          {
+            "path": "states/state_0002/metadata.json",
+            "sha256": "9603c2d4432bfca7fe652d5f1342fd7ea3f3234e8ffba8cd84d72fa92a9c65f3"
+          },
+          {
+            "path": "states/state_0002/screenshot.png",
+            "sha256": "e92ef1a2c33906931e7c8afe6794b5e4aa5b0e134b3b0e9e9e3879650c809512"
+          },
+          {
+            "path": "transitions.json",
+            "sha256": "0e798ec2225915f25aa5ef373cf222df531e27c2f00fd87fe37d7febcf08415b"
+          }
+        ]
+      },
+      "external_path": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-remaining-graph-acquisition-8041469-v1\\payload\\clean\\co-sem-089"
+    },
+    "seeded": {
+      "profile": "checkout-co-sem-089",
+      "source_path": "extension/artifact_validation/review-evidence/checkout-batch4-five-graph-provisional/observed-runs-v1/co-sem-089/seeded",
+      "runtime_path": "versioned-observed-runs/checkout-batch4-five-approval-v1/co-sem-089/seeded",
+      "retained_file_count": 13,
+      "retained_size_bytes": 527940,
+      "retained_tree_sha256": "93232014c85f84bc91cec069f722d880de7b356885c9714203ac918ba2c0bf07",
+      "complete_external_run": {
+        "file_count": 33,
+        "size_bytes": 1664214,
+        "tree_sha256": "4be075c2f1d7c873c52f8e4bf18560fc9709d27161b19147961632b0876c0c97",
+        "files": [
+          {
+            "path": "graph.json",
+            "sha256": "10d86406805f6cdf99f17aced381b74577c41c6c7cc9aeb2c8a4346913c427d5"
+          },
+          {
+            "path": "run_metadata.json",
+            "sha256": "c6758804280714e67f91ed9266c90db008b1d09f3dd7ffb0f2c288b246eaef53"
+          },
+          {
+            "path": "states/state_0000/accessibility_context.json",
+            "sha256": "4bd092617b93ca3c8c60ed542168af62df700e0d9a156c00bf26cefafe4d5ada"
+          },
+          {
+            "path": "states/state_0000/aria_snapshot.json",
+            "sha256": "865deb7f6c409bc02c52a69f660db8a64099c3e694c84639f37b1c52b9d0804c"
+          },
+          {
+            "path": "states/state_0000/dom.html",
+            "sha256": "a963752b0d3f01a368164423714fd7fcb8afec72fcc95a257334bde512f66ac3"
+          },
+          {
+            "path": "states/state_0000/metadata.json",
+            "sha256": "ea667c2f91a350d68d3e5e4186d4918c6b40ef7656b8837844599d2c6ffb278e"
+          },
+          {
+            "path": "states/state_0000/screenshot.png",
+            "sha256": "11e1853afe49778b22785e9fbc40841a9a260d3dce13990b6ed0e8f6020e05f9"
+          },
+          {
+            "path": "states/state_0001/accessibility_context.json",
+            "sha256": "acb57410d70b69e031fcfe5c54b9df1373f2a42ca1e3edf614bb88daee4d585b"
+          },
+          {
+            "path": "states/state_0001/aria_snapshot.json",
+            "sha256": "0d91a3685c29387b799e52f52b4ee2d43e87e50199fe3838167f38f2d3728fbb"
+          },
+          {
+            "path": "states/state_0001/dom.html",
+            "sha256": "8cf7f1653a5bf84a3dc18bfc823db98b1f15231e8b5b49b5cc1935835f8e2cf2"
+          },
+          {
+            "path": "states/state_0001/metadata.json",
+            "sha256": "a2c6a318c65cc7cbf143d3ae873a448a32befb40706d273fee3122db7925f30f"
+          },
+          {
+            "path": "states/state_0001/screenshot.png",
+            "sha256": "8d3ff37e782886a88e369c29e189e88972eed6b091cd8c935b09e03c6038d2ad"
+          },
+          {
+            "path": "states/state_0002/accessibility_context.json",
+            "sha256": "094ef026360c18e2d1243c7a3e1adeea07243b3d43f0ff8eade6268b8094510d"
+          },
+          {
+            "path": "states/state_0002/aria_snapshot.json",
+            "sha256": "532dc396599bd2d5a5164e445a25a3d5f4bc78873f20ef8cef17aa5f384acdd1"
+          },
+          {
+            "path": "states/state_0002/dom.html",
+            "sha256": "d6b022797590a890393a82470b4c88ea2ee729575a0c762b70c4e93368e05f33"
+          },
+          {
+            "path": "states/state_0002/metadata.json",
+            "sha256": "665462ff66fc739007256b78763cbe8346c33a7a6f4eac134b08f8a2e83a3300"
+          },
+          {
+            "path": "states/state_0002/screenshot.png",
+            "sha256": "7f755b4b430b72b47721792151a88e5657fcc3ec5acb92deba13451a835b0aa8"
+          },
+          {
+            "path": "states/state_0003/accessibility_context.json",
+            "sha256": "a825ab9d2399568b9592854e0a6820ec3fd461fb5fd6274236a3453a13596ad3"
+          },
+          {
+            "path": "states/state_0003/aria_snapshot.json",
+            "sha256": "c8efcc53000fe95b1ff17548eedcf3cba60dac3814b64257bfcdf5c79eaa2da8"
+          },
+          {
+            "path": "states/state_0003/dom.html",
+            "sha256": "1fb52aff454bd6d821ebc79a4a260bbd1faa1f015831d8c8279233a2cf1a93ec"
+          },
+          {
+            "path": "states/state_0003/metadata.json",
+            "sha256": "e6bc351d988e54dd59795d04cc79dc475fa24816c9a19338f6e78d63b1134f0f"
+          },
+          {
+            "path": "states/state_0003/screenshot.png",
+            "sha256": "caa47fb2aba2a4206f6c8cec012ed9529d8e9de63a9bcdb802ccb19bfbccb5e0"
+          },
+          {
+            "path": "states/state_0004/accessibility_context.json",
+            "sha256": "3e988c25b093da935145cef54c0106aaa015ee6640c4e7a8e11ffdcdc3080740"
+          },
+          {
+            "path": "states/state_0004/aria_snapshot.json",
+            "sha256": "ef50a768aa85787d590d7b31e4986353c890826fc67f1b0401062a4ac4482523"
+          },
+          {
+            "path": "states/state_0004/dom.html",
+            "sha256": "d57389b2826ef6cfdde79eaffd83f775876049b73234942ed88561224edd0c2d"
+          },
+          {
+            "path": "states/state_0004/metadata.json",
+            "sha256": "7963af1fff9c3bed62ab92933e8cdcfb65eaac89ba036d6a8fa792b0af01ac60"
+          },
+          {
+            "path": "states/state_0004/screenshot.png",
+            "sha256": "40168b4f438de7d3af929360f03d8a3583280f2dba523b99fca365d6e2870846"
+          },
+          {
+            "path": "states/state_0005/accessibility_context.json",
+            "sha256": "5a388e32ebcf5384b4fcccd0f53f03fde02e79c66fa51018dec1e4ef6e39e227"
+          },
+          {
+            "path": "states/state_0005/aria_snapshot.json",
+            "sha256": "8c4948f15024d3ac71a31e3c73672131ea1aaa9ce877845bbcf8d8dafe713830"
+          },
+          {
+            "path": "states/state_0005/dom.html",
+            "sha256": "642f16b83af8d30616b7ee8504f88c8e780bde89703dad2535fc618f0b075168"
+          },
+          {
+            "path": "states/state_0005/metadata.json",
+            "sha256": "9d1d4088dffadb03a5348818947416b90cda250ba508d331839646a426e2d306"
+          },
+          {
+            "path": "states/state_0005/screenshot.png",
+            "sha256": "f927b3ffaf3fafa4dfecea5bb9ca460d96d48a010711b8b8f0250f536aabbff9"
+          },
+          {
+            "path": "transitions.json",
+            "sha256": "b55319a20761c99c053f06af697695302f9c21ae2b1758ef463570c0f99da9e8"
+          }
+        ]
+      },
+      "external_path": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-remaining-graph-acquisition-8041469-v1\\payload\\seeded\\co-sem-089"
+    }
+  },
+  "scenario": {
+    "routes": [
+      "/cart"
+    ],
+    "canonical_states": [
+      "CO-S002"
+    ],
+    "contract_state_labels": [
+      "cart"
+    ],
+    "clean_profile": "checkout-clean-v1",
+    "seeded_profile": "checkout-co-sem-089",
+    "mutation_targets": [
+      "delivery-estimate-trigger"
+    ],
+    "authorized_dom_paths": [],
+    "effects": [
+      {
+        "seed_id": "co-sem-089",
+        "subject_id": "checkout.cart.deliveryEstimate",
+        "property": "activation_result",
+        "value": {
+          "seeded_behavior": "On the Cart route, keep the Delivery estimate button labelled Delivery estimate with valid button semantics, but route its activation to the existing Shipping information dialog instead of the delivery-estimate panel.",
+          "expected_candidate": {
+            "candidate_type": "button-label-mismatch",
+            "selection_reason": "visible_button_with_label_and_context_evidence",
+            "type": "button-label-mismatch",
+            "selector_hint": "[data-testid=\"delivery-estimate-trigger\"]",
+            "visible_text": "Delivery estimate",
+            "accessible_name": "Delivery estimate",
+            "destination_heading": "Shipping information"
+          },
+          "expected_evidence": {
+            "bucket": "buttons",
+            "selector_hint": "[data-testid=\"delivery-estimate-trigger\"]",
+            "attributes": {
+              "tag": "button",
+              "type": "button",
+              "text": "Delivery estimate",
+              "accessible_name": "Delivery estimate"
+            },
+            "primary_evidence_key": "button",
+            "context": {
+              "route": "/cart",
+              "document_title": "Cart | Brightlane Checkout",
+              "source_purpose": "Delivery estimate is the source control.",
+              "destination_state_context_v1": "The matched outgoing transition destination is a saved Cart state with the Shipping information dialog title and body visible."
+            }
+          }
+        }
+      }
+    ],
+    "graph_context_needed": "required",
+    "graph_transition": {
+      "source_clean_state": "state_0001",
+      "source_seeded_state": "state_0001",
+      "clean": {
+        "destination_state": "state_0002",
+        "expected_route": "/cart",
+        "expected_canonical_state": "CO-S013",
+        "trigger": {
+          "type": "click",
+          "selector": "[data-testid=\"delivery-estimate-trigger\"]",
+          "data_testid": "delivery-estimate-trigger",
+          "dom_path": "div#root>div>main>div:nth-of-type(2)>div>aside>button:nth-of-type(1)",
+          "text": "Delivery estimate",
+          "accessible_name": "Delivery estimate",
+          "button_type": "button",
+          "tag_name": "button"
+        },
+        "expected_url": "http://127.0.0.1:50475/cart"
+      },
+      "seeded": {
+        "destination_state": "state_0002",
+        "expected_route": "/cart",
+        "expected_canonical_state": "CO-S009",
+        "trigger": {
+          "type": "click",
+          "selector": "[data-testid=\"delivery-estimate-trigger\"]",
+          "data_testid": "delivery-estimate-trigger",
+          "dom_path": "div#root>div>main>div:nth-of-type(2)>div>aside>button:nth-of-type(1)",
+          "text": "Delivery estimate",
+          "accessible_name": "Delivery estimate",
+          "button_type": "button",
+          "tag_name": "button"
+        },
+        "expected_url": "http://127.0.0.1:56129/cart"
+      },
+      "destinations_equivalent": false,
+      "destination_comparison_label": null,
+      "clean_invariant": {
+        "state": "state_0002",
+        "dom_facts": [
+          {
+            "path": "testid:delivery-estimate-panel>p[0]>#text[0]",
+            "field": "text",
+            "value": "Standard delivery usually arrives in 3-5 business days after dispatch."
+          }
+        ],
+        "ax_fragments": [
+          "    - paragraph: Standard delivery usually arrives in 3-5 business days after dispatch."
+        ]
+      },
+      "seeded_invariant": {
+        "state": "state_0002",
+        "dom_facts": [
+          {
+            "path": "id:shipping-information-title>#text[0]",
+            "field": "text",
+            "value": "Shipping information"
+          }
+        ],
+        "ax_fragments": [
+          "    - heading \"Shipping information\" [level=2]"
+        ]
+      }
+    },
+    "graph_binding": {
+      "required": true,
+      "technical_status": "PASS",
+      "source": {
+        "canonical_state": "CO-S002",
+        "route": "/cart",
+        "state": "state_0001"
+      },
+      "clean_transition": {
+        "action": {
+          "primary_trigger": {
+            "accessible_name": "Delivery estimate",
+            "button_type": "button",
+            "data_testid": "delivery-estimate-trigger",
+            "dom_path": "div#root>div>main>div:nth-of-type(2)>div>aside>button:nth-of-type(1)",
+            "selector": "[data-testid=\"delivery-estimate-trigger\"]",
+            "tag_name": "button",
+            "text": "Delivery estimate",
+            "type": "click"
+          },
+          "text": "Activate Delivery estimate",
+          "type": "focused_script_step"
+        },
+        "from": "state_0001",
+        "to": "state_0002"
+      },
+      "seeded_transition": {
+        "action": {
+          "primary_trigger": {
+            "accessible_name": "Delivery estimate",
+            "button_type": "button",
+            "data_testid": "delivery-estimate-trigger",
+            "dom_path": "div#root>div>main>div:nth-of-type(2)>div>aside>button:nth-of-type(1)",
+            "selector": "[data-testid=\"delivery-estimate-trigger\"]",
+            "tag_name": "button",
+            "text": "Delivery estimate",
+            "type": "click"
+          },
+          "text": "Activate Delivery estimate",
+          "type": "focused_script_step"
+        },
+        "from": "state_0001",
+        "to": "state_0002"
+      },
+      "clean_destination": {
+        "canonical_state": "CO-S013",
+        "route": "/cart",
+        "state": "state_0002"
+      },
+      "seeded_destination": {
+        "canonical_state": "CO-S009",
+        "route": "/cart",
+        "state": "state_0002"
+      },
+      "destination_validation": {
+        "clean": "delivery-estimate-expanded",
+        "mode": "distinct_destination_invariants",
+        "seeded": "shipping-information-dialog",
+        "status": "PASS"
+      },
+      "required_check_not_applicable": false,
+      "mode": "independent-destination-reference-binding",
+      "requirement_strategy": "paired_transition_invariants",
+      "destination_relation": "different",
+      "destination_references": {
+        "clean": "checkout-co-sem-089-clean-delivery-estimate",
+        "seeded": "checkout-co-sem-089-seeded-shipping-dialog"
+      },
+      "production_report_path": "extension/artifact_validation/review-evidence/checkout-batch4-four-graph-reference-binding/production-validation/reports/co-sem-089.json",
+      "production_report_sha256": "49fde91ff5c43f5ab46bfab24dcefe485bfb30e20d47d3ccef3ba2f3854fc3ab"
+    }
+  },
+  "technical_evidence_review": {
+    "status": "completed",
+    "verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+    "decision_recommendation": "APPROVABLE_WITH_DOCUMENTED_LIMITATIONS",
+    "critical_findings": 0,
+    "major_findings": 0,
+    "minor_findings": 0,
+    "does_not_constitute_formal_contract_approval": true,
+    "production_validation": {
+      "production_candidate_generation": "PASS",
+      "production_scoring": "PASS",
+      "dom_isolation": "PASS",
+      "ax_isolation": "PASS",
+      "transition_validation": "PASS",
+      "destination_validation": "PASS",
+      "required_graph_check_not_applicable": false,
+      "overall": "PASS"
+    }
+  },
+  "formal_semantic_assessment": {
+    "path": "extension/artifact_validation/review-evidence/checkout-batch4-six-semantic-assessment/assessments/co-sem-089.json",
+    "sha256": "c47a25a8f1680c2f935c3c4988d2e1f869441c5f80f01b78dabc167c4b78334c",
+    "semantic_judgment": "EVIDENCE_SUPPORTS_ASSIGNED_VIOLATION",
+    "evidence_sufficiency": "SUFFICIENT",
+    "confidence": "MODERATE",
+    "approval_recommendation": "APPROVABLE_WITH_DOCUMENTED_LIMITATIONS",
+    "taxonomy_criterion_applied": "A button label should describe the action or result users receive. Delivery estimate promises timing information; the seeded activation opens the separate Shipping information dialog without an estimate.",
+    "semantic_reasoning": [
+      "The button's visible and accessible names remain Delivery estimate and the source Cart provides a separate Shipping information button.",
+      "The clean activation exposes a concrete 3-5 business day estimate, establishing the labelled action's normal purpose.",
+      "The seeded dialog is titled Shipping information and says only that details will be confirmed later; it does not provide an estimated date or range."
+    ],
+    "strongest_alternative_interpretation": "The Shipping information dialog is delivery-related and explains when delivery details are confirmed, so it might be considered relevant to a request for a delivery estimate.",
+    "alternative_resolution": {
+      "ruled_out": true,
+      "reason": "Related subject matter is not the promised result: the dialog supplies no estimate and duplicates the purpose of a distinct adjacent control, while the clean result demonstrates the specific timing information users are led to expect."
+    },
+    "provenance": {
+      "kind": "model-generated-evidence-review",
+      "agent_label": "Codex",
+      "independent_human_confirmation": false,
+      "llm_provider_confirmation": false,
+      "seeded_evidence_consulted": true,
+      "clean_first_claimed": false
+    }
+  },
+  "evidence_results": {
+    "clean_recovery": "0/1",
+    "seeded_recovery": "1/1",
+    "seeded_matched_candidates": 1,
+    "retained_candidate_id": "cand_fe645c58a91c",
+    "retained_candidate_ids": [
+      "cand_fe645c58a91c"
+    ],
+    "semantic_element_id": "e_42938aaf",
+    "candidate_cardinality": 1,
+    "authorized_dom_paths": [],
+    "clean_tree_sha256": "b5e66cf0def42a3441978ce0227d973cfd36e2944410562eb2f9334ba919d2b6",
+    "seeded_tree_sha256": "93232014c85f84bc91cec069f722d880de7b356885c9714203ac918ba2c0bf07",
+    "contract_validation": "PASS",
+    "mutation_isolation": "PASS",
+    "dom_isolation": "PASS",
+    "ax_isolation": "PASS",
+    "transition_validation": "PASS",
+    "destination_validation": "PASS",
+    "required_graph_check_not_applicable": false,
+    "seeded_artifact_consulted": true,
+    "clean_first_provenance_claimed": false,
+    "llm_judgment_performed": false
+  },
+  "limitations": [
+    "Seeded evidence was consulted; no clean-first provenance is claimed.",
+    "Historical absolute package paths are retained as truthful but potentially non-portable provenance.",
+    "Full source evidence remains externally sealed and digest-bound.",
+    "Candidate recovery is deterministic pipeline output, not LLM-confirmed semantic judgment.",
+    "No formal semantic assessment, authoritative approval, policy acceptance, or activation is claimed.",
+    "This is the most semantically subjective case in the set because the wrong dialog remains delivery-related; confidence is therefore MODERATE.",
+    "Seeded evidence was consulted; no blinded or clean-first semantic-review provenance is claimed.",
+    "An earlier reference-acquisition CLI invocation exited 2; retained references later passed production validation.",
+    "Observed delivery-estimate-trigger and independent shipping-information-trigger actions remain distinct.",
+    "No independent human accessibility-expert or LLM-provider confirmation is claimed.",
+    "Technical PASS and model-generated semantic assessment do not constitute independent human-expert confirmation.",
+    "This pending proposal is not an authoritative approval record.",
+    "Approval preparation is not activation; the case remains outside the current policy."
+  ],
+  "policy_boundary": {
+    "accepted_unique_cases": 233,
+    "recorded_validation": {
+      "PASS": 231,
+      "FAIL": 0,
+      "INSUFFICIENT_EVIDENCE": 2
+    },
+    "case_included": false,
+    "active_manifest_change_authorized": false,
+    "status_change_authorized": false
+  },
+  "formal_contract_review": {
+    "status": "pending-separate-authorization-and-decision",
+    "decision": null,
+    "reviewer_identity": null,
+    "signature": null,
+    "review_completed_on": null
+  }
+}

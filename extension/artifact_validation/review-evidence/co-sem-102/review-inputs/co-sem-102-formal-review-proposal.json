@@ -1,0 +1,643 @@
+{
+  "schema_version": "artifact-contract-review-proposal-v1",
+  "target_review_schema": "artifact-contract-review-v1",
+  "record_status": "pending-formal-decision",
+  "affirmative_formal_review_decision_recorded": false,
+  "active_policy_acceptance_performed": false,
+  "case_id": "co-sem-102",
+  "taxonomy": "link-text-mismatch",
+  "application": "checkout-flow",
+  "cohort": "checkout-co-sem-102-reviewed",
+  "proposed_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+  "repository": {
+    "branch": "feature/checkout-batch4-graph",
+    "commit": "74c5d00f0a7cfea591944d3663d35d4c9764a11a",
+    "tree": "b350e785275bba8157d0258f034f254479cadff4",
+    "local_main": "0ff5eccb5f0561512d9fa616cfa4438dd59f1124"
+  },
+  "source_checkpoint": {
+    "index_path": "extension/artifact_validation/review-evidence/checkout-batch4-five-graph-provisional/checkpoint-index.json",
+    "index_sha256": "606613b37fef74e697728f98ea52ca8d9ac19cb534b657ed60c8130ed9ad271f",
+    "commit": "17f75a7f44839860cee71045e1df8d08f4dce5ae",
+    "tree": "6777f9b35cf92525a90280491b873357e62a6b6d"
+  },
+  "semantic_assessment_checkpoint": {
+    "index_path": "extension/artifact_validation/review-evidence/checkout-batch4-six-semantic-assessment/checkpoint-index.json",
+    "index_sha256": "56a6932cb30a8833966fa6eb0e08cf967103966461eacc6e8432a0085dcc9fd8",
+    "commit": "74c5d00f0a7cfea591944d3663d35d4c9764a11a",
+    "tree": "b350e785275bba8157d0258f034f254479cadff4",
+    "readme_path": "extension/artifact_validation/review-evidence/checkout-batch4-six-semantic-assessment/README.md",
+    "readme_sha256": "20c01a70c8748965b2a5a7b2db2e17e8510562b940dd60514898219e28f96cea"
+  },
+  "graph_reference_checkpoint": {
+    "index_path": "extension/artifact_validation/review-evidence/checkout-batch4-four-graph-reference-binding/checkpoint-index.json",
+    "index_sha256": "35970c39993ed13513db7c2191ed7724dba6070648f735357894ef834f60ff31",
+    "commit": "c6f401401303662b6a5427c35cba861da33e88d9",
+    "tree": "2bf8103a381f45a66377620f5a7abc337b715e99",
+    "requirements_path": "extension/artifact_validation/graph-validation-requirements.json",
+    "requirements_sha256": "fd5e15dd65b4cab2cdf9d15c831d7c883d9deb4f87f44a7a7a6be4107a66e41f"
+  },
+  "capture_baseline": {
+    "commit": "658b692329057a7b2b54be76cfcca276a6e3d594",
+    "tree": "b97fe0741cad849159bd80172a7ec9603439adb2",
+    "role": "frozen-checkout-evidence-source"
+  },
+  "frozen_application_source": {
+    "root": "benchmarks/local-spas/checkout-flow",
+    "git_tree": "cd3a2dcc9c15912a3bb6c654f83a1cfa0376f4ad",
+    "sha256": "0840940e56679baa5379126f4b997e7e57c41da6bb64a7a16a74b92f3def29be",
+    "lockfile_sha256": "d8b9e7a5ee06bf0697540cb441e955bdc48c1ffb5679e8cddc2aec2315d54d67"
+  },
+  "contract": {
+    "review_pending_path": "extension/artifact_validation/contracts/checkout-scaled-batch-review-pending/co-sem-102.json",
+    "proposed_reviewed_path": "extension/artifact_validation/contracts/checkout-co-sem-102-reviewed/co-sem-102.json",
+    "sha256": "740a9a218f27addda6aa9b46567fa527ebc8c4281363b89a1d0b32c9c7db506c",
+    "byte_identical_copy_required": true,
+    "current_status": "review-pending",
+    "proposed_copy_active": false
+  },
+  "proposed_inactive_inputs": {
+    "manifest": "extension/artifact_validation/checkout-co-sem-102-reviewed-proposal-manifest.json",
+    "cohort": "extension/artifact_validation/cohorts/checkout-co-sem-102-reviewed-proposal.json",
+    "observed_evidence_mapping": "extension/artifact_validation/co-sem-102-observed-runs-v1.json"
+  },
+  "evidence_packages": {
+    "original_three_acquisition": {
+      "path": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-remaining-graph-acquisition-8041469-v1",
+      "package_manifest_sha256": "06c1d6d62064f1e55411b747b3fa9e53cf59ae03069005357025d41bc465bd87",
+      "package_tree_sha256": "6169e9ba948d34dce4a12dd73cdecb9fab8436ceb7e0c34bc3339718002bdaa1",
+      "payload_manifest_sha256": "88104e10719de325d6823e79e70f5e6edef30d8b3fa4583e37c1d11d3a22195f",
+      "payload_tree_sha256": "d5e19e9ed33b7c79054048e5abaddaf3c79fbd2cc60b0925bb66cb3b767fbd8b"
+    },
+    "original_three_offline": {
+      "path": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-remaining-graph-offline-8041469-v1",
+      "package_manifest_sha256": "f4eeab956f32beb1fd6f03ae2f7fae6c3e56cb45ac907f74deedf2f0498120f4",
+      "package_tree_sha256": "06e09aa94f9f61096868207f1bf1321457d1185b215b264aa9b18ddfcc354bbe",
+      "payload_manifest_sha256": "5e09f7ab4ace2bb52b1f972c99b1745885e070d39cacc096e69dfe3b05ca407f",
+      "payload_tree_sha256": "a93d4aea15cc97a65a35f4413f70f25ae338bb4767ece7fb492557ed81baf5f7"
+    },
+    "final_two_acquisition": {
+      "path": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-graph-102-104-acquisition-17f75a7-v1",
+      "package_manifest_sha256": "72100d388eb6082f5c6ea87a4e925444ba24aaaad6437df02286d9cb7847eae7",
+      "package_tree_sha256": "bcf1330386aa484eccee14b81aa04822a6780d897867c95673527512f41aa459",
+      "payload_manifest_sha256": "a17bd2ce217f1865d09c7c10d25d299678a6d5115a66cb27103f586acb94be67",
+      "payload_tree_sha256": "e0bb3ed83051bd5f7b3abb5b1426f2d0a7b5467731ee3818e6228a442a6337fe"
+    },
+    "final_two_offline": {
+      "path": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-graph-102-104-offline-17f75a7-v1",
+      "package_manifest_sha256": "45419c31d0a36e304ce043022b20092dfc81251e44321323c8f2903426972e23",
+      "package_tree_sha256": "0e0e15b98ddd59f1da8d919497caf61d3dd9e5fab6e59374665c0d7c0183f014",
+      "payload_manifest_sha256": "9c5476ef7a900a3e8f9a922735683f945554091dfe196aa8e522c44e5458fd6b",
+      "payload_tree_sha256": "cac6ec6bb3e47521b1100b6fecd48b30e2a4ac85704ae9c9e195910d04debaa2"
+    }
+  },
+  "observed_runs": {
+    "clean": {
+      "profile": "checkout-clean-v1",
+      "source_path": "extension/artifact_validation/review-evidence/checkout-batch4-five-graph-provisional/observed-runs-v1/co-sem-102/clean",
+      "runtime_path": "versioned-observed-runs/checkout-batch4-five-approval-v1/co-sem-102/clean",
+      "retained_file_count": 13,
+      "retained_size_bytes": 389963,
+      "retained_tree_sha256": "77e75212f35b163b3084b94d18dec39ef40f882c2e757077c43c3f396ae2fc22",
+      "complete_external_run": {
+        "file_count": 13,
+        "size_bytes": 389963,
+        "tree_sha256": "77e75212f35b163b3084b94d18dec39ef40f882c2e757077c43c3f396ae2fc22",
+        "files": [
+          {
+            "path": "graph.json",
+            "sha256": "8c97d1231ae42b356e81cb06b75488156bca11b19e5a27f4462ccabe74f4e2df"
+          },
+          {
+            "path": "run_metadata.json",
+            "sha256": "8823527feda7b349d76769615c09a5e2d361fae6fa26f1b65c36725dc5dd5cbd"
+          },
+          {
+            "path": "states/state_0000/accessibility_context.json",
+            "sha256": "5696ea7e6dd697a112afd670cd7b5ab7abacbe8966373d9c9ab55ea34dfa301b"
+          },
+          {
+            "path": "states/state_0000/aria_snapshot.json",
+            "sha256": "865deb7f6c409bc02c52a69f660db8a64099c3e694c84639f37b1c52b9d0804c"
+          },
+          {
+            "path": "states/state_0000/dom.html",
+            "sha256": "a963752b0d3f01a368164423714fd7fcb8afec72fcc95a257334bde512f66ac3"
+          },
+          {
+            "path": "states/state_0000/metadata.json",
+            "sha256": "c98ef9298d0e08de08328683581404160989ae92c58c41854d45a74b0c9e80d1"
+          },
+          {
+            "path": "states/state_0000/screenshot.png",
+            "sha256": "ab5900b1bfad1566ac1fb25682dbad1b2564556c940428b5376061deaf875414"
+          },
+          {
+            "path": "states/state_0001/accessibility_context.json",
+            "sha256": "359cf5a5a24520eef783b375074729df0806c8ecf8564a948fb9e3ae9ff82b7a"
+          },
+          {
+            "path": "states/state_0001/aria_snapshot.json",
+            "sha256": "077e62660f8d64364930b84b824dd9a483316d62cd3cf999e27010fdee8c4547"
+          },
+          {
+            "path": "states/state_0001/dom.html",
+            "sha256": "dd7c43ce235ff2888d14afbf85243b1d757ba8d6aebf5f6b15580adc3f9c3fa0"
+          },
+          {
+            "path": "states/state_0001/metadata.json",
+            "sha256": "7ef9fe9588ebec349b1159a25fd25b8a5fc46466abe082cb1a22f8f5d328bf8d"
+          },
+          {
+            "path": "states/state_0001/screenshot.png",
+            "sha256": "33a0cdf8f5c7e9d65ceb95a056bcc370f9993a2db6f6c582517964855f0d60f2"
+          },
+          {
+            "path": "transitions.json",
+            "sha256": "520a81fdbf11e5e981cd503a174c2a5f38dce5b943b7866b12586d2ae94c3b60"
+          }
+        ]
+      },
+      "external_path": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-graph-102-104-acquisition-17f75a7-v1\\payload\\clean\\co-sem-102"
+    },
+    "seeded": {
+      "profile": "checkout-co-sem-102",
+      "source_path": "extension/artifact_validation/review-evidence/checkout-batch4-five-graph-provisional/observed-runs-v1/co-sem-102/seeded",
+      "runtime_path": "versioned-observed-runs/checkout-batch4-five-approval-v1/co-sem-102/seeded",
+      "retained_file_count": 13,
+      "retained_size_bytes": 397116,
+      "retained_tree_sha256": "494135c51f13870f16100c9e0479131ccaf53169be8b507e1fa77172121b8172",
+      "complete_external_run": {
+        "file_count": 33,
+        "size_bytes": 1411580,
+        "tree_sha256": "5903f727044fcc8acd224b9cb7bd49e8178487ad12239e8bf91c4d43a3a7eb4a",
+        "files": [
+          {
+            "path": "graph.json",
+            "sha256": "89843322624e906fa0bf7c30c0ed4a49b2234d1c86ed7d53d31a5b2856df3e40"
+          },
+          {
+            "path": "run_metadata.json",
+            "sha256": "11a2e459fccb8dfb5c131caec52fbe36ae24f3027657db49dfb72b2a4f34f4cf"
+          },
+          {
+            "path": "states/state_0000/accessibility_context.json",
+            "sha256": "c3bb23a2c216ea157139dae4413178ed243bfbc9e349e9a823a044ec27a1dbed"
+          },
+          {
+            "path": "states/state_0000/aria_snapshot.json",
+            "sha256": "ff661989e8bda2315e4f3b63bede09a77c503802c8d052407486e9a992975e52"
+          },
+          {
+            "path": "states/state_0000/dom.html",
+            "sha256": "ed509231c3c5835358f0064b93f9c2f3e08f7dc4509c58e2c2e9763e2182ca13"
+          },
+          {
+            "path": "states/state_0000/metadata.json",
+            "sha256": "068bda54b1fb5894650abc83c224eb5131462fc0322c5bb9438050cec5c20c5b"
+          },
+          {
+            "path": "states/state_0000/screenshot.png",
+            "sha256": "591f46f7e427ba8395d868a714903edc858898c12894c8b5ca977e08671c3f9e"
+          },
+          {
+            "path": "states/state_0001/accessibility_context.json",
+            "sha256": "48b8440eabcb6eb69e744d8ffb1f9586eb4095cbafad33354edcd704e78dbd2f"
+          },
+          {
+            "path": "states/state_0001/aria_snapshot.json",
+            "sha256": "0d91a3685c29387b799e52f52b4ee2d43e87e50199fe3838167f38f2d3728fbb"
+          },
+          {
+            "path": "states/state_0001/dom.html",
+            "sha256": "8cf7f1653a5bf84a3dc18bfc823db98b1f15231e8b5b49b5cc1935835f8e2cf2"
+          },
+          {
+            "path": "states/state_0001/metadata.json",
+            "sha256": "b8b77774b89e4d747ec84cf0a03b49518cd74b183c9046169aa72ad7cf862e7a"
+          },
+          {
+            "path": "states/state_0001/screenshot.png",
+            "sha256": "3c5bff548935610e538716ef678137faef71a31b2948984b1c1cb67e98bd5e62"
+          },
+          {
+            "path": "states/state_0002/accessibility_context.json",
+            "sha256": "85eee82509f384c839708d81c76fd62f950bc1625725f6277fb1ec6e9e71a938"
+          },
+          {
+            "path": "states/state_0002/aria_snapshot.json",
+            "sha256": "c8efcc53000fe95b1ff17548eedcf3cba60dac3814b64257bfcdf5c79eaa2da8"
+          },
+          {
+            "path": "states/state_0002/dom.html",
+            "sha256": "1fb52aff454bd6d821ebc79a4a260bbd1faa1f015831d8c8279233a2cf1a93ec"
+          },
+          {
+            "path": "states/state_0002/metadata.json",
+            "sha256": "97dcebbd2edbadb4279a545de206915db16ef0ef0696150c62187a6a595ed53e"
+          },
+          {
+            "path": "states/state_0002/screenshot.png",
+            "sha256": "21982499a5c79cfde8543dff96f134c80dd8a70230b8fd52fa58509b16a7d258"
+          },
+          {
+            "path": "states/state_0003/accessibility_context.json",
+            "sha256": "9d5337b212b34556fe467489d7217ce7b9c1a62ba55603f6269ad29c01394b7d"
+          },
+          {
+            "path": "states/state_0003/aria_snapshot.json",
+            "sha256": "ef50a768aa85787d590d7b31e4986353c890826fc67f1b0401062a4ac4482523"
+          },
+          {
+            "path": "states/state_0003/dom.html",
+            "sha256": "d57389b2826ef6cfdde79eaffd83f775876049b73234942ed88561224edd0c2d"
+          },
+          {
+            "path": "states/state_0003/metadata.json",
+            "sha256": "1c2d73b86dc3aa4330a7312b9e55307e6768989e2cf28555a6304e010c3b7629"
+          },
+          {
+            "path": "states/state_0003/screenshot.png",
+            "sha256": "27d663126e69f0cc861f2b21e63ecb8b8f81d6bd2ab27361fb1c918435bf5c44"
+          },
+          {
+            "path": "states/state_0004/accessibility_context.json",
+            "sha256": "3b102504c2b182599c1cdff5d49ee509fac02b37f44bfab9807e6bf98b39710a"
+          },
+          {
+            "path": "states/state_0004/aria_snapshot.json",
+            "sha256": "8c4948f15024d3ac71a31e3c73672131ea1aaa9ce877845bbcf8d8dafe713830"
+          },
+          {
+            "path": "states/state_0004/dom.html",
+            "sha256": "642f16b83af8d30616b7ee8504f88c8e780bde89703dad2535fc618f0b075168"
+          },
+          {
+            "path": "states/state_0004/metadata.json",
+            "sha256": "64a382e00e948fd132adc36d071762ea275f93e3548a25fa78b09b1d37cd2fa3"
+          },
+          {
+            "path": "states/state_0004/screenshot.png",
+            "sha256": "28f42e4aaba72f0017dd6b47d57271ab32510dac6a54e8b37d49164ff2dc8f6e"
+          },
+          {
+            "path": "states/state_0005/accessibility_context.json",
+            "sha256": "d5f50427e4c17eed3d2feff4ed75d1e6cc00676fbff017a43fd16c608f191f02"
+          },
+          {
+            "path": "states/state_0005/aria_snapshot.json",
+            "sha256": "f059e0ec8cb45efab0859da150192dd40afd66982188473d0be48bfaf015eb0f"
+          },
+          {
+            "path": "states/state_0005/dom.html",
+            "sha256": "76c5ae054f9d6c076097a2ea2f4d6c20456461a824d9dda66db550934ec949d7"
+          },
+          {
+            "path": "states/state_0005/metadata.json",
+            "sha256": "19943252fd71b637b5519494e6888284a654fd463cdfdaeb64b203dd4b9b44b8"
+          },
+          {
+            "path": "states/state_0005/screenshot.png",
+            "sha256": "a35a43eb22236f902632325420d63c0a8c423376017d9c9fbccfeb3f831acc66"
+          },
+          {
+            "path": "transitions.json",
+            "sha256": "db9b2bc6bfbeb8c6ab166fb6c65ccc15fa9753425ac6e18171b7433c9abc2b3c"
+          }
+        ]
+      },
+      "external_path": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-graph-102-104-acquisition-17f75a7-v1\\payload\\seeded\\co-sem-102"
+    }
+  },
+  "scenario": {
+    "routes": [
+      "/products"
+    ],
+    "canonical_states": [
+      "CO-S001"
+    ],
+    "contract_state_labels": [
+      "products"
+    ],
+    "clean_profile": "checkout-clean-v1",
+    "seeded_profile": "checkout-co-sem-102",
+    "mutation_targets": [
+      "support-shipping"
+    ],
+    "authorized_dom_paths": [
+      "testid:support-shipping"
+    ],
+    "effects": [
+      {
+        "seed_id": "co-sem-102",
+        "subject_id": "checkout.support.shippingInformation",
+        "property": "href",
+        "value": {
+          "seeded_behavior": "On the Products route, keep the Shipping help context and Shipping information link text and accessible name unchanged, point the link at the controlled purpose-opaque resource fixture, and capture its redirect to the Returns and refunds destination state.",
+          "expected_candidate": {
+            "candidate_type": "link-text-mismatch",
+            "selection_reason": "visible_link_with_text_destination_and_context",
+            "type": "link-text-mismatch",
+            "text": "Shipping information",
+            "accessible_name": "Shipping information"
+          },
+          "expected_evidence": {
+            "attributes": {
+              "tag": "a",
+              "text": "Shipping information",
+              "accessible_name": "Shipping information"
+            },
+            "bucket": "links",
+            "primary_evidence_key": "link",
+            "candidate_evidence": {
+              "primary": {
+                "link": {
+                  "tag": "a",
+                  "text": "Shipping information",
+                  "accessible_name": "Shipping information"
+                }
+              },
+              "supporting": {
+                "context": {
+                  "nearby_text": "Learn about delivery times and available shipping options."
+                },
+                "structure": {
+                  "nearest_heading": {
+                    "tag": "h3",
+                    "text": "Shipping help"
+                  }
+                },
+                "link_destination_context_v1": {
+                  "schema_version": "link_destination_context_v1",
+                  "resolved_path": "/resource.html",
+                  "match_status": "external_or_out_of_scope"
+                },
+                "destination_state_context_v1": {
+                  "schema_version": "destination_state_context_v1",
+                  "match_count": 1,
+                  "destinations": [
+                    {
+                      "target_route": "/returns-and-refunds.html",
+                      "target_title": "Returns and refunds",
+                      "target_primary_headings": [
+                        {
+                          "level": 1,
+                          "tag": "h1",
+                          "text": "Returns and refunds",
+                          "accessible_name": "Returns and refunds"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    ],
+    "graph_context_needed": "required",
+    "graph_transition": {
+      "source_clean_state": "state_0000",
+      "source_seeded_state": "state_0000",
+      "clean": {
+        "destination_state": "state_0001",
+        "expected_route": "/shipping-information.html",
+        "expected_canonical_state": "CO-S008",
+        "trigger": {
+          "type": "click",
+          "selector": "[data-testid=\"support-shipping\"]",
+          "data_testid": "support-shipping",
+          "dom_path": "div#root>div>main>div:nth-of-type(2)>aside>section:nth-of-type(2)>div>a",
+          "href": "http://127.0.0.1:8771/shipping-information.html",
+          "text": "Shipping information",
+          "accessible_name": "Shipping information",
+          "tag_name": "a"
+        },
+        "expected_url": "http://127.0.0.1:8771/shipping-information.html"
+      },
+      "seeded": {
+        "destination_state": "state_0005",
+        "expected_route": "/returns-and-refunds.html",
+        "expected_canonical_state": "CO-S008",
+        "trigger": {
+          "type": "click",
+          "selector": "[data-testid=\"support-shipping\"]",
+          "data_testid": "support-shipping",
+          "dom_path": "div#root>div>main>div:nth-of-type(2)>aside>section:nth-of-type(2)>div>a",
+          "href": "http://127.0.0.1:8771/resource.html",
+          "text": "Shipping information",
+          "accessible_name": "Shipping information",
+          "tag_name": "a"
+        },
+        "expected_url": "http://127.0.0.1:8771/returns-and-refunds.html"
+      },
+      "destinations_equivalent": false,
+      "destination_comparison_label": null,
+      "clean_invariant": {
+        "state": "state_0001",
+        "dom_facts": [
+          {
+            "path": "document>html[0]>body[0]>main[0]>h1[0]>#text[0]",
+            "field": "text",
+            "value": "Shipping information"
+          }
+        ],
+        "ax_fragments": [
+          "  - heading \"Shipping information\" [level=1]"
+        ]
+      },
+      "seeded_invariant": {
+        "state": "state_0005",
+        "dom_facts": [
+          {
+            "path": "document>html[0]>body[0]>main[0]>h1[0]>#text[0]",
+            "field": "text",
+            "value": "Returns and refunds"
+          }
+        ],
+        "ax_fragments": [
+          "  - heading \"Returns and refunds\" [level=1]"
+        ]
+      }
+    },
+    "graph_binding": {
+      "required": true,
+      "technical_status": "PASS",
+      "source": {
+        "canonical_state": "CO-S001",
+        "route": "/products",
+        "state": "state_0000"
+      },
+      "clean_transition": {
+        "action": {
+          "primary_trigger": {
+            "accessible_name": "Shipping information",
+            "data_testid": "support-shipping",
+            "dom_path": "div#root>div>main>div:nth-of-type(2)>aside>section:nth-of-type(2)>div>a",
+            "href": "http://127.0.0.1:8771/shipping-information.html",
+            "selector": "[data-testid=\"support-shipping\"]",
+            "tag_name": "a",
+            "text": "Shipping information",
+            "type": "click"
+          },
+          "text": "Open controlled support destination",
+          "type": "focused_script_step"
+        },
+        "from": "state_0000",
+        "to": "state_0001"
+      },
+      "seeded_transition": {
+        "action": {
+          "primary_trigger": {
+            "accessible_name": "Shipping information",
+            "data_testid": "support-shipping",
+            "dom_path": "div#root>div>main>div:nth-of-type(2)>aside>section:nth-of-type(2)>div>a",
+            "href": "http://127.0.0.1:8771/resource.html",
+            "selector": "[data-testid=\"support-shipping\"]",
+            "tag_name": "a",
+            "text": "Shipping information",
+            "type": "click"
+          },
+          "text": "Open controlled support destination",
+          "type": "focused_script_step"
+        },
+        "from": "state_0000",
+        "to": "state_0005"
+      },
+      "clean_destination": {
+        "canonical_state": "CO-S008",
+        "route": "/shipping-information.html",
+        "state": "state_0001",
+        "title": "Shipping information"
+      },
+      "seeded_destination": {
+        "canonical_state": "CO-S008",
+        "route": "/returns-and-refunds.html",
+        "state": "state_0005",
+        "title": "Returns and refunds"
+      },
+      "destination_validation": {
+        "clean": "shipping-information",
+        "mode": "distinct_destination_invariants",
+        "seeded": "returns-and-refunds-via-resource-redirect",
+        "status": "PASS"
+      },
+      "required_check_not_applicable": false,
+      "mode": "independent-destination-reference-binding",
+      "requirement_strategy": "paired_transition_invariants",
+      "destination_relation": "different",
+      "destination_references": {
+        "clean": "checkout-co-sem-102-clean-shipping",
+        "seeded": "checkout-co-sem-102-seeded-returns"
+      },
+      "production_report_path": "extension/artifact_validation/review-evidence/checkout-batch4-four-graph-reference-binding/production-validation/reports/co-sem-102.json",
+      "production_report_sha256": "7d8021b3d809d9196367f79e606b546205741a0601ab45099e34c0062e17bccd"
+    }
+  },
+  "technical_evidence_review": {
+    "status": "completed",
+    "verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+    "decision_recommendation": "APPROVABLE_WITH_DOCUMENTED_LIMITATIONS",
+    "critical_findings": 0,
+    "major_findings": 0,
+    "minor_findings": 0,
+    "does_not_constitute_formal_contract_approval": true,
+    "production_validation": {
+      "production_candidate_generation": "PASS",
+      "production_scoring": "PASS",
+      "dom_isolation": "PASS",
+      "ax_isolation": "PASS",
+      "transition_validation": "PASS",
+      "destination_validation": "PASS",
+      "required_graph_check_not_applicable": false,
+      "overall": "PASS"
+    }
+  },
+  "formal_semantic_assessment": {
+    "path": "extension/artifact_validation/review-evidence/checkout-batch4-six-semantic-assessment/assessments/co-sem-102.json",
+    "sha256": "177895be11c92a04be24adc1adccc6c2a2f62f7cab970e63f0fbaac874458ae9",
+    "semantic_judgment": "EVIDENCE_SUPPORTS_ASSIGNED_VIOLATION",
+    "evidence_sufficiency": "SUFFICIENT",
+    "confidence": "HIGH",
+    "approval_recommendation": "APPROVABLE_WITH_DOCUMENTED_LIMITATIONS",
+    "taxonomy_criterion_applied": "A link label must communicate the purpose of the destination actually reached. Source-side Shipping information remains coherent, but the seeded activation reaches a Returns and refunds page.",
+    "semantic_reasoning": [
+      "The source label, accessible name, and Shipping help context consistently promise shipping information.",
+      "The seeded browser transition follows the non-purpose-revealing resource target to a saved Returns and refunds destination whose title, h1, and body establish a different purpose.",
+      "Independent shipping and Returns reference captures match the respective observed destinations, so the judgment does not infer purpose from the source href."
+    ],
+    "strongest_alternative_interpretation": "The resource URL could be an implementation redirect or alias that still serves shipping information despite its non-descriptive path.",
+    "alternative_resolution": {
+      "ruled_out": true,
+      "reason": "The actual final page, not the intermediate source attribute, is captured with Returns and refunds title, h1, and refund content, and matches the independent Returns reference."
+    },
+    "provenance": {
+      "kind": "model-generated-evidence-review",
+      "agent_label": "Codex",
+      "independent_human_confirmation": false,
+      "llm_provider_confirmation": false,
+      "seeded_evidence_consulted": true,
+      "clean_first_claimed": false
+    }
+  },
+  "evidence_results": {
+    "clean_recovery": "0/1",
+    "seeded_recovery": "1/1",
+    "seeded_matched_candidates": 1,
+    "retained_candidate_id": "cand_7dda73bffe32",
+    "retained_candidate_ids": [
+      "cand_7dda73bffe32"
+    ],
+    "semantic_element_id": "e_ba5b7c56",
+    "candidate_cardinality": 1,
+    "authorized_dom_paths": [
+      "testid:support-shipping"
+    ],
+    "clean_tree_sha256": "77e75212f35b163b3084b94d18dec39ef40f882c2e757077c43c3f396ae2fc22",
+    "seeded_tree_sha256": "494135c51f13870f16100c9e0479131ccaf53169be8b507e1fa77172121b8172",
+    "contract_validation": "PASS",
+    "mutation_isolation": "PASS",
+    "dom_isolation": "PASS",
+    "ax_isolation": "PASS",
+    "transition_validation": "PASS",
+    "destination_validation": "PASS",
+    "required_graph_check_not_applicable": false,
+    "seeded_artifact_consulted": true,
+    "clean_first_provenance_claimed": false,
+    "llm_judgment_performed": false
+  },
+  "limitations": [
+    "Seeded evidence was consulted; no clean-first provenance is claimed.",
+    "Historical absolute package paths are retained as truthful but potentially non-portable provenance.",
+    "Full source evidence remains externally sealed and digest-bound.",
+    "Candidate recovery is deterministic pipeline output, not LLM-confirmed semantic judgment.",
+    "No formal semantic assessment, authoritative approval, policy acceptance, or activation is claimed.",
+    "Seeded evidence was consulted; no blinded or clean-first semantic-review provenance is claimed.",
+    "Candidate recovery and graph-reference validation are not semantic confirmation.",
+    "An earlier reference-acquisition CLI invocation exited 2; retained references later passed production validation.",
+    "Observed support-shipping and independent support-returns actions are intentionally distinct and are not represented as the same trigger.",
+    "No independent human accessibility-expert or LLM-provider confirmation is claimed.",
+    "Technical PASS and model-generated semantic assessment do not constitute independent human-expert confirmation.",
+    "This pending proposal is not an authoritative approval record.",
+    "Approval preparation is not activation; the case remains outside the current policy."
+  ],
+  "policy_boundary": {
+    "accepted_unique_cases": 233,
+    "recorded_validation": {
+      "PASS": 231,
+      "FAIL": 0,
+      "INSUFFICIENT_EVIDENCE": 2
+    },
+    "case_included": false,
+    "active_manifest_change_authorized": false,
+    "status_change_authorized": false
+  },
+  "formal_contract_review": {
+    "status": "pending-separate-authorization-and-decision",
+    "decision": null,
+    "reviewer_identity": null,
+    "signature": null,
+    "review_completed_on": null
+  }
+}

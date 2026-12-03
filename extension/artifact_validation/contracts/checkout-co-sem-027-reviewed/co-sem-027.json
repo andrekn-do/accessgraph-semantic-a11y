@@ -1,0 +1,297 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "co-sem-027",
+  "application": "checkout-flow",
+  "profile": "checkout-co-sem-027",
+  "effects": [
+    {
+      "seed_id": "co-sem-027",
+      "subject_id": "checkout.support.returns",
+      "property": "visible_text",
+      "value": {
+        "seeded_behavior": "On the Products route, keep the controlled support link href as http://127.0.0.1:8771/returns-and-refunds.html but change its visible and computed accessible name to Shipping information. Focused acquisition captures the unchanged Returns and refunds destination state.",
+        "expected_candidate": {
+          "candidate_type": "link-text-mismatch",
+          "selection_reason": "visible_link_with_text_destination_and_context",
+          "type": "link-text-mismatch",
+          "selector_hint": "[data-testid=\"support-returns\"]",
+          "text": "Shipping information",
+          "accessible_name": "Shipping information",
+          "href": "http://127.0.0.1:8771/returns-and-refunds.html"
+        },
+        "expected_evidence": {
+          "selector_hint": "[data-testid=\"support-returns\"]",
+          "attributes": {
+            "tag": "a",
+            "text": "Shipping information",
+            "accessible_name": "Shipping information",
+            "href": "http://127.0.0.1:8771/returns-and-refunds.html"
+          },
+          "bucket": "links",
+          "primary_evidence_key": "link",
+          "candidate_evidence": {
+            "primary": {
+              "link": {
+                "tag": "a",
+                "text": "Shipping information",
+                "accessible_name": "Shipping information",
+                "href": "http://127.0.0.1:8771/returns-and-refunds.html"
+              }
+            },
+            "supporting": {
+              "link_destination_context_v1": {
+                "schema_version": "link_destination_context_v1",
+                "raw_href": "http://127.0.0.1:8771/returns-and-refunds.html",
+                "resolved_path": "/returns-and-refunds.html",
+                "match_status": "external_or_out_of_scope"
+              },
+              "destination_state_context_v1": {
+                "schema_version": "destination_state_context_v1",
+                "match_basis": [
+                  "data_testid"
+                ],
+                "match_count": 1,
+                "destinations": [
+                  {
+                    "target_route": "/returns-and-refunds.html",
+                    "target_title": "Returns and refunds",
+                    "action_type": "click",
+                    "trigger": {
+                      "data_testid": "support-returns",
+                      "href": "http://127.0.0.1:8771/returns-and-refunds.html",
+                      "text": "Shipping information",
+                      "accessible_name": "Shipping information"
+                    },
+                    "target_primary_headings": [
+                      {
+                        "level": 1,
+                        "tag": "h1",
+                        "text": "Returns and refunds",
+                        "accessible_name": "Returns and refunds"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "mutation_targets": [
+    "support-returns"
+  ],
+  "states": [
+    {
+      "label": "products",
+      "clean_state": "state_0000",
+      "seeded_state": "state_0000",
+      "expected_route": "/products",
+      "expected_canonical_state": "CO-S001",
+      "dom_differences": [
+        {
+          "path": "testid:support-returns>#text[0]",
+          "kind": "text",
+          "field": "value",
+          "clean": "Returns and refunds",
+          "seeded": "Shipping information"
+        }
+      ],
+      "ax_replacements": [
+        {
+          "clean": "      - link \"Returns and refunds\":",
+          "seeded": "      - link \"Shipping information\":"
+        }
+      ]
+    },
+    {
+      "label": "observed-destination",
+      "clean_state": "state_0005",
+      "seeded_state": "state_0005",
+      "expected_route": "/returns-and-refunds.html",
+      "expected_canonical_state": "CO-S008",
+      "dom_differences": [],
+      "ax_replacements": []
+    }
+  ],
+  "transition": {
+    "source_clean_state": "state_0000",
+    "source_seeded_state": "state_0000",
+    "clean": {
+      "destination_state": "state_0005",
+      "expected_route": "/returns-and-refunds.html",
+      "expected_canonical_state": "CO-S008",
+      "trigger": {
+        "type": "click",
+        "selector": "[data-testid=\"support-returns\"]",
+        "data_testid": "support-returns",
+        "dom_path": "div#root>div>main>div:nth-of-type(2)>aside>section:nth-of-type(2)>a",
+        "href": "http://127.0.0.1:8771/returns-and-refunds.html",
+        "text": "Returns and refunds",
+        "accessible_name": "Returns and refunds",
+        "tag_name": "a"
+      },
+      "expected_url": "http://127.0.0.1:8771/returns-and-refunds.html"
+    },
+    "seeded": {
+      "destination_state": "state_0005",
+      "expected_route": "/returns-and-refunds.html",
+      "expected_canonical_state": "CO-S008",
+      "trigger": {
+        "type": "click",
+        "selector": "[data-testid=\"support-returns\"]",
+        "data_testid": "support-returns",
+        "dom_path": "div#root>div>main>div:nth-of-type(2)>aside>section:nth-of-type(2)>a",
+        "href": "http://127.0.0.1:8771/returns-and-refunds.html",
+        "text": "Shipping information",
+        "accessible_name": "Shipping information",
+        "tag_name": "a"
+      },
+      "expected_url": "http://127.0.0.1:8771/returns-and-refunds.html"
+    },
+    "destinations_equivalent": true,
+    "destination_comparison_label": "observed-destination",
+    "clean_invariant": null,
+    "seeded_invariant": null
+  },
+  "draft_review": {
+    "status": "review-pending",
+    "preparation_method": "observed-clean-seeded-exact-draft-v1",
+    "derived_from": {
+      "authoritative_profile": "checkout-co-sem-027",
+      "clean_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-remaining-graph-acquisition-8041469-v1\\payload\\clean\\co-sem-027",
+      "seeded_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-remaining-graph-acquisition-8041469-v1\\payload\\seeded\\co-sem-027",
+      "clean_source_state": "state_0000",
+      "seeded_source_state": "state_0000",
+      "acquisition_package": {
+        "path": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-remaining-graph-acquisition-8041469-v1",
+        "package_manifest_sha256": "06c1d6d62064f1e55411b747b3fa9e53cf59ae03069005357025d41bc465bd87",
+        "package_tree_sha256": "6169e9ba948d34dce4a12dd73cdecb9fab8436ceb7e0c34bc3339718002bdaa1",
+        "payload_manifest_sha256": "88104e10719de325d6823e79e70f5e6edef30d8b3fa4583e37c1d11d3a22195f",
+        "payload_tree_sha256": "d5e19e9ed33b7c79054048e5abaddaf3c79fbd2cc60b0925bb66cb3b767fbd8b"
+      },
+      "offline_package": {
+        "path": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-remaining-graph-offline-8041469-v1",
+        "package_manifest_sha256": "f4eeab956f32beb1fd6f03ae2f7fae6c3e56cb45ac907f74deedf2f0498120f4",
+        "package_tree_sha256": "06e09aa94f9f61096868207f1bf1321457d1185b215b264aa9b18ddfcc354bbe",
+        "payload_manifest_sha256": "5e09f7ab4ace2bb52b1f972c99b1745885e070d39cacc096e69dfe3b05ca407f",
+        "payload_tree_sha256": "a93d4aea15cc97a65a35f4413f70f25ae338bb4767ece7fb492557ed81baf5f7"
+      },
+      "offline_case_results": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-remaining-graph-offline-8041469-v1\\payload\\case-results.json",
+      "offline_case_results_sha256": "1eda638c3d90598d429962635e64ccc57a58efd747581691d068d2610f014068",
+      "graph_context_validation": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-remaining-graph-offline-8041469-v1\\payload\\graph-context-validation.json",
+      "graph_context_validation_sha256": "9e71cd88bd2f8b07f95f228b5daa89ba32bdbe2ba3df63ea39f82db193cb94f5"
+    },
+    "seeded_artifact_consulted": true,
+    "clean_first_provenance_claimed": false,
+    "formal_approval_created": false,
+    "unsupported_effects": [],
+    "unresolved_expectations": [],
+    "manual_decisions": [
+      "The draft binds exact observed source DOM and accessibility differences to authoritative mutation metadata.",
+      "The required transition and destination evidence are bound separately from candidate recovery.",
+      "Seeded evidence was consulted; no clean-first semantic-review or formal-approval claim is made.",
+      "Candidate recovery is deterministic pipeline output, not LLM-confirmed semantic judgment."
+    ],
+    "preparation_validation": {
+      "status": "PASS",
+      "dom_isolation": "PASS",
+      "ax_isolation": "PASS",
+      "transition_validation": "PASS",
+      "destination_isolation": "PASS",
+      "external_graph_validation": "PASS"
+    },
+    "candidate_binding": {
+      "candidate_id": "cand_25d9625c1eed",
+      "semantic_element_id": "e_bd63f685",
+      "selector": "[data-testid=\"support-returns\"]",
+      "candidate_type": "link-text-mismatch",
+      "selection_reason": "visible_link_with_text_destination_and_context",
+      "expected_logical_cardinality": 1,
+      "actual_logical_cardinality": {
+        "clean": 0,
+        "seeded": 1
+      },
+      "clean_recovery": "0/1",
+      "seeded_recovery": "1/1",
+      "raw_candidate_counts": {
+        "clean_all": 12,
+        "clean_applicable_type_all_states": 12,
+        "clean_logical_target_matches": 0,
+        "clean_relevant_source_state": 4,
+        "seeded_all": 12,
+        "seeded_applicable_type_all_states": 12,
+        "seeded_logical_target_matches": 1,
+        "seeded_relevant_source_state": 4
+      },
+      "candidate_source_path": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch4-remaining-graph-offline-8041469-v1\\payload\\candidate-recovery\\co-sem-027\\seeded-candidates\\candidates.jsonl",
+      "candidate_source_sha256": "955fc937535386678e0f2efb98889164b870fb389d358a959fc64423e1d8e45f",
+      "clean_score_summary_sha256": "41001813de5c49b50c01906233298913917b3fb8a3f5a90b8d629e18476d50ba",
+      "seeded_score_summary_sha256": "ac94d70ffaf949b52b015984ab1adf870ac963e1a0762843564740e261c0bab2"
+    },
+    "graph_binding": {
+      "clean_destination": {
+        "canonical_state": "CO-S008",
+        "route": "/returns-and-refunds.html",
+        "state": "state_0005"
+      },
+      "clean_transition": {
+        "action": {
+          "primary_trigger": {
+            "accessible_name": "Returns and refunds",
+            "data_testid": "support-returns",
+            "dom_path": "div#root>div>main>div:nth-of-type(2)>aside>section:nth-of-type(2)>a",
+            "href": "http://127.0.0.1:8771/returns-and-refunds.html",
+            "selector": "[data-testid=\"support-returns\"]",
+            "tag_name": "a",
+            "text": "Returns and refunds",
+            "type": "click"
+          },
+          "text": "Open controlled support destination",
+          "type": "focused_script_step"
+        },
+        "from": "state_0000",
+        "to": "state_0005"
+      },
+      "destination_validation": {
+        "ax": "PASS",
+        "dom": "PASS",
+        "heading": "Returns and refunds",
+        "mode": "equivalent_destination"
+      },
+      "required_graph_check_not_applicable": false,
+      "seeded_destination": {
+        "canonical_state": "CO-S008",
+        "route": "/returns-and-refunds.html",
+        "state": "state_0005"
+      },
+      "seeded_transition": {
+        "action": {
+          "primary_trigger": {
+            "accessible_name": "Shipping information",
+            "data_testid": "support-returns",
+            "dom_path": "div#root>div>main>div:nth-of-type(2)>aside>section:nth-of-type(2)>a",
+            "href": "http://127.0.0.1:8771/returns-and-refunds.html",
+            "selector": "[data-testid=\"support-returns\"]",
+            "tag_name": "a",
+            "text": "Shipping information",
+            "type": "click"
+          },
+          "text": "Open controlled support destination",
+          "type": "focused_script_step"
+        },
+        "from": "state_0000",
+        "to": "state_0005"
+      },
+      "source": {
+        "canonical_state": "CO-S001",
+        "route": "/products",
+        "state": "state_0000"
+      },
+      "source_ax_isolation": "PASS",
+      "source_dom_isolation": "PASS",
+      "status": "PASS"
+    }
+  }
+}
