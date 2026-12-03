@@ -280,14 +280,14 @@ def test_active_policy_selects_all_three_cases_without_rewriting_history() -> No
   accepted = [item["case_id"] for item in combined["cases"]]
   selected = {
     f"finance-{case_id}-reviewed-proposal-manifest.json" for case_id in CASES}
-  assert len(accepted) == len(set(accepted)) == 233
+  assert len(accepted) == len(set(accepted)) == 253
   assert set(CASES).issubset(accepted)
   assert selected.issubset(plan["active_manifests"])
-  assert status["implemented_case_count"] == 233
+  assert status["implemented_case_count"] == 253
   assert status["status_counts"] == {
-    "PASS": 231, "FAIL": 0, "INSUFFICIENT_EVIDENCE": 2, "UNCONTRACTED": 0}
+    "PASS": 251, "FAIL": 0, "INSUFFICIENT_EVIDENCE": 2, "UNCONTRACTED": 0}
   assert status["status_count_basis"] == (
-    "post-activation-checkout-batch3-27-233-case-validation")
+    "prospective-checkout-batch4-20-253-case-validation")
   assert status["finance_three_case_activation"] == {
     "review_status": "active-validation-complete-with-documented-limitations",
     "case_ids": ["fp-sem-024", "fp-sem-033", "fp-sem-065"],

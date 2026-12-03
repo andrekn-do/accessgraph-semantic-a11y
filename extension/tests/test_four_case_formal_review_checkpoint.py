@@ -162,10 +162,10 @@ CHECKPOINT_TREE = "6232d5e325c493193f9ed687017a93b6b63d9842"
 HISTORICAL_PLAN_SHA = (
   "4a8adb878e3a536b5178bceea9dcde954077f009b1829ff32fd09ba389fba5ac")
 CURRENT_PLAN_SHA = (
-  "a55620e950462883cb6d3bfed9ef21eb18d5f136ee78d99e5a78c6ef17d9da19")
-STATUS_SHA = "5e7b48bde54dfd56d5a1aabd91dd7d63eaded1b209ff7e8fa51907db4af2808c"
+  "a338e400010ef7836f058a5e7dfceb9c1d5a5f88d6611bd8a01ede5cd0a9d6cf")
+STATUS_SHA = "9ab9e2414218c952101a7050a54194b4f3d5eef5c38a056f8dc35cf8ac14be5b"
 HISTORICAL_GRAPH_SHA = "b71d401b99bce986b40c88b7667aafa29943deb8889e53cefabeb75bdfac4183"
-CURRENT_GRAPH_SHA = "8120743a95a9910ac22d4def974e3c7fd1df538d2c775dfeb29deadb5b12584e"
+CURRENT_GRAPH_SHA = "68c27a97fa1a60f5ef68f0895f420287e0765395c19c659deca5ac3e3e1c64c9"
 ACTIVATION_RESULTS = PACKAGE / "four-case-artifact-policy-activation-results.json"
 ACTIVATION_RESULTS_SHA = (
   "9c3d50a5554a6abdbc6450285ceaf6d75a9828eb1bfdbafe882c63e2e64f6a95")
@@ -345,12 +345,12 @@ def test_active_policy_selects_all_four_cases_without_rewriting_history() -> Non
   plan, status = _json(plan_path), _json(status_path)
   accepted = [case["case_id"] for case in current_policy_validation.build_combined_manifest(plan)["cases"]]
   selected = {f"{item['reviewed']}-proposal-manifest.json" for item in CASES.values()}
-  assert len(accepted) == len(set(accepted)) == 233
+  assert len(accepted) == len(set(accepted)) == 253
   assert set(CASES).issubset(accepted) and selected.issubset(plan["active_manifests"])
-  assert status["implemented_case_count"] == 233
-  assert status["status_counts"] == {"PASS": 231, "FAIL": 0, "INSUFFICIENT_EVIDENCE": 2, "UNCONTRACTED": 0}
+  assert status["implemented_case_count"] == 253
+  assert status["status_counts"] == {"PASS": 251, "FAIL": 0, "INSUFFICIENT_EVIDENCE": 2, "UNCONTRACTED": 0}
   assert status["status_count_basis"] == (
-    "post-activation-checkout-batch3-27-233-case-validation")
+    "prospective-checkout-batch4-20-253-case-validation")
   assert status["four_case_activation"] == {
     "review_status": "active-validation-complete-with-documented-limitations",
     "case_ids": ["fp-sem-036", "fp-sem-039", "cp-sem-077", "cp-sem-010"],

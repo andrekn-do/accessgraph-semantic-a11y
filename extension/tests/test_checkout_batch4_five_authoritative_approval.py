@@ -323,20 +323,20 @@ def test_invalid_authoritative_review_bindings_are_rejected(mutation: str) -> No
         _validate_review_set(reviews)
 
 
-def test_policy_and_historical_boundaries_remain_unchanged() -> None:
+def test_policy_selection_and_historical_boundaries_are_preserved() -> None:
     checkpoint = _json(CHECKPOINT)
     preparation = _json(PREPARATION)
     plan = _json(PLAN)
     status = _json(STATUS)
-    assert len(plan["active_manifests"]) == 121
-    assert status["implemented_case_count"] == 233
+    assert len(plan["active_manifests"]) == 141
+    assert status["implemented_case_count"] == 253
     assert status["status_counts"] == {
-        "PASS": 231, "FAIL": 0, "INSUFFICIENT_EVIDENCE": 2,
+        "PASS": 251, "FAIL": 0, "INSUFFICIENT_EVIDENCE": 2,
         "UNCONTRACTED": 0,
     }
     for case_id in CASES:
         manifest = Path(preparation["cases"][case_id]["manifest"]["path"])
-        assert manifest.name not in plan["active_manifests"]
+        assert manifest.name in plan["active_manifests"]
         assert checkpoint["cases"][case_id]["active_policy_selected"] is False
     assert "checkout-co-sem-092-reviewed-proposal-manifest.json" not in (
         plan["active_manifests"])

@@ -38,9 +38,11 @@ RESULTS_RECORD_SHA = (
   "23d096da6d369331977245f7bc58af26285033c71e3e5b17ccccc3768692a38c")
 ACTIVE_PLAN_SHA = (
   "0d7784a602990f6983e37e4f43aa108348eac3d811e9f1e0143eac00ae6b3228")
+ACTIVE_GRAPH_REQUIREMENTS_SHA = (
+  "8120743a95a9910ac22d4def974e3c7fd1df538d2c775dfeb29deadb5b12584e")
 STATUS_SHA = "1a88d7d9e17349b019b4321421f447e729075b6aaac4981c56ba021d8e34dfe2"
-CURRENT_PLAN_SHA = "a55620e950462883cb6d3bfed9ef21eb18d5f136ee78d99e5a78c6ef17d9da19"
-CURRENT_STATUS_SHA = "5e7b48bde54dfd56d5a1aabd91dd7d63eaded1b209ff7e8fa51907db4af2808c"
+CURRENT_PLAN_SHA = "a338e400010ef7836f058a5e7dfceb9c1d5a5f88d6611bd8a01ede5cd0a9d6cf"
+CURRENT_STATUS_SHA = "9ab9e2414218c952101a7050a54194b4f3d5eef5c38a056f8dc35cf8ac14be5b"
 
 
 def _json(path: Path) -> dict:
@@ -257,11 +259,11 @@ def test_all_27_cases_are_partitioned_once_and_selected() -> None:
   active = {
     item["case_id"] for item in current_policy_validation.build_combined_manifest(plan)["cases"]
   }
-  assert len(active) == 233
+  assert len(active) == 253
   assert set(combined).issubset(active)
-  assert status["implemented_case_count"] == 233
+  assert status["implemented_case_count"] == 253
   assert status["status_counts"] == {
-    "PASS": 231, "FAIL": 0, "INSUFFICIENT_EVIDENCE": 2, "UNCONTRACTED": 0,
+    "PASS": 251, "FAIL": 0, "INSUFFICIENT_EVIDENCE": 2, "UNCONTRACTED": 0,
   }
   for case_id in combined:
     assert (PACKAGE / f"checkout-{case_id}-review.json").is_file()
@@ -301,10 +303,16 @@ def test_post_activation_result_binds_complete_committed_run() -> None:
   }
   assert policy_binding["graph_validation_requirements"] == {
     "path": "extension/artifact_validation/graph-validation-requirements.json",
-    "sha256": _sha(PACKAGE / "graph-validation-requirements.json"),
+    "sha256": ACTIVE_GRAPH_REQUIREMENTS_SHA,
   }
   assert policy_binding["active_manifests"] == plan["active_manifests"][:94]
   assert len(policy_binding["active_manifests"]) == 94
+  historical_plan = dict(plan)
+  historical_plan["active_manifests"] = policy_binding["active_manifests"]
+  historical_selected = {
+    item["case_id"] for item in
+    current_policy_validation.build_combined_manifest(historical_plan)["cases"]
+  }
   for case_id in A_CASES + MANUAL_CASES + MAPPING_CASES:
     approval = record["formal_approvals"][case_id]
     assert _sha(ROOT / approval["path"]) == approval["sha256"]
@@ -326,7 +334,8 @@ def test_post_activation_result_binds_complete_committed_run() -> None:
     PACKAGE / "review-evidence/checkout-batch3-27-approval-preparation/"
     "checkpoint-index.json")["case_ids"])
   assert len(batch3) == 27
-  assert set(outcomes) == selected - batch3
+  assert set(outcomes) == historical_selected
+  assert historical_selected <= selected
   assert batch3.issubset(selected)
   assert len(outcomes) == cohort["case_count"] == cohort["report_count"] == 206
   assert cohort["executed_case_count"] == 205
@@ -356,7 +365,7 @@ def test_post_activation_result_binds_complete_committed_run() -> None:
     "payload_file_count": 950,
   }
   assert status["status_count_basis"] == (
-    "post-activation-checkout-batch3-27-233-case-validation")
+    "prospective-checkout-batch4-20-253-case-validation")
   assert record["boundaries"]["claims_independent_review_of_this_record"] is False
 
 

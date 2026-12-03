@@ -27,6 +27,10 @@ CURRENT_PLAN_SHA256 = (
   "a55620e950462883cb6d3bfed9ef21eb18d5f136ee78d99e5a78c6ef17d9da19")
 CURRENT_STATUS_SHA256 = (
   "5e7b48bde54dfd56d5a1aabd91dd7d63eaded1b209ff7e8fa51907db4af2808c")
+LIVE_PLAN_SHA256 = (
+  "a338e400010ef7836f058a5e7dfceb9c1d5a5f88d6611bd8a01ede5cd0a9d6cf")
+LIVE_STATUS_SHA256 = (
+  "9ab9e2414218c952101a7050a54194b4f3d5eef5c38a056f8dc35cf8ac14be5b")
 POST_ACTIVATION_RESULTS_SHA256 = (
   "292751842ab31c133fe3919c3469bd90e658ed218a8a175acc307448c9ccb770")
 APPROVAL_COMPLETED_ON = "2026-12-01"
@@ -302,9 +306,9 @@ def test_batch3_approvals_are_selected_without_rewriting_preparation_history() -
   index = _index()
   plan = _json(PACKAGE / "current-policy-validation-plan.json")
   status = _json(PACKAGE / "implemented-current-policy-status.json")
-  assert status["implemented_case_count"] == 233
+  assert status["implemented_case_count"] == 253
   assert status["status_counts"] == {
-    "PASS": 231, "FAIL": 0, "INSUFFICIENT_EVIDENCE": 2, "UNCONTRACTED": 0}
+    "PASS": 251, "FAIL": 0, "INSUFFICIENT_EVIDENCE": 2, "UNCONTRACTED": 0}
   for case_id in index["case_ids"]:
     assert f"checkout-{case_id}-reviewed-proposal-manifest.json" in (
       plan["active_manifests"])
@@ -337,9 +341,9 @@ def test_post_activation_record_binds_completed_233_case_run() -> None:
 
   assert _sha(ACTIVATION_RESULTS) == ACTIVATION_RESULTS_SHA256
   assert _sha(PACKAGE / "current-policy-validation-plan.json") == (
-    CURRENT_PLAN_SHA256)
+    LIVE_PLAN_SHA256)
   assert _sha(PACKAGE / "implemented-current-policy-status.json") == (
-    CURRENT_STATUS_SHA256)
+    LIVE_STATUS_SHA256)
   assert record["schema_version"] == "artifact-policy-case-activation-results-v1"
   assert record["review_status"] == "implementation-pending-independent-review"
   assert record["activation"] == {
@@ -358,7 +362,7 @@ def test_post_activation_record_binds_completed_233_case_run() -> None:
     "sha256": CURRENT_PLAN_SHA256,
   }
   assert record["active_policy_binding"]["active_manifests"] == (
-    plan["active_manifests"])
+    plan["active_manifests"][:121])
   assert record["active_policy_binding"]["active_manifest_count"] == 121
   assert record["active_policy_binding"]["active_checkout_case_count"] == 54
   assert record["active_policy_binding"]["active_reference_id_count"] == 46
@@ -386,7 +390,7 @@ def test_post_activation_record_binds_completed_233_case_run() -> None:
     POST_ACTIVATION_RESULTS_SHA256)
   assert validation["execution"]["exit_code"] == 0
   assert status["status_count_basis"] == (
-    "post-activation-checkout-batch3-27-233-case-validation")
+    "prospective-checkout-batch4-20-253-case-validation")
 
 
 def test_post_activation_record_preserves_all_outcomes_and_preclassification() -> None:

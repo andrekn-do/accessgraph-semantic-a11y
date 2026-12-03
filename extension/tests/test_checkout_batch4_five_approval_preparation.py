@@ -286,14 +286,14 @@ def test_invalid_preparation_bindings_are_rejected(mutation: str, tmp_path: Path
         _validate_binding(case_id, index, proposal, mapping, manifest, reviewed)
 
 
-def test_current_policy_and_committed_approval_inventory_are_preserved() -> None:
+def test_current_policy_selection_and_approval_inventory_are_preserved() -> None:
     plan = _json(PACKAGE / "current-policy-validation-plan.json")
     status = _json(PACKAGE / "implemented-current-policy-status.json")
     index = _index()
-    assert len(plan["active_manifests"]) == 121
-    assert status["implemented_case_count"] == 233
+    assert len(plan["active_manifests"]) == 141
+    assert status["implemented_case_count"] == 253
     assert status["status_counts"] == {
-        "PASS": 231, "FAIL": 0, "INSUFFICIENT_EVIDENCE": 2, "UNCONTRACTED": 0,
+        "PASS": 251, "FAIL": 0, "INSUFFICIENT_EVIDENCE": 2, "UNCONTRACTED": 0,
     }
     approvals = sorted(PACKAGE.glob("checkout-co-sem-*-review.json"), key=lambda p: p.name)
     assert len(approvals) == 103
@@ -306,5 +306,5 @@ def test_current_policy_and_committed_approval_inventory_are_preserved() -> None
     for case_id in CASES:
         item = index["cases"][case_id]
         assert (PACKAGE / f"checkout-{case_id}-review.json").is_file()
-        assert Path(item["manifest"]["path"]).name not in plan["active_manifests"]
+        assert Path(item["manifest"]["path"]).name in plan["active_manifests"]
     assert "checkout-co-sem-092-reviewed-proposal-manifest.json" not in plan["active_manifests"]

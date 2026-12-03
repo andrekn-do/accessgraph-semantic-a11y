@@ -22,7 +22,7 @@ SOURCE_INDEX = PACKAGE / (
 SOURCE_INDEX_SHA256 = (
   "ef440a7ececb0499b0d793fe56141aef3c8e4329ea1877f65c6414a672f40c68")
 CURRENT_PLAN_SHA256 = (
-  "a55620e950462883cb6d3bfed9ef21eb18d5f136ee78d99e5a78c6ef17d9da19")
+  "a338e400010ef7836f058a5e7dfceb9c1d5a5f88d6611bd8a01ede5cd0a9d6cf")
 HISTORICAL_README_SHA256 = (
   "7d6d7ebcbbe27923a3a53e1df776bca121d6b0328bb1711de950035ac25c407b")
 EXISTING_APPROVAL_INVENTORY_SHA256 = (
@@ -325,7 +325,7 @@ def test_authoritative_approval_is_digest_bound_and_inactive(case_id: str) -> No
     "accepted_current_policy_membership": 233,
   }
   assert mapping["status"] == "inactive"
-  assert Path(item["manifest"]["path"]).name not in _json(
+  assert Path(item["manifest"]["path"]).name in _json(
     PACKAGE / "current-policy-validation-plan.json")["active_manifests"]
   assert "reviewer_identity" not in review
   assert "signature" not in review
@@ -367,10 +367,10 @@ def test_no_orphans_activation_or_raw_evidence_duplication() -> None:
   status = _json(PACKAGE / "implemented-current-policy-status.json")
   assert _sha(PACKAGE / "current-policy-validation-plan.json") == (
     CURRENT_PLAN_SHA256)
-  assert len(plan["active_manifests"]) == 121
-  assert status["implemented_case_count"] == 233
+  assert len(plan["active_manifests"]) == 141
+  assert status["implemented_case_count"] == 253
   assert status["status_counts"] == {
-    "PASS": 231, "FAIL": 0, "INSUFFICIENT_EVIDENCE": 2,
+    "PASS": 251, "FAIL": 0, "INSUFFICIENT_EVIDENCE": 2,
     "UNCONTRACTED": 0,
   }
   approvals = sorted(PACKAGE.glob("checkout-co-sem-*-review.json"))
@@ -400,7 +400,7 @@ def test_no_orphans_activation_or_raw_evidence_duplication() -> None:
   for case_id in CASES:
     item = index["cases"][case_id]
     assert (PACKAGE / f"checkout-{case_id}-review.json").is_file()
-    assert Path(item["manifest"]["path"]).name not in plan["active_manifests"]
+    assert Path(item["manifest"]["path"]).name in plan["active_manifests"]
   prep_files = [path for path in INDEX.parent.rglob("*") if path.is_file()]
   assert {path.suffix.lower() for path in prep_files} <= {".json", ".md"}
   content = README.read_text(encoding="utf-8")

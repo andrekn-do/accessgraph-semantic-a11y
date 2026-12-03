@@ -161,12 +161,12 @@ def test_checkpoint_is_inactive_and_manual_cases_are_excluded() -> None:
     item["case_id"]
     for item in current_policy_validation.build_combined_manifest(plan)["cases"]
   ]
-  assert len(accepted) == len(set(accepted)) == 233
+  assert len(accepted) == len(set(accepted)) == 253
   assert not set(EXPECTED_CASES) & set(accepted)
   assert not set(MANUAL_CASES) & set(accepted)
-  assert status["implemented_case_count"] == 233
+  assert status["implemented_case_count"] == 253
   assert status["status_counts"] == {
-    "PASS": 231, "FAIL": 0, "INSUFFICIENT_EVIDENCE": 2, "UNCONTRACTED": 0,
+    "PASS": 251, "FAIL": 0, "INSUFFICIENT_EVIDENCE": 2, "UNCONTRACTED": 0,
   }
   for case_id in EXPECTED_CASES:
     assert (PACKAGE / f"checkout-{case_id}-review.json").is_file()

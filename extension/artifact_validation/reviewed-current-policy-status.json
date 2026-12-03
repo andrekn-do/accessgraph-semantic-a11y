@@ -1,19 +1,19 @@
 {
   "schema_version": "artifact-reviewed-current-policy-status-v1",
-  "reviewed_contract_count": 227,
+  "reviewed_contract_count": 247,
   "status_counts": {
-    "PASS": 226,
+    "PASS": 246,
     "FAIL": 0,
     "INSUFFICIENT_EVIDENCE": 1,
     "NOT_APPLICABLE": 0
   },
   "state_local": {
-    "contract_count": 203,
-    "PASS": 203
+    "contract_count": 218,
+    "PASS": 218
   },
   "graph_dependent": {
-    "contract_count": 24,
-    "PASS": 23,
+    "contract_count": 29,
+    "PASS": 28,
     "INSUFFICIENT_EVIDENCE": 1,
     "reference_backfill_required": [
       "fp-sem-029"

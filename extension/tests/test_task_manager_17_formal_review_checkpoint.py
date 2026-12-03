@@ -43,14 +43,14 @@ PACKAGE_IDENTITIES = {
 }
 ACTIVE_IDENTITIES = {
   "current-policy-validation-plan.json": (
-    "a55620e950462883cb6d3bfed9ef21eb18d5f136ee78d99e5a78c6ef17d9da19"),
+    "a338e400010ef7836f058a5e7dfceb9c1d5a5f88d6611bd8a01ede5cd0a9d6cf"),
   "implemented-current-policy-status.json": (
-    "5e7b48bde54dfd56d5a1aabd91dd7d63eaded1b209ff7e8fa51907db4af2808c"),
+    "9ab9e2414218c952101a7050a54194b4f3d5eef5c38a056f8dc35cf8ac14be5b"),
   "graph-validation-requirements.json": (
     "5b463965f4ae81ce2a152ee682839e83b312fc9e80336b0e56f2342a7ef259a1"),
 }
 CURRENT_GRAPH_REQUIREMENTS_SHA = (
-  "8120743a95a9910ac22d4def974e3c7fd1df538d2c775dfeb29deadb5b12584e")
+  "68c27a97fa1a60f5ef68f0895f420287e0765395c19c659deca5ac3e3e1c64c9")
 TASK_MANAGER_ACTIVATION_PLAN_SHA = (
   "0f1b7f12403c88a2ed754b0e2fdf0c559f011fc78ca25011ca9c2054e6f48b6f")
 HISTORICAL_README_SHA256 = (
@@ -493,7 +493,7 @@ def test_active_policy_selects_authoritatively_reviewed_task_manager_cases() -> 
     case["case_id"]
     for case in current_policy_validation.build_combined_manifest(plan)["cases"]
   ]
-  assert len(accepted) == len(set(accepted)) == 233
+  assert len(accepted) == len(set(accepted)) == 253
   assert set(EXPECTED_CASES).issubset(accepted)
   selected = {
     f"task-manager-{case_id}-reviewed-proposal-manifest.json"
@@ -502,15 +502,15 @@ def test_active_policy_selects_authoritatively_reviewed_task_manager_cases() -> 
   assert selected.issubset(plan["active_manifests"])
   assert "task-manager-tm-sem-015-reviewed-proposal-manifest.json" not in (
     plan["active_manifests"])
-  assert status["implemented_case_count"] == 233
+  assert status["implemented_case_count"] == 253
   assert status["status_counts"] == {
-    "PASS": 231,
+    "PASS": 251,
     "FAIL": 0,
     "INSUFFICIENT_EVIDENCE": 2,
     "UNCONTRACTED": 0,
   }
   assert status["status_count_basis"] == (
-    "post-activation-checkout-batch3-27-233-case-validation")
+    "prospective-checkout-batch4-20-253-case-validation")
   expected_reviews = {
     case_id: (
       "tm-sem-015-graph-v2-artifact-contract-review.json"
