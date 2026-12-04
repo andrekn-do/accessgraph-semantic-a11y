@@ -1,0 +1,259 @@
+{
+  "schema_version": "booking-14-contract-recovery-checkpoint-v1",
+  "status": "batch-a-technical-pass-pending-independent-review",
+  "repository": {
+    "branch": "feature/booking-14-contract-recovery",
+    "starting_commit": "e28d8039fe0302024ce367198ff7bf9a94296273",
+    "starting_tree": "4f3676ee2de307e7042d1e09741ebf94d0fce72e"
+  },
+  "case_count": 14,
+  "case_ids": [
+    "bs-sem-128",
+    "bs-sem-129",
+    "bs-sem-130",
+    "bs-sem-119",
+    "bs-sem-138",
+    "bs-sem-140",
+    "bs-sem-118",
+    "bs-sem-133",
+    "bs-sem-134",
+    "bs-sem-159",
+    "bs-sem-161",
+    "bs-sem-162",
+    "bs-sem-115",
+    "bs-sem-124"
+  ],
+  "batches": {
+    "A": [
+      "bs-sem-128",
+      "bs-sem-129",
+      "bs-sem-130",
+      "bs-sem-119",
+      "bs-sem-138",
+      "bs-sem-140"
+    ],
+    "B": [
+      "bs-sem-118",
+      "bs-sem-133",
+      "bs-sem-134",
+      "bs-sem-159",
+      "bs-sem-161",
+      "bs-sem-162"
+    ],
+    "C": [
+      "bs-sem-115",
+      "bs-sem-124"
+    ]
+  },
+  "batch_spec_path": "extension/artifact_validation/batch-specs/booking-14-contract-recovery-v1.json",
+  "batch_spec_sha256": "7da488828c1abb44e4ebd845ae04ce0191ba74067177e13750ef7d4df7c9b7ea",
+  "readme_sha256": "074d01388ff97079a341d2859d730922aed951b8d1ff4f031bc7269d07bc1fd8",
+  "frozen_source": {
+    "booking_git_tree": "517a65aadffcd65ae9a2f4e2197d657a3368db5c",
+    "subjects_path": "benchmarks/local-spas/booking-scheduler/src/benchmark/subjects.js",
+    "subjects_sha256": "9731192749a472022d076ab2abca24aa2d3213ca7268cfb13054a1a9c725e1d1",
+    "effects_path": "benchmarks/local-spas/booking-scheduler/src/benchmark/effects.js",
+    "effects_sha256": "252e75d3bb39026785580f409eece7f7ab4893b89afd3e9ea303bca4354bb593"
+  },
+  "retained_packages": {
+    "preparation_root": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-50-preparation-ce5a0a10-v1",
+    "scaled_batch_root": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-50-scaled-batch-ce5a0a10-v3",
+    "scaled_batch_manifest_sha256": "0b3c6f13b75fad20d9121893520878d5b55d35cb7c632fd9f7c50a6d6076c33b",
+    "scaled_batch_tree_sha256": "def5a8221a6060633e1c44c30688b117fb09f01c134e7037f3e387bce00c8160"
+  },
+  "boundaries": {
+    "seeded_evidence_consulted": true,
+    "clean_first_provenance_claimed": false,
+    "browser_acquisition_performed": false,
+    "candidate_generation_performed": false,
+    "candidate_rescoring_performed": false,
+    "llm_judgment_performed": false,
+    "semantic_assessment_performed": false,
+    "approval_proposal_created": false,
+    "authoritative_approval_created": false,
+    "active_policy_modified": false,
+    "production_validator_modified": true,
+    "frozen_source_modified": false,
+    "graph_requirement_created": false
+  },
+  "technical_validation_summary": {
+    "production_pass": 6,
+    "production_insufficient_evidence": 0,
+    "production_fail": 0,
+    "resolved_failure_mechanism": "DOM scope tracing previously included only structural test-id ancestry; stable explicit label[for] and aria-describedby ownership now supplies the authoritative control scope.",
+    "strictness_weakened": false
+  },
+  "authorization_correction": {
+    "independent_review_findings": {
+      "non_labelable_label_target": "corrected",
+      "incomplete_clean_seeded_relationship_identity": "corrected",
+      "incomplete_verification_documentation": "corrected"
+    },
+    "supported_labelable_elements": [
+      "button",
+      "input-except-hidden",
+      "meter",
+      "output",
+      "progress",
+      "select",
+      "textarea"
+    ],
+    "custom_element_labelability_inferred": false,
+    "relationship_signature_fields": [
+      "kind",
+      "target_test_id",
+      "owner_key",
+      "owner_element_id",
+      "referenced_id",
+      "source_key"
+    ],
+    "clean_seeded_rule": "Only exactly equal relationship signatures present for the changed node in both snapshots project target scope.",
+    "exact_difference_matching_remains_authoritative": true
+  },
+  "verification": {
+    "previous_validation": {
+      "focused_pass": 131,
+      "legacy_pass": 353,
+      "legacy_fail": 3
+    },
+    "corrected_validation": {
+      "focused_command": "python -m pytest extension/tests/test_artifact_isolation.py extension/tests/test_booking_14_contract_recovery.py -q --disable-warnings --maxfail=1",
+      "focused_pass": 139,
+      "new_authorization_negative_count": 8,
+      "legacy_command": "python -m pytest extension/tests/test_artifact_contract_tools.py extension/tests/test_booking_scaled_batch.py extension/tests/test_booking_33_formal_review_checkpoint.py extension/tests/test_booking_validator_support.py extension/tests/test_booking_14_contract_recovery.py -q --disable-warnings",
+      "legacy_pass": 353,
+      "legacy_fail": 3,
+      "legacy_result_basis": "earlier-reported-result-not-rerun-after-final-checkpoint-status-reconciliation",
+      "inherited_failures": [
+        "Missing historical cp-sem-066 initial-contract copy.",
+        "Missing historical fp-sem-058 initial-contract copy.",
+        "Stale Booking pilot assertion that all historical 50 cases remain inactive."
+      ],
+      "new_regressions": 0,
+      "full_active_policy_validation_run": false
+    }
+  },
+  "batch_a_cases": {
+    "bs-sem-128": {
+      "contract": {
+        "path": "extension/artifact_validation/contracts/booking-14-contract-recovery-review-pending/bs-sem-128.json",
+        "sha256": "4f2becbab043a53f65870e9c55a3e8b19c8aaf801117fc9e6f8e50ad1b15ad92"
+      },
+      "candidate_id": "cand_e71cc6bbd05c",
+      "expected_candidate_cardinality": {
+        "clean": 0,
+        "seeded": 1
+      },
+      "observed_linked_elements": 1,
+      "clean_run_tree_sha256": "51cf5762dc8a895f0db745426a49603cd1ff7eaa4c7fda241d2ff3770cc816e8",
+      "seeded_run_tree_sha256": "299b6622a43e3ada13e3951a0c38168c1a36f4ec10e7eb8b9bc2e914a9491cc2",
+      "clean_recovery_sha256": "6e3ee723be530ca730c8de0d76933bd6aa52b03b4cc3fccd089f0cf4228c521f",
+      "seeded_recovery_sha256": "99707bf4fa8595f77becdf98c1aed71245e6404e1c685bfd15632a41bd453332",
+      "relationship": "label[for=booking-date] -> input#booking-date[data-testid=schedule-date-input]",
+      "technical_validation": "PASS"
+    },
+    "bs-sem-129": {
+      "contract": {
+        "path": "extension/artifact_validation/contracts/booking-14-contract-recovery-review-pending/bs-sem-129.json",
+        "sha256": "5df6b4ae1b7d1286954dd3cc727780eef6b86d2cf77b2a59f2ceaa763c6d5029"
+      },
+      "candidate_id": "cand_5eb499566e81",
+      "expected_candidate_cardinality": {
+        "clean": 0,
+        "seeded": 1
+      },
+      "observed_linked_elements": 1,
+      "clean_run_tree_sha256": "43a60be4fcf7d0acf829d5df9b3457b4b6380de9c741e2fd64a794c0fd9439b2",
+      "seeded_run_tree_sha256": "1596fa5b09b76e0e50895482379c852328c5a6216a3a7e00251255bb659558cf",
+      "clean_recovery_sha256": "8f33ce8f3ea1e4b7de98f4060e3ae4eb13452f593aa23bf1703e6e3c7b618bfb",
+      "seeded_recovery_sha256": "34ac34db2763e3abf11b81f835c9de4b7cf7dd47d65141f6e8ccc9a5a7ba9b5a",
+      "relationship": "label[for=details-phone] -> input#details-phone[data-testid=details-phone]",
+      "technical_validation": "PASS"
+    },
+    "bs-sem-130": {
+      "contract": {
+        "path": "extension/artifact_validation/contracts/booking-14-contract-recovery-review-pending/bs-sem-130.json",
+        "sha256": "25a13ed1497b377788abf7a2e308ac9c1bdd460f8c9882525d95fb2dc888d593"
+      },
+      "candidate_id": "cand_ce0dbcb1b3a9",
+      "expected_candidate_cardinality": {
+        "clean": 0,
+        "seeded": 1
+      },
+      "observed_linked_elements": 1,
+      "clean_run_tree_sha256": "0c3a681945d0723804311b19bd49b160f870d129d8f9e2e32470744fd93af936",
+      "seeded_run_tree_sha256": "12b045e6a2de2de6f72da61c359b2194b58919b04c0f09f0740da651cd181b36",
+      "clean_recovery_sha256": "9e240c19464269b77b1b63911151302c9825eb982ebf413e952d525e5b3b5d18",
+      "seeded_recovery_sha256": "f6ddd287780b26c5be5536bba789f35b0443d25ec0ce346a75c451f9a25dca8c",
+      "relationship": "label[for=details-accessibilityNeeds] -> textarea#details-accessibilityNeeds[data-testid=details-accessibility-needs]",
+      "technical_validation": "PASS"
+    },
+    "bs-sem-119": {
+      "contract": {
+        "path": "extension/artifact_validation/contracts/booking-14-contract-recovery-review-pending/bs-sem-119.json",
+        "sha256": "0e8afa52828e5353541cf2de83abca64824d9223813e4dd9b8bd27964e825f80"
+      },
+      "candidate_id": "cand_80db6e7a38f3",
+      "expected_candidate_cardinality": {
+        "clean": 0,
+        "seeded": 1
+      },
+      "observed_linked_elements": 2,
+      "clean_run_tree_sha256": "5ae310c4507ef0cc797dbd89209925f95a3be9aca0623450d95f73c7d883fbd8",
+      "seeded_run_tree_sha256": "43440016990aaa73880798264a6ff6ecfc750608553e177afd160709be565163",
+      "clean_recovery_sha256": "ea5e5d7244bbc95747ffcc988b704a32818566146ef7f55b85424d35eca259a8",
+      "seeded_recovery_sha256": "ab0048a3f9dd4702155e8a29e2d39912afa6985d274a0c85e1fc801d4b8d640e",
+      "relationship": "input#details-phone[aria-describedby=details-phone-error] -> p#details-phone-error",
+      "technical_validation": "PASS"
+    },
+    "bs-sem-138": {
+      "contract": {
+        "path": "extension/artifact_validation/contracts/booking-14-contract-recovery-review-pending/bs-sem-138.json",
+        "sha256": "055efd2bdec8877461cba4ea5979e083375e4640b7e44b1f86de9490034bae90"
+      },
+      "candidate_id": "cand_376f42e763dc",
+      "expected_candidate_cardinality": {
+        "clean": 0,
+        "seeded": 1
+      },
+      "observed_linked_elements": 2,
+      "clean_run_tree_sha256": "26c537ab3b62b7b9049597744d96a59e6085decce942dbed377f2a1d00cbd5df",
+      "seeded_run_tree_sha256": "3daceffdb176c9c31adb9eb62f3273e0c997fdbc3c60d832e44c6ad378d37f37",
+      "clean_recovery_sha256": "093ee5366d8ff13db17e5016cef45ea1f3d729f0b542ab318bf530dd80de7547",
+      "seeded_recovery_sha256": "5bd04da99b586f1bdfe58e95faf834851325017b36ac565dba86d6771d39ef3d",
+      "relationship": "input#details-fullName[aria-describedby=details-fullName-error] -> p#details-fullName-error",
+      "technical_validation": "PASS"
+    },
+    "bs-sem-140": {
+      "contract": {
+        "path": "extension/artifact_validation/contracts/booking-14-contract-recovery-review-pending/bs-sem-140.json",
+        "sha256": "5255266f903e64e453bc88d7b85ee7e43ee69a9a98082caf7e6c308ac5aefabf"
+      },
+      "candidate_id": "cand_ce13eee88b95",
+      "expected_candidate_cardinality": {
+        "clean": 0,
+        "seeded": 1
+      },
+      "observed_linked_elements": 2,
+      "clean_run_tree_sha256": "f338de35165c33aac203402e53d81d7db5ad0736d05dfa7ed3199fe07d4158ab",
+      "seeded_run_tree_sha256": "16fdc441847778e30f88050a57328b070c75a5dc0bfec285e7ee7eced56f5899",
+      "clean_recovery_sha256": "45284e17b7fa27cb4565b4bd556942fb81ce4a94fc51bcb781830f73156f67e5",
+      "seeded_recovery_sha256": "c0aa4efb5270c8e3a67f1234f3ddca699df9ce1388bbd1759f0d4ead2ab2a341",
+      "relationship": "input#details-phone[required][aria-describedby=details-phone-error] -> p#details-phone-error",
+      "technical_validation": "PASS"
+    }
+  },
+  "deferred_work": {
+    "batch_b_modified": false,
+    "batch_c_modified": false,
+    "bs_sem_124_future_canonical_state_correction": "empty-string-to-null",
+    "reserve_cases_modified": false
+  },
+  "review_readiness": {
+    "batch_specification": "ready-for-independent-review",
+    "evidence_preservation": "ready-for-independent-review",
+    "relationship_bindings": "ready-for-independent-review",
+    "production_technical_validation": "ready-for-independent-delta-review",
+    "commit_readiness": "pending-independent-delta-review"
+  }
+}

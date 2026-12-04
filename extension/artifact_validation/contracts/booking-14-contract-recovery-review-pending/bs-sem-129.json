@@ -1,0 +1,119 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "bs-sem-129",
+  "application": "booking-scheduler",
+  "profile": "booking-bs-sem-129",
+  "effects": [
+    {
+      "seed_id": "bs-sem-129",
+      "subject_id": "booking.details.phone",
+      "property": "labelText",
+      "value": "Email"
+    }
+  ],
+  "mutation_targets": [
+    "details-phone"
+  ],
+  "states": [
+    {
+      "label": "details-phone-label",
+      "clean_state": "state_0000",
+      "seeded_state": "state_0000",
+      "expected_route": "/details",
+      "expected_canonical_state": "BS-S003",
+      "dom_differences": [
+        {
+          "path": "testid:details-form>div[0]>div[2]>label[0]>span[0]>#text[0]",
+          "kind": "text",
+          "field": "value",
+          "clean": "Phone",
+          "seeded": "Email"
+        }
+      ],
+      "ax_replacements": [
+        {
+          "clean": "    - text: Phone Required\n    - textbox \"Phone Required\"",
+          "seeded": "    - text: Email Required\n    - textbox \"Email Required\""
+        }
+      ]
+    }
+  ],
+  "transition": null,
+  "draft_review": {
+    "status": "technical-pass-pending-independent-review",
+    "preparation_method": "retained-clean-seeded-relationship-recovery-v1",
+    "derived_from": {
+      "authoritative_profile": "booking-bs-sem-129",
+      "clean_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-50-preparation-ce5a0a10-v1\\work\\test_bs_sem_129_phone_native_l0\\clean",
+      "seeded_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-50-preparation-ce5a0a10-v1\\work\\test_bs_sem_129_phone_native_l0\\seeded",
+      "source_state": "state_0000",
+      "historical_contract_path": "extension/artifact_validation/contracts/booking-scaled-batch-review-pending/bs-sem-129.json",
+      "historical_contract_sha256": "3a00f78857313b0f08256fcebe243a84e827c3dcba4c5f55a6dc2d1b084d358a"
+    },
+    "source_binding": {
+      "booking_git_tree": "517a65aadffcd65ae9a2f4e2197d657a3368db5c",
+      "subjects_path": "benchmarks/local-spas/booking-scheduler/src/benchmark/subjects.js",
+      "subjects_sha256": "9731192749a472022d076ab2abca24aa2d3213ca7268cfb13054a1a9c725e1d1",
+      "effects_path": "benchmarks/local-spas/booking-scheduler/src/benchmark/effects.js",
+      "effects_sha256": "252e75d3bb39026785580f409eece7f7ab4893b89afd3e9ea303bca4354bb593"
+    },
+    "retained_evidence": {
+      "clean_run_tree_sha256": "43a60be4fcf7d0acf829d5df9b3457b4b6380de9c741e2fd64a794c0fd9439b2",
+      "seeded_run_tree_sha256": "1596fa5b09b76e0e50895482379c852328c5a6216a3a7e00251255bb659558cf"
+    },
+    "candidate_binding": {
+      "candidate_id": "cand_5eb499566e81",
+      "semantic_element_ids": [
+        "e_e94153e5"
+      ],
+      "expected_clean_candidate_count": 0,
+      "expected_seeded_candidate_count": 1,
+      "observed_clean_candidate_count": 0,
+      "observed_seeded_candidate_count": 1,
+      "observed_seeded_linked_element_count": 1,
+      "clean_summary_sha256": "8f33ce8f3ea1e4b7de98f4060e3ae4eb13452f593aa23bf1703e6e3c7b618bfb",
+      "seeded_summary_sha256": "34ac34db2763e3abf11b81f835c9de4b7cf7dd47d65141f6e8ccc9a5a7ba9b5a"
+    },
+    "relationship_binding": {
+      "kind": "native-label-for",
+      "authoritative_target_testid": "details-phone",
+      "control_dom_id": "details-phone",
+      "label_for": "details-phone",
+      "clean_label": "Phone Required",
+      "seeded_label": "Email Required",
+      "preserved_control_attributes": {
+        "type": "tel",
+        "name": "phone",
+        "autocomplete": "tel",
+        "required": ""
+      },
+      "preserved_sibling": {
+        "dom_id": "details-email",
+        "testid": "details-email",
+        "type": "email",
+        "label": "Email Required"
+      }
+    },
+    "seeded_artifact_consulted": true,
+    "clean_first_provenance_claimed": false,
+    "formal_semantic_assessment_performed": false,
+    "formal_approval_created": false,
+    "active_policy_selection_created": false,
+    "unsupported_effects": [],
+    "unresolved_expectations": [],
+    "manual_decisions": [
+      "The authoritative target remains the telephone input details-phone.",
+      "The separate details-email control is retained to prevent ownership confusion."
+    ],
+    "preparation_validation": {
+      "status": "PASS",
+      "provenance_status": "PASS",
+      "dom_status": "PASS",
+      "ax_status": "PASS",
+      "transition_status": "NOT_APPLICABLE",
+      "unexpected_difference_count": 0,
+      "missing_evidence_count": 0,
+      "relationship_scope_tracing": "stable-explicit-dom-reference"
+    }
+  }
+}

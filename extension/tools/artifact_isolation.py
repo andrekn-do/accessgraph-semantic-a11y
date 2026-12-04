@@ -246,10 +246,30 @@ class _Text:
   child_index: int = -1
 
 
+@dataclass(frozen=True)
+class _RelationshipSignature:
+  kind: str
+  target_test_id: str
+  owner_key: str
+  owner_element_id: str
+  referenced_id: str
+  source_key: str
+
+
 _VOID_ELEMENTS = {
   "area", "base", "br", "col", "embed", "hr", "img", "input", "link",
   "meta", "param", "source", "track", "wbr",
 }
+
+_LABELABLE_ELEMENTS = {
+  "button", "meter", "output", "progress", "select", "textarea",
+}
+
+
+def _is_labelable_element(node: _Node) -> bool:
+  if node.tag == "input":
+    return node.attrs.get("type", "").strip().casefold() != "hidden"
+  return node.tag in _LABELABLE_ELEMENTS
 
 
 class _DomParser(HTMLParser):
@@ -292,13 +312,18 @@ def _element_index(node: _Node) -> int:
   raise ValueError("node is not present in its parent")
 
 
-def _index_dom(html: str) -> tuple[dict[str, _Node | _Text], list[str]]:
+def _index_dom(
+  html: str,
+  relationship_scopes: dict[str, set[_RelationshipSignature]] | None = None,
+) -> tuple[dict[str, _Node | _Text], list[str]]:
   parser = _DomParser()
   parser.feed(html)
   indexed: dict[str, _Node | _Text] = {}
   errors: list[str] = []
+  nodes: list[_Node] = []
 
   def visit(node: _Node, parent_key: str, inherited_scopes: tuple[str, ...], child_index: int) -> None:
+    nodes.append(node)
     test_id = node.attrs.get("data-testid", "").strip()
     element_id = node.attrs.get("id", "").strip()
     if test_id:
@@ -330,6 +355,70 @@ def _index_dom(html: str) -> tuple[dict[str, _Node | _Text], list[str]]:
       child.key = f"document>#text[{index}]"
       child.parent_key, child.child_index = "document", index
       indexed[child.key] = child
+
+  if relationship_scopes is not None:
+    nodes_by_id: dict[str, list[_Node]] = {}
+    nodes_by_test_id: dict[str, list[_Node]] = {}
+    for node in nodes:
+      element_id = node.attrs.get("id", "").strip()
+      test_id = node.attrs.get("data-testid", "").strip()
+      if element_id:
+        nodes_by_id.setdefault(element_id, []).append(node)
+      if test_id:
+        nodes_by_test_id.setdefault(test_id, []).append(node)
+
+    def unique_target(node: _Node) -> str | None:
+      target = node.attrs.get("data-testid", "").strip()
+      if target and len(nodes_by_test_id.get(target, ())) == 1:
+        return target
+      return None
+
+    def assign_scope(
+      node: _Node | _Text, relationship: _RelationshipSignature,
+    ) -> None:
+      relationship_scopes.setdefault(node.key, set()).add(relationship)
+      if isinstance(node, _Node):
+        for child in node.children:
+          assign_scope(child, relationship)
+
+    for label in nodes:
+      if label.tag != "label":
+        continue
+      control_id = label.attrs.get("for", "").strip()
+      controls = nodes_by_id.get(control_id, ())
+      if control_id and len(controls) == 1 and _is_labelable_element(controls[0]):
+        target = unique_target(controls[0])
+        if target is not None:
+          assign_scope(label, _RelationshipSignature(
+            kind="label-for",
+            target_test_id=target,
+            owner_key=controls[0].key,
+            owner_element_id=control_id,
+            referenced_id=control_id,
+            source_key=label.key,
+          ))
+
+    described_by: dict[str, list[tuple[_Node, str]]] = {}
+    for control in nodes:
+      target = unique_target(control)
+      if target is None:
+        continue
+      for referenced_id in control.attrs.get("aria-describedby", "").split():
+        described_by.setdefault(referenced_id, []).append((control, target))
+    for referenced_id, owners in described_by.items():
+      referenced = nodes_by_id.get(referenced_id, ())
+      owner_nodes = {id(owner) for owner, _ in owners}
+      owner_targets = {target for _, target in owners}
+      if len(referenced) == 1 and len(owner_nodes) == 1 and len(owner_targets) == 1:
+        owner, target = owners[0]
+        assign_scope(referenced[0], _RelationshipSignature(
+          kind="aria-describedby",
+          target_test_id=target,
+          owner_key=owner.key,
+          owner_element_id=owner.attrs.get("id", "").strip(),
+          referenced_id=referenced_id,
+          source_key=referenced[0].key,
+        ))
   return indexed, errors
 
 
@@ -345,14 +434,24 @@ def _node_signature(node: _Node | _Text) -> dict[str, Any]:
 
 
 def compare_dom(clean_html: str, seeded_html: str) -> tuple[list[DomDifference], dict[str, tuple[str, ...]], list[str]]:
-  """Return exact canonical DOM differences and their test-id ancestry."""
-  clean, clean_errors = _index_dom(clean_html)
-  seeded, seeded_errors = _index_dom(seeded_html)
+  """Return exact DOM differences with stable structural and relationship scopes."""
+  clean_relationships: dict[str, set[_RelationshipSignature]] = {}
+  seeded_relationships: dict[str, set[_RelationshipSignature]] = {}
+  clean, clean_errors = _index_dom(clean_html, clean_relationships)
+  seeded, seeded_errors = _index_dom(seeded_html, seeded_relationships)
   differences: list[DomDifference] = []
   scopes: dict[str, tuple[str, ...]] = {}
   for path in sorted(set(clean) | set(seeded)):
     left, right = clean.get(path), seeded.get(path)
-    scopes[path] = tuple(sorted(set((left.scopes if left else ()) + (right.scopes if right else ()))))
+    structural_scopes = set(
+      (left.scopes if left else ()) + (right.scopes if right else ()))
+    stable_relationships = (
+      clean_relationships.get(path, set())
+      & seeded_relationships.get(path, set()))
+    stable_relationship_scopes = {
+      relationship.target_test_id for relationship in stable_relationships
+    }
+    scopes[path] = tuple(sorted(structural_scopes | stable_relationship_scopes))
     if left is None or right is None:
       parent = path.rsplit(">", 1)[0] if ">" in path else ""
       if parent and ((left is None and parent not in clean) or

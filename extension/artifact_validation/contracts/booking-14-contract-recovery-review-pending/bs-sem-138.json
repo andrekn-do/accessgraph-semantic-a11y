@@ -1,0 +1,122 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "bs-sem-138",
+  "application": "booking-scheduler",
+  "profile": "booking-bs-sem-138",
+  "effects": [
+    {
+      "seed_id": "bs-sem-138",
+      "subject_id": "booking.details.fullName",
+      "property": "validationMessage",
+      "value": "Email is required."
+    }
+  ],
+  "mutation_targets": [
+    "details-full-name"
+  ],
+  "states": [
+    {
+      "label": "details-full-name-required-error",
+      "clean_state": "state_0000",
+      "seeded_state": "state_0000",
+      "expected_route": "/details",
+      "expected_canonical_state": "BS-S003",
+      "dom_differences": [
+        {
+          "path": "testid:details-full-name-error>#text[0]",
+          "kind": "text",
+          "field": "value",
+          "clean": "Full name is required.",
+          "seeded": "Email is required."
+        }
+      ],
+      "ax_replacements": [
+        {
+          "clean": "    - paragraph: Full name is required.",
+          "seeded": "    - paragraph: Email is required."
+        }
+      ]
+    }
+  ],
+  "transition": null,
+  "draft_review": {
+    "status": "technical-pass-pending-independent-review",
+    "preparation_method": "retained-clean-seeded-relationship-recovery-v1",
+    "derived_from": {
+      "authoritative_profile": "booking-bs-sem-138",
+      "clean_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-50-preparation-ce5a0a10-v1\\work\\test_bs_sem_138_full_name_requ0\\clean",
+      "seeded_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-50-preparation-ce5a0a10-v1\\work\\test_bs_sem_138_full_name_requ0\\seeded",
+      "source_state": "state_0000",
+      "historical_contract_path": "extension/artifact_validation/contracts/booking-scaled-batch-review-pending/bs-sem-138.json",
+      "historical_contract_sha256": "52e26a81306087e0822b96771df26df8045b728a19b3c86fb1d60b4ed0073336"
+    },
+    "source_binding": {
+      "booking_git_tree": "517a65aadffcd65ae9a2f4e2197d657a3368db5c",
+      "subjects_path": "benchmarks/local-spas/booking-scheduler/src/benchmark/subjects.js",
+      "subjects_sha256": "9731192749a472022d076ab2abca24aa2d3213ca7268cfb13054a1a9c725e1d1",
+      "effects_path": "benchmarks/local-spas/booking-scheduler/src/benchmark/effects.js",
+      "effects_sha256": "252e75d3bb39026785580f409eece7f7ab4893b89afd3e9ea303bca4354bb593"
+    },
+    "retained_evidence": {
+      "clean_run_tree_sha256": "26c537ab3b62b7b9049597744d96a59e6085decce942dbed377f2a1d00cbd5df",
+      "seeded_run_tree_sha256": "3daceffdb176c9c31adb9eb62f3273e0c997fdbc3c60d832e44c6ad378d37f37"
+    },
+    "candidate_binding": {
+      "candidate_id": "cand_376f42e763dc",
+      "semantic_element_ids": [
+        "e_ff0b48b3",
+        "e_33a53223"
+      ],
+      "expected_clean_candidate_count": 0,
+      "expected_seeded_candidate_count": 1,
+      "observed_clean_candidate_count": 0,
+      "observed_seeded_candidate_count": 1,
+      "observed_seeded_linked_element_count": 2,
+      "clean_summary_sha256": "093ee5366d8ff13db17e5016cef45ea1f3d729f0b542ab318bf530dd80de7547",
+      "seeded_summary_sha256": "5bd04da99b586f1bdfe58e95faf834851325017b36ac565dba86d6771d39ef3d"
+    },
+    "relationship_binding": {
+      "kind": "aria-describedby-error",
+      "authoritative_target_testid": "details-full-name",
+      "control_dom_id": "details-fullName",
+      "error_dom_id": "details-fullName-error",
+      "control_aria_describedby": "details-fullName-error",
+      "clean_error": "Full name is required.",
+      "seeded_error": "Email is required.",
+      "required_control_attributes": {
+        "type": "text",
+        "name": "fullName",
+        "autocomplete": "name",
+        "required": "",
+        "aria-invalid": "true"
+      },
+      "preserved_sibling": {
+        "dom_id": "details-email",
+        "testid": "details-email",
+        "type": "email",
+        "label": "Email Required"
+      }
+    },
+    "seeded_artifact_consulted": true,
+    "clean_first_provenance_claimed": false,
+    "formal_semantic_assessment_performed": false,
+    "formal_approval_created": false,
+    "active_policy_selection_created": false,
+    "unsupported_effects": [],
+    "unresolved_expectations": [],
+    "manual_decisions": [
+      "The two linked evidence elements are one recovered candidate: the invalid Full-name input and its described error.",
+      "The separate details-email control is retained to prevent ownership confusion."
+    ],
+    "preparation_validation": {
+      "status": "PASS",
+      "provenance_status": "PASS",
+      "dom_status": "PASS",
+      "ax_status": "PASS",
+      "transition_status": "NOT_APPLICABLE",
+      "unexpected_difference_count": 0,
+      "missing_evidence_count": 0,
+      "relationship_scope_tracing": "stable-explicit-dom-reference"
+    }
+  }
+}

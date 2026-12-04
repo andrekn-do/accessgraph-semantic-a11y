@@ -420,6 +420,230 @@ def test_natural_dom_path_scope_does_not_authorize_its_descendants() -> None:
   assert {item.path for item in differences} == {root_path, paragraph_path}
 
 
+def _relationship_contract(
+  path: str, clean_text: str, seeded_text: str,
+  clean_ax: str, seeded_ax: str,
+) -> IsolationContract:
+  base = _name_contract()
+  return replace(
+    base,
+    states=(replace(
+      base.states[0],
+      dom_differences=(DomDifference(
+        path, "text", "value", clean_text, seeded_text),),
+      ax_replacements=(AxReplacement(clean_ax, seeded_ax),),
+    ),),
+  )
+
+
+def _relationship_runs(
+  tmp_path: Path, clean_html: str, seeded_html: str,
+  clean_ax: str, seeded_ax: str,
+) -> tuple[Path, Path]:
+  clean = _write_run(
+    tmp_path / "clean", [_state("source", clean_html, clean_ax)])
+  seeded = _write_run(
+    tmp_path / "seeded", [_state("source", seeded_html, seeded_ax)])
+  return clean, seeded
+
+
+@pytest.mark.parametrize("relationship", ["label", "describedby"])
+def test_explicit_dom_relationship_scope_passes_production_validation(
+  tmp_path: Path, relationship: str,
+) -> None:
+  if relationship == "label":
+    clean_html = (
+      '<html><body><form><label for="control"><span>Phone</span></label>'
+      '<input id="control" data-testid="save"></form></body></html>')
+    seeded_html = clean_html.replace("Phone", "Email")
+    path = "document>html[0]>body[0]>form[0]>label[0]>span[0]>#text[0]"
+    clean_text, seeded_text = "Phone", "Email"
+    clean_ax, seeded_ax = '- textbox "Phone"', '- textbox "Email"'
+  else:
+    clean_html = (
+      '<html><body><input id="control" data-testid="save" '
+      'aria-describedby="hint error"><p id="hint">Hint</p>'
+      '<p id="error">Phone required</p></body></html>')
+    seeded_html = clean_html.replace("Phone required", "Email required")
+    path = "id:error>#text[0]"
+    clean_text, seeded_text = "Phone required", "Email required"
+    clean_ax, seeded_ax = '- text: Phone required', '- text: Email required'
+  clean, seeded = _relationship_runs(
+    tmp_path, clean_html, seeded_html, clean_ax, seeded_ax)
+  contract = _relationship_contract(
+    path, clean_text, seeded_text, clean_ax, seeded_ax)
+
+  report = validate_case(clean, seeded, contract)
+
+  assert report["overall_status"] == Status.PASS.value
+  assert report["states_compared"][0]["dom"]["accounted_targets"] == ["save"]
+
+
+@pytest.mark.parametrize("scenario", [
+  "wrong-control", "sibling-label", "missing-id", "ambiguous-id",
+  "ambiguous-target", "non-labelable", "hidden-input", "inconsistent-reference",
+])
+def test_label_relationship_scope_rejects_wrong_or_ambiguous_ownership(
+  tmp_path: Path, scenario: str,
+) -> None:
+  label_for = {
+    "wrong-control": "other",
+    "missing-id": "missing",
+    "ambiguous-id": "shared",
+  }.get(scenario, "control")
+  labels = f'<label for="{label_for}"><span>Phone</span></label>'
+  path = "document>html[0]>body[0]>form[0]>label[0]>span[0]>#text[0]"
+  if scenario == "sibling-label":
+    labels = (
+      '<label for="control"><span>Phone</span></label>'
+      '<label for="other"><span>Sibling</span></label>')
+    path = "document>html[0]>body[0]>form[0]>label[1]>span[0]>#text[0]"
+  if scenario == "ambiguous-id":
+    controls = (
+      '<input id="shared" data-testid="save">'
+      '<input id="shared" data-testid="other">')
+  elif scenario == "non-labelable":
+    controls = (
+      '<div id="control" data-testid="save"></div>'
+      '<input id="other" data-testid="other">')
+  elif scenario == "hidden-input":
+    controls = (
+      '<input id="control" data-testid="save" type="hidden">'
+      '<input id="other" data-testid="other">')
+  else:
+    controls = (
+      '<input id="control" data-testid="save">'
+      '<input id="other" data-testid="other">')
+  if scenario == "ambiguous-target":
+    controls += '<input id="duplicate" data-testid="save">'
+  clean_html = f"<html><body><form>{labels}{controls}</form></body></html>"
+  seeded_html = clean_html.replace(
+    "Sibling" if scenario == "sibling-label" else "Phone", "Email")
+  if scenario == "inconsistent-reference":
+    seeded_html = seeded_html.replace('for="control"', 'for="other"', 1)
+  clean, seeded = _relationship_runs(
+    tmp_path, clean_html, seeded_html, '- textbox "Phone"', '- textbox "Email"')
+  contract = _relationship_contract(
+    path, "Sibling" if scenario == "sibling-label" else "Phone", "Email",
+    '- textbox "Phone"', '- textbox "Email"')
+
+  report = validate_case(clean, seeded, contract)
+
+  assert report["overall_status"] == Status.INSUFFICIENT_EVIDENCE.value
+  errors = report["states_compared"][0]["dom"]["errors"]
+  if scenario == "ambiguous-target":
+    assert any("ambiguous DOM identity" in error for error in errors)
+  else:
+    assert any("is not traceable to targets" in error for error in errors)
+
+
+@pytest.mark.parametrize("scenario", [
+  "wrong-error", "missing-reference", "nonreferenced-error",
+  "ambiguous-owner", "duplicate-reference-id", "removed-reference",
+  "inconsistent-reference",
+])
+def test_describedby_relationship_scope_rejects_invalid_ownership(
+  tmp_path: Path, scenario: str,
+) -> None:
+  reference = {
+    "wrong-error": "other-error",
+    "missing-reference": "missing-error",
+    "nonreferenced-error": "",
+  }.get(scenario, "error")
+  describedby = f' aria-describedby="{reference}"' if reference else ""
+  controls = f'<input id="control" data-testid="save"{describedby}>'
+  if scenario == "ambiguous-owner":
+    controls += (
+      '<input id="other" data-testid="other" aria-describedby="error">')
+  if scenario == "duplicate-reference-id":
+    errors = (
+      '<p id="error" data-testid="error-one">Phone required</p>'
+      '<p id="error" data-testid="error-two">Other</p>')
+    path = "testid:error-one>#text[0]"
+  else:
+    errors = '<p id="error">Phone required</p><p id="other-error">Other</p>'
+    path = "id:error>#text[0]"
+  clean_html = f"<html><body>{controls}{errors}</body></html>"
+  seeded_html = clean_html.replace("Phone required", "Email required")
+  if scenario == "removed-reference":
+    seeded_html = seeded_html.replace(' aria-describedby="error"', "", 1)
+  if scenario == "inconsistent-reference":
+    seeded_html = seeded_html.replace(
+      'aria-describedby="error"', 'aria-describedby="other-error"', 1)
+  clean, seeded = _relationship_runs(
+    tmp_path, clean_html, seeded_html,
+    '- text: Phone required', '- text: Email required')
+  contract = _relationship_contract(
+    path, "Phone required", "Email required",
+    '- text: Phone required', '- text: Email required')
+
+  report = validate_case(clean, seeded, contract)
+
+  assert report["overall_status"] == Status.INSUFFICIENT_EVIDENCE.value
+  assert any(
+    "is not traceable to targets" in error
+    for error in report["states_compared"][0]["dom"]["errors"])
+
+
+@pytest.mark.parametrize("scenario", ["relationship-kind", "referenced-id"])
+def test_relationship_signature_rejects_clean_seeded_identity_changes(
+  tmp_path: Path, scenario: str,
+) -> None:
+  if scenario == "relationship-kind":
+    clean_html = (
+      '<html><body><label data-testid="relation" for="control">Phone</label>'
+      '<input id="control" data-testid="save"></body></html>')
+    seeded_html = (
+      '<html><body><div data-testid="relation" id="error">Email</div>'
+      '<input id="control" data-testid="save" '
+      'aria-describedby="error"></body></html>')
+    path = "testid:relation>#text[0]"
+  else:
+    clean_html = (
+      '<html><body><input id="control" data-testid="save" '
+      'aria-describedby="error"><p id="error" '
+      'data-testid="message">Phone</p></body></html>')
+    seeded_html = (
+      '<html><body><input id="control" data-testid="save" '
+      'aria-describedby="other-error"><p id="other-error" '
+      'data-testid="message">Email</p></body></html>')
+    path = "testid:message>#text[0]"
+  clean, seeded = _relationship_runs(
+    tmp_path, clean_html, seeded_html, '- text: Phone', '- text: Email')
+  contract = _relationship_contract(
+    path, "Phone", "Email", '- text: Phone', '- text: Email')
+
+  report = validate_case(clean, seeded, contract)
+
+  assert report["overall_status"] == Status.INSUFFICIENT_EVIDENCE.value
+  assert any(
+    "is not traceable to targets" in error
+    for error in report["states_compared"][0]["dom"]["errors"])
+
+
+def test_relationship_scope_does_not_hide_unrelated_dom_mutation(
+  tmp_path: Path,
+) -> None:
+  clean_html = (
+    '<html><body><h1>Details</h1><input id="control" data-testid="save" '
+    'aria-describedby="error"><p id="error">Phone required</p></body></html>')
+  seeded_html = clean_html.replace("Details", "Changed").replace(
+    "Phone required", "Email required")
+  clean, seeded = _relationship_runs(
+    tmp_path, clean_html, seeded_html,
+    '- text: Phone required', '- text: Email required')
+  contract = _relationship_contract(
+    "id:error>#text[0]", "Phone required", "Email required",
+    '- text: Phone required', '- text: Email required')
+
+  report = validate_case(clean, seeded, contract)
+
+  assert report["overall_status"] == Status.FAIL.value
+  unexpected = report["states_compared"][0]["dom"]["unexpected_differences"]
+  assert any(item["clean"] == "Details" and item["seeded"] == "Changed"
+             for item in unexpected)
+
+
 def test_exact_id_text_target_passes_without_authorizing_parent_or_sibling(
   tmp_path: Path, monkeypatch,
 ) -> None:

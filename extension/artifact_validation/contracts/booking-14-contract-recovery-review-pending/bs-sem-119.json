@@ -1,0 +1,116 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "bs-sem-119",
+  "application": "booking-scheduler",
+  "profile": "booking-bs-sem-119",
+  "effects": [
+    {
+      "seed_id": "bs-sem-119",
+      "subject_id": "booking.details.phone",
+      "property": "validationMessage",
+      "value": "Choose a date and available time before entering booking details."
+    }
+  ],
+  "mutation_targets": [
+    "details-phone"
+  ],
+  "states": [
+    {
+      "label": "details-phone-required-error",
+      "clean_state": "state_0000",
+      "seeded_state": "state_0000",
+      "expected_route": "/details",
+      "expected_canonical_state": "BS-S003",
+      "dom_differences": [
+        {
+          "path": "testid:details-phone-error>#text[0]",
+          "kind": "text",
+          "field": "value",
+          "clean": "Phone is required.",
+          "seeded": "Choose a date and available time before entering booking details."
+        }
+      ],
+      "ax_replacements": [
+        {
+          "clean": "    - paragraph: Phone is required.",
+          "seeded": "    - paragraph: Choose a date and available time before entering booking details."
+        }
+      ]
+    }
+  ],
+  "transition": null,
+  "draft_review": {
+    "status": "technical-pass-pending-independent-review",
+    "preparation_method": "retained-clean-seeded-relationship-recovery-v1",
+    "derived_from": {
+      "authoritative_profile": "booking-bs-sem-119",
+      "clean_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-50-preparation-ce5a0a10-v1\\work\\test_bs_sem_119_phone_required0\\clean",
+      "seeded_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-50-preparation-ce5a0a10-v1\\work\\test_bs_sem_119_phone_required0\\seeded",
+      "source_state": "state_0000",
+      "historical_contract_path": "extension/artifact_validation/contracts/booking-scaled-batch-review-pending/bs-sem-119.json",
+      "historical_contract_sha256": "cc90731d730847f48760a6de5e12a793cc6bc21c5f4087386eefe5a7948e6af5"
+    },
+    "source_binding": {
+      "booking_git_tree": "517a65aadffcd65ae9a2f4e2197d657a3368db5c",
+      "subjects_path": "benchmarks/local-spas/booking-scheduler/src/benchmark/subjects.js",
+      "subjects_sha256": "9731192749a472022d076ab2abca24aa2d3213ca7268cfb13054a1a9c725e1d1",
+      "effects_path": "benchmarks/local-spas/booking-scheduler/src/benchmark/effects.js",
+      "effects_sha256": "252e75d3bb39026785580f409eece7f7ab4893b89afd3e9ea303bca4354bb593"
+    },
+    "retained_evidence": {
+      "clean_run_tree_sha256": "5ae310c4507ef0cc797dbd89209925f95a3be9aca0623450d95f73c7d883fbd8",
+      "seeded_run_tree_sha256": "43440016990aaa73880798264a6ff6ecfc750608553e177afd160709be565163"
+    },
+    "candidate_binding": {
+      "candidate_id": "cand_80db6e7a38f3",
+      "semantic_element_ids": [
+        "e_c3e18b99",
+        "e_370e4b93"
+      ],
+      "expected_clean_candidate_count": 0,
+      "expected_seeded_candidate_count": 1,
+      "observed_clean_candidate_count": 0,
+      "observed_seeded_candidate_count": 1,
+      "observed_seeded_linked_element_count": 2,
+      "clean_summary_sha256": "ea5e5d7244bbc95747ffcc988b704a32818566146ef7f55b85424d35eca259a8",
+      "seeded_summary_sha256": "ab0048a3f9dd4702155e8a29e2d39912afa6985d274a0c85e1fc801d4b8d640e"
+    },
+    "relationship_binding": {
+      "kind": "aria-describedby-error",
+      "authoritative_target_testid": "details-phone",
+      "control_dom_id": "details-phone",
+      "error_dom_id": "details-phone-error",
+      "control_aria_describedby": "details-phone-error",
+      "clean_error": "Phone is required.",
+      "seeded_error": "Choose a date and available time before entering booking details.",
+      "required_control_attributes": {
+        "type": "tel",
+        "name": "phone",
+        "autocomplete": "tel",
+        "required": "",
+        "aria-invalid": "true"
+      }
+    },
+    "seeded_artifact_consulted": true,
+    "clean_first_provenance_claimed": false,
+    "formal_semantic_assessment_performed": false,
+    "formal_approval_created": false,
+    "active_policy_selection_created": false,
+    "unsupported_effects": [],
+    "unresolved_expectations": [],
+    "manual_decisions": [
+      "The two linked evidence elements are one recovered candidate: the invalid Phone input and its described error.",
+      "The authoritative target remains details-phone; no second violation candidate is invented."
+    ],
+    "preparation_validation": {
+      "status": "PASS",
+      "provenance_status": "PASS",
+      "dom_status": "PASS",
+      "ax_status": "PASS",
+      "transition_status": "NOT_APPLICABLE",
+      "unexpected_difference_count": 0,
+      "missing_evidence_count": 0,
+      "relationship_scope_tracing": "stable-explicit-dom-reference"
+    }
+  }
+}

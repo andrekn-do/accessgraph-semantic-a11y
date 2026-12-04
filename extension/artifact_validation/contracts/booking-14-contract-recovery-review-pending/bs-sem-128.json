@@ -1,0 +1,114 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "bs-sem-128",
+  "application": "booking-scheduler",
+  "profile": "booking-bs-sem-128",
+  "effects": [
+    {
+      "seed_id": "bs-sem-128",
+      "subject_id": "booking.schedule.date",
+      "property": "labelText",
+      "value": "Appointment time"
+    }
+  ],
+  "mutation_targets": [
+    "schedule-date-input"
+  ],
+  "states": [
+    {
+      "label": "schedule-appointment-date-label",
+      "clean_state": "state_0000",
+      "seeded_state": "state_0000",
+      "expected_route": "/schedule",
+      "expected_canonical_state": "BS-S002",
+      "dom_differences": [
+        {
+          "path": "testid:route-schedule>div[1]>section[0]>div[1]>label[0]>#text[0]",
+          "kind": "text",
+          "field": "value",
+          "clean": "Appointment date",
+          "seeded": "Appointment time"
+        }
+      ],
+      "ax_replacements": [
+        {
+          "clean": "    - text: Appointment date\n    - textbox \"Appointment date\"",
+          "seeded": "    - text: Appointment time\n    - textbox \"Appointment time\""
+        }
+      ]
+    }
+  ],
+  "transition": null,
+  "draft_review": {
+    "status": "technical-pass-pending-independent-review",
+    "preparation_method": "retained-clean-seeded-relationship-recovery-v1",
+    "derived_from": {
+      "authoritative_profile": "booking-bs-sem-128",
+      "clean_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-50-preparation-ce5a0a10-v1\\work\\test_bs_sem_128_schedule_date_0\\clean",
+      "seeded_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-50-preparation-ce5a0a10-v1\\work\\test_bs_sem_128_schedule_date_0\\seeded",
+      "source_state": "state_0000",
+      "historical_contract_path": "extension/artifact_validation/contracts/booking-scaled-batch-review-pending/bs-sem-128.json",
+      "historical_contract_sha256": "3268f772da2e2aecbfe7fdc59c120ff5047c0c030152dd7e68507a5666180f6b"
+    },
+    "source_binding": {
+      "booking_git_tree": "517a65aadffcd65ae9a2f4e2197d657a3368db5c",
+      "subjects_path": "benchmarks/local-spas/booking-scheduler/src/benchmark/subjects.js",
+      "subjects_sha256": "9731192749a472022d076ab2abca24aa2d3213ca7268cfb13054a1a9c725e1d1",
+      "effects_path": "benchmarks/local-spas/booking-scheduler/src/benchmark/effects.js",
+      "effects_sha256": "252e75d3bb39026785580f409eece7f7ab4893b89afd3e9ea303bca4354bb593"
+    },
+    "retained_evidence": {
+      "clean_run_tree_sha256": "51cf5762dc8a895f0db745426a49603cd1ff7eaa4c7fda241d2ff3770cc816e8",
+      "seeded_run_tree_sha256": "299b6622a43e3ada13e3951a0c38168c1a36f4ec10e7eb8b9bc2e914a9491cc2"
+    },
+    "candidate_binding": {
+      "candidate_id": "cand_e71cc6bbd05c",
+      "semantic_element_ids": [
+        "e_ca696090"
+      ],
+      "expected_clean_candidate_count": 0,
+      "expected_seeded_candidate_count": 1,
+      "observed_clean_candidate_count": 0,
+      "observed_seeded_candidate_count": 1,
+      "observed_seeded_linked_element_count": 1,
+      "clean_summary_sha256": "6e3ee723be530ca730c8de0d76933bd6aa52b03b4cc3fccd089f0cf4228c521f",
+      "seeded_summary_sha256": "99707bf4fa8595f77becdf98c1aed71245e6404e1c685bfd15632a41bd453332"
+    },
+    "relationship_binding": {
+      "kind": "native-label-for",
+      "authoritative_target_testid": "schedule-date-input",
+      "control_dom_id": "booking-date",
+      "label_for": "booking-date",
+      "clean_label": "Appointment date",
+      "seeded_label": "Appointment time",
+      "preserved_control_attributes": {
+        "type": "date",
+        "min": "2026-06-16",
+        "max": "2026-06-18",
+        "step": "2",
+        "aria-describedby": "booking-date-help"
+      }
+    },
+    "seeded_artifact_consulted": true,
+    "clean_first_provenance_claimed": false,
+    "formal_semantic_assessment_performed": false,
+    "formal_approval_created": false,
+    "active_policy_selection_created": false,
+    "unsupported_effects": [],
+    "unresolved_expectations": [],
+    "manual_decisions": [
+      "The authoritative target remains schedule-date-input; changing it to an ancestor or unrelated testid would weaken ownership.",
+      "The exact label/control association and unchanged date-purpose attributes are retained as review evidence."
+    ],
+    "preparation_validation": {
+      "status": "PASS",
+      "provenance_status": "PASS",
+      "dom_status": "PASS",
+      "ax_status": "PASS",
+      "transition_status": "NOT_APPLICABLE",
+      "unexpected_difference_count": 0,
+      "missing_evidence_count": 0,
+      "relationship_scope_tracing": "stable-explicit-dom-reference"
+    }
+  }
+}
