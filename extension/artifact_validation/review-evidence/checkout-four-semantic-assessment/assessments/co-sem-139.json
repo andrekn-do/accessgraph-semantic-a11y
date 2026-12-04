@@ -1,0 +1,88 @@
+{
+  "schema_version": "checkout-semantic-assessment-v1",
+  "status": "model-generated-assessment-complete-pending-independent-review",
+  "case_id": "co-sem-139",
+  "application": "checkout-flow",
+  "taxonomy": "video-captions-inaccurate",
+  "technical_status": "PASS",
+  "semantic_judgment": "EVIDENCE_SUPPORTS_ASSIGNED_VIOLATION",
+  "evidence_sufficiency": "SUFFICIENT",
+  "confidence": "MODERATE",
+  "approval_recommendation": "APPROVABLE_WITH_DOCUMENTED_LIMITATIONS",
+  "repository_binding": {
+    "branch": "feature/checkout-four-contract-recovery",
+    "commit": "957092412bb4e48d3f9843a36627d150aa665357",
+    "tree": "bceb768320d015a8bb208e672f3ad13b1eb73335",
+    "frozen_checkout_tree": "cd3a2dcc9c15912a3bb6c654f83a1cfa0376f4ad"
+  },
+  "authoritative_definition": {
+    "tracker": {"path": "benchmarks/case-tracker.csv", "sha256": "7279aa0348aefddbb3ab055e2c2fc754fd07440f9fe39cee8ec10bf59ecd4d8d"},
+    "taxonomy": {"path": "benchmarks/registry/families/video-captions-inaccurate.json", "sha256": "213e8c245777362e20205cc4b40a4f3eebc40f0c520ac28a82c5bfa5dac13d50"},
+    "mutation_seed": {"path": "benchmarks/local-spas/checkout-flow/src/benchmark/seeds.js", "sha256": "f90f5de1b1fa293d7f8d5bd9964e09f6330bbb125efec1d68825c51a050e65a7"},
+    "profile": {"path": "benchmarks/local-spas/checkout-flow/src/benchmark/profiles.js", "sha256": "843633c9d396e1d8a47925110a1234300732254fdff35368ea5aa2395c70313f"},
+    "implementation": {"path": "benchmarks/local-spas/checkout-flow/src/benchmark/effects/productsEffects.js", "sha256": "19cae0c1ce0875c8e388849ab1e4ac08149972f47a95859ad93945c6f66839c6"}
+  },
+  "scenario": {"source_state": "state_0000", "route": "/products", "canonical_state": "CO-S001", "graph_requirement": "not_required"},
+  "target": {
+    "candidate_ids": ["cand_3002abff7684"],
+    "semantic_element_ids": ["e_c9312d54", "e_9b2559d7"],
+    "testids": ["checkout-walkthrough-captions"],
+    "clean_expected_cardinality": 0,
+    "clean_actual_cardinality": 0,
+    "seeded_expected_cardinality": 1,
+    "seeded_actual_cardinality": 1
+  },
+  "clean_behavior": {"cue_index": 4, "start_time": 13.4, "end_time": 16.8, "text": "Next, provide your payment details, then move to Review.", "cue_count": 9},
+  "seeded_behavior": {"cue_index": 4, "start_time": 13.4, "end_time": 16.8, "text": "Next, provide your payment details, then move to Cart.", "cue_count": 9},
+  "evidence": {
+    "contract": {"path": "extension/artifact_validation/contracts/checkout-four-contract-recovery-review-pending/co-sem-139.json", "sha256": "e3634c6629c0b100ebc2117ad447cf4a74668012c21444ea27d1b4149706e68d"},
+    "technical_checkpoint": {"path": "extension/artifact_validation/review-evidence/checkout-four-contract-recovery/checkpoint-index.json", "sha256": "dbab6150c91c7d73976b42b64fc1856295cbf689e491bf39d402a34ccaec6dbc", "overall": "PASS"},
+    "clean_run": {"root": "extension/artifact_validation/review-evidence/checkout-four-contract-recovery/observed-runs-v1/co-sem-139/clean", "tree_sha256": "de527363e03ad13013b981665b776f872325ce7b253ea3b63357d2302d487ad3", "state": "state_0000", "state_artifacts": ["dom.html", "aria_snapshot.json", "accessibility_context.json", "screenshot.png"]},
+    "seeded_run": {"root": "extension/artifact_validation/review-evidence/checkout-four-contract-recovery/observed-runs-v1/co-sem-139/seeded", "tree_sha256": "33c1c2ecee032adb9f52f4bc8229be6d741f773c3bb3d8883558b7afb1c168a8", "state": "state_0000", "state_artifacts": ["dom.html", "aria_snapshot.json", "accessibility_context.json", "screenshot.png"]},
+    "candidate_recovery": {
+      "clean": {"path": "extension/artifact_validation/review-evidence/checkout-four-contract-recovery/candidate-recovery/co-sem-139/clean-summary.json", "sha256": "a3c4cefba4d8e2d0dafb81b997ab0672aa81dd5e3e31415404a8f496a65a1401"},
+      "seeded": {"path": "extension/artifact_validation/review-evidence/checkout-four-contract-recovery/candidate-recovery/co-sem-139/seeded-summary.json", "sha256": "f6a19b6ca60b671829df1b438695b91ae7b65edd806bb4edc20e887be8f9def7"}
+    },
+    "media": {
+      "path": "benchmarks/local-spas/checkout-flow/public/media/brightlane-checkout-walkthrough.mp4",
+      "sha256": "e94eb1ffae7c860abde4adcc43769bf68522abf9c07b93fa669ffad359b64536",
+      "clean_track_path": "benchmarks/local-spas/checkout-flow/public/media/brightlane-checkout-walkthrough.en.vtt",
+      "clean_track_sha256": "0cebbb758981aa3c811b1f22b588dc7f9cb886fc15acfbb009246a91287564bf",
+      "seeded_track_path": "benchmarks/local-spas/checkout-flow/public/media/brightlane-checkout-walkthrough.co-sem-139.en.vtt",
+      "seeded_track_sha256": "ab688cc260f1c14ec213bc06cf04e63b18e61143f6d53ed3d243f7157d099451"
+    },
+    "narration_reference": {
+      "source": "supervisor_provided",
+      "transcript_path": "benchmarks/reference/brightlane-checkout/narration-transcript.txt",
+      "transcript_sha256": "a12323bdd8f620665a85b22436094c036e97c5971d84a36f9db3eb7b586bfc49",
+      "provenance_path": "benchmarks/reference/brightlane-checkout/provenance.txt",
+      "provenance_sha256": "16db31e5dcd25f1e6b914fc9873422896ca0edd7f762a83fd19e3a081ccccff0",
+      "configuration_path": "benchmarks/reference/brightlane-checkout/reference.json",
+      "configuration_sha256": "75c18d3a671547746eef06709645e6e03b852b6ce11e4bcb763d974f7c1f4a2d",
+      "exact_transcript_claimed": true,
+      "independent_audio_transcription_performed": false,
+      "independent_audio_verification_claimed": false,
+      "timestamps_supplied": false,
+      "cue_timing_manually_aligned": true
+    }
+  },
+  "taxonomy_criterion_applied": "Under the repository's benchmark-reference convention, captions should match the retained authoritative narration transcript. The seeded cue changes the instructed destination from Review to Cart.",
+  "semantic_reasoning": [
+    "The clean cue and supervisor-provided exact transcript both state that Payment proceeds to Review.",
+    "The seeded cue alone changes that destination to Cart while the media, timing, cue count, and surrounding cues remain unchanged.",
+    "The evidence therefore supports a contradiction with the supplied benchmark narration reference, which the repository convention accepts for this benchmark assessment."
+  ],
+  "strongest_alternative_interpretation": "The supplied transcript could be inaccurate and the spoken audio could actually say Cart, making the seeded cue correct despite its disagreement with the reference.",
+  "alternative_resolution": {"ruled_out": true, "scope": "benchmark-reference assessment only", "reason": "The committed benchmark convention designates the supervisor-provided exact transcript as the narration reference. This rules out the alternative for repository assessment, but not as an independently verified claim about the waveform."},
+  "limitations": [
+    "The positive judgment proves contradiction with the supplied benchmark narration reference; it does not claim independent verification of spoken audio.",
+    "No ASR, independent transcription, or independent audio verification was performed.",
+    "The supervisor supplied no timestamps; cue timing was manually aligned and is not the semantic claim under review.",
+    "Seeded evidence was consulted; no blinded or clean-first semantic-review provenance is claimed.",
+    "Candidate recovery and technical cue isolation are not semantic confirmation.",
+    "Historical absolute package paths remain provenance references and may not be portable.",
+    "No independent human accessibility-expert or separate LLM-provider confirmation is claimed."
+  ],
+  "assessment_provenance": {"kind": "model-generated-evidence-review", "agent_label": "Codex", "independent_human_confirmation": false, "llm_provider_confirmation": false, "seeded_evidence_consulted": true, "clean_first_claimed": false, "independent_audio_verification": false},
+  "approval_boundary": {"authoritative_approval_created": false, "active_policy_selected": false, "recommendation_is_approval": false}
+}

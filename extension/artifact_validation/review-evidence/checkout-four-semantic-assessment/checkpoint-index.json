@@ -1,0 +1,150 @@
+{
+  "schema_version": "checkout-four-semantic-assessment-index-v1",
+  "status": "model-generated-assessment-complete-pending-independent-review",
+  "description": "Consolidated semantic-assessment checkpoint for four technically validated, unapproved Checkout cases.",
+  "repository": {
+    "branch": "feature/checkout-four-contract-recovery",
+    "commit": "957092412bb4e48d3f9843a36627d150aa665357",
+    "tree": "bceb768320d015a8bb208e672f3ad13b1eb73335",
+    "local_main": "ac336f1705418fbc9b0fe1ad117745a763408814"
+  },
+  "frozen_application_source": {
+    "root": "benchmarks/local-spas/checkout-flow",
+    "git_tree": "cd3a2dcc9c15912a3bb6c654f83a1cfa0376f4ad"
+  },
+  "assessment_convention": {
+    "basis": "extension/artifact_validation/review-evidence/checkout-batch4-six-semantic-assessment/",
+    "record_schema_version": "checkout-semantic-assessment-v1",
+    "supported_judgments": [
+      "EVIDENCE_SUPPORTS_ASSIGNED_VIOLATION",
+      "EVIDENCE_DOES_NOT_SUPPORT_ASSIGNED_VIOLATION",
+      "INSUFFICIENT_EVIDENCE",
+      "TAXONOMY_MISMATCH"
+    ],
+    "approval_recommendation_vocabulary": "Established Checkout approval-preparation vocabulary"
+  },
+  "source_checkpoint": {
+    "path": "extension/artifact_validation/review-evidence/checkout-four-contract-recovery/checkpoint-index.json",
+    "sha256": "dbab6150c91c7d73976b42b64fc1856295cbf689e491bf39d402a34ccaec6dbc",
+    "technical_contract_commit": "957092412bb4e48d3f9843a36627d150aa665357"
+  },
+  "case_count": 4,
+  "case_ids": [
+    "co-sem-097",
+    "co-sem-112",
+    "co-sem-129",
+    "co-sem-139"
+  ],
+  "judgment_counts": {
+    "EVIDENCE_SUPPORTS_ASSIGNED_VIOLATION": 4,
+    "EVIDENCE_DOES_NOT_SUPPORT_ASSIGNED_VIOLATION": 0,
+    "INSUFFICIENT_EVIDENCE": 0,
+    "TAXONOMY_MISMATCH": 0
+  },
+  "evidence_sufficiency_counts": {
+    "SUFFICIENT": 4,
+    "INSUFFICIENT": 0
+  },
+  "confidence_counts": {
+    "HIGH": 3,
+    "MODERATE": 1,
+    "LOW": 0
+  },
+  "recommendation_counts": {
+    "APPROVABLE_WITH_DOCUMENTED_LIMITATIONS": 4,
+    "NEEDS_ADDITIONAL_EVIDENCE": 0,
+    "REJECT": 0,
+    "BLOCKED": 0
+  },
+  "contracts": {
+    "co-sem-097": "bd1c2f4c15b844f89b2eb5d057975a66fdabbc8dc9958d285589532c390a48a5",
+    "co-sem-112": "c521b5a916d2438f410078f0b2261df457bd8eba023dc4a4a7f362191a14efba",
+    "co-sem-129": "ad617b9c35700200d7ff35518cee52e89637027aaedccc1109c67600f61d5401",
+    "co-sem-139": "e3634c6629c0b100ebc2117ad447cf4a74668012c21444ea27d1b4149706e68d"
+  },
+  "cases": {
+    "co-sem-097": {
+      "taxonomy": "image-alt-not-descriptive",
+      "technical_status": "PASS",
+      "semantic_judgment": "EVIDENCE_SUPPORTS_ASSIGNED_VIOLATION",
+      "evidence_sufficiency": "SUFFICIENT",
+      "confidence": "HIGH",
+      "approval_recommendation": "APPROVABLE_WITH_DOCUMENTED_LIMITATIONS",
+      "candidate_findings": {
+        "cand_5bd5c9b01562": "VIOLATION",
+        "cand_556f99f43c9a": "VIOLATION"
+      },
+      "assessment_path": "extension/artifact_validation/review-evidence/checkout-four-semantic-assessment/assessments/co-sem-097.json",
+      "assessment_sha256": "f7489fd88ced8981d02453c05917e642de001b502ffc1da2c396b8b2a5612bd1"
+    },
+    "co-sem-112": {
+      "taxonomy": "widget-label-purpose-mismatch",
+      "technical_status": "PASS",
+      "semantic_judgment": "EVIDENCE_SUPPORTS_ASSIGNED_VIOLATION",
+      "evidence_sufficiency": "SUFFICIENT",
+      "confidence": "HIGH",
+      "approval_recommendation": "APPROVABLE_WITH_DOCUMENTED_LIMITATIONS",
+      "candidate_findings": {
+        "cand_ea1fa35aaed7": "VIOLATION",
+        "cand_800c32d2bb81": "VIOLATION"
+      },
+      "assessment_path": "extension/artifact_validation/review-evidence/checkout-four-semantic-assessment/assessments/co-sem-112.json",
+      "assessment_sha256": "8cc4672c127708d69d1633238b189585378f53c219fa8fbd834113e9630abf82"
+    },
+    "co-sem-129": {
+      "taxonomy": "aria-state-mismatch",
+      "technical_status": "PASS",
+      "semantic_judgment": "EVIDENCE_SUPPORTS_ASSIGNED_VIOLATION",
+      "evidence_sufficiency": "SUFFICIENT",
+      "confidence": "HIGH",
+      "approval_recommendation": "APPROVABLE_WITH_DOCUMENTED_LIMITATIONS",
+      "assessment_path": "extension/artifact_validation/review-evidence/checkout-four-semantic-assessment/assessments/co-sem-129.json",
+      "assessment_sha256": "33b467110430c70e2294c71a076404272cfd983df888bac70a83488367e63cf7"
+    },
+    "co-sem-139": {
+      "taxonomy": "video-captions-inaccurate",
+      "technical_status": "PASS",
+      "semantic_judgment": "EVIDENCE_SUPPORTS_ASSIGNED_VIOLATION",
+      "evidence_sufficiency": "SUFFICIENT",
+      "confidence": "MODERATE",
+      "approval_recommendation": "APPROVABLE_WITH_DOCUMENTED_LIMITATIONS",
+      "reference_claim_scope": "Contradiction with the supplied benchmark narration transcript, not independently verified spoken audio.",
+      "assessment_path": "extension/artifact_validation/review-evidence/checkout-four-semantic-assessment/assessments/co-sem-139.json",
+      "assessment_sha256": "86db35fbe646f446c536fa79ae55353c947ec04fecfa94fdf1300bd7f1db70e0"
+    }
+  },
+  "readme": {
+    "path": "extension/artifact_validation/review-evidence/checkout-four-semantic-assessment/README.md",
+    "sha256": "4fe5dfd6fc86bcd3c2185b3cbde65d209af00fe3e80d431ae08e6c5f165aee07"
+  },
+  "shared_limitations": [
+    "Seeded evidence was consulted during technical preparation and semantic assessment; no blinded or clean-first claim is made.",
+    "Technical candidate recovery and isolation do not constitute semantic confirmation.",
+    "The co-sem-139 judgment relies on the repository's supervisor-provided transcript convention and does not claim independent audio transcription or verification.",
+    "Historical absolute package paths remain truthful but potentially non-portable provenance.",
+    "No independent human accessibility-expert confirmation or separate LLM-provider confirmation is claimed."
+  ],
+  "policy_snapshot": {
+    "active_cases": 253,
+    "selected_manifests": 141,
+    "configured_references": 54,
+    "checkout_approvals": 103,
+    "graph_requirements": 35,
+    "pass": 251,
+    "fail": 0,
+    "insufficient_evidence": 2,
+    "approved_inactive_checkout_cases": 29,
+    "assessed_cases_approved": 0,
+    "assessed_cases_active": 0,
+    "co_sem_092_unresolved_and_inactive": true
+  },
+  "boundaries": {
+    "model_generated_evidence_review": true,
+    "independent_human_confirmation": false,
+    "llm_provider_confirmation": false,
+    "independent_audio_verification": false,
+    "authoritative_approvals_created": false,
+    "active_policy_changed": false,
+    "technical_evidence_duplicated": false
+  }
+}

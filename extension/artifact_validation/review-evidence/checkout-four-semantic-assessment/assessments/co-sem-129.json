@@ -1,0 +1,65 @@
+{
+  "schema_version": "checkout-semantic-assessment-v1",
+  "status": "model-generated-assessment-complete-pending-independent-review",
+  "case_id": "co-sem-129",
+  "application": "checkout-flow",
+  "taxonomy": "aria-state-mismatch",
+  "technical_status": "PASS",
+  "semantic_judgment": "EVIDENCE_SUPPORTS_ASSIGNED_VIOLATION",
+  "evidence_sufficiency": "SUFFICIENT",
+  "confidence": "HIGH",
+  "approval_recommendation": "APPROVABLE_WITH_DOCUMENTED_LIMITATIONS",
+  "repository_binding": {
+    "branch": "feature/checkout-four-contract-recovery",
+    "commit": "957092412bb4e48d3f9843a36627d150aa665357",
+    "tree": "bceb768320d015a8bb208e672f3ad13b1eb73335",
+    "frozen_checkout_tree": "cd3a2dcc9c15912a3bb6c654f83a1cfa0376f4ad"
+  },
+  "authoritative_definition": {
+    "tracker": {"path": "benchmarks/case-tracker.csv", "sha256": "7279aa0348aefddbb3ab055e2c2fc754fd07440f9fe39cee8ec10bf59ecd4d8d"},
+    "taxonomy": {"path": "benchmarks/registry/families/aria-state-mismatch.json", "sha256": "70347484ec95577441f810e3a920978497c78c6f652b5bae799e170bf18d81e3"},
+    "mutation_seed": {"path": "benchmarks/local-spas/checkout-flow/src/benchmark/seeds.js", "sha256": "f90f5de1b1fa293d7f8d5bd9964e09f6330bbb125efec1d68825c51a050e65a7"},
+    "profile": {"path": "benchmarks/local-spas/checkout-flow/src/benchmark/profiles.js", "sha256": "843633c9d396e1d8a47925110a1234300732254fdff35368ea5aa2395c70313f"},
+    "implementation": {"path": "benchmarks/local-spas/checkout-flow/src/benchmark/effects/ariaStateEffects.js", "sha256": "97794d18bdb09558b8112cf0049a09f2b5a80cafb937836e7d464ef41db159da"}
+  },
+  "scenario": {"source_state": "state_0000", "route": "/products", "canonical_state": "CO-S001", "graph_requirement": "not_required"},
+  "target": {
+    "candidate_ids": ["cand_7d7e8ddf4cd5"],
+    "semantic_element_ids": ["e_6d616c0a"],
+    "testids": ["products-language-en", "products-language-es"],
+    "clean_expected_cardinality": 0,
+    "clean_actual_cardinality": 0,
+    "seeded_expected_cardinality": 1,
+    "seeded_actual_cardinality": 1
+  },
+  "clean_behavior": {"document_language": "en", "visible_content_language": "English", "english_aria_pressed": "true", "spanish_aria_pressed": "false", "visible_selection": "English"},
+  "seeded_behavior": {"document_language": "en", "visible_content_language": "English", "english_aria_pressed": "false", "spanish_aria_pressed": "true", "visible_selection": "English"},
+  "evidence": {
+    "contract": {"path": "extension/artifact_validation/contracts/checkout-four-contract-recovery-review-pending/co-sem-129.json", "sha256": "ad617b9c35700200d7ff35518cee52e89637027aaedccc1109c67600f61d5401"},
+    "technical_checkpoint": {"path": "extension/artifact_validation/review-evidence/checkout-four-contract-recovery/checkpoint-index.json", "sha256": "dbab6150c91c7d73976b42b64fc1856295cbf689e491bf39d402a34ccaec6dbc", "overall": "PASS"},
+    "clean_run": {"root": "extension/artifact_validation/review-evidence/checkout-four-contract-recovery/observed-runs-v1/co-sem-129/clean", "tree_sha256": "356781bfd3aba10b20f4f74b177c8ce3f15ef442de7dffaa4dd7a5c9c44e6417", "state": "state_0000", "state_artifacts": ["dom.html", "aria_snapshot.json", "accessibility_context.json", "screenshot.png"]},
+    "seeded_run": {"root": "extension/artifact_validation/review-evidence/checkout-four-contract-recovery/observed-runs-v1/co-sem-129/seeded", "tree_sha256": "40a67b57d303c19f8bc174f766e19ec37390eb8a9e7eb654a5b15c4d3fb70fac", "state": "state_0000", "state_artifacts": ["dom.html", "aria_snapshot.json", "accessibility_context.json", "screenshot.png"]},
+    "candidate_recovery": {
+      "clean": {"path": "extension/artifact_validation/review-evidence/checkout-four-contract-recovery/candidate-recovery/co-sem-129/clean-summary.json", "sha256": "85ae4a32f787d05cac32a5bfcdd6553c79a836214d888c2e5a61943024b5105c"},
+      "seeded": {"path": "extension/artifact_validation/review-evidence/checkout-four-contract-recovery/candidate-recovery/co-sem-129/seeded-summary.json", "sha256": "6251f135bd703dca5fec0af8da766a61bd916663f6e613dfb3c8ef550e1fa4c3"}
+    },
+    "application_context": {"path": "benchmarks/local-spas/checkout-flow/src/App.jsx", "meaning": "The pressed state and selected styling derive from the current language, and activating a control immediately changes that language."}
+  },
+  "taxonomy_criterion_applied": "A state exposed through ARIA should agree with the component's actual current state. The seeded pressed state identifies Spanish while the document, visible content, and visual selection remain English.",
+  "semantic_reasoning": [
+    "The clean implementation and state establish that aria-pressed denotes the currently active locale rather than an unrelated action state.",
+    "The seeded accessibility state announces Spanish as pressed while the document lang, content, and selected styling remain English.",
+    "A screen-reader user would therefore receive a contradictory current-language state."
+  ],
+  "strongest_alternative_interpretation": "The pressed state could represent a pending locale choice or an action the user intends to perform rather than the language currently displayed.",
+  "alternative_resolution": {"ruled_out": true, "reason": "The application computes pressed and visible selected styling from the same current-language value, and activation immediately changes that value. No separate pending-selection state exists in the retained implementation or UI."},
+  "limitations": [
+    "Seeded evidence was consulted; no blinded or clean-first semantic-review provenance is claimed.",
+    "Candidate recovery and technical state isolation are not semantic confirmation.",
+    "The interpretation of aria-pressed is application-specific and is supported by retained implementation and clean behavior.",
+    "Historical absolute package paths remain provenance references and may not be portable.",
+    "No independent human accessibility-expert or separate LLM-provider confirmation is claimed."
+  ],
+  "assessment_provenance": {"kind": "model-generated-evidence-review", "agent_label": "Codex", "independent_human_confirmation": false, "llm_provider_confirmation": false, "seeded_evidence_consulted": true, "clean_first_claimed": false},
+  "approval_boundary": {"authoritative_approval_created": false, "active_policy_selected": false, "recommendation_is_approval": false}
+}

@@ -1,0 +1,88 @@
+{
+  "schema_version": "checkout-semantic-assessment-v1",
+  "status": "model-generated-assessment-complete-pending-independent-review",
+  "case_id": "co-sem-112",
+  "application": "checkout-flow",
+  "taxonomy": "widget-label-purpose-mismatch",
+  "technical_status": "PASS",
+  "semantic_judgment": "EVIDENCE_SUPPORTS_ASSIGNED_VIOLATION",
+  "evidence_sufficiency": "SUFFICIENT",
+  "confidence": "HIGH",
+  "approval_recommendation": "APPROVABLE_WITH_DOCUMENTED_LIMITATIONS",
+  "repository_binding": {
+    "branch": "feature/checkout-four-contract-recovery",
+    "commit": "957092412bb4e48d3f9843a36627d150aa665357",
+    "tree": "bceb768320d015a8bb208e672f3ad13b1eb73335",
+    "frozen_checkout_tree": "cd3a2dcc9c15912a3bb6c654f83a1cfa0376f4ad"
+  },
+  "authoritative_definition": {
+    "tracker": {"path": "benchmarks/case-tracker.csv", "sha256": "7279aa0348aefddbb3ab055e2c2fc754fd07440f9fe39cee8ec10bf59ecd4d8d"},
+    "taxonomy": {"path": "benchmarks/registry/families/widget-label-purpose-mismatch.json", "sha256": "44f8694843d41c0f5b989029e51dcb31a792a81e31e27b5405425e98ac35bc3e"},
+    "mutation_seed": {"path": "benchmarks/local-spas/checkout-flow/src/benchmark/seeds.js", "sha256": "f90f5de1b1fa293d7f8d5bd9964e09f6330bbb125efec1d68825c51a050e65a7"},
+    "profile": {"path": "benchmarks/local-spas/checkout-flow/src/benchmark/profiles.js", "sha256": "843633c9d396e1d8a47925110a1234300732254fdff35368ea5aa2395c70313f"},
+    "implementation": {"path": "benchmarks/local-spas/checkout-flow/src/benchmark/effects/widgetEffects.js", "sha256": "512a0341fc658fb6928e895e33d1b04af7a156ce1e5df87089b9f59dc35a07b5"}
+  },
+  "scenario": {"source_state": "state_0000", "route": "/products", "canonical_state": "CO-S001", "graph_requirement": "not_required"},
+  "target": {
+    "candidate_ids": ["cand_ea1fa35aaed7", "cand_800c32d2bb81"],
+    "semantic_element_ids": ["e_4ef8e9ad", "e_1b93087a"],
+    "testids": ["product-category-tab-desk-accessories", "product-category-tab-office-supplies"],
+    "clean_expected_cardinality": 0,
+    "clean_actual_cardinality": 0,
+    "seeded_expected_cardinality": 2,
+    "seeded_actual_cardinality": 2
+  },
+  "clean_behavior": {
+    "desk_accessories_tab": {"label": "Desk accessories", "aria_controls": "desk-accessories-panel", "panel_content": "Lighting and cable tools; Desk lamp; Cable organizer"},
+    "office_supplies_tab": {"label": "Office supplies", "aria_controls": "office-supplies-panel", "panel_content": "Everyday supplies for notes and planning; Notebook set"}
+  },
+  "seeded_behavior": {
+    "desk_accessories_tab": {"label": "Office supplies", "aria_controls": "desk-accessories-panel", "panel_content": "Lighting and cable tools; Desk lamp; Cable organizer"},
+    "office_supplies_tab": {"label": "Desk accessories", "aria_controls": "office-supplies-panel", "panel_content": "Everyday supplies for notes and planning; Notebook set"}
+  },
+  "candidate_findings": [
+    {
+      "candidate_id": "cand_ea1fa35aaed7",
+      "semantic_element_id": "e_4ef8e9ad",
+      "target_testid": "product-category-tab-desk-accessories",
+      "judgment": "VIOLATION",
+      "confidence": "HIGH",
+      "reason": "The Office supplies label controls the unchanged desk-accessories panel containing lighting and cable tools, so it misidentifies the tab's purpose."
+    },
+    {
+      "candidate_id": "cand_800c32d2bb81",
+      "semantic_element_id": "e_1b93087a",
+      "target_testid": "product-category-tab-office-supplies",
+      "judgment": "VIOLATION",
+      "confidence": "HIGH",
+      "reason": "The Desk accessories label controls the unchanged office-supplies panel containing note and planning supplies, so it misidentifies the tab's purpose."
+    }
+  ],
+  "evidence": {
+    "contract": {"path": "extension/artifact_validation/contracts/checkout-four-contract-recovery-review-pending/co-sem-112.json", "sha256": "c521b5a916d2438f410078f0b2261df457bd8eba023dc4a4a7f362191a14efba"},
+    "technical_checkpoint": {"path": "extension/artifact_validation/review-evidence/checkout-four-contract-recovery/checkpoint-index.json", "sha256": "dbab6150c91c7d73976b42b64fc1856295cbf689e491bf39d402a34ccaec6dbc", "overall": "PASS"},
+    "clean_run": {"root": "extension/artifact_validation/review-evidence/checkout-four-contract-recovery/observed-runs-v1/co-sem-112/clean", "tree_sha256": "68d1dc242fd7ac83b20d6b352515b93a2fda6c53974f3e20b46857afe8555a20", "state": "state_0000", "state_artifacts": ["dom.html", "aria_snapshot.json", "accessibility_context.json", "screenshot.png"]},
+    "seeded_run": {"root": "extension/artifact_validation/review-evidence/checkout-four-contract-recovery/observed-runs-v1/co-sem-112/seeded", "tree_sha256": "a253e7f4fa7f36ae9ccd3de73f40d5e9213807f9ecbb4ec0ebc5b5308d5218e5", "state": "state_0000", "state_artifacts": ["dom.html", "aria_snapshot.json", "accessibility_context.json", "screenshot.png"]},
+    "candidate_recovery": {
+      "clean": {"path": "extension/artifact_validation/review-evidence/checkout-four-contract-recovery/candidate-recovery/co-sem-112/clean-summary.json", "sha256": "a131b5e66ecbecf60e229ef86ed2c6ef29910559a3f1bbb853abb4cfe0faa390"},
+      "seeded": {"path": "extension/artifact_validation/review-evidence/checkout-four-contract-recovery/candidate-recovery/co-sem-112/seeded-summary.json", "sha256": "9ef08b3ee310d541ac4f3a88d3414cfadc7a861b73c7bcce4dce36ea3c194384"}
+    }
+  },
+  "taxonomy_criterion_applied": "A tab's label should describe the purpose or content of the panel it controls. Each seeded label names the other stable panel category.",
+  "semantic_reasoning": [
+    "The tab roles, aria-controls relationships, panel identities, content, and selected states remain unchanged, excluding a relationship mutation.",
+    "The retained panel text and products distinguish desk accessories from office supplies in the application's own vocabulary.",
+    "Both reciprocal labels independently misidentify their controlled panels."
+  ],
+  "strongest_alternative_interpretation": "Desk accessories and office supplies are broad, potentially overlapping workplace categories, so either label could plausibly encompass the other panel's products.",
+  "alternative_resolution": {"ruled_out": true, "reason": "The application presents two separate tabs and stable panels with explicit category descriptions and distinct product examples. The reciprocal labels contradict that local taxonomy rather than using harmless broader synonyms."},
+  "limitations": [
+    "Seeded evidence was consulted; no blinded or clean-first semantic-review provenance is claimed.",
+    "Candidate recovery and preserved aria-controls relationships are not semantic confirmation.",
+    "The category judgment relies on the application's retained labels, panel descriptions, and products rather than an external product taxonomy.",
+    "Historical absolute package paths remain provenance references and may not be portable.",
+    "No independent human accessibility-expert or separate LLM-provider confirmation is claimed."
+  ],
+  "assessment_provenance": {"kind": "model-generated-evidence-review", "agent_label": "Codex", "independent_human_confirmation": false, "llm_provider_confirmation": false, "seeded_evidence_consulted": true, "clean_first_claimed": false},
+  "approval_boundary": {"authoritative_approval_created": false, "active_policy_selected": false, "recommendation_is_approval": false}
+}
