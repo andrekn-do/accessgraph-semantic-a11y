@@ -1,0 +1,166 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "co-sem-139",
+  "application": "checkout-flow",
+  "profile": "checkout-co-sem-139",
+  "effects": [
+    {
+      "seed_id": "co-sem-139",
+      "subject_id": "checkout.products.walkthrough.captionTrack",
+      "property": "track_src",
+      "value": {
+        "seeded_behavior": "Keep the Brightlane Checkout walkthrough video and English captions track intact, but change the payment-step cue so it says the user moves to Cart instead of Review.",
+        "expected_candidate": {
+          "candidate_type": "video-captions-inaccurate",
+          "selection_reason": "visible_video_with_loaded_caption_track_and_cue_text",
+          "type": "video-captions-inaccurate"
+        },
+        "expected_evidence": {
+          "bucket": "videos",
+          "primary_evidence_key": "video",
+          "attributes": {
+            "tag": "video",
+            "accessible_name": "How Brightlane Checkout Works"
+          },
+          "attribute_contains": {
+            "current_src": "/media/brightlane-checkout-walkthrough.mp4"
+          },
+          "candidate_evidence": {
+            "primary": {
+              "caption_track": {
+                "kind": "captions",
+                "srclang": "en",
+                "label": "English",
+                "default": true,
+                "cue_count": 9,
+                "cues_truncated": false,
+                "cues": [
+                  {
+                    "index": 4,
+                    "start_time": 13.4,
+                    "end_time": 16.8,
+                    "text": "Next, provide your payment details, then move to Cart."
+                  }
+                ]
+              }
+            },
+            "supporting": {
+              "reference_evidence": {
+                "available": true,
+                "media_src": "/media/brightlane-checkout-walkthrough.mp4",
+                "reference_kind": "narration_transcript",
+                "language": "en",
+                "reference_transcript": "Shopping with Brightlane takes just a few steps. First, choose your products and add them to your cart. In Cart, check quantities and the order total. Continue to Shipping address and enter your delivery details. Next, provide your payment details, then move to Review. Check your address, payment summary, items, and totals. When you are ready, use Place order. Need to change something? Use the navigation to return to Cart."
+              }
+            }
+          },
+          "context": {
+            "route": "/products",
+            "video": "How Brightlane Checkout Works",
+            "track": "English captions",
+            "seeded_cue": "Next, provide your payment details, then move to Cart.",
+            "authoritative_reference": "Next, provide your payment details, then move to Review."
+          }
+        }
+      }
+    }
+  ],
+  "mutation_targets": [
+    "checkout-walkthrough-captions"
+  ],
+  "states": [
+    {
+      "label": "products",
+      "clean_state": "state_0000",
+      "seeded_state": "state_0000",
+      "expected_route": "/products",
+      "expected_canonical_state": "CO-S001",
+      "dom_differences": [
+        {
+          "path": "testid:checkout-walkthrough-captions",
+          "kind": "attribute",
+          "field": "src",
+          "clean": "/media/brightlane-checkout-walkthrough.en.vtt",
+          "seeded": "/media/brightlane-checkout-walkthrough.co-sem-139.en.vtt"
+        }
+      ],
+      "ax_replacements": []
+    }
+  ],
+  "transition": null,
+  "draft_review": {
+    "status": "review-pending",
+    "preparation_method": "observed-clean-seeded-exact-draft-v1",
+    "derived_from": {
+      "authoritative_profile": "checkout-co-sem-139",
+      "clean_profile": "checkout-clean-v1",
+      "seeded_profile": "checkout-co-sem-139",
+      "clean_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch1-33-f81989d-v3\\runner-package\\cases\\co-sem-139\\evidence\\clean",
+      "seeded_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch1-33-f81989d-v3\\runner-package\\cases\\co-sem-139\\evidence\\seeded",
+      "clean_source_state": "state_0000",
+      "seeded_source_state": "state_0000"
+    },
+    "seeded_artifact_consulted": true,
+    "clean_first_provenance_claimed": false,
+    "formal_approval_created": false,
+    "unsupported_effects": [],
+    "unresolved_expectations": [],
+    "candidate_binding": {
+      "candidate_type": "video-captions-inaccurate",
+      "identity_scope": "case-and-run-local",
+      "clean_recovery": "0/1",
+      "seeded_recovery": "1/1",
+      "expected_clean_cardinality": 0,
+      "expected_seeded_cardinality": 1,
+      "candidate_ids": [
+        "cand_3002abff7684"
+      ],
+      "semantic_element_ids": [
+        "e_c9312d54",
+        "e_9b2559d7"
+      ],
+      "target_testids": [
+        "checkout-walkthrough-captions"
+      ],
+      "clean_summary_sha256": "a3c4cefba4d8e2d0dafb81b997ab0672aa81dd5e3e31415404a8f496a65a1401",
+      "seeded_summary_sha256": "f6a19b6ca60b671829df1b438695b91ae7b65edd806bb4edc20e887be8f9def7"
+    },
+    "media_evidence_binding": {
+      "media_source": "/media/brightlane-checkout-walkthrough.mp4",
+      "media_sha256": "e94eb1ffae7c860abde4adcc43769bf68522abf9c07b93fa669ffad359b64536",
+      "clean_track": "/media/brightlane-checkout-walkthrough.en.vtt",
+      "clean_track_sha256": "0cebbb758981aa3c811b1f22b588dc7f9cb886fc15acfbb009246a91287564bf",
+      "seeded_track": "/media/brightlane-checkout-walkthrough.co-sem-139.en.vtt",
+      "seeded_track_sha256": "ab688cc260f1c14ec213bc06cf04e63b18e61143f6d53ed3d243f7157d099451",
+      "cue_index": 4,
+      "start_time": 13.4,
+      "end_time": 16.8,
+      "clean_text": "Next, provide your payment details, then move to Review.",
+      "seeded_text": "Next, provide your payment details, then move to Cart.",
+      "cue_count": 9,
+      "reference_kind": "narration_transcript",
+      "reference_source": "supervisor_provided",
+      "reference_transcript_path": "benchmarks/reference/brightlane-checkout/narration-transcript.txt",
+      "reference_transcript_sha256": "a12323bdd8f620665a85b22436094c036e97c5971d84a36f9db3eb7b586bfc49",
+      "reference_provenance_path": "benchmarks/reference/brightlane-checkout/provenance.txt",
+      "reference_provenance_sha256": "16db31e5dcd25f1e6b914fc9873422896ca0edd7f762a83fd19e3a081ccccff0",
+      "reference_configuration_path": "benchmarks/reference/brightlane-checkout/reference.json",
+      "reference_configuration_sha256": "75c18d3a671547746eef06709645e6e03b852b6ce11e4bcb763d974f7c1f4a2d"
+    },
+    "manual_decisions": [
+      "The draft binds exact observed DOM and accessibility differences to the authoritative mutation metadata.",
+      "Seeded evidence was consulted during scaled preparation; no clean-first or formal-approval claim is made.",
+      "The bounded accessibility context and immutable media digests bind the same nine-cue English track, unchanged cue timing, and the sole Review-to-Cart text substitution at cue index 4.",
+      "The video source, surrounding cues, track language, default state, timing, and structure remain outside the authorized mutation scope.",
+      "The retained supervisor-provided exact narration transcript supports later semantic assessment; this technical checkpoint does not itself issue the semantic verdict."
+    ],
+    "preparation_validation": {
+      "status": "PASS",
+      "source": "production-artifact-isolation-validator-plus-bound-evidence-digests",
+      "dom_isolation": "PASS",
+      "ax_isolation": "PASS",
+      "media_evidence_integrity": "PASS",
+      "transition_validation": "NOT_APPLICABLE"
+    }
+  }
+}

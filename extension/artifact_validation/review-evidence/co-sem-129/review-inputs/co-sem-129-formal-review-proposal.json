@@ -1,0 +1,412 @@
+{
+    "schema_version":  "artifact-contract-review-proposal-v1",
+    "target_review_schema":  "artifact-contract-review-v1",
+    "record_status":  "pending-formal-decision",
+    "affirmative_formal_review_decision_recorded":  false,
+    "active_policy_acceptance_performed":  false,
+    "case_id":  "co-sem-129",
+    "taxonomy":  "aria-state-mismatch",
+    "application":  "checkout-flow",
+    "cohort":  "checkout-co-sem-129-reviewed",
+    "proposed_verdict":  "PASS_WITH_DOCUMENTED_LIMITATIONS",
+    "repository":  {
+                       "branch":  "feature/checkout-four-contract-recovery",
+                       "commit":  "10f60546d275f518b4af6bf006642c1b5909780e",
+                       "tree":  "25adc151209e02c4c698b5b4bc806c5eb62fc7b3",
+                       "local_main":  "ac336f1705418fbc9b0fe1ad117745a763408814"
+                   },
+    "source_checkpoint":  {
+                              "index_path":  "extension/artifact_validation/review-evidence/checkout-four-contract-recovery/checkpoint-index.json",
+                              "index_sha256":  "dbab6150c91c7d73976b42b64fc1856295cbf689e491bf39d402a34ccaec6dbc",
+                              "commit":  "957092412bb4e48d3f9843a36627d150aa665357",
+                              "tree":  "bceb768320d015a8bb208e672f3ad13b1eb73335"
+                          },
+    "semantic_assessment_checkpoint":  {
+                                           "index_path":  "extension/artifact_validation/review-evidence/checkout-four-semantic-assessment/checkpoint-index.json",
+                                           "index_sha256":  "a894874c391859af96a2fe6949b9eb75ffd783353f4c4d922fd6e89f7cb912d0",
+                                           "commit":  "10f60546d275f518b4af6bf006642c1b5909780e",
+                                           "tree":  "25adc151209e02c4c698b5b4bc806c5eb62fc7b3"
+                                       },
+    "capture_baseline":  {
+                             "commit":  "ac336f1705418fbc9b0fe1ad117745a763408814",
+                             "tree":  "7f32219d1a9e121bcd8371c88314ed415a3836c9"
+                         },
+    "frozen_application_source":  {
+                                      "root":  "benchmarks/local-spas/checkout-flow",
+                                      "git_tree":  "cd3a2dcc9c15912a3bb6c654f83a1cfa0376f4ad",
+                                      "sha256":  "0840940e56679baa5379126f4b997e7e57c41da6bb64a7a16a74b92f3def29be",
+                                      "lockfile_sha256":  "d8b9e7a5ee06bf0697540cb441e955bdc48c1ffb5679e8cddc2aec2315d54d67"
+                                  },
+    "contract":  {
+                     "review_pending_path":  "extension/artifact_validation/contracts/checkout-four-contract-recovery-review-pending/co-sem-129.json",
+                     "proposed_reviewed_path":  "extension/artifact_validation/contracts/checkout-co-sem-129-reviewed/co-sem-129.json",
+                     "sha256":  "ad617b9c35700200d7ff35518cee52e89637027aaedccc1109c67600f61d5401",
+                     "byte_identical_copy_required":  true,
+                     "current_status":  "review-pending",
+                     "proposed_copy_active":  false
+                 },
+    "proposed_inactive_inputs":  {
+                                     "manifest":  "extension/artifact_validation/checkout-co-sem-129-reviewed-proposal-manifest.json",
+                                     "cohort":  "extension/artifact_validation/cohorts/checkout-co-sem-129-reviewed-proposal.json",
+                                     "observed_evidence_mapping":  "extension/artifact_validation/co-sem-129-observed-runs-v1.json"
+                                 },
+    "evidence_packages":  {
+                              "original_acquisition":  {
+                                                           "path":  "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch1-33-f81989d-v3",
+                                                           "package_manifest_sha256":  "b77066d292dfa902204014d945b007667abf7a05d21f39551dad4ae9b348e80e",
+                                                           "package_tree_sha256":  "1f9586582227420dd6b7bc8a48747107f93f208cd986d18463d70ba3247a16bf",
+                                                           "batch_spec_path":  "extension/artifact_validation/batch-specs/checkout-33-initial-ordinary-preparation-v1.json",
+                                                           "batch_spec_sha256":  "85004ca261e743a805a87f6d0b01895cb07b0e1974817be12292b1a317620376"
+                                                       }
+                          },
+    "observed_runs":  {
+                          "clean":  {
+                                        "profile":  "checkout-clean-v1",
+                                        "source_path":  "extension/artifact_validation/review-evidence/checkout-four-contract-recovery/observed-runs-v1/co-sem-129/clean",
+                                        "runtime_path":  "versioned-observed-runs/checkout-four-approval-v1/co-sem-129/clean",
+                                        "retained_file_count":  8,
+                                        "retained_size_bytes":  368522,
+                                        "retained_tree_sha256":  "356781bfd3aba10b20f4f74b177c8ce3f15ef442de7dffaa4dd7a5c9c44e6417"
+                                    },
+                          "seeded":  {
+                                         "profile":  "checkout-co-sem-129",
+                                         "source_path":  "extension/artifact_validation/review-evidence/checkout-four-contract-recovery/observed-runs-v1/co-sem-129/seeded",
+                                         "runtime_path":  "versioned-observed-runs/checkout-four-approval-v1/co-sem-129/seeded",
+                                         "retained_file_count":  8,
+                                         "retained_size_bytes":  368492,
+                                         "retained_tree_sha256":  "40a67b57d303c19f8bc174f766e19ec37390eb8a9e7eb654a5b15c4d3fb70fac"
+                                     }
+                      },
+    "scenario":  {
+                     "routes":  [
+                                    "/products"
+                                ],
+                     "canonical_states":  [
+                                              "CO-S001"
+                                          ],
+                     "contract_state_labels":  [
+                                                   "products"
+                                               ],
+                     "clean_profile":  "checkout-clean-v1",
+                     "seeded_profile":  "checkout-co-sem-129",
+                     "mutation_targets":  [
+                                              "products-language-en",
+                                              "products-language-es"
+                                          ],
+                     "effects":  [
+                                     {
+                                         "seed_id":  "co-sem-129",
+                                         "subject_id":  "checkout.products.language.en",
+                                         "property":  "aria_pressed",
+                                         "value":  {
+                                                       "seeded_behavior":  "On the initial English Products page, keep the active locale, root language, localized content, and selected-language styling English, but expose aria-pressed=\"true\" on Spanish and aria-pressed=\"false\" on English.",
+                                                       "expected_candidate":  {
+                                                                                  "candidate_type":  "aria-state-mismatch",
+                                                                                  "selection_reason":  "element_with_observable_aria_state_attribute",
+                                                                                  "type":  "aria-state-mismatch",
+                                                                                  "selector_hint":  "button#products-language-es",
+                                                                                  "text":  "Spanish",
+                                                                                  "declared_state":  {
+                                                                                                         "aria_pressed":  "true"
+                                                                                                     },
+                                                                                  "peer_state":  {
+                                                                                                     "selector_hint":  "button#products-language-en",
+                                                                                                     "declared_state":  {
+                                                                                                                            "aria_pressed":  "false"
+                                                                                                                        }
+                                                                                                 }
+                                                                              },
+                                                       "expected_evidence":  {
+                                                                                 "bucket":  "buttons",
+                                                                                 "selector_hint":  "button#products-language-es",
+                                                                                 "attributes":  {
+                                                                                                    "tag":  "button",
+                                                                                                    "role":  "button",
+                                                                                                    "text":  "Spanish",
+                                                                                                    "accessible_name":  "Spanish"
+                                                                                                },
+                                                                                 "state_attributes":  {
+                                                                                                          "aria_pressed":  "true"
+                                                                                                      },
+                                                                                 "peer_state":  {
+                                                                                                    "selector_hint":  "button#products-language-en",
+                                                                                                    "attributes":  {
+                                                                                                                       "text":  "English",
+                                                                                                                       "accessible_name":  "English"
+                                                                                                                   },
+                                                                                                    "state_attributes":  {
+                                                                                                                             "aria_pressed":  "false"
+                                                                                                                         }
+                                                                                                },
+                                                                                 "primary_evidence_key":  "aria_state",
+                                                                                 "context":  {
+                                                                                                 "route":  "/products",
+                                                                                                 "document_title":  "Products | Brightlane Checkout",
+                                                                                                 "document_language":  "en",
+                                                                                                 "actual_locale_evidence":  "The root lang, Products heading, English navigation, product copy, and English selected-language styling identify English as the active locale.",
+                                                                                                 "declared_state":  "Spanish carries aria-pressed true while the English peer carries aria-pressed false."
+                                                                                             }
+                                                                             }
+                                                   }
+                                     },
+                                     {
+                                         "seed_id":  "co-sem-129",
+                                         "subject_id":  "checkout.products.language.es",
+                                         "property":  "aria_pressed",
+                                         "value":  {
+                                                       "seeded_behavior":  "On the initial English Products page, keep the active locale, root language, localized content, and selected-language styling English, but expose aria-pressed=\"true\" on Spanish and aria-pressed=\"false\" on English.",
+                                                       "expected_candidate":  {
+                                                                                  "candidate_type":  "aria-state-mismatch",
+                                                                                  "selection_reason":  "element_with_observable_aria_state_attribute",
+                                                                                  "type":  "aria-state-mismatch",
+                                                                                  "selector_hint":  "button#products-language-es",
+                                                                                  "text":  "Spanish",
+                                                                                  "declared_state":  {
+                                                                                                         "aria_pressed":  "true"
+                                                                                                     },
+                                                                                  "peer_state":  {
+                                                                                                     "selector_hint":  "button#products-language-en",
+                                                                                                     "declared_state":  {
+                                                                                                                            "aria_pressed":  "false"
+                                                                                                                        }
+                                                                                                 }
+                                                                              },
+                                                       "expected_evidence":  {
+                                                                                 "bucket":  "buttons",
+                                                                                 "selector_hint":  "button#products-language-es",
+                                                                                 "attributes":  {
+                                                                                                    "tag":  "button",
+                                                                                                    "role":  "button",
+                                                                                                    "text":  "Spanish",
+                                                                                                    "accessible_name":  "Spanish"
+                                                                                                },
+                                                                                 "state_attributes":  {
+                                                                                                          "aria_pressed":  "true"
+                                                                                                      },
+                                                                                 "peer_state":  {
+                                                                                                    "selector_hint":  "button#products-language-en",
+                                                                                                    "attributes":  {
+                                                                                                                       "text":  "English",
+                                                                                                                       "accessible_name":  "English"
+                                                                                                                   },
+                                                                                                    "state_attributes":  {
+                                                                                                                             "aria_pressed":  "false"
+                                                                                                                         }
+                                                                                                },
+                                                                                 "primary_evidence_key":  "aria_state",
+                                                                                 "context":  {
+                                                                                                 "route":  "/products",
+                                                                                                 "document_title":  "Products | Brightlane Checkout",
+                                                                                                 "document_language":  "en",
+                                                                                                 "actual_locale_evidence":  "The root lang, Products heading, English navigation, product copy, and English selected-language styling identify English as the active locale.",
+                                                                                                 "declared_state":  "Spanish carries aria-pressed true while the English peer carries aria-pressed false."
+                                                                                             }
+                                                                             }
+                                                   }
+                                     }
+                                 ],
+                     "authorized_dom_paths":  [
+                                                  "testid:products-language-en",
+                                                  "testid:products-language-es"
+                                              ],
+                     "graph_context_needed":  "not_required",
+                     "graph_transition":  null
+                 },
+    "technical_evidence_review":  {
+                                      "status":  "completed",
+                                      "verdict":  "PASS_WITH_DOCUMENTED_LIMITATIONS",
+                                      "decision_recommendation":  "APPROVABLE_WITH_DOCUMENTED_LIMITATIONS",
+                                      "critical_findings":  0,
+                                      "major_findings":  0,
+                                      "minor_findings":  0,
+                                      "checks_reused":  {
+                                                            "contract_validation":  "PASS",
+                                                            "mutation_isolation":  "PASS",
+                                                            "dom_isolation":  "PASS",
+                                                            "ax_isolation":  "PASS",
+                                                            "state_resolution":  "PASS",
+                                                            "transition_validation":  "NOT_APPLICABLE"
+                                                        },
+                                      "does_not_constitute_formal_contract_approval":  true,
+                                      "case_specific_rationale":  "The coordinated seeded state announces Spanish as pressed and English as unpressed while the document language, displayed content, selected styling, and application state remain English. The retained implementation has no separate pending-locale state."
+                                  },
+    "formal_semantic_assessment":  {
+                                       "status":  "completed-committed-and-independently-reviewed",
+                                       "path":  "extension/artifact_validation/review-evidence/checkout-four-semantic-assessment/assessments/co-sem-129.json",
+                                       "sha256":  "33b467110430c70e2294c71a076404272cfd983df888bac70a83488367e63cf7",
+                                       "commit":  "10f60546d275f518b4af6bf006642c1b5909780e",
+                                       "semantic_judgment":  "EVIDENCE_SUPPORTS_ASSIGNED_VIOLATION",
+                                       "evidence_sufficiency":  "SUFFICIENT",
+                                       "confidence":  "HIGH",
+                                       "approval_recommendation":  "APPROVABLE_WITH_DOCUMENTED_LIMITATIONS",
+                                       "candidate_findings":  null,
+                                       "case_specific_rationale":  "The coordinated seeded state announces Spanish as pressed and English as unpressed while the document language, displayed content, selected styling, and application state remain English. The retained implementation has no separate pending-locale state.",
+                                       "strongest_alternative_interpretation":  "The pressed state could represent a pending locale choice or an action the user intends to perform rather than the language currently displayed.",
+                                       "alternative_resolution":  {
+                                                                      "ruled_out":  true,
+                                                                      "reason":  "The application computes pressed and visible selected styling from the same current-language value, and activation immediately changes that value. No separate pending-selection state exists in the retained implementation or UI."
+                                                                  },
+                                       "provenance":  {
+                                                          "kind":  "model-generated-evidence-review",
+                                                          "agent_label":  "Codex",
+                                                          "independent_human_confirmation":  false,
+                                                          "llm_provider_confirmation":  false,
+                                                          "seeded_evidence_consulted":  true,
+                                                          "clean_first_claimed":  false
+                                                      },
+                                       "authoritative_approval_created":  false,
+                                       "human_expert_confirmation_claimed":  false
+                                   },
+    "case_specific_evidence":  {
+                                   "clean_behavior":  {
+                                                          "document_language":  "en",
+                                                          "visible_content_language":  "English",
+                                                          "english_aria_pressed":  "true",
+                                                          "spanish_aria_pressed":  "false",
+                                                          "visible_selection":  "English"
+                                                      },
+                                   "seeded_behavior":  {
+                                                           "document_language":  "en",
+                                                           "visible_content_language":  "English",
+                                                           "english_aria_pressed":  "false",
+                                                           "spanish_aria_pressed":  "true",
+                                                           "visible_selection":  "English"
+                                                       },
+                                   "candidate_bindings":  [
+                                                              {
+                                                                  "candidate_id":  "cand_7d7e8ddf4cd5",
+                                                                  "semantic_element_ids":  [
+                                                                                               "e_6d616c0a"
+                                                                                           ],
+                                                                  "target_testids":  [
+                                                                                         "products-language-en",
+                                                                                         "products-language-es"
+                                                                                     ],
+                                                                  "judgment":  "VIOLATION",
+                                                                  "confidence":  "HIGH"
+                                                              }
+                                                          ],
+                                   "semantic_reasoning":  [
+                                                              "The clean implementation and state establish that aria-pressed denotes the currently active locale rather than an unrelated action state.",
+                                                              "The seeded accessibility state announces Spanish as pressed while the document lang, content, and selected styling remain English.",
+                                                              "A screen-reader user would therefore receive a contradictory current-language state."
+                                                          ]
+                               },
+    "evidence_results":  {
+                             "retained_candidate_id":  "cand_7d7e8ddf4cd5",
+                             "retained_candidate_ids":  [
+                                                            "cand_7d7e8ddf4cd5"
+                                                        ],
+                             "semantic_element_ids":  [
+                                                          "e_6d616c0a"
+                                                      ],
+                             "candidate_bindings":  [
+                                                        {
+                                                            "candidate_id":  "cand_7d7e8ddf4cd5",
+                                                            "semantic_element_ids":  [
+                                                                                         "e_6d616c0a"
+                                                                                     ],
+                                                            "target_testids":  [
+                                                                                   "products-language-en",
+                                                                                   "products-language-es"
+                                                                               ],
+                                                            "judgment":  "VIOLATION",
+                                                            "confidence":  "HIGH"
+                                                        }
+                                                    ],
+                             "candidate_type":  "aria-state-mismatch",
+                             "candidate_identity_scope":  "case-and-run-local",
+                             "candidate_cardinality":  1,
+                             "raw_evidence_projection_cardinality":  1,
+                             "expected_clean_cardinality":  0,
+                             "actual_clean_cardinality":  0,
+                             "expected_seeded_cardinality":  1,
+                             "actual_seeded_cardinality":  1,
+                             "clean_recovery":  "0/0",
+                             "seeded_recovery":  "1/1",
+                             "clean_summary_path":  "extension/artifact_validation/review-evidence/checkout-four-contract-recovery/candidate-recovery/co-sem-129/clean-summary.json",
+                             "seeded_summary_path":  "extension/artifact_validation/review-evidence/checkout-four-contract-recovery/candidate-recovery/co-sem-129/seeded-summary.json",
+                             "clean_summary_sha256":  "85ae4a32f787d05cac32a5bfcdd6553c79a836214d888c2e5a61943024b5105c",
+                             "seeded_summary_sha256":  "6251f135bd703dca5fec0af8da766a61bd916663f6e613dfb3c8ef550e1fa4c3",
+                             "contract_validation":  "PASS",
+                             "mutation_isolation":  "PASS",
+                             "target_state_binding":  "PASS",
+                             "dom_isolation":  "PASS",
+                             "ax_isolation":  "PASS",
+                             "clean_state":  "state_0000",
+                             "seeded_state":  "state_0000",
+                             "route":  "/products",
+                             "canonical_state":  "CO-S001",
+                             "graph_requirement":  "not_required",
+                             "transition_validation":  "NOT_APPLICABLE",
+                             "destination_isolation":  "NOT_APPLICABLE",
+                             "target_testids":  [
+                                                    "products-language-en",
+                                                    "products-language-es"
+                                                ],
+                             "mutation_targets":  [
+                                                      "products-language-en",
+                                                      "products-language-es"
+                                                  ],
+                             "authorized_effects":  [
+                                                        {
+                                                            "subject_id":  "checkout.products.language.en",
+                                                            "property":  "aria_pressed"
+                                                        },
+                                                        {
+                                                            "subject_id":  "checkout.products.language.es",
+                                                            "property":  "aria_pressed"
+                                                        }
+                                                    ],
+                             "package_level_control_status":  "NOT_CONFIGURED",
+                             "configured_controls":  [
+
+                                                     ],
+                             "seeded_artifact_consulted":  true,
+                             "clean_first_provenance_claimed":  false,
+                             "llm_judgment_performed":  false,
+                             "coordinated_requirements":  {
+                                                              "required_mutation_targets":  [
+                                                                                                "products-language-en",
+                                                                                                "products-language-es"
+                                                                                            ],
+                                                              "required_effects":  [
+                                                                                       {
+                                                                                           "subject_id":  "checkout.products.language.en",
+                                                                                           "property":  "aria_pressed"
+                                                                                       },
+                                                                                       {
+                                                                                           "subject_id":  "checkout.products.language.es",
+                                                                                           "property":  "aria_pressed"
+                                                                                       }
+                                                                                   ],
+                                                              "all_required":  true
+                                                          }
+                         },
+    "provenance_limitations":  {
+                                   "seeded_evidence_consulted":  true,
+                                   "clean_first_claimed":  false,
+                                   "independent_human_confirmation":  false,
+                                   "independent_audio_transcription_performed":  false,
+                                   "independent_audio_verification_claimed":  false,
+                                   "model_provider_confirmation":  false,
+                                   "blinded_evaluation":  false
+                               },
+    "limitations":  [
+                        "Seeded evidence was consulted; no blinded or clean-first semantic-review provenance is claimed.",
+                        "Candidate recovery and technical state isolation are not semantic confirmation.",
+                        "The interpretation of aria-pressed is application-specific and is supported by retained implementation and clean behavior.",
+                        "Historical absolute package paths remain provenance references and may not be portable.",
+                        "No independent human accessibility-expert or separate LLM-provider confirmation is claimed.",
+                        "The reviewed contract copy is inactive and pending a separate authoritative formal decision.",
+                        "The state-local contract legitimately has no graph transition requirement; transition and destination checks are NOT_APPLICABLE rather than skipped required checks.",
+                        "Approval preparation is not activation."
+                    ],
+    "formal_contract_review":  {
+                                   "status":  "pending-separate-authorization-and-decision",
+                                   "decision":  null,
+                                   "reviewer_identity":  null,
+                                   "signature":  null,
+                                   "review_completed_on":  null
+                               }
+}

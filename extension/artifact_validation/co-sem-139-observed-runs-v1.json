@@ -1,0 +1,253 @@
+{
+    "schema_version":  "versioned-observed-evidence-map-v2",
+    "version_label":  "co-sem-139-four-case-approval-v1",
+    "status":  "inactive",
+    "description":  "Inactive digest-pinned co-sem-139 evidence for a future formal decision.",
+    "accepted_current_policy_membership":  253,
+    "reviewed_sources":  {
+                             "technical_checkpoint":  {
+                                                          "path":  "extension/artifact_validation/review-evidence/checkout-four-contract-recovery/checkpoint-index.json",
+                                                          "sha256":  "dbab6150c91c7d73976b42b64fc1856295cbf689e491bf39d402a34ccaec6dbc",
+                                                          "commit":  "957092412bb4e48d3f9843a36627d150aa665357",
+                                                          "tree":  "bceb768320d015a8bb208e672f3ad13b1eb73335"
+                                                      },
+                             "semantic_assessment":  {
+                                                         "path":  "extension/artifact_validation/review-evidence/checkout-four-semantic-assessment/assessments/co-sem-139.json",
+                                                         "sha256":  "86db35fbe646f446c536fa79ae55353c947ec04fecfa94fdf1300bd7f1db70e0",
+                                                         "commit":  "10f60546d275f518b4af6bf006642c1b5909780e",
+                                                         "tree":  "25adc151209e02c4c698b5b4bc806c5eb62fc7b3"
+                                                     },
+                             "source_package":  {
+                                                    "path":  "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch1-33-f81989d-v3",
+                                                    "package_manifest_sha256":  "b77066d292dfa902204014d945b007667abf7a05d21f39551dad4ae9b348e80e",
+                                                    "package_tree_sha256":  "1f9586582227420dd6b7bc8a48747107f93f208cd986d18463d70ba3247a16bf",
+                                                    "batch_spec_path":  "extension/artifact_validation/batch-specs/checkout-33-initial-ordinary-preparation-v1.json",
+                                                    "batch_spec_sha256":  "85004ca261e743a805a87f6d0b01895cb07b0e1974817be12292b1a317620376"
+                                                },
+                             "contract":  {
+                                              "pending_path":  "extension/artifact_validation/contracts/checkout-four-contract-recovery-review-pending/co-sem-139.json",
+                                              "reviewed_path":  "extension/artifact_validation/contracts/checkout-co-sem-139-reviewed/co-sem-139.json",
+                                              "sha256":  "e3634c6629c0b100ebc2117ad447cf4a74668012c21444ea27d1b4149706e68d"
+                                          }
+                         },
+    "case_evidence":  {
+                          "retained_candidate_id":  "cand_3002abff7684",
+                          "retained_candidate_ids":  [
+                                                         "cand_3002abff7684"
+                                                     ],
+                          "semantic_element_ids":  [
+                                                       "e_c9312d54",
+                                                       "e_9b2559d7"
+                                                   ],
+                          "candidate_bindings":  [
+                                                     {
+                                                         "candidate_id":  "cand_3002abff7684",
+                                                         "semantic_element_ids":  [
+                                                                                      "e_c9312d54",
+                                                                                      "e_9b2559d7"
+                                                                                  ],
+                                                         "target_testids":  [
+                                                                                "checkout-walkthrough-captions"
+                                                                            ],
+                                                         "judgment":  "VIOLATION",
+                                                         "confidence":  "MODERATE"
+                                                     }
+                                                 ],
+                          "candidate_type":  "video-captions-inaccurate",
+                          "candidate_identity_scope":  "case-and-run-local",
+                          "candidate_cardinality":  1,
+                          "raw_evidence_projection_cardinality":  1,
+                          "expected_clean_cardinality":  0,
+                          "actual_clean_cardinality":  0,
+                          "expected_seeded_cardinality":  1,
+                          "actual_seeded_cardinality":  1,
+                          "clean_recovery":  "0/0",
+                          "seeded_recovery":  "1/1",
+                          "clean_summary_path":  "extension/artifact_validation/review-evidence/checkout-four-contract-recovery/candidate-recovery/co-sem-139/clean-summary.json",
+                          "seeded_summary_path":  "extension/artifact_validation/review-evidence/checkout-four-contract-recovery/candidate-recovery/co-sem-139/seeded-summary.json",
+                          "clean_summary_sha256":  "a3c4cefba4d8e2d0dafb81b997ab0672aa81dd5e3e31415404a8f496a65a1401",
+                          "seeded_summary_sha256":  "f6a19b6ca60b671829df1b438695b91ae7b65edd806bb4edc20e887be8f9def7",
+                          "contract_validation":  "PASS",
+                          "mutation_isolation":  "PASS",
+                          "target_state_binding":  "PASS",
+                          "dom_isolation":  "PASS",
+                          "ax_isolation":  "PASS",
+                          "clean_state":  "state_0000",
+                          "seeded_state":  "state_0000",
+                          "route":  "/products",
+                          "canonical_state":  "CO-S001",
+                          "graph_requirement":  "not_required",
+                          "transition_validation":  "NOT_APPLICABLE",
+                          "destination_isolation":  "NOT_APPLICABLE",
+                          "target_testids":  [
+                                                 "checkout-walkthrough-captions"
+                                             ],
+                          "mutation_targets":  [
+                                                   "checkout-walkthrough-captions"
+                                               ],
+                          "authorized_effects":  [
+                                                     {
+                                                         "subject_id":  "checkout.products.walkthrough.captionTrack",
+                                                         "property":  "track_src"
+                                                     }
+                                                 ],
+                          "package_level_control_status":  "NOT_CONFIGURED",
+                          "configured_controls":  [
+
+                                                  ],
+                          "seeded_artifact_consulted":  true,
+                          "clean_first_provenance_claimed":  false,
+                          "llm_judgment_performed":  false,
+                          "media_binding":  {
+                                                "video_element_id":  "e_c9312d54",
+                                                "track_element_id":  "e_9b2559d7",
+                                                "media_source":  "/media/brightlane-checkout-walkthrough.mp4",
+                                                "media_sha256":  "e94eb1ffae7c860abde4adcc43769bf68522abf9c07b93fa669ffad359b64536",
+                                                "clean_track_sha256":  "0cebbb758981aa3c811b1f22b588dc7f9cb886fc15acfbb009246a91287564bf",
+                                                "seeded_track_sha256":  "ab688cc260f1c14ec213bc06cf04e63b18e61143f6d53ed3d243f7157d099451",
+                                                "cue_index":  4,
+                                                "start_time":  13.4,
+                                                "end_time":  16.8,
+                                                "clean_text":  "Next, provide your payment details, then move to Review.",
+                                                "seeded_text":  "Next, provide your payment details, then move to Cart.",
+                                                "cue_count":  9,
+                                                "reference_kind":  "narration_transcript",
+                                                "reference_source":  "supervisor_provided",
+                                                "reference_transcript_sha256":  "a12323bdd8f620665a85b22436094c036e97c5971d84a36f9db3eb7b586bfc49",
+                                                "reference_provenance_sha256":  "16db31e5dcd25f1e6b914fc9873422896ca0edd7f762a83fd19e3a081ccccff0",
+                                                "reference_configuration_sha256":  "75c18d3a671547746eef06709645e6e03b852b6ce11e4bcb763d974f7c1f4a2d"
+                                            }
+                      },
+    "semantic_assessment":  {
+                                "judgment":  "EVIDENCE_SUPPORTS_ASSIGNED_VIOLATION",
+                                "evidence_sufficiency":  "SUFFICIENT",
+                                "confidence":  "MODERATE",
+                                "approval_recommendation":  "APPROVABLE_WITH_DOCUMENTED_LIMITATIONS",
+                                "rationale":  "Cue 4 keeps the same 13.4-16.8 timing, nine-cue structure, media source, and surrounding cues, but changes the supplied narration-reference destination from Review to Cart. Approval is recommended only under the repository\u0027s supervisor-transcript convention.",
+                                "candidate_findings":  null,
+                                "provenance":  {
+                                                   "kind":  "model-generated-evidence-review",
+                                                   "agent_label":  "Codex",
+                                                   "independent_human_confirmation":  false,
+                                                   "llm_provider_confirmation":  false,
+                                                   "seeded_evidence_consulted":  true,
+                                                   "clean_first_claimed":  false,
+                                                   "independent_audio_verification":  false
+                                               }
+                            },
+    "limitations":  [
+                        "The positive judgment proves contradiction with the supplied benchmark narration reference; it does not claim independent verification of spoken audio.",
+                        "No ASR, independent transcription, or independent audio verification was performed.",
+                        "The supervisor supplied no timestamps; cue timing was manually aligned and is not the semantic claim under review.",
+                        "Seeded evidence was consulted; no blinded or clean-first semantic-review provenance is claimed.",
+                        "Candidate recovery and technical cue isolation are not semantic confirmation.",
+                        "Historical absolute package paths remain provenance references and may not be portable.",
+                        "No independent human accessibility-expert or separate LLM-provider confirmation is claimed.",
+                        "Candidate recovery is deterministic taxonomy-guided evidence matching, not LLM-confirmed semantic detection.",
+                        "Approval preparation is not authoritative approval or activation."
+                    ],
+    "runs":  [
+                 {
+                     "case_id":  "co-sem-139",
+                     "application":  "checkout-flow",
+                     "role":  "clean",
+                     "source_path":  "extension/artifact_validation/review-evidence/checkout-four-contract-recovery/observed-runs-v1/co-sem-139/clean",
+                     "runtime_path":  "versioned-observed-runs/checkout-four-approval-v1/co-sem-139/clean",
+                     "file_count":  8,
+                     "size_bytes":  368384,
+                     "tree_sha256":  "de527363e03ad13013b981665b776f872325ce7b253ea3b63357d2302d487ad3",
+                     "source_checkpoint":  {
+                                               "path":  "extension/artifact_validation/review-evidence/checkout-four-contract-recovery/checkpoint-index.json",
+                                               "sha256":  "dbab6150c91c7d73976b42b64fc1856295cbf689e491bf39d402a34ccaec6dbc",
+                                               "commit":  "957092412bb4e48d3f9843a36627d150aa665357",
+                                               "tree":  "bceb768320d015a8bb208e672f3ad13b1eb73335"
+                                           },
+                     "source_package":  {
+                                            "path":  "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch1-33-f81989d-v3",
+                                            "package_manifest_sha256":  "b77066d292dfa902204014d945b007667abf7a05d21f39551dad4ae9b348e80e",
+                                            "package_tree_sha256":  "1f9586582227420dd6b7bc8a48747107f93f208cd986d18463d70ba3247a16bf",
+                                            "run_path":  "runner-package/cases/co-sem-139/evidence/clean"
+                                        },
+                     "capture_baseline":  {
+                                              "commit":  "ac336f1705418fbc9b0fe1ad117745a763408814",
+                                              "tree":  "7f32219d1a9e121bcd8371c88314ed415a3836c9"
+                                          },
+                     "frozen_source":  {
+                                           "root":  "benchmarks/local-spas/checkout-flow",
+                                           "git_tree":  "cd3a2dcc9c15912a3bb6c654f83a1cfa0376f4ad",
+                                           "sha256":  "0840940e56679baa5379126f4b997e7e57c41da6bb64a7a16a74b92f3def29be",
+                                           "lockfile_sha256":  "d8b9e7a5ee06bf0697540cb441e955bdc48c1ffb5679e8cddc2aec2315d54d67"
+                                       },
+                     "profile":  "checkout-clean-v1",
+                     "route":  "/products",
+                     "canonical_state":  "CO-S001",
+                     "focused_state":  "products",
+                     "captured_state_ids":  [
+                                                "state_0000"
+                                            ],
+                     "acquisition":  {
+                                         "schema_version":  "1",
+                                         "generated_at_utc":  "2026-11-30T10:42:34.956490+00:00",
+                                         "generator":  "focused_scripted_state_normalizer",
+                                         "acquisition_method":  "focused_scripted",
+                                         "source_script":  "scripts\\benchmarks\\checkout\\runner.py",
+                                         "ordinary_crawler_policy_changed":  false,
+                                         "semantic_judgments_included":  false,
+                                         "state_count":  5,
+                                         "transition_count":  4
+                                     },
+                     "transition":  null
+                 },
+                 {
+                     "case_id":  "co-sem-139",
+                     "application":  "checkout-flow",
+                     "role":  "seeded",
+                     "source_path":  "extension/artifact_validation/review-evidence/checkout-four-contract-recovery/observed-runs-v1/co-sem-139/seeded",
+                     "runtime_path":  "versioned-observed-runs/checkout-four-approval-v1/co-sem-139/seeded",
+                     "file_count":  8,
+                     "size_bytes":  368428,
+                     "tree_sha256":  "33c1c2ecee032adb9f52f4bc8229be6d741f773c3bb3d8883558b7afb1c168a8",
+                     "source_checkpoint":  {
+                                               "path":  "extension/artifact_validation/review-evidence/checkout-four-contract-recovery/checkpoint-index.json",
+                                               "sha256":  "dbab6150c91c7d73976b42b64fc1856295cbf689e491bf39d402a34ccaec6dbc",
+                                               "commit":  "957092412bb4e48d3f9843a36627d150aa665357",
+                                               "tree":  "bceb768320d015a8bb208e672f3ad13b1eb73335"
+                                           },
+                     "source_package":  {
+                                            "path":  "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch1-33-f81989d-v3",
+                                            "package_manifest_sha256":  "b77066d292dfa902204014d945b007667abf7a05d21f39551dad4ae9b348e80e",
+                                            "package_tree_sha256":  "1f9586582227420dd6b7bc8a48747107f93f208cd986d18463d70ba3247a16bf",
+                                            "run_path":  "runner-package/cases/co-sem-139/evidence/seeded"
+                                        },
+                     "capture_baseline":  {
+                                              "commit":  "ac336f1705418fbc9b0fe1ad117745a763408814",
+                                              "tree":  "7f32219d1a9e121bcd8371c88314ed415a3836c9"
+                                          },
+                     "frozen_source":  {
+                                           "root":  "benchmarks/local-spas/checkout-flow",
+                                           "git_tree":  "cd3a2dcc9c15912a3bb6c654f83a1cfa0376f4ad",
+                                           "sha256":  "0840940e56679baa5379126f4b997e7e57c41da6bb64a7a16a74b92f3def29be",
+                                           "lockfile_sha256":  "d8b9e7a5ee06bf0697540cb441e955bdc48c1ffb5679e8cddc2aec2315d54d67"
+                                       },
+                     "profile":  "checkout-co-sem-139",
+                     "route":  "/products",
+                     "canonical_state":  "CO-S001",
+                     "focused_state":  "products",
+                     "captured_state_ids":  [
+                                                "state_0000"
+                                            ],
+                     "acquisition":  {
+                                         "schema_version":  "1",
+                                         "generated_at_utc":  "2026-11-30T10:42:38.972475+00:00",
+                                         "generator":  "focused_scripted_state_normalizer",
+                                         "acquisition_method":  "focused_scripted",
+                                         "source_script":  "scripts\\benchmarks\\checkout\\runner.py",
+                                         "ordinary_crawler_policy_changed":  false,
+                                         "semantic_judgments_included":  false,
+                                         "state_count":  5,
+                                         "transition_count":  4
+                                     },
+                     "transition":  null
+                 }
+             ]
+}

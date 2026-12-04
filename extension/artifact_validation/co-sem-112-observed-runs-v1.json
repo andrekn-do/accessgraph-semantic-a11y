@@ -1,0 +1,284 @@
+{
+    "schema_version":  "versioned-observed-evidence-map-v2",
+    "version_label":  "co-sem-112-four-case-approval-v1",
+    "status":  "inactive",
+    "description":  "Inactive digest-pinned co-sem-112 evidence for a future formal decision.",
+    "accepted_current_policy_membership":  253,
+    "reviewed_sources":  {
+                             "technical_checkpoint":  {
+                                                          "path":  "extension/artifact_validation/review-evidence/checkout-four-contract-recovery/checkpoint-index.json",
+                                                          "sha256":  "dbab6150c91c7d73976b42b64fc1856295cbf689e491bf39d402a34ccaec6dbc",
+                                                          "commit":  "957092412bb4e48d3f9843a36627d150aa665357",
+                                                          "tree":  "bceb768320d015a8bb208e672f3ad13b1eb73335"
+                                                      },
+                             "semantic_assessment":  {
+                                                         "path":  "extension/artifact_validation/review-evidence/checkout-four-semantic-assessment/assessments/co-sem-112.json",
+                                                         "sha256":  "8cc4672c127708d69d1633238b189585378f53c219fa8fbd834113e9630abf82",
+                                                         "commit":  "10f60546d275f518b4af6bf006642c1b5909780e",
+                                                         "tree":  "25adc151209e02c4c698b5b4bc806c5eb62fc7b3"
+                                                     },
+                             "source_package":  {
+                                                    "path":  "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch1-33-f81989d-v3",
+                                                    "package_manifest_sha256":  "b77066d292dfa902204014d945b007667abf7a05d21f39551dad4ae9b348e80e",
+                                                    "package_tree_sha256":  "1f9586582227420dd6b7bc8a48747107f93f208cd986d18463d70ba3247a16bf",
+                                                    "batch_spec_path":  "extension/artifact_validation/batch-specs/checkout-33-initial-ordinary-preparation-v1.json",
+                                                    "batch_spec_sha256":  "85004ca261e743a805a87f6d0b01895cb07b0e1974817be12292b1a317620376"
+                                                },
+                             "contract":  {
+                                              "pending_path":  "extension/artifact_validation/contracts/checkout-four-contract-recovery-review-pending/co-sem-112.json",
+                                              "reviewed_path":  "extension/artifact_validation/contracts/checkout-co-sem-112-reviewed/co-sem-112.json",
+                                              "sha256":  "c521b5a916d2438f410078f0b2261df457bd8eba023dc4a4a7f362191a14efba"
+                                          }
+                         },
+    "case_evidence":  {
+                          "retained_candidate_id":  null,
+                          "retained_candidate_ids":  [
+                                                         "cand_ea1fa35aaed7",
+                                                         "cand_800c32d2bb81"
+                                                     ],
+                          "semantic_element_ids":  [
+                                                       "e_4ef8e9ad",
+                                                       "e_1b93087a"
+                                                   ],
+                          "candidate_bindings":  [
+                                                     {
+                                                         "candidate_id":  "cand_ea1fa35aaed7",
+                                                         "semantic_element_ids":  [
+                                                                                      "e_4ef8e9ad"
+                                                                                  ],
+                                                         "target_testids":  [
+                                                                                "product-category-tab-desk-accessories"
+                                                                            ],
+                                                         "controlled_panel":  "desk-accessories-panel",
+                                                         "judgment":  "VIOLATION",
+                                                         "confidence":  "HIGH"
+                                                     },
+                                                     {
+                                                         "candidate_id":  "cand_800c32d2bb81",
+                                                         "semantic_element_ids":  [
+                                                                                      "e_1b93087a"
+                                                                                  ],
+                                                         "target_testids":  [
+                                                                                "product-category-tab-office-supplies"
+                                                                            ],
+                                                         "controlled_panel":  "office-supplies-panel",
+                                                         "judgment":  "VIOLATION",
+                                                         "confidence":  "HIGH"
+                                                     }
+                                                 ],
+                          "candidate_type":  "widget-label-purpose-mismatch",
+                          "candidate_identity_scope":  "case-and-run-local",
+                          "candidate_cardinality":  2,
+                          "raw_evidence_projection_cardinality":  2,
+                          "expected_clean_cardinality":  0,
+                          "actual_clean_cardinality":  0,
+                          "expected_seeded_cardinality":  2,
+                          "actual_seeded_cardinality":  2,
+                          "clean_recovery":  "0/0",
+                          "seeded_recovery":  "2/2",
+                          "clean_summary_path":  "extension/artifact_validation/review-evidence/checkout-four-contract-recovery/candidate-recovery/co-sem-112/clean-summary.json",
+                          "seeded_summary_path":  "extension/artifact_validation/review-evidence/checkout-four-contract-recovery/candidate-recovery/co-sem-112/seeded-summary.json",
+                          "clean_summary_sha256":  "a131b5e66ecbecf60e229ef86ed2c6ef29910559a3f1bbb853abb4cfe0faa390",
+                          "seeded_summary_sha256":  "9ef08b3ee310d541ac4f3a88d3414cfadc7a861b73c7bcce4dce36ea3c194384",
+                          "contract_validation":  "PASS",
+                          "mutation_isolation":  "PASS",
+                          "target_state_binding":  "PASS",
+                          "dom_isolation":  "PASS",
+                          "ax_isolation":  "PASS",
+                          "clean_state":  "state_0000",
+                          "seeded_state":  "state_0000",
+                          "route":  "/products",
+                          "canonical_state":  "CO-S001",
+                          "graph_requirement":  "not_required",
+                          "transition_validation":  "NOT_APPLICABLE",
+                          "destination_isolation":  "NOT_APPLICABLE",
+                          "target_testids":  [
+                                                 "product-category-tab-desk-accessories",
+                                                 "product-category-tab-office-supplies"
+                                             ],
+                          "mutation_targets":  [
+                                                   "product-category-tab-desk-accessories",
+                                                   "product-category-tab-office-supplies"
+                                               ],
+                          "authorized_effects":  [
+                                                     {
+                                                         "subject_id":  "checkout.products.categoryTabs.deskAccessories",
+                                                         "property":  "visible_text"
+                                                     },
+                                                     {
+                                                         "subject_id":  "checkout.products.categoryTabs.officeSupplies",
+                                                         "property":  "visible_text"
+                                                     }
+                                                 ],
+                          "package_level_control_status":  "NOT_CONFIGURED",
+                          "configured_controls":  [
+
+                                                  ],
+                          "seeded_artifact_consulted":  true,
+                          "clean_first_provenance_claimed":  false,
+                          "llm_judgment_performed":  false,
+                          "coordinated_requirements":  {
+                                                           "required_mutation_targets":  [
+                                                                                             "product-category-tab-desk-accessories",
+                                                                                             "product-category-tab-office-supplies"
+                                                                                         ],
+                                                           "required_effects":  [
+                                                                                    {
+                                                                                        "subject_id":  "checkout.products.categoryTabs.deskAccessories",
+                                                                                        "property":  "visible_text"
+                                                                                    },
+                                                                                    {
+                                                                                        "subject_id":  "checkout.products.categoryTabs.officeSupplies",
+                                                                                        "property":  "visible_text"
+                                                                                    }
+                                                                                ],
+                                                           "all_required":  true
+                                                       }
+                      },
+    "semantic_assessment":  {
+                                "judgment":  "EVIDENCE_SUPPORTS_ASSIGNED_VIOLATION",
+                                "evidence_sufficiency":  "SUFFICIENT",
+                                "confidence":  "HIGH",
+                                "approval_recommendation":  "APPROVABLE_WITH_DOCUMENTED_LIMITATIONS",
+                                "rationale":  "The Desk accessories and Office supplies tabs retain their original aria-controls relationships, selection states, and distinct panels, while each accessible label names the opposite panel. The violation is the label meaning relative to its controlled panel, not a broken tab relationship.",
+                                "candidate_findings":  [
+                                                           {
+                                                               "candidate_id":  "cand_ea1fa35aaed7",
+                                                               "semantic_element_id":  "e_4ef8e9ad",
+                                                               "target_testid":  "product-category-tab-desk-accessories",
+                                                               "judgment":  "VIOLATION",
+                                                               "confidence":  "HIGH",
+                                                               "reason":  "The Office supplies label controls the unchanged desk-accessories panel containing lighting and cable tools, so it misidentifies the tab\u0027s purpose."
+                                                           },
+                                                           {
+                                                               "candidate_id":  "cand_800c32d2bb81",
+                                                               "semantic_element_id":  "e_1b93087a",
+                                                               "target_testid":  "product-category-tab-office-supplies",
+                                                               "judgment":  "VIOLATION",
+                                                               "confidence":  "HIGH",
+                                                               "reason":  "The Desk accessories label controls the unchanged office-supplies panel containing note and planning supplies, so it misidentifies the tab\u0027s purpose."
+                                                           }
+                                                       ],
+                                "provenance":  {
+                                                   "kind":  "model-generated-evidence-review",
+                                                   "agent_label":  "Codex",
+                                                   "independent_human_confirmation":  false,
+                                                   "llm_provider_confirmation":  false,
+                                                   "seeded_evidence_consulted":  true,
+                                                   "clean_first_claimed":  false
+                                               }
+                            },
+    "limitations":  [
+                        "Seeded evidence was consulted; no blinded or clean-first semantic-review provenance is claimed.",
+                        "Candidate recovery and preserved aria-controls relationships are not semantic confirmation.",
+                        "The category judgment relies on the application\u0027s retained labels, panel descriptions, and products rather than an external product taxonomy.",
+                        "Historical absolute package paths remain provenance references and may not be portable.",
+                        "No independent human accessibility-expert or separate LLM-provider confirmation is claimed.",
+                        "Candidate recovery is deterministic taxonomy-guided evidence matching, not LLM-confirmed semantic detection.",
+                        "Approval preparation is not authoritative approval or activation."
+                    ],
+    "runs":  [
+                 {
+                     "case_id":  "co-sem-112",
+                     "application":  "checkout-flow",
+                     "role":  "clean",
+                     "source_path":  "extension/artifact_validation/review-evidence/checkout-four-contract-recovery/observed-runs-v1/co-sem-112/clean",
+                     "runtime_path":  "versioned-observed-runs/checkout-four-approval-v1/co-sem-112/clean",
+                     "file_count":  8,
+                     "size_bytes":  368294,
+                     "tree_sha256":  "68d1dc242fd7ac83b20d6b352515b93a2fda6c53974f3e20b46857afe8555a20",
+                     "source_checkpoint":  {
+                                               "path":  "extension/artifact_validation/review-evidence/checkout-four-contract-recovery/checkpoint-index.json",
+                                               "sha256":  "dbab6150c91c7d73976b42b64fc1856295cbf689e491bf39d402a34ccaec6dbc",
+                                               "commit":  "957092412bb4e48d3f9843a36627d150aa665357",
+                                               "tree":  "bceb768320d015a8bb208e672f3ad13b1eb73335"
+                                           },
+                     "source_package":  {
+                                            "path":  "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch1-33-f81989d-v3",
+                                            "package_manifest_sha256":  "b77066d292dfa902204014d945b007667abf7a05d21f39551dad4ae9b348e80e",
+                                            "package_tree_sha256":  "1f9586582227420dd6b7bc8a48747107f93f208cd986d18463d70ba3247a16bf",
+                                            "run_path":  "runner-package/cases/co-sem-112/evidence/clean"
+                                        },
+                     "capture_baseline":  {
+                                              "commit":  "ac336f1705418fbc9b0fe1ad117745a763408814",
+                                              "tree":  "7f32219d1a9e121bcd8371c88314ed415a3836c9"
+                                          },
+                     "frozen_source":  {
+                                           "root":  "benchmarks/local-spas/checkout-flow",
+                                           "git_tree":  "cd3a2dcc9c15912a3bb6c654f83a1cfa0376f4ad",
+                                           "sha256":  "0840940e56679baa5379126f4b997e7e57c41da6bb64a7a16a74b92f3def29be",
+                                           "lockfile_sha256":  "d8b9e7a5ee06bf0697540cb441e955bdc48c1ffb5679e8cddc2aec2315d54d67"
+                                       },
+                     "profile":  "checkout-clean-v1",
+                     "route":  "/products",
+                     "canonical_state":  "CO-S001",
+                     "focused_state":  "products",
+                     "captured_state_ids":  [
+                                                "state_0000"
+                                            ],
+                     "acquisition":  {
+                                         "schema_version":  "1",
+                                         "generated_at_utc":  "2026-11-30T10:42:01.919917+00:00",
+                                         "generator":  "focused_scripted_state_normalizer",
+                                         "acquisition_method":  "focused_scripted",
+                                         "source_script":  "scripts\\benchmarks\\checkout\\runner.py",
+                                         "ordinary_crawler_policy_changed":  false,
+                                         "semantic_judgments_included":  false,
+                                         "state_count":  5,
+                                         "transition_count":  4
+                                     },
+                     "transition":  null
+                 },
+                 {
+                     "case_id":  "co-sem-112",
+                     "application":  "checkout-flow",
+                     "role":  "seeded",
+                     "source_path":  "extension/artifact_validation/review-evidence/checkout-four-contract-recovery/observed-runs-v1/co-sem-112/seeded",
+                     "runtime_path":  "versioned-observed-runs/checkout-four-approval-v1/co-sem-112/seeded",
+                     "file_count":  8,
+                     "size_bytes":  368398,
+                     "tree_sha256":  "a253e7f4fa7f36ae9ccd3de73f40d5e9213807f9ecbb4ec0ebc5b5308d5218e5",
+                     "source_checkpoint":  {
+                                               "path":  "extension/artifact_validation/review-evidence/checkout-four-contract-recovery/checkpoint-index.json",
+                                               "sha256":  "dbab6150c91c7d73976b42b64fc1856295cbf689e491bf39d402a34ccaec6dbc",
+                                               "commit":  "957092412bb4e48d3f9843a36627d150aa665357",
+                                               "tree":  "bceb768320d015a8bb208e672f3ad13b1eb73335"
+                                           },
+                     "source_package":  {
+                                            "path":  "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch1-33-f81989d-v3",
+                                            "package_manifest_sha256":  "b77066d292dfa902204014d945b007667abf7a05d21f39551dad4ae9b348e80e",
+                                            "package_tree_sha256":  "1f9586582227420dd6b7bc8a48747107f93f208cd986d18463d70ba3247a16bf",
+                                            "run_path":  "runner-package/cases/co-sem-112/evidence/seeded"
+                                        },
+                     "capture_baseline":  {
+                                              "commit":  "ac336f1705418fbc9b0fe1ad117745a763408814",
+                                              "tree":  "7f32219d1a9e121bcd8371c88314ed415a3836c9"
+                                          },
+                     "frozen_source":  {
+                                           "root":  "benchmarks/local-spas/checkout-flow",
+                                           "git_tree":  "cd3a2dcc9c15912a3bb6c654f83a1cfa0376f4ad",
+                                           "sha256":  "0840940e56679baa5379126f4b997e7e57c41da6bb64a7a16a74b92f3def29be",
+                                           "lockfile_sha256":  "d8b9e7a5ee06bf0697540cb441e955bdc48c1ffb5679e8cddc2aec2315d54d67"
+                                       },
+                     "profile":  "checkout-co-sem-112",
+                     "route":  "/products",
+                     "canonical_state":  "CO-S001",
+                     "focused_state":  "products",
+                     "captured_state_ids":  [
+                                                "state_0000"
+                                            ],
+                     "acquisition":  {
+                                         "schema_version":  "1",
+                                         "generated_at_utc":  "2026-11-30T10:42:05.889622+00:00",
+                                         "generator":  "focused_scripted_state_normalizer",
+                                         "acquisition_method":  "focused_scripted",
+                                         "source_script":  "scripts\\benchmarks\\checkout\\runner.py",
+                                         "ordinary_crawler_policy_changed":  false,
+                                         "semantic_judgments_included":  false,
+                                         "state_count":  5,
+                                         "transition_count":  4
+                                     },
+                     "transition":  null
+                 }
+             ]
+}

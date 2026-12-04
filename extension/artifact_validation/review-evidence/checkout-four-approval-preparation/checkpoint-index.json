@@ -1,0 +1,559 @@
+{
+    "schema_version":  "checkout-four-approval-preparation-checkpoint-v1",
+    "status":  "pending-independent-approval-preparation-review",
+    "case_count":  4,
+    "case_ids":  [
+                     "co-sem-097",
+                     "co-sem-112",
+                     "co-sem-129",
+                     "co-sem-139"
+                 ],
+    "repository":  {
+                       "branch":  "feature/checkout-four-contract-recovery",
+                       "starting_commit":  "10f60546d275f518b4af6bf006642c1b5909780e",
+                       "starting_tree":  "25adc151209e02c4c698b5b4bc806c5eb62fc7b3",
+                       "local_main":  "ac336f1705418fbc9b0fe1ad117745a763408814"
+                   },
+    "technical_checkpoint":  {
+                                 "path":  "extension/artifact_validation/review-evidence/checkout-four-contract-recovery/checkpoint-index.json",
+                                 "sha256":  "dbab6150c91c7d73976b42b64fc1856295cbf689e491bf39d402a34ccaec6dbc",
+                                 "commit":  "957092412bb4e48d3f9843a36627d150aa665357",
+                                 "tree":  "bceb768320d015a8bb208e672f3ad13b1eb73335"
+                             },
+    "semantic_checkpoint":  {
+                                "path":  "extension/artifact_validation/review-evidence/checkout-four-semantic-assessment/checkpoint-index.json",
+                                "sha256":  "a894874c391859af96a2fe6949b9eb75ffd783353f4c4d922fd6e89f7cb912d0",
+                                "commit":  "10f60546d275f518b4af6bf006642c1b5909780e",
+                                "tree":  "25adc151209e02c4c698b5b4bc806c5eb62fc7b3"
+                            },
+    "target_review_schema":  "artifact-contract-review-v1",
+    "proposal_schema":  "artifact-contract-review-proposal-v1",
+    "approval_counts":  {
+                            "authoritative_pass":  0,
+                            "pending_formal_decision":  4
+                        },
+    "predecessor_approval_inventory":  {
+                                           "committed_checkout_approval_count":  103,
+                                           "inventory_sha256":  "6825d8532eceee8f207cb8dd3be25fa59f3f6a4fe3d46970e71b0c18eb01ac9f",
+                                           "approved_inactive_checkout_count":  29,
+                                           "unchanged":  true
+                                       },
+    "prospective_inventory_if_all_pass":  {
+                                              "checkout_authoritative_approvals":  107,
+                                              "approved_inactive_checkout_cases":  33,
+                                              "active_cases":  253
+                                          },
+    "policy_snapshot":  {
+                            "active_cases":  253,
+                            "selected_manifests":  141,
+                            "configured_references":  54,
+                            "checkout_authoritative_approvals":  103,
+                            "approved_inactive_checkout_cases":  29,
+                            "graph_requirements":  35,
+                            "pass":  251,
+                            "fail":  0,
+                            "insufficient_evidence":  2,
+                            "prepared_cases_active":  0
+                        },
+    "excluded_cases":  {
+                           "co-sem-092":  {
+                                              "technical_status":  "PASS",
+                                              "semantic_judgment":  "INSUFFICIENT_EVIDENCE",
+                                              "confidence":  "LOW",
+                                              "approval_recommendation":  "NEEDS_ADDITIONAL_EVIDENCE",
+                                              "authoritative_approval_created":  false,
+                                              "active":  false
+                                          }
+                       },
+    "cases":  {
+                  "co-sem-097":  {
+                                     "taxonomy":  "image-alt-not-descriptive",
+                                     "contract":  {
+                                                      "pending_path":  "extension/artifact_validation/contracts/checkout-four-contract-recovery-review-pending/co-sem-097.json",
+                                                      "reviewed_path":  "extension/artifact_validation/contracts/checkout-co-sem-097-reviewed/co-sem-097.json",
+                                                      "sha256":  "bd1c2f4c15b844f89b2eb5d057975a66fdabbc8dc9958d285589532c390a48a5"
+                                                  },
+                                     "semantic_assessment":  {
+                                                                 "path":  "extension/artifact_validation/review-evidence/checkout-four-semantic-assessment/assessments/co-sem-097.json",
+                                                                 "sha256":  "f7489fd88ced8981d02453c05917e642de001b502ffc1da2c396b8b2a5612bd1",
+                                                                 "semantic_judgment":  "EVIDENCE_SUPPORTS_ASSIGNED_VIOLATION",
+                                                                 "evidence_sufficiency":  "SUFFICIENT",
+                                                                 "confidence":  "HIGH",
+                                                                 "approval_recommendation":  "APPROVABLE_WITH_DOCUMENTED_LIMITATIONS"
+                                                             },
+                                     "candidate_ids":  [
+                                                           "cand_5bd5c9b01562",
+                                                           "cand_556f99f43c9a"
+                                                       ],
+                                     "semantic_element_ids":  [
+                                                                  "e_84ca65c6",
+                                                                  "e_bc961bb3"
+                                                              ],
+                                     "target_testids":  [
+                                                            "product-image-prod-desk-lamp",
+                                                            "product-image-prod-notebook-set"
+                                                        ],
+                                     "candidate_bindings":  [
+                                                                {
+                                                                    "candidate_id":  "cand_5bd5c9b01562",
+                                                                    "semantic_element_ids":  [
+                                                                                                 "e_84ca65c6"
+                                                                                             ],
+                                                                    "target_testids":  [
+                                                                                           "product-image-prod-desk-lamp"
+                                                                                       ],
+                                                                    "judgment":  "VIOLATION",
+                                                                    "confidence":  "HIGH"
+                                                                },
+                                                                {
+                                                                    "candidate_id":  "cand_556f99f43c9a",
+                                                                    "semantic_element_ids":  [
+                                                                                                 "e_bc961bb3"
+                                                                                             ],
+                                                                    "target_testids":  [
+                                                                                           "product-image-prod-notebook-set"
+                                                                                       ],
+                                                                    "judgment":  "VIOLATION",
+                                                                    "confidence":  "HIGH"
+                                                                }
+                                                            ],
+                                     "candidate_cardinality":  2,
+                                     "clean_recovery":  "0/0",
+                                     "seeded_recovery":  "2/2",
+                                     "clean_summary":  {
+                                                           "path":  "extension/artifact_validation/review-evidence/checkout-four-contract-recovery/candidate-recovery/co-sem-097/clean-summary.json",
+                                                           "sha256":  "2484897e59285e5db14a6bb382b789636e4303ce8266a888f97d03edbd2fc9bd"
+                                                       },
+                                     "seeded_summary":  {
+                                                            "path":  "extension/artifact_validation/review-evidence/checkout-four-contract-recovery/candidate-recovery/co-sem-097/seeded-summary.json",
+                                                            "sha256":  "bc3ee9e25c021908f436a27f1cf387c5982c986e6ebd0ad46e236488330f2f85"
+                                                        },
+                                     "retained_runs":  {
+                                                           "clean":  {
+                                                                         "path":  "observed-runs-v1/co-sem-097/clean",
+                                                                         "file_count":  8,
+                                                                         "size_bytes":  368243,
+                                                                         "tree_sha256":  "cc5552330c78417fecb2e45058a7493abdff0442ee336db3328e41552ec1d08d"
+                                                                     },
+                                                           "seeded":  {
+                                                                          "path":  "observed-runs-v1/co-sem-097/seeded",
+                                                                          "file_count":  8,
+                                                                          "size_bytes":  368491,
+                                                                          "tree_sha256":  "4c2863428095b07918e23df2052a130936276b1f71e5b16cb7e503c734ca7da3"
+                                                                      }
+                                                       },
+                                     "proposal":  {
+                                                      "path":  "extension/artifact_validation/review-evidence/co-sem-097/review-inputs/co-sem-097-formal-review-proposal.json",
+                                                      "sha256":  "5f3da334e6181878a471c6c7f6fd716bd50ea0d41185e216acf1355187ff7431"
+                                                  },
+                                     "cohort":  {
+                                                    "path":  "extension/artifact_validation/cohorts/checkout-co-sem-097-reviewed-proposal.json",
+                                                    "sha256":  "4a67c368ff8de244000336f3cef2b5df6ffba18d936ba95d745a600f4f04c82b"
+                                                },
+                                     "manifest":  {
+                                                      "path":  "extension/artifact_validation/checkout-co-sem-097-reviewed-proposal-manifest.json",
+                                                      "sha256":  "3f6e11d1475df92f43440f3dbd39b9fb84a0dade87f9694cf944992bf2268d3e"
+                                                  },
+                                     "mapping":  {
+                                                     "path":  "extension/artifact_validation/co-sem-097-observed-runs-v1.json",
+                                                     "sha256":  "df9311258802ef6eef310b8e0fe0c8e3950d55a51ee59a2aa382352e6f47cca0"
+                                                 },
+                                     "rationale":  "The desk-lamp image and notebook-set image retain distinct sources and product-card context, but each seeded alternative affirmatively describes the opposite product. Nearby correct headings do not make a contradictory image description accurate.",
+                                     "candidate_findings":  [
+                                                                {
+                                                                    "candidate_id":  "cand_5bd5c9b01562",
+                                                                    "semantic_element_id":  "e_84ca65c6",
+                                                                    "target_testid":  "product-image-prod-desk-lamp",
+                                                                    "judgment":  "VIOLATION",
+                                                                    "confidence":  "HIGH",
+                                                                    "reason":  "The image depicts a desk lamp while its seeded alternative describes three notebooks, so the accessible name identifies a different product."
+                                                                },
+                                                                {
+                                                                    "candidate_id":  "cand_556f99f43c9a",
+                                                                    "semantic_element_id":  "e_bc961bb3",
+                                                                    "target_testid":  "product-image-prod-notebook-set",
+                                                                    "judgment":  "VIOLATION",
+                                                                    "confidence":  "HIGH",
+                                                                    "reason":  "The image depicts three notebooks while its seeded alternative describes a desk lamp, so the accessible name identifies a different product."
+                                                                }
+                                                            ],
+                                     "strongest_alternative_interpretation":  "The adjacent visible product heading could make each image redundant, so an incorrect non-empty alternative might be treated as harmless contextual duplication.",
+                                     "alternative_resolution":  {
+                                                                    "ruled_out":  true,
+                                                                    "reason":  "The alternatives are not empty or merely repetitive; each affirmatively identifies the wrong object. Nearby correct headings do not make that contradictory accessible information reasonable."
+                                                                },
+                                     "limitations":  [
+                                                         "Seeded evidence was consulted; no blinded or clean-first semantic-review provenance is claimed.",
+                                                         "Candidate recovery and technical isolation are not semantic confirmation.",
+                                                         "Visual interpretation is based on the retained screenshots and product context, not independent human accessibility-expert review.",
+                                                         "Historical absolute package paths remain provenance references and may not be portable.",
+                                                         "No independent human accessibility-expert or separate LLM-provider confirmation is claimed."
+                                                     ],
+                                     "technical_validation":  "PASS",
+                                     "transition_validation":  "NOT_APPLICABLE",
+                                     "inactive":  true,
+                                     "authoritative_approval_created":  false
+                                 },
+                  "co-sem-112":  {
+                                     "taxonomy":  "widget-label-purpose-mismatch",
+                                     "contract":  {
+                                                      "pending_path":  "extension/artifact_validation/contracts/checkout-four-contract-recovery-review-pending/co-sem-112.json",
+                                                      "reviewed_path":  "extension/artifact_validation/contracts/checkout-co-sem-112-reviewed/co-sem-112.json",
+                                                      "sha256":  "c521b5a916d2438f410078f0b2261df457bd8eba023dc4a4a7f362191a14efba"
+                                                  },
+                                     "semantic_assessment":  {
+                                                                 "path":  "extension/artifact_validation/review-evidence/checkout-four-semantic-assessment/assessments/co-sem-112.json",
+                                                                 "sha256":  "8cc4672c127708d69d1633238b189585378f53c219fa8fbd834113e9630abf82",
+                                                                 "semantic_judgment":  "EVIDENCE_SUPPORTS_ASSIGNED_VIOLATION",
+                                                                 "evidence_sufficiency":  "SUFFICIENT",
+                                                                 "confidence":  "HIGH",
+                                                                 "approval_recommendation":  "APPROVABLE_WITH_DOCUMENTED_LIMITATIONS"
+                                                             },
+                                     "candidate_ids":  [
+                                                           "cand_ea1fa35aaed7",
+                                                           "cand_800c32d2bb81"
+                                                       ],
+                                     "semantic_element_ids":  [
+                                                                  "e_4ef8e9ad",
+                                                                  "e_1b93087a"
+                                                              ],
+                                     "target_testids":  [
+                                                            "product-category-tab-desk-accessories",
+                                                            "product-category-tab-office-supplies"
+                                                        ],
+                                     "candidate_bindings":  [
+                                                                {
+                                                                    "candidate_id":  "cand_ea1fa35aaed7",
+                                                                    "semantic_element_ids":  [
+                                                                                                 "e_4ef8e9ad"
+                                                                                             ],
+                                                                    "target_testids":  [
+                                                                                           "product-category-tab-desk-accessories"
+                                                                                       ],
+                                                                    "controlled_panel":  "desk-accessories-panel",
+                                                                    "judgment":  "VIOLATION",
+                                                                    "confidence":  "HIGH"
+                                                                },
+                                                                {
+                                                                    "candidate_id":  "cand_800c32d2bb81",
+                                                                    "semantic_element_ids":  [
+                                                                                                 "e_1b93087a"
+                                                                                             ],
+                                                                    "target_testids":  [
+                                                                                           "product-category-tab-office-supplies"
+                                                                                       ],
+                                                                    "controlled_panel":  "office-supplies-panel",
+                                                                    "judgment":  "VIOLATION",
+                                                                    "confidence":  "HIGH"
+                                                                }
+                                                            ],
+                                     "candidate_cardinality":  2,
+                                     "clean_recovery":  "0/0",
+                                     "seeded_recovery":  "2/2",
+                                     "clean_summary":  {
+                                                           "path":  "extension/artifact_validation/review-evidence/checkout-four-contract-recovery/candidate-recovery/co-sem-112/clean-summary.json",
+                                                           "sha256":  "a131b5e66ecbecf60e229ef86ed2c6ef29910559a3f1bbb853abb4cfe0faa390"
+                                                       },
+                                     "seeded_summary":  {
+                                                            "path":  "extension/artifact_validation/review-evidence/checkout-four-contract-recovery/candidate-recovery/co-sem-112/seeded-summary.json",
+                                                            "sha256":  "9ef08b3ee310d541ac4f3a88d3414cfadc7a861b73c7bcce4dce36ea3c194384"
+                                                        },
+                                     "retained_runs":  {
+                                                           "clean":  {
+                                                                         "path":  "observed-runs-v1/co-sem-112/clean",
+                                                                         "file_count":  8,
+                                                                         "size_bytes":  368294,
+                                                                         "tree_sha256":  "68d1dc242fd7ac83b20d6b352515b93a2fda6c53974f3e20b46857afe8555a20"
+                                                                     },
+                                                           "seeded":  {
+                                                                          "path":  "observed-runs-v1/co-sem-112/seeded",
+                                                                          "file_count":  8,
+                                                                          "size_bytes":  368398,
+                                                                          "tree_sha256":  "a253e7f4fa7f36ae9ccd3de73f40d5e9213807f9ecbb4ec0ebc5b5308d5218e5"
+                                                                      }
+                                                       },
+                                     "proposal":  {
+                                                      "path":  "extension/artifact_validation/review-evidence/co-sem-112/review-inputs/co-sem-112-formal-review-proposal.json",
+                                                      "sha256":  "0563392cc142dd9be3df802490c918683318aae39ff4f30b8639fd64e536a58a"
+                                                  },
+                                     "cohort":  {
+                                                    "path":  "extension/artifact_validation/cohorts/checkout-co-sem-112-reviewed-proposal.json",
+                                                    "sha256":  "bf3cd931d90df7863570a45cdb249876a45ef0d1633809454bf85f652d3bae0e"
+                                                },
+                                     "manifest":  {
+                                                      "path":  "extension/artifact_validation/checkout-co-sem-112-reviewed-proposal-manifest.json",
+                                                      "sha256":  "5e2d1a7162d9752a4347272ee884e5c4e5872256d6a02484964b1dd8e29405ce"
+                                                  },
+                                     "mapping":  {
+                                                     "path":  "extension/artifact_validation/co-sem-112-observed-runs-v1.json",
+                                                     "sha256":  "f780951afae84ba27be68d068ce3f5739d6acfc90546fd6c916d367a4cfa0c18"
+                                                 },
+                                     "rationale":  "The Desk accessories and Office supplies tabs retain their original aria-controls relationships, selection states, and distinct panels, while each accessible label names the opposite panel. The violation is the label meaning relative to its controlled panel, not a broken tab relationship.",
+                                     "candidate_findings":  [
+                                                                {
+                                                                    "candidate_id":  "cand_ea1fa35aaed7",
+                                                                    "semantic_element_id":  "e_4ef8e9ad",
+                                                                    "target_testid":  "product-category-tab-desk-accessories",
+                                                                    "judgment":  "VIOLATION",
+                                                                    "confidence":  "HIGH",
+                                                                    "reason":  "The Office supplies label controls the unchanged desk-accessories panel containing lighting and cable tools, so it misidentifies the tab\u0027s purpose."
+                                                                },
+                                                                {
+                                                                    "candidate_id":  "cand_800c32d2bb81",
+                                                                    "semantic_element_id":  "e_1b93087a",
+                                                                    "target_testid":  "product-category-tab-office-supplies",
+                                                                    "judgment":  "VIOLATION",
+                                                                    "confidence":  "HIGH",
+                                                                    "reason":  "The Desk accessories label controls the unchanged office-supplies panel containing note and planning supplies, so it misidentifies the tab\u0027s purpose."
+                                                                }
+                                                            ],
+                                     "strongest_alternative_interpretation":  "Desk accessories and office supplies are broad, potentially overlapping workplace categories, so either label could plausibly encompass the other panel\u0027s products.",
+                                     "alternative_resolution":  {
+                                                                    "ruled_out":  true,
+                                                                    "reason":  "The application presents two separate tabs and stable panels with explicit category descriptions and distinct product examples. The reciprocal labels contradict that local taxonomy rather than using harmless broader synonyms."
+                                                                },
+                                     "limitations":  [
+                                                         "Seeded evidence was consulted; no blinded or clean-first semantic-review provenance is claimed.",
+                                                         "Candidate recovery and preserved aria-controls relationships are not semantic confirmation.",
+                                                         "The category judgment relies on the application\u0027s retained labels, panel descriptions, and products rather than an external product taxonomy.",
+                                                         "Historical absolute package paths remain provenance references and may not be portable.",
+                                                         "No independent human accessibility-expert or separate LLM-provider confirmation is claimed."
+                                                     ],
+                                     "technical_validation":  "PASS",
+                                     "transition_validation":  "NOT_APPLICABLE",
+                                     "inactive":  true,
+                                     "authoritative_approval_created":  false
+                                 },
+                  "co-sem-129":  {
+                                     "taxonomy":  "aria-state-mismatch",
+                                     "contract":  {
+                                                      "pending_path":  "extension/artifact_validation/contracts/checkout-four-contract-recovery-review-pending/co-sem-129.json",
+                                                      "reviewed_path":  "extension/artifact_validation/contracts/checkout-co-sem-129-reviewed/co-sem-129.json",
+                                                      "sha256":  "ad617b9c35700200d7ff35518cee52e89637027aaedccc1109c67600f61d5401"
+                                                  },
+                                     "semantic_assessment":  {
+                                                                 "path":  "extension/artifact_validation/review-evidence/checkout-four-semantic-assessment/assessments/co-sem-129.json",
+                                                                 "sha256":  "33b467110430c70e2294c71a076404272cfd983df888bac70a83488367e63cf7",
+                                                                 "semantic_judgment":  "EVIDENCE_SUPPORTS_ASSIGNED_VIOLATION",
+                                                                 "evidence_sufficiency":  "SUFFICIENT",
+                                                                 "confidence":  "HIGH",
+                                                                 "approval_recommendation":  "APPROVABLE_WITH_DOCUMENTED_LIMITATIONS"
+                                                             },
+                                     "candidate_ids":  [
+                                                           "cand_7d7e8ddf4cd5"
+                                                       ],
+                                     "semantic_element_ids":  [
+                                                                  "e_6d616c0a"
+                                                              ],
+                                     "target_testids":  [
+                                                            "products-language-en",
+                                                            "products-language-es"
+                                                        ],
+                                     "candidate_bindings":  [
+                                                                {
+                                                                    "candidate_id":  "cand_7d7e8ddf4cd5",
+                                                                    "semantic_element_ids":  [
+                                                                                                 "e_6d616c0a"
+                                                                                             ],
+                                                                    "target_testids":  [
+                                                                                           "products-language-en",
+                                                                                           "products-language-es"
+                                                                                       ],
+                                                                    "judgment":  "VIOLATION",
+                                                                    "confidence":  "HIGH"
+                                                                }
+                                                            ],
+                                     "candidate_cardinality":  1,
+                                     "clean_recovery":  "0/0",
+                                     "seeded_recovery":  "1/1",
+                                     "clean_summary":  {
+                                                           "path":  "extension/artifact_validation/review-evidence/checkout-four-contract-recovery/candidate-recovery/co-sem-129/clean-summary.json",
+                                                           "sha256":  "85ae4a32f787d05cac32a5bfcdd6553c79a836214d888c2e5a61943024b5105c"
+                                                       },
+                                     "seeded_summary":  {
+                                                            "path":  "extension/artifact_validation/review-evidence/checkout-four-contract-recovery/candidate-recovery/co-sem-129/seeded-summary.json",
+                                                            "sha256":  "6251f135bd703dca5fec0af8da766a61bd916663f6e613dfb3c8ef550e1fa4c3"
+                                                        },
+                                     "retained_runs":  {
+                                                           "clean":  {
+                                                                         "path":  "observed-runs-v1/co-sem-129/clean",
+                                                                         "file_count":  8,
+                                                                         "size_bytes":  368522,
+                                                                         "tree_sha256":  "356781bfd3aba10b20f4f74b177c8ce3f15ef442de7dffaa4dd7a5c9c44e6417"
+                                                                     },
+                                                           "seeded":  {
+                                                                          "path":  "observed-runs-v1/co-sem-129/seeded",
+                                                                          "file_count":  8,
+                                                                          "size_bytes":  368492,
+                                                                          "tree_sha256":  "40a67b57d303c19f8bc174f766e19ec37390eb8a9e7eb654a5b15c4d3fb70fac"
+                                                                      }
+                                                       },
+                                     "proposal":  {
+                                                      "path":  "extension/artifact_validation/review-evidence/co-sem-129/review-inputs/co-sem-129-formal-review-proposal.json",
+                                                      "sha256":  "131a607625bf09003904e236add590c842492e86058444d285e7f413ae493879"
+                                                  },
+                                     "cohort":  {
+                                                    "path":  "extension/artifact_validation/cohorts/checkout-co-sem-129-reviewed-proposal.json",
+                                                    "sha256":  "4c0d007bebfd45862f04caa0b8158046120d9ead684eb2a79a21485a4db85481"
+                                                },
+                                     "manifest":  {
+                                                      "path":  "extension/artifact_validation/checkout-co-sem-129-reviewed-proposal-manifest.json",
+                                                      "sha256":  "f28e4ea1ad481c8ca1e27d23e5392616bb966230c2a37ad7f2620f105e0965c2"
+                                                  },
+                                     "mapping":  {
+                                                     "path":  "extension/artifact_validation/co-sem-129-observed-runs-v1.json",
+                                                     "sha256":  "b627805696b26bb9c1652e1edf7aca85735930cbcffda8d50adccf925e9fdc40"
+                                                 },
+                                     "rationale":  "The coordinated seeded state announces Spanish as pressed and English as unpressed while the document language, displayed content, selected styling, and application state remain English. The retained implementation has no separate pending-locale state.",
+                                     "candidate_findings":  null,
+                                     "strongest_alternative_interpretation":  "The pressed state could represent a pending locale choice or an action the user intends to perform rather than the language currently displayed.",
+                                     "alternative_resolution":  {
+                                                                    "ruled_out":  true,
+                                                                    "reason":  "The application computes pressed and visible selected styling from the same current-language value, and activation immediately changes that value. No separate pending-selection state exists in the retained implementation or UI."
+                                                                },
+                                     "limitations":  [
+                                                         "Seeded evidence was consulted; no blinded or clean-first semantic-review provenance is claimed.",
+                                                         "Candidate recovery and technical state isolation are not semantic confirmation.",
+                                                         "The interpretation of aria-pressed is application-specific and is supported by retained implementation and clean behavior.",
+                                                         "Historical absolute package paths remain provenance references and may not be portable.",
+                                                         "No independent human accessibility-expert or separate LLM-provider confirmation is claimed."
+                                                     ],
+                                     "technical_validation":  "PASS",
+                                     "transition_validation":  "NOT_APPLICABLE",
+                                     "inactive":  true,
+                                     "authoritative_approval_created":  false
+                                 },
+                  "co-sem-139":  {
+                                     "taxonomy":  "video-captions-inaccurate",
+                                     "contract":  {
+                                                      "pending_path":  "extension/artifact_validation/contracts/checkout-four-contract-recovery-review-pending/co-sem-139.json",
+                                                      "reviewed_path":  "extension/artifact_validation/contracts/checkout-co-sem-139-reviewed/co-sem-139.json",
+                                                      "sha256":  "e3634c6629c0b100ebc2117ad447cf4a74668012c21444ea27d1b4149706e68d"
+                                                  },
+                                     "semantic_assessment":  {
+                                                                 "path":  "extension/artifact_validation/review-evidence/checkout-four-semantic-assessment/assessments/co-sem-139.json",
+                                                                 "sha256":  "86db35fbe646f446c536fa79ae55353c947ec04fecfa94fdf1300bd7f1db70e0",
+                                                                 "semantic_judgment":  "EVIDENCE_SUPPORTS_ASSIGNED_VIOLATION",
+                                                                 "evidence_sufficiency":  "SUFFICIENT",
+                                                                 "confidence":  "MODERATE",
+                                                                 "approval_recommendation":  "APPROVABLE_WITH_DOCUMENTED_LIMITATIONS"
+                                                             },
+                                     "candidate_ids":  [
+                                                           "cand_3002abff7684"
+                                                       ],
+                                     "semantic_element_ids":  [
+                                                                  "e_c9312d54",
+                                                                  "e_9b2559d7"
+                                                              ],
+                                     "target_testids":  [
+                                                            "checkout-walkthrough-captions"
+                                                        ],
+                                     "candidate_bindings":  [
+                                                                {
+                                                                    "candidate_id":  "cand_3002abff7684",
+                                                                    "semantic_element_ids":  [
+                                                                                                 "e_c9312d54",
+                                                                                                 "e_9b2559d7"
+                                                                                             ],
+                                                                    "target_testids":  [
+                                                                                           "checkout-walkthrough-captions"
+                                                                                       ],
+                                                                    "judgment":  "VIOLATION",
+                                                                    "confidence":  "MODERATE"
+                                                                }
+                                                            ],
+                                     "candidate_cardinality":  1,
+                                     "clean_recovery":  "0/0",
+                                     "seeded_recovery":  "1/1",
+                                     "clean_summary":  {
+                                                           "path":  "extension/artifact_validation/review-evidence/checkout-four-contract-recovery/candidate-recovery/co-sem-139/clean-summary.json",
+                                                           "sha256":  "a3c4cefba4d8e2d0dafb81b997ab0672aa81dd5e3e31415404a8f496a65a1401"
+                                                       },
+                                     "seeded_summary":  {
+                                                            "path":  "extension/artifact_validation/review-evidence/checkout-four-contract-recovery/candidate-recovery/co-sem-139/seeded-summary.json",
+                                                            "sha256":  "f6a19b6ca60b671829df1b438695b91ae7b65edd806bb4edc20e887be8f9def7"
+                                                        },
+                                     "retained_runs":  {
+                                                           "clean":  {
+                                                                         "path":  "observed-runs-v1/co-sem-139/clean",
+                                                                         "file_count":  8,
+                                                                         "size_bytes":  368384,
+                                                                         "tree_sha256":  "de527363e03ad13013b981665b776f872325ce7b253ea3b63357d2302d487ad3"
+                                                                     },
+                                                           "seeded":  {
+                                                                          "path":  "observed-runs-v1/co-sem-139/seeded",
+                                                                          "file_count":  8,
+                                                                          "size_bytes":  368428,
+                                                                          "tree_sha256":  "33c1c2ecee032adb9f52f4bc8229be6d741f773c3bb3d8883558b7afb1c168a8"
+                                                                      }
+                                                       },
+                                     "proposal":  {
+                                                      "path":  "extension/artifact_validation/review-evidence/co-sem-139/review-inputs/co-sem-139-formal-review-proposal.json",
+                                                      "sha256":  "e4bc98744d2435c81986e801c41d95f4dce2a2f96aa0b544fb95170cf8886123"
+                                                  },
+                                     "cohort":  {
+                                                    "path":  "extension/artifact_validation/cohorts/checkout-co-sem-139-reviewed-proposal.json",
+                                                    "sha256":  "1cd31797f966fa2426711942aaba95af205d9bb857140783af1a83b658fa87e4"
+                                                },
+                                     "manifest":  {
+                                                      "path":  "extension/artifact_validation/checkout-co-sem-139-reviewed-proposal-manifest.json",
+                                                      "sha256":  "4a8c00bb9a9f759a99be0997f7327f56961786e1e952f105863128e3a92d5e64"
+                                                  },
+                                     "mapping":  {
+                                                     "path":  "extension/artifact_validation/co-sem-139-observed-runs-v1.json",
+                                                     "sha256":  "c1652b95112cf6391c7f493b7a651fff38e5e566560cf6c200df5358ce1ce1bd"
+                                                 },
+                                     "rationale":  "Cue 4 keeps the same 13.4-16.8 timing, nine-cue structure, media source, and surrounding cues, but changes the supplied narration-reference destination from Review to Cart. Approval is recommended only under the repository\u0027s supervisor-transcript convention.",
+                                     "candidate_findings":  null,
+                                     "strongest_alternative_interpretation":  "The supplied transcript could be inaccurate and the spoken audio could actually say Cart, making the seeded cue correct despite its disagreement with the reference.",
+                                     "alternative_resolution":  {
+                                                                    "ruled_out":  true,
+                                                                    "scope":  "benchmark-reference assessment only",
+                                                                    "reason":  "The committed benchmark convention designates the supervisor-provided exact transcript as the narration reference. This rules out the alternative for repository assessment, but not as an independently verified claim about the waveform."
+                                                                },
+                                     "limitations":  [
+                                                         "The positive judgment proves contradiction with the supplied benchmark narration reference; it does not claim independent verification of spoken audio.",
+                                                         "No ASR, independent transcription, or independent audio verification was performed.",
+                                                         "The supervisor supplied no timestamps; cue timing was manually aligned and is not the semantic claim under review.",
+                                                         "Seeded evidence was consulted; no blinded or clean-first semantic-review provenance is claimed.",
+                                                         "Candidate recovery and technical cue isolation are not semantic confirmation.",
+                                                         "Historical absolute package paths remain provenance references and may not be portable.",
+                                                         "No independent human accessibility-expert or separate LLM-provider confirmation is claimed."
+                                                     ],
+                                     "technical_validation":  "PASS",
+                                     "transition_validation":  "NOT_APPLICABLE",
+                                     "inactive":  true,
+                                     "authoritative_approval_created":  false
+                                 }
+              },
+    "focused_validation":  {
+                               "exact_membership":  "PASS",
+                               "contract_and_assessment_identity":  "PASS",
+                               "reviewed_contract_byte_identity":  "PASS",
+                               "candidate_and_element_ownership":  "PASS",
+                               "reciprocal_candidate_cardinality":  "PASS",
+                               "clean_seeded_evidence_binding":  "PASS",
+                               "production_contract_validation":  "PASS",
+                               "graph_inapplicability":  "PASS",
+                               "inactive_policy_boundary":  "PASS",
+                               "negative_binding_probes":  "PASS"
+                           },
+    "readme":  {
+                   "path":  "extension/artifact_validation/review-evidence/checkout-four-approval-preparation/README.md",
+                   "sha256":  "39437e7831198415a1c53d198eb91c41a67ef36219fb1bd6d417c031893136a3"
+               },
+    "test_module":  {
+                        "path":  "extension/tests/test_checkout_four_approval_preparation.py"
+                    },
+    "boundaries":  {
+                       "browser_acquisition_performed":  false,
+                       "candidate_generation_performed":  false,
+                       "scoring_performed":  false,
+                       "new_semantic_judgment_performed":  false,
+                       "independent_audio_verification_performed":  false,
+                       "authoritative_approval_created":  false,
+                       "active_policy_modified":  false,
+                       "graph_requirements_modified":  false,
+                       "historical_artifacts_modified":  false
+                   }
+}

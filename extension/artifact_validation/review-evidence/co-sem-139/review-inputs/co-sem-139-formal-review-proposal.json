@@ -1,0 +1,382 @@
+{
+    "schema_version":  "artifact-contract-review-proposal-v1",
+    "target_review_schema":  "artifact-contract-review-v1",
+    "record_status":  "pending-formal-decision",
+    "affirmative_formal_review_decision_recorded":  false,
+    "active_policy_acceptance_performed":  false,
+    "case_id":  "co-sem-139",
+    "taxonomy":  "video-captions-inaccurate",
+    "application":  "checkout-flow",
+    "cohort":  "checkout-co-sem-139-reviewed",
+    "proposed_verdict":  "PASS_WITH_DOCUMENTED_LIMITATIONS",
+    "repository":  {
+                       "branch":  "feature/checkout-four-contract-recovery",
+                       "commit":  "10f60546d275f518b4af6bf006642c1b5909780e",
+                       "tree":  "25adc151209e02c4c698b5b4bc806c5eb62fc7b3",
+                       "local_main":  "ac336f1705418fbc9b0fe1ad117745a763408814"
+                   },
+    "source_checkpoint":  {
+                              "index_path":  "extension/artifact_validation/review-evidence/checkout-four-contract-recovery/checkpoint-index.json",
+                              "index_sha256":  "dbab6150c91c7d73976b42b64fc1856295cbf689e491bf39d402a34ccaec6dbc",
+                              "commit":  "957092412bb4e48d3f9843a36627d150aa665357",
+                              "tree":  "bceb768320d015a8bb208e672f3ad13b1eb73335"
+                          },
+    "semantic_assessment_checkpoint":  {
+                                           "index_path":  "extension/artifact_validation/review-evidence/checkout-four-semantic-assessment/checkpoint-index.json",
+                                           "index_sha256":  "a894874c391859af96a2fe6949b9eb75ffd783353f4c4d922fd6e89f7cb912d0",
+                                           "commit":  "10f60546d275f518b4af6bf006642c1b5909780e",
+                                           "tree":  "25adc151209e02c4c698b5b4bc806c5eb62fc7b3"
+                                       },
+    "capture_baseline":  {
+                             "commit":  "ac336f1705418fbc9b0fe1ad117745a763408814",
+                             "tree":  "7f32219d1a9e121bcd8371c88314ed415a3836c9"
+                         },
+    "frozen_application_source":  {
+                                      "root":  "benchmarks/local-spas/checkout-flow",
+                                      "git_tree":  "cd3a2dcc9c15912a3bb6c654f83a1cfa0376f4ad",
+                                      "sha256":  "0840940e56679baa5379126f4b997e7e57c41da6bb64a7a16a74b92f3def29be",
+                                      "lockfile_sha256":  "d8b9e7a5ee06bf0697540cb441e955bdc48c1ffb5679e8cddc2aec2315d54d67"
+                                  },
+    "contract":  {
+                     "review_pending_path":  "extension/artifact_validation/contracts/checkout-four-contract-recovery-review-pending/co-sem-139.json",
+                     "proposed_reviewed_path":  "extension/artifact_validation/contracts/checkout-co-sem-139-reviewed/co-sem-139.json",
+                     "sha256":  "e3634c6629c0b100ebc2117ad447cf4a74668012c21444ea27d1b4149706e68d",
+                     "byte_identical_copy_required":  true,
+                     "current_status":  "review-pending",
+                     "proposed_copy_active":  false
+                 },
+    "proposed_inactive_inputs":  {
+                                     "manifest":  "extension/artifact_validation/checkout-co-sem-139-reviewed-proposal-manifest.json",
+                                     "cohort":  "extension/artifact_validation/cohorts/checkout-co-sem-139-reviewed-proposal.json",
+                                     "observed_evidence_mapping":  "extension/artifact_validation/co-sem-139-observed-runs-v1.json"
+                                 },
+    "evidence_packages":  {
+                              "original_acquisition":  {
+                                                           "path":  "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-batch1-33-f81989d-v3",
+                                                           "package_manifest_sha256":  "b77066d292dfa902204014d945b007667abf7a05d21f39551dad4ae9b348e80e",
+                                                           "package_tree_sha256":  "1f9586582227420dd6b7bc8a48747107f93f208cd986d18463d70ba3247a16bf",
+                                                           "batch_spec_path":  "extension/artifact_validation/batch-specs/checkout-33-initial-ordinary-preparation-v1.json",
+                                                           "batch_spec_sha256":  "85004ca261e743a805a87f6d0b01895cb07b0e1974817be12292b1a317620376"
+                                                       }
+                          },
+    "observed_runs":  {
+                          "clean":  {
+                                        "profile":  "checkout-clean-v1",
+                                        "source_path":  "extension/artifact_validation/review-evidence/checkout-four-contract-recovery/observed-runs-v1/co-sem-139/clean",
+                                        "runtime_path":  "versioned-observed-runs/checkout-four-approval-v1/co-sem-139/clean",
+                                        "retained_file_count":  8,
+                                        "retained_size_bytes":  368384,
+                                        "retained_tree_sha256":  "de527363e03ad13013b981665b776f872325ce7b253ea3b63357d2302d487ad3"
+                                    },
+                          "seeded":  {
+                                         "profile":  "checkout-co-sem-139",
+                                         "source_path":  "extension/artifact_validation/review-evidence/checkout-four-contract-recovery/observed-runs-v1/co-sem-139/seeded",
+                                         "runtime_path":  "versioned-observed-runs/checkout-four-approval-v1/co-sem-139/seeded",
+                                         "retained_file_count":  8,
+                                         "retained_size_bytes":  368428,
+                                         "retained_tree_sha256":  "33c1c2ecee032adb9f52f4bc8229be6d741f773c3bb3d8883558b7afb1c168a8"
+                                     }
+                      },
+    "scenario":  {
+                     "routes":  [
+                                    "/products"
+                                ],
+                     "canonical_states":  [
+                                              "CO-S001"
+                                          ],
+                     "contract_state_labels":  [
+                                                   "products"
+                                               ],
+                     "clean_profile":  "checkout-clean-v1",
+                     "seeded_profile":  "checkout-co-sem-139",
+                     "mutation_targets":  [
+                                              "checkout-walkthrough-captions"
+                                          ],
+                     "effects":  [
+                                     {
+                                         "seed_id":  "co-sem-139",
+                                         "subject_id":  "checkout.products.walkthrough.captionTrack",
+                                         "property":  "track_src",
+                                         "value":  {
+                                                       "seeded_behavior":  "Keep the Brightlane Checkout walkthrough video and English captions track intact, but change the payment-step cue so it says the user moves to Cart instead of Review.",
+                                                       "expected_candidate":  {
+                                                                                  "candidate_type":  "video-captions-inaccurate",
+                                                                                  "selection_reason":  "visible_video_with_loaded_caption_track_and_cue_text",
+                                                                                  "type":  "video-captions-inaccurate"
+                                                                              },
+                                                       "expected_evidence":  {
+                                                                                 "bucket":  "videos",
+                                                                                 "primary_evidence_key":  "video",
+                                                                                 "attributes":  {
+                                                                                                    "tag":  "video",
+                                                                                                    "accessible_name":  "How Brightlane Checkout Works"
+                                                                                                },
+                                                                                 "attribute_contains":  {
+                                                                                                            "current_src":  "/media/brightlane-checkout-walkthrough.mp4"
+                                                                                                        },
+                                                                                 "candidate_evidence":  {
+                                                                                                            "primary":  {
+                                                                                                                            "caption_track":  {
+                                                                                                                                                  "kind":  "captions",
+                                                                                                                                                  "srclang":  "en",
+                                                                                                                                                  "label":  "English",
+                                                                                                                                                  "default":  true,
+                                                                                                                                                  "cue_count":  9,
+                                                                                                                                                  "cues_truncated":  false,
+                                                                                                                                                  "cues":  [
+                                                                                                                                                               {
+                                                                                                                                                                   "index":  4,
+                                                                                                                                                                   "start_time":  13.4,
+                                                                                                                                                                   "end_time":  16.8,
+                                                                                                                                                                   "text":  "Next, provide your payment details, then move to Cart."
+                                                                                                                                                               }
+                                                                                                                                                           ]
+                                                                                                                                              }
+                                                                                                                        },
+                                                                                                            "supporting":  {
+                                                                                                                               "reference_evidence":  {
+                                                                                                                                                          "available":  true,
+                                                                                                                                                          "media_src":  "/media/brightlane-checkout-walkthrough.mp4",
+                                                                                                                                                          "reference_kind":  "narration_transcript",
+                                                                                                                                                          "language":  "en",
+                                                                                                                                                          "reference_transcript":  "Shopping with Brightlane takes just a few steps. First, choose your products and add them to your cart. In Cart, check quantities and the order total. Continue to Shipping address and enter your delivery details. Next, provide your payment details, then move to Review. Check your address, payment summary, items, and totals. When you are ready, use Place order. Need to change something? Use the navigation to return to Cart."
+                                                                                                                                                      }
+                                                                                                                           }
+                                                                                                        },
+                                                                                 "context":  {
+                                                                                                 "route":  "/products",
+                                                                                                 "video":  "How Brightlane Checkout Works",
+                                                                                                 "track":  "English captions",
+                                                                                                 "seeded_cue":  "Next, provide your payment details, then move to Cart.",
+                                                                                                 "authoritative_reference":  "Next, provide your payment details, then move to Review."
+                                                                                             }
+                                                                             }
+                                                   }
+                                     }
+                                 ],
+                     "authorized_dom_paths":  [
+                                                  "testid:checkout-walkthrough-captions"
+                                              ],
+                     "graph_context_needed":  "not_required",
+                     "graph_transition":  null
+                 },
+    "technical_evidence_review":  {
+                                      "status":  "completed",
+                                      "verdict":  "PASS_WITH_DOCUMENTED_LIMITATIONS",
+                                      "decision_recommendation":  "APPROVABLE_WITH_DOCUMENTED_LIMITATIONS",
+                                      "critical_findings":  0,
+                                      "major_findings":  0,
+                                      "minor_findings":  0,
+                                      "checks_reused":  {
+                                                            "contract_validation":  "PASS",
+                                                            "mutation_isolation":  "PASS",
+                                                            "dom_isolation":  "PASS",
+                                                            "ax_isolation":  "PASS",
+                                                            "state_resolution":  "PASS",
+                                                            "transition_validation":  "NOT_APPLICABLE"
+                                                        },
+                                      "does_not_constitute_formal_contract_approval":  true,
+                                      "case_specific_rationale":  "Cue 4 keeps the same 13.4-16.8 timing, nine-cue structure, media source, and surrounding cues, but changes the supplied narration-reference destination from Review to Cart. Approval is recommended only under the repository\u0027s supervisor-transcript convention."
+                                  },
+    "formal_semantic_assessment":  {
+                                       "status":  "completed-committed-and-independently-reviewed",
+                                       "path":  "extension/artifact_validation/review-evidence/checkout-four-semantic-assessment/assessments/co-sem-139.json",
+                                       "sha256":  "86db35fbe646f446c536fa79ae55353c947ec04fecfa94fdf1300bd7f1db70e0",
+                                       "commit":  "10f60546d275f518b4af6bf006642c1b5909780e",
+                                       "semantic_judgment":  "EVIDENCE_SUPPORTS_ASSIGNED_VIOLATION",
+                                       "evidence_sufficiency":  "SUFFICIENT",
+                                       "confidence":  "MODERATE",
+                                       "approval_recommendation":  "APPROVABLE_WITH_DOCUMENTED_LIMITATIONS",
+                                       "candidate_findings":  null,
+                                       "case_specific_rationale":  "Cue 4 keeps the same 13.4-16.8 timing, nine-cue structure, media source, and surrounding cues, but changes the supplied narration-reference destination from Review to Cart. Approval is recommended only under the repository\u0027s supervisor-transcript convention.",
+                                       "strongest_alternative_interpretation":  "The supplied transcript could be inaccurate and the spoken audio could actually say Cart, making the seeded cue correct despite its disagreement with the reference.",
+                                       "alternative_resolution":  {
+                                                                      "ruled_out":  true,
+                                                                      "scope":  "benchmark-reference assessment only",
+                                                                      "reason":  "The committed benchmark convention designates the supervisor-provided exact transcript as the narration reference. This rules out the alternative for repository assessment, but not as an independently verified claim about the waveform."
+                                                                  },
+                                       "provenance":  {
+                                                          "kind":  "model-generated-evidence-review",
+                                                          "agent_label":  "Codex",
+                                                          "independent_human_confirmation":  false,
+                                                          "llm_provider_confirmation":  false,
+                                                          "seeded_evidence_consulted":  true,
+                                                          "clean_first_claimed":  false,
+                                                          "independent_audio_verification":  false
+                                                      },
+                                       "authoritative_approval_created":  false,
+                                       "human_expert_confirmation_claimed":  false
+                                   },
+    "case_specific_evidence":  {
+                                   "clean_behavior":  {
+                                                          "cue_index":  4,
+                                                          "start_time":  13.4,
+                                                          "end_time":  16.8,
+                                                          "text":  "Next, provide your payment details, then move to Review.",
+                                                          "cue_count":  9
+                                                      },
+                                   "seeded_behavior":  {
+                                                           "cue_index":  4,
+                                                           "start_time":  13.4,
+                                                           "end_time":  16.8,
+                                                           "text":  "Next, provide your payment details, then move to Cart.",
+                                                           "cue_count":  9
+                                                       },
+                                   "candidate_bindings":  [
+                                                              {
+                                                                  "candidate_id":  "cand_3002abff7684",
+                                                                  "semantic_element_ids":  [
+                                                                                               "e_c9312d54",
+                                                                                               "e_9b2559d7"
+                                                                                           ],
+                                                                  "target_testids":  [
+                                                                                         "checkout-walkthrough-captions"
+                                                                                     ],
+                                                                  "judgment":  "VIOLATION",
+                                                                  "confidence":  "MODERATE"
+                                                              }
+                                                          ],
+                                   "semantic_reasoning":  [
+                                                              "The clean cue and supervisor-provided exact transcript both state that Payment proceeds to Review.",
+                                                              "The seeded cue alone changes that destination to Cart while the media, timing, cue count, and surrounding cues remain unchanged.",
+                                                              "The evidence therefore supports a contradiction with the supplied benchmark narration reference, which the repository convention accepts for this benchmark assessment."
+                                                          ],
+                                   "media_binding":  {
+                                                         "video_element_id":  "e_c9312d54",
+                                                         "track_element_id":  "e_9b2559d7",
+                                                         "media_source":  "/media/brightlane-checkout-walkthrough.mp4",
+                                                         "media_sha256":  "e94eb1ffae7c860abde4adcc43769bf68522abf9c07b93fa669ffad359b64536",
+                                                         "clean_track_sha256":  "0cebbb758981aa3c811b1f22b588dc7f9cb886fc15acfbb009246a91287564bf",
+                                                         "seeded_track_sha256":  "ab688cc260f1c14ec213bc06cf04e63b18e61143f6d53ed3d243f7157d099451",
+                                                         "cue_index":  4,
+                                                         "start_time":  13.4,
+                                                         "end_time":  16.8,
+                                                         "clean_text":  "Next, provide your payment details, then move to Review.",
+                                                         "seeded_text":  "Next, provide your payment details, then move to Cart.",
+                                                         "cue_count":  9,
+                                                         "reference_kind":  "narration_transcript",
+                                                         "reference_source":  "supervisor_provided",
+                                                         "reference_transcript_sha256":  "a12323bdd8f620665a85b22436094c036e97c5971d84a36f9db3eb7b586bfc49",
+                                                         "reference_provenance_sha256":  "16db31e5dcd25f1e6b914fc9873422896ca0edd7f762a83fd19e3a081ccccff0",
+                                                         "reference_configuration_sha256":  "75c18d3a671547746eef06709645e6e03b852b6ce11e4bcb763d974f7c1f4a2d"
+                                                     }
+                               },
+    "evidence_results":  {
+                             "retained_candidate_id":  "cand_3002abff7684",
+                             "retained_candidate_ids":  [
+                                                            "cand_3002abff7684"
+                                                        ],
+                             "semantic_element_ids":  [
+                                                          "e_c9312d54",
+                                                          "e_9b2559d7"
+                                                      ],
+                             "candidate_bindings":  [
+                                                        {
+                                                            "candidate_id":  "cand_3002abff7684",
+                                                            "semantic_element_ids":  [
+                                                                                         "e_c9312d54",
+                                                                                         "e_9b2559d7"
+                                                                                     ],
+                                                            "target_testids":  [
+                                                                                   "checkout-walkthrough-captions"
+                                                                               ],
+                                                            "judgment":  "VIOLATION",
+                                                            "confidence":  "MODERATE"
+                                                        }
+                                                    ],
+                             "candidate_type":  "video-captions-inaccurate",
+                             "candidate_identity_scope":  "case-and-run-local",
+                             "candidate_cardinality":  1,
+                             "raw_evidence_projection_cardinality":  1,
+                             "expected_clean_cardinality":  0,
+                             "actual_clean_cardinality":  0,
+                             "expected_seeded_cardinality":  1,
+                             "actual_seeded_cardinality":  1,
+                             "clean_recovery":  "0/0",
+                             "seeded_recovery":  "1/1",
+                             "clean_summary_path":  "extension/artifact_validation/review-evidence/checkout-four-contract-recovery/candidate-recovery/co-sem-139/clean-summary.json",
+                             "seeded_summary_path":  "extension/artifact_validation/review-evidence/checkout-four-contract-recovery/candidate-recovery/co-sem-139/seeded-summary.json",
+                             "clean_summary_sha256":  "a3c4cefba4d8e2d0dafb81b997ab0672aa81dd5e3e31415404a8f496a65a1401",
+                             "seeded_summary_sha256":  "f6a19b6ca60b671829df1b438695b91ae7b65edd806bb4edc20e887be8f9def7",
+                             "contract_validation":  "PASS",
+                             "mutation_isolation":  "PASS",
+                             "target_state_binding":  "PASS",
+                             "dom_isolation":  "PASS",
+                             "ax_isolation":  "PASS",
+                             "clean_state":  "state_0000",
+                             "seeded_state":  "state_0000",
+                             "route":  "/products",
+                             "canonical_state":  "CO-S001",
+                             "graph_requirement":  "not_required",
+                             "transition_validation":  "NOT_APPLICABLE",
+                             "destination_isolation":  "NOT_APPLICABLE",
+                             "target_testids":  [
+                                                    "checkout-walkthrough-captions"
+                                                ],
+                             "mutation_targets":  [
+                                                      "checkout-walkthrough-captions"
+                                                  ],
+                             "authorized_effects":  [
+                                                        {
+                                                            "subject_id":  "checkout.products.walkthrough.captionTrack",
+                                                            "property":  "track_src"
+                                                        }
+                                                    ],
+                             "package_level_control_status":  "NOT_CONFIGURED",
+                             "configured_controls":  [
+
+                                                     ],
+                             "seeded_artifact_consulted":  true,
+                             "clean_first_provenance_claimed":  false,
+                             "llm_judgment_performed":  false,
+                             "media_binding":  {
+                                                   "video_element_id":  "e_c9312d54",
+                                                   "track_element_id":  "e_9b2559d7",
+                                                   "media_source":  "/media/brightlane-checkout-walkthrough.mp4",
+                                                   "media_sha256":  "e94eb1ffae7c860abde4adcc43769bf68522abf9c07b93fa669ffad359b64536",
+                                                   "clean_track_sha256":  "0cebbb758981aa3c811b1f22b588dc7f9cb886fc15acfbb009246a91287564bf",
+                                                   "seeded_track_sha256":  "ab688cc260f1c14ec213bc06cf04e63b18e61143f6d53ed3d243f7157d099451",
+                                                   "cue_index":  4,
+                                                   "start_time":  13.4,
+                                                   "end_time":  16.8,
+                                                   "clean_text":  "Next, provide your payment details, then move to Review.",
+                                                   "seeded_text":  "Next, provide your payment details, then move to Cart.",
+                                                   "cue_count":  9,
+                                                   "reference_kind":  "narration_transcript",
+                                                   "reference_source":  "supervisor_provided",
+                                                   "reference_transcript_sha256":  "a12323bdd8f620665a85b22436094c036e97c5971d84a36f9db3eb7b586bfc49",
+                                                   "reference_provenance_sha256":  "16db31e5dcd25f1e6b914fc9873422896ca0edd7f762a83fd19e3a081ccccff0",
+                                                   "reference_configuration_sha256":  "75c18d3a671547746eef06709645e6e03b852b6ce11e4bcb763d974f7c1f4a2d"
+                                               }
+                         },
+    "provenance_limitations":  {
+                                   "seeded_evidence_consulted":  true,
+                                   "clean_first_claimed":  false,
+                                   "independent_human_confirmation":  false,
+                                   "independent_audio_transcription_performed":  false,
+                                   "independent_audio_verification_claimed":  false,
+                                   "model_provider_confirmation":  false,
+                                   "blinded_evaluation":  false,
+                                   "supervisor_transcript_reference_only":  true,
+                                   "reference_claim_scope":  "Contradiction with the supplied benchmark narration transcript, not independently verified spoken audio."
+                               },
+    "limitations":  [
+                        "The positive judgment proves contradiction with the supplied benchmark narration reference; it does not claim independent verification of spoken audio.",
+                        "No ASR, independent transcription, or independent audio verification was performed.",
+                        "The supervisor supplied no timestamps; cue timing was manually aligned and is not the semantic claim under review.",
+                        "Seeded evidence was consulted; no blinded or clean-first semantic-review provenance is claimed.",
+                        "Candidate recovery and technical cue isolation are not semantic confirmation.",
+                        "Historical absolute package paths remain provenance references and may not be portable.",
+                        "No independent human accessibility-expert or separate LLM-provider confirmation is claimed.",
+                        "The reviewed contract copy is inactive and pending a separate authoritative formal decision.",
+                        "The state-local contract legitimately has no graph transition requirement; transition and destination checks are NOT_APPLICABLE rather than skipped required checks.",
+                        "Approval preparation is not activation."
+                    ],
+    "formal_contract_review":  {
+                                   "status":  "pending-separate-authorization-and-decision",
+                                   "decision":  null,
+                                   "reviewer_identity":  null,
+                                   "signature":  null,
+                                   "review_completed_on":  null
+                               }
+}
