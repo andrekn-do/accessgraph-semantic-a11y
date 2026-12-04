@@ -1,0 +1,223 @@
+{
+  "schema_version": "checkout-33-activation-preparation-v1",
+  "status": "implementation-corrected-pending-independent-delta-review",
+  "description": "Tracked activation preparation for exactly 33 approved Checkout cases, preserving the historical 253-case policy and results boundary.",
+  "repository": {
+    "branch": "feature/checkout-four-contract-recovery",
+    "source_commit": "dc6217ce357bc0c8aeeb0e649b6f33a087774387",
+    "source_tree": "3e47c14979fd3a29f0c3f5638da56e5becc56477",
+    "local_main": "ac336f1705418fbc9b0fe1ad117745a763408814",
+    "frozen_checkout_source_tree": "cd3a2dcc9c15912a3bb6c654f83a1cfa0376f4ad"
+  },
+  "policy": {
+    "path": "extension/artifact_validation/current-policy-validation-plan.json",
+    "baseline_sha256": "a338e400010ef7836f058a5e7dfceb9c1d5a5f88d6611bd8a01ede5cd0a9d6cf",
+    "prepared_sha256": "db3d8476d80fd9f93418b527b1b4d754aa0adbfbb5e3a0515bdeaaace93b83d7",
+    "byte_identical_to_sealed_prospective_policy": true,
+    "baseline_case_count": 253,
+    "prepared_case_count": 286,
+    "baseline_manifest_count": 141,
+    "prepared_manifest_count": 174,
+    "baseline_manifest_prefix_sha256": "c7a1850b193c0438c12e5586055cb8f0366fec52224b18fb0a9cb20a94335dde",
+    "prepared_manifest_inventory_sha256": "5cd94060c9b669a3603ed006a8164f44cdf1e540f8baf029f96fe4ce77e0de90",
+    "baseline_case_membership_sha256": "68f51dd7a054f0a90b95f4fdd0cb92569eb43fd4188776162c72cbccf867e196",
+    "prepared_case_membership_sha256": "4ff746b3d6edad76b39b1eb2eae2987483d16b98b8e2c7f0f9e8ddecffc28680",
+    "baseline_case_configuration_sha256": "2d7d2dbcc048b29f293e820149710df86e96fb3f0e224d4d731b4d1cacbf248d",
+    "prepared_case_configuration_sha256": "8318adf0fdd04915fb6d622957bd7a227211ee971797fe5cb5cf63f1d47b4758",
+    "all_baseline_manifest_entries_unchanged": true,
+    "all_baseline_case_configurations_unchanged": true,
+    "duplicate_case_ids": [],
+    "duplicate_manifest_selections": [],
+    "remaining_to_300": 14
+  },
+  "activated_cases": [
+    "co-sem-006",
+    "co-sem-007",
+    "co-sem-008",
+    "co-sem-009",
+    "co-sem-010",
+    "co-sem-011",
+    "co-sem-016",
+    "co-sem-017",
+    "co-sem-028",
+    "co-sem-029",
+    "co-sem-031",
+    "co-sem-032",
+    "co-sem-035",
+    "co-sem-036",
+    "co-sem-037",
+    "co-sem-038",
+    "co-sem-041",
+    "co-sem-042",
+    "co-sem-044",
+    "co-sem-045",
+    "co-sem-053",
+    "co-sem-055",
+    "co-sem-056",
+    "co-sem-058",
+    "co-sem-059",
+    "co-sem-066",
+    "co-sem-095",
+    "co-sem-113",
+    "co-sem-114",
+    "co-sem-097",
+    "co-sem-112",
+    "co-sem-129",
+    "co-sem-139"
+  ],
+  "preserved_configuration": {
+    "configured_reference_count": 54,
+    "reference_sources_sha256": "056e9cb404753c765da85dcd7a81477d8c1782fb19660a3b7f8a6087e526befa",
+    "transformed_references_sha256": "08fadb8e086343f658082b6ada7cd3026932a3ea4586a0abfb7fc2887303bdd5",
+    "graph_requirement_case_count": 35,
+    "graph_requirements_file_sha256": "68c27a97fa1a60f5ef68f0895f420287e0765395c19c659deca5ac3e3e1c64c9",
+    "graph_requirements_canonical_sha256": "dbf1fb7056e72114e3f9c3a85028ed73c1613c259f12f59467f6032a64503598",
+    "checkout_authoritative_approval_count": 107,
+    "checkout_approval_inventory_sha256": "5aabe9e9ecd58218f620e284dc99348f56ac57a99d23a3f3643507a335e99456",
+    "checkout_approval_inventory_canonicalization": {
+      "selection": "Top-level extension/artifact_validation JSON records with schema_version artifact-contract-review-v1, exactly one reviewed co-sem-* case, verdict PASS, and source_review_verdict PASS_WITH_DOCUMENTED_LIMITATIONS.",
+      "record_digest": "Lowercase SHA-256 of each review file's raw bytes.",
+      "record_format": "filename<TAB>lowercase_raw_file_sha256<LF>",
+      "ordering": "Case-sensitive ordinal filename order.",
+      "serialization": "UTF-8 without BOM, LF separators, exactly one final LF.",
+      "hash": "SHA-256 of the complete serialized 107-record inventory.",
+      "superseded_unreproducible_sha256": "b9733d6cb00725057d0156ad02bedaa51e9bdfa8553c49bffec5a81a6c66df5d"
+    },
+    "co_sem_092_selected": false
+  },
+  "prospective_validation": {
+    "classification": "independently-reviewed-prospective-production-validation",
+    "package_path": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-33-prospective-286-dc6217c",
+    "corpus_path": "D:\\ag286-dc6217c-v1\\corpus",
+    "package_manifest_sha256": "8f931863e01cad2322e5ef23f80f710e05bfde712f34a4417d4e3213fc9b7a5a",
+    "package_tree_sha256": "4b4132dd764f6cd9b5879408f96e049158e5aceec2e316630d37f9de5ccc2ee5",
+    "payload_manifest_sha256": "dadfab138932c46f69b25dd1ae57c6c425a0c99c844e0bef27fce9eebe187d79",
+    "validation_output_tree_sha256": "3a3c310841ddd89b4c701d59810560917d2afc22af13e7e002d88def766f23f2",
+    "corpus_tree_sha256": "835e3171466520a4939b481e838298bf81393ca0da3a02b87191f55882da4d22",
+    "results_sha256": "ced1ee00da6ff6fde69f6ccc771e94e3b3ebd1f1d6482ab16e6ff38e87ef9b24",
+    "reported_case_count": 286,
+    "executed_case_count": 285,
+    "status_counts": {
+      "PASS": 284,
+      "FAIL": 0,
+      "INSUFFICIENT_EVIDENCE": 2,
+      "NOT_APPLICABLE": 0
+    },
+    "insufficient_evidence": [
+      "fp-sem-029",
+      "fp-sem-063"
+    ],
+    "preclassified_case": "fp-sem-029",
+    "all_33_added_cases_pass": true,
+    "all_253_predecessor_outcomes_unchanged": true
+  },
+  "historical_results": {
+    "current_253_results_path": "extension/artifact_validation/checkout-batch4-20-artifact-policy-activation-results.json",
+    "current_253_results_sha256": "2579c4629df5855bef3a1540743f9dee5eb4a2c081f088526104c6dd9508f096",
+    "preserved_milestones": [122, 125, 129, 146, 179, 206, 233, 253],
+    "rewritten": false
+  },
+  "focused_verification": {
+    "status": "PASS_WITH_DOCUMENTED_DESELECTIONS",
+    "commands": [
+      {
+        "scope": "new activation and all affected offline policy, approval, versioning, and historical-integrity modules",
+        "command": "python -m pytest -q -p no:cacheprovider --tb=line -k \"not test_batch_c_group_4_partial_promotion_preserves_clean_first_provenance and not test_batch_c_group_5_package_tracks_all_final_finance_cases\"",
+        "modules": [
+          "extension/tests/test_checkout_33_activation_preparation.py",
+          "extension/tests/test_checkout_batch4_20_activation.py",
+          "extension/tests/test_checkout_current_policy_compatibility.py",
+          "extension/tests/test_artifact_contract_tools.py",
+          "extension/tests/test_booking_33_formal_review_checkpoint.py",
+          "extension/tests/test_booking_validator_support.py",
+          "extension/tests/test_bs_sem_125_graph_v2_approval.py",
+          "extension/tests/test_checkout_batch1_formal_review_checkpoint.py",
+          "extension/tests/test_checkout_batch2_27_approval_preparation.py",
+          "extension/tests/test_checkout_batch2_formal_review_checkpoint.py",
+          "extension/tests/test_checkout_batch2_track_c_target_mappings.py",
+          "extension/tests/test_checkout_batch3_27_approval_preparation.py",
+          "extension/tests/test_checkout_batch3_track_c_checkpoint.py",
+          "extension/tests/test_checkout_batch4_five_approval_preparation.py",
+          "extension/tests/test_checkout_batch4_five_authoritative_approval.py",
+          "extension/tests/test_checkout_batch4_group1_approval_preparation.py",
+          "extension/tests/test_checkout_batch4_group2_approval_preparation.py",
+          "extension/tests/test_checkout_batch4_group3_approval_preparation.py",
+          "extension/tests/test_checkout_four_approval_preparation.py",
+          "extension/tests/test_checkout_four_authoritative_approval.py",
+          "extension/tests/test_checkout_four_contract_recovery.py",
+          "extension/tests/test_checkout_four_semantic_assessment.py",
+          "extension/tests/test_finance_three_case_formal_review_checkpoint.py",
+          "extension/tests/test_four_case_formal_review_checkpoint.py",
+          "extension/tests/test_fp_sem_069_formal_review_checkpoint.py",
+          "extension/tests/test_task_manager_17_formal_review_checkpoint.py",
+          "extension/tests/test_tm_sem_015_graph_v2_approval.py",
+          "extension/tests/test_versioned_observed_evidence.py"
+        ],
+        "result": "1256 passed, 2 deselected"
+      },
+      {
+        "scope": "initialized-reference moving current-policy assertions",
+        "command": "python -m pytest -q -p no:cacheprovider --tb=short extension/tests/course_portal/test_cp_sem_066_clean_initial_state.py::test_cp_sem_066_v2_reference_has_completed_post_activation_validation extension/tests/finance_portal/test_fp_sem_061_clean_initial_state.py::test_fp_sem_061_v2_reference_has_completed_post_activation_validation",
+        "result": "2 passed"
+      },
+      {
+        "scope": "final graph-v2 moving-policy naming delta",
+        "command": "python -m pytest -q -p no:cacheprovider --tb=short extension/tests/test_booking_validator_support.py extension/tests/test_tm_sem_015_graph_v2_approval.py",
+        "result": "20 passed (rerun; included in the 1,256-test affected suite)"
+      }
+    ],
+    "passed": 1258,
+    "failed": 0,
+    "deselected": 2,
+    "deselection_reasons": [
+      "The inherited Batch C Group 4 check requires the absent untracked copy .validation-artifacts/batch-c-group-4-initial-contracts/cp-sem-066.json.",
+      "The inherited Batch C Group 5 check requires the absent untracked copy .validation-artifacts/batch-c-group-5-initial-contracts/fp-sem-058.json."
+    ]
+  },
+  "review_finding_corrections": {
+    "status": "PASS_PENDING_INDEPENDENT_DELTA_REVIEW",
+    "historical_batch3_readme_binding": {
+      "execution_count": 232,
+      "added_case_count": 27,
+      "results_sha256": "292751842ab31c133fe3919c3469bd90e658ed218a8a175acc307448c9ccb770",
+      "negative_probes": [
+        "incorrect execution count",
+        "missing added-case outcome",
+        "changed results digest"
+      ]
+    },
+    "approval_inventory": {
+      "record_count": 107,
+      "canonical_sha256": "5aabe9e9ecd58218f620e284dc99348f56ac57a99d23a3f3643507a335e99456",
+      "raw_review_files_modified": false,
+      "single_record_digest_mutation_changes_inventory_digest": true
+    },
+    "baseline_configuration_probe": {
+      "mutated_case": "cp-sem-005",
+      "mutated_field": "clean_run",
+      "case_count_preserved": 286,
+      "unique_case_ids_preserved": 286,
+      "manifest_count_preserved": 174,
+      "added_33_membership_preserved": true,
+      "rejection": "original 253 case configuration digest changed"
+    },
+    "commands": [
+      {
+        "command": "python -m pytest -q -p no:cacheprovider --tb=short extension/tests/test_checkout_batch3_27_approval_preparation.py extension/tests/test_checkout_33_activation_preparation.py",
+        "result": "169 passed"
+      },
+      {
+        "command": "python -m pytest -q -p no:cacheprovider --tb=short extension/tests/test_checkout_33_activation_preparation.py extension/tests/test_checkout_batch3_27_approval_preparation.py extension/tests/test_checkout_batch4_20_activation.py extension/tests/test_checkout_current_policy_compatibility.py",
+        "result": "231 passed"
+      }
+    ]
+  },
+  "post_activation_validation_required": true,
+  "limitations": [
+    "The sealed package records two stopped helper-only preflight attempts but does not retain their exact failed commands or raw stdout/stderr; both stopped before materialization.",
+    "Prospective validation is not post-activation validation and must not be recorded as such.",
+    "The external package and materialized corpus are retained separately and include historical absolute Windows provenance paths.",
+    "Candidate recovery and technical policy validation are not LLM-confirmed semantic detection.",
+    "co-sem-139 remains MODERATE confidence and is accepted only against the supervisor-provided transcript; no independent spoken-audio verification is claimed."
+  ]
+}

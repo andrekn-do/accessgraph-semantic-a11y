@@ -198,14 +198,14 @@ def test_historical_bs_sem_125_v1_cannot_satisfy_graph_v2_requirement() -> None:
       {"bs-sem-125"}, {"bs-sem-125": requirements["bs-sem-125"]})
 
 
-def test_active_253_case_manifest_selects_only_graph_v2() -> None:
+def test_active_286_case_manifest_selects_only_graph_v2() -> None:
   active_plan = _json(PACKAGE / "current-policy-validation-plan.json")
   active = build_combined_manifest(active_plan)
   active_ids = {item["case_id"] for item in active["cases"]}
 
-  assert len(active_ids) == 253
+  assert len(active_ids) == 286
   assert APPROVED_CASES.issubset(active_ids)
-  assert len(active_plan["active_manifests"]) == 141
+  assert len(active_plan["active_manifests"]) == 174
   assert "booking-bs-sem-125-graph-v2-reviewed-manifest.json" in (
     active_plan["active_manifests"])
   assert "booking-bs-sem-125-reviewed-proposal-manifest.json" not in (
@@ -224,11 +224,11 @@ def test_active_policy_selects_only_the_approved_booking_cases() -> None:
     item["case_id"] for item in manifest["cases"]
     if item["case_id"].startswith("bs-sem-")
   }
-  assert len(manifest["cases"]) == 253
+  assert len(manifest["cases"]) == 286
   assert booking_ids == APPROVED_CASES
-  assert status["implemented_case_count"] == 253
+  assert status["implemented_case_count"] == 286
   assert status["status_counts"] == {
-    "PASS": 251, "FAIL": 0, "INSUFFICIENT_EVIDENCE": 2, "UNCONTRACTED": 0,
+    "PASS": 284, "FAIL": 0, "INSUFFICIENT_EVIDENCE": 2, "UNCONTRACTED": 0,
   }
   assert status["status_count_basis"] == (
-    "post-activation-checkout-batch4-20-253-case-validation")
+    "prospective-checkout-33-286-case-validation")

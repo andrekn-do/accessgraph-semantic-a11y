@@ -201,9 +201,9 @@ def test_current_policy_selects_track_c_without_rewriting_historical_results() -
     item["case_id"] for item in current_policy_validation.build_combined_manifest(plan)["cases"]
   }
   assert set(CASES).issubset(active)
-  assert status["implemented_case_count"] == 253
+  assert status["implemented_case_count"] == 286
   assert status["status_counts"] == {
-    "PASS": 251,
+    "PASS": 284,
     "FAIL": 0,
     "INSUFFICIENT_EVIDENCE": 2,
     "UNCONTRACTED": 0,

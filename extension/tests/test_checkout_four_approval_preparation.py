@@ -226,10 +226,10 @@ def test_policy_approval_inventory_and_co_sem_092_are_preserved() -> None:
     all_approvals = sorted(PACKAGE.glob("checkout-co-sem-*-review.json"), key=lambda path: path.name)
     prospective = [path for path in all_approvals if path.stem.removeprefix("checkout-").removesuffix("-review") in CASES]
     approvals = [path for path in all_approvals if path not in prospective]
-    assert len(plan["active_manifests"]) == 141
-    assert status["implemented_case_count"] == 253
+    assert len(plan["active_manifests"]) == 174
+    assert status["implemented_case_count"] == 286
     assert status["status_counts"] == {
-        "PASS": 251, "FAIL": 0, "INSUFFICIENT_EVIDENCE": 2, "UNCONTRACTED": 0,
+        "PASS": 284, "FAIL": 0, "INSUFFICIENT_EVIDENCE": 2, "UNCONTRACTED": 0,
     }
     assert len(requirements["cases"]) == 35
     assert len(all_approvals) == 107
@@ -238,7 +238,7 @@ def test_policy_approval_inventory_and_co_sem_092_are_preserved() -> None:
     inventory = "".join(f"{path.name}\t{_sha(path)}\n" for path in approvals).encode()
     assert hashlib.sha256(inventory).hexdigest() == index["predecessor_approval_inventory"]["inventory_sha256"]
     for case_id in CASES:
-        assert f"checkout-{case_id}-reviewed-proposal-manifest.json" not in plan["active_manifests"]
+        assert f"checkout-{case_id}-reviewed-proposal-manifest.json" in plan["active_manifests"]
         assert (PACKAGE / f"checkout-{case_id}-review.json").is_file()
     assert "checkout-co-sem-092-reviewed-proposal-manifest.json" not in plan["active_manifests"]
     assert not (PACKAGE / "checkout-co-sem-092-review.json").exists()

@@ -36,6 +36,13 @@ TARGET_CASES = frozenset({
   "co-sem-047", "co-sem-052", "co-sem-060", "co-sem-087", "co-sem-088",
   "co-sem-089", "co-sem-091", "co-sem-094", "co-sem-100", "co-sem-101",
   "co-sem-102", "co-sem-103", "co-sem-104", "co-sem-116", "co-sem-117",
+  "co-sem-006", "co-sem-007", "co-sem-008", "co-sem-009", "co-sem-010",
+  "co-sem-011", "co-sem-016", "co-sem-017", "co-sem-028", "co-sem-029",
+  "co-sem-031", "co-sem-032", "co-sem-035", "co-sem-036", "co-sem-037",
+  "co-sem-038", "co-sem-041", "co-sem-042", "co-sem-044", "co-sem-045",
+  "co-sem-053", "co-sem-055", "co-sem-056", "co-sem-058", "co-sem-059",
+  "co-sem-066", "co-sem-095", "co-sem-097", "co-sem-112", "co-sem-113",
+  "co-sem-114", "co-sem-129", "co-sem-139",
 })
 TRACKER_FIELDS = (
   "case_id", "violation_type", "app", "short_description", "pattern", "tier",
@@ -89,16 +96,16 @@ def test_checkout_tracker_membership_is_narrow_and_normalized() -> None:
   assert all(case_id.startswith("co-sem-") for case_id in checkout)
 
 
-def test_active_policy_matches_prospectively_validated_253_case_membership() -> None:
+def test_active_policy_matches_prospectively_validated_286_case_membership() -> None:
   active = current_policy.build_combined_manifest(_read_json(ACTIVE_PLAN))
   prospective = current_policy.build_combined_manifest(_prospective_plan())
   active_ids = {item["case_id"] for item in active["cases"]}
   prospective_ids = {item["case_id"] for item in prospective["cases"]}
 
-  assert len(active_ids) == 253
+  assert len(active_ids) == 286
   assert {case_id for case_id in active_ids if case_id.startswith("co-sem-")} == (
     TARGET_CASES)
-  assert len(prospective_ids) == 253
+  assert len(prospective_ids) == 286
   assert prospective_ids == active_ids
 
 

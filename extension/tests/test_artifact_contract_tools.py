@@ -538,8 +538,8 @@ def test_checkout_task_manager_and_booking_extend_tracker_and_current_policy() -
     "task-manager",
   })
   active_checkout = accepted & implemented_checkout
-  assert len(accepted) == 253
-  assert len(active_checkout) == 74
+  assert len(accepted) == 286
+  assert len(active_checkout) == 107
   assert accepted == (
     implemented_course_finance | implemented_task_manager | implemented_booking
     | active_checkout)
@@ -1225,9 +1225,9 @@ def test_batch_c_group_5_package_tracks_all_final_finance_cases() -> None:
   assert all(item["status"] == "INSUFFICIENT_EVIDENCE"
              for item in review["exceptions"])
   assert remaining["summary"]["case_count"] == 0
-  assert remaining["summary"]["reviewed_contract_count"] == 247
-  assert remaining["summary"]["completed_contract_count"] == 247
-  assert remaining["summary"]["authored_contract_count"] == 253
+  assert remaining["summary"]["reviewed_contract_count"] == 280
+  assert remaining["summary"]["completed_contract_count"] == 280
+  assert remaining["summary"]["authored_contract_count"] == 286
   assert remaining["summary"]["review_pending_contract_count"] == 6
   assert remaining["cases"] == []
 
@@ -1247,14 +1247,14 @@ def test_reviewed_current_policy_status_is_explicit() -> None:
   status = json.loads((
     PACKAGE / "reviewed-current-policy-status.json"
   ).read_text(encoding="utf-8"))
-  assert status["reviewed_contract_count"] == 247
+  assert status["reviewed_contract_count"] == 280
   assert status["status_counts"] == {
-    "PASS": 246,
+    "PASS": 279,
     "FAIL": 0,
     "INSUFFICIENT_EVIDENCE": 1,
     "NOT_APPLICABLE": 0,
   }
-  assert status["state_local"] == {"contract_count": 218, "PASS": 218}
+  assert status["state_local"] == {"contract_count": 251, "PASS": 251}
   assert set(status["graph_dependent"]["reference_backfill_required"]) == {
     "fp-sem-029",
   }
@@ -1269,14 +1269,14 @@ def test_implemented_current_policy_status_reconciles_all_253_cases() -> None:
   status = json.loads((
     PACKAGE / "implemented-current-policy-status.json"
   ).read_text(encoding="utf-8"))
-  assert status["implemented_case_count"] == 253
+  assert status["implemented_case_count"] == 286
   assert status["coverage"] == {
-    "reviewed_contracts": 247,
+    "reviewed_contracts": 280,
     "review_pending_contracts": 6,
     "uncontracted_cases": 0,
   }
   assert status["status_counts"] == {
-    "PASS": 251,
+    "PASS": 284,
     "FAIL": 0,
     "INSUFFICIENT_EVIDENCE": 2,
     "UNCONTRACTED": 0,
@@ -1299,8 +1299,8 @@ def test_current_policy_plan_selects_one_active_contract_for_every_case() -> Non
   cases = manifest["cases"]
   by_id = {item["case_id"]: item for item in cases}
 
-  assert len(cases) == 253
-  assert len(by_id) == 253
+  assert len(cases) == 286
+  assert len(by_id) == 286
   assert by_id["cp-sem-014"]["contract"] == (
     "contracts/transformed-reference-reviewed/cp-sem-014.json")
   assert by_id["fp-sem-044"]["contract"] == (

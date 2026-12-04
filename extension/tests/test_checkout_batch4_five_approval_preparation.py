@@ -290,10 +290,10 @@ def test_current_policy_selection_and_approval_inventory_are_preserved() -> None
     plan = _json(PACKAGE / "current-policy-validation-plan.json")
     status = _json(PACKAGE / "implemented-current-policy-status.json")
     index = _index()
-    assert len(plan["active_manifests"]) == 141
-    assert status["implemented_case_count"] == 253
+    assert len(plan["active_manifests"]) == 174
+    assert status["implemented_case_count"] == 286
     assert status["status_counts"] == {
-        "PASS": 251, "FAIL": 0, "INSUFFICIENT_EVIDENCE": 2, "UNCONTRACTED": 0,
+        "PASS": 284, "FAIL": 0, "INSUFFICIENT_EVIDENCE": 2, "UNCONTRACTED": 0,
     }
     current_prospective = {"co-sem-097", "co-sem-112", "co-sem-129", "co-sem-139"}
     approvals = sorted((path for path in PACKAGE.glob("checkout-co-sem-*-review.json")

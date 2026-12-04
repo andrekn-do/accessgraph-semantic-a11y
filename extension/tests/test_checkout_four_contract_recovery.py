@@ -283,15 +283,15 @@ def test_json_control_bytes_whitespace_scope_and_active_policy_exclusion() -> No
     if path.suffix == ".json":
       json.loads(data.decode("utf-8"))
   status = _json(PACKAGE / "implemented-current-policy-status.json")
-  assert status["implemented_case_count"] == 253
+  assert status["implemented_case_count"] == 286
   assert status["status_counts"] == {
-    "PASS": 251, "FAIL": 0, "INSUFFICIENT_EVIDENCE": 2, "UNCONTRACTED": 0}
+    "PASS": 284, "FAIL": 0, "INSUFFICIENT_EVIDENCE": 2, "UNCONTRACTED": 0}
   assert status["checkout_batch4_20_activation"]["deferred_case_ids"] == ["co-sem-092"]
   plan = _json(PACKAGE / "current-policy-validation-plan.json")
-  assert len(plan["active_manifests"]) == 141
+  assert len(plan["active_manifests"]) == 174
   active: set[str] = set()
   for relative in plan["active_manifests"]:
     active.update(case["case_id"] for case in _json(PACKAGE / relative)["cases"])
-  assert len(active) == 253
-  assert not active.intersection(CASE_IDS)
+  assert len(active) == 286
+  assert set(CASE_IDS) <= active
   assert "co-sem-092" not in active

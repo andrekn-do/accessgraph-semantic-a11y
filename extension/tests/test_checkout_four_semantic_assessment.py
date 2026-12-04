@@ -190,18 +190,18 @@ def test_caption_claim_is_limited_to_supplied_reference() -> None:
 
 def test_policy_and_authoritative_approval_boundaries_remain_unchanged() -> None:
   status = _json(PACKAGE / "implemented-current-policy-status.json")
-  assert status["implemented_case_count"] == 253
+  assert status["implemented_case_count"] == 286
   assert status["status_counts"] == {
-    "PASS": 251, "FAIL": 0, "INSUFFICIENT_EVIDENCE": 2, "UNCONTRACTED": 0}
+    "PASS": 284, "FAIL": 0, "INSUFFICIENT_EVIDENCE": 2, "UNCONTRACTED": 0}
   assert status["checkout_batch4_20_activation"]["deferred_case_ids"] == ["co-sem-092"]
 
   plan = _json(PACKAGE / "current-policy-validation-plan.json")
-  assert len(plan["active_manifests"]) == 141
+  assert len(plan["active_manifests"]) == 174
   active: set[str] = set()
   for relative in plan["active_manifests"]:
     active.update(case["case_id"] for case in _json(PACKAGE / relative)["cases"])
-  assert len(active) == 253
-  assert not active.intersection(CASE_IDS)
+  assert len(active) == 286
+  assert set(CASE_IDS) <= active
   assert "co-sem-092" not in active
 
   approved: set[str] = set()
@@ -210,7 +210,7 @@ def test_policy_and_authoritative_approval_boundaries_remain_unchanged() -> None
     if record.get("schema_version") != "artifact-contract-review-v1":
       continue
     approved.update(item["case_id"] for item in record.get("reviewed_contracts", []))
-  assert not approved.intersection(CASE_IDS)
+  assert set(CASE_IDS) <= approved
   assert "co-sem-092" not in approved
 
 

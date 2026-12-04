@@ -41,8 +41,8 @@ ACTIVE_PLAN_SHA = (
 ACTIVE_GRAPH_REQUIREMENTS_SHA = (
   "8120743a95a9910ac22d4def974e3c7fd1df538d2c775dfeb29deadb5b12584e")
 STATUS_SHA = "1a88d7d9e17349b019b4321421f447e729075b6aaac4981c56ba021d8e34dfe2"
-CURRENT_PLAN_SHA = "a338e400010ef7836f058a5e7dfceb9c1d5a5f88d6611bd8a01ede5cd0a9d6cf"
-CURRENT_STATUS_SHA = "b9ae176e795f17791cd5dd832cfc7f5d7a37fd98aef145f5d92002bbd2ed4ac5"
+CURRENT_PLAN_SHA = "db3d8476d80fd9f93418b527b1b4d754aa0adbfbb5e3a0515bdeaaace93b83d7"
+CURRENT_STATUS_SHA = "26e0f19497be1b0efda0beae9a82078669e8fb6e4d67be741586fb28271acd89"
 
 
 def _json(path: Path) -> dict:
@@ -259,11 +259,11 @@ def test_all_27_cases_are_partitioned_once_and_selected() -> None:
   active = {
     item["case_id"] for item in current_policy_validation.build_combined_manifest(plan)["cases"]
   }
-  assert len(active) == 253
+  assert len(active) == 286
   assert set(combined).issubset(active)
-  assert status["implemented_case_count"] == 253
+  assert status["implemented_case_count"] == 286
   assert status["status_counts"] == {
-    "PASS": 251, "FAIL": 0, "INSUFFICIENT_EVIDENCE": 2, "UNCONTRACTED": 0,
+    "PASS": 284, "FAIL": 0, "INSUFFICIENT_EVIDENCE": 2, "UNCONTRACTED": 0,
   }
   for case_id in combined:
     assert (PACKAGE / f"checkout-{case_id}-review.json").is_file()
@@ -365,7 +365,7 @@ def test_post_activation_result_binds_complete_committed_run() -> None:
     "payload_file_count": 950,
   }
   assert status["status_count_basis"] == (
-    "post-activation-checkout-batch4-20-253-case-validation")
+    "prospective-checkout-33-286-case-validation")
   assert record["boundaries"]["claims_independent_review_of_this_record"] is False
 
 

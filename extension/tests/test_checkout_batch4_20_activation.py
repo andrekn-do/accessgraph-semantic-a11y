@@ -21,8 +21,8 @@ HISTORICAL_233_RESULTS = (
   PACKAGE / "checkout-batch3-27-artifact-policy-activation-results.json")
 ACTIVATION_RESULTS_SHA256 = "2579c4629df5855bef3a1540743f9dee5eb4a2c081f088526104c6dd9508f096"
 HISTORICAL_233_RESULTS_SHA256 = "e84cf539baf740ff45f8bca5db4e8a55b0717a6e30998539b2f13d4582d93ed1"
-LIVE_PLAN_SHA256 = "a338e400010ef7836f058a5e7dfceb9c1d5a5f88d6611bd8a01ede5cd0a9d6cf"
-LIVE_STATUS_SHA256 = "b9ae176e795f17791cd5dd832cfc7f5d7a37fd98aef145f5d92002bbd2ed4ac5"
+HISTORICAL_253_PLAN_SHA256 = (
+  "a338e400010ef7836f058a5e7dfceb9c1d5a5f88d6611bd8a01ede5cd0a9d6cf")
 
 CASES = (
   "co-sem-020", "co-sem-021", "co-sem-023", "co-sem-024", "co-sem-052",
@@ -101,15 +101,13 @@ def _validate_approval_binding(
 
 def test_exact_partial_cohort_activation_membership() -> None:
   plan = _plan()
-  assert len(plan["active_manifests"]) == 141
-  assert tuple(plan["active_manifests"][-len(MANIFESTS):]) == MANIFESTS
+  assert tuple(plan["active_manifests"][121:141]) == MANIFESTS
   assert len(plan["active_manifests"]) == len(set(plan["active_manifests"]))
   assert "checkout-co-sem-092-reviewed-proposal-manifest.json" not in (
     plan["active_manifests"])
 
   manifest = current_policy.build_combined_manifest(plan)
   active_ids = [item["case_id"] for item in manifest["cases"]]
-  assert len(active_ids) == 253
   assert len(active_ids) == len(set(active_ids))
   assert set(CASES) <= set(active_ids)
   assert "co-sem-092" not in active_ids
@@ -208,14 +206,12 @@ def test_incorrect_checkout_reference_pin_is_rejected(tmp_path: Path) -> None:
 
 def test_post_activation_record_binds_completed_253_case_run() -> None:
   record = _json(ACTIVATION_RESULTS)
-  status = _json(PACKAGE / "implemented-current-policy-status.json")
   validation = record["post_activation_validation"]
   cohort = validation["cohort_result"]
 
   assert _sha(ACTIVATION_RESULTS) == ACTIVATION_RESULTS_SHA256
-  assert _sha(PLAN_PATH) == LIVE_PLAN_SHA256
-  assert _sha(PACKAGE / "implemented-current-policy-status.json") == (
-    LIVE_STATUS_SHA256)
+  assert record["active_policy_binding"]["current_policy_plan"]["sha256"] == (
+    HISTORICAL_253_PLAN_SHA256)
   assert record["schema_version"] == "artifact-policy-case-activation-results-v1"
   assert record["review_status"] == "implementation-pending-independent-review"
   assert record["activation"] == {
@@ -241,8 +237,6 @@ def test_post_activation_record_binds_completed_253_case_run() -> None:
     "PASS": 251, "FAIL": 0, "INSUFFICIENT_EVIDENCE": 2,
     "NOT_APPLICABLE": 0,
   }
-  assert status["status_count_basis"] == (
-    "post-activation-checkout-batch4-20-253-case-validation")
 
 
 def test_post_activation_record_preserves_outcomes_and_preclassification() -> None:

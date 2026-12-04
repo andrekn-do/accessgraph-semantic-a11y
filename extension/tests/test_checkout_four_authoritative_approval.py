@@ -257,12 +257,12 @@ def test_policy_and_historical_boundaries_are_preserved() -> None:
     plan = _json(PLAN)
     status = _json(STATUS)
     requirements = _json(GRAPH_REQUIREMENTS)
-    assert len(plan["active_manifests"]) == 141
-    assert status["implemented_case_count"] == 253
-    assert status["status_counts"] == {"PASS": 251, "FAIL": 0, "INSUFFICIENT_EVIDENCE": 2, "UNCONTRACTED": 0}
+    assert len(plan["active_manifests"]) == 174
+    assert status["implemented_case_count"] == 286
+    assert status["status_counts"] == {"PASS": 284, "FAIL": 0, "INSUFFICIENT_EVIDENCE": 2, "UNCONTRACTED": 0}
     assert len(requirements["cases"]) == 35
     for case_id in CASES:
-        assert f"checkout-{case_id}-reviewed-proposal-manifest.json" not in plan["active_manifests"]
+        assert f"checkout-{case_id}-reviewed-proposal-manifest.json" in plan["active_manifests"]
     assert "checkout-co-sem-092-reviewed-proposal-manifest.json" not in plan["active_manifests"]
 
 

@@ -154,23 +154,23 @@ def test_materialization_is_idempotent_and_contract_valid(case_id: str, tmp_path
   assert result["unexpected_differences"] == []
 
 
-def test_checkpoint_is_inactive_and_manual_cases_are_excluded() -> None:
+def test_historical_checkpoint_is_preserved_and_all_cases_are_now_active() -> None:
   plan = _json(PACKAGE / "current-policy-validation-plan.json")
   status = _json(PACKAGE / "implemented-current-policy-status.json")
   accepted = [
     item["case_id"]
     for item in current_policy_validation.build_combined_manifest(plan)["cases"]
   ]
-  assert len(accepted) == len(set(accepted)) == 253
-  assert not set(EXPECTED_CASES) & set(accepted)
-  assert not set(MANUAL_CASES) & set(accepted)
-  assert status["implemented_case_count"] == 253
+  assert len(accepted) == len(set(accepted)) == 286
+  assert set(EXPECTED_CASES) <= set(accepted)
+  assert set(MANUAL_CASES) <= set(accepted)
+  assert status["implemented_case_count"] == 286
   assert status["status_counts"] == {
-    "PASS": 251, "FAIL": 0, "INSUFFICIENT_EVIDENCE": 2, "UNCONTRACTED": 0,
+    "PASS": 284, "FAIL": 0, "INSUFFICIENT_EVIDENCE": 2, "UNCONTRACTED": 0,
   }
   for case_id in EXPECTED_CASES:
     assert (PACKAGE / f"checkout-{case_id}-review.json").is_file()
-    assert f"checkout-{case_id}-reviewed-proposal-manifest.json" not in plan["active_manifests"]
+    assert f"checkout-{case_id}-reviewed-proposal-manifest.json" in plan["active_manifests"]
   prospective = set(_json(PACKAGE / (
     "review-evidence/checkout-four-authoritative-approval/"
     "checkpoint-index.json"))["case_ids"])
@@ -184,7 +184,7 @@ def test_checkpoint_is_inactive_and_manual_cases_are_excluded() -> None:
   for case_id in MANUAL_CASES:
     assert case_id not in historical_approvals
     assert (PACKAGE / f"checkout-{case_id}-review.json").is_file()
-    assert f"checkout-{case_id}-reviewed-proposal-manifest.json" not in plan["active_manifests"]
+    assert f"checkout-{case_id}-reviewed-proposal-manifest.json" in plan["active_manifests"]
 
 
 def test_readme_is_accurate_and_has_no_control_bytes() -> None:

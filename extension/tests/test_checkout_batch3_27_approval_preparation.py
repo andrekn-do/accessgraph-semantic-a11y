@@ -28,11 +28,17 @@ CURRENT_PLAN_SHA256 = (
 CURRENT_STATUS_SHA256 = (
   "5e7b48bde54dfd56d5a1aabd91dd7d63eaded1b209ff7e8fa51907db4af2808c")
 LIVE_PLAN_SHA256 = (
-  "a338e400010ef7836f058a5e7dfceb9c1d5a5f88d6611bd8a01ede5cd0a9d6cf")
+  "db3d8476d80fd9f93418b527b1b4d754aa0adbfbb5e3a0515bdeaaace93b83d7")
 LIVE_STATUS_SHA256 = (
-  "b9ae176e795f17791cd5dd832cfc7f5d7a37fd98aef145f5d92002bbd2ed4ac5")
+  "26e0f19497be1b0efda0beae9a82078669e8fb6e4d67be741586fb28271acd89")
 POST_ACTIVATION_RESULTS_SHA256 = (
   "292751842ab31c133fe3919c3469bd90e658ed218a8a175acc307448c9ccb770")
+HISTORICAL_README_LINES = (
+  "- Execution: 232 executed cases plus the authorized `fp-sem-029` "
+  "preclassification.",
+  "- Added outcomes: All 27 newly selected Checkout Batch 3 cases passed.",
+  f"- Results SHA-256: `{POST_ACTIVATION_RESULTS_SHA256}`.",
+)
 APPROVAL_COMPLETED_ON = "2026-12-01"
 REVIEW_CHECKPOINT_COMMIT = "b22dc6acfa6e9a7f192537199a5b611631ae29e0"
 REVIEW_CHECKPOINT_TREE = "951e09674670f935dfcc1bec3d154cfd2e0de302"
@@ -61,6 +67,12 @@ def _json(path: Path) -> dict:
 
 def _sha(path: Path) -> str:
   return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def _assert_batch3_readme_history(content: str) -> None:
+  lines = set(content.splitlines())
+  for expected in HISTORICAL_README_LINES:
+    assert expected in lines
 
 
 def _index() -> dict:
@@ -309,9 +321,9 @@ def test_batch3_approvals_are_selected_without_rewriting_preparation_history() -
   index = _index()
   plan = _json(PACKAGE / "current-policy-validation-plan.json")
   status = _json(PACKAGE / "implemented-current-policy-status.json")
-  assert status["implemented_case_count"] == 253
+  assert status["implemented_case_count"] == 286
   assert status["status_counts"] == {
-    "PASS": 251, "FAIL": 0, "INSUFFICIENT_EVIDENCE": 2, "UNCONTRACTED": 0}
+    "PASS": 284, "FAIL": 0, "INSUFFICIENT_EVIDENCE": 2, "UNCONTRACTED": 0}
   for case_id in index["case_ids"]:
     assert f"checkout-{case_id}-reviewed-proposal-manifest.json" in (
       plan["active_manifests"])
@@ -396,7 +408,7 @@ def test_post_activation_record_binds_completed_233_case_run() -> None:
     POST_ACTIVATION_RESULTS_SHA256)
   assert validation["execution"]["exit_code"] == 0
   assert status["status_count_basis"] == (
-    "post-activation-checkout-batch4-20-253-case-validation")
+    "prospective-checkout-33-286-case-validation")
 
 
 def test_post_activation_record_preserves_all_outcomes_and_preclassification() -> None:
@@ -490,8 +502,24 @@ def test_post_activation_package_comparison_and_boundaries_are_truthful() -> Non
     "all_individual_outcomes_preserved"] is True
   assert record["boundaries"]["modifies_active_policy"] is False
   assert record["boundaries"]["claims_independent_review_of_this_record"] is False
-  assert "232 executed cases" in content
-  assert "All 27 newly selected Checkout Batch 3 cases passed" in content
-  assert POST_ACTIVATION_RESULTS_SHA256 in content
+  _assert_batch3_readme_history(content)
+  assert "The CLI executed 285 cases and emitted 286 reports" in content
+  assert "All 33 additions passed" in content
+  assert "Historical 233-case" in content
   assert {byte for byte in ARTIFACT_README.read_bytes()
           if byte < 32 and byte not in {9, 10, 13}} == set()
+
+
+@pytest.mark.parametrize(("original", "replacement"), (
+  ("232 executed cases", "231 executed cases"),
+  ("All 27 newly selected", "All 26 newly selected"),
+  (POST_ACTIVATION_RESULTS_SHA256, "0" * 64),
+))
+def test_historical_readme_binding_rejects_changed_values(
+  original: str, replacement: str,
+) -> None:
+  content = ARTIFACT_README.read_text(encoding="utf-8")
+  altered = content.replace(original, replacement, 1)
+  assert altered != content
+  with pytest.raises(AssertionError):
+    _assert_batch3_readme_history(altered)

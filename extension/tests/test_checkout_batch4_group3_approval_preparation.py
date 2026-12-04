@@ -22,7 +22,7 @@ SOURCE_INDEX = PACKAGE / (
 SOURCE_INDEX_SHA256 = (
   "b26853f532c557ff6c2897ec3f010c6f3b6b13ea0100fddcfce8741473e780f9")
 CURRENT_PLAN_SHA256 = (
-  "a338e400010ef7836f058a5e7dfceb9c1d5a5f88d6611bd8a01ede5cd0a9d6cf")
+  "db3d8476d80fd9f93418b527b1b4d754aa0adbfbb5e3a0515bdeaaace93b83d7")
 HISTORICAL_README_SHA256 = (
   "c4ada916624d916cee5f801ec7af30832f04dac6c6c6a603e2b7bb412f6716ee")
 HISTORICAL_APPROVAL_INVENTORY_SHA256 = (
@@ -553,10 +553,10 @@ def test_no_orphans_approvals_activation_or_raw_evidence_duplication() -> None:
   status = _json(PACKAGE / "implemented-current-policy-status.json")
   assert _sha(PACKAGE / "current-policy-validation-plan.json") == (
     CURRENT_PLAN_SHA256)
-  assert len(plan["active_manifests"]) == 141
-  assert status["implemented_case_count"] == 253
+  assert len(plan["active_manifests"]) == 174
+  assert status["implemented_case_count"] == 286
   assert status["status_counts"] == {
-    "PASS": 251, "FAIL": 0, "INSUFFICIENT_EVIDENCE": 2,
+    "PASS": 284, "FAIL": 0, "INSUFFICIENT_EVIDENCE": 2,
     "UNCONTRACTED": 0,
   }
   current_prospective = {"co-sem-097", "co-sem-112", "co-sem-129", "co-sem-139"}

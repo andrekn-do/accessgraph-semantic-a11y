@@ -330,10 +330,10 @@ def test_policy_selection_and_historical_boundaries_are_preserved() -> None:
     preparation = _json(PREPARATION)
     plan = _json(PLAN)
     status = _json(STATUS)
-    assert len(plan["active_manifests"]) == 141
-    assert status["implemented_case_count"] == 253
+    assert len(plan["active_manifests"]) == 174
+    assert status["implemented_case_count"] == 286
     assert status["status_counts"] == {
-        "PASS": 251, "FAIL": 0, "INSUFFICIENT_EVIDENCE": 2,
+        "PASS": 284, "FAIL": 0, "INSUFFICIENT_EVIDENCE": 2,
         "UNCONTRACTED": 0,
     }
     for case_id in CASES:

@@ -667,8 +667,8 @@ def test_frozen_source_v2_references_are_active_without_changing_membership() ->
       "approval_id": authorization["approval_id"],
       "approval_record_sha256": _sha256(authorization_path),
     }
-  assert status["implemented_case_count"] == 253
-  assert len(active_case_ids) == 253
+  assert status["implemented_case_count"] == 286
+  assert len(active_case_ids) == 286
   assert FOUR_CASE_ACTIVATED_CASES.issubset(active_case_ids)
   assert {
     path.name for path in PACKAGE.glob(
@@ -709,9 +709,9 @@ def test_frozen_source_v2_references_are_active_without_changing_membership() ->
     "batch-c-group-5-manifest.json",
   }.isdisjoint(plan_data["active_manifests"])
   assert status["status_count_basis"] == (
-    "post-activation-checkout-batch4-20-253-case-validation")
+    "prospective-checkout-33-286-case-validation")
   assert status["status_counts"] == {
-    "PASS": 251, "FAIL": 0, "INSUFFICIENT_EVIDENCE": 2, "UNCONTRACTED": 0,
+    "PASS": 284, "FAIL": 0, "INSUFFICIENT_EVIDENCE": 2, "UNCONTRACTED": 0,
   }
   assert status["insufficient_evidence"] == ["fp-sem-029", "fp-sem-063"]
   initialized_status = status["initialized_reference_review"]
