@@ -497,7 +497,10 @@ def test_no_orphans_activation_or_raw_evidence_duplication() -> None:
     "PASS": 251, "FAIL": 0, "INSUFFICIENT_EVIDENCE": 2,
     "UNCONTRACTED": 0,
   }
-  approvals = sorted(PACKAGE.glob("checkout-co-sem-*-review.json"))
+  current_prospective = {"co-sem-097", "co-sem-112", "co-sem-129", "co-sem-139"}
+  approvals = sorted(path for path in PACKAGE.glob("checkout-co-sem-*-review.json")
+                     if path.stem.removeprefix("checkout-").removesuffix("-review")
+                     not in current_prospective)
   prospective_index = _json(PACKAGE / (
     "review-evidence/checkout-batch4-five-authoritative-approval/"
     "checkpoint-index.json"))

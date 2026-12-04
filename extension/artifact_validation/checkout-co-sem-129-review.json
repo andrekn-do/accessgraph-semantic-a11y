@@ -1,0 +1,238 @@
+{
+  "schema_version": "artifact-contract-review-v1",
+  "cohort": "checkout-co-sem-129-reviewed",
+  "verdict": "PASS",
+  "source_review_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+  "findings": [
+    "Seeded evidence was consulted; no blinded or clean-first semantic-review provenance is claimed.",
+    "Historical absolute package paths are provenance references only and are not guaranteed portable locations.",
+    "Complete retained evidence remains committed and digest-bound; this record does not duplicate or regenerate it.",
+    "Candidate recovery and technical isolation are deterministic pipeline results, not LLM-confirmed semantic detection.",
+    "No independent human accessibility-expert, reviewer signature, or separate LLM-provider confirmation is claimed.",
+    "The model-generated semantic assessment is bound at extension/artifact_validation/review-evidence/checkout-four-semantic-assessment/assessments/co-sem-129.json with SHA-256 33b467110430c70e2294c71a076404272cfd983df888bac70a83488367e63cf7 and HIGH confidence.",
+    "The immutable formal-review proposal is bound at SHA-256 131a607625bf09003904e236add590c842492e86058444d285e7f413ae493879; the inactive approval-preparation checkpoint is commit f2ba3b6eb0bdc126ebfc053e4bccd1ccc0ec49e1, tree e9caef9c6e5b8081bfe4d7ce244254d542e915e7, index SHA-256 0a8a7f864ce852ccb52aa270a8ce436ba217afd5d95df6450517f1b86aff5e72.",
+    "The approved evidence binds frozen Checkout source tree cd3a2dcc9c15912a3bb6c654f83a1cfa0376f4ad, content SHA-256 0840940e56679baa5379126f4b997e7e57c41da6bb64a7a16a74b92f3def29be, and lockfile SHA-256 d8b9e7a5ee06bf0697540cb441e955bdc48c1ffb5679e8cddc2aec2315d54d67.",
+    "Retained evidence is bound by clean tree 356781bfd3aba10b20f4f74b177c8ce3f15ef442de7dffaa4dd7a5c9c44e6417 and seeded tree 40a67b57d303c19f8bc174f766e19ec37390eb8a9e7eb654a5b15c4d3fb70fac; candidate identity or identities cand_7d7e8ddf4cd5, semantic element identity or identities e_6d616c0a, source state_0000 on /products, canonical state CO-S001.",
+    "Production candidate recovery is clean 0/0 and seeded 1/1; contract validation, mutation isolation, target-state binding, DOM isolation, and accessibility-tree isolation are PASS.",
+    "The contract is state-local and graph-free; transition and destination checks are truthfully NOT_APPLICABLE, with no graph requirement or destination reference introduced.",
+    "The coordinated seeded state announces Spanish as pressed and English as unpressed while the document language, displayed content, selected styling, and application state remain English. The retained implementation has no separate pending-locale state.",
+    "This approval accepts the benchmark contract under the documented artifact-policy procedure; it does not independently establish LLM detection correctness.",
+    "This prospective authoritative artifact-contract approval is separate from active-policy selection; the case remains inactive and excluded from the 253-case policy.",
+    "Candidate recovery and technical state isolation are not semantic confirmation.",
+    "The interpretation of aria-pressed is application-specific and is supported by retained implementation and clean behavior.",
+    "Historical absolute package paths remain provenance references and may not be portable.",
+    "No independent human accessibility-expert or separate LLM-provider confirmation is claimed.",
+    "The reviewed contract copy is inactive and pending a separate authoritative formal decision.",
+    "The state-local contract legitimately has no graph transition requirement; transition and destination checks are NOT_APPLICABLE rather than skipped required checks.",
+    "Approval preparation is not activation."
+  ],
+  "semantic_justification": "The coordinated seeded state announces Spanish as pressed and English as unpressed while the document language, displayed content, selected styling, and application state remain English. The retained implementation has no separate pending-locale state.",
+  "contract_count": 1,
+  "contract_directory": "contracts/checkout-co-sem-129-reviewed",
+  "manifest": "checkout-co-sem-129-reviewed-proposal-manifest.json",
+  "expected_cohort": "cohorts/checkout-co-sem-129-reviewed-proposal.json",
+  "clean_first_provenance": "extension/artifact_validation/review-evidence/co-sem-129/review-inputs/co-sem-129-formal-review-proposal.json",
+  "review_completed_on": "2026-12-04",
+  "validation_policy": "Digest-bound case-specific semantic isolation, complete candidate and state binding, production candidate recovery, graph-free status, and explicit model-review provenance.",
+  "completion_marker": "ACCESSGRAPH_EXTENSION_CO_SEM_129_FORMAL_REVIEW_READY",
+  "reviewed_contracts": [
+    {
+      "case_id": "co-sem-129",
+      "sha256": "ad617b9c35700200d7ff35518cee52e89637027aaedccc1109c67600f61d5401"
+    }
+  ],
+  "source_binding": {
+    "application_root": "benchmarks/local-spas/checkout-flow",
+    "application_tree": "cd3a2dcc9c15912a3bb6c654f83a1cfa0376f4ad",
+    "application_sha256": "0840940e56679baa5379126f4b997e7e57c41da6bb64a7a16a74b92f3def29be",
+    "lockfile_sha256": "d8b9e7a5ee06bf0697540cb441e955bdc48c1ffb5679e8cddc2aec2315d54d67",
+    "candidate_id": "cand_7d7e8ddf4cd5",
+    "candidate_ids": [
+      "cand_7d7e8ddf4cd5"
+    ],
+    "semantic_element_id": "e_6d616c0a",
+    "semantic_element_ids": [
+      "e_6d616c0a"
+    ],
+    "candidate_identity_scope": "case-and-run-local",
+    "capture_baseline_commit": "ac336f1705418fbc9b0fe1ad117745a763408814",
+    "capture_baseline_tree": "7f32219d1a9e121bcd8371c88314ed415a3836c9",
+    "review_checkpoint_commit": "f2ba3b6eb0bdc126ebfc053e4bccd1ccc0ec49e1",
+    "review_checkpoint_tree": "e9caef9c6e5b8081bfe4d7ce244254d542e915e7",
+    "review_checkpoint_index_sha256": "0a8a7f864ce852ccb52aa270a8ce436ba217afd5d95df6450517f1b86aff5e72",
+    "source_checkpoint_commit": "957092412bb4e48d3f9843a36627d150aa665357",
+    "source_checkpoint_tree": "bceb768320d015a8bb208e672f3ad13b1eb73335",
+    "source_checkpoint_index_path": "extension/artifact_validation/review-evidence/checkout-four-contract-recovery/checkpoint-index.json",
+    "source_checkpoint_index_sha256": "dbab6150c91c7d73976b42b64fc1856295cbf689e491bf39d402a34ccaec6dbc"
+  },
+  "formal_assessment_provenance": {
+    "kind": "model-generated-evidence-review",
+    "path": "extension/artifact_validation/review-evidence/checkout-four-semantic-assessment/assessments/co-sem-129.json",
+    "sha256": "33b467110430c70e2294c71a076404272cfd983df888bac70a83488367e63cf7",
+    "agent_label": "Codex",
+    "independent_human_confirmation": false,
+    "llm_provider_confirmation": false,
+    "seeded_evidence_consulted": true,
+    "clean_first_claimed": false,
+    "confidence": "HIGH"
+  },
+  "evidence_binding": {
+    "proposal_path": "extension/artifact_validation/review-evidence/co-sem-129/review-inputs/co-sem-129-formal-review-proposal.json",
+    "proposal_sha256": "131a607625bf09003904e236add590c842492e86058444d285e7f413ae493879",
+    "semantic_assessment_path": "extension/artifact_validation/review-evidence/checkout-four-semantic-assessment/assessments/co-sem-129.json",
+    "semantic_assessment_sha256": "33b467110430c70e2294c71a076404272cfd983df888bac70a83488367e63cf7",
+    "mapping_path": "extension/artifact_validation/co-sem-129-observed-runs-v1.json",
+    "mapping_sha256": "b627805696b26bb9c1652e1edf7aca85735930cbcffda8d50adccf925e9fdc40",
+    "clean_retained_tree_sha256": "356781bfd3aba10b20f4f74b177c8ce3f15ef442de7dffaa4dd7a5c9c44e6417",
+    "seeded_retained_tree_sha256": "40a67b57d303c19f8bc174f766e19ec37390eb8a9e7eb654a5b15c4d3fb70fac",
+    "clean_recovery": "0/0",
+    "seeded_recovery": "1/1",
+    "candidate_cardinality": 1,
+    "raw_evidence_projection_cardinality": 1,
+    "candidate_bindings": [
+      {
+        "candidate_id": "cand_7d7e8ddf4cd5",
+        "semantic_element_ids": [
+          "e_6d616c0a"
+        ],
+        "target_testids": [
+          "products-language-en",
+          "products-language-es"
+        ],
+        "judgment": "VIOLATION",
+        "confidence": "HIGH"
+      }
+    ],
+    "clean_state": "state_0000",
+    "seeded_state": "state_0000",
+    "route": "/products",
+    "canonical_state": "CO-S001",
+    "taxonomy": "aria-state-mismatch",
+    "semantic_element_id": "e_6d616c0a",
+    "semantic_element_ids": [
+      "e_6d616c0a"
+    ],
+    "target_testids": [
+      "products-language-en",
+      "products-language-es"
+    ],
+    "authorized_dom_paths": [
+      "testid:products-language-en",
+      "testid:products-language-es"
+    ],
+    "authorized_effects": [
+      {
+        "subject_id": "checkout.products.language.en",
+        "property": "aria_pressed"
+      },
+      {
+        "subject_id": "checkout.products.language.es",
+        "property": "aria_pressed"
+      }
+    ],
+    "package_level_control_status": "NOT_CONFIGURED",
+    "configured_controls": [],
+    "contract_validation": "PASS",
+    "mutation_isolation": "PASS",
+    "target_state_binding": "PASS",
+    "dom_isolation": "PASS",
+    "ax_isolation": "PASS",
+    "transition_validation": "NOT_APPLICABLE",
+    "destination_validation": "NOT_APPLICABLE",
+    "required_graph_check_not_applicable": true,
+    "seeded_artifact_consulted": true,
+    "clean_first_provenance_claimed": false,
+    "llm_judgment_performed": false,
+    "authoritative_effect_count": 2,
+    "case_specific_evidence": {
+      "clean_behavior": {
+        "document_language": "en",
+        "visible_content_language": "English",
+        "english_aria_pressed": "true",
+        "spanish_aria_pressed": "false",
+        "visible_selection": "English"
+      },
+      "seeded_behavior": {
+        "document_language": "en",
+        "visible_content_language": "English",
+        "english_aria_pressed": "false",
+        "spanish_aria_pressed": "true",
+        "visible_selection": "English"
+      },
+      "candidate_bindings": [
+        {
+          "candidate_id": "cand_7d7e8ddf4cd5",
+          "semantic_element_ids": [
+            "e_6d616c0a"
+          ],
+          "target_testids": [
+            "products-language-en",
+            "products-language-es"
+          ],
+          "judgment": "VIOLATION",
+          "confidence": "HIGH"
+        }
+      ],
+      "semantic_reasoning": [
+        "The clean implementation and state establish that aria-pressed denotes the currently active locale rather than an unrelated action state.",
+        "The seeded accessibility state announces Spanish as pressed while the document lang, content, and selected styling remain English.",
+        "A screen-reader user would therefore receive a contradictory current-language state."
+      ]
+    },
+    "semantic_assessment": {
+      "semantic_judgment": "EVIDENCE_SUPPORTS_ASSIGNED_VIOLATION",
+      "evidence_sufficiency": "SUFFICIENT",
+      "confidence": "HIGH",
+      "approval_recommendation": "APPROVABLE_WITH_DOCUMENTED_LIMITATIONS",
+      "candidate_findings": null,
+      "semantic_reasoning": [
+        "The clean implementation and state establish that aria-pressed denotes the currently active locale rather than an unrelated action state.",
+        "The seeded accessibility state announces Spanish as pressed while the document lang, content, and selected styling remain English.",
+        "A screen-reader user would therefore receive a contradictory current-language state."
+      ],
+      "strongest_alternative_interpretation": "The pressed state could represent a pending locale choice or an action the user intends to perform rather than the language currently displayed.",
+      "alternative_resolution": {
+        "ruled_out": true,
+        "reason": "The application computes pressed and visible selected styling from the same current-language value, and activation immediately changes that value. No separate pending-selection state exists in the retained implementation or UI."
+      }
+    },
+    "graph_binding": {
+      "required": false,
+      "technical_status": "NOT_REQUIRED",
+      "source": {
+        "state": "state_0000",
+        "route": "/products",
+        "canonical_state": "CO-S001"
+      },
+      "clean_transition": null,
+      "seeded_transition": null,
+      "destination_references": null,
+      "transition_validation": "NOT_APPLICABLE",
+      "destination_validation": "NOT_APPLICABLE",
+      "required_check_not_applicable": true,
+      "mode": "state-local"
+    },
+    "coordinated_requirements": {
+      "required_mutation_targets": [
+        "products-language-en",
+        "products-language-es"
+      ],
+      "required_effects": [
+        {
+          "subject_id": "checkout.products.language.en",
+          "property": "aria_pressed"
+        },
+        {
+          "subject_id": "checkout.products.language.es",
+          "property": "aria_pressed"
+        }
+      ],
+      "all_required": true
+    }
+  },
+  "approval_boundary": {
+    "active_policy_selected": false,
+    "activation_authorized": false,
+    "accepted_current_policy_membership": 253
+  }
+}

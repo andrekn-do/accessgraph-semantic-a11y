@@ -295,7 +295,10 @@ def test_current_policy_selection_and_approval_inventory_are_preserved() -> None
     assert status["status_counts"] == {
         "PASS": 251, "FAIL": 0, "INSUFFICIENT_EVIDENCE": 2, "UNCONTRACTED": 0,
     }
-    approvals = sorted(PACKAGE.glob("checkout-co-sem-*-review.json"), key=lambda p: p.name)
+    current_prospective = {"co-sem-097", "co-sem-112", "co-sem-129", "co-sem-139"}
+    approvals = sorted((path for path in PACKAGE.glob("checkout-co-sem-*-review.json")
+                        if path.stem.removeprefix("checkout-").removesuffix("-review")
+                        not in current_prospective), key=lambda p: p.name)
     assert len(approvals) == 103
     predecessor = [path for path in approvals if path.stem.removeprefix(
         "checkout-").removesuffix("-review") not in CASES]

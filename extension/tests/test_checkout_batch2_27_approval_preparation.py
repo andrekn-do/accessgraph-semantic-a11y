@@ -232,7 +232,10 @@ def test_exact_checkout_approval_inventory_includes_batch3() -> None:
                     batch3["case_ids"] + batch4_group1["case_ids"] +
                     batch4_group2["case_ids"] + batch4_group3["case_ids"])
   }
-  actual = {path.name for path in PACKAGE.glob("checkout-co-sem-*-review.json")}
+  current_prospective = {"co-sem-097", "co-sem-112", "co-sem-129", "co-sem-139"}
+  actual = {path.name for path in PACKAGE.glob("checkout-co-sem-*-review.json")
+            if path.stem.removeprefix("checkout-").removesuffix("-review")
+            not in current_prospective}
   prospective_files = {
     f"checkout-{case_id}-review.json" for case_id in prospective["case_ids"]}
   assert actual == expected | prospective_files

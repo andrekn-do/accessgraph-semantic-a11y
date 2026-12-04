@@ -1,0 +1,284 @@
+{
+  "schema_version": "artifact-contract-review-v1",
+  "cohort": "checkout-co-sem-097-reviewed",
+  "verdict": "PASS",
+  "source_review_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+  "findings": [
+    "Seeded evidence was consulted; no blinded or clean-first semantic-review provenance is claimed.",
+    "Historical absolute package paths are provenance references only and are not guaranteed portable locations.",
+    "Complete retained evidence remains committed and digest-bound; this record does not duplicate or regenerate it.",
+    "Candidate recovery and technical isolation are deterministic pipeline results, not LLM-confirmed semantic detection.",
+    "No independent human accessibility-expert, reviewer signature, or separate LLM-provider confirmation is claimed.",
+    "The model-generated semantic assessment is bound at extension/artifact_validation/review-evidence/checkout-four-semantic-assessment/assessments/co-sem-097.json with SHA-256 f7489fd88ced8981d02453c05917e642de001b502ffc1da2c396b8b2a5612bd1 and HIGH confidence.",
+    "The immutable formal-review proposal is bound at SHA-256 5f3da334e6181878a471c6c7f6fd716bd50ea0d41185e216acf1355187ff7431; the inactive approval-preparation checkpoint is commit f2ba3b6eb0bdc126ebfc053e4bccd1ccc0ec49e1, tree e9caef9c6e5b8081bfe4d7ce244254d542e915e7, index SHA-256 0a8a7f864ce852ccb52aa270a8ce436ba217afd5d95df6450517f1b86aff5e72.",
+    "The approved evidence binds frozen Checkout source tree cd3a2dcc9c15912a3bb6c654f83a1cfa0376f4ad, content SHA-256 0840940e56679baa5379126f4b997e7e57c41da6bb64a7a16a74b92f3def29be, and lockfile SHA-256 d8b9e7a5ee06bf0697540cb441e955bdc48c1ffb5679e8cddc2aec2315d54d67.",
+    "Retained evidence is bound by clean tree cc5552330c78417fecb2e45058a7493abdff0442ee336db3328e41552ec1d08d and seeded tree 4c2863428095b07918e23df2052a130936276b1f71e5b16cb7e503c734ca7da3; candidate identity or identities cand_5bd5c9b01562, cand_556f99f43c9a, semantic element identity or identities e_84ca65c6, e_bc961bb3, source state_0000 on /products, canonical state CO-S001.",
+    "Production candidate recovery is clean 0/0 and seeded 2/2; contract validation, mutation isolation, target-state binding, DOM isolation, and accessibility-tree isolation are PASS.",
+    "The contract is state-local and graph-free; transition and destination checks are truthfully NOT_APPLICABLE, with no graph requirement or destination reference introduced.",
+    "The desk-lamp image and notebook-set image retain distinct sources and product-card context, but each seeded alternative affirmatively describes the opposite product. Nearby correct headings do not make a contradictory image description accurate.",
+    "This approval accepts the benchmark contract under the documented artifact-policy procedure; it does not independently establish LLM detection correctness.",
+    "This prospective authoritative artifact-contract approval is separate from active-policy selection; the case remains inactive and excluded from the 253-case policy.",
+    "Candidate recovery and technical isolation are not semantic confirmation.",
+    "Visual interpretation is based on the retained screenshots and product context, not independent human accessibility-expert review.",
+    "Historical absolute package paths remain provenance references and may not be portable.",
+    "No independent human accessibility-expert or separate LLM-provider confirmation is claimed.",
+    "The reviewed contract copy is inactive and pending a separate authoritative formal decision.",
+    "The state-local contract legitimately has no graph transition requirement; transition and destination checks are NOT_APPLICABLE rather than skipped required checks.",
+    "Approval preparation is not activation."
+  ],
+  "semantic_justification": "The desk-lamp image and notebook-set image retain distinct sources and product-card context, but each seeded alternative affirmatively describes the opposite product. Nearby correct headings do not make a contradictory image description accurate.",
+  "contract_count": 1,
+  "contract_directory": "contracts/checkout-co-sem-097-reviewed",
+  "manifest": "checkout-co-sem-097-reviewed-proposal-manifest.json",
+  "expected_cohort": "cohorts/checkout-co-sem-097-reviewed-proposal.json",
+  "clean_first_provenance": "extension/artifact_validation/review-evidence/co-sem-097/review-inputs/co-sem-097-formal-review-proposal.json",
+  "review_completed_on": "2026-12-04",
+  "validation_policy": "Digest-bound case-specific semantic isolation, complete candidate and state binding, production candidate recovery, graph-free status, and explicit model-review provenance.",
+  "completion_marker": "ACCESSGRAPH_EXTENSION_CO_SEM_097_FORMAL_REVIEW_READY",
+  "reviewed_contracts": [
+    {
+      "case_id": "co-sem-097",
+      "sha256": "bd1c2f4c15b844f89b2eb5d057975a66fdabbc8dc9958d285589532c390a48a5"
+    }
+  ],
+  "source_binding": {
+    "application_root": "benchmarks/local-spas/checkout-flow",
+    "application_tree": "cd3a2dcc9c15912a3bb6c654f83a1cfa0376f4ad",
+    "application_sha256": "0840940e56679baa5379126f4b997e7e57c41da6bb64a7a16a74b92f3def29be",
+    "lockfile_sha256": "d8b9e7a5ee06bf0697540cb441e955bdc48c1ffb5679e8cddc2aec2315d54d67",
+    "candidate_id": null,
+    "candidate_ids": [
+      "cand_5bd5c9b01562",
+      "cand_556f99f43c9a"
+    ],
+    "semantic_element_id": null,
+    "semantic_element_ids": [
+      "e_84ca65c6",
+      "e_bc961bb3"
+    ],
+    "candidate_identity_scope": "case-and-run-local",
+    "capture_baseline_commit": "ac336f1705418fbc9b0fe1ad117745a763408814",
+    "capture_baseline_tree": "7f32219d1a9e121bcd8371c88314ed415a3836c9",
+    "review_checkpoint_commit": "f2ba3b6eb0bdc126ebfc053e4bccd1ccc0ec49e1",
+    "review_checkpoint_tree": "e9caef9c6e5b8081bfe4d7ce244254d542e915e7",
+    "review_checkpoint_index_sha256": "0a8a7f864ce852ccb52aa270a8ce436ba217afd5d95df6450517f1b86aff5e72",
+    "source_checkpoint_commit": "957092412bb4e48d3f9843a36627d150aa665357",
+    "source_checkpoint_tree": "bceb768320d015a8bb208e672f3ad13b1eb73335",
+    "source_checkpoint_index_path": "extension/artifact_validation/review-evidence/checkout-four-contract-recovery/checkpoint-index.json",
+    "source_checkpoint_index_sha256": "dbab6150c91c7d73976b42b64fc1856295cbf689e491bf39d402a34ccaec6dbc"
+  },
+  "formal_assessment_provenance": {
+    "kind": "model-generated-evidence-review",
+    "path": "extension/artifact_validation/review-evidence/checkout-four-semantic-assessment/assessments/co-sem-097.json",
+    "sha256": "f7489fd88ced8981d02453c05917e642de001b502ffc1da2c396b8b2a5612bd1",
+    "agent_label": "Codex",
+    "independent_human_confirmation": false,
+    "llm_provider_confirmation": false,
+    "seeded_evidence_consulted": true,
+    "clean_first_claimed": false,
+    "confidence": "HIGH"
+  },
+  "evidence_binding": {
+    "proposal_path": "extension/artifact_validation/review-evidence/co-sem-097/review-inputs/co-sem-097-formal-review-proposal.json",
+    "proposal_sha256": "5f3da334e6181878a471c6c7f6fd716bd50ea0d41185e216acf1355187ff7431",
+    "semantic_assessment_path": "extension/artifact_validation/review-evidence/checkout-four-semantic-assessment/assessments/co-sem-097.json",
+    "semantic_assessment_sha256": "f7489fd88ced8981d02453c05917e642de001b502ffc1da2c396b8b2a5612bd1",
+    "mapping_path": "extension/artifact_validation/co-sem-097-observed-runs-v1.json",
+    "mapping_sha256": "df9311258802ef6eef310b8e0fe0c8e3950d55a51ee59a2aa382352e6f47cca0",
+    "clean_retained_tree_sha256": "cc5552330c78417fecb2e45058a7493abdff0442ee336db3328e41552ec1d08d",
+    "seeded_retained_tree_sha256": "4c2863428095b07918e23df2052a130936276b1f71e5b16cb7e503c734ca7da3",
+    "clean_recovery": "0/0",
+    "seeded_recovery": "2/2",
+    "candidate_cardinality": 2,
+    "raw_evidence_projection_cardinality": 2,
+    "candidate_bindings": [
+      {
+        "candidate_id": "cand_5bd5c9b01562",
+        "semantic_element_ids": [
+          "e_84ca65c6"
+        ],
+        "target_testids": [
+          "product-image-prod-desk-lamp"
+        ],
+        "judgment": "VIOLATION",
+        "confidence": "HIGH"
+      },
+      {
+        "candidate_id": "cand_556f99f43c9a",
+        "semantic_element_ids": [
+          "e_bc961bb3"
+        ],
+        "target_testids": [
+          "product-image-prod-notebook-set"
+        ],
+        "judgment": "VIOLATION",
+        "confidence": "HIGH"
+      }
+    ],
+    "clean_state": "state_0000",
+    "seeded_state": "state_0000",
+    "route": "/products",
+    "canonical_state": "CO-S001",
+    "taxonomy": "image-alt-not-descriptive",
+    "semantic_element_id": null,
+    "semantic_element_ids": [
+      "e_84ca65c6",
+      "e_bc961bb3"
+    ],
+    "target_testids": [
+      "product-image-prod-desk-lamp",
+      "product-image-prod-notebook-set"
+    ],
+    "authorized_dom_paths": [
+      "testid:product-image-prod-desk-lamp",
+      "testid:product-image-prod-notebook-set"
+    ],
+    "authorized_effects": [
+      {
+        "subject_id": "checkout.products.deskLamp.image",
+        "property": "alt"
+      },
+      {
+        "subject_id": "checkout.products.notebookSet.image",
+        "property": "alt"
+      }
+    ],
+    "package_level_control_status": "NOT_CONFIGURED",
+    "configured_controls": [],
+    "contract_validation": "PASS",
+    "mutation_isolation": "PASS",
+    "target_state_binding": "PASS",
+    "dom_isolation": "PASS",
+    "ax_isolation": "PASS",
+    "transition_validation": "NOT_APPLICABLE",
+    "destination_validation": "NOT_APPLICABLE",
+    "required_graph_check_not_applicable": true,
+    "seeded_artifact_consulted": true,
+    "clean_first_provenance_claimed": false,
+    "llm_judgment_performed": false,
+    "authoritative_effect_count": 2,
+    "case_specific_evidence": {
+      "clean_behavior": {
+        "desk_lamp": {
+          "image": "yellow-shade dark-base desk lamp",
+          "alt": "Desk lamp with adjustable brass shade"
+        },
+        "notebook_set": {
+          "image": "three blue, teal, and coral notebooks",
+          "alt": "Three notebooks with blue, teal, and coral covers"
+        }
+      },
+      "seeded_behavior": {
+        "desk_lamp": {
+          "image": "yellow-shade dark-base desk lamp",
+          "alt": "Three notebooks with blue, teal, and coral covers"
+        },
+        "notebook_set": {
+          "image": "three blue, teal, and coral notebooks",
+          "alt": "Desk lamp with adjustable brass shade"
+        }
+      },
+      "candidate_bindings": [
+        {
+          "candidate_id": "cand_5bd5c9b01562",
+          "semantic_element_ids": [
+            "e_84ca65c6"
+          ],
+          "target_testids": [
+            "product-image-prod-desk-lamp"
+          ],
+          "judgment": "VIOLATION",
+          "confidence": "HIGH"
+        },
+        {
+          "candidate_id": "cand_556f99f43c9a",
+          "semantic_element_ids": [
+            "e_bc961bb3"
+          ],
+          "target_testids": [
+            "product-image-prod-notebook-set"
+          ],
+          "judgment": "VIOLATION",
+          "confidence": "HIGH"
+        }
+      ],
+      "semantic_reasoning": [
+        "The actual product artwork and the surrounding product-card names independently establish the identity of each image.",
+        "Each seeded alternative names a visually and semantically distinct product, providing misleading information to a screen-reader user.",
+        "Both reciprocal targets independently satisfy the assigned taxonomy; the aggregate judgment does not rely on only one side of the swap."
+      ]
+    },
+    "semantic_assessment": {
+      "semantic_judgment": "EVIDENCE_SUPPORTS_ASSIGNED_VIOLATION",
+      "evidence_sufficiency": "SUFFICIENT",
+      "confidence": "HIGH",
+      "approval_recommendation": "APPROVABLE_WITH_DOCUMENTED_LIMITATIONS",
+      "candidate_findings": [
+        {
+          "candidate_id": "cand_5bd5c9b01562",
+          "semantic_element_id": "e_84ca65c6",
+          "target_testid": "product-image-prod-desk-lamp",
+          "judgment": "VIOLATION",
+          "confidence": "HIGH",
+          "reason": "The image depicts a desk lamp while its seeded alternative describes three notebooks, so the accessible name identifies a different product."
+        },
+        {
+          "candidate_id": "cand_556f99f43c9a",
+          "semantic_element_id": "e_bc961bb3",
+          "target_testid": "product-image-prod-notebook-set",
+          "judgment": "VIOLATION",
+          "confidence": "HIGH",
+          "reason": "The image depicts three notebooks while its seeded alternative describes a desk lamp, so the accessible name identifies a different product."
+        }
+      ],
+      "semantic_reasoning": [
+        "The actual product artwork and the surrounding product-card names independently establish the identity of each image.",
+        "Each seeded alternative names a visually and semantically distinct product, providing misleading information to a screen-reader user.",
+        "Both reciprocal targets independently satisfy the assigned taxonomy; the aggregate judgment does not rely on only one side of the swap."
+      ],
+      "strongest_alternative_interpretation": "The adjacent visible product heading could make each image redundant, so an incorrect non-empty alternative might be treated as harmless contextual duplication.",
+      "alternative_resolution": {
+        "ruled_out": true,
+        "reason": "The alternatives are not empty or merely repetitive; each affirmatively identifies the wrong object. Nearby correct headings do not make that contradictory accessible information reasonable."
+      }
+    },
+    "graph_binding": {
+      "required": false,
+      "technical_status": "NOT_REQUIRED",
+      "source": {
+        "state": "state_0000",
+        "route": "/products",
+        "canonical_state": "CO-S001"
+      },
+      "clean_transition": null,
+      "seeded_transition": null,
+      "destination_references": null,
+      "transition_validation": "NOT_APPLICABLE",
+      "destination_validation": "NOT_APPLICABLE",
+      "required_check_not_applicable": true,
+      "mode": "state-local"
+    },
+    "coordinated_requirements": {
+      "required_mutation_targets": [
+        "product-image-prod-desk-lamp",
+        "product-image-prod-notebook-set"
+      ],
+      "required_effects": [
+        {
+          "subject_id": "checkout.products.deskLamp.image",
+          "property": "alt"
+        },
+        {
+          "subject_id": "checkout.products.notebookSet.image",
+          "property": "alt"
+        }
+      ],
+      "all_required": true
+    }
+  },
+  "approval_boundary": {
+    "active_policy_selected": false,
+    "activation_authorized": false,
+    "accepted_current_policy_membership": 253
+  }
+}

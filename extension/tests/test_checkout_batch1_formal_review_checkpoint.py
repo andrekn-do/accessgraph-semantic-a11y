@@ -171,8 +171,20 @@ def test_checkpoint_is_inactive_and_manual_cases_are_excluded() -> None:
   for case_id in EXPECTED_CASES:
     assert (PACKAGE / f"checkout-{case_id}-review.json").is_file()
     assert f"checkout-{case_id}-reviewed-proposal-manifest.json" not in plan["active_manifests"]
+  prospective = set(_json(PACKAGE / (
+    "review-evidence/checkout-four-authoritative-approval/"
+    "checkpoint-index.json"))["case_ids"])
+  assert prospective == set(MANUAL_CASES)
+  historical_approvals = {
+    path.stem.removeprefix("checkout-").removesuffix("-review")
+    for path in PACKAGE.glob("checkout-co-sem-*-review.json")
+    if path.stem.removeprefix("checkout-").removesuffix("-review")
+    not in prospective
+  }
   for case_id in MANUAL_CASES:
-    assert not (PACKAGE / f"checkout-{case_id}-review.json").exists()
+    assert case_id not in historical_approvals
+    assert (PACKAGE / f"checkout-{case_id}-review.json").is_file()
+    assert f"checkout-{case_id}-reviewed-proposal-manifest.json" not in plan["active_manifests"]
 
 
 def test_readme_is_accurate_and_has_no_control_bytes() -> None:
@@ -249,10 +261,18 @@ def test_authoritative_checkout_reviews_bind_identity_and_limitations(
   assert "signature" not in review
 
 
-def test_exact_checkout_approval_inventory_excludes_manual_cases() -> None:
+def test_exact_checkout_approval_inventory_preserves_batch1_membership() -> None:
   expected = {f"checkout-{case_id}-review.json" for case_id in EXPECTED_CASES}
   actual = {path.name for path in PACKAGE.glob("checkout-co-sem-*-review.json")}
-  assert expected <= actual
+  prospective = set(_json(PACKAGE / (
+    "review-evidence/checkout-four-authoritative-approval/"
+    "checkpoint-index.json"))["case_ids"])
+  assert prospective == set(MANUAL_CASES)
+  prospective_files = {f"checkout-{case_id}-review.json" for case_id in prospective}
+  historical_actual = actual - prospective_files
+  assert expected <= historical_actual
   assert len(expected) == 29
   for case_id in MANUAL_CASES:
-    assert not (PACKAGE / f"checkout-{case_id}-review.json").exists()
+    filename = f"checkout-{case_id}-review.json"
+    assert filename not in historical_actual
+    assert filename in actual
