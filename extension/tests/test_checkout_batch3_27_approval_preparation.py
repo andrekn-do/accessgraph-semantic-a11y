@@ -30,7 +30,7 @@ CURRENT_STATUS_SHA256 = (
 LIVE_PLAN_SHA256 = (
   "db3d8476d80fd9f93418b527b1b4d754aa0adbfbb5e3a0515bdeaaace93b83d7")
 LIVE_STATUS_SHA256 = (
-  "26e0f19497be1b0efda0beae9a82078669e8fb6e4d67be741586fb28271acd89")
+  "b30f57aef0771831b24f1408bd88cea4139fb4d19e952cae81a70b67329e7b60")
 POST_ACTIVATION_RESULTS_SHA256 = (
   "292751842ab31c133fe3919c3469bd90e658ed218a8a175acc307448c9ccb770")
 HISTORICAL_README_LINES = (
@@ -408,7 +408,7 @@ def test_post_activation_record_binds_completed_233_case_run() -> None:
     POST_ACTIVATION_RESULTS_SHA256)
   assert validation["execution"]["exit_code"] == 0
   assert status["status_count_basis"] == (
-    "prospective-checkout-33-286-case-validation")
+    "post-activation-checkout-33-286-case-validation")
 
 
 def test_post_activation_record_preserves_all_outcomes_and_preclassification() -> None:
@@ -504,8 +504,8 @@ def test_post_activation_package_comparison_and_boundaries_are_truthful() -> Non
   assert record["boundaries"]["claims_independent_review_of_this_record"] is False
   _assert_batch3_readme_history(content)
   assert "The CLI executed 285 cases and emitted 286 reports" in content
-  assert "All 33 additions passed" in content
-  assert "Historical 233-case" in content
+  assert "All 33 newly activated Checkout cases passed" in " ".join(content.split())
+  assert "The historical 253-case post-activation run is retained" in content
   assert {byte for byte in ARTIFACT_README.read_bytes()
           if byte < 32 and byte not in {9, 10, 13}} == set()
 

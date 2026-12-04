@@ -17,9 +17,12 @@ PACKAGE = ROOT / "extension" / "artifact_validation"
 PLAN_PATH = PACKAGE / "current-policy-validation-plan.json"
 ACTIVATION_RESULTS = (
   PACKAGE / "checkout-batch4-20-artifact-policy-activation-results.json")
+CURRENT_286_RESULTS = (
+  PACKAGE / "checkout-33-artifact-policy-activation-results.json")
 HISTORICAL_233_RESULTS = (
   PACKAGE / "checkout-batch3-27-artifact-policy-activation-results.json")
 ACTIVATION_RESULTS_SHA256 = "2579c4629df5855bef3a1540743f9dee5eb4a2c081f088526104c6dd9508f096"
+CURRENT_286_RESULTS_SHA256 = "e8e8cbdc6c518952ee863be6ad8eb405625ce8e664a9427fb9da760857dd0a61"
 HISTORICAL_233_RESULTS_SHA256 = "e84cf539baf740ff45f8bca5db4e8a55b0717a6e30998539b2f13d4582d93ed1"
 HISTORICAL_253_PLAN_SHA256 = (
   "a338e400010ef7836f058a5e7dfceb9c1d5a5f88d6611bd8a01ede5cd0a9d6cf")
@@ -210,6 +213,12 @@ def test_post_activation_record_binds_completed_253_case_run() -> None:
   cohort = validation["cohort_result"]
 
   assert _sha(ACTIVATION_RESULTS) == ACTIVATION_RESULTS_SHA256
+  current = _json(CURRENT_286_RESULTS)
+  assert _sha(CURRENT_286_RESULTS) == CURRENT_286_RESULTS_SHA256
+  assert current["prior_result_bindings"][
+    "historical_253_case_record_sha256"] == ACTIVATION_RESULTS_SHA256
+  assert current["prior_result_bindings"][
+    "historical_253_case_record_unchanged"] is True
   assert record["active_policy_binding"]["current_policy_plan"]["sha256"] == (
     HISTORICAL_253_PLAN_SHA256)
   assert record["schema_version"] == "artifact-policy-case-activation-results-v1"

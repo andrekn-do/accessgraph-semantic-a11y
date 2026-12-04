@@ -15,12 +15,16 @@ ROOT = Path(__file__).resolve().parents[2]
 PACKAGE = ROOT / "extension" / "artifact_validation"
 PLAN_PATH = PACKAGE / "current-policy-validation-plan.json"
 STATUS_PATH = PACKAGE / "implemented-current-policy-status.json"
+RESULTS_286_PATH = (
+  PACKAGE / "checkout-33-artifact-policy-activation-results.json")
 RESULTS_253_PATH = (
   PACKAGE / "checkout-batch4-20-artifact-policy-activation-results.json")
 CHECKPOINT = (
   PACKAGE / "review-evidence" / "checkout-33-activation-preparation")
 
 PLAN_SHA256 = "db3d8476d80fd9f93418b527b1b4d754aa0adbfbb5e3a0515bdeaaace93b83d7"
+RESULTS_286_SHA256 = "e8e8cbdc6c518952ee863be6ad8eb405625ce8e664a9427fb9da760857dd0a61"
+STATUS_SHA256 = "b30f57aef0771831b24f1408bd88cea4139fb4d19e952cae81a70b67329e7b60"
 RESULTS_253_SHA256 = (
   "2579c4629df5855bef3a1540743f9dee5eb4a2c081f088526104c6dd9508f096")
 BASELINE_MANIFEST_PREFIX_SHA256 = (
@@ -221,7 +225,7 @@ def test_reciprocal_and_semantic_limitations_are_preserved() -> None:
   assert "Cart" in media["seeded_text"]
 
 
-def test_historical_result_and_prospective_boundary_are_preserved() -> None:
+def test_historical_result_and_current_boundary_are_preserved() -> None:
   result = _json(RESULTS_253_PATH)
   status = _json(STATUS_PATH)
   checkpoint = _json(CHECKPOINT / "checkpoint-index.json")
@@ -240,9 +244,11 @@ def test_historical_result_and_prospective_boundary_are_preserved() -> None:
   assert status["status_counts"] == {
     "PASS": 284, "FAIL": 0, "INSUFFICIENT_EVIDENCE": 2, "UNCONTRACTED": 0}
   assert status["status_count_basis"] == (
-    "prospective-checkout-33-286-case-validation")
+    "post-activation-checkout-33-286-case-validation")
+  assert status["checkout_33_activation"]["activation_results_sha256"] == (
+    RESULTS_286_SHA256)
   assert checkpoint["post_activation_validation_required"] is True
-  assert "post-activation production validation remains required" in content
+  assert "completed 286-case post-activation run" in content
 
 
 def test_missing_duplicate_unapproved_and_mutated_inputs_are_rejected() -> None:
@@ -289,3 +295,142 @@ def test_missing_duplicate_unapproved_and_mutated_inputs_are_rejected() -> None:
   changed_requirements.pop(next(iter(changed_requirements)))
   with pytest.raises(AssertionError):
     _assert_activation_plan(plan, changed_requirements)
+
+
+def _assert_results_record(record: dict) -> None:
+  assert record["schema_version"] == "artifact-policy-case-activation-results-v1"
+  assert record["activation"]["commit"] == "54fe5f594a000b2bfa9af17e54efe9eb16ce2f2f"
+  assert record["activation"]["tree"] == "77e15dddf16e4e6e0934132e784f83a9a8e474e6"
+  policy = record["active_policy_binding"]
+  assert policy["current_policy_plan"]["sha256"] == PLAN_SHA256
+  assert policy["active_case_count"] == 286
+  assert policy["active_manifest_count"] == 174
+  assert policy["only_cases_added_to_prior_policy"] == list(CASES)
+  assert len(policy["only_cases_added_to_prior_policy"]) == len(CASES)
+  assert len(set(policy["only_cases_added_to_prior_policy"])) == len(CASES)
+  assert policy["configured_reference_count"] == 54
+  assert policy["graph_requirement_case_count"] == 35
+  assert policy["checkout_approval_count"] == 107
+  assert policy["co_sem_092_selected"] is False
+
+  validation = record["post_activation_validation"]
+  cohort = validation["cohort_result"]
+  outcomes = validation["all_case_outcomes"]
+  assert cohort["status_counts"] == {
+    "PASS": 284, "FAIL": 0, "INSUFFICIENT_EVIDENCE": 2,
+    "NOT_APPLICABLE": 0,
+  }
+  assert cohort["executed_case_count"] == 285
+  assert cohort["preclassified_case_count"] == 1
+  assert len(outcomes) == len(set(outcomes)) == 286
+  assert {case_id for case_id, value in outcomes.items()
+          if value == "INSUFFICIENT_EVIDENCE"} == {
+            "fp-sem-029", "fp-sem-063"}
+  assert all(outcomes[case_id] == "PASS" for case_id in CASES)
+  preclassified = validation["preclassified_result"]
+  assert preclassified["case_id"] == "fp-sem-029"
+  assert preclassified["status"] == "INSUFFICIENT_EVIDENCE"
+  assert preclassified["executed_by_validator"] is False
+  assert preclassified["reported_by_cli"] is True
+
+  package = validation["package"]
+  assert package["package_manifest"]["sha256"] == (
+    "014482e2731b0b506c252a5d3d8636937bd874b59cb67ed79882cc3b17e144c9")
+  assert package["package_tree_sha256"] == (
+    "da5198108e407a6a5cf3866920dc5b4673860b2170c86dd3ce2baee1198595ea")
+  assert package["payload_manifest"]["sha256"] == (
+    "1f675649a3f5776ee6a46398375d4f75e2d426646b13db53589d1a4f3699251c")
+  assert package["results"]["sha256"] == (
+    "9fdedda5659764ad40fd6caac958e0f06fa82a1a62c5566dfbcbb7031ced3999")
+  assert record["comparisons"]["prospective"]["normalized_results_sha256"] == (
+    "fd97ab4e5481ef7343435780b2fefc40fc9255e2b6a6af94ffca158d51fe3cb9")
+  assert record["comparisons"]["prospective"]["raw_results_byte_identical"] is False
+  assert record["comparisons"]["prospective"]["raw_result_difference_count"] == 520
+  assert record["prior_result_bindings"][
+    "historical_253_case_record_sha256"] == RESULTS_253_SHA256
+  assert record["prior_result_bindings"][
+    "historical_253_case_record_unchanged"] is True
+  assert record["prior_result_bindings"]["prospective_package"][
+    "classification"] == "prospective-production-validation"
+  assert record["boundaries"]["claims_independent_review_of_this_record"] is False
+
+
+def test_completed_286_case_results_checkpoint_is_bound_and_complete() -> None:
+  assert _sha(RESULTS_286_PATH) == RESULTS_286_SHA256
+  assert _sha(STATUS_PATH) == STATUS_SHA256
+  record = _json(RESULTS_286_PATH)
+  _assert_results_record(record)
+
+  historical = _json(RESULTS_253_PATH)
+  historical_outcomes = historical["post_activation_validation"][
+    "all_case_outcomes"]
+  current_outcomes = record["post_activation_validation"]["all_case_outcomes"]
+  assert {case_id: current_outcomes[case_id] for case_id in historical_outcomes} == (
+    historical_outcomes)
+  assert _sha(RESULTS_253_PATH) == RESULTS_253_SHA256
+
+
+@pytest.mark.parametrize("case_id", CASES)
+def test_results_checkpoint_binds_each_activated_case(case_id: str) -> None:
+  record = _json(RESULTS_286_PATH)
+  approval = record["formal_approvals"][case_id]
+  result = record["activated_cases"][case_id]
+  approval_path = ROOT / approval["path"]
+
+  assert _sha(approval_path) == approval["sha256"]
+  assert approval["verdict"] == "PASS"
+  assert approval["source_review_verdict"] == "PASS_WITH_DOCUMENTED_LIMITATIONS"
+  assert approval["provenance"] == {
+    "seeded_artifact_consulted": True,
+    "clean_first_provenance_claimed": False,
+    "llm_judgment_performed": False,
+  }
+  assert result["status"] == "PASS"
+  assert result["approval_sha256"] == approval["sha256"]
+
+
+def test_results_checkpoint_negative_mutations_are_rejected() -> None:
+  record = _json(RESULTS_286_PATH)
+
+  mutations = []
+  wrong_plan = deepcopy(record)
+  wrong_plan["active_policy_binding"]["current_policy_plan"]["sha256"] = "0" * 64
+  mutations.append(wrong_plan)
+
+  wrong_result = deepcopy(record)
+  wrong_result["post_activation_validation"]["package"]["results"]["sha256"] = (
+    "0" * 64)
+  mutations.append(wrong_result)
+
+  missing_case = deepcopy(record)
+  missing_case["active_policy_binding"]["only_cases_added_to_prior_policy"].pop()
+  mutations.append(missing_case)
+
+  duplicate_case = deepcopy(record)
+  duplicate_case["active_policy_binding"]["only_cases_added_to_prior_policy"][-1] = (
+    duplicate_case["active_policy_binding"]["only_cases_added_to_prior_policy"][0])
+  mutations.append(duplicate_case)
+
+  wrong_aggregate = deepcopy(record)
+  wrong_aggregate["post_activation_validation"]["cohort_result"]["status_counts"][
+    "PASS"] = 285
+  mutations.append(wrong_aggregate)
+
+  wrong_preclassification = deepcopy(record)
+  wrong_preclassification["post_activation_validation"]["preclassified_result"][
+    "case_id"] = "fp-sem-063"
+  mutations.append(wrong_preclassification)
+
+  replaced_history = deepcopy(record)
+  replaced_history["prior_result_bindings"][
+    "historical_253_case_record_sha256"] = RESULTS_286_SHA256
+  mutations.append(replaced_history)
+
+  prospective_as_post = deepcopy(record)
+  prospective_as_post["prior_result_bindings"]["prospective_package"][
+    "classification"] = "post-activation-production-validation"
+  mutations.append(prospective_as_post)
+
+  for mutation in mutations:
+    with pytest.raises(AssertionError):
+      _assert_results_record(mutation)
