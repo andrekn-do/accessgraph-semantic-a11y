@@ -46,6 +46,7 @@ export const BOOKING_EFFECTS = Object.freeze([
     seedId: BOOKING_BENCHMARK_SEEDS.reviewServiceHeadingDateAndTime,
     subjectId: BOOKING_SUBJECTS.review.serviceHeading.id,
     property: "text",
+    validationTargetDomPathOverride: "id:review-service-heading>#text[0]",
     value: "Date and time",
   }),
   Object.freeze({
@@ -137,12 +138,14 @@ export const BOOKING_EFFECTS = Object.freeze([
     seedId: BOOKING_BENCHMARK_SEEDS.reviewHeadingConfirmed,
     subjectId: BOOKING_SUBJECTS.review.heading.id,
     property: "text",
+    validationTargetDomPathOverride: "id:review-heading>#text[0]",
     value: "Your appointment is confirmed",
   }),
   Object.freeze({
     seedId: BOOKING_BENCHMARK_SEEDS.directionsHeadingEmailAndPhone,
     subjectId: BOOKING_SUBJECTS.help.directionsHeading.id,
     property: "text",
+    validationTargetDomPathOverride: "id:directions>h2[0]>#text[0]",
     value: "Email and phone",
   }),
   Object.freeze({
@@ -290,6 +293,7 @@ export const BOOKING_EFFECTS = Object.freeze([
     seedId: BOOKING_BENCHMARK_SEEDS.helpPageLangGerman,
     subjectId: BOOKING_SUBJECTS.page.help.id,
     property: "lang",
+    validationTargetDomPathOverride: "document>html[0]",
     value: "de",
   }),
   Object.freeze({
@@ -302,12 +306,14 @@ export const BOOKING_EFFECTS = Object.freeze([
     seedId: BOOKING_BENCHMARK_SEEDS.detailsPageLangGerman,
     subjectId: BOOKING_SUBJECTS.page.details.id,
     property: "lang",
+    validationTargetDomPathOverride: "document>html[0]",
     value: "de",
   }),
   Object.freeze({
     seedId: BOOKING_BENCHMARK_SEEDS.reviewPageLangFrench,
     subjectId: BOOKING_SUBJECTS.page.review.id,
     property: "lang",
+    validationTargetDomPathOverride: "document>html[0]",
     value: "fr",
   }),
 ]);

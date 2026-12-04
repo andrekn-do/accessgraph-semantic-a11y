@@ -3,12 +3,18 @@ from __future__ import annotations
 import copy
 import hashlib
 import json
+import subprocess
 from html.parser import HTMLParser
 from pathlib import Path
 
 import pytest
 
-from extension.tools.artifact_isolation import Status, contract_from_dict, validate_case
+from extension.tools.artifact_isolation import (
+  Status,
+  _resolve_authoritative_mutation,
+  contract_from_dict,
+  validate_case,
+)
 from extension.tools.transformed_references import tree_sha256
 
 
@@ -16,7 +22,10 @@ ROOT = Path(__file__).resolve().parents[2]
 PACKAGE = ROOT / "extension/artifact_validation"
 CHECKPOINT = PACKAGE / "review-evidence/booking-14-contract-recovery"
 CONTRACTS = PACKAGE / "contracts/booking-14-contract-recovery-review-pending"
+SOURCE_CONTRACTS = PACKAGE / "contracts/booking-scaled-batch-review-pending"
 SPEC = PACKAGE / "batch-specs/booking-14-contract-recovery-v1.json"
+BOOKING_ROOT = ROOT / "benchmarks/local-spas/booking-scheduler"
+EFFECTS = BOOKING_ROOT / "src/benchmark/effects.js"
 PREPARATION = Path(
   r"D:\Thesis\checkpoint-reviews\accessgraph-booking-50-preparation-ce5a0a10-v1")
 BATCH_A = (
@@ -27,6 +36,14 @@ BATCH_B = (
   "bs-sem-118", "bs-sem-133", "bs-sem-134",
   "bs-sem-159", "bs-sem-161", "bs-sem-162",
 )
+BATCH_B_TARGETS = {
+  "bs-sem-118": "id:review-service-heading>#text[0]",
+  "bs-sem-133": "id:review-heading>#text[0]",
+  "bs-sem-134": "id:directions>h2[0]>#text[0]",
+  "bs-sem-159": "document>html[0]",
+  "bs-sem-161": "document>html[0]",
+  "bs-sem-162": "document>html[0]",
+}
 BATCH_C = ("bs-sem-115", "bs-sem-124")
 
 
@@ -36,6 +53,32 @@ def _json(path: Path) -> dict:
 
 def _sha(path: Path) -> str:
   return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def _git_tree_file(tree: str, repository_path: str) -> bytes:
+  prefix = "benchmarks/local-spas/booking-scheduler/"
+  assert repository_path.startswith(prefix)
+  relative = repository_path.removeprefix(prefix)
+  return subprocess.run(
+    ["git", "show", f"{tree}:{relative}"],
+    cwd=ROOT,
+    check=True,
+    capture_output=True,
+  ).stdout
+
+
+def _windows_checkout_sha(source: bytes) -> str:
+  assert b"\r" not in source
+  return hashlib.sha256(source.replace(b"\n", b"\r\n")).hexdigest()
+
+
+def _effects_without_authorized_metadata(source: str) -> str:
+  for target in set(BATCH_B_TARGETS.values()):
+    line = f'    validationTargetDomPathOverride: "{target}",\n'
+    expected_count = tuple(BATCH_B_TARGETS.values()).count(target)
+    assert source.count(line) == expected_count
+    source = source.replace(line, "")
+  return source
 
 
 def _contract(case_id: str) -> dict:
@@ -186,10 +229,23 @@ def test_contract_source_evidence_candidate_and_cardinality_bindings(case_id: st
   assert review["active_policy_selection_created"] is False
   assert review["source_binding"]["booking_git_tree"] == (
     "517a65aadffcd65ae9a2f4e2197d657a3368db5c")
+  historical_subjects = _git_tree_file(
+    review["source_binding"]["booking_git_tree"],
+    review["source_binding"]["subjects_path"],
+  )
+  historical_effects = _git_tree_file(
+    review["source_binding"]["booking_git_tree"],
+    review["source_binding"]["effects_path"],
+  )
+  assert _windows_checkout_sha(historical_subjects) == (
+    review["source_binding"]["subjects_sha256"])
+  assert _windows_checkout_sha(historical_effects) == (
+    review["source_binding"]["effects_sha256"])
   assert _sha(ROOT / review["source_binding"]["subjects_path"]) == (
     review["source_binding"]["subjects_sha256"])
-  assert _sha(ROOT / review["source_binding"]["effects_path"]) == (
-    review["source_binding"]["effects_sha256"])
+  assert _effects_without_authorized_metadata(
+    (ROOT / review["source_binding"]["effects_path"]).read_text(
+      encoding="utf-8")) == historical_effects.decode("utf-8")
   historical = ROOT / review["derived_from"]["historical_contract_path"]
   assert _sha(historical) == review["derived_from"]["historical_contract_sha256"]
   binding = review["candidate_binding"]
@@ -208,6 +264,47 @@ def test_contract_source_evidence_candidate_and_cardinality_bindings(case_id: st
   assert [entry["element_id"] for entry in matched] == binding["semantic_element_ids"]
   assert binding["expected_clean_candidate_count"] == 0
   assert binding["expected_seeded_candidate_count"] == 1
+
+
+@pytest.mark.parametrize("case_id,target", BATCH_B_TARGETS.items())
+def test_batch_b_target_resolution_and_retained_evidence(
+    case_id: str,
+    target: str,
+) -> None:
+  contract = _json(SOURCE_CONTRACTS / f"{case_id}.json")
+  contract["mutation_targets"] = [target]
+  authoritative = _resolve_authoritative_mutation(
+    "booking-scheduler", contract["profile"], ROOT)
+  assert authoritative.targets == (target,)
+  assert len(authoritative.effects) == len(contract["effects"]) == 1
+  expected_effect = contract["effects"][0]
+  assert authoritative.effects[0].seed_id == expected_effect["seed_id"]
+  assert authoritative.effects[0].subject_id == expected_effect["subject_id"]
+  assert authoritative.effects[0].property == expected_effect["property"]
+  assert authoritative.effects[0].value == expected_effect["value"]
+
+  report = validate_case(
+    _run(contract, "clean"), _run(contract, "seeded"),
+    contract_from_dict(contract))
+  assert report["overall_status"] == Status.PASS.value
+  assert report["provenance"]["status"] == Status.PASS.value
+  assert report["dom_isolation_result"]["status"] == Status.PASS.value
+  assert report["unexpected_differences"] == []
+  assert report["missing_evidence"] == []
+  assert report["states_compared"][0]["dom"]["accounted_targets"] == [target]
+
+  _, clean = _summary(contract, "clean")
+  _, seeded = _summary(contract, "seeded")
+  assert clean["counts"]["candidate_recovered"] == 0
+  assert seeded["counts"]["candidate_recovered"] == 1
+
+  wrong_effect = copy.deepcopy(contract)
+  wrong_effect["effects"][0]["value"] = "unrelated-value"
+  wrong_report = validate_case(
+    _run(contract, "clean"), _run(contract, "seeded"),
+    contract_from_dict(wrong_effect))
+  assert wrong_report["overall_status"] != Status.PASS.value
+  assert wrong_report["provenance"]["status"] != Status.PASS.value
 
 
 @pytest.mark.parametrize("case_id", BATCH_A[:3])

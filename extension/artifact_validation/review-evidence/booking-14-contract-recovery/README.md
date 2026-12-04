@@ -13,6 +13,34 @@ rewriting occurred here. The retained v3 package remains external at:
 
 `D:\Thesis\checkpoint-reviews\accessgraph-booking-50-scaled-batch-ce5a0a10-v3`
 
+## Batch B validation-target metadata correction
+
+The retained evidence was generated from historical Booking tree
+`517a65aadffcd65ae9a2f4e2197d657a3368db5c`. Its Windows CRLF checkout of
+`effects.js` has SHA-256
+`252e75d3bb39026785580f409eece7f7ab4893b89afd3e9ea303bca4354bb593`.
+Corrected Booking tree `d32dc6ecf3465abee7353c8834b556033d0d71df`
+adds exactly six validation-only DOM-path fields:
+
+| Case | Route | Validation target |
+| --- | --- | --- |
+| `bs-sem-118` | `/review` | `id:review-service-heading>#text[0]` |
+| `bs-sem-133` | `/review` | `id:review-heading>#text[0]` |
+| `bs-sem-134` | `/help` | `id:directions>h2[0]>#text[0]` |
+| `bs-sem-159` | `/help` | `document>html[0]` |
+| `bs-sem-161` | `/details` | `document>html[0]` |
+| `bs-sem-162` | `/review` | `document>html[0]` |
+
+The heading paths resolve the intended Service, preconfirmation Review, and
+Directions text nodes. The language paths resolve the root HTML language
+declaration. Removing these six lines reproduces the historical Git source;
+seed, subject, property, and value fields remain unchanged, so browser runtime
+mutation behavior is unchanged. Batch A provenance tests continue to bind the
+historical source identity while technical validation uses the corrected
+targets. No retained browser evidence was regenerated, rewritten, relabeled,
+or represented as originating from the corrected tree. These target-resolution
+PASS results do not constitute complete Batch B technical-contract acceptance.
+
 Batch A evidence establishes the intended native `label[for]` relationships for
 `bs-sem-128`, `bs-sem-129`, and `bs-sem-130`, and the intended
 `aria-describedby` control/error relationships for `bs-sem-119`, `bs-sem-138`,
@@ -50,29 +78,50 @@ differences under the corrected tracing behavior.
 
 ## Verification
 
-Previous validation, before the independent authorization review:
+The latest Batch B metadata checks are separate, overlapping selections and
+must not be added together as independent coverage:
 
-- `python -m pytest extension/tests/test_artifact_isolation.py extension/tests/test_booking_14_contract_recovery.py -q --disable-warnings --maxfail=1`: 131 passed.
-- The affected legacy selection: 353 passed and three inherited failures.
+| Verification | Command | Result |
+| --- | --- | ---: |
+| Direct Batch A/B checks | `python -m pytest extension/tests/test_booking_14_contract_recovery.py -q --disable-warnings -k "production_validation_traces_exact_target_relationship or batch_b_target_resolution_and_retained_evidence"` | 12 passed |
+| Booking recovery module | `python -m pytest extension/tests/test_booking_14_contract_recovery.py -q --disable-warnings --maxfail=1` | 28 passed |
+| Artifact isolation/recovery | `python -m pytest extension/tests/test_artifact_isolation.py extension/tests/test_booking_14_contract_recovery.py -q --disable-warnings --maxfail=1` | 145 passed |
+| Applicable Booking/provenance regression | `python -m pytest extension/tests/test_artifact_isolation.py extension/tests/test_booking_14_contract_recovery.py extension/tests/test_booking_validator_support.py extension/tests/test_booking_33_formal_review_checkpoint.py -q --disable-warnings --maxfail=1` | 334 passed |
 
-Corrected validation:
+Historical Batch A verification remains recorded separately: the earlier
+focused selection passed 139 tests, while the earlier legacy selection passed
+353 tests with three inherited failures. Those failures are a missing
+historical `cp-sem-066` copy, a missing historical `fp-sem-058` copy, and a
+stale Booking-pilot assertion that all historical 50 cases remain inactive.
+They were not fixed by this checkpoint.
 
-- The same focused command: 139 passed, including eight new authorization
-  negatives.
-- An earlier run of `python -m pytest extension/tests/test_artifact_contract_tools.py extension/tests/test_booking_scaled_batch.py extension/tests/test_booking_33_formal_review_checkpoint.py extension/tests/test_booking_validator_support.py extension/tests/test_booking_14_contract_recovery.py -q --disable-warnings` reported 353 passed and the same three inherited failures. That broader selection was not rerun after the final checkpoint-status reconciliation.
-
-The inherited failures are missing historical `cp-sem-066` and `fp-sem-058`
-initial-contract copies and a stale Booking pilot assertion that all historical
-50 cases remain inactive. They fail outside the relationship-tracing path and
-were not modified. No full active-policy validation was run.
+`test_booking_scaled_batch.py` requires a clean committed Booking application
+source. An attempted combined run stopped at that gate because the corrected
+`effects.js` is intentionally uncommitted. The gate was not bypassed, and its
+failure does not invalidate the corrected targets. It must be rerun after the
+reviewed metadata correction is committed; no post-commit passing result exists
+yet. No full active-policy validation was run.
 
 Technical evidence does not decide semantic accessibility validity. Seeded
 evidence was consulted, candidate recovery is not LLM confirmation, and no
 clean-first claim, semantic assessment, approval proposal, authoritative
-approval, graph requirement, or policy activation is created. These are
-technical PASS results pending independent review, not accessibility judgments.
+approval, graph requirement, or policy activation is created. Batch A technical
+validation and the six Batch B target-metadata corrections have completed
+technical review. The complete Batch B technical contracts, semantic
+assessments, authoritative approvals, and activation remain pending.
+
+The lifecycle at this checkpoint is:
+
+1. The Batch A technical checkpoint is committed.
+2. Batch B validation-target metadata is implemented and technically reviewed.
+3. This checkpoint awaits documentation delta review and a separately
+   authorized commit.
+4. After commit, rerun the clean-source-gated Booking check.
+5. Prepare the six complete Batch B technical contracts.
+6. Later work covers Batch C technical contracts, semantic assessment,
+   authoritative approval, and prospective activation.
 
 Batch B and C source contracts remain byte-identical. Future Batch C work must
 correct `bs-sem-124`'s empty clean canonical-state value to schema-consistent
-`null` and validate both transition cases separately. The immediate next gate
-is independent Batch A technical and production-code review.
+`null` and validate both transition cases separately. No semantic assessment,
+authoritative approval, graph requirement, or policy activation is created here.
