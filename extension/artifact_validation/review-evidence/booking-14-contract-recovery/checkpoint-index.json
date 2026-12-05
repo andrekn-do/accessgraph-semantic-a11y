@@ -47,7 +47,7 @@
   },
   "batch_spec_path": "extension/artifact_validation/batch-specs/booking-14-contract-recovery-v1.json",
   "batch_spec_sha256": "7da488828c1abb44e4ebd845ae04ce0191ba74067177e13750ef7d4df7c9b7ea",
-  "readme_sha256": "4f1c3409ab8fa102908cc0bb144ff3f679f16256e92939b293f12317cf2c032c",
+  "readme_sha256": "b1958feb77fa32f72cc201cf96ec122ce4dbc918fa82f7ba6daac4e2420b7dd6",
   "frozen_source": {
     "booking_git_tree": "517a65aadffcd65ae9a2f4e2197d657a3368db5c",
     "subjects_path": "benchmarks/local-spas/booking-scheduler/src/benchmark/subjects.js",

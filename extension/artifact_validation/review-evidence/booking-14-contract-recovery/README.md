@@ -41,6 +41,29 @@ targets. No retained browser evidence was regenerated, rewritten, relabeled,
 or represented as originating from the corrected tree. These target-resolution
 PASS results do not constitute complete Batch B technical-contract acceptance.
 
+### Historical and current-source validation
+
+The original `booking-50-scaled-v1.json` specification remains byte-identical
+and continues to bind source commit `ce5a0a10`, repository tree
+`efd73a9830c46631ba7657664767d54032a94099`, and historical Booking tree
+`517a65aadffcd65ae9a2f4e2197d657a3368db5c`. Focused historical validation
+runs the unchanged production specification validator in a disposable sparse
+local clone at that commit. Only the exact current review artifacts referenced
+by the specification are copied into the temporary checkout; the Booking
+application source remains the historical tree, and no retained evidence is
+copied, regenerated, or relabeled.
+
+Current-source validation is separate. It requires a clean committed Booking
+subtree with identity `d32dc6ecf3465abee7353c8834b556033d0d71df`, resolves
+the six case-to-target mappings through the authoritative mutation resolver,
+and requires removal of exactly the six validation-only fields to reproduce
+the historical `effects.js` bytes. A wrong tree, arbitrary source change,
+seventh override, incorrect target, changed mutation payload, incomplete case
+membership, or attempt to bind the historical specification to the corrected
+tree is rejected. The production specification validator remains strict: the
+historical specification cannot be selected directly against the current
+source checkout.
+
 Batch A evidence establishes the intended native `label[for]` relationships for
 `bs-sem-128`, `bs-sem-129`, and `bs-sem-130`, and the intended
 `aria-describedby` control/error relationships for `bs-sem-119`, `bs-sem-138`,
@@ -87,20 +110,25 @@ must not be added together as independent coverage:
 | Booking recovery module | `python -m pytest extension/tests/test_booking_14_contract_recovery.py -q --disable-warnings --maxfail=1` | 28 passed |
 | Artifact isolation/recovery | `python -m pytest extension/tests/test_artifact_isolation.py extension/tests/test_booking_14_contract_recovery.py -q --disable-warnings --maxfail=1` | 145 passed |
 | Applicable Booking/provenance regression | `python -m pytest extension/tests/test_artifact_isolation.py extension/tests/test_booking_14_contract_recovery.py extension/tests/test_booking_validator_support.py extension/tests/test_booking_33_formal_review_checkpoint.py -q --disable-warnings --maxfail=1` | 334 passed |
+| Historical/current source compatibility | `python -m pytest extension/tests/test_booking_scaled_batch.py -q --disable-warnings --maxfail=1` | 19 passed |
+| Batch A source/provenance bindings | `python -m pytest extension/tests/test_booking_14_contract_recovery.py::test_contract_source_evidence_candidate_and_cardinality_bindings -q --disable-warnings --maxfail=1` | 6 passed |
 
 Historical Batch A verification remains recorded separately: the earlier
 focused selection passed 139 tests, while the earlier legacy selection passed
 353 tests with three inherited failures. Those failures are a missing
 historical `cp-sem-066` copy, a missing historical `fp-sem-058` copy, and a
 stale Booking-pilot assertion that all historical 50 cases remain inactive.
-They were not fixed by this checkpoint.
+They were not fixed by the Batch A or validation-target metadata checkpoints.
+The compatibility selection now replaces only that stale inactivity assertion
+with the established boundary of 33 active approved cases and 17 quarantined
+cases; the two historical missing-copy limitations remain separate.
 
-`test_booking_scaled_batch.py` requires a clean committed Booking application
-source. An attempted combined run stopped at that gate because the corrected
-`effects.js` is intentionally uncommitted. The gate was not bypassed, and its
-failure does not invalidate the corrected targets. It must be rerun after the
-reviewed metadata correction is committed; no post-commit passing result exists
-yet. No full active-policy validation was run.
+`test_booking_scaled_batch.py` still requires a clean committed Booking
+application source. After the metadata commit, that cleanliness gate passes.
+The historical specification is validated under its frozen source identity,
+while the current checkout is validated separately under the corrected tree;
+neither identity substitutes for the other. No full active-policy validation
+was run.
 
 Technical evidence does not decide semantic accessibility validity. Seeded
 evidence was consulted, candidate recovery is not LLM confirmation, and no
@@ -113,12 +141,11 @@ assessments, authoritative approvals, and activation remain pending.
 The lifecycle at this checkpoint is:
 
 1. The Batch A technical checkpoint is committed.
-2. Batch B validation-target metadata is implemented and technically reviewed.
-3. This checkpoint awaits documentation delta review and a separately
-   authorized commit.
-4. After commit, rerun the clean-source-gated Booking check.
-5. Prepare the six complete Batch B technical contracts.
-6. Later work covers Batch C technical contracts, semantic assessment,
+2. Batch B validation-target metadata is committed and technically reviewed.
+3. Historical/current source compatibility is implemented and awaits
+   independent review and a separately authorized commit.
+4. Prepare the six complete Batch B technical contracts.
+5. Later work covers Batch C technical contracts, semantic assessment,
    authoritative approval, and prospective activation.
 
 Batch B and C source contracts remain byte-identical. Future Batch C work must
