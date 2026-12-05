@@ -1,0 +1,44 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "bs-sem-134",
+  "application": "booking-scheduler",
+  "profile": "booking-bs-sem-134",
+  "effects": [{"seed_id": "bs-sem-134", "subject_id": "booking.help.directionsHeading", "property": "text", "value": "Email and phone"}],
+  "mutation_targets": ["id:directions>h2[0]>#text[0]"],
+  "states": [{
+    "label": "help-directions-heading",
+    "clean_state": "state_0000",
+    "seeded_state": "state_0000",
+    "expected_route": "/help",
+    "expected_canonical_state": null,
+    "dom_differences": [{"path": "id:directions>h2[0]>#text[0]", "kind": "text", "field": "value", "clean": "Directions", "seeded": "Email and phone"}],
+    "ax_replacements": [{"clean": "  - heading \"Directions\" [level=2]", "seeded": "  - heading \"Email and phone\" [level=2]"}]
+  }],
+  "transition": null,
+  "draft_review": {
+    "status": "technical-pass-pending-independent-review",
+    "preparation_method": "retained-clean-seeded-target-metadata-recovery-v1",
+    "taxonomy": "heading-not-descriptive",
+    "derived_from": {
+      "authoritative_profile": "booking-bs-sem-134",
+      "clean_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-50-preparation-ce5a0a10-v1\\work\\test_bs_sem_134_directions_hea0\\clean",
+      "seeded_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-50-preparation-ce5a0a10-v1\\work\\test_bs_sem_134_directions_hea0\\seeded",
+      "source_state": "state_0000",
+      "historical_contract_path": "extension/artifact_validation/contracts/booking-scaled-batch-review-pending/bs-sem-134.json",
+      "historical_contract_sha256": "2a51e79840f2e6643535748414c95ea92efda351e5653c72c2cb44c56289cd04"
+    },
+    "source_binding": {"booking_git_tree": "517a65aadffcd65ae9a2f4e2197d657a3368db5c", "subjects_sha256": "9731192749a472022d076ab2abca24aa2d3213ca7268cfb13054a1a9c725e1d1", "effects_sha256": "252e75d3bb39026785580f409eece7f7ab4893b89afd3e9ea303bca4354bb593"},
+    "current_validation_binding": {"booking_git_tree": "d32dc6ecf3465abee7353c8834b556033d0d71df", "effects_sha256": "015a384443c60985774c036c35a01fbe3ec4d9c2390e508828e442d1b8bb291a", "target": "id:directions>h2[0]>#text[0]", "runtime_mutation_changed": false, "historical_evidence_relabelled": false},
+    "retained_evidence": {"package_manifest_sha256": "0b3c6f13b75fad20d9121893520878d5b55d35cb7c632fd9f7c50a6d6076c33b", "package_tree_sha256": "def5a8221a6060633e1c44c30688b117fb09f01c134e7037f3e387bce00c8160", "clean_run_tree_sha256": "4f16e8db9e766641e87a018ca1e998f8e629f3688b4b98eae5a0ef2e95b665db", "seeded_run_tree_sha256": "40d50e9763938e9b0f5e0a74c1d87ec445aed923fe8bcc0a638d4086641b2d77"},
+    "candidate_binding": {"candidate_id": "cand_74fd3d3ad87c", "semantic_element_ids": ["e_e1b2c1e2"], "clean_score_run_id": "bs-sem-134-clean", "seeded_score_run_id": "bs-sem-134-seeded", "route": "/help", "canonical_state": null, "expected_clean_candidate_count": 0, "expected_seeded_candidate_count": 1, "observed_clean_candidate_count": 0, "observed_seeded_candidate_count": 1, "observed_seeded_linked_element_count": 1, "clean_summary_sha256": "a3f708f9e20b330811b9336c77b37714f44994f1f443008bf000d82bc74d09ae", "seeded_summary_sha256": "ff6c573ecc097b0a67f23f7f75ae1b3217c24fe52ab90e27b4ee7646f676c5ab"},
+    "target_binding": {"owner": "section#directions > h2", "heading_level": 2, "preserved_section": "Contact", "preserved_contact_details": true},
+    "seeded_artifact_consulted": true,
+    "clean_first_provenance_claimed": false,
+    "formal_semantic_assessment_performed": false,
+    "formal_approval_created": false,
+    "active_policy_selection_created": false,
+    "unsupported_effects": [],
+    "unresolved_expectations": [],
+    "preparation_validation": {"status": "PASS", "provenance_status": "PASS", "dom_status": "PASS", "ax_status": "PASS", "transition_status": "NOT_APPLICABLE", "destination_status": "NOT_APPLICABLE", "unexpected_difference_count": 0, "missing_evidence_count": 0}
+  }
+}

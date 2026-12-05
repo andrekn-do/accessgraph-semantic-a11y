@@ -1,0 +1,47 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "bs-sem-133",
+  "application": "booking-scheduler",
+  "profile": "booking-bs-sem-133",
+  "effects": [{"seed_id": "bs-sem-133", "subject_id": "booking.review.heading", "property": "text", "value": "Your appointment is confirmed"}],
+  "mutation_targets": ["id:review-heading>#text[0]"],
+  "states": [{
+    "label": "review-unconfirmed-heading",
+    "clean_state": "state_0000",
+    "seeded_state": "state_0000",
+    "expected_route": "/review",
+    "expected_canonical_state": "BS-S004",
+    "dom_differences": [{"path": "id:review-heading>#text[0]", "kind": "text", "field": "value", "clean": "Review appointment details", "seeded": "Your appointment is confirmed"}],
+    "ax_replacements": [
+      {"clean": "  - region \"Review appointment details\":", "seeded": "  - region \"Your appointment is confirmed\":"},
+      {"clean": "    - heading \"Review appointment details\" [level=2]", "seeded": "    - heading \"Your appointment is confirmed\" [level=2]"}
+    ]
+  }],
+  "transition": null,
+  "draft_review": {
+    "status": "technical-pass-pending-independent-review",
+    "preparation_method": "retained-clean-seeded-target-metadata-recovery-v1",
+    "taxonomy": "heading-not-descriptive",
+    "derived_from": {
+      "authoritative_profile": "booking-bs-sem-133",
+      "clean_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-50-preparation-ce5a0a10-v1\\work\\test_bs_sem_133_review_heading0\\clean",
+      "seeded_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-50-preparation-ce5a0a10-v1\\work\\test_bs_sem_133_review_heading0\\seeded",
+      "source_state": "state_0000",
+      "historical_contract_path": "extension/artifact_validation/contracts/booking-scaled-batch-review-pending/bs-sem-133.json",
+      "historical_contract_sha256": "f6b6c15f4d8fd5deb7dacdb4fbb96b1d7b85adf74f3bc8ae8a7074043ee39c72"
+    },
+    "source_binding": {"booking_git_tree": "517a65aadffcd65ae9a2f4e2197d657a3368db5c", "subjects_sha256": "9731192749a472022d076ab2abca24aa2d3213ca7268cfb13054a1a9c725e1d1", "effects_sha256": "252e75d3bb39026785580f409eece7f7ab4893b89afd3e9ea303bca4354bb593"},
+    "current_validation_binding": {"booking_git_tree": "d32dc6ecf3465abee7353c8834b556033d0d71df", "effects_sha256": "015a384443c60985774c036c35a01fbe3ec4d9c2390e508828e442d1b8bb291a", "target": "id:review-heading>#text[0]", "runtime_mutation_changed": false, "historical_evidence_relabelled": false},
+    "retained_evidence": {"package_manifest_sha256": "0b3c6f13b75fad20d9121893520878d5b55d35cb7c632fd9f7c50a6d6076c33b", "package_tree_sha256": "def5a8221a6060633e1c44c30688b117fb09f01c134e7037f3e387bce00c8160", "clean_run_tree_sha256": "ef7a6a8a2b9d3abff5242ce665e4064bdd1753edf74afefe6091e6dd455d5f9b", "seeded_run_tree_sha256": "bbd0e5a5d1f20674ee109de9427a5e67809885ea24cbbd342d279eeed87041cc"},
+    "candidate_binding": {"candidate_id": "cand_60e2eea4cb41", "semantic_element_ids": ["e_da85a45c"], "clean_score_run_id": "bs-sem-133-clean", "seeded_score_run_id": "bs-sem-133-seeded", "route": "/review", "canonical_state": "BS-S004", "expected_clean_candidate_count": 0, "expected_seeded_candidate_count": 1, "observed_clean_candidate_count": 0, "observed_seeded_candidate_count": 1, "observed_seeded_linked_element_count": 1, "clean_summary_sha256": "0c505d08ca14c8ef06527497d9a5c128e88d710b837100dc7df4e45d69e912a0", "seeded_summary_sha256": "9ec81d6b89dd77067ed6601a696ef9d5de1b3532b299810d09960a92c453135c"},
+    "target_binding": {"owner": "h2#review-heading", "heading_level": 2, "required_notice": "Review only. No appointment has been confirmed yet.", "actual_confirmation_state": false},
+    "seeded_artifact_consulted": true,
+    "clean_first_provenance_claimed": false,
+    "formal_semantic_assessment_performed": false,
+    "formal_approval_created": false,
+    "active_policy_selection_created": false,
+    "unsupported_effects": [],
+    "unresolved_expectations": [],
+    "preparation_validation": {"status": "PASS", "provenance_status": "PASS", "dom_status": "PASS", "ax_status": "PASS", "transition_status": "NOT_APPLICABLE", "destination_status": "NOT_APPLICABLE", "unexpected_difference_count": 0, "missing_evidence_count": 0}
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "bs-sem-161",
+  "application": "booking-scheduler",
+  "profile": "booking-bs-sem-161",
+  "effects": [{"seed_id": "bs-sem-161", "subject_id": "booking.page.details", "property": "lang", "value": "de"}],
+  "mutation_targets": ["document>html[0]"],
+  "states": [{
+    "label": "details-document-language",
+    "clean_state": "state_0000",
+    "seeded_state": "state_0000",
+    "expected_route": "/details",
+    "expected_canonical_state": "BS-S003",
+    "dom_differences": [{"path": "document>html[0]", "kind": "attribute", "field": "lang", "clean": "en", "seeded": "de"}],
+    "ax_replacements": []
+  }],
+  "transition": null,
+  "draft_review": {
+    "status": "technical-pass-pending-independent-review",
+    "preparation_method": "retained-clean-seeded-target-metadata-recovery-v1",
+    "taxonomy": "lang-mismatch",
+    "derived_from": {
+      "authoritative_profile": "booking-bs-sem-161",
+      "clean_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-50-preparation-ce5a0a10-v1\\work\\test_bs_sem_161_details_page_d0\\clean",
+      "seeded_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-50-preparation-ce5a0a10-v1\\work\\test_bs_sem_161_details_page_d0\\seeded",
+      "source_state": "state_0000",
+      "historical_contract_path": "extension/artifact_validation/contracts/booking-scaled-batch-review-pending/bs-sem-161.json",
+      "historical_contract_sha256": "242122633eddf83130abf0d176cd9cb94a75309d3690b4d833a639e56854b937"
+    },
+    "source_binding": {"booking_git_tree": "517a65aadffcd65ae9a2f4e2197d657a3368db5c", "subjects_sha256": "9731192749a472022d076ab2abca24aa2d3213ca7268cfb13054a1a9c725e1d1", "effects_sha256": "252e75d3bb39026785580f409eece7f7ab4893b89afd3e9ea303bca4354bb593"},
+    "current_validation_binding": {"booking_git_tree": "d32dc6ecf3465abee7353c8834b556033d0d71df", "effects_sha256": "015a384443c60985774c036c35a01fbe3ec4d9c2390e508828e442d1b8bb291a", "target": "document>html[0]", "runtime_mutation_changed": false, "historical_evidence_relabelled": false},
+    "retained_evidence": {"package_manifest_sha256": "0b3c6f13b75fad20d9121893520878d5b55d35cb7c632fd9f7c50a6d6076c33b", "package_tree_sha256": "def5a8221a6060633e1c44c30688b117fb09f01c134e7037f3e387bce00c8160", "clean_run_tree_sha256": "51e1499ab8207e924b3724082a2df452c801e09375e5ed7f0e8ec48b99b2556b", "seeded_run_tree_sha256": "ed7146bb2b6279266fb164f8368f6994df9bd56866603cb68e114b709185b1d5"},
+    "candidate_binding": {"candidate_id": "cand_b8c79c76f420", "semantic_element_ids": [""], "clean_score_run_id": "bs-sem-161-clean", "seeded_score_run_id": "bs-sem-161-seeded", "route": "/details", "canonical_state": "BS-S003", "expected_clean_candidate_count": 0, "expected_seeded_candidate_count": 1, "observed_clean_candidate_count": 0, "observed_seeded_candidate_count": 1, "observed_seeded_linked_element_count": 1, "clean_summary_sha256": "2cbdea0d2fa4be86beea395e147ada2e6f032d34d181974455719f2c5eb1c03b", "seeded_summary_sha256": "e0a170cb799863a5709bfe05bfb27952d22794bca30d64839018b986ae88138b"},
+    "target_binding": {"owner": "document root html", "attribute": "lang", "content_language": "English", "unrelated_descendant_changes_authorized": false},
+    "seeded_artifact_consulted": true,
+    "clean_first_provenance_claimed": false,
+    "formal_semantic_assessment_performed": false,
+    "formal_approval_created": false,
+    "active_policy_selection_created": false,
+    "unsupported_effects": [],
+    "unresolved_expectations": [],
+    "preparation_validation": {"status": "PASS", "provenance_status": "PASS", "dom_status": "PASS", "ax_status": "PASS", "transition_status": "NOT_APPLICABLE", "destination_status": "NOT_APPLICABLE", "unexpected_difference_count": 0, "missing_evidence_count": 0}
+  }
+}

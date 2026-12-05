@@ -1,0 +1,44 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "bs-sem-118",
+  "application": "booking-scheduler",
+  "profile": "booking-bs-sem-118",
+  "effects": [{"seed_id": "bs-sem-118", "subject_id": "booking.review.serviceHeading", "property": "text", "value": "Date and time"}],
+  "mutation_targets": ["id:review-service-heading>#text[0]"],
+  "states": [{
+    "label": "review",
+    "clean_state": "state_0000",
+    "seeded_state": "state_0000",
+    "expected_route": "/review",
+    "expected_canonical_state": "BS-S004",
+    "dom_differences": [{"path": "id:review-service-heading>#text[0]", "kind": "text", "field": "value", "clean": "Service", "seeded": "Date and time"}],
+    "ax_replacements": [{"clean": "    - region \"Service\":\n      - heading \"Service\" [level=3]", "seeded": "    - region \"Date and time\":\n      - heading \"Date and time\" [level=3]"}]
+  }],
+  "transition": null,
+  "draft_review": {
+    "status": "technical-pass-pending-independent-review",
+    "preparation_method": "retained-clean-seeded-target-metadata-recovery-v1",
+    "taxonomy": "heading-not-descriptive",
+    "derived_from": {
+      "authoritative_profile": "booking-bs-sem-118",
+      "clean_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-50-preparation-ce5a0a10-v1\\work\\test_bs_sem_118_review_service0\\clean",
+      "seeded_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-50-preparation-ce5a0a10-v1\\work\\test_bs_sem_118_review_service0\\seeded",
+      "source_state": "state_0000",
+      "historical_contract_path": "extension/artifact_validation/contracts/booking-scaled-batch-review-pending/bs-sem-118.json",
+      "historical_contract_sha256": "871c1ee6c0bf461d0e11787a360385b288527033589c39e159ac189d9200ef85"
+    },
+    "source_binding": {"booking_git_tree": "517a65aadffcd65ae9a2f4e2197d657a3368db5c", "subjects_sha256": "9731192749a472022d076ab2abca24aa2d3213ca7268cfb13054a1a9c725e1d1", "effects_sha256": "252e75d3bb39026785580f409eece7f7ab4893b89afd3e9ea303bca4354bb593"},
+    "current_validation_binding": {"booking_git_tree": "d32dc6ecf3465abee7353c8834b556033d0d71df", "effects_sha256": "015a384443c60985774c036c35a01fbe3ec4d9c2390e508828e442d1b8bb291a", "target": "id:review-service-heading>#text[0]", "runtime_mutation_changed": false, "historical_evidence_relabelled": false},
+    "retained_evidence": {"package_manifest_sha256": "0b3c6f13b75fad20d9121893520878d5b55d35cb7c632fd9f7c50a6d6076c33b", "package_tree_sha256": "def5a8221a6060633e1c44c30688b117fb09f01c134e7037f3e387bce00c8160", "clean_run_tree_sha256": "3e5339b80091078166b347646c4af0fe97726e4ef10196601cb0dc1f0ea4d358", "seeded_run_tree_sha256": "beb18c36c1776f2fd2e17cb6f65e0e0183f9249085be6cf2e36a611d85c19569"},
+    "candidate_binding": {"candidate_id": "cand_206937b28eb9", "semantic_element_ids": ["e_617c2209"], "clean_score_run_id": "bs-sem-118-clean", "seeded_score_run_id": "bs-sem-118-seeded", "route": "/review", "canonical_state": "BS-S004", "expected_clean_candidate_count": 0, "expected_seeded_candidate_count": 1, "observed_clean_candidate_count": 0, "observed_seeded_candidate_count": 1, "observed_seeded_linked_element_count": 1, "clean_summary_sha256": "31354db3117c9c772880644c99f9f40816bf7d9b3bbfaeb4f927943e9a207a96", "seeded_summary_sha256": "6d51b79eae5cd13530f7af3cee57a6a030e8a84f146833f21ef24f2791388929"},
+    "target_binding": {"owner": "h3#review-service-heading", "heading_level": 3, "preserved_sibling": "h3#review-schedule-heading", "preserved_sibling_text": "Date and time"},
+    "seeded_artifact_consulted": true,
+    "clean_first_provenance_claimed": false,
+    "formal_semantic_assessment_performed": false,
+    "formal_approval_created": false,
+    "active_policy_selection_created": false,
+    "unsupported_effects": [],
+    "unresolved_expectations": [],
+    "preparation_validation": {"status": "PASS", "provenance_status": "PASS", "dom_status": "PASS", "ax_status": "PASS", "transition_status": "NOT_APPLICABLE", "destination_status": "NOT_APPLICABLE", "unexpected_difference_count": 0, "missing_evidence_count": 0}
+  }
+}
