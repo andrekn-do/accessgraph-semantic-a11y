@@ -1,0 +1,106 @@
+{
+  "schema_version": "booking-clean-graph-reference-approval-proposal-v1",
+  "proposal_id": "booking-bs-sem-124-clean-confirmation-approval-proposal-v1",
+  "reference_id": "booking-bs-sem-124-clean-confirmation",
+  "case_id": "bs-sem-124",
+  "application": "booking-scheduler",
+  "profile": "booking-clean",
+  "contract_invariant": "clean",
+  "status": {
+    "evidence_acquisition": "ACQUIRED",
+    "technical_validation": "TECHNICALLY_CHECKED",
+    "independent_review": "PASS_WITH_LIMITATIONS",
+    "approval_recommendation": "READY_FOR_APPROVAL",
+    "authoritative_decision": "PENDING_INDEPENDENT_AUTHORITATIVE_DECISION",
+    "active_configuration": "UNCONFIGURED"
+  },
+  "contract_binding": {
+    "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-c/contracts/bs-sem-124.json",
+    "sha256": "a944174ec82d8229c438ab8621bc7b5bfdda730f2d8fde2350e1f6ef2f3a26e9"
+  },
+  "source_revision": {
+    "capture_repository_commit": "4c1559c2927e27ce7dd7f10240a58e470778d4de",
+    "capture_repository_tree": "8e07db4f9b01e3dacc79bb7696bff8fd1ca36309",
+    "capture_application_subtree": "d32dc6ecf3465abee7353c8834b556033d0d71df",
+    "capture_application_canonical_content_sha256": "32f6e82ee51d4935a7a1916bbd66b8677b6e721e13982a21757e4d7947e1da71",
+    "historical_case_evidence_application_subtree": "517a65aadffcd65ae9a2f4e2197d657a3368db5c",
+    "historical_case_evidence_reused": false,
+    "runtime_equivalence_scope": "Six validationTargetDomPathOverride metadata additions do not alter Booking browser runtime behavior."
+  },
+  "external_package": {
+    "package_id": "accessgraph-booking-batch-c-four-destination-references-4c1559c2-v1",
+    "package_manifest_sha256": "88e43e2e7bb1eb7c8b6e02cde69b4f9b014dd5147f20457445c1a3f0fda8bea1",
+    "package_tree_sha256": "d60e9b9fdb8cc5e55140fb5e9eb1ab707d0d1b36c392f19e885a5be2d71111c7",
+    "acquisition_driver_sha256": "4e29b09cea0c7c218bff18510fa649281a6bdfeafa762d70ffcdb5cb89deb140",
+    "source_provenance_sha256": "9715df760a06e17eaf3f24f74e4e8e0541d8a797ae7250b697f061cf79246710",
+    "acquisition_recipes_sha256": "8fcf00a63d35a41f03916d1cbaa1ec18f41b12538c34741179ce2f831d887b42",
+    "technical_results_sha256": "f51a3558e23a9c9b389e539a71c7a61af3d49948251b2570f4f9ce0544cbe524"
+  },
+  "acquisition": {
+    "run_id": "booking-bs-sem-124-clean-confirmation",
+    "package_relative_run": "payload/references/booking-bs-sem-124-clean-confirmation",
+    "run_tree_sha256": "9c382bedcf636c15bb7c54493a5ca28b5ec8a814b5e8aef8ff7343278c69becb",
+    "separate_browser_context": true,
+    "actual_user_interaction": true,
+    "seeded_mutations_activated": false,
+    "case_artifacts_copied": false
+  },
+  "transition": {
+    "source_state": "state_0000",
+    "destination_state": "state_0001",
+    "source": {"route": "/review", "canonical_state": "BS-S004"},
+    "trigger": {"data_testid": "confirm-booking", "accessible_name": "Confirm booking"},
+    "destination": {"route": "/confirmation", "canonical_state": null}
+  },
+  "evidence": {
+    "reference_capture_sha256": "491896a7326fcc20adf80d8b19e90bfb13773c09547181f23ed6f15c540f62d6",
+    "run_metadata_sha256": "6d7aef508e920f1912e476e2398eb355b56d5707039cae065440d11436db780b",
+    "graph_sha256": "4b523d27046876d12bf1f0263ed6d0c35ea7a07557b6822208e7939b796990a8",
+    "transitions_sha256": "cb15df468d82199fd5907f704b93015f0e9aa54d2ab68d7537154c818524f213",
+    "source": {
+      "dom_sha256": "d31a4a03b322cda68333649c03895b36dd26c3e2dba137897f1d9bc5163ab86c",
+      "ax_sha256": "75eea69fa1f5b97f9d97d8021bf2c9e192a02bed380cd5cfc5138a2fcce8359e",
+      "screenshot_sha256": "4e739bd343a636432e30c54bd126deaa1f0a47babf0c2cd0f87bdd6fef46b128",
+      "metadata_sha256": "50e42d1c66fe483ddd9d26e39048a13202df34a5995b4bb388f276ac0e21fc68"
+    },
+    "destination": {
+      "dom_sha256": "9d881b5a29d6561abe91da5c58ac4c8b30c51917163f95282971d966b9e3af13",
+      "ax_sha256": "ae8591c7978acf59f85433c35cf1ade184819fc135621d53bcb2477514b53b37",
+      "screenshot_sha256": "0f0c918baeef93fbbfd01d79c5749c802b3d030af2a1149c5cff67af1c2dc5ea",
+      "metadata_sha256": "1e88423cc5dda187b8f243af3e722d31583d1feec638713990b412c417a87210"
+    }
+  },
+  "technical_validation": {
+    "generic_destination_validation": "PASS",
+    "production_loader_validation": "PASS",
+    "source_identity": "PASS",
+    "transition": "PASS",
+    "destination_invariant": "PASS",
+    "wrong_destination_route": "REJECTED",
+    "missing_transition": "INSUFFICIENT_EVIDENCE",
+    "invented_destination_canonical_state": "REJECTED"
+  },
+  "independent_review": {
+    "outcome": "PASS_WITH_LIMITATIONS",
+    "finding_counts": {"critical": 0, "major": 0, "minor": 0},
+    "source": "prior-independent-task-context-review",
+    "standalone_review_artifact": null
+  },
+  "suitability": "The independently acquired Review to completed Confirmation transition supplies the clean destination reference required to compare bs-sem-124 without establishing the case's semantic verdict.",
+  "documented_limitations": [
+    "The retained 62-file package remains external to Git and must be available with the exact recorded identities for reproduction.",
+    "The completed Confirmation destination intentionally has canonical_state null; the recorder's empty sentinel is not a canonical identity.",
+    "The Confirmation destination DOM, AX, and screenshot bytes also occur as the independently captured bs-sem-115 Confirmation source; distinct metadata, graph, run, and provenance identities preserve separate acquisition ownership.",
+    "The capture source is the current validation source; historical case evidence remains separately bound and is not relabelled as newly acquired evidence.",
+    "The independent review exists in prior task context and has no standalone repository artifact or reviewer identity.",
+    "Technical reference suitability does not establish an accessibility violation, approve the case contract, or activate policy membership."
+  ],
+  "approval_boundary": {
+    "recommendation_is_approval": false,
+    "authoritative_approval_created": false,
+    "authoritative_approval_id": null,
+    "active_reference_registry_modified": false,
+    "graph_requirement_activated": false,
+    "case_activated": false
+  }
+}
