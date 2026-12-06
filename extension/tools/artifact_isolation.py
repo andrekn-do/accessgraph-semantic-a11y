@@ -58,6 +58,9 @@ class Status(str, Enum):
   NOT_APPLICABLE = "NOT_APPLICABLE"
 
 
+_UNSPECIFIED_CANONICAL_STATE = object()
+
+
 def normalized_url_identity(value: str) -> tuple[str, str, str, int | None, str, str, str]:
   """Return a strict, comparison-ready HTTP(S) or root-relative URL identity."""
   if not isinstance(value, str) or not value or value != value.strip():
@@ -1147,7 +1150,8 @@ def validate_destination_reference(run: Path | str, source_state: str,
                                    side: TransitionSide,
                                    invariant: DestinationInvariant | None, *,
                                    source_expected_route: str | None = None,
-                                   source_expected_canonical_state: str | None = None,
+                                   source_expected_canonical_state: object = (
+                                     _UNSPECIFIED_CANONICAL_STATE),
                                    source_invariant: DestinationInvariant | None = None) -> dict[str, Any]:
   """Validate an independently captured clean transition against an invariant.
 
@@ -1164,18 +1168,34 @@ def validate_destination_reference(run: Path | str, source_state: str,
       Status.NOT_APPLICABLE, reason="reference source identity did not validate")
   else:
     source_errors = []
+    source_missing = []
     if (source_expected_route is not None
         and source_meta.get("route") != source_expected_route):
       source_errors.append(
         f"source route {source_meta.get('route')!r} != {source_expected_route!r}")
-    if (source_expected_canonical_state is not None
-        and source_meta.get("benchmark_state_id") != source_expected_canonical_state):
-      source_errors.append(
-        "source canonical state "
-        f"{source_meta.get('benchmark_state_id')!r} != {source_expected_canonical_state!r}")
+    canonical_required = (
+      source_expected_canonical_state is not _UNSPECIFIED_CANONICAL_STATE)
+    if canonical_required:
+      if "benchmark_state_id" not in source_meta:
+        source_missing.append(
+          "source metadata does not report canonical state identity")
+      else:
+        actual_canonical_state = source_meta.get("benchmark_state_id")
+        if source_expected_canonical_state is None:
+          if actual_canonical_state not in (None, ""):
+            source_errors.append(
+              f"source unexpectedly declares canonical state {actual_canonical_state!r}")
+        elif actual_canonical_state != source_expected_canonical_state:
+          source_errors.append(
+            "source canonical state "
+            f"{actual_canonical_state!r} != {source_expected_canonical_state!r}")
+    source_status = (
+      Status.FAIL if source_errors
+      else Status.INSUFFICIENT_EVIDENCE if source_missing
+      else Status.PASS)
     source_identity = _status_result(
-      Status.FAIL if source_errors else Status.PASS,
-      errors=source_errors,
+      source_status,
+      errors=source_errors + source_missing,
       state_id=source_dir.name,
       route=source_meta.get("route"),
       canonical_state=source_meta.get("benchmark_state_id"),
@@ -1183,11 +1203,18 @@ def validate_destination_reference(run: Path | str, source_state: str,
     if source_invariant is None:
       source_checked = _status_result(Status.NOT_APPLICABLE,
                                       reason="no source-content invariant required")
+    elif not canonical_required:
+      source_checked = _status_result(
+        Status.INSUFFICIENT_EVIDENCE,
+        errors=["source invariant requires an explicit canonical-state expectation"],
+      )
     else:
       source_side = TransitionSide(
         destination_state=source_state,
         expected_route=source_expected_route,
-        expected_canonical_state=source_expected_canonical_state,
+        expected_canonical_state=(
+          source_expected_canonical_state
+          if isinstance(source_expected_canonical_state, str) else None),
         trigger={},
       )
       source_checked = _validate_destination_invariant(

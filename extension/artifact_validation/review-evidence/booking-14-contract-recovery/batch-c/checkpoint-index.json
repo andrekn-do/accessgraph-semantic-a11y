@@ -1,0 +1,260 @@
+{
+  "schema_version": "booking-14-contract-recovery-batch-c-checkpoint-v1",
+  "status": "technical-insufficient-evidence-pending-independent-review",
+  "repository": {
+    "branch": "feature/booking-14-contract-recovery",
+    "baseline_commit": "4c1559c2927e27ce7dd7f10240a58e470778d4de",
+    "baseline_tree": "8e07db4f9b01e3dacc79bb7696bff8fd1ca36309",
+    "local_main": "e28d8039fe0302024ce367198ff7bf9a94296273"
+  },
+  "case_count": 2,
+  "case_ids": [
+    "bs-sem-115",
+    "bs-sem-124"
+  ],
+  "batch_spec": {
+    "path": "extension/artifact_validation/batch-specs/booking-14-contract-recovery-v1.json",
+    "sha256": "7da488828c1abb44e4ebd845ae04ce0191ba74067177e13750ef7d4df7c9b7ea"
+  },
+  "documentation": {
+    "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-c/README.md",
+    "sha256": "ebe1291bdd913a99a425afdf8247f17a6506fc6b02a22865f070fac52136b443"
+  },
+  "focused_test": {
+    "path": "extension/tests/test_booking_14_contract_recovery_batch_c.py",
+    "sha256": "a99e1740fba4bb6be9ea9d4f35cbc7c5bbdb39c3ade5e6fd1eba9cb22a2859fa",
+    "command": "python -m pytest extension/tests/test_booking_14_contract_recovery_batch_c.py -q --disable-warnings --maxfail=1",
+    "passed": 29,
+    "failed": 0
+  },
+  "historical_source": {
+    "booking_git_tree": "517a65aadffcd65ae9a2f4e2197d657a3368db5c",
+    "subjects_path": "benchmarks/local-spas/booking-scheduler/src/benchmark/subjects.js",
+    "subjects_sha256": "9731192749a472022d076ab2abca24aa2d3213ca7268cfb13054a1a9c725e1d1",
+    "effects_path": "benchmarks/local-spas/booking-scheduler/src/benchmark/effects.js",
+    "effects_windows_crlf_sha256": "252e75d3bb39026785580f409eece7f7ab4893b89afd3e9ea303bca4354bb593"
+  },
+  "current_validation_source": {
+    "booking_git_tree": "d32dc6ecf3465abee7353c8834b556033d0d71df",
+    "effects_path": "benchmarks/local-spas/booking-scheduler/src/benchmark/effects.js",
+    "effects_sha256": "015a384443c60985774c036c35a01fbe3ec4d9c2390e508828e442d1b8bb291a",
+    "runtime_mutation_changed": false,
+    "historical_evidence_relabelled": false
+  },
+  "retained_evidence": {
+    "preparation_root": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-50-preparation-ce5a0a10-v1",
+    "scaled_batch_root": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-50-scaled-batch-ce5a0a10-v3",
+    "scaled_batch_manifest_sha256": "0b3c6f13b75fad20d9121893520878d5b55d35cb7c632fd9f7c50a6d6076c33b",
+    "scaled_batch_tree_sha256": "def5a8221a6060633e1c44c30688b117fb09f01c134e7037f3e387bce00c8160"
+  },
+  "cases": {
+    "bs-sem-115": {
+      "taxonomy": "link-text-mismatch",
+      "contract": {
+        "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-c/contracts/bs-sem-115.json",
+        "sha256": "bd8ebfc66635cadd7895fbd957ed1707b1dd265666d086f122a72a2a8ab7362e"
+      },
+      "historical_contract": {
+        "path": "extension/artifact_validation/contracts/booking-scaled-batch-review-pending/bs-sem-115.json",
+        "sha256": "322d45cf6e4be546f213328fcc5a1fdc690776264f0d50acddf5ed6745b4d291",
+        "technical_status": "INSUFFICIENT_EVIDENCE"
+      },
+      "runs": {
+        "clean": {
+          "path": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-50-preparation-ce5a0a10-v1\\work\\test_bs_sem_115_review_link_re0\\clean",
+          "tree_sha256": "d0181cdab9a46500758c2d0df1f7b04e687f0d368a071cc427f4dfbcf1dbec25",
+          "graph_sha256": "1034393b8d52e93c6535c738928e49d71912a7633baa6cba3fda3d9f3b710f44",
+          "transitions_sha256": "b32f8628bd451914cbf50108577116fef2f8ea444115f6811bef7bb505fd4de2"
+        },
+        "seeded": {
+          "path": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-50-preparation-ce5a0a10-v1\\work\\test_bs_sem_115_review_link_re0\\seeded",
+          "tree_sha256": "bbe27a4b4775e1f9c9f227e73c85eb3ab0aa92eeb286ffa784061747e7258fb1",
+          "graph_sha256": "fafc265cd6c6ad6c2d7d9a7b5a1036509f29caeaebf9620068325c18d8e7b0a8",
+          "transitions_sha256": "b32f8628bd451914cbf50108577116fef2f8ea444115f6811bef7bb505fd4de2"
+        }
+      },
+      "source": {
+        "clean_state": "state_0000",
+        "seeded_state": "state_0000",
+        "route": "/review",
+        "canonical_state": "BS-S004",
+        "source_dom_equal": true,
+        "source_ax_equal": true
+      },
+      "trigger": {
+        "type": "click",
+        "data_testid": "change-appointment",
+        "selector": "[data-testid=\"change-appointment\"]",
+        "text": "Change appointment",
+        "accessible_name": "Change appointment",
+        "href": "/schedule"
+      },
+      "clean_destination": {
+        "state": "state_0001",
+        "route": "/schedule",
+        "canonical_state": "BS-S002",
+        "dom_sha256": "f9f303e8509551876e846d14a619a3b045e9a2171c5265d720aca0d13a5a5428",
+        "ax_sha256": "549582cd3d4099b061f33d7f8cb6571b50a1c1f45fc45993fea196c07248248d",
+        "screenshot_sha256": "3d50a2629092c03f10acf8750b1455e5dc219bd26148edeb1fc797bab87fc8dd"
+      },
+      "seeded_destination": {
+        "state": "state_0001",
+        "route": "/services",
+        "canonical_state": "BS-S001",
+        "dom_sha256": "9d0d303db63c9c893f902699a7de5a00daae3ce7864a9f930fc0ed439b823e6a",
+        "ax_sha256": "1308202528d74389ac3159cc92933f3f44b6f6292bff24d49d8159eb5eefe4f8",
+        "screenshot_sha256": "a25d34c9dbe67bbde8b98dba92e99f016930609da80c72f7a3e4c97f9fd61c52"
+      },
+      "candidate": {
+        "candidate_id": "cand_45c7c1baf58a",
+        "element_id": "e_08b65949",
+        "clean_recovered": 0,
+        "seeded_recovered": 1,
+        "clean_summary_sha256": "ea340ad2cf72c09f621bc5bf524f768f5c05bb10c8987a272872d7da8724c7ec",
+        "seeded_summary_sha256": "e926fc4c2482c4b2c497d3fc24f5de9307b45f197d8a092d0ce34ea7355fa91a"
+      },
+      "required_graph_validation": {
+        "strategy": "paired_transition_invariants",
+        "destination_relation": "different",
+        "active_registry_entry_created": false,
+        "independent_clean_references": {
+          "clean": "MISSING",
+          "seeded": "MISSING"
+        }
+      },
+      "technical_validation": {
+        "overall": "INSUFFICIENT_EVIDENCE",
+        "provenance": "PASS",
+        "dom": "PASS",
+        "ax": "PASS",
+        "transition": "PASS",
+        "clean_destination_invariant": "PASS",
+        "seeded_destination_invariant": "PASS",
+        "destination_references": "INSUFFICIENT_EVIDENCE",
+        "destination": "INSUFFICIENT_EVIDENCE",
+        "missing_evidence": 1,
+        "unexpected_differences": 0
+      }
+    },
+    "bs-sem-124": {
+      "taxonomy": "button-label-mismatch",
+      "contract": {
+        "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-c/contracts/bs-sem-124.json",
+        "sha256": "a944174ec82d8229c438ab8621bc7b5bfdda730f2d8fde2350e1f6ef2f3a26e9"
+      },
+      "historical_contract": {
+        "path": "extension/artifact_validation/contracts/booking-scaled-batch-review-pending/bs-sem-124.json",
+        "sha256": "03dd5dc6f902b264bfa7e8daf342cd8b3912e42111554e715abd5a586f4e67bc",
+        "technical_status": "INSUFFICIENT_EVIDENCE",
+        "clean_canonical_state_correction": "empty-string-to-null"
+      },
+      "runs": {
+        "clean": {
+          "path": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-50-preparation-ce5a0a10-v1\\work\\test_bs_sem_124_confirm_button0\\clean",
+          "tree_sha256": "347918d6eb05dd1ce5d1892d8b7470cd09d6e5b26b4d5dfe914a002b9fd33655",
+          "graph_sha256": "651352702f0009490fb1860dd0cb009c397fe5ab47e7744a469745201f7e6aec",
+          "transitions_sha256": "14a5627aefd6dad3a63fe8f600f3a724a825e85052330e114e44b8edce629eb0"
+        },
+        "seeded": {
+          "path": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-50-preparation-ce5a0a10-v1\\work\\test_bs_sem_124_confirm_button0\\seeded",
+          "tree_sha256": "1a311fbed338c33647080c5bce53a577c50b14f6231e2246de4da3f08c6265cb",
+          "graph_sha256": "80b2c677684c6d891f3cc59afea58181335187e659dd2a8e6e33fa099b540570",
+          "transitions_sha256": "14a5627aefd6dad3a63fe8f600f3a724a825e85052330e114e44b8edce629eb0"
+        }
+      },
+      "source": {
+        "clean_state": "state_0000",
+        "seeded_state": "state_0000",
+        "route": "/review",
+        "canonical_state": "BS-S004",
+        "source_dom_equal": true,
+        "source_ax_equal": true
+      },
+      "trigger": {
+        "type": "click",
+        "data_testid": "confirm-booking",
+        "selector": "[data-testid=\"confirm-booking\"]",
+        "text": "Confirm booking",
+        "accessible_name": "Confirm booking",
+        "button_type": "button"
+      },
+      "clean_destination": {
+        "state": "state_0001",
+        "route": "/confirmation",
+        "canonical_state": null,
+        "dom_sha256": "091859044cb4e80572e67465f024b0337c5e908dcf42d4cb5c78c6d3e7374da4",
+        "ax_sha256": "ae8591c7978acf59f85433c35cf1ade184819fc135621d53bcb2477514b53b37",
+        "screenshot_sha256": "0f0c918baeef93fbbfd01d79c5749c802b3d030af2a1149c5cff67af1c2dc5ea"
+      },
+      "seeded_destination": {
+        "state": "state_0001",
+        "route": "/details",
+        "canonical_state": "BS-S003",
+        "dom_sha256": "da440ffc58c469d220965b1932c2dc4942ebc127247f25aa4df47f6f482ebd2c",
+        "ax_sha256": "8b118d71fcdaf3bd8454dcd6745672eaebec8f64a9bd711eb7c4bd7f35740d40",
+        "screenshot_sha256": "ba2a95272b8ec02bec4c8ab61efa3c53c8b7bff69c3f0e3d126231a22147115f"
+      },
+      "candidate": {
+        "candidate_id": "cand_d09e1c6c32d1",
+        "element_id": "e_c41e419f",
+        "clean_recovered": 0,
+        "seeded_recovered": 1,
+        "clean_summary_sha256": "8fb702d1a1c414210f1b317e5010c666fae2cfc789d7f02f6c0e5a9b23c6d5d4",
+        "seeded_summary_sha256": "b5c6c925c1c45b491ed8df61005d0a654c55526172148226ee47d08071dd5446"
+      },
+      "required_graph_validation": {
+        "strategy": "paired_transition_invariants",
+        "destination_relation": "different",
+        "active_registry_entry_created": false,
+        "independent_clean_references": {
+          "clean": "MISSING_APPROVED_TRANSITION_REFERENCE",
+          "seeded": "MISSING"
+        },
+        "clean_state_snapshot_corroboration": "AVAILABLE_BYTE_IDENTICAL"
+      },
+      "technical_validation": {
+        "overall": "INSUFFICIENT_EVIDENCE",
+        "provenance": "PASS",
+        "dom": "PASS",
+        "ax": "PASS",
+        "transition": "PASS",
+        "clean_destination_invariant": "PASS",
+        "seeded_destination_invariant": "PASS",
+        "destination_references": "INSUFFICIENT_EVIDENCE",
+        "destination": "INSUFFICIENT_EVIDENCE",
+        "missing_evidence": 1,
+        "unexpected_differences": 0
+      }
+    }
+  },
+  "technical_validation_summary": {
+    "case_count": 2,
+    "pass": 0,
+    "fail": 0,
+    "insufficient_evidence": 2,
+    "transition_pass": 2,
+    "destination_invariant_pass": 2,
+    "destination_reference_complete": 0
+  },
+  "missing_evidence": [
+    "Approved independent clean transition references for both destinations of bs-sem-115.",
+    "An approved independent clean Confirm booking to /confirmation transition reference for bs-sem-124.",
+    "An exact independent clean /details reference preserving bs-sem-124 destination workflow state."
+  ],
+  "boundaries": {
+    "seeded_evidence_consulted": true,
+    "clean_first_provenance_claimed": false,
+    "browser_acquisition_performed": false,
+    "candidate_generation_performed": false,
+    "candidate_rescoring_performed": false,
+    "llm_judgment_performed": false,
+    "semantic_assessment_performed": false,
+    "approval_created": false,
+    "active_policy_modified": false,
+    "graph_requirement_registry_modified": false,
+    "production_source_modified": false,
+    "production_validator_modified": false,
+    "batch_a_modified": false,
+    "batch_b_modified": false
+  }
+}

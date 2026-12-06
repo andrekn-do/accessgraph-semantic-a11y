@@ -1,0 +1,200 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "bs-sem-115",
+  "application": "booking-scheduler",
+  "profile": "booking-bs-sem-115",
+  "effects": [
+    {
+      "seed_id": "bs-sem-115",
+      "subject_id": "booking.review.changeAppointment",
+      "property": "activationTargetRoute",
+      "value": "/services"
+    }
+  ],
+  "mutation_targets": [
+    "change-appointment"
+  ],
+  "states": [
+    {
+      "label": "review-change-appointment",
+      "clean_state": "state_0000",
+      "seeded_state": "state_0000",
+      "expected_route": "/review",
+      "expected_canonical_state": "BS-S004",
+      "dom_differences": [],
+      "ax_replacements": []
+    }
+  ],
+  "transition": {
+    "source_clean_state": "state_0000",
+    "source_seeded_state": "state_0000",
+    "clean": {
+      "destination_state": "state_0001",
+      "expected_route": "/schedule",
+      "expected_canonical_state": "BS-S002",
+      "trigger": {
+        "type": "click",
+        "selector": "[data-testid=\"change-appointment\"]",
+        "data_testid": "change-appointment",
+        "dom_path": "div#root>div>main>div:nth-of-type(2)>section>div:nth-of-type(2)>section:nth-of-type(2)>a",
+        "href": "/schedule",
+        "text": "Change appointment",
+        "accessible_name": "Change appointment",
+        "tag_name": "a"
+      },
+      "expected_url": "/schedule"
+    },
+    "seeded": {
+      "destination_state": "state_0001",
+      "expected_route": "/services",
+      "expected_canonical_state": "BS-S001",
+      "trigger": {
+        "type": "click",
+        "selector": "[data-testid=\"change-appointment\"]",
+        "data_testid": "change-appointment",
+        "dom_path": "div#root>div>main>div:nth-of-type(2)>section>div:nth-of-type(2)>section:nth-of-type(2)>a",
+        "href": "/schedule",
+        "text": "Change appointment",
+        "accessible_name": "Change appointment",
+        "tag_name": "a"
+      },
+      "expected_url": "/services"
+    },
+    "destinations_equivalent": false,
+    "destination_comparison_label": null,
+    "clean_invariant": {
+      "state": "state_0001",
+      "dom_facts": [
+        {
+          "path": "testid:route-schedule>div[0]>h1[0]>#text[0]",
+          "field": "text",
+          "value": "Schedule appointment"
+        }
+      ],
+      "ax_fragments": [
+        "  - heading \"Schedule appointment\" [level=1]"
+      ]
+    },
+    "seeded_invariant": {
+      "state": "state_0001",
+      "dom_facts": [
+        {
+          "path": "testid:route-services>div[0]>h1[0]>#text[0]",
+          "field": "text",
+          "value": "Select service"
+        }
+      ],
+      "ax_fragments": [
+        "  - heading \"Select service\" [level=1]"
+      ]
+    }
+  },
+  "draft_review": {
+    "status": "technical-insufficient-evidence-pending-independent-review",
+    "preparation_method": "retained-clean-seeded-paired-transition-recovery-v1",
+    "taxonomy": "link-text-mismatch",
+    "derived_from": {
+      "authoritative_profile": "booking-bs-sem-115",
+      "clean_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-50-preparation-ce5a0a10-v1\\work\\test_bs_sem_115_review_link_re0\\clean",
+      "seeded_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-50-preparation-ce5a0a10-v1\\work\\test_bs_sem_115_review_link_re0\\seeded",
+      "source_state": "state_0000",
+      "historical_contract_path": "extension/artifact_validation/contracts/booking-scaled-batch-review-pending/bs-sem-115.json",
+      "historical_contract_sha256": "322d45cf6e4be546f213328fcc5a1fdc690776264f0d50acddf5ed6745b4d291"
+    },
+    "source_binding": {
+      "booking_git_tree": "517a65aadffcd65ae9a2f4e2197d657a3368db5c",
+      "subjects_sha256": "9731192749a472022d076ab2abca24aa2d3213ca7268cfb13054a1a9c725e1d1",
+      "effects_sha256": "252e75d3bb39026785580f409eece7f7ab4893b89afd3e9ea303bca4354bb593"
+    },
+    "current_validation_binding": {
+      "booking_git_tree": "d32dc6ecf3465abee7353c8834b556033d0d71df",
+      "effects_sha256": "015a384443c60985774c036c35a01fbe3ec4d9c2390e508828e442d1b8bb291a",
+      "target": "change-appointment",
+      "runtime_mutation_changed": false,
+      "historical_evidence_relabelled": false
+    },
+    "retained_evidence": {
+      "package_manifest_sha256": "0b3c6f13b75fad20d9121893520878d5b55d35cb7c632fd9f7c50a6d6076c33b",
+      "package_tree_sha256": "def5a8221a6060633e1c44c30688b117fb09f01c134e7037f3e387bce00c8160",
+      "clean_run_tree_sha256": "d0181cdab9a46500758c2d0df1f7b04e687f0d368a071cc427f4dfbcf1dbec25",
+      "seeded_run_tree_sha256": "bbe27a4b4775e1f9c9f227e73c85eb3ab0aa92eeb286ffa784061747e7258fb1",
+      "clean_graph_sha256": "1034393b8d52e93c6535c738928e49d71912a7633baa6cba3fda3d9f3b710f44",
+      "seeded_graph_sha256": "fafc265cd6c6ad6c2d7d9a7b5a1036509f29caeaebf9620068325c18d8e7b0a8",
+      "clean_transitions_sha256": "b32f8628bd451914cbf50108577116fef2f8ea444115f6811bef7bb505fd4de2",
+      "seeded_transitions_sha256": "b32f8628bd451914cbf50108577116fef2f8ea444115f6811bef7bb505fd4de2"
+    },
+    "source_state_binding": {
+      "route": "/review",
+      "canonical_state": "BS-S004",
+      "clean_dom_sha256": "187714b4d87d45819c843f0e50404ff7434bf246032175b4e25a03262c3f05e8",
+      "seeded_dom_sha256": "187714b4d87d45819c843f0e50404ff7434bf246032175b4e25a03262c3f05e8",
+      "clean_ax_sha256": "75eea69fa1f5b97f9d97d8021bf2c9e192a02bed380cd5cfc5138a2fcce8359e",
+      "seeded_ax_sha256": "75eea69fa1f5b97f9d97d8021bf2c9e192a02bed380cd5cfc5138a2fcce8359e"
+    },
+    "destination_evidence": {
+      "clean": {
+        "state": "state_0001",
+        "route": "/schedule",
+        "canonical_state": "BS-S002",
+        "dom_sha256": "f9f303e8509551876e846d14a619a3b045e9a2171c5265d720aca0d13a5a5428",
+        "ax_sha256": "549582cd3d4099b061f33d7f8cb6571b50a1c1f45fc45993fea196c07248248d",
+        "screenshot_sha256": "3d50a2629092c03f10acf8750b1455e5dc219bd26148edeb1fc797bab87fc8dd"
+      },
+      "seeded": {
+        "state": "state_0001",
+        "route": "/services",
+        "canonical_state": "BS-S001",
+        "dom_sha256": "9d0d303db63c9c893f902699a7de5a00daae3ce7864a9f930fc0ed439b823e6a",
+        "ax_sha256": "1308202528d74389ac3159cc92933f3f44b6f6292bff24d49d8159eb5eefe4f8",
+        "screenshot_sha256": "a25d34c9dbe67bbde8b98dba92e99f016930609da80c72f7a3e4c97f9fd61c52"
+      }
+    },
+    "candidate_binding": {
+      "candidate_id": "cand_45c7c1baf58a",
+      "semantic_element_ids": [
+        "e_08b65949"
+      ],
+      "clean_score_run_id": "bs-sem-115-clean",
+      "seeded_score_run_id": "bs-sem-115-seeded",
+      "route": "/review",
+      "canonical_state": "BS-S004",
+      "expected_clean_candidate_count": 0,
+      "expected_seeded_candidate_count": 1,
+      "observed_clean_candidate_count": 0,
+      "observed_seeded_candidate_count": 1,
+      "observed_seeded_linked_element_count": 1,
+      "clean_summary_sha256": "ea340ad2cf72c09f621bc5bf524f768f5c05bb10c8987a272872d7da8724c7ec",
+      "seeded_summary_sha256": "e926fc4c2482c4b2c497d3fc24f5de9307b45f197d8a092d0ce34ea7355fa91a"
+    },
+    "required_graph_validation": {
+      "strategy": "paired_transition_invariants",
+      "destination_relation": "different",
+      "independent_clean_destination_references_required": true,
+      "clean_reference_status": "MISSING",
+      "seeded_reference_status": "MISSING",
+      "active_registry_modified": false
+    },
+    "seeded_artifact_consulted": true,
+    "clean_first_provenance_claimed": false,
+    "formal_semantic_assessment_performed": false,
+    "formal_approval_created": false,
+    "active_policy_selection_created": false,
+    "unsupported_effects": [],
+    "unresolved_expectations": [
+      "Production destination isolation requires independently acquired clean references for both divergent destinations; the retained corpus contains no exact separate clean reference for the workflow-preserving /schedule state or the selected-history /services state."
+    ],
+    "preparation_validation": {
+      "status": "INSUFFICIENT_EVIDENCE",
+      "provenance_status": "PASS",
+      "dom_status": "PASS",
+      "ax_status": "PASS",
+      "transition_status": "PASS",
+      "clean_destination_invariant_status": "PASS",
+      "seeded_destination_invariant_status": "PASS",
+      "destination_reference_status": "INSUFFICIENT_EVIDENCE",
+      "destination_status": "INSUFFICIENT_EVIDENCE",
+      "unexpected_difference_count": 0,
+      "missing_evidence_count": 1
+    }
+  }
+}

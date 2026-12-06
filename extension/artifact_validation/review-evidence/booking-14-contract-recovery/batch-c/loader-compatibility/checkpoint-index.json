@@ -1,0 +1,96 @@
+{
+  "schema_version": "booking-batch-c-loader-compatibility-checkpoint-v1",
+  "status": "implementation-pending-independent-review",
+  "repository": {
+    "branch": "feature/booking-14-contract-recovery",
+    "head": "4c1559c2927e27ce7dd7f10240a58e470778d4de",
+    "tree": "8e07db4f9b01e3dacc79bb7696bff8fd1ca36309"
+  },
+  "external_package": {
+    "id": "accessgraph-booking-batch-c-four-destination-references-4c1559c2-v1",
+    "manifest_sha256": "88e43e2e7bb1eb7c8b6e02cde69b4f9b014dd5147f20457445c1a3f0fda8bea1",
+    "package_tree_sha256": "d60e9b9fdb8cc5e55140fb5e9eb1ab707d0d1b36c392f19e885a5be2d71111c7",
+    "technical_check_results_sha256": "f51a3558e23a9c9b389e539a71c7a61af3d49948251b2570f4f9ce0544cbe524",
+    "acquisition_driver_sha256": "4e29b09cea0c7c218bff18510fa649281a6bdfeafa762d70ffcdb5cb89deb140",
+    "source_provenance_sha256": "9715df760a06e17eaf3f24f74e4e8e0541d8a797ae7250b697f061cf79246710",
+    "declared_file_count": 62,
+    "verified_missing": 0,
+    "verified_mismatches": 0,
+    "verified_unexpected": 0
+  },
+  "reference_ids": [
+    "booking-bs-sem-115-clean-schedule",
+    "booking-bs-sem-115-clean-services",
+    "booking-bs-sem-124-clean-confirmation",
+    "booking-bs-sem-124-clean-details"
+  ],
+  "implementation_files": [
+    {
+      "path": "extension/tools/graph_references.py",
+      "sha256": "8a4088a604b96ff2518376343290ebbfbc7f739619440e28f9a8e36994e3824d"
+    },
+    {
+      "path": "extension/tools/artifact_isolation.py",
+      "sha256": "367977d36c14d77b619e932649901b7a30bea8028305c4b658efb909bf951f70"
+    },
+    {
+      "path": "extension/tests/test_checkout_graph_reference_support.py",
+      "sha256": "9256e04e42bc54ada8980139392e47042992fa664c1e1abeeaa56ec5416f840e"
+    },
+    {
+      "path": "extension/tests/test_booking_graph_reference_support.py",
+      "sha256": "2a6c1f408d6c563e06ce134c55008eabfb5a45dd45dc17bf0f8199095175108f"
+    },
+    {
+      "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-c/loader-compatibility/README.md",
+      "sha256": "da4242cd47a01de8ac4f486d4a66749cf0f577508f11a6b5a2c7551c405727c6"
+    }
+  ],
+  "preserved_checkpoint_files": [
+    {
+      "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-c/README.md",
+      "sha256": "ebe1291bdd913a99a425afdf8247f17a6506fc6b02a22865f070fac52136b443"
+    },
+    {
+      "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-c/checkpoint-index.json",
+      "sha256": "13dd57cc707e78b80ab863968389955cdb4a2b8f7ed5b7891ae2628232cb9b98"
+    },
+    {
+      "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-c/contracts/bs-sem-115.json",
+      "sha256": "bd8ebfc66635cadd7895fbd957ed1707b1dd265666d086f122a72a2a8ab7362e"
+    },
+    {
+      "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-c/contracts/bs-sem-124.json",
+      "sha256": "a944174ec82d8229c438ab8621bc7b5bfdda730f2d8fde2350e1f6ef2f3a26e9"
+    },
+    {
+      "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-c/reference-review/README.md",
+      "sha256": "88cfc0be54b0f1ca327f350612988949f1335d486345ac04d0edc400480c39e4"
+    },
+    {
+      "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-c/reference-review/reference-proposal.json",
+      "sha256": "eceefe0382947113ee55b7fa40a80ca81750afb088c00e962753e84e9fbf9334"
+    },
+    {
+      "path": "extension/tests/test_booking_14_contract_recovery_batch_c.py",
+      "sha256": "a99e1740fba4bb6be9ea9d4f35cbc7c5bbdb39c3ade5e6fd1eba9cb22a2859fa"
+    }
+  ],
+  "verification": {
+    "focused_booking_and_checkout_tests": 82,
+    "isolation_binding_and_cross_application_tests": 166,
+    "four_reference_technical_results": {
+      "PASS": 4,
+      "FAIL": 0,
+      "INSUFFICIENT_EVIDENCE": 0
+    }
+  },
+  "boundaries": {
+    "authoritative_reference_approval_created": false,
+    "active_reference_registry_modified": false,
+    "active_policy_modified": false,
+    "batch_c_contract_status_modified": false,
+    "external_evidence_modified": false,
+    "semantic_assessment_performed": false
+  }
+}

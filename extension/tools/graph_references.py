@@ -27,11 +27,59 @@ REPOSITORY_ROOT = Path(__file__).resolve().parents[2]
 COURSE_CLEAN_PROFILE = "course-portal-clean"
 FINANCE_CLEAN_PROFILE = "finance-portal-clean"
 CHECKOUT_CLEAN_PROFILE = "checkout-clean-v1"
+BOOKING_CLEAN_PROFILE = "booking-clean"
 CHECKOUT_LEGACY_WINDOWS_RUNNER_PATH = r"scripts\benchmarks\checkout\runner.py"
 SUPPORTED_CLEAN_PROFILES = {
   "course-portal": COURSE_CLEAN_PROFILE,
   "finance-portal": FINANCE_CLEAN_PROFILE,
   "checkout-flow": CHECKOUT_CLEAN_PROFILE,
+  "booking-scheduler": BOOKING_CLEAN_PROFILE,
+}
+
+APPLICATION_SOURCE_ROOTS = {
+  "course-portal": Path("extension/apps/course-portal"),
+  "finance-portal": Path("extension/apps/finance-portal"),
+  "checkout-flow": Path("extension/apps/checkout-flow"),
+  "booking-scheduler": Path("benchmarks/local-spas/booking-scheduler"),
+}
+
+BOOKING_BATCH_C_REFERENCE_PACKAGE: dict[str, Any] = {
+  "package_id": (
+    "accessgraph-booking-batch-c-four-destination-references-4c1559c2-v1"),
+  "manifest_sha256": (
+    "88e43e2e7bb1eb7c8b6e02cde69b4f9b014dd5147f20457445c1a3f0fda8bea1"),
+  "package_tree_sha256": (
+    "d60e9b9fdb8cc5e55140fb5e9eb1ab707d0d1b36c392f19e885a5be2d71111c7"),
+  "repository_commit": "4c1559c2927e27ce7dd7f10240a58e470778d4de",
+  "repository_tree": "8e07db4f9b01e3dacc79bb7696bff8fd1ca36309",
+  "file_count": 62,
+  "reference_ids": (
+    "booking-bs-sem-115-clean-schedule",
+    "booking-bs-sem-115-clean-services",
+    "booking-bs-sem-124-clean-confirmation",
+    "booking-bs-sem-124-clean-details",
+  ),
+  "required_files": {
+    "payload/acquisition-recipes.json": (
+      "8fcf00a63d35a41f03916d1cbaa1ec18f41b12538c34741179ce2f831d887b42"),
+    "payload/acquisition_driver.py": (
+      "4e29b09cea0c7c218bff18510fa649281a6bdfeafa762d70ffcdb5cb89deb140"),
+    "payload/source-provenance.json": (
+      "9715df760a06e17eaf3f24f74e4e8e0541d8a797ae7250b697f061cf79246710"),
+    "payload/technical-check-results.json": (
+      "f51a3558e23a9c9b389e539a71c7a61af3d49948251b2570f4f9ce0544cbe524"),
+  },
+  "tooling": {
+    "runner_path": "scripts/benchmarks/booking/runner.py",
+    "runner_sha256": (
+      "78932b1f858cf13171045a716f2c065fb37a032a5bc11d44e4c4186a2e458fd1"),
+    "spa_process_path": "scripts/benchmarks/booking/spa_process.py",
+    "spa_process_sha256": (
+      "8b2cfa6e704a3731293b58d3eebf8fafd82899ee7b516b405edbb3f85a33327d"),
+    "focused_capture_path": "extension/tools/graph_references.py",
+    "focused_capture_sha256": (
+      "cf241466d5f6dc468db088340dcd4a852e0ffea02acede3f3d60130e81851781"),
+  },
 }
 
 APPLICATION_SOURCE_REVISION_FIELDS = {
@@ -45,20 +93,38 @@ def _canonical_json_sha256(value: Any) -> str:
   return hashlib.sha256(encoded).hexdigest()
 
 
+def _sha256_file(path: Path) -> str:
+  return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
 def _application_source_revision(application: str) -> dict[str, Any]:
   """Identify the app source used to render an initialized clean reference."""
-  app_root = REPOSITORY_ROOT / "extension" / "apps" / application
+  source_root = APPLICATION_SOURCE_ROOTS.get(application)
+  if source_root is None:
+    raise GraphReferenceError(f"unsupported application source: {application}")
+  app_root = REPOSITORY_ROOT / source_root
   if not app_root.is_dir():
     raise GraphReferenceError(f"application source directory does not exist: {app_root}")
-  files = [
-    path for path in (
-      app_root / "index.html",
-      app_root / "package.json",
-      app_root / "package-lock.json",
-      app_root / "vite.config.js",
-    ) if path.is_file()
-  ]
-  files.extend(path for path in (app_root / "src").rglob("*") if path.is_file())
+  if application == "booking-scheduler":
+    try:
+      tracked = subprocess.run(
+        ["git", "ls-files", "--", source_root.as_posix()],
+        cwd=REPOSITORY_ROOT, check=True, capture_output=True, text=True,
+      ).stdout.splitlines()
+    except (OSError, subprocess.CalledProcessError) as exc:
+      raise GraphReferenceError(
+        f"could not resolve Booking application source files: {exc}") from exc
+    files = [REPOSITORY_ROOT / path for path in tracked if path]
+  else:
+    files = [
+      path for path in (
+        app_root / "index.html",
+        app_root / "package.json",
+        app_root / "package-lock.json",
+        app_root / "vite.config.js",
+      ) if path.is_file()
+    ]
+    files.extend(path for path in (app_root / "src").rglob("*") if path.is_file())
   files = sorted(set(files), key=lambda path: path.relative_to(app_root).as_posix())
   digest = hashlib.sha256()
   for path in files:
@@ -154,10 +220,10 @@ def _canonical_state(data: dict[str, Any], key: str, label: str) -> str | None:
   if key not in data:
     raise GraphReferenceError(f"{label}.{key} must be present")
   value = data[key]
-  if value is None or value == "":
+  if value is None:
     return None
   if not isinstance(value, str) or not value.strip():
-    raise GraphReferenceError(f"{label}.{key} must be a string or null")
+    raise GraphReferenceError(f"{label}.{key} must be a nonempty string or null")
   return value.strip()
 
 
@@ -291,9 +357,10 @@ def load_graph_reference_recipes(
     if initial_state is not None:
       if not isinstance(initial_state, dict):
         raise GraphReferenceError(f"{label}.initial_state must be an object")
-      if application == "checkout-flow":
+      if application in {"checkout-flow", "booking-scheduler"}:
         raise GraphReferenceError(
-          f"{label}.initial_state is not permitted for Checkout clean-reference capture")
+          f"{label}.initial_state is not permitted for {application} "
+          "clean-reference capture")
     case_id = _required_string(item, "case_id", label)
     side = _required_string(item, "contract_invariant", label)
     if side not in {"clean", "seeded"}:
@@ -319,13 +386,20 @@ def load_graph_reference_recipes(
     source = _required_object(item, "source", label)
     destination = _required_object(item, "destination", label)
     trigger = _required_object(item, "trigger", label)
-    for key in ("runner_state", "focused_state", "route", "canonical_state", "h1"):
+    for key in ("runner_state", "focused_state", "route", "h1"):
       _required_string(source, key, f"{label}.source")
+    _canonical_state(source, "canonical_state", f"{label}.source")
     if application == "checkout-flow":
       from scripts.benchmarks.checkout.runner import CHECKOUT_REFERENCE_SOURCE_ACTIONS
       if source["runner_state"] not in CHECKOUT_REFERENCE_SOURCE_ACTIONS:
         raise GraphReferenceError(
           f"{label}.source.runner_state is not a supported Checkout "
+          "clean-reference source state")
+    elif application == "booking-scheduler":
+      from scripts.benchmarks.booking.runner import SUPPORTED_FUNCTIONAL_STATES
+      if source["runner_state"] not in SUPPORTED_FUNCTIONAL_STATES:
+        raise GraphReferenceError(
+          f"{label}.source.runner_state is not a supported Booking "
           "clean-reference source state")
     for key in ("focused_state", "route", "h1"):
       _required_string(destination, key, f"{label}.destination")
@@ -529,6 +603,277 @@ def _checkout_reference_provenance_errors(
   return errors
 
 
+def _booking_reference_package_errors(
+  run: Path,
+  recipe: dict[str, Any],
+) -> tuple[list[str], dict[str, Any] | None, dict[str, Any]]:
+  """Verify the one independently reviewed Booking Batch C package."""
+  package = BOOKING_BATCH_C_REFERENCE_PACKAGE
+  errors: list[str] = []
+  context: dict[str, Any] = {}
+  try:
+    resolved_run = run.resolve(strict=True)
+    package_root = resolved_run.parents[2]
+    relative_run = resolved_run.relative_to(package_root).as_posix()
+  except (FileNotFoundError, IndexError, ValueError) as exc:
+    return ([f"Booking reference package layout is invalid: {exc}"], None, context)
+
+  expected_run = f"payload/references/{recipe['reference_id']}"
+  if package_root.name != package["package_id"]:
+    errors.append(
+      f"Booking reference package {package_root.name!r} != {package['package_id']!r}")
+  if relative_run != expected_run:
+    errors.append(f"Booking reference run {relative_run!r} != {expected_run!r}")
+  if recipe["reference_id"] not in package["reference_ids"]:
+    errors.append("Booking reference id is not part of the reviewed package")
+
+  manifest_path = package_root / "package-manifest.json"
+  tree_path = package_root / "package-tree.txt"
+  missing = [str(path) for path in (manifest_path, tree_path) if not path.is_file()]
+  if missing:
+    errors.append("Booking reference package lacks its manifest or tree")
+    return errors, None, context
+
+  manifest_sha256 = _sha256_file(manifest_path)
+  tree_file_sha256 = _sha256_file(tree_path)
+  context.update({
+    "package_root": str(package_root),
+    "package_id": package_root.name,
+    "manifest_sha256": manifest_sha256,
+    "package_tree_sha256": tree_file_sha256,
+  })
+  if manifest_sha256 != package["manifest_sha256"]:
+    errors.append("Booking reference package manifest identity is incorrect")
+  if tree_file_sha256 != package["package_tree_sha256"]:
+    errors.append("Booking reference package tree identity is incorrect")
+
+  try:
+    manifest = _read_json(manifest_path)
+  except (json.JSONDecodeError, UnicodeDecodeError, TypeError) as exc:
+    errors.append(f"Booking reference package manifest is invalid: {exc}")
+    return errors, None, context
+  expected_manifest = {
+    "package_id": package["package_id"],
+    "repository_commit": package["repository_commit"],
+    "repository_tree": package["repository_tree"],
+    "reference_count": len(package["reference_ids"]),
+    "file_count": package["file_count"],
+    "package_tree_sha256": package["package_tree_sha256"],
+  }
+  for key, expected in expected_manifest.items():
+    if manifest.get(key) != expected:
+      errors.append(
+        f"Booking reference package manifest {key} "
+        f"{manifest.get(key)!r} != {expected!r}")
+
+  entries = manifest.get("files")
+  if not isinstance(entries, list) or len(entries) != package["file_count"]:
+    errors.append("Booking reference package manifest has the wrong file count")
+    entries = []
+  declared_paths: set[str] = set()
+  canonical_lines: list[str] = []
+  entry_hashes: dict[str, str] = {}
+  for index, entry in enumerate(entries):
+    if not isinstance(entry, dict) or set(entry) != {"path", "sha256", "size"}:
+      errors.append(f"Booking reference package manifest entry {index} is invalid")
+      continue
+    path_value = entry.get("path")
+    digest = entry.get("sha256")
+    size = entry.get("size")
+    try:
+      relative = _safe_relative_path(path_value, f"package manifest entry {index}")
+    except (GraphReferenceError, TypeError) as exc:
+      errors.append(f"Booking reference package path is invalid: {exc}")
+      continue
+    relative_posix = relative.as_posix()
+    if relative_posix in declared_paths:
+      errors.append(f"Booking reference package repeats {relative_posix}")
+      continue
+    declared_paths.add(relative_posix)
+    if not _is_lower_hex(digest, 64) or not isinstance(size, int) or size < 0:
+      errors.append(f"Booking reference package metadata for {relative_posix} is invalid")
+      continue
+    canonical_lines.append(f"{relative_posix}\t{digest}\t{size}")
+    entry_hashes[relative_posix] = digest
+    unresolved_path = package_root / relative
+    if unresolved_path.is_symlink():
+      errors.append(f"Booking reference package file is a symlink: {relative_posix}")
+      continue
+    file_path = unresolved_path.resolve()
+    try:
+      file_path.relative_to(package_root)
+    except ValueError:
+      errors.append(f"Booking reference package path escapes its root: {relative_posix}")
+      continue
+    if not file_path.is_file():
+      errors.append(f"Booking reference package file is missing: {relative_posix}")
+      continue
+    actual_size = file_path.stat().st_size
+    actual_digest = _sha256_file(file_path)
+    if actual_size != size or actual_digest != digest:
+      errors.append(f"Booking reference package file identity differs: {relative_posix}")
+
+  canonical_tree = ("\n".join(canonical_lines) + "\n").encode("utf-8")
+  if tree_path.read_bytes() != canonical_tree:
+    errors.append("Booking reference package tree is not the canonical manifest inventory")
+  if hashlib.sha256(canonical_tree).hexdigest() != package["package_tree_sha256"]:
+    errors.append("Booking reference package canonical tree digest is incorrect")
+
+  physical_paths = {
+    path.relative_to(package_root).as_posix()
+    for path in package_root.rglob("*") if path.is_file()
+  }
+  expected_paths = declared_paths | {"package-manifest.json", "package-tree.txt"}
+  if physical_paths != expected_paths:
+    errors.append("Booking reference package contains missing or unexpected files")
+  for relative_posix, expected_digest in package["required_files"].items():
+    if entry_hashes.get(relative_posix) != expected_digest:
+      errors.append(
+        f"Booking reference package required identity differs: {relative_posix}")
+
+  source_provenance_path = package_root / "payload" / "source-provenance.json"
+  try:
+    source_provenance = _read_json(source_provenance_path)
+  except (FileNotFoundError, json.JSONDecodeError, UnicodeDecodeError, TypeError) as exc:
+    errors.append(f"Booking reference source provenance is invalid: {exc}")
+    source_provenance = None
+  return errors, source_provenance, context
+
+
+def _booking_reference_acquisition_errors(
+  captured: Any,
+  metadata: dict[str, Any],
+  recipe: dict[str, Any],
+  source_provenance: dict[str, Any] | None,
+) -> list[str]:
+  if not isinstance(captured, dict):
+    return ["provenance booking_reference_acquisition is missing or invalid"]
+  expected_fields = {
+    "application_profile", "source_runner_state", "independent_workflow",
+    "reached_source_route", "observed_destination_route", "verified_preview_origin",
+    "actual_source_url", "actual_destination_url", "separate_from_case_validation_runs",
+    "case_artifacts_copied", "source_and_tooling",
+  }
+  errors: list[str] = []
+  if set(captured) != expected_fields:
+    errors.append(
+      "provenance booking_reference_acquisition fields are incomplete or unexpected")
+  expected_values = {
+    "application_profile": BOOKING_CLEAN_PROFILE,
+    "source_runner_state": recipe["source"]["runner_state"],
+    "independent_workflow": recipe.get("independent_workflow"),
+    "reached_source_route": recipe["source"]["route"],
+    "observed_destination_route": recipe["destination"]["route"],
+    "separate_from_case_validation_runs": True,
+    "case_artifacts_copied": False,
+  }
+  for key, expected in expected_values.items():
+    if captured.get(key) != expected:
+      errors.append(
+        f"provenance booking_reference_acquisition {key} "
+        f"{captured.get(key)!r} != {expected!r}")
+
+  preview_origin = captured.get("verified_preview_origin")
+  for key, expected in (
+    ("actual_source_url", recipe["source"]["route"]),
+    ("actual_destination_url", recipe["destination"]["route"]),
+  ):
+    try:
+      matches = _checkout_preview_url_matches(
+        captured.get(key), expected, verified_preview_origin=preview_origin)
+    except (TypeError, ValueError) as exc:
+      errors.append(f"provenance Booking {key} identity is invalid: {exc}")
+    else:
+      if not matches:
+        errors.append(f"provenance Booking {key} is outside the verified preview origin")
+
+  source_and_tooling = captured.get("source_and_tooling")
+  if not isinstance(source_and_tooling, dict) or set(source_and_tooling) != {
+    "application_source", "runner_path", "runner_sha256", "spa_process_path",
+    "spa_process_sha256", "focused_capture_path", "focused_capture_sha256",
+  }:
+    errors.append("provenance Booking source_and_tooling is missing or invalid")
+  else:
+    application_source = source_and_tooling.get("application_source")
+    if application_source != source_provenance:
+      errors.append("provenance Booking application source differs from the package record")
+    tooling = BOOKING_BATCH_C_REFERENCE_PACKAGE["tooling"]
+    for key, expected in tooling.items():
+      if source_and_tooling.get(key) != expected:
+        errors.append(
+          f"provenance Booking {key} {source_and_tooling.get(key)!r} != {expected!r}")
+    if isinstance(application_source, dict):
+      try:
+        current = _application_source_revision("booking-scheduler")
+      except GraphReferenceError as exc:
+        errors.append(f"current Booking application source is unavailable: {exc}")
+      else:
+        source_compatibility = {
+          "application_source_root": current["source_root"],
+          "tracked_file_count": current["file_count"],
+          "canonical_content_sha256": current["sha256"],
+        }
+        for key, expected in source_compatibility.items():
+          if application_source.get(key) != expected:
+            errors.append(
+              f"provenance Booking application source {key} "
+              f"{application_source.get(key)!r} != {expected!r}")
+    for path_key, digest_key in (
+      ("runner_path", "runner_sha256"),
+      ("spa_process_path", "spa_process_sha256"),
+    ):
+      relative_path = Path(tooling[path_key])
+      current_path = REPOSITORY_ROOT / relative_path
+      if (not current_path.is_file()
+          or _sha256_file(current_path) != tooling[digest_key]):
+        errors.append(f"current Booking {path_key} content differs from acquisition tooling")
+
+  expected_states = (
+    ("state_0000", recipe["source"]["focused_state"],
+     recipe["source"]["route"], recipe["source"]["canonical_state"], None),
+    ("state_0001", recipe["destination"]["focused_state"],
+     recipe["destination"]["route"], recipe["destination"]["canonical_state"],
+     "state_0000"),
+  )
+  states = metadata.get("states")
+  expected_metadata = {
+    "schema_version": "1",
+    "run_id": recipe["reference_id"],
+    "generator": "focused_scripted_state_normalizer",
+    "acquisition_method": "focused_scripted",
+    "source_assertion_run_dir": None,
+    "ordinary_crawler_policy_changed": False,
+    "semantic_judgments_included": False,
+  }
+  for key, expected in expected_metadata.items():
+    if metadata.get(key) != expected:
+      errors.append(f"Booking run metadata {key} does not identify the reviewed acquisition")
+  if not isinstance(states, list) or len(states) != 2:
+    errors.append("Booking run metadata must identify exactly two states")
+  else:
+    for actual, expected in zip(states, expected_states):
+      state_id, focused_state, route, canonical_state, parent = expected
+      if not isinstance(actual, dict):
+        errors.append("Booking run metadata state is invalid")
+        continue
+      expected_state = {
+        "state_id": state_id,
+        "focused_state_name": focused_state,
+        "route": route,
+        "parent_state_id": parent,
+      }
+      for key, value in expected_state.items():
+        if actual.get(key) != value:
+          errors.append(f"Booking run metadata {key} does not identify the recipe")
+      actual_canonical = actual.get("benchmark_state_id")
+      canonical_matches = (
+        actual_canonical in (None, "")
+        if canonical_state is None else actual_canonical == canonical_state)
+      if not canonical_matches:
+        errors.append("Booking run metadata canonical state does not identify the recipe")
+  return errors
+
+
 def _validate_reference_provenance(run: Path, recipe: dict[str, Any]) -> dict[str, Any]:
   required = [
     run / "reference_capture.json",
@@ -581,7 +926,7 @@ def _validate_reference_provenance(run: Path, recipe: dict[str, Any]) -> dict[st
     "trigger": recipe["trigger"],
     "seeded_mutations_activated": False,
   }
-  if recipe["application"] == "checkout-flow":
+  if recipe["application"] in {"checkout-flow", "booking-scheduler"}:
     expected["contract_invariant"] = recipe["contract_invariant"]
   expected_initialization = None
   if recipe.get("initial_state") is not None:
@@ -637,7 +982,30 @@ def _validate_reference_provenance(run: Path, recipe: dict[str, Any]) -> dict[st
       f"run metadata app {metadata.get('app_name')!r} != {recipe['application']!r}")
   if metadata.get("benchmark_name") != f"clean-reference-{recipe['reference_id']}":
     errors.append("run metadata benchmark name does not identify the recipe")
-  if metadata.get("source_script") != "extension/tools/capture_graph_references.py":
+  source_script = metadata.get("source_script")
+  booking_package: dict[str, Any] = {}
+  booking_reference_ids = set(BOOKING_BATCH_C_REFERENCE_PACKAGE["reference_ids"])
+  booking_provenance_required = (
+    recipe["reference_id"] in booking_reference_ids
+    or recipe["application"] == "booking-scheduler"
+    or recipe["clean_profile"] == BOOKING_CLEAN_PROFILE
+  )
+  if booking_provenance_required:
+    if recipe["reference_id"] not in booking_reference_ids:
+      errors.append("Booking reference id is not part of the reviewed package")
+    if recipe["application"] != "booking-scheduler":
+      errors.append("Booking reference application is not booking-scheduler")
+    if recipe["clean_profile"] != BOOKING_CLEAN_PROFILE:
+      errors.append("Booking reference profile is not booking-clean")
+    if source_script != "payload/acquisition_driver.py":
+      errors.append(
+        "Booking run metadata source script is not the reviewed acquisition driver")
+    package_errors, source_provenance, booking_package = (
+      _booking_reference_package_errors(run, recipe))
+    errors.extend(package_errors)
+    errors.extend(_booking_reference_acquisition_errors(
+      capture.get("booking_reference_acquisition"), metadata, recipe, source_provenance))
+  elif source_script != "extension/tools/capture_graph_references.py":
     errors.append("run metadata source script is not the packaged clean-reference tool")
   if metadata.get("state_count") != 2 or metadata.get("transition_count") != 1:
     errors.append("clean-reference run must contain exactly two states and one transition")
@@ -646,6 +1014,7 @@ def _validate_reference_provenance(run: Path, recipe: dict[str, Any]) -> dict[st
     "errors": errors,
     "capture": str(run / "reference_capture.json"),
     "run_metadata": str(run / "run_metadata.json"),
+    **({"booking_package": booking_package} if booking_package else {}),
   }
 
 
@@ -803,7 +1172,8 @@ def validate_graph_reference(recipes: dict[str, dict[str, Any]], reference_id: s
     reference_side,
     reference_invariant,
     source_expected_route=recipe["source"]["route"],
-    source_expected_canonical_state=recipe["source"]["canonical_state"],
+    source_expected_canonical_state=_canonical_state(
+      recipe["source"], "canonical_state", "source"),
     source_invariant=source_invariant,
   )
   return {
@@ -1059,6 +1429,11 @@ async def _open_clean_run(browser, base_url: str,
       initial_state=recipe.get("initial_state"),
       application_source=checkout_application_source,
       controlled_support_origin=controlled_support_origin)
+  elif recipe["application"] == "booking-scheduler":
+    from scripts.benchmarks.booking.runner import open_booking_run
+    context = open_booking_run(
+      browser, base_url=base_url, profile=recipe["clean_profile"],
+      target_state=recipe["source"]["runner_state"])
   else:
     raise GraphReferenceError(f"unsupported application: {recipe['application']}")
   async with context as run:
@@ -1306,6 +1681,7 @@ def capture_graph_references(recipes: dict[str, dict[str, Any]], output_root: Pa
     "course-portal": [],
     "finance-portal": [],
     "checkout-flow": [],
+    "booking-scheduler": [],
   }
   for recipe in selected:
     by_app[recipe["application"]].append(recipe)
@@ -1334,6 +1710,11 @@ def capture_graph_references(recipes: dict[str, dict[str, Any]], output_root: Pa
         by_app["checkout-flow"], server.base_url, output_root,
         checkout_application_source=server.application_source,
         controlled_support_origin=server.controlled_support_origin))
+  if by_app["booking-scheduler"]:
+    from scripts.benchmarks.booking.spa_process import open_booking_spa
+    with open_booking_spa(build=True) as server:
+      asyncio.run(_capture_application(
+        by_app["booking-scheduler"], server.base_url, output_root))
 
   results = {}
   for recipe in selected:

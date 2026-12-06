@@ -1,0 +1,137 @@
+{
+  "schema_version": "booking-clean-graph-reference-review-proposal-v1",
+  "proposal_id": "booking-batch-c-four-destination-references-v1",
+  "status": {
+    "acquisition": "ACQUIRED",
+    "technical_check": "TECHNICALLY_CHECKED",
+    "independent_review": "PENDING_INDEPENDENT_REVIEW",
+    "authoritative_approval": "UNAPPROVED"
+  },
+  "baseline": {
+    "repository_commit": "4c1559c2927e27ce7dd7f10240a58e470778d4de",
+    "repository_tree": "8e07db4f9b01e3dacc79bb7696bff8fd1ca36309",
+    "historical_case_evidence_application_subtree": "517a65aadffcd65ae9a2f4e2197d657a3368db5c",
+    "capture_application_subtree": "d32dc6ecf3465abee7353c8834b556033d0d71df",
+    "capture_profile": "booking-clean",
+    "seeded_mutations_activated": false,
+    "case_artifacts_copied": false
+  },
+  "reuse_gate": {
+    "approved_booking_references_found": 0,
+    "required_binding_count": 4,
+    "new_reference_count": 4,
+    "retained_case_destinations": "EXISTING_BUT_UNSUITABLE_AS_INDEPENDENT_REFERENCES",
+    "retained_confirmation_snapshots": "EXISTING_BUT_UNAPPROVED_AND_WITHOUT_AN_APPROVED_TRANSITION_REFERENCE"
+  },
+  "contracts": {
+    "bs-sem-115": {
+      "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-c/contracts/bs-sem-115.json",
+      "sha256": "bd8ebfc66635cadd7895fbd957ed1707b1dd265666d086f122a72a2a8ab7362e"
+    },
+    "bs-sem-124": {
+      "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-c/contracts/bs-sem-124.json",
+      "sha256": "a944174ec82d8229c438ab8621bc7b5bfdda730f2d8fde2350e1f6ef2f3a26e9"
+    }
+  },
+  "external_package": {
+    "package_id": "accessgraph-booking-batch-c-four-destination-references-4c1559c2-v1",
+    "manifest_sha256": "88e43e2e7bb1eb7c8b6e02cde69b4f9b014dd5147f20457445c1a3f0fda8bea1",
+    "package_tree_sha256": "d60e9b9fdb8cc5e55140fb5e9eb1ab707d0d1b36c392f19e885a5be2d71111c7",
+    "package_tree_file_sha256": "d60e9b9fdb8cc5e55140fb5e9eb1ab707d0d1b36c392f19e885a5be2d71111c7",
+    "file_count": 62,
+    "acquisition_recipes_sha256": "8fcf00a63d35a41f03916d1cbaa1ec18f41b12538c34741179ce2f831d887b42",
+    "source_provenance_sha256": "9715df760a06e17eaf3f24f74e4e8e0541d8a797ae7250b697f061cf79246710",
+    "technical_check_results_sha256": "f51a3558e23a9c9b389e539a71c7a61af3d49948251b2570f4f9ce0544cbe524",
+    "acquisition_driver_sha256": "4e29b09cea0c7c218bff18510fa649281a6bdfeafa762d70ffcdb5cb89deb140",
+    "verification_driver_sha256": "54d4fb2750cf65a70515e69d28d24185a6eb15f1579f30f59de508673c3a6246"
+  },
+  "references": [
+    {
+      "reference_id": "booking-bs-sem-115-clean-schedule",
+      "case_id": "bs-sem-115",
+      "contract_invariant": "clean",
+      "source": {"route": "/services", "canonical_state": "BS-S001", "trigger": "continue-to-schedule"},
+      "destination": {"route": "/schedule", "canonical_state": "BS-S002"},
+      "package_relative_run": "payload/references/booking-bs-sem-115-clean-schedule",
+      "run_tree_sha256": "07ac523385b14959b0292a1ab725f6e792f5600cb42c5ad2c04853bcda12b30b",
+      "graph_sha256": "a44ece7dd8d7371d5ab124c9823ba65d988df99fd5869c7004caa2e62adcc848",
+      "transitions_sha256": "8c9d946b23ffceb3e2b2490e53a3ab637efbb056e783ec7ce5460c08986fcf31",
+      "destination_dom_sha256": "3938d021eb34252a4bc1d020a6ba8333051e7608eef1121f6cafc79d760702be",
+      "destination_ax_sha256": "4d1895166304d6e87d1d1448845f6b0c4080ef675889184815f835e88be6b4e5",
+      "destination_screenshot_sha256": "f8d69fb2a32e7e370549e66af70cf35383847586b0da3e9b1cf396c760fc08af",
+      "technical_status": "PASS",
+      "approval_status": "PENDING_INDEPENDENT_REVIEW"
+    },
+    {
+      "reference_id": "booking-bs-sem-115-clean-services",
+      "case_id": "bs-sem-115",
+      "contract_invariant": "seeded",
+      "source": {"route": "/confirmation", "canonical_state": null, "trigger": "book-another-appointment"},
+      "destination": {"route": "/services", "canonical_state": "BS-S001"},
+      "package_relative_run": "payload/references/booking-bs-sem-115-clean-services",
+      "run_tree_sha256": "30b956ef343011cb3ae2369785e30e34f41c163ab9fed3e8ff1031390ee7d01f",
+      "graph_sha256": "0bdf5d0355941f051b8a529a80560bd5c4c2bcb49fcc5c65ac3810426361d902",
+      "transitions_sha256": "967dcf0172f59cd5b6a4e19785a8c72753d3b672b1aaf6e0ef83a9d11da13133",
+      "destination_dom_sha256": "3334621dfcc25f9ee6597fa7a7e6793d35ececf0045cde384f70977c563ef425",
+      "destination_ax_sha256": "ad7e56715c4205602e3a51951becf6a114c95ac953238facf3ebeafd33ad4d41",
+      "destination_screenshot_sha256": "ef2bcf52fbee3cf6c99d89a97d462805a83079bd6aab32b04b55df3b672b4336",
+      "technical_status": "PASS",
+      "approval_status": "PENDING_INDEPENDENT_REVIEW"
+    },
+    {
+      "reference_id": "booking-bs-sem-124-clean-confirmation",
+      "case_id": "bs-sem-124",
+      "contract_invariant": "clean",
+      "source": {"route": "/review", "canonical_state": "BS-S004", "trigger": "confirm-booking"},
+      "destination": {"route": "/confirmation", "canonical_state": null, "confirmed_reference": "BKG-20260616-0900-CONSULTATION"},
+      "package_relative_run": "payload/references/booking-bs-sem-124-clean-confirmation",
+      "run_tree_sha256": "9c382bedcf636c15bb7c54493a5ca28b5ec8a814b5e8aef8ff7343278c69becb",
+      "graph_sha256": "4b523d27046876d12bf1f0263ed6d0c35ea7a07557b6822208e7939b796990a8",
+      "transitions_sha256": "cb15df468d82199fd5907f704b93015f0e9aa54d2ab68d7537154c818524f213",
+      "destination_dom_sha256": "9d881b5a29d6561abe91da5c58ac4c8b30c51917163f95282971d966b9e3af13",
+      "destination_ax_sha256": "ae8591c7978acf59f85433c35cf1ade184819fc135621d53bcb2477514b53b37",
+      "destination_screenshot_sha256": "0f0c918baeef93fbbfd01d79c5749c802b3d030af2a1149c5cff67af1c2dc5ea",
+      "technical_status": "PASS",
+      "approval_status": "PENDING_INDEPENDENT_REVIEW"
+    },
+    {
+      "reference_id": "booking-bs-sem-124-clean-details",
+      "case_id": "bs-sem-124",
+      "contract_invariant": "seeded",
+      "source": {"route": "/schedule", "canonical_state": "BS-S002", "trigger": "continue-to-details"},
+      "destination": {"route": "/details", "canonical_state": "BS-S003"},
+      "package_relative_run": "payload/references/booking-bs-sem-124-clean-details",
+      "run_tree_sha256": "17f45a85216316ac38c9b63b4a73b7bfabedbb5f89c3813bce19d7d55c9a928b",
+      "graph_sha256": "f7f55a2d09aee211dc8628558a9e28f31b353fbc245b6e089b1506c34dd3407f",
+      "transitions_sha256": "89d5366356aeee9caaa5f1334ea2dab5c49788f72abbf8c52d622444257f5fef",
+      "destination_dom_sha256": "ca26bb6e32115f09464961503adf0bb3e6389d1bbe6e8959ca622984b4a62e44",
+      "destination_ax_sha256": "c53ccabf7613f9aa9e620be26ed5a770f965e9915de2929cb23b175e6a088e88",
+      "destination_screenshot_sha256": "520a953ee4540aa802947769b3efdf8661006e79cbe16f1fc930c4466abf68e9",
+      "technical_status": "PASS",
+      "approval_status": "PENDING_INDEPENDENT_REVIEW"
+    }
+  ],
+  "technical_checks": {
+    "generic_destination_validation": "PASS_ALL_FOUR",
+    "wrong_destination_route": "REJECTED_ALL_FOUR",
+    "missing_transition": "INSUFFICIENT_EVIDENCE_ALL_FOUR",
+    "invented_confirmation_canonical_state": "REJECTED",
+    "artifact_count_per_reference": 14,
+    "run_trees_distinct_from_retained_case_runs": true
+  },
+  "production_compatibility": {
+    "status": "IMPLEMENTATION_PREREQUISITE",
+    "reference_loader_supports_booking_scheduler": false,
+    "reference_loader_accepts_null_source_canonical_state": false,
+    "production_validator_modified": false,
+    "active_reference_registry_modified": false,
+    "active_graph_requirement_registry_modified": false
+  },
+  "boundaries": {
+    "contracts_modified": false,
+    "semantic_assessment_performed": false,
+    "authoritative_reference_approval_created": false,
+    "authoritative_contract_approval_created": false,
+    "active_policy_modified": false
+  }
+}

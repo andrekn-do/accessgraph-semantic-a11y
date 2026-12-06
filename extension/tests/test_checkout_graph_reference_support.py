@@ -188,6 +188,7 @@ def test_checkout_recipe_selection_uses_only_the_clean_profile(tmp_path: Path) -
     "course-portal": "course-portal-clean",
     "finance-portal": "finance-portal-clean",
     "checkout-flow": "checkout-clean-v1",
+    "booking-scheduler": "booking-clean",
   }
 
 
