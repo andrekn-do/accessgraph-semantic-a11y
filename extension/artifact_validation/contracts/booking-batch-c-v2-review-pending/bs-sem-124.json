@@ -1,0 +1,201 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "bs-sem-124",
+  "application": "booking-scheduler",
+  "profile": "booking-bs-sem-124",
+  "effects": [
+    {
+      "seed_id": "bs-sem-124",
+      "subject_id": "booking.review.confirmButton",
+      "property": "activationTargetRoute",
+      "value": "/details"
+    }
+  ],
+  "mutation_targets": [
+    "confirm-booking"
+  ],
+  "states": [
+    {
+      "label": "review-confirm-booking",
+      "clean_state": "state_0000",
+      "seeded_state": "state_0000",
+      "expected_route": "/review",
+      "expected_canonical_state": "BS-S004",
+      "dom_differences": [],
+      "ax_replacements": []
+    }
+  ],
+  "transition": {
+    "source_clean_state": "state_0000",
+    "source_seeded_state": "state_0000",
+    "clean": {
+      "destination_state": "state_0001",
+      "expected_route": "/confirmation",
+      "expected_canonical_state": null,
+      "trigger": {
+        "type": "click",
+        "selector": "[data-testid=\"confirm-booking\"]",
+        "data_testid": "confirm-booking",
+        "dom_path": "div#root>div>main>div:nth-of-type(2)>section>button",
+        "text": "Confirm booking",
+        "accessible_name": "Confirm booking",
+        "button_type": "button",
+        "tag_name": "button"
+      },
+      "expected_url": "/confirmation"
+    },
+    "seeded": {
+      "destination_state": "state_0001",
+      "expected_route": "/details",
+      "expected_canonical_state": "BS-S003",
+      "trigger": {
+        "type": "click",
+        "selector": "[data-testid=\"confirm-booking\"]",
+        "data_testid": "confirm-booking",
+        "dom_path": "div#root>div>main>div:nth-of-type(2)>section>button",
+        "text": "Confirm booking",
+        "accessible_name": "Confirm booking",
+        "button_type": "button",
+        "tag_name": "button"
+      },
+      "expected_url": "/details"
+    },
+    "destinations_equivalent": false,
+    "destination_comparison_label": null,
+    "clean_invariant": {
+      "state": "state_0001",
+      "dom_facts": [
+        {
+          "path": "testid:route-confirmation>div[0]>h1[0]>#text[0]",
+          "field": "text",
+          "value": "Booking confirmed"
+        }
+      ],
+      "ax_fragments": [
+        "  - heading \"Booking confirmed\" [level=1]"
+      ]
+    },
+    "seeded_invariant": {
+      "state": "state_0001",
+      "dom_facts": [
+        {
+          "path": "testid:route-details>div[0]>h1[0]>#text[0]",
+          "field": "text",
+          "value": "Booking details"
+        }
+      ],
+      "ax_fragments": [
+        "  - heading \"Booking details\" [level=1]"
+      ]
+    }
+  },
+  "draft_review": {
+    "status": "technical-insufficient-evidence-pending-independent-review",
+    "preparation_method": "retained-clean-seeded-paired-transition-recovery-v1",
+    "taxonomy": "button-label-mismatch",
+    "derived_from": {
+      "authoritative_profile": "booking-bs-sem-124",
+      "clean_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-50-preparation-ce5a0a10-v1\\work\\test_bs_sem_124_confirm_button0\\clean",
+      "seeded_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-50-preparation-ce5a0a10-v1\\work\\test_bs_sem_124_confirm_button0\\seeded",
+      "source_state": "state_0000",
+      "historical_contract_path": "extension/artifact_validation/contracts/booking-scaled-batch-review-pending/bs-sem-124.json",
+      "historical_contract_sha256": "03dd5dc6f902b264bfa7e8daf342cd8b3912e42111554e715abd5a586f4e67bc"
+    },
+    "source_binding": {
+      "booking_git_tree": "517a65aadffcd65ae9a2f4e2197d657a3368db5c",
+      "subjects_sha256": "9731192749a472022d076ab2abca24aa2d3213ca7268cfb13054a1a9c725e1d1",
+      "effects_sha256": "252e75d3bb39026785580f409eece7f7ab4893b89afd3e9ea303bca4354bb593"
+    },
+    "current_validation_binding": {
+      "booking_git_tree": "d32dc6ecf3465abee7353c8834b556033d0d71df",
+      "effects_sha256": "015a384443c60985774c036c35a01fbe3ec4d9c2390e508828e442d1b8bb291a",
+      "target": "confirm-booking",
+      "runtime_mutation_changed": false,
+      "historical_evidence_relabelled": false
+    },
+    "retained_evidence": {
+      "package_manifest_sha256": "0b3c6f13b75fad20d9121893520878d5b55d35cb7c632fd9f7c50a6d6076c33b",
+      "package_tree_sha256": "def5a8221a6060633e1c44c30688b117fb09f01c134e7037f3e387bce00c8160",
+      "clean_run_tree_sha256": "347918d6eb05dd1ce5d1892d8b7470cd09d6e5b26b4d5dfe914a002b9fd33655",
+      "seeded_run_tree_sha256": "1a311fbed338c33647080c5bce53a577c50b14f6231e2246de4da3f08c6265cb",
+      "clean_graph_sha256": "651352702f0009490fb1860dd0cb009c397fe5ab47e7744a469745201f7e6aec",
+      "seeded_graph_sha256": "80b2c677684c6d891f3cc59afea58181335187e659dd2a8e6e33fa099b540570",
+      "clean_transitions_sha256": "14a5627aefd6dad3a63fe8f600f3a724a825e85052330e114e44b8edce629eb0",
+      "seeded_transitions_sha256": "14a5627aefd6dad3a63fe8f600f3a724a825e85052330e114e44b8edce629eb0"
+    },
+    "source_state_binding": {
+      "route": "/review",
+      "canonical_state": "BS-S004",
+      "clean_dom_sha256": "187714b4d87d45819c843f0e50404ff7434bf246032175b4e25a03262c3f05e8",
+      "seeded_dom_sha256": "187714b4d87d45819c843f0e50404ff7434bf246032175b4e25a03262c3f05e8",
+      "clean_ax_sha256": "75eea69fa1f5b97f9d97d8021bf2c9e192a02bed380cd5cfc5138a2fcce8359e",
+      "seeded_ax_sha256": "75eea69fa1f5b97f9d97d8021bf2c9e192a02bed380cd5cfc5138a2fcce8359e"
+    },
+    "destination_evidence": {
+      "clean": {
+        "state": "state_0001",
+        "route": "/confirmation",
+        "canonical_state": null,
+        "dom_sha256": "091859044cb4e80572e67465f024b0337c5e908dcf42d4cb5c78c6d3e7374da4",
+        "ax_sha256": "ae8591c7978acf59f85433c35cf1ade184819fc135621d53bcb2477514b53b37",
+        "screenshot_sha256": "0f0c918baeef93fbbfd01d79c5749c802b3d030af2a1149c5cff67af1c2dc5ea"
+      },
+      "seeded": {
+        "state": "state_0001",
+        "route": "/details",
+        "canonical_state": "BS-S003",
+        "dom_sha256": "da440ffc58c469d220965b1932c2dc4942ebc127247f25aa4df47f6f482ebd2c",
+        "ax_sha256": "8b118d71fcdaf3bd8454dcd6745672eaebec8f64a9bd711eb7c4bd7f35740d40",
+        "screenshot_sha256": "ba2a95272b8ec02bec4c8ab61efa3c53c8b7bff69c3f0e3d126231a22147115f"
+      }
+    },
+    "candidate_binding": {
+      "candidate_id": "cand_d09e1c6c32d1",
+      "semantic_element_ids": [
+        "e_c41e419f"
+      ],
+      "clean_score_run_id": "bs-sem-124-clean",
+      "seeded_score_run_id": "bs-sem-124-seeded",
+      "route": "/review",
+      "canonical_state": "BS-S004",
+      "expected_clean_candidate_count": 0,
+      "expected_seeded_candidate_count": 1,
+      "observed_clean_candidate_count": 0,
+      "observed_seeded_candidate_count": 1,
+      "observed_seeded_linked_element_count": 1,
+      "clean_summary_sha256": "8fb702d1a1c414210f1b317e5010c666fae2cfc789d7f02f6c0e5a9b23c6d5d4",
+      "seeded_summary_sha256": "b5c6c925c1c45b491ed8df61005d0a654c55526172148226ee47d08071dd5446"
+    },
+    "required_graph_validation": {
+      "strategy": "paired_transition_invariants",
+      "destination_relation": "different",
+      "independent_clean_destination_references_required": true,
+      "clean_reference_status": "MISSING_APPROVED_TRANSITION_REFERENCE",
+      "seeded_reference_status": "MISSING",
+      "active_registry_modified": false
+    },
+    "seeded_artifact_consulted": true,
+    "clean_first_provenance_claimed": false,
+    "formal_semantic_assessment_performed": false,
+    "formal_approval_created": false,
+    "active_policy_selection_created": false,
+    "unsupported_effects": [],
+    "unresolved_expectations": [
+      "The retained corpus contains byte-identical clean confirmation state snapshots, but no approved independent graph-reference capture that establishes the Confirm booking transition to that state.",
+      "The retained corpus contains no exact separate clean reference for the workflow-preserving /details destination; production destination isolation therefore remains insufficient."
+    ],
+    "preparation_validation": {
+      "status": "INSUFFICIENT_EVIDENCE",
+      "provenance_status": "PASS",
+      "dom_status": "PASS",
+      "ax_status": "PASS",
+      "transition_status": "PASS",
+      "clean_destination_invariant_status": "PASS",
+      "seeded_destination_invariant_status": "PASS",
+      "destination_reference_status": "INSUFFICIENT_EVIDENCE",
+      "destination_status": "INSUFFICIENT_EVIDENCE",
+      "unexpected_difference_count": 0,
+      "missing_evidence_count": 1
+    }
+  }
+}

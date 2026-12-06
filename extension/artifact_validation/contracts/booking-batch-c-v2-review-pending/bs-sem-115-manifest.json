@@ -1,0 +1,16 @@
+{
+  "schema_version": "artifact-isolation-manifest-v1",
+  "description": "Review-pending Booking Batch C historical-v2 validation; not an active manifest.",
+  "cases": [
+    {
+      "case_id": "bs-sem-115",
+      "contract": "bs-sem-115.json",
+      "clean_run": "test_bs_sem_115_review_link_re0/clean",
+      "seeded_run": "test_bs_sem_115_review_link_re0/seeded",
+      "destination_references": {
+        "clean": "booking-bs-sem-115-clean-schedule-historical-v2",
+        "seeded": "booking-bs-sem-115-clean-services-historical-v2"
+      }
+    }
+  ]
+}

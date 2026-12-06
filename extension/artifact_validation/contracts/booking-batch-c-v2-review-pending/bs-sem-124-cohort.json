@@ -1,0 +1,7 @@
+{
+  "schema_version": "artifact-isolation-cohort-v1",
+  "description": "Inactive Booking Batch C historical-v2 prospective validation.",
+  "case_ids": [
+    "bs-sem-124"
+  ]
+}

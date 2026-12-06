@@ -1,0 +1,159 @@
+{
+  "schema_version": "booking-batch-c-historical-v2-prospective-checkpoint-v1",
+  "status": "TECHNICAL_PASS_PENDING_INDEPENDENT_REVIEW",
+  "repository": {
+    "branch": "feature/booking-14-contract-recovery",
+    "head": "009e0153ec101958a8e004acd504d00e578be3c6",
+    "committed_tree": "cef8eaaf7cbc4cb3ecd778ee0230c9c4a66b53f5",
+    "local_main": "e28d8039fe0302024ce367198ff7bf9a94296273"
+  },
+  "case_ids": [
+    "bs-sem-115",
+    "bs-sem-124"
+  ],
+  "cases": {
+    "bs-sem-115": {
+      "contract": {
+        "path": "extension/artifact_validation/contracts/booking-batch-c-v2-review-pending/bs-sem-115.json",
+        "sha256": "bd8ebfc66635cadd7895fbd957ed1707b1dd265666d086f122a72a2a8ab7362e"
+      },
+      "graph_requirement": {
+        "case_id": "bs-sem-115",
+        "sha256": "8efb39cfb568d07d7aa538ea6a74bdf5c83f8d690b87f1b65fcfa0be68bbd414"
+      },
+      "references": {
+        "clean": "booking-bs-sem-115-clean-schedule-historical-v2",
+        "seeded": "booking-bs-sem-115-clean-services-historical-v2"
+      },
+      "historical_preparation_status": "INSUFFICIENT_EVIDENCE",
+      "prior_v1_binding_status": "FAIL",
+      "prospective_technical_status": "PASS",
+      "candidate_recovery": {
+        "basis": "unchanged retained score summaries, not recomputed by contract validation",
+        "clean": 0,
+        "seeded": 1,
+        "candidate_id": "cand_45c7c1baf58a",
+        "element_id": "e_08b65949"
+      },
+      "report": {
+        "path": "extension/artifact_validation/contracts/booking-batch-c-v2-review-pending/reports/bs-sem-115.json",
+        "sha256": "39a73dc4c33c6b067a1a3f6d46ea6e0eb357e9cc30fa7001f08acf331b0e80af"
+      }
+    },
+    "bs-sem-124": {
+      "contract": {
+        "path": "extension/artifact_validation/contracts/booking-batch-c-v2-review-pending/bs-sem-124.json",
+        "sha256": "a944174ec82d8229c438ab8621bc7b5bfdda730f2d8fde2350e1f6ef2f3a26e9"
+      },
+      "graph_requirement": {
+        "case_id": "bs-sem-124",
+        "sha256": "a1511b394154d784661e97c04f49a6e1d01a89ad28127063b8ada650614d35c8"
+      },
+      "references": {
+        "clean": "booking-bs-sem-124-clean-confirmation-historical-v2",
+        "seeded": "booking-bs-sem-124-clean-details-historical-v2"
+      },
+      "historical_preparation_status": "INSUFFICIENT_EVIDENCE",
+      "prior_v1_binding_status": "FAIL",
+      "prospective_technical_status": "PASS",
+      "candidate_recovery": {
+        "basis": "unchanged retained score summaries, not recomputed by contract validation",
+        "clean": 0,
+        "seeded": 1,
+        "candidate_id": "cand_d09e1c6c32d1",
+        "element_id": "e_c41e419f"
+      },
+      "report": {
+        "path": "extension/artifact_validation/contracts/booking-batch-c-v2-review-pending/reports/bs-sem-124.json",
+        "sha256": "673119646b49ca7b92641d8da72c7dd3dc44ebd66eda0f1a28aad302dcd8cf47"
+      }
+    }
+  },
+  "graph_requirement_hash_mode": "SHA-256 of sorted-key compact ASCII JSON for the individual requirement, without final newline",
+  "files": [
+    {
+      "path": "extension/artifact_validation/contracts/booking-batch-c-v2-review-pending/bs-sem-115-cohort.json",
+      "sha256": "3587848dd9b974dc7972ed826d4b9bb9579c3df9262e9536cd900e7567ae129c"
+    },
+    {
+      "path": "extension/artifact_validation/contracts/booking-batch-c-v2-review-pending/bs-sem-115-manifest.json",
+      "sha256": "53722fd590c2bcf7a17357cddf691173ba23478839bfed0cad393f0854f51a9e"
+    },
+    {
+      "path": "extension/artifact_validation/contracts/booking-batch-c-v2-review-pending/bs-sem-115.json",
+      "sha256": "bd8ebfc66635cadd7895fbd957ed1707b1dd265666d086f122a72a2a8ab7362e"
+    },
+    {
+      "path": "extension/artifact_validation/contracts/booking-batch-c-v2-review-pending/bs-sem-124-cohort.json",
+      "sha256": "f444a88c9e2233cc898e097d698d6a46d1b2a9c766ed481380f576fddcc277ef"
+    },
+    {
+      "path": "extension/artifact_validation/contracts/booking-batch-c-v2-review-pending/bs-sem-124-manifest.json",
+      "sha256": "365e58c031e4262c9deb369d71785922f25de5cc49c5c9d72d493e43d2656ea9"
+    },
+    {
+      "path": "extension/artifact_validation/contracts/booking-batch-c-v2-review-pending/bs-sem-124.json",
+      "sha256": "a944174ec82d8229c438ab8621bc7b5bfdda730f2d8fde2350e1f6ef2f3a26e9"
+    },
+    {
+      "path": "extension/artifact_validation/contracts/booking-batch-c-v2-review-pending/draft-provenance.json",
+      "sha256": "6b4eb192dd91463c695eb1aee360533e7c86fae857bce60c91c6f2205139cafd"
+    },
+    {
+      "path": "extension/artifact_validation/contracts/booking-batch-c-v2-review-pending/prospective-graph-requirements.json",
+      "sha256": "62ed2ea561880eaceafc0b1b293f4de1bcd10d0c1281dcae637d82af1b14909e"
+    },
+    {
+      "path": "extension/artifact_validation/contracts/booking-batch-c-v2-review-pending/README.md",
+      "sha256": "d4b7a7620cfcbf03f33a6196f024af997d1d5996ca40095347153623bedb688b"
+    },
+    {
+      "path": "extension/artifact_validation/contracts/booking-batch-c-v2-review-pending/reports/bs-sem-115.json",
+      "sha256": "39a73dc4c33c6b067a1a3f6d46ea6e0eb357e9cc30fa7001f08acf331b0e80af"
+    },
+    {
+      "path": "extension/artifact_validation/contracts/booking-batch-c-v2-review-pending/reports/bs-sem-124.json",
+      "sha256": "673119646b49ca7b92641d8da72c7dd3dc44ebd66eda0f1a28aad302dcd8cf47"
+    },
+    {
+      "path": "extension/artifact_validation/contracts/booking-batch-c-v2-review-pending/validation-results.json",
+      "sha256": "ac08206e8d6a6409846e1f8f8e0a95291e5024db9d751c12d9483c13786ed19a"
+    }
+  ],
+  "test_source": {
+    "path": "extension/tests/test_booking_batch_c_historical_v2_overlay.py",
+    "hash_mode": "sha256-lf-normalized",
+    "sha256": "81b3373afcebefa0214d597185e31b67381a0487f5a0a439d1b5ab6497517d3f"
+  },
+  "prospective_technical_recovery": {
+    "prior_pass_count": 12,
+    "new_pass_count": 2,
+    "aggregate_pass_count": 14,
+    "case_count": 14
+  },
+  "active_policy": {
+    "cases": 286,
+    "manifests": 174,
+    "configured_references": 54,
+    "graph_requirements": 35,
+    "checkout_approvals": 107,
+    "results": {
+      "PASS": 284,
+      "FAIL": 0,
+      "INSUFFICIENT_EVIDENCE": 2
+    },
+    "inactive_cases": [
+      "bs-sem-115",
+      "bs-sem-124",
+      "co-sem-092"
+    ]
+  },
+  "boundaries": {
+    "reference_configuration": "prospective-only",
+    "contract_status": "review-pending",
+    "approval_records_created": false,
+    "semantic_assessment_performed": false,
+    "candidate_generation_performed": false,
+    "case_activation_performed": false
+  }
+}

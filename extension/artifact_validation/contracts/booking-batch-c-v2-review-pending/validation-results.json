@@ -1,0 +1,155 @@
+{
+  "schema_version": "artifact-isolation-batch-results-v1",
+  "batch": "Booking Batch C historical-v2 prospective",
+  "review_status": "review-pending",
+  "case_count": 2,
+  "status_counts": {
+    "PASS": 2,
+    "FAIL": 0,
+    "INSUFFICIENT_EVIDENCE": 0,
+    "NOT_APPLICABLE": 0
+  },
+  "cases": {
+    "bs-sem-115": "PASS",
+    "bs-sem-124": "PASS"
+  },
+  "executions": [
+    {
+      "case_id": "bs-sem-115",
+      "historical_preparation_status": "INSUFFICIENT_EVIDENCE",
+      "prior_v1_binding_status": "FAIL",
+      "command": [
+        "python",
+        "-B",
+        "-m",
+        "extension.tools.validate_artifact_contracts",
+        "--manifest",
+        "extension/artifact_validation/contracts/booking-batch-c-v2-review-pending/bs-sem-115-manifest.json",
+        "--expected-cohort",
+        "extension/artifact_validation/contracts/booking-batch-c-v2-review-pending/bs-sem-115-cohort.json",
+        "--artifact-root",
+        "D:/Thesis/checkpoint-reviews/accessgraph-booking-50-preparation-ce5a0a10-v1/work",
+        "--graph-reference-root",
+        "D:/Thesis/accessgraph-acquisition-workspace-v2/accessgraph-booking-batch-c-matching-context-historical-v2/payload/references",
+        "--graph-recipes",
+        "D:/Thesis/accessgraph-acquisition-workspace-v2/accessgraph-booking-batch-c-matching-context-historical-v2/payload/acquisition-recipes.json",
+        "--graph-recipe-root",
+        "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-c/reference-binding-recovery",
+        "--graph-requirements",
+        "extension/artifact_validation/contracts/booking-batch-c-v2-review-pending/prospective-graph-requirements.json",
+        "--tracker",
+        "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-c/reference-binding-recovery/prospective-tracker.csv",
+        "--checkout-tracker",
+        "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-c/reference-binding-recovery/prospective-tracker.csv",
+        "--graph-inventory",
+        "extension/artifact_validation/remaining-case-inventory.json",
+        "--output-dir",
+        "extension/artifact_validation/contracts/booking-batch-c-v2-review-pending/reports"
+      ],
+      "exit_code": 0,
+      "report": {
+        "path": "extension/artifact_validation/contracts/booking-batch-c-v2-review-pending/reports/bs-sem-115.json",
+        "sha256": "39a73dc4c33c6b067a1a3f6d46ea6e0eb357e9cc30fa7001f08acf331b0e80af"
+      },
+      "status": "PASS",
+      "provenance": "PASS",
+      "trigger_transition": "PASS",
+      "dom_isolation": "PASS",
+      "ax_isolation": "PASS",
+      "destination_isolation": "PASS",
+      "destination_comparison": "PASS",
+      "unexpected_differences": 0,
+      "missing_evidence": 0,
+      "references": {
+        "clean": {
+          "reference_id": "booking-bs-sem-115-clean-schedule-historical-v2",
+          "status": "PASS"
+        },
+        "seeded": {
+          "reference_id": "booking-bs-sem-115-clean-services-historical-v2",
+          "status": "PASS"
+        }
+      },
+      "candidate_recovery": {
+        "basis": "unchanged retained score summaries, not recomputed by contract validation",
+        "clean": 0,
+        "seeded": 1,
+        "candidate_id": "cand_45c7c1baf58a",
+        "element_id": "e_08b65949"
+      }
+    },
+    {
+      "case_id": "bs-sem-124",
+      "historical_preparation_status": "INSUFFICIENT_EVIDENCE",
+      "prior_v1_binding_status": "FAIL",
+      "command": [
+        "python",
+        "-B",
+        "-m",
+        "extension.tools.validate_artifact_contracts",
+        "--manifest",
+        "extension/artifact_validation/contracts/booking-batch-c-v2-review-pending/bs-sem-124-manifest.json",
+        "--expected-cohort",
+        "extension/artifact_validation/contracts/booking-batch-c-v2-review-pending/bs-sem-124-cohort.json",
+        "--artifact-root",
+        "D:/Thesis/checkpoint-reviews/accessgraph-booking-50-preparation-ce5a0a10-v1/work",
+        "--graph-reference-root",
+        "D:/Thesis/accessgraph-acquisition-workspace-v2/accessgraph-booking-batch-c-matching-context-historical-v2/payload/references",
+        "--graph-recipes",
+        "D:/Thesis/accessgraph-acquisition-workspace-v2/accessgraph-booking-batch-c-matching-context-historical-v2/payload/acquisition-recipes.json",
+        "--graph-recipe-root",
+        "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-c/reference-binding-recovery",
+        "--graph-requirements",
+        "extension/artifact_validation/contracts/booking-batch-c-v2-review-pending/prospective-graph-requirements.json",
+        "--tracker",
+        "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-c/reference-binding-recovery/prospective-tracker.csv",
+        "--checkout-tracker",
+        "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-c/reference-binding-recovery/prospective-tracker.csv",
+        "--graph-inventory",
+        "extension/artifact_validation/remaining-case-inventory.json",
+        "--output-dir",
+        "extension/artifact_validation/contracts/booking-batch-c-v2-review-pending/reports"
+      ],
+      "exit_code": 0,
+      "report": {
+        "path": "extension/artifact_validation/contracts/booking-batch-c-v2-review-pending/reports/bs-sem-124.json",
+        "sha256": "673119646b49ca7b92641d8da72c7dd3dc44ebd66eda0f1a28aad302dcd8cf47"
+      },
+      "status": "PASS",
+      "provenance": "PASS",
+      "trigger_transition": "PASS",
+      "dom_isolation": "PASS",
+      "ax_isolation": "PASS",
+      "destination_isolation": "PASS",
+      "destination_comparison": "PASS",
+      "unexpected_differences": 0,
+      "missing_evidence": 0,
+      "references": {
+        "clean": {
+          "reference_id": "booking-bs-sem-124-clean-confirmation-historical-v2",
+          "status": "PASS"
+        },
+        "seeded": {
+          "reference_id": "booking-bs-sem-124-clean-details-historical-v2",
+          "status": "PASS"
+        }
+      },
+      "candidate_recovery": {
+        "basis": "unchanged retained score summaries, not recomputed by contract validation",
+        "clean": 0,
+        "seeded": 1,
+        "candidate_id": "cand_d09e1c6c32d1",
+        "element_id": "e_c41e419f"
+      }
+    }
+  ],
+  "prospective_technical_recovery": {
+    "prior_pass_count": 12,
+    "new_pass_count": 2,
+    "aggregate_pass_count": 14,
+    "case_count": 14
+  },
+  "active_policy_modified": false,
+  "semantic_assessment_performed": false,
+  "case_activation_performed": false
+}

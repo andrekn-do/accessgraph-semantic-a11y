@@ -1,0 +1,194 @@
+{
+  "schema_version": "artifact-contract-provenance-v1",
+  "batch": "Booking Batch C historical-v2 prospective",
+  "status": "review-pending",
+  "clean_first": false,
+  "clean_first_scope": "The retained case evidence includes seeded runs. No new acquisition, candidate generation, or contract expectations were derived.",
+  "prior_planning_seeded_artifacts_reviewed": true,
+  "case_count": 2,
+  "contracts": [
+    {
+      "case_id": "bs-sem-115",
+      "contract": "extension/artifact_validation/contracts/booking-batch-c-v2-review-pending/bs-sem-115.json",
+      "initial_sha256": "bd8ebfc66635cadd7895fbd957ed1707b1dd265666d086f122a72a2a8ab7362e",
+      "current_sha256": "bd8ebfc66635cadd7895fbd957ed1707b1dd265666d086f122a72a2a8ab7362e",
+      "initial_contract_copy": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-c/contracts/bs-sem-115.json",
+      "seeded_values_copied": false,
+      "revisions": [],
+      "candidate_id": "cand_45c7c1baf58a",
+      "candidate_element_id": "e_08b65949",
+      "historical_preparation_status": "INSUFFICIENT_EVIDENCE",
+      "prior_v1_report": {
+        "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-c/reference-binding-recovery/production-validation/bs-sem-115.json",
+        "sha256": "5eff3bb6381002a80290a6e056b2cc4bc874d326d2f300d482f09f9a395accdc"
+      },
+      "reference_approvals": {
+        "clean": {
+          "reference_id": "booking-bs-sem-115-clean-schedule-historical-v2",
+          "approval_id": "booking-bs-sem-115-clean-schedule-historical-v2-maintainer-approval-v1",
+          "approval": {
+            "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-c/reference-context-reacquisition-v2/reference-authoritative-approval/booking-bs-sem-115-clean-schedule-historical-v2-approval.json",
+            "sha256": "9de75849b00db3199aa32ffadcbd1bf09f2eb166aa54ead4c8ee75ba130bd945"
+          },
+          "proposal_id": "booking-bs-sem-115-clean-schedule-historical-v2-approval-proposal-v1",
+          "proposal": {
+            "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-c/reference-context-reacquisition-v2/reference-approval-preparation/booking-bs-sem-115-clean-schedule-historical-v2-approval-proposal.json",
+            "sha256": "6ecef44bbf22438102f3558e4a626aa9ad5cdca87068958aee2c2f4f933d6d78"
+          },
+          "previous_validation": "VALID_AUTHORITATIVE_REFERENCE_APPROVAL",
+          "run": "D:/Thesis/accessgraph-acquisition-workspace-v2/accessgraph-booking-batch-c-matching-context-historical-v2/payload/references/booking-bs-sem-115-clean-schedule-historical-v2",
+          "graph_sha256": "9db4d12a6d61399398c2e8760ab47dbc60fe67accaea8fe221774399c8853b4b",
+          "transition_action": "change-appointment"
+        },
+        "seeded": {
+          "reference_id": "booking-bs-sem-115-clean-services-historical-v2",
+          "approval_id": "booking-bs-sem-115-clean-services-historical-v2-maintainer-approval-v1",
+          "approval": {
+            "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-c/reference-context-reacquisition-v2/reference-authoritative-approval/booking-bs-sem-115-clean-services-historical-v2-approval.json",
+            "sha256": "485dfa56a5765400a8dea92bcb535a9106de59bf81c91410b27ff214499543da"
+          },
+          "proposal_id": "booking-bs-sem-115-clean-services-historical-v2-approval-proposal-v1",
+          "proposal": {
+            "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-c/reference-context-reacquisition-v2/reference-approval-preparation/booking-bs-sem-115-clean-services-historical-v2-approval-proposal.json",
+            "sha256": "1a3facb1135344c30e976312a7f4396502c3b180d22a41a4db70fbf3edebdc0d"
+          },
+          "previous_validation": "VALID_AUTHORITATIVE_REFERENCE_APPROVAL",
+          "run": "D:/Thesis/accessgraph-acquisition-workspace-v2/accessgraph-booking-batch-c-matching-context-historical-v2/payload/references/booking-bs-sem-115-clean-services-historical-v2",
+          "graph_sha256": "9546f96482c333ffc8c3a92ec1b56339295bf6e1942bc7dc2aabc782cf1fb156",
+          "transition_action": "change-service"
+        }
+      },
+      "retained_runs": {
+        "clean": {
+          "path": "D:/Thesis/checkpoint-reviews/accessgraph-booking-50-preparation-ce5a0a10-v1/work/test_bs_sem_115_review_link_re0/clean",
+          "tree_sha256": "d0181cdab9a46500758c2d0df1f7b04e687f0d368a071cc427f4dfbcf1dbec25",
+          "candidate_summary": {
+            "path": "D:/Thesis/checkpoint-reviews/accessgraph-booking-50-preparation-ce5a0a10-v1/work/test_bs_sem_115_review_link_re0/clean/evaluation/seeded_recovery/bs-sem-115-clean/seeded_recovery_summary.json",
+            "sha256": "ea340ad2cf72c09f621bc5bf524f768f5c05bb10c8987a272872d7da8724c7ec"
+          },
+          "candidate_recovered": 0
+        },
+        "seeded": {
+          "path": "D:/Thesis/checkpoint-reviews/accessgraph-booking-50-preparation-ce5a0a10-v1/work/test_bs_sem_115_review_link_re0/seeded",
+          "tree_sha256": "bbe27a4b4775e1f9c9f227e73c85eb3ab0aa92eeb286ffa784061747e7258fb1",
+          "candidate_summary": {
+            "path": "D:/Thesis/checkpoint-reviews/accessgraph-booking-50-preparation-ce5a0a10-v1/work/test_bs_sem_115_review_link_re0/seeded/evaluation/seeded_recovery/bs-sem-115-seeded/seeded_recovery_summary.json",
+            "sha256": "e926fc4c2482c4b2c497d3fc24f5de9307b45f197d8a092d0ce34ea7355fa91a"
+          },
+          "candidate_recovered": 1
+        }
+      }
+    },
+    {
+      "case_id": "bs-sem-124",
+      "contract": "extension/artifact_validation/contracts/booking-batch-c-v2-review-pending/bs-sem-124.json",
+      "initial_sha256": "a944174ec82d8229c438ab8621bc7b5bfdda730f2d8fde2350e1f6ef2f3a26e9",
+      "current_sha256": "a944174ec82d8229c438ab8621bc7b5bfdda730f2d8fde2350e1f6ef2f3a26e9",
+      "initial_contract_copy": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-c/contracts/bs-sem-124.json",
+      "seeded_values_copied": false,
+      "revisions": [],
+      "candidate_id": "cand_d09e1c6c32d1",
+      "candidate_element_id": "e_c41e419f",
+      "historical_preparation_status": "INSUFFICIENT_EVIDENCE",
+      "prior_v1_report": {
+        "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-c/reference-binding-recovery/production-validation/bs-sem-124.json",
+        "sha256": "a46f2b0399c3ab23cf52496a6121aa8f8910334fb7846c912a3b920ca6db11e6"
+      },
+      "reference_approvals": {
+        "clean": {
+          "reference_id": "booking-bs-sem-124-clean-confirmation-historical-v2",
+          "approval_id": "booking-bs-sem-124-clean-confirmation-historical-v2-maintainer-approval-v1",
+          "approval": {
+            "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-c/reference-context-reacquisition-v2/reference-authoritative-approval/booking-bs-sem-124-clean-confirmation-historical-v2-approval.json",
+            "sha256": "e7f983db912b1e99adcaed78e896f7f871080cbd6ccf2b995db9968c66cac1e8"
+          },
+          "proposal_id": "booking-bs-sem-124-clean-confirmation-historical-v2-approval-proposal-v1",
+          "proposal": {
+            "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-c/reference-context-reacquisition-v2/reference-approval-preparation/booking-bs-sem-124-clean-confirmation-historical-v2-approval-proposal.json",
+            "sha256": "f95c852fe069780dce866e10001ae5b58182a258107cf3d9b5c2b40541849d0a"
+          },
+          "previous_validation": "VALID_AUTHORITATIVE_REFERENCE_APPROVAL",
+          "run": "D:/Thesis/accessgraph-acquisition-workspace-v2/accessgraph-booking-batch-c-matching-context-historical-v2/payload/references/booking-bs-sem-124-clean-confirmation-historical-v2",
+          "graph_sha256": "2fee9a2860a9122c0a242405d41cfb84f250440c43e0e6863f1f4bf4b223f68a",
+          "transition_action": "confirm-booking"
+        },
+        "seeded": {
+          "reference_id": "booking-bs-sem-124-clean-details-historical-v2",
+          "approval_id": "booking-bs-sem-124-clean-details-historical-v2-maintainer-approval-v1",
+          "approval": {
+            "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-c/reference-context-reacquisition-v2/reference-authoritative-approval/booking-bs-sem-124-clean-details-historical-v2-approval.json",
+            "sha256": "c855dba89c6755c4ae4aa548def3f6a2e22f116d6def6761bd83e5c3f81ef39d"
+          },
+          "proposal_id": "booking-bs-sem-124-clean-details-historical-v2-approval-proposal-v1",
+          "proposal": {
+            "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-c/reference-context-reacquisition-v2/reference-approval-preparation/booking-bs-sem-124-clean-details-historical-v2-approval-proposal.json",
+            "sha256": "7b011079807c8d0e84fcedc448c0b2fefa68896f39438f8ce232fc31f5495af4"
+          },
+          "previous_validation": "VALID_AUTHORITATIVE_REFERENCE_APPROVAL",
+          "run": "D:/Thesis/accessgraph-acquisition-workspace-v2/accessgraph-booking-batch-c-matching-context-historical-v2/payload/references/booking-bs-sem-124-clean-details-historical-v2",
+          "graph_sha256": "007fca84bf4bcd6ebe6800e8160587ff9cad24727c484eaaa49c633d05ff559d",
+          "transition_action": "edit-details"
+        }
+      },
+      "retained_runs": {
+        "clean": {
+          "path": "D:/Thesis/checkpoint-reviews/accessgraph-booking-50-preparation-ce5a0a10-v1/work/test_bs_sem_124_confirm_button0/clean",
+          "tree_sha256": "347918d6eb05dd1ce5d1892d8b7470cd09d6e5b26b4d5dfe914a002b9fd33655",
+          "candidate_summary": {
+            "path": "D:/Thesis/checkpoint-reviews/accessgraph-booking-50-preparation-ce5a0a10-v1/work/test_bs_sem_124_confirm_button0/clean/evaluation/seeded_recovery/bs-sem-124-clean/seeded_recovery_summary.json",
+            "sha256": "8fb702d1a1c414210f1b317e5010c666fae2cfc789d7f02f6c0e5a9b23c6d5d4"
+          },
+          "candidate_recovered": 0
+        },
+        "seeded": {
+          "path": "D:/Thesis/checkpoint-reviews/accessgraph-booking-50-preparation-ce5a0a10-v1/work/test_bs_sem_124_confirm_button0/seeded",
+          "tree_sha256": "1a311fbed338c33647080c5bce53a577c50b14f6231e2246de4da3f08c6265cb",
+          "candidate_summary": {
+            "path": "D:/Thesis/checkpoint-reviews/accessgraph-booking-50-preparation-ce5a0a10-v1/work/test_bs_sem_124_confirm_button0/seeded/evaluation/seeded_recovery/bs-sem-124-seeded/seeded_recovery_summary.json",
+            "sha256": "b5c6c925c1c45b491ed8df61005d0a654c55526172148226ee47d08071dd5446"
+          },
+          "candidate_recovered": 1
+        }
+      }
+    }
+  ],
+  "overlay_inputs": {
+    "graph_reference_recipes": {
+      "path": "D:/Thesis/accessgraph-acquisition-workspace-v2/accessgraph-booking-batch-c-matching-context-historical-v2/payload/acquisition-recipes.json",
+      "sha256": "25802dc3eb4e998b9859ec562c551d12c89ca1e760f3bcd483cc331f5a10616f"
+    },
+    "reference_root": "D:/Thesis/accessgraph-acquisition-workspace-v2/accessgraph-booking-batch-c-matching-context-historical-v2/payload/references",
+    "graph_recipe_root": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-c/reference-binding-recovery",
+    "tracker_fixture": {
+      "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-c/reference-binding-recovery/prospective-tracker.csv",
+      "sha256": "67cfc6905e5e0d87b489e1e3999b37204d34e16c1e062a3933b37fda6ffe4acb"
+    },
+    "graph_inventory": {
+      "path": "extension/artifact_validation/remaining-case-inventory.json",
+      "sha256": "ebaa4aefbb01e7950c055c102929a1be5df5fe678c9a7a7f2fc52b51b68ee2bc"
+    },
+    "artifact_root": "D:/Thesis/checkpoint-reviews/accessgraph-booking-50-preparation-ce5a0a10-v1/work"
+  },
+  "external_package": {
+    "manifest": {
+      "path": "D:/Thesis/accessgraph-acquisition-workspace-v2/accessgraph-booking-batch-c-matching-context-historical-v2/package-manifest.json",
+      "sha256": "5fe2fb8ebd2408f8779082ac090065eefcc590886625a13e595331c2f16825d1"
+    },
+    "tree": {
+      "path": "D:/Thesis/accessgraph-acquisition-workspace-v2/accessgraph-booking-batch-c-matching-context-historical-v2/package-tree.txt",
+      "sha256": "20220abd137a7a4d93a8d00c3e5340d86de63f82c2be81b6dee673c343b89831"
+    }
+  },
+  "historical_preparation_checkpoint": {
+    "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-c/checkpoint-index.json",
+    "sha256": "13dd57cc707e78b80ab863968389955cdb4a2b8f7ed5b7891ae2628232cb9b98"
+  },
+  "historical_v1_binding_checkpoint": {
+    "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-c/reference-binding-recovery/checkpoint-index.json",
+    "sha256": "3a898d286c53a1e3ebdd7b4cd8b9a8661ccbbf2b3aecf9c62c87d09349411e94"
+  },
+  "v2_approval_checkpoint": {
+    "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-c/reference-context-reacquisition-v2/reference-authoritative-approval/checkpoint-index.json",
+    "sha256": "0c093127c58921767eca1c13062116e0c184b722e7c05fec6c505417699feb77"
+  }
+}
