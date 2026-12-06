@@ -1,0 +1,198 @@
+{
+  "schema_version": "graph-reference-approval-v1",
+  "approval_id": "booking-bs-sem-115-clean-services-historical-v2-maintainer-approval-v1",
+  "reference": {
+    "reference_id": "booking-bs-sem-115-clean-services-historical-v2",
+    "case_id": "bs-sem-115",
+    "application": "booking-scheduler",
+    "profile": "booking-clean"
+  },
+  "proposal": {
+    "proposal_id": "booking-bs-sem-115-clean-services-historical-v2-approval-proposal-v1",
+    "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-c/reference-context-reacquisition-v2/reference-approval-preparation/booking-bs-sem-115-clean-services-historical-v2-approval-proposal.json",
+    "sha256": "1a3facb1135344c30e976312a7f4396502c3b180d22a41a4db70fbf3edebdc0d"
+  },
+  "transition": {
+    "source_state": "state_0000",
+    "destination_state": "state_0001",
+    "source": {
+      "route": "/review",
+      "canonical_state": "BS-S004"
+    },
+    "action": "change-service",
+    "destination": {
+      "route": "/services",
+      "canonical_state": "BS-S001"
+    }
+  },
+  "source_revision": {
+    "name": "historical-repository-commit",
+    "value": "ce5a0a10a221a57d6103241a1137f28445239f32",
+    "proposal_pointer": "/source_revision/repository_commit"
+  },
+  "technical_validation": {
+    "outcome": "PASS",
+    "proposal_pointer": "/technical_validation/production_loader_validation",
+    "result": {
+      "name": "production-loader-validation-summary",
+      "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-c/reference-context-reacquisition-v2/loader-compatibility/validation-summary.json",
+      "sha256": "8a46438eac52932ff9d605873897f8bdd8504fae8df5fc17aaa5766fd00c2691",
+      "proposal_pointer": "/technical_validation/validation_summary/sha256"
+    }
+  },
+  "evidence": {
+    "bindings": [
+      {
+        "name": "reference-capture",
+        "path": "D:/Thesis/accessgraph-acquisition-workspace-v2/accessgraph-booking-batch-c-matching-context-historical-v2/payload/references/booking-bs-sem-115-clean-services-historical-v2/reference_capture.json",
+        "sha256": "311b9615f68cb5acc6a26a9d5d34b18382c8cb3267b5b1530296246038963e05",
+        "proposal_pointer": "/evidence/reference_capture_sha256"
+      },
+      {
+        "name": "run-metadata",
+        "path": "D:/Thesis/accessgraph-acquisition-workspace-v2/accessgraph-booking-batch-c-matching-context-historical-v2/payload/references/booking-bs-sem-115-clean-services-historical-v2/run_metadata.json",
+        "sha256": "dfbd6c4144072939932e2e50ac93304ccdd18231b1c104e0085a0e5129240ab8",
+        "proposal_pointer": "/evidence/run_metadata_sha256"
+      },
+      {
+        "name": "graph",
+        "path": "D:/Thesis/accessgraph-acquisition-workspace-v2/accessgraph-booking-batch-c-matching-context-historical-v2/payload/references/booking-bs-sem-115-clean-services-historical-v2/graph.json",
+        "sha256": "9546f96482c333ffc8c3a92ec1b56339295bf6e1942bc7dc2aabc782cf1fb156",
+        "proposal_pointer": "/evidence/graph_sha256"
+      },
+      {
+        "name": "transitions",
+        "path": "D:/Thesis/accessgraph-acquisition-workspace-v2/accessgraph-booking-batch-c-matching-context-historical-v2/payload/references/booking-bs-sem-115-clean-services-historical-v2/transitions.json",
+        "sha256": "a3bcf908bd696f7b5877f27cefe0bfaaaf151e04875c813991fbf4c62d2b1c89",
+        "proposal_pointer": "/evidence/transitions_sha256"
+      },
+      {
+        "name": "source-dom",
+        "path": "D:/Thesis/accessgraph-acquisition-workspace-v2/accessgraph-booking-batch-c-matching-context-historical-v2/payload/references/booking-bs-sem-115-clean-services-historical-v2/states/state_0000/dom.html",
+        "sha256": "187714b4d87d45819c843f0e50404ff7434bf246032175b4e25a03262c3f05e8",
+        "proposal_pointer": "/evidence/source/dom_sha256"
+      },
+      {
+        "name": "source-ax",
+        "path": "D:/Thesis/accessgraph-acquisition-workspace-v2/accessgraph-booking-batch-c-matching-context-historical-v2/payload/references/booking-bs-sem-115-clean-services-historical-v2/states/state_0000/aria_snapshot.json",
+        "sha256": "75eea69fa1f5b97f9d97d8021bf2c9e192a02bed380cd5cfc5138a2fcce8359e",
+        "proposal_pointer": "/evidence/source/ax_sha256"
+      },
+      {
+        "name": "source-screenshot",
+        "path": "D:/Thesis/accessgraph-acquisition-workspace-v2/accessgraph-booking-batch-c-matching-context-historical-v2/payload/references/booking-bs-sem-115-clean-services-historical-v2/states/state_0000/screenshot.png",
+        "sha256": "629ee7eec0d0b7471b25a2288634f53bb7912de7f4d26c284a10be31bb9afcf3",
+        "proposal_pointer": "/evidence/source/screenshot_sha256"
+      },
+      {
+        "name": "source-metadata",
+        "path": "D:/Thesis/accessgraph-acquisition-workspace-v2/accessgraph-booking-batch-c-matching-context-historical-v2/payload/references/booking-bs-sem-115-clean-services-historical-v2/states/state_0000/metadata.json",
+        "sha256": "beda889d8a88a18555e1a3ee3f7327c030d96025b88b6681172c33c802a98d3c",
+        "proposal_pointer": "/evidence/source/metadata_sha256"
+      },
+      {
+        "name": "destination-dom",
+        "path": "D:/Thesis/accessgraph-acquisition-workspace-v2/accessgraph-booking-batch-c-matching-context-historical-v2/payload/references/booking-bs-sem-115-clean-services-historical-v2/states/state_0001/dom.html",
+        "sha256": "9d0d303db63c9c893f902699a7de5a00daae3ce7864a9f930fc0ed439b823e6a",
+        "proposal_pointer": "/evidence/destination/dom_sha256"
+      },
+      {
+        "name": "destination-ax",
+        "path": "D:/Thesis/accessgraph-acquisition-workspace-v2/accessgraph-booking-batch-c-matching-context-historical-v2/payload/references/booking-bs-sem-115-clean-services-historical-v2/states/state_0001/aria_snapshot.json",
+        "sha256": "1308202528d74389ac3159cc92933f3f44b6f6292bff24d49d8159eb5eefe4f8",
+        "proposal_pointer": "/evidence/destination/ax_sha256"
+      },
+      {
+        "name": "destination-screenshot",
+        "path": "D:/Thesis/accessgraph-acquisition-workspace-v2/accessgraph-booking-batch-c-matching-context-historical-v2/payload/references/booking-bs-sem-115-clean-services-historical-v2/states/state_0001/screenshot.png",
+        "sha256": "d91e9b67d370528748e71b2fdf0eee60c65c4d9c148b29febc86598252ce3595",
+        "proposal_pointer": "/evidence/destination/screenshot_sha256"
+      },
+      {
+        "name": "destination-metadata",
+        "path": "D:/Thesis/accessgraph-acquisition-workspace-v2/accessgraph-booking-batch-c-matching-context-historical-v2/payload/references/booking-bs-sem-115-clean-services-historical-v2/states/state_0001/metadata.json",
+        "sha256": "6df9eadfb1a07b89033cb63edcc0afc969f69a87a7a1a5bf2b35e06d817dd207",
+        "proposal_pointer": "/evidence/destination/metadata_sha256"
+      }
+    ]
+  },
+  "provenance": {
+    "method": "exact-historical-source-external-package-with-organizational-maintainer-approval",
+    "identities": [
+      {
+        "name": "historical-repository-tree",
+        "value": "efd73a9830c46631ba7657664767d54032a94099",
+        "proposal_pointer": "/source_revision/repository_tree"
+      },
+      {
+        "name": "historical-application-subtree",
+        "value": "517a65aadffcd65ae9a2f4e2197d657a3368db5c",
+        "proposal_pointer": "/source_revision/application_subtree"
+      },
+      {
+        "name": "acquisition-run",
+        "value": "booking-bs-sem-115-clean-services-historical-v2",
+        "proposal_pointer": "/acquisition/run_id"
+      },
+      {
+        "name": "external-package-id",
+        "value": "accessgraph-booking-batch-c-matching-context-historical-v2",
+        "proposal_pointer": "/external_package/package_id"
+      }
+    ],
+    "bindings": [
+      {
+        "name": "package-manifest",
+        "path": "D:/Thesis/accessgraph-acquisition-workspace-v2/accessgraph-booking-batch-c-matching-context-historical-v2/package-manifest.json",
+        "sha256": "5fe2fb8ebd2408f8779082ac090065eefcc590886625a13e595331c2f16825d1",
+        "proposal_pointer": "/external_package/package_manifest_sha256"
+      },
+      {
+        "name": "package-tree",
+        "path": "D:/Thesis/accessgraph-acquisition-workspace-v2/accessgraph-booking-batch-c-matching-context-historical-v2/package-tree.txt",
+        "sha256": "20220abd137a7a4d93a8d00c3e5340d86de63f82c2be81b6dee673c343b89831",
+        "proposal_pointer": "/external_package/package_tree_sha256"
+      },
+      {
+        "name": "acquisition-recipes",
+        "path": "D:/Thesis/accessgraph-acquisition-workspace-v2/accessgraph-booking-batch-c-matching-context-historical-v2/payload/acquisition-recipes.json",
+        "sha256": "25802dc3eb4e998b9859ec562c551d12c89ca1e760f3bcd483cc331f5a10616f",
+        "proposal_pointer": "/external_package/acquisition_recipes_sha256"
+      },
+      {
+        "name": "acquisition-result",
+        "path": "D:/Thesis/accessgraph-acquisition-workspace-v2/accessgraph-booking-batch-c-matching-context-historical-v2/payload/acquisition-result.json",
+        "sha256": "09bedf7945f89e5d7e06ca6283f0c598953f8d4edfa69fb52c2b3c9443935dcd",
+        "proposal_pointer": "/external_package/acquisition_result_sha256"
+      },
+      {
+        "name": "source-provenance",
+        "path": "D:/Thesis/accessgraph-acquisition-workspace-v2/accessgraph-booking-batch-c-matching-context-historical-v2/payload/source-provenance.json",
+        "sha256": "d621b5d202c49f21bcba38584e9365afe085e1a85ec17d1fa0e213a6b8c6991d",
+        "proposal_pointer": "/external_package/source_provenance_sha256"
+      }
+    ]
+  },
+  "independent_review": {
+    "outcome": "PASS_WITH_LIMITATIONS",
+    "proposal_pointer": "/independent_review/outcome",
+    "basis": "Prior independent acquisition-package and production-loader reviews supplied by the task context; no separate human sign-off is claimed."
+  },
+  "decision": {
+    "outcome": "APPROVED",
+    "reviewer": {
+      "identity": "Andre Khoi Nguyen Do",
+      "role": "AccessGraph dataset maintainer",
+      "authority_basis": "Maintainer of the AccessGraph benchmark dataset who explicitly affirmed the displayed four-reference attestation in the current project conversation; attribution is organizational and repository-controlled, not cryptographic or independent human sign-off."
+    },
+    "decided_at": "2026-12-06T22:52:34.808Z",
+    "rationale": "Approve the independently acquired historical Review-to-Services transition for technical graph-reference use because its clean Services destination matches the retained divergent bs-sem-115 destination evidence and all source, action, destination, evidence, and production-validation bindings are exact.",
+    "limitations": [
+      "Maintainer attribution is organizational, not cryptographically authenticated.",
+      "The retained external package uses absolute Windows paths and has path-portability limitations.",
+      "Screenshots are integrity-verified but are not claimed to be pixel-identical.",
+      "This approval does not establish a semantic accessibility violation.",
+      "This approval does not configure a reference, add a graph requirement, or activate a benchmark case."
+    ]
+  }
+}

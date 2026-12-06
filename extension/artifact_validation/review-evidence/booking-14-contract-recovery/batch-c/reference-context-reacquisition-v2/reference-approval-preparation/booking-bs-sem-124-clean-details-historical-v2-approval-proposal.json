@@ -1,0 +1,133 @@
+{
+  "schema_version": "booking-historical-v2-graph-reference-approval-proposal-v1",
+  "proposal_id": "booking-bs-sem-124-clean-details-historical-v2-approval-proposal-v1",
+  "reference_id": "booking-bs-sem-124-clean-details-historical-v2",
+  "case_id": "bs-sem-124",
+  "application": "booking-scheduler",
+  "profile": "booking-clean",
+  "contract_invariant": "seeded",
+  "status": {
+    "evidence_acquisition": "ACQUIRED",
+    "technical_validation": "TECHNICALLY_CHECKED",
+    "independent_review": "PASS_WITH_LIMITATIONS",
+    "approval_recommendation": "READY_FOR_APPROVAL",
+    "authoritative_decision": "PENDING_EXPLICIT_MAINTAINER_DECISION",
+    "active_configuration": "UNCONFIGURED"
+  },
+  "contract_binding": {
+    "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-c/contracts/bs-sem-124.json",
+    "sha256": "a944174ec82d8229c438ab8621bc7b5bfdda730f2d8fde2350e1f6ef2f3a26e9"
+  },
+  "source_revision": {
+    "repository_commit": "ce5a0a10a221a57d6103241a1137f28445239f32",
+    "repository_tree": "efd73a9830c46631ba7657664767d54032a94099",
+    "application_subtree": "517a65aadffcd65ae9a2f4e2197d657a3368db5c",
+    "application_canonical_content_sha256": "ceffff91e127341a2f0d60c470a98a6532c5732af113bf7ba949122e9fd0ea1c",
+    "capture_source_classification": "exact-historical-booking-source",
+    "historical_case_evidence_reused": false
+  },
+  "acquisition_tooling": {
+    "repository_commit": "e6f146d9e511ff57e5a5cfefd5e9005fa01267eb",
+    "repository_tree": "c17e0daffcebdacaff0fbc7389a5e6963e124236",
+    "driver_sha256": "74998da48d99b1b63101b5c81c2bafdec070166cb299a9c86564b0ea06a1cb17",
+    "tooling_provenance_sha256": "04f04a3eb1de1f1aad65fc53abf5138b7279958592b047be84cb06c58cb59c73"
+  },
+  "external_package": {
+    "package_id": "accessgraph-booking-batch-c-matching-context-historical-v2",
+    "path": "D:/Thesis/accessgraph-acquisition-workspace-v2/accessgraph-booking-batch-c-matching-context-historical-v2",
+    "package_manifest_sha256": "5fe2fb8ebd2408f8779082ac090065eefcc590886625a13e595331c2f16825d1",
+    "package_tree_sha256": "20220abd137a7a4d93a8d00c3e5340d86de63f82c2be81b6dee673c343b89831",
+    "acquisition_recipes_sha256": "25802dc3eb4e998b9859ec562c551d12c89ca1e760f3bcd483cc331f5a10616f",
+    "acquisition_result_sha256": "09bedf7945f89e5d7e06ca6283f0c598953f8d4edfa69fb52c2b3c9443935dcd",
+    "source_provenance_sha256": "d621b5d202c49f21bcba38584e9365afe085e1a85ec17d1fa0e213a6b8c6991d"
+  },
+  "acquisition": {
+    "run_id": "booking-bs-sem-124-clean-details-historical-v2",
+    "package_relative_run": "payload/references/booking-bs-sem-124-clean-details-historical-v2",
+    "separate_browser_context": true,
+    "actual_user_interaction": true,
+    "seeded_mutations_activated": false,
+    "case_artifacts_copied": false
+  },
+  "transition": {
+    "source_state": "state_0000",
+    "destination_state": "state_0001",
+    "source": {
+      "route": "/review",
+      "canonical_state": "BS-S004"
+    },
+    "trigger": {
+      "data_testid": "edit-details",
+      "accessible_name": "Edit details"
+    },
+    "destination": {
+      "route": "/details",
+      "canonical_state": "BS-S003"
+    }
+  },
+  "evidence": {
+    "reference_capture_sha256": "11919db43cf469aad77256fd08a07b1309414334eefde6baa15489b0f567a8f8",
+    "run_metadata_sha256": "127eaa7a9007c52b8050adc82ea397104c15581e04e2efbd5ea60b0dd69660a1",
+    "graph_sha256": "007fca84bf4bcd6ebe6800e8160587ff9cad24727c484eaaa49c633d05ff559d",
+    "transitions_sha256": "67090ef5a82f6a565cc28316d6ab52926e58e5a72d1801c01cbdbdb06f205843",
+    "source": {
+      "dom_sha256": "187714b4d87d45819c843f0e50404ff7434bf246032175b4e25a03262c3f05e8",
+      "ax_sha256": "75eea69fa1f5b97f9d97d8021bf2c9e192a02bed380cd5cfc5138a2fcce8359e",
+      "screenshot_sha256": "629ee7eec0d0b7471b25a2288634f53bb7912de7f4d26c284a10be31bb9afcf3",
+      "metadata_sha256": "745c1c834c9d222cfead3be4b509f934d281fc86c45a765bb18f4dfb97a0fccc"
+    },
+    "destination": {
+      "dom_sha256": "da440ffc58c469d220965b1932c2dc4942ebc127247f25aa4df47f6f482ebd2c",
+      "ax_sha256": "8b118d71fcdaf3bd8454dcd6745672eaebec8f64a9bd711eb7c4bd7f35740d40",
+      "screenshot_sha256": "6e73426168ce84278a10e0e3576da6272b35d7aadf810ca28426563e3981dd34",
+      "metadata_sha256": "82018d4b8ce6c4b1d05a9bd5cd375ab4c6ce19dd275e0929514fc455426a34b2"
+    }
+  },
+  "technical_validation": {
+    "production_loader_validation": "PASS",
+    "provenance": "PASS",
+    "source_identity": "PASS",
+    "transition": "PASS",
+    "destination_invariant": "PASS",
+    "destination_dom_comparison": "PASS",
+    "destination_ax_comparison": "PASS",
+    "validation_summary": {
+      "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-c/reference-context-reacquisition-v2/loader-compatibility/validation-summary.json",
+      "sha256": "8a46438eac52932ff9d605873897f8bdd8504fae8df5fc17aaa5766fd00c2691"
+    },
+    "provenance_bindings": {
+      "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-c/reference-context-reacquisition-v2/loader-compatibility/provenance-bindings.json",
+      "sha256": "ef75b8b5ef0bad1e0a47f3c80fcfaf7c023fc9d1e66aec3080dfc83b79a9deae"
+    }
+  },
+  "independent_review": {
+    "outcome": "PASS_WITH_LIMITATIONS",
+    "source": "prior-independent-acquisition-package-review",
+    "standalone_review_artifact": null
+  },
+  "suitability": "The historical Review-to-Details transition supplies the matching-context destination reference required to compare bs-sem-124 without establishing the case semantic verdict.",
+  "documented_limitations": [
+    "The retained 63-file package remains external to Git and must be available with the exact recorded identities for reproduction.",
+    "Screenshot evidence is integrity-bound but is not part of the strict destination-equivalence claim.",
+    "The independent acquisition-package review exists in prior task context without a standalone repository review artifact.",
+    "Technical reference suitability does not establish an accessibility violation, approve the case contract, configure the reference, or activate policy membership."
+  ],
+  "decision_readiness": {
+    "route": "MAINTAINER_APPROVAL",
+    "established_maintainer": "Andre Khoi Nguyen Do",
+    "role": "AccessGraph dataset maintainer",
+    "authority_model": "organizational/repository attribution, not cryptographic authentication or independent human sign-off",
+    "workflow_selected": true,
+    "reference_specific_decision_recorded": false,
+    "missing_attestation": "A reference-specific outcome, decision timestamp, rationale, and accepted limitations attributable to the established maintainer."
+  },
+  "approval_boundary": {
+    "recommendation_is_approval": false,
+    "authoritative_approval_created": false,
+    "authoritative_approval_id": null,
+    "v1_approval_reused": false,
+    "active_reference_registry_modified": false,
+    "graph_requirement_activated": false,
+    "case_activated": false
+  }
+}

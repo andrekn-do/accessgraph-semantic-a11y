@@ -1,0 +1,134 @@
+{
+  "schema_version": "booking-batch-c-historical-v2-reference-authoritative-approval-checkpoint-v1",
+  "status": "MAINTAINER_APPROVED_WITH_DOCUMENTED_LIMITATIONS",
+  "repository": {
+    "branch": "feature/booking-14-contract-recovery",
+    "head": "5012f5037fa4d5042bd5925fe1d44011edfc5502",
+    "tree": "4b638dde4298c612acf705862feb182a355fd494",
+    "local_main": "e28d8039fe0302024ce367198ff7bf9a94296273"
+  },
+  "authority": {
+    "decision_route": "MAINTAINER_APPROVAL",
+    "reviewer": "Andre Khoi Nguyen Do",
+    "role": "AccessGraph dataset maintainer",
+    "authority_basis": "The maintainer explicitly affirmed the displayed four-reference attestation in the current project conversation.",
+    "attribution_model": "organizational/repository attribution, not cryptographic authentication or independent human sign-off",
+    "decision_recorded_at": "2026-12-06T22:52:34.808Z",
+    "completed_approval_count": 4,
+    "independent_human_signoff_claimed": false,
+    "cryptographic_authentication_claimed": false
+  },
+  "status_semantics": {
+    "proposal_workflow_marker": "TECHNICALLY_CHECKED",
+    "production_technical_result": "PASS",
+    "interpretation": "The proposal marker records lifecycle readiness; the separately bound production result records the technical outcome."
+  },
+  "proposal_digest_traceability": {
+    "booking-bs-sem-115-clean-schedule-historical-v2": {
+      "original_sha256": "ffd245a3f20f1d198839ab053b87ffed201421b4e60f9d5eb3f1c3e27cf14d81",
+      "corrected_sha256": "6ecef44bbf22438102f3558e4a626aa9ad5cdca87068958aee2c2f4f933d6d78"
+    },
+    "booking-bs-sem-115-clean-services-historical-v2": {
+      "original_sha256": "ccbb73b499738adfaea05d2bf4533306126010f8007eb48a10bcefc3982b5dc6",
+      "corrected_sha256": "1a3facb1135344c30e976312a7f4396502c3b180d22a41a4db70fbf3edebdc0d"
+    },
+    "booking-bs-sem-124-clean-confirmation-historical-v2": {
+      "original_sha256": "5c354b0905c3c6c3b22d897ea0d46c8de75d4b9f8fb5b51d1b9bb709ac969078",
+      "corrected_sha256": "f95c852fe069780dce866e10001ae5b58182a258107cf3d9b5c2b40541849d0a"
+    },
+    "booking-bs-sem-124-clean-details-historical-v2": {
+      "original_sha256": "bdbb2c385d2a9d6ce14d1a44713fbaf0fbe6ee42deefcac5b1508d13e651552d",
+      "corrected_sha256": "7b011079807c8d0e84fcedc448c0b2fefa68896f39438f8ce232fc31f5495af4"
+    }
+  },
+  "reference_ids": [
+    "booking-bs-sem-115-clean-schedule-historical-v2",
+    "booking-bs-sem-115-clean-services-historical-v2",
+    "booking-bs-sem-124-clean-confirmation-historical-v2",
+    "booking-bs-sem-124-clean-details-historical-v2"
+  ],
+  "approvals": {
+    "booking-bs-sem-115-clean-schedule-historical-v2": {
+      "approval_id": "booking-bs-sem-115-clean-schedule-historical-v2-maintainer-approval-v1",
+      "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-c/reference-context-reacquisition-v2/reference-authoritative-approval/booking-bs-sem-115-clean-schedule-historical-v2-approval.json",
+      "sha256": "9de75849b00db3199aa32ffadcbd1bf09f2eb166aa54ead4c8ee75ba130bd945",
+      "case_id": "bs-sem-115",
+      "decision": "APPROVED",
+      "validator_status": "VALID_AUTHORITATIVE_REFERENCE_APPROVAL"
+    },
+    "booking-bs-sem-115-clean-services-historical-v2": {
+      "approval_id": "booking-bs-sem-115-clean-services-historical-v2-maintainer-approval-v1",
+      "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-c/reference-context-reacquisition-v2/reference-authoritative-approval/booking-bs-sem-115-clean-services-historical-v2-approval.json",
+      "sha256": "485dfa56a5765400a8dea92bcb535a9106de59bf81c91410b27ff214499543da",
+      "case_id": "bs-sem-115",
+      "decision": "APPROVED",
+      "validator_status": "VALID_AUTHORITATIVE_REFERENCE_APPROVAL"
+    },
+    "booking-bs-sem-124-clean-confirmation-historical-v2": {
+      "approval_id": "booking-bs-sem-124-clean-confirmation-historical-v2-maintainer-approval-v1",
+      "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-c/reference-context-reacquisition-v2/reference-authoritative-approval/booking-bs-sem-124-clean-confirmation-historical-v2-approval.json",
+      "sha256": "e7f983db912b1e99adcaed78e896f7f871080cbd6ccf2b995db9968c66cac1e8",
+      "case_id": "bs-sem-124",
+      "decision": "APPROVED",
+      "validator_status": "VALID_AUTHORITATIVE_REFERENCE_APPROVAL"
+    },
+    "booking-bs-sem-124-clean-details-historical-v2": {
+      "approval_id": "booking-bs-sem-124-clean-details-historical-v2-maintainer-approval-v1",
+      "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-c/reference-context-reacquisition-v2/reference-authoritative-approval/booking-bs-sem-124-clean-details-historical-v2-approval.json",
+      "sha256": "c855dba89c6755c4ae4aa548def3f6a2e22f116d6def6761bd83e5c3f81ef39d",
+      "case_id": "bs-sem-124",
+      "decision": "APPROVED",
+      "validator_status": "VALID_AUTHORITATIVE_REFERENCE_APPROVAL"
+    }
+  },
+  "production_validator": {
+    "path": "extension/tools/graph_reference_approvals.py",
+    "sha256": "725b1158834780de4b336ff51e8e7e43ebac48429d6fe89647f5c293c68945d6",
+    "schema_path": "extension/artifact_validation/schemas/graph-reference-approval-v1.schema.json",
+    "schema_sha256": "fcf672cb43907456140f1f7a8b671b090dce9762c4828bcee2a69778f14116b0",
+    "individual_validation_count": 4,
+    "all_results": "VALID_AUTHORITATIVE_REFERENCE_APPROVAL"
+  },
+  "checkpoint_files": [
+    {
+      "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-c/reference-context-reacquisition-v2/reference-authoritative-approval/README.md",
+      "sha256": "4ac6aa8167a4a2708a6194e2a7cd47aa30389c05f5165d59c6918044d15d63a4"
+    },
+    {
+      "path": "extension/tests/test_booking_historical_v2_reference_authoritative_approvals.py",
+      "hash_mode": "sha256-lf-normalized",
+      "sha256": "1fc9cdbceaedc7fc7499f2308320a27780a1af791606d428d1ba709cf8d8e2fa"
+    }
+  ],
+  "accepted_limitations": [
+    "Maintainer attribution is organizational, not cryptographically authenticated.",
+    "The retained external package uses absolute Windows paths and has path-portability limitations.",
+    "Screenshots are integrity-verified but are not claimed to be pixel-identical.",
+    "The approvals do not establish semantic accessibility violations.",
+    "The approvals do not configure references, add graph requirements, or activate benchmark cases."
+  ],
+  "policy_preservation": {
+    "active_cases": 286,
+    "selected_manifests": 174,
+    "configured_references": 54,
+    "graph_requirement_cases": 35,
+    "checkout_approvals": 107,
+    "results": {
+      "PASS": 284,
+      "FAIL": 0,
+      "INSUFFICIENT_EVIDENCE": 2
+    },
+    "bs_sem_115": "INACTIVE",
+    "bs_sem_124": "INACTIVE",
+    "co_sem_092": "INACTIVE"
+  },
+  "boundaries": {
+    "active_reference_registry_modified": false,
+    "graph_requirement_registry_modified": false,
+    "current_policy_modified": false,
+    "contracts_modified": false,
+    "external_evidence_modified": false,
+    "semantic_assessment_performed": false,
+    "case_activation_performed": false
+  }
+}
