@@ -1,0 +1,206 @@
+{
+  "schema_version": "booking-batch-c-reference-binding-recovery-v1",
+  "status": "blocked-full-destination-comparison-failed",
+  "repository": {
+    "branch": "feature/booking-14-contract-recovery",
+    "head": "cf57bc1efa060afed70f094dcea5d5c843910b46",
+    "committed_tree": "7fa5581d795c50a38d70355405f0973ebcf21173",
+    "local_main": "e28d8039fe0302024ce367198ff7bf9a94296273"
+  },
+  "case_ids": [
+    "bs-sem-115",
+    "bs-sem-124"
+  ],
+  "contracts": {
+    "bs-sem-115": {
+      "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-c/contracts/bs-sem-115.json",
+      "sha256": "bd8ebfc66635cadd7895fbd957ed1707b1dd265666d086f122a72a2a8ab7362e",
+      "candidate_id": "cand_45c7c1baf58a",
+      "historical_outcome": "INSUFFICIENT_EVIDENCE"
+    },
+    "bs-sem-124": {
+      "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-c/contracts/bs-sem-124.json",
+      "sha256": "a944174ec82d8229c438ab8621bc7b5bfdda730f2d8fde2350e1f6ef2f3a26e9",
+      "candidate_id": "cand_d09e1c6c32d1",
+      "historical_outcome": "INSUFFICIENT_EVIDENCE"
+    }
+  },
+  "reference_approvals": {
+    "booking-bs-sem-115-clean-schedule": {
+      "case_id": "bs-sem-115",
+      "side": "clean",
+      "proposal_sha256": "fa6abcee78144ed7a567c623650c4c5f408f0ea07fa0fe7f566ecd59f436e925",
+      "approval_sha256": "c45bc381bede67deda3029e9f5162c15a647130613c6f01c1ec8791d23415620",
+      "validation": "VALID_AUTHORITATIVE_REFERENCE_APPROVAL"
+    },
+    "booking-bs-sem-115-clean-services": {
+      "case_id": "bs-sem-115",
+      "side": "seeded",
+      "proposal_sha256": "9ddac0f855323a62e2776caca6660f316d569edfc05fef90bd9f54acbbd3a4a0",
+      "approval_sha256": "d2ed8701c31269130399ad1f939221127c36afde15f27fee77dbf0daf3b916a7",
+      "validation": "VALID_AUTHORITATIVE_REFERENCE_APPROVAL"
+    },
+    "booking-bs-sem-124-clean-confirmation": {
+      "case_id": "bs-sem-124",
+      "side": "clean",
+      "proposal_sha256": "712e6c8cbc3f9e1b0628285d93ea7508cc18b3074dec5b589109bbc37df78c10",
+      "approval_sha256": "6f04c872619737ed7fc766e485cf6006060668280bf0c9ca0dd80dea417fd77e",
+      "validation": "VALID_AUTHORITATIVE_REFERENCE_APPROVAL"
+    },
+    "booking-bs-sem-124-clean-details": {
+      "case_id": "bs-sem-124",
+      "side": "seeded",
+      "proposal_sha256": "d91dfaa0039ecda94587883e638530be5e884a9c64cfd7ea5b5a009066df4791",
+      "approval_sha256": "d2894d064189879fc08d56ae4678fabcad3cadeb43972f040d5b5ff7dcf78ed7",
+      "validation": "VALID_AUTHORITATIVE_REFERENCE_APPROVAL"
+    }
+  },
+  "prospective_configuration": {
+    "active": false,
+    "requirement_count": 2,
+    "strategy": "paired_transition_invariants",
+    "destination_relation": "different",
+    "configured_reference_count": 4,
+    "future_active_graph_requirement_count": 37,
+    "active_graph_requirement_count": 35,
+    "future_active_reference_count": 58,
+    "active_reference_count": 54
+  },
+  "external_reference_package": {
+    "path": "D:/Thesis/checkpoint-reviews/accessgraph-booking-batch-c-four-destination-references-4c1559c2-v1",
+    "entry_count": 62,
+    "manifest_sha256": "88e43e2e7bb1eb7c8b6e02cde69b4f9b014dd5147f20457445c1a3f0fda8bea1",
+    "package_tree_sha256": "d60e9b9fdb8cc5e55140fb5e9eb1ab707d0d1b36c392f19e885a5be2d71111c7",
+    "historical_retained_source_tree": "517a65aadffcd65ae9a2f4e2197d657a3368db5c",
+    "current_capture_source_tree": "d32dc6ecf3465abee7353c8834b556033d0d71df",
+    "regenerated": false
+  },
+  "production_validation": {
+    "validator": "extension.tools.validate_artifact_contracts",
+    "exit_code": 1,
+    "case_count": 2,
+    "status_counts": {
+      "PASS": 0,
+      "FAIL": 2,
+      "INSUFFICIENT_EVIDENCE": 0,
+      "NOT_APPLICABLE": 0
+    },
+    "case_results": {
+      "bs-sem-115": {
+        "technical_outcome": "FAIL",
+        "transition": "PASS",
+        "clean_destination_invariant": "PASS",
+        "seeded_destination_invariant": "PASS",
+        "clean_reference": "PASS",
+        "seeded_reference": "PASS",
+        "destination_reference_comparison": "FAIL",
+        "clean_unexpected_dom_differences": 29,
+        "clean_unexpected_ax_diff_lines": 41,
+        "seeded_unexpected_dom_differences": 30,
+        "seeded_unexpected_ax_diff_lines": 41,
+        "active_policy_status": "inactive"
+      },
+      "bs-sem-124": {
+        "technical_outcome": "FAIL",
+        "transition": "PASS",
+        "clean_destination_invariant": "PASS",
+        "seeded_destination_invariant": "PASS",
+        "clean_reference": "PASS",
+        "seeded_reference": "PASS",
+        "destination_reference_comparison": "FAIL",
+        "clean_unexpected_dom_differences": 1,
+        "clean_unexpected_ax_diff_lines": 0,
+        "seeded_unexpected_dom_differences": 13,
+        "seeded_unexpected_ax_diff_lines": 34,
+        "confirmation_canonical_state": null,
+        "active_policy_status": "inactive"
+      }
+    }
+  },
+  "summary": {
+    "technical_pass_count": 0,
+    "technical_fail_count": 2,
+    "reference_pass_count": 4,
+    "aggregate_recovered_count": 12,
+    "aggregate_case_count": 14,
+    "verdict": "BLOCKED"
+  },
+  "blocker": {
+    "description": "The production destination-reference comparator requires complete DOM and AX equality between each independent reference destination and the retained observed destination. The approved references establish destination identity and provenance, but three contain different workflow context and the fourth contains a current-source script asset URL that differs from the historical source.",
+    "minimum_safe_resolution": "Acquire independently approved destination references from matching retained workflow context, or separately design and review a strict production comparison model that authorizes only the demonstrated non-semantic context differences.",
+    "validator_weakened": false,
+    "historical_results_rewritten": false
+  },
+  "preservation": {
+    "active_case_count": 286,
+    "active_manifest_count": 174,
+    "official_results": {
+      "PASS": 284,
+      "FAIL": 0,
+      "INSUFFICIENT_EVIDENCE": 2
+    },
+    "active_graph_requirement_count": 35,
+    "active_configured_reference_count": 54,
+    "checkout_approval_count": 107,
+    "inactive_cases": [
+      "bs-sem-115",
+      "bs-sem-124",
+      "co-sem-092"
+    ],
+    "active_plan_sha256": "db3d8476d80fd9f93418b527b1b4d754aa0adbfbb5e3a0515bdeaaace93b83d7",
+    "active_graph_requirements_sha256": "68c27a97fa1a60f5ef68f0895f420287e0765395c19c659deca5ac3e3e1c64c9",
+    "active_graph_recipes_sha256": "4277b3f17d7c2985cef40c903b4341c01c22e14da808083ba4ebc1e14fb621a7"
+  },
+  "files": [
+    {
+      "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-c/reference-binding-recovery/README.md",
+      "sha256": "b61c2064219f66d982f37609d83b2d6984fb1864017db7a8426c493d8c3da816"
+    },
+    {
+      "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-c/reference-binding-recovery/acquisition-recipes.json",
+      "sha256": "8fcf00a63d35a41f03916d1cbaa1ec18f41b12538c34741179ce2f831d887b42"
+    },
+    {
+      "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-c/reference-binding-recovery/cohort.json",
+      "sha256": "eee24db3e0c8b86dc6eb7e134bbe07f168c6f993a0fb3dfe865bdee816d8722f"
+    },
+    {
+      "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-c/reference-binding-recovery/manifest.json",
+      "sha256": "13cf83014d9c1deaf478835d8f5ae27ec6e7d68bb9a79add42801835f295611f"
+    },
+    {
+      "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-c/reference-binding-recovery/production-validation/bs-sem-115.json",
+      "sha256": "5eff3bb6381002a80290a6e056b2cc4bc874d326d2f300d482f09f9a395accdc"
+    },
+    {
+      "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-c/reference-binding-recovery/production-validation/bs-sem-124.json",
+      "sha256": "a46f2b0399c3ab23cf52496a6121aa8f8910334fb7846c912a3b920ca6db11e6"
+    },
+    {
+      "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-c/reference-binding-recovery/production-validation/summary.json",
+      "sha256": "dc848bfa32e16ca3a890e337737a84b114a0634672fde42759b3b7b18bbac13f"
+    },
+    {
+      "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-c/reference-binding-recovery/prospective-graph-requirements.json",
+      "sha256": "c3e998a83781a38a8b0ea0f324f13ebe4240ff8085267f22bec64981e2df8cd4"
+    },
+    {
+      "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-c/reference-binding-recovery/prospective-tracker.csv",
+      "sha256": "67cfc6905e5e0d87b489e1e3999b37204d34e16c1e062a3933b37fda6ffe4acb"
+    },
+    {
+      "path": "extension/tests/test_booking_batch_c_reference_binding_recovery.py",
+      "sha256": "aee46f973f43b0a29f4d643130fa2e5d3ec0f5159496a38a87d31520481c2d91"
+    }
+  ],
+  "boundaries": {
+    "semantic_assessment_performed": false,
+    "llm_confirmation_performed": false,
+    "formal_contract_approval_created": false,
+    "active_policy_modified": false,
+    "active_reference_registry_modified": false,
+    "active_graph_requirements_modified": false,
+    "staged": false,
+    "committed": false
+  }
+}

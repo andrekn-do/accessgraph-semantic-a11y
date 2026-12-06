@@ -1,0 +1,385 @@
+{
+  "schema_version": "booking-clean-graph-reference-proposal-v1",
+  "status": "ACQUIRED_PENDING_TECHNICAL_CHECK",
+  "recipes": [
+    {
+      "reference_id": "booking-bs-sem-115-clean-schedule",
+      "case_id": "bs-sem-115",
+      "application": "booking-scheduler",
+      "clean_profile": "booking-clean",
+      "contract": "../contracts/bs-sem-115.json",
+      "requires_contract_declaration": false,
+      "output_subdir": "booking-bs-sem-115-clean-schedule",
+      "contract_invariant": "clean",
+      "source": {
+        "runner_state": "services",
+        "focused_state": "services-consultation-source",
+        "route": "/services",
+        "canonical_state": "BS-S001",
+        "h1": "Select service",
+        "action_path": [
+          "open services",
+          "select Consultation"
+        ],
+        "pre_actions": [
+          {
+            "type": "check",
+            "data_testid": "service-radio-svc-consultation",
+            "expect": {
+              "data_testid": "service-radio-svc-consultation",
+              "checked": true
+            }
+          }
+        ]
+      },
+      "trigger": {
+        "data_testid": "continue-to-schedule",
+        "text": "Continue to schedule",
+        "action_text": "Continue to schedule"
+      },
+      "destination": {
+        "focused_state": "schedule-destination",
+        "route": "/schedule",
+        "canonical_state": "BS-S002",
+        "url": "/schedule",
+        "h1": "Schedule appointment",
+        "waits": [
+          {
+            "type": "url_contains",
+            "value": "/schedule"
+          }
+        ],
+        "dom_assertions": [
+          {
+            "selector": "[data-testid=\"route-schedule\"] h1",
+            "text": "Schedule appointment"
+          },
+          {
+            "selector": "[data-testid=\"summary-service\"]",
+            "text": "Consultation"
+          }
+        ]
+      },
+      "source_invariant": {
+        "dom_facts": [
+          {
+            "path": "testid:route-services>div[0]>h1[0]>#text[0]",
+            "field": "text",
+            "value": "Select service"
+          }
+        ],
+        "ax_fragments": [
+          "  - heading \"Select service\" [level=1]"
+        ]
+      },
+      "reference_invariant": {
+        "dom_facts": [
+          {
+            "path": "testid:route-schedule>div[0]>h1[0]>#text[0]",
+            "field": "text",
+            "value": "Schedule appointment"
+          }
+        ],
+        "ax_fragments": [
+          "  - heading \"Schedule appointment\" [level=1]"
+        ]
+      },
+      "contract_binding": {
+        "dom_fact_paths": [
+          "testid:route-schedule>div[0]>h1[0]>#text[0]"
+        ],
+        "ax_fragments": [
+          "  - heading \"Schedule appointment\" [level=1]"
+        ]
+      },
+      "independent_workflow": [
+        "open /services with booking-clean",
+        "select Consultation",
+        "activate Continue to schedule",
+        "observe /schedule and Schedule appointment"
+      ]
+    },
+    {
+      "reference_id": "booking-bs-sem-115-clean-services",
+      "case_id": "bs-sem-115",
+      "application": "booking-scheduler",
+      "clean_profile": "booking-clean",
+      "contract": "../contracts/bs-sem-115.json",
+      "requires_contract_declaration": false,
+      "output_subdir": "booking-bs-sem-115-clean-services",
+      "contract_invariant": "seeded",
+      "source": {
+        "runner_state": "confirmation",
+        "focused_state": "confirmation-complete-source",
+        "route": "/confirmation",
+        "canonical_state": null,
+        "h1": "Booking confirmed",
+        "action_path": [
+          "complete clean booking workflow"
+        ]
+      },
+      "trigger": {
+        "data_testid": "book-another-appointment",
+        "text": "Book another appointment",
+        "action_text": "Book another appointment"
+      },
+      "destination": {
+        "focused_state": "services-destination",
+        "route": "/services",
+        "canonical_state": "BS-S001",
+        "url": "/services",
+        "h1": "Select service",
+        "waits": [
+          {
+            "type": "url_contains",
+            "value": "/services"
+          }
+        ],
+        "dom_assertions": [
+          {
+            "selector": "[data-testid=\"route-services\"] h1",
+            "text": "Select service"
+          }
+        ]
+      },
+      "source_invariant": {
+        "dom_facts": [
+          {
+            "path": "testid:route-confirmation>div[0]>h1[0]>#text[0]",
+            "field": "text",
+            "value": "Booking confirmed"
+          }
+        ],
+        "ax_fragments": [
+          "  - heading \"Booking confirmed\" [level=1]"
+        ]
+      },
+      "reference_invariant": {
+        "dom_facts": [
+          {
+            "path": "testid:route-services>div[0]>h1[0]>#text[0]",
+            "field": "text",
+            "value": "Select service"
+          }
+        ],
+        "ax_fragments": [
+          "  - heading \"Select service\" [level=1]"
+        ]
+      },
+      "contract_binding": {
+        "dom_fact_paths": [
+          "testid:route-services>div[0]>h1[0]>#text[0]"
+        ],
+        "ax_fragments": [
+          "  - heading \"Select service\" [level=1]"
+        ]
+      },
+      "independent_workflow": [
+        "complete a clean booking to /confirmation",
+        "verify confirmation reference",
+        "activate Book another appointment",
+        "observe /services and Select service"
+      ]
+    },
+    {
+      "reference_id": "booking-bs-sem-124-clean-confirmation",
+      "case_id": "bs-sem-124",
+      "application": "booking-scheduler",
+      "clean_profile": "booking-clean",
+      "contract": "../contracts/bs-sem-124.json",
+      "requires_contract_declaration": false,
+      "output_subdir": "booking-bs-sem-124-clean-confirmation",
+      "contract_invariant": "clean",
+      "source": {
+        "runner_state": "review",
+        "focused_state": "review-complete-source",
+        "route": "/review",
+        "canonical_state": "BS-S004",
+        "h1": "Review appointment",
+        "action_path": [
+          "complete clean workflow to review"
+        ]
+      },
+      "trigger": {
+        "data_testid": "confirm-booking",
+        "text": "Confirm booking",
+        "action_text": "Confirm booking"
+      },
+      "destination": {
+        "focused_state": "confirmation-destination",
+        "route": "/confirmation",
+        "canonical_state": null,
+        "url": "/confirmation",
+        "h1": "Booking confirmed",
+        "waits": [
+          {
+            "type": "url_contains",
+            "value": "/confirmation"
+          }
+        ],
+        "dom_assertions": [
+          {
+            "selector": "[data-testid=\"route-confirmation\"] h1",
+            "text": "Booking confirmed"
+          },
+          {
+            "selector": "[data-testid=\"confirmation-reference\"]",
+            "text": "BKG-20260616-0900-CONSULTATION"
+          }
+        ]
+      },
+      "source_invariant": {
+        "dom_facts": [
+          {
+            "path": "testid:route-review>div[0]>h1[0]>#text[0]",
+            "field": "text",
+            "value": "Review appointment"
+          }
+        ],
+        "ax_fragments": [
+          "  - heading \"Review appointment\" [level=1]"
+        ]
+      },
+      "reference_invariant": {
+        "dom_facts": [
+          {
+            "path": "testid:route-confirmation>div[0]>h1[0]>#text[0]",
+            "field": "text",
+            "value": "Booking confirmed"
+          }
+        ],
+        "ax_fragments": [
+          "  - heading \"Booking confirmed\" [level=1]"
+        ]
+      },
+      "contract_binding": {
+        "dom_fact_paths": [
+          "testid:route-confirmation>div[0]>h1[0]>#text[0]"
+        ],
+        "ax_fragments": [
+          "  - heading \"Booking confirmed\" [level=1]"
+        ]
+      },
+      "independent_workflow": [
+        "complete a clean booking to /review",
+        "activate Confirm booking",
+        "observe /confirmation and Booking confirmed",
+        "verify confirmation reference BKG-20260616-0900-CONSULTATION"
+      ]
+    },
+    {
+      "reference_id": "booking-bs-sem-124-clean-details",
+      "case_id": "bs-sem-124",
+      "application": "booking-scheduler",
+      "clean_profile": "booking-clean",
+      "contract": "../contracts/bs-sem-124.json",
+      "requires_contract_declaration": false,
+      "output_subdir": "booking-bs-sem-124-clean-details",
+      "contract_invariant": "seeded",
+      "source": {
+        "runner_state": "schedule",
+        "focused_state": "schedule-selected-slot-source",
+        "route": "/schedule",
+        "canonical_state": "BS-S002",
+        "h1": "Schedule appointment",
+        "action_path": [
+          "open schedule",
+          "select date and 09:00 slot"
+        ],
+        "pre_actions": [
+          {
+            "type": "fill",
+            "data_testid": "schedule-date-input",
+            "value": "2026-06-16",
+            "expect": {
+              "data_testid": "schedule-date-input",
+              "value": "2026-06-16"
+            }
+          },
+          {
+            "type": "click",
+            "data_testid": "slot-button-0900",
+            "expect": {
+              "data_testid": "continue-to-details",
+              "visible": true
+            }
+          }
+        ]
+      },
+      "trigger": {
+        "data_testid": "continue-to-details",
+        "text": "Continue to details",
+        "action_text": "Continue to details"
+      },
+      "destination": {
+        "focused_state": "details-destination",
+        "route": "/details",
+        "canonical_state": "BS-S003",
+        "url": "/details",
+        "h1": "Booking details",
+        "waits": [
+          {
+            "type": "url_contains",
+            "value": "/details"
+          }
+        ],
+        "dom_assertions": [
+          {
+            "selector": "[data-testid=\"route-details\"] h1",
+            "text": "Booking details"
+          },
+          {
+            "selector": "[data-testid=\"summary-service\"]",
+            "text": "Consultation"
+          },
+          {
+            "selector": "[data-testid=\"summary-date\"]",
+            "text": "June 16, 2026"
+          },
+          {
+            "selector": "[data-testid=\"summary-slot\"]",
+            "text": "09:00"
+          }
+        ]
+      },
+      "source_invariant": {
+        "dom_facts": [
+          {
+            "path": "testid:route-schedule>div[0]>h1[0]>#text[0]",
+            "field": "text",
+            "value": "Schedule appointment"
+          }
+        ],
+        "ax_fragments": [
+          "  - heading \"Schedule appointment\" [level=1]"
+        ]
+      },
+      "reference_invariant": {
+        "dom_facts": [
+          {
+            "path": "testid:route-details>div[0]>h1[0]>#text[0]",
+            "field": "text",
+            "value": "Booking details"
+          }
+        ],
+        "ax_fragments": [
+          "  - heading \"Booking details\" [level=1]"
+        ]
+      },
+      "contract_binding": {
+        "dom_fact_paths": [
+          "testid:route-details>div[0]>h1[0]>#text[0]"
+        ],
+        "ax_fragments": [
+          "  - heading \"Booking details\" [level=1]"
+        ]
+      },
+      "independent_workflow": [
+        "open clean /schedule with Consultation selected",
+        "select June 16, 2026 at 09:00",
+        "activate Continue to details",
+        "observe /details and Booking details"
+      ]
+    }
+  ]
+}

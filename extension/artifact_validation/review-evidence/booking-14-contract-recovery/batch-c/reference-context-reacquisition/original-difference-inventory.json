@@ -1,0 +1,232 @@
+{
+  "schema_version": "booking-batch-c-original-destination-difference-inventory-v1",
+  "status": "COMPLETE_ORIGINAL_DIFFERENCE_INVENTORY",
+  "orientation": {
+    "current_reference": "The independently acquired current-source reference used as the comparator clean side.",
+    "retained_destination": "The historical observed case destination used as the comparator seeded side. The label does not imply that every retained destination was produced by a seeded mutation."
+  },
+  "common_context": {
+    "service": "Consultation",
+    "duration": "30 minutes",
+    "date": "2026-06-16",
+    "display_date": "June 16, 2026",
+    "time": "09:00",
+    "full_name": "Jordan Lee",
+    "email": "jordan.lee@example.test",
+    "phone": "555-0134",
+    "viewport": "1280x800 CSS pixels",
+    "browser": "Playwright Chromium; exact browser version is not recorded in the retained package metadata",
+    "locale": "Not explicitly recorded; the driver uses the Playwright default context",
+    "timezone": "Not explicitly recorded; the driver uses the Playwright default context",
+    "dynamic_identifiers": "No random booking or state identifier appears in the compared DOM/AX differences"
+  },
+  "comparisons": [
+    {
+      "case_id": "bs-sem-115",
+      "side": "clean",
+      "destination": "/schedule",
+      "canonical_state": "BS-S002",
+      "current_reference_id": "booking-bs-sem-115-clean-schedule",
+      "dom_difference_count": 29,
+      "ax_diff_line_count": 41,
+      "dom_difference_groups": [
+        {
+          "dependency": "source_revision",
+          "reproducible_by_clean_interaction": false,
+          "differences": [
+            {"path": "document>html[0]>head[0]>script[0]", "kind": "attribute", "field": "src", "current_reference": "/assets/index-CeDJIfVp.js", "retained_destination": "/assets/index-BYVQANvt.js"}
+          ]
+        },
+        {
+          "dependency": "workflow_context_and_booking_data",
+          "reproducible_by_clean_interaction": true,
+          "clean_workflow": "Complete Consultation, June 16 2026, 09:00, and customer details; reach Review; activate Change appointment.",
+          "differences": [
+            {"path": "id:slot-list-heading", "kind": "element", "field": "presence", "current_reference": null, "retained_destination": "h2: Available times for June 16, 2026"},
+            {"path": "testid:booking-progress-details", "kind": "attribute", "field": "class", "current_reference": "progress-step is-unavailable", "retained_destination": "progress-step is-completed"},
+            {"path": "testid:booking-progress-details", "kind": "attribute", "field": "data-state", "current_reference": "unavailable", "retained_destination": "completed"},
+            {"path": "testid:booking-progress-details>a[0]", "kind": "element", "field": "presence", "current_reference": null, "retained_destination": "a.progress-link href=/details label=Details"},
+            {"path": "testid:booking-progress-details>span[0]", "kind": "structure", "field": "position", "current_reference": 0, "retained_destination": 1},
+            {"path": "testid:booking-progress-details>span[0]", "kind": "attribute", "field": "class", "current_reference": "progress-label", "retained_destination": "progress-state"},
+            {"path": "testid:booking-progress-details>span[0]>#text[0]", "kind": "text", "field": "value", "current_reference": "Details", "retained_destination": "Completed"},
+            {"path": "testid:booking-progress-details>span[1]", "kind": "element", "field": "presence", "current_reference": "span.progress-state: Not available", "retained_destination": null},
+            {"path": "testid:booking-progress-review", "kind": "attribute", "field": "class", "current_reference": "progress-step is-unavailable", "retained_destination": "progress-step is-available"},
+            {"path": "testid:booking-progress-review", "kind": "attribute", "field": "data-state", "current_reference": "unavailable", "retained_destination": "available"},
+            {"path": "testid:booking-progress-review>a[0]", "kind": "element", "field": "presence", "current_reference": null, "retained_destination": "a.progress-link href=/review label=Review"},
+            {"path": "testid:booking-progress-review>span[0]", "kind": "structure", "field": "position", "current_reference": 0, "retained_destination": 1},
+            {"path": "testid:booking-progress-review>span[0]", "kind": "attribute", "field": "class", "current_reference": "progress-label", "retained_destination": "progress-state"},
+            {"path": "testid:booking-progress-review>span[0]>#text[0]", "kind": "text", "field": "value", "current_reference": "Review", "retained_destination": "Available"},
+            {"path": "testid:booking-progress-review>span[1]", "kind": "element", "field": "presence", "current_reference": "span.progress-state: Not available", "retained_destination": null},
+            {"path": "testid:continue-to-details", "kind": "element", "field": "presence", "current_reference": null, "retained_destination": "button.primary-action.schedule-continue: Continue to details"},
+            {"path": "testid:schedule-date-input", "kind": "attribute", "field": "value", "current_reference": "", "retained_destination": "2026-06-16"},
+            {"path": "testid:slot-button-0900", "kind": "element", "field": "presence", "current_reference": null, "retained_destination": "button.slot-button.is-selected aria-pressed=true: 09:00 Selected"},
+            {"path": "testid:slot-button-1300", "kind": "element", "field": "presence", "current_reference": null, "retained_destination": "button.slot-button: 13:00 Available"},
+            {"path": "testid:slot-button-1530", "kind": "element", "field": "presence", "current_reference": null, "retained_destination": "button.slot-button: 15:30 Available"},
+            {"path": "testid:slot-empty-prompt", "kind": "element", "field": "presence", "current_reference": "p.empty-slot-prompt: Choose a supported fixture date to show appointment times.", "retained_destination": null},
+            {"path": "testid:slot-list", "kind": "element", "field": "presence", "current_reference": null, "retained_destination": "section.slot-section with June 16 heading and 09:00/10:30/13:00/15:30 slots"},
+            {"path": "testid:slot-unavailable-1030", "kind": "element", "field": "presence", "current_reference": null, "retained_destination": "div.slot-unavailable: 10:30 Unavailable"},
+            {"path": "testid:status-region", "kind": "attribute", "field": "class", "current_reference": "status-region", "retained_destination": "status-region is-empty"},
+            {"path": "testid:status-region>#text[0]", "kind": "element", "field": "presence", "current_reference": "Choose a supported fixture date to view appointment times.", "retained_destination": null},
+            {"path": "testid:summary-date>#text[0]", "kind": "element", "field": "presence", "current_reference": "No date selected", "retained_destination": null},
+            {"path": "testid:summary-date>time[0]", "kind": "element", "field": "presence", "current_reference": null, "retained_destination": "time datetime=2026-06-16: June 16, 2026"},
+            {"path": "testid:summary-slot>#text[0]", "kind": "text", "field": "value", "current_reference": "No time selected", "retained_destination": "09:00"}
+          ]
+        }
+      ],
+      "ax_differences": [
+        {"node_identity": "Booking progress > Details", "property": "role/link/state", "current_reference": "listitem Details Not available", "retained_destination": "link Details /details; Completed"},
+        {"node_identity": "Booking progress > Review", "property": "role/link/state", "current_reference": "listitem Review Not available", "retained_destination": "link Review /review; Available"},
+        {"node_identity": "Appointment date", "property": "textbox value", "current_reference": "empty", "retained_destination": "2026-06-16"},
+        {"node_identity": "Schedule slot content", "property": "region/list presence", "current_reference": "paragraph prompting for a supported date", "retained_destination": "Available times for June 16, 2026 region with explanatory paragraph"},
+        {"node_identity": "09:00 slot", "property": "button presence/state", "current_reference": "absent", "retained_destination": "button 09:00 Selected; pressed"},
+        {"node_identity": "10:30 slot", "property": "listitem presence/state", "current_reference": "absent", "retained_destination": "10:30 Unavailable"},
+        {"node_identity": "13:00 slot", "property": "button presence/state", "current_reference": "absent", "retained_destination": "button 13:00 Available"},
+        {"node_identity": "15:30 slot", "property": "button presence/state", "current_reference": "absent", "retained_destination": "button 15:30 Available"},
+        {"node_identity": "Continue to details", "property": "button presence", "current_reference": "absent", "retained_destination": "present"},
+        {"node_identity": "Booking summary > Date", "property": "definition", "current_reference": "No date selected", "retained_destination": "time June 16, 2026"},
+        {"node_identity": "Booking summary > Time", "property": "definition", "current_reference": "No time selected", "retained_destination": "09:00"},
+        {"node_identity": "status", "property": "text", "current_reference": "Choose a supported fixture date to view appointment times.", "retained_destination": "empty"}
+      ],
+      "classification": "One source-revision asset difference plus clean-reproducible workflow and booking-data context; no dynamic identifier difference."
+    },
+    {
+      "case_id": "bs-sem-115",
+      "side": "seeded",
+      "destination": "/services",
+      "canonical_state": "BS-S001",
+      "current_reference_id": "booking-bs-sem-115-clean-services",
+      "dom_difference_count": 30,
+      "ax_diff_line_count": 41,
+      "dom_difference_groups": [
+        {
+          "dependency": "source_revision",
+          "reproducible_by_clean_interaction": false,
+          "differences": [
+            {"path": "document>html[0]>head[0]>script[0]", "kind": "attribute", "field": "src", "current_reference": "/assets/index-CeDJIfVp.js", "retained_destination": "/assets/index-BYVQANvt.js"}
+          ]
+        },
+        {
+          "dependency": "workflow_context_and_booking_data",
+          "reproducible_by_clean_interaction": true,
+          "clean_workflow": "Complete Consultation, June 16 2026, 09:00, and customer details; reach Review; activate Change service or the Service progress link.",
+          "differences": [
+            {"path": "testid:booking-progress-details", "kind": "attribute", "field": "class", "current_reference": "progress-step is-unavailable", "retained_destination": "progress-step is-completed"},
+            {"path": "testid:booking-progress-details", "kind": "attribute", "field": "data-state", "current_reference": "unavailable", "retained_destination": "completed"},
+            {"path": "testid:booking-progress-details>a[0]", "kind": "element", "field": "presence", "current_reference": null, "retained_destination": "a.progress-link href=/details label=Details"},
+            {"path": "testid:booking-progress-details>span[0]", "kind": "structure", "field": "position", "current_reference": 0, "retained_destination": 1},
+            {"path": "testid:booking-progress-details>span[0]", "kind": "attribute", "field": "class", "current_reference": "progress-label", "retained_destination": "progress-state"},
+            {"path": "testid:booking-progress-details>span[0]>#text[0]", "kind": "text", "field": "value", "current_reference": "Details", "retained_destination": "Completed"},
+            {"path": "testid:booking-progress-details>span[1]", "kind": "element", "field": "presence", "current_reference": "span.progress-state: Not available", "retained_destination": null},
+            {"path": "testid:booking-progress-review", "kind": "attribute", "field": "class", "current_reference": "progress-step is-unavailable", "retained_destination": "progress-step is-available"},
+            {"path": "testid:booking-progress-review", "kind": "attribute", "field": "data-state", "current_reference": "unavailable", "retained_destination": "available"},
+            {"path": "testid:booking-progress-review>a[0]", "kind": "element", "field": "presence", "current_reference": null, "retained_destination": "a.progress-link href=/review label=Review"},
+            {"path": "testid:booking-progress-review>span[0]", "kind": "structure", "field": "position", "current_reference": 0, "retained_destination": 1},
+            {"path": "testid:booking-progress-review>span[0]", "kind": "attribute", "field": "class", "current_reference": "progress-label", "retained_destination": "progress-state"},
+            {"path": "testid:booking-progress-review>span[0]>#text[0]", "kind": "text", "field": "value", "current_reference": "Review", "retained_destination": "Available"},
+            {"path": "testid:booking-progress-review>span[1]", "kind": "element", "field": "presence", "current_reference": "span.progress-state: Not available", "retained_destination": null},
+            {"path": "testid:booking-progress-schedule", "kind": "attribute", "field": "class", "current_reference": "progress-step is-unavailable", "retained_destination": "progress-step is-completed"},
+            {"path": "testid:booking-progress-schedule", "kind": "attribute", "field": "data-state", "current_reference": "unavailable", "retained_destination": "completed"},
+            {"path": "testid:booking-progress-schedule>a[0]", "kind": "element", "field": "presence", "current_reference": null, "retained_destination": "a.progress-link href=/schedule label=Schedule"},
+            {"path": "testid:booking-progress-schedule>span[0]", "kind": "structure", "field": "position", "current_reference": 0, "retained_destination": 1},
+            {"path": "testid:booking-progress-schedule>span[0]", "kind": "attribute", "field": "class", "current_reference": "progress-label", "retained_destination": "progress-state"},
+            {"path": "testid:booking-progress-schedule>span[0]>#text[0]", "kind": "text", "field": "value", "current_reference": "Schedule", "retained_destination": "Completed"},
+            {"path": "testid:booking-progress-schedule>span[1]", "kind": "element", "field": "presence", "current_reference": "span.progress-state: Not available", "retained_destination": null},
+            {"path": "testid:continue-to-schedule", "kind": "attribute", "field": "disabled", "current_reference": "present", "retained_destination": null},
+            {"path": "testid:service-option-svc-consultation", "kind": "attribute", "field": "class", "current_reference": "service-card", "retained_destination": "service-card is-selected"},
+            {"path": "testid:service-radio-svc-consultation", "kind": "attribute", "field": "checked", "current_reference": null, "retained_destination": "present"},
+            {"path": "testid:summary-date>#text[0]", "kind": "element", "field": "presence", "current_reference": "No date selected", "retained_destination": null},
+            {"path": "testid:summary-date>time[0]", "kind": "element", "field": "presence", "current_reference": null, "retained_destination": "time datetime=2026-06-16: June 16, 2026"},
+            {"path": "testid:summary-duration>#text[0]", "kind": "text", "field": "value", "current_reference": "Not selected", "retained_destination": "30 minutes"},
+            {"path": "testid:summary-service>#text[0]", "kind": "text", "field": "value", "current_reference": "No service selected", "retained_destination": "Consultation"},
+            {"path": "testid:summary-slot>#text[0]", "kind": "text", "field": "value", "current_reference": "No time selected", "retained_destination": "09:00"}
+          ]
+        }
+      ],
+      "ax_differences": [
+        {"node_identity": "Booking progress > Schedule", "property": "role/link/state", "current_reference": "listitem Schedule Not available", "retained_destination": "link Schedule /schedule; Completed"},
+        {"node_identity": "Booking progress > Details", "property": "role/link/state", "current_reference": "listitem Details Not available", "retained_destination": "link Details /details; Completed"},
+        {"node_identity": "Booking progress > Review", "property": "role/link/state", "current_reference": "listitem Review Not available", "retained_destination": "link Review /review; Available"},
+        {"node_identity": "Consultation service radio", "property": "checked", "current_reference": false, "retained_destination": true},
+        {"node_identity": "Continue to schedule", "property": "disabled", "current_reference": true, "retained_destination": false},
+        {"node_identity": "Booking summary > Service", "property": "definition", "current_reference": "No service selected", "retained_destination": "Consultation"},
+        {"node_identity": "Booking summary > Duration", "property": "definition", "current_reference": "Not selected", "retained_destination": "30 minutes"},
+        {"node_identity": "Booking summary > Date", "property": "definition", "current_reference": "No date selected", "retained_destination": "time June 16, 2026"},
+        {"node_identity": "Booking summary > Time", "property": "definition", "current_reference": "No time selected", "retained_destination": "09:00"}
+      ],
+      "classification": "One source-revision asset difference plus clean-reproducible workflow and booking-data context; no seeded mutation or dynamic identifier is required."
+    },
+    {
+      "case_id": "bs-sem-124",
+      "side": "clean",
+      "destination": "/confirmation",
+      "canonical_state": null,
+      "current_reference_id": "booking-bs-sem-124-clean-confirmation",
+      "dom_difference_count": 1,
+      "ax_diff_line_count": 0,
+      "dom_difference_groups": [
+        {
+          "dependency": "source_revision",
+          "reproducible_by_clean_interaction": false,
+          "historical_source_expected_to_reproduce_naturally": true,
+          "differences": [
+            {"path": "document>html[0]>head[0]>script[0]", "kind": "attribute", "field": "src", "current_reference": "/assets/index-CeDJIfVp.js", "retained_destination": "/assets/index-BYVQANvt.js"}
+          ]
+        }
+      ],
+      "ax_differences": [],
+      "clean_workflow": "Complete the retained booking data through Review and activate Confirm booking.",
+      "classification": "Source-revision build asset only; the rendered accessibility tree is already identical."
+    },
+    {
+      "case_id": "bs-sem-124",
+      "side": "seeded",
+      "destination": "/details",
+      "canonical_state": "BS-S003",
+      "current_reference_id": "booking-bs-sem-124-clean-details",
+      "dom_difference_count": 13,
+      "ax_diff_line_count": 34,
+      "dom_difference_groups": [
+        {
+          "dependency": "source_revision",
+          "reproducible_by_clean_interaction": false,
+          "differences": [
+            {"path": "document>html[0]>head[0]>script[0]", "kind": "attribute", "field": "src", "current_reference": "/assets/index-CeDJIfVp.js", "retained_destination": "/assets/index-BYVQANvt.js"}
+          ]
+        },
+        {
+          "dependency": "workflow_context_and_booking_data",
+          "reproducible_by_clean_interaction": true,
+          "clean_workflow": "Complete Consultation, June 16 2026, 09:00, and customer details; reach Review; activate Edit details.",
+          "differences": [
+            {"path": "testid:booking-progress-review", "kind": "attribute", "field": "class", "current_reference": "progress-step is-unavailable", "retained_destination": "progress-step is-available"},
+            {"path": "testid:booking-progress-review", "kind": "attribute", "field": "data-state", "current_reference": "unavailable", "retained_destination": "available"},
+            {"path": "testid:booking-progress-review>a[0]", "kind": "element", "field": "presence", "current_reference": null, "retained_destination": "a.progress-link href=/review label=Review"},
+            {"path": "testid:booking-progress-review>span[0]", "kind": "structure", "field": "position", "current_reference": 0, "retained_destination": 1},
+            {"path": "testid:booking-progress-review>span[0]", "kind": "attribute", "field": "class", "current_reference": "progress-label", "retained_destination": "progress-state"},
+            {"path": "testid:booking-progress-review>span[0]>#text[0]", "kind": "text", "field": "value", "current_reference": "Review", "retained_destination": "Available"},
+            {"path": "testid:booking-progress-review>span[1]", "kind": "element", "field": "presence", "current_reference": "span.progress-state: Not available", "retained_destination": null},
+            {"path": "testid:details-email", "kind": "attribute", "field": "value", "current_reference": "", "retained_destination": "jordan.lee@example.test"},
+            {"path": "testid:details-full-name", "kind": "attribute", "field": "value", "current_reference": "", "retained_destination": "Jordan Lee"},
+            {"path": "testid:details-phone", "kind": "attribute", "field": "value", "current_reference": "", "retained_destination": "555-0134"},
+            {"path": "testid:status-region", "kind": "attribute", "field": "class", "current_reference": "status-region", "retained_destination": "status-region is-empty"},
+            {"path": "testid:status-region>#text[0]", "kind": "element", "field": "presence", "current_reference": "Enter booking details for the selected appointment.", "retained_destination": null}
+          ]
+        }
+      ],
+      "ax_differences": [
+        {"node_identity": "Booking progress > Review", "property": "role/link/state", "current_reference": "listitem Review Not available", "retained_destination": "link Review /review; Available"},
+        {"node_identity": "Full name Required", "property": "textbox value", "current_reference": "empty", "retained_destination": "Jordan Lee"},
+        {"node_identity": "Email Required", "property": "textbox value", "current_reference": "empty", "retained_destination": "jordan.lee@example.test"},
+        {"node_identity": "Phone Required", "property": "textbox value", "current_reference": "empty", "retained_destination": "555-0134"},
+        {"node_identity": "status", "property": "text", "current_reference": "Enter booking details for the selected appointment.", "retained_destination": "empty"}
+      ],
+      "classification": "One source-revision asset difference plus clean-reproducible workflow and customer-data context; no seeded mutation or dynamic identifier is required."
+    }
+  ],
+  "totals": {
+    "dom_differences": 73,
+    "ax_diff_lines": 116,
+    "all_contextual_differences_reproducible_by_clean_interaction": true,
+    "strict_comparator_modified": false
+  }
+}

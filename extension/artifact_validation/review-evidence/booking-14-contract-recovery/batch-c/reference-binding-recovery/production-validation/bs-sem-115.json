@@ -1,0 +1,2583 @@
+{
+  "case_id": "bs-sem-115",
+  "application": "booking-scheduler",
+  "profile": "booking-bs-sem-115",
+  "mutation_targets": [
+    "change-appointment"
+  ],
+  "approved_effects": [
+    {
+      "seed_id": "bs-sem-115",
+      "subject_id": "booking.review.changeAppointment",
+      "property": "activationTargetRoute",
+      "value": "/services"
+    }
+  ],
+  "provenance": {
+    "status": "PASS",
+    "errors": [],
+    "profile": "booking-bs-sem-115",
+    "seeds": [
+      "bs-sem-115"
+    ],
+    "effects": [
+      {
+        "property": "activationTargetRoute",
+        "seed_id": "bs-sem-115",
+        "subject_id": "booking.review.changeAppointment",
+        "value": "/services"
+      }
+    ],
+    "targets": [
+      "change-appointment"
+    ],
+    "target_coverage_required": false
+  },
+  "capture_identity": {
+    "status": "NOT_APPLICABLE",
+    "reason": "application does not publish Task Manager acquisition metadata"
+  },
+  "target_coverage": {
+    "status": "PASS",
+    "reason": "singular-target compatibility; plural target accounting is not required",
+    "accounted_targets": [],
+    "missing_targets": []
+  },
+  "states_compared": [
+    {
+      "label": "review-change-appointment",
+      "clean_state": "state_0000",
+      "seeded_state": "state_0000",
+      "route": "/review",
+      "canonical_state": "BS-S004",
+      "dom": {
+        "status": "PASS",
+        "actual_differences": [],
+        "unexpected_differences": [],
+        "missing_expected_differences": [],
+        "accounted_targets": []
+      },
+      "ax": {
+        "status": "PASS",
+        "replacements": [],
+        "snapshots_equal": true
+      },
+      "artifact_paths": {
+        "clean": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-50-preparation-ce5a0a10-v1\\work\\test_bs_sem_115_review_link_re0\\clean\\states\\state_0000",
+        "seeded": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-50-preparation-ce5a0a10-v1\\work\\test_bs_sem_115_review_link_re0\\seeded\\states\\state_0000",
+        "clean_dom": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-50-preparation-ce5a0a10-v1\\work\\test_bs_sem_115_review_link_re0\\clean\\states\\state_0000\\dom.html",
+        "seeded_dom": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-50-preparation-ce5a0a10-v1\\work\\test_bs_sem_115_review_link_re0\\seeded\\states\\state_0000\\dom.html",
+        "clean_ax": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-50-preparation-ce5a0a10-v1\\work\\test_bs_sem_115_review_link_re0\\clean\\states\\state_0000\\aria_snapshot.json",
+        "seeded_ax": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-50-preparation-ce5a0a10-v1\\work\\test_bs_sem_115_review_link_re0\\seeded\\states\\state_0000\\aria_snapshot.json"
+      }
+    }
+  ],
+  "dom_isolation_result": {
+    "status": "PASS",
+    "states": [
+      {
+        "label": "review-change-appointment",
+        "status": "PASS",
+        "actual_differences": [],
+        "unexpected_differences": [],
+        "missing_expected_differences": [],
+        "accounted_targets": []
+      }
+    ]
+  },
+  "ax_isolation_result": {
+    "status": "PASS",
+    "states": [
+      {
+        "label": "review-change-appointment",
+        "status": "PASS",
+        "replacements": [],
+        "snapshots_equal": true
+      }
+    ]
+  },
+  "transition": {
+    "status": "PASS",
+    "clean": {
+      "status": "PASS",
+      "errors": [],
+      "source": "state_0000",
+      "destination": "state_0001",
+      "route": "/schedule",
+      "canonical_state": "BS-S002",
+      "url": "http://127.0.0.1:63650/schedule",
+      "trigger": {
+        "type": "click",
+        "selector": "[data-testid=\"change-appointment\"]",
+        "data_testid": "change-appointment",
+        "dom_path": "div#root>div>main>div:nth-of-type(2)>section>div:nth-of-type(2)>section:nth-of-type(2)>a",
+        "href": "/schedule",
+        "text": "Change appointment",
+        "accessible_name": "Change appointment",
+        "tag_name": "a"
+      },
+      "graph": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-50-preparation-ce5a0a10-v1\\work\\test_bs_sem_115_review_link_re0\\clean\\graph.json"
+    },
+    "seeded": {
+      "status": "PASS",
+      "errors": [],
+      "source": "state_0000",
+      "destination": "state_0001",
+      "route": "/services",
+      "canonical_state": "BS-S001",
+      "url": "http://127.0.0.1:63650/services",
+      "trigger": {
+        "type": "click",
+        "selector": "[data-testid=\"change-appointment\"]",
+        "data_testid": "change-appointment",
+        "dom_path": "div#root>div>main>div:nth-of-type(2)>section>div:nth-of-type(2)>section:nth-of-type(2)>a",
+        "href": "/schedule",
+        "text": "Change appointment",
+        "accessible_name": "Change appointment",
+        "tag_name": "a"
+      },
+      "graph": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-50-preparation-ce5a0a10-v1\\work\\test_bs_sem_115_review_link_re0\\seeded\\graph.json"
+    }
+  },
+  "destination_isolation": {
+    "status": "FAIL",
+    "equality_status": "FAIL",
+    "reason": "destinations differ; outcomes use approved invariants and complete DOM/AX isolation uses independent clean references",
+    "clean": {
+      "status": "PASS",
+      "errors": [],
+      "state_id": "state_0001",
+      "dom_facts": [
+        {
+          "path": "testid:route-schedule>div[0]>h1[0]>#text[0]",
+          "field": "text",
+          "value": "Schedule appointment"
+        }
+      ],
+      "ax_fragments": [
+        {
+          "fragment": "  - heading \"Schedule appointment\" [level=1]",
+          "occurrences": 1
+        }
+      ],
+      "artifact_paths": {
+        "dom": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-50-preparation-ce5a0a10-v1\\work\\test_bs_sem_115_review_link_re0\\clean\\states\\state_0001\\dom.html",
+        "ax": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-50-preparation-ce5a0a10-v1\\work\\test_bs_sem_115_review_link_re0\\clean\\states\\state_0001\\aria_snapshot.json"
+      }
+    },
+    "seeded": {
+      "status": "PASS",
+      "errors": [],
+      "state_id": "state_0001",
+      "dom_facts": [
+        {
+          "path": "testid:route-services>div[0]>h1[0]>#text[0]",
+          "field": "text",
+          "value": "Select service"
+        }
+      ],
+      "ax_fragments": [
+        {
+          "fragment": "  - heading \"Select service\" [level=1]",
+          "occurrences": 1
+        }
+      ],
+      "artifact_paths": {
+        "dom": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-50-preparation-ce5a0a10-v1\\work\\test_bs_sem_115_review_link_re0\\seeded\\states\\state_0001\\dom.html",
+        "ax": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-50-preparation-ce5a0a10-v1\\work\\test_bs_sem_115_review_link_re0\\seeded\\states\\state_0001\\aria_snapshot.json"
+      }
+    },
+    "reference_comparison": {
+      "status": "FAIL",
+      "clean": {
+        "status": "FAIL",
+        "errors": [],
+        "reference_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-batch-c-four-destination-references-4c1559c2-v1\\payload\\references\\booking-bs-sem-115-clean-schedule",
+        "reference_state": "schedule-destination",
+        "observed_state": "state_0001",
+        "dom": {
+          "status": "FAIL",
+          "actual_differences": [
+            {
+              "path": "document>html[0]>head[0]>script[0]",
+              "kind": "attribute",
+              "field": "src",
+              "clean": "/assets/index-CeDJIfVp.js",
+              "seeded": "/assets/index-BYVQANvt.js"
+            },
+            {
+              "path": "id:slot-list-heading",
+              "kind": "element",
+              "field": "presence",
+              "clean": null,
+              "seeded": {
+                "type": "element",
+                "tag": "h2",
+                "attributes": {
+                  "id": "slot-list-heading"
+                },
+                "children": [
+                  {
+                    "type": "text",
+                    "value": "Available times for June 16, 2026"
+                  }
+                ]
+              }
+            },
+            {
+              "path": "testid:booking-progress-details",
+              "kind": "attribute",
+              "field": "class",
+              "clean": "progress-step is-unavailable",
+              "seeded": "progress-step is-completed"
+            },
+            {
+              "path": "testid:booking-progress-details",
+              "kind": "attribute",
+              "field": "data-state",
+              "clean": "unavailable",
+              "seeded": "completed"
+            },
+            {
+              "path": "testid:booking-progress-details>a[0]",
+              "kind": "element",
+              "field": "presence",
+              "clean": null,
+              "seeded": {
+                "type": "element",
+                "tag": "a",
+                "attributes": {
+                  "class": "progress-link",
+                  "href": "/details"
+                },
+                "children": [
+                  {
+                    "type": "element",
+                    "tag": "span",
+                    "attributes": {
+                      "class": "progress-label"
+                    },
+                    "children": [
+                      {
+                        "type": "text",
+                        "value": "Details"
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "path": "testid:booking-progress-details>span[0]",
+              "kind": "structure",
+              "field": "position",
+              "clean": 0,
+              "seeded": 1
+            },
+            {
+              "path": "testid:booking-progress-details>span[0]",
+              "kind": "attribute",
+              "field": "class",
+              "clean": "progress-label",
+              "seeded": "progress-state"
+            },
+            {
+              "path": "testid:booking-progress-details>span[0]>#text[0]",
+              "kind": "text",
+              "field": "value",
+              "clean": "Details",
+              "seeded": "Completed"
+            },
+            {
+              "path": "testid:booking-progress-details>span[1]",
+              "kind": "element",
+              "field": "presence",
+              "clean": {
+                "type": "element",
+                "tag": "span",
+                "attributes": {
+                  "class": "progress-state"
+                },
+                "children": [
+                  {
+                    "type": "text",
+                    "value": "Not available"
+                  }
+                ]
+              },
+              "seeded": null
+            },
+            {
+              "path": "testid:booking-progress-review",
+              "kind": "attribute",
+              "field": "class",
+              "clean": "progress-step is-unavailable",
+              "seeded": "progress-step is-available"
+            },
+            {
+              "path": "testid:booking-progress-review",
+              "kind": "attribute",
+              "field": "data-state",
+              "clean": "unavailable",
+              "seeded": "available"
+            },
+            {
+              "path": "testid:booking-progress-review>a[0]",
+              "kind": "element",
+              "field": "presence",
+              "clean": null,
+              "seeded": {
+                "type": "element",
+                "tag": "a",
+                "attributes": {
+                  "class": "progress-link",
+                  "href": "/review"
+                },
+                "children": [
+                  {
+                    "type": "element",
+                    "tag": "span",
+                    "attributes": {
+                      "class": "progress-label"
+                    },
+                    "children": [
+                      {
+                        "type": "text",
+                        "value": "Review"
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "path": "testid:booking-progress-review>span[0]",
+              "kind": "structure",
+              "field": "position",
+              "clean": 0,
+              "seeded": 1
+            },
+            {
+              "path": "testid:booking-progress-review>span[0]",
+              "kind": "attribute",
+              "field": "class",
+              "clean": "progress-label",
+              "seeded": "progress-state"
+            },
+            {
+              "path": "testid:booking-progress-review>span[0]>#text[0]",
+              "kind": "text",
+              "field": "value",
+              "clean": "Review",
+              "seeded": "Available"
+            },
+            {
+              "path": "testid:booking-progress-review>span[1]",
+              "kind": "element",
+              "field": "presence",
+              "clean": {
+                "type": "element",
+                "tag": "span",
+                "attributes": {
+                  "class": "progress-state"
+                },
+                "children": [
+                  {
+                    "type": "text",
+                    "value": "Not available"
+                  }
+                ]
+              },
+              "seeded": null
+            },
+            {
+              "path": "testid:continue-to-details",
+              "kind": "element",
+              "field": "presence",
+              "clean": null,
+              "seeded": {
+                "type": "element",
+                "tag": "button",
+                "attributes": {
+                  "class": "primary-action schedule-continue",
+                  "data-testid": "continue-to-details",
+                  "type": "button"
+                },
+                "children": [
+                  {
+                    "type": "text",
+                    "value": "Continue to details"
+                  }
+                ]
+              }
+            },
+            {
+              "path": "testid:schedule-date-input",
+              "kind": "attribute",
+              "field": "value",
+              "clean": "",
+              "seeded": "2026-06-16"
+            },
+            {
+              "path": "testid:slot-button-0900",
+              "kind": "element",
+              "field": "presence",
+              "clean": null,
+              "seeded": {
+                "type": "element",
+                "tag": "button",
+                "attributes": {
+                  "aria-pressed": "true",
+                  "class": "slot-button is-selected",
+                  "data-testid": "slot-button-0900",
+                  "type": "button"
+                },
+                "children": [
+                  {
+                    "type": "element",
+                    "tag": "span",
+                    "attributes": {
+                      "class": "slot-time"
+                    },
+                    "children": [
+                      {
+                        "type": "text",
+                        "value": "09:00"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "element",
+                    "tag": "span",
+                    "attributes": {
+                      "class": "slot-state"
+                    },
+                    "children": [
+                      {
+                        "type": "text",
+                        "value": "Selected"
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "path": "testid:slot-button-1300",
+              "kind": "element",
+              "field": "presence",
+              "clean": null,
+              "seeded": {
+                "type": "element",
+                "tag": "button",
+                "attributes": {
+                  "class": "slot-button",
+                  "data-testid": "slot-button-1300",
+                  "type": "button"
+                },
+                "children": [
+                  {
+                    "type": "element",
+                    "tag": "span",
+                    "attributes": {
+                      "class": "slot-time"
+                    },
+                    "children": [
+                      {
+                        "type": "text",
+                        "value": "13:00"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "element",
+                    "tag": "span",
+                    "attributes": {
+                      "class": "slot-state"
+                    },
+                    "children": [
+                      {
+                        "type": "text",
+                        "value": "Available"
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "path": "testid:slot-button-1530",
+              "kind": "element",
+              "field": "presence",
+              "clean": null,
+              "seeded": {
+                "type": "element",
+                "tag": "button",
+                "attributes": {
+                  "class": "slot-button",
+                  "data-testid": "slot-button-1530",
+                  "type": "button"
+                },
+                "children": [
+                  {
+                    "type": "element",
+                    "tag": "span",
+                    "attributes": {
+                      "class": "slot-time"
+                    },
+                    "children": [
+                      {
+                        "type": "text",
+                        "value": "15:30"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "element",
+                    "tag": "span",
+                    "attributes": {
+                      "class": "slot-state"
+                    },
+                    "children": [
+                      {
+                        "type": "text",
+                        "value": "Available"
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "path": "testid:slot-empty-prompt",
+              "kind": "element",
+              "field": "presence",
+              "clean": {
+                "type": "element",
+                "tag": "p",
+                "attributes": {
+                  "class": "empty-slot-prompt",
+                  "data-testid": "slot-empty-prompt"
+                },
+                "children": [
+                  {
+                    "type": "text",
+                    "value": "Choose a supported fixture date to show appointment times."
+                  }
+                ]
+              },
+              "seeded": null
+            },
+            {
+              "path": "testid:slot-list",
+              "kind": "element",
+              "field": "presence",
+              "clean": null,
+              "seeded": {
+                "type": "element",
+                "tag": "section",
+                "attributes": {
+                  "aria-labelledby": "slot-list-heading",
+                  "class": "slot-section",
+                  "data-testid": "slot-list"
+                },
+                "children": [
+                  {
+                    "type": "element",
+                    "tag": "div",
+                    "attributes": {
+                      "class": "section-heading compact"
+                    },
+                    "children": [
+                      {
+                        "type": "element",
+                        "tag": "h2",
+                        "attributes": {
+                          "id": "slot-list-heading"
+                        },
+                        "children": [
+                          {
+                            "type": "text",
+                            "value": "Available times for June 16, 2026"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "element",
+                        "tag": "p",
+                        "attributes": {},
+                        "children": [
+                          {
+                            "type": "text",
+                            "value": "Choose one available appointment time."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "element",
+                    "tag": "ul",
+                    "attributes": {
+                      "class": "slot-list"
+                    },
+                    "children": [
+                      {
+                        "type": "element",
+                        "tag": "li",
+                        "attributes": {},
+                        "children": [
+                          {
+                            "type": "element",
+                            "tag": "button",
+                            "attributes": {
+                              "aria-pressed": "true",
+                              "class": "slot-button is-selected",
+                              "data-testid": "slot-button-0900",
+                              "type": "button"
+                            },
+                            "children": [
+                              {
+                                "type": "element",
+                                "tag": "span",
+                                "attributes": {
+                                  "class": "slot-time"
+                                },
+                                "children": [
+                                  {
+                                    "type": "text",
+                                    "value": "09:00"
+                                  }
+                                ]
+                              },
+                              {
+                                "type": "element",
+                                "tag": "span",
+                                "attributes": {
+                                  "class": "slot-state"
+                                },
+                                "children": [
+                                  {
+                                    "type": "text",
+                                    "value": "Selected"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "element",
+                        "tag": "li",
+                        "attributes": {},
+                        "children": [
+                          {
+                            "type": "element",
+                            "tag": "div",
+                            "attributes": {
+                              "class": "slot-unavailable",
+                              "data-testid": "slot-unavailable-1030"
+                            },
+                            "children": [
+                              {
+                                "type": "element",
+                                "tag": "span",
+                                "attributes": {
+                                  "class": "slot-time"
+                                },
+                                "children": [
+                                  {
+                                    "type": "text",
+                                    "value": "10:30"
+                                  }
+                                ]
+                              },
+                              {
+                                "type": "element",
+                                "tag": "span",
+                                "attributes": {
+                                  "class": "slot-state"
+                                },
+                                "children": [
+                                  {
+                                    "type": "text",
+                                    "value": "Unavailable"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "element",
+                        "tag": "li",
+                        "attributes": {},
+                        "children": [
+                          {
+                            "type": "element",
+                            "tag": "button",
+                            "attributes": {
+                              "class": "slot-button",
+                              "data-testid": "slot-button-1300",
+                              "type": "button"
+                            },
+                            "children": [
+                              {
+                                "type": "element",
+                                "tag": "span",
+                                "attributes": {
+                                  "class": "slot-time"
+                                },
+                                "children": [
+                                  {
+                                    "type": "text",
+                                    "value": "13:00"
+                                  }
+                                ]
+                              },
+                              {
+                                "type": "element",
+                                "tag": "span",
+                                "attributes": {
+                                  "class": "slot-state"
+                                },
+                                "children": [
+                                  {
+                                    "type": "text",
+                                    "value": "Available"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "element",
+                        "tag": "li",
+                        "attributes": {},
+                        "children": [
+                          {
+                            "type": "element",
+                            "tag": "button",
+                            "attributes": {
+                              "class": "slot-button",
+                              "data-testid": "slot-button-1530",
+                              "type": "button"
+                            },
+                            "children": [
+                              {
+                                "type": "element",
+                                "tag": "span",
+                                "attributes": {
+                                  "class": "slot-time"
+                                },
+                                "children": [
+                                  {
+                                    "type": "text",
+                                    "value": "15:30"
+                                  }
+                                ]
+                              },
+                              {
+                                "type": "element",
+                                "tag": "span",
+                                "attributes": {
+                                  "class": "slot-state"
+                                },
+                                "children": [
+                                  {
+                                    "type": "text",
+                                    "value": "Available"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "path": "testid:slot-unavailable-1030",
+              "kind": "element",
+              "field": "presence",
+              "clean": null,
+              "seeded": {
+                "type": "element",
+                "tag": "div",
+                "attributes": {
+                  "class": "slot-unavailable",
+                  "data-testid": "slot-unavailable-1030"
+                },
+                "children": [
+                  {
+                    "type": "element",
+                    "tag": "span",
+                    "attributes": {
+                      "class": "slot-time"
+                    },
+                    "children": [
+                      {
+                        "type": "text",
+                        "value": "10:30"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "element",
+                    "tag": "span",
+                    "attributes": {
+                      "class": "slot-state"
+                    },
+                    "children": [
+                      {
+                        "type": "text",
+                        "value": "Unavailable"
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "path": "testid:status-region",
+              "kind": "attribute",
+              "field": "class",
+              "clean": "status-region",
+              "seeded": "status-region is-empty"
+            },
+            {
+              "path": "testid:status-region>#text[0]",
+              "kind": "element",
+              "field": "presence",
+              "clean": {
+                "type": "text",
+                "value": "Choose a supported fixture date to view appointment times."
+              },
+              "seeded": null
+            },
+            {
+              "path": "testid:summary-date>#text[0]",
+              "kind": "element",
+              "field": "presence",
+              "clean": {
+                "type": "text",
+                "value": "No date selected"
+              },
+              "seeded": null
+            },
+            {
+              "path": "testid:summary-date>time[0]",
+              "kind": "element",
+              "field": "presence",
+              "clean": null,
+              "seeded": {
+                "type": "element",
+                "tag": "time",
+                "attributes": {
+                  "datetime": "2026-06-16"
+                },
+                "children": [
+                  {
+                    "type": "text",
+                    "value": "June 16, 2026"
+                  }
+                ]
+              }
+            },
+            {
+              "path": "testid:summary-slot>#text[0]",
+              "kind": "text",
+              "field": "value",
+              "clean": "No time selected",
+              "seeded": "09:00"
+            }
+          ],
+          "unexpected_differences": [
+            {
+              "clean": "/assets/index-CeDJIfVp.js",
+              "field": "src",
+              "kind": "attribute",
+              "path": "document>html[0]>head[0]>script[0]",
+              "seeded": "/assets/index-BYVQANvt.js"
+            },
+            {
+              "clean": null,
+              "field": "presence",
+              "kind": "element",
+              "path": "id:slot-list-heading",
+              "seeded": {
+                "attributes": {
+                  "id": "slot-list-heading"
+                },
+                "children": [
+                  {
+                    "type": "text",
+                    "value": "Available times for June 16, 2026"
+                  }
+                ],
+                "tag": "h2",
+                "type": "element"
+              }
+            },
+            {
+              "clean": "progress-step is-unavailable",
+              "field": "class",
+              "kind": "attribute",
+              "path": "testid:booking-progress-details",
+              "seeded": "progress-step is-completed"
+            },
+            {
+              "clean": "unavailable",
+              "field": "data-state",
+              "kind": "attribute",
+              "path": "testid:booking-progress-details",
+              "seeded": "completed"
+            },
+            {
+              "clean": null,
+              "field": "presence",
+              "kind": "element",
+              "path": "testid:booking-progress-details>a[0]",
+              "seeded": {
+                "attributes": {
+                  "class": "progress-link",
+                  "href": "/details"
+                },
+                "children": [
+                  {
+                    "attributes": {
+                      "class": "progress-label"
+                    },
+                    "children": [
+                      {
+                        "type": "text",
+                        "value": "Details"
+                      }
+                    ],
+                    "tag": "span",
+                    "type": "element"
+                  }
+                ],
+                "tag": "a",
+                "type": "element"
+              }
+            },
+            {
+              "clean": 0,
+              "field": "position",
+              "kind": "structure",
+              "path": "testid:booking-progress-details>span[0]",
+              "seeded": 1
+            },
+            {
+              "clean": "progress-label",
+              "field": "class",
+              "kind": "attribute",
+              "path": "testid:booking-progress-details>span[0]",
+              "seeded": "progress-state"
+            },
+            {
+              "clean": "Details",
+              "field": "value",
+              "kind": "text",
+              "path": "testid:booking-progress-details>span[0]>#text[0]",
+              "seeded": "Completed"
+            },
+            {
+              "clean": {
+                "attributes": {
+                  "class": "progress-state"
+                },
+                "children": [
+                  {
+                    "type": "text",
+                    "value": "Not available"
+                  }
+                ],
+                "tag": "span",
+                "type": "element"
+              },
+              "field": "presence",
+              "kind": "element",
+              "path": "testid:booking-progress-details>span[1]",
+              "seeded": null
+            },
+            {
+              "clean": "progress-step is-unavailable",
+              "field": "class",
+              "kind": "attribute",
+              "path": "testid:booking-progress-review",
+              "seeded": "progress-step is-available"
+            },
+            {
+              "clean": "unavailable",
+              "field": "data-state",
+              "kind": "attribute",
+              "path": "testid:booking-progress-review",
+              "seeded": "available"
+            },
+            {
+              "clean": null,
+              "field": "presence",
+              "kind": "element",
+              "path": "testid:booking-progress-review>a[0]",
+              "seeded": {
+                "attributes": {
+                  "class": "progress-link",
+                  "href": "/review"
+                },
+                "children": [
+                  {
+                    "attributes": {
+                      "class": "progress-label"
+                    },
+                    "children": [
+                      {
+                        "type": "text",
+                        "value": "Review"
+                      }
+                    ],
+                    "tag": "span",
+                    "type": "element"
+                  }
+                ],
+                "tag": "a",
+                "type": "element"
+              }
+            },
+            {
+              "clean": 0,
+              "field": "position",
+              "kind": "structure",
+              "path": "testid:booking-progress-review>span[0]",
+              "seeded": 1
+            },
+            {
+              "clean": "progress-label",
+              "field": "class",
+              "kind": "attribute",
+              "path": "testid:booking-progress-review>span[0]",
+              "seeded": "progress-state"
+            },
+            {
+              "clean": "Review",
+              "field": "value",
+              "kind": "text",
+              "path": "testid:booking-progress-review>span[0]>#text[0]",
+              "seeded": "Available"
+            },
+            {
+              "clean": {
+                "attributes": {
+                  "class": "progress-state"
+                },
+                "children": [
+                  {
+                    "type": "text",
+                    "value": "Not available"
+                  }
+                ],
+                "tag": "span",
+                "type": "element"
+              },
+              "field": "presence",
+              "kind": "element",
+              "path": "testid:booking-progress-review>span[1]",
+              "seeded": null
+            },
+            {
+              "clean": null,
+              "field": "presence",
+              "kind": "element",
+              "path": "testid:continue-to-details",
+              "seeded": {
+                "attributes": {
+                  "class": "primary-action schedule-continue",
+                  "data-testid": "continue-to-details",
+                  "type": "button"
+                },
+                "children": [
+                  {
+                    "type": "text",
+                    "value": "Continue to details"
+                  }
+                ],
+                "tag": "button",
+                "type": "element"
+              }
+            },
+            {
+              "clean": "",
+              "field": "value",
+              "kind": "attribute",
+              "path": "testid:schedule-date-input",
+              "seeded": "2026-06-16"
+            },
+            {
+              "clean": null,
+              "field": "presence",
+              "kind": "element",
+              "path": "testid:slot-button-0900",
+              "seeded": {
+                "attributes": {
+                  "aria-pressed": "true",
+                  "class": "slot-button is-selected",
+                  "data-testid": "slot-button-0900",
+                  "type": "button"
+                },
+                "children": [
+                  {
+                    "attributes": {
+                      "class": "slot-time"
+                    },
+                    "children": [
+                      {
+                        "type": "text",
+                        "value": "09:00"
+                      }
+                    ],
+                    "tag": "span",
+                    "type": "element"
+                  },
+                  {
+                    "attributes": {
+                      "class": "slot-state"
+                    },
+                    "children": [
+                      {
+                        "type": "text",
+                        "value": "Selected"
+                      }
+                    ],
+                    "tag": "span",
+                    "type": "element"
+                  }
+                ],
+                "tag": "button",
+                "type": "element"
+              }
+            },
+            {
+              "clean": null,
+              "field": "presence",
+              "kind": "element",
+              "path": "testid:slot-button-1300",
+              "seeded": {
+                "attributes": {
+                  "class": "slot-button",
+                  "data-testid": "slot-button-1300",
+                  "type": "button"
+                },
+                "children": [
+                  {
+                    "attributes": {
+                      "class": "slot-time"
+                    },
+                    "children": [
+                      {
+                        "type": "text",
+                        "value": "13:00"
+                      }
+                    ],
+                    "tag": "span",
+                    "type": "element"
+                  },
+                  {
+                    "attributes": {
+                      "class": "slot-state"
+                    },
+                    "children": [
+                      {
+                        "type": "text",
+                        "value": "Available"
+                      }
+                    ],
+                    "tag": "span",
+                    "type": "element"
+                  }
+                ],
+                "tag": "button",
+                "type": "element"
+              }
+            },
+            {
+              "clean": null,
+              "field": "presence",
+              "kind": "element",
+              "path": "testid:slot-button-1530",
+              "seeded": {
+                "attributes": {
+                  "class": "slot-button",
+                  "data-testid": "slot-button-1530",
+                  "type": "button"
+                },
+                "children": [
+                  {
+                    "attributes": {
+                      "class": "slot-time"
+                    },
+                    "children": [
+                      {
+                        "type": "text",
+                        "value": "15:30"
+                      }
+                    ],
+                    "tag": "span",
+                    "type": "element"
+                  },
+                  {
+                    "attributes": {
+                      "class": "slot-state"
+                    },
+                    "children": [
+                      {
+                        "type": "text",
+                        "value": "Available"
+                      }
+                    ],
+                    "tag": "span",
+                    "type": "element"
+                  }
+                ],
+                "tag": "button",
+                "type": "element"
+              }
+            },
+            {
+              "clean": {
+                "attributes": {
+                  "class": "empty-slot-prompt",
+                  "data-testid": "slot-empty-prompt"
+                },
+                "children": [
+                  {
+                    "type": "text",
+                    "value": "Choose a supported fixture date to show appointment times."
+                  }
+                ],
+                "tag": "p",
+                "type": "element"
+              },
+              "field": "presence",
+              "kind": "element",
+              "path": "testid:slot-empty-prompt",
+              "seeded": null
+            },
+            {
+              "clean": null,
+              "field": "presence",
+              "kind": "element",
+              "path": "testid:slot-list",
+              "seeded": {
+                "attributes": {
+                  "aria-labelledby": "slot-list-heading",
+                  "class": "slot-section",
+                  "data-testid": "slot-list"
+                },
+                "children": [
+                  {
+                    "attributes": {
+                      "class": "section-heading compact"
+                    },
+                    "children": [
+                      {
+                        "attributes": {
+                          "id": "slot-list-heading"
+                        },
+                        "children": [
+                          {
+                            "type": "text",
+                            "value": "Available times for June 16, 2026"
+                          }
+                        ],
+                        "tag": "h2",
+                        "type": "element"
+                      },
+                      {
+                        "attributes": {},
+                        "children": [
+                          {
+                            "type": "text",
+                            "value": "Choose one available appointment time."
+                          }
+                        ],
+                        "tag": "p",
+                        "type": "element"
+                      }
+                    ],
+                    "tag": "div",
+                    "type": "element"
+                  },
+                  {
+                    "attributes": {
+                      "class": "slot-list"
+                    },
+                    "children": [
+                      {
+                        "attributes": {},
+                        "children": [
+                          {
+                            "attributes": {
+                              "aria-pressed": "true",
+                              "class": "slot-button is-selected",
+                              "data-testid": "slot-button-0900",
+                              "type": "button"
+                            },
+                            "children": [
+                              {
+                                "attributes": {
+                                  "class": "slot-time"
+                                },
+                                "children": [
+                                  {
+                                    "type": "text",
+                                    "value": "09:00"
+                                  }
+                                ],
+                                "tag": "span",
+                                "type": "element"
+                              },
+                              {
+                                "attributes": {
+                                  "class": "slot-state"
+                                },
+                                "children": [
+                                  {
+                                    "type": "text",
+                                    "value": "Selected"
+                                  }
+                                ],
+                                "tag": "span",
+                                "type": "element"
+                              }
+                            ],
+                            "tag": "button",
+                            "type": "element"
+                          }
+                        ],
+                        "tag": "li",
+                        "type": "element"
+                      },
+                      {
+                        "attributes": {},
+                        "children": [
+                          {
+                            "attributes": {
+                              "class": "slot-unavailable",
+                              "data-testid": "slot-unavailable-1030"
+                            },
+                            "children": [
+                              {
+                                "attributes": {
+                                  "class": "slot-time"
+                                },
+                                "children": [
+                                  {
+                                    "type": "text",
+                                    "value": "10:30"
+                                  }
+                                ],
+                                "tag": "span",
+                                "type": "element"
+                              },
+                              {
+                                "attributes": {
+                                  "class": "slot-state"
+                                },
+                                "children": [
+                                  {
+                                    "type": "text",
+                                    "value": "Unavailable"
+                                  }
+                                ],
+                                "tag": "span",
+                                "type": "element"
+                              }
+                            ],
+                            "tag": "div",
+                            "type": "element"
+                          }
+                        ],
+                        "tag": "li",
+                        "type": "element"
+                      },
+                      {
+                        "attributes": {},
+                        "children": [
+                          {
+                            "attributes": {
+                              "class": "slot-button",
+                              "data-testid": "slot-button-1300",
+                              "type": "button"
+                            },
+                            "children": [
+                              {
+                                "attributes": {
+                                  "class": "slot-time"
+                                },
+                                "children": [
+                                  {
+                                    "type": "text",
+                                    "value": "13:00"
+                                  }
+                                ],
+                                "tag": "span",
+                                "type": "element"
+                              },
+                              {
+                                "attributes": {
+                                  "class": "slot-state"
+                                },
+                                "children": [
+                                  {
+                                    "type": "text",
+                                    "value": "Available"
+                                  }
+                                ],
+                                "tag": "span",
+                                "type": "element"
+                              }
+                            ],
+                            "tag": "button",
+                            "type": "element"
+                          }
+                        ],
+                        "tag": "li",
+                        "type": "element"
+                      },
+                      {
+                        "attributes": {},
+                        "children": [
+                          {
+                            "attributes": {
+                              "class": "slot-button",
+                              "data-testid": "slot-button-1530",
+                              "type": "button"
+                            },
+                            "children": [
+                              {
+                                "attributes": {
+                                  "class": "slot-time"
+                                },
+                                "children": [
+                                  {
+                                    "type": "text",
+                                    "value": "15:30"
+                                  }
+                                ],
+                                "tag": "span",
+                                "type": "element"
+                              },
+                              {
+                                "attributes": {
+                                  "class": "slot-state"
+                                },
+                                "children": [
+                                  {
+                                    "type": "text",
+                                    "value": "Available"
+                                  }
+                                ],
+                                "tag": "span",
+                                "type": "element"
+                              }
+                            ],
+                            "tag": "button",
+                            "type": "element"
+                          }
+                        ],
+                        "tag": "li",
+                        "type": "element"
+                      }
+                    ],
+                    "tag": "ul",
+                    "type": "element"
+                  }
+                ],
+                "tag": "section",
+                "type": "element"
+              }
+            },
+            {
+              "clean": null,
+              "field": "presence",
+              "kind": "element",
+              "path": "testid:slot-unavailable-1030",
+              "seeded": {
+                "attributes": {
+                  "class": "slot-unavailable",
+                  "data-testid": "slot-unavailable-1030"
+                },
+                "children": [
+                  {
+                    "attributes": {
+                      "class": "slot-time"
+                    },
+                    "children": [
+                      {
+                        "type": "text",
+                        "value": "10:30"
+                      }
+                    ],
+                    "tag": "span",
+                    "type": "element"
+                  },
+                  {
+                    "attributes": {
+                      "class": "slot-state"
+                    },
+                    "children": [
+                      {
+                        "type": "text",
+                        "value": "Unavailable"
+                      }
+                    ],
+                    "tag": "span",
+                    "type": "element"
+                  }
+                ],
+                "tag": "div",
+                "type": "element"
+              }
+            },
+            {
+              "clean": "status-region",
+              "field": "class",
+              "kind": "attribute",
+              "path": "testid:status-region",
+              "seeded": "status-region is-empty"
+            },
+            {
+              "clean": {
+                "type": "text",
+                "value": "Choose a supported fixture date to view appointment times."
+              },
+              "field": "presence",
+              "kind": "element",
+              "path": "testid:status-region>#text[0]",
+              "seeded": null
+            },
+            {
+              "clean": {
+                "type": "text",
+                "value": "No date selected"
+              },
+              "field": "presence",
+              "kind": "element",
+              "path": "testid:summary-date>#text[0]",
+              "seeded": null
+            },
+            {
+              "clean": null,
+              "field": "presence",
+              "kind": "element",
+              "path": "testid:summary-date>time[0]",
+              "seeded": {
+                "attributes": {
+                  "datetime": "2026-06-16"
+                },
+                "children": [
+                  {
+                    "type": "text",
+                    "value": "June 16, 2026"
+                  }
+                ],
+                "tag": "time",
+                "type": "element"
+              }
+            },
+            {
+              "clean": "No time selected",
+              "field": "value",
+              "kind": "text",
+              "path": "testid:summary-slot>#text[0]",
+              "seeded": "09:00"
+            }
+          ],
+          "missing_expected_differences": [],
+          "accounted_targets": []
+        },
+        "ax": {
+          "status": "FAIL",
+          "replacements": [],
+          "unexpected_differences": [
+            "--- clean",
+            "+++ seeded",
+            "@@ -16,17 +16,34 @@",
+            "             - /url: /services",
+            "           - text: Completed",
+            "         - listitem: Schedule Current step",
+            "-        - listitem: Details Not available",
+            "-        - listitem: Review Not available",
+            "+        - listitem:",
+            "+          - link \"Details\":",
+            "+            - /url: /details",
+            "+          - text: Completed",
+            "+        - listitem:",
+            "+          - link \"Review\":",
+            "+            - /url: /review",
+            "+          - text: Available",
+            "         - listitem: Confirmation Not available",
+            "     - link \"Back to services\":",
+            "       - /url: /services",
+            "     - heading \"Choose a date and time\" [level=2]",
+            "     - paragraph: This baseline slice exposes deterministic fixture dates with mixed slot availability.",
+            "     - text: Appointment date",
+            "-    - textbox \"Appointment date\"",
+            "+    - textbox \"Appointment date\": 2026-06-16",
+            "     - paragraph: \"Supported fixture dates: June 16, 2026 and June 18, 2026.\"",
+            "-    - paragraph: Choose a supported fixture date to show appointment times.",
+            "+    - region \"Available times for June 16, 2026\":",
+            "+      - heading \"Available times for June 16, 2026\" [level=2]",
+            "+      - paragraph: Choose one available appointment time.",
+            "+      - list:",
+            "+        - listitem:",
+            "+          - button \"09:00 Selected\" [pressed]",
+            "+        - listitem: 10:30 Unavailable",
+            "+        - listitem:",
+            "+          - button \"13:00 Available\"",
+            "+        - listitem:",
+            "+          - button \"15:30 Available\"",
+            "+    - button \"Continue to details\"",
+            "   - complementary \"Current booking summary\":",
+            "     - region \"Booking summary\":",
+            "... 13 additional lines"
+          ]
+        },
+        "artifact_paths": {
+          "clean": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-batch-c-four-destination-references-4c1559c2-v1\\payload\\references\\booking-bs-sem-115-clean-schedule\\states\\state_0001",
+          "seeded": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-50-preparation-ce5a0a10-v1\\work\\test_bs_sem_115_review_link_re0\\clean\\states\\state_0001",
+          "clean_dom": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-batch-c-four-destination-references-4c1559c2-v1\\payload\\references\\booking-bs-sem-115-clean-schedule\\states\\state_0001\\dom.html",
+          "seeded_dom": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-50-preparation-ce5a0a10-v1\\work\\test_bs_sem_115_review_link_re0\\clean\\states\\state_0001\\dom.html",
+          "clean_ax": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-batch-c-four-destination-references-4c1559c2-v1\\payload\\references\\booking-bs-sem-115-clean-schedule\\states\\state_0001\\aria_snapshot.json",
+          "seeded_ax": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-50-preparation-ce5a0a10-v1\\work\\test_bs_sem_115_review_link_re0\\clean\\states\\state_0001\\aria_snapshot.json"
+        }
+      },
+      "seeded": {
+        "status": "FAIL",
+        "errors": [],
+        "reference_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-batch-c-four-destination-references-4c1559c2-v1\\payload\\references\\booking-bs-sem-115-clean-services",
+        "reference_state": "services-destination",
+        "observed_state": "state_0001",
+        "dom": {
+          "status": "FAIL",
+          "actual_differences": [
+            {
+              "path": "document>html[0]>head[0]>script[0]",
+              "kind": "attribute",
+              "field": "src",
+              "clean": "/assets/index-CeDJIfVp.js",
+              "seeded": "/assets/index-BYVQANvt.js"
+            },
+            {
+              "path": "testid:booking-progress-details",
+              "kind": "attribute",
+              "field": "class",
+              "clean": "progress-step is-unavailable",
+              "seeded": "progress-step is-completed"
+            },
+            {
+              "path": "testid:booking-progress-details",
+              "kind": "attribute",
+              "field": "data-state",
+              "clean": "unavailable",
+              "seeded": "completed"
+            },
+            {
+              "path": "testid:booking-progress-details>a[0]",
+              "kind": "element",
+              "field": "presence",
+              "clean": null,
+              "seeded": {
+                "type": "element",
+                "tag": "a",
+                "attributes": {
+                  "class": "progress-link",
+                  "href": "/details"
+                },
+                "children": [
+                  {
+                    "type": "element",
+                    "tag": "span",
+                    "attributes": {
+                      "class": "progress-label"
+                    },
+                    "children": [
+                      {
+                        "type": "text",
+                        "value": "Details"
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "path": "testid:booking-progress-details>span[0]",
+              "kind": "structure",
+              "field": "position",
+              "clean": 0,
+              "seeded": 1
+            },
+            {
+              "path": "testid:booking-progress-details>span[0]",
+              "kind": "attribute",
+              "field": "class",
+              "clean": "progress-label",
+              "seeded": "progress-state"
+            },
+            {
+              "path": "testid:booking-progress-details>span[0]>#text[0]",
+              "kind": "text",
+              "field": "value",
+              "clean": "Details",
+              "seeded": "Completed"
+            },
+            {
+              "path": "testid:booking-progress-details>span[1]",
+              "kind": "element",
+              "field": "presence",
+              "clean": {
+                "type": "element",
+                "tag": "span",
+                "attributes": {
+                  "class": "progress-state"
+                },
+                "children": [
+                  {
+                    "type": "text",
+                    "value": "Not available"
+                  }
+                ]
+              },
+              "seeded": null
+            },
+            {
+              "path": "testid:booking-progress-review",
+              "kind": "attribute",
+              "field": "class",
+              "clean": "progress-step is-unavailable",
+              "seeded": "progress-step is-available"
+            },
+            {
+              "path": "testid:booking-progress-review",
+              "kind": "attribute",
+              "field": "data-state",
+              "clean": "unavailable",
+              "seeded": "available"
+            },
+            {
+              "path": "testid:booking-progress-review>a[0]",
+              "kind": "element",
+              "field": "presence",
+              "clean": null,
+              "seeded": {
+                "type": "element",
+                "tag": "a",
+                "attributes": {
+                  "class": "progress-link",
+                  "href": "/review"
+                },
+                "children": [
+                  {
+                    "type": "element",
+                    "tag": "span",
+                    "attributes": {
+                      "class": "progress-label"
+                    },
+                    "children": [
+                      {
+                        "type": "text",
+                        "value": "Review"
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "path": "testid:booking-progress-review>span[0]",
+              "kind": "structure",
+              "field": "position",
+              "clean": 0,
+              "seeded": 1
+            },
+            {
+              "path": "testid:booking-progress-review>span[0]",
+              "kind": "attribute",
+              "field": "class",
+              "clean": "progress-label",
+              "seeded": "progress-state"
+            },
+            {
+              "path": "testid:booking-progress-review>span[0]>#text[0]",
+              "kind": "text",
+              "field": "value",
+              "clean": "Review",
+              "seeded": "Available"
+            },
+            {
+              "path": "testid:booking-progress-review>span[1]",
+              "kind": "element",
+              "field": "presence",
+              "clean": {
+                "type": "element",
+                "tag": "span",
+                "attributes": {
+                  "class": "progress-state"
+                },
+                "children": [
+                  {
+                    "type": "text",
+                    "value": "Not available"
+                  }
+                ]
+              },
+              "seeded": null
+            },
+            {
+              "path": "testid:booking-progress-schedule",
+              "kind": "attribute",
+              "field": "class",
+              "clean": "progress-step is-unavailable",
+              "seeded": "progress-step is-completed"
+            },
+            {
+              "path": "testid:booking-progress-schedule",
+              "kind": "attribute",
+              "field": "data-state",
+              "clean": "unavailable",
+              "seeded": "completed"
+            },
+            {
+              "path": "testid:booking-progress-schedule>a[0]",
+              "kind": "element",
+              "field": "presence",
+              "clean": null,
+              "seeded": {
+                "type": "element",
+                "tag": "a",
+                "attributes": {
+                  "class": "progress-link",
+                  "href": "/schedule"
+                },
+                "children": [
+                  {
+                    "type": "element",
+                    "tag": "span",
+                    "attributes": {
+                      "class": "progress-label"
+                    },
+                    "children": [
+                      {
+                        "type": "text",
+                        "value": "Schedule"
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "path": "testid:booking-progress-schedule>span[0]",
+              "kind": "structure",
+              "field": "position",
+              "clean": 0,
+              "seeded": 1
+            },
+            {
+              "path": "testid:booking-progress-schedule>span[0]",
+              "kind": "attribute",
+              "field": "class",
+              "clean": "progress-label",
+              "seeded": "progress-state"
+            },
+            {
+              "path": "testid:booking-progress-schedule>span[0]>#text[0]",
+              "kind": "text",
+              "field": "value",
+              "clean": "Schedule",
+              "seeded": "Completed"
+            },
+            {
+              "path": "testid:booking-progress-schedule>span[1]",
+              "kind": "element",
+              "field": "presence",
+              "clean": {
+                "type": "element",
+                "tag": "span",
+                "attributes": {
+                  "class": "progress-state"
+                },
+                "children": [
+                  {
+                    "type": "text",
+                    "value": "Not available"
+                  }
+                ]
+              },
+              "seeded": null
+            },
+            {
+              "path": "testid:continue-to-schedule",
+              "kind": "attribute",
+              "field": "disabled",
+              "clean": "",
+              "seeded": null
+            },
+            {
+              "path": "testid:service-option-svc-consultation",
+              "kind": "attribute",
+              "field": "class",
+              "clean": "service-card",
+              "seeded": "service-card is-selected"
+            },
+            {
+              "path": "testid:service-radio-svc-consultation",
+              "kind": "attribute",
+              "field": "checked",
+              "clean": null,
+              "seeded": ""
+            },
+            {
+              "path": "testid:summary-date>#text[0]",
+              "kind": "element",
+              "field": "presence",
+              "clean": {
+                "type": "text",
+                "value": "No date selected"
+              },
+              "seeded": null
+            },
+            {
+              "path": "testid:summary-date>time[0]",
+              "kind": "element",
+              "field": "presence",
+              "clean": null,
+              "seeded": {
+                "type": "element",
+                "tag": "time",
+                "attributes": {
+                  "datetime": "2026-06-16"
+                },
+                "children": [
+                  {
+                    "type": "text",
+                    "value": "June 16, 2026"
+                  }
+                ]
+              }
+            },
+            {
+              "path": "testid:summary-duration>#text[0]",
+              "kind": "text",
+              "field": "value",
+              "clean": "Not selected",
+              "seeded": "30 minutes"
+            },
+            {
+              "path": "testid:summary-service>#text[0]",
+              "kind": "text",
+              "field": "value",
+              "clean": "No service selected",
+              "seeded": "Consultation"
+            },
+            {
+              "path": "testid:summary-slot>#text[0]",
+              "kind": "text",
+              "field": "value",
+              "clean": "No time selected",
+              "seeded": "09:00"
+            }
+          ],
+          "unexpected_differences": [
+            {
+              "clean": "/assets/index-CeDJIfVp.js",
+              "field": "src",
+              "kind": "attribute",
+              "path": "document>html[0]>head[0]>script[0]",
+              "seeded": "/assets/index-BYVQANvt.js"
+            },
+            {
+              "clean": "progress-step is-unavailable",
+              "field": "class",
+              "kind": "attribute",
+              "path": "testid:booking-progress-details",
+              "seeded": "progress-step is-completed"
+            },
+            {
+              "clean": "unavailable",
+              "field": "data-state",
+              "kind": "attribute",
+              "path": "testid:booking-progress-details",
+              "seeded": "completed"
+            },
+            {
+              "clean": null,
+              "field": "presence",
+              "kind": "element",
+              "path": "testid:booking-progress-details>a[0]",
+              "seeded": {
+                "attributes": {
+                  "class": "progress-link",
+                  "href": "/details"
+                },
+                "children": [
+                  {
+                    "attributes": {
+                      "class": "progress-label"
+                    },
+                    "children": [
+                      {
+                        "type": "text",
+                        "value": "Details"
+                      }
+                    ],
+                    "tag": "span",
+                    "type": "element"
+                  }
+                ],
+                "tag": "a",
+                "type": "element"
+              }
+            },
+            {
+              "clean": 0,
+              "field": "position",
+              "kind": "structure",
+              "path": "testid:booking-progress-details>span[0]",
+              "seeded": 1
+            },
+            {
+              "clean": "progress-label",
+              "field": "class",
+              "kind": "attribute",
+              "path": "testid:booking-progress-details>span[0]",
+              "seeded": "progress-state"
+            },
+            {
+              "clean": "Details",
+              "field": "value",
+              "kind": "text",
+              "path": "testid:booking-progress-details>span[0]>#text[0]",
+              "seeded": "Completed"
+            },
+            {
+              "clean": {
+                "attributes": {
+                  "class": "progress-state"
+                },
+                "children": [
+                  {
+                    "type": "text",
+                    "value": "Not available"
+                  }
+                ],
+                "tag": "span",
+                "type": "element"
+              },
+              "field": "presence",
+              "kind": "element",
+              "path": "testid:booking-progress-details>span[1]",
+              "seeded": null
+            },
+            {
+              "clean": "progress-step is-unavailable",
+              "field": "class",
+              "kind": "attribute",
+              "path": "testid:booking-progress-review",
+              "seeded": "progress-step is-available"
+            },
+            {
+              "clean": "unavailable",
+              "field": "data-state",
+              "kind": "attribute",
+              "path": "testid:booking-progress-review",
+              "seeded": "available"
+            },
+            {
+              "clean": null,
+              "field": "presence",
+              "kind": "element",
+              "path": "testid:booking-progress-review>a[0]",
+              "seeded": {
+                "attributes": {
+                  "class": "progress-link",
+                  "href": "/review"
+                },
+                "children": [
+                  {
+                    "attributes": {
+                      "class": "progress-label"
+                    },
+                    "children": [
+                      {
+                        "type": "text",
+                        "value": "Review"
+                      }
+                    ],
+                    "tag": "span",
+                    "type": "element"
+                  }
+                ],
+                "tag": "a",
+                "type": "element"
+              }
+            },
+            {
+              "clean": 0,
+              "field": "position",
+              "kind": "structure",
+              "path": "testid:booking-progress-review>span[0]",
+              "seeded": 1
+            },
+            {
+              "clean": "progress-label",
+              "field": "class",
+              "kind": "attribute",
+              "path": "testid:booking-progress-review>span[0]",
+              "seeded": "progress-state"
+            },
+            {
+              "clean": "Review",
+              "field": "value",
+              "kind": "text",
+              "path": "testid:booking-progress-review>span[0]>#text[0]",
+              "seeded": "Available"
+            },
+            {
+              "clean": {
+                "attributes": {
+                  "class": "progress-state"
+                },
+                "children": [
+                  {
+                    "type": "text",
+                    "value": "Not available"
+                  }
+                ],
+                "tag": "span",
+                "type": "element"
+              },
+              "field": "presence",
+              "kind": "element",
+              "path": "testid:booking-progress-review>span[1]",
+              "seeded": null
+            },
+            {
+              "clean": "progress-step is-unavailable",
+              "field": "class",
+              "kind": "attribute",
+              "path": "testid:booking-progress-schedule",
+              "seeded": "progress-step is-completed"
+            },
+            {
+              "clean": "unavailable",
+              "field": "data-state",
+              "kind": "attribute",
+              "path": "testid:booking-progress-schedule",
+              "seeded": "completed"
+            },
+            {
+              "clean": null,
+              "field": "presence",
+              "kind": "element",
+              "path": "testid:booking-progress-schedule>a[0]",
+              "seeded": {
+                "attributes": {
+                  "class": "progress-link",
+                  "href": "/schedule"
+                },
+                "children": [
+                  {
+                    "attributes": {
+                      "class": "progress-label"
+                    },
+                    "children": [
+                      {
+                        "type": "text",
+                        "value": "Schedule"
+                      }
+                    ],
+                    "tag": "span",
+                    "type": "element"
+                  }
+                ],
+                "tag": "a",
+                "type": "element"
+              }
+            },
+            {
+              "clean": 0,
+              "field": "position",
+              "kind": "structure",
+              "path": "testid:booking-progress-schedule>span[0]",
+              "seeded": 1
+            },
+            {
+              "clean": "progress-label",
+              "field": "class",
+              "kind": "attribute",
+              "path": "testid:booking-progress-schedule>span[0]",
+              "seeded": "progress-state"
+            },
+            {
+              "clean": "Schedule",
+              "field": "value",
+              "kind": "text",
+              "path": "testid:booking-progress-schedule>span[0]>#text[0]",
+              "seeded": "Completed"
+            },
+            {
+              "clean": {
+                "attributes": {
+                  "class": "progress-state"
+                },
+                "children": [
+                  {
+                    "type": "text",
+                    "value": "Not available"
+                  }
+                ],
+                "tag": "span",
+                "type": "element"
+              },
+              "field": "presence",
+              "kind": "element",
+              "path": "testid:booking-progress-schedule>span[1]",
+              "seeded": null
+            },
+            {
+              "clean": "",
+              "field": "disabled",
+              "kind": "attribute",
+              "path": "testid:continue-to-schedule",
+              "seeded": null
+            },
+            {
+              "clean": "service-card",
+              "field": "class",
+              "kind": "attribute",
+              "path": "testid:service-option-svc-consultation",
+              "seeded": "service-card is-selected"
+            },
+            {
+              "clean": null,
+              "field": "checked",
+              "kind": "attribute",
+              "path": "testid:service-radio-svc-consultation",
+              "seeded": ""
+            },
+            {
+              "clean": {
+                "type": "text",
+                "value": "No date selected"
+              },
+              "field": "presence",
+              "kind": "element",
+              "path": "testid:summary-date>#text[0]",
+              "seeded": null
+            },
+            {
+              "clean": null,
+              "field": "presence",
+              "kind": "element",
+              "path": "testid:summary-date>time[0]",
+              "seeded": {
+                "attributes": {
+                  "datetime": "2026-06-16"
+                },
+                "children": [
+                  {
+                    "type": "text",
+                    "value": "June 16, 2026"
+                  }
+                ],
+                "tag": "time",
+                "type": "element"
+              }
+            },
+            {
+              "clean": "Not selected",
+              "field": "value",
+              "kind": "text",
+              "path": "testid:summary-duration>#text[0]",
+              "seeded": "30 minutes"
+            },
+            {
+              "clean": "No service selected",
+              "field": "value",
+              "kind": "text",
+              "path": "testid:summary-service>#text[0]",
+              "seeded": "Consultation"
+            },
+            {
+              "clean": "No time selected",
+              "field": "value",
+              "kind": "text",
+              "path": "testid:summary-slot>#text[0]",
+              "seeded": "09:00"
+            }
+          ],
+          "missing_expected_differences": [],
+          "accounted_targets": []
+        },
+        "ax": {
+          "status": "FAIL",
+          "replacements": [],
+          "unexpected_differences": [
+            "--- clean",
+            "+++ seeded",
+            "@@ -12,9 +12,18 @@",
+            "       - heading \"Booking progress\" [level=2]",
+            "       - list:",
+            "         - listitem: Service Current step",
+            "-        - listitem: Schedule Not available",
+            "-        - listitem: Details Not available",
+            "-        - listitem: Review Not available",
+            "+        - listitem:",
+            "+          - link \"Schedule\":",
+            "+            - /url: /schedule",
+            "+          - text: Completed",
+            "+        - listitem:",
+            "+          - link \"Details\":",
+            "+            - /url: /details",
+            "+          - text: Completed",
+            "+        - listitem:",
+            "+          - link \"Review\":",
+            "+            - /url: /review",
+            "+          - text: Available",
+            "         - listitem: Confirmation Not available",
+            "     - heading \"Choose a service\" [level=2]",
+            "     - paragraph: Select one deterministic fixture service before scheduling.",
+            "@@ -29,7 +38,7 @@",
+            "       - text: Available services",
+            "       - list:",
+            "         - listitem:",
+            "-          - radio \"Consultation 30 minutes Initial planning appointment for the benchmark fixture.\"",
+            "+          - radio \"Consultation 30 minutes Initial planning appointment for the benchmark fixture.\" [checked]",
+            "           - text: Consultation 30 minutes Initial planning appointment for the benchmark fixture.",
+            "         - listitem:",
+            "           - radio \"Repair assessment 45 minutes Assessment appointment with a longer fixed duration.\"",
+            "@@ -37,16 +46,17 @@",
+            "         - listitem:",
+            "           - radio \"Follow-up call 15 minutes Short follow-up appointment for contrast in the service list.\"",
+            "           - text: Follow-up call 15 minutes Short follow-up appointment for contrast in the service list.",
+            "-    - button \"Continue to schedule\" [disabled]",
+            "+    - button \"Continue to schedule\"",
+            "   - complementary \"Current booking summary\":",
+            "... 16 additional lines"
+          ]
+        },
+        "artifact_paths": {
+          "clean": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-batch-c-four-destination-references-4c1559c2-v1\\payload\\references\\booking-bs-sem-115-clean-services\\states\\state_0001",
+          "seeded": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-50-preparation-ce5a0a10-v1\\work\\test_bs_sem_115_review_link_re0\\seeded\\states\\state_0001",
+          "clean_dom": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-batch-c-four-destination-references-4c1559c2-v1\\payload\\references\\booking-bs-sem-115-clean-services\\states\\state_0001\\dom.html",
+          "seeded_dom": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-50-preparation-ce5a0a10-v1\\work\\test_bs_sem_115_review_link_re0\\seeded\\states\\state_0001\\dom.html",
+          "clean_ax": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-batch-c-four-destination-references-4c1559c2-v1\\payload\\references\\booking-bs-sem-115-clean-services\\states\\state_0001\\aria_snapshot.json",
+          "seeded_ax": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-50-preparation-ce5a0a10-v1\\work\\test_bs_sem_115_review_link_re0\\seeded\\states\\state_0001\\aria_snapshot.json"
+        }
+      }
+    }
+  },
+  "overall_status": "FAIL",
+  "unexpected_differences": [],
+  "missing_evidence": [],
+  "status_counts": {
+    "PASS": 5,
+    "FAIL": 2,
+    "INSUFFICIENT_EVIDENCE": 0,
+    "NOT_APPLICABLE": 1
+  },
+  "clean_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-50-preparation-ce5a0a10-v1\\work\\test_bs_sem_115_review_link_re0\\clean",
+  "seeded_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-50-preparation-ce5a0a10-v1\\work\\test_bs_sem_115_review_link_re0\\seeded",
+  "batch_status": "FAIL",
+  "graph_reference": null,
+  "destination_graph_references": {
+    "clean": {
+      "reference_id": "booking-bs-sem-115-clean-schedule",
+      "run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-batch-c-four-destination-references-4c1559c2-v1\\payload\\references\\booking-bs-sem-115-clean-schedule",
+      "destination_state": "schedule-destination",
+      "status": "PASS",
+      "source_identity": {
+        "status": "PASS",
+        "errors": [],
+        "state_id": "state_0000",
+        "route": "/services",
+        "canonical_state": "BS-S001"
+      },
+      "source_invariant": {
+        "status": "PASS",
+        "errors": [],
+        "state_id": "state_0000",
+        "dom_facts": [
+          {
+            "path": "testid:route-services>div[0]>h1[0]>#text[0]",
+            "field": "text",
+            "value": "Select service"
+          }
+        ],
+        "ax_fragments": [
+          {
+            "fragment": "  - heading \"Select service\" [level=1]",
+            "occurrences": 1
+          }
+        ],
+        "artifact_paths": {
+          "dom": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-batch-c-four-destination-references-4c1559c2-v1\\payload\\references\\booking-bs-sem-115-clean-schedule\\states\\state_0000\\dom.html",
+          "ax": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-batch-c-four-destination-references-4c1559c2-v1\\payload\\references\\booking-bs-sem-115-clean-schedule\\states\\state_0000\\aria_snapshot.json"
+        }
+      },
+      "transition": {
+        "status": "PASS",
+        "errors": [],
+        "source": "state_0000",
+        "destination": "state_0001",
+        "route": "/schedule",
+        "canonical_state": "BS-S002",
+        "url": "http://127.0.0.1:50613/schedule",
+        "trigger": {
+          "type": "click",
+          "selector": "[data-testid=\"continue-to-schedule\"]",
+          "data_testid": "continue-to-schedule",
+          "dom_path": "div#root>div>main>div:nth-of-type(2)>section>button",
+          "text": "Continue to schedule",
+          "accessible_name": "Continue to schedule",
+          "button_type": "button",
+          "tag_name": "button"
+        },
+        "graph": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-batch-c-four-destination-references-4c1559c2-v1\\payload\\references\\booking-bs-sem-115-clean-schedule\\graph.json"
+      },
+      "invariant": {
+        "status": "PASS",
+        "errors": [],
+        "state_id": "state_0001",
+        "dom_facts": [
+          {
+            "path": "testid:route-schedule>div[0]>h1[0]>#text[0]",
+            "field": "text",
+            "value": "Schedule appointment"
+          }
+        ],
+        "ax_fragments": [
+          {
+            "fragment": "  - heading \"Schedule appointment\" [level=1]",
+            "occurrences": 1
+          }
+        ],
+        "artifact_paths": {
+          "dom": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-batch-c-four-destination-references-4c1559c2-v1\\payload\\references\\booking-bs-sem-115-clean-schedule\\states\\state_0001\\dom.html",
+          "ax": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-batch-c-four-destination-references-4c1559c2-v1\\payload\\references\\booking-bs-sem-115-clean-schedule\\states\\state_0001\\aria_snapshot.json"
+        }
+      },
+      "provenance": {
+        "status": "PASS",
+        "errors": [],
+        "capture": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-batch-c-four-destination-references-4c1559c2-v1\\payload\\references\\booking-bs-sem-115-clean-schedule\\reference_capture.json",
+        "run_metadata": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-batch-c-four-destination-references-4c1559c2-v1\\payload\\references\\booking-bs-sem-115-clean-schedule\\run_metadata.json",
+        "booking_package": {
+          "package_root": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-batch-c-four-destination-references-4c1559c2-v1",
+          "package_id": "accessgraph-booking-batch-c-four-destination-references-4c1559c2-v1",
+          "manifest_sha256": "88e43e2e7bb1eb7c8b6e02cde69b4f9b014dd5147f20457445c1a3f0fda8bea1",
+          "package_tree_sha256": "d60e9b9fdb8cc5e55140fb5e9eb1ab707d0d1b36c392f19e885a5be2d71111c7"
+        }
+      }
+    },
+    "seeded": {
+      "reference_id": "booking-bs-sem-115-clean-services",
+      "run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-batch-c-four-destination-references-4c1559c2-v1\\payload\\references\\booking-bs-sem-115-clean-services",
+      "destination_state": "services-destination",
+      "status": "PASS",
+      "source_identity": {
+        "status": "PASS",
+        "errors": [],
+        "state_id": "state_0000",
+        "route": "/confirmation",
+        "canonical_state": null
+      },
+      "source_invariant": {
+        "status": "PASS",
+        "errors": [],
+        "state_id": "state_0000",
+        "dom_facts": [
+          {
+            "path": "testid:route-confirmation>div[0]>h1[0]>#text[0]",
+            "field": "text",
+            "value": "Booking confirmed"
+          }
+        ],
+        "ax_fragments": [
+          {
+            "fragment": "  - heading \"Booking confirmed\" [level=1]",
+            "occurrences": 1
+          }
+        ],
+        "artifact_paths": {
+          "dom": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-batch-c-four-destination-references-4c1559c2-v1\\payload\\references\\booking-bs-sem-115-clean-services\\states\\state_0000\\dom.html",
+          "ax": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-batch-c-four-destination-references-4c1559c2-v1\\payload\\references\\booking-bs-sem-115-clean-services\\states\\state_0000\\aria_snapshot.json"
+        }
+      },
+      "transition": {
+        "status": "PASS",
+        "errors": [],
+        "source": "state_0000",
+        "destination": "state_0001",
+        "route": "/services",
+        "canonical_state": "BS-S001",
+        "url": "http://127.0.0.1:50613/services",
+        "trigger": {
+          "type": "click",
+          "selector": "[data-testid=\"book-another-appointment\"]",
+          "data_testid": "book-another-appointment",
+          "dom_path": "div#root>div>main>div:nth-of-type(2)>section>button",
+          "text": "Book another appointment",
+          "accessible_name": "Book another appointment",
+          "button_type": "button",
+          "tag_name": "button"
+        },
+        "graph": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-batch-c-four-destination-references-4c1559c2-v1\\payload\\references\\booking-bs-sem-115-clean-services\\graph.json"
+      },
+      "invariant": {
+        "status": "PASS",
+        "errors": [],
+        "state_id": "state_0001",
+        "dom_facts": [
+          {
+            "path": "testid:route-services>div[0]>h1[0]>#text[0]",
+            "field": "text",
+            "value": "Select service"
+          }
+        ],
+        "ax_fragments": [
+          {
+            "fragment": "  - heading \"Select service\" [level=1]",
+            "occurrences": 1
+          }
+        ],
+        "artifact_paths": {
+          "dom": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-batch-c-four-destination-references-4c1559c2-v1\\payload\\references\\booking-bs-sem-115-clean-services\\states\\state_0001\\dom.html",
+          "ax": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-batch-c-four-destination-references-4c1559c2-v1\\payload\\references\\booking-bs-sem-115-clean-services\\states\\state_0001\\aria_snapshot.json"
+        }
+      },
+      "provenance": {
+        "status": "PASS",
+        "errors": [],
+        "capture": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-batch-c-four-destination-references-4c1559c2-v1\\payload\\references\\booking-bs-sem-115-clean-services\\reference_capture.json",
+        "run_metadata": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-batch-c-four-destination-references-4c1559c2-v1\\payload\\references\\booking-bs-sem-115-clean-services\\run_metadata.json",
+        "booking_package": {
+          "package_root": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-batch-c-four-destination-references-4c1559c2-v1",
+          "package_id": "accessgraph-booking-batch-c-four-destination-references-4c1559c2-v1",
+          "manifest_sha256": "88e43e2e7bb1eb7c8b6e02cde69b4f9b014dd5147f20457445c1a3f0fda8bea1",
+          "package_tree_sha256": "d60e9b9fdb8cc5e55140fb5e9eb1ab707d0d1b36c392f19e885a5be2d71111c7"
+        }
+      }
+    }
+  }
+}

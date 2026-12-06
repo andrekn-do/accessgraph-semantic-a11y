@@ -1,0 +1,750 @@
+{
+  "case_id": "bs-sem-124",
+  "application": "booking-scheduler",
+  "profile": "booking-bs-sem-124",
+  "mutation_targets": [
+    "confirm-booking"
+  ],
+  "approved_effects": [
+    {
+      "seed_id": "bs-sem-124",
+      "subject_id": "booking.review.confirmButton",
+      "property": "activationTargetRoute",
+      "value": "/details"
+    }
+  ],
+  "provenance": {
+    "status": "PASS",
+    "errors": [],
+    "profile": "booking-bs-sem-124",
+    "seeds": [
+      "bs-sem-124"
+    ],
+    "effects": [
+      {
+        "property": "activationTargetRoute",
+        "seed_id": "bs-sem-124",
+        "subject_id": "booking.review.confirmButton",
+        "value": "/details"
+      }
+    ],
+    "targets": [
+      "confirm-booking"
+    ],
+    "target_coverage_required": false
+  },
+  "capture_identity": {
+    "status": "NOT_APPLICABLE",
+    "reason": "application does not publish Task Manager acquisition metadata"
+  },
+  "target_coverage": {
+    "status": "PASS",
+    "reason": "singular-target compatibility; plural target accounting is not required",
+    "accounted_targets": [],
+    "missing_targets": []
+  },
+  "states_compared": [
+    {
+      "label": "review-confirm-booking",
+      "clean_state": "state_0000",
+      "seeded_state": "state_0000",
+      "route": "/review",
+      "canonical_state": "BS-S004",
+      "dom": {
+        "status": "PASS",
+        "actual_differences": [],
+        "unexpected_differences": [],
+        "missing_expected_differences": [],
+        "accounted_targets": []
+      },
+      "ax": {
+        "status": "PASS",
+        "replacements": [],
+        "snapshots_equal": true
+      },
+      "artifact_paths": {
+        "clean": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-50-preparation-ce5a0a10-v1\\work\\test_bs_sem_124_confirm_button0\\clean\\states\\state_0000",
+        "seeded": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-50-preparation-ce5a0a10-v1\\work\\test_bs_sem_124_confirm_button0\\seeded\\states\\state_0000",
+        "clean_dom": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-50-preparation-ce5a0a10-v1\\work\\test_bs_sem_124_confirm_button0\\clean\\states\\state_0000\\dom.html",
+        "seeded_dom": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-50-preparation-ce5a0a10-v1\\work\\test_bs_sem_124_confirm_button0\\seeded\\states\\state_0000\\dom.html",
+        "clean_ax": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-50-preparation-ce5a0a10-v1\\work\\test_bs_sem_124_confirm_button0\\clean\\states\\state_0000\\aria_snapshot.json",
+        "seeded_ax": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-50-preparation-ce5a0a10-v1\\work\\test_bs_sem_124_confirm_button0\\seeded\\states\\state_0000\\aria_snapshot.json"
+      }
+    }
+  ],
+  "dom_isolation_result": {
+    "status": "PASS",
+    "states": [
+      {
+        "label": "review-confirm-booking",
+        "status": "PASS",
+        "actual_differences": [],
+        "unexpected_differences": [],
+        "missing_expected_differences": [],
+        "accounted_targets": []
+      }
+    ]
+  },
+  "ax_isolation_result": {
+    "status": "PASS",
+    "states": [
+      {
+        "label": "review-confirm-booking",
+        "status": "PASS",
+        "replacements": [],
+        "snapshots_equal": true
+      }
+    ]
+  },
+  "transition": {
+    "status": "PASS",
+    "clean": {
+      "status": "PASS",
+      "errors": [],
+      "source": "state_0000",
+      "destination": "state_0001",
+      "route": "/confirmation",
+      "canonical_state": "",
+      "url": "http://127.0.0.1:63650/confirmation",
+      "trigger": {
+        "type": "click",
+        "selector": "[data-testid=\"confirm-booking\"]",
+        "data_testid": "confirm-booking",
+        "dom_path": "div#root>div>main>div:nth-of-type(2)>section>button",
+        "text": "Confirm booking",
+        "accessible_name": "Confirm booking",
+        "button_type": "button",
+        "tag_name": "button"
+      },
+      "graph": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-50-preparation-ce5a0a10-v1\\work\\test_bs_sem_124_confirm_button0\\clean\\graph.json"
+    },
+    "seeded": {
+      "status": "PASS",
+      "errors": [],
+      "source": "state_0000",
+      "destination": "state_0001",
+      "route": "/details",
+      "canonical_state": "BS-S003",
+      "url": "http://127.0.0.1:63650/details",
+      "trigger": {
+        "type": "click",
+        "selector": "[data-testid=\"confirm-booking\"]",
+        "data_testid": "confirm-booking",
+        "dom_path": "div#root>div>main>div:nth-of-type(2)>section>button",
+        "text": "Confirm booking",
+        "accessible_name": "Confirm booking",
+        "button_type": "button",
+        "tag_name": "button"
+      },
+      "graph": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-50-preparation-ce5a0a10-v1\\work\\test_bs_sem_124_confirm_button0\\seeded\\graph.json"
+    }
+  },
+  "destination_isolation": {
+    "status": "FAIL",
+    "equality_status": "FAIL",
+    "reason": "destinations differ; outcomes use approved invariants and complete DOM/AX isolation uses independent clean references",
+    "clean": {
+      "status": "PASS",
+      "errors": [],
+      "state_id": "state_0001",
+      "dom_facts": [
+        {
+          "path": "testid:route-confirmation>div[0]>h1[0]>#text[0]",
+          "field": "text",
+          "value": "Booking confirmed"
+        }
+      ],
+      "ax_fragments": [
+        {
+          "fragment": "  - heading \"Booking confirmed\" [level=1]",
+          "occurrences": 1
+        }
+      ],
+      "artifact_paths": {
+        "dom": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-50-preparation-ce5a0a10-v1\\work\\test_bs_sem_124_confirm_button0\\clean\\states\\state_0001\\dom.html",
+        "ax": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-50-preparation-ce5a0a10-v1\\work\\test_bs_sem_124_confirm_button0\\clean\\states\\state_0001\\aria_snapshot.json"
+      }
+    },
+    "seeded": {
+      "status": "PASS",
+      "errors": [],
+      "state_id": "state_0001",
+      "dom_facts": [
+        {
+          "path": "testid:route-details>div[0]>h1[0]>#text[0]",
+          "field": "text",
+          "value": "Booking details"
+        }
+      ],
+      "ax_fragments": [
+        {
+          "fragment": "  - heading \"Booking details\" [level=1]",
+          "occurrences": 1
+        }
+      ],
+      "artifact_paths": {
+        "dom": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-50-preparation-ce5a0a10-v1\\work\\test_bs_sem_124_confirm_button0\\seeded\\states\\state_0001\\dom.html",
+        "ax": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-50-preparation-ce5a0a10-v1\\work\\test_bs_sem_124_confirm_button0\\seeded\\states\\state_0001\\aria_snapshot.json"
+      }
+    },
+    "reference_comparison": {
+      "status": "FAIL",
+      "clean": {
+        "status": "FAIL",
+        "errors": [],
+        "reference_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-batch-c-four-destination-references-4c1559c2-v1\\payload\\references\\booking-bs-sem-124-clean-confirmation",
+        "reference_state": "confirmation-destination",
+        "observed_state": "state_0001",
+        "dom": {
+          "status": "FAIL",
+          "actual_differences": [
+            {
+              "path": "document>html[0]>head[0]>script[0]",
+              "kind": "attribute",
+              "field": "src",
+              "clean": "/assets/index-CeDJIfVp.js",
+              "seeded": "/assets/index-BYVQANvt.js"
+            }
+          ],
+          "unexpected_differences": [
+            {
+              "clean": "/assets/index-CeDJIfVp.js",
+              "field": "src",
+              "kind": "attribute",
+              "path": "document>html[0]>head[0]>script[0]",
+              "seeded": "/assets/index-BYVQANvt.js"
+            }
+          ],
+          "missing_expected_differences": [],
+          "accounted_targets": []
+        },
+        "ax": {
+          "status": "PASS",
+          "replacements": [],
+          "snapshots_equal": true
+        },
+        "artifact_paths": {
+          "clean": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-batch-c-four-destination-references-4c1559c2-v1\\payload\\references\\booking-bs-sem-124-clean-confirmation\\states\\state_0001",
+          "seeded": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-50-preparation-ce5a0a10-v1\\work\\test_bs_sem_124_confirm_button0\\clean\\states\\state_0001",
+          "clean_dom": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-batch-c-four-destination-references-4c1559c2-v1\\payload\\references\\booking-bs-sem-124-clean-confirmation\\states\\state_0001\\dom.html",
+          "seeded_dom": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-50-preparation-ce5a0a10-v1\\work\\test_bs_sem_124_confirm_button0\\clean\\states\\state_0001\\dom.html",
+          "clean_ax": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-batch-c-four-destination-references-4c1559c2-v1\\payload\\references\\booking-bs-sem-124-clean-confirmation\\states\\state_0001\\aria_snapshot.json",
+          "seeded_ax": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-50-preparation-ce5a0a10-v1\\work\\test_bs_sem_124_confirm_button0\\clean\\states\\state_0001\\aria_snapshot.json"
+        }
+      },
+      "seeded": {
+        "status": "FAIL",
+        "errors": [],
+        "reference_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-batch-c-four-destination-references-4c1559c2-v1\\payload\\references\\booking-bs-sem-124-clean-details",
+        "reference_state": "details-destination",
+        "observed_state": "state_0001",
+        "dom": {
+          "status": "FAIL",
+          "actual_differences": [
+            {
+              "path": "document>html[0]>head[0]>script[0]",
+              "kind": "attribute",
+              "field": "src",
+              "clean": "/assets/index-CeDJIfVp.js",
+              "seeded": "/assets/index-BYVQANvt.js"
+            },
+            {
+              "path": "testid:booking-progress-review",
+              "kind": "attribute",
+              "field": "class",
+              "clean": "progress-step is-unavailable",
+              "seeded": "progress-step is-available"
+            },
+            {
+              "path": "testid:booking-progress-review",
+              "kind": "attribute",
+              "field": "data-state",
+              "clean": "unavailable",
+              "seeded": "available"
+            },
+            {
+              "path": "testid:booking-progress-review>a[0]",
+              "kind": "element",
+              "field": "presence",
+              "clean": null,
+              "seeded": {
+                "type": "element",
+                "tag": "a",
+                "attributes": {
+                  "class": "progress-link",
+                  "href": "/review"
+                },
+                "children": [
+                  {
+                    "type": "element",
+                    "tag": "span",
+                    "attributes": {
+                      "class": "progress-label"
+                    },
+                    "children": [
+                      {
+                        "type": "text",
+                        "value": "Review"
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "path": "testid:booking-progress-review>span[0]",
+              "kind": "structure",
+              "field": "position",
+              "clean": 0,
+              "seeded": 1
+            },
+            {
+              "path": "testid:booking-progress-review>span[0]",
+              "kind": "attribute",
+              "field": "class",
+              "clean": "progress-label",
+              "seeded": "progress-state"
+            },
+            {
+              "path": "testid:booking-progress-review>span[0]>#text[0]",
+              "kind": "text",
+              "field": "value",
+              "clean": "Review",
+              "seeded": "Available"
+            },
+            {
+              "path": "testid:booking-progress-review>span[1]",
+              "kind": "element",
+              "field": "presence",
+              "clean": {
+                "type": "element",
+                "tag": "span",
+                "attributes": {
+                  "class": "progress-state"
+                },
+                "children": [
+                  {
+                    "type": "text",
+                    "value": "Not available"
+                  }
+                ]
+              },
+              "seeded": null
+            },
+            {
+              "path": "testid:details-email",
+              "kind": "attribute",
+              "field": "value",
+              "clean": "",
+              "seeded": "jordan.lee@example.test"
+            },
+            {
+              "path": "testid:details-full-name",
+              "kind": "attribute",
+              "field": "value",
+              "clean": "",
+              "seeded": "Jordan Lee"
+            },
+            {
+              "path": "testid:details-phone",
+              "kind": "attribute",
+              "field": "value",
+              "clean": "",
+              "seeded": "555-0134"
+            },
+            {
+              "path": "testid:status-region",
+              "kind": "attribute",
+              "field": "class",
+              "clean": "status-region",
+              "seeded": "status-region is-empty"
+            },
+            {
+              "path": "testid:status-region>#text[0]",
+              "kind": "element",
+              "field": "presence",
+              "clean": {
+                "type": "text",
+                "value": "Enter booking details for the selected appointment."
+              },
+              "seeded": null
+            }
+          ],
+          "unexpected_differences": [
+            {
+              "clean": "/assets/index-CeDJIfVp.js",
+              "field": "src",
+              "kind": "attribute",
+              "path": "document>html[0]>head[0]>script[0]",
+              "seeded": "/assets/index-BYVQANvt.js"
+            },
+            {
+              "clean": "progress-step is-unavailable",
+              "field": "class",
+              "kind": "attribute",
+              "path": "testid:booking-progress-review",
+              "seeded": "progress-step is-available"
+            },
+            {
+              "clean": "unavailable",
+              "field": "data-state",
+              "kind": "attribute",
+              "path": "testid:booking-progress-review",
+              "seeded": "available"
+            },
+            {
+              "clean": null,
+              "field": "presence",
+              "kind": "element",
+              "path": "testid:booking-progress-review>a[0]",
+              "seeded": {
+                "attributes": {
+                  "class": "progress-link",
+                  "href": "/review"
+                },
+                "children": [
+                  {
+                    "attributes": {
+                      "class": "progress-label"
+                    },
+                    "children": [
+                      {
+                        "type": "text",
+                        "value": "Review"
+                      }
+                    ],
+                    "tag": "span",
+                    "type": "element"
+                  }
+                ],
+                "tag": "a",
+                "type": "element"
+              }
+            },
+            {
+              "clean": 0,
+              "field": "position",
+              "kind": "structure",
+              "path": "testid:booking-progress-review>span[0]",
+              "seeded": 1
+            },
+            {
+              "clean": "progress-label",
+              "field": "class",
+              "kind": "attribute",
+              "path": "testid:booking-progress-review>span[0]",
+              "seeded": "progress-state"
+            },
+            {
+              "clean": "Review",
+              "field": "value",
+              "kind": "text",
+              "path": "testid:booking-progress-review>span[0]>#text[0]",
+              "seeded": "Available"
+            },
+            {
+              "clean": {
+                "attributes": {
+                  "class": "progress-state"
+                },
+                "children": [
+                  {
+                    "type": "text",
+                    "value": "Not available"
+                  }
+                ],
+                "tag": "span",
+                "type": "element"
+              },
+              "field": "presence",
+              "kind": "element",
+              "path": "testid:booking-progress-review>span[1]",
+              "seeded": null
+            },
+            {
+              "clean": "",
+              "field": "value",
+              "kind": "attribute",
+              "path": "testid:details-email",
+              "seeded": "jordan.lee@example.test"
+            },
+            {
+              "clean": "",
+              "field": "value",
+              "kind": "attribute",
+              "path": "testid:details-full-name",
+              "seeded": "Jordan Lee"
+            },
+            {
+              "clean": "",
+              "field": "value",
+              "kind": "attribute",
+              "path": "testid:details-phone",
+              "seeded": "555-0134"
+            },
+            {
+              "clean": "status-region",
+              "field": "class",
+              "kind": "attribute",
+              "path": "testid:status-region",
+              "seeded": "status-region is-empty"
+            },
+            {
+              "clean": {
+                "type": "text",
+                "value": "Enter booking details for the selected appointment."
+              },
+              "field": "presence",
+              "kind": "element",
+              "path": "testid:status-region>#text[0]",
+              "seeded": null
+            }
+          ],
+          "missing_expected_differences": [],
+          "accounted_targets": []
+        },
+        "ax": {
+          "status": "FAIL",
+          "replacements": [],
+          "unexpected_differences": [
+            "--- clean",
+            "+++ seeded",
+            "@@ -20,18 +20,21 @@",
+            "             - /url: /schedule",
+            "           - text: Completed",
+            "         - listitem: Details Current step",
+            "-        - listitem: Review Not available",
+            "+        - listitem:",
+            "+          - link \"Review\":",
+            "+            - /url: /review",
+            "+          - text: Available",
+            "         - listitem: Confirmation Not available",
+            "     - link \"Back to schedule\":",
+            "       - /url: /schedule",
+            "     - heading \"Customer details\" [level=2]",
+            "     - paragraph: Enter local fixture customer details for this benchmark booking.",
+            "     - text: Full name Required",
+            "-    - textbox \"Full name Required\"",
+            "+    - textbox \"Full name Required\": Jordan Lee",
+            "     - text: Email Required",
+            "-    - textbox \"Email Required\"",
+            "+    - textbox \"Email Required\": jordan.lee@example.test",
+            "     - text: Phone Required",
+            "-    - textbox \"Phone Required\"",
+            "+    - textbox \"Phone Required\": 555-0134",
+            "     - text: Notes Optional",
+            "     - textbox \"Notes Optional\"",
+            "     - text: Accessibility needs Optional",
+            "@@ -51,4 +54,4 @@",
+            "         - time: June 16, 2026",
+            "       - term: Time",
+            "       - definition: 09:00",
+            "-- status: Enter booking details for the selected appointment.",
+            "+- status"
+          ]
+        },
+        "artifact_paths": {
+          "clean": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-batch-c-four-destination-references-4c1559c2-v1\\payload\\references\\booking-bs-sem-124-clean-details\\states\\state_0001",
+          "seeded": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-50-preparation-ce5a0a10-v1\\work\\test_bs_sem_124_confirm_button0\\seeded\\states\\state_0001",
+          "clean_dom": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-batch-c-four-destination-references-4c1559c2-v1\\payload\\references\\booking-bs-sem-124-clean-details\\states\\state_0001\\dom.html",
+          "seeded_dom": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-50-preparation-ce5a0a10-v1\\work\\test_bs_sem_124_confirm_button0\\seeded\\states\\state_0001\\dom.html",
+          "clean_ax": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-batch-c-four-destination-references-4c1559c2-v1\\payload\\references\\booking-bs-sem-124-clean-details\\states\\state_0001\\aria_snapshot.json",
+          "seeded_ax": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-50-preparation-ce5a0a10-v1\\work\\test_bs_sem_124_confirm_button0\\seeded\\states\\state_0001\\aria_snapshot.json"
+        }
+      }
+    }
+  },
+  "overall_status": "FAIL",
+  "unexpected_differences": [],
+  "missing_evidence": [],
+  "status_counts": {
+    "PASS": 5,
+    "FAIL": 2,
+    "INSUFFICIENT_EVIDENCE": 0,
+    "NOT_APPLICABLE": 1
+  },
+  "clean_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-50-preparation-ce5a0a10-v1\\work\\test_bs_sem_124_confirm_button0\\clean",
+  "seeded_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-50-preparation-ce5a0a10-v1\\work\\test_bs_sem_124_confirm_button0\\seeded",
+  "batch_status": "FAIL",
+  "graph_reference": null,
+  "destination_graph_references": {
+    "clean": {
+      "reference_id": "booking-bs-sem-124-clean-confirmation",
+      "run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-batch-c-four-destination-references-4c1559c2-v1\\payload\\references\\booking-bs-sem-124-clean-confirmation",
+      "destination_state": "confirmation-destination",
+      "status": "PASS",
+      "source_identity": {
+        "status": "PASS",
+        "errors": [],
+        "state_id": "state_0000",
+        "route": "/review",
+        "canonical_state": "BS-S004"
+      },
+      "source_invariant": {
+        "status": "PASS",
+        "errors": [],
+        "state_id": "state_0000",
+        "dom_facts": [
+          {
+            "path": "testid:route-review>div[0]>h1[0]>#text[0]",
+            "field": "text",
+            "value": "Review appointment"
+          }
+        ],
+        "ax_fragments": [
+          {
+            "fragment": "  - heading \"Review appointment\" [level=1]",
+            "occurrences": 1
+          }
+        ],
+        "artifact_paths": {
+          "dom": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-batch-c-four-destination-references-4c1559c2-v1\\payload\\references\\booking-bs-sem-124-clean-confirmation\\states\\state_0000\\dom.html",
+          "ax": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-batch-c-four-destination-references-4c1559c2-v1\\payload\\references\\booking-bs-sem-124-clean-confirmation\\states\\state_0000\\aria_snapshot.json"
+        }
+      },
+      "transition": {
+        "status": "PASS",
+        "errors": [],
+        "source": "state_0000",
+        "destination": "state_0001",
+        "route": "/confirmation",
+        "canonical_state": "",
+        "url": "http://127.0.0.1:50613/confirmation",
+        "trigger": {
+          "type": "click",
+          "selector": "[data-testid=\"confirm-booking\"]",
+          "data_testid": "confirm-booking",
+          "dom_path": "div#root>div>main>div:nth-of-type(2)>section>button",
+          "text": "Confirm booking",
+          "accessible_name": "Confirm booking",
+          "button_type": "button",
+          "tag_name": "button"
+        },
+        "graph": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-batch-c-four-destination-references-4c1559c2-v1\\payload\\references\\booking-bs-sem-124-clean-confirmation\\graph.json"
+      },
+      "invariant": {
+        "status": "PASS",
+        "errors": [],
+        "state_id": "state_0001",
+        "dom_facts": [
+          {
+            "path": "testid:route-confirmation>div[0]>h1[0]>#text[0]",
+            "field": "text",
+            "value": "Booking confirmed"
+          }
+        ],
+        "ax_fragments": [
+          {
+            "fragment": "  - heading \"Booking confirmed\" [level=1]",
+            "occurrences": 1
+          }
+        ],
+        "artifact_paths": {
+          "dom": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-batch-c-four-destination-references-4c1559c2-v1\\payload\\references\\booking-bs-sem-124-clean-confirmation\\states\\state_0001\\dom.html",
+          "ax": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-batch-c-four-destination-references-4c1559c2-v1\\payload\\references\\booking-bs-sem-124-clean-confirmation\\states\\state_0001\\aria_snapshot.json"
+        }
+      },
+      "provenance": {
+        "status": "PASS",
+        "errors": [],
+        "capture": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-batch-c-four-destination-references-4c1559c2-v1\\payload\\references\\booking-bs-sem-124-clean-confirmation\\reference_capture.json",
+        "run_metadata": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-batch-c-four-destination-references-4c1559c2-v1\\payload\\references\\booking-bs-sem-124-clean-confirmation\\run_metadata.json",
+        "booking_package": {
+          "package_root": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-batch-c-four-destination-references-4c1559c2-v1",
+          "package_id": "accessgraph-booking-batch-c-four-destination-references-4c1559c2-v1",
+          "manifest_sha256": "88e43e2e7bb1eb7c8b6e02cde69b4f9b014dd5147f20457445c1a3f0fda8bea1",
+          "package_tree_sha256": "d60e9b9fdb8cc5e55140fb5e9eb1ab707d0d1b36c392f19e885a5be2d71111c7"
+        }
+      }
+    },
+    "seeded": {
+      "reference_id": "booking-bs-sem-124-clean-details",
+      "run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-batch-c-four-destination-references-4c1559c2-v1\\payload\\references\\booking-bs-sem-124-clean-details",
+      "destination_state": "details-destination",
+      "status": "PASS",
+      "source_identity": {
+        "status": "PASS",
+        "errors": [],
+        "state_id": "state_0000",
+        "route": "/schedule",
+        "canonical_state": "BS-S002"
+      },
+      "source_invariant": {
+        "status": "PASS",
+        "errors": [],
+        "state_id": "state_0000",
+        "dom_facts": [
+          {
+            "path": "testid:route-schedule>div[0]>h1[0]>#text[0]",
+            "field": "text",
+            "value": "Schedule appointment"
+          }
+        ],
+        "ax_fragments": [
+          {
+            "fragment": "  - heading \"Schedule appointment\" [level=1]",
+            "occurrences": 1
+          }
+        ],
+        "artifact_paths": {
+          "dom": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-batch-c-four-destination-references-4c1559c2-v1\\payload\\references\\booking-bs-sem-124-clean-details\\states\\state_0000\\dom.html",
+          "ax": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-batch-c-four-destination-references-4c1559c2-v1\\payload\\references\\booking-bs-sem-124-clean-details\\states\\state_0000\\aria_snapshot.json"
+        }
+      },
+      "transition": {
+        "status": "PASS",
+        "errors": [],
+        "source": "state_0000",
+        "destination": "state_0001",
+        "route": "/details",
+        "canonical_state": "BS-S003",
+        "url": "http://127.0.0.1:50613/details",
+        "trigger": {
+          "type": "click",
+          "selector": "[data-testid=\"continue-to-details\"]",
+          "data_testid": "continue-to-details",
+          "dom_path": "div#root>div>main>div:nth-of-type(2)>section>button",
+          "text": "Continue to details",
+          "accessible_name": "Continue to details",
+          "button_type": "button",
+          "tag_name": "button"
+        },
+        "graph": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-batch-c-four-destination-references-4c1559c2-v1\\payload\\references\\booking-bs-sem-124-clean-details\\graph.json"
+      },
+      "invariant": {
+        "status": "PASS",
+        "errors": [],
+        "state_id": "state_0001",
+        "dom_facts": [
+          {
+            "path": "testid:route-details>div[0]>h1[0]>#text[0]",
+            "field": "text",
+            "value": "Booking details"
+          }
+        ],
+        "ax_fragments": [
+          {
+            "fragment": "  - heading \"Booking details\" [level=1]",
+            "occurrences": 1
+          }
+        ],
+        "artifact_paths": {
+          "dom": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-batch-c-four-destination-references-4c1559c2-v1\\payload\\references\\booking-bs-sem-124-clean-details\\states\\state_0001\\dom.html",
+          "ax": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-batch-c-four-destination-references-4c1559c2-v1\\payload\\references\\booking-bs-sem-124-clean-details\\states\\state_0001\\aria_snapshot.json"
+        }
+      },
+      "provenance": {
+        "status": "PASS",
+        "errors": [],
+        "capture": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-batch-c-four-destination-references-4c1559c2-v1\\payload\\references\\booking-bs-sem-124-clean-details\\reference_capture.json",
+        "run_metadata": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-batch-c-four-destination-references-4c1559c2-v1\\payload\\references\\booking-bs-sem-124-clean-details\\run_metadata.json",
+        "booking_package": {
+          "package_root": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-batch-c-four-destination-references-4c1559c2-v1",
+          "package_id": "accessgraph-booking-batch-c-four-destination-references-4c1559c2-v1",
+          "manifest_sha256": "88e43e2e7bb1eb7c8b6e02cde69b4f9b014dd5147f20457445c1a3f0fda8bea1",
+          "package_tree_sha256": "d60e9b9fdb8cc5e55140fb5e9eb1ab707d0d1b36c392f19e885a5be2d71111c7"
+        }
+      }
+    }
+  }
+}

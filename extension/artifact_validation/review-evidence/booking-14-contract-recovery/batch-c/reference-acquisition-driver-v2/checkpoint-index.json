@@ -1,0 +1,220 @@
+{
+  "schema_version": "booking-batch-c-historical-acquisition-driver-checkpoint-v3",
+  "status": "SECURITY_CORRECTED_PENDING_INDEPENDENT_REVIEW",
+  "repository": {
+    "branch": "feature/booking-14-contract-recovery",
+    "head": "cf57bc1efa060afed70f094dcea5d5c843910b46",
+    "committed_tree": "7fa5581d795c50a38d70355405f0973ebcf21173",
+    "local_main": "e28d8039fe0302024ce367198ff7bf9a94296273"
+  },
+  "implementation": {
+    "driver": "extension/tools/booking_reference_acquisition.py",
+    "packaged_driver": "payload/acquisition_driver.py",
+    "tooling_provenance": "provenance/tooling-provenance.json",
+    "required_cli_parameters": [
+      "--source-repo-root",
+      "--output-package-root"
+    ],
+    "preflight_only_supported": true,
+    "preflight_only_writes": false,
+    "actual_acquisition_platform": "windows-protected-workspace-acl-and-stable-root-handles",
+    "non_windows_actual_acquisition": "FAIL_CLOSED",
+    "source_hash_overrides_supported": false,
+    "browser_acquisition_performed": false,
+    "external_package_created": false,
+    "production_loader_modified": false
+  },
+  "historical_source": {
+    "commit": "ce5a0a10a221a57d6103241a1137f28445239f32",
+    "booking_subtree": "517a65aadffcd65ae9a2f4e2197d657a3368db5c",
+    "application_path": "benchmarks/local-spas/booking-scheduler",
+    "caller_may_override_identity": false
+  },
+  "future_package": {
+    "suggested_path": "D:/Thesis/checkpoint-reviews/accessgraph-booking-batch-c-matching-context-historical-v2",
+    "created": false,
+    "capture_status_after_success": "ACQUIRED_PENDING_TECHNICAL_CHECK",
+    "workflow_selectors": [
+      "booking-bs-sem-115-clean-schedule",
+      "booking-bs-sem-115-clean-services",
+      "booking-bs-sem-124-clean-confirmation",
+      "booking-bs-sem-124-clean-details"
+    ],
+    "reference_ids": [
+      "booking-bs-sem-115-clean-schedule-historical-v2",
+      "booking-bs-sem-115-clean-services-historical-v2",
+      "booking-bs-sem-124-clean-confirmation-historical-v2",
+      "booking-bs-sem-124-clean-details-historical-v2"
+    ],
+    "output_paths": [
+      "payload/references/booking-bs-sem-115-clean-schedule-historical-v2",
+      "payload/references/booking-bs-sem-115-clean-services-historical-v2",
+      "payload/references/booking-bs-sem-124-clean-confirmation-historical-v2",
+      "payload/references/booking-bs-sem-124-clean-details-historical-v2"
+    ],
+    "v1_ids_reused": false,
+    "source_runner_state": "review",
+    "source_route": "/review",
+    "source_canonical_state": "BS-S004"
+  },
+  "provenance": {
+    "repository_tool_file_count": 25,
+    "repository_module_origin_count": 24,
+    "repository_file_bindings": [
+      "path",
+      "mode",
+      "git_blob",
+      "sha256",
+      "committed_sha256",
+      "working_tree_matches_committed"
+    ],
+    "runtime_bindings": [
+      "python-executable-and-distributions",
+      "exact-node-executable",
+      "package-manifest-and-lockfile",
+      "complete-installed-vite-package",
+      "lockfile-resolved-vite-runtime-dependency-closure",
+      "playwright-driver",
+      "explicit-chromium-executable-and-installation"
+    ],
+    "vite_installed_bytes_bound": true,
+    "vite_unrelated_development_packages_hashed": false,
+    "verified_node_path_used_for_build_and_preview": true,
+    "verified_vite_cli_path_used_for_build_and_preview": true,
+    "verified_chromium_path_passed_to_playwright": true,
+    "python_lockfile_available": false,
+    "python_installed_distribution_inventories_bound": true,
+    "python_environment_limitation": "no repository lockfile; reviewed installed distribution bytes are bound",
+    "npm_invoked": false,
+    "complete_claim_requires_all_bindings": true
+  },
+  "output_safety": {
+    "preflight_parent_identity_recorded": true,
+    "dedicated_workspace_required": true,
+    "workspace_acl_verified": true,
+      "workspace_dacl_protected_from_parent_inheritance": true,
+    "trusted_acl_principals": [
+      "current-user",
+      "SYSTEM",
+      "Administrators"
+    ],
+    "untrusted_write_modify_delete_write_dac_write_owner_rejected": true,
+    "trusted_full_control_inheritance_required": true,
+    "package_acl_inheritance_verified_before_browser_launch": true,
+    "tool_changes_arbitrary_existing_acls": false,
+    "actual_source_and_output_revalidation": true,
+    "windows_reparse_points_rejected": true,
+    "parent_handle_blocks_delete_and_replacement": true,
+    "exclusive_package_creation": true,
+    "package_handle_blocks_delete_and_replacement": true,
+    "post_creation_identity_check": true,
+    "recursive_package_cleanup_used": false
+  },
+  "threat_model": {
+    "protects_against": [
+      "accidental-writes-outside-requested-package",
+      "existing-symlinks-and-windows-junctions",
+      "other-user-interference",
+      "output-directory-collisions",
+      "original-v1-package-replacement",
+      "unexpected-tooling-or-executable-substitution"
+    ],
+    "explicitly_excludes": [
+      "malicious-process-under-same-trusted-windows-account",
+      "administrator-level-interference",
+      "compromised-host"
+    ],
+    "universal_filesystem_race_protection_claimed": false,
+    "custom-handle-relative-filesystem_used": false
+  },
+  "original_external_package": {
+    "path": "D:/Thesis/checkpoint-reviews/accessgraph-booking-batch-c-four-destination-references-4c1559c2-v1",
+    "manifest_sha256": "88e43e2e7bb1eb7c8b6e02cde69b4f9b014dd5147f20457445c1a3f0fda8bea1",
+    "package_tree_sha256": "d60e9b9fdb8cc5e55140fb5e9eb1ab707d0d1b36c392f19e885a5be2d71111c7",
+    "driver_sha256": "4e29b09cea0c7c218bff18510fa649281a6bdfeafa762d70ffcdb5cb89deb140",
+    "recipes_sha256": "8fcf00a63d35a41f03916d1cbaa1ec18f41b12538c34741179ce2f831d887b42",
+    "declared_file_count": 62,
+    "physical_file_count": 64,
+    "full_manifest_inventory_reverified": true,
+    "modified": false
+  },
+  "starting_proposal": {
+    "file_count": 15,
+    "proposed_tree": "c0e6e284a3c84dcc4ff177774a92ce33747e9e40",
+    "canonical_binary_patch_sha256": "bd96532cf1ef8f79d753cff4ef44550bcd69f5f51e3c83fc273af4be4c2cb13e",
+    "canonical_ordinal_inventory_sha256": "3a0033a0c6ccfbf62f5689652e2c6902c3235e8ebf8ce31d006c07c110a957aa",
+    "preserved_byte_identically": true,
+    "predecessor_inventory_discrepancy_preserved": true
+  },
+  "files": [
+    {
+      "path": "extension/tools/booking_reference_acquisition.py",
+      "sha256": "74998da48d99b1b63101b5c81c2bafdec070166cb299a9c86564b0ea06a1cb17"
+    },
+    {
+      "path": "extension/tests/test_booking_reference_acquisition.py",
+      "sha256": "ec054e5c569f107c690620bc220921fa18043a0fb7e45c18f3f996782bd040cf"
+    },
+    {
+      "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-c/reference-acquisition-driver-v2/README.md",
+      "sha256": "142fe0b60d3e11c69190ae7087fbae2d4a86d946464d9663a218f986b9fe6a8c"
+    }
+  ],
+  "verification": {
+    "focused_test_module": "extension/tests/test_booking_reference_acquisition.py",
+      "focused_passed": 37,
+    "focused_failed": 0,
+    "focused_skipped": 2,
+    "focused_deselected": 4,
+      "combined_compatibility_passed": 90,
+    "combined_compatibility_failed": 0,
+    "combined_compatibility_skipped": 2,
+    "combined_compatibility_deselected": 4,
+      "security_correction_tests_passed": 5,
+    "security_correction_tests_failed": 0,
+      "security_correction_tests_deselected": 38,
+      "affected_driver_tests_passed": 37,
+    "affected_driver_tests_skipped": 2,
+    "affected_driver_tests_deselected": 4,
+    "skip_reason": "Windows symlink creation returned WinError 1314; no privilege bypass was attempted.",
+    "browser_acquisition_performed": false,
+    "external_package_created": false,
+    "technical_validation_performed": false
+  },
+  "preservation": {
+    "active_case_count": 286,
+    "active_manifest_count": 174,
+    "official_results": {
+      "PASS": 284,
+      "FAIL": 0,
+      "INSUFFICIENT_EVIDENCE": 2
+    },
+    "active_reference_count": 54,
+    "active_graph_requirement_count": 35,
+    "checkout_approval_count": 107,
+    "inactive_cases": [
+      "bs-sem-115",
+      "bs-sem-124",
+      "co-sem-092"
+    ],
+    "contracts_modified": false,
+    "approvals_modified": false,
+    "active_policy_modified": false,
+    "graph_configuration_modified": false,
+    "production_loader_modified": false,
+    "historical_source_modified": false,
+    "current_source_modified": false
+  },
+  "boundaries": {
+    "semantic_assessment_performed": false,
+    "llm_confirmation_performed": false,
+    "authoritative_approval_created": false,
+    "reference_proposal_created": false,
+    "staged": false,
+    "committed": false,
+    "merged": false,
+    "fetched": false,
+    "pushed": false
+  },
+  "verdict": "READY_FOR_INDEPENDENT_IMPLEMENTATION_REVIEW"
+}

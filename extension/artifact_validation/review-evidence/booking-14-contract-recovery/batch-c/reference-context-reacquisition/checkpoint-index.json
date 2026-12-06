@@ -1,0 +1,142 @@
+{
+  "schema_version": "booking-batch-c-reference-context-reacquisition-checkpoint-v1",
+  "status": "BLOCKED_ACQUISITION_DRIVER_INCOMPATIBLE",
+  "repository": {
+    "branch": "feature/booking-14-contract-recovery",
+    "head": "cf57bc1efa060afed70f094dcea5d5c843910b46",
+    "committed_tree": "7fa5581d795c50a38d70355405f0973ebcf21173",
+    "local_main": "e28d8039fe0302024ce367198ff7bf9a94296273"
+  },
+  "scope": {
+    "case_ids": [
+      "bs-sem-115",
+      "bs-sem-124"
+    ],
+    "requested_reference_count": 4,
+    "acquired_reference_count": 0,
+    "proposal_count": 0,
+    "browser_acquisition_performed": false,
+    "production_validation_performed": false,
+    "prospective_contract_comparison_performed": false
+  },
+  "historical_source": {
+    "commit": "ce5a0a10a221a57d6103241a1137f28445239f32",
+    "booking_subtree": "517a65aadffcd65ae9a2f4e2197d657a3368db5c",
+    "verified_locally": true,
+    "current_booking_subtree": "d32dc6ecf3465abee7353c8834b556033d0d71df"
+  },
+  "original_comparison_results": [
+    {
+      "case_id": "bs-sem-115",
+      "side": "clean",
+      "destination": "/schedule",
+      "canonical_state": "BS-S002",
+      "dom_differences": 29,
+      "ax_diff_lines": 41
+    },
+    {
+      "case_id": "bs-sem-115",
+      "side": "seeded",
+      "destination": "/services",
+      "canonical_state": "BS-S001",
+      "dom_differences": 30,
+      "ax_diff_lines": 41
+    },
+    {
+      "case_id": "bs-sem-124",
+      "side": "clean",
+      "destination": "/confirmation",
+      "canonical_state": null,
+      "dom_differences": 1,
+      "ax_diff_lines": 0
+    },
+    {
+      "case_id": "bs-sem-124",
+      "side": "seeded",
+      "destination": "/details",
+      "canonical_state": "BS-S003",
+      "dom_differences": 13,
+      "ax_diff_lines": 34
+    }
+  ],
+  "acquisition_driver": {
+    "sha256": "4e29b09cea0c7c218bff18510fa649281a6bdfeafa762d70ffcdb5cb89deb140",
+    "operational_probe_exit_code": 1,
+    "blocker": "The verified driver derives its repository root from its own external-package location, has no repository/application/output parameters, hard-codes the immutable original package, and exits because that package already exists.",
+    "driver_modified": false,
+    "production_loader_modified": false,
+    "minimum_safe_resolution": "Separately implement and review explicit historical checkout and output-package parameters without weakening provenance or package-integrity checks."
+  },
+  "original_external_package": {
+    "path": "D:/Thesis/checkpoint-reviews/accessgraph-booking-batch-c-four-destination-references-4c1559c2-v1",
+    "manifest_sha256": "88e43e2e7bb1eb7c8b6e02cde69b4f9b014dd5147f20457445c1a3f0fda8bea1",
+    "package_tree_sha256": "d60e9b9fdb8cc5e55140fb5e9eb1ab707d0d1b36c392f19e885a5be2d71111c7",
+    "recipes_sha256": "8fcf00a63d35a41f03916d1cbaa1ec18f41b12538c34741179ce2f831d887b42",
+    "modified": false
+  },
+  "new_external_package": {
+    "intended_path": "D:/Thesis/checkpoint-reviews/accessgraph-booking-batch-c-matching-context-historical-v1",
+    "created": false,
+    "manifest_sha256": null,
+    "package_tree_sha256": null
+  },
+  "previous_failed_recovery_checkpoint": {
+    "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-c/reference-binding-recovery",
+    "file_count": 11,
+    "proposed_tree": "e191298f39f1a632ed0dbb75bbc5bb007a0b56af",
+    "canonical_binary_patch_sha256": "5b924663575698c1cdc29dcd0ec89d558ee761d9f69073fbde5d2996d3adb207",
+    "recorded_ordinal_inventory_sha256": "b8c8e9d89ab97b31f6f543e4256aa3255ab65f6ae5ebb0832513dd9189d207d4",
+    "canonical_path_mode_blob_inventory_sha256": "45d8035d496e48b540d56e14fe63eb16edbb750ff4a863380868286c2a2bb400",
+    "recorded_ordinal_inventory_reproduced": false,
+    "byte_identity_verified_by_file_sha256_tree_and_patch": true
+  },
+  "files": [
+    {
+      "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-c/reference-context-reacquisition/README.md",
+      "sha256": "6b9e131aec92e12b41a788e1d9d8fa4be8b291d121263b6eb30276d7478df158"
+    },
+    {
+      "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-c/reference-context-reacquisition/acquisition-driver-compatibility.json",
+      "sha256": "6347dddaca1f4ed72c38139f05f6f35c1fc9f5c47676eb6b4b3e47ef39b8111d"
+    },
+    {
+      "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-c/reference-context-reacquisition/original-difference-inventory.json",
+      "sha256": "c966be4852a296985242a0b72c8a8b158f522939b2ede51a2dbf0d7b73379db9"
+    }
+  ],
+  "preservation": {
+    "active_case_count": 286,
+    "active_manifest_count": 174,
+    "official_results": {
+      "PASS": 284,
+      "FAIL": 0,
+      "INSUFFICIENT_EVIDENCE": 2
+    },
+    "active_reference_count": 54,
+    "active_graph_requirement_count": 35,
+    "checkout_approval_count": 107,
+    "inactive_cases": [
+      "bs-sem-115",
+      "bs-sem-124",
+      "co-sem-092"
+    ],
+    "contracts_modified": false,
+    "approvals_modified": false,
+    "active_policy_modified": false,
+    "graph_configuration_modified": false,
+    "historical_source_modified": false,
+    "current_source_modified": false
+  },
+  "boundaries": {
+    "semantic_assessment_performed": false,
+    "llm_confirmation_performed": false,
+    "authoritative_approval_created": false,
+    "reference_proposal_created": false,
+    "staged": false,
+    "committed": false,
+    "merged": false,
+    "fetched": false,
+    "pushed": false
+  },
+  "verdict": "BLOCKED"
+}

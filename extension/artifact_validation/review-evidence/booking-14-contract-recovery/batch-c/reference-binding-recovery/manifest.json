@@ -1,0 +1,26 @@
+{
+  "schema_version": "artifact-isolation-manifest-v1",
+  "description": "Prospective Booking Batch C validation manifest with approved independent destination references.",
+  "cases": [
+    {
+      "case_id": "bs-sem-115",
+      "contract": "../contracts/bs-sem-115.json",
+      "clean_run": "test_bs_sem_115_review_link_re0/clean",
+      "seeded_run": "test_bs_sem_115_review_link_re0/seeded",
+      "destination_references": {
+        "clean": "booking-bs-sem-115-clean-schedule",
+        "seeded": "booking-bs-sem-115-clean-services"
+      }
+    },
+    {
+      "case_id": "bs-sem-124",
+      "contract": "../contracts/bs-sem-124.json",
+      "clean_run": "test_bs_sem_124_confirm_button0/clean",
+      "seeded_run": "test_bs_sem_124_confirm_button0/seeded",
+      "destination_references": {
+        "clean": "booking-bs-sem-124-clean-confirmation",
+        "seeded": "booking-bs-sem-124-clean-details"
+      }
+    }
+  ]
+}

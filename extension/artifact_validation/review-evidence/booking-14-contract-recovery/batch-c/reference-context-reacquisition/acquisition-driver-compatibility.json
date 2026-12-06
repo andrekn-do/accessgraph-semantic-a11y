@@ -1,0 +1,58 @@
+{
+  "schema_version": "booking-batch-c-reference-context-reacquisition-driver-compatibility-v1",
+  "status": "BLOCKED_ACQUISITION_DRIVER_INCOMPATIBLE",
+  "historical_source": {
+    "commit": "ce5a0a10a221a57d6103241a1137f28445239f32",
+    "booking_subtree": "517a65aadffcd65ae9a2f4e2197d657a3368db5c",
+    "objects_available_locally": true,
+    "network_accessed": false
+  },
+  "current_source": {
+    "booking_subtree": "d32dc6ecf3465abee7353c8834b556033d0d71df"
+  },
+  "original_package": {
+    "path": "D:/Thesis/checkpoint-reviews/accessgraph-booking-batch-c-four-destination-references-4c1559c2-v1",
+    "manifest_sha256": "88e43e2e7bb1eb7c8b6e02cde69b4f9b014dd5147f20457445c1a3f0fda8bea1",
+    "package_tree_sha256": "d60e9b9fdb8cc5e55140fb5e9eb1ab707d0d1b36c392f19e885a5be2d71111c7",
+    "recipes_sha256": "8fcf00a63d35a41f03916d1cbaa1ec18f41b12538c34741179ce2f831d887b42",
+    "modified": false
+  },
+  "driver": {
+    "path": "D:/Thesis/checkpoint-reviews/accessgraph-booking-batch-c-four-destination-references-4c1559c2-v1/payload/acquisition_driver.py",
+    "sha256": "4e29b09cea0c7c218bff18510fa649281a6bdfeafa762d70ffcdb5cb89deb140",
+    "repository_root_binding": "Path(__file__).resolve().parent",
+    "application_root_binding": "REPOSITORY_ROOT / benchmarks / local-spas / booking-scheduler",
+    "package_root_binding": "D:/Thesis/checkpoint-reviews/accessgraph-booking-batch-c-four-destination-references-4c1559c2-v1",
+    "repository_root_parameterized": false,
+    "application_root_parameterized": false,
+    "package_root_parameterized": false,
+    "existing_package_guard": true
+  },
+  "desired_package": {
+    "path": "D:/Thesis/checkpoint-reviews/accessgraph-booking-batch-c-matching-context-historical-v1",
+    "existed_before_probe": false,
+    "created": false
+  },
+  "operational_probe": {
+    "working_directory": "D:/Thesis/accessgraph-semantic-a11y",
+    "pythonpath": "D:/Thesis/accessgraph-semantic-a11y",
+    "exit_code": 1,
+    "stderr_or_stdout": "package already exists: D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-batch-c-four-destination-references-4c1559c2-v1",
+    "browser_launched": false,
+    "files_written": false
+  },
+  "incompatibilities": [
+    "The retained driver copy resolves its repository root to the external package payload directory, not to a Git checkout.",
+    "The driver cannot select the detached historical checkout as its repository or application root.",
+    "The driver cannot select a new output package and always targets the immutable original package.",
+    "The mandatory existing-package guard exits before acquisition because the original package already exists."
+  ],
+  "forbidden_workarounds_not_used": [
+    "driver edit",
+    "runtime global monkey-patch",
+    "wrapper that replaces hard-coded paths",
+    "original package overwrite",
+    "production loader change"
+  ],
+  "minimum_safe_resolution": "Implement and independently review explicit repository-root, application-root, and package-root inputs while preserving source-provenance and package-integrity validation."
+}

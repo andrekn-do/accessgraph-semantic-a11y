@@ -1,0 +1,27 @@
+{
+  "schema_version": "artifact-isolation-batch-report-v1",
+  "case_count": 2,
+  "status_counts": {
+    "PASS": 0,
+    "FAIL": 2,
+    "INSUFFICIENT_EVIDENCE": 0,
+    "NOT_APPLICABLE": 0
+  },
+  "cases": {
+    "bs-sem-115": "FAIL",
+    "bs-sem-124": "FAIL"
+  },
+  "graph_references": {},
+  "destination_graph_reference_statuses": {
+    "bs-sem-115": {
+      "clean": "PASS",
+      "seeded": "PASS"
+    },
+    "bs-sem-124": {
+      "clean": "PASS",
+      "seeded": "PASS"
+    }
+  },
+  "production_cli_exit_code": 1,
+  "result_interpretation": "Both approved destination references per case validate, but full historical-observed versus independent-reference DOM/AX comparison fails."
+}

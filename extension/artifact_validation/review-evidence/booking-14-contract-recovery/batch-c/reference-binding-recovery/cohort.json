@@ -1,0 +1,8 @@
+{
+  "schema_version": "artifact-validation-expected-cohort-v1",
+  "description": "Booking Batch C graph-dependent contracts with approved independent destination references.",
+  "case_ids": [
+    "bs-sem-115",
+    "bs-sem-124"
+  ]
+}
