@@ -1,0 +1,87 @@
+{
+  "schema_version": "booking-batch-c-reference-context-reacquisition-v2-summary-v1",
+  "status": "ACQUIRED_PENDING_INDEPENDENT_REVIEW",
+  "repository": {
+    "branch": "feature/booking-14-contract-recovery",
+    "head": "e6f146d9e511ff57e5a5cfefd5e9005fa01267eb",
+    "tree": "c17e0daffcebdacaff0fbc7389a5e6963e124236",
+    "local_main": "e28d8039fe0302024ce367198ff7bf9a94296273"
+  },
+  "exact_byte_tooling_clone": {
+    "path": "D:/Thesis/accessgraph-tooling-exact-eol-e6f146d9",
+    "detached_head": true,
+    "head": "e6f146d9e511ff57e5a5cfefd5e9005fa01267eb",
+    "tree": "c17e0daffcebdacaff0fbc7389a5e6963e124236",
+    "process_scoped_git_configuration": {
+      "core.autocrlf": false,
+      "persistent_configuration_changed": false
+    },
+    "execution_path_file_count": 25,
+    "all_execution_path_files_match_committed_blobs": true,
+    "git_status_clean_under_override": true,
+    "scripts_init_raw_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "scripts_init_size": 1,
+    "scripts_init_bytes": "0a",
+    "driver_sha256": "74998da48d99b1b63101b5c81c2bafdec070166cb299a9c86564b0ea06a1cb17"
+  },
+  "preflight": {
+    "status": "PREFLIGHT_PASS",
+    "source_repository_commit": "ce5a0a10a221a57d6103241a1137f28445239f32",
+    "source_application_subtree": "517a65aadffcd65ae9a2f4e2197d657a3368db5c",
+    "output_workspace_acl_verified": true,
+    "files_written": false,
+    "browser_launched": false
+  },
+  "historical_source": {
+    "repository_path": "D:/Thesis/accessgraph-booking-historical-source-ce5a0a10",
+    "repository_commit": "ce5a0a10a221a57d6103241a1137f28445239f32",
+    "repository_tree": "efd73a9830c46631ba7657664767d54032a94099",
+    "application_path": "benchmarks/local-spas/booking-scheduler",
+    "application_subtree": "517a65aadffcd65ae9a2f4e2197d657a3368db5c",
+    "tracked_file_count": 29,
+    "canonical_content_sha256": "ceffff91e127341a2f0d60c470a98a6532c5732af113bf7ba949122e9fd0ea1c",
+    "effects_sha256": "252e75d3bb39026785580f409eece7f7ab4893b89afd3e9ea303bca4354bb593",
+    "subjects_sha256": "9731192749a472022d076ab2abca24aa2d3213ca7268cfb13054a1a9c725e1d1",
+    "profiles_sha256": "e70976b5e9479873ad54a0d13263bd37dc7d11222cffcc4edee3ee13dfe6d3b8",
+    "package_lock_sha256": "8f06a3c291293d2162fa6a1b0a2c7474110958fb507bc0868ad9743b43333f06",
+    "tracked_source_worktree_clean": true,
+    "historical_case_evidence_reused": false
+  },
+  "external_package": {
+    "path": "D:/Thesis/accessgraph-acquisition-workspace-v2/accessgraph-booking-batch-c-matching-context-historical-v2",
+    "schema_version": "booking-batch-c-historical-reference-package-v2",
+    "status": "ACQUIRED_PENDING_TECHNICAL_CHECK",
+    "reference_count": 4,
+    "manifest_file_count": 61,
+    "actual_file_count_including_control_files": 63,
+    "package_manifest_sha256": "5fe2fb8ebd2408f8779082ac090065eefcc590886625a13e595331c2f16825d1",
+    "package_tree_sha256": "20220abd137a7a4d93a8d00c3e5340d86de63f82c2be81b6dee673c343b89831",
+    "package_tree_independently_reproduced": true,
+    "all_manifest_sizes_and_sha256_verified": true,
+    "acquisition_recipes_sha256": "25802dc3eb4e998b9859ec562c551d12c89ca1e760f3bcd483cc331f5a10616f",
+    "acquisition_result_sha256": "09bedf7945f89e5d7e06ca6283f0c598953f8d4edfa69fb52c2b3c9443935dcd",
+    "packaged_driver_sha256": "74998da48d99b1b63101b5c81c2bafdec070166cb299a9c86564b0ea06a1cb17",
+    "source_provenance_sha256": "d621b5d202c49f21bcba38584e9365afe085e1a85ec17d1fa0e213a6b8c6991d",
+    "tooling_provenance_sha256": "04f04a3eb1de1f1aad65fc53abf5138b7279958592b047be84cb06c58cb59c73",
+    "unique_run_id_count": 4,
+    "unique_graph_sha256_count": 4,
+    "runtime_directory_removed_before_sealing": true
+  },
+  "verification": {
+    "all_reference_artifacts_complete": true,
+    "all_source_dom_comparisons_pass": true,
+    "all_source_ax_comparisons_pass": true,
+    "all_destination_dom_comparisons_pass": true,
+    "all_destination_ax_comparisons_pass": true,
+    "seeded_mutations_activated": false,
+    "production_loader_validation_performed": false,
+    "production_loader_binding_created": false,
+    "formal_approval_created": false,
+    "active_policy_modified": false
+  },
+  "limitations": [
+    "The production graph-reference loader remains v1-only and was not used to claim v2 production validation.",
+    "Screenshot files are retained and integrity-bound but are not part of the strict DOM/AX equality claim.",
+    "Independent package review, authoritative reference approval, contract binding, and case activation remain pending."
+  ]
+}

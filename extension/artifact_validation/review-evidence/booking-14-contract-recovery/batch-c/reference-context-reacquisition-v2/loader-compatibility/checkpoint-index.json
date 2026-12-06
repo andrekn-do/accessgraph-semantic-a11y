@@ -1,0 +1,67 @@
+{
+  "schema_version": "booking-batch-c-historical-v2-loader-checkpoint-v1",
+  "status": "TECHNICAL_VALIDATION_PASS_PENDING_INDEPENDENT_REVIEW",
+  "repository": {
+    "branch": "feature/booking-14-contract-recovery",
+    "head": "e6f146d9e511ff57e5a5cfefd5e9005fa01267eb",
+    "committed_tree": "c17e0daffcebdacaff0fbc7389a5e6963e124236",
+    "local_main": "e28d8039fe0302024ce367198ff7bf9a94296273"
+  },
+  "scope": {
+    "cases": [
+      "bs-sem-115",
+      "bs-sem-124"
+    ],
+    "reference_count": 4,
+    "production_loader_validation_completed": true,
+    "independent_implementation_review_completed": false,
+    "authoritative_reference_approval_created": false,
+    "semantic_assessment_performed": false,
+    "contract_modified": false,
+    "active_policy_modified": false
+  },
+  "implementation": [
+    {
+      "path": "extension/tools/graph_references.py",
+      "sha256": "c572eaa8f95082cef7d1cca59d80ae9eaafae9c891fe226d30c4704c8fadff64"
+    },
+    {
+      "path": "extension/tests/test_booking_historical_v2_graph_reference_loader.py",
+      "sha256": "9fbc1564c1c9219bb183293345cbef5b8bc465006342746f9d9c22cfbb412ba6"
+    }
+  ],
+  "checkpoint_files": [
+    {
+      "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-c/reference-context-reacquisition-v2/loader-compatibility/README.md",
+      "sha256": "8c600f02ce60edebcb212817e3e5e0d43b3e86da10214715cecd0afedec35a7b"
+    },
+    {
+      "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-c/reference-context-reacquisition-v2/loader-compatibility/provenance-bindings.json",
+      "sha256": "ef75b8b5ef0bad1e0a47f3c80fcfaf7c023fc9d1e66aec3080dfc83b79a9deae"
+    },
+    {
+      "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-c/reference-context-reacquisition-v2/loader-compatibility/validation-summary.json",
+      "sha256": "8a46438eac52932ff9d605873897f8bdd8504fae8df5fc17aaa5766fd00c2691"
+    }
+  ],
+  "external_package": {
+    "package_id": "accessgraph-booking-batch-c-matching-context-historical-v2",
+    "manifest_sha256": "5fe2fb8ebd2408f8779082ac090065eefcc590886625a13e595331c2f16825d1",
+    "package_tree_sha256": "20220abd137a7a4d93a8d00c3e5340d86de63f82c2be81b6dee673c343b89831",
+    "driver_sha256": "74998da48d99b1b63101b5c81c2bafdec070166cb299a9c86564b0ea06a1cb17"
+  },
+  "results": {
+    "reference_pass_count": 4,
+    "reference_fail_count": 0,
+    "new_v2_test_pass_count": 20,
+    "combined_focused_test_pass_count": 80,
+    "combined_focused_test_fail_count": 0,
+    "v1_support_test_pass_count": 24
+  },
+  "limitations": [
+    "The retained external package is required for authentic-reference tests.",
+    "Technical validation is not authoritative reference approval.",
+    "No semantic assessment, contract binding, graph requirement, policy configuration, or activation is created.",
+    "Independent implementation review remains pending."
+  ]
+}

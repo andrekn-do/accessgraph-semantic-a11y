@@ -1,0 +1,130 @@
+{
+  "schema_version": "booking-batch-c-historical-v2-loader-validation-v1",
+  "status": "TECHNICAL_VALIDATION_PASS_PENDING_INDEPENDENT_REVIEW",
+  "production_entry_point": "extension.tools.graph_references.validate_graph_reference",
+  "reference_root": "D:/Thesis/accessgraph-acquisition-workspace-v2/accessgraph-booking-batch-c-matching-context-historical-v2/payload/references",
+  "references": [
+    {
+      "reference_id": "booking-bs-sem-115-clean-schedule-historical-v2",
+      "case_id": "bs-sem-115",
+      "contract_invariant": "clean",
+      "source": {
+        "route": "/review",
+        "canonical_state": "BS-S004",
+        "trigger_data_testid": "change-appointment"
+      },
+      "destination": {
+        "route": "/schedule",
+        "canonical_state": "BS-S002"
+      },
+      "results": {
+        "provenance": "PASS",
+        "source_identity": "PASS",
+        "transition": "PASS",
+        "destination_invariant": "PASS",
+        "overall": "PASS"
+      }
+    },
+    {
+      "reference_id": "booking-bs-sem-115-clean-services-historical-v2",
+      "case_id": "bs-sem-115",
+      "contract_invariant": "seeded",
+      "source": {
+        "route": "/review",
+        "canonical_state": "BS-S004",
+        "trigger_data_testid": "change-service"
+      },
+      "destination": {
+        "route": "/services",
+        "canonical_state": "BS-S001"
+      },
+      "results": {
+        "provenance": "PASS",
+        "source_identity": "PASS",
+        "transition": "PASS",
+        "destination_invariant": "PASS",
+        "overall": "PASS"
+      }
+    },
+    {
+      "reference_id": "booking-bs-sem-124-clean-confirmation-historical-v2",
+      "case_id": "bs-sem-124",
+      "contract_invariant": "clean",
+      "source": {
+        "route": "/review",
+        "canonical_state": "BS-S004",
+        "trigger_data_testid": "confirm-booking"
+      },
+      "destination": {
+        "route": "/confirmation",
+        "canonical_state": null
+      },
+      "results": {
+        "provenance": "PASS",
+        "source_identity": "PASS",
+        "transition": "PASS",
+        "destination_invariant": "PASS",
+        "overall": "PASS"
+      }
+    },
+    {
+      "reference_id": "booking-bs-sem-124-clean-details-historical-v2",
+      "case_id": "bs-sem-124",
+      "contract_invariant": "seeded",
+      "source": {
+        "route": "/review",
+        "canonical_state": "BS-S004",
+        "trigger_data_testid": "edit-details"
+      },
+      "destination": {
+        "route": "/details",
+        "canonical_state": "BS-S003"
+      },
+      "results": {
+        "provenance": "PASS",
+        "source_identity": "PASS",
+        "transition": "PASS",
+        "destination_invariant": "PASS",
+        "overall": "PASS"
+      }
+    }
+  ],
+  "focused_tests": {
+    "new_v2_suite": {
+      "command": "python -B -m pytest extension/tests/test_booking_historical_v2_graph_reference_loader.py -q -p no:cacheprovider",
+      "passed": 20,
+      "failed": 0
+    },
+    "combined_booking_and_batch_c": {
+      "command": "python -B -m pytest extension/tests/test_booking_historical_v2_graph_reference_loader.py extension/tests/test_booking_graph_reference_support.py extension/tests/test_booking_14_contract_recovery_batch_c.py extension/tests/test_booking_batch_c_reference_binding_recovery.py -q -p no:cacheprovider",
+      "passed": 80,
+      "failed": 0,
+      "warnings": 1,
+      "warning_scope": "Inherited stale protected-workspace pytest temporary directory; unrelated to loader validation"
+    },
+    "existing_v1_support_tests_in_combined_run": 24
+  },
+  "negative_coverage": [
+    "wrong package manifest",
+    "wrong package tree",
+    "wrong driver digest",
+    "missing packaged driver",
+    "obsolete driver path",
+    "wrong historical source commit",
+    "wrong historical source tree",
+    "wrong tooling commit",
+    "wrong tooling tree",
+    "wrong reference identity",
+    "cross-case substitution",
+    "cross-reference substitution",
+    "generic-script substitution",
+    "missing canonical identity",
+    "empty canonical identity",
+    "invented canonical identity",
+    "null canonical substitution",
+    "missing normalized null metadata field"
+  ],
+  "approval_created": false,
+  "activation_created": false,
+  "semantic_assessment_performed": false
+}
