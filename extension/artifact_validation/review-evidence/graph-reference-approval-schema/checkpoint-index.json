@@ -1,0 +1,128 @@
+{
+  "schema_version": "graph-reference-approval-schema-checkpoint-v1",
+  "status": "IMPLEMENTED_PENDING_INDEPENDENT_REVIEW",
+  "repository": {
+    "branch": "feature/booking-14-contract-recovery",
+    "source_head": "2a7578cd1e5b7453f68467266530a7fa44cadce2",
+    "source_tree": "994b8b5e866f51db1ae10a9ecb9b1606bfecea97",
+    "local_main": "e28d8039fe0302024ce367198ff7bf9a94296273"
+  },
+  "implementation": {
+    "approval_schema_version": "graph-reference-approval-v1",
+    "success_status": "VALID_AUTHORITATIVE_REFERENCE_APPROVAL",
+    "application_specific_constants": false,
+    "registry_membership_required": false,
+    "graph_requirement_membership_required": false,
+    "current_policy_selection_required": false,
+    "activation_fields_permitted": false,
+    "validator_writes_files": false,
+    "validator_runs_acquisition": false,
+    "proposal_read_once": true,
+    "proposal_digest_and_decode_use_same_bytes": true,
+    "reviewer_cryptographic_authentication": false
+  },
+  "checkpoint_files": [
+    {
+      "path": "extension/artifact_validation/schemas/graph-reference-approval-v1.schema.json",
+      "sha256": "fcf672cb43907456140f1f7a8b671b090dce9762c4828bcee2a69778f14116b0"
+    },
+    {
+      "path": "extension/tools/graph_reference_approvals.py",
+      "sha256": "725b1158834780de4b336ff51e8e7e43ebac48429d6fe89647f5c293c68945d6"
+    },
+    {
+      "path": "extension/tests/test_graph_reference_approvals.py",
+      "sha256": "dbfcbb91da5c7a3132817f36d5b1633e62ded749f5ab8baac941b9dcfbdf1ade"
+    },
+    {
+      "path": "extension/artifact_validation/review-evidence/graph-reference-approval-schema/README.md",
+      "sha256": "57c941acff3dbce16847738ab9f4c0f3a91b84689534a17466d8bcd935e1b7e9"
+    }
+  ],
+  "verification": {
+    "new_generic_approval_tests": {
+      "passed": 40,
+      "failed": 0
+    },
+    "existing_mechanism_and_provenance_compatibility_tests": {
+      "passed": 100,
+      "failed": 0,
+      "scope": [
+        "Booking graph-reference support",
+        "Checkout graph-reference support",
+        "Booking Batch C reference-approval preparation",
+        "frozen-source approval schema and binding checks",
+        "transformed-reference authorization checks"
+      ]
+    },
+    "combined": {
+      "passed": 140,
+      "failed": 0
+    },
+    "proposal_replacement_regression": {
+      "passed": true,
+      "replacement_occurs_after_original_read_before_decode": true,
+      "decoded_buffer_matches_approved_digest": true,
+      "replacement_remains_on_disk": true
+    },
+    "synthetic_approval_records_only": true,
+    "production_validation_run": false,
+    "browser_acquisition_run": false,
+    "semantic_llm_analysis_run": false
+  },
+  "booking_batch_c_preservation": {
+    "proposal_status": "PENDING_INDEPENDENT_AUTHORITATIVE_DECISION",
+    "proposals": [
+      {
+        "reference_id": "booking-bs-sem-115-clean-schedule",
+        "sha256": "fa6abcee78144ed7a567c623650c4c5f408f0ea07fa0fe7f566ecd59f436e925"
+      },
+      {
+        "reference_id": "booking-bs-sem-115-clean-services",
+        "sha256": "9ddac0f855323a62e2776caca6660f316d569edfc05fef90bd9f54acbbd3a4a0"
+      },
+      {
+        "reference_id": "booking-bs-sem-124-clean-confirmation",
+        "sha256": "712e6c8cbc3f9e1b0628285d93ea7508cc18b3074dec5b589109bbc37df78c10"
+      },
+      {
+        "reference_id": "booking-bs-sem-124-clean-details",
+        "sha256": "d91dfaa0039ecda94587883e638530be5e884a9c64cfd7ea5b5a009066df4791"
+      }
+    ],
+    "external_package_manifest_sha256": "88e43e2e7bb1eb7c8b6e02cde69b4f9b014dd5147f20457445c1a3f0fda8bea1",
+    "external_package_tree_sha256": "d60e9b9fdb8cc5e55140fb5e9eb1ab707d0d1b36c392f19e885a5be2d71111c7",
+    "authoritative_approvals_created": 0,
+    "references_configured": 0,
+    "graph_requirements_added": 0,
+    "cases_activated": 0
+  },
+  "policy_preservation": {
+    "active_cases": 286,
+    "selected_manifests": 174,
+    "configured_references": 54,
+    "graph_requirement_cases": 35,
+    "checkout_approvals": 107,
+    "results": {
+      "PASS": 284,
+      "FAIL": 0,
+      "INSUFFICIENT_EVIDENCE": 2
+    },
+    "bs_sem_115": "INACTIVE_INSUFFICIENT_EVIDENCE",
+    "bs_sem_124": "INACTIVE_INSUFFICIENT_EVIDENCE",
+    "co_sem_092": "INACTIVE_UNAPPROVED"
+  },
+  "boundaries": {
+    "authoritative_reference_approval_records_created": false,
+    "actual_reviewer_identity_recorded": false,
+    "digital_signature_claimed": false,
+    "active_reference_registry_modified": false,
+    "graph_requirement_registry_modified": false,
+    "current_policy_modified": false,
+    "contracts_modified": false,
+    "evidence_modified": false,
+    "external_package_modified": false,
+    "activation_performed": false,
+    "semantic_assessment_performed": false
+  }
+}
