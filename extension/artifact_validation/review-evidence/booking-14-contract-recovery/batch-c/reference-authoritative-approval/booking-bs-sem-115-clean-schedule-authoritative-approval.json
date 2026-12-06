@@ -1,0 +1,124 @@
+{
+  "schema_version": "graph-reference-approval-v1",
+  "approval_id": "booking-bs-sem-115-clean-schedule-maintainer-approval-v1",
+  "reference": {
+    "reference_id": "booking-bs-sem-115-clean-schedule",
+    "case_id": "bs-sem-115",
+    "application": "booking-scheduler",
+    "profile": "booking-clean"
+  },
+  "proposal": {
+    "proposal_id": "booking-bs-sem-115-clean-schedule-approval-proposal-v1",
+    "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-c/reference-approval-preparation/booking-bs-sem-115-clean-schedule-approval-proposal.json",
+    "sha256": "fa6abcee78144ed7a567c623650c4c5f408f0ea07fa0fe7f566ecd59f436e925"
+  },
+  "transition": {
+    "source_state": "state_0000",
+    "destination_state": "state_0001",
+    "source": {"route": "/services", "canonical_state": "BS-S001"},
+    "action": "continue-to-schedule",
+    "destination": {"route": "/schedule", "canonical_state": "BS-S002"}
+  },
+  "source_revision": {
+    "name": "capture-repository-commit",
+    "value": "4c1559c2927e27ce7dd7f10240a58e470778d4de",
+    "proposal_pointer": "/source_revision/capture_repository_commit"
+  },
+  "technical_validation": {
+    "outcome": "PASS",
+    "proposal_pointer": "/technical_validation/generic_destination_validation",
+    "result": {
+      "name": "technical-result",
+      "path": "D:/Thesis/checkpoint-reviews/accessgraph-booking-batch-c-four-destination-references-4c1559c2-v1/payload/technical-check-results.json",
+      "sha256": "f51a3558e23a9c9b389e539a71c7a61af3d49948251b2570f4f9ce0544cbe524",
+      "proposal_pointer": "/external_package/technical_results_sha256"
+    }
+  },
+  "evidence": {
+    "bindings": [
+      {
+        "name": "reference-capture",
+        "path": "D:/Thesis/checkpoint-reviews/accessgraph-booking-batch-c-four-destination-references-4c1559c2-v1/payload/references/booking-bs-sem-115-clean-schedule/reference_capture.json",
+        "sha256": "7662cbe2bef35c1d4198812782e9bf971a679b65f2de6bf445db28f9d9135bf7",
+        "proposal_pointer": "/evidence/reference_capture_sha256"
+      },
+      {
+        "name": "run-metadata",
+        "path": "D:/Thesis/checkpoint-reviews/accessgraph-booking-batch-c-four-destination-references-4c1559c2-v1/payload/references/booking-bs-sem-115-clean-schedule/run_metadata.json",
+        "sha256": "65d5e56ef15fa18ed94e5868441bb5588880a2111a8da26057fbc26de09c1e9e",
+        "proposal_pointer": "/evidence/run_metadata_sha256"
+      },
+      {
+        "name": "graph",
+        "path": "D:/Thesis/checkpoint-reviews/accessgraph-booking-batch-c-four-destination-references-4c1559c2-v1/payload/references/booking-bs-sem-115-clean-schedule/graph.json",
+        "sha256": "a44ece7dd8d7371d5ab124c9823ba65d988df99fd5869c7004caa2e62adcc848",
+        "proposal_pointer": "/evidence/graph_sha256"
+      },
+      {
+        "name": "transitions",
+        "path": "D:/Thesis/checkpoint-reviews/accessgraph-booking-batch-c-four-destination-references-4c1559c2-v1/payload/references/booking-bs-sem-115-clean-schedule/transitions.json",
+        "sha256": "8c9d946b23ffceb3e2b2490e53a3ab637efbb056e783ec7ce5460c08986fcf31",
+        "proposal_pointer": "/evidence/transitions_sha256"
+      },
+      {
+        "name": "destination-dom",
+        "path": "D:/Thesis/checkpoint-reviews/accessgraph-booking-batch-c-four-destination-references-4c1559c2-v1/payload/references/booking-bs-sem-115-clean-schedule/states/state_0001/dom.html",
+        "sha256": "3938d021eb34252a4bc1d020a6ba8333051e7608eef1121f6cafc79d760702be",
+        "proposal_pointer": "/evidence/destination/dom_sha256"
+      },
+      {
+        "name": "destination-ax",
+        "path": "D:/Thesis/checkpoint-reviews/accessgraph-booking-batch-c-four-destination-references-4c1559c2-v1/payload/references/booking-bs-sem-115-clean-schedule/states/state_0001/aria_snapshot.json",
+        "sha256": "4d1895166304d6e87d1d1448845f6b0c4080ef675889184815f835e88be6b4e5",
+        "proposal_pointer": "/evidence/destination/ax_sha256"
+      },
+      {
+        "name": "destination-screenshot",
+        "path": "D:/Thesis/checkpoint-reviews/accessgraph-booking-batch-c-four-destination-references-4c1559c2-v1/payload/references/booking-bs-sem-115-clean-schedule/states/state_0001/screenshot.png",
+        "sha256": "f8d69fb2a32e7e370549e66af70cf35383847586b0da3e9b1cf396c760fc08af",
+        "proposal_pointer": "/evidence/destination/screenshot_sha256"
+      }
+    ]
+  },
+  "provenance": {
+    "method": "external-acquisition-package-with-organizational-maintainer-approval",
+    "identities": [
+      {"name": "capture-repository-tree", "value": "8e07db4f9b01e3dacc79bb7696bff8fd1ca36309", "proposal_pointer": "/source_revision/capture_repository_tree"},
+      {"name": "current-validation-application-subtree", "value": "d32dc6ecf3465abee7353c8834b556033d0d71df", "proposal_pointer": "/source_revision/capture_application_subtree"},
+      {"name": "historical-case-evidence-application-subtree", "value": "517a65aadffcd65ae9a2f4e2197d657a3368db5c", "proposal_pointer": "/source_revision/historical_case_evidence_application_subtree"},
+      {"name": "acquisition-run", "value": "booking-bs-sem-115-clean-schedule", "proposal_pointer": "/acquisition/run_id"},
+      {"name": "acquisition-run-tree", "value": "07ac523385b14959b0292a1ab725f6e792f5600cb42c5ad2c04853bcda12b30b", "proposal_pointer": "/acquisition/run_tree_sha256"},
+      {"name": "external-package-id", "value": "accessgraph-booking-batch-c-four-destination-references-4c1559c2-v1", "proposal_pointer": "/external_package/package_id"}
+    ],
+    "bindings": [
+      {"name": "package-manifest", "path": "D:/Thesis/checkpoint-reviews/accessgraph-booking-batch-c-four-destination-references-4c1559c2-v1/package-manifest.json", "sha256": "88e43e2e7bb1eb7c8b6e02cde69b4f9b014dd5147f20457445c1a3f0fda8bea1", "proposal_pointer": "/external_package/package_manifest_sha256"},
+      {"name": "package-tree", "path": "D:/Thesis/checkpoint-reviews/accessgraph-booking-batch-c-four-destination-references-4c1559c2-v1/package-tree.txt", "sha256": "d60e9b9fdb8cc5e55140fb5e9eb1ab707d0d1b36c392f19e885a5be2d71111c7", "proposal_pointer": "/external_package/package_tree_sha256"},
+      {"name": "acquisition-driver", "path": "D:/Thesis/checkpoint-reviews/accessgraph-booking-batch-c-four-destination-references-4c1559c2-v1/payload/acquisition_driver.py", "sha256": "4e29b09cea0c7c218bff18510fa649281a6bdfeafa762d70ffcdb5cb89deb140", "proposal_pointer": "/external_package/acquisition_driver_sha256"},
+      {"name": "acquisition-recipes", "path": "D:/Thesis/checkpoint-reviews/accessgraph-booking-batch-c-four-destination-references-4c1559c2-v1/payload/acquisition-recipes.json", "sha256": "8fcf00a63d35a41f03916d1cbaa1ec18f41b12538c34741179ce2f831d887b42", "proposal_pointer": "/external_package/acquisition_recipes_sha256"},
+      {"name": "source-provenance", "path": "D:/Thesis/checkpoint-reviews/accessgraph-booking-batch-c-four-destination-references-4c1559c2-v1/payload/source-provenance.json", "sha256": "9715df760a06e17eaf3f24f74e4e8e0541d8a797ae7250b697f061cf79246710", "proposal_pointer": "/external_package/source_provenance_sha256"}
+    ]
+  },
+  "independent_review": {
+    "outcome": "PASS_WITH_LIMITATIONS",
+    "proposal_pointer": "/independent_review/outcome",
+    "basis": "Prior task-context independent technical review recorded in the committed proposal; no standalone review artifact or reviewer identity is claimed."
+  },
+  "decision": {
+    "outcome": "APPROVED",
+    "reviewer": {
+      "identity": "Andre Khoi Nguyen Do",
+      "role": "AccessGraph dataset maintainer",
+      "authority_basis": "Maintainer of the AccessGraph benchmark dataset who explicitly selected the MAINTAINER_APPROVAL workflow for these four Booking Batch C graph references in the current project review conversation."
+    },
+    "decided_at": "2026-12-06T14:55:45.593Z",
+    "rationale": "Approve the independently acquired clean Services-to-Schedule transition as a destination graph reference for bs-sem-115 because its source, action, destination, evidence digests, and technical checks are exactly bound. This decision does not determine the semantic case verdict.",
+    "limitations": [
+      "Reviewer authentication is organizational and repository-controlled, not cryptographic.",
+      "The generic validator binds technical artifacts but does not independently establish every domain-specific artifact semantic.",
+      "The retained external package uses absolute paths and has Windows path portability limitations.",
+      "The independent technical review exists in prior task context without a standalone repository review artifact or reviewer identity.",
+      "The current clean capture source and historical retained case-evidence source remain distinct and must not be conflated.",
+      "This approval covers graph-reference evidence only; it does not approve an accessibility violation, configure a reference, add a graph requirement, or activate a case."
+    ]
+  }
+}

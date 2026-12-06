@@ -1,0 +1,120 @@
+{
+  "schema_version": "booking-batch-c-reference-authoritative-approval-checkpoint-v1",
+  "status": "MAINTAINER_APPROVED_WITH_DOCUMENTED_LIMITATIONS",
+  "repository_baseline": {
+    "branch": "feature/booking-14-contract-recovery",
+    "commit": "845d2e9f22e92ac0b84b80232e115d3e28caded2",
+    "tree": "c76d2db98f2515b611733325f9754a57f58c4eba",
+    "local_main": "e28d8039fe0302024ce367198ff7bf9a94296273"
+  },
+  "authority": {
+    "decision_route": "MAINTAINER_APPROVAL",
+    "reviewer_identity": "Andre Khoi Nguyen Do",
+    "reviewer_role": "AccessGraph dataset maintainer",
+    "authority_basis": "Maintainer of the AccessGraph benchmark dataset who explicitly selected the MAINTAINER_APPROVAL workflow for these four Booking Batch C graph references in the current project review conversation.",
+    "identity_source": {
+      "path": "D:/Thesis/master-thesis-andre-khoi-nguyen-do/thesis/AccessGraph-Master-Thesis-Andre-Khoi-Nguyen-Do.pdf",
+      "sha256": "5a50889456a1d74c3ae6617d1e466cad3934632a4c0c5f21d85823fae3ff2605",
+      "title_page_role": "master's thesis author"
+    },
+    "decision_recorded_at": "2026-12-06T14:55:45.593Z",
+    "authentication_model": "organizational-and-repository-attribution",
+    "independent_human_signoff_claimed": false,
+    "cryptographic_authentication_claimed": false,
+    "decision_object": "graph-reference evidence integrity and suitability"
+  },
+  "generic_infrastructure": {
+    "schema": {
+      "path": "extension/artifact_validation/schemas/graph-reference-approval-v1.schema.json",
+      "sha256": "fcf672cb43907456140f1f7a8b671b090dce9762c4828bcee2a69778f14116b0"
+    },
+    "validator": {
+      "path": "extension/tools/graph_reference_approvals.py",
+      "sha256": "725b1158834780de4b336ff51e8e7e43ebac48429d6fe89647f5c293c68945d6"
+    }
+  },
+  "documentation": {
+    "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-c/reference-authoritative-approval/README.md",
+    "sha256": "a4d523164c577a23db07b578fec820e2110b55325ecac51e1030a2e4b867157d"
+  },
+  "focused_test": {
+    "path": "extension/tests/test_booking_batch_c_reference_authoritative_approvals.py",
+    "sha256": "0f627b67a43656960900a9fe6c45fdaabaa095c908ebe4f43bace2e896505ab0"
+  },
+  "approvals": {
+    "booking-bs-sem-115-clean-schedule": {
+      "approval_id": "booking-bs-sem-115-clean-schedule-maintainer-approval-v1",
+      "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-c/reference-authoritative-approval/booking-bs-sem-115-clean-schedule-authoritative-approval.json",
+      "sha256": "c45bc381bede67deda3029e9f5162c15a647130613c6f01c1ec8791d23415620",
+      "proposal_sha256": "fa6abcee78144ed7a567c623650c4c5f408f0ea07fa0fe7f566ecd59f436e925",
+      "case_id": "bs-sem-115",
+      "decision": "APPROVED"
+    },
+    "booking-bs-sem-115-clean-services": {
+      "approval_id": "booking-bs-sem-115-clean-services-maintainer-approval-v1",
+      "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-c/reference-authoritative-approval/booking-bs-sem-115-clean-services-authoritative-approval.json",
+      "sha256": "d2ed8701c31269130399ad1f939221127c36afde15f27fee77dbf0daf3b916a7",
+      "proposal_sha256": "9ddac0f855323a62e2776caca6660f316d569edfc05fef90bd9f54acbbd3a4a0",
+      "case_id": "bs-sem-115",
+      "decision": "APPROVED"
+    },
+    "booking-bs-sem-124-clean-confirmation": {
+      "approval_id": "booking-bs-sem-124-clean-confirmation-maintainer-approval-v1",
+      "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-c/reference-authoritative-approval/booking-bs-sem-124-clean-confirmation-authoritative-approval.json",
+      "sha256": "6f04c872619737ed7fc766e485cf6006060668280bf0c9ca0dd80dea417fd77e",
+      "proposal_sha256": "712e6c8cbc3f9e1b0628285d93ea7508cc18b3074dec5b589109bbc37df78c10",
+      "case_id": "bs-sem-124",
+      "decision": "APPROVED"
+    },
+    "booking-bs-sem-124-clean-details": {
+      "approval_id": "booking-bs-sem-124-clean-details-maintainer-approval-v1",
+      "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-c/reference-authoritative-approval/booking-bs-sem-124-clean-details-authoritative-approval.json",
+      "sha256": "d2894d064189879fc08d56ae4678fabcad3cadeb43972f040d5b5ff7dcf78ed7",
+      "proposal_sha256": "d91dfaa0039ecda94587883e638530be5e884a9c64cfd7ea5b5a009066df4791",
+      "case_id": "bs-sem-124",
+      "decision": "APPROVED"
+    }
+  },
+  "external_package": {
+    "path": "D:/Thesis/checkpoint-reviews/accessgraph-booking-batch-c-four-destination-references-4c1559c2-v1",
+    "file_count": 62,
+    "manifest_sha256": "88e43e2e7bb1eb7c8b6e02cde69b4f9b014dd5147f20457445c1a3f0fda8bea1",
+    "tree_sha256": "d60e9b9fdb8cc5e55140fb5e9eb1ab707d0d1b36c392f19e885a5be2d71111c7",
+    "technical_results_sha256": "f51a3558e23a9c9b389e539a71c7a61af3d49948251b2570f4f9ce0544cbe524",
+    "acquisition_driver_sha256": "4e29b09cea0c7c218bff18510fa649281a6bdfeafa762d70ffcdb5cb89deb140",
+    "source_provenance_sha256": "9715df760a06e17eaf3f24f74e4e8e0541d8a797ae7250b697f061cf79246710"
+  },
+  "source_identities": {
+    "current_clean_reference_capture": "d32dc6ecf3465abee7353c8834b556033d0d71df",
+    "historical_retained_case_evidence": "517a65aadffcd65ae9a2f4e2197d657a3368db5c",
+    "historical_case_evidence_reused_for_capture": false
+  },
+  "validation": {
+    "production_validator_status": "VALID_AUTHORITATIVE_REFERENCE_APPROVAL",
+    "approval_count": 4,
+    "all_decisions": "APPROVED"
+  },
+  "policy_baseline": {
+    "active_cases": 286,
+    "selected_manifests": 174,
+    "results": {"PASS": 284, "FAIL": 0, "INSUFFICIENT_EVIDENCE": 2},
+    "configured_references": 54,
+    "graph_requirement_cases": 35,
+    "checkout_approvals_before_this_reference_checkpoint": 107,
+    "bs_sem_115": "INACTIVE_INSUFFICIENT_EVIDENCE",
+    "bs_sem_124": "INACTIVE_INSUFFICIENT_EVIDENCE",
+    "co_sem_092": "INACTIVE_UNAPPROVED"
+  },
+  "boundaries": {
+    "reference_registry_modified": false,
+    "graph_requirement_registry_modified": false,
+    "current_policy_modified": false,
+    "contract_results_modified": false,
+    "semantic_assessment_created": false,
+    "llm_confirmation_created": false,
+    "case_activation_created": false,
+    "external_evidence_modified": false,
+    "generic_schema_modified": false,
+    "generic_validator_modified": false
+  }
+}
