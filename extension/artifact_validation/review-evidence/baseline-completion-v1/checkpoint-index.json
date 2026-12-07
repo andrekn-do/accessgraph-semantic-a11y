@@ -1,0 +1,56 @@
+{
+  "schema_version": "baseline-completion-checkpoint-v1",
+  "verdict": "PARTIAL_SUCCESS",
+  "head": "aadacd563ba40b34c2ad2e7f342edba60811414f",
+  "inventory": {
+    "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-acceptance-contract-approval-preparation-v1/baseline-release-readiness.json",
+    "sha256": "85071cebdee7d14e3d22c2336fd5fe147975baa2296f3397cd9d2b6e413ab3ad"
+  },
+  "baseline_result": {
+    "path": "extension/artifact_validation/checkout-33-artifact-policy-activation-results.json",
+    "sha256": "e8e8cbdc6c518952ee863be6ad8eb405625ce8e664a9427fb9da760857dd0a61"
+  },
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "c1f94383e8e0a68b6e3ab91d954ac53c3c952a8c02aa9bb74cb6977469283bf1"
+    },
+    {
+      "path": "baseline-approval-reconciliation.json",
+      "sha256": "addeadfc0df935ed77d6a1eb420c270bf93fd8fe927082bc03798aaa67b822a8"
+    },
+    {
+      "path": "insufficient-evidence-recovery.json",
+      "sha256": "b5bc8ce76bd162bbf62ce76d6b29cf42c604d06fc0869bb9fe5c4b59b5f1b95f"
+    },
+    {
+      "path": "approval-proposals.json",
+      "sha256": "512b4e23ea081cd0c74289698931086b0c19860974001f121c6d4f3c8d0baf21"
+    }
+  ],
+  "booking_preservation": {
+    "durable_checkpoint": "D:/Thesis/checkpoint-reviews/ag-booking14-prod-v1",
+    "index_sha256": "fe13847905782b4019c813851dfe571e52974544cde66b861ce6f2090eb811d1",
+    "payload_file_count": 863,
+    "reviewed_tree": "6fed7bc7e4d4574165df94d5ae728bf467e70294",
+    "evaluation": "14 PASS, 0 FAIL, 0 INSUFFICIENT_EVIDENCE",
+    "worktree_scope_unchanged": true
+  },
+  "counts": {
+    "group_a": 5,
+    "group_b": 24,
+    "overlap": 0,
+    "legacy_history_linked": 24,
+    "legacy_exact_maintainer_decisions_already_established": 0,
+    "new_proposals": 29
+  },
+  "boundaries": {
+    "formal_decisions_created": 0,
+    "release_accepted": false,
+    "activated": false,
+    "replacements_selected": 0,
+    "production_runs": 0,
+    "policy_changed": false,
+    "dataset_manifest_changed": false
+  }
+}

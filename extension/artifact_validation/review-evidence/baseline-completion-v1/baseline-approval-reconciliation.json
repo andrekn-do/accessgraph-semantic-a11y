@@ -1,0 +1,2896 @@
+{
+  "schema_version": "baseline-approval-reconciliation-v1",
+  "authority_inventory": {
+    "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-acceptance-contract-approval-preparation-v1/baseline-release-readiness.json",
+    "sha256": "85071cebdee7d14e3d22c2336fd5fe147975baa2296f3397cd9d2b6e413ab3ad"
+  },
+  "retained_evidence_roots": {
+    "production_reports": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-33-postactivation-286-54fe5f5\\validation-output",
+    "baseline_capture_corpus": "D:\\ag286-dc6217c-v1\\corpus"
+  },
+  "production_authority": {
+    "path": "extension/artifact_validation/checkout-33-artifact-policy-activation-results.json",
+    "sha256": "e8e8cbdc6c518952ee863be6ad8eb405625ce8e664a9427fb9da760857dd0a61"
+  },
+  "production_output_inventory": {
+    "path": "integrity/validation-output-files.sha256",
+    "sha256": "47f0b2be2d8968e6713386f642ffd5377760e34f97e50746d88f60754ebe0e58"
+  },
+  "capture_inventory": {
+    "path": "artifacts/complete-corpus-files.sha256",
+    "sha256": "fc8af44421054352265be24eade92ef6a3906b66e462f0b94224115608b53b5b"
+  },
+  "counts": {
+    "group_a": 5,
+    "group_b": 24,
+    "overlap": 0,
+    "legacy_history_linked": 24,
+    "legacy_exact_maintainer_decisions_already_established": 0,
+    "new_proposals": 29
+  },
+  "cases": [
+    {
+      "case_id": "cp-sem-066",
+      "group": "A",
+      "taxonomy": "button-label-mismatch",
+      "scenario": "Save and continue only saves",
+      "active_contract": {
+        "path": "extension/artifact_validation/contracts/batch-c-group-4-review-pending/cp-sem-066.json",
+        "sha256": "841e618d62a8ef6c7e78c89ede7d55bce0b87bb6cfcbd8a7b7560a3d7fe744be"
+      },
+      "active_manifest": {
+        "path": "extension/artifact_validation/batch-c-group-4-manifest-v2.json",
+        "sha256": "bc3bfd3b6568490e17143230db9200be42ec3810abe53d1483d86202e56ef559"
+      },
+      "historical_review": {
+        "record": {
+          "path": "extension/artifact_validation/cp-sem-066-frozen-source-reference-human-approval-v2.json",
+          "sha256": "8553bc5e3104308478c0ef71bb95213c692f3308fb08d89782150cc1776d66e4"
+        },
+        "scope": "Initialized clean v2 reference establishes the saved Details/Step 1 destination; not a natural clean invocation or full contract approval.",
+        "applies_to": "The exact reference/transform and retained PASS; not the case contract decision."
+      },
+      "technical": {
+        "status": "PASS",
+        "production_report": {
+          "path": "reports/cp-sem-066.json",
+          "sha256": "cfea853d065e054d819aa32357eac099d91de17ca6b06b48635e8242fec94f07"
+        },
+        "retained_runs": {
+          "clean": {
+            "path": "versioned-observed-runs/v2/cp-sem-066/clean/run_metadata.json",
+            "sha256": "2b291ed3ada2b452a69e7fd877a3cbec6c987e1eda394cb8f4f3caa2917c72db"
+          },
+          "seeded": {
+            "path": "versioned-observed-runs/v2/cp-sem-066/seeded/run_metadata.json",
+            "sha256": "89fe43828fc6a5f06b77a181a113a102766d5d7041c593fa318a568b76de8ad1"
+          }
+        },
+        "compared_evidence": [
+          {
+            "path": "versioned-observed-runs/v2/cp-sem-066/clean/states/state_0000/dom.html",
+            "sha256": "679c33bc8c939a8c5e8906298fb8823cdac21a1d42bfcaf283f1a63c652eda10"
+          },
+          {
+            "path": "versioned-observed-runs/v2/cp-sem-066/clean/states/state_0000/aria_snapshot.json",
+            "sha256": "f47fe66a29cc2e72496ec247cc64dc943023595b5e36e5ae27b44b845c9a244a"
+          },
+          {
+            "path": "versioned-observed-runs/v2/cp-sem-066/clean/states/state_0001/dom.html",
+            "sha256": "a38829a3559ab46dfa5036726bb2b77081bac308d3800d816b8072408951b4d6"
+          },
+          {
+            "path": "versioned-observed-runs/v2/cp-sem-066/clean/states/state_0001/aria_snapshot.json",
+            "sha256": "1d064ecb3cd6e88e4b7e5b055074bd396cc7323ecba1093e714218341d69218d"
+          },
+          {
+            "path": "versioned-observed-runs/v2/cp-sem-066/seeded/states/state_0000/dom.html",
+            "sha256": "679c33bc8c939a8c5e8906298fb8823cdac21a1d42bfcaf283f1a63c652eda10"
+          },
+          {
+            "path": "versioned-observed-runs/v2/cp-sem-066/seeded/states/state_0000/aria_snapshot.json",
+            "sha256": "f47fe66a29cc2e72496ec247cc64dc943023595b5e36e5ae27b44b845c9a244a"
+          },
+          {
+            "path": "versioned-observed-runs/v2/cp-sem-066/seeded/states/state_0001/dom.html",
+            "sha256": "e0c945df27f44da0984d36447a25fbc0f9894877b7c00a0a9550e75cb49fc00f"
+          },
+          {
+            "path": "versioned-observed-runs/v2/cp-sem-066/seeded/states/state_0001/aria_snapshot.json",
+            "sha256": "c6fe9633f614428715dfb144ae95fa551e2029067717d51e4d11daeed8a9fecd"
+          }
+        ],
+        "candidate_recovery": {
+          "record": {
+            "path": "versioned-observed-runs/v2/cp-sem-066/seeded/evaluation/seeded_recovery/course-portal-cp-sem-066-seeded/seeded_recovery_summary.json",
+            "sha256": "37fb1fc4dfe34c4061c2a4fedbbb8c705409d1f9db044acb8e59d3749d4f2dac"
+          },
+          "candidate_ids": [
+            "cand_e9509d2082fb"
+          ]
+        },
+        "seeded_candidate_file": {
+          "path": "versioned-observed-runs/v2/cp-sem-066/seeded/candidates/candidates.jsonl",
+          "sha256": "daff148f0139d35d02789cb536652d28ee309af81ceb15a18a0a03bd170a771d"
+        },
+        "transition": "PASS",
+        "destination_isolation": "PASS",
+        "destination_references": {
+          "clean": "course-cp-sem-066-natural-step2",
+          "seeded": "course-cp-sem-066-initialized-step1-saved"
+        }
+      },
+      "assessment": {
+        "finding": "SUPPORTED_ON_RETAINED_EVIDENCE",
+        "rationale": "Save and continue saves the details but leaves the user on Step 1 rather than advancing to Step 2. The initialized reference establishes state equivalence only, not a naturally reachable clean Save-only workflow.",
+        "limitations": "Initialized clean v2 reference establishes the saved Details/Step 1 destination; not a natural clean invocation or full contract approval.",
+        "additional_source_evidence": [],
+        "scope": "Non-blind evidence-based assessment; not a researcher acceptance."
+      },
+      "reconciliation_outcome": "PROPOSE_EXACT_CONTRACT_APPROVAL",
+      "approval_required": true,
+      "remaining_blocker": "Explicit maintainer decision; no missing technical inputs found."
+    },
+    {
+      "case_id": "cp-sem-067",
+      "group": "A",
+      "taxonomy": "button-label-mismatch",
+      "scenario": "Expand all collapses all syllabus modules",
+      "active_contract": {
+        "path": "extension/artifact_validation/contracts/batch-c-group-4-review-pending/cp-sem-067.json",
+        "sha256": "6abb58a65b262b74315e8ed5e523df50d7e089cd8b9796572b60c401979dfdb3"
+      },
+      "active_manifest": {
+        "path": "extension/artifact_validation/batch-c-group-4-manifest-v2.json",
+        "sha256": "bc3bfd3b6568490e17143230db9200be42ec3810abe53d1483d86202e56ef559"
+      },
+      "historical_review": {
+        "record": {
+          "path": "extension/artifact_validation/transformed-reference-four-case-approval.json",
+          "sha256": "8dda8b7da871b21bbb5016e3616bfabbb8bf21b7cceadb894d5fe5bb2880f738"
+        },
+        "scope": "Approved transformed reference covers the effect-specific syllabus collapse status.",
+        "applies_to": "The exact reference/transform and retained PASS; not the case contract decision."
+      },
+      "technical": {
+        "status": "PASS",
+        "production_report": {
+          "path": "reports/cp-sem-067.json",
+          "sha256": "ba2af63ed470b728e720f69e7838352c8772d19771711a583ec69c6c0d238426"
+        },
+        "retained_runs": {
+          "clean": {
+            "path": "pytest-group4/test_cp_sem_067_requires_obser0/clean/run_metadata.json",
+            "sha256": "e701882a19f89ffb217cf5715b45469d7b1e5cdf270edc0f01824cdd42eaaa48"
+          },
+          "seeded": {
+            "path": "pytest-group4/test_cp_sem_067_requires_obser0/seeded/run_metadata.json",
+            "sha256": "2de75fc9467f4bc24576d8980373ff1c0f975472da0b203a6541672612058e9e"
+          }
+        },
+        "compared_evidence": [
+          {
+            "path": "pytest-group4/test_cp_sem_067_requires_obser0/clean/states/state_0000/dom.html",
+            "sha256": "2292331c3150d63ee9ea3d9fd044a31223038e47b4afb6747794b65f8dda645c"
+          },
+          {
+            "path": "pytest-group4/test_cp_sem_067_requires_obser0/clean/states/state_0000/aria_snapshot.json",
+            "sha256": "4a44b9aa4bf9dbac73fedcd7f90c172ce5ac5c2afba08233bb7d08b516aa82e6"
+          },
+          {
+            "path": "pytest-group4/test_cp_sem_067_requires_obser0/clean/states/state_0001/dom.html",
+            "sha256": "969fcf45ed425115afb83cd54eae2f7346e82a8ce6a60d6209ca6e4d89f68384"
+          },
+          {
+            "path": "pytest-group4/test_cp_sem_067_requires_obser0/clean/states/state_0001/aria_snapshot.json",
+            "sha256": "adb8f2703b6ef4ad9229ba04cd2bd1741e6fe8d92b77d86d93ee8df7bb966f0f"
+          },
+          {
+            "path": "pytest-group4/test_cp_sem_067_requires_obser0/seeded/states/state_0000/dom.html",
+            "sha256": "2292331c3150d63ee9ea3d9fd044a31223038e47b4afb6747794b65f8dda645c"
+          },
+          {
+            "path": "pytest-group4/test_cp_sem_067_requires_obser0/seeded/states/state_0000/aria_snapshot.json",
+            "sha256": "4a44b9aa4bf9dbac73fedcd7f90c172ce5ac5c2afba08233bb7d08b516aa82e6"
+          },
+          {
+            "path": "pytest-group4/test_cp_sem_067_requires_obser0/seeded/states/state_0001/dom.html",
+            "sha256": "81269c03c0198c0b2f152c508f5144fc6ffc0fc2ae3f8cc1947b9fb0b04fd50e"
+          },
+          {
+            "path": "pytest-group4/test_cp_sem_067_requires_obser0/seeded/states/state_0001/aria_snapshot.json",
+            "sha256": "dbb36635809bc1354f8d4a9578f55f9f9960f3769333f7a666a3d522b2ee6076"
+          }
+        ],
+        "candidate_recovery": {
+          "record": {
+            "path": "pytest-group4/test_cp_sem_067_requires_obser0/seeded/evaluation/seeded_recovery/course-portal-cp-sem-067-seeded/seeded_recovery_summary.json",
+            "sha256": "aefa6b4c2fbd3709000fff1072f93ab2aa50e894f0e29c1a90fdb113b4aa8b41"
+          },
+          "candidate_ids": [
+            "cand_ecb6a01f725f"
+          ]
+        },
+        "seeded_candidate_file": {
+          "path": "pytest-group4/test_cp_sem_067_requires_obser0/seeded/candidates/candidates.jsonl",
+          "sha256": "5929b556d16fc304735284a3476d8b9eaa28cc3cb7284f0b2c7b7fb3507acef8"
+        },
+        "transition": "PASS",
+        "destination_isolation": "PASS",
+        "destination_references": {
+          "clean": "course-cp-sem-067-clean-expanded",
+          "seeded": "proposal-cp-sem-067-collapse-status"
+        }
+      },
+      "assessment": {
+        "finding": "SUPPORTED_ON_RETAINED_EVIDENCE",
+        "rationale": "With one module open, Expand all should expand the syllabus. The seeded outcome closes all modules. The reviewed transformation covers the exact collapse announcement on a clean collapsed layout.",
+        "limitations": "Approved transformed reference covers the effect-specific syllabus collapse status.",
+        "additional_source_evidence": [
+          {
+            "path": "extension/artifact_validation/transformed-reference-four-case-approval.json",
+            "sha256": "8dda8b7da871b21bbb5016e3616bfabbb8bf21b7cceadb894d5fe5bb2880f738"
+          },
+          {
+            "path": "extension/artifact_validation/transformed-reference-four-case-requirements.json",
+            "sha256": "f5bc7488fe2a7d80338bdba113e08e7935e754edc56c190d93935e2e307bd81e"
+          }
+        ],
+        "scope": "Non-blind evidence-based assessment; not a researcher acceptance."
+      },
+      "reconciliation_outcome": "PROPOSE_EXACT_CONTRACT_APPROVAL",
+      "approval_required": true,
+      "remaining_blocker": "Explicit maintainer decision; no missing technical inputs found."
+    },
+    {
+      "case_id": "fp-sem-058",
+      "group": "A",
+      "taxonomy": "button-label-mismatch",
+      "scenario": "Send code by SMS sends the code by email",
+      "active_contract": {
+        "path": "extension/artifact_validation/contracts/batch-c-group-5-review-pending/fp-sem-058.json",
+        "sha256": "def8a7190c4acea08bf8bd55f71e6a1c79697afd250c0fbe09677d2d0da1b20d"
+      },
+      "active_manifest": {
+        "path": "extension/artifact_validation/batch-c-group-5-manifest-v2.json",
+        "sha256": "5ea20d24738064455c313dd090c55093a848edda5f5fe310f330b1364ee259da"
+      },
+      "historical_review": {
+        "record": {
+          "path": "extension/artifact_validation/transformed-reference-four-case-approval.json",
+          "sha256": "8dda8b7da871b21bbb5016e3616bfabbb8bf21b7cceadb894d5fe5bb2880f738"
+        },
+        "scope": "Approved transformed reference covers the email confirmation from the SMS action.",
+        "applies_to": "The exact reference/transform and retained PASS; not the case contract decision."
+      },
+      "technical": {
+        "status": "PASS",
+        "production_report": {
+          "path": "reports/fp-sem-058.json",
+          "sha256": "94b6f420422bd1d23c36718e1074e8a80e682b666df0b78c5aa65b5eb9d427ed"
+        },
+        "retained_runs": {
+          "clean": {
+            "path": "pytest-group5/test_fp_sem_058_only_observed_0/clean/run_metadata.json",
+            "sha256": "954c367bc991c156a17f51da4fb7b0d2410ef00cb0ee7c286c818c5e20ca7caa"
+          },
+          "seeded": {
+            "path": "pytest-group5/test_fp_sem_058_only_observed_0/seeded/run_metadata.json",
+            "sha256": "dbacfdbdf2b87cad1c8d5bb2aae0ebb6eb37aa57924691f698201c2df513e1a8"
+          }
+        },
+        "compared_evidence": [
+          {
+            "path": "pytest-group5/test_fp_sem_058_only_observed_0/clean/states/state_0000/dom.html",
+            "sha256": "986971deb28ba36469054b06cf291c3b0f87f4f5a697ddece032a51c79cdc857"
+          },
+          {
+            "path": "pytest-group5/test_fp_sem_058_only_observed_0/clean/states/state_0000/aria_snapshot.json",
+            "sha256": "70e2ba5ba3e23d3c703453104189434d7960143e2c30fc0e4d371d9a72df18a0"
+          },
+          {
+            "path": "pytest-group5/test_fp_sem_058_only_observed_0/clean/states/state_0001/dom.html",
+            "sha256": "cb338c400e6d9f0edadb7b585cea493fb7d87d2dbb817d77c47b6fedd221f7db"
+          },
+          {
+            "path": "pytest-group5/test_fp_sem_058_only_observed_0/clean/states/state_0001/aria_snapshot.json",
+            "sha256": "480494ba833659ad940dfc8d9fb319ef2a9ccef2535b7fad7c08a2c0b4873cf7"
+          },
+          {
+            "path": "pytest-group5/test_fp_sem_058_only_observed_0/seeded/states/state_0000/dom.html",
+            "sha256": "986971deb28ba36469054b06cf291c3b0f87f4f5a697ddece032a51c79cdc857"
+          },
+          {
+            "path": "pytest-group5/test_fp_sem_058_only_observed_0/seeded/states/state_0000/aria_snapshot.json",
+            "sha256": "70e2ba5ba3e23d3c703453104189434d7960143e2c30fc0e4d371d9a72df18a0"
+          },
+          {
+            "path": "pytest-group5/test_fp_sem_058_only_observed_0/seeded/states/state_0001/dom.html",
+            "sha256": "cdf18c3879acb0b066d36b6df7c0f4155687109b14c5a67b7f4fffd50db1628a"
+          },
+          {
+            "path": "pytest-group5/test_fp_sem_058_only_observed_0/seeded/states/state_0001/aria_snapshot.json",
+            "sha256": "7a50628dad0158d9180364b3abc90f8eb92da6192afa5c7406b5803860274ea1"
+          }
+        ],
+        "candidate_recovery": {
+          "record": {
+            "path": "pytest-group5/test_fp_sem_058_only_observed_0/seeded/evaluation/seeded_recovery/fp-sem-058-seeded/seeded_recovery_summary.json",
+            "sha256": "16c4f4effb55ac5e78db6af9963ee20a0d29fd81799bece3d7b8e429927c71ad"
+          },
+          "candidate_ids": [
+            "cand_34124524a7f2"
+          ]
+        },
+        "seeded_candidate_file": {
+          "path": "pytest-group5/test_fp_sem_058_only_observed_0/seeded/candidates/candidates.jsonl",
+          "sha256": "f023de9c7a2bfefb4fd6af2c3c347f9e65fd8a15a36040d3972bc1f21a8bec48"
+        },
+        "transition": "PASS",
+        "destination_isolation": "PASS",
+        "destination_references": {
+          "clean": "proposal-fp-sem-058-sms-confirmation",
+          "seeded": "proposal-fp-sem-058-email-status"
+        }
+      },
+      "assessment": {
+        "finding": "SUPPORTED_ON_RETAINED_EVIDENCE",
+        "rationale": "The unchanged action requests SMS, but the email-channel confirmation is observed. This is a local SPA confirmation, not evidence that a real message was delivered.",
+        "limitations": "Approved transformed reference covers the email confirmation from the SMS action.",
+        "additional_source_evidence": [
+          {
+            "path": "extension/artifact_validation/transformed-reference-four-case-approval.json",
+            "sha256": "8dda8b7da871b21bbb5016e3616bfabbb8bf21b7cceadb894d5fe5bb2880f738"
+          },
+          {
+            "path": "extension/artifact_validation/transformed-reference-four-case-requirements.json",
+            "sha256": "f5bc7488fe2a7d80338bdba113e08e7935e754edc56c190d93935e2e307bd81e"
+          }
+        ],
+        "scope": "Non-blind evidence-based assessment; not a researcher acceptance."
+      },
+      "reconciliation_outcome": "PROPOSE_EXACT_CONTRACT_APPROVAL",
+      "approval_required": true,
+      "remaining_blocker": "Explicit maintainer decision; no missing technical inputs found."
+    },
+    {
+      "case_id": "fp-sem-059",
+      "group": "A",
+      "taxonomy": "button-label-mismatch",
+      "scenario": "Reset filters clears only the search text",
+      "active_contract": {
+        "path": "extension/artifact_validation/contracts/batch-c-group-5-review-pending/fp-sem-059.json",
+        "sha256": "195126aaa379ceb89892551558368d47acefbc165d3ae1a0ba8ddca426ef18b9"
+      },
+      "active_manifest": {
+        "path": "extension/artifact_validation/batch-c-group-5-manifest-v2.json",
+        "sha256": "5ea20d24738064455c313dd090c55093a848edda5f5fe310f330b1364ee259da"
+      },
+      "historical_review": {
+        "record": {
+          "path": "extension/artifact_validation/transformed-reference-four-case-approval.json",
+          "sha256": "8dda8b7da871b21bbb5016e3616bfabbb8bf21b7cceadb894d5fe5bb2880f738"
+        },
+        "scope": "Approved transformed reference covers the filter-reset status, not merely the matching rows.",
+        "applies_to": "The exact reference/transform and retained PASS; not the case contract decision."
+      },
+      "technical": {
+        "status": "PASS",
+        "production_report": {
+          "path": "reports/fp-sem-059.json",
+          "sha256": "ab7ecd8e5f227adc0c6eb19162214d92cf8fdf962418b0ba1907fe35e216aebd"
+        },
+        "retained_runs": {
+          "clean": {
+            "path": "pytest-group5/test_fp_sem_059_only_observed_0/clean/run_metadata.json",
+            "sha256": "592e6adcb29316fb70fbef4fb8781ca92e30725d3092d78f7e298fda6bb63200"
+          },
+          "seeded": {
+            "path": "pytest-group5/test_fp_sem_059_only_observed_0/seeded/run_metadata.json",
+            "sha256": "f90a7cab8f9fc78b4d94e8f3b1c4e3e91d04ca2528e11214087003d4705a2bda"
+          }
+        },
+        "compared_evidence": [
+          {
+            "path": "pytest-group5/test_fp_sem_059_only_observed_0/clean/states/state_0000/dom.html",
+            "sha256": "33a501e6630aa3d6f61879cf4d8d8dfd0dc62fd756507f68d0e4edc36fdc2541"
+          },
+          {
+            "path": "pytest-group5/test_fp_sem_059_only_observed_0/clean/states/state_0000/aria_snapshot.json",
+            "sha256": "f4840eb3ce3073b5faed25e2470841dd257ba98142a673d974ff1f7de5530d8d"
+          },
+          {
+            "path": "pytest-group5/test_fp_sem_059_only_observed_0/clean/states/state_0001/dom.html",
+            "sha256": "39574aa692f557ea1d9228663a938f7bbe5b7c8a5d3e2911bc0f6338d7dd7f58"
+          },
+          {
+            "path": "pytest-group5/test_fp_sem_059_only_observed_0/clean/states/state_0001/aria_snapshot.json",
+            "sha256": "a9b591b6be831420947aa89deec55e8ca9024a1e44182801bab0fe0bd17e0d08"
+          },
+          {
+            "path": "pytest-group5/test_fp_sem_059_only_observed_0/seeded/states/state_0000/dom.html",
+            "sha256": "33a501e6630aa3d6f61879cf4d8d8dfd0dc62fd756507f68d0e4edc36fdc2541"
+          },
+          {
+            "path": "pytest-group5/test_fp_sem_059_only_observed_0/seeded/states/state_0000/aria_snapshot.json",
+            "sha256": "f4840eb3ce3073b5faed25e2470841dd257ba98142a673d974ff1f7de5530d8d"
+          },
+          {
+            "path": "pytest-group5/test_fp_sem_059_only_observed_0/seeded/states/state_0001/dom.html",
+            "sha256": "fccc90933b3d1272a2848bfbb38d5e71e65aaa3072d2ac3fb0f12b3108c383b5"
+          },
+          {
+            "path": "pytest-group5/test_fp_sem_059_only_observed_0/seeded/states/state_0001/aria_snapshot.json",
+            "sha256": "0b4b6820d14e1fa52112c9cea817b19ce1a1962a667dbed5795655598b8ad3d4"
+          }
+        ],
+        "candidate_recovery": {
+          "record": {
+            "path": "pytest-group5/test_fp_sem_059_only_observed_0/seeded/evaluation/seeded_recovery/fp-sem-059-seeded/seeded_recovery_summary.json",
+            "sha256": "6c1adfd3c323b2dd224e92652589b15034efcadbbbbbac96e0309eabbccc37eb"
+          },
+          "candidate_ids": [
+            "cand_d21509cdb177"
+          ]
+        },
+        "seeded_candidate_file": {
+          "path": "pytest-group5/test_fp_sem_059_only_observed_0/seeded/candidates/candidates.jsonl",
+          "sha256": "0fbd1d75fa4a1b278b24ef03a506e30d495f9fb2fb0238e0516ec02dc0026b77"
+        },
+        "transition": "PASS",
+        "destination_isolation": "PASS",
+        "destination_references": {
+          "clean": "finance-fp-sem-059-clean-reset",
+          "seeded": "proposal-fp-sem-059-reset-status"
+        }
+      },
+      "assessment": {
+        "finding": "SUPPORTED_ON_RETAINED_EVIDENCE",
+        "rationale": "Reset filters clears the search but retains Groceries, so the list remains narrowed. The exact status transformation complements the independently observed matching filtered rows.",
+        "limitations": "Approved transformed reference covers the filter-reset status, not merely the matching rows.",
+        "additional_source_evidence": [
+          {
+            "path": "extension/artifact_validation/transformed-reference-four-case-approval.json",
+            "sha256": "8dda8b7da871b21bbb5016e3616bfabbb8bf21b7cceadb894d5fe5bb2880f738"
+          },
+          {
+            "path": "extension/artifact_validation/transformed-reference-four-case-requirements.json",
+            "sha256": "f5bc7488fe2a7d80338bdba113e08e7935e754edc56c190d93935e2e307bd81e"
+          }
+        ],
+        "scope": "Non-blind evidence-based assessment; not a researcher acceptance."
+      },
+      "reconciliation_outcome": "PROPOSE_EXACT_CONTRACT_APPROVAL",
+      "approval_required": true,
+      "remaining_blocker": "Explicit maintainer decision; no missing technical inputs found."
+    },
+    {
+      "case_id": "fp-sem-061",
+      "group": "A",
+      "taxonomy": "button-label-mismatch",
+      "scenario": "Show more statements replaces the list instead of adding to it",
+      "active_contract": {
+        "path": "extension/artifact_validation/contracts/batch-c-group-5-review-pending/fp-sem-061.json",
+        "sha256": "5b35f8bfef012d900343d9649d932b052deefe1787f5626ec1858cc7eab6d52c"
+      },
+      "active_manifest": {
+        "path": "extension/artifact_validation/batch-c-group-5-manifest-v2.json",
+        "sha256": "5ea20d24738064455c313dd090c55093a848edda5f5fe310f330b1364ee259da"
+      },
+      "historical_review": {
+        "record": {
+          "path": "extension/artifact_validation/fp-sem-061-frozen-source-reference-human-approval-v2.json",
+          "sha256": "0ba045576551fc2c4018b3b3ac012c042f5d52ccf5311cdc78797ec189aaf034"
+        },
+        "scope": "Initialized clean v2 reference covers the older-statement list; not a natural look-back workflow.",
+        "applies_to": "The exact reference/transform and retained PASS; not the case contract decision."
+      },
+      "technical": {
+        "status": "PASS",
+        "production_report": {
+          "path": "reports/fp-sem-061.json",
+          "sha256": "03cb9f9f99d9006c22b03983015dfbb5971551b69e798b0f884480540f83a884"
+        },
+        "retained_runs": {
+          "clean": {
+            "path": "versioned-observed-runs/v2/fp-sem-061/clean/run_metadata.json",
+            "sha256": "15f88865c7c24fdf9ae7fc1245556df1f310eaa329d504b2a2ac59654c570bcd"
+          },
+          "seeded": {
+            "path": "versioned-observed-runs/v2/fp-sem-061/seeded/run_metadata.json",
+            "sha256": "356aca780b2b5688d083a16ff63d838fb3ca66bb151d3f3df8cdb0460981304f"
+          }
+        },
+        "compared_evidence": [
+          {
+            "path": "versioned-observed-runs/v2/fp-sem-061/clean/states/state_0000/dom.html",
+            "sha256": "7c4dc9961285789c99c9da0773553218951f66845b5b3b48e2e1d39dc6e25dca"
+          },
+          {
+            "path": "versioned-observed-runs/v2/fp-sem-061/clean/states/state_0000/aria_snapshot.json",
+            "sha256": "74c71120f26f66bdcff35758c626cd02ca277dd1791a105eb0dc72522fdfaf45"
+          },
+          {
+            "path": "versioned-observed-runs/v2/fp-sem-061/clean/states/state_0001/dom.html",
+            "sha256": "9c5ac13d066d7f387b3553965bc9a05a1fbcc3e4b748fca85352fb891c0c6446"
+          },
+          {
+            "path": "versioned-observed-runs/v2/fp-sem-061/clean/states/state_0001/aria_snapshot.json",
+            "sha256": "7d2bbf591ef1feeb76344d4867104b88b03ad0b8ddb28038462d3b8e0096e4a8"
+          },
+          {
+            "path": "versioned-observed-runs/v2/fp-sem-061/seeded/states/state_0000/dom.html",
+            "sha256": "7c4dc9961285789c99c9da0773553218951f66845b5b3b48e2e1d39dc6e25dca"
+          },
+          {
+            "path": "versioned-observed-runs/v2/fp-sem-061/seeded/states/state_0000/aria_snapshot.json",
+            "sha256": "74c71120f26f66bdcff35758c626cd02ca277dd1791a105eb0dc72522fdfaf45"
+          },
+          {
+            "path": "versioned-observed-runs/v2/fp-sem-061/seeded/states/state_0001/dom.html",
+            "sha256": "739bc4cc7a572858982fafe99b2f1357a9aaf9761325b5aad6ff8c6a9824690c"
+          },
+          {
+            "path": "versioned-observed-runs/v2/fp-sem-061/seeded/states/state_0001/aria_snapshot.json",
+            "sha256": "5957b2afc47fe63c6ed7ea70491d0521389746f382a2a9cbb927e6c75cf85894"
+          }
+        ],
+        "candidate_recovery": {
+          "record": {
+            "path": "versioned-observed-runs/v2/fp-sem-061/seeded/evaluation/seeded_recovery/fp-sem-061-seeded/seeded_recovery_summary.json",
+            "sha256": "7c2a117b39801eb0388f8f81a226d3241c03afb1b486046b50740d637d0361f7"
+          },
+          "candidate_ids": [
+            "cand_cee007da9f6a"
+          ]
+        },
+        "seeded_candidate_file": {
+          "path": "versioned-observed-runs/v2/fp-sem-061/seeded/candidates/candidates.jsonl",
+          "sha256": "824921cc18372cff6661caf9963ff0a764cd12dcaefb28e0ff54c3cf06cf3895"
+        },
+        "transition": "PASS",
+        "destination_isolation": "PASS",
+        "destination_references": {
+          "clean": "finance-fp-sem-061-natural-six",
+          "seeded": "finance-fp-sem-061-initialized-older-only"
+        }
+      },
+      "assessment": {
+        "finding": "SUPPORTED_ON_RETAINED_EVIDENCE",
+        "rationale": "Show more statements should add older statements alongside the recent ones. The seeded action instead replaces the recent list with the older range. The initialized reference establishes only the retained older-only destination.",
+        "limitations": "Initialized clean v2 reference covers the older-statement list; not a natural look-back workflow.",
+        "additional_source_evidence": [],
+        "scope": "Non-blind evidence-based assessment; not a researcher acceptance."
+      },
+      "reconciliation_outcome": "PROPOSE_EXACT_CONTRACT_APPROVAL",
+      "approval_required": true,
+      "remaining_blocker": "Explicit maintainer decision; no missing technical inputs found."
+    },
+    {
+      "case_id": "cp-sem-001",
+      "group": "B",
+      "taxonomy": "video-captions-inaccurate",
+      "scenario": "Lesson 1 caption says three regions instead of four",
+      "active_contract": {
+        "path": "extension/artifact_validation/contracts/pilot-reviewed/cp-sem-001.json",
+        "sha256": "15e690637d0b4735436f627f64473c640b93973ee65c8b2004d73a2deaf30022"
+      },
+      "active_manifest": {
+        "path": "extension/artifact_validation/pilot-manifest-v2.json",
+        "sha256": "13cc0b1a16a9e6795c61f8852c0a3d9ce58dcaba05ffa21394c5241ac8644cee"
+      },
+      "historical_review": {
+        "initial_selection": {
+          "path": "extension/artifact_validation/pilot-manifest.json",
+          "commit": "44fb237c6679b0ac644b0162ee5712b287eec823",
+          "git_blob": "5d7e350d296da6d5f6d9a5020a63fe2b02d5c549"
+        },
+        "historical_contract": {
+          "path": "extension/artifact_validation/contracts/pilot-reviewed/cp-sem-001.json",
+          "sha256": "15e690637d0b4735436f627f64473c640b93973ee65c8b2004d73a2deaf30022",
+          "git_blob": "ac1c61e920cb39bef6d44725b1390568f55a101e"
+        },
+        "scope": "Historical selection and reviewed pilot validation",
+        "applies_to": "Exact current contract bytes; selection/technical review is not an explicit researcher or maintainer decision.",
+        "pilot_technical_review": {
+          "path": "extension/artifact_validation/pilot-results.json",
+          "sha256": "f44042fa25b92dcce196d48e3f9e851f00f6219d610f72184332c388ac3d4ce3"
+        }
+      },
+      "technical": {
+        "status": "PASS",
+        "production_report": {
+          "path": "reports/cp-sem-001.json",
+          "sha256": "fce8e1fd553c1479cf7ccffc3e56f6db9b45705a3fcdb03dce141755e70e7629"
+        },
+        "retained_runs": {
+          "clean": {
+            "path": "pilot-pytest/test_cp_sem_001_clean_and_seed0/clean/run_metadata.json",
+            "sha256": "fede7ae23e38c6768b01ba282b6a1d3c35ee7bfb6fd23fcc74c1f9923eda38ca"
+          },
+          "seeded": {
+            "path": "pilot-pytest/test_cp_sem_001_clean_and_seed0/seeded/run_metadata.json",
+            "sha256": "496b4429bda39e3a019d664e7607924191995f9d39c1aa499d2f1e096b7b0b4c"
+          }
+        },
+        "compared_evidence": [
+          {
+            "path": "pilot-pytest/test_cp_sem_001_clean_and_seed0/clean/states/state_0000/dom.html",
+            "sha256": "59262bc4f4cec3892570b2ce64a23258f4d0001eb77a2bb18c24a2c1a001c67c"
+          },
+          {
+            "path": "pilot-pytest/test_cp_sem_001_clean_and_seed0/clean/states/state_0000/aria_snapshot.json",
+            "sha256": "412d19acceb1f9540653a8d9fa84fde307a9f00799fa04bb9b40aa067ec65768"
+          },
+          {
+            "path": "pilot-pytest/test_cp_sem_001_clean_and_seed0/seeded/states/state_0000/dom.html",
+            "sha256": "792878d0cf9c1ea973ff3669d6de6d700bffd5fe9ec8bd5c62da05e30da048cf"
+          },
+          {
+            "path": "pilot-pytest/test_cp_sem_001_clean_and_seed0/seeded/states/state_0000/aria_snapshot.json",
+            "sha256": "412d19acceb1f9540653a8d9fa84fde307a9f00799fa04bb9b40aa067ec65768"
+          }
+        ],
+        "candidate_recovery": {
+          "record": {
+            "path": "pilot-pytest/test_cp_sem_001_clean_and_seed0/seeded/evaluation/seeded_recovery/course-portal-cp-sem-001-seeded/seeded_recovery_summary.json",
+            "sha256": "e2b2ad95c8811f4a09d87b17fa3711328af8531d1615a042a0515845c1dee377"
+          },
+          "candidate_ids": [
+            "cand_11ae767452fd"
+          ]
+        },
+        "seeded_candidate_file": {
+          "path": "pilot-pytest/test_cp_sem_001_clean_and_seed0/seeded/candidates/candidates.jsonl",
+          "sha256": "79001a132b71c8f72249d8e8399385d0ef386b006364842423866909a7a10f71"
+        },
+        "transition": "NOT_APPLICABLE",
+        "destination_isolation": "NOT_APPLICABLE",
+        "destination_references": {}
+      },
+      "assessment": {
+        "finding": "SUPPORTED_ON_RETAINED_EVIDENCE",
+        "rationale": "The authoritative Lesson 1 narration and chart concern four regions; the selected replacement cue says three. The changed track misstates an instructional fact, not a wording preference.",
+        "limitations": "Bound to the retained case and exact active contract, not a fresh reproduction or release decision.",
+        "additional_source_evidence": [
+          {
+            "path": "extension/apps/course-portal/src/data/content.js",
+            "sha256": "d535a8bded2fde3685f9e1b4d0b3333d107e325f8a042afb006ec0a1b885b7d1"
+          },
+          {
+            "path": "extension/apps/course-portal/public/media/lesson-1.en.vtt",
+            "sha256": "4e36dd93ceb741c1b9d3b51efa2e87bec42f03b7665d316b512577ca0212856b"
+          },
+          {
+            "path": "extension/apps/course-portal/public/media/captions/lesson-1.en.r1.vtt",
+            "sha256": "85f911cd424174ad85ae7d970dc4d1d4c09bc873237a660b7adf1ee004fb32fa"
+          }
+        ],
+        "scope": "Non-blind evidence-based assessment; not a researcher acceptance."
+      },
+      "reconciliation_outcome": "PROPOSE_EXACT_CONTRACT_APPROVAL",
+      "approval_required": true,
+      "remaining_blocker": "Explicit maintainer decision; no missing technical inputs found."
+    },
+    {
+      "case_id": "cp-sem-005",
+      "group": "B",
+      "taxonomy": "video-captions-inaccurate",
+      "scenario": "Lesson 2 caption substitutes mean for median",
+      "active_contract": {
+        "path": "extension/artifact_validation/contracts/approved/cp-sem-005.json",
+        "sha256": "f4cc0d47a81c5e49deaca566ca12995797677e01125e6a68941347df534a740d"
+      },
+      "active_manifest": {
+        "path": "extension/artifact_validation/approved-manifest.json",
+        "sha256": "5608c0ad0eef238aab3cdae06a078065b4c19b8f4daa1509e6bfc12383a3af37"
+      },
+      "historical_review": {
+        "initial_selection": {
+          "path": "extension/artifact_validation/approved-manifest.json",
+          "commit": "44fb237c6679b0ac644b0162ee5712b287eec823",
+          "git_blob": "002a61ea485842b530f2918d54614bef61948791"
+        },
+        "historical_contract": {
+          "path": "extension/artifact_validation/contracts/approved/cp-sem-005.json",
+          "sha256": "f4cc0d47a81c5e49deaca566ca12995797677e01125e6a68941347df534a740d",
+          "git_blob": "38e1ed133b3356e1870aa381f4f7aa9d3f9ec869"
+        },
+        "scope": "Historical selection in the approved cohort",
+        "applies_to": "Exact current contract bytes; selection/technical review is not an explicit researcher or maintainer decision."
+      },
+      "technical": {
+        "status": "PASS",
+        "production_report": {
+          "path": "reports/cp-sem-005.json",
+          "sha256": "836b2cb688b92c54034d287c3f5ea935ab92576eb083767f23ae7adb3250b0d6"
+        },
+        "retained_runs": {
+          "clean": {
+            "path": "tmp/provenance-four/test_cp_sem_005_clean_and_seed0/clean/run_metadata.json",
+            "sha256": "c5b7ae5898786cd97ba5011d40a4442847c3dbddc470630e4860dcf95506ab09"
+          },
+          "seeded": {
+            "path": "tmp/provenance-four/test_cp_sem_005_clean_and_seed0/seeded/run_metadata.json",
+            "sha256": "a96e6c4d3f37f43ab33c2430fb14abab3100f4310f83336cfba4a40e2a8999eb"
+          }
+        },
+        "compared_evidence": [
+          {
+            "path": "tmp/provenance-four/test_cp_sem_005_clean_and_seed0/clean/states/state_0000/dom.html",
+            "sha256": "6133dab4c0871bf223154c231e6fdc04975160949b421cec7d8d6627d3c523f3"
+          },
+          {
+            "path": "tmp/provenance-four/test_cp_sem_005_clean_and_seed0/clean/states/state_0000/aria_snapshot.json",
+            "sha256": "ae8e90995fb1a56ca85784fb80c53dcfed6913e005e889dc4af42e93a34dc15e"
+          },
+          {
+            "path": "tmp/provenance-four/test_cp_sem_005_clean_and_seed0/seeded/states/state_0000/dom.html",
+            "sha256": "e8de6db9fe04e80e51ae6dcb430aa1ff3356e2193b7e998d5c1a37bc70975a62"
+          },
+          {
+            "path": "tmp/provenance-four/test_cp_sem_005_clean_and_seed0/seeded/states/state_0000/aria_snapshot.json",
+            "sha256": "ae8e90995fb1a56ca85784fb80c53dcfed6913e005e889dc4af42e93a34dc15e"
+          }
+        ],
+        "candidate_recovery": {
+          "record": {
+            "path": "tmp/provenance-four/test_cp_sem_005_clean_and_seed0/seeded/evaluation/seeded_recovery/course-portal-cp-sem-005-seeded/seeded_recovery_summary.json",
+            "sha256": "06d0b2c27dadf4214120be4cbf2c4b1c94500b6011d4391bab56950404b21973"
+          },
+          "candidate_ids": [
+            "cand_f921ef0a33c1"
+          ]
+        },
+        "seeded_candidate_file": {
+          "path": "tmp/provenance-four/test_cp_sem_005_clean_and_seed0/seeded/candidates/candidates.jsonl",
+          "sha256": "d7ea1c6f19aca39b86fc8b1f28187547a3ab399fa6c960a8da0732b826145f8a"
+        },
+        "transition": "NOT_APPLICABLE",
+        "destination_isolation": "NOT_APPLICABLE",
+        "destination_references": {}
+      },
+      "assessment": {
+        "finding": "SUPPORTED_ON_RETAINED_EVIDENCE",
+        "rationale": "The authoritative narration defines the median as the middle sorted value. The replacement assigns that definition to the mean, a different statistic.",
+        "limitations": "Bound to the retained case and exact active contract, not a fresh reproduction or release decision.",
+        "additional_source_evidence": [
+          {
+            "path": "extension/apps/course-portal/src/data/content.js",
+            "sha256": "d535a8bded2fde3685f9e1b4d0b3333d107e325f8a042afb006ec0a1b885b7d1"
+          },
+          {
+            "path": "extension/apps/course-portal/public/media/lesson-2.en.vtt",
+            "sha256": "3947fd5bf72f0c4e7930bc42dc27a65a4e69b11c8d6777320ecd92944b8f1e5e"
+          },
+          {
+            "path": "extension/apps/course-portal/public/media/captions/lesson-2.en.r1.vtt",
+            "sha256": "60c5ebc70026b5a99d5d5a46358fbdf3af419edfead0edc2fcf39c82874a6452"
+          }
+        ],
+        "scope": "Non-blind evidence-based assessment; not a researcher acceptance."
+      },
+      "reconciliation_outcome": "PROPOSE_EXACT_CONTRACT_APPROVAL",
+      "approval_required": true,
+      "remaining_blocker": "Explicit maintainer decision; no missing technical inputs found."
+    },
+    {
+      "case_id": "cp-sem-006",
+      "group": "B",
+      "taxonomy": "video-captions-inaccurate",
+      "scenario": "Lesson 2 caption omits the condition of a rule",
+      "active_contract": {
+        "path": "extension/artifact_validation/contracts/approved/cp-sem-006.json",
+        "sha256": "836e1d9cdca2521baef4dbe3b85acc10cce1687e9d670ad752cfd38b95a50280"
+      },
+      "active_manifest": {
+        "path": "extension/artifact_validation/approved-manifest.json",
+        "sha256": "5608c0ad0eef238aab3cdae06a078065b4c19b8f4daa1509e6bfc12383a3af37"
+      },
+      "historical_review": {
+        "initial_selection": {
+          "path": "extension/artifact_validation/approved-manifest.json",
+          "commit": "44fb237c6679b0ac644b0162ee5712b287eec823",
+          "git_blob": "002a61ea485842b530f2918d54614bef61948791"
+        },
+        "historical_contract": {
+          "path": "extension/artifact_validation/contracts/approved/cp-sem-006.json",
+          "sha256": "836e1d9cdca2521baef4dbe3b85acc10cce1687e9d670ad752cfd38b95a50280",
+          "git_blob": "83859d736922b864c40fa2797d6ae13989c7d158"
+        },
+        "scope": "Historical selection in the approved cohort",
+        "applies_to": "Exact current contract bytes; selection/technical review is not an explicit researcher or maintainer decision."
+      },
+      "technical": {
+        "status": "PASS",
+        "production_report": {
+          "path": "reports/cp-sem-006.json",
+          "sha256": "d12cb7f1eb1c0ddf319b7ecb947f1c11e53608f6f17f25e874ade7ecfcdc8a1f"
+        },
+        "retained_runs": {
+          "clean": {
+            "path": "tmp/provenance-four/test_cp_sem_006_clean_and_seed0/clean/run_metadata.json",
+            "sha256": "3cf444bb055f34cdcea4363a9452018329e688ce57337edd46983fdf073d4e0e"
+          },
+          "seeded": {
+            "path": "tmp/provenance-four/test_cp_sem_006_clean_and_seed0/seeded/run_metadata.json",
+            "sha256": "35c16bf794c9a86da9fb1617bc3d62f2643b80837bfe8292f147308357dd8879"
+          }
+        },
+        "compared_evidence": [
+          {
+            "path": "tmp/provenance-four/test_cp_sem_006_clean_and_seed0/clean/states/state_0000/dom.html",
+            "sha256": "6133dab4c0871bf223154c231e6fdc04975160949b421cec7d8d6627d3c523f3"
+          },
+          {
+            "path": "tmp/provenance-four/test_cp_sem_006_clean_and_seed0/clean/states/state_0000/aria_snapshot.json",
+            "sha256": "ae8e90995fb1a56ca85784fb80c53dcfed6913e005e889dc4af42e93a34dc15e"
+          },
+          {
+            "path": "tmp/provenance-four/test_cp_sem_006_clean_and_seed0/seeded/states/state_0000/dom.html",
+            "sha256": "c3c27772993cc9160a8270f877809cb0e9ba95668e3a7423271e703b2aef87a7"
+          },
+          {
+            "path": "tmp/provenance-four/test_cp_sem_006_clean_and_seed0/seeded/states/state_0000/aria_snapshot.json",
+            "sha256": "ae8e90995fb1a56ca85784fb80c53dcfed6913e005e889dc4af42e93a34dc15e"
+          }
+        ],
+        "candidate_recovery": {
+          "record": {
+            "path": "tmp/provenance-four/test_cp_sem_006_clean_and_seed0/seeded/evaluation/seeded_recovery/course-portal-cp-sem-006-seeded/seeded_recovery_summary.json",
+            "sha256": "af90320a229dc7bf4940add3fff60fb894bbb0c41d6dc70d35d7a3addfd2b7f0"
+          },
+          "candidate_ids": [
+            "cand_f921ef0a33c1"
+          ]
+        },
+        "seeded_candidate_file": {
+          "path": "tmp/provenance-four/test_cp_sem_006_clean_and_seed0/seeded/candidates/candidates.jsonl",
+          "sha256": "30b0e2a5d6184f46c15ecf4eff7bc3e2e233b9fa5753de834bdb805cbcf3dd56"
+        },
+        "transition": "NOT_APPLICABLE",
+        "destination_isolation": "NOT_APPLICABLE",
+        "destination_references": {}
+      },
+      "assessment": {
+        "finding": "SUPPORTED_ON_RETAINED_EVIDENCE",
+        "rationale": "The authoritative cue conditions use of the median on extreme outliers. The replacement drops that condition, turning a qualified instruction into an unconditional one.",
+        "limitations": "Bound to the retained case and exact active contract, not a fresh reproduction or release decision.",
+        "additional_source_evidence": [
+          {
+            "path": "extension/apps/course-portal/src/data/content.js",
+            "sha256": "d535a8bded2fde3685f9e1b4d0b3333d107e325f8a042afb006ec0a1b885b7d1"
+          },
+          {
+            "path": "extension/apps/course-portal/public/media/lesson-2.en.vtt",
+            "sha256": "3947fd5bf72f0c4e7930bc42dc27a65a4e69b11c8d6777320ecd92944b8f1e5e"
+          },
+          {
+            "path": "extension/apps/course-portal/public/media/captions/lesson-2.en.r2.vtt",
+            "sha256": "820df25b2769e727a5a2afb13282d5b59f477f2df2eca54397ba4c3df29d07f5"
+          }
+        ],
+        "scope": "Non-blind evidence-based assessment; not a researcher acceptance."
+      },
+      "reconciliation_outcome": "PROPOSE_EXACT_CONTRACT_APPROVAL",
+      "approval_required": true,
+      "remaining_blocker": "Explicit maintainer decision; no missing technical inputs found."
+    },
+    {
+      "case_id": "cp-sem-014",
+      "group": "B",
+      "taxonomy": "widget-label-purpose-mismatch",
+      "scenario": "Sort menu item Newest first sorts courses by rating",
+      "active_contract": {
+        "path": "extension/artifact_validation/contracts/transformed-reference-reviewed/cp-sem-014.json",
+        "sha256": "4357f7d5d6b625abcafc365681b1d2e14e1cfdfb7ca1d77b6b3a1109535f56a5"
+      },
+      "active_manifest": {
+        "path": "extension/artifact_validation/pilot-manifest-v2.json",
+        "sha256": "13cc0b1a16a9e6795c61f8852c0a3d9ce58dcaba05ffa21394c5241ac8644cee"
+      },
+      "historical_review": {
+        "initial_selection": {
+          "path": "extension/artifact_validation/pilot-manifest.json",
+          "commit": "44fb237c6679b0ac644b0162ee5712b287eec823",
+          "git_blob": "5d7e350d296da6d5f6d9a5020a63fe2b02d5c549"
+        },
+        "historical_contract": {
+          "path": "extension/artifact_validation/contracts/pilot-reviewed/cp-sem-014.json",
+          "sha256": "c6ba2b08844d3486595be2f24a1823cae7c0f1f12f0008dbe24f76b0aaabc3ca",
+          "git_blob": "d13035f8d9fc7cc5e35f48d7e2adc6dd2796de28"
+        },
+        "scope": "Historical selection and reviewed pilot validation",
+        "applies_to": "Pilot technical scope survives the metadata-only change. The later exact-binding activation and explicit reference authorization do not approve the full contract.",
+        "pilot_technical_review": {
+          "path": "extension/artifact_validation/pilot-results.json",
+          "sha256": "f44042fa25b92dcce196d48e3f9e851f00f6219d610f72184332c388ac3d4ce3"
+        },
+        "revision_activation": {
+          "path": "extension/artifact_validation/transformed-reference-three-case-activation-results.json",
+          "sha256": "3ea909cb5b444e51afef4c3dc2662ce85e97e9dcf034d8ff44b7150e7115a04d"
+        },
+        "human_reference_decision": {
+          "path": "extension/artifact_validation/transformed-reference-three-case-human-approval.json",
+          "sha256": "c56f8b62365902e1085a1fd59edabf4cb15f14b487a85d10028ea77043aaff79"
+        }
+      },
+      "technical": {
+        "status": "PASS",
+        "production_report": {
+          "path": "reports/cp-sem-014.json",
+          "sha256": "94526ce3bff8b9e9cb3a8bb53ff275118448ad85a4bceca4d7435bcb6897af46"
+        },
+        "retained_runs": {
+          "clean": {
+            "path": "legacy-backfill-pytest/test_cp_sem_014_requires_obser0/clean/run_metadata.json",
+            "sha256": "d25667c1f84f1d16ea952fc35aa71483292009dafaff63e985238d8a70a75c7d"
+          },
+          "seeded": {
+            "path": "legacy-backfill-pytest/test_cp_sem_014_requires_obser0/seeded/run_metadata.json",
+            "sha256": "0144cf22868edb3b72214a145c2bc5d8d14519fd0903f6d74b16b54b8fe4b0f8"
+          }
+        },
+        "compared_evidence": [
+          {
+            "path": "legacy-backfill-pytest/test_cp_sem_014_requires_obser0/clean/states/state_0000/dom.html",
+            "sha256": "7e13e62019ed3e7a946572c0898bf9917ec936fccff4e61af4470b2d25521e4d"
+          },
+          {
+            "path": "legacy-backfill-pytest/test_cp_sem_014_requires_obser0/clean/states/state_0000/aria_snapshot.json",
+            "sha256": "c9d532e2a8563f9d69c5c5da64f220451a1621068ecc869ae0bf1cacdc8b687c"
+          },
+          {
+            "path": "legacy-backfill-pytest/test_cp_sem_014_requires_obser0/clean/states/state_0001/dom.html",
+            "sha256": "d25b0d39b9416fae2cbcaa67c8315827ac4127c5172449968b610787ad3d7b71"
+          },
+          {
+            "path": "legacy-backfill-pytest/test_cp_sem_014_requires_obser0/clean/states/state_0001/aria_snapshot.json",
+            "sha256": "45c51623b037c6ea6848ff12c8ba0470aa3c0c4cebcbbda1a6fb06a2976730fe"
+          },
+          {
+            "path": "legacy-backfill-pytest/test_cp_sem_014_requires_obser0/seeded/states/state_0000/dom.html",
+            "sha256": "7e13e62019ed3e7a946572c0898bf9917ec936fccff4e61af4470b2d25521e4d"
+          },
+          {
+            "path": "legacy-backfill-pytest/test_cp_sem_014_requires_obser0/seeded/states/state_0000/aria_snapshot.json",
+            "sha256": "c9d532e2a8563f9d69c5c5da64f220451a1621068ecc869ae0bf1cacdc8b687c"
+          },
+          {
+            "path": "legacy-backfill-pytest/test_cp_sem_014_requires_obser0/seeded/states/state_0001/dom.html",
+            "sha256": "673c858f550d6041181922b68486bedadd486aba9567727e9d2f31ef08a3273b"
+          },
+          {
+            "path": "legacy-backfill-pytest/test_cp_sem_014_requires_obser0/seeded/states/state_0001/aria_snapshot.json",
+            "sha256": "e6d530a7edf723035d6a550bdf4b2aeb766d18749e5462c1fd3721508de65ea6"
+          }
+        ],
+        "candidate_recovery": {
+          "record": {
+            "path": "legacy-backfill-pytest/test_cp_sem_014_requires_obser0/seeded/evaluation/seeded_recovery/course-portal-cp-sem-014-seeded/seeded_recovery_summary.json",
+            "sha256": "09467072cd29484d6b8fd69783ec737dcb5144cc05a9709155ef990e73798001"
+          },
+          "candidate_ids": [
+            "cand_731e31fb7bf7"
+          ]
+        },
+        "seeded_candidate_file": {
+          "path": "legacy-backfill-pytest/test_cp_sem_014_requires_obser0/seeded/candidates/candidates.jsonl",
+          "sha256": "2dd737e7d3a07038855d113cfa66a6ae88616b066f0b70f26e95b7d6fba31b25"
+        },
+        "transition": "PASS",
+        "destination_isolation": "PASS",
+        "destination_references": {
+          "clean": "course-newest-first",
+          "seeded": "proposal-cp-sem-014-sorted-newest-label"
+        }
+      },
+      "assessment": {
+        "finding": "SUPPORTED_ON_RETAINED_EVIDENCE",
+        "rationale": "The Newest first action preserves its name while the observed order follows rating, not start date. The independent clean Highest rated capture establishes that order; the authorized announcement change is scoped to the comparison.",
+        "limitations": "Bound to the retained case and exact active contract, not a fresh reproduction or release decision.",
+        "additional_source_evidence": [
+          {
+            "path": "extension/artifact_validation/transformed-reference-four-case-approval.json",
+            "sha256": "8dda8b7da871b21bbb5016e3616bfabbb8bf21b7cceadb894d5fe5bb2880f738"
+          },
+          {
+            "path": "extension/artifact_validation/transformed-reference-four-case-requirements.json",
+            "sha256": "f5bc7488fe2a7d80338bdba113e08e7935e754edc56c190d93935e2e307bd81e"
+          }
+        ],
+        "scope": "Non-blind evidence-based assessment; not a researcher acceptance."
+      },
+      "reconciliation_outcome": "PROPOSE_EXACT_CONTRACT_APPROVAL",
+      "approval_required": true,
+      "remaining_blocker": "Explicit maintainer decision; no missing technical inputs found."
+    },
+    {
+      "case_id": "cp-sem-015",
+      "group": "B",
+      "taxonomy": "widget-label-purpose-mismatch",
+      "scenario": "Spanish option in the course-language listbox is named Portuguese",
+      "active_contract": {
+        "path": "extension/artifact_validation/contracts/pilot-reviewed/cp-sem-015.json",
+        "sha256": "dae9f2efeb1c272f46c35dd275f8b5f43048214e177bb29b969584c2596aa647"
+      },
+      "active_manifest": {
+        "path": "extension/artifact_validation/pilot-manifest-v2.json",
+        "sha256": "13cc0b1a16a9e6795c61f8852c0a3d9ce58dcaba05ffa21394c5241ac8644cee"
+      },
+      "historical_review": {
+        "initial_selection": {
+          "path": "extension/artifact_validation/pilot-manifest.json",
+          "commit": "44fb237c6679b0ac644b0162ee5712b287eec823",
+          "git_blob": "5d7e350d296da6d5f6d9a5020a63fe2b02d5c549"
+        },
+        "historical_contract": {
+          "path": "extension/artifact_validation/contracts/pilot-reviewed/cp-sem-015.json",
+          "sha256": "dae9f2efeb1c272f46c35dd275f8b5f43048214e177bb29b969584c2596aa647",
+          "git_blob": "5fd972d695c02feaf03b3775b9bd65d2bf00bf47"
+        },
+        "scope": "Historical selection and reviewed pilot validation",
+        "applies_to": "Exact current contract bytes; selection/technical review is not an explicit researcher or maintainer decision.",
+        "pilot_technical_review": {
+          "path": "extension/artifact_validation/pilot-results.json",
+          "sha256": "f44042fa25b92dcce196d48e3f9e851f00f6219d610f72184332c388ac3d4ce3"
+        }
+      },
+      "technical": {
+        "status": "PASS",
+        "production_report": {
+          "path": "reports/cp-sem-015.json",
+          "sha256": "4019f6a197c9a76147fd92d933baecf988b67fb9e9d8cb941b224d731df3f481"
+        },
+        "retained_runs": {
+          "clean": {
+            "path": "pilot-pytest/test_cp_sem_015_clean_and_seed0/clean/run_metadata.json",
+            "sha256": "74cee10a451a4292e9fbc3b6c4d86b8715313edd065ba7924b34b7b833d8cd42"
+          },
+          "seeded": {
+            "path": "pilot-pytest/test_cp_sem_015_clean_and_seed0/seeded/run_metadata.json",
+            "sha256": "62ffc38d7e9a5503a809f07d2aeb4bd542c8d0696d5b90464b014ad200b7ee2a"
+          }
+        },
+        "compared_evidence": [
+          {
+            "path": "pilot-pytest/test_cp_sem_015_clean_and_seed0/clean/states/state_0000/dom.html",
+            "sha256": "14b1940bbbed1ccb6b907bf8d1892b198e8a081fe1e7c9df980b0bb4b9d93ab0"
+          },
+          {
+            "path": "pilot-pytest/test_cp_sem_015_clean_and_seed0/clean/states/state_0000/aria_snapshot.json",
+            "sha256": "0c3449316a3976e66e6fa90ad94f3b7607d5c4b8dac307adfe484ccfe0008787"
+          },
+          {
+            "path": "pilot-pytest/test_cp_sem_015_clean_and_seed0/seeded/states/state_0000/dom.html",
+            "sha256": "f2a07e4d674b0f977e9209a16ab5ce901e63153f4976576effe146a72b4b9e1d"
+          },
+          {
+            "path": "pilot-pytest/test_cp_sem_015_clean_and_seed0/seeded/states/state_0000/aria_snapshot.json",
+            "sha256": "f34ebafc26c24a22fded2c8cff170222c22ee28fb9047aae593f83c2a3874b86"
+          }
+        ],
+        "candidate_recovery": {
+          "record": {
+            "path": "pilot-pytest/test_cp_sem_015_clean_and_seed0/seeded/evaluation/seeded_recovery/course-portal-cp-sem-015-seeded/seeded_recovery_summary.json",
+            "sha256": "29f798dc84c786ebd851c543b2f04d2f1835e28471253d36b8f34bc506c66a1a"
+          },
+          "candidate_ids": [
+            "cand_44b4cee7b3b3"
+          ]
+        },
+        "seeded_candidate_file": {
+          "path": "pilot-pytest/test_cp_sem_015_clean_and_seed0/seeded/candidates/candidates.jsonl",
+          "sha256": "7405043bda3320abc14270e3c85f7bd4b82a4dc74195fa41ef5a7331f6483520"
+        },
+        "transition": "NOT_APPLICABLE",
+        "destination_isolation": "NOT_APPLICABLE",
+        "destination_references": {}
+      },
+      "assessment": {
+        "finding": "SUPPORTED_ON_RETAINED_EVIDENCE",
+        "rationale": "The visible Spanish option still represents Spanish, but its accessible label announces Portuguese. The false option name changes what choice a user believes they are making.",
+        "limitations": "Bound to the retained case and exact active contract, not a fresh reproduction or release decision.",
+        "additional_source_evidence": [],
+        "scope": "Non-blind evidence-based assessment; not a researcher acceptance."
+      },
+      "reconciliation_outcome": "PROPOSE_EXACT_CONTRACT_APPROVAL",
+      "approval_required": true,
+      "remaining_blocker": "Explicit maintainer decision; no missing technical inputs found."
+    },
+    {
+      "case_id": "cp-sem-018",
+      "group": "B",
+      "taxonomy": "image-alt-not-descriptive",
+      "scenario": "Study-hours chart alt text reverses the trend",
+      "active_contract": {
+        "path": "extension/artifact_validation/contracts/approved/cp-sem-018.json",
+        "sha256": "1b2953025c5e082b66c39850ed3e9baaca13e493239d0810b5b55a347c521665"
+      },
+      "active_manifest": {
+        "path": "extension/artifact_validation/approved-manifest.json",
+        "sha256": "5608c0ad0eef238aab3cdae06a078065b4c19b8f4daa1509e6bfc12383a3af37"
+      },
+      "historical_review": {
+        "initial_selection": {
+          "path": "extension/artifact_validation/approved-manifest.json",
+          "commit": "44fb237c6679b0ac644b0162ee5712b287eec823",
+          "git_blob": "002a61ea485842b530f2918d54614bef61948791"
+        },
+        "historical_contract": {
+          "path": "extension/artifact_validation/contracts/approved/cp-sem-018.json",
+          "sha256": "1b2953025c5e082b66c39850ed3e9baaca13e493239d0810b5b55a347c521665",
+          "git_blob": "3253a1e6bd352a4a377661c55a3391e1efcbdf63"
+        },
+        "scope": "Historical selection in the approved cohort",
+        "applies_to": "Exact current contract bytes; selection/technical review is not an explicit researcher or maintainer decision."
+      },
+      "technical": {
+        "status": "PASS",
+        "production_report": {
+          "path": "reports/cp-sem-018.json",
+          "sha256": "2fa5d8962fc95c0dc5e29a088fdaa470b2da9c21f503457aa8d86bb94ac1a114"
+        },
+        "retained_runs": {
+          "clean": {
+            "path": "pytest-course-state-browser/test_cp_sem_018_clean_and_seed0/clean/run_metadata.json",
+            "sha256": "b29d36b3c015d3f8535276636ed8ab11c88f201be65233df945fb0fad45cefae"
+          },
+          "seeded": {
+            "path": "pytest-course-state-browser/test_cp_sem_018_clean_and_seed0/seeded/run_metadata.json",
+            "sha256": "5696fc81ed44847a9b8f4a92ba97935c032e5f233170733bede99ac365d12617"
+          }
+        },
+        "compared_evidence": [
+          {
+            "path": "pytest-course-state-browser/test_cp_sem_018_clean_and_seed0/clean/states/state_0000/dom.html",
+            "sha256": "cda6ba73e3cf6b3c4b2af3f0330ac4fa3bf83024ee988d90326bec086297f5a5"
+          },
+          {
+            "path": "pytest-course-state-browser/test_cp_sem_018_clean_and_seed0/clean/states/state_0000/aria_snapshot.json",
+            "sha256": "412d19acceb1f9540653a8d9fa84fde307a9f00799fa04bb9b40aa067ec65768"
+          },
+          {
+            "path": "pytest-course-state-browser/test_cp_sem_018_clean_and_seed0/seeded/states/state_0000/dom.html",
+            "sha256": "4a0c7b62b3e8e88c75a3bc04d5e4044f2ae46e2e848b11331c7a8f669ec49c4a"
+          },
+          {
+            "path": "pytest-course-state-browser/test_cp_sem_018_clean_and_seed0/seeded/states/state_0000/aria_snapshot.json",
+            "sha256": "be500d5938501633ae8751746c98fa86d9e6c52c3fe5e2656dc098b4c859efb0"
+          }
+        ],
+        "candidate_recovery": {
+          "record": {
+            "path": "pytest-course-state-browser/test_cp_sem_018_clean_and_seed0/seeded/evaluation/seeded_recovery/course-portal-cp-sem-018-seeded/seeded_recovery_summary.json",
+            "sha256": "0e3532c7557f72e5499482f2ddc8b27af6c5223fe589e5c2705bb1c70a6a9e4f"
+          },
+          "candidate_ids": [
+            "cand_831dfbae6360"
+          ]
+        },
+        "seeded_candidate_file": {
+          "path": "pytest-course-state-browser/test_cp_sem_018_clean_and_seed0/seeded/candidates/candidates.jsonl",
+          "sha256": "320ac056bd84e1917584b71540eb1c85d6cba5b8ece7a2f0ff4b5902035a7f2f"
+        },
+        "transition": "NOT_APPLICABLE",
+        "destination_isolation": "NOT_APPLICABLE",
+        "destination_references": {}
+      },
+      "assessment": {
+        "finding": "SUPPORTED_ON_RETAINED_EVIDENCE",
+        "rationale": "The clean chart and visible description show study hours rising from 2 to 8. The changed alternative reverses the endpoints and trend.",
+        "limitations": "Bound to the retained case and exact active contract, not a fresh reproduction or release decision.",
+        "additional_source_evidence": [],
+        "scope": "Non-blind evidence-based assessment; not a researcher acceptance."
+      },
+      "reconciliation_outcome": "PROPOSE_EXACT_CONTRACT_APPROVAL",
+      "approval_required": true,
+      "remaining_blocker": "Explicit maintainer decision; no missing technical inputs found."
+    },
+    {
+      "case_id": "cp-sem-019",
+      "group": "B",
+      "taxonomy": "image-alt-not-descriptive",
+      "scenario": "Instructor portrait alt names another instructor",
+      "active_contract": {
+        "path": "extension/artifact_validation/contracts/pilot-reviewed/cp-sem-019.json",
+        "sha256": "16ec53e2a9258eb6978fa2121aa23306d768ec5abd2ac54359e20ffd55ec8c01"
+      },
+      "active_manifest": {
+        "path": "extension/artifact_validation/pilot-manifest-v2.json",
+        "sha256": "13cc0b1a16a9e6795c61f8852c0a3d9ce58dcaba05ffa21394c5241ac8644cee"
+      },
+      "historical_review": {
+        "initial_selection": {
+          "path": "extension/artifact_validation/pilot-manifest.json",
+          "commit": "44fb237c6679b0ac644b0162ee5712b287eec823",
+          "git_blob": "5d7e350d296da6d5f6d9a5020a63fe2b02d5c549"
+        },
+        "historical_contract": {
+          "path": "extension/artifact_validation/contracts/pilot-reviewed/cp-sem-019.json",
+          "sha256": "16ec53e2a9258eb6978fa2121aa23306d768ec5abd2ac54359e20ffd55ec8c01",
+          "git_blob": "e5103466204bb1438194c8888a5b530b43088282"
+        },
+        "scope": "Historical selection and reviewed pilot validation",
+        "applies_to": "Exact current contract bytes; selection/technical review is not an explicit researcher or maintainer decision.",
+        "pilot_technical_review": {
+          "path": "extension/artifact_validation/pilot-results.json",
+          "sha256": "f44042fa25b92dcce196d48e3f9e851f00f6219d610f72184332c388ac3d4ce3"
+        }
+      },
+      "technical": {
+        "status": "PASS",
+        "production_report": {
+          "path": "reports/cp-sem-019.json",
+          "sha256": "418437dbd8b684f5ef60d3ea96f8b49363deb93ce80321396d0c91001aa4c9c0"
+        },
+        "retained_runs": {
+          "clean": {
+            "path": "pilot-pytest/test_cp_sem_019_clean_and_seed0/clean/run_metadata.json",
+            "sha256": "68bdaf928c5245622ee000ac57140bb12333a81a0042cb8f7246f8cdd4a2a945"
+          },
+          "seeded": {
+            "path": "pilot-pytest/test_cp_sem_019_clean_and_seed0/seeded/run_metadata.json",
+            "sha256": "4d85271df383ba368cd31241a660cbf8d932fff9c10af8280dce125c8bdcb6c6"
+          }
+        },
+        "compared_evidence": [
+          {
+            "path": "pilot-pytest/test_cp_sem_019_clean_and_seed0/clean/states/state_0000/dom.html",
+            "sha256": "eeb272a021137d327ae8577ea325613e01a4a13d08b8705f10705e60c1965b81"
+          },
+          {
+            "path": "pilot-pytest/test_cp_sem_019_clean_and_seed0/clean/states/state_0000/aria_snapshot.json",
+            "sha256": "83957739f2b1ee5e41d73850223952f2f155bddc8c17d22de8584a339935cf88"
+          },
+          {
+            "path": "pilot-pytest/test_cp_sem_019_clean_and_seed0/seeded/states/state_0000/dom.html",
+            "sha256": "96fa5c8d0a02b2fa88aabcba83bd19fc589f2b299f8f48232b49c390c83e37cf"
+          },
+          {
+            "path": "pilot-pytest/test_cp_sem_019_clean_and_seed0/seeded/states/state_0000/aria_snapshot.json",
+            "sha256": "532129848f9336f348185ca286227e09c12c8b7120fb1346011ffbf266e34e43"
+          }
+        ],
+        "candidate_recovery": {
+          "record": {
+            "path": "pilot-pytest/test_cp_sem_019_clean_and_seed0/seeded/evaluation/seeded_recovery/course-portal-cp-sem-019-seeded/seeded_recovery_summary.json",
+            "sha256": "868ecff15bcbe23bf4817fb840ec28884ba49057fbb5ae6b2160d057f36257c2"
+          },
+          "candidate_ids": [
+            "cand_45b987555859"
+          ]
+        },
+        "seeded_candidate_file": {
+          "path": "pilot-pytest/test_cp_sem_019_clean_and_seed0/seeded/candidates/candidates.jsonl",
+          "sha256": "938b635c114db3815efdec5aa89a306e8bc9bc2c9922607871eaa0e387c932b4"
+        },
+        "transition": "NOT_APPLICABLE",
+        "destination_isolation": "NOT_APPLICABLE",
+        "destination_references": {}
+      },
+      "assessment": {
+        "finding": "SUPPORTED_ON_RETAINED_EVIDENCE",
+        "rationale": "The visible instructor caption identifies Maya Ortiz. The alternative names Daniel Weber, a different instructor in this course catalogue.",
+        "limitations": "Bound to the retained case and exact active contract, not a fresh reproduction or release decision.",
+        "additional_source_evidence": [],
+        "scope": "Non-blind evidence-based assessment; not a researcher acceptance."
+      },
+      "reconciliation_outcome": "PROPOSE_EXACT_CONTRACT_APPROVAL",
+      "approval_required": true,
+      "remaining_blocker": "Explicit maintainer decision; no missing technical inputs found."
+    },
+    {
+      "case_id": "cp-sem-031",
+      "group": "B",
+      "taxonomy": "language-of-parts-mismatch",
+      "scenario": "Spanish example sentence is declared Portuguese",
+      "active_contract": {
+        "path": "extension/artifact_validation/contracts/pilot-reviewed/cp-sem-031.json",
+        "sha256": "d163b2c0685024c68afe5a8b418848a6beeec98922a00058ad3f935d8c91b967"
+      },
+      "active_manifest": {
+        "path": "extension/artifact_validation/pilot-manifest-v2.json",
+        "sha256": "13cc0b1a16a9e6795c61f8852c0a3d9ce58dcaba05ffa21394c5241ac8644cee"
+      },
+      "historical_review": {
+        "initial_selection": {
+          "path": "extension/artifact_validation/pilot-manifest.json",
+          "commit": "44fb237c6679b0ac644b0162ee5712b287eec823",
+          "git_blob": "5d7e350d296da6d5f6d9a5020a63fe2b02d5c549"
+        },
+        "historical_contract": {
+          "path": "extension/artifact_validation/contracts/pilot-reviewed/cp-sem-031.json",
+          "sha256": "d163b2c0685024c68afe5a8b418848a6beeec98922a00058ad3f935d8c91b967",
+          "git_blob": "7e77dc8f6ffec0004346ec4a340e60fd74a9b870"
+        },
+        "scope": "Historical selection and reviewed pilot validation",
+        "applies_to": "Exact current contract bytes; selection/technical review is not an explicit researcher or maintainer decision.",
+        "pilot_technical_review": {
+          "path": "extension/artifact_validation/pilot-results.json",
+          "sha256": "f44042fa25b92dcce196d48e3f9e851f00f6219d610f72184332c388ac3d4ce3"
+        }
+      },
+      "technical": {
+        "status": "PASS",
+        "production_report": {
+          "path": "reports/cp-sem-031.json",
+          "sha256": "d8103db7b8caffe3a188daec1703c6a9c76d73341e4dabc2ad20e18692e658f3"
+        },
+        "retained_runs": {
+          "clean": {
+            "path": "pilot-pytest/test_cp_sem_031_clean_and_seed0/clean/run_metadata.json",
+            "sha256": "0046df7f399a5d112067010aec28f1b1a23a3b437a1c01cda106aaa6cd3e7e52"
+          },
+          "seeded": {
+            "path": "pilot-pytest/test_cp_sem_031_clean_and_seed0/seeded/run_metadata.json",
+            "sha256": "134b72619b222def76e3a6920a9cd62c673f406e4c5a77031864feb4862bda76"
+          }
+        },
+        "compared_evidence": [
+          {
+            "path": "pilot-pytest/test_cp_sem_031_clean_and_seed0/clean/states/state_0000/dom.html",
+            "sha256": "ef981db12786dc058bd3ca668d50d38915ab013fa43933c1d8354a0c9469eab9"
+          },
+          {
+            "path": "pilot-pytest/test_cp_sem_031_clean_and_seed0/clean/states/state_0000/aria_snapshot.json",
+            "sha256": "35e60c44bcb1bdcd8d5c6179a2a8cd91569d6ddec04abb9ede8db18e085f64e9"
+          },
+          {
+            "path": "pilot-pytest/test_cp_sem_031_clean_and_seed0/seeded/states/state_0000/dom.html",
+            "sha256": "d586ff07d8771f8f267b22b951de2913e2c072942cf4f338b369336ab4d8a86c"
+          },
+          {
+            "path": "pilot-pytest/test_cp_sem_031_clean_and_seed0/seeded/states/state_0000/aria_snapshot.json",
+            "sha256": "35e60c44bcb1bdcd8d5c6179a2a8cd91569d6ddec04abb9ede8db18e085f64e9"
+          }
+        ],
+        "candidate_recovery": {
+          "record": {
+            "path": "pilot-pytest/test_cp_sem_031_clean_and_seed0/seeded/evaluation/seeded_recovery/course-portal-cp-sem-031-seeded/seeded_recovery_summary.json",
+            "sha256": "7178ccae0100223dd9b2285dc9d8b64c663adafaf4cd7c9de507fb23133a1158"
+          },
+          "candidate_ids": [
+            "cand_05b544ea814c"
+          ]
+        },
+        "seeded_candidate_file": {
+          "path": "pilot-pytest/test_cp_sem_031_clean_and_seed0/seeded/candidates/candidates.jsonl",
+          "sha256": "79ccbc323769d8b90098b477f4ea07f826ef15f880a838be419d794f2da7e120"
+        },
+        "transition": "NOT_APPLICABLE",
+        "destination_isolation": "NOT_APPLICABLE",
+        "destination_references": {}
+      },
+      "assessment": {
+        "finding": "SUPPORTED_ON_RETAINED_EVIDENCE",
+        "rationale": "The Spanish example sentence is unchanged in the Spanish lesson, but its local language becomes Portuguese. This changes pronunciation metadata, not visible translation.",
+        "limitations": "Bound to the retained case and exact active contract, not a fresh reproduction or release decision.",
+        "additional_source_evidence": [],
+        "scope": "Non-blind evidence-based assessment; not a researcher acceptance."
+      },
+      "reconciliation_outcome": "PROPOSE_EXACT_CONTRACT_APPROVAL",
+      "approval_required": true,
+      "remaining_blocker": "Explicit maintainer decision; no missing technical inputs found."
+    },
+    {
+      "case_id": "cp-sem-040",
+      "group": "B",
+      "taxonomy": "heading-not-descriptive",
+      "scenario": "Leave course dialog heading says Course completed",
+      "active_contract": {
+        "path": "extension/artifact_validation/contracts/pilot-reviewed/cp-sem-040.json",
+        "sha256": "4b1fa409edd317742f99f96047b4e4b1e7005d9a6eedef9919fbc602809cb295"
+      },
+      "active_manifest": {
+        "path": "extension/artifact_validation/pilot-manifest-v2.json",
+        "sha256": "13cc0b1a16a9e6795c61f8852c0a3d9ce58dcaba05ffa21394c5241ac8644cee"
+      },
+      "historical_review": {
+        "initial_selection": {
+          "path": "extension/artifact_validation/pilot-manifest.json",
+          "commit": "44fb237c6679b0ac644b0162ee5712b287eec823",
+          "git_blob": "5d7e350d296da6d5f6d9a5020a63fe2b02d5c549"
+        },
+        "historical_contract": {
+          "path": "extension/artifact_validation/contracts/pilot-reviewed/cp-sem-040.json",
+          "sha256": "4b1fa409edd317742f99f96047b4e4b1e7005d9a6eedef9919fbc602809cb295",
+          "git_blob": "c375c02ccddf6b2482a6ed372f944cb9ca17c9c9"
+        },
+        "scope": "Historical selection and reviewed pilot validation",
+        "applies_to": "Exact current contract bytes; selection/technical review is not an explicit researcher or maintainer decision.",
+        "pilot_technical_review": {
+          "path": "extension/artifact_validation/pilot-results.json",
+          "sha256": "f44042fa25b92dcce196d48e3f9e851f00f6219d610f72184332c388ac3d4ce3"
+        }
+      },
+      "technical": {
+        "status": "PASS",
+        "production_report": {
+          "path": "reports/cp-sem-040.json",
+          "sha256": "78ffec119cd7cec8438a66c2e66df1de5b33988c25422e224b1e98930d7cd1f1"
+        },
+        "retained_runs": {
+          "clean": {
+            "path": "pilot-pytest/test_cp_sem_040_clean_and_seed0/clean/run_metadata.json",
+            "sha256": "f0d773e622b43111d09da3d94db940fb8832ea36c8a39cf6e1c07c1ff05a4d48"
+          },
+          "seeded": {
+            "path": "pilot-pytest/test_cp_sem_040_clean_and_seed0/seeded/run_metadata.json",
+            "sha256": "6e5709c90de1fb17f0db812de662ce2ba60c0afdaf267698460b31dfab94f3a5"
+          }
+        },
+        "compared_evidence": [
+          {
+            "path": "pilot-pytest/test_cp_sem_040_clean_and_seed0/clean/states/state_0000/dom.html",
+            "sha256": "e8a986752cc1ed0fb68da763e68385866ea2c5456f24b2eb7d30478466c3a42b"
+          },
+          {
+            "path": "pilot-pytest/test_cp_sem_040_clean_and_seed0/clean/states/state_0000/aria_snapshot.json",
+            "sha256": "a041f8a786847587e188b0ddf8916d1de43aeaa8c7b327b0fbcde5be1342aad7"
+          },
+          {
+            "path": "pilot-pytest/test_cp_sem_040_clean_and_seed0/seeded/states/state_0000/dom.html",
+            "sha256": "0275c7411171c6698eede3087a64022d393fcbeb6512de8849b4047cf37d989b"
+          },
+          {
+            "path": "pilot-pytest/test_cp_sem_040_clean_and_seed0/seeded/states/state_0000/aria_snapshot.json",
+            "sha256": "d658399c1a9d9a24747f598e782b55a7cd0c61376481a43a8d256a8da7bad6f4"
+          }
+        ],
+        "candidate_recovery": {
+          "record": {
+            "path": "pilot-pytest/test_cp_sem_040_clean_and_seed0/seeded/evaluation/seeded_recovery/course-portal-cp-sem-040-seeded/seeded_recovery_summary.json",
+            "sha256": "b68e5c893b38fb348f367f82bb603fa457b05c2e00a88b969e7700fe62cfb961"
+          },
+          "candidate_ids": [
+            "cand_9ce1c2d5510e"
+          ]
+        },
+        "seeded_candidate_file": {
+          "path": "pilot-pytest/test_cp_sem_040_clean_and_seed0/seeded/candidates/candidates.jsonl",
+          "sha256": "8d6885a82e945f93eccdc2f64681b3cc03cd863394fe241652e9036d0c01f5ba"
+        },
+        "transition": "NOT_APPLICABLE",
+        "destination_isolation": "NOT_APPLICABLE",
+        "destination_references": {}
+      },
+      "assessment": {
+        "finding": "SUPPORTED_ON_RETAINED_EVIDENCE",
+        "rationale": "The dialog still asks for confirmation of leaving and exposes Leave and Cancel actions. Course completed describes an outcome that has not occurred.",
+        "limitations": "Bound to the retained case and exact active contract, not a fresh reproduction or release decision.",
+        "additional_source_evidence": [],
+        "scope": "Non-blind evidence-based assessment; not a researcher acceptance."
+      },
+      "reconciliation_outcome": "PROPOSE_EXACT_CONTRACT_APPROVAL",
+      "approval_required": true,
+      "remaining_blocker": "Explicit maintainer decision; no missing technical inputs found."
+    },
+    {
+      "case_id": "cp-sem-052",
+      "group": "B",
+      "taxonomy": "aria-state-mismatch",
+      "scenario": "Partially selected Select all checkbox reports checked",
+      "active_contract": {
+        "path": "extension/artifact_validation/contracts/pilot-reviewed/cp-sem-052.json",
+        "sha256": "a1c31818fc6cbcf575d5ca0f487ff1b9f58b4e246ff6ec00886dceb37e2cdb7d"
+      },
+      "active_manifest": {
+        "path": "extension/artifact_validation/pilot-manifest-v2.json",
+        "sha256": "13cc0b1a16a9e6795c61f8852c0a3d9ce58dcaba05ffa21394c5241ac8644cee"
+      },
+      "historical_review": {
+        "initial_selection": {
+          "path": "extension/artifact_validation/pilot-manifest.json",
+          "commit": "44fb237c6679b0ac644b0162ee5712b287eec823",
+          "git_blob": "5d7e350d296da6d5f6d9a5020a63fe2b02d5c549"
+        },
+        "historical_contract": {
+          "path": "extension/artifact_validation/contracts/pilot-reviewed/cp-sem-052.json",
+          "sha256": "a1c31818fc6cbcf575d5ca0f487ff1b9f58b4e246ff6ec00886dceb37e2cdb7d",
+          "git_blob": "b855b6a474a7dc5d9f0344dd868850d597fa871c"
+        },
+        "scope": "Historical selection and reviewed pilot validation",
+        "applies_to": "Exact current contract bytes; selection/technical review is not an explicit researcher or maintainer decision.",
+        "pilot_technical_review": {
+          "path": "extension/artifact_validation/pilot-results.json",
+          "sha256": "f44042fa25b92dcce196d48e3f9e851f00f6219d610f72184332c388ac3d4ce3"
+        }
+      },
+      "technical": {
+        "status": "PASS",
+        "production_report": {
+          "path": "reports/cp-sem-052.json",
+          "sha256": "068c2b11b15f1f545841f5b8007d4e3adf8b085f82f7b84fbd52941a53da9740"
+        },
+        "retained_runs": {
+          "clean": {
+            "path": "pilot-pytest/test_cp_sem_052_clean_and_seed0/clean/run_metadata.json",
+            "sha256": "9312ce8984a21167acab9fb21366438188db3f43b17d510af7dab24516366c0e"
+          },
+          "seeded": {
+            "path": "pilot-pytest/test_cp_sem_052_clean_and_seed0/seeded/run_metadata.json",
+            "sha256": "3da6587c3c0d64f8f95afce0e72d6e75a6cd88298c9070191a4c6fd6ada3799b"
+          }
+        },
+        "compared_evidence": [
+          {
+            "path": "pilot-pytest/test_cp_sem_052_clean_and_seed0/clean/states/state_0000/dom.html",
+            "sha256": "eeb272a021137d327ae8577ea325613e01a4a13d08b8705f10705e60c1965b81"
+          },
+          {
+            "path": "pilot-pytest/test_cp_sem_052_clean_and_seed0/clean/states/state_0000/aria_snapshot.json",
+            "sha256": "83957739f2b1ee5e41d73850223952f2f155bddc8c17d22de8584a339935cf88"
+          },
+          {
+            "path": "pilot-pytest/test_cp_sem_052_clean_and_seed0/seeded/states/state_0000/dom.html",
+            "sha256": "13543ed27f5da840203edb5c547e9d9dd984540e3a7ae428dc777945eaa89c75"
+          },
+          {
+            "path": "pilot-pytest/test_cp_sem_052_clean_and_seed0/seeded/states/state_0000/aria_snapshot.json",
+            "sha256": "507a18c958fd4ec5d799f7cb27bef85f6676c3e045d72e2e69504734c5e164eb"
+          }
+        ],
+        "candidate_recovery": {
+          "record": {
+            "path": "pilot-pytest/test_cp_sem_052_clean_and_seed0/seeded/evaluation/seeded_recovery/course-portal-cp-sem-052-seeded/seeded_recovery_summary.json",
+            "sha256": "2f7158ca93cfbc2f2aaccbb50c612c99886ba119b293d9cd67fd1e5a9e121500"
+          },
+          "candidate_ids": [
+            "cand_b1fd29c18e5c"
+          ]
+        },
+        "seeded_candidate_file": {
+          "path": "pilot-pytest/test_cp_sem_052_clean_and_seed0/seeded/candidates/candidates.jsonl",
+          "sha256": "225afb909c98e5496f20a17d6a76683d773b626dd90e0df5591b716b1ba7b065"
+        },
+        "transition": "NOT_APPLICABLE",
+        "destination_isolation": "NOT_APPLICABLE",
+        "destination_references": {}
+      },
+      "assessment": {
+        "finding": "SUPPORTED_ON_RETAINED_EVIDENCE",
+        "rationale": "Only two of four lessons are selected. Announcing the Select all checkbox as checked instead of mixed overstates the actual selection.",
+        "limitations": "Bound to the retained case and exact active contract, not a fresh reproduction or release decision.",
+        "additional_source_evidence": [],
+        "scope": "Non-blind evidence-based assessment; not a researcher acceptance."
+      },
+      "reconciliation_outcome": "PROPOSE_EXACT_CONTRACT_APPROVAL",
+      "approval_required": true,
+      "remaining_blocker": "Explicit maintainer decision; no missing technical inputs found."
+    },
+    {
+      "case_id": "cp-sem-054",
+      "group": "B",
+      "taxonomy": "autocomplete-purpose-mismatch",
+      "scenario": "Birth day field declares the birth month purpose",
+      "active_contract": {
+        "path": "extension/artifact_validation/contracts/pilot-reviewed/cp-sem-054.json",
+        "sha256": "a38345253d6d700a608ff0ab19128cf4dd928860fcac136742a25dd5cac04011"
+      },
+      "active_manifest": {
+        "path": "extension/artifact_validation/pilot-manifest-v2.json",
+        "sha256": "13cc0b1a16a9e6795c61f8852c0a3d9ce58dcaba05ffa21394c5241ac8644cee"
+      },
+      "historical_review": {
+        "initial_selection": {
+          "path": "extension/artifact_validation/pilot-manifest.json",
+          "commit": "44fb237c6679b0ac644b0162ee5712b287eec823",
+          "git_blob": "5d7e350d296da6d5f6d9a5020a63fe2b02d5c549"
+        },
+        "historical_contract": {
+          "path": "extension/artifact_validation/contracts/pilot-reviewed/cp-sem-054.json",
+          "sha256": "a38345253d6d700a608ff0ab19128cf4dd928860fcac136742a25dd5cac04011",
+          "git_blob": "35610e371173258956c5bcc3b14b3e01df56e446"
+        },
+        "scope": "Historical selection and reviewed pilot validation",
+        "applies_to": "Exact current contract bytes; selection/technical review is not an explicit researcher or maintainer decision.",
+        "pilot_technical_review": {
+          "path": "extension/artifact_validation/pilot-results.json",
+          "sha256": "f44042fa25b92dcce196d48e3f9e851f00f6219d610f72184332c388ac3d4ce3"
+        }
+      },
+      "technical": {
+        "status": "PASS",
+        "production_report": {
+          "path": "reports/cp-sem-054.json",
+          "sha256": "e2e11e9548087f62eebe89c479b8878290ec610299c1bc3aa0ecd95b16d207bf"
+        },
+        "retained_runs": {
+          "clean": {
+            "path": "pilot-pytest/test_cp_sem_054_clean_and_seed0/clean/run_metadata.json",
+            "sha256": "fa12ff447b480d91741ab68891ed0a8d4724a46179367eca6fe81763f763ac03"
+          },
+          "seeded": {
+            "path": "pilot-pytest/test_cp_sem_054_clean_and_seed0/seeded/run_metadata.json",
+            "sha256": "3f4eaddaa502503ec9f8c477a3c932d9211c27bd43599a1bd7cb3b6eb8f076a5"
+          }
+        },
+        "compared_evidence": [
+          {
+            "path": "pilot-pytest/test_cp_sem_054_clean_and_seed0/clean/states/state_0000/dom.html",
+            "sha256": "e254148159a0d567a420505d66a38af7c6f2cb15d47967599a9c96897bfdae6a"
+          },
+          {
+            "path": "pilot-pytest/test_cp_sem_054_clean_and_seed0/clean/states/state_0000/aria_snapshot.json",
+            "sha256": "508f8486a8a8a1143bf716a1e71fe5432f663e4ce639e2bcfeb060b673cbdc0b"
+          },
+          {
+            "path": "pilot-pytest/test_cp_sem_054_clean_and_seed0/seeded/states/state_0000/dom.html",
+            "sha256": "e081ec9cb4417cd889385781e10c9444024b72ebafbf289b5f2736d002219630"
+          },
+          {
+            "path": "pilot-pytest/test_cp_sem_054_clean_and_seed0/seeded/states/state_0000/aria_snapshot.json",
+            "sha256": "508f8486a8a8a1143bf716a1e71fe5432f663e4ce639e2bcfeb060b673cbdc0b"
+          }
+        ],
+        "candidate_recovery": {
+          "record": {
+            "path": "pilot-pytest/test_cp_sem_054_clean_and_seed0/seeded/evaluation/seeded_recovery/course-portal-cp-sem-054-seeded/seeded_recovery_summary.json",
+            "sha256": "b51fdce455105043dd65b809adc1a640ad0ace79cbaf7ab4853bfd7cdf313a4b"
+          },
+          "candidate_ids": [
+            "cand_af6e11d0c71e"
+          ]
+        },
+        "seeded_candidate_file": {
+          "path": "pilot-pytest/test_cp_sem_054_clean_and_seed0/seeded/candidates/candidates.jsonl",
+          "sha256": "8e76240f3c487ed037a4007bdf0e7fa08cafc181c5a04229a086f9b299664b29"
+        },
+        "transition": "NOT_APPLICABLE",
+        "destination_isolation": "NOT_APPLICABLE",
+        "destination_references": {}
+      },
+      "assessment": {
+        "finding": "SUPPORTED_ON_RETAINED_EVIDENCE",
+        "rationale": "The visible Day field accepts 1 through 31 and has a separate Month peer. bday-month on the Day control requests the wrong input purpose.",
+        "limitations": "Bound to the retained case and exact active contract, not a fresh reproduction or release decision.",
+        "additional_source_evidence": [],
+        "scope": "Non-blind evidence-based assessment; not a researcher acceptance."
+      },
+      "reconciliation_outcome": "PROPOSE_EXACT_CONTRACT_APPROVAL",
+      "approval_required": true,
+      "remaining_blocker": "Explicit maintainer decision; no missing technical inputs found."
+    },
+    {
+      "case_id": "cp-sem-055",
+      "group": "B",
+      "taxonomy": "aria-state-mismatch",
+      "scenario": "Course outline marks Lesson 3 as selected on the Lesson 1 page",
+      "active_contract": {
+        "path": "extension/artifact_validation/contracts/approved/cp-sem-055.json",
+        "sha256": "1a20049c10b39382a5365463ecae5e826a613ba61886ed1c078f9cc78b45a5bf"
+      },
+      "active_manifest": {
+        "path": "extension/artifact_validation/approved-manifest.json",
+        "sha256": "5608c0ad0eef238aab3cdae06a078065b4c19b8f4daa1509e6bfc12383a3af37"
+      },
+      "historical_review": {
+        "initial_selection": {
+          "path": "extension/artifact_validation/approved-manifest.json",
+          "commit": "44fb237c6679b0ac644b0162ee5712b287eec823",
+          "git_blob": "002a61ea485842b530f2918d54614bef61948791"
+        },
+        "historical_contract": {
+          "path": "extension/artifact_validation/contracts/approved/cp-sem-055.json",
+          "sha256": "1a20049c10b39382a5365463ecae5e826a613ba61886ed1c078f9cc78b45a5bf",
+          "git_blob": "f40e1dedc3b307adb758776bb4fa57f684790b04"
+        },
+        "scope": "Historical selection in the approved cohort",
+        "applies_to": "Exact current contract bytes; selection/technical review is not an explicit researcher or maintainer decision."
+      },
+      "technical": {
+        "status": "PASS",
+        "production_report": {
+          "path": "reports/cp-sem-055.json",
+          "sha256": "a8883c68856b2301cc90f079fea8116f5288acc2b67c31f141dd6525181a3ff8"
+        },
+        "retained_runs": {
+          "clean": {
+            "path": "pytest-course-state-final-focused/test_cp_sem_055_clean_and_seed0/clean/run_metadata.json",
+            "sha256": "09f4edb2f790ac6df9446de1c81033e518c46ac6a987bceaebc9db07c858a35c"
+          },
+          "seeded": {
+            "path": "pytest-course-state-final-focused/test_cp_sem_055_clean_and_seed0/seeded/run_metadata.json",
+            "sha256": "4f54c74a454ce71cd7b4eb2c334db37f174b5c17ce4a44007493677494035d02"
+          }
+        },
+        "compared_evidence": [
+          {
+            "path": "pytest-course-state-final-focused/test_cp_sem_055_clean_and_seed0/clean/states/state_0000/dom.html",
+            "sha256": "cda6ba73e3cf6b3c4b2af3f0330ac4fa3bf83024ee988d90326bec086297f5a5"
+          },
+          {
+            "path": "pytest-course-state-final-focused/test_cp_sem_055_clean_and_seed0/clean/states/state_0000/aria_snapshot.json",
+            "sha256": "412d19acceb1f9540653a8d9fa84fde307a9f00799fa04bb9b40aa067ec65768"
+          },
+          {
+            "path": "pytest-course-state-final-focused/test_cp_sem_055_clean_and_seed0/seeded/states/state_0000/dom.html",
+            "sha256": "7003727bcf983629c086e2c5231f74f2e746a2f7db203abde74b6520721f6767"
+          },
+          {
+            "path": "pytest-course-state-final-focused/test_cp_sem_055_clean_and_seed0/seeded/states/state_0000/aria_snapshot.json",
+            "sha256": "ea81000ee2331d387439e09a8a409eef67df5fa319f9051031cc69b6d73081c8"
+          }
+        ],
+        "candidate_recovery": {
+          "record": {
+            "path": "pytest-course-state-final-focused/test_cp_sem_055_clean_and_seed0/seeded/evaluation/seeded_recovery/course-portal-cp-sem-055-seeded/seeded_recovery_summary.json",
+            "sha256": "9888684be9d0d3a7d2fe14960b94d56246cf2f96d137301844871d6724eddede"
+          },
+          "candidate_ids": [
+            "cand_5e7913877737"
+          ]
+        },
+        "seeded_candidate_file": {
+          "path": "pytest-course-state-final-focused/test_cp_sem_055_clean_and_seed0/seeded/candidates/candidates.jsonl",
+          "sha256": "6c9ff9cc87bfd27c080afbf7bb5bf9003e22d54350dbe6dacb6f6005aae76b05"
+        },
+        "transition": "NOT_APPLICABLE",
+        "destination_isolation": "NOT_APPLICABLE",
+        "destination_references": {}
+      },
+      "assessment": {
+        "finding": "SUPPORTED_ON_RETAINED_EVIDENCE",
+        "rationale": "Lesson 1 remains the visible page and current outline context. The coordinated aria-selected change instead identifies Lesson 3; both sides of that swap matter.",
+        "limitations": "Bound to the retained case and exact active contract, not a fresh reproduction or release decision.",
+        "additional_source_evidence": [],
+        "scope": "Non-blind evidence-based assessment; not a researcher acceptance."
+      },
+      "reconciliation_outcome": "PROPOSE_EXACT_CONTRACT_APPROVAL",
+      "approval_required": true,
+      "remaining_blocker": "Explicit maintainer decision; no missing technical inputs found."
+    },
+    {
+      "case_id": "cp-sem-061",
+      "group": "B",
+      "taxonomy": "link-text-mismatch",
+      "scenario": "View course link on the Statistics card opens Visual Design",
+      "active_contract": {
+        "path": "extension/artifact_validation/contracts/approved/cp-sem-061.json",
+        "sha256": "b91df87fa085c3a456a1525b1f2b53e33b74b51ee03f703d00fdfacb48e900e5"
+      },
+      "active_manifest": {
+        "path": "extension/artifact_validation/approved-manifest.json",
+        "sha256": "5608c0ad0eef238aab3cdae06a078065b4c19b8f4daa1509e6bfc12383a3af37"
+      },
+      "historical_review": {
+        "initial_selection": {
+          "path": "extension/artifact_validation/approved-manifest.json",
+          "commit": "44fb237c6679b0ac644b0162ee5712b287eec823",
+          "git_blob": "002a61ea485842b530f2918d54614bef61948791"
+        },
+        "historical_contract": {
+          "path": "extension/artifact_validation/contracts/approved/cp-sem-061.json",
+          "sha256": "b91df87fa085c3a456a1525b1f2b53e33b74b51ee03f703d00fdfacb48e900e5",
+          "git_blob": "a67251be1b23842d98e2674a672b83761f4d3693"
+        },
+        "scope": "Historical selection in the approved cohort",
+        "applies_to": "Exact current contract bytes; selection/technical review is not an explicit researcher or maintainer decision."
+      },
+      "technical": {
+        "status": "PASS",
+        "production_report": {
+          "path": "reports/cp-sem-061.json",
+          "sha256": "3e7bf16d1c309a1c5f22eb6b802f0a336b04846c6131553aad78b341ba916c56"
+        },
+        "retained_runs": {
+          "clean": {
+            "path": "legacy-backfill-pytest/test_cp_sem_061_requires_obser0/clean/run_metadata.json",
+            "sha256": "72931b52f6204ec6ebc281e186ca3681efc8a99b1c45c00c0a5a3d3859234557"
+          },
+          "seeded": {
+            "path": "legacy-backfill-pytest/test_cp_sem_061_requires_obser0/seeded/run_metadata.json",
+            "sha256": "e7a730da1bb684d32de9e53403adb9a0a8815755c80cc51b4250710557bf8fef"
+          }
+        },
+        "compared_evidence": [
+          {
+            "path": "legacy-backfill-pytest/test_cp_sem_061_requires_obser0/clean/states/state_0000/dom.html",
+            "sha256": "8619f2eaa993ba5001035e49bc4f9f443455704665dead121e5ccf2f9455972d"
+          },
+          {
+            "path": "legacy-backfill-pytest/test_cp_sem_061_requires_obser0/clean/states/state_0000/aria_snapshot.json",
+            "sha256": "56d63a88c8895ca662780659c71b3d9a2021b5e4bad7dec788007f5187413efc"
+          },
+          {
+            "path": "legacy-backfill-pytest/test_cp_sem_061_requires_obser0/clean/states/state_0001/dom.html",
+            "sha256": "393459b6cfae4ab2582c3e9ebbabd4f8db3ab8ee7308a07fb986f26f3cd61e85"
+          },
+          {
+            "path": "legacy-backfill-pytest/test_cp_sem_061_requires_obser0/clean/states/state_0001/aria_snapshot.json",
+            "sha256": "d4381359db30def6be413755aab9f3a6e677af32d0d40a07bda89b31f6db1976"
+          },
+          {
+            "path": "legacy-backfill-pytest/test_cp_sem_061_requires_obser0/seeded/states/state_0000/dom.html",
+            "sha256": "8619f2eaa993ba5001035e49bc4f9f443455704665dead121e5ccf2f9455972d"
+          },
+          {
+            "path": "legacy-backfill-pytest/test_cp_sem_061_requires_obser0/seeded/states/state_0000/aria_snapshot.json",
+            "sha256": "56d63a88c8895ca662780659c71b3d9a2021b5e4bad7dec788007f5187413efc"
+          },
+          {
+            "path": "legacy-backfill-pytest/test_cp_sem_061_requires_obser0/seeded/states/state_0001/dom.html",
+            "sha256": "adee04bd13abe71c325e758fe45e85e2af5169b94d44b759b9f793cb909dcb72"
+          },
+          {
+            "path": "legacy-backfill-pytest/test_cp_sem_061_requires_obser0/seeded/states/state_0001/aria_snapshot.json",
+            "sha256": "34ec3cb1f30202af2aad9c51337845e07decca75091a6eb06fc5793f5c85553b"
+          }
+        ],
+        "candidate_recovery": {
+          "record": {
+            "path": "legacy-backfill-pytest/test_cp_sem_061_requires_obser0/seeded/evaluation/seeded_recovery/course-portal-cp-sem-061-seeded/seeded_recovery_summary.json",
+            "sha256": "56b1bafe9a26f45976715105534391c4c86ab9cc47028862883083abc99e62e8"
+          },
+          "candidate_ids": [
+            "cand_0fc3a9b9a1b3"
+          ]
+        },
+        "seeded_candidate_file": {
+          "path": "legacy-backfill-pytest/test_cp_sem_061_requires_obser0/seeded/candidates/candidates.jsonl",
+          "sha256": "6fbde2a44f2fc81cf702dd8180ec9811fb9f674154b0d93d61354f8cbcab92bd"
+        },
+        "transition": "PASS",
+        "destination_isolation": "PASS",
+        "destination_references": {
+          "clean": "course-cp-sem-061-clean-statistics",
+          "seeded": "course-cp-sem-061-seeded-visual-design"
+        }
+      },
+      "assessment": {
+        "finding": "SUPPORTED_ON_RETAINED_EVIDENCE",
+        "rationale": "The View course link is scoped by the Statistics for Research card. The seeded activation reaches Visual Design; the observed destination and card context distinguish the mismatch from a generic link label.",
+        "limitations": "Bound to the retained case and exact active contract, not a fresh reproduction or release decision.",
+        "additional_source_evidence": [],
+        "scope": "Non-blind evidence-based assessment; not a researcher acceptance."
+      },
+      "reconciliation_outcome": "PROPOSE_EXACT_CONTRACT_APPROVAL",
+      "approval_required": true,
+      "remaining_blocker": "Explicit maintainer decision; no missing technical inputs found."
+    },
+    {
+      "case_id": "fp-sem-007",
+      "group": "B",
+      "taxonomy": "table-header-association-mismatch",
+      "scenario": "Row header associations go stale after sorting by amount",
+      "active_contract": {
+        "path": "extension/artifact_validation/contracts/approved/fp-sem-007.json",
+        "sha256": "59da704e3874cb1e41264b2ed38d6757b701ae9cdd86fbc795eaa8ca930b793f"
+      },
+      "active_manifest": {
+        "path": "extension/artifact_validation/approved-manifest.json",
+        "sha256": "5608c0ad0eef238aab3cdae06a078065b4c19b8f4daa1509e6bfc12383a3af37"
+      },
+      "historical_review": {
+        "initial_selection": {
+          "path": "extension/artifact_validation/approved-manifest.json",
+          "commit": "44fb237c6679b0ac644b0162ee5712b287eec823",
+          "git_blob": "002a61ea485842b530f2918d54614bef61948791"
+        },
+        "historical_contract": {
+          "path": "extension/artifact_validation/contracts/approved/fp-sem-007.json",
+          "sha256": "59da704e3874cb1e41264b2ed38d6757b701ae9cdd86fbc795eaa8ca930b793f",
+          "git_blob": "9d97925e6c6d0fdf8911cfe91f8998af3a1f6564"
+        },
+        "scope": "Historical selection in the approved cohort",
+        "applies_to": "Exact current contract bytes; selection/technical review is not an explicit researcher or maintainer decision."
+      },
+      "technical": {
+        "status": "PASS",
+        "production_report": {
+          "path": "reports/fp-sem-007.json",
+          "sha256": "2906b6330b87995518e7e7d13a4d2bd17f42f89c173368b1e8b23eb3350c9311"
+        },
+        "retained_runs": {
+          "clean": {
+            "path": "tmp/provenance-four/test_fp_sem_007_only_seeded_st0/clean/run_metadata.json",
+            "sha256": "9c29963bc1401d43c89ea60cede778f5d425f134544b66bca6b5633ff9b84813"
+          },
+          "seeded": {
+            "path": "tmp/provenance-four/test_fp_sem_007_only_seeded_st0/seeded/run_metadata.json",
+            "sha256": "972570d984afe905ae6396b29a78e84303ddaeffe5a6cb44289b44967c083da3"
+          }
+        },
+        "compared_evidence": [
+          {
+            "path": "tmp/provenance-four/test_fp_sem_007_only_seeded_st0/clean/states/state_0000/dom.html",
+            "sha256": "74ae0d053ff66e95454122d879d8029c4dcf1a063d03aec681041955f3f10adf"
+          },
+          {
+            "path": "tmp/provenance-four/test_fp_sem_007_only_seeded_st0/clean/states/state_0000/aria_snapshot.json",
+            "sha256": "df3489e853da54b97a8c9910505b1ff6423013bb9547402ec5bad6b7b4cf45ab"
+          },
+          {
+            "path": "tmp/provenance-four/test_fp_sem_007_only_seeded_st0/seeded/states/state_0000/dom.html",
+            "sha256": "2bedaebf498a713e46179175fe5addbcf264929c7d01b2fd5ecc8da15fb55412"
+          },
+          {
+            "path": "tmp/provenance-four/test_fp_sem_007_only_seeded_st0/seeded/states/state_0000/aria_snapshot.json",
+            "sha256": "df3489e853da54b97a8c9910505b1ff6423013bb9547402ec5bad6b7b4cf45ab"
+          }
+        ],
+        "candidate_recovery": {
+          "record": {
+            "path": "tmp/provenance-four/test_fp_sem_007_only_seeded_st0/seeded/evaluation/seeded_recovery/fp-sem-007-seeded/seeded_recovery_summary.json",
+            "sha256": "9e4b854877f19659fa4c733f3265a0ec6687f4a78994bfcabf3e1348bb5cd53b"
+          },
+          "candidate_ids": [
+            "cand_8381388afdf7"
+          ]
+        },
+        "seeded_candidate_file": {
+          "path": "tmp/provenance-four/test_fp_sem_007_only_seeded_st0/seeded/candidates/candidates.jsonl",
+          "sha256": "1418b5b2d78f6cddb5e364be4689e38b4b5804be2732a0ab78d6e153c96bb018"
+        },
+        "transition": "NOT_APPLICABLE",
+        "destination_isolation": "NOT_APPLICABLE",
+        "destination_references": {}
+      },
+      "assessment": {
+        "finding": "SUPPORTED_ON_RETAINED_EVIDENCE",
+        "rationale": "After sort, the amount cells stay in their visible transaction rows, but selected headers reference other row IDs. The amount is attributed to the wrong transaction in the programmatic table association.",
+        "limitations": "Bound to the retained case and exact active contract, not a fresh reproduction or release decision.",
+        "additional_source_evidence": [],
+        "scope": "Non-blind evidence-based assessment; not a researcher acceptance."
+      },
+      "reconciliation_outcome": "PROPOSE_EXACT_CONTRACT_APPROVAL",
+      "approval_required": true,
+      "remaining_blocker": "Explicit maintainer decision; no missing technical inputs found."
+    },
+    {
+      "case_id": "fp-sem-008",
+      "group": "B",
+      "taxonomy": "table-header-association-mismatch",
+      "scenario": "All Amount cells are associated with the Category header",
+      "active_contract": {
+        "path": "extension/artifact_validation/contracts/approved/fp-sem-008.json",
+        "sha256": "8c8833fa67e073ea0e93a9a33ce80931ccdc400d5367b8320c7ba118703c8048"
+      },
+      "active_manifest": {
+        "path": "extension/artifact_validation/approved-manifest.json",
+        "sha256": "5608c0ad0eef238aab3cdae06a078065b4c19b8f4daa1509e6bfc12383a3af37"
+      },
+      "historical_review": {
+        "initial_selection": {
+          "path": "extension/artifact_validation/approved-manifest.json",
+          "commit": "44fb237c6679b0ac644b0162ee5712b287eec823",
+          "git_blob": "002a61ea485842b530f2918d54614bef61948791"
+        },
+        "historical_contract": {
+          "path": "extension/artifact_validation/contracts/approved/fp-sem-008.json",
+          "sha256": "8c8833fa67e073ea0e93a9a33ce80931ccdc400d5367b8320c7ba118703c8048",
+          "git_blob": "0b8dfa2935b8ecfbd01b73cb1d8cfbd8242301d6"
+        },
+        "scope": "Historical selection in the approved cohort",
+        "applies_to": "Exact current contract bytes; selection/technical review is not an explicit researcher or maintainer decision."
+      },
+      "technical": {
+        "status": "PASS",
+        "production_report": {
+          "path": "reports/fp-sem-008.json",
+          "sha256": "04d910966d6f6e64a93a57bba16afc0ec3fe4b2d3783cf0f7f91b2c618adbc3c"
+        },
+        "retained_runs": {
+          "clean": {
+            "path": "tmp/provenance-four/test_fp_sem_008_only_seeded_am0/clean/run_metadata.json",
+            "sha256": "b62aa61ddb4fd95ab9758615b938c666d131816e8c49ed1e762fee9880568b28"
+          },
+          "seeded": {
+            "path": "tmp/provenance-four/test_fp_sem_008_only_seeded_am0/seeded/run_metadata.json",
+            "sha256": "c45dda11416f0ae5775aeb28c42b4dd8206bf568860c44def6d08d7fb4373c61"
+          }
+        },
+        "compared_evidence": [
+          {
+            "path": "tmp/provenance-four/test_fp_sem_008_only_seeded_am0/clean/states/state_0000/dom.html",
+            "sha256": "1b80672320fde6d005071996436257b5c027478de7eeec9d3ca83d7224953fe7"
+          },
+          {
+            "path": "tmp/provenance-four/test_fp_sem_008_only_seeded_am0/clean/states/state_0000/aria_snapshot.json",
+            "sha256": "2918c696eaa04f30ebca4f7664e517f77d4407dab9a9635712f6137afef330b1"
+          },
+          {
+            "path": "tmp/provenance-four/test_fp_sem_008_only_seeded_am0/seeded/states/state_0000/dom.html",
+            "sha256": "397fa926e1186afb26d933493261011882b16e9e179a2610bbb3f6afc45f4efd"
+          },
+          {
+            "path": "tmp/provenance-four/test_fp_sem_008_only_seeded_am0/seeded/states/state_0000/aria_snapshot.json",
+            "sha256": "2918c696eaa04f30ebca4f7664e517f77d4407dab9a9635712f6137afef330b1"
+          }
+        ],
+        "candidate_recovery": {
+          "record": {
+            "path": "tmp/provenance-four/test_fp_sem_008_only_seeded_am0/seeded/evaluation/seeded_recovery/fp-sem-008-seeded/seeded_recovery_summary.json",
+            "sha256": "a64449ec4197bd8b1fa14985b5f39436928f4556d4f32de9535fccc16941252f"
+          },
+          "candidate_ids": [
+            "cand_6617a0ca35ed"
+          ]
+        },
+        "seeded_candidate_file": {
+          "path": "tmp/provenance-four/test_fp_sem_008_only_seeded_am0/seeded/candidates/candidates.jsonl",
+          "sha256": "bd404e0b08b26faad15a05f8969f58b53edbefbd6d1173e20f98d6eef78af1fa"
+        },
+        "transition": "NOT_APPLICABLE",
+        "destination_isolation": "NOT_APPLICABLE",
+        "destination_references": {}
+      },
+      "assessment": {
+        "finding": "SUPPORTED_ON_RETAINED_EVIDENCE",
+        "rationale": "The cells retain the amounts and correct row IDs, but the explicit column header changes from Amount to Category. The data are thereby announced under the wrong column purpose.",
+        "limitations": "Bound to the retained case and exact active contract, not a fresh reproduction or release decision.",
+        "additional_source_evidence": [],
+        "scope": "Non-blind evidence-based assessment; not a researcher acceptance."
+      },
+      "reconciliation_outcome": "PROPOSE_EXACT_CONTRACT_APPROVAL",
+      "approval_required": true,
+      "remaining_blocker": "Explicit maintainer decision; no missing technical inputs found."
+    },
+    {
+      "case_id": "fp-sem-014",
+      "group": "B",
+      "taxonomy": "image-alt-not-descriptive",
+      "scenario": "Branch map alt gives the wrong address",
+      "active_contract": {
+        "path": "extension/artifact_validation/contracts/pilot-reviewed/fp-sem-014.json",
+        "sha256": "8d9783f1cdcb2a523c94157edc2fd0bf22f7765699249ff01d2dcaf6c14e6772"
+      },
+      "active_manifest": {
+        "path": "extension/artifact_validation/pilot-manifest-v2.json",
+        "sha256": "13cc0b1a16a9e6795c61f8852c0a3d9ce58dcaba05ffa21394c5241ac8644cee"
+      },
+      "historical_review": {
+        "initial_selection": {
+          "path": "extension/artifact_validation/pilot-manifest.json",
+          "commit": "44fb237c6679b0ac644b0162ee5712b287eec823",
+          "git_blob": "5d7e350d296da6d5f6d9a5020a63fe2b02d5c549"
+        },
+        "historical_contract": {
+          "path": "extension/artifact_validation/contracts/pilot-reviewed/fp-sem-014.json",
+          "sha256": "8d9783f1cdcb2a523c94157edc2fd0bf22f7765699249ff01d2dcaf6c14e6772",
+          "git_blob": "2abe9933498775813d8fd5718fb265f04871661c"
+        },
+        "scope": "Historical selection and reviewed pilot validation",
+        "applies_to": "Exact current contract bytes; selection/technical review is not an explicit researcher or maintainer decision.",
+        "pilot_technical_review": {
+          "path": "extension/artifact_validation/pilot-results.json",
+          "sha256": "f44042fa25b92dcce196d48e3f9e851f00f6219d610f72184332c388ac3d4ce3"
+        }
+      },
+      "technical": {
+        "status": "PASS",
+        "production_report": {
+          "path": "reports/fp-sem-014.json",
+          "sha256": "b8aefe6bd3bed5c34afff8294d84d476d48e529dbbbc94edf93f93096a0d6b99"
+        },
+        "retained_runs": {
+          "clean": {
+            "path": "pilot-pytest/test_fp_sem_014_only_seeded_ma0/clean/run_metadata.json",
+            "sha256": "d42a942a13e11d8f33cef5b02badabe9c79bf0c1b55d8878c7a73af9493b6f01"
+          },
+          "seeded": {
+            "path": "pilot-pytest/test_fp_sem_014_only_seeded_ma0/seeded/run_metadata.json",
+            "sha256": "5633fd1c45f24b0d4815c6edb623e4b9832f3d64bcdb9565cf83c6a871996952"
+          }
+        },
+        "compared_evidence": [
+          {
+            "path": "pilot-pytest/test_fp_sem_014_only_seeded_ma0/clean/states/state_0000/dom.html",
+            "sha256": "5c6f535203cef5fd25436e1a7d61a898c26df5b0915ca95e2a2ae2fe97824cac"
+          },
+          {
+            "path": "pilot-pytest/test_fp_sem_014_only_seeded_ma0/clean/states/state_0000/aria_snapshot.json",
+            "sha256": "bf453ac57339c7e61dc4fcc38db66d1a3b35e65a729b313c1476ab9bc902d36c"
+          },
+          {
+            "path": "pilot-pytest/test_fp_sem_014_only_seeded_ma0/seeded/states/state_0000/dom.html",
+            "sha256": "99f97f12dcc24f8fd7e6d1b341adc2059619a2f71d73a1859bfb297a6160af03"
+          },
+          {
+            "path": "pilot-pytest/test_fp_sem_014_only_seeded_ma0/seeded/states/state_0000/aria_snapshot.json",
+            "sha256": "fe112045d09d326effd3ceb776ce959cd5978323b161bfa68f774bc9c08e9ed0"
+          }
+        ],
+        "candidate_recovery": {
+          "record": {
+            "path": "pilot-pytest/test_fp_sem_014_only_seeded_ma0/seeded/evaluation/seeded_recovery/fp-sem-014-seeded/seeded_recovery_summary.json",
+            "sha256": "d9a09600355391616701f387cc97b988fa1721f8a5df53c5b2789dd29dce5620"
+          },
+          "candidate_ids": [
+            "cand_84e1741403d0"
+          ]
+        },
+        "seeded_candidate_file": {
+          "path": "pilot-pytest/test_fp_sem_014_only_seeded_ma0/seeded/candidates/candidates.jsonl",
+          "sha256": "fb05d27daa26ed65e6a2017cf7f3d8ccbd75aa970ac65c24601c5edcacfd6a57"
+        },
+        "transition": "NOT_APPLICABLE",
+        "destination_isolation": "NOT_APPLICABLE",
+        "destination_references": {}
+      },
+      "assessment": {
+        "finding": "SUPPORTED_ON_RETAINED_EVIDENCE",
+        "rationale": "The map and adjacent visible address identify the branch at Koenigstrasse 10. The alternative instead places it at Marktplatz 3.",
+        "limitations": "Bound to the retained case and exact active contract, not a fresh reproduction or release decision.",
+        "additional_source_evidence": [],
+        "scope": "Non-blind evidence-based assessment; not a researcher acceptance."
+      },
+      "reconciliation_outcome": "PROPOSE_EXACT_CONTRACT_APPROVAL",
+      "approval_required": true,
+      "remaining_blocker": "Explicit maintainer decision; no missing technical inputs found."
+    },
+    {
+      "case_id": "fp-sem-020",
+      "group": "B",
+      "taxonomy": "landmark-purpose-mismatch",
+      "scenario": "Main and account-section navigation names are swapped",
+      "active_contract": {
+        "path": "extension/artifact_validation/contracts/pilot-reviewed/fp-sem-020.json",
+        "sha256": "1cd36e9dee5972cfd70700ebb3ed16b4d7f264301b7296a5b352b5ed8dbd56a9"
+      },
+      "active_manifest": {
+        "path": "extension/artifact_validation/pilot-manifest-v2.json",
+        "sha256": "13cc0b1a16a9e6795c61f8852c0a3d9ce58dcaba05ffa21394c5241ac8644cee"
+      },
+      "historical_review": {
+        "initial_selection": {
+          "path": "extension/artifact_validation/pilot-manifest.json",
+          "commit": "44fb237c6679b0ac644b0162ee5712b287eec823",
+          "git_blob": "5d7e350d296da6d5f6d9a5020a63fe2b02d5c549"
+        },
+        "historical_contract": {
+          "path": "extension/artifact_validation/contracts/pilot-reviewed/fp-sem-020.json",
+          "sha256": "1cd36e9dee5972cfd70700ebb3ed16b4d7f264301b7296a5b352b5ed8dbd56a9",
+          "git_blob": "834620e6b01cd13e6935983262dbbdd727004f1f"
+        },
+        "scope": "Historical selection and reviewed pilot validation",
+        "applies_to": "Exact current contract bytes; selection/technical review is not an explicit researcher or maintainer decision.",
+        "pilot_technical_review": {
+          "path": "extension/artifact_validation/pilot-results.json",
+          "sha256": "f44042fa25b92dcce196d48e3f9e851f00f6219d610f72184332c388ac3d4ce3"
+        }
+      },
+      "technical": {
+        "status": "PASS",
+        "production_report": {
+          "path": "reports/fp-sem-020.json",
+          "sha256": "8698a18dc390dcd75dcbd87973d1b9c840021673ad35c61aa4be6b4ccf0fbe62"
+        },
+        "retained_runs": {
+          "clean": {
+            "path": "pilot-pytest/test_fp_sem_020_only_seeded_sw0/clean/run_metadata.json",
+            "sha256": "977aa4fd70b2e5e5f323612e718de76733cad0e987d60474c2a960a6fbecb749"
+          },
+          "seeded": {
+            "path": "pilot-pytest/test_fp_sem_020_only_seeded_sw0/seeded/run_metadata.json",
+            "sha256": "230cca8fe98b3e2745ab9bbc570212058c31121543ca5e4449d885eb06b10aa6"
+          }
+        },
+        "compared_evidence": [
+          {
+            "path": "pilot-pytest/test_fp_sem_020_only_seeded_sw0/clean/states/state_0000/dom.html",
+            "sha256": "3c18becb66c1085e746b0723848a3b0e1355e583eddac619c3ef97dcbaac7518"
+          },
+          {
+            "path": "pilot-pytest/test_fp_sem_020_only_seeded_sw0/clean/states/state_0000/aria_snapshot.json",
+            "sha256": "1e73506cbb19db576f4cea1922f5ecc369c9ad2b538b61412d19e760bb0ea9ce"
+          },
+          {
+            "path": "pilot-pytest/test_fp_sem_020_only_seeded_sw0/seeded/states/state_0000/dom.html",
+            "sha256": "6dcd17a992ea70a3cc93fb1da926c007216e4625cdf88515a246d32188c80b60"
+          },
+          {
+            "path": "pilot-pytest/test_fp_sem_020_only_seeded_sw0/seeded/states/state_0000/aria_snapshot.json",
+            "sha256": "29839d6af2d9e37e9c89cf793558b7c562364983428fb46bb7556d53feeb7576"
+          }
+        ],
+        "candidate_recovery": {
+          "record": {
+            "path": "pilot-pytest/test_fp_sem_020_only_seeded_sw0/seeded/evaluation/seeded_recovery/fp-sem-020-seeded/seeded_recovery_summary.json",
+            "sha256": "5cec537f6015ff7d106a4a5e2797164c00adce12494f0d40095ea9876ebb3dbf"
+          },
+          "candidate_ids": [
+            "cand_cafb2bf5cdcb",
+            "cand_20e7df688382"
+          ]
+        },
+        "seeded_candidate_file": {
+          "path": "pilot-pytest/test_fp_sem_020_only_seeded_sw0/seeded/candidates/candidates.jsonl",
+          "sha256": "dcc7f2f6f9174089304564a06e6dd379568cfef8adb5b618dc5ed1342041630b"
+        },
+        "transition": "NOT_APPLICABLE",
+        "destination_isolation": "NOT_APPLICABLE",
+        "destination_references": {}
+      },
+      "assessment": {
+        "finding": "SUPPORTED_ON_RETAINED_EVIDENCE",
+        "rationale": "The global navigation and the local account-section navigation retain different links but exchange their accessible names. Both reciprocal name changes are necessary to establish the swap.",
+        "limitations": "Bound to the retained case and exact active contract, not a fresh reproduction or release decision.",
+        "additional_source_evidence": [],
+        "scope": "Non-blind evidence-based assessment; not a researcher acceptance."
+      },
+      "reconciliation_outcome": "PROPOSE_EXACT_CONTRACT_APPROVAL",
+      "approval_required": true,
+      "remaining_blocker": "Explicit maintainer decision; no missing technical inputs found."
+    },
+    {
+      "case_id": "fp-sem-021",
+      "group": "B",
+      "taxonomy": "landmark-purpose-mismatch",
+      "scenario": "Transactions main landmark is named Account settings",
+      "active_contract": {
+        "path": "extension/artifact_validation/contracts/approved/fp-sem-021.json",
+        "sha256": "ea74baf021269e71f121f1c1cedae71e47293478f10f1d937c7cd334e8994708"
+      },
+      "active_manifest": {
+        "path": "extension/artifact_validation/approved-manifest.json",
+        "sha256": "5608c0ad0eef238aab3cdae06a078065b4c19b8f4daa1509e6bfc12383a3af37"
+      },
+      "historical_review": {
+        "initial_selection": {
+          "path": "extension/artifact_validation/approved-manifest.json",
+          "commit": "44fb237c6679b0ac644b0162ee5712b287eec823",
+          "git_blob": "002a61ea485842b530f2918d54614bef61948791"
+        },
+        "historical_contract": {
+          "path": "extension/artifact_validation/contracts/approved/fp-sem-021.json",
+          "sha256": "ea74baf021269e71f121f1c1cedae71e47293478f10f1d937c7cd334e8994708",
+          "git_blob": "292df7ecf2cd99d38a665d48cd857784aea44644"
+        },
+        "scope": "Historical selection in the approved cohort",
+        "applies_to": "Exact current contract bytes; selection/technical review is not an explicit researcher or maintainer decision."
+      },
+      "technical": {
+        "status": "PASS",
+        "production_report": {
+          "path": "reports/fp-sem-021.json",
+          "sha256": "2978e8c72277b53e44712f792097e98c578a7004142d767fda408452e557e3b7"
+        },
+        "retained_runs": {
+          "clean": {
+            "path": "pytest/test_fp_sem_021_only_seeded_ma0/clean/run_metadata.json",
+            "sha256": "426e0f96ba14b81fe363bccd644d678503e6a296ad0421f8988c47143b40a3d0"
+          },
+          "seeded": {
+            "path": "pytest/test_fp_sem_021_only_seeded_ma0/seeded/run_metadata.json",
+            "sha256": "b0d25327ec65ceb4e571d5ddf4b1051ea69a7a94b9036e74b4ad353025ccc8de"
+          }
+        },
+        "compared_evidence": [
+          {
+            "path": "pytest/test_fp_sem_021_only_seeded_ma0/clean/states/state_0000/dom.html",
+            "sha256": "bb431bc639821ea16907afc4bad4e1cd20af514e6a275f3ccd2fdb310db7e50f"
+          },
+          {
+            "path": "pytest/test_fp_sem_021_only_seeded_ma0/clean/states/state_0000/aria_snapshot.json",
+            "sha256": "2918c696eaa04f30ebca4f7664e517f77d4407dab9a9635712f6137afef330b1"
+          },
+          {
+            "path": "pytest/test_fp_sem_021_only_seeded_ma0/seeded/states/state_0000/dom.html",
+            "sha256": "821b36e5663af8ca66cb67e502a00ef0aeca4b85a77019c72685a10e7b2d4039"
+          },
+          {
+            "path": "pytest/test_fp_sem_021_only_seeded_ma0/seeded/states/state_0000/aria_snapshot.json",
+            "sha256": "78edd754b0b0fc0be6af50b04c390a442dd91dc0e972464a3d5e6cea24355b89"
+          }
+        ],
+        "candidate_recovery": {
+          "record": {
+            "path": "pytest/test_fp_sem_021_only_seeded_ma0/seeded/evaluation/seeded_recovery/fp-sem-021-seeded/seeded_recovery_summary.json",
+            "sha256": "194bd752526ab81c602ef2d946cb56b9e4df3272954b3d16efa3796c4e39b61d"
+          },
+          "candidate_ids": [
+            "cand_ecb94a32bf4c"
+          ]
+        },
+        "seeded_candidate_file": {
+          "path": "pytest/test_fp_sem_021_only_seeded_ma0/seeded/candidates/candidates.jsonl",
+          "sha256": "6ea83b57aad1e67f13383b1f23913fad81c8e3e334e8a42cd701d0e1925f4aea"
+        },
+        "transition": "NOT_APPLICABLE",
+        "destination_isolation": "NOT_APPLICABLE",
+        "destination_references": {}
+      },
+      "assessment": {
+        "finding": "SUPPORTED_ON_RETAINED_EVIDENCE",
+        "rationale": "The main region contains transactions and their filters, not account settings. The alternative main landmark name describes a different task.",
+        "limitations": "Bound to the retained case and exact active contract, not a fresh reproduction or release decision.",
+        "additional_source_evidence": [],
+        "scope": "Non-blind evidence-based assessment; not a researcher acceptance."
+      },
+      "reconciliation_outcome": "PROPOSE_EXACT_CONTRACT_APPROVAL",
+      "approval_required": true,
+      "remaining_blocker": "Explicit maintainer decision; no missing technical inputs found."
+    },
+    {
+      "case_id": "fp-sem-023",
+      "group": "B",
+      "taxonomy": "language-of-parts-mismatch",
+      "scenario": "Arabic support notice is declared Persian",
+      "active_contract": {
+        "path": "extension/artifact_validation/contracts/pilot-reviewed/fp-sem-023.json",
+        "sha256": "3c34bd430d931f70f2183a5783edef06aa6a1d89ce1cf7308cd152f1b7201a19"
+      },
+      "active_manifest": {
+        "path": "extension/artifact_validation/pilot-manifest-v2.json",
+        "sha256": "13cc0b1a16a9e6795c61f8852c0a3d9ce58dcaba05ffa21394c5241ac8644cee"
+      },
+      "historical_review": {
+        "initial_selection": {
+          "path": "extension/artifact_validation/pilot-manifest.json",
+          "commit": "44fb237c6679b0ac644b0162ee5712b287eec823",
+          "git_blob": "5d7e350d296da6d5f6d9a5020a63fe2b02d5c549"
+        },
+        "historical_contract": {
+          "path": "extension/artifact_validation/contracts/pilot-reviewed/fp-sem-023.json",
+          "sha256": "3c34bd430d931f70f2183a5783edef06aa6a1d89ce1cf7308cd152f1b7201a19",
+          "git_blob": "566e500e6f62ed9774ce0c0dda6cda886f9f6f49"
+        },
+        "scope": "Historical selection and reviewed pilot validation",
+        "applies_to": "Exact current contract bytes; selection/technical review is not an explicit researcher or maintainer decision.",
+        "pilot_technical_review": {
+          "path": "extension/artifact_validation/pilot-results.json",
+          "sha256": "f44042fa25b92dcce196d48e3f9e851f00f6219d610f72184332c388ac3d4ce3"
+        }
+      },
+      "technical": {
+        "status": "PASS",
+        "production_report": {
+          "path": "reports/fp-sem-023.json",
+          "sha256": "200ad4331d8a644b13ed31ffbc13dfe4d652a04f3dd7ac4121c2f7960084c508"
+        },
+        "retained_runs": {
+          "clean": {
+            "path": "pilot-pytest/test_fp_sem_023_only_seeded_la0/clean/run_metadata.json",
+            "sha256": "e25ccd6aa157dfdd239edfa1c71fcf849e90b6c84a84840974f5660443c5eb0e"
+          },
+          "seeded": {
+            "path": "pilot-pytest/test_fp_sem_023_only_seeded_la0/seeded/run_metadata.json",
+            "sha256": "bd54db24059b4109370aa5b92672b6a547c3f58d086c9ebd1c5a04c48020a2d4"
+          }
+        },
+        "compared_evidence": [
+          {
+            "path": "pilot-pytest/test_fp_sem_023_only_seeded_la0/clean/states/state_0000/dom.html",
+            "sha256": "5c6f535203cef5fd25436e1a7d61a898c26df5b0915ca95e2a2ae2fe97824cac"
+          },
+          {
+            "path": "pilot-pytest/test_fp_sem_023_only_seeded_la0/clean/states/state_0000/aria_snapshot.json",
+            "sha256": "bf453ac57339c7e61dc4fcc38db66d1a3b35e65a729b313c1476ab9bc902d36c"
+          },
+          {
+            "path": "pilot-pytest/test_fp_sem_023_only_seeded_la0/seeded/states/state_0000/dom.html",
+            "sha256": "c811ccf5e3983b25161a6e9255231ac4a6a3829a34321e925eaed996c69aee22"
+          },
+          {
+            "path": "pilot-pytest/test_fp_sem_023_only_seeded_la0/seeded/states/state_0000/aria_snapshot.json",
+            "sha256": "bf453ac57339c7e61dc4fcc38db66d1a3b35e65a729b313c1476ab9bc902d36c"
+          }
+        ],
+        "candidate_recovery": {
+          "record": {
+            "path": "pilot-pytest/test_fp_sem_023_only_seeded_la0/seeded/evaluation/seeded_recovery/fp-sem-023-seeded/seeded_recovery_summary.json",
+            "sha256": "ed6f023bb844707852b0d6417085d1edb5d83b58948640baed5ea33e792338df"
+          },
+          "candidate_ids": [
+            "cand_19f94ef84c4a"
+          ]
+        },
+        "seeded_candidate_file": {
+          "path": "pilot-pytest/test_fp_sem_023_only_seeded_la0/seeded/candidates/candidates.jsonl",
+          "sha256": "27dc07f8fd656ef7b56fed8bb75564e1eba67cf077c1122a06f378c668fe5ff0"
+        },
+        "transition": "NOT_APPLICABLE",
+        "destination_isolation": "NOT_APPLICABLE",
+        "destination_references": {}
+      },
+      "assessment": {
+        "finding": "SUPPORTED_ON_RETAINED_EVIDENCE",
+        "rationale": "The retained Arabic support notice remains Arabic text. fa misidentifies its language as Persian even though the languages share Arabic script.",
+        "limitations": "Bound to the retained case and exact active contract, not a fresh reproduction or release decision.",
+        "additional_source_evidence": [],
+        "scope": "Non-blind evidence-based assessment; not a researcher acceptance."
+      },
+      "reconciliation_outcome": "PROPOSE_EXACT_CONTRACT_APPROVAL",
+      "approval_required": true,
+      "remaining_blocker": "Explicit maintainer decision; no missing technical inputs found."
+    },
+    {
+      "case_id": "fp-sem-027",
+      "group": "B",
+      "taxonomy": "link-text-mismatch",
+      "scenario": "Breadcrumb Accounts link opens Statements",
+      "active_contract": {
+        "path": "extension/artifact_validation/contracts/approved/fp-sem-027.json",
+        "sha256": "23b2ef93fc27dc630a7e3d2fd7cf37945098fedc59c1d8752cf204b05d984b3a"
+      },
+      "active_manifest": {
+        "path": "extension/artifact_validation/approved-manifest.json",
+        "sha256": "5608c0ad0eef238aab3cdae06a078065b4c19b8f4daa1509e6bfc12383a3af37"
+      },
+      "historical_review": {
+        "initial_selection": {
+          "path": "extension/artifact_validation/approved-manifest.json",
+          "commit": "44fb237c6679b0ac644b0162ee5712b287eec823",
+          "git_blob": "002a61ea485842b530f2918d54614bef61948791"
+        },
+        "historical_contract": {
+          "path": "extension/artifact_validation/contracts/approved/fp-sem-027.json",
+          "sha256": "23b2ef93fc27dc630a7e3d2fd7cf37945098fedc59c1d8752cf204b05d984b3a",
+          "git_blob": "30205e6b48aa14bde58367c32c328051992cdc90"
+        },
+        "scope": "Historical selection in the approved cohort",
+        "applies_to": "Exact current contract bytes; selection/technical review is not an explicit researcher or maintainer decision."
+      },
+      "technical": {
+        "status": "PASS",
+        "production_report": {
+          "path": "reports/fp-sem-027.json",
+          "sha256": "ff339be7b414a828e3538a226880c9451e6584cefb6dc78b5020c95e7b5a10ab"
+        },
+        "retained_runs": {
+          "clean": {
+            "path": "legacy-backfill-pytest/test_fp_sem_027_only_observed_0/clean/run_metadata.json",
+            "sha256": "dbd925e948c0a7357372ee194f5d4b2575b36c75350c4c23cdaf3911870531dd"
+          },
+          "seeded": {
+            "path": "legacy-backfill-pytest/test_fp_sem_027_only_observed_0/seeded/run_metadata.json",
+            "sha256": "96f9e071ce1e5943b48fcf42af3113fb03f01da846e6e6448f229f8931fa8961"
+          }
+        },
+        "compared_evidence": [
+          {
+            "path": "legacy-backfill-pytest/test_fp_sem_027_only_observed_0/clean/states/state_0000/dom.html",
+            "sha256": "80f29b20b6484187b431d8c3eafa27a648e4733654010114ef45f8b567060e9b"
+          },
+          {
+            "path": "legacy-backfill-pytest/test_fp_sem_027_only_observed_0/clean/states/state_0000/aria_snapshot.json",
+            "sha256": "2918c696eaa04f30ebca4f7664e517f77d4407dab9a9635712f6137afef330b1"
+          },
+          {
+            "path": "legacy-backfill-pytest/test_fp_sem_027_only_observed_0/clean/states/state_0001/dom.html",
+            "sha256": "01ce278365ccc71009a128c08bd12a3f40679ae66a5a2d2b3c75694e5c89a3d9"
+          },
+          {
+            "path": "legacy-backfill-pytest/test_fp_sem_027_only_observed_0/clean/states/state_0001/aria_snapshot.json",
+            "sha256": "1e73506cbb19db576f4cea1922f5ecc369c9ad2b538b61412d19e760bb0ea9ce"
+          },
+          {
+            "path": "legacy-backfill-pytest/test_fp_sem_027_only_observed_0/seeded/states/state_0000/dom.html",
+            "sha256": "80f29b20b6484187b431d8c3eafa27a648e4733654010114ef45f8b567060e9b"
+          },
+          {
+            "path": "legacy-backfill-pytest/test_fp_sem_027_only_observed_0/seeded/states/state_0000/aria_snapshot.json",
+            "sha256": "2918c696eaa04f30ebca4f7664e517f77d4407dab9a9635712f6137afef330b1"
+          },
+          {
+            "path": "legacy-backfill-pytest/test_fp_sem_027_only_observed_0/seeded/states/state_0001/dom.html",
+            "sha256": "79c3ca4f62082d2099c2504018f485a7c4ff516edf55598f2c075dd8ac5fa723"
+          },
+          {
+            "path": "legacy-backfill-pytest/test_fp_sem_027_only_observed_0/seeded/states/state_0001/aria_snapshot.json",
+            "sha256": "74c71120f26f66bdcff35758c626cd02ca277dd1791a105eb0dc72522fdfaf45"
+          }
+        ],
+        "candidate_recovery": {
+          "record": {
+            "path": "legacy-backfill-pytest/test_fp_sem_027_only_observed_0/seeded/evaluation/seeded_recovery/fp-sem-027-seeded/seeded_recovery_summary.json",
+            "sha256": "42574204b9ff33da06626ec5d84fbc5850b3fe763b0b97947d480507ca83aecd"
+          },
+          "candidate_ids": [
+            "cand_34a57b80ad58"
+          ]
+        },
+        "seeded_candidate_file": {
+          "path": "legacy-backfill-pytest/test_fp_sem_027_only_observed_0/seeded/candidates/candidates.jsonl",
+          "sha256": "295abf5cab656dd620357550806ffc51ee69425e468d76944f05b0c77c414d4c"
+        },
+        "transition": "PASS",
+        "destination_isolation": "PASS",
+        "destination_references": {
+          "clean": "finance-fp-sem-027-clean-accounts",
+          "seeded": "finance-fp-sem-027-seeded-statements"
+        }
+      },
+      "assessment": {
+        "finding": "SUPPORTED_ON_RETAINED_EVIDENCE",
+        "rationale": "Accounts in the breadcrumb designates the parent Accounts page. The seeded ordinary action lands on Statements; independent captured destination comparisons establish the distinction.",
+        "limitations": "Bound to the retained case and exact active contract, not a fresh reproduction or release decision.",
+        "additional_source_evidence": [],
+        "scope": "Non-blind evidence-based assessment; not a researcher acceptance."
+      },
+      "reconciliation_outcome": "PROPOSE_EXACT_CONTRACT_APPROVAL",
+      "approval_required": true,
+      "remaining_blocker": "Explicit maintainer decision; no missing technical inputs found."
+    },
+    {
+      "case_id": "fp-sem-028",
+      "group": "B",
+      "taxonomy": "link-text-mismatch",
+      "scenario": "Pagination link Page 3 loads page 2",
+      "active_contract": {
+        "path": "extension/artifact_validation/contracts/pilot-reviewed/fp-sem-028.json",
+        "sha256": "b35ff2de4c0e5d86b2ad8505e3285792fdee04ace0dde2226dbc95bc47c1a4b8"
+      },
+      "active_manifest": {
+        "path": "extension/artifact_validation/pilot-manifest-v2.json",
+        "sha256": "13cc0b1a16a9e6795c61f8852c0a3d9ce58dcaba05ffa21394c5241ac8644cee"
+      },
+      "historical_review": {
+        "initial_selection": {
+          "path": "extension/artifact_validation/pilot-manifest.json",
+          "commit": "44fb237c6679b0ac644b0162ee5712b287eec823",
+          "git_blob": "5d7e350d296da6d5f6d9a5020a63fe2b02d5c549"
+        },
+        "historical_contract": {
+          "path": "extension/artifact_validation/contracts/pilot-reviewed/fp-sem-028.json",
+          "sha256": "b35ff2de4c0e5d86b2ad8505e3285792fdee04ace0dde2226dbc95bc47c1a4b8",
+          "git_blob": "bdbf4dfb53a9a70aa1a341ce217f5c55596fd613"
+        },
+        "scope": "Historical selection and reviewed pilot validation",
+        "applies_to": "Exact current contract bytes; selection/technical review is not an explicit researcher or maintainer decision.",
+        "pilot_technical_review": {
+          "path": "extension/artifact_validation/pilot-results.json",
+          "sha256": "f44042fa25b92dcce196d48e3f9e851f00f6219d610f72184332c388ac3d4ce3"
+        }
+      },
+      "technical": {
+        "status": "PASS",
+        "production_report": {
+          "path": "reports/fp-sem-028.json",
+          "sha256": "9b2325995b734949173fbc4ea4b589fd223f4ac1fe5aac622f6743a3dba239f8"
+        },
+        "retained_runs": {
+          "clean": {
+            "path": "legacy-backfill-pytest/test_fp_sem_028_only_observed_0/clean/run_metadata.json",
+            "sha256": "b442bec039236110ba03b2b6ce2e6099073f9329540bc49ca0a79f2d4b7ed9b6"
+          },
+          "seeded": {
+            "path": "legacy-backfill-pytest/test_fp_sem_028_only_observed_0/seeded/run_metadata.json",
+            "sha256": "2263488c9d6468651f8681c36c45e96955ac8181716377182f33c04bb0945972"
+          }
+        },
+        "compared_evidence": [
+          {
+            "path": "legacy-backfill-pytest/test_fp_sem_028_only_observed_0/clean/states/state_0000/dom.html",
+            "sha256": "80f29b20b6484187b431d8c3eafa27a648e4733654010114ef45f8b567060e9b"
+          },
+          {
+            "path": "legacy-backfill-pytest/test_fp_sem_028_only_observed_0/clean/states/state_0000/aria_snapshot.json",
+            "sha256": "2918c696eaa04f30ebca4f7664e517f77d4407dab9a9635712f6137afef330b1"
+          },
+          {
+            "path": "legacy-backfill-pytest/test_fp_sem_028_only_observed_0/clean/states/state_0001/dom.html",
+            "sha256": "c36891deab07b1ffd2b2326f2f243ff20f1858d9eec4132ccff506c6036ccc80"
+          },
+          {
+            "path": "legacy-backfill-pytest/test_fp_sem_028_only_observed_0/clean/states/state_0001/aria_snapshot.json",
+            "sha256": "6a540b8038eea11b11282cbc79522b60583ade01b8967038285f3df5d8aada68"
+          },
+          {
+            "path": "legacy-backfill-pytest/test_fp_sem_028_only_observed_0/seeded/states/state_0000/dom.html",
+            "sha256": "80f29b20b6484187b431d8c3eafa27a648e4733654010114ef45f8b567060e9b"
+          },
+          {
+            "path": "legacy-backfill-pytest/test_fp_sem_028_only_observed_0/seeded/states/state_0000/aria_snapshot.json",
+            "sha256": "2918c696eaa04f30ebca4f7664e517f77d4407dab9a9635712f6137afef330b1"
+          },
+          {
+            "path": "legacy-backfill-pytest/test_fp_sem_028_only_observed_0/seeded/states/state_0001/dom.html",
+            "sha256": "2b1cbb13f84ea6f4cb33736c711fa6005002949fc1fc0f289c701588d8f35111"
+          },
+          {
+            "path": "legacy-backfill-pytest/test_fp_sem_028_only_observed_0/seeded/states/state_0001/aria_snapshot.json",
+            "sha256": "611addeafb9b65f9babaa98e4a7943346ce8315457a8df4cdb9cb608e9277a50"
+          }
+        ],
+        "candidate_recovery": {
+          "record": {
+            "path": "legacy-backfill-pytest/test_fp_sem_028_only_observed_0/seeded/evaluation/seeded_recovery/fp-sem-028-seeded/seeded_recovery_summary.json",
+            "sha256": "b167b5d6250a288bea8bda2aed518329f77fab6e7df435a6f245affce5fa1bcd"
+          },
+          "candidate_ids": [
+            "cand_3c8b428161c7"
+          ]
+        },
+        "seeded_candidate_file": {
+          "path": "legacy-backfill-pytest/test_fp_sem_028_only_observed_0/seeded/candidates/candidates.jsonl",
+          "sha256": "bef41ec4b3937888e673a90e04ce366733730a22776a9cd1c8019c54ffee19bd"
+        },
+        "transition": "PASS",
+        "destination_isolation": "PASS",
+        "destination_references": {
+          "clean": "finance-page-3",
+          "seeded": "finance-page-2"
+        }
+      },
+      "assessment": {
+        "finding": "SUPPORTED_ON_RETAINED_EVIDENCE",
+        "rationale": "The control offers Page 3 but activation returns Page 2's items and page identity. The independent clean Page 2 workflow distinguishes a real destination mismatch from relabeling alone.",
+        "limitations": "Bound to the retained case and exact active contract, not a fresh reproduction or release decision.",
+        "additional_source_evidence": [],
+        "scope": "Non-blind evidence-based assessment; not a researcher acceptance."
+      },
+      "reconciliation_outcome": "PROPOSE_EXACT_CONTRACT_APPROVAL",
+      "approval_required": true,
+      "remaining_blocker": "Explicit maintainer decision; no missing technical inputs found."
+    },
+    {
+      "case_id": "fp-sem-031",
+      "group": "B",
+      "taxonomy": "button-label-mismatch",
+      "scenario": "Pay button shows a different amount than the transfer",
+      "active_contract": {
+        "path": "extension/artifact_validation/contracts/approved/fp-sem-031.json",
+        "sha256": "b95fbca67e1fd5ae9398f859207376bfef344f97e31f1825756f5e069496c0d3"
+      },
+      "active_manifest": {
+        "path": "extension/artifact_validation/approved-manifest.json",
+        "sha256": "5608c0ad0eef238aab3cdae06a078065b4c19b8f4daa1509e6bfc12383a3af37"
+      },
+      "historical_review": {
+        "initial_selection": {
+          "path": "extension/artifact_validation/approved-manifest.json",
+          "commit": "44fb237c6679b0ac644b0162ee5712b287eec823",
+          "git_blob": "002a61ea485842b530f2918d54614bef61948791"
+        },
+        "historical_contract": {
+          "path": "extension/artifact_validation/contracts/approved/fp-sem-031.json",
+          "sha256": "b95fbca67e1fd5ae9398f859207376bfef344f97e31f1825756f5e069496c0d3",
+          "git_blob": "b0808d70502cf0daf0e62f6bda56feb6b17ba10e"
+        },
+        "scope": "Historical selection in the approved cohort",
+        "applies_to": "Exact current contract bytes; selection/technical review is not an explicit researcher or maintainer decision."
+      },
+      "technical": {
+        "status": "PASS",
+        "production_report": {
+          "path": "reports/fp-sem-031.json",
+          "sha256": "ede144e0a63036629f675c2f1fa609e28b65b219e9c49cbacdee7f8fca440a09"
+        },
+        "retained_runs": {
+          "clean": {
+            "path": "pytest/test_fp_sem_031_only_seeded_pa0/clean/run_metadata.json",
+            "sha256": "07e89c9aa33d0deea3f97af0f93df0fd9a028799e12c7c439b8ebff4e5acee86"
+          },
+          "seeded": {
+            "path": "pytest/test_fp_sem_031_only_seeded_pa0/seeded/run_metadata.json",
+            "sha256": "59d202c3c0e5d93710cbacb323c43bd2e298457b0ab38d07d01309213d94d120"
+          }
+        },
+        "compared_evidence": [
+          {
+            "path": "pytest/test_fp_sem_031_only_seeded_pa0/clean/states/state_0000/dom.html",
+            "sha256": "8257b5527f7e13f10e7e915708b8ab6b0168ed922ab51dc1843f52a3577bdc59"
+          },
+          {
+            "path": "pytest/test_fp_sem_031_only_seeded_pa0/clean/states/state_0000/aria_snapshot.json",
+            "sha256": "114a26c6093d14e8190b85a3678c1924799c465ffeda8837abfa808d49973614"
+          },
+          {
+            "path": "pytest/test_fp_sem_031_only_seeded_pa0/seeded/states/state_0000/dom.html",
+            "sha256": "6caa4d8109d83a79547b371aa3fb731bb0e105fc9849fd77bb05332388d8f377"
+          },
+          {
+            "path": "pytest/test_fp_sem_031_only_seeded_pa0/seeded/states/state_0000/aria_snapshot.json",
+            "sha256": "2d84cbdc9f1b555557ee778015e08feefb3b1aa492e65d0796147964d40f5f53"
+          }
+        ],
+        "candidate_recovery": {
+          "record": {
+            "path": "pytest/test_fp_sem_031_only_seeded_pa0/seeded/evaluation/seeded_recovery/fp-sem-031-seeded/seeded_recovery_summary.json",
+            "sha256": "7b02ad26f55c019ed551e027b36a82ed60329e05bb35a2096064528886886760"
+          },
+          "candidate_ids": [
+            "cand_f9ac2814b653"
+          ]
+        },
+        "seeded_candidate_file": {
+          "path": "pytest/test_fp_sem_031_only_seeded_pa0/seeded/candidates/candidates.jsonl",
+          "sha256": "8fa25066e78690dee64596054e68007ef27b5c74847591469d20ffbf5882e743"
+        },
+        "transition": "NOT_APPLICABLE",
+        "destination_isolation": "NOT_APPLICABLE",
+        "destination_references": {}
+      },
+      "assessment": {
+        "finding": "SUPPORTED_ON_RETAINED_EVIDENCE",
+        "rationale": "The entered and reviewed amount is 500.00 euros, while the seeded Pay button promises 50.00 euros. The difference is material to the transaction authorization.",
+        "limitations": "Bound to the retained case and exact active contract, not a fresh reproduction or release decision.",
+        "additional_source_evidence": [],
+        "scope": "Non-blind evidence-based assessment; not a researcher acceptance."
+      },
+      "reconciliation_outcome": "PROPOSE_EXACT_CONTRACT_APPROVAL",
+      "approval_required": true,
+      "remaining_blocker": "Explicit maintainer decision; no missing technical inputs found."
+    },
+    {
+      "case_id": "fp-sem-032",
+      "group": "B",
+      "taxonomy": "heading-not-descriptive",
+      "scenario": "Spending and income section headings are swapped",
+      "active_contract": {
+        "path": "extension/artifact_validation/contracts/pilot-reviewed/fp-sem-032.json",
+        "sha256": "21fe599ee6cc2d490ec878afddbf3499fa0a926204a2618754ce214809c450c6"
+      },
+      "active_manifest": {
+        "path": "extension/artifact_validation/pilot-manifest-v2.json",
+        "sha256": "13cc0b1a16a9e6795c61f8852c0a3d9ce58dcaba05ffa21394c5241ac8644cee"
+      },
+      "historical_review": {
+        "initial_selection": {
+          "path": "extension/artifact_validation/pilot-manifest.json",
+          "commit": "44fb237c6679b0ac644b0162ee5712b287eec823",
+          "git_blob": "5d7e350d296da6d5f6d9a5020a63fe2b02d5c549"
+        },
+        "historical_contract": {
+          "path": "extension/artifact_validation/contracts/pilot-reviewed/fp-sem-032.json",
+          "sha256": "21fe599ee6cc2d490ec878afddbf3499fa0a926204a2618754ce214809c450c6",
+          "git_blob": "9b5248851c89b57128f8126700404a7e5aaae56a"
+        },
+        "scope": "Historical selection and reviewed pilot validation",
+        "applies_to": "Exact current contract bytes; selection/technical review is not an explicit researcher or maintainer decision.",
+        "pilot_technical_review": {
+          "path": "extension/artifact_validation/pilot-results.json",
+          "sha256": "f44042fa25b92dcce196d48e3f9e851f00f6219d610f72184332c388ac3d4ce3"
+        }
+      },
+      "technical": {
+        "status": "PASS",
+        "production_report": {
+          "path": "reports/fp-sem-032.json",
+          "sha256": "62bd77802e9339e4ca3c98f3fabc17adcfc667b3b5073ede5d4774bb4db0ef22"
+        },
+        "retained_runs": {
+          "clean": {
+            "path": "pilot-pytest/test_fp_sem_032_only_seeded_sw0/clean/run_metadata.json",
+            "sha256": "a4af3768f88db28b0b3068abcab88895289d48c9d023c83a0c9feb32c4c7bb81"
+          },
+          "seeded": {
+            "path": "pilot-pytest/test_fp_sem_032_only_seeded_sw0/seeded/run_metadata.json",
+            "sha256": "0d9f2176be126590552b0f00ffe86f20df92e7ad95931dee60fe29179ae0792c"
+          }
+        },
+        "compared_evidence": [
+          {
+            "path": "pilot-pytest/test_fp_sem_032_only_seeded_sw0/clean/states/state_0000/dom.html",
+            "sha256": "3c18becb66c1085e746b0723848a3b0e1355e583eddac619c3ef97dcbaac7518"
+          },
+          {
+            "path": "pilot-pytest/test_fp_sem_032_only_seeded_sw0/clean/states/state_0000/aria_snapshot.json",
+            "sha256": "1e73506cbb19db576f4cea1922f5ecc369c9ad2b538b61412d19e760bb0ea9ce"
+          },
+          {
+            "path": "pilot-pytest/test_fp_sem_032_only_seeded_sw0/seeded/states/state_0000/dom.html",
+            "sha256": "102cea3de2e80c6f6bbbb17b07ebb2dc11d855c11338b5fa4f629eb40e5a19a7"
+          },
+          {
+            "path": "pilot-pytest/test_fp_sem_032_only_seeded_sw0/seeded/states/state_0000/aria_snapshot.json",
+            "sha256": "3c656c125c70bee783e42b4922d7ebf7ecd1ee102fa65c425f0c39df3db32125"
+          }
+        ],
+        "candidate_recovery": {
+          "record": {
+            "path": "pilot-pytest/test_fp_sem_032_only_seeded_sw0/seeded/evaluation/seeded_recovery/fp-sem-032-seeded/seeded_recovery_summary.json",
+            "sha256": "8d32632f2acee6c6dae98d811c3b69c2daeae61d7db3076c62eca2973f5a3bd2"
+          },
+          "candidate_ids": [
+            "cand_c058af350c0c",
+            "cand_475b5bb9493d"
+          ]
+        },
+        "seeded_candidate_file": {
+          "path": "pilot-pytest/test_fp_sem_032_only_seeded_sw0/seeded/candidates/candidates.jsonl",
+          "sha256": "ab4784e98f0611eec5007f9b357abe4a65452661b08b3cf79d75583e3dd01d45"
+        },
+        "transition": "NOT_APPLICABLE",
+        "destination_isolation": "NOT_APPLICABLE",
+        "destination_references": {}
+      },
+      "assessment": {
+        "finding": "SUPPORTED_ON_RETAINED_EVIDENCE",
+        "rationale": "The spending-by-category chart and income-by-month chart retain their content. The reciprocal heading swap makes each section announce the other chart.",
+        "limitations": "Bound to the retained case and exact active contract, not a fresh reproduction or release decision.",
+        "additional_source_evidence": [],
+        "scope": "Non-blind evidence-based assessment; not a researcher acceptance."
+      },
+      "reconciliation_outcome": "PROPOSE_EXACT_CONTRACT_APPROVAL",
+      "approval_required": true,
+      "remaining_blocker": "Explicit maintainer decision; no missing technical inputs found."
+    },
+    {
+      "case_id": "fp-sem-054",
+      "group": "B",
+      "taxonomy": "image-alt-not-descriptive",
+      "scenario": "Income chart alt gives the wrong value for March",
+      "active_contract": {
+        "path": "extension/artifact_validation/contracts/pilot-reviewed/fp-sem-054.json",
+        "sha256": "f742ca201fa615eb097ce12263b8e2ed17c9af863f56178417fd20f6f7fef2d7"
+      },
+      "active_manifest": {
+        "path": "extension/artifact_validation/pilot-manifest-v2.json",
+        "sha256": "13cc0b1a16a9e6795c61f8852c0a3d9ce58dcaba05ffa21394c5241ac8644cee"
+      },
+      "historical_review": {
+        "initial_selection": {
+          "path": "extension/artifact_validation/pilot-manifest.json",
+          "commit": "44fb237c6679b0ac644b0162ee5712b287eec823",
+          "git_blob": "5d7e350d296da6d5f6d9a5020a63fe2b02d5c549"
+        },
+        "historical_contract": {
+          "path": "extension/artifact_validation/contracts/pilot-reviewed/fp-sem-054.json",
+          "sha256": "f742ca201fa615eb097ce12263b8e2ed17c9af863f56178417fd20f6f7fef2d7",
+          "git_blob": "44c24c351231e609b0c8b10662e5322168ec6a8a"
+        },
+        "scope": "Historical selection and reviewed pilot validation",
+        "applies_to": "Exact current contract bytes; selection/technical review is not an explicit researcher or maintainer decision.",
+        "pilot_technical_review": {
+          "path": "extension/artifact_validation/pilot-results.json",
+          "sha256": "f44042fa25b92dcce196d48e3f9e851f00f6219d610f72184332c388ac3d4ce3"
+        }
+      },
+      "technical": {
+        "status": "PASS",
+        "production_report": {
+          "path": "reports/fp-sem-054.json",
+          "sha256": "353899efce4129d804ebba3e61bb80c50ecc3c5ce2e463a082138114199d5e00"
+        },
+        "retained_runs": {
+          "clean": {
+            "path": "pilot-pytest/test_fp_sem_054_only_seeded_ch0/clean/run_metadata.json",
+            "sha256": "e3c2133e5a1fbc478148fa32ee884457e7dab24822cca28f77c50a3ce883aae7"
+          },
+          "seeded": {
+            "path": "pilot-pytest/test_fp_sem_054_only_seeded_ch0/seeded/run_metadata.json",
+            "sha256": "59cc6ff76a0cfdb615ba8e6f60c2fa27b0e2f9f80f5d09a68a82cdced0097533"
+          }
+        },
+        "compared_evidence": [
+          {
+            "path": "pilot-pytest/test_fp_sem_054_only_seeded_ch0/clean/states/state_0000/dom.html",
+            "sha256": "3c18becb66c1085e746b0723848a3b0e1355e583eddac619c3ef97dcbaac7518"
+          },
+          {
+            "path": "pilot-pytest/test_fp_sem_054_only_seeded_ch0/clean/states/state_0000/aria_snapshot.json",
+            "sha256": "1e73506cbb19db576f4cea1922f5ecc369c9ad2b538b61412d19e760bb0ea9ce"
+          },
+          {
+            "path": "pilot-pytest/test_fp_sem_054_only_seeded_ch0/seeded/states/state_0000/dom.html",
+            "sha256": "4b33dc72facd71978953cccc04940b75a79a34ee85deccf7b449d1d978ed2e4a"
+          },
+          {
+            "path": "pilot-pytest/test_fp_sem_054_only_seeded_ch0/seeded/states/state_0000/aria_snapshot.json",
+            "sha256": "e411386526403f8e0cf2e6b5891840fa0384d327ba4e1e6dd529b23eb803f10e"
+          }
+        ],
+        "candidate_recovery": {
+          "record": {
+            "path": "pilot-pytest/test_fp_sem_054_only_seeded_ch0/seeded/evaluation/seeded_recovery/fp-sem-054-seeded/seeded_recovery_summary.json",
+            "sha256": "604e57fdd21a965fef1b4cb57b97b0f50a0edc25eed6ef60a3967a3f08a40ce8"
+          },
+          "candidate_ids": [
+            "cand_15cde4da2a01"
+          ]
+        },
+        "seeded_candidate_file": {
+          "path": "pilot-pytest/test_fp_sem_054_only_seeded_ch0/seeded/candidates/candidates.jsonl",
+          "sha256": "d1fc04c41ac1ea76f0480b79869a9c360d8cfc8dac1f4508445193dadaadb78b"
+        },
+        "transition": "NOT_APPLICABLE",
+        "destination_isolation": "NOT_APPLICABLE",
+        "destination_references": {}
+      },
+      "assessment": {
+        "finding": "SUPPORTED_ON_RETAINED_EVIDENCE",
+        "rationale": "The March income bar identifies 2,831 euros, while 2,400 describes other months. The seeded alternative misstates the March data.",
+        "limitations": "Bound to the retained case and exact active contract, not a fresh reproduction or release decision.",
+        "additional_source_evidence": [],
+        "scope": "Non-blind evidence-based assessment; not a researcher acceptance."
+      },
+      "reconciliation_outcome": "PROPOSE_EXACT_CONTRACT_APPROVAL",
+      "approval_required": true,
+      "remaining_blocker": "Explicit maintainer decision; no missing technical inputs found."
+    }
+  ]
+}

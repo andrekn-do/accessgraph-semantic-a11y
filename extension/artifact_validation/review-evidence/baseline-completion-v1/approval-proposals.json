@@ -1,0 +1,335 @@
+{
+  "schema_version": "baseline-contract-approval-proposals-v1",
+  "status": "PENDING_MAINTAINER_DECISION",
+  "reconciliation": {
+    "path": "baseline-approval-reconciliation.json",
+    "sha256": "addeadfc0df935ed77d6a1eb420c270bf93fd8fe927082bc03798aaa67b822a8"
+  },
+  "proposals": [
+    {
+      "case_id": "cp-sem-066",
+      "taxonomy": "button-label-mismatch",
+      "contract": {
+        "path": "extension/artifact_validation/contracts/batch-c-group-4-review-pending/cp-sem-066.json",
+        "sha256": "841e618d62a8ef6c7e78c89ede7d55bce0b87bb6cfcbd8a7b7560a3d7fe744be"
+      },
+      "proposed_outcome": "APPROVE_EXACT_CONTRACT_VERSION",
+      "reconciliation_pointer": "/cases/0",
+      "decision": null
+    },
+    {
+      "case_id": "cp-sem-067",
+      "taxonomy": "button-label-mismatch",
+      "contract": {
+        "path": "extension/artifact_validation/contracts/batch-c-group-4-review-pending/cp-sem-067.json",
+        "sha256": "6abb58a65b262b74315e8ed5e523df50d7e089cd8b9796572b60c401979dfdb3"
+      },
+      "proposed_outcome": "APPROVE_EXACT_CONTRACT_VERSION",
+      "reconciliation_pointer": "/cases/1",
+      "decision": null
+    },
+    {
+      "case_id": "fp-sem-058",
+      "taxonomy": "button-label-mismatch",
+      "contract": {
+        "path": "extension/artifact_validation/contracts/batch-c-group-5-review-pending/fp-sem-058.json",
+        "sha256": "def8a7190c4acea08bf8bd55f71e6a1c79697afd250c0fbe09677d2d0da1b20d"
+      },
+      "proposed_outcome": "APPROVE_EXACT_CONTRACT_VERSION",
+      "reconciliation_pointer": "/cases/2",
+      "decision": null
+    },
+    {
+      "case_id": "fp-sem-059",
+      "taxonomy": "button-label-mismatch",
+      "contract": {
+        "path": "extension/artifact_validation/contracts/batch-c-group-5-review-pending/fp-sem-059.json",
+        "sha256": "195126aaa379ceb89892551558368d47acefbc165d3ae1a0ba8ddca426ef18b9"
+      },
+      "proposed_outcome": "APPROVE_EXACT_CONTRACT_VERSION",
+      "reconciliation_pointer": "/cases/3",
+      "decision": null
+    },
+    {
+      "case_id": "fp-sem-061",
+      "taxonomy": "button-label-mismatch",
+      "contract": {
+        "path": "extension/artifact_validation/contracts/batch-c-group-5-review-pending/fp-sem-061.json",
+        "sha256": "5b35f8bfef012d900343d9649d932b052deefe1787f5626ec1858cc7eab6d52c"
+      },
+      "proposed_outcome": "APPROVE_EXACT_CONTRACT_VERSION",
+      "reconciliation_pointer": "/cases/4",
+      "decision": null
+    },
+    {
+      "case_id": "cp-sem-001",
+      "taxonomy": "video-captions-inaccurate",
+      "contract": {
+        "path": "extension/artifact_validation/contracts/pilot-reviewed/cp-sem-001.json",
+        "sha256": "15e690637d0b4735436f627f64473c640b93973ee65c8b2004d73a2deaf30022"
+      },
+      "proposed_outcome": "APPROVE_EXACT_CONTRACT_VERSION",
+      "reconciliation_pointer": "/cases/5",
+      "decision": null
+    },
+    {
+      "case_id": "cp-sem-005",
+      "taxonomy": "video-captions-inaccurate",
+      "contract": {
+        "path": "extension/artifact_validation/contracts/approved/cp-sem-005.json",
+        "sha256": "f4cc0d47a81c5e49deaca566ca12995797677e01125e6a68941347df534a740d"
+      },
+      "proposed_outcome": "APPROVE_EXACT_CONTRACT_VERSION",
+      "reconciliation_pointer": "/cases/6",
+      "decision": null
+    },
+    {
+      "case_id": "cp-sem-006",
+      "taxonomy": "video-captions-inaccurate",
+      "contract": {
+        "path": "extension/artifact_validation/contracts/approved/cp-sem-006.json",
+        "sha256": "836e1d9cdca2521baef4dbe3b85acc10cce1687e9d670ad752cfd38b95a50280"
+      },
+      "proposed_outcome": "APPROVE_EXACT_CONTRACT_VERSION",
+      "reconciliation_pointer": "/cases/7",
+      "decision": null
+    },
+    {
+      "case_id": "cp-sem-014",
+      "taxonomy": "widget-label-purpose-mismatch",
+      "contract": {
+        "path": "extension/artifact_validation/contracts/transformed-reference-reviewed/cp-sem-014.json",
+        "sha256": "4357f7d5d6b625abcafc365681b1d2e14e1cfdfb7ca1d77b6b3a1109535f56a5"
+      },
+      "proposed_outcome": "APPROVE_EXACT_CONTRACT_VERSION",
+      "reconciliation_pointer": "/cases/8",
+      "decision": null
+    },
+    {
+      "case_id": "cp-sem-015",
+      "taxonomy": "widget-label-purpose-mismatch",
+      "contract": {
+        "path": "extension/artifact_validation/contracts/pilot-reviewed/cp-sem-015.json",
+        "sha256": "dae9f2efeb1c272f46c35dd275f8b5f43048214e177bb29b969584c2596aa647"
+      },
+      "proposed_outcome": "APPROVE_EXACT_CONTRACT_VERSION",
+      "reconciliation_pointer": "/cases/9",
+      "decision": null
+    },
+    {
+      "case_id": "cp-sem-018",
+      "taxonomy": "image-alt-not-descriptive",
+      "contract": {
+        "path": "extension/artifact_validation/contracts/approved/cp-sem-018.json",
+        "sha256": "1b2953025c5e082b66c39850ed3e9baaca13e493239d0810b5b55a347c521665"
+      },
+      "proposed_outcome": "APPROVE_EXACT_CONTRACT_VERSION",
+      "reconciliation_pointer": "/cases/10",
+      "decision": null
+    },
+    {
+      "case_id": "cp-sem-019",
+      "taxonomy": "image-alt-not-descriptive",
+      "contract": {
+        "path": "extension/artifact_validation/contracts/pilot-reviewed/cp-sem-019.json",
+        "sha256": "16ec53e2a9258eb6978fa2121aa23306d768ec5abd2ac54359e20ffd55ec8c01"
+      },
+      "proposed_outcome": "APPROVE_EXACT_CONTRACT_VERSION",
+      "reconciliation_pointer": "/cases/11",
+      "decision": null
+    },
+    {
+      "case_id": "cp-sem-031",
+      "taxonomy": "language-of-parts-mismatch",
+      "contract": {
+        "path": "extension/artifact_validation/contracts/pilot-reviewed/cp-sem-031.json",
+        "sha256": "d163b2c0685024c68afe5a8b418848a6beeec98922a00058ad3f935d8c91b967"
+      },
+      "proposed_outcome": "APPROVE_EXACT_CONTRACT_VERSION",
+      "reconciliation_pointer": "/cases/12",
+      "decision": null
+    },
+    {
+      "case_id": "cp-sem-040",
+      "taxonomy": "heading-not-descriptive",
+      "contract": {
+        "path": "extension/artifact_validation/contracts/pilot-reviewed/cp-sem-040.json",
+        "sha256": "4b1fa409edd317742f99f96047b4e4b1e7005d9a6eedef9919fbc602809cb295"
+      },
+      "proposed_outcome": "APPROVE_EXACT_CONTRACT_VERSION",
+      "reconciliation_pointer": "/cases/13",
+      "decision": null
+    },
+    {
+      "case_id": "cp-sem-052",
+      "taxonomy": "aria-state-mismatch",
+      "contract": {
+        "path": "extension/artifact_validation/contracts/pilot-reviewed/cp-sem-052.json",
+        "sha256": "a1c31818fc6cbcf575d5ca0f487ff1b9f58b4e246ff6ec00886dceb37e2cdb7d"
+      },
+      "proposed_outcome": "APPROVE_EXACT_CONTRACT_VERSION",
+      "reconciliation_pointer": "/cases/14",
+      "decision": null
+    },
+    {
+      "case_id": "cp-sem-054",
+      "taxonomy": "autocomplete-purpose-mismatch",
+      "contract": {
+        "path": "extension/artifact_validation/contracts/pilot-reviewed/cp-sem-054.json",
+        "sha256": "a38345253d6d700a608ff0ab19128cf4dd928860fcac136742a25dd5cac04011"
+      },
+      "proposed_outcome": "APPROVE_EXACT_CONTRACT_VERSION",
+      "reconciliation_pointer": "/cases/15",
+      "decision": null
+    },
+    {
+      "case_id": "cp-sem-055",
+      "taxonomy": "aria-state-mismatch",
+      "contract": {
+        "path": "extension/artifact_validation/contracts/approved/cp-sem-055.json",
+        "sha256": "1a20049c10b39382a5365463ecae5e826a613ba61886ed1c078f9cc78b45a5bf"
+      },
+      "proposed_outcome": "APPROVE_EXACT_CONTRACT_VERSION",
+      "reconciliation_pointer": "/cases/16",
+      "decision": null
+    },
+    {
+      "case_id": "cp-sem-061",
+      "taxonomy": "link-text-mismatch",
+      "contract": {
+        "path": "extension/artifact_validation/contracts/approved/cp-sem-061.json",
+        "sha256": "b91df87fa085c3a456a1525b1f2b53e33b74b51ee03f703d00fdfacb48e900e5"
+      },
+      "proposed_outcome": "APPROVE_EXACT_CONTRACT_VERSION",
+      "reconciliation_pointer": "/cases/17",
+      "decision": null
+    },
+    {
+      "case_id": "fp-sem-007",
+      "taxonomy": "table-header-association-mismatch",
+      "contract": {
+        "path": "extension/artifact_validation/contracts/approved/fp-sem-007.json",
+        "sha256": "59da704e3874cb1e41264b2ed38d6757b701ae9cdd86fbc795eaa8ca930b793f"
+      },
+      "proposed_outcome": "APPROVE_EXACT_CONTRACT_VERSION",
+      "reconciliation_pointer": "/cases/18",
+      "decision": null
+    },
+    {
+      "case_id": "fp-sem-008",
+      "taxonomy": "table-header-association-mismatch",
+      "contract": {
+        "path": "extension/artifact_validation/contracts/approved/fp-sem-008.json",
+        "sha256": "8c8833fa67e073ea0e93a9a33ce80931ccdc400d5367b8320c7ba118703c8048"
+      },
+      "proposed_outcome": "APPROVE_EXACT_CONTRACT_VERSION",
+      "reconciliation_pointer": "/cases/19",
+      "decision": null
+    },
+    {
+      "case_id": "fp-sem-014",
+      "taxonomy": "image-alt-not-descriptive",
+      "contract": {
+        "path": "extension/artifact_validation/contracts/pilot-reviewed/fp-sem-014.json",
+        "sha256": "8d9783f1cdcb2a523c94157edc2fd0bf22f7765699249ff01d2dcaf6c14e6772"
+      },
+      "proposed_outcome": "APPROVE_EXACT_CONTRACT_VERSION",
+      "reconciliation_pointer": "/cases/20",
+      "decision": null
+    },
+    {
+      "case_id": "fp-sem-020",
+      "taxonomy": "landmark-purpose-mismatch",
+      "contract": {
+        "path": "extension/artifact_validation/contracts/pilot-reviewed/fp-sem-020.json",
+        "sha256": "1cd36e9dee5972cfd70700ebb3ed16b4d7f264301b7296a5b352b5ed8dbd56a9"
+      },
+      "proposed_outcome": "APPROVE_EXACT_CONTRACT_VERSION",
+      "reconciliation_pointer": "/cases/21",
+      "decision": null
+    },
+    {
+      "case_id": "fp-sem-021",
+      "taxonomy": "landmark-purpose-mismatch",
+      "contract": {
+        "path": "extension/artifact_validation/contracts/approved/fp-sem-021.json",
+        "sha256": "ea74baf021269e71f121f1c1cedae71e47293478f10f1d937c7cd334e8994708"
+      },
+      "proposed_outcome": "APPROVE_EXACT_CONTRACT_VERSION",
+      "reconciliation_pointer": "/cases/22",
+      "decision": null
+    },
+    {
+      "case_id": "fp-sem-023",
+      "taxonomy": "language-of-parts-mismatch",
+      "contract": {
+        "path": "extension/artifact_validation/contracts/pilot-reviewed/fp-sem-023.json",
+        "sha256": "3c34bd430d931f70f2183a5783edef06aa6a1d89ce1cf7308cd152f1b7201a19"
+      },
+      "proposed_outcome": "APPROVE_EXACT_CONTRACT_VERSION",
+      "reconciliation_pointer": "/cases/23",
+      "decision": null
+    },
+    {
+      "case_id": "fp-sem-027",
+      "taxonomy": "link-text-mismatch",
+      "contract": {
+        "path": "extension/artifact_validation/contracts/approved/fp-sem-027.json",
+        "sha256": "23b2ef93fc27dc630a7e3d2fd7cf37945098fedc59c1d8752cf204b05d984b3a"
+      },
+      "proposed_outcome": "APPROVE_EXACT_CONTRACT_VERSION",
+      "reconciliation_pointer": "/cases/24",
+      "decision": null
+    },
+    {
+      "case_id": "fp-sem-028",
+      "taxonomy": "link-text-mismatch",
+      "contract": {
+        "path": "extension/artifact_validation/contracts/pilot-reviewed/fp-sem-028.json",
+        "sha256": "b35ff2de4c0e5d86b2ad8505e3285792fdee04ace0dde2226dbc95bc47c1a4b8"
+      },
+      "proposed_outcome": "APPROVE_EXACT_CONTRACT_VERSION",
+      "reconciliation_pointer": "/cases/25",
+      "decision": null
+    },
+    {
+      "case_id": "fp-sem-031",
+      "taxonomy": "button-label-mismatch",
+      "contract": {
+        "path": "extension/artifact_validation/contracts/approved/fp-sem-031.json",
+        "sha256": "b95fbca67e1fd5ae9398f859207376bfef344f97e31f1825756f5e069496c0d3"
+      },
+      "proposed_outcome": "APPROVE_EXACT_CONTRACT_VERSION",
+      "reconciliation_pointer": "/cases/26",
+      "decision": null
+    },
+    {
+      "case_id": "fp-sem-032",
+      "taxonomy": "heading-not-descriptive",
+      "contract": {
+        "path": "extension/artifact_validation/contracts/pilot-reviewed/fp-sem-032.json",
+        "sha256": "21fe599ee6cc2d490ec878afddbf3499fa0a926204a2618754ce214809c450c6"
+      },
+      "proposed_outcome": "APPROVE_EXACT_CONTRACT_VERSION",
+      "reconciliation_pointer": "/cases/27",
+      "decision": null
+    },
+    {
+      "case_id": "fp-sem-054",
+      "taxonomy": "image-alt-not-descriptive",
+      "contract": {
+        "path": "extension/artifact_validation/contracts/pilot-reviewed/fp-sem-054.json",
+        "sha256": "f742ca201fa615eb097ce12263b8e2ed17c9af863f56178417fd20f6f7fef2d7"
+      },
+      "proposed_outcome": "APPROVE_EXACT_CONTRACT_VERSION",
+      "reconciliation_pointer": "/cases/28",
+      "decision": null
+    }
+  ],
+  "does_not_create": [
+    "formal approval",
+    "release acceptance",
+    "policy change",
+    "dataset membership"
+  ]
+}

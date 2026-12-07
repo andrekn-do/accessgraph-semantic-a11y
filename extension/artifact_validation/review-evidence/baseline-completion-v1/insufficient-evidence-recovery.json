@@ -1,0 +1,422 @@
+{
+  "schema_version": "baseline-insufficient-evidence-recovery-v1",
+  "retained_evidence_roots": {
+    "production_reports": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-33-postactivation-286-54fe5f5\\validation-output",
+    "baseline_capture_corpus": "D:\\ag286-dc6217c-v1\\corpus",
+    "booking_replacement_corpus": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-50-preparation-ce5a0a10-v1"
+  },
+  "verdict": "PARTIAL_SUCCESS",
+  "cases": [
+    {
+      "case_id": "fp-sem-029",
+      "status": "NO_INDEPENDENT_EXACT_DESTINATION_ESTABLISHED",
+      "active_contract": {
+        "path": "extension/artifact_validation/contracts/batch-c-group-1-reviewed/fp-sem-029.json",
+        "sha256": "e92033122f69bec3236dd916a10851324cbdfc10d6ec625334a3ff919f5fda08"
+      },
+      "historical_blocker": {
+        "path": "extension/artifact_validation/legacy-graph-reference-backfill.json",
+        "sha256": "83fbdb7586ac9c3aecf39a6331f086b6fc167ba8db5b3a4f84ec439d9d6e6da3"
+      },
+      "graph_requirements": {
+        "path": "extension/artifact_validation/graph-validation-requirements.json",
+        "sha256": "68c27a97fa1a60f5ef68f0895f420287e0765395c19c659deca5ac3e3e1c64c9"
+      },
+      "strategy": "review_required",
+      "production_report": {
+        "path": "reports/fp-sem-029.json",
+        "sha256": "581960e01d53b259b96bee46673490538508bc59eb472fc8f7bf91f3aa4b787e"
+      },
+      "retained_capture_evidence": {
+        "clean": {
+          "observed_transition": {
+            "from": "state_0000",
+            "to": "state_0001",
+            "action": {
+              "type": "focused_script_step",
+              "text": "activate Freeze card",
+              "primary_trigger": {
+                "type": "click",
+                "selector": "[data-testid=\"freeze-card\"]",
+                "data_testid": "freeze-card",
+                "dom_path": "section#card>button",
+                "text": "Freeze card",
+                "accessible_name": "Freeze card",
+                "button_type": "button",
+                "tag_name": "button"
+              }
+            }
+          },
+          "verified_capture_files": [
+            {
+              "path": "pytest/test_fp_sem_029_only_observed_0/clean/run_metadata.json",
+              "sha256": "4a6cf9560ccf2584e6e66af8b44781699269ec901ce75f6374e9afb895979859"
+            },
+            {
+              "path": "pytest/test_fp_sem_029_only_observed_0/clean/graph.json",
+              "sha256": "0204a7680062d4a1b5df5426f7486c8e035bf801a7669f3004a5669c79e7c883"
+            },
+            {
+              "path": "pytest/test_fp_sem_029_only_observed_0/clean/states/state_0000/dom.html",
+              "sha256": "03f41b32ee1462a228955fbfdb9bc0da5366efe371287f8bd33887301524d042"
+            },
+            {
+              "path": "pytest/test_fp_sem_029_only_observed_0/clean/states/state_0000/aria_snapshot.json",
+              "sha256": "1e73506cbb19db576f4cea1922f5ecc369c9ad2b538b61412d19e760bb0ea9ce"
+            },
+            {
+              "path": "pytest/test_fp_sem_029_only_observed_0/clean/states/state_0001/dom.html",
+              "sha256": "8e58e20916e4dccfdde9973e317f126ffcfe920f58562b24728eb9609b7af0b4"
+            },
+            {
+              "path": "pytest/test_fp_sem_029_only_observed_0/clean/states/state_0001/aria_snapshot.json",
+              "sha256": "afc1f80e781a034f339162ee1e1c96f2dcf42dba17d72bc9569df3fcd9e7e8bf"
+            }
+          ]
+        },
+        "seeded": {
+          "observed_transition": {
+            "from": "state_0000",
+            "to": "state_0001",
+            "action": {
+              "type": "focused_script_step",
+              "text": "activate Freeze card",
+              "primary_trigger": {
+                "type": "click",
+                "selector": "[data-testid=\"freeze-card\"]",
+                "data_testid": "freeze-card",
+                "dom_path": "section#card>button",
+                "text": "Freeze card",
+                "accessible_name": "Freeze card",
+                "button_type": "button",
+                "tag_name": "button"
+              }
+            }
+          },
+          "verified_capture_files": [
+            {
+              "path": "pytest/test_fp_sem_029_only_observed_0/seeded/run_metadata.json",
+              "sha256": "cd5b50ba2e9c60166bb8398bb862a5f8e545dcda75033076823c676d0e4be4df"
+            },
+            {
+              "path": "pytest/test_fp_sem_029_only_observed_0/seeded/graph.json",
+              "sha256": "be2b12b5a0f0f803449b8f03dcf3475366ed3109c9a6c345ad4f377e0dac690e"
+            },
+            {
+              "path": "pytest/test_fp_sem_029_only_observed_0/seeded/states/state_0000/dom.html",
+              "sha256": "03f41b32ee1462a228955fbfdb9bc0da5366efe371287f8bd33887301524d042"
+            },
+            {
+              "path": "pytest/test_fp_sem_029_only_observed_0/seeded/states/state_0000/aria_snapshot.json",
+              "sha256": "1e73506cbb19db576f4cea1922f5ecc369c9ad2b538b61412d19e760bb0ea9ce"
+            },
+            {
+              "path": "pytest/test_fp_sem_029_only_observed_0/seeded/states/state_0001/dom.html",
+              "sha256": "516fae45ed4b7fabc7880cb460e9ee1fd5086ef52064c9910420ecf1758d7936"
+            },
+            {
+              "path": "pytest/test_fp_sem_029_only_observed_0/seeded/states/state_0001/aria_snapshot.json",
+              "sha256": "e458e8d67c1146a4062cd2ba318836ff00be51818149abbb579be022ada08418"
+            }
+          ]
+        }
+      },
+      "implementation": [
+        {
+          "path": "extension/apps/finance-portal/src/components/AccountsPage.jsx",
+          "sha256": "97f41ed370bb02984659426eee313d2deeed8c94dfe929959045befe380d440d"
+        },
+        {
+          "path": "extension/apps/finance-portal/src/validation/cleanInitialState.js",
+          "sha256": "c11a8909d71a6e7b50806307f2b9d417262c950ee701cc70b6a43f7ba61b4308"
+        }
+      ],
+      "findings": {
+        "component": "AccountsPage.jsx",
+        "route": "/accounts",
+        "canonical_state": "FP-S001",
+        "action": "freeze-card",
+        "clean_expected": [
+          "Card frozen",
+          "Unfreeze card"
+        ],
+        "seeded_expected": [
+          "Card cancelled",
+          "a replacement card has been ordered"
+        ],
+        "clean_workflow": "Freeze and Unfreeze are the only exposed card-state transitions. The active clean button selects frozen, not cancelled.",
+        "independence_problem": "The cancellation copy is present in the renderer but is reachable only through the activation-result mutation. It is not independent product-state evidence.",
+        "loader_scope": "The existing clean initializer accepts only /statements older-only. The existing transformed reference operations are scoped text changes, not a way to independently establish removal of the Unfreeze control and the complete cancelled state.",
+        "recorded_gate": "review_required plus preclassified insufficient evidence; preserve the preclassification until a separately authorized exact graph strategy and replay.",
+        "path": "Do not reacquire now. Seek a separately specified clean cancellation/replacement workflow and complete destination evidence, or prefer a stronger bounded replacement."
+      },
+      "new_acquisition": false,
+      "proposal_issued": false
+    },
+    {
+      "case_id": "fp-sem-063",
+      "status": "NO_INDEPENDENT_EXACT_DESTINATION_ESTABLISHED",
+      "active_contract": {
+        "path": "extension/artifact_validation/contracts/batch-c-group-5-review-pending/fp-sem-063.json",
+        "sha256": "dc782c48537b3e1f9f1c1fe10dddae426096ea419ecfad33d15df72a73b29c5c"
+      },
+      "historical_blocker": {
+        "path": "extension/artifact_validation/batch-c-group-5-review.json",
+        "sha256": "ee8abd4d5437e6c307406384b4fc215c741a2efa1b8154c63e0058c564e0a85b"
+      },
+      "graph_requirements": {
+        "path": "extension/artifact_validation/graph-validation-requirements.json",
+        "sha256": "68c27a97fa1a60f5ef68f0895f420287e0765395c19c659deca5ac3e3e1c64c9"
+      },
+      "strategy": "paired_transition_invariants",
+      "production_report": {
+        "path": "reports/fp-sem-063.json",
+        "sha256": "384086ff813ed857638842b8bb90054ee47015f244adb935c74d633cb3bfc704"
+      },
+      "retained_capture_evidence": {
+        "clean": {
+          "observed_transition": {
+            "from": "state_0000",
+            "to": "state_0001",
+            "action": {
+              "type": "focused_script_step",
+              "text": "toggle Paperless statements",
+              "primary_trigger": {
+                "type": "click",
+                "selector": "[data-testid=\"paperless-switch\"]",
+                "data_testid": "paperless-switch",
+                "dom_path": "main#main-content>div>div>section:nth-of-type(5)>button",
+                "text": "Paperless statements",
+                "accessible_name": "Paperless statements",
+                "button_type": "button",
+                "role": "switch",
+                "tag_name": "button"
+              }
+            }
+          },
+          "verified_capture_files": [
+            {
+              "path": "pytest-group5/test_fp_sem_063_only_observed_0/clean/run_metadata.json",
+              "sha256": "b702223421bb4bb39aef2a15450cb823acbafd339f7b538e2d9dfd2323f9a62e"
+            },
+            {
+              "path": "pytest-group5/test_fp_sem_063_only_observed_0/clean/graph.json",
+              "sha256": "17222a4409b4c65656639f3e876b2f81a67a385699f6027a9f086af05ee53a9a"
+            },
+            {
+              "path": "pytest-group5/test_fp_sem_063_only_observed_0/clean/states/state_0000/dom.html",
+              "sha256": "986971deb28ba36469054b06cf291c3b0f87f4f5a697ddece032a51c79cdc857"
+            },
+            {
+              "path": "pytest-group5/test_fp_sem_063_only_observed_0/clean/states/state_0000/aria_snapshot.json",
+              "sha256": "70e2ba5ba3e23d3c703453104189434d7960143e2c30fc0e4d371d9a72df18a0"
+            },
+            {
+              "path": "pytest-group5/test_fp_sem_063_only_observed_0/clean/states/state_0001/dom.html",
+              "sha256": "4dc0f0473fd65c010aced651a53a8ac4ac38f99f70bd94c98acd52a7b9db3d4f"
+            },
+            {
+              "path": "pytest-group5/test_fp_sem_063_only_observed_0/clean/states/state_0001/aria_snapshot.json",
+              "sha256": "3f7757e6520b973856e35a7979e24a7b6051087e256420be07ccaba1ad21739f"
+            }
+          ]
+        },
+        "seeded": {
+          "observed_transition": {
+            "from": "state_0000",
+            "to": "state_0001",
+            "action": {
+              "type": "focused_script_step",
+              "text": "toggle Paperless statements",
+              "primary_trigger": {
+                "type": "click",
+                "selector": "[data-testid=\"paperless-switch\"]",
+                "data_testid": "paperless-switch",
+                "dom_path": "main#main-content>div>div>section:nth-of-type(5)>button",
+                "text": "Paperless statements",
+                "accessible_name": "Paperless statements",
+                "button_type": "button",
+                "role": "switch",
+                "tag_name": "button"
+              }
+            }
+          },
+          "verified_capture_files": [
+            {
+              "path": "pytest-group5/test_fp_sem_063_only_observed_0/seeded/run_metadata.json",
+              "sha256": "3e59f88994609249b25b5186922fe4509d8777a3c7b4eaac0b7192f4868d9a5a"
+            },
+            {
+              "path": "pytest-group5/test_fp_sem_063_only_observed_0/seeded/graph.json",
+              "sha256": "f83a34f958a160b4a654459b9c4f38f4343a7262477d8c73f70af8a18fc57432"
+            },
+            {
+              "path": "pytest-group5/test_fp_sem_063_only_observed_0/seeded/states/state_0000/dom.html",
+              "sha256": "986971deb28ba36469054b06cf291c3b0f87f4f5a697ddece032a51c79cdc857"
+            },
+            {
+              "path": "pytest-group5/test_fp_sem_063_only_observed_0/seeded/states/state_0000/aria_snapshot.json",
+              "sha256": "70e2ba5ba3e23d3c703453104189434d7960143e2c30fc0e4d371d9a72df18a0"
+            },
+            {
+              "path": "pytest-group5/test_fp_sem_063_only_observed_0/seeded/states/state_0001/dom.html",
+              "sha256": "b964526f67c73b840c506dbe5016f569c870c0d8ef88c0eaec3f1b8519bbd92b"
+            },
+            {
+              "path": "pytest-group5/test_fp_sem_063_only_observed_0/seeded/states/state_0001/aria_snapshot.json",
+              "sha256": "22a78dcdc96ba949a660ac891d6ece6b56815a9e016924239e1f9a2cf6e24dae"
+            }
+          ]
+        }
+      },
+      "implementation": [
+        {
+          "path": "extension/apps/finance-portal/src/components/ProfilePage.jsx",
+          "sha256": "5c0bd5d4fbe01a4bd7bea6fc2c5599dfcda6021f845ac57725b7918a844f8752"
+        },
+        {
+          "path": "extension/apps/finance-portal/src/validation/cleanInitialState.js",
+          "sha256": "c11a8909d71a6e7b50806307f2b9d417262c950ee701cc70b6a43f7ba61b4308"
+        }
+      ],
+      "findings": {
+        "component": "ProfilePage.jsx",
+        "route": "/profile",
+        "canonical_state": "FP-S007",
+        "action": "paperless-switch",
+        "clean_expected": [
+          "Paperless statements on",
+          "Marketing emails off"
+        ],
+        "seeded_expected": [
+          "Marketing emails on",
+          "aria-checked=\"false\""
+        ],
+        "clean_workflow": "Ordinary Paperless activation toggles only paperless. The marketing paragraph is read-only and marketing starts off. The only marketing setter is in the mutation branch.",
+        "independence_problem": "Clean localized on/off formatting is independently observable, but it does not specify the complete Marketing-on/Paperless-off state or the Marketing live announcement. The tracker and current invariants describe the seeded result, not a separate source of truth.",
+        "loader_scope": "No Profile initializer is supported. Consider the existing transformed-reference mechanism only if an independent product-state specification fixes both on/off copy and the live announcement, an appropriate clean base can be established, and the complete DOM/AX stays within authorized text edits.",
+        "recorded_gate": "Paired transition and both scoped invariants pass. The production report lacks both independent destination comparisons: ordinary clean Paperless-on is feasible; the seeded-equivalent Marketing-on reference is not independently established.",
+        "path": "Do not acquire an orphan clean-side reference now. Obtain and review the independent Marketing-on specification first, then acquire and review only the required clean evidence and validate the two sides. Otherwise consider a bounded replacement."
+      },
+      "new_acquisition": false,
+      "proposal_issued": false
+    }
+  ],
+  "replacement_preparation_record": {
+    "path": "contract-preparation-summary.json",
+    "sha256": "7e23ca0b65fb6964851c546ffe33472b3d326e3f00b157f03fcd3a9cd379e1d1"
+  },
+  "conditional_shortlist": [
+    {
+      "case_id": "bs-sem-139",
+      "taxonomy": "error-message-mismatch",
+      "scenario": "An empty required Email field reports a format failure.",
+      "status": "CONDITIONAL_SHORTLIST_NOT_RELEASE_READY",
+      "previous_validation": "INSUFFICIENT_EVIDENCE",
+      "remaining": "Explain the empty/missing identity in the retained /details pair without inventing capture metadata. Resolve the capture-state binding against the authoritative workflow and validate DOM/AX and distinctness from the Phone case.",
+      "acceptance_after_recovery": [
+        "Semantic acceptance",
+        "Exact contract approval",
+        "Explicit replacement decision and prospective production validation",
+        "Researcher release acceptance and manifest inclusion"
+      ],
+      "clean": {
+        "run_path": "work/test_bs_sem_139_empty_email_re0/clean",
+        "tree_sha256": "a5923f1109f41506fc6a60a6821076663394ee8686e31dcd98199e837cb2d3ba",
+        "score": {
+          "path": "work/test_bs_sem_139_empty_email_re0/clean/evaluation/seeded_recovery/bs-sem-139-clean/seeded_recovery_summary.json",
+          "sha256": "ec6e0cb1efe3d99ddf66e4d47e0447114ba547b29b41547a0420fecdb51f5e62"
+        },
+        "status": "evidence_missing",
+        "matched_candidate_ids": []
+      },
+      "seeded": {
+        "run_path": "work/test_bs_sem_139_empty_email_re0/seeded",
+        "tree_sha256": "4a808c43e046c947824faee414665473d88d88c9236b6b2f7e913b1ee9c38fde",
+        "score": {
+          "path": "work/test_bs_sem_139_empty_email_re0/seeded/evaluation/seeded_recovery/bs-sem-139-seeded/seeded_recovery_summary.json",
+          "sha256": "0c4f4cfcff4b11baf2cfb05fe932d19f59be134230e4ba9eaa1c1c4ee7dabe2f"
+        },
+        "status": "recovered_to_candidate",
+        "matched_candidate_ids": [
+          "cand_50206c1e2242",
+          "cand_50206c1e2242"
+        ]
+      }
+    },
+    {
+      "case_id": "bs-sem-160",
+      "taxonomy": "lang-mismatch",
+      "scenario": "The English confirmed-booking page declares Spanish.",
+      "status": "CONDITIONAL_SHORTLIST_NOT_RELEASE_READY",
+      "previous_validation": "INSUFFICIENT_EVIDENCE",
+      "remaining": "Use supported route-only /confirmation identity with canonical JSON null and establish root language targeting. Re-run the exact contract, verify prior/intermediate English state, and justify distinctness from the accepted Help and Review language cases.",
+      "acceptance_after_recovery": [
+        "Semantic acceptance",
+        "Exact contract approval",
+        "Explicit replacement decision and prospective production validation",
+        "Researcher release acceptance and manifest inclusion"
+      ],
+      "clean": {
+        "run_path": "work/test_bs_sem_160_confirmation_p0/clean",
+        "tree_sha256": "8c010ee797f10af2cb23d3b3dbdf504c5d221d8af03456ef7515d30228b7555c",
+        "score": {
+          "path": "work/test_bs_sem_160_confirmation_p0/clean/evaluation/seeded_recovery/bs-sem-160-clean/seeded_recovery_summary.json",
+          "sha256": "f6447bad7b81d54db52ba2eea095a2982ceaec54df5dc92452a314b144dcaa4b"
+        },
+        "status": "evidence_missing",
+        "matched_candidate_ids": []
+      },
+      "seeded": {
+        "run_path": "work/test_bs_sem_160_confirmation_p0/seeded",
+        "tree_sha256": "7c1add4b069c1bea0a2441575b3381857b68bbb6b42e5e00015a10bc9d9c04cd",
+        "score": {
+          "path": "work/test_bs_sem_160_confirmation_p0/seeded/evaluation/seeded_recovery/bs-sem-160-seeded/seeded_recovery_summary.json",
+          "sha256": "4314332213225838a2cea16dc7ba0b33920f7c53fdc8d4fc88ea71b691484b25"
+        },
+        "status": "recovered_to_candidate",
+        "matched_candidate_ids": [
+          "cand_b8c79c76f420"
+        ]
+      }
+    }
+  ],
+  "replacement_order": [
+    "bs-sem-139",
+    "bs-sem-160"
+  ],
+  "selection_rule": "No qualifying implemented inactive Finance case was found in the trackers. Both Booking leads have retained paired captures and candidate recovery, but neither has a passing technical contract or formal acceptance. Try the bounded contract recovery before any replacement decision; neither is selected here.",
+  "alternative_comparison": "Start with bs-sem-139: retained pair and scorer evidence, no graph destination to synthesize, and a distinct missing-value/format contradiction. bs-sem-160 is the second lead but has a narrower diversity argument because the mechanism recurs on other Booking routes. Original fp-sem-063 is preferable if an independent specification quickly establishes the missing state. Do not create a new application workflow solely for fp-sem-029 in this package.",
+  "composition_if_both_used": {
+    "finance-portal": {
+      "before": 59,
+      "after": 57
+    },
+    "booking-scheduler": {
+      "before": 47,
+      "after": 49
+    },
+    "changes": {
+      "button-label-mismatch": -1,
+      "widget-label-purpose-mismatch": -1,
+      "error-message-mismatch": 1,
+      "lang-mismatch": 1
+    },
+    "graph_dependent_cases_delta": -2,
+    "remaining_applications_unchanged": true
+  },
+  "excluded_alternatives": [
+    {
+      "case_id": "bs-sem-116",
+      "why": "Focused preparation did not produce complete clean/seeded evidence: expected one clean/seeded evidence root for bs-sem-116, found 0"
+    },
+    {
+      "case_id": "co-sem-092",
+      "why": "Technical evidence is complete, but a general-topic Cart items heading remains a reasonable interpretation. Not a substitute without independent semantic resolution.",
+      "record": {
+        "path": "extension/artifact_validation/review-evidence/checkout-batch4-six-semantic-assessment/assessments/co-sem-092.json",
+        "sha256": "181f14df4e054640ae9ddf874cf7142b47ab95d1d8ec61154c163a179fc2e671"
+      }
+    }
+  ]
+}
