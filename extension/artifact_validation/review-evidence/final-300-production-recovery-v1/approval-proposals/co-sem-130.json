@@ -1,0 +1,28 @@
+{
+  "schema_version": "accessgraph-exact-version-approval-proposal-v1",
+  "status": "PENDING_MAINTAINER_APPROVAL",
+  "case_id": "co-sem-130",
+  "taxonomy": "aria-state-mismatch",
+  "contract": {
+    "path": "extension/artifact_validation/review-evidence/final-300-production-recovery-v1/contracts/co-sem-130.json",
+    "sha256": "df0c87507dc324d358b987baa0c0fce1ccce8260dcfd25423c1d563f7bae94d5"
+  },
+  "supersedes_for_release_evaluation_only": {
+    "path": "extension/artifact_validation/contracts/checkout-co-sem-130-reviewed/co-sem-130.json",
+    "sha256": "1a381d1e0943f0f6bc4ea50008d78cef5af0755f631502b85051745bab1c0502"
+  },
+  "prior_semantic_acceptance_for_historical_version_only": {
+    "path": "extension/artifact_validation/checkout-co-sem-130-review.json",
+    "sha256": "0bebf91bc51a2f12b023148f12ec8191edd83d80c49ef318464583242af426cb"
+  },
+  "technical_validation": {
+    "status": "PASS",
+    "checkpoint": "D:/Thesis/checkpoint-reviews/ag300-recovery-v1",
+    "path": "checkout/validation/co-sem-130.json",
+    "sha256": "2bda4463b77d607319e3f0da14f93185a821dc505cfae46c32466c634e50dee4"
+  },
+  "change": "Restore only exact Spanish character representations confirmed by the registry-derived resolver and retained captures.",
+  "approval_requested": "Approve the exact contract SHA-256 for this unchanged release case and evidence binding.",
+  "authoritative": false,
+  "activation": false
+}

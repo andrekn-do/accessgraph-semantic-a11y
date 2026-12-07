@@ -1,0 +1,116 @@
+{
+  "schema_version": "accessgraph-final-300-production-recovery-proposal-v1",
+  "status": "READY_FOR_BATCH_APPROVAL",
+  "intended_membership": {
+    "case_count": 300,
+    "path": "extension/artifact_validation/review-evidence/final-300-membership-v1/intended-release-membership.json",
+    "sha256": "8fd88cf4972ed2390d6e2cb59e72519ed3e04bc436e4f1e9ee0b1648d00bc39f"
+  },
+  "prior_full_evaluation_unchanged": {
+    "path": "D:/Thesis/checkpoint-reviews/ag300-eval-v1",
+    "sha256": "4f199ff76b00443ff94da01853d75c671bf99b1874a0ef272361132ecc5670ea",
+    "verified_payloads": 3372
+  },
+  "external_checkpoint": "D:/Thesis/checkpoint-reviews/ag300-recovery-v1",
+  "targeted_passes": {
+    "course": 70,
+    "checkout": 5
+  },
+  "pending_exact_version_approvals": [
+    "co-sem-012",
+    "co-sem-014",
+    "co-sem-015",
+    "co-sem-130",
+    "co-sem-138"
+  ],
+  "candidate_gaps_remaining": 0,
+  "files": [
+    {
+      "path": "approval-proposals/co-sem-012.json",
+      "bytes": 1406,
+      "sha256": "908ffe6c94dd7dd5378c0f44edfd4de704f65235bc0f7504c266f8064ae8354d"
+    },
+    {
+      "path": "approval-proposals/co-sem-014.json",
+      "bytes": 1406,
+      "sha256": "c53177333892595f84edab5f65923d419ec4f718c33f0203638758316694a893"
+    },
+    {
+      "path": "approval-proposals/co-sem-015.json",
+      "bytes": 1406,
+      "sha256": "af9c5d1f10b0ad7eb67f31314eb74aeac52769efdd6a626e809280e8a21e0c67"
+    },
+    {
+      "path": "approval-proposals/co-sem-130.json",
+      "bytes": 1412,
+      "sha256": "dbe8a1675b4a6565b024468299672b7e99eaf6eab252fee485cf6dba2181ef12"
+    },
+    {
+      "path": "approval-proposals/co-sem-138.json",
+      "bytes": 1419,
+      "sha256": "4f09167cdd345d804cc15329e7cc7b03421b5bf05c370caa87110c6f7ae69ec8"
+    },
+    {
+      "path": "contracts/co-sem-012.json",
+      "bytes": 2996,
+      "sha256": "03bd9b60316eda7a9e27258c11cde28f232658fe8fccb4aad6468c0f3cf16b6b"
+    },
+    {
+      "path": "contracts/co-sem-014.json",
+      "bytes": 3440,
+      "sha256": "f95d178418322a382430dc9411f7da4483acc626956abdbca7de972e8b78b19f"
+    },
+    {
+      "path": "contracts/co-sem-015.json",
+      "bytes": 3099,
+      "sha256": "13cde87c0f05f0d5259dbcffd8abbe8378029db96acb34938f288e95febc03ac"
+    },
+    {
+      "path": "contracts/co-sem-130.json",
+      "bytes": 7376,
+      "sha256": "df0c87507dc324d358b987baa0c0fce1ccce8260dcfd25423c1d563f7bae94d5"
+    },
+    {
+      "path": "contracts/co-sem-138.json",
+      "bytes": 3393,
+      "sha256": "6a0d9ad6aac996e49b465d1cde05ac5a627256f4492efc63afb66b7115c7cd5f"
+    },
+    {
+      "path": "README.md",
+      "bytes": 1495,
+      "sha256": "49511d3f2a35389123300e230ec00339750563909ec3de3bb7d59cc6ca90984c"
+    }
+  ],
+  "evidence_bindings": [
+    {
+      "path": "checkout-encoding-reconciliation.json",
+      "sha256": "67cf8c46f2dca39f914324617bfd19801596657ec49d0c4d307f5c121c15e978"
+    },
+    {
+      "path": "course-dependency-provenance.json",
+      "sha256": "c7caea15b0bdd48849036e4770180f2f39a2798d43751b5d5e06e1f9de2911fe"
+    },
+    {
+      "path": "course/stdout.json",
+      "sha256": "b37dedef2c9147ed3e6c44e39e1188ceb16f98947ab9f5895a364d5a67a780ce"
+    },
+    {
+      "path": "checkout/stdout.json",
+      "sha256": "53ca5cf34555acff92f89ef028b90d4765624e35bada99e4fd3a36d5ad223803"
+    },
+    {
+      "path": "candidate-evidence-reconciliation.json",
+      "sha256": "0d3df915a40cdb0f72f69e8f2046f2ac93a489eabdcd8fc7ee36db2c99d0e522"
+    }
+  ],
+  "empty_preclassification": {
+    "sealed_patch": {
+      "path": "D:/Thesis/checkpoint-reviews/ag300-eval-v1/implementation/empty-preclassification-gate.patch",
+      "sha256": "9dfe010c961280fb372ed08f484e1b465855520c7cf448fb439125be4d9c5001"
+    },
+    "projected_cli_sha256": "867d781689e06fed324c9eaa1fbf3c2a9ab397b4d3aee978fd6ef70635a97f5d",
+    "focused_checks_reused": 5,
+    "preclassification_guard_changed": false
+  },
+  "approval_or_activation_performed": false
+}

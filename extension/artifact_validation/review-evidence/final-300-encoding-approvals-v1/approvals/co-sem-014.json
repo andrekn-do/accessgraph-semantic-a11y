@@ -1,0 +1,63 @@
+{
+  "schema_version": "artifact-contract-review-v1",
+  "cohort": "checkout-co-sem-014-utf8-recovery-v1",
+  "verdict": "PASS",
+  "source_review_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+  "reviewed_contracts": [
+    {
+      "case_id": "co-sem-014",
+      "sha256": "f95d178418322a382430dc9411f7da4483acc626956abdbca7de972e8b78b19f"
+    }
+  ],
+  "contract": {
+    "path": "extension/artifact_validation/review-evidence/final-300-production-recovery-v1/contracts/co-sem-014.json",
+    "sha256": "f95d178418322a382430dc9411f7da4483acc626956abdbca7de972e8b78b19f"
+  },
+  "contract_count": 1,
+  "contract_directory": "review-evidence/final-300-production-recovery-v1/contracts",
+  "decision": {
+    "approval_id": "checkout-final-300-utf8-approval-v1:co-sem-014",
+    "outcome": "APPROVED",
+    "scope": "EXACT_CONTRACT_VERSION_ONLY",
+    "maintainer": {
+      "identity": "Andre Khoi Nguyen Do",
+      "role": "AccessGraph dataset maintainer",
+      "authority_basis": "Explicit exact-version batch approval in the task attachment and direct maintainer confirmation in the conversation; not a cryptographic signature."
+    },
+    "recorded_at_utc": "2026-12-07T17:22:02.267958+00:00",
+    "authorized_at_utc": null,
+    "authorization_attachment_sha256": "5353dc2232f48d37065188e0b6f361eee507dfb5e3529e814c20d7f5f3b06be4"
+  },
+  "taxonomy": "lang-mismatch",
+  "rationale": "Restore only incorrectly decoded UTF-8 text. The corrected values match the authoritative source and retained captures. Semantic meaning, mutation behavior, target identities and validation requirements are unchanged.",
+  "prior_semantic_acceptance_for_historical_version_only": {
+    "path": "extension/artifact_validation/checkout-co-sem-014-review.json",
+    "sha256": "3f51fa5f5aac7fdd97da81237c0c0b1093c31e3e7cbfba69751f73555a8b0654"
+  },
+  "supersedes_for_release_evaluation_only": {
+    "path": "extension/artifact_validation/contracts/checkout-co-sem-014-reviewed/co-sem-014.json",
+    "sha256": "9402c787d1cf406554ff0f582e92a1a77345b76527cbd274b1038e22f7f9268e"
+  },
+  "reviewed_proposal": {
+    "path": "extension/artifact_validation/review-evidence/final-300-production-recovery-v1/approval-proposals/co-sem-014.json",
+    "sha256": "c53177333892595f84edab5f65923d419ec4f718c33f0203638758316694a893"
+  },
+  "technical_validation": {
+    "status": "PASS",
+    "checkpoint": "D:/Thesis/checkpoint-reviews/ag300-recovery-v1",
+    "path": "checkout/validation/co-sem-014.json",
+    "sha256": "429a70fd978fcf5677a8ce52447a42eac8af26d1c2d266a1ef3aaaea0673ef3c"
+  },
+  "encoding_reconciliation": {
+    "path": "checkout-encoding-reconciliation.json",
+    "sha256": "67cf8c46f2dca39f914324617bfd19801596657ec49d0c4d307f5c121c15e978",
+    "checkpoint": "D:/Thesis/checkpoint-reviews/ag300-recovery-v1",
+    "case_id": "co-sem-014",
+    "corrected_field_count": 2
+  },
+  "approval_boundary": {
+    "live_policy_changed": false,
+    "activation_authorized": false,
+    "researcher_release_acceptance": false
+  }
+}

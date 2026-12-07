@@ -1,0 +1,38 @@
+{
+  "schema_version": "checkout-final-300-utf8-approval-batch-v1",
+  "status": "FIVE_EXACT_VERSION_APPROVALS_RECORDED",
+  "recorded_at_utc": "2026-12-07T17:22:02.267958+00:00",
+  "case_count": 5,
+  "corrected_field_count": 17,
+  "cases": [
+    "co-sem-012",
+    "co-sem-014",
+    "co-sem-015",
+    "co-sem-130",
+    "co-sem-138"
+  ],
+  "source_recovery_index_sha256": "3271a20d2e7190d93f865c8d1c80b83ffb9522dcdd51d7d698acdf1718fe0521",
+  "activation": false,
+  "files": [
+    {
+      "path": "approvals/co-sem-012.json",
+      "sha256": "21110882964663f6d9a84cdb27a0ec24be295e0e2932a02e0b504392a0fd9303"
+    },
+    {
+      "path": "approvals/co-sem-014.json",
+      "sha256": "553131a8305bc0a4d883586cbe583e4bf9527f1bfd01f7045fc2274baf77057a"
+    },
+    {
+      "path": "approvals/co-sem-015.json",
+      "sha256": "0e24efdec195cfaa439ac0a3a7ecc2f830ce053a35480fe62af5e405f4aed2c9"
+    },
+    {
+      "path": "approvals/co-sem-130.json",
+      "sha256": "b35de2e0a6293e085ba1346b1abd43516ff34bf8e0be97794be48d06e834e0d8"
+    },
+    {
+      "path": "approvals/co-sem-138.json",
+      "sha256": "9a6daf92844d98da85890dbd74adf3a8dc167ad3a776761a2647135eed7b4cf8"
+    }
+  ]
+}
