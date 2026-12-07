@@ -1,0 +1,187 @@
+{
+  "contract": {
+    "path": "contracts/bs-sem-139.json",
+    "sha256": "702582395baf2f9cf618cef186d9b46df24609366cb1d44ba8dc5c71a0f9a4b1"
+  },
+  "capture_root": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-50-preparation-ce5a0a10-v1",
+  "batch_result": {
+    "schema_version": "artifact-isolation-batch-report-v1",
+    "case_count": 1,
+    "status_counts": {
+      "PASS": 1,
+      "FAIL": 0,
+      "INSUFFICIENT_EVIDENCE": 0,
+      "NOT_APPLICABLE": 0
+    },
+    "cases": {
+      "bs-sem-139": "PASS"
+    },
+    "graph_references": {},
+    "destination_graph_references": {}
+  },
+  "report": {
+    "case_id": "bs-sem-139",
+    "application": "booking-scheduler",
+    "profile": "booking-bs-sem-139",
+    "mutation_targets": [
+      "details-email"
+    ],
+    "approved_effects": [
+      {
+        "seed_id": "bs-sem-139",
+        "subject_id": "booking.details.email",
+        "property": "validationMessage",
+        "value": "Email format is invalid."
+      }
+    ],
+    "provenance": {
+      "status": "PASS",
+      "errors": [],
+      "profile": "booking-bs-sem-139",
+      "seeds": [
+        "bs-sem-139"
+      ],
+      "effects": [
+        {
+          "property": "validationMessage",
+          "seed_id": "bs-sem-139",
+          "subject_id": "booking.details.email",
+          "value": "Email format is invalid."
+        }
+      ],
+      "targets": [
+        "details-email"
+      ],
+      "target_coverage_required": false
+    },
+    "capture_identity": {
+      "status": "NOT_APPLICABLE",
+      "reason": "application does not publish Task Manager acquisition metadata"
+    },
+    "target_coverage": {
+      "status": "PASS",
+      "reason": "singular-target compatibility; plural target accounting is not required",
+      "accounted_targets": [
+        "details-email"
+      ],
+      "missing_targets": []
+    },
+    "states_compared": [
+      {
+        "label": "details-email-required-error",
+        "clean_state": "state_0000",
+        "seeded_state": "state_0000",
+        "route": "/details",
+        "canonical_state": "BS-S003",
+        "dom": {
+          "status": "PASS",
+          "actual_differences": [
+            {
+              "path": "testid:details-email-error>#text[0]",
+              "kind": "text",
+              "field": "value",
+              "clean": "Email is required.",
+              "seeded": "Email format is invalid."
+            }
+          ],
+          "unexpected_differences": [],
+          "missing_expected_differences": [],
+          "accounted_targets": [
+            "details-email"
+          ]
+        },
+        "ax": {
+          "status": "PASS",
+          "replacements": [
+            {
+              "clean": "    - paragraph: Email is required.",
+              "seeded": "    - paragraph: Email format is invalid."
+            }
+          ],
+          "snapshots_equal": false
+        },
+        "artifact_paths": {
+          "clean": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-50-preparation-ce5a0a10-v1\\work\\test_bs_sem_139_empty_email_re0\\clean\\states\\state_0000",
+          "seeded": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-50-preparation-ce5a0a10-v1\\work\\test_bs_sem_139_empty_email_re0\\seeded\\states\\state_0000",
+          "clean_dom": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-50-preparation-ce5a0a10-v1\\work\\test_bs_sem_139_empty_email_re0\\clean\\states\\state_0000\\dom.html",
+          "seeded_dom": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-50-preparation-ce5a0a10-v1\\work\\test_bs_sem_139_empty_email_re0\\seeded\\states\\state_0000\\dom.html",
+          "clean_ax": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-50-preparation-ce5a0a10-v1\\work\\test_bs_sem_139_empty_email_re0\\clean\\states\\state_0000\\aria_snapshot.json",
+          "seeded_ax": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-50-preparation-ce5a0a10-v1\\work\\test_bs_sem_139_empty_email_re0\\seeded\\states\\state_0000\\aria_snapshot.json"
+        }
+      }
+    ],
+    "dom_isolation_result": {
+      "status": "PASS",
+      "states": [
+        {
+          "label": "details-email-required-error",
+          "status": "PASS",
+          "actual_differences": [
+            {
+              "path": "testid:details-email-error>#text[0]",
+              "kind": "text",
+              "field": "value",
+              "clean": "Email is required.",
+              "seeded": "Email format is invalid."
+            }
+          ],
+          "unexpected_differences": [],
+          "missing_expected_differences": [],
+          "accounted_targets": [
+            "details-email"
+          ]
+        }
+      ]
+    },
+    "ax_isolation_result": {
+      "status": "PASS",
+      "states": [
+        {
+          "label": "details-email-required-error",
+          "status": "PASS",
+          "replacements": [
+            {
+              "clean": "    - paragraph: Email is required.",
+              "seeded": "    - paragraph: Email format is invalid."
+            }
+          ],
+          "snapshots_equal": false
+        }
+      ]
+    },
+    "transition": {
+      "status": "NOT_APPLICABLE",
+      "reason": "state-local case"
+    },
+    "destination_isolation": {
+      "status": "NOT_APPLICABLE",
+      "reason": "state-local case"
+    },
+    "overall_status": "PASS",
+    "unexpected_differences": [],
+    "missing_evidence": [],
+    "status_counts": {
+      "PASS": 4,
+      "FAIL": 0,
+      "INSUFFICIENT_EVIDENCE": 0,
+      "NOT_APPLICABLE": 4
+    },
+    "clean_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-50-preparation-ce5a0a10-v1\\work\\test_bs_sem_139_empty_email_re0\\clean",
+    "seeded_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-50-preparation-ce5a0a10-v1\\work\\test_bs_sem_139_empty_email_re0\\seeded",
+    "batch_status": "PASS",
+    "graph_reference": null,
+    "destination_graph_references": null
+  },
+  "historical_trace_gap": {
+    "historical_validator_commit": "ce5a0a10a221a57d6103241a1137f28445239f32",
+    "historical_validator_sha256": "a56b817547cdac3d05a3eedadc0e322fc892942da6d690c1bc3ee4b075a3b065",
+    "changed_path": "testid:details-email-error>#text[0]",
+    "historical_scopes": [
+      "booking-scheduler-app",
+      "details-email-error",
+      "details-form",
+      "route-details"
+    ],
+    "reason": "The original validator traced only DOM ancestry; it could not connect the sibling error to the Email control. Current relationship tracing matches the same unique aria-describedby owner in both runs. No canonical state or contract predicate was weakened."
+  }
+}

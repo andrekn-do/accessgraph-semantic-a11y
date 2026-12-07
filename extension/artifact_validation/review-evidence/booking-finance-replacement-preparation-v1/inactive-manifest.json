@@ -1,0 +1,12 @@
+{
+  "schema_version": "artifact-isolation-manifest-v1",
+  "description": "Replacement preparation only; not selected in current policy.",
+  "cases": [
+    {
+      "case_id": "bs-sem-139",
+      "contract": "contracts/bs-sem-139.json",
+      "clean_run": "work/test_bs_sem_139_empty_email_re0/clean",
+      "seeded_run": "work/test_bs_sem_139_empty_email_re0/seeded"
+    }
+  ]
+}

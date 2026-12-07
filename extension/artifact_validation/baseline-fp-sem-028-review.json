@@ -1,0 +1,193 @@
+{
+  "schema_version": "artifact-contract-review-v1",
+  "cohort": "baseline-authoritative-approvals-v1",
+  "case_id": "fp-sem-028",
+  "application": "finance-portal",
+  "taxonomy": "link-text-mismatch",
+  "verdict": "PASS",
+  "source_review_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+  "decision": {
+    "approval_id": "baseline-authoritative-approvals-v1:fp-sem-028",
+    "outcome": "APPROVED",
+    "scope": "EXACT_CONTRACT_VERSION_ONLY",
+    "maintainer": {
+      "identity": "Andre Khoi Nguyen Do",
+      "role": "AccessGraph dataset maintainer",
+      "authority_basis": "Explicit approval of all 29 named exact-version proposals in the current request. Organizational attribution, not an authenticated signature."
+    },
+    "recorded_at_utc": "2026-12-07T16:05:28.198Z",
+    "authorized_at_utc": null,
+    "authorization_time_note": "No separate time for the maintainer's authorization is asserted.",
+    "rationale": "The control offers Page 3 but activation returns Page 2's items and page identity. The independent clean Page 2 workflow distinguishes a real destination mismatch from relabeling alone.",
+    "accepted_limitations": [
+      "Bound to the retained case and exact active contract, not a fresh reproduction or release decision.",
+      "Non-blind evidence-based assessment; not a researcher acceptance.",
+      "Existing active membership is preserved. This is not a researcher release decision."
+    ]
+  },
+  "findings": [
+    "The exact active contract, retained production PASS, and recovery evidence match the authorized proposal."
+  ],
+  "semantic_justification": "The control offers Page 3 but activation returns Page 2's items and page identity. The independent clean Page 2 workflow distinguishes a real destination mismatch from relabeling alone.",
+  "contract_count": 1,
+  "contract_directory": "contracts/pilot-reviewed",
+  "review_completed_on": "2026-12-07",
+  "reviewed_contracts": [
+    {
+      "case_id": "fp-sem-028",
+      "sha256": "b35ff2de4c0e5d86b2ad8505e3285792fdee04ace0dde2226dbc95bc47c1a4b8"
+    }
+  ],
+  "validation_policy": "Existing digest-bound production result and non-blind semantic rationale; no production rerun.",
+  "completion_marker": "ACCESSGRAPH_EXTENSION_BASELINE_FORMAL_REVIEW_READY",
+  "revision": {
+    "version_label": "pilot-reviewed",
+    "approved_source_contract": {
+      "root": "repo",
+      "path": "extension/artifact_validation/contracts/pilot-reviewed/fp-sem-028.json",
+      "sha256": "b35ff2de4c0e5d86b2ad8505e3285792fdee04ace0dde2226dbc95bc47c1a4b8"
+    }
+  },
+  "source_binding": {
+    "preparation_checkpoint": {
+      "path": "extension/artifact_validation/review-evidence/baseline-completion-v1/checkpoint-index.json",
+      "sha256": "0cb4ce17c250069a17b01d32f2597d85978dca210ffeccfcf4681bbb6fb6a902"
+    },
+    "seeded_evidence_consulted": true,
+    "clean_first_claimed": false,
+    "candidate_ids": [
+      "cand_3c8b428161c7"
+    ],
+    "candidate_identity_scope": "case-and-run-local"
+  },
+  "formal_assessment_provenance": {
+    "path": "extension/artifact_validation/review-evidence/baseline-completion-v1/baseline-approval-reconciliation.json",
+    "sha256": "addeadfc0df935ed77d6a1eb420c270bf93fd8fe927082bc03798aaa67b822a8",
+    "json_pointer": "/cases/25/assessment",
+    "kind": "ai-assisted-non-blind-retained-evidence-review"
+  },
+  "evidence_binding": {
+    "proposal": {
+      "path": "extension/artifact_validation/review-evidence/baseline-completion-v1/approval-proposals.json",
+      "sha256": "512b4e23ea081cd0c74289698931086b0c19860974001f121c6d4f3c8d0baf21",
+      "json_pointer": "/proposals/25"
+    },
+    "technical_validation": {
+      "status": "PASS",
+      "production_report": {
+        "path": "reports/fp-sem-028.json",
+        "sha256": "9b2325995b734949173fbc4ea4b589fd223f4ac1fe5aac622f6743a3dba239f8"
+      },
+      "retained_runs": {
+        "clean": {
+          "path": "legacy-backfill-pytest/test_fp_sem_028_only_observed_0/clean/run_metadata.json",
+          "sha256": "b442bec039236110ba03b2b6ce2e6099073f9329540bc49ca0a79f2d4b7ed9b6"
+        },
+        "seeded": {
+          "path": "legacy-backfill-pytest/test_fp_sem_028_only_observed_0/seeded/run_metadata.json",
+          "sha256": "2263488c9d6468651f8681c36c45e96955ac8181716377182f33c04bb0945972"
+        }
+      },
+      "compared_evidence": [
+        {
+          "path": "legacy-backfill-pytest/test_fp_sem_028_only_observed_0/clean/states/state_0000/dom.html",
+          "sha256": "80f29b20b6484187b431d8c3eafa27a648e4733654010114ef45f8b567060e9b"
+        },
+        {
+          "path": "legacy-backfill-pytest/test_fp_sem_028_only_observed_0/clean/states/state_0000/aria_snapshot.json",
+          "sha256": "2918c696eaa04f30ebca4f7664e517f77d4407dab9a9635712f6137afef330b1"
+        },
+        {
+          "path": "legacy-backfill-pytest/test_fp_sem_028_only_observed_0/clean/states/state_0001/dom.html",
+          "sha256": "c36891deab07b1ffd2b2326f2f243ff20f1858d9eec4132ccff506c6036ccc80"
+        },
+        {
+          "path": "legacy-backfill-pytest/test_fp_sem_028_only_observed_0/clean/states/state_0001/aria_snapshot.json",
+          "sha256": "6a540b8038eea11b11282cbc79522b60583ade01b8967038285f3df5d8aada68"
+        },
+        {
+          "path": "legacy-backfill-pytest/test_fp_sem_028_only_observed_0/seeded/states/state_0000/dom.html",
+          "sha256": "80f29b20b6484187b431d8c3eafa27a648e4733654010114ef45f8b567060e9b"
+        },
+        {
+          "path": "legacy-backfill-pytest/test_fp_sem_028_only_observed_0/seeded/states/state_0000/aria_snapshot.json",
+          "sha256": "2918c696eaa04f30ebca4f7664e517f77d4407dab9a9635712f6137afef330b1"
+        },
+        {
+          "path": "legacy-backfill-pytest/test_fp_sem_028_only_observed_0/seeded/states/state_0001/dom.html",
+          "sha256": "2b1cbb13f84ea6f4cb33736c711fa6005002949fc1fc0f289c701588d8f35111"
+        },
+        {
+          "path": "legacy-backfill-pytest/test_fp_sem_028_only_observed_0/seeded/states/state_0001/aria_snapshot.json",
+          "sha256": "611addeafb9b65f9babaa98e4a7943346ce8315457a8df4cdb9cb608e9277a50"
+        }
+      ],
+      "candidate_recovery": {
+        "record": {
+          "path": "legacy-backfill-pytest/test_fp_sem_028_only_observed_0/seeded/evaluation/seeded_recovery/fp-sem-028-seeded/seeded_recovery_summary.json",
+          "sha256": "b167b5d6250a288bea8bda2aed518329f77fab6e7df435a6f245affce5fa1bcd"
+        },
+        "candidate_ids": [
+          "cand_3c8b428161c7"
+        ]
+      },
+      "seeded_candidate_file": {
+        "path": "legacy-backfill-pytest/test_fp_sem_028_only_observed_0/seeded/candidates/candidates.jsonl",
+        "sha256": "bef41ec4b3937888e673a90e04ce366733730a22776a9cd1c8019c54ffee19bd"
+      },
+      "transition": "PASS",
+      "destination_isolation": "PASS",
+      "destination_references": {
+        "clean": "finance-page-3",
+        "seeded": "finance-page-2"
+      },
+      "production_authority": {
+        "path": "extension/artifact_validation/checkout-33-artifact-policy-activation-results.json",
+        "sha256": "e8e8cbdc6c518952ee863be6ad8eb405625ce8e664a9427fb9da760857dd0a61"
+      },
+      "evidence_roots": {
+        "production_reports": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-33-postactivation-286-54fe5f5\\validation-output",
+        "baseline_capture_corpus": "D:\\ag286-dc6217c-v1\\corpus"
+      }
+    },
+    "graph_binding": {
+      "graph_requirements": {
+        "path": "extension/artifact_validation/graph-validation-requirements.json",
+        "sha256": "68c27a97fa1a60f5ef68f0895f420287e0765395c19c659deca5ac3e3e1c64c9"
+      },
+      "references": {
+        "clean": {
+          "reference_id": "finance-page-3",
+          "tree_sha256": "18d7bbaa5ff44fe41c508cc4fc606f9c3a0bf1aaf7ad8362621cd3ee0a03a0bb",
+          "recipe": {
+            "path": "extension/artifact_validation/legacy-graph-reference-recipes.json",
+            "sha256": "bb060a550727625310f1636a3d4bd8e6ac17f67b574cac1dfbe541e19f79a93f"
+          },
+          "policy_plan": {
+            "path": "extension/artifact_validation/current-policy-validation-plan.json",
+            "sha256": "db3d8476d80fd9f93418b527b1b4d754aa0adbfbb5e3a0515bdeaaace93b83d7"
+          }
+        },
+        "seeded": {
+          "reference_id": "finance-page-2",
+          "tree_sha256": "d33735f05831559ce4d15f5b5e2fe87a9df33b85ff65b2e39593dedc2dc36df1",
+          "recipe": {
+            "path": "extension/artifact_validation/legacy-graph-reference-recipes.json",
+            "sha256": "bb060a550727625310f1636a3d4bd8e6ac17f67b574cac1dfbe541e19f79a93f"
+          },
+          "policy_plan": {
+            "path": "extension/artifact_validation/current-policy-validation-plan.json",
+            "sha256": "db3d8476d80fd9f93418b527b1b4d754aa0adbfbb5e3a0515bdeaaace93b83d7"
+          }
+        }
+      }
+    }
+  },
+  "approval_boundary": {
+    "active_policy_selected_at_recording": true,
+    "active_policy_membership_changed": false,
+    "activation_authorized": false,
+    "dataset_release_authorized": false,
+    "accepted_dataset_membership_changed": false
+  }
+}

@@ -1,0 +1,141 @@
+{
+  "schema_version": "baseline-authoritative-approvals-checkpoint-v1",
+  "status": "EXACT_VERSION_APPROVALS_RECORDED_PENDING_INDEPENDENT_CHECKPOINT_REVIEW",
+  "recorded_at_utc": "2026-12-07T16:05:28.198Z",
+  "prior_checkpoint": {
+    "path": "extension/artifact_validation/review-evidence/baseline-completion-v1/checkpoint-index.json",
+    "sha256": "0cb4ce17c250069a17b01d32f2597d85978dca210ffeccfcf4681bbb6fb6a902"
+  },
+  "reviewed_head": "aadacd563ba40b34c2ad2e7f342edba60811414f",
+  "approvals": [
+    {
+      "path": "extension/artifact_validation/baseline-cp-sem-066-review.json",
+      "sha256": "3c504cf554ccfd695e8a002a2fe71b3c31418e24ebbaa5d8f345eda4f92715a6"
+    },
+    {
+      "path": "extension/artifact_validation/baseline-cp-sem-067-review.json",
+      "sha256": "448093111d335c8e4a159fed750c16348f5f3b267f46cccc097eb219f3c87010"
+    },
+    {
+      "path": "extension/artifact_validation/baseline-fp-sem-058-review.json",
+      "sha256": "decd56d68a1034c3772cf085d32b28d5cfcc28a7c40f67bce2c11dd782dceebc"
+    },
+    {
+      "path": "extension/artifact_validation/baseline-fp-sem-059-review.json",
+      "sha256": "c6cbe5f0e0a27b316a0a9710073fdbadb1385c16f839a8b91d10f17675a36937"
+    },
+    {
+      "path": "extension/artifact_validation/baseline-fp-sem-061-review.json",
+      "sha256": "e9952c63c822bcf9b72f98113069754dea2156ca9155f4367322b2a5b82cd348"
+    },
+    {
+      "path": "extension/artifact_validation/baseline-cp-sem-001-review.json",
+      "sha256": "c6b5eebff3db9f0784d57eac56139d366ba939d7c0cee5bd67cfef5b83b89d1d"
+    },
+    {
+      "path": "extension/artifact_validation/baseline-cp-sem-005-review.json",
+      "sha256": "84d81d825dd5865ec7c297e8fd211289c0866560b3bfd55596949a0a70f64d32"
+    },
+    {
+      "path": "extension/artifact_validation/baseline-cp-sem-006-review.json",
+      "sha256": "ef295492798ac493bd61e040814c039d77b1c15f7c02b114a1eadf7ef35b04f5"
+    },
+    {
+      "path": "extension/artifact_validation/baseline-cp-sem-014-review.json",
+      "sha256": "341a9032897b6cb5e21be73ba3c6f9da23f080c6adb73fc41200e0f36a2e8103"
+    },
+    {
+      "path": "extension/artifact_validation/baseline-cp-sem-015-review.json",
+      "sha256": "4ed6fb40c09565d9975822616d1b9acefd8c71f2144bfc51a5751f3a83a297f6"
+    },
+    {
+      "path": "extension/artifact_validation/baseline-cp-sem-018-review.json",
+      "sha256": "095ce3ea6fa80e54011ed69fbd237760630cb7a4e3480e18b6e04f53292be3a8"
+    },
+    {
+      "path": "extension/artifact_validation/baseline-cp-sem-019-review.json",
+      "sha256": "440321de3402b7e8abe5f162da556059396c361b29272741bb4d123fd5fa2eb9"
+    },
+    {
+      "path": "extension/artifact_validation/baseline-cp-sem-031-review.json",
+      "sha256": "193eff8f45dae811c3b0892125b1f3837d343a140782f6954847a564d8c6e67b"
+    },
+    {
+      "path": "extension/artifact_validation/baseline-cp-sem-040-review.json",
+      "sha256": "76c1d7c23f840e0f00bcf757f41cbe77fe22399ef9e6ec2a43ebf7ceebd52d4f"
+    },
+    {
+      "path": "extension/artifact_validation/baseline-cp-sem-052-review.json",
+      "sha256": "49c26befa538bf044452e52bf2d5a254a0238446b4f2054f378a5ff07806f71c"
+    },
+    {
+      "path": "extension/artifact_validation/baseline-cp-sem-054-review.json",
+      "sha256": "628725c5e33526e3166833bfc9575edb151635323f672457722e41bb340b22cd"
+    },
+    {
+      "path": "extension/artifact_validation/baseline-cp-sem-055-review.json",
+      "sha256": "e011e83a39fa20cd87fd84b1e07f219660b5e64866ba941fe2fe5d07e755a85d"
+    },
+    {
+      "path": "extension/artifact_validation/baseline-cp-sem-061-review.json",
+      "sha256": "20148a32ce737f35774646b20f963221c701a676c292434ce83546acfccd5b60"
+    },
+    {
+      "path": "extension/artifact_validation/baseline-fp-sem-007-review.json",
+      "sha256": "84cfe11c050f4ea26e49d50bc57c7478011a52768a794aac25d5b10c3cc004fd"
+    },
+    {
+      "path": "extension/artifact_validation/baseline-fp-sem-008-review.json",
+      "sha256": "28e0c85ca89712ae0bc182bb644d27e3c4b4567e76a680f3245be5cb3212eaf5"
+    },
+    {
+      "path": "extension/artifact_validation/baseline-fp-sem-014-review.json",
+      "sha256": "14c5b9e3bea213f96b23c385cc0fc01d059918dd4f0653d7f1a51ef3edab37d3"
+    },
+    {
+      "path": "extension/artifact_validation/baseline-fp-sem-020-review.json",
+      "sha256": "287782a535ed8c9ac3a93ae6bb51b152df03d95474b76741980c5f97a3a8017a"
+    },
+    {
+      "path": "extension/artifact_validation/baseline-fp-sem-021-review.json",
+      "sha256": "344ec78e9535f6e885b189899aadb1889df3441eaf08a31c0207ef4465f1f385"
+    },
+    {
+      "path": "extension/artifact_validation/baseline-fp-sem-023-review.json",
+      "sha256": "0267e85e04c9c97c55b850f4dd2987898e162780f1f24f2a3fd1589b649dd145"
+    },
+    {
+      "path": "extension/artifact_validation/baseline-fp-sem-027-review.json",
+      "sha256": "4aa35dce1edd00a9208470c228de8400a52c43cf7dd54e9c0ff42266403bc361"
+    },
+    {
+      "path": "extension/artifact_validation/baseline-fp-sem-028-review.json",
+      "sha256": "2433d8ebdbe0a12d4f141d2eab2794a5c8b5398a50dced350e76729de7fc1e46"
+    },
+    {
+      "path": "extension/artifact_validation/baseline-fp-sem-031-review.json",
+      "sha256": "fd43ddb92fb4d32c3bd68e539c28ba5c3a862dd482bd5704333f044873eed4c8"
+    },
+    {
+      "path": "extension/artifact_validation/baseline-fp-sem-032-review.json",
+      "sha256": "bc2d71de1c8fea8436eea0c34cfc258d6bc74ee9c0efc8c813bd94cce101f8db"
+    },
+    {
+      "path": "extension/artifact_validation/baseline-fp-sem-054-review.json",
+      "sha256": "a2823b769209e73107c579438f0fd643d03341a55c7d71c9bf78673c7be5ad03"
+    }
+  ],
+  "counts": {
+    "group_a": 5,
+    "group_b": 24,
+    "recorded": 29,
+    "validated": 29
+  },
+  "active_policy_changed": false,
+  "accepted_dataset_manifest_changed": false,
+  "replacement_approvals_recorded": 0,
+  "readme": {
+    "path": "README.md",
+    "sha256": "cfdd261993a0210f6819bc16141dc85967c44a2dc0d21b37a7ce0514e54a46a7"
+  }
+}

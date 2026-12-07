@@ -1,0 +1,143 @@
+{
+  "schema_version": "artifact-contract-review-v1",
+  "cohort": "baseline-authoritative-approvals-v1",
+  "case_id": "cp-sem-018",
+  "application": "course-portal",
+  "taxonomy": "image-alt-not-descriptive",
+  "verdict": "PASS",
+  "source_review_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+  "decision": {
+    "approval_id": "baseline-authoritative-approvals-v1:cp-sem-018",
+    "outcome": "APPROVED",
+    "scope": "EXACT_CONTRACT_VERSION_ONLY",
+    "maintainer": {
+      "identity": "Andre Khoi Nguyen Do",
+      "role": "AccessGraph dataset maintainer",
+      "authority_basis": "Explicit approval of all 29 named exact-version proposals in the current request. Organizational attribution, not an authenticated signature."
+    },
+    "recorded_at_utc": "2026-12-07T16:05:28.198Z",
+    "authorized_at_utc": null,
+    "authorization_time_note": "No separate time for the maintainer's authorization is asserted.",
+    "rationale": "The clean chart and visible description show study hours rising from 2 to 8. The changed alternative reverses the endpoints and trend.",
+    "accepted_limitations": [
+      "Bound to the retained case and exact active contract, not a fresh reproduction or release decision.",
+      "Non-blind evidence-based assessment; not a researcher acceptance.",
+      "Existing active membership is preserved. This is not a researcher release decision."
+    ]
+  },
+  "findings": [
+    "The exact active contract, retained production PASS, and recovery evidence match the authorized proposal."
+  ],
+  "semantic_justification": "The clean chart and visible description show study hours rising from 2 to 8. The changed alternative reverses the endpoints and trend.",
+  "contract_count": 1,
+  "contract_directory": "contracts/approved",
+  "review_completed_on": "2026-12-07",
+  "reviewed_contracts": [
+    {
+      "case_id": "cp-sem-018",
+      "sha256": "1b2953025c5e082b66c39850ed3e9baaca13e493239d0810b5b55a347c521665"
+    }
+  ],
+  "validation_policy": "Existing digest-bound production result and non-blind semantic rationale; no production rerun.",
+  "completion_marker": "ACCESSGRAPH_EXTENSION_BASELINE_FORMAL_REVIEW_READY",
+  "revision": {
+    "version_label": "approved",
+    "approved_source_contract": {
+      "root": "repo",
+      "path": "extension/artifact_validation/contracts/approved/cp-sem-018.json",
+      "sha256": "1b2953025c5e082b66c39850ed3e9baaca13e493239d0810b5b55a347c521665"
+    }
+  },
+  "source_binding": {
+    "preparation_checkpoint": {
+      "path": "extension/artifact_validation/review-evidence/baseline-completion-v1/checkpoint-index.json",
+      "sha256": "0cb4ce17c250069a17b01d32f2597d85978dca210ffeccfcf4681bbb6fb6a902"
+    },
+    "seeded_evidence_consulted": true,
+    "clean_first_claimed": false,
+    "candidate_ids": [
+      "cand_831dfbae6360"
+    ],
+    "candidate_identity_scope": "case-and-run-local"
+  },
+  "formal_assessment_provenance": {
+    "path": "extension/artifact_validation/review-evidence/baseline-completion-v1/baseline-approval-reconciliation.json",
+    "sha256": "addeadfc0df935ed77d6a1eb420c270bf93fd8fe927082bc03798aaa67b822a8",
+    "json_pointer": "/cases/10/assessment",
+    "kind": "ai-assisted-non-blind-retained-evidence-review"
+  },
+  "evidence_binding": {
+    "proposal": {
+      "path": "extension/artifact_validation/review-evidence/baseline-completion-v1/approval-proposals.json",
+      "sha256": "512b4e23ea081cd0c74289698931086b0c19860974001f121c6d4f3c8d0baf21",
+      "json_pointer": "/proposals/10"
+    },
+    "technical_validation": {
+      "status": "PASS",
+      "production_report": {
+        "path": "reports/cp-sem-018.json",
+        "sha256": "2fa5d8962fc95c0dc5e29a088fdaa470b2da9c21f503457aa8d86bb94ac1a114"
+      },
+      "retained_runs": {
+        "clean": {
+          "path": "pytest-course-state-browser/test_cp_sem_018_clean_and_seed0/clean/run_metadata.json",
+          "sha256": "b29d36b3c015d3f8535276636ed8ab11c88f201be65233df945fb0fad45cefae"
+        },
+        "seeded": {
+          "path": "pytest-course-state-browser/test_cp_sem_018_clean_and_seed0/seeded/run_metadata.json",
+          "sha256": "5696fc81ed44847a9b8f4a92ba97935c032e5f233170733bede99ac365d12617"
+        }
+      },
+      "compared_evidence": [
+        {
+          "path": "pytest-course-state-browser/test_cp_sem_018_clean_and_seed0/clean/states/state_0000/dom.html",
+          "sha256": "cda6ba73e3cf6b3c4b2af3f0330ac4fa3bf83024ee988d90326bec086297f5a5"
+        },
+        {
+          "path": "pytest-course-state-browser/test_cp_sem_018_clean_and_seed0/clean/states/state_0000/aria_snapshot.json",
+          "sha256": "412d19acceb1f9540653a8d9fa84fde307a9f00799fa04bb9b40aa067ec65768"
+        },
+        {
+          "path": "pytest-course-state-browser/test_cp_sem_018_clean_and_seed0/seeded/states/state_0000/dom.html",
+          "sha256": "4a0c7b62b3e8e88c75a3bc04d5e4044f2ae46e2e848b11331c7a8f669ec49c4a"
+        },
+        {
+          "path": "pytest-course-state-browser/test_cp_sem_018_clean_and_seed0/seeded/states/state_0000/aria_snapshot.json",
+          "sha256": "be500d5938501633ae8751746c98fa86d9e6c52c3fe5e2656dc098b4c859efb0"
+        }
+      ],
+      "candidate_recovery": {
+        "record": {
+          "path": "pytest-course-state-browser/test_cp_sem_018_clean_and_seed0/seeded/evaluation/seeded_recovery/course-portal-cp-sem-018-seeded/seeded_recovery_summary.json",
+          "sha256": "0e3532c7557f72e5499482f2ddc8b27af6c5223fe589e5c2705bb1c70a6a9e4f"
+        },
+        "candidate_ids": [
+          "cand_831dfbae6360"
+        ]
+      },
+      "seeded_candidate_file": {
+        "path": "pytest-course-state-browser/test_cp_sem_018_clean_and_seed0/seeded/candidates/candidates.jsonl",
+        "sha256": "320ac056bd84e1917584b71540eb1c85d6cba5b8ece7a2f0ff4b5902035a7f2f"
+      },
+      "transition": "NOT_APPLICABLE",
+      "destination_isolation": "NOT_APPLICABLE",
+      "destination_references": {},
+      "production_authority": {
+        "path": "extension/artifact_validation/checkout-33-artifact-policy-activation-results.json",
+        "sha256": "e8e8cbdc6c518952ee863be6ad8eb405625ce8e664a9427fb9da760857dd0a61"
+      },
+      "evidence_roots": {
+        "production_reports": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-33-postactivation-286-54fe5f5\\validation-output",
+        "baseline_capture_corpus": "D:\\ag286-dc6217c-v1\\corpus"
+      }
+    },
+    "graph_binding": null
+  },
+  "approval_boundary": {
+    "active_policy_selected_at_recording": true,
+    "active_policy_membership_changed": false,
+    "activation_authorized": false,
+    "dataset_release_authorized": false,
+    "accepted_dataset_membership_changed": false
+  }
+}

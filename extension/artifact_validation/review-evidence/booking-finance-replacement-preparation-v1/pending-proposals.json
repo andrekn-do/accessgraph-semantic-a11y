@@ -1,0 +1,21 @@
+{
+  "case_id": "bs-sem-139",
+  "contract": {
+    "path": "contracts/bs-sem-139.json",
+    "sha256": "702582395baf2f9cf618cef186d9b46df24609366cb1d44ba8dc5c71a0f9a4b1"
+  },
+  "technical_validation": {
+    "path": "validation-result.json",
+    "sha256": "87d877fe9d915a495f9b91192bd782fb977435a56345dca1b1d637960e4bcbfb"
+  },
+  "proposed_semantic_outcome": "ACCEPT",
+  "proposed_contract_outcome": "APPROVE_EXACT_CONTRACT_VERSION",
+  "semantic_basis": "Both runs show the same empty, required Email input and describe it with the same linked error. Native validity shows value_missing=true and type_mismatch=false. The seeded message blames format although there is no value to format; the clean message correctly asks for a required value. The same wording change is visible in the screenshots and AX text. This is a different incorrect recovery instruction from a message that misstates requiredness or workflow prerequisites.",
+  "limitations": [
+    "One retained rejected submission. No claim about malformed nonempty addresses or browser/AT behavior generally.",
+    "This is an independent non-blind assessment of retained captures, not a researcher acceptance."
+  ],
+  "semantic_decision": null,
+  "contract_decision": null,
+  "replacement_decision": null
+}

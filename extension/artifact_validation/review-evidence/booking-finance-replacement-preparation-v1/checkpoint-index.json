@@ -1,0 +1,44 @@
+{
+  "schema_version": "booking-finance-replacement-checkpoint-v1",
+  "verdict": "PARTIAL_SUCCESS",
+  "head": "aadacd563ba40b34c2ad2e7f342edba60811414f",
+  "ready_for_decision": [
+    "bs-sem-139"
+  ],
+  "blocked": [
+    "bs-sem-160"
+  ],
+  "durable_booking_checkpoint_sha256": "fe13847905782b4019c813851dfe571e52974544cde66b861ce6f2090eb811d1",
+  "files": [
+    {
+      "path": "contracts/bs-sem-139.json",
+      "sha256": "702582395baf2f9cf618cef186d9b46df24609366cb1d44ba8dc5c71a0f9a4b1"
+    },
+    {
+      "path": "inactive-manifest.json",
+      "sha256": "aee66f52c34867c2790330bfa245ac6cb641ded67cedd3f51f78e3b3702f0080"
+    },
+    {
+      "path": "membership-impact.json",
+      "sha256": "3248f57f0848011eecf338a18545ef924cda0e15cff2cec9271d0e303bdeaa76"
+    },
+    {
+      "path": "pending-proposals.json",
+      "sha256": "381add5572f9c22c1f67430e4276f6443bbf16b8069dc53eefa6d8fa633fdfde"
+    },
+    {
+      "path": "README.md",
+      "sha256": "700c33f532d3e261f1dc9855dcc4cf5139d71c1b6d3725ca1c892b54acb3c399"
+    },
+    {
+      "path": "replacement-assessments.json",
+      "sha256": "c244f6ff47f0d4e53f2b7119985f9eeb8583d9abd344124fec37191128369da4"
+    },
+    {
+      "path": "validation-result.json",
+      "sha256": "87d877fe9d915a495f9b91192bd782fb977435a56345dca1b1d637960e4bcbfb"
+    }
+  ],
+  "replacement_selected": false,
+  "baseline_membership_changed": false
+}

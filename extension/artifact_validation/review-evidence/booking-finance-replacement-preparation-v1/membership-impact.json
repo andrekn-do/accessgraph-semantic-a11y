@@ -1,0 +1,76 @@
+{
+  "status": "FEASIBILITY_ONLY_NO_FINAL_300_CASE_PROPOSAL",
+  "before": {
+    "cases": 300,
+    "applications": {
+      "booking-scheduler": 47,
+      "checkout": 107,
+      "course-portal": 70,
+      "finance-portal": 59,
+      "task-manager": 17
+    },
+    "taxonomy": {
+      "button-label-mismatch": 31,
+      "link-text-mismatch": 28,
+      "aria-state-mismatch": 24,
+      "heading-not-descriptive": 24,
+      "error-message-mismatch": 19,
+      "form-label-mismatch": 18,
+      "landmark-purpose-mismatch": 23,
+      "page-title-not-descriptive": 20,
+      "autocomplete-purpose-mismatch": 19,
+      "language-of-parts-mismatch": 16,
+      "lang-mismatch": 13,
+      "image-alt-not-descriptive": 19,
+      "widget-label-purpose-mismatch": 21,
+      "table-header-association-mismatch": 14,
+      "video-captions-inaccurate": 11
+    },
+    "graph_dependent_cases": 37,
+    "graph_requirements": 37,
+    "ordinary_configured_graph_references": 58,
+    "manifests": 175
+  },
+  "supported_if_pending_decisions_approved": {
+    "cases": 299,
+    "applications": {
+      "booking-scheduler": 48,
+      "checkout": 107,
+      "course-portal": 70,
+      "finance-portal": 57,
+      "task-manager": 17
+    },
+    "taxonomy": {
+      "button-label-mismatch": 30,
+      "link-text-mismatch": 28,
+      "aria-state-mismatch": 24,
+      "heading-not-descriptive": 24,
+      "error-message-mismatch": 20,
+      "form-label-mismatch": 18,
+      "landmark-purpose-mismatch": 23,
+      "page-title-not-descriptive": 20,
+      "autocomplete-purpose-mismatch": 19,
+      "language-of-parts-mismatch": 16,
+      "lang-mismatch": 13,
+      "image-alt-not-descriptive": 19,
+      "widget-label-purpose-mismatch": 20,
+      "table-header-association-mismatch": 14,
+      "video-captions-inaccurate": 11
+    },
+    "graph_dependent_cases": 35,
+    "graph_requirements": 35,
+    "ordinary_configured_graph_references": 58,
+    "manifests": 176
+  },
+  "changes": {
+    "omit_from_hypothetical_release": [
+      "fp-sem-029",
+      "fp-sem-063"
+    ],
+    "add_pending": [
+      "bs-sem-139"
+    ]
+  },
+  "references_removed": [],
+  "distinctness_and_state": "The Finance removals would remove two graph-dependent scenarios and drop one case each from the button-label and widget-label taxonomies. This is not a policy delta."
+}

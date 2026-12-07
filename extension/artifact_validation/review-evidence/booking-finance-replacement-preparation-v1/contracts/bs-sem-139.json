@@ -1,0 +1,196 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "bs-sem-139",
+  "application": "booking-scheduler",
+  "profile": "booking-bs-sem-139",
+  "effects": [
+    {
+      "seed_id": "bs-sem-139",
+      "subject_id": "booking.details.email",
+      "property": "validationMessage",
+      "value": "Email format is invalid."
+    }
+  ],
+  "mutation_targets": [
+    "details-email"
+  ],
+  "states": [
+    {
+      "label": "details-email-required-error",
+      "clean_state": "state_0000",
+      "seeded_state": "state_0000",
+      "expected_route": "/details",
+      "expected_canonical_state": "BS-S003",
+      "dom_differences": [
+        {
+          "path": "testid:details-email-error>#text[0]",
+          "kind": "text",
+          "field": "value",
+          "clean": "Email is required.",
+          "seeded": "Email format is invalid."
+        }
+      ],
+      "ax_replacements": [
+        {
+          "clean": "    - paragraph: Email is required.",
+          "seeded": "    - paragraph: Email format is invalid."
+        }
+      ]
+    }
+  ],
+  "transition": null,
+  "draft_review": {
+    "status": "review-pending",
+    "preparation_method": "retained-clean-seeded-relationship-recovery-v1",
+    "derived_from": {
+      "historical_contract": {
+        "path": "extension/artifact_validation/contracts/booking-scaled-batch-review-pending/bs-sem-139.json",
+        "sha256": "7f27ccf7b5ce3df7b675a91843ffea5cf6822af40a4aec12ed36aea59491a675"
+      },
+      "capture_controls": {
+        "clean": {
+          "route": "/details",
+          "benchmark_state_id": "BS-S003",
+          "title": "Booking details | Booking Scheduler Benchmark",
+          "artifacts": [
+            {
+              "path": "work/test_bs_sem_139_empty_email_re0/clean/run_metadata.json",
+              "sha256": "b317b33becbaedb5061486d3e42753bb66c7d410df6dd6a47e7e9aee7dc92aca"
+            },
+            {
+              "path": "work/test_bs_sem_139_empty_email_re0/clean/states/state_0000/metadata.json",
+              "sha256": "7e27a044a6bd072ebc5fee92d693271915fa528a061d773d5206b44ab6f666a6"
+            },
+            {
+              "path": "work/test_bs_sem_139_empty_email_re0/clean/states/state_0000/dom.html",
+              "sha256": "c49d41f5dc3f26f8e1390e7a956aff527feb8b5bf3a651f640ad1ca13162eac8"
+            },
+            {
+              "path": "work/test_bs_sem_139_empty_email_re0/clean/states/state_0000/aria_snapshot.json",
+              "sha256": "b4902fc3837ceda2f4240debc14c02d8ec6962c3d9ff765862f22227522f3d6a"
+            },
+            {
+              "path": "work/test_bs_sem_139_empty_email_re0/clean/states/state_0000/accessibility_context.json",
+              "sha256": "4b4d7e400667e2712734bf47bb55b8139142c569348b905866e95f80c0fea9d9"
+            },
+            {
+              "path": "work/test_bs_sem_139_empty_email_re0/clean/states/state_0000/screenshot.png",
+              "sha256": "45c7f71f447f3db1e4f010e95d3573b47ff0a52035748f87fb7310f4b9de4ea3"
+            }
+          ],
+          "run_path": "work/test_bs_sem_139_empty_email_re0/clean",
+          "tree_sha256": "a5923f1109f41506fc6a60a6821076663394ee8686e31dcd98199e837cb2d3ba",
+          "score": {
+            "path": "work/test_bs_sem_139_empty_email_re0/clean/evaluation/seeded_recovery/bs-sem-139-clean/seeded_recovery_summary.json",
+            "sha256": "ec6e0cb1efe3d99ddf66e4d47e0447114ba547b29b41547a0420fecdb51f5e62"
+          },
+          "status": "evidence_missing",
+          "matched_candidate_ids": []
+        },
+        "seeded": {
+          "route": "/details",
+          "benchmark_state_id": "BS-S003",
+          "title": "Booking details | Booking Scheduler Benchmark",
+          "artifacts": [
+            {
+              "path": "work/test_bs_sem_139_empty_email_re0/seeded/run_metadata.json",
+              "sha256": "80bbce0358b711f362e1a8488021596624e3fa5523f6199ab242c4d8b62bf490"
+            },
+            {
+              "path": "work/test_bs_sem_139_empty_email_re0/seeded/states/state_0000/metadata.json",
+              "sha256": "e3732aab740d3d73197d4b62961101d09b6b28f47f1584c6b74ab181406e4e66"
+            },
+            {
+              "path": "work/test_bs_sem_139_empty_email_re0/seeded/states/state_0000/dom.html",
+              "sha256": "9b7c481c2f248e1a5bd9658bc0d59c89dc701807d35be44549fdaeab888e8bb2"
+            },
+            {
+              "path": "work/test_bs_sem_139_empty_email_re0/seeded/states/state_0000/aria_snapshot.json",
+              "sha256": "a2af7874a8c19ebb5ad2ccf7205ffc8ca8dae309b555370e30373fa15f5d789e"
+            },
+            {
+              "path": "work/test_bs_sem_139_empty_email_re0/seeded/states/state_0000/accessibility_context.json",
+              "sha256": "4bb7145aeb68f7dc51091bbe4f3a77cbaad68d3b5208ec40b2da53ca0b0dad10"
+            },
+            {
+              "path": "work/test_bs_sem_139_empty_email_re0/seeded/states/state_0000/screenshot.png",
+              "sha256": "bc70ad8564a0dbfcb1b1a2878375685abea9715f028cbe7b09341963a9eb64b8"
+            }
+          ],
+          "run_path": "work/test_bs_sem_139_empty_email_re0/seeded",
+          "tree_sha256": "4a808c43e046c947824faee414665473d88d88c9236b6b2f7e913b1ee9c38fde",
+          "score": {
+            "path": "work/test_bs_sem_139_empty_email_re0/seeded/evaluation/seeded_recovery/bs-sem-139-seeded/seeded_recovery_summary.json",
+            "sha256": "0c4f4cfcff4b11baf2cfb05fe932d19f59be134230e4ba9eaa1c1c4ee7dabe2f"
+          },
+          "status": "recovered_to_candidate",
+          "matched_candidate_ids": [
+            "cand_50206c1e2242",
+            "cand_50206c1e2242"
+          ]
+        }
+      }
+    },
+    "source_binding": {
+      "historical_booking_tree": "517a65aadffcd65ae9a2f4e2197d657a3368db5c",
+      "current_booking_tree": "4742c8b85e0cd13d1624b00672217d7242d86f76",
+      "current_effects": {
+        "path": "benchmarks/local-spas/booking-scheduler/src/benchmark/effects.js",
+        "sha256": "e0e333bb9f958f7cd68343ee56eb309ed1b0c3cb93b92e35c55f822537cd6bc1"
+      },
+      "current_validator": {
+        "path": "extension/tools/artifact_isolation.py",
+        "sha256": "14aa433cd9f1a5abbec03d51f31ab9f55a502010d081d5471e569eaf612b371d"
+      }
+    },
+    "candidate_binding": {
+      "candidate_id": "cand_50206c1e2242",
+      "clean_count": 0,
+      "seeded_count": 1,
+      "linked_elements": [
+        "e_d7552eb4",
+        "e_8d1d6c7b"
+      ]
+    },
+    "relationship_binding": {
+      "clean": {
+        "aria_describedby": "details-email-error",
+        "aria_invalid": "true",
+        "type": "email",
+        "required": true,
+        "has_value": false,
+        "disabled": false,
+        "value_missing": true,
+        "type_mismatch": false,
+        "message": "Email is required."
+      },
+      "seeded": {
+        "aria_describedby": "details-email-error",
+        "aria_invalid": "true",
+        "type": "email",
+        "required": true,
+        "has_value": false,
+        "disabled": false,
+        "value_missing": true,
+        "type_mismatch": false,
+        "message": "Email format is invalid."
+      }
+    },
+    "historical_target_trace_gap": {
+      "historical_validator_commit": "ce5a0a10a221a57d6103241a1137f28445239f32",
+      "historical_validator_sha256": "a56b817547cdac3d05a3eedadc0e322fc892942da6d690c1bc3ee4b075a3b065",
+      "changed_path": "testid:details-email-error>#text[0]",
+      "historical_scopes": [
+        "booking-scheduler-app",
+        "details-email-error",
+        "details-form",
+        "route-details"
+      ],
+      "reason": "The original validator traced only DOM ancestry; it could not connect the sibling error to the Email control. Current relationship tracing matches the same unique aria-describedby owner in both runs. No canonical state or contract predicate was weakened."
+    },
+    "seeded_artifact_consulted": true,
+    "clean_first_provenance_claimed": false,
+    "formal_approval_created": false,
+    "active_policy_selection_created": false
+  }
+}

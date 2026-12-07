@@ -1,0 +1,143 @@
+{
+  "schema_version": "artifact-contract-review-v1",
+  "cohort": "baseline-authoritative-approvals-v1",
+  "case_id": "fp-sem-023",
+  "application": "finance-portal",
+  "taxonomy": "language-of-parts-mismatch",
+  "verdict": "PASS",
+  "source_review_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+  "decision": {
+    "approval_id": "baseline-authoritative-approvals-v1:fp-sem-023",
+    "outcome": "APPROVED",
+    "scope": "EXACT_CONTRACT_VERSION_ONLY",
+    "maintainer": {
+      "identity": "Andre Khoi Nguyen Do",
+      "role": "AccessGraph dataset maintainer",
+      "authority_basis": "Explicit approval of all 29 named exact-version proposals in the current request. Organizational attribution, not an authenticated signature."
+    },
+    "recorded_at_utc": "2026-12-07T16:05:28.198Z",
+    "authorized_at_utc": null,
+    "authorization_time_note": "No separate time for the maintainer's authorization is asserted.",
+    "rationale": "The retained Arabic support notice remains Arabic text. fa misidentifies its language as Persian even though the languages share Arabic script.",
+    "accepted_limitations": [
+      "Bound to the retained case and exact active contract, not a fresh reproduction or release decision.",
+      "Non-blind evidence-based assessment; not a researcher acceptance.",
+      "Existing active membership is preserved. This is not a researcher release decision."
+    ]
+  },
+  "findings": [
+    "The exact active contract, retained production PASS, and recovery evidence match the authorized proposal."
+  ],
+  "semantic_justification": "The retained Arabic support notice remains Arabic text. fa misidentifies its language as Persian even though the languages share Arabic script.",
+  "contract_count": 1,
+  "contract_directory": "contracts/pilot-reviewed",
+  "review_completed_on": "2026-12-07",
+  "reviewed_contracts": [
+    {
+      "case_id": "fp-sem-023",
+      "sha256": "3c34bd430d931f70f2183a5783edef06aa6a1d89ce1cf7308cd152f1b7201a19"
+    }
+  ],
+  "validation_policy": "Existing digest-bound production result and non-blind semantic rationale; no production rerun.",
+  "completion_marker": "ACCESSGRAPH_EXTENSION_BASELINE_FORMAL_REVIEW_READY",
+  "revision": {
+    "version_label": "pilot-reviewed",
+    "approved_source_contract": {
+      "root": "repo",
+      "path": "extension/artifact_validation/contracts/pilot-reviewed/fp-sem-023.json",
+      "sha256": "3c34bd430d931f70f2183a5783edef06aa6a1d89ce1cf7308cd152f1b7201a19"
+    }
+  },
+  "source_binding": {
+    "preparation_checkpoint": {
+      "path": "extension/artifact_validation/review-evidence/baseline-completion-v1/checkpoint-index.json",
+      "sha256": "0cb4ce17c250069a17b01d32f2597d85978dca210ffeccfcf4681bbb6fb6a902"
+    },
+    "seeded_evidence_consulted": true,
+    "clean_first_claimed": false,
+    "candidate_ids": [
+      "cand_19f94ef84c4a"
+    ],
+    "candidate_identity_scope": "case-and-run-local"
+  },
+  "formal_assessment_provenance": {
+    "path": "extension/artifact_validation/review-evidence/baseline-completion-v1/baseline-approval-reconciliation.json",
+    "sha256": "addeadfc0df935ed77d6a1eb420c270bf93fd8fe927082bc03798aaa67b822a8",
+    "json_pointer": "/cases/23/assessment",
+    "kind": "ai-assisted-non-blind-retained-evidence-review"
+  },
+  "evidence_binding": {
+    "proposal": {
+      "path": "extension/artifact_validation/review-evidence/baseline-completion-v1/approval-proposals.json",
+      "sha256": "512b4e23ea081cd0c74289698931086b0c19860974001f121c6d4f3c8d0baf21",
+      "json_pointer": "/proposals/23"
+    },
+    "technical_validation": {
+      "status": "PASS",
+      "production_report": {
+        "path": "reports/fp-sem-023.json",
+        "sha256": "200ad4331d8a644b13ed31ffbc13dfe4d652a04f3dd7ac4121c2f7960084c508"
+      },
+      "retained_runs": {
+        "clean": {
+          "path": "pilot-pytest/test_fp_sem_023_only_seeded_la0/clean/run_metadata.json",
+          "sha256": "e25ccd6aa157dfdd239edfa1c71fcf849e90b6c84a84840974f5660443c5eb0e"
+        },
+        "seeded": {
+          "path": "pilot-pytest/test_fp_sem_023_only_seeded_la0/seeded/run_metadata.json",
+          "sha256": "bd54db24059b4109370aa5b92672b6a547c3f58d086c9ebd1c5a04c48020a2d4"
+        }
+      },
+      "compared_evidence": [
+        {
+          "path": "pilot-pytest/test_fp_sem_023_only_seeded_la0/clean/states/state_0000/dom.html",
+          "sha256": "5c6f535203cef5fd25436e1a7d61a898c26df5b0915ca95e2a2ae2fe97824cac"
+        },
+        {
+          "path": "pilot-pytest/test_fp_sem_023_only_seeded_la0/clean/states/state_0000/aria_snapshot.json",
+          "sha256": "bf453ac57339c7e61dc4fcc38db66d1a3b35e65a729b313c1476ab9bc902d36c"
+        },
+        {
+          "path": "pilot-pytest/test_fp_sem_023_only_seeded_la0/seeded/states/state_0000/dom.html",
+          "sha256": "c811ccf5e3983b25161a6e9255231ac4a6a3829a34321e925eaed996c69aee22"
+        },
+        {
+          "path": "pilot-pytest/test_fp_sem_023_only_seeded_la0/seeded/states/state_0000/aria_snapshot.json",
+          "sha256": "bf453ac57339c7e61dc4fcc38db66d1a3b35e65a729b313c1476ab9bc902d36c"
+        }
+      ],
+      "candidate_recovery": {
+        "record": {
+          "path": "pilot-pytest/test_fp_sem_023_only_seeded_la0/seeded/evaluation/seeded_recovery/fp-sem-023-seeded/seeded_recovery_summary.json",
+          "sha256": "ed6f023bb844707852b0d6417085d1edb5d83b58948640baed5ea33e792338df"
+        },
+        "candidate_ids": [
+          "cand_19f94ef84c4a"
+        ]
+      },
+      "seeded_candidate_file": {
+        "path": "pilot-pytest/test_fp_sem_023_only_seeded_la0/seeded/candidates/candidates.jsonl",
+        "sha256": "27dc07f8fd656ef7b56fed8bb75564e1eba67cf077c1122a06f378c668fe5ff0"
+      },
+      "transition": "NOT_APPLICABLE",
+      "destination_isolation": "NOT_APPLICABLE",
+      "destination_references": {},
+      "production_authority": {
+        "path": "extension/artifact_validation/checkout-33-artifact-policy-activation-results.json",
+        "sha256": "e8e8cbdc6c518952ee863be6ad8eb405625ce8e664a9427fb9da760857dd0a61"
+      },
+      "evidence_roots": {
+        "production_reports": "D:\\Thesis\\checkpoint-reviews\\accessgraph-checkout-33-postactivation-286-54fe5f5\\validation-output",
+        "baseline_capture_corpus": "D:\\ag286-dc6217c-v1\\corpus"
+      }
+    },
+    "graph_binding": null
+  },
+  "approval_boundary": {
+    "active_policy_selected_at_recording": true,
+    "active_policy_membership_changed": false,
+    "activation_authorized": false,
+    "dataset_release_authorized": false,
+    "accepted_dataset_membership_changed": false
+  }
+}
