@@ -1,0 +1,51 @@
+{
+  "schema_version": "booking-semantic-acceptance-batch-v1",
+  "status": "SEMANTIC_ACCEPTANCE_RECORDED",
+  "decision_count": 1,
+  "case_ids": [
+    "bs-sem-139"
+  ],
+  "maintainer": {
+    "identity": "Andre Khoi Nguyen Do",
+    "role": "AccessGraph dataset maintainer",
+    "authority_basis": "Current request explicitly accepts bs-sem-139 and approves its exact previously validated contract. Organizational attribution, not an authenticated signature."
+  },
+  "recorded_at_utc": "2026-12-07T16:20:27.893Z",
+  "authorized_at_utc": null,
+  "semantic_review_checkpoint": {
+    "path": "extension/artifact_validation/review-evidence/booking-finance-replacement-preparation-v1/checkpoint-index.json",
+    "sha256": "7214db10493b3b39d914df4f74bd46f188d826d41e75d9eb89408de36db27150"
+  },
+  "decisions": [
+    {
+      "decision_id": "booking-replacement-semantic-acceptance-v1:bs-sem-139",
+      "case_id": "bs-sem-139",
+      "application": "booking-scheduler",
+      "taxonomy": "error-message-mismatch",
+      "contract": {
+        "root": "repo",
+        "path": "extension/artifact_validation/review-evidence/booking-finance-replacement-preparation-v1/contracts/bs-sem-139.json",
+        "sha256": "702582395baf2f9cf618cef186d9b46df24609366cb1d44ba8dc5c71a0f9a4b1"
+      },
+      "outcome": "ACCEPT",
+      "rationale": "The blank required Email field reports a format error even though native validity identifies a missing value rather than a type mismatch. The Phone case instead misrepresents whether that field is required.",
+      "limitations": [
+        "One retained rejected submission. No claim about malformed nonempty addresses or browser/AT behavior generally.",
+        "This is an independent non-blind assessment of retained captures, not a researcher acceptance."
+      ],
+      "recorded_at_utc": "2026-12-07T16:20:27.893Z",
+      "authorized_at_utc": null,
+      "proposal": {
+        "path": "extension/artifact_validation/review-evidence/booking-finance-replacement-preparation-v1/pending-proposals.json",
+        "sha256": "381add5572f9c22c1f67430e4276f6443bbf16b8069dc53eefa6d8fa633fdfde"
+      },
+      "technical_validation": {
+        "path": "extension/artifact_validation/review-evidence/booking-finance-replacement-preparation-v1/validation-result.json",
+        "sha256": "87d877fe9d915a495f9b91192bd782fb977435a56345dca1b1d637960e4bcbfb"
+      },
+      "candidate_id": "cand_50206c1e2242"
+    }
+  ],
+  "active_policy_selection_created": false,
+  "researcher_release_acceptance_created": false
+}

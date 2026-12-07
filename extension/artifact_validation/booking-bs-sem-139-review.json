@@ -1,0 +1,173 @@
+{
+  "schema_version": "artifact-contract-review-v1",
+  "cohort": "booking-bs-sem-139-reviewed",
+  "case_id": "bs-sem-139",
+  "application": "booking-scheduler",
+  "taxonomy": "error-message-mismatch",
+  "verdict": "PASS",
+  "source_review_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+  "decision": {
+    "approval_id": "booking-replacement-contract-approval-v1:bs-sem-139",
+    "outcome": "APPROVED",
+    "scope": "EXACT_CONTRACT_VERSION_ONLY",
+    "maintainer": {
+      "identity": "Andre Khoi Nguyen Do",
+      "role": "AccessGraph dataset maintainer",
+      "authority_basis": "Current request explicitly accepts bs-sem-139 and approves its exact previously validated contract. Organizational attribution, not an authenticated signature."
+    },
+    "recorded_at_utc": "2026-12-07T16:20:27.893Z",
+    "authorized_at_utc": null,
+    "authorization_time_note": "No separate authorization timestamp is asserted.",
+    "rationale": "The blank required Email field reports a format error even though native validity identifies a missing value rather than a type mismatch. The Phone case instead misrepresents whether that field is required.",
+    "accepted_limitations": [
+      "One retained rejected submission. No claim about malformed nonempty addresses or browser/AT behavior generally.",
+      "This is an independent non-blind assessment of retained captures, not a researcher acceptance."
+    ]
+  },
+  "findings": [
+    "The existing versioned contract and paired-capture production PASS were verified without rerunning the case."
+  ],
+  "semantic_justification": "The blank required Email field reports a format error even though native validity identifies a missing value rather than a type mismatch. The Phone case instead misrepresents whether that field is required.",
+  "contract_count": 1,
+  "contract_directory": "review-evidence/booking-finance-replacement-preparation-v1/contracts",
+  "review_completed_on": "2026-12-07",
+  "reviewed_contracts": [
+    {
+      "case_id": "bs-sem-139",
+      "sha256": "702582395baf2f9cf618cef186d9b46df24609366cb1d44ba8dc5c71a0f9a4b1"
+    }
+  ],
+  "validation_policy": "Existing digest-bound production PASS, paired evidence, and exact case/contract acceptance.",
+  "completion_marker": "ACCESSGRAPH_EXTENSION_BS_SEM_139_FORMAL_REVIEW_READY",
+  "revision": {
+    "version_label": "booking-finance-replacement-preparation-v1",
+    "approved_source_contract": {
+      "root": "repo",
+      "path": "extension/artifact_validation/review-evidence/booking-finance-replacement-preparation-v1/contracts/bs-sem-139.json",
+      "sha256": "702582395baf2f9cf618cef186d9b46df24609366cb1d44ba8dc5c71a0f9a4b1"
+    }
+  },
+  "source_binding": {
+    "preparation_checkpoint": {
+      "path": "extension/artifact_validation/review-evidence/booking-finance-replacement-preparation-v1/checkpoint-index.json",
+      "sha256": "7214db10493b3b39d914df4f74bd46f188d826d41e75d9eb89408de36db27150"
+    },
+    "candidate_id": "cand_50206c1e2242",
+    "candidate_identity_scope": "case-and-run-local",
+    "seeded_evidence_consulted": true,
+    "clean_first_claimed": false
+  },
+  "formal_assessment_provenance": {
+    "path": "extension/artifact_validation/review-evidence/booking-finance-replacement-preparation-v1/replacement-assessments.json",
+    "sha256": "c244f6ff47f0d4e53f2b7119985f9eeb8583d9abd344124fec37191128369da4",
+    "json_pointer": "/cases/0",
+    "kind": "ai-assisted-non-blind-retained-evidence-review"
+  },
+  "evidence_binding": {
+    "proposal": {
+      "path": "extension/artifact_validation/review-evidence/booking-finance-replacement-preparation-v1/pending-proposals.json",
+      "sha256": "381add5572f9c22c1f67430e4276f6443bbf16b8069dc53eefa6d8fa633fdfde"
+    },
+    "technical_validation": {
+      "path": "extension/artifact_validation/review-evidence/booking-finance-replacement-preparation-v1/validation-result.json",
+      "sha256": "87d877fe9d915a495f9b91192bd782fb977435a56345dca1b1d637960e4bcbfb"
+    },
+    "paired_captures": {
+      "clean": {
+        "route": "/details",
+        "benchmark_state_id": "BS-S003",
+        "title": "Booking details | Booking Scheduler Benchmark",
+        "artifacts": [
+          {
+            "path": "work/test_bs_sem_139_empty_email_re0/clean/run_metadata.json",
+            "sha256": "b317b33becbaedb5061486d3e42753bb66c7d410df6dd6a47e7e9aee7dc92aca"
+          },
+          {
+            "path": "work/test_bs_sem_139_empty_email_re0/clean/states/state_0000/metadata.json",
+            "sha256": "7e27a044a6bd072ebc5fee92d693271915fa528a061d773d5206b44ab6f666a6"
+          },
+          {
+            "path": "work/test_bs_sem_139_empty_email_re0/clean/states/state_0000/dom.html",
+            "sha256": "c49d41f5dc3f26f8e1390e7a956aff527feb8b5bf3a651f640ad1ca13162eac8"
+          },
+          {
+            "path": "work/test_bs_sem_139_empty_email_re0/clean/states/state_0000/aria_snapshot.json",
+            "sha256": "b4902fc3837ceda2f4240debc14c02d8ec6962c3d9ff765862f22227522f3d6a"
+          },
+          {
+            "path": "work/test_bs_sem_139_empty_email_re0/clean/states/state_0000/accessibility_context.json",
+            "sha256": "4b4d7e400667e2712734bf47bb55b8139142c569348b905866e95f80c0fea9d9"
+          },
+          {
+            "path": "work/test_bs_sem_139_empty_email_re0/clean/states/state_0000/screenshot.png",
+            "sha256": "45c7f71f447f3db1e4f010e95d3573b47ff0a52035748f87fb7310f4b9de4ea3"
+          }
+        ],
+        "run_path": "work/test_bs_sem_139_empty_email_re0/clean",
+        "tree_sha256": "a5923f1109f41506fc6a60a6821076663394ee8686e31dcd98199e837cb2d3ba",
+        "score": {
+          "path": "work/test_bs_sem_139_empty_email_re0/clean/evaluation/seeded_recovery/bs-sem-139-clean/seeded_recovery_summary.json",
+          "sha256": "ec6e0cb1efe3d99ddf66e4d47e0447114ba547b29b41547a0420fecdb51f5e62"
+        },
+        "status": "evidence_missing",
+        "matched_candidate_ids": []
+      },
+      "seeded": {
+        "route": "/details",
+        "benchmark_state_id": "BS-S003",
+        "title": "Booking details | Booking Scheduler Benchmark",
+        "artifacts": [
+          {
+            "path": "work/test_bs_sem_139_empty_email_re0/seeded/run_metadata.json",
+            "sha256": "80bbce0358b711f362e1a8488021596624e3fa5523f6199ab242c4d8b62bf490"
+          },
+          {
+            "path": "work/test_bs_sem_139_empty_email_re0/seeded/states/state_0000/metadata.json",
+            "sha256": "e3732aab740d3d73197d4b62961101d09b6b28f47f1584c6b74ab181406e4e66"
+          },
+          {
+            "path": "work/test_bs_sem_139_empty_email_re0/seeded/states/state_0000/dom.html",
+            "sha256": "9b7c481c2f248e1a5bd9658bc0d59c89dc701807d35be44549fdaeab888e8bb2"
+          },
+          {
+            "path": "work/test_bs_sem_139_empty_email_re0/seeded/states/state_0000/aria_snapshot.json",
+            "sha256": "a2af7874a8c19ebb5ad2ccf7205ffc8ca8dae309b555370e30373fa15f5d789e"
+          },
+          {
+            "path": "work/test_bs_sem_139_empty_email_re0/seeded/states/state_0000/accessibility_context.json",
+            "sha256": "4bb7145aeb68f7dc51091bbe4f3a77cbaad68d3b5208ec40b2da53ca0b0dad10"
+          },
+          {
+            "path": "work/test_bs_sem_139_empty_email_re0/seeded/states/state_0000/screenshot.png",
+            "sha256": "bc70ad8564a0dbfcb1b1a2878375685abea9715f028cbe7b09341963a9eb64b8"
+          }
+        ],
+        "run_path": "work/test_bs_sem_139_empty_email_re0/seeded",
+        "tree_sha256": "4a808c43e046c947824faee414665473d88d88c9236b6b2f7e913b1ee9c38fde",
+        "score": {
+          "path": "work/test_bs_sem_139_empty_email_re0/seeded/evaluation/seeded_recovery/bs-sem-139-seeded/seeded_recovery_summary.json",
+          "sha256": "0c4f4cfcff4b11baf2cfb05fe932d19f59be134230e4ba9eaa1c1c4ee7dabe2f"
+        },
+        "status": "recovered_to_candidate",
+        "matched_candidate_ids": [
+          "cand_50206c1e2242",
+          "cand_50206c1e2242"
+        ]
+      }
+    },
+    "capture_root": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-50-preparation-ce5a0a10-v1",
+    "semantic_acceptance": {
+      "path": "extension/artifact_validation/review-evidence/booking-finance-replacement-finalization-v1/semantic-acceptance-decisions.json",
+      "sha256": "dc4f28a6507cff5f16bcbdfe25a43c94fb51540ff7e5f366bc7efbf60725b568",
+      "json_pointer": "/decisions/0",
+      "decision_id": "booking-replacement-semantic-acceptance-v1:bs-sem-139"
+    }
+  },
+  "approval_boundary": {
+    "active_policy_selected": false,
+    "activation_authorized": false,
+    "replacement_authorized": false,
+    "dataset_release_authorized": false,
+    "accepted_dataset_membership_changed": false
+  }
+}

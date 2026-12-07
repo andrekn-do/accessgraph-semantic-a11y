@@ -1,0 +1,18 @@
+{
+  "schema_version": "artifact-isolation-manifest-v1",
+  "description": "Inactive 2-case replacement proposal. Not production-selected.",
+  "cases": [
+    {
+      "case_id": "bs-sem-139",
+      "contract": "review-evidence/booking-finance-replacement-preparation-v1/contracts/bs-sem-139.json",
+      "clean_run": "work/test_bs_sem_139_empty_email_re0/clean",
+      "seeded_run": "work/test_bs_sem_139_empty_email_re0/seeded"
+    },
+    {
+      "case_id": "bs-sem-160",
+      "contract": "review-evidence/booking-finance-replacement-finalization-v1/contracts/bs-sem-160.json",
+      "clean_run": "work/test_bs_sem_160_confirmation_p0/clean",
+      "seeded_run": "work/test_bs_sem_160_confirmation_p0/seeded"
+    }
+  ]
+}

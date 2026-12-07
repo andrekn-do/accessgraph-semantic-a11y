@@ -1,0 +1,299 @@
+{
+  "case_id": "bs-sem-160",
+  "contract": {
+    "path": "extension/artifact_validation/review-evidence/booking-finance-replacement-finalization-v1/contracts/bs-sem-160.json",
+    "sha256": "8ae0d273c3728b9e7253a0445aa33e1012bf109275eda67fdcd9d39428b94e43"
+  },
+  "source_version": {
+    "path": "extension/artifact_validation/review-evidence/booking-finance-replacement-finalization-v1/bs-sem-160-source-provenance.json",
+    "sha256": "71bff668720b293d00fc48d577b4af248ad852ac1a3220d1e849f0c5bfcff932"
+  },
+  "command": [
+    "C:\\Users\\ADMIN\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "-B",
+    "-X",
+    "utf8",
+    "-m",
+    "extension.tools.validate_artifact_contracts",
+    "--manifest",
+    "C:\\Users\\ADMIN\\AppData\\Local\\Temp\\ag160-v1-bbd1\\targeted-replay\\manifest.json",
+    "--expected-cohort",
+    "C:\\Users\\ADMIN\\AppData\\Local\\Temp\\ag160-v1-bbd1\\targeted-replay\\expected-cohort.json",
+    "--artifact-root",
+    "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-50-preparation-ce5a0a10-v1",
+    "--graph-requirements",
+    "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\graph-validation-requirements.json",
+    "--graph-inventory",
+    "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\artifact_validation\\remaining-case-inventory.json",
+    "--tracker",
+    "D:\\Thesis\\accessgraph-semantic-a11y\\extension\\benchmarks\\case-tracker-extension.csv",
+    "--checkout-tracker",
+    "D:\\Thesis\\accessgraph-semantic-a11y\\benchmarks\\case-tracker.csv",
+    "--output-dir",
+    "C:\\Users\\ADMIN\\AppData\\Local\\Temp\\ag160-v1-bbd1\\targeted-replay\\reports"
+  ],
+  "cwd": "C:\\Users\\ADMIN\\AppData\\Local\\Temp\\ag160-v1-bbd1",
+  "manifest_sha256": "516b4d3120da6706e5790bdc35248c7469e697867e176d6e0eb2231c2ca78800",
+  "expected_cohort_sha256": "35308516a8bdebde6667dfe9089e62b8e3ca148d031b3ae1874820f10eb401ab",
+  "input_policy": [
+    {
+      "path": "extension/artifact_validation/graph-validation-requirements.json",
+      "sha256": "68c27a97fa1a60f5ef68f0895f420287e0765395c19c659deca5ac3e3e1c64c9"
+    },
+    {
+      "path": "extension/artifact_validation/remaining-case-inventory.json",
+      "sha256": "ebaa4aefbb01e7950c055c102929a1be5df5fe678c9a7a7f2fc52b51b68ee2bc"
+    },
+    {
+      "path": "extension/benchmarks/case-tracker-extension.csv",
+      "sha256": "9682180f5a3f5b9b48f739c8ed689b0e5016d77918b185bd893e743615c33625"
+    },
+    {
+      "path": "benchmarks/case-tracker.csv",
+      "sha256": "7c66e19fd753bce83aefe677dd3050e68f5fb983d93f0baf6ef5046b0cb3ec75"
+    }
+  ],
+  "production_exit_code": 0,
+  "stdout_sha256": "e86c4387b8ddb6c1a054b2d128052e412131f5ae666f763851bd5ab9a0f8d2f5",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "production_summary": {
+    "schema_version": "artifact-isolation-batch-report-v1",
+    "case_count": 1,
+    "status_counts": {
+      "PASS": 1,
+      "FAIL": 0,
+      "INSUFFICIENT_EVIDENCE": 0,
+      "NOT_APPLICABLE": 0
+    },
+    "cases": {
+      "bs-sem-160": "PASS"
+    },
+    "graph_references": {},
+    "destination_graph_references": {}
+  },
+  "report": {
+    "case_id": "bs-sem-160",
+    "application": "booking-scheduler",
+    "profile": "booking-bs-sem-160",
+    "mutation_targets": [
+      "document>html[0]"
+    ],
+    "approved_effects": [
+      {
+        "seed_id": "bs-sem-160",
+        "subject_id": "booking.page.confirmation",
+        "property": "lang",
+        "value": "es"
+      }
+    ],
+    "provenance": {
+      "status": "PASS",
+      "errors": [],
+      "profile": "booking-bs-sem-160",
+      "seeds": [
+        "bs-sem-160"
+      ],
+      "effects": [
+        {
+          "property": "lang",
+          "seed_id": "bs-sem-160",
+          "subject_id": "booking.page.confirmation",
+          "value": "es"
+        }
+      ],
+      "targets": [
+        "document>html[0]"
+      ],
+      "target_coverage_required": false
+    },
+    "capture_identity": {
+      "status": "NOT_APPLICABLE",
+      "reason": "application does not publish Task Manager acquisition metadata"
+    },
+    "target_coverage": {
+      "status": "PASS",
+      "reason": "singular-target compatibility; plural target accounting is not required",
+      "accounted_targets": [
+        "document>html[0]"
+      ],
+      "missing_targets": []
+    },
+    "states_compared": [
+      {
+        "label": "confirmation-document-language",
+        "clean_state": "state_0000",
+        "seeded_state": "state_0000",
+        "route": "/confirmation",
+        "canonical_state": null,
+        "dom": {
+          "status": "PASS",
+          "actual_differences": [
+            {
+              "path": "document>html[0]",
+              "kind": "attribute",
+              "field": "lang",
+              "clean": "en",
+              "seeded": "es"
+            }
+          ],
+          "unexpected_differences": [],
+          "missing_expected_differences": [],
+          "accounted_targets": [
+            "document>html[0]"
+          ]
+        },
+        "ax": {
+          "status": "PASS",
+          "replacements": [],
+          "snapshots_equal": true
+        },
+        "artifact_paths": {
+          "clean": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-50-preparation-ce5a0a10-v1\\work\\test_bs_sem_160_confirmation_p0\\clean\\states\\state_0000",
+          "seeded": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-50-preparation-ce5a0a10-v1\\work\\test_bs_sem_160_confirmation_p0\\seeded\\states\\state_0000",
+          "clean_dom": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-50-preparation-ce5a0a10-v1\\work\\test_bs_sem_160_confirmation_p0\\clean\\states\\state_0000\\dom.html",
+          "seeded_dom": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-50-preparation-ce5a0a10-v1\\work\\test_bs_sem_160_confirmation_p0\\seeded\\states\\state_0000\\dom.html",
+          "clean_ax": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-50-preparation-ce5a0a10-v1\\work\\test_bs_sem_160_confirmation_p0\\clean\\states\\state_0000\\aria_snapshot.json",
+          "seeded_ax": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-50-preparation-ce5a0a10-v1\\work\\test_bs_sem_160_confirmation_p0\\seeded\\states\\state_0000\\aria_snapshot.json"
+        }
+      }
+    ],
+    "dom_isolation_result": {
+      "status": "PASS",
+      "states": [
+        {
+          "label": "confirmation-document-language",
+          "status": "PASS",
+          "actual_differences": [
+            {
+              "path": "document>html[0]",
+              "kind": "attribute",
+              "field": "lang",
+              "clean": "en",
+              "seeded": "es"
+            }
+          ],
+          "unexpected_differences": [],
+          "missing_expected_differences": [],
+          "accounted_targets": [
+            "document>html[0]"
+          ]
+        }
+      ]
+    },
+    "ax_isolation_result": {
+      "status": "PASS",
+      "states": [
+        {
+          "label": "confirmation-document-language",
+          "status": "PASS",
+          "replacements": [],
+          "snapshots_equal": true
+        }
+      ]
+    },
+    "transition": {
+      "status": "NOT_APPLICABLE",
+      "reason": "state-local case"
+    },
+    "destination_isolation": {
+      "status": "NOT_APPLICABLE",
+      "reason": "state-local case"
+    },
+    "overall_status": "PASS",
+    "unexpected_differences": [],
+    "missing_evidence": [],
+    "status_counts": {
+      "PASS": 4,
+      "FAIL": 0,
+      "INSUFFICIENT_EVIDENCE": 0,
+      "NOT_APPLICABLE": 4
+    },
+    "clean_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-50-preparation-ce5a0a10-v1\\work\\test_bs_sem_160_confirmation_p0\\clean",
+    "seeded_run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-booking-50-preparation-ce5a0a10-v1\\work\\test_bs_sem_160_confirmation_p0\\seeded",
+    "batch_status": "PASS",
+    "graph_reference": null,
+    "destination_graph_references": null
+  },
+  "retained_candidate_evidence": {
+    "clean": {
+      "route": "/confirmation",
+      "benchmark_state_id": "",
+      "title": "Booking confirmed | Booking Scheduler Benchmark",
+      "artifacts": [
+        {
+          "path": "work/test_bs_sem_160_confirmation_p0/clean/run_metadata.json",
+          "sha256": "de10d007eadbb839bade46ad2860caf66669428341419bc7ee1bd0864c006b4b"
+        },
+        {
+          "path": "work/test_bs_sem_160_confirmation_p0/clean/states/state_0000/metadata.json",
+          "sha256": "03017596c51b6bbcdc568da6867ca5ba9ee01e7ec0ac049b6f8f968ecd53b8cb"
+        },
+        {
+          "path": "work/test_bs_sem_160_confirmation_p0/clean/states/state_0000/dom.html",
+          "sha256": "091859044cb4e80572e67465f024b0337c5e908dcf42d4cb5c78c6d3e7374da4"
+        },
+        {
+          "path": "work/test_bs_sem_160_confirmation_p0/clean/states/state_0000/aria_snapshot.json",
+          "sha256": "ae8591c7978acf59f85433c35cf1ade184819fc135621d53bcb2477514b53b37"
+        },
+        {
+          "path": "work/test_bs_sem_160_confirmation_p0/clean/states/state_0000/accessibility_context.json",
+          "sha256": "510e99ee4385693133a6c8689b31de1ec88d48120107925a747d1e128d2ef274"
+        },
+        {
+          "path": "work/test_bs_sem_160_confirmation_p0/clean/states/state_0000/screenshot.png",
+          "sha256": "0f0c918baeef93fbbfd01d79c5749c802b3d030af2a1149c5cff67af1c2dc5ea"
+        }
+      ],
+      "run_path": "work/test_bs_sem_160_confirmation_p0/clean",
+      "tree_sha256": "8c010ee797f10af2cb23d3b3dbdf504c5d221d8af03456ef7515d30228b7555c",
+      "score": {
+        "path": "work/test_bs_sem_160_confirmation_p0/clean/evaluation/seeded_recovery/bs-sem-160-clean/seeded_recovery_summary.json",
+        "sha256": "f6447bad7b81d54db52ba2eea095a2982ceaec54df5dc92452a314b144dcaa4b"
+      },
+      "status": "evidence_missing",
+      "matched_candidate_ids": []
+    },
+    "seeded": {
+      "route": "/confirmation",
+      "benchmark_state_id": "",
+      "title": "Booking confirmed | Booking Scheduler Benchmark",
+      "artifacts": [
+        {
+          "path": "work/test_bs_sem_160_confirmation_p0/seeded/run_metadata.json",
+          "sha256": "29df57bf517501de27159f8d601d64e40c8fe7e7b0eabe4aa6a8e4820222d8ea"
+        },
+        {
+          "path": "work/test_bs_sem_160_confirmation_p0/seeded/states/state_0000/metadata.json",
+          "sha256": "0bcff46c8c8eadd8cf2d890e6360b66aacec43ba2152aa77999aafefcb628a4f"
+        },
+        {
+          "path": "work/test_bs_sem_160_confirmation_p0/seeded/states/state_0000/dom.html",
+          "sha256": "9ed3745b7d6b0ef609c2ceeafef8fb5c512042648d6673a403649a965c7f1105"
+        },
+        {
+          "path": "work/test_bs_sem_160_confirmation_p0/seeded/states/state_0000/aria_snapshot.json",
+          "sha256": "ae8591c7978acf59f85433c35cf1ade184819fc135621d53bcb2477514b53b37"
+        },
+        {
+          "path": "work/test_bs_sem_160_confirmation_p0/seeded/states/state_0000/accessibility_context.json",
+          "sha256": "cecab9f80c3fc51904c4d6a4825febd6435a2467ef1d4da112c61caba032bef1"
+        },
+        {
+          "path": "work/test_bs_sem_160_confirmation_p0/seeded/states/state_0000/screenshot.png",
+          "sha256": "0f0c918baeef93fbbfd01d79c5749c802b3d030af2a1149c5cff67af1c2dc5ea"
+        }
+      ],
+      "run_path": "work/test_bs_sem_160_confirmation_p0/seeded",
+      "tree_sha256": "7c1add4b069c1bea0a2441575b3381857b68bbb6b42e5e00015a10bc9d9c04cd",
+      "score": {
+        "path": "work/test_bs_sem_160_confirmation_p0/seeded/evaluation/seeded_recovery/bs-sem-160-seeded/seeded_recovery_summary.json",
+        "sha256": "4314332213225838a2cea16dc7ba0b33920f7c53fdc8d4fc88ea71b691484b25"
+      },
+      "status": "recovered_to_candidate",
+      "matched_candidate_ids": [
+        "cand_b8c79c76f420"
+      ]
+    }
+  }
+}

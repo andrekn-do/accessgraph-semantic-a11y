@@ -1,0 +1,11 @@
+diff --git a/benchmarks/local-spas/booking-scheduler/src/benchmark/effects.js b/benchmarks/local-spas/booking-scheduler/src/benchmark/effects.js
+--- a/benchmarks/local-spas/booking-scheduler/src/benchmark/effects.js
++++ b/benchmarks/local-spas/booking-scheduler/src/benchmark/effects.js
+@@ -301,6 +301,7 @@
+     seedId: BOOKING_BENCHMARK_SEEDS.confirmationPageLangSpanish,
+     subjectId: BOOKING_SUBJECTS.page.confirmation.id,
+     property: "lang",
++    validationTargetDomPathOverride: "document>html[0]",
+     value: "es",
+   }),
+   Object.freeze({

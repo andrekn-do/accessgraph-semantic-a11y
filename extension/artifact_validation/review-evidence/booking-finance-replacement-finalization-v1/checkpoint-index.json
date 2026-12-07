@@ -1,0 +1,59 @@
+{
+  "schema_version": "booking-finance-replacement-finalization-v1",
+  "verdict": "READY_FOR_FINAL_MEMBERSHIP_DECISION",
+  "head": "aadacd563ba40b34c2ad2e7f342edba60811414f",
+  "baseline_authority_checkpoint": {
+    "path": "extension/artifact_validation/review-evidence/baseline-authoritative-approvals-v1/checkpoint-index.json",
+    "sha256": "3a0002a913183d42b89e693792daece2108841b286172910c8dc0e2cccb4ecfc"
+  },
+  "prior_replacement_checkpoint": {
+    "path": "extension/artifact_validation/review-evidence/booking-finance-replacement-preparation-v1/checkpoint-index.json",
+    "sha256": "7214db10493b3b39d914df4f74bd46f188d826d41e75d9eb89408de36db27150"
+  },
+  "booking_approval": {
+    "path": "extension/artifact_validation/booking-bs-sem-139-review.json",
+    "sha256": "6483a303f3f4385de01d927f3ee2b029a8b2030ed063e3d78d1a84679bb87310"
+  },
+  "files": [
+    {
+      "path": "bs-sem-160-pending-proposals.json",
+      "sha256": "be943ac2715ab732c84b2f8147275fecd509b36f21cb7c903a04137307d7fea9"
+    },
+    {
+      "path": "bs-sem-160-source-provenance.json",
+      "sha256": "71bff668720b293d00fc48d577b4af248ad852ac1a3220d1e849f0c5bfcff932"
+    },
+    {
+      "path": "bs-sem-160-target-metadata.patch",
+      "sha256": "20ce76969c736e3a29fe46bfc5c3ac31403eb000e90aa9e014e89cc5421d51cf"
+    },
+    {
+      "path": "bs-sem-160-validation-result.json",
+      "sha256": "1463f2ccdaea3bee23b8245c65598bca35363969d65a988f546754b6bbfa106e"
+    },
+    {
+      "path": "contracts/bs-sem-160.json",
+      "sha256": "8ae0d273c3728b9e7253a0445aa33e1012bf109275eda67fdcd9d39428b94e43"
+    },
+    {
+      "path": "inactive-replacement-manifest.json",
+      "sha256": "b1adc38bcf968a3e5a7abf6f29de4e50fd60e48a7370715caf89128d7c2f98c0"
+    },
+    {
+      "path": "proposed-release-membership.json",
+      "sha256": "20634393a05630f866c065f7dbd3164ff7c5298e4611301905f0a3f36836b1b5"
+    },
+    {
+      "path": "README.md",
+      "sha256": "e6eda018705658dc83826bea46c54c01d997eb0495a5808eef13265eeaf8f273"
+    },
+    {
+      "path": "semantic-acceptance-decisions.json",
+      "sha256": "dc4f28a6507cff5f16bcbdfe25a43c94fb51540ff7e5f366bc7efbf60725b568"
+    }
+  ],
+  "proposed_case_count": 300,
+  "technical_replay_count": 1,
+  "active_policy_changed": false,
+  "accepted_dataset_manifest_changed": false
+}

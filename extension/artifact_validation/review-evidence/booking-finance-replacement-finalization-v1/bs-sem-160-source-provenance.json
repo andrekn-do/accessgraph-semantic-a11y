@@ -1,0 +1,63 @@
+{
+  "schema_version": "booking-replacement-target-metadata-source-v1",
+  "case_id": "bs-sem-160",
+  "version": "bs-sem-160-root-language-target-v1",
+  "source_head": "aadacd563ba40b34c2ad2e7f342edba60811414f",
+  "source_path": "benchmarks/local-spas/booking-scheduler/src/benchmark/effects.js",
+  "base_booking_tree": "4742c8b85e0cd13d1624b00672217d7242d86f76",
+  "prospective_booking_tree": "efd443c662316d389b45ce61a9f7c3266e551d09",
+  "base_effects_sha256": "e0e333bb9f958f7cd68343ee56eb309ed1b0c3cb93b92e35c55f822537cd6bc1",
+  "prospective_effects_sha256": "6c6d4294b276c84c65625d517848b193ffba98d63a0d5d70ae6916d417ff8e99",
+  "prospective_blob": "8c24eac3c5b54b682cee5f37a552fd0b20af1b22",
+  "changed_source_files": [
+    "benchmarks/local-spas/booking-scheduler/src/benchmark/effects.js"
+  ],
+  "patch": {
+    "path": "bs-sem-160-target-metadata.patch",
+    "sha256": "20ce76969c736e3a29fe46bfc5c3ac31403eb000e90aa9e014e89cc5421d51cf"
+  },
+  "application_files": {
+    "benchmarks/local-spas/booking-scheduler/README.md": "9f54356f415253c29f649508818c86f3aff40da0842f9f3a537020bc741ad250",
+    "benchmarks/local-spas/booking-scheduler/index.html": "92941192f99672faca1883c6db0d74643c506f7e30e8bba2272ad7bc5cb30198",
+    "benchmarks/local-spas/booking-scheduler/package-lock.json": "8f06a3c291293d2162fa6a1b0a2c7474110958fb507bc0868ad9743b43333f06",
+    "benchmarks/local-spas/booking-scheduler/package.json": "539067377a6a77018ae64a5562bf3301c46596a761af6df278e5127cf205782f",
+    "benchmarks/local-spas/booking-scheduler/src/App.jsx": "19bf288a7b7977fa3a890d5a692af995ad08b94ee95e48d3936e6f58ee0bda54",
+    "benchmarks/local-spas/booking-scheduler/src/benchmark/effects.js": "6c6d4294b276c84c65625d517848b193ffba98d63a0d5d70ae6916d417ff8e99",
+    "benchmarks/local-spas/booking-scheduler/src/benchmark/profiles.js": "e70976b5e9479873ad54a0d13263bd37dc7d11222cffcc4edee3ee13dfe6d3b8",
+    "benchmarks/local-spas/booking-scheduler/src/benchmark/seeds.js": "410ebd0779d38a4b0cb6f71b388216ef302ebc6038ec4fe5263e934e23929cd9",
+    "benchmarks/local-spas/booking-scheduler/src/benchmark/subjects.js": "9731192749a472022d076ab2abca24aa2d3213ca7268cfb13054a1a9c725e1d1",
+    "benchmarks/local-spas/booking-scheduler/src/components/AppHeader.jsx": "350c7b8c3651403ca33da37c09c595286d02f0190a29a5ea42f8370de0410804",
+    "benchmarks/local-spas/booking-scheduler/src/components/BookingSummary.jsx": "5974f2929b0d180dd5a55c62a2c2afbedc207e4d4a86ae4d6f9ff83c0c93d20a",
+    "benchmarks/local-spas/booking-scheduler/src/components/ConfirmationPage.jsx": "d52d3b1023ff35c9ee24c0188bb387040609d11b7e8e3da944eaeb6e0d2fb575",
+    "benchmarks/local-spas/booking-scheduler/src/components/DetailsPage.jsx": "1dc117c145e46ab2721fd886d244bf0ffa7f86ae51bae890fea5090e1d9a9685",
+    "benchmarks/local-spas/booking-scheduler/src/components/HelpPage.jsx": "b3d3a455a5dfc764aaf7186d1e09add18d6451efb6be2931b3dc0109a0e2be0f",
+    "benchmarks/local-spas/booking-scheduler/src/components/ProviderDetails.jsx": "2a9fd325aaeb348b6ee1e00fe1745ec5633272bcd844e622d3ac64b3ac06ed38",
+    "benchmarks/local-spas/booking-scheduler/src/components/ReviewPage.jsx": "a4b06db3b149564af56c5a3153e162a394b1e2218894e7cf1fe6fc28755a6374",
+    "benchmarks/local-spas/booking-scheduler/src/components/SchedulePage.jsx": "aa36e2a5ade9941e7d1ecf90b05309277e5f097e53854abb9c12201d42844816",
+    "benchmarks/local-spas/booking-scheduler/src/components/ServiceSelectionPage.jsx": "54cc7c0a124416b5d207f8863cfa99a334287f277520d059d1d6e753b48f2828",
+    "benchmarks/local-spas/booking-scheduler/src/components/SlotList.jsx": "b9e7846d56cd038f265432ecf3c49952d6af629e86083a2defceabf85f9affba",
+    "benchmarks/local-spas/booking-scheduler/src/components/StatusRegion.jsx": "ac2623cc801e60a5cdcacf164feb29552a3da84cd87115db0f6531de29e8daa9",
+    "benchmarks/local-spas/booking-scheduler/src/components/StepProgress.jsx": "6f9960a4159ce809008d9c774e0df0f32435d11acc30b62018f24980977dfc5d",
+    "benchmarks/local-spas/booking-scheduler/src/components/WorkflowLink.jsx": "7f70b96807caf4a152c07e3e6e81db91d5f0e435712fb2022516f2325c039b26",
+    "benchmarks/local-spas/booking-scheduler/src/data/fixtures.js": "de00655bb3f511f44dbf236c2780fb7f55da121bb82f38dd8ed53d86b1bf650e",
+    "benchmarks/local-spas/booking-scheduler/src/main.jsx": "fac51ea42e088767913037042ddb12cd46ed11023567462235c812ebee505640",
+    "benchmarks/local-spas/booking-scheduler/src/state/bookingStore.js": "da6b2339758d1a400e0d67c55f1b5188e5b97931b160b5bed841c55ee4cc81e4",
+    "benchmarks/local-spas/booking-scheduler/src/state/customerDetails.js": "14a3155061ccafa6a3e0de344ceb01d02d4d08a484d786cbc707355290c11b2c",
+    "benchmarks/local-spas/booking-scheduler/src/styles.css": "4f47e7cbcfc198a7c3ba76b874ca7f7e4ea894126477d8abea5bd23032f1a6d7",
+    "benchmarks/local-spas/booking-scheduler/src/utils/routes.js": "090aabe5406de733d9095b9bd582c8cf62fec5bc56d75e1628dd06e76b62d111",
+    "benchmarks/local-spas/booking-scheduler/vite.config.js": "eaf87f9cbdfd36291183c51bc1861395cd5fa03971c4347ed813475a36795159"
+  },
+  "production_modules": {
+    "extension/tools/artifact_isolation.py": "14aa433cd9f1a5abbec03d51f31ab9f55a502010d081d5471e569eaf612b371d",
+    "extension/tools/validate_artifact_contracts.py": "236c2eadf5d374149d366d769d80b8770758ae157ddaf910a8ecc3ad7cdc4fd8",
+    "extension/tools/graph_references.py": "201b297e2a476fc76921b75066f79b487d42dff7bbe0d7c33dfce28bed0dff6e",
+    "extension/tools/transformed_references.py": "77121617a5b8ed3623ff0f8497d3261b825f960dec3129b2ef2618ab6ade4035"
+  },
+  "effect_equivalence": {
+    "profile_count": 51,
+    "runtime_effects_identical": true
+  },
+  "isolated_source_root": "C:/Users/ADMIN/AppData/Local/Temp/ag160-v1-bbd1",
+  "pinned_dependency_policy": "Retained proofs describe their original source/build. Only the isolated replay uses the corrected effect catalogue; nothing was rebuilt, recaptured or relabelled.",
+  "unchanged_live_effects_sha256": "e0e333bb9f958f7cd68343ee56eb309ed1b0c3cb93b92e35c55f822537cd6bc1"
+}

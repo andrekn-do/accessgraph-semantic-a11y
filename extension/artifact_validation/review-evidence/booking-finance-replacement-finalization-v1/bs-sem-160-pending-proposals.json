@@ -1,0 +1,68 @@
+{
+  "case_id": "bs-sem-160",
+  "taxonomy": "lang-mismatch",
+  "status": "PENDING_MAINTAINER_DECISION",
+  "contract": {
+    "path": "extension/artifact_validation/review-evidence/booking-finance-replacement-finalization-v1/contracts/bs-sem-160.json",
+    "sha256": "8ae0d273c3728b9e7253a0445aa33e1012bf109275eda67fdcd9d39428b94e43"
+  },
+  "production_validation": {
+    "path": "extension/artifact_validation/review-evidence/booking-finance-replacement-finalization-v1/bs-sem-160-validation-result.json",
+    "sha256": "1463f2ccdaea3bee23b8245c65598bca35363969d65a988f546754b6bbfa106e"
+  },
+  "semantic_assessment": {
+    "outcome": "SUPPORTED",
+    "rationale": "The confirmed-booking receipt and reference are in English on /confirmation, while the seeded document root declares Spanish. The sole DOM change is en to es and the visible and AX text stay English.",
+    "distinctness": "Help is informational, Details is data entry, and Review is unconfirmed. This is post-confirmation receipt and reference retrieval. The case extends context coverage, not mutation-mechanism diversity.",
+    "comparators": [
+      {
+        "case_id": "bs-sem-159",
+        "contract": {
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-b/contracts/bs-sem-159.json",
+          "sha256": "e587a7d1220e355e924b31cfa010590a28ec006e28a535845a14faff60ed72ff"
+        },
+        "route": "/help",
+        "canonical_state": null,
+        "subject": "booking.page.help",
+        "document_lang": "de",
+        "seeded_run_tree_sha256": "401458118462c1c66fd3c0e16b34eba720aa86b90ae8684fcab9390b00d2c69c",
+        "distinct_task": "Reading help and policies"
+      },
+      {
+        "case_id": "bs-sem-161",
+        "contract": {
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-b/contracts/bs-sem-161.json",
+          "sha256": "a8857cf1182a57580af58398b1b9bf79be84e2126b0e46c08a50aa09e6578ab4"
+        },
+        "route": "/details",
+        "canonical_state": "BS-S003",
+        "subject": "booking.page.details",
+        "document_lang": "de",
+        "seeded_run_tree_sha256": "ed7146bb2b6279266fb164f8368f6994df9bd56866603cb68e114b709185b1d5",
+        "distinct_task": "Entering customer details"
+      },
+      {
+        "case_id": "bs-sem-162",
+        "contract": {
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-b/contracts/bs-sem-162.json",
+          "sha256": "fa10aa5e5b17d7c5cbb713f9bdd14f887b680ec2e1ebcdea419f30b7276444f4"
+        },
+        "route": "/review",
+        "canonical_state": "BS-S004",
+        "subject": "booking.page.review",
+        "document_lang": "fr",
+        "seeded_run_tree_sha256": "135a9954ee7b3cab1c1281a2dcf6e1ac854b514358cf212995b2e016291bc7d0",
+        "distinct_task": "Reviewing an unconfirmed appointment"
+      }
+    ],
+    "limitations": [
+      "One retained terminal receipt state; not a claim about all languages, earlier workflow screens, or measured AT behavior.",
+      "Non-blind review of captures; formal semantic and contract decisions remain pending."
+    ]
+  },
+  "proposed_semantic_outcome": "ACCEPT",
+  "proposed_contract_outcome": "APPROVE_EXACT_CONTRACT_VERSION",
+  "semantic_decision": null,
+  "contract_decision": null,
+  "replacement_decision": null
+}
