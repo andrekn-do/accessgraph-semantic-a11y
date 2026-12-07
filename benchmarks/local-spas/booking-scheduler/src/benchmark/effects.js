@@ -301,6 +301,7 @@ export const BOOKING_EFFECTS = Object.freeze([
     seedId: BOOKING_BENCHMARK_SEEDS.confirmationPageLangSpanish,
     subjectId: BOOKING_SUBJECTS.page.confirmation.id,
     property: "lang",
+    validationTargetDomPathOverride: "document>html[0]",
     value: "es",
   }),
   Object.freeze({

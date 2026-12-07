@@ -5,11 +5,11 @@
     "pilot-manifest-v2.json",
     "batch-a-manifest.json",
     "batch-b-manifest.json",
-    "batch-c-group-1-manifest.json",
+    "review-evidence/final-300-activation-v1/manifests/batch-c-group-1-manifest.json",
     "batch-c-group-2-manifest.json",
     "batch-c-group-3-manifest.json",
     "batch-c-group-4-manifest-v2.json",
-    "batch-c-group-5-manifest-v2.json",
+    "review-evidence/final-300-activation-v1/manifests/batch-c-group-5-manifest-v2.json",
     "finance-fp-sem-069-reviewed-proposal-manifest.json",
     "finance-fp-sem-033-reviewed-proposal-manifest.json",
     "finance-fp-sem-065-reviewed-proposal-manifest.json",
@@ -79,19 +79,19 @@
     "checkout-co-sem-073-reviewed-proposal-manifest.json",
     "checkout-co-sem-118-reviewed-proposal-manifest.json",
     "checkout-co-sem-119-reviewed-proposal-manifest.json",
-    "checkout-co-sem-015-reviewed-proposal-manifest.json",
+    "review-evidence/final-300-activation-v1/manifests/checkout-co-sem-015-reviewed-proposal-manifest.json",
     "checkout-co-sem-019-reviewed-proposal-manifest.json",
     "checkout-co-sem-068-reviewed-proposal-manifest.json",
     "checkout-co-sem-070-reviewed-proposal-manifest.json",
     "checkout-co-sem-072-reviewed-proposal-manifest.json",
     "checkout-co-sem-137-reviewed-proposal-manifest.json",
-    "checkout-co-sem-138-reviewed-proposal-manifest.json",
+    "review-evidence/final-300-activation-v1/manifests/checkout-co-sem-138-reviewed-proposal-manifest.json",
     "checkout-co-sem-067-reviewed-proposal-manifest.json",
     "checkout-co-sem-090-reviewed-proposal-manifest.json",
     "checkout-co-sem-127-reviewed-proposal-manifest.json",
-    "checkout-co-sem-130-reviewed-proposal-manifest.json",
-    "checkout-co-sem-012-reviewed-proposal-manifest.json",
-    "checkout-co-sem-014-reviewed-proposal-manifest.json",
+    "review-evidence/final-300-activation-v1/manifests/checkout-co-sem-130-reviewed-proposal-manifest.json",
+    "review-evidence/final-300-activation-v1/manifests/checkout-co-sem-012-reviewed-proposal-manifest.json",
+    "review-evidence/final-300-activation-v1/manifests/checkout-co-sem-014-reviewed-proposal-manifest.json",
     "checkout-co-sem-107-reviewed-proposal-manifest.json",
     "checkout-co-sem-108-reviewed-proposal-manifest.json",
     "checkout-co-sem-109-reviewed-proposal-manifest.json",
@@ -174,15 +174,11 @@
     "checkout-co-sem-097-reviewed-proposal-manifest.json",
     "checkout-co-sem-112-reviewed-proposal-manifest.json",
     "checkout-co-sem-129-reviewed-proposal-manifest.json",
-    "checkout-co-sem-139-reviewed-proposal-manifest.json"
+    "checkout-co-sem-139-reviewed-proposal-manifest.json",
+    "prospective/booking-14-300-v1/booking-manifest.json",
+    "review-evidence/booking-finance-replacement-finalization-v1/inactive-replacement-manifest.json"
   ],
-  "preclassified_insufficient_evidence": [
-    {
-      "case_id": "fp-sem-029",
-      "authority": "legacy-graph-reference-backfill.json",
-      "reason": "No independently reproducible exact clean destination establishes the seeded cancelled-card and replacement-order state."
-    }
-  ],
+  "preclassified_insufficient_evidence": [],
   "reference_sources": [
     {
       "artifact_root": "extension/artifact_validation/reference-archives/clean-references-legacy-backfill-v1",
@@ -304,6 +300,22 @@
         "checkout-co-sem-103-seeded-cart": "6b0a341edc83e7ad1cd65b2da591acdd83682569e518efa21b4b4a9627874c76",
         "checkout-co-sem-104-clean-desk-increment": "e292039d8d2a5b1232c2f98e40c2384fe7fdcbc0f81e4f723eac2281e99a949e",
         "checkout-co-sem-104-seeded-notebook-increment": "1b52a7b3280f3cee3016c137210837a6823f28ceea0554925e21fe92bc7288ce"
+      }
+    },
+    {
+      "booking_package": "booking-bs-sem-115-change-service-matching-context-v1",
+      "recipe_root": ".",
+      "references": {
+        "booking-bs-sem-115-clean-services-change-service-v1": "367665f7a043ea25a2d7acf3f8ad4763b2d2df305c1039a5ea323fa5344955c2",
+        "booking-bs-sem-115-clean-schedule-change-service-v1": "86e0cb8124cc9780712b9f03316b0070ed4d48107a63152deb8931a86f7ebf5a"
+      }
+    },
+    {
+      "booking_package": "accessgraph-booking-batch-c-matching-context-historical-v2",
+      "recipe_root": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-c/reference-binding-recovery",
+      "references": {
+        "booking-bs-sem-124-clean-confirmation-historical-v2": "5e2db05c194dab8637be174047fd82a21c4ee86098ab8c52443f35c02e04a828",
+        "booking-bs-sem-124-clean-details-historical-v2": "da159828f8527fc97950def1e2f41af638a11f0c39b6bd52ede5e88092608535"
       }
     }
   ],

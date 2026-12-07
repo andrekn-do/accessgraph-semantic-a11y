@@ -1,0 +1,12 @@
+{
+  "schema_version": "artifact-isolation-manifest-v1",
+  "description": "Proposed exact release cohort; no activation in this checkpoint.",
+  "cases": [
+    {
+      "case_id": "co-sem-138",
+      "contract": "review-evidence/final-300-production-recovery-v1/contracts/co-sem-138.json",
+      "clean_run": "versioned-observed-runs/checkout-batch2-18-v1/co-sem-138/clean",
+      "seeded_run": "versioned-observed-runs/checkout-batch2-18-v1/co-sem-138/seeded"
+    }
+  ]
+}

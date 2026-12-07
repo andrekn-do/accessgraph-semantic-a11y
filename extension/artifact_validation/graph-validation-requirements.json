@@ -157,13 +157,6 @@
       }
     },
     {
-      "case_id": "fp-sem-029",
-      "application": "finance-portal",
-      "destination_relation": "different",
-      "strategy": "review_required",
-      "inventory_membership": "contracted"
-    },
-    {
       "case_id": "fp-sem-030",
       "application": "finance-portal",
       "destination_relation": "different",
@@ -1034,41 +1027,6 @@
       }
     },
     {
-      "case_id": "fp-sem-063",
-      "application": "finance-portal",
-      "destination_relation": "different",
-      "strategy": "paired_transition_invariants",
-      "source": {
-        "clean_state": "profile",
-        "seeded_state": "profile",
-        "route": "/profile",
-        "canonical_state": "FP-S007"
-      },
-      "clean_destination": {
-        "state": "profile-destination",
-        "route": "/profile",
-        "canonical_state": "FP-S007",
-        "url": "/profile",
-        "trigger": {
-          "data_testid": "paperless-switch",
-          "text": "Paperless statements",
-          "accessible_name": "Paperless statements"
-        }
-      },
-      "seeded_destination": {
-        "state": "profile-destination",
-        "route": "/profile",
-        "canonical_state": "FP-S007",
-        "url": "/profile",
-        "trigger": {
-          "data_testid": "paperless-switch",
-          "text": "Paperless statements",
-          "accessible_name": "Paperless statements"
-        }
-      },
-      "inventory_membership": "contracted"
-    },
-    {
       "case_id": "tm-sem-015",
       "application": "task-manager",
       "destination_relation": "equivalent",
@@ -1443,6 +1401,104 @@
         }
       },
       "inventory_membership": "contracted"
+    },
+    {
+      "case_id": "bs-sem-115",
+      "application": "booking-scheduler",
+      "destination_relation": "different",
+      "strategy": "paired_transition_invariants",
+      "source": {
+        "clean_state": "state_0000",
+        "seeded_state": "state_0000",
+        "route": "/review",
+        "canonical_state": "BS-S004"
+      },
+      "clean_destination": {
+        "state": "state_0001",
+        "route": "/services",
+        "canonical_state": "BS-S001",
+        "url": "/services",
+        "trigger": {
+          "type": "click",
+          "selector": "[data-testid=\"change-service\"]",
+          "data_testid": "change-service",
+          "dom_path": "div#root>div>main>div:nth-of-type(2)>section>div:nth-of-type(2)>section:nth-of-type(1)>a",
+          "href": "/services",
+          "text": "Change service",
+          "accessible_name": "Change service",
+          "tag_name": "a"
+        }
+      },
+      "seeded_destination": {
+        "state": "state_0001",
+        "route": "/schedule",
+        "canonical_state": "BS-S002",
+        "url": "/schedule",
+        "trigger": {
+          "type": "click",
+          "selector": "[data-testid=\"change-service\"]",
+          "data_testid": "change-service",
+          "dom_path": "div#root>div>main>div:nth-of-type(2)>section>div:nth-of-type(2)>section:nth-of-type(1)>a",
+          "href": "/services",
+          "text": "Change service",
+          "accessible_name": "Change service",
+          "tag_name": "a"
+        }
+      },
+      "inventory_membership": "contracted",
+      "destination_references": {
+        "clean": "booking-bs-sem-115-clean-services-change-service-v1",
+        "seeded": "booking-bs-sem-115-clean-schedule-change-service-v1"
+      }
+    },
+    {
+      "case_id": "bs-sem-124",
+      "application": "booking-scheduler",
+      "destination_relation": "different",
+      "strategy": "paired_transition_invariants",
+      "source": {
+        "clean_state": "state_0000",
+        "seeded_state": "state_0000",
+        "route": "/review",
+        "canonical_state": "BS-S004"
+      },
+      "clean_destination": {
+        "state": "state_0001",
+        "route": "/confirmation",
+        "canonical_state": null,
+        "url": "/confirmation",
+        "trigger": {
+          "type": "click",
+          "selector": "[data-testid=\"confirm-booking\"]",
+          "data_testid": "confirm-booking",
+          "dom_path": "div#root>div>main>div:nth-of-type(2)>section>button",
+          "text": "Confirm booking",
+          "accessible_name": "Confirm booking",
+          "button_type": "button",
+          "tag_name": "button"
+        }
+      },
+      "seeded_destination": {
+        "state": "state_0001",
+        "route": "/details",
+        "canonical_state": "BS-S003",
+        "url": "/details",
+        "trigger": {
+          "type": "click",
+          "selector": "[data-testid=\"confirm-booking\"]",
+          "data_testid": "confirm-booking",
+          "dom_path": "div#root>div>main>div:nth-of-type(2)>section>button",
+          "text": "Confirm booking",
+          "accessible_name": "Confirm booking",
+          "button_type": "button",
+          "tag_name": "button"
+        }
+      },
+      "inventory_membership": "contracted",
+      "destination_references": {
+        "clean": "booking-bs-sem-124-clean-confirmation-historical-v2",
+        "seeded": "booking-bs-sem-124-clean-details-historical-v2"
+      }
     }
   ]
 }
