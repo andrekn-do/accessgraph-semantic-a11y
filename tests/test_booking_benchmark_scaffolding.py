@@ -150,13 +150,13 @@ def test_booking_bs_sem_114_profile_targets_only_change_service_text():
   }
 
 
-def test_booking_bs_sem_115_profile_targets_only_change_appointment_activation():
+def test_booking_bs_sem_115_profile_targets_only_change_service_activation():
   runtime = _scaffolding_runtime()
 
   assert runtime["bsSem115"] == {
     "effects": {
-      "booking.review.changeAppointment": {
-        "activationTargetRoute": "/services",
+      "booking.review.changeService": {
+        "activationTargetRoute": "/schedule",
       },
     },
     "seedIds": ["bs-sem-115"],

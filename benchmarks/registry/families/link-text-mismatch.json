@@ -84,7 +84,7 @@
       "validation_approach": "Run focused clean and booking-bs-sem-114 Review acquisition, verify the target remains in the Service summary with href and activation /services, build link-text-mismatch candidates, and recover only the seeded Change service subject rather than the legitimate Change appointment sibling in the Date and time summary."
     },
     {
-      "why_semantic": "The Date and time context, unchanged Change appointment text and accessible name, and unchanged /schedule href identify schedule editing, while the captured activation transition reaches Services instead.",
+      "why_semantic": "The unchanged Change service link in the Service section promises service editing. Seeded activation instead opens date and time scheduling. The service is read-only there and Back to services requires a separate navigation step.",
       "expected_state": {
         "benchmark_state_ids": [
           "BS-S004"
@@ -97,32 +97,32 @@
       "mutation_targets": [
         {
           "mutation_property": "activationTargetRoute",
-          "subject": "booking.review.changeAppointment"
+          "subject": "booking.review.changeService"
         }
       ],
       "variant_id": "bs-sem-115",
-      "seeded_behavior": "On Review, preserve the Change appointment link text, computed accessible name, and /schedule href while changing only its SPA activation destination to /services.",
+      "seeded_behavior": "On Review, preserve the Change service text, accessible name, and /services href while changing only its SPA activation destination to /schedule.",
       "expected_candidate": {
         "candidate_type": "link-text-mismatch",
         "selection_reason": "visible_link_with_text_destination_and_context",
         "type": "link-text-mismatch",
-        "selector_hint": "[data-testid=\"change-appointment\"]",
-        "text": "Change appointment",
-        "accessible_name": "Change appointment",
-        "href": "/schedule"
+        "selector_hint": "[data-testid=\"change-service\"]",
+        "text": "Change service",
+        "accessible_name": "Change service",
+        "href": "/services"
       },
-      "baseline_behavior": "The Review Date and time summary provides a Change appointment link whose visible text, accessible name, /schedule href, and ordinary activation all identify schedule editing.",
+      "baseline_behavior": "The Review Service summary offers a Change service link whose visible text, accessible name, /services href, and ordinary activation identify service editing.",
       "risk_subjectivity": "low",
       "profile": "booking-bs-sem-115",
       "expected_human_judgment": "violation",
       "graph_context_needed": "required",
       "expected_evidence": {
-        "selector_hint": "[data-testid=\"change-appointment\"]",
+        "selector_hint": "[data-testid=\"change-service\"]",
         "attributes": {
           "tag": "a",
-          "text": "Change appointment",
-          "accessible_name": "Change appointment",
-          "href": "/schedule"
+          "text": "Change service",
+          "accessible_name": "Change service",
+          "href": "/services"
         },
         "bucket": "links",
         "primary_evidence_key": "link",
@@ -130,40 +130,40 @@
           "primary": {
             "link": {
               "tag": "a",
-              "text": "Change appointment",
-              "accessible_name": "Change appointment",
-              "href": "/schedule"
+              "text": "Change service",
+              "accessible_name": "Change service",
+              "href": "/services"
             }
           },
           "supporting": {
             "context": {
-              "section_heading": "Date and time"
+              "section_heading": "Service"
             },
             "structure": {
               "nearest_heading": {
-                "selector": "h3#review-schedule-heading",
+                "selector": "h3#review-service-heading",
                 "tag": "h3",
-                "text": "Date and time"
+                "text": "Service"
               }
             },
             "link_destination_context_v1": {
               "schema_version": "link_destination_context_v1",
-              "raw_href": "/schedule",
-              "resolved_path": "/schedule"
+              "raw_href": "/services",
+              "resolved_path": "/services"
             },
             "destination_state_context_v1": {
               "schema_version": "destination_state_context_v1",
               "match_count": 1,
               "destinations": [
                 {
-                  "target_route": "/services",
-                  "target_title": "Select service | Booking Scheduler Benchmark",
+                  "target_route": "/schedule",
+                  "target_title": "Schedule appointment | Booking Scheduler Benchmark",
                   "target_primary_headings": [
                     {
                       "level": 1,
                       "tag": "h1",
-                      "text": "Select service",
-                      "accessible_name": "Select service"
+                      "text": "Schedule appointment",
+                      "accessible_name": "Schedule appointment"
                     }
                   ]
                 }
@@ -173,14 +173,14 @@
         }
       },
       "app": "booking-scheduler",
-      "workflow_state": "BS-S004 /review Review appointment -> BS-S001 /services Select service",
+      "workflow_state": "BS-S004 /review Review appointment -> /schedule Schedule appointment",
       "wcag_wai_basis": [
         {
           "url": "https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-in-context",
           "criterion": "2.4.4 Link Purpose (In Context)"
         }
       ],
-      "validation_approach": "Run focused clean and booking-bs-sem-115 Review acquisition, capture the Change appointment trigger and destination state, verify source-only and clean Review-to-Schedule evidence do not recover, and recover only the seeded Review-to-Services transition."
+      "validation_approach": "Revision bs-sem-115-change-service-schedule-v1; inactive and awaiting fresh evidence and validation. Prior Change appointment to Services and Help evidence does not apply. Capture the Change service action in both profiles; recovery requires the seeded Review-to-Schedule transition, not the clean Review-to-Services or source-only evidence."
     },
     {
       "why_semantic": "The unchanged Cancellation policy label promises cancellation guidance while the mutated rescheduling fragment identifies a different Help purpose under the same route.",

@@ -5,6 +5,7 @@ import hashlib
 import json
 import os
 import shutil
+import subprocess
 from pathlib import Path
 
 import pytest
@@ -312,7 +313,18 @@ def test_v1_and_v2_reference_dispatch_remain_explicitly_distinct() -> None:
 def test_loader_checkpoint_digest_bindings_match_files() -> None:
   index = _json(LOADER_CHECKPOINT / "checkpoint-index.json")
   assert index["status"] == "TECHNICAL_VALIDATION_PASS_PENDING_INDEPENDENT_REVIEW"
-  for record in index["implementation"] + index["checkpoint_files"]:
+  historical_commit = "5012f5037fa4d5042bd5925fe1d44011edfc5502"
+  for record in index["implementation"]:
+    data = subprocess.check_output(
+      ["git", "show", f'{historical_commit}:{record["path"]}'],
+      cwd=REPOSITORY_ROOT,
+    )
+    hashes = {hashlib.sha256(data).hexdigest()}
+    # The checkpoint bound the Windows checkout bytes, not necessarily the LF blob.
+    if b"\r" not in data:
+      hashes.add(hashlib.sha256(data.replace(b"\n", b"\r\n")).hexdigest())
+    assert record["sha256"] in hashes
+  for record in index["checkpoint_files"]:
     path = REPOSITORY_ROOT / record["path"]
     assert path.is_file()
     assert _sha256(path) == record["sha256"]

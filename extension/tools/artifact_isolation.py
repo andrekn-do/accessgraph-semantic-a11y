@@ -188,6 +188,7 @@ class TransitionSide:
 class DestinationReference:
   run: Path
   state: str
+  verified_artifacts: Mapping[Path, bytes] | None = None
 
 
 @dataclass(frozen=True)
@@ -498,8 +499,20 @@ def _normalise_ax(raw: str) -> str:
   return "\n".join(lines)
 
 
-def _read_json(path: Path) -> dict[str, Any]:
-  return json.loads(path.read_text(encoding="utf-8"))
+def _has_artifact(path: Path, verified: Mapping[Path, bytes] | None) -> bool:
+  return path.is_file() if verified is None else path in verified
+
+
+def _read_artifact_text(path: Path, verified: Mapping[Path, bytes] | None) -> str:
+  if verified is None:
+    return path.read_text(encoding="utf-8")
+  if path not in verified:
+    raise FileNotFoundError(path)
+  return verified[path].decode("utf-8").replace("\r\n", "\n").replace("\r", "\n")
+
+
+def _read_json(path: Path, verified: Mapping[Path, bytes] | None = None) -> dict[str, Any]:
+  return json.loads(_read_artifact_text(path, verified))
 
 
 _RESOLVE_MUTATION_JS = r"""
@@ -836,21 +849,20 @@ def _check_provenance(contract: IsolationContract, repository_root: Path) -> dic
   )
 
 
-def _resolve_state(run: Path, selector: str) -> tuple[Path, dict[str, Any]]:
+def _resolve_state(run: Path, selector: str,
+                   verified: Mapping[Path, bytes] | None = None) -> tuple[Path, dict[str, Any]]:
   metadata_path = run / "run_metadata.json"
-  if not metadata_path.is_file():
-    raise FileNotFoundError(metadata_path)
-  metadata = _read_json(metadata_path)
+  metadata = _read_json(metadata_path, verified)
   matches = [entry for entry in metadata.get("states", []) if selector in {
     entry.get("state_id"), entry.get("benchmark_state_id"), entry.get("focused_state_name")
   }]
   direct = run / "states" / selector
-  if direct.is_dir() and not matches:
+  if not matches and (direct.is_dir() if verified is None else direct / "metadata.json" in verified):
     matches = [{"state_id": selector}]
   if len(matches) != 1:
     raise ValueError(f"state selector {selector!r} resolved to {len(matches)} states in {run}")
   state_dir = run / "states" / matches[0]["state_id"]
-  state_metadata = _read_json(state_dir / "metadata.json")
+  state_metadata = _read_json(state_dir / "metadata.json", verified)
   return state_dir, {**matches[0], **state_metadata.get("focused_acquisition", {}), **state_metadata}
 
 
@@ -881,21 +893,23 @@ def _replace_exact_ax_block(snapshot: str, clean: str, seeded: str) -> tuple[str
   return "\n".join(transformed), 1
 
 
-def _compare_ax(clean_dir: Path, seeded_dir: Path, replacements: tuple[AxReplacement, ...]) -> dict[str, Any]:
+def _compare_ax(clean_dir: Path, seeded_dir: Path, replacements: tuple[AxReplacement, ...],
+                *, verified_clean: Mapping[Path, bytes] | None = None) -> dict[str, Any]:
   clean_path, seeded_path = clean_dir / "aria_snapshot.json", seeded_dir / "aria_snapshot.json"
-  missing = [str(path) for path in (clean_path, seeded_path) if not path.is_file()]
+  missing = [str(path) for path, verified in ((clean_path, verified_clean), (seeded_path, None))
+             if not _has_artifact(path, verified)]
   if missing:
     return _status_result(Status.INSUFFICIENT_EVIDENCE, missing=missing)
   try:
     capture_statuses = [
-      _read_json(state_dir / "metadata.json").get("aria_snapshot", {}).get("status")
-      for state_dir in (clean_dir, seeded_dir)
+      _read_json(state_dir / "metadata.json", verified).get("aria_snapshot", {}).get("status")
+      for state_dir, verified in ((clean_dir, verified_clean), (seeded_dir, None))
     ]
     if capture_statuses != ["ok", "ok"]:
       return _status_result(Status.INSUFFICIENT_EVIDENCE,
                             error="AX capture metadata does not report success",
                             capture_statuses=capture_statuses)
-    clean = _normalise_ax(_read_json(clean_path)["raw"])
+    clean = _normalise_ax(_read_json(clean_path, verified_clean)["raw"])
     seeded = _normalise_ax(_read_json(seeded_path)["raw"])
   except (KeyError, TypeError, json.JSONDecodeError) as exc:
     return _status_result(Status.INSUFFICIENT_EVIDENCE, error=f"invalid AX snapshot: {exc}")
@@ -918,9 +932,10 @@ def _compare_ax(clean_dir: Path, seeded_dir: Path, replacements: tuple[AxReplace
 
 
 def _compare_state(clean_run: Path, seeded_run: Path, contract: StateContract,
-                   targets: tuple[str, ...]) -> dict[str, Any]:
+                   targets: tuple[str, ...], *,
+                   verified_clean: Mapping[Path, bytes] | None = None) -> dict[str, Any]:
   try:
-    clean_dir, clean_meta = _resolve_state(clean_run, contract.clean_state)
+    clean_dir, clean_meta = _resolve_state(clean_run, contract.clean_state, verified_clean)
     seeded_dir, seeded_meta = _resolve_state(seeded_run, contract.seeded_state)
   except (FileNotFoundError, ValueError, KeyError, json.JSONDecodeError) as exc:
     missing = _status_result(Status.INSUFFICIENT_EVIDENCE, error=str(exc))
@@ -952,12 +967,13 @@ def _compare_state(clean_run: Path, seeded_run: Path, contract: StateContract,
     failed = _status_result(Status.FAIL, identity_errors=identity_errors)
     return {"label": contract.label, "dom": failed, "ax": failed, "artifact_paths": paths}
   dom_paths = (clean_dir / "dom.html", seeded_dir / "dom.html")
-  missing_dom = [str(path) for path in dom_paths if not path.is_file()]
+  missing_dom = [str(path) for path, verified in zip(dom_paths, (verified_clean, None))
+                 if not _has_artifact(path, verified)]
   if missing_dom:
     dom_result = _status_result(Status.INSUFFICIENT_EVIDENCE, missing=missing_dom)
   else:
     actual, scopes, parse_errors = compare_dom(
-      dom_paths[0].read_text(encoding="utf-8"), dom_paths[1].read_text(encoding="utf-8"))
+      _read_artifact_text(dom_paths[0], verified_clean), dom_paths[1].read_text(encoding="utf-8"))
     expected = list(contract.dom_differences)
     accounted_targets = sorted({
       target for item in expected for target in scopes.get(item.path, ())
@@ -987,7 +1003,8 @@ def _compare_state(clean_run: Path, seeded_run: Path, contract: StateContract,
     "label": contract.label, "clean_state": contract.clean_state,
     "seeded_state": contract.seeded_state, "route": contract.expected_route,
     "canonical_state": contract.expected_canonical_state, "dom": dom_result,
-    "ax": _compare_ax(clean_dir, seeded_dir, contract.ax_replacements),
+    "ax": _compare_ax(clean_dir, seeded_dir, contract.ax_replacements,
+                      verified_clean=verified_clean),
     "artifact_paths": paths,
   }
 
@@ -999,11 +1016,12 @@ def _is_subset(expected: Any, actual: Any) -> bool:
   return expected == actual
 
 
-def _transition_side(run: Path, source_selector: str, side: TransitionSide) -> dict[str, Any]:
+def _transition_side(run: Path, source_selector: str, side: TransitionSide,
+                     verified: Mapping[Path, bytes] | None = None) -> dict[str, Any]:
   try:
-    source_dir, source_meta = _resolve_state(run, source_selector)
-    destination_dir, destination_meta = _resolve_state(run, side.destination_state)
-    graph = _read_json(run / "graph.json")
+    source_dir, source_meta = _resolve_state(run, source_selector, verified)
+    destination_dir, destination_meta = _resolve_state(run, side.destination_state, verified)
+    graph = _read_json(run / "graph.json", verified)
   except (FileNotFoundError, ValueError, KeyError, json.JSONDecodeError) as exc:
     return _status_result(Status.INSUFFICIENT_EVIDENCE, error=str(exc))
   source_id, destination_id = source_dir.name, destination_dir.name
@@ -1077,7 +1095,8 @@ def _dom_fact_value(entry: _Node | _Text, field: str) -> Any:
 
 def _validate_destination_invariant(run: Path, side: TransitionSide,
                                     invariant: DestinationInvariant | None,
-                                    transition_result: dict[str, Any]) -> dict[str, Any]:
+                                    transition_result: dict[str, Any],
+                                    verified: Mapping[Path, bytes] | None = None) -> dict[str, Any]:
   if invariant is None:
     return _status_result(Status.INSUFFICIENT_EVIDENCE,
                           errors=["different destination requires an explicit content invariant"])
@@ -1092,7 +1111,7 @@ def _validate_destination_invariant(run: Path, side: TransitionSide,
       errors=["destination invariant requires both DOM facts and AX fragments"],
     )
   try:
-    state_dir, _ = _resolve_state(run, invariant.state)
+    state_dir, _ = _resolve_state(run, invariant.state, verified)
   except (FileNotFoundError, ValueError, KeyError, json.JSONDecodeError) as exc:
     return _status_result(Status.INSUFFICIENT_EVIDENCE, errors=[str(exc)])
   if state_dir.name != transition_result.get("destination"):
@@ -1101,10 +1120,10 @@ def _validate_destination_invariant(run: Path, side: TransitionSide,
       errors=[f"invariant resolved {state_dir.name!r}, recorded transition reached {transition_result.get('destination')!r}"],
     )
   dom_path, ax_path = state_dir / "dom.html", state_dir / "aria_snapshot.json"
-  missing = [str(path) for path in (dom_path, ax_path) if not path.is_file()]
+  missing = [str(path) for path in (dom_path, ax_path) if not _has_artifact(path, verified)]
   if missing:
     return _status_result(Status.INSUFFICIENT_EVIDENCE, missing=missing)
-  indexed, parse_errors = _index_dom(dom_path.read_text(encoding="utf-8"))
+  indexed, parse_errors = _index_dom(_read_artifact_text(dom_path, verified))
   if parse_errors:
     return _status_result(Status.INSUFFICIENT_EVIDENCE, errors=parse_errors)
   failures = []
@@ -1122,11 +1141,11 @@ def _validate_destination_invariant(run: Path, side: TransitionSide,
     if actual != fact.value:
       failures.append(f"destination fact {fact.path}.{fact.field} is {actual!r}, expected {fact.value!r}")
   try:
-    state_metadata = _read_json(state_dir / "metadata.json")
+    state_metadata = _read_json(state_dir / "metadata.json", verified)
     if state_metadata.get("aria_snapshot", {}).get("status") != "ok":
       return _status_result(Status.INSUFFICIENT_EVIDENCE,
                             errors=["destination AX capture metadata does not report success"])
-    ax = _normalise_ax(_read_json(ax_path)["raw"])
+    ax = _normalise_ax(_read_json(ax_path, verified)["raw"])
   except (FileNotFoundError, KeyError, TypeError, json.JSONDecodeError) as exc:
     return _status_result(Status.INSUFFICIENT_EVIDENCE, errors=[f"invalid destination AX evidence: {exc}"])
   observed_ax = []
@@ -1152,7 +1171,8 @@ def validate_destination_reference(run: Path | str, source_state: str,
                                    source_expected_route: str | None = None,
                                    source_expected_canonical_state: object = (
                                      _UNSPECIFIED_CANONICAL_STATE),
-                                   source_invariant: DestinationInvariant | None = None) -> dict[str, Any]:
+                                   source_invariant: DestinationInvariant | None = None,
+                                   verified_artifacts: Mapping[Path, bytes] | None = None) -> dict[str, Any]:
   """Validate an independently captured clean transition against an invariant.
 
   The reference capture may use a more descriptive focused destination name
@@ -1161,7 +1181,7 @@ def validate_destination_reference(run: Path | str, source_state: str,
   """
   run = Path(run)
   try:
-    source_dir, source_meta = _resolve_state(run, source_state)
+    source_dir, source_meta = _resolve_state(run, source_state, verified_artifacts)
   except (FileNotFoundError, ValueError, KeyError, json.JSONDecodeError) as exc:
     source_identity = _status_result(Status.INSUFFICIENT_EVIDENCE, errors=[str(exc)])
     source_checked = _status_result(
@@ -1218,8 +1238,8 @@ def validate_destination_reference(run: Path | str, source_state: str,
         trigger={},
       )
       source_checked = _validate_destination_invariant(
-        run, source_side, source_invariant, {"destination": source_dir.name})
-  transition = _transition_side(run, source_state, side)
+        run, source_side, source_invariant, {"destination": source_dir.name}, verified_artifacts)
+  transition = _transition_side(run, source_state, side, verified_artifacts)
   if transition["status"] != Status.PASS.value:
     destination_checked = _status_result(
       Status.NOT_APPLICABLE, reason="reference transition did not validate")
@@ -1242,7 +1262,8 @@ def validate_destination_reference(run: Path | str, source_state: str,
       dom_facts=invariant.dom_facts,
       ax_fragments=invariant.ax_fragments,
     )
-    checked = _validate_destination_invariant(run, side, reference_invariant, transition)
+    checked = _validate_destination_invariant(
+      run, side, reference_invariant, transition, verified_artifacts)
   return {
     "status": _combine_statuses([
       source_identity["status"], source_checked["status"],
@@ -1290,6 +1311,7 @@ def _compare_destination_to_reference(
       expected_canonical_state=side.expected_canonical_state,
     ),
     (),
+    verified_clean=reference.verified_artifacts,
   )
   observed_state_id = Path(comparison.get("artifact_paths", {}).get("seeded", "")).name
   binding_errors = []

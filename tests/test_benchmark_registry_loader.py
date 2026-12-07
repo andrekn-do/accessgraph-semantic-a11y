@@ -620,6 +620,7 @@ def test_bs_sem_115_uses_booking_profile_and_observed_destination_context():
   candidate_evidence = expected_evidence["candidate_evidence"]
 
   assert variant["profile"] == "booking-bs-sem-115"
+  assert "bs-sem-115-change-service-schedule-v1" in variant["validation_approach"]
   assert variant["candidate_type"] == "link-text-mismatch"
   assert variant["graph_context_needed"] == "required"
   assert variant["expected_state"] == {
@@ -628,45 +629,45 @@ def test_bs_sem_115_uses_booking_profile_and_observed_destination_context():
   }
   assert variant["mutation_targets"] == [
     {
-      "subject": "booking.review.changeAppointment",
+      "subject": "booking.review.changeService",
       "mutation_property": "activationTargetRoute",
     }
   ]
   assert expected_evidence["selector_hint"] == (
-    '[data-testid="change-appointment"]'
+    '[data-testid="change-service"]'
   )
   assert expected_evidence["attributes"] == {
     "tag": "a",
-    "text": "Change appointment",
-    "accessible_name": "Change appointment",
-    "href": "/schedule",
+    "text": "Change service",
+    "accessible_name": "Change service",
+    "href": "/services",
   }
   assert candidate_evidence["primary"]["link"] == {
     "tag": "a",
-    "text": "Change appointment",
-    "accessible_name": "Change appointment",
-    "href": "/schedule",
+    "text": "Change service",
+    "accessible_name": "Change service",
+    "href": "/services",
   }
   supporting = candidate_evidence["supporting"]
-  assert supporting["context"] == {"section_heading": "Date and time"}
+  assert supporting["context"] == {"section_heading": "Service"}
   assert supporting["link_destination_context_v1"] == {
     "schema_version": "link_destination_context_v1",
-    "raw_href": "/schedule",
-    "resolved_path": "/schedule",
+    "raw_href": "/services",
+    "resolved_path": "/services",
   }
   assert supporting["destination_state_context_v1"] == {
     "schema_version": "destination_state_context_v1",
     "match_count": 1,
     "destinations": [
       {
-        "target_route": "/services",
-        "target_title": "Select service | Booking Scheduler Benchmark",
+        "target_route": "/schedule",
+        "target_title": "Schedule appointment | Booking Scheduler Benchmark",
         "target_primary_headings": [
           {
             "level": 1,
             "tag": "h1",
-            "text": "Select service",
-            "accessible_name": "Select service",
+            "text": "Schedule appointment",
+            "accessible_name": "Schedule appointment",
           }
         ],
       }

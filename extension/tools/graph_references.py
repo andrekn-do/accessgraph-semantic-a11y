@@ -158,6 +158,120 @@ BOOKING_BATCH_C_HISTORICAL_REFERENCE_PACKAGE_V2: dict[str, Any] = {
   },
 }
 
+BOOKING_BS_SEM_115_CURRENT_REFERENCE_PACKAGE: dict[str, Any] = {
+  "format": "current-source-v1",
+  "package_id": "booking-bs-sem-115-change-service-matching-context-v1",
+  "manifest_sha256": "9b5d49a1735301d6b80475608a752fab49e3d588dc9a08315120e89d1ec6efe3",
+  "package_tree_sha256": "7fe29d0d94890bb0eb39d1f5e56dc2ffa5f32e17cb4d3afd3f2902d8bc44aa0a",
+  "file_count": 33,
+  "reference_ids": [
+    "booking-bs-sem-115-clean-services-change-service-v1",
+    "booking-bs-sem-115-clean-schedule-change-service-v1"
+  ],
+  "required_files": {
+    "acquisition-recipes.json": "5e9724a470de8eefc1933af079e463560b6f9a6f7924742b9faaeb1a6c4f6bd6",
+    "provenance/acquire.py": "faa8ff0eb61bd15ac9b646d4dab2f6083f100294dddd246ba87d81383b673ba1",
+    "provenance/source-and-tooling.json": "f9685744d01ea36041989c71e3b8e33898744a4c3563e4951431146680eeb988",
+    "reference-verification.json": "dbc415bdb12b2452aefbd70b827f52e9cb47d3ed64b45c49564c090be73128da",
+    "runs/booking-bs-sem-115-clean-services-change-service-v1/reference_capture.json": "fe7d888454d94b4594bfa19017b66a0df1ca2e6698e6368b0553855c745799f7",
+    "runs/booking-bs-sem-115-clean-services-change-service-v1/run_metadata.json": "b2c0a8aef8b33d3608c99722c9b82ff921f28509bf351f1271cde36ff9795fcf",
+    "runs/booking-bs-sem-115-clean-services-change-service-v1/graph.json": "4ecb57a0101a0de8303d1fda0148156fb715ba85d17da90334f312a9165366be",
+    "runs/booking-bs-sem-115-clean-services-change-service-v1/transitions.json": "a3bcf908bd696f7b5877f27cefe0bfaaaf151e04875c813991fbf4c62d2b1c89",
+    "runs/booking-bs-sem-115-clean-schedule-change-service-v1/reference_capture.json": "34932fbc1daf7bcac10d0f63c4aa334f9338136e50700a834d8957b1fad61687",
+    "runs/booking-bs-sem-115-clean-schedule-change-service-v1/run_metadata.json": "804877c1782f093a12eacb5ec713ffc04b893691c4129299441e6eb7e298536c",
+    "runs/booking-bs-sem-115-clean-schedule-change-service-v1/graph.json": "a9bebc06128b5266b98ef09331165b1354308da72d80db4fceffa698cdca5354",
+    "runs/booking-bs-sem-115-clean-schedule-change-service-v1/transitions.json": "7b3885d06337ba99d58ca6333a2fbbeb1ecee9286c5d0c65bbaa0c447b554ed8"
+  },
+  "case_id": "bs-sem-115",
+  "application": "booking-scheduler",
+  "profile": "booking-clean",
+  "revision": "bs-sem-115-change-service-schedule-v1",
+  "benchmark_package_id": "accessgraph-booking-bs-sem-115-change-service-schedule-v1",
+  "benchmark_action": "change-service",
+  "source": {
+    "stage_a_acquisition_manifest_sha256": "d5ed2b6bbc46f21629f48bab014ed0918dab02791b094e6c658eccffa7aeac68",
+    "stage_a_source_identity_sha256": "e8c41c827cfc36d508c9a7b2b6e68a7da9376298269543c79b6d1772afeb9d9e",
+    "application_source_revision": {
+      "repository_head": "3192922043e5359d533d8119ae7bbd0ac9393cf0",
+      "source_root": "benchmarks/local-spas/booking-scheduler",
+      "file_count": 29,
+      "sha256": "580659b6508a476fbf71d15cbefd53f0b3488cae0aeaf04006a83d9efd2068f3"
+    },
+    "effects_sha256": "e0e333bb9f958f7cd68343ee56eb309ed1b0c3cb93b92e35c55f822537cd6bc1",
+    "lockfile_sha256": "8f06a3c291293d2162fa6a1b0a2c7474110958fb507bc0868ad9743b43333f06",
+    "build_output_sha256": {
+      "index.html": "a6bff491a6fa53f5f97d5b14dbc4b1f1cc0e4f8dbf86ec883365bc0925b60e7b",
+      "assets/index-CIh5XBnm.js": "98176394c52dac391c1c59baeb9692800f2b13876dfd68c6f4a69539711ff987",
+      "assets/index-DU7cZd5k.css": "5c9059d4656dd72a796b24bd9364d5c6eb7dac12c32d0bb0229b3783329cff54"
+    }
+  },
+  "references": {
+    "booking-bs-sem-115-clean-services-change-service-v1": {
+      "contract_invariant": "clean",
+      "run_path": "runs/booking-bs-sem-115-clean-services-change-service-v1",
+      "source": {
+        "state_id": "state_0000",
+        "route": "/review",
+        "canonical_state": "BS-S004"
+      },
+      "destination": {
+        "state_id": "state_0001",
+        "route": "/services",
+        "canonical_state": "BS-S001"
+      },
+      "reference_trigger": {
+        "type": "click",
+        "selector": "[data-testid=\"change-service\"]",
+        "data_testid": "change-service",
+        "dom_path": "div#root>div>main>div:nth-of-type(2)>section>div:nth-of-type(2)>section:nth-of-type(1)>a",
+        "href": "/services",
+        "text": "Change service",
+        "accessible_name": "Change service",
+        "tag_name": "a"
+      }
+    },
+    "booking-bs-sem-115-clean-schedule-change-service-v1": {
+      "contract_invariant": "seeded",
+      "run_path": "runs/booking-bs-sem-115-clean-schedule-change-service-v1",
+      "source": {
+        "state_id": "state_0000",
+        "route": "/review",
+        "canonical_state": "BS-S004"
+      },
+      "destination": {
+        "state_id": "state_0001",
+        "route": "/schedule",
+        "canonical_state": "BS-S002"
+      },
+      "reference_trigger": {
+        "type": "click",
+        "selector": "[data-testid=\"change-appointment\"]",
+        "data_testid": "change-appointment",
+        "dom_path": "div#root>div>main>div:nth-of-type(2)>section>div:nth-of-type(2)>section:nth-of-type(2)>a",
+        "href": "/schedule",
+        "text": "Change appointment",
+        "accessible_name": "Change appointment",
+        "tag_name": "a"
+      }
+    }
+  },
+  "manifest_fields": {
+    "schema_version": "booking-current-source-graph-reference-package-v1",
+    "status": "ACQUIRED_PENDING_INDEPENDENT_REVIEW",
+    "package_id": "booking-bs-sem-115-change-service-matching-context-v1",
+    "case_id": "bs-sem-115",
+    "revision": "bs-sem-115-change-service-schedule-v1",
+    "reference_count": 2,
+    "reference_ids": [
+      "booking-bs-sem-115-clean-services-change-service-v1",
+      "booking-bs-sem-115-clean-schedule-change-service-v1"
+    ],
+    "file_count": 33,
+    "package_tree_sha256": "7fe29d0d94890bb0eb39d1f5e56dc2ffa5f32e17cb4d3afd3f2902d8bc44aa0a"
+  }
+}
+
+
 APPLICATION_SOURCE_REVISION_FIELDS = {
   "repository_head", "source_root", "file_count", "sha256",
 }
@@ -683,6 +797,7 @@ def _booking_reference_package(reference_id: str) -> dict[str, Any] | None:
   packages = (
     BOOKING_BATCH_C_REFERENCE_PACKAGE,
     BOOKING_BATCH_C_HISTORICAL_REFERENCE_PACKAGE_V2,
+    BOOKING_BS_SEM_115_CURRENT_REFERENCE_PACKAGE,
   )
   matches = [
     package for package in packages
@@ -704,14 +819,21 @@ def _booking_reference_package_errors(
   errors: list[str] = []
   records: dict[str, Any] = {}
   context: dict[str, Any] = {}
+  current_source = package.get("format") == "current-source-v1"
   try:
     resolved_run = run.resolve(strict=True)
-    package_root = resolved_run.parents[2]
+    package_root = resolved_run.parents[1 if current_source else 2]
     relative_run = resolved_run.relative_to(package_root).as_posix()
   except (FileNotFoundError, IndexError, ValueError) as exc:
     return ([f"Booking reference package layout is invalid: {exc}"], records, context)
 
-  expected_run = f"payload/references/{recipe['reference_id']}"
+  if current_source:
+    binding = package["references"].get(recipe["reference_id"])
+    if binding is None:
+      return (["Booking reference id is not part of the reviewed package"], records, context)
+    expected_run = binding["run_path"]
+  else:
+    expected_run = f"payload/references/{recipe['reference_id']}"
   if package_root.name != package["package_id"]:
     errors.append(
       f"Booking reference package {package_root.name!r} != {package['package_id']!r}")
@@ -727,8 +849,14 @@ def _booking_reference_package_errors(
     errors.append("Booking reference package lacks its manifest or tree")
     return errors, records, context
 
-  manifest_sha256 = _sha256_file(manifest_path)
-  tree_file_sha256 = _sha256_file(tree_path)
+  manifest_bytes = manifest_path.read_bytes() if current_source else None
+  tree_bytes = tree_path.read_bytes() if current_source else None
+  manifest_sha256 = (
+    hashlib.sha256(manifest_bytes).hexdigest() if manifest_bytes is not None
+    else _sha256_file(manifest_path))
+  tree_file_sha256 = (
+    hashlib.sha256(tree_bytes).hexdigest() if tree_bytes is not None
+    else _sha256_file(tree_path))
   context.update({
     "package_root": str(package_root),
     "package_id": package_root.name,
@@ -739,9 +867,11 @@ def _booking_reference_package_errors(
     errors.append("Booking reference package manifest identity is incorrect")
   if tree_file_sha256 != package["package_tree_sha256"]:
     errors.append("Booking reference package tree identity is incorrect")
+  if current_source and errors:
+    return errors, records, context
 
   try:
-    manifest = _read_json(manifest_path)
+    manifest = json.loads(manifest_bytes) if manifest_bytes is not None else _read_json(manifest_path)
   except (json.JSONDecodeError, UnicodeDecodeError, TypeError) as exc:
     errors.append(f"Booking reference package manifest is invalid: {exc}")
     return errors, records, context
@@ -766,6 +896,7 @@ def _booking_reference_package_errors(
   declared_paths: set[str] = set()
   canonical_lines: list[str] = []
   entry_hashes: dict[str, str] = {}
+  verified: dict[Path, bytes] = {}
   for index, entry in enumerate(entries):
     if not isinstance(entry, dict) or set(entry) != {"path", "sha256", "size"}:
       errors.append(f"Booking reference package manifest entry {index} is invalid")
@@ -801,13 +932,18 @@ def _booking_reference_package_errors(
     if not file_path.is_file():
       errors.append(f"Booking reference package file is missing: {relative_posix}")
       continue
-    actual_size = file_path.stat().st_size
-    actual_digest = _sha256_file(file_path)
+    if current_source:
+      data = file_path.read_bytes()
+      actual_size, actual_digest = len(data), hashlib.sha256(data).hexdigest()
+    else:
+      actual_size, actual_digest = file_path.stat().st_size, _sha256_file(file_path)
     if actual_size != size or actual_digest != digest:
       errors.append(f"Booking reference package file identity differs: {relative_posix}")
+    elif current_source:
+      verified[unresolved_path] = data
 
   canonical_tree = ("\n".join(canonical_lines) + "\n").encode("utf-8")
-  if tree_path.read_bytes() != canonical_tree:
+  if (tree_bytes if tree_bytes is not None else tree_path.read_bytes()) != canonical_tree:
     errors.append("Booking reference package tree is not the canonical manifest inventory")
   if hashlib.sha256(canonical_tree).hexdigest() != package["package_tree_sha256"]:
     errors.append("Booking reference package canonical tree digest is incorrect")
@@ -823,6 +959,14 @@ def _booking_reference_package_errors(
     if entry_hashes.get(relative_posix) != expected_digest:
       errors.append(
         f"Booking reference package required identity differs: {relative_posix}")
+
+  if current_source:
+    if not errors:
+      errors.extend(_booking_current_source_package_errors(package_root, recipe, package, verified))
+    if not errors:
+      context["current_source"] = package["source"]
+      records["verified_artifacts"] = verified
+    return errors, records, context
 
   source_provenance_path = package_root / "payload" / "source-provenance.json"
   try:
@@ -897,6 +1041,117 @@ def _booking_reference_package_errors(
       errors.append("Booking v2 runtime recipe differs from the reviewed package recipe")
 
   return errors, records, context
+
+
+def _read_pinned_booking_file(root: Path, relative: str, expected_digest: str) -> bytes:
+  path = root / relative
+  if not path.resolve(strict=True).is_relative_to(root) or path.resolve() != path:
+    raise GraphReferenceError(f"Booking provenance path is redirected: {relative}")
+  data = path.read_bytes()
+  if hashlib.sha256(data).hexdigest() != expected_digest:
+    raise GraphReferenceError(f"Booking provenance digest differs: {relative}")
+  return data
+
+
+def _booking_current_source_package_errors(
+  root: Path, recipe: dict[str, Any], package: dict[str, Any], verified: dict[Path, bytes],
+) -> list[str]:
+  """Bind the reviewed clean-reference recipe to the separately sealed build."""
+  pins = package["source"]
+  benchmark_root = root.parent / package["benchmark_package_id"]
+  source_path = "provenance/source-identity.json"
+  effects_path = "provenance/effects.js"
+  try:
+    sealed_recipes = json.loads(verified[root / "acquisition-recipes.json"])["recipes"]
+    provenance = json.loads(verified[root / "provenance/source-and-tooling.json"])
+    benchmark = json.loads(_read_pinned_booking_file(
+      benchmark_root, "acquisition-manifest.json", pins["stage_a_acquisition_manifest_sha256"]))
+    source = json.loads(_read_pinned_booking_file(
+      benchmark_root, source_path, pins["stage_a_source_identity_sha256"]))
+    _read_pinned_booking_file(benchmark_root, effects_path, pins["effects_sha256"])
+    for path, digest in pins["build_output_sha256"].items():
+      _read_pinned_booking_file(benchmark_root, f"build/{path}", digest)
+  except (OSError, ValueError, UnicodeDecodeError, KeyError, TypeError) as exc:
+    return [f"Booking current-source package provenance is invalid: {exc}"]
+
+  errors = []
+  matching = [item for item in sealed_recipes if item["reference_id"] == recipe["reference_id"]]
+  if matching != [_public_recipe(recipe)]:
+    errors.append("Booking current-source runtime recipe differs from the reviewed package recipe")
+  expected_provenance = {
+    "schema_version": "booking-current-source-reference-provenance-v1",
+    "revision": package["revision"],
+    "stage_a_manifest_sha256": pins["stage_a_acquisition_manifest_sha256"],
+    "stage_a_source_identity_sha256": pins["stage_a_source_identity_sha256"],
+    "exact_working_app_source": pins["application_source_revision"],
+    "build_output_sha256": pins["build_output_sha256"],
+    "effects_sha256": pins["effects_sha256"],
+    "profile_effects": {"seed_ids": [], "effects": {}},
+    "build_reused_without_rebuild": True,
+  }
+  for key, expected in expected_provenance.items():
+    if provenance.get(key) != expected:
+      errors.append(f"Booking current-source reference provenance {key} differs")
+  if (benchmark.get("revision") != package["revision"]
+      or benchmark.get("case_id") != package["case_id"]
+      or benchmark.get("status") != "CAPTURED_AND_OFFLINE_VERIFIED"
+      or benchmark.get("source_identity", {}).get("path") != source_path
+      or benchmark.get("source_identity", {}).get("sha256") != pins["stage_a_source_identity_sha256"]):
+    errors.append("Booking current-source benchmark source identity differs")
+  # The pinned Stage A source record commits to every working application-file digest.
+  app_files = source.get("app_working_files_sha256")
+  expected_source = pins["application_source_revision"]
+  if (not isinstance(app_files, dict) or len(app_files) != expected_source["file_count"]
+      or app_files != provenance.get("app_working_files_sha256")
+      or app_files.get(expected_source["source_root"] + "/src/benchmark/effects.js") != pins["effects_sha256"]
+      or app_files.get(expected_source["source_root"] + "/package-lock.json") != pins["lockfile_sha256"]
+      or source.get("application_source_revision") != expected_source
+      or source.get("build_output_sha256") != pins["build_output_sha256"]):
+    errors.append("Booking current-source working-file or build identity differs")
+  return errors
+
+
+def _booking_current_source_run_errors(
+  run: Path, metadata: dict[str, Any], recipe: dict[str, Any], package: dict[str, Any],
+  verified: dict[Path, bytes],
+) -> list[str]:
+  binding = package["references"][recipe["reference_id"]]
+  errors = []
+  for key, expected in (("case_id", package["case_id"]),
+                        ("contract_invariant", binding["contract_invariant"]),
+                        ("output_subdir", binding["run_path"])):
+    if recipe.get(key) != expected:
+      errors.append(f"Booking current-source reference {key} differs")
+  expected_states = []
+  for role, parent in (("source", None), ("destination", binding["source"]["state_id"])):
+    state = binding[role]
+    if (recipe[role].get("route") != state["route"]
+        or recipe[role].get("canonical_state") != state["canonical_state"]):
+      errors.append(f"Booking current-source reference {role} identity differs")
+    expected_states.append({
+      "state_id": state["state_id"],
+      "benchmark_state_id": state["canonical_state"],
+      "focused_state_name": recipe[role]["focused_state"],
+      "route": state["route"],
+      "parent_state_id": parent,
+    })
+  if metadata.get("run_id") != recipe["reference_id"] or metadata.get("states") != expected_states:
+    errors.append("Booking current-source run metadata does not identify the reviewed states")
+  try:
+    transitions = json.loads(verified[run / "transitions.json"])
+    graph = json.loads(verified[run / "graph.json"])
+  except (KeyError, ValueError, TypeError) as exc:
+    return [*errors, f"Booking current-source transition evidence is invalid: {exc}"]
+  edge = transitions[0] if isinstance(transitions, list) and len(transitions) == 1 else {}
+  trigger = binding["reference_trigger"]
+  if (recipe["trigger"].get("data_testid") != trigger["data_testid"]
+      or not isinstance(edge, dict)
+      or edge.get("from") != binding["source"]["state_id"]
+      or edge.get("to") != binding["destination"]["state_id"]
+      or edge.get("action", {}).get("primary_trigger") != trigger
+      or graph.get("edges") != transitions):
+    errors.append("Booking current-source acquisition action or graph edge differs")
+  return errors
 
 
 def _booking_v2_reference_acquisition_errors(
@@ -1155,20 +1410,46 @@ def _booking_reference_acquisition_errors(
   return errors
 
 
-def _validate_reference_provenance(run: Path, recipe: dict[str, Any]) -> dict[str, Any]:
+def _validate_reference_provenance(
+  run: Path, recipe: dict[str, Any], *,
+  verified_artifacts_out: dict[Path, bytes] | None = None,
+) -> dict[str, Any]:
+  selected_booking_package = _booking_reference_package(recipe["reference_id"])
+  current_source = (selected_booking_package is not None
+                    and selected_booking_package.get("format") == "current-source-v1")
+  booking_package: dict[str, Any] = {}
+  verified: dict[Path, bytes] = {}
+  if current_source:
+    run = run.resolve()
+    try:
+      package_errors, records, booking_package = _booking_reference_package_errors(
+        run, recipe, selected_booking_package)
+    except (OSError, ValueError) as exc:
+      return {"status": Status.INSUFFICIENT_EVIDENCE.value,
+              "errors": [f"invalid clean-reference provenance: {exc}"]}
+    if package_errors:
+      return {"status": Status.FAIL.value, "errors": package_errors,
+              "booking_package": booking_package}
+    verified = records["verified_artifacts"]
+
   required = [
     run / "reference_capture.json",
     run / "run_metadata.json",
     run / "graph.json",
     run / "transitions.json",
   ]
-  missing = [str(path) for path in required if not path.is_file()]
+  missing = [str(path) for path in required
+             if not (path in verified if current_source else path.is_file())]
   if missing:
     return {"status": Status.INSUFFICIENT_EVIDENCE.value,
             "errors": ["missing required clean-reference artifacts"], "missing": missing}
   try:
-    capture = _read_json(run / "reference_capture.json")
-    metadata = _read_json(run / "run_metadata.json")
+    if current_source:
+      capture = json.loads(verified[run / "reference_capture.json"])
+      metadata = json.loads(verified[run / "run_metadata.json"])
+    else:
+      capture = _read_json(run / "reference_capture.json")
+      metadata = _read_json(run / "run_metadata.json")
   except (json.JSONDecodeError, UnicodeDecodeError, TypeError) as exc:
     return {"status": Status.INSUFFICIENT_EVIDENCE.value,
             "errors": [f"invalid clean-reference provenance: {exc}"]}
@@ -1207,7 +1488,7 @@ def _validate_reference_provenance(run: Path, recipe: dict[str, Any]) -> dict[st
     "trigger": recipe["trigger"],
     "seeded_mutations_activated": False,
   }
-  if recipe["application"] in {"checkout-flow", "booking-scheduler"}:
+  if recipe["application"] in {"checkout-flow", "booking-scheduler"} and not current_source:
     expected["contract_invariant"] = recipe["contract_invariant"]
   expected_initialization = None
   if recipe.get("initial_state") is not None:
@@ -1264,8 +1545,6 @@ def _validate_reference_provenance(run: Path, recipe: dict[str, Any]) -> dict[st
   if metadata.get("benchmark_name") != f"clean-reference-{recipe['reference_id']}":
     errors.append("run metadata benchmark name does not identify the recipe")
   source_script = metadata.get("source_script")
-  booking_package: dict[str, Any] = {}
-  selected_booking_package = _booking_reference_package(recipe["reference_id"])
   booking_provenance_required = (
     selected_booking_package is not None
     or recipe["application"] == "booking-scheduler"
@@ -1287,16 +1566,20 @@ def _validate_reference_provenance(run: Path, recipe: dict[str, Any]) -> dict[st
       errors.append("Booking reference application is not booking-scheduler")
     if recipe["clean_profile"] != BOOKING_CLEAN_PROFILE:
       errors.append("Booking reference profile is not booking-clean")
-    expected_source_script = (
-      selected_booking_package.get("driver", {}).get(
-        "package_path", "payload/acquisition_driver.py")
-      if selected_booking_package is not None
-      else "payload/acquisition_driver.py"
-    )
+    expected_source_script = "payload/acquisition_driver.py"
+    if current_source:
+      expected_source_script = "extension/tools/capture_graph_references.py"
+    elif selected_booking_package is not None:
+      expected_source_script = selected_booking_package.get("driver", {}).get(
+        "package_path", expected_source_script)
     if source_script != expected_source_script:
       errors.append(
         "Booking run metadata source script is not the reviewed acquisition driver")
-    if selected_booking_package is not None:
+    if current_source:
+      # This capture format omits the side; the pinned recipe and reference ID bind it.
+      errors.extend(_booking_current_source_run_errors(
+        run, metadata, recipe, selected_booking_package, verified))
+    elif selected_booking_package is not None:
       package_errors, package_records, booking_package = (
         _booking_reference_package_errors(run, recipe, selected_booking_package))
       errors.extend(package_errors)
@@ -1307,6 +1590,9 @@ def _validate_reference_provenance(run: Path, recipe: dict[str, Any]) -> dict[st
     errors.append("run metadata source script is not the packaged clean-reference tool")
   if metadata.get("state_count") != 2 or metadata.get("transition_count") != 1:
     errors.append("clean-reference run must contain exactly two states and one transition")
+  if current_source and not errors and verified_artifacts_out is not None:
+    verified_artifacts_out.update(
+      (path, data) for path, data in verified.items() if path.is_relative_to(run))
   return {
     "status": Status.FAIL.value if errors else Status.PASS.value,
     "errors": errors,
@@ -1319,11 +1605,17 @@ def _validate_reference_provenance(run: Path, recipe: dict[str, Any]) -> dict[st
 def validate_graph_reference(recipes: dict[str, dict[str, Any]], reference_id: str,
                              reference_root: Path, contract: IsolationContract,
                              _contract_data: dict[str, Any] | None = None,
-                             *, require_contract_declaration: bool | None = None) -> dict[str, Any]:
+                             *, require_contract_declaration: bool | None = None,
+                             verified_artifacts_out: dict[Path, bytes] | None = None) -> dict[str, Any]:
   """Validate one regenerated clean reference against an approved invariant."""
   recipe = recipes.get(reference_id)
   if recipe is None:
     raise GraphReferenceError(f"unknown graph-reference recipe: {reference_id}")
+  package = _booking_reference_package(reference_id)
+  current_ids = BOOKING_BS_SEM_115_CURRENT_REFERENCE_PACKAGE["reference_ids"]
+  if ((reference_id in current_ids or recipe["reference_id"] in current_ids)
+      and recipe["reference_id"] != reference_id):
+    raise GraphReferenceError(f"recipe identity differs from requested reference {reference_id}")
   if recipe["case_id"] != contract.case_id:
     raise GraphReferenceError(
       f"recipe {reference_id} belongs to {recipe['case_id']}, not {contract.case_id}")
@@ -1350,13 +1642,18 @@ def validate_graph_reference(recipes: dict[str, dict[str, Any]], reference_id: s
       f"contract {contract.case_id} does not declare recipe {reference_id}'s reviewed reference")
   side_name = recipe["contract_invariant"]
   approved_side = getattr(contract.transition, side_name)
+  if (package is not None and package.get("format") == "current-source-v1"
+      and approved_side.trigger.get("data_testid") != package["benchmark_action"]):
+    raise GraphReferenceError(
+      f"recipe {reference_id} does not match the reviewed benchmark action")
   approved_invariant = getattr(contract.transition, f"{side_name}_invariant")
   if approved_invariant is None:
     raise GraphReferenceError(
       f"contract {contract.case_id} has no approved {side_name} destination invariant")
   destination = recipe["destination"]
   run = _reference_run_path(reference_root, recipe)
-  provenance = _validate_reference_provenance(run, recipe)
+  verified: dict[Path, bytes] | None = {} if reference_id in current_ids else None
+  provenance = _validate_reference_provenance(run, recipe, verified_artifacts_out=verified)
   checkout_acquisition: dict[str, Any] = {}
   if recipe["application"] == "checkout-flow" and provenance["status"] == Status.PASS.value:
     checkout_acquisition = _read_json(run / "reference_capture.json").get(
@@ -1473,13 +1770,17 @@ def validate_graph_reference(recipes: dict[str, dict[str, Any]], reference_id: s
     source_expected_canonical_state=_canonical_state(
       recipe["source"], "canonical_state", "source"),
     source_invariant=source_invariant,
+    verified_artifacts=verified,
   )
+  status = _combined_status(provenance["status"], result["status"])
+  if status == Status.PASS.value and verified is not None and verified_artifacts_out is not None:
+    verified_artifacts_out.update(verified)
   return {
     "reference_id": reference_id,
     "run": str(run),
     "destination_state": destination["focused_state"],
     **result,
-    "status": _combined_status(provenance["status"], result["status"]),
+    "status": status,
     "provenance": provenance,
   }
 

@@ -25,10 +25,11 @@ export const BOOKING_EFFECTS = Object.freeze([
     value: "Change appointment",
   }),
   Object.freeze({
+    // Keep the original internal seed key for the stable bs-sem-115 identity.
     seedId: BOOKING_BENCHMARK_SEEDS.reviewChangeAppointmentActivationServices,
-    subjectId: BOOKING_SUBJECTS.review.changeAppointment.id,
+    subjectId: BOOKING_SUBJECTS.review.changeService.id,
     property: "activationTargetRoute",
-    value: "/services",
+    value: "/schedule",
   }),
   Object.freeze({
     seedId: BOOKING_BENCHMARK_SEEDS.consultationServiceNameRepairAssessment,

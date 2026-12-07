@@ -1238,6 +1238,84 @@ def test_bs_sem_114_clean_and_seeded_review_link_recovery(
   _run_async(booking_browser, verify())
 
 
+def test_bs_sem_115_review_link_clean_and_seeded_clicks(booking_spa, booking_browser):
+  async def verify():
+    _, browser = booking_browser
+    clean_review = None
+    for profile, destination, heading in (
+      (BOOKING_CLEAN_PROFILE, "/services", "Select service"),
+      ("booking-bs-sem-115", "/schedule", "Schedule appointment"),
+    ):
+      async with open_booking_run(
+        browser,
+        base_url=booking_spa.base_url,
+        profile=profile,
+        target_state="review",
+      ) as run:
+        page = run.page
+        review = page.get_by_test_id("route-review")
+        service_panel = review.get_by_test_id("review-service-summary")
+        link = service_panel.get_by_role("link", name="Change service", exact=True)
+        assert urlsplit(page.url).path == "/review"
+        assert await service_panel.get_by_role(
+          "heading", name="Service", exact=True
+        ).is_visible()
+        assert await service_panel.get_by_test_id("review-service-name").inner_text() == (
+          "Consultation"
+        )
+        assert await link.inner_text() == "Change service"
+        assert await link.get_attribute("data-testid") == "change-service"
+        assert await link.get_attribute("href") == "/services"
+        assert await review.get_by_role(
+          "link", name="Change appointment", exact=True
+        ).get_attribute("href") == "/schedule"
+
+        review_context = (
+          await review.evaluate("(node) => node.outerHTML"),
+          await review.aria_snapshot(),
+        )
+        if clean_review is None:
+          clean_review = review_context
+        else:
+          assert review_context == clean_review
+
+        await link.click()
+        await page.wait_for_url(f"**{destination}")
+        assert await page.get_by_role(
+          "heading", name=heading, level=1, exact=True
+        ).is_visible()
+        if destination == "/services":
+          services = page.get_by_test_id("route-services")
+          assert await services.get_by_role(
+            "heading", name="Choose a service", exact=True
+          ).is_visible()
+          assert await services.get_by_role("radio").count() > 1
+        else:
+          schedule = page.get_by_test_id("route-schedule")
+          assert await schedule.get_by_role(
+            "heading", name="Choose a date and time", exact=True
+          ).is_visible()
+          assert await schedule.get_by_test_id("schedule-date-input").input_value() == (
+            "2026-06-16"
+          )
+          assert await schedule.get_by_test_id("slot-button-0900").get_attribute(
+            "aria-pressed"
+          ) == "true"
+          assert await schedule.get_by_test_id("summary-service").inner_text() == (
+            "Consultation"
+          )
+          assert await schedule.get_by_role("radio").count() == 0
+          assert await schedule.get_by_role(
+            "button", name="Continue to details", exact=True
+          ).is_visible()
+          assert await schedule.get_by_role(
+            "link", name="Back to services", exact=True
+          ).get_attribute("href") == "/services"
+        assert urlsplit(page.url).path == destination
+
+  _run_async(booking_browser, verify())
+
+
 def test_bs_sem_115_review_link_requires_observed_wrong_destination(
   booking_spa,
   booking_browser,
@@ -1250,17 +1328,17 @@ def test_bs_sem_115_review_link_requires_observed_wrong_destination(
       (
         "clean",
         BOOKING_CLEAN_PROFILE,
-        "/schedule",
-        "Schedule appointment",
-        "BS-S002",
+        "/services",
+        "Select service",
+        "BS-S001",
         0,
       ),
       (
         "seeded",
         "booking-bs-sem-115",
-        "/services",
-        "Select service",
-        "BS-S001",
+        "/schedule",
+        "Schedule appointment",
+        "BS-S002",
         1,
       ),
     )
@@ -1280,8 +1358,8 @@ def test_bs_sem_115_review_link_requires_observed_wrong_destination(
         profile=profile,
         target_state="review",
       ) as run:
-        target = run.page.locator('[data-testid="change-appointment"]')
-        change_service = run.page.locator('[data-testid="change-service"]')
+        target = run.page.locator('[data-testid="change-service"]')
+        change_appointment = run.page.locator('[data-testid="change-appointment"]')
         edit_details = run.page.locator('[data-testid="edit-details"]')
         schedule_panel = run.page.locator(
           '[data-testid="review-schedule-summary"]'
@@ -1304,13 +1382,13 @@ def test_bs_sem_115_review_link_requires_observed_wrong_destination(
           '[data-testid="review-slot"]'
         ).inner_text() == "09:00"
 
-        assert await target.inner_text() == "Change appointment"
-        assert await target.get_attribute("href") == "/schedule"
+        assert await target.inner_text() == "Change service"
+        assert await target.get_attribute("href") == "/services"
         assert await target.aria_snapshot() == (
-          '- link "Change appointment":\n  - /url: /schedule'
+          '- link "Change service":\n  - /url: /services'
         )
-        assert await change_service.inner_text() == "Change service"
-        assert await change_service.get_attribute("href") == "/services"
+        assert await change_appointment.inner_text() == "Change appointment"
+        assert await change_appointment.get_attribute("href") == "/schedule"
         assert await edit_details.inner_text() == "Edit details"
         assert await edit_details.get_attribute("href") == "/details"
 
@@ -1333,8 +1411,8 @@ def test_bs_sem_115_review_link_requires_observed_wrong_destination(
             ],
             key_validated_selectors=[
               '[data-testid="route-review"]',
-              '[data-testid="review-schedule-summary"]',
-              '[data-testid="change-appointment"]',
+              '[data-testid="review-service-summary"]',
+              '[data-testid="change-service"]',
             ],
           ),
         )
@@ -1344,7 +1422,7 @@ def test_bs_sem_115_review_link_requires_observed_wrong_destination(
           trigger = await capture_focused_transition_trigger(
             target,
             action_type="click",
-            selector='[data-testid="change-appointment"]',
+            selector='[data-testid="change-service"]',
           )
           await target.click()
           await run.page.wait_for_url(f"**{expected_destination}")
@@ -1356,16 +1434,12 @@ def test_bs_sem_115_review_link_requires_observed_wrong_destination(
             FocusedStateSpec(
               benchmark_state_id=expected_destination_state,
               focused_state_name=f"{label}-destination",
-              action_path=["activate Change appointment"],
+              action_path=["activate Change service"],
               key_validated_selectors=[
-                (
-                  '[data-testid="route-services"]'
-                  if expected_destination == "/services"
-                  else '[data-testid="route-schedule"]'
-                )
+                f'[data-testid="route-{expected_destination[1:]}"]'
               ],
               parent_focused_state_name="review",
-              transition_text="activate Change appointment",
+              transition_text="activate Change service",
               transition_trigger=trigger,
             ),
           )
@@ -1392,23 +1466,23 @@ def test_bs_sem_115_review_link_requires_observed_wrong_destination(
         candidate
         for candidate in candidates
         if candidate["state_id"] == source_record.state_id
-        and candidate["evidence"]["primary"]["link"]["href"] == "/schedule"
+        and candidate["evidence"]["primary"]["link"]["href"] == "/services"
         and candidate["evidence"]["supporting"]["context"].get(
           "section_heading"
         )
-        == "Date and time"
+        == "Service"
       ]
       assert len(target_candidates) == 1
       target_candidate = target_candidates[0]
       target_link = target_candidate["evidence"]["primary"]["link"]
       target_supporting = target_candidate["evidence"]["supporting"]
 
-      assert target_link["text"] == "Change appointment"
-      assert target_link["accessible_name"] == "Change appointment"
-      assert target_link["href"] == "/schedule"
+      assert target_link["text"] == "Change service"
+      assert target_link["accessible_name"] == "Change service"
+      assert target_link["href"] == "/services"
       assert target_supporting["link_destination_context_v1"][
         "resolved_path"
-      ] == "/schedule"
+      ] == "/services"
 
       if destination_record is None:
         assert "destination_state_context_v1" not in target_supporting
@@ -1431,14 +1505,14 @@ def test_bs_sem_115_review_link_requires_observed_wrong_destination(
           expected_heading
         )
         assert captured_destination["trigger"]["data_testid"] == (
-          "change-appointment"
+          "change-service"
         )
-        assert captured_destination["trigger"]["href"] == "/schedule"
+        assert captured_destination["trigger"]["href"] == "/services"
         assert captured_destination["trigger"]["text"] == (
-          "Change appointment"
+          "Change service"
         )
         assert captured_destination["trigger"]["accessible_name"] == (
-          "Change appointment"
+          "Change service"
         )
 
       score = score_seeded_experiment(

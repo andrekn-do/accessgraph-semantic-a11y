@@ -635,6 +635,7 @@ def validate_manifest(manifest_path: Path, artifact_root: Path,
     resolved_destination_references: dict[str, DestinationReference] = {}
     destination_results: dict[str, dict] = {}
     for side_name, reference_id in entry["destination_references"].items():
+      verified_artifacts: dict[Path, bytes] = {}
       transformation_id = entry["transformed_references"].get(side_name)
       if transformation_id is not None:
         assert transformed_authorizations is not None
@@ -650,13 +651,14 @@ def validate_manifest(manifest_path: Path, artifact_root: Path,
         try:
           reference = validate_graph_reference(
             recipes, reference_id, graph_reference_root, contract,
-            entry["contract_data"], require_contract_declaration=False)
+            entry["contract_data"], require_contract_declaration=False,
+            verified_artifacts_out=verified_artifacts)
         except GraphReferenceError as exc:
           raise ManifestIntegrityError(str(exc)) from exc
       destination_results[side_name] = reference
       if reference["status"] == Status.PASS.value:
         resolved_destination_references[side_name] = DestinationReference(
-          Path(reference["run"]), reference["destination_state"])
+          Path(reference["run"]), reference["destination_state"], verified_artifacts or None)
     if destination_results:
       destination_reference_results[contract.case_id] = destination_results
     report = validate_case(
