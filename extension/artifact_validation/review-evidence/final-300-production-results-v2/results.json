@@ -1,0 +1,22 @@
+{
+  "schema_version": "accessgraph-final-300-production-results-record-v1",
+  "status": "PROSPECTIVE_PRODUCTION_VALIDATION_PASS_NOT_ACTIVATED",
+  "sealed_evaluation_root": "D:/Thesis/checkpoint-reviews/ag300-eval-v2",
+  "aggregate": {
+    "path": "evaluation-summary.json",
+    "sha256": "4fe8bfd4d803609e4cc9fb1b5ff9bbd672776cddb172ca176df2717daac17f61"
+  },
+  "evaluated_membership": {
+    "path": "execution/evaluated-membership.json",
+    "sha256": "f86d41d6422ad025ca520cdb30e09c8966883ca45dfbc0729a98be4088125b21"
+  },
+  "case_count": 300,
+  "totals": {
+    "PASS": 300,
+    "FAIL": 0,
+    "INSUFFICIENT_EVIDENCE": 0,
+    "NOT_APPLICABLE": 0
+  },
+  "activation": false,
+  "researcher_acceptance": false
+}
