@@ -1,0 +1,95 @@
+{
+  "schema_version": "booking-recovery-confirmation-checkpoint-v1",
+  "run_id": "booking-14-recovery-text-confirmation-preparation-v1",
+  "status": "pending-independent-prompt-review",
+  "case_count": 14,
+  "network_requests": 0,
+  "model_requests": 0,
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "50e0388802b317b84293db1a437f5dbe1cb9e002421ca887978be03062998aca"
+    },
+    {
+      "path": "case-manifest.json",
+      "sha256": "83a176d68d4fa6f3249a5ed0bd6400d11c9bc08c48c05adbdc40de010191750b"
+    },
+    {
+      "path": "context-verification.json",
+      "sha256": "ef175172f7cafd66acceb6f85faa196e931d1810afb2516a4a3c0e66d6933953"
+    },
+    {
+      "path": "requests/bs-sem-115.json",
+      "sha256": "c7f40ccf187771e93157489eff1a34da950e7d726261a30142cb2dc0320603b8"
+    },
+    {
+      "path": "requests/bs-sem-118.json",
+      "sha256": "a02c40eb10ba54d1dcbcbf4dbcdf808a47ac9913735ff43d31c64c15de312a72"
+    },
+    {
+      "path": "requests/bs-sem-119.json",
+      "sha256": "c0ddb0d1a435cea9af41192b71b658575f9d0e513317a43d5e50694ed6ab3cbb"
+    },
+    {
+      "path": "requests/bs-sem-124.json",
+      "sha256": "b7abe336794aea55bdbe4377a2ff57a849d8055f2ee28e4e12b9c2de33bcbbe9"
+    },
+    {
+      "path": "requests/bs-sem-128.json",
+      "sha256": "da54bc66d315a8cc0cb2c1f44b50ca38e41acea8fa3f0b9fedaf5f0e6c1e6b92"
+    },
+    {
+      "path": "requests/bs-sem-129.json",
+      "sha256": "fac6e568fefb1fe8a83a5d77e93c3c36ccdd8b48430cc3fcbcdca97ed4878188"
+    },
+    {
+      "path": "requests/bs-sem-130.json",
+      "sha256": "f0dffa2ecce449bba7ce09519e13bae69105e81ebae1d9d58af4e155105e413f"
+    },
+    {
+      "path": "requests/bs-sem-133.json",
+      "sha256": "9d3f5e501c47bf289d26e66641465121425ee7f1152928f61586a9112d1f5839"
+    },
+    {
+      "path": "requests/bs-sem-134.json",
+      "sha256": "5c5602dd2836c6efa94d4d4fa81748c99f84e53db082536799a956abf6d90043"
+    },
+    {
+      "path": "requests/bs-sem-138.json",
+      "sha256": "ac40848878e1438c6105dbd97b03bb67c83c0bac2642b8625c0f9b6d869362bb"
+    },
+    {
+      "path": "requests/bs-sem-140.json",
+      "sha256": "f929bef64325f055ab22590c8ce55c827405740ce5e6a0f542baff2d74fcf8db"
+    },
+    {
+      "path": "requests/bs-sem-159.json",
+      "sha256": "2abc4abd3b99ca735e896bec4b460766f0d65548c0f043eabef0f94689467b6f"
+    },
+    {
+      "path": "requests/bs-sem-161.json",
+      "sha256": "0af38f72ff2a0e5bea764cecae6c4e0d8d7746cbd494d43cd494f1bf0452441f"
+    },
+    {
+      "path": "requests/bs-sem-162.json",
+      "sha256": "d7ee85510824cf49e278bc1a6d33705af6198304ae423e06885cc657901fa1b5"
+    },
+    {
+      "path": "run-config.json",
+      "sha256": "2e0cc39cccd9c8b14d8340a317e61de1c87f112225627ad22341fef08145e9bd"
+    }
+  ],
+  "active_policy_preserved": {
+    "cases": 286,
+    "manifests": 174,
+    "PASS": 284,
+    "FAIL": 0,
+    "INSUFFICIENT_EVIDENCE": 2,
+    "references": 54,
+    "graph_requirements": 35,
+    "inactive_cases": [
+      "bs-sem-115",
+      "bs-sem-124"
+    ]
+  }
+}

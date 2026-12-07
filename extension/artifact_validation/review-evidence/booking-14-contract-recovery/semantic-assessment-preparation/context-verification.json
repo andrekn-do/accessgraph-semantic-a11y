@@ -1,0 +1,743 @@
+{
+  "schema_version": "booking-recovery-confirmation-context-verification-v1",
+  "scope": "offline preparation and four-case evidence delta; production and Batch C checks reused where inputs are unchanged",
+  "production_rendered_prompt_count": 14,
+  "request_body_count": 14,
+  "resolved_context_counts": {
+    "isolated_state": 12,
+    "graph_context": 2
+  },
+  "prior_prompt_and_request_hashes_matched": 10,
+  "prior_evidence_manifest_matched": false,
+  "retained_score_summaries_checked": 28,
+  "negative_probes": {
+    "wrong_destination_reference_rejected": 4,
+    "missing_graph_or_reference_rejected": 4
+  },
+  "focused_production_tests": {
+    "result": "30 passed",
+    "basis": "reused from prior offline preparation; production code unchanged"
+  },
+  "parser_probes": {
+    "model_uncertain": "parsed",
+    "invalid_json": "malformed_json",
+    "invalid_schema": "schema_error"
+  },
+  "network_requests": 0,
+  "model_requests": 0,
+  "cases": [
+    {
+      "case_id": "bs-sem-128",
+      "batch": "A",
+      "taxonomy": "form-label-mismatch",
+      "candidate_id": "cand_e71cc6bbd05c",
+      "element_ids": [
+        "e_ca696090"
+      ],
+      "runs": {
+        "clean": {
+          "run_id": "clean",
+          "path": "D:/Thesis/checkpoint-reviews/accessgraph-booking-50-preparation-ce5a0a10-v1/work/test_bs_sem_128_schedule_date_0/clean",
+          "state_id": "state_0000",
+          "route": "/schedule",
+          "canonical_state": "BS-S002",
+          "score_run_id": "bs-sem-128-clean",
+          "score_summary_sha256": "6e3ee723be530ca730c8de0d76933bd6aa52b03b4cc3fccd089f0cf4228c521f"
+        },
+        "seeded": {
+          "run_id": "seeded",
+          "path": "D:/Thesis/checkpoint-reviews/accessgraph-booking-50-preparation-ce5a0a10-v1/work/test_bs_sem_128_schedule_date_0/seeded",
+          "state_id": "state_0000",
+          "route": "/schedule",
+          "canonical_state": "BS-S002",
+          "score_run_id": "bs-sem-128-seeded",
+          "score_summary_sha256": "99707bf4fa8595f77becdf98c1aed71245e6404e1c685bfd15632a41bd453332"
+        }
+      },
+      "context_mode": "isolated_state",
+      "prompt_sha256": "200a5832dfc2454c9815129100e25dcdef245d163094327f02607b5fba20935b",
+      "request_body_sha256": "30b4ef94fece05e3da4cc83ed553c1901a3cc6aebe2e104cea2fee13c522fb96",
+      "saved_request": "requests/bs-sem-128.json",
+      "saved_request_sha256": "da54bc66d315a8cc0cb2c1f44b50ca38e41acea8fa3f0b9fedaf5f0e6c1e6b92",
+      "paired_dom_ax_and_context_in_messages": true,
+      "graph_context_included": false,
+      "state_and_candidate_identity_verified": true
+    },
+    {
+      "case_id": "bs-sem-129",
+      "batch": "A",
+      "taxonomy": "form-label-mismatch",
+      "candidate_id": "cand_5eb499566e81",
+      "element_ids": [
+        "e_e94153e5"
+      ],
+      "runs": {
+        "clean": {
+          "run_id": "clean",
+          "path": "D:/Thesis/checkpoint-reviews/accessgraph-booking-50-preparation-ce5a0a10-v1/work/test_bs_sem_129_phone_native_l0/clean",
+          "state_id": "state_0000",
+          "route": "/details",
+          "canonical_state": "BS-S003",
+          "score_run_id": "bs-sem-129-clean",
+          "score_summary_sha256": "8f33ce8f3ea1e4b7de98f4060e3ae4eb13452f593aa23bf1703e6e3c7b618bfb"
+        },
+        "seeded": {
+          "run_id": "seeded",
+          "path": "D:/Thesis/checkpoint-reviews/accessgraph-booking-50-preparation-ce5a0a10-v1/work/test_bs_sem_129_phone_native_l0/seeded",
+          "state_id": "state_0000",
+          "route": "/details",
+          "canonical_state": "BS-S003",
+          "score_run_id": "bs-sem-129-seeded",
+          "score_summary_sha256": "34ac34db2763e3abf11b81f835c9de4b7cf7dd47d65141f6e8ccc9a5a7ba9b5a"
+        }
+      },
+      "context_mode": "isolated_state",
+      "prompt_sha256": "0bc257c6f9d621ae0fe410f8b5c064034813573f22c298b0910325550a264b76",
+      "request_body_sha256": "616f9aa5a19fbf5101491310157a54e61fa53d473b0b32c220cc2ab1e489b31b",
+      "saved_request": "requests/bs-sem-129.json",
+      "saved_request_sha256": "fac6e568fefb1fe8a83a5d77e93c3c36ccdd8b48430cc3fcbcdca97ed4878188",
+      "paired_dom_ax_and_context_in_messages": true,
+      "graph_context_included": false,
+      "state_and_candidate_identity_verified": true
+    },
+    {
+      "case_id": "bs-sem-130",
+      "batch": "A",
+      "taxonomy": "form-label-mismatch",
+      "candidate_id": "cand_ce0dbcb1b3a9",
+      "element_ids": [
+        "e_c17f7580"
+      ],
+      "runs": {
+        "clean": {
+          "run_id": "clean",
+          "path": "D:/Thesis/checkpoint-reviews/accessgraph-booking-50-preparation-ce5a0a10-v1/work/test_bs_sem_130_accessibility_0/clean",
+          "state_id": "state_0000",
+          "route": "/details",
+          "canonical_state": "BS-S003",
+          "score_run_id": "bs-sem-130-clean",
+          "score_summary_sha256": "9e240c19464269b77b1b63911151302c9825eb982ebf413e952d525e5b3b5d18"
+        },
+        "seeded": {
+          "run_id": "seeded",
+          "path": "D:/Thesis/checkpoint-reviews/accessgraph-booking-50-preparation-ce5a0a10-v1/work/test_bs_sem_130_accessibility_0/seeded",
+          "state_id": "state_0000",
+          "route": "/details",
+          "canonical_state": "BS-S003",
+          "score_run_id": "bs-sem-130-seeded",
+          "score_summary_sha256": "f6ddd287780b26c5be5536bba789f35b0443d25ec0ce346a75c451f9a25dca8c"
+        }
+      },
+      "context_mode": "isolated_state",
+      "prompt_sha256": "f4bce721b20cb75cc3aa3806dd3872b4ff6c35af4902358b82f9d2c1cb3d1efc",
+      "request_body_sha256": "959418812352049d4ac3a7c01ff7fb2d0850fcae61e7d34b5cde9387714978fd",
+      "saved_request": "requests/bs-sem-130.json",
+      "saved_request_sha256": "f0dffa2ecce449bba7ce09519e13bae69105e81ebae1d9d58af4e155105e413f",
+      "paired_dom_ax_and_context_in_messages": true,
+      "graph_context_included": false,
+      "state_and_candidate_identity_verified": true
+    },
+    {
+      "case_id": "bs-sem-119",
+      "batch": "A",
+      "taxonomy": "error-message-mismatch",
+      "candidate_id": "cand_80db6e7a38f3",
+      "element_ids": [
+        "e_370e4b93",
+        "e_c3e18b99"
+      ],
+      "runs": {
+        "clean": {
+          "run_id": "clean",
+          "path": "D:/Thesis/checkpoint-reviews/accessgraph-booking-50-preparation-ce5a0a10-v1/work/test_bs_sem_119_phone_required0/clean",
+          "state_id": "state_0000",
+          "route": "/details",
+          "canonical_state": "BS-S003",
+          "score_run_id": "bs-sem-119-clean",
+          "score_summary_sha256": "ea5e5d7244bbc95747ffcc988b704a32818566146ef7f55b85424d35eca259a8"
+        },
+        "seeded": {
+          "run_id": "seeded",
+          "path": "D:/Thesis/checkpoint-reviews/accessgraph-booking-50-preparation-ce5a0a10-v1/work/test_bs_sem_119_phone_required0/seeded",
+          "state_id": "state_0000",
+          "route": "/details",
+          "canonical_state": "BS-S003",
+          "score_run_id": "bs-sem-119-seeded",
+          "score_summary_sha256": "ab0048a3f9dd4702155e8a29e2d39912afa6985d274a0c85e1fc801d4b8d640e"
+        }
+      },
+      "context_mode": "isolated_state",
+      "prompt_sha256": "876e773529ca8732ee59b6992c20557977f34fcf0cb8de7a3b82dbf8558eec17",
+      "request_body_sha256": "df86a9e369729f329896fde6fb0b7b3d3ec4f8441cf3fdb541c2985fd9df7e78",
+      "saved_request": "requests/bs-sem-119.json",
+      "saved_request_sha256": "c0ddb0d1a435cea9af41192b71b658575f9d0e513317a43d5e50694ed6ab3cbb",
+      "paired_dom_ax_and_context_in_messages": true,
+      "graph_context_included": false,
+      "state_and_candidate_identity_verified": true
+    },
+    {
+      "case_id": "bs-sem-138",
+      "batch": "A",
+      "taxonomy": "error-message-mismatch",
+      "candidate_id": "cand_376f42e763dc",
+      "element_ids": [
+        "e_33a53223",
+        "e_ff0b48b3"
+      ],
+      "runs": {
+        "clean": {
+          "run_id": "clean",
+          "path": "D:/Thesis/checkpoint-reviews/accessgraph-booking-50-preparation-ce5a0a10-v1/work/test_bs_sem_138_full_name_requ0/clean",
+          "state_id": "state_0000",
+          "route": "/details",
+          "canonical_state": "BS-S003",
+          "score_run_id": "bs-sem-138-clean",
+          "score_summary_sha256": "093ee5366d8ff13db17e5016cef45ea1f3d729f0b542ab318bf530dd80de7547"
+        },
+        "seeded": {
+          "run_id": "seeded",
+          "path": "D:/Thesis/checkpoint-reviews/accessgraph-booking-50-preparation-ce5a0a10-v1/work/test_bs_sem_138_full_name_requ0/seeded",
+          "state_id": "state_0000",
+          "route": "/details",
+          "canonical_state": "BS-S003",
+          "score_run_id": "bs-sem-138-seeded",
+          "score_summary_sha256": "5bd04da99b586f1bdfe58e95faf834851325017b36ac565dba86d6771d39ef3d"
+        }
+      },
+      "context_mode": "isolated_state",
+      "prompt_sha256": "051f248733b3158a9c5bd464a7c2968771f5bf565e55d9ea1a566b3d8798f684",
+      "request_body_sha256": "38ff938428dc3719733aa920151a871e094314517a473498eaeb61f24a85d242",
+      "saved_request": "requests/bs-sem-138.json",
+      "saved_request_sha256": "ac40848878e1438c6105dbd97b03bb67c83c0bac2642b8625c0f9b6d869362bb",
+      "paired_dom_ax_and_context_in_messages": true,
+      "graph_context_included": false,
+      "state_and_candidate_identity_verified": true
+    },
+    {
+      "case_id": "bs-sem-140",
+      "batch": "A",
+      "taxonomy": "error-message-mismatch",
+      "candidate_id": "cand_ce13eee88b95",
+      "element_ids": [
+        "e_517799a2",
+        "e_c3e18b99"
+      ],
+      "runs": {
+        "clean": {
+          "run_id": "clean",
+          "path": "D:/Thesis/checkpoint-reviews/accessgraph-booking-50-preparation-ce5a0a10-v1/work/test_bs_sem_140_empty_phone_re0/clean",
+          "state_id": "state_0000",
+          "route": "/details",
+          "canonical_state": "BS-S003",
+          "score_run_id": "bs-sem-140-clean",
+          "score_summary_sha256": "45284e17b7fa27cb4565b4bd556942fb81ce4a94fc51bcb781830f73156f67e5"
+        },
+        "seeded": {
+          "run_id": "seeded",
+          "path": "D:/Thesis/checkpoint-reviews/accessgraph-booking-50-preparation-ce5a0a10-v1/work/test_bs_sem_140_empty_phone_re0/seeded",
+          "state_id": "state_0000",
+          "route": "/details",
+          "canonical_state": "BS-S003",
+          "score_run_id": "bs-sem-140-seeded",
+          "score_summary_sha256": "c0aa4efb5270c8e3a67f1234f3ddca699df9ce1388bbd1759f0d4ead2ab2a341"
+        }
+      },
+      "context_mode": "isolated_state",
+      "prompt_sha256": "fef285723378247e7f17128679c1ade00d0b48c56f783a4d89f9ad47286bea75",
+      "request_body_sha256": "48cd136d804073269a1551dae90b6e99e9e1f468982f1f9321b69455a38f646c",
+      "saved_request": "requests/bs-sem-140.json",
+      "saved_request_sha256": "f929bef64325f055ab22590c8ce55c827405740ce5e6a0f542baff2d74fcf8db",
+      "paired_dom_ax_and_context_in_messages": true,
+      "graph_context_included": false,
+      "state_and_candidate_identity_verified": true
+    },
+    {
+      "case_id": "bs-sem-118",
+      "batch": "B",
+      "taxonomy": "heading-not-descriptive",
+      "candidate_id": "cand_206937b28eb9",
+      "element_ids": [
+        "e_617c2209"
+      ],
+      "runs": {
+        "clean": {
+          "run_id": "clean",
+          "path": "D:/Thesis/checkpoint-reviews/accessgraph-booking-50-preparation-ce5a0a10-v1/work/test_bs_sem_118_review_service0/clean",
+          "state_id": "state_0000",
+          "route": "/review",
+          "canonical_state": "BS-S004",
+          "score_run_id": "bs-sem-118-clean",
+          "score_summary_sha256": "31354db3117c9c772880644c99f9f40816bf7d9b3bbfaeb4f927943e9a207a96"
+        },
+        "seeded": {
+          "run_id": "seeded",
+          "path": "D:/Thesis/checkpoint-reviews/accessgraph-booking-50-preparation-ce5a0a10-v1/work/test_bs_sem_118_review_service0/seeded",
+          "state_id": "state_0000",
+          "route": "/review",
+          "canonical_state": "BS-S004",
+          "score_run_id": "bs-sem-118-seeded",
+          "score_summary_sha256": "6d51b79eae5cd13530f7af3cee57a6a030e8a84f146833f21ef24f2791388929"
+        }
+      },
+      "context_mode": "isolated_state",
+      "prompt_sha256": "1676404a84790e25964893d8914277688ed7524112e1c1427ec9abb4c63a98f5",
+      "request_body_sha256": "d746f433f6e926a2a68ff3aa8630e1246da9f937a9a107843e93c67d28111fcb",
+      "saved_request": "requests/bs-sem-118.json",
+      "saved_request_sha256": "a02c40eb10ba54d1dcbcbf4dbcdf808a47ac9913735ff43d31c64c15de312a72",
+      "paired_dom_ax_and_context_in_messages": true,
+      "graph_context_included": false,
+      "state_and_candidate_identity_verified": true
+    },
+    {
+      "case_id": "bs-sem-133",
+      "batch": "B",
+      "taxonomy": "heading-not-descriptive",
+      "candidate_id": "cand_60e2eea4cb41",
+      "element_ids": [
+        "e_da85a45c"
+      ],
+      "runs": {
+        "clean": {
+          "run_id": "clean",
+          "path": "D:/Thesis/checkpoint-reviews/accessgraph-booking-50-preparation-ce5a0a10-v1/work/test_bs_sem_133_review_heading0/clean",
+          "state_id": "state_0000",
+          "route": "/review",
+          "canonical_state": "BS-S004",
+          "score_run_id": "bs-sem-133-clean",
+          "score_summary_sha256": "0c505d08ca14c8ef06527497d9a5c128e88d710b837100dc7df4e45d69e912a0"
+        },
+        "seeded": {
+          "run_id": "seeded",
+          "path": "D:/Thesis/checkpoint-reviews/accessgraph-booking-50-preparation-ce5a0a10-v1/work/test_bs_sem_133_review_heading0/seeded",
+          "state_id": "state_0000",
+          "route": "/review",
+          "canonical_state": "BS-S004",
+          "score_run_id": "bs-sem-133-seeded",
+          "score_summary_sha256": "9ec81d6b89dd77067ed6601a696ef9d5de1b3532b299810d09960a92c453135c"
+        }
+      },
+      "context_mode": "isolated_state",
+      "prompt_sha256": "da1432b7b0f01234eaadf2c99b36f93453bf05339a185a2148d0c271f65118f6",
+      "request_body_sha256": "7cf0e038f65dd79eb3b4ae838675f44c179b674b2fda1915a5d83d3471833aef",
+      "saved_request": "requests/bs-sem-133.json",
+      "saved_request_sha256": "9d3f5e501c47bf289d26e66641465121425ee7f1152928f61586a9112d1f5839",
+      "paired_dom_ax_and_context_in_messages": true,
+      "graph_context_included": false,
+      "state_and_candidate_identity_verified": true
+    },
+    {
+      "case_id": "bs-sem-134",
+      "batch": "B",
+      "taxonomy": "heading-not-descriptive",
+      "candidate_id": "cand_74fd3d3ad87c",
+      "element_ids": [
+        "e_e1b2c1e2"
+      ],
+      "runs": {
+        "clean": {
+          "run_id": "clean",
+          "path": "D:/Thesis/checkpoint-reviews/accessgraph-booking-50-preparation-ce5a0a10-v1/work/test_bs_sem_134_directions_hea0/clean",
+          "state_id": "state_0000",
+          "route": "/help",
+          "canonical_state": null,
+          "score_run_id": "bs-sem-134-clean",
+          "score_summary_sha256": "a3f708f9e20b330811b9336c77b37714f44994f1f443008bf000d82bc74d09ae"
+        },
+        "seeded": {
+          "run_id": "seeded",
+          "path": "D:/Thesis/checkpoint-reviews/accessgraph-booking-50-preparation-ce5a0a10-v1/work/test_bs_sem_134_directions_hea0/seeded",
+          "state_id": "state_0000",
+          "route": "/help",
+          "canonical_state": null,
+          "score_run_id": "bs-sem-134-seeded",
+          "score_summary_sha256": "ff6c573ecc097b0a67f23f7f75ae1b3217c24fe52ab90e27b4ee7646f676c5ab"
+        }
+      },
+      "context_mode": "isolated_state",
+      "prompt_sha256": "65d33c63dc83edc728f84813596039f56503e914fcf48eea2bee74cc19471ea5",
+      "request_body_sha256": "2a96bf90ae2cf98f1fd94ea48e98fbec6144f800d95d61fbfaa2f373f5064531",
+      "saved_request": "requests/bs-sem-134.json",
+      "saved_request_sha256": "5c5602dd2836c6efa94d4d4fa81748c99f84e53db082536799a956abf6d90043",
+      "paired_dom_ax_and_context_in_messages": true,
+      "graph_context_included": false,
+      "state_and_candidate_identity_verified": true
+    },
+    {
+      "case_id": "bs-sem-159",
+      "batch": "B",
+      "taxonomy": "lang-mismatch",
+      "candidate_id": "cand_b8c79c76f420",
+      "element_ids": [],
+      "runs": {
+        "clean": {
+          "run_id": "clean",
+          "path": "D:/Thesis/checkpoint-reviews/accessgraph-booking-50-preparation-ce5a0a10-v1/work/test_bs_sem_159_help_page_decl0/clean",
+          "state_id": "state_0000",
+          "route": "/help",
+          "canonical_state": null,
+          "score_run_id": "bs-sem-159-clean",
+          "score_summary_sha256": "cd0739bf33fdf87bc1ce06acae83c3892c34a22aede4a16713d5e216157f0833"
+        },
+        "seeded": {
+          "run_id": "seeded",
+          "path": "D:/Thesis/checkpoint-reviews/accessgraph-booking-50-preparation-ce5a0a10-v1/work/test_bs_sem_159_help_page_decl0/seeded",
+          "state_id": "state_0000",
+          "route": "/help",
+          "canonical_state": null,
+          "score_run_id": "bs-sem-159-seeded",
+          "score_summary_sha256": "3e7c2529ad8f3586bf231b1e9d4f265f491bf9adc6303646ed5e42addc976db1"
+        }
+      },
+      "context_mode": "isolated_state",
+      "prompt_sha256": "cb3e99747e528a6b1c6cb7c8dffcdfe01b42f4fd6f032d081335671588ba5406",
+      "request_body_sha256": "568596dfb7a2e15240bc0c33a73ff2023f91e6311201dba7b24a45118fc9bd34",
+      "saved_request": "requests/bs-sem-159.json",
+      "saved_request_sha256": "2abc4abd3b99ca735e896bec4b460766f0d65548c0f043eabef0f94689467b6f",
+      "paired_dom_ax_and_context_in_messages": true,
+      "graph_context_included": false,
+      "state_and_candidate_identity_verified": true
+    },
+    {
+      "case_id": "bs-sem-161",
+      "batch": "B",
+      "taxonomy": "lang-mismatch",
+      "candidate_id": "cand_b8c79c76f420",
+      "element_ids": [],
+      "runs": {
+        "clean": {
+          "run_id": "clean",
+          "path": "D:/Thesis/checkpoint-reviews/accessgraph-booking-50-preparation-ce5a0a10-v1/work/test_bs_sem_161_details_page_d0/clean",
+          "state_id": "state_0000",
+          "route": "/details",
+          "canonical_state": "BS-S003",
+          "score_run_id": "bs-sem-161-clean",
+          "score_summary_sha256": "2cbdea0d2fa4be86beea395e147ada2e6f032d34d181974455719f2c5eb1c03b"
+        },
+        "seeded": {
+          "run_id": "seeded",
+          "path": "D:/Thesis/checkpoint-reviews/accessgraph-booking-50-preparation-ce5a0a10-v1/work/test_bs_sem_161_details_page_d0/seeded",
+          "state_id": "state_0000",
+          "route": "/details",
+          "canonical_state": "BS-S003",
+          "score_run_id": "bs-sem-161-seeded",
+          "score_summary_sha256": "e0a170cb799863a5709bfe05bfb27952d22794bca30d64839018b986ae88138b"
+        }
+      },
+      "context_mode": "isolated_state",
+      "prompt_sha256": "e215e6ac169748fc000786cb9688ad224667bdb083ceb0013e67677f3cade837",
+      "request_body_sha256": "c4b0c2d2bcd067dc292cb447f9dc28ac72b374f51952f471222da0a29fcd61df",
+      "saved_request": "requests/bs-sem-161.json",
+      "saved_request_sha256": "0af38f72ff2a0e5bea764cecae6c4e0d8d7746cbd494d43cd494f1bf0452441f",
+      "paired_dom_ax_and_context_in_messages": true,
+      "graph_context_included": false,
+      "state_and_candidate_identity_verified": true
+    },
+    {
+      "case_id": "bs-sem-162",
+      "batch": "B",
+      "taxonomy": "lang-mismatch",
+      "candidate_id": "cand_b8c79c76f420",
+      "element_ids": [],
+      "runs": {
+        "clean": {
+          "run_id": "clean",
+          "path": "D:/Thesis/checkpoint-reviews/accessgraph-booking-50-preparation-ce5a0a10-v1/work/test_bs_sem_162_review_page_de0/clean",
+          "state_id": "state_0000",
+          "route": "/review",
+          "canonical_state": "BS-S004",
+          "score_run_id": "bs-sem-162-clean",
+          "score_summary_sha256": "69fafeff4ab2dedab58d05cb2087bd692235c8a88a9c061d3a3e3c36485bce1c"
+        },
+        "seeded": {
+          "run_id": "seeded",
+          "path": "D:/Thesis/checkpoint-reviews/accessgraph-booking-50-preparation-ce5a0a10-v1/work/test_bs_sem_162_review_page_de0/seeded",
+          "state_id": "state_0000",
+          "route": "/review",
+          "canonical_state": "BS-S004",
+          "score_run_id": "bs-sem-162-seeded",
+          "score_summary_sha256": "55e9e1b823c4e68d18c9437479d5083f668b6132a4faed895db9a6dc0f1d287e"
+        }
+      },
+      "context_mode": "isolated_state",
+      "prompt_sha256": "38149ece77175ee35c6e95f75a4a8b0c9d6552d8b77ef0a9431f0150921287c0",
+      "request_body_sha256": "04b3e59877c559b1b70547638e7b6ffa18e57973b5bd7b749949e13b83a7ba9a",
+      "saved_request": "requests/bs-sem-162.json",
+      "saved_request_sha256": "d7ee85510824cf49e278bc1a6d33705af6198304ae423e06885cc657901fa1b5",
+      "paired_dom_ax_and_context_in_messages": true,
+      "graph_context_included": false,
+      "state_and_candidate_identity_verified": true
+    },
+    {
+      "case_id": "bs-sem-115",
+      "batch": "C",
+      "taxonomy": "link-text-mismatch",
+      "candidate_id": "cand_45c7c1baf58a",
+      "element_ids": [
+        "e_08b65949"
+      ],
+      "runs": {
+        "clean": {
+          "run_id": "clean",
+          "path": "D:/Thesis/checkpoint-reviews/accessgraph-booking-50-preparation-ce5a0a10-v1/work/test_bs_sem_115_review_link_re0/clean",
+          "state_id": "state_0000",
+          "route": "/review",
+          "canonical_state": "BS-S004",
+          "score_run_id": "bs-sem-115-clean",
+          "score_summary_sha256": "ea340ad2cf72c09f621bc5bf524f768f5c05bb10c8987a272872d7da8724c7ec"
+        },
+        "seeded": {
+          "run_id": "seeded",
+          "path": "D:/Thesis/checkpoint-reviews/accessgraph-booking-50-preparation-ce5a0a10-v1/work/test_bs_sem_115_review_link_re0/seeded",
+          "state_id": "state_0000",
+          "route": "/review",
+          "canonical_state": "BS-S004",
+          "score_run_id": "bs-sem-115-seeded",
+          "score_summary_sha256": "e926fc4c2482c4b2c497d3fc24f5de9307b45f197d8a092d0ce34ea7355fa91a"
+        }
+      },
+      "context_mode": "graph_context",
+      "prompt_sha256": "091ecbf1c0c5b7d3f779538c67e550ea6cc721f0d5b9424db96bd2bf0aad8ad0",
+      "request_body_sha256": "4b6ea5b20b87da2b8da054dfe6120e2eaefa5cbcca642df899eaa5489524eaed",
+      "saved_request": "requests/bs-sem-115.json",
+      "saved_request_sha256": "c7f40ccf187771e93157489eff1a34da950e7d726261a30142cb2dc0320603b8",
+      "paired_dom_ax_and_context_in_messages": true,
+      "graph_context_included": true,
+      "state_and_candidate_identity_verified": true,
+      "benchmark_transitions": {
+        "clean": {
+          "source": {
+            "state_id": "state_0000",
+            "route": "/review",
+            "canonical_state": "BS-S004"
+          },
+          "trigger": {
+            "type": "click",
+            "data_testid": "change-appointment",
+            "selector": "[data-testid=\"change-appointment\"]",
+            "text": "Change appointment",
+            "accessible_name": "Change appointment"
+          },
+          "destination": {
+            "state_id": "state_0001",
+            "route": "/schedule",
+            "canonical_state": "BS-S002",
+            "dom_main_headings": [
+              "Schedule appointment"
+            ],
+            "ax_main_headings": [
+              "- heading \"Schedule appointment\" [level=1]"
+            ]
+          }
+        },
+        "seeded": {
+          "source": {
+            "state_id": "state_0000",
+            "route": "/review",
+            "canonical_state": "BS-S004"
+          },
+          "trigger": {
+            "type": "click",
+            "data_testid": "change-appointment",
+            "selector": "[data-testid=\"change-appointment\"]",
+            "text": "Change appointment",
+            "accessible_name": "Change appointment"
+          },
+          "destination": {
+            "state_id": "state_0001",
+            "route": "/services",
+            "canonical_state": "BS-S001",
+            "dom_main_headings": [
+              "Select service"
+            ],
+            "ax_main_headings": [
+              "- heading \"Select service\" [level=1]"
+            ]
+          }
+        }
+      },
+      "independent_destination_references": {
+        "clean": {
+          "reference_id": "booking-bs-sem-115-clean-schedule-historical-v2",
+          "approval_id": "booking-bs-sem-115-clean-schedule-historical-v2-maintainer-approval-v1",
+          "approval_sha256": "9de75849b00db3199aa32ffadcbd1bf09f2eb166aa54ead4c8ee75ba130bd945",
+          "run_id": "booking-bs-sem-115-clean-schedule-historical-v2",
+          "graph_sha256": "9db4d12a6d61399398c2e8760ab47dbc60fe67accaea8fe221774399c8853b4b",
+          "destination": {
+            "state_id": "state_0001",
+            "route": "/schedule",
+            "canonical_state": "BS-S002",
+            "dom_main_headings": [
+              "Schedule appointment"
+            ],
+            "ax_main_headings": [
+              "- heading \"Schedule appointment\" [level=1]"
+            ]
+          },
+          "independent_acquisition_action": "change-appointment"
+        },
+        "seeded": {
+          "reference_id": "booking-bs-sem-115-clean-services-historical-v2",
+          "approval_id": "booking-bs-sem-115-clean-services-historical-v2-maintainer-approval-v1",
+          "approval_sha256": "485dfa56a5765400a8dea92bcb535a9106de59bf81c91410b27ff214499543da",
+          "run_id": "booking-bs-sem-115-clean-services-historical-v2",
+          "graph_sha256": "9546f96482c333ffc8c3a92ec1b56339295bf6e1942bc7dc2aabc782cf1fb156",
+          "destination": {
+            "state_id": "state_0001",
+            "route": "/services",
+            "canonical_state": "BS-S001",
+            "dom_main_headings": [
+              "Select service"
+            ],
+            "ax_main_headings": [
+              "- heading \"Select service\" [level=1]"
+            ]
+          },
+          "independent_acquisition_action": "change-service"
+        }
+      }
+    },
+    {
+      "case_id": "bs-sem-124",
+      "batch": "C",
+      "taxonomy": "button-label-mismatch",
+      "candidate_id": "cand_d09e1c6c32d1",
+      "element_ids": [
+        "e_c41e419f"
+      ],
+      "runs": {
+        "clean": {
+          "run_id": "clean",
+          "path": "D:/Thesis/checkpoint-reviews/accessgraph-booking-50-preparation-ce5a0a10-v1/work/test_bs_sem_124_confirm_button0/clean",
+          "state_id": "state_0000",
+          "route": "/review",
+          "canonical_state": "BS-S004",
+          "score_run_id": "bs-sem-124-clean",
+          "score_summary_sha256": "8fb702d1a1c414210f1b317e5010c666fae2cfc789d7f02f6c0e5a9b23c6d5d4"
+        },
+        "seeded": {
+          "run_id": "seeded",
+          "path": "D:/Thesis/checkpoint-reviews/accessgraph-booking-50-preparation-ce5a0a10-v1/work/test_bs_sem_124_confirm_button0/seeded",
+          "state_id": "state_0000",
+          "route": "/review",
+          "canonical_state": "BS-S004",
+          "score_run_id": "bs-sem-124-seeded",
+          "score_summary_sha256": "b5c6c925c1c45b491ed8df61005d0a654c55526172148226ee47d08071dd5446"
+        }
+      },
+      "context_mode": "graph_context",
+      "prompt_sha256": "c005bed87fe13226ff6e4792c3d9b61736d6886c79029a96488a7f850451dd6f",
+      "request_body_sha256": "8e3cb5923e013270c89d9c37cfc2463a9db9e5f18bcee28ecc327b3e548bce9f",
+      "saved_request": "requests/bs-sem-124.json",
+      "saved_request_sha256": "b7abe336794aea55bdbe4377a2ff57a849d8055f2ee28e4e12b9c2de33bcbbe9",
+      "paired_dom_ax_and_context_in_messages": true,
+      "graph_context_included": true,
+      "state_and_candidate_identity_verified": true,
+      "benchmark_transitions": {
+        "clean": {
+          "source": {
+            "state_id": "state_0000",
+            "route": "/review",
+            "canonical_state": "BS-S004"
+          },
+          "trigger": {
+            "type": "click",
+            "data_testid": "confirm-booking",
+            "selector": "[data-testid=\"confirm-booking\"]",
+            "text": "Confirm booking",
+            "accessible_name": "Confirm booking"
+          },
+          "destination": {
+            "state_id": "state_0001",
+            "route": "/confirmation",
+            "canonical_state": null,
+            "dom_main_headings": [
+              "Booking confirmed"
+            ],
+            "ax_main_headings": [
+              "- heading \"Booking confirmed\" [level=1]"
+            ]
+          }
+        },
+        "seeded": {
+          "source": {
+            "state_id": "state_0000",
+            "route": "/review",
+            "canonical_state": "BS-S004"
+          },
+          "trigger": {
+            "type": "click",
+            "data_testid": "confirm-booking",
+            "selector": "[data-testid=\"confirm-booking\"]",
+            "text": "Confirm booking",
+            "accessible_name": "Confirm booking"
+          },
+          "destination": {
+            "state_id": "state_0001",
+            "route": "/details",
+            "canonical_state": "BS-S003",
+            "dom_main_headings": [
+              "Booking details"
+            ],
+            "ax_main_headings": [
+              "- heading \"Booking details\" [level=1]"
+            ]
+          }
+        }
+      },
+      "independent_destination_references": {
+        "clean": {
+          "reference_id": "booking-bs-sem-124-clean-confirmation-historical-v2",
+          "approval_id": "booking-bs-sem-124-clean-confirmation-historical-v2-maintainer-approval-v1",
+          "approval_sha256": "e7f983db912b1e99adcaed78e896f7f871080cbd6ccf2b995db9968c66cac1e8",
+          "run_id": "booking-bs-sem-124-clean-confirmation-historical-v2",
+          "graph_sha256": "2fee9a2860a9122c0a242405d41cfb84f250440c43e0e6863f1f4bf4b223f68a",
+          "destination": {
+            "state_id": "state_0001",
+            "route": "/confirmation",
+            "canonical_state": null,
+            "dom_main_headings": [
+              "Booking confirmed"
+            ],
+            "ax_main_headings": [
+              "- heading \"Booking confirmed\" [level=1]"
+            ]
+          },
+          "independent_acquisition_action": "confirm-booking"
+        },
+        "seeded": {
+          "reference_id": "booking-bs-sem-124-clean-details-historical-v2",
+          "approval_id": "booking-bs-sem-124-clean-details-historical-v2-maintainer-approval-v1",
+          "approval_sha256": "c855dba89c6755c4ae4aa548def3f6a2e22f116d6def6761bd83e5c3f81ef39d",
+          "run_id": "booking-bs-sem-124-clean-details-historical-v2",
+          "graph_sha256": "007fca84bf4bcd6ebe6800e8160587ff9cad24727c484eaaa49c633d05ff559d",
+          "destination": {
+            "state_id": "state_0001",
+            "route": "/details",
+            "canonical_state": "BS-S003",
+            "dom_main_headings": [
+              "Booking details"
+            ],
+            "ax_main_headings": [
+              "- heading \"Booking details\" [level=1]"
+            ]
+          },
+          "independent_acquisition_action": "edit-details"
+        }
+      }
+    }
+  ],
+  "focused_evidence_delta": {
+    "baseline_proposed_tree": "2e1ed2f07f4096bd46c50f13f1938b8d816f2b56",
+    "rerendered_case_ids": [
+      "bs-sem-130",
+      "bs-sem-119",
+      "bs-sem-138",
+      "bs-sem-140"
+    ],
+    "byte_identical_request_count": 10,
+    "raw_evidence_bindings_unchanged": true,
+    "production_code_and_run_configuration_unchanged": true,
+    "protocol": "paired, non-blind controlled-case confirmation",
+    "prior_evidence_manifest_status": "The original manifest identifies the pre-correction render and includes its prompt and body hashes."
+  }
+}
