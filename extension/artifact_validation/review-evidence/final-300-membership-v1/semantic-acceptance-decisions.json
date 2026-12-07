@@ -1,0 +1,55 @@
+{
+  "schema_version": "booking-semantic-acceptance-batch-v1",
+  "status": "SEMANTIC_ACCEPTANCE_RECORDED",
+  "decision_count": 1,
+  "case_ids": [
+    "bs-sem-160"
+  ],
+  "semantic_review_checkpoint": {
+    "path": "extension/artifact_validation/review-evidence/booking-finance-replacement-finalization-v1/checkpoint-index.json",
+    "sha256": "bc349a1f7df2fe4a086591a51532a055ce08e5a681c99a64ec735f633a5eb3d6"
+  },
+  "maintainer": {
+    "identity": "Andre Khoi Nguyen Do",
+    "role": "AccessGraph dataset maintainer",
+    "authority_basis": "Current request explicitly accepts bs-sem-160 and approves its exact validated contract and the named intended membership changes. Organizational attribution, not an authenticated signature."
+  },
+  "recorded_at_utc": "2026-12-07T16:32:30.207Z",
+  "authorized_at_utc": null,
+  "decisions": [
+    {
+      "decision_id": "booking-final-semantic-acceptance-v1:bs-sem-160",
+      "case_id": "bs-sem-160",
+      "application": "booking-scheduler",
+      "taxonomy": "lang-mismatch",
+      "outcome": "ACCEPT",
+      "contract": {
+        "path": "extension/artifact_validation/review-evidence/booking-finance-replacement-finalization-v1/contracts/bs-sem-160.json",
+        "sha256": "8ae0d273c3728b9e7253a0445aa33e1012bf109275eda67fdcd9d39428b94e43"
+      },
+      "rationale": "The confirmed-booking receipt and reference are in English on /confirmation, while the seeded document root declares Spanish. The sole DOM change is en to es and the visible and AX text stay English.",
+      "limitations": [
+        "One retained terminal receipt state; not a claim about all languages, earlier workflow screens, or measured AT behavior.",
+        "Non-blind review of captures; formal semantic and contract decisions remain pending.",
+        "The English confirmation receipt provides a distinct evaluation context from Help, Details and unconfirmed Review, but uses the same root-language mismatch mechanism."
+      ],
+      "candidate_id": "cand_b8c79c76f420",
+      "proposal": {
+        "path": "extension/artifact_validation/review-evidence/booking-finance-replacement-finalization-v1/bs-sem-160-pending-proposals.json",
+        "sha256": "be943ac2715ab732c84b2f8147275fecd509b36f21cb7c903a04137307d7fea9"
+      },
+      "production_validation": {
+        "path": "extension/artifact_validation/review-evidence/booking-finance-replacement-finalization-v1/bs-sem-160-validation-result.json",
+        "sha256": "1463f2ccdaea3bee23b8245c65598bca35363969d65a988f546754b6bbfa106e"
+      },
+      "source_version": {
+        "path": "extension/artifact_validation/review-evidence/booking-finance-replacement-finalization-v1/bs-sem-160-source-provenance.json",
+        "sha256": "71bff668720b293d00fc48d577b4af248ad852ac1a3220d1e849f0c5bfcff932"
+      },
+      "recorded_at_utc": "2026-12-07T16:32:30.207Z",
+      "authorized_at_utc": null
+    }
+  ],
+  "active_policy_selection_created": false,
+  "researcher_release_acceptance_created": false
+}

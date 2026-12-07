@@ -1,0 +1,33 @@
+{
+  "schema_version": "final-300-membership-checkpoint-v1",
+  "verdict": "READY_FOR_FULL_EVALUATION",
+  "case_count": 300,
+  "files": [
+    {
+      "path": "extension/artifact_validation/booking-bs-sem-160-review.json",
+      "sha256": "d56a124168b391989ab5001999da01aed8502746f1ae431e4409d1f173ac3c67"
+    },
+    {
+      "path": "extension/artifact_validation/review-evidence/final-300-membership-v1/intended-release-membership.json",
+      "sha256": "8fd88cf4972ed2390d6e2cb59e72519ed3e04bc436e4f1e9ee0b1648d00bc39f"
+    },
+    {
+      "path": "extension/artifact_validation/review-evidence/final-300-membership-v1/README.md",
+      "sha256": "54914e0bc08620c7efbf1c8a65047d131e1a3f6d09204df689d47491abddbd85"
+    },
+    {
+      "path": "extension/artifact_validation/review-evidence/final-300-membership-v1/semantic-acceptance-decisions.json",
+      "sha256": "648a1011b84649cc6d2ac5a028e9678d1f92a1b77beaedc497daa2d206371711"
+    }
+  ],
+  "intended_membership_sha256": "8fd88cf4972ed2390d6e2cb59e72519ed3e04bc436e4f1e9ee0b1648d00bc39f",
+  "durable_preflight": {
+    "external_root": "D:/Thesis/checkpoint-reviews/ag300-final-v1",
+    "checkpoint_sha256": "0b30e6af83d197e754e2bc1c21b2eaba101053e13bd89071bc2857cc0ae42772",
+    "complete_evaluation_run": false,
+    "cases_evaluated": 0
+  },
+  "booking_prospective_tree": "6fed7bc7e4d4574165df94d5ae728bf467e70294",
+  "live_policy_changed": false,
+  "accepted_dataset_manifest_changed": false
+}
