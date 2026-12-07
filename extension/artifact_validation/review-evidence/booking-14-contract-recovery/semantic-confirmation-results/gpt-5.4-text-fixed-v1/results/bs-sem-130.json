@@ -1,0 +1,84 @@
+{
+  "run_id": "booking-14-semantic-confirmation-gpt-5.4-text-fixed-v1",
+  "case_id": "bs-sem-130",
+  "request_attempt": 3,
+  "requested_model": "gpt-5.4",
+  "provider": "openai",
+  "taxonomy": "form-label-mismatch",
+  "candidate_id": "cand_ce0dbcb1b3a9",
+  "runs": {
+    "clean": {
+      "run_id": "clean",
+      "path": "D:/Thesis/checkpoint-reviews/accessgraph-booking-50-preparation-ce5a0a10-v1/work/test_bs_sem_130_accessibility_0/clean",
+      "state_id": "state_0000",
+      "route": "/details",
+      "canonical_state": "BS-S003",
+      "score_run_id": "bs-sem-130-clean",
+      "score_summary_sha256": "9e240c19464269b77b1b63911151302c9825eb982ebf413e952d525e5b3b5d18"
+    },
+    "seeded": {
+      "run_id": "seeded",
+      "path": "D:/Thesis/checkpoint-reviews/accessgraph-booking-50-preparation-ce5a0a10-v1/work/test_bs_sem_130_accessibility_0/seeded",
+      "state_id": "state_0000",
+      "route": "/details",
+      "canonical_state": "BS-S003",
+      "score_run_id": "bs-sem-130-seeded",
+      "score_summary_sha256": "f6ddd287780b26c5be5536bba789f35b0443d25ec0ce346a75c451f9a25dca8c"
+    }
+  },
+  "selected_context": "isolated_state",
+  "request_body_sha256": "959418812352049d4ac3a7c01ff7fb2d0850fcae61e7d34b5cde9387714978fd",
+  "prompt_sha256": "f4bce721b20cb75cc3aa3806dd3872b4ff6c35af4902358b82f9d2c1cb3d1efc",
+  "attempt_recorded_at_utc": "2026-12-07T10:33:04.086Z",
+  "provider_status": "http_response_received",
+  "parse_status": "parsed",
+  "decision": "violation",
+  "confidence": 0.98,
+  "parsed_result": {
+    "candidate_id": "cand_ce0dbcb1b3a9",
+    "candidate_type": "form-label-mismatch",
+    "state_id": "state_0000",
+    "decision": "violation",
+    "confidence": 0.98,
+    "reason": "The textarea's saved label and accessible name in the reviewed state are \"PhoneOptional\"/\"Phone Optional\", but the control's own attributes and described hint identify its purpose as accessibility needs. This is a direct mismatch between the field label/name and the field purpose.",
+    "supporting_evidence": [
+      "Primary evidence shows textarea id/name \"details-accessibilityNeeds\" / \"accessibilityNeeds\" with associated label text \"PhoneOptional\".",
+      "Seeded accessibility context gives the textarea accessible name as \"PhoneOptional\".",
+      "The linked hint text says: \"Share accessibility needs, preparation notes, or special requests for this appointment.\"",
+      "Paired clean-state evidence for the same control shows label/accessibile name \"Accessibility needsOptional\", confirming the field purpose is accessibility needs rather than phone."
+    ],
+    "parse_status": "parsed",
+    "error": null
+  },
+  "actual_model": "gpt-5.4-2026-03-05",
+  "response_id": "resp_0b3b70f8f13d9976016b168b601ad887d2a33d21bd3cfb81e6",
+  "raw_response": {
+    "path": "raw/bs-sem-130.json",
+    "sha256": "e764c29e04ebfaaec61b5752d6ca35461ae42feafbe50fa6b1ff2dd30030a5b8"
+  },
+  "token_usage": {
+    "prompt_tokens": 4163,
+    "completion_tokens": 207,
+    "total_tokens": 4370,
+    "input_tokens": 4163,
+    "output_tokens": 207,
+    "openai": {
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    }
+  },
+  "provider_response_status": "completed",
+  "model_output_text": "{\"candidate_id\":\"cand_ce0dbcb1b3a9\",\"candidate_type\":\"form-label-mismatch\",\"state_id\":\"state_0000\",\"decision\":\"violation\",\"confidence\":0.98,\"reason\":\"The textarea's saved label and accessible name in the reviewed state are \\\"PhoneOptional\\\"/\\\"Phone Optional\\\", but the control's own attributes and described hint identify its purpose as accessibility needs. This is a direct mismatch between the field label/name and the field purpose.\",\"supporting_evidence\":[\"Primary evidence shows textarea id/name \\\"details-accessibilityNeeds\\\" / \\\"accessibilityNeeds\\\" with associated label text \\\"PhoneOptional\\\".\",\"Seeded accessibility context gives the textarea accessible name as \\\"PhoneOptional\\\".\",\"The linked hint text says: \\\"Share accessibility needs, preparation notes, or special requests for this appointment.\\\"\",\"Paired clean-state evidence for the same control shows label/accessibile name \\\"Accessibility needsOptional\\\", confirming the field purpose is accessibility needs rather than phone.\"]}",
+  "execution_status": "parsed",
+  "finished_at_utc": "2026-12-07T10:33:07.558Z",
+  "runtime_ms": 3471
+}

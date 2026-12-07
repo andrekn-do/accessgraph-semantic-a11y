@@ -1,0 +1,79 @@
+{
+  "schema_version": "booking-frozen-confirmation-experiment-v1",
+  "run_id": "booking-14-semantic-confirmation-gpt-5.4-text-fixed-v1",
+  "started_at_utc": "2026-12-07T10:32:54.574Z",
+  "input_commit": "3192922043e5359d533d8119ae7bbd0ac9393cf0",
+  "input_tree": "0fc842b754af38a56412858a64a8f1708264bb53",
+  "input_checkpoint_path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-assessment-preparation",
+  "input_metadata_sha256": {
+    "checkpoint-index.json": "0b063ada5f88c8e94e5404818383435073245de19c40aa91fe7a40ac3e175f0d",
+    "case-manifest.json": "83a176d68d4fa6f3249a5ed0bd6400d11c9bc08c48c05adbdc40de010191750b",
+    "context-verification.json": "ef175172f7cafd66acceb6f85faa196e931d1810afb2516a4a3c0e66d6933953",
+    "run-config.json": "2e0cc39cccd9c8b14d8340a317e61de1c87f112225627ad22341fef08145e9bd"
+  },
+  "configuration": {
+    "schema_version": "booking-recovery-confirmation-preparation-config-v1",
+    "run_id": "booking-14-recovery-text-confirmation-preparation-v1",
+    "status": "offline-preparation-only",
+    "provider": "openai",
+    "model": "gpt-5.4",
+    "template": "confirm_v4_1_text",
+    "template_sha256": "7da6f297f134c170b3f69f9505b2322de77212b189c341ea2684ea3a794ea83b",
+    "taxonomy_guidance_sha256": "e6b39bf14c4a4cddce27ba4cbbb963117fce572e1fcdbb0c7e7dc5fbf3d8c7d0",
+    "response_schema_sha256": "c6538e2bd7c609a89dac11fdbb053cefdbedcba83fc6e0311a3ba1df1c815c1a",
+    "parser_sha256": "4ff8ee5525de8ed6287c1649650e503759de750b08c922ed9cd08e36b6c6da99",
+    "taxonomy_guidance_path": "src/analysis/confirmation/prompts/confirm_v4_1_text/type_guidance.json",
+    "parser_path": "src/analysis/confirmation/parser.py",
+    "response_schema_version": "1",
+    "response_format": "json_schema",
+    "strict_output_schema": true,
+    "temperature": 0.0,
+    "timeout_seconds": 120.0,
+    "store": false,
+    "context_modes": {
+      "A": "isolated_state",
+      "B": "isolated_state",
+      "C": "graph_context"
+    },
+    "escalation_policy": "none",
+    "adaptive_retry": false,
+    "strict_parse": true,
+    "semantic_verdict_requires_parse_status": "parsed",
+    "network_requests": 0,
+    "model_requests": 0,
+    "body_serialization": "json.dumps(request_body, ensure_ascii=False).encode(\"utf-8\"); no trailing newline",
+    "environment": {
+      "system": "win32",
+      "machine": "AMD64",
+      "python": "3.11.7"
+    },
+    "repository": {
+      "branch": "feature/booking-14-contract-recovery",
+      "head": "0b4be844a3649c573cf049bdcebf475da0104ac8",
+      "tree": "2ed89e7db46f555ad2bfe7c04f1232ace5dd189b"
+    }
+  },
+  "endpoint": "https://api.openai.com/v1/responses",
+  "submission": "src.analysis.confirmation.providers.openai.post_openai_json; frozen body unchanged",
+  "request_body_serialization": "json.dumps(payload, ensure_ascii=False).encode(\"utf-8\")",
+  "redirects_allowed": false,
+  "automatic_retries": 0,
+  "maximum_attempts": 14,
+  "order": [
+    "bs-sem-128",
+    "bs-sem-129",
+    "bs-sem-130",
+    "bs-sem-119",
+    "bs-sem-138",
+    "bs-sem-140",
+    "bs-sem-118",
+    "bs-sem-133",
+    "bs-sem-134",
+    "bs-sem-159",
+    "bs-sem-161",
+    "bs-sem-162",
+    "bs-sem-115",
+    "bs-sem-124"
+  ],
+  "methodology": "Paired, non-blind controlled-case model confirmation, not independent human assessment."
+}

@@ -1,0 +1,85 @@
+{
+  "run_id": "booking-14-semantic-confirmation-gpt-5.4-text-fixed-v1",
+  "case_id": "bs-sem-115",
+  "request_attempt": 13,
+  "requested_model": "gpt-5.4",
+  "provider": "openai",
+  "taxonomy": "link-text-mismatch",
+  "candidate_id": "cand_45c7c1baf58a",
+  "runs": {
+    "clean": {
+      "run_id": "clean",
+      "path": "D:/Thesis/checkpoint-reviews/accessgraph-booking-50-preparation-ce5a0a10-v1/work/test_bs_sem_115_review_link_re0/clean",
+      "state_id": "state_0000",
+      "route": "/review",
+      "canonical_state": "BS-S004",
+      "score_run_id": "bs-sem-115-clean",
+      "score_summary_sha256": "ea340ad2cf72c09f621bc5bf524f768f5c05bb10c8987a272872d7da8724c7ec"
+    },
+    "seeded": {
+      "run_id": "seeded",
+      "path": "D:/Thesis/checkpoint-reviews/accessgraph-booking-50-preparation-ce5a0a10-v1/work/test_bs_sem_115_review_link_re0/seeded",
+      "state_id": "state_0000",
+      "route": "/review",
+      "canonical_state": "BS-S004",
+      "score_run_id": "bs-sem-115-seeded",
+      "score_summary_sha256": "e926fc4c2482c4b2c497d3fc24f5de9307b45f197d8a092d0ce34ea7355fa91a"
+    }
+  },
+  "selected_context": "graph_context",
+  "request_body_sha256": "4b6ea5b20b87da2b8da054dfe6120e2eaefa5cbcca642df899eaa5489524eaed",
+  "prompt_sha256": "091ecbf1c0c5b7d3f779538c67e550ea6cc721f0d5b9424db96bd2bf0aad8ad0",
+  "attempt_recorded_at_utc": "2026-12-07T10:33:43.802Z",
+  "provider_status": "http_response_received",
+  "parse_status": "parsed",
+  "decision": "violation",
+  "confidence": 0.95,
+  "parsed_result": {
+    "candidate_id": "cand_45c7c1baf58a",
+    "candidate_type": "link-text-mismatch",
+    "state_id": "state_0000",
+    "decision": "violation",
+    "confidence": 0.95,
+    "reason": "The exposed link's text and accessible name are \"Change appointment\", but the saved transition evidence for this state shows activating that link goes to /services with destination heading \"Select service\" rather than an appointment-scheduling page. That is a direct mismatch between the link label and the destination purpose in the seeded state evidence.",
+    "supporting_evidence": [
+      "Primary element is an <a> with text \"Change appointment\", accessible_name \"Change appointment\", and href \"/schedule\".",
+      "Current state is route \"/review\" with title \"Review appointment | Booking Scheduler Benchmark\".",
+      "Graph transition for trigger data-testid \"change-appointment\" from state_0000 leads to destination route \"/services\" in seeded evidence.",
+      "Seeded destination main heading is \"Select service\", which indicates changing service rather than changing appointment.",
+      "The clean benchmark transition for the same link goes to \"/schedule\" with heading \"Schedule appointment\", highlighting that the seeded state's destination no longer matches the link text."
+    ],
+    "parse_status": "parsed",
+    "error": null
+  },
+  "actual_model": "gpt-5.4-2026-03-05",
+  "response_id": "resp_05c60dcfa1acb14e016b168b87d33087d2a2059740179e41bb",
+  "raw_response": {
+    "path": "raw/bs-sem-115.json",
+    "sha256": "6f1ddceed9461c11230dcd071e53e0fcff71f6369d3f1f86c0daffebf07e988e"
+  },
+  "token_usage": {
+    "prompt_tokens": 4861,
+    "completion_tokens": 249,
+    "total_tokens": 5110,
+    "input_tokens": 4861,
+    "output_tokens": 249,
+    "openai": {
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    }
+  },
+  "provider_response_status": "completed",
+  "model_output_text": "{\"candidate_id\":\"cand_45c7c1baf58a\",\"candidate_type\":\"link-text-mismatch\",\"state_id\":\"state_0000\",\"decision\":\"violation\",\"confidence\":0.95,\"reason\":\"The exposed link's text and accessible name are \\\"Change appointment\\\", but the saved transition evidence for this state shows activating that link goes to /services with destination heading \\\"Select service\\\" rather than an appointment-scheduling page. That is a direct mismatch between the link label and the destination purpose in the seeded state evidence.\",\"supporting_evidence\":[\"Primary element is an <a> with text \\\"Change appointment\\\", accessible_name \\\"Change appointment\\\", and href \\\"/schedule\\\".\",\"Current state is route \\\"/review\\\" with title \\\"Review appointment | Booking Scheduler Benchmark\\\".\",\"Graph transition for trigger data-testid \\\"change-appointment\\\" from state_0000 leads to destination route \\\"/services\\\" in seeded evidence.\",\"Seeded destination main heading is \\\"Select service\\\", which indicates changing service rather than changing appointment.\",\"The clean benchmark transition for the same link goes to \\\"/schedule\\\" with heading \\\"Schedule appointment\\\", highlighting that the seeded state's destination no longer matches the link text.\"]}",
+  "execution_status": "parsed",
+  "finished_at_utc": "2026-12-07T10:33:47.775Z",
+  "runtime_ms": 3971
+}

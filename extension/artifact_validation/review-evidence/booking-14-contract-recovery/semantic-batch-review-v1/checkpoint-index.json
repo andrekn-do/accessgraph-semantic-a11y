@@ -1,0 +1,34 @@
+{
+  "schema_version": "booking-semantic-batch-review-checkpoint-v1",
+  "status": "READY_FOR_MAINTAINER_DECISION",
+  "reviewed_at_utc": "2026-12-07T14:16:04.734Z",
+  "head": "3192922043e5359d533d8119ae7bbd0ac9393cf0",
+  "case_ids": [
+    "bs-sem-128",
+    "bs-sem-129",
+    "bs-sem-130",
+    "bs-sem-119",
+    "bs-sem-138",
+    "bs-sem-140",
+    "bs-sem-118",
+    "bs-sem-133",
+    "bs-sem-134",
+    "bs-sem-159",
+    "bs-sem-161",
+    "bs-sem-162",
+    "bs-sem-115",
+    "bs-sem-124"
+  ],
+  "files": [
+    {
+      "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-batch-review-v1/README.md",
+      "sha256": "756b5c5d76b5ff272c08b4d00a6325e766d51bcdf2625a7b8ede6167eae26831",
+      "bytes": 1550
+    },
+    {
+      "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-batch-review-v1/semantic-review-matrix.json",
+      "sha256": "d998dbd986b7129bee45fc6b2fadb262dac7bb26816f427f0b2c919991531090",
+      "bytes": 181319
+    }
+  ]
+}

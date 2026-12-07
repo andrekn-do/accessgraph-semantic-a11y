@@ -1,0 +1,33 @@
+{
+  "run_id": "booking-14-semantic-confirmation-gpt-5.4-text-fixed-v1",
+  "case_id": "bs-sem-118",
+  "request_attempt": 7,
+  "requested_model": "gpt-5.4",
+  "provider": "openai",
+  "taxonomy": "heading-not-descriptive",
+  "candidate_id": "cand_206937b28eb9",
+  "runs": {
+    "clean": {
+      "run_id": "clean",
+      "path": "D:/Thesis/checkpoint-reviews/accessgraph-booking-50-preparation-ce5a0a10-v1/work/test_bs_sem_118_review_service0/clean",
+      "state_id": "state_0000",
+      "route": "/review",
+      "canonical_state": "BS-S004",
+      "score_run_id": "bs-sem-118-clean",
+      "score_summary_sha256": "31354db3117c9c772880644c99f9f40816bf7d9b3bbfaeb4f927943e9a207a96"
+    },
+    "seeded": {
+      "run_id": "seeded",
+      "path": "D:/Thesis/checkpoint-reviews/accessgraph-booking-50-preparation-ce5a0a10-v1/work/test_bs_sem_118_review_service0/seeded",
+      "state_id": "state_0000",
+      "route": "/review",
+      "canonical_state": "BS-S004",
+      "score_run_id": "bs-sem-118-seeded",
+      "score_summary_sha256": "6d51b79eae5cd13530f7af3cee57a6a030e8a84f146833f21ef24f2791388929"
+    }
+  },
+  "selected_context": "isolated_state",
+  "request_body_sha256": "d746f433f6e926a2a68ff3aa8630e1246da9f937a9a107843e93c67d28111fcb",
+  "prompt_sha256": "1676404a84790e25964893d8914277688ed7524112e1c1427ec9abb4c63a98f5",
+  "attempt_recorded_at_utc": "2026-12-07T10:33:20.298Z"
+}

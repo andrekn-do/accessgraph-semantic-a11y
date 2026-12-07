@@ -1,0 +1,85 @@
+{
+  "run_id": "booking-14-semantic-confirmation-gpt-5.4-text-fixed-v1",
+  "case_id": "bs-sem-124",
+  "request_attempt": 14,
+  "requested_model": "gpt-5.4",
+  "provider": "openai",
+  "taxonomy": "button-label-mismatch",
+  "candidate_id": "cand_d09e1c6c32d1",
+  "runs": {
+    "clean": {
+      "run_id": "clean",
+      "path": "D:/Thesis/checkpoint-reviews/accessgraph-booking-50-preparation-ce5a0a10-v1/work/test_bs_sem_124_confirm_button0/clean",
+      "state_id": "state_0000",
+      "route": "/review",
+      "canonical_state": "BS-S004",
+      "score_run_id": "bs-sem-124-clean",
+      "score_summary_sha256": "8fb702d1a1c414210f1b317e5010c666fae2cfc789d7f02f6c0e5a9b23c6d5d4"
+    },
+    "seeded": {
+      "run_id": "seeded",
+      "path": "D:/Thesis/checkpoint-reviews/accessgraph-booking-50-preparation-ce5a0a10-v1/work/test_bs_sem_124_confirm_button0/seeded",
+      "state_id": "state_0000",
+      "route": "/review",
+      "canonical_state": "BS-S004",
+      "score_run_id": "bs-sem-124-seeded",
+      "score_summary_sha256": "b5c6c925c1c45b491ed8df61005d0a654c55526172148226ee47d08071dd5446"
+    }
+  },
+  "selected_context": "graph_context",
+  "request_body_sha256": "8e3cb5923e013270c89d9c37cfc2463a9db9e5f18bcee28ecc327b3e548bce9f",
+  "prompt_sha256": "c005bed87fe13226ff6e4792c3d9b61736d6886c79029a96488a7f850451dd6f",
+  "attempt_recorded_at_utc": "2026-12-07T10:33:47.777Z",
+  "provider_status": "http_response_received",
+  "parse_status": "parsed",
+  "decision": "violation",
+  "confidence": 0.95,
+  "parsed_result": {
+    "candidate_id": "cand_d09e1c6c32d1",
+    "candidate_type": "button-label-mismatch",
+    "state_id": "state_0000",
+    "decision": "violation",
+    "confidence": 0.95,
+    "reason": "The button is exposed with visible text and accessible name \"Confirm booking,\" but saved transition evidence for this state shows activating that same button leads to a destination headed \"Booking details\" on route \"/details\" rather than a confirmation state. That directly conflicts with the button label's stated action.",
+    "supporting_evidence": [
+      "Primary element is a visible <button type=\"button\"> with text \"Confirm booking\".",
+      "Target accessibility context gives accessible_name: \"Confirm booking\" for element e_c41e419f.",
+      "Current state context is route \"/review\" with title \"Review appointment | Booking Scheduler Benchmark\".",
+      "Graph transition_path shows trigger text/accessibile_name \"Confirm booking\" from state_0000 goes to destination route \"/details\" with main heading \"Booking details\".",
+      "Benchmark transitions show clean behavior for the same trigger goes to \"/confirmation\" with heading \"Booking confirmed\", highlighting the seeded state's conflicting result."
+    ],
+    "parse_status": "parsed",
+    "error": null
+  },
+  "actual_model": "gpt-5.4-2026-03-05",
+  "response_id": "resp_03ce24603dd609ae016b168b8bcfa087d2b59861a0e754fa4e",
+  "raw_response": {
+    "path": "raw/bs-sem-124.json",
+    "sha256": "91156ee7fa1aa4d642b5540d0b03c47a69fd2f2e2ad154f597ea5da1fb904db2"
+  },
+  "token_usage": {
+    "prompt_tokens": 4835,
+    "completion_tokens": 239,
+    "total_tokens": 5074,
+    "input_tokens": 4835,
+    "output_tokens": 239,
+    "openai": {
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    }
+  },
+  "provider_response_status": "completed",
+  "model_output_text": "{\"candidate_id\":\"cand_d09e1c6c32d1\",\"candidate_type\":\"button-label-mismatch\",\"state_id\":\"state_0000\",\"decision\":\"violation\",\"confidence\":0.95,\"reason\":\"The button is exposed with visible text and accessible name \\\"Confirm booking,\\\" but saved transition evidence for this state shows activating that same button leads to a destination headed \\\"Booking details\\\" on route \\\"/details\\\" rather than a confirmation state. That directly conflicts with the button label's stated action.\",\"supporting_evidence\":[\"Primary element is a visible <button type=\\\"button\\\"> with text \\\"Confirm booking\\\".\",\"Target accessibility context gives accessible_name: \\\"Confirm booking\\\" for element e_c41e419f.\",\"Current state context is route \\\"/review\\\" with title \\\"Review appointment | Booking Scheduler Benchmark\\\".\",\"Graph transition_path shows trigger text/accessibile_name \\\"Confirm booking\\\" from state_0000 goes to destination route \\\"/details\\\" with main heading \\\"Booking details\\\".\",\"Benchmark transitions show clean behavior for the same trigger goes to \\\"/confirmation\\\" with heading \\\"Booking confirmed\\\", highlighting the seeded state's conflicting result.\"]}",
+  "execution_status": "parsed",
+  "finished_at_utc": "2026-12-07T10:33:51.415Z",
+  "runtime_ms": 3637
+}

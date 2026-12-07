@@ -1,0 +1,16 @@
+{
+  "schema_version": "artifact-isolation-manifest-v1",
+  "description": "Inactive Booking bs-sem-115 change-service-schedule-v1 prospective validation only.",
+  "cases": [
+    {
+      "case_id": "bs-sem-115",
+      "contract": "bs-sem-115.json",
+      "clean_run": "runs/bs-sem-115-change-service-schedule-v1-clean",
+      "seeded_run": "runs/bs-sem-115-change-service-schedule-v1-seeded",
+      "destination_references": {
+        "clean": "booking-bs-sem-115-clean-services-change-service-v1",
+        "seeded": "booking-bs-sem-115-clean-schedule-change-service-v1"
+      }
+    }
+  ]
+}

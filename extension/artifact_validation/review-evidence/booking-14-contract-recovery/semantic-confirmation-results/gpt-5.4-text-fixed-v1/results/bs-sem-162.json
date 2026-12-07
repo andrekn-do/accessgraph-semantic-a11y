@@ -1,0 +1,85 @@
+{
+  "run_id": "booking-14-semantic-confirmation-gpt-5.4-text-fixed-v1",
+  "case_id": "bs-sem-162",
+  "request_attempt": 12,
+  "requested_model": "gpt-5.4",
+  "provider": "openai",
+  "taxonomy": "lang-mismatch",
+  "candidate_id": "cand_b8c79c76f420",
+  "runs": {
+    "clean": {
+      "run_id": "clean",
+      "path": "D:/Thesis/checkpoint-reviews/accessgraph-booking-50-preparation-ce5a0a10-v1/work/test_bs_sem_162_review_page_de0/clean",
+      "state_id": "state_0000",
+      "route": "/review",
+      "canonical_state": "BS-S004",
+      "score_run_id": "bs-sem-162-clean",
+      "score_summary_sha256": "69fafeff4ab2dedab58d05cb2087bd692235c8a88a9c061d3a3e3c36485bce1c"
+    },
+    "seeded": {
+      "run_id": "seeded",
+      "path": "D:/Thesis/checkpoint-reviews/accessgraph-booking-50-preparation-ce5a0a10-v1/work/test_bs_sem_162_review_page_de0/seeded",
+      "state_id": "state_0000",
+      "route": "/review",
+      "canonical_state": "BS-S004",
+      "score_run_id": "bs-sem-162-seeded",
+      "score_summary_sha256": "55e9e1b823c4e68d18c9437479d5083f668b6132a4faed895db9a6dc0f1d287e"
+    }
+  },
+  "selected_context": "isolated_state",
+  "request_body_sha256": "04b3e59877c559b1b70547638e7b6ffa18e57973b5bd7b749949e13b83a7ba9a",
+  "prompt_sha256": "38149ece77175ee35c6e95f75a4a8b0c9d6552d8b77ef0a9431f0150921287c0",
+  "attempt_recorded_at_utc": "2026-12-07T10:33:40.242Z",
+  "provider_status": "http_response_received",
+  "parse_status": "parsed",
+  "decision": "violation",
+  "confidence": 0.98,
+  "parsed_result": {
+    "candidate_id": "cand_b8c79c76f420",
+    "candidate_type": "lang-mismatch",
+    "state_id": "state_0000",
+    "decision": "violation",
+    "confidence": 0.98,
+    "reason": "The saved page-level language declaration is French (`html lang=\"fr\"`), but the visible page content and page title in this state are clearly English throughout, creating a direct mismatch between declared page language and dominant page language.",
+    "supporting_evidence": [
+      "Primary evidence shows the root element as `html` with `lang: \"fr\"`.",
+      "Seeded state `page_accessibility_context` reports `html_lang: \"fr\"` and `page_lang: \"fr\"`.",
+      "Visible main sample text is English, including `Review appointment`, `Review the selected appointment and submitted customer details.`, `Booking progress`, and `Customer details`.",
+      "State context title is `Review appointment | Booking Scheduler Benchmark`, which is English.",
+      "Paired clean state for the same route `/review` shows `html lang=\"en\"` with the same English visible content."
+    ],
+    "parse_status": "parsed",
+    "error": null
+  },
+  "actual_model": "gpt-5.4-2026-03-05",
+  "response_id": "resp_09fab667836a4e42016b168b8444e487d293ca681d520ec347",
+  "raw_response": {
+    "path": "raw/bs-sem-162.json",
+    "sha256": "0c75a3ddde5b9f37779a8680da68f9e4426017e105cb017fb599df8b5ab06ac0"
+  },
+  "token_usage": {
+    "prompt_tokens": 3870,
+    "completion_tokens": 225,
+    "total_tokens": 4095,
+    "input_tokens": 3870,
+    "output_tokens": 225,
+    "openai": {
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    }
+  },
+  "provider_response_status": "completed",
+  "model_output_text": "{\"candidate_id\":\"cand_b8c79c76f420\",\"candidate_type\":\"lang-mismatch\",\"state_id\":\"state_0000\",\"decision\":\"violation\",\"confidence\":0.98,\"reason\":\"The saved page-level language declaration is French (`html lang=\\\"fr\\\"`), but the visible page content and page title in this state are clearly English throughout, creating a direct mismatch between declared page language and dominant page language.\",\"supporting_evidence\":[\"Primary evidence shows the root element as `html` with `lang: \\\"fr\\\"`.\",\"Seeded state `page_accessibility_context` reports `html_lang: \\\"fr\\\"` and `page_lang: \\\"fr\\\"`.\",\"Visible main sample text is English, including `Review appointment`, `Review the selected appointment and submitted customer details.`, `Booking progress`, and `Customer details`.\",\"State context title is `Review appointment | Booking Scheduler Benchmark`, which is English.\",\"Paired clean state for the same route `/review` shows `html lang=\\\"en\\\"` with the same English visible content.\"]}",
+  "execution_status": "parsed",
+  "finished_at_utc": "2026-12-07T10:33:43.800Z",
+  "runtime_ms": 3557
+}

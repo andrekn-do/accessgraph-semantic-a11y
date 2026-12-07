@@ -1,0 +1,205 @@
+{
+  "schema_version": "booking-semantic-acceptance-proposal-v1",
+  "status": "DRAFT_PROPOSAL_NOT_AN_APPROVAL",
+  "case_id": "bs-sem-124",
+  "application": "booking-scheduler",
+  "taxonomy": "button-label-mismatch",
+  "technical_status": "PASS",
+  "proposed_disposition": "READY_FOR_MAINTAINER_REVIEW",
+  "source_checkpoint": {
+    "commit": "3192922043e5359d533d8119ae7bbd0ac9393cf0",
+    "tree": "0fc842b754af38a56412858a64a8f1708264bb53",
+    "results_summary": {
+      "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-confirmation-results/gpt-5.4-text-fixed-v1/summary.json",
+      "sha256": "9f39f897c50622221a60fbb8243fc60d89be6c29387ea39e3910f778969da716"
+    },
+    "results_checkpoint_index": {
+      "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-confirmation-results/gpt-5.4-text-fixed-v1/checkpoint-index.json",
+      "sha256": "2f9c88a0e5e279c06cc218a5a4305b2b33b199bb783646f99c1d5816410d4c1b"
+    }
+  },
+  "scenario": {
+    "state_id": "state_0000",
+    "route": "/review",
+    "canonical_state": "BS-S004"
+  },
+  "target": {
+    "candidate_id": "cand_d09e1c6c32d1",
+    "semantic_element_ids": [
+      "e_c41e419f"
+    ],
+    "seeded_element_refs": [
+      {
+        "bucket": "buttons",
+        "element_id": "e_c41e419f",
+        "selector": "button:nth-of-type(1)",
+        "xpath": "/html[1]/body[1]/div[1]/div[1]/main[1]/div[2]/section[1]/button[1]"
+      }
+    ],
+    "scope": "[data-testid=\"confirm-booking\"]",
+    "clean_matched_candidates": 0,
+    "seeded_matched_candidates": 1
+  },
+  "observations": {
+    "clean": "From /review (BS-S004), Confirm booking reaches /confirmation (canonical JSON null). The destination shows Booking confirmed and Confirmation is the current step.",
+    "seeded": "The same enabled button is named Confirm booking but reaches /details (BS-S003), where Booking details is shown and Confirmation remains unavailable."
+  },
+  "automated_evidence_review": {
+    "assessment": "SUPPORTED",
+    "basis": "Prior evidence-grounded automated semantic review of this frozen cohort; not a human decision.",
+    "taxonomy_criterion_applied": "Compare the exposed button label with the action it actually performs and its observed result.",
+    "semantic_rationale": "The recorded path entered valid details and reached Review. The return to Details has no invalid-field marker or error alert in the retained DOM/AX, and no completion state. The clean counterpart completes from the same source workflow; the narrowly authorized activation target overrides the confirmation action.",
+    "strongest_alternative_interpretation": "A correctly named confirmation button can return to Details if validation fails.",
+    "model_rationale_alignment": "SUPPORTED"
+  },
+  "saved_model_result": {
+    "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-confirmation-results/gpt-5.4-text-fixed-v1/results/bs-sem-124.json",
+    "sha256": "b6bbe075adb768d590b03a29b7dfb182b516fd04e669632174535b3f0f46bdaf",
+    "actual_model": "gpt-5.4-2026-03-05",
+    "run_id": "booking-14-semantic-confirmation-gpt-5.4-text-fixed-v1",
+    "parse_status": "parsed",
+    "verdict": "violation",
+    "confidence_model_reported_uninterpreted": 0.95
+  },
+  "evidence": {
+    "clean_run": {
+      "run_id": "clean",
+      "path": "D:/Thesis/checkpoint-reviews/accessgraph-booking-50-preparation-ce5a0a10-v1/work/test_bs_sem_124_confirm_button0/clean",
+      "state_id": "state_0000",
+      "route": "/review",
+      "canonical_state": "BS-S004",
+      "score_run_id": "bs-sem-124-clean",
+      "score_summary_sha256": "8fb702d1a1c414210f1b317e5010c666fae2cfc789d7f02f6c0e5a9b23c6d5d4",
+      "state_artifacts": {
+        "dom.html": {
+          "path": "D:/Thesis/checkpoint-reviews/accessgraph-booking-50-preparation-ce5a0a10-v1/work/test_bs_sem_124_confirm_button0/clean/states/state_0000/dom.html",
+          "sha256": "187714b4d87d45819c843f0e50404ff7434bf246032175b4e25a03262c3f05e8"
+        },
+        "aria_snapshot.json": {
+          "path": "D:/Thesis/checkpoint-reviews/accessgraph-booking-50-preparation-ce5a0a10-v1/work/test_bs_sem_124_confirm_button0/clean/states/state_0000/aria_snapshot.json",
+          "sha256": "75eea69fa1f5b97f9d97d8021bf2c9e192a02bed380cd5cfc5138a2fcce8359e"
+        },
+        "metadata.json": {
+          "path": "D:/Thesis/checkpoint-reviews/accessgraph-booking-50-preparation-ce5a0a10-v1/work/test_bs_sem_124_confirm_button0/clean/states/state_0000/metadata.json",
+          "sha256": "d1fb8df616ae1965f40ce4e36df65a0705152c8233f4811ce5be81699758e407"
+        },
+        "accessibility_context.json": {
+          "path": "D:/Thesis/checkpoint-reviews/accessgraph-booking-50-preparation-ce5a0a10-v1/work/test_bs_sem_124_confirm_button0/clean/states/state_0000/accessibility_context.json",
+          "sha256": "1693e38a5763c2c82edc5ecf83a92996f511c47fd8aa63c6782effabebba44f7"
+        },
+        "screenshot.png": {
+          "path": "D:/Thesis/checkpoint-reviews/accessgraph-booking-50-preparation-ce5a0a10-v1/work/test_bs_sem_124_confirm_button0/clean/states/state_0000/screenshot.png",
+          "sha256": "4e739bd343a636432e30c54bd126deaa1f0a47babf0c2cd0f87bdd6fef46b128"
+        }
+      },
+      "score_summary": {
+        "path": "D:/Thesis/checkpoint-reviews/accessgraph-booking-50-preparation-ce5a0a10-v1/work/test_bs_sem_124_confirm_button0/clean/evaluation/seeded_recovery/bs-sem-124-clean/seeded_recovery_summary.json",
+        "sha256": "8fb702d1a1c414210f1b317e5010c666fae2cfc789d7f02f6c0e5a9b23c6d5d4"
+      }
+    },
+    "seeded_run": {
+      "run_id": "seeded",
+      "path": "D:/Thesis/checkpoint-reviews/accessgraph-booking-50-preparation-ce5a0a10-v1/work/test_bs_sem_124_confirm_button0/seeded",
+      "state_id": "state_0000",
+      "route": "/review",
+      "canonical_state": "BS-S004",
+      "score_run_id": "bs-sem-124-seeded",
+      "score_summary_sha256": "b5c6c925c1c45b491ed8df61005d0a654c55526172148226ee47d08071dd5446",
+      "state_artifacts": {
+        "dom.html": {
+          "path": "D:/Thesis/checkpoint-reviews/accessgraph-booking-50-preparation-ce5a0a10-v1/work/test_bs_sem_124_confirm_button0/seeded/states/state_0000/dom.html",
+          "sha256": "187714b4d87d45819c843f0e50404ff7434bf246032175b4e25a03262c3f05e8"
+        },
+        "aria_snapshot.json": {
+          "path": "D:/Thesis/checkpoint-reviews/accessgraph-booking-50-preparation-ce5a0a10-v1/work/test_bs_sem_124_confirm_button0/seeded/states/state_0000/aria_snapshot.json",
+          "sha256": "75eea69fa1f5b97f9d97d8021bf2c9e192a02bed380cd5cfc5138a2fcce8359e"
+        },
+        "metadata.json": {
+          "path": "D:/Thesis/checkpoint-reviews/accessgraph-booking-50-preparation-ce5a0a10-v1/work/test_bs_sem_124_confirm_button0/seeded/states/state_0000/metadata.json",
+          "sha256": "79e9e53b2a5cc6432894b844b7da0f610073d80d0e2bc4955b2924431695481b"
+        },
+        "accessibility_context.json": {
+          "path": "D:/Thesis/checkpoint-reviews/accessgraph-booking-50-preparation-ce5a0a10-v1/work/test_bs_sem_124_confirm_button0/seeded/states/state_0000/accessibility_context.json",
+          "sha256": "1693e38a5763c2c82edc5ecf83a92996f511c47fd8aa63c6782effabebba44f7"
+        },
+        "screenshot.png": {
+          "path": "D:/Thesis/checkpoint-reviews/accessgraph-booking-50-preparation-ce5a0a10-v1/work/test_bs_sem_124_confirm_button0/seeded/states/state_0000/screenshot.png",
+          "sha256": "4e739bd343a636432e30c54bd126deaa1f0a47babf0c2cd0f87bdd6fef46b128"
+        }
+      },
+      "score_summary": {
+        "path": "D:/Thesis/checkpoint-reviews/accessgraph-booking-50-preparation-ce5a0a10-v1/work/test_bs_sem_124_confirm_button0/seeded/evaluation/seeded_recovery/bs-sem-124-seeded/seeded_recovery_summary.json",
+        "sha256": "b5c6c925c1c45b491ed8df61005d0a654c55526172148226ee47d08071dd5446"
+      }
+    },
+    "seeded_candidate": {
+      "line_number": 1,
+      "path": "D:/Thesis/checkpoint-reviews/accessgraph-booking-50-preparation-ce5a0a10-v1/work/test_bs_sem_124_confirm_button0/seeded/candidates/candidates.jsonl",
+      "sha256": "6130c334fb43872a3c6aea21d17738e166608339ef94ba30b8dc3e87d50eca40"
+    },
+    "frozen_request": {
+      "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-assessment-preparation/requests/bs-sem-124.json",
+      "sha256": "b7abe336794aea55bdbe4377a2ff57a849d8055f2ee28e4e12b9c2de33bcbbe9",
+      "prompt_sha256": "c005bed87fe13226ff6e4792c3d9b61736d6886c79029a96488a7f850451dd6f",
+      "request_body_sha256": "8e3cb5923e013270c89d9c37cfc2463a9db9e5f18bcee28ecc327b3e548bce9f"
+    },
+    "technical_contract": {
+      "path": "extension/artifact_validation/contracts/booking-batch-c-v2-review-pending/bs-sem-124.json",
+      "sha256": "a944174ec82d8229c438ab8621bc7b5bfdda730f2d8fde2350e1f6ef2f3a26e9"
+    },
+    "technical_checkpoint": {
+      "path": "extension/artifact_validation/contracts/booking-batch-c-v2-review-pending/checkpoint-index.json",
+      "sha256": "af85d5ab3cf6cb9432732813737f4edb830fd343a05e9fbfb28b63394a7ca830"
+    },
+    "taxonomy_guidance": {
+      "path": "src/analysis/confirmation/prompts/confirm_v4_1_text/type_guidance.json",
+      "sha256": "e6b39bf14c4a4cddce27ba4cbbb963117fce572e1fcdbb0c7e7dc5fbf3d8c7d0"
+    },
+    "graph": {
+      "technical_report": {
+        "path": "extension/artifact_validation/contracts/booking-batch-c-v2-review-pending/reports/bs-sem-124.json",
+        "sha256": "673119646b49ca7b92641d8da72c7dd3dc44ebd66eda0f1a28aad302dcd8cf47"
+      },
+      "reference_approval_checkpoint": {
+        "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-c/reference-context-reacquisition-v2/reference-authoritative-approval/checkpoint-index.json",
+        "sha256": "0c093127c58921767eca1c13062116e0c184b722e7c05fec6c505417699feb77"
+      },
+      "destination_references": {
+        "clean": {
+          "reference_id": "booking-bs-sem-124-clean-confirmation-historical-v2",
+          "approval_id": "booking-bs-sem-124-clean-confirmation-historical-v2-maintainer-approval-v1",
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-c/reference-context-reacquisition-v2/reference-authoritative-approval/booking-bs-sem-124-clean-confirmation-historical-v2-approval.json",
+          "sha256": "e7f983db912b1e99adcaed78e896f7f871080cbd6ccf2b995db9968c66cac1e8"
+        },
+        "seeded": {
+          "reference_id": "booking-bs-sem-124-clean-details-historical-v2",
+          "approval_id": "booking-bs-sem-124-clean-details-historical-v2-maintainer-approval-v1",
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-c/reference-context-reacquisition-v2/reference-authoritative-approval/booking-bs-sem-124-clean-details-historical-v2-approval.json",
+          "sha256": "c855dba89c6755c4ae4aa548def3f6a2e22f116d6def6761bd83e5c3f81ef39d"
+        }
+      },
+      "observed_transitions": {
+        "clean": {
+          "path": "D:/Thesis/checkpoint-reviews/accessgraph-booking-50-preparation-ce5a0a10-v1/work/test_bs_sem_124_confirm_button0/clean/transitions.json",
+          "sha256": "14a5627aefd6dad3a63fe8f600f3a724a825e85052330e114e44b8edce629eb0"
+        },
+        "seeded": {
+          "path": "D:/Thesis/checkpoint-reviews/accessgraph-booking-50-preparation-ce5a0a10-v1/work/test_bs_sem_124_confirm_button0/seeded/transitions.json",
+          "sha256": "14a5627aefd6dad3a63fe8f600f3a724a825e85052330e114e44b8edce629eb0"
+        }
+      }
+    }
+  },
+  "limitations": [
+    "Paired, non-blind confirmation of a controlled candidate with known seeded mutation; no blind or independent human assessment.",
+    "Only the retained workflow, state, and target are assessed. Clean denotes the local counterfactual, not global accessibility.",
+    "Technical recovery and model-reported confidence do not establish semantic validity or a maintainer decision.",
+    "The comparison establishes the visible controlled result, not a guarantee about unseen backend state or other confirmation paths."
+  ],
+  "lifecycle": {
+    "formal_semantic_approval_created": false,
+    "authoritative_contract_approval_created": false,
+    "reference_configured": false,
+    "active_policy_selected": false
+  }
+}

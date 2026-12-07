@@ -1,0 +1,338 @@
+{
+  "schema_version": "artifact-contract-review-v1",
+  "cohort": "booking-bs-sem-115-reviewed",
+  "case_id": "bs-sem-115",
+  "taxonomy": "link-text-mismatch",
+  "application": "booking-scheduler",
+  "verdict": "PASS",
+  "source_review_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+  "decision": {
+    "approval_id": "booking-14-contract-approval-v1:bs-sem-115",
+    "outcome": "APPROVED",
+    "scope": "EXACT_CONTRACT_VERSION_ONLY",
+    "maintainer": {
+      "identity": "Andre Khoi Nguyen Do",
+      "role": "AccessGraph dataset maintainer",
+      "authority_basis": "The current task explicitly authorizes approval of all 14 named proposals. Organizational attribution, not an authenticated signature."
+    },
+    "recorded_at_utc": "2026-12-07T14:47:52.240Z",
+    "authorized_at_utc": null,
+    "authorization_time_note": "The task records the explicit decision but does not establish a separate authorization timestamp.",
+    "rationale": "The same source label, AX name, href, and observed click open Schedule appointment. The old service is displayed in a summary, date and time controls are available, and no service selector appears. That route is real and limits severity, but it does not make Schedule a service editor. The first activation opens a different editing task, and the user has to take a second, separately named link to enter the promised service picker. Both benchmark triggers are change-service; the independent Schedule reference's change-appointment action only establishes the destination context.",
+    "accepted_limitations": [
+      "The evidence review was AI-assisted and non-blind; this is a maintainer decision accepting the supported case, not a human accessibility-expert replication.",
+      "The retained paired evidence supports the local case only. The clean capture is a counterfactual, not a claim of overall accessibility.",
+      "Neither technical isolation nor the original GPT-5.4 model confidence establishes benchmark-wide precision or acceptance of another case version.",
+      "Confined to the observed ordinary click and immediate landing state. The href still advertises /services; modified-click/new-tab behavior, future steps, and user impact were not tested. No frozen model result exists for this revision.",
+      "Only the immediate captured Change service click is accepted as a mismatch. Schedule offers date and time controls and read-only service context. Back to services remains available, so changing services is still possible after another navigation. Neither the old AMBIGUOUS outcome nor its model judgment applies.",
+      "Independent clean-reference approval applies to the destination and acquisition workflow only, not to the case contract or activation."
+    ]
+  },
+  "findings": [
+    "Explicit maintainer approval applies only to the exact digest-bound contract.",
+    "The consolidated technical review passed; the case remains outside active policy.",
+    "The evidence review was AI-assisted and non-blind; this is a maintainer decision accepting the supported case, not a human accessibility-expert replication.",
+    "The retained paired evidence supports the local case only. The clean capture is a counterfactual, not a claim of overall accessibility.",
+    "Neither technical isolation nor the original GPT-5.4 model confidence establishes benchmark-wide precision or acceptance of another case version.",
+    "Confined to the observed ordinary click and immediate landing state. The href still advertises /services; modified-click/new-tab behavior, future steps, and user impact were not tested. No frozen model result exists for this revision.",
+    "Only the immediate captured Change service click is accepted as a mismatch. Schedule offers date and time controls and read-only service context. Back to services remains available, so changing services is still possible after another navigation. Neither the old AMBIGUOUS outcome nor its model judgment applies.",
+    "Independent clean-reference approval applies to the destination and acquisition workflow only, not to the case contract or activation."
+  ],
+  "semantic_justification": "The same source label, AX name, href, and observed click open Schedule appointment. The old service is displayed in a summary, date and time controls are available, and no service selector appears. That route is real and limits severity, but it does not make Schedule a service editor. The first activation opens a different editing task, and the user has to take a second, separately named link to enter the promised service picker. Both benchmark triggers are change-service; the independent Schedule reference's change-appointment action only establishes the destination context.",
+  "contract_count": 1,
+  "contract_directory": "contracts/booking-batch-c-change-service-schedule-v1-review-pending",
+  "review_completed_on": "2026-12-07",
+  "reviewed_contracts": [
+    {
+      "case_id": "bs-sem-115",
+      "sha256": "f47f978f7d526c57e41be3dedb22856663f431c310a414910900b0e78e5b1db5"
+    }
+  ],
+  "validation_policy": "Exact contract, semantic acceptance, technical review, evidence, and applicable independent reference bindings; no validation rerun.",
+  "completion_marker": "ACCESSGRAPH_EXTENSION_BS_SEM_115_FORMAL_REVIEW_READY",
+  "revision": {
+    "version_label": "bs-sem-115-change-service-schedule-v1",
+    "approved_source_contract": {
+      "root": "repo",
+      "path": "extension/artifact_validation/contracts/booking-batch-c-change-service-schedule-v1-review-pending/bs-sem-115.json",
+      "sha256": "f47f978f7d526c57e41be3dedb22856663f431c310a414910900b0e78e5b1db5"
+    }
+  },
+  "source_binding": {
+    "preparation_checkpoint": {
+      "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-acceptance-contract-approval-preparation-v1/checkpoint-index.json",
+      "sha256": "e5e935408d47a9181923441ca8bcf959dee0eea91e21d5438d3735343e262e90"
+    },
+    "repository": {
+      "branch": "feature/booking-14-contract-recovery",
+      "head": "3192922043e5359d533d8119ae7bbd0ac9393cf0",
+      "tree": "0fc842b754af38a56412858a64a8f1708264bb53",
+      "local_main": "e28d8039fe0302024ce367198ff7bf9a94296273"
+    },
+    "candidate_id": "cand_fdacd2def8c5",
+    "candidate_identity_scope": "case-and-run-local",
+    "seeded_evidence_consulted": true,
+    "clean_first_claimed": false
+  },
+  "formal_assessment_provenance": {
+    "kind": "ai-assisted-independent-semantic-review",
+    "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-batch-review-v1/semantic-review-matrix.json",
+    "sha256": "d998dbd986b7129bee45fc6b2fadb262dac7bb26816f427f0b2c919991531090",
+    "json_pointer": "/cases/12",
+    "agent_label": "Codex",
+    "independent_human_confirmation": false,
+    "confidence": "moderate-high",
+    "frozen_model_result": {
+      "record": {
+        "root": "repo",
+        "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-confirmation-results/gpt-5.4-text-fixed-v1/results/bs-sem-115.json",
+        "sha256": "e8c078c34ab9326465cf14085d9094bd4dbeba6a05de76b291e3c67512d53394"
+      },
+      "raw_response": {
+        "root": "repo",
+        "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-confirmation-results/gpt-5.4-text-fixed-v1/raw/bs-sem-115.json",
+        "sha256": "6f1ddceed9461c11230dcd071e53e0fcff71f6369d3f1f86c0daffebf07e988e"
+      },
+      "request": {
+        "root": "repo",
+        "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-assessment-preparation/requests/bs-sem-115.json",
+        "sha256": "c7f40ccf187771e93157489eff1a34da950e7d726261a30142cb2dc0320603b8"
+      },
+      "model": "gpt-5.4-2026-03-05",
+      "candidate_id": "cand_45c7c1baf58a",
+      "judgment": "violation",
+      "model_reported_confidence": 0.95,
+      "applies_to_this_revision": false
+    }
+  },
+  "evidence_binding": {
+    "proposal": {
+      "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-acceptance-contract-approval-preparation-v1/contract-approval-proposals.json",
+      "sha256": "656de950fe830a5eccf0997f835ba525d4a1284ddfae42d3ff1cb126ea7877af",
+      "json_pointer": "/proposals/12",
+      "proposal_id": "booking-14-contract-review-proposal-v1:bs-sem-115"
+    },
+    "semantic_acceptance": {
+      "decision_id": "booking-14-semantic-acceptance-v1:bs-sem-115",
+      "json_pointer": "/decisions/12",
+      "record": {
+        "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-acceptance-contract-approval-preparation-v1/semantic-acceptance-decisions.json",
+        "sha256": "1a965a24961eb64b6cd13f9731a870c9f266760213f372dcd284f2d35b09c2db"
+      },
+      "outcome": "ACCEPT",
+      "recorded_at_utc": "2026-12-07T14:39:10.536Z",
+      "authorized_at_utc": null
+    },
+    "technical_validation": {
+      "blockers": [],
+      "contract": {
+        "root": "repo",
+        "path": "extension/artifact_validation/contracts/booking-batch-c-change-service-schedule-v1-review-pending/bs-sem-115.json",
+        "sha256": "f47f978f7d526c57e41be3dedb22856663f431c310a414910900b0e78e5b1db5"
+      },
+      "current_effects": [
+        {
+          "property": "activationTargetRoute",
+          "seed_id": "bs-sem-115",
+          "subject_id": "booking.review.changeService",
+          "value": "/schedule"
+        }
+      ],
+      "current_mutation_targets": [
+        "change-service"
+      ],
+      "capture_binding": {
+        "clean": {
+          "run_metadata": {
+            "root": "revised_benchmark",
+            "path": "runs/bs-sem-115-change-service-schedule-v1-clean/run_metadata.json",
+            "sha256": "296e626d110ce1c010d118450eb78278f53a0516cfd89c2f7e6279899e6ba86b"
+          },
+          "run_id": "bs-sem-115-change-service-schedule-v1-clean",
+          "state_id": "state_0000",
+          "route": "/review",
+          "canonical_state": "BS-S004",
+          "retained_run_tree_sha256": null
+        },
+        "seeded": {
+          "run_metadata": {
+            "root": "revised_benchmark",
+            "path": "runs/bs-sem-115-change-service-schedule-v1-seeded/run_metadata.json",
+            "sha256": "3380453c6887d2929fded1743a7636e1b02d8bbe41ade3bc5425676d670d354f"
+          },
+          "run_id": "bs-sem-115-change-service-schedule-v1-seeded",
+          "state_id": "state_0000",
+          "route": "/review",
+          "canonical_state": "BS-S004",
+          "retained_run_tree_sha256": null
+        }
+      },
+      "basis": "Reviewed the revised one-case production PASS and its exact paired capture and approved-reference identities.",
+      "technical_checkpoint": {
+        "path": "extension/artifact_validation/contracts/booking-batch-c-change-service-schedule-v1-review-pending/checkpoint-index.json",
+        "sha256": "422dfdd5a058a3868437a351a4c277fe909174385a063b36000b26d8b8646584"
+      },
+      "technical_validation_record": {
+        "path": "extension/artifact_validation/contracts/booking-batch-c-change-service-schedule-v1-review-pending/validation-results.json",
+        "sha256": "286c6e1305c786e1a178dc4c09fd9e4136ab80779830994eaadfc6e019fa17e2"
+      },
+      "production_report": {
+        "path": "extension/artifact_validation/contracts/booking-batch-c-change-service-schedule-v1-review-pending/reports/bs-sem-115.json",
+        "sha256": "9af4295189b19c645fa26f7d63fdb1889b8982e3788864a1eeb902783ec12a7c"
+      },
+      "graph": {
+        "clean": {
+          "benchmark_action": "change-service",
+          "source": {
+            "route": "/review",
+            "canonical_state": "BS-S004",
+            "state_id": "state_0000"
+          },
+          "destination": {
+            "route": "/services",
+            "canonical_state": "BS-S001",
+            "state_id": "state_0001"
+          },
+          "reference_id": "booking-bs-sem-115-clean-services-change-service-v1",
+          "acquisition_action": "change-service",
+          "approval": {
+            "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-c/change-service-schedule-v1/reference-authoritative-approval/booking-bs-sem-115-clean-services-change-service-v1-approval.json",
+            "sha256": "048a16cd22041677befb623431f0b36544f4287cf3d6251e9b7b2a012e1c5377"
+          },
+          "comparison": "PASS"
+        },
+        "seeded": {
+          "benchmark_action": "change-service",
+          "source": {
+            "route": "/review",
+            "canonical_state": "BS-S004",
+            "state_id": "state_0000"
+          },
+          "destination": {
+            "route": "/schedule",
+            "canonical_state": "BS-S002",
+            "state_id": "state_0001"
+          },
+          "reference_id": "booking-bs-sem-115-clean-schedule-change-service-v1",
+          "acquisition_action": "change-appointment",
+          "approval": {
+            "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-c/change-service-schedule-v1/reference-authoritative-approval/booking-bs-sem-115-clean-schedule-change-service-v1-approval.json",
+            "sha256": "b9519b7b0a088f9bc47fba13f64fb07ecc1c9e7a19b05ef3ce2fd57fc5692d61"
+          },
+          "comparison": "PASS"
+        }
+      },
+      "checks": {
+        "contract_parse": "PASS",
+        "current_mutation_provenance": "PASS",
+        "artifact_isolation": "PASS",
+        "dom": "PASS",
+        "ax": "PASS",
+        "transition": "PASS",
+        "destination_references": "PASS"
+      },
+      "technical_review": "PASS"
+    },
+    "taxonomy": "link-text-mismatch",
+    "capture_binding": {
+      "clean": {
+        "run_metadata": {
+          "root": "revised_benchmark",
+          "path": "runs/bs-sem-115-change-service-schedule-v1-clean/run_metadata.json",
+          "sha256": "296e626d110ce1c010d118450eb78278f53a0516cfd89c2f7e6279899e6ba86b"
+        },
+        "run_id": "bs-sem-115-change-service-schedule-v1-clean",
+        "state_id": "state_0000",
+        "route": "/review",
+        "canonical_state": "BS-S004",
+        "retained_run_tree_sha256": null
+      },
+      "seeded": {
+        "run_metadata": {
+          "root": "revised_benchmark",
+          "path": "runs/bs-sem-115-change-service-schedule-v1-seeded/run_metadata.json",
+          "sha256": "3380453c6887d2929fded1743a7636e1b02d8bbe41ade3bc5425676d670d354f"
+        },
+        "run_id": "bs-sem-115-change-service-schedule-v1-seeded",
+        "state_id": "state_0000",
+        "route": "/review",
+        "canonical_state": "BS-S004",
+        "retained_run_tree_sha256": null
+      }
+    },
+    "graph_binding": {
+      "required": true,
+      "status": "PASS",
+      "sides": {
+        "clean": {
+          "benchmark_action": "change-service",
+          "source": {
+            "route": "/review",
+            "canonical_state": "BS-S004",
+            "state_id": "state_0000"
+          },
+          "destination": {
+            "route": "/services",
+            "canonical_state": "BS-S001",
+            "state_id": "state_0001"
+          },
+          "reference_id": "booking-bs-sem-115-clean-services-change-service-v1",
+          "acquisition_action": "change-service",
+          "approval": {
+            "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-c/change-service-schedule-v1/reference-authoritative-approval/booking-bs-sem-115-clean-services-change-service-v1-approval.json",
+            "sha256": "048a16cd22041677befb623431f0b36544f4287cf3d6251e9b7b2a012e1c5377"
+          },
+          "comparison": "PASS"
+        },
+        "seeded": {
+          "benchmark_action": "change-service",
+          "source": {
+            "route": "/review",
+            "canonical_state": "BS-S004",
+            "state_id": "state_0000"
+          },
+          "destination": {
+            "route": "/schedule",
+            "canonical_state": "BS-S002",
+            "state_id": "state_0001"
+          },
+          "reference_id": "booking-bs-sem-115-clean-schedule-change-service-v1",
+          "acquisition_action": "change-appointment",
+          "approval": {
+            "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-c/change-service-schedule-v1/reference-authoritative-approval/booking-bs-sem-115-clean-schedule-change-service-v1-approval.json",
+            "sha256": "b9519b7b0a088f9bc47fba13f64fb07ecc1c9e7a19b05ef3ce2fd57fc5692d61"
+          },
+          "comparison": "PASS"
+        }
+      },
+      "reference_approval_validation": {
+        "status": "REUSED_DIGEST_BOUND_VALIDATION",
+        "records": [
+          {
+            "status": "VALID_AUTHORITATIVE_REFERENCE_APPROVAL",
+            "approval_id": "booking-bs-sem-115-clean-services-change-service-v1-maintainer-approval-v1",
+            "reference_id": "booking-bs-sem-115-clean-services-change-service-v1",
+            "case_id": "bs-sem-115",
+            "decision": "APPROVED"
+          },
+          {
+            "status": "VALID_AUTHORITATIVE_REFERENCE_APPROVAL",
+            "approval_id": "booking-bs-sem-115-clean-schedule-change-service-v1-maintainer-approval-v1",
+            "reference_id": "booking-bs-sem-115-clean-schedule-change-service-v1",
+            "case_id": "bs-sem-115",
+            "decision": "APPROVED"
+          }
+        ]
+      }
+    }
+  },
+  "approval_boundary": {
+    "active_policy_selected": false,
+    "activation_authorized": false,
+    "accepted_current_policy_membership": 286,
+    "accepted_dataset_membership_changed": false,
+    "dataset_release_authorized": false
+  },
+  "manifest": "contracts/booking-batch-c-change-service-schedule-v1-review-pending/bs-sem-115-manifest.json",
+  "expected_cohort": "contracts/booking-batch-c-change-service-schedule-v1-review-pending/bs-sem-115-cohort.json"
+}

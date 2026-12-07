@@ -1,0 +1,85 @@
+{
+  "run_id": "booking-14-semantic-confirmation-gpt-5.4-text-fixed-v1",
+  "case_id": "bs-sem-133",
+  "request_attempt": 8,
+  "requested_model": "gpt-5.4",
+  "provider": "openai",
+  "taxonomy": "heading-not-descriptive",
+  "candidate_id": "cand_60e2eea4cb41",
+  "runs": {
+    "clean": {
+      "run_id": "clean",
+      "path": "D:/Thesis/checkpoint-reviews/accessgraph-booking-50-preparation-ce5a0a10-v1/work/test_bs_sem_133_review_heading0/clean",
+      "state_id": "state_0000",
+      "route": "/review",
+      "canonical_state": "BS-S004",
+      "score_run_id": "bs-sem-133-clean",
+      "score_summary_sha256": "0c505d08ca14c8ef06527497d9a5c128e88d710b837100dc7df4e45d69e912a0"
+    },
+    "seeded": {
+      "run_id": "seeded",
+      "path": "D:/Thesis/checkpoint-reviews/accessgraph-booking-50-preparation-ce5a0a10-v1/work/test_bs_sem_133_review_heading0/seeded",
+      "state_id": "state_0000",
+      "route": "/review",
+      "canonical_state": "BS-S004",
+      "score_run_id": "bs-sem-133-seeded",
+      "score_summary_sha256": "9ec81d6b89dd77067ed6601a696ef9d5de1b3532b299810d09960a92c453135c"
+    }
+  },
+  "selected_context": "isolated_state",
+  "request_body_sha256": "7cf0e038f65dd79eb3b4ae838675f44c179b674b2fda1915a5d83d3471833aef",
+  "prompt_sha256": "da1432b7b0f01234eaadf2c99b36f93453bf05339a185a2148d0c271f65118f6",
+  "attempt_recorded_at_utc": "2026-12-07T10:33:24.095Z",
+  "provider_status": "http_response_received",
+  "parse_status": "parsed",
+  "decision": "violation",
+  "confidence": 0.97,
+  "parsed_result": {
+    "candidate_id": "cand_60e2eea4cb41",
+    "candidate_type": "heading-not-descriptive",
+    "state_id": "state_0000",
+    "decision": "violation",
+    "confidence": 0.97,
+    "reason": "The saved heading text directly contradicts the current review state it introduces. In the seeded state, the present h2 is \"Your appointment is confirmed,\" but the same state is identified by route and title as a review page, and nearby content explicitly says \"Review only. No appointment has been confirmed yet.\" This makes the heading misleading for the section/state purpose rather than descriptive of the review content.",
+    "supporting_evidence": [
+      "Primary element is a visible h2 with text/accesssible name \"Your appointment is confirmed\".",
+      "State context shows route \"/review\" and page title \"Review appointment | Booking Scheduler Benchmark\".",
+      "Nearby section includes paragraph: \"Review only. No appointment has been confirmed yet.\"",
+      "Visible main sample includes h1 \"Review appointment\" and paragraph \"Review the selected appointment and submitted customer details.\"",
+      "Paired clean state for the same element/id shows heading text \"Review appointment details,\" indicating the section purpose is review details, not confirmation."
+    ],
+    "parse_status": "parsed",
+    "error": null
+  },
+  "actual_model": "gpt-5.4-2026-03-05",
+  "response_id": "resp_0af6a31611580213016b168b741ad887d2af35c725ccb650db",
+  "raw_response": {
+    "path": "raw/bs-sem-133.json",
+    "sha256": "84bd2f9f2dc6276df8fe2620778b43fc996331c88ed9724ad8bddf68dc0a99d2"
+  },
+  "token_usage": {
+    "prompt_tokens": 4536,
+    "completion_tokens": 246,
+    "total_tokens": 4782,
+    "input_tokens": 4536,
+    "output_tokens": 246,
+    "openai": {
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    }
+  },
+  "provider_response_status": "completed",
+  "model_output_text": "{\"candidate_id\":\"cand_60e2eea4cb41\",\"candidate_type\":\"heading-not-descriptive\",\"state_id\":\"state_0000\",\"decision\":\"violation\",\"confidence\":0.97,\"reason\":\"The saved heading text directly contradicts the current review state it introduces. In the seeded state, the present h2 is \\\"Your appointment is confirmed,\\\" but the same state is identified by route and title as a review page, and nearby content explicitly says \\\"Review only. No appointment has been confirmed yet.\\\" This makes the heading misleading for the section/state purpose rather than descriptive of the review content.\",\"supporting_evidence\":[\"Primary element is a visible h2 with text/accesssible name \\\"Your appointment is confirmed\\\".\",\"State context shows route \\\"/review\\\" and page title \\\"Review appointment | Booking Scheduler Benchmark\\\".\",\"Nearby section includes paragraph: \\\"Review only. No appointment has been confirmed yet.\\\"\",\"Visible main sample includes h1 \\\"Review appointment\\\" and paragraph \\\"Review the selected appointment and submitted customer details.\\\"\",\"Paired clean state for the same element/id shows heading text \\\"Review appointment details,\\\" indicating the section purpose is review details, not confirmation.\"]}",
+  "execution_status": "parsed",
+  "finished_at_utc": "2026-12-07T10:33:27.775Z",
+  "runtime_ms": 3679
+}

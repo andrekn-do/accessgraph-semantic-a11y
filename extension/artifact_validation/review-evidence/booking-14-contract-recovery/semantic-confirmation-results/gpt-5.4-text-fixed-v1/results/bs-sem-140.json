@@ -1,0 +1,85 @@
+{
+  "run_id": "booking-14-semantic-confirmation-gpt-5.4-text-fixed-v1",
+  "case_id": "bs-sem-140",
+  "request_attempt": 6,
+  "requested_model": "gpt-5.4",
+  "provider": "openai",
+  "taxonomy": "error-message-mismatch",
+  "candidate_id": "cand_ce13eee88b95",
+  "runs": {
+    "clean": {
+      "run_id": "clean",
+      "path": "D:/Thesis/checkpoint-reviews/accessgraph-booking-50-preparation-ce5a0a10-v1/work/test_bs_sem_140_empty_phone_re0/clean",
+      "state_id": "state_0000",
+      "route": "/details",
+      "canonical_state": "BS-S003",
+      "score_run_id": "bs-sem-140-clean",
+      "score_summary_sha256": "45284e17b7fa27cb4565b4bd556942fb81ce4a94fc51bcb781830f73156f67e5"
+    },
+    "seeded": {
+      "run_id": "seeded",
+      "path": "D:/Thesis/checkpoint-reviews/accessgraph-booking-50-preparation-ce5a0a10-v1/work/test_bs_sem_140_empty_phone_re0/seeded",
+      "state_id": "state_0000",
+      "route": "/details",
+      "canonical_state": "BS-S003",
+      "score_run_id": "bs-sem-140-seeded",
+      "score_summary_sha256": "c0aa4efb5270c8e3a67f1234f3ddca699df9ce1388bbd1759f0d4ead2ab2a341"
+    }
+  },
+  "selected_context": "isolated_state",
+  "request_body_sha256": "48cd136d804073269a1551dae90b6e99e9e1f468982f1f9321b69455a38f646c",
+  "prompt_sha256": "fef285723378247e7f17128679c1ade00d0b48c56f783a4d89f9ad47286bea75",
+  "attempt_recorded_at_utc": "2026-12-07T10:33:16.302Z",
+  "provider_status": "http_response_received",
+  "parse_status": "parsed",
+  "decision": "violation",
+  "confidence": 0.98,
+  "parsed_result": {
+    "candidate_id": "cand_ce13eee88b95",
+    "candidate_type": "error-message-mismatch",
+    "state_id": "state_0000",
+    "decision": "violation",
+    "confidence": 0.98,
+    "reason": "The saved evidence shows a direct mismatch between the phone field's invalid/required state and the associated error message. The control is marked required and aria-invalid=\"true\", the recorded action says the user left Phone empty and submitted the form, but the described error text says \"Phone is optional.\" This conflicts with the field label/context and the paired clean-state evidence showing the expected message \"Phone is required.\"",
+    "supporting_evidence": [
+      "Primary evidence: input#details-phone has required=\"\", aria-invalid=\"true\", and aria-describedby=\"details-phone-error\".",
+      "Primary evidence: associated p#details-phone-error text is \"Phone is optional.\"",
+      "Seeded validation observation: recorded_actions are \"leave Phone empty\" and \"submit Booking details\" with displayed_message \"Phone is optional.\"",
+      "Seeded validation observation: control value is empty and AX shows textbox \"Phone Required\" [invalid].",
+      "Paired clean-state evidence for the same control/message shows \"Phone is required.\" instead of \"Phone is optional.\""
+    ],
+    "parse_status": "parsed",
+    "error": null
+  },
+  "actual_model": "gpt-5.4-2026-03-05",
+  "response_id": "resp_0ece6a9d1fe71def016b168b6c5cb487d29436dbfe3098c106",
+  "raw_response": {
+    "path": "raw/bs-sem-140.json",
+    "sha256": "479f1ad711a8018b43c9e2b830aadb38690d8073d28364b8fc783d41f9444050"
+  },
+  "token_usage": {
+    "prompt_tokens": 4789,
+    "completion_tokens": 252,
+    "total_tokens": 5041,
+    "input_tokens": 4789,
+    "output_tokens": 252,
+    "openai": {
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    }
+  },
+  "provider_response_status": "completed",
+  "model_output_text": "{\"candidate_id\":\"cand_ce13eee88b95\",\"candidate_type\":\"error-message-mismatch\",\"state_id\":\"state_0000\",\"decision\":\"violation\",\"confidence\":0.98,\"reason\":\"The saved evidence shows a direct mismatch between the phone field's invalid/required state and the associated error message. The control is marked required and aria-invalid=\\\"true\\\", the recorded action says the user left Phone empty and submitted the form, but the described error text says \\\"Phone is optional.\\\" This conflicts with the field label/context and the paired clean-state evidence showing the expected message \\\"Phone is required.\\\"\",\"supporting_evidence\":[\"Primary evidence: input#details-phone has required=\\\"\\\", aria-invalid=\\\"true\\\", and aria-describedby=\\\"details-phone-error\\\".\",\"Primary evidence: associated p#details-phone-error text is \\\"Phone is optional.\\\"\",\"Seeded validation observation: recorded_actions are \\\"leave Phone empty\\\" and \\\"submit Booking details\\\" with displayed_message \\\"Phone is optional.\\\"\",\"Seeded validation observation: control value is empty and AX shows textbox \\\"Phone Required\\\" [invalid].\",\"Paired clean-state evidence for the same control/message shows \\\"Phone is required.\\\" instead of \\\"Phone is optional.\\\"\"]}",
+  "execution_status": "parsed",
+  "finished_at_utc": "2026-12-07T10:33:20.296Z",
+  "runtime_ms": 3993
+}

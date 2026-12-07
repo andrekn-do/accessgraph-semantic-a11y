@@ -1,0 +1,338 @@
+{
+  "schema_version": "artifact-contract-review-v1",
+  "cohort": "booking-bs-sem-124-reviewed",
+  "case_id": "bs-sem-124",
+  "taxonomy": "button-label-mismatch",
+  "application": "booking-scheduler",
+  "verdict": "PASS",
+  "source_review_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+  "decision": {
+    "approval_id": "booking-14-contract-approval-v1:bs-sem-124",
+    "outcome": "APPROVED",
+    "scope": "EXACT_CONTRACT_VERSION_ONLY",
+    "maintainer": {
+      "identity": "Andre Khoi Nguyen Do",
+      "role": "AccessGraph dataset maintainer",
+      "authority_basis": "The current task explicitly authorizes approval of all 14 named proposals. Organizational attribution, not an authenticated signature."
+    },
+    "recorded_at_utc": "2026-12-07T14:47:52.240Z",
+    "authorized_at_utc": null,
+    "authorization_time_note": "The task records the explicit decision but does not establish a separate authorization timestamp.",
+    "rationale": "The same named button leads back to Booking details with the existing contact fields populated and an action to Continue to review. There is no confirmed-booking display or booking reference in this state. The captured outcome shows populated fields, no field-validation cue or verification step, and offers a return to the same review. The paired confirmation UI is absent; the evidence supports an immediate action-purpose mismatch without claiming anything about backend storage.",
+    "accepted_limitations": [
+      "The evidence review was AI-assisted and non-blind; this is a maintainer decision accepting the supported case, not a human accessibility-expert replication.",
+      "The retained paired evidence supports the local case only. The clean capture is a counterfactual, not a claim of overall accessibility.",
+      "Neither technical isolation nor the original GPT-5.4 model confidence establishes benchmark-wide precision or acceptance of another case version.",
+      "The observed click and UI state do not establish server-side booking persistence, eventual completion, keyboard behavior, or assistive-technology announcement timing.",
+      "Only the observed UI result is accepted: the seeded button returns to editable Details, not a confirmation view. Backend persistence is not adjudicated. The captured clean Confirmation has canonical JSON null by design, not missing evidence.",
+      "Independent clean-reference approval applies to the destination and acquisition workflow only, not to the case contract or activation."
+    ]
+  },
+  "findings": [
+    "Explicit maintainer approval applies only to the exact digest-bound contract.",
+    "The consolidated technical review passed; the case remains outside active policy.",
+    "The evidence review was AI-assisted and non-blind; this is a maintainer decision accepting the supported case, not a human accessibility-expert replication.",
+    "The retained paired evidence supports the local case only. The clean capture is a counterfactual, not a claim of overall accessibility.",
+    "Neither technical isolation nor the original GPT-5.4 model confidence establishes benchmark-wide precision or acceptance of another case version.",
+    "The observed click and UI state do not establish server-side booking persistence, eventual completion, keyboard behavior, or assistive-technology announcement timing.",
+    "Only the observed UI result is accepted: the seeded button returns to editable Details, not a confirmation view. Backend persistence is not adjudicated. The captured clean Confirmation has canonical JSON null by design, not missing evidence.",
+    "Independent clean-reference approval applies to the destination and acquisition workflow only, not to the case contract or activation."
+  ],
+  "semantic_justification": "The same named button leads back to Booking details with the existing contact fields populated and an action to Continue to review. There is no confirmed-booking display or booking reference in this state. The captured outcome shows populated fields, no field-validation cue or verification step, and offers a return to the same review. The paired confirmation UI is absent; the evidence supports an immediate action-purpose mismatch without claiming anything about backend storage.",
+  "contract_count": 1,
+  "contract_directory": "contracts/booking-batch-c-v2-review-pending",
+  "review_completed_on": "2026-12-07",
+  "reviewed_contracts": [
+    {
+      "case_id": "bs-sem-124",
+      "sha256": "a944174ec82d8229c438ab8621bc7b5bfdda730f2d8fde2350e1f6ef2f3a26e9"
+    }
+  ],
+  "validation_policy": "Exact contract, semantic acceptance, technical review, evidence, and applicable independent reference bindings; no validation rerun.",
+  "completion_marker": "ACCESSGRAPH_EXTENSION_BS_SEM_124_FORMAL_REVIEW_READY",
+  "revision": {
+    "version_label": "booking-batch-c-v2-review-pending",
+    "approved_source_contract": {
+      "root": "repo",
+      "path": "extension/artifact_validation/contracts/booking-batch-c-v2-review-pending/bs-sem-124.json",
+      "sha256": "a944174ec82d8229c438ab8621bc7b5bfdda730f2d8fde2350e1f6ef2f3a26e9"
+    }
+  },
+  "source_binding": {
+    "preparation_checkpoint": {
+      "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-acceptance-contract-approval-preparation-v1/checkpoint-index.json",
+      "sha256": "e5e935408d47a9181923441ca8bcf959dee0eea91e21d5438d3735343e262e90"
+    },
+    "repository": {
+      "branch": "feature/booking-14-contract-recovery",
+      "head": "3192922043e5359d533d8119ae7bbd0ac9393cf0",
+      "tree": "0fc842b754af38a56412858a64a8f1708264bb53",
+      "local_main": "e28d8039fe0302024ce367198ff7bf9a94296273"
+    },
+    "candidate_id": "cand_d09e1c6c32d1",
+    "candidate_identity_scope": "case-and-run-local",
+    "seeded_evidence_consulted": true,
+    "clean_first_claimed": false
+  },
+  "formal_assessment_provenance": {
+    "kind": "ai-assisted-independent-semantic-review",
+    "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-batch-review-v1/semantic-review-matrix.json",
+    "sha256": "d998dbd986b7129bee45fc6b2fadb262dac7bb26816f427f0b2c919991531090",
+    "json_pointer": "/cases/13",
+    "agent_label": "Codex",
+    "independent_human_confirmation": false,
+    "confidence": "high",
+    "frozen_model_result": {
+      "record": {
+        "root": "repo",
+        "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-confirmation-results/gpt-5.4-text-fixed-v1/results/bs-sem-124.json",
+        "sha256": "b6bbe075adb768d590b03a29b7dfb182b516fd04e669632174535b3f0f46bdaf"
+      },
+      "raw_response": {
+        "root": "repo",
+        "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-confirmation-results/gpt-5.4-text-fixed-v1/raw/bs-sem-124.json",
+        "sha256": "91156ee7fa1aa4d642b5540d0b03c47a69fd2f2e2ad154f597ea5da1fb904db2"
+      },
+      "request": {
+        "root": "repo",
+        "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-assessment-preparation/requests/bs-sem-124.json",
+        "sha256": "b7abe336794aea55bdbe4377a2ff57a849d8055f2ee28e4e12b9c2de33bcbbe9"
+      },
+      "model": "gpt-5.4-2026-03-05",
+      "candidate_id": "cand_d09e1c6c32d1",
+      "judgment": "violation",
+      "model_reported_confidence": 0.95,
+      "applies_to_this_revision": true
+    }
+  },
+  "evidence_binding": {
+    "proposal": {
+      "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-acceptance-contract-approval-preparation-v1/contract-approval-proposals.json",
+      "sha256": "656de950fe830a5eccf0997f835ba525d4a1284ddfae42d3ff1cb126ea7877af",
+      "json_pointer": "/proposals/13",
+      "proposal_id": "booking-14-contract-review-proposal-v1:bs-sem-124"
+    },
+    "semantic_acceptance": {
+      "decision_id": "booking-14-semantic-acceptance-v1:bs-sem-124",
+      "json_pointer": "/decisions/13",
+      "record": {
+        "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-acceptance-contract-approval-preparation-v1/semantic-acceptance-decisions.json",
+        "sha256": "1a965a24961eb64b6cd13f9731a870c9f266760213f372dcd284f2d35b09c2db"
+      },
+      "outcome": "ACCEPT",
+      "recorded_at_utc": "2026-12-07T14:39:10.536Z",
+      "authorized_at_utc": null
+    },
+    "technical_validation": {
+      "blockers": [],
+      "contract": {
+        "root": "repo",
+        "path": "extension/artifact_validation/contracts/booking-batch-c-v2-review-pending/bs-sem-124.json",
+        "sha256": "a944174ec82d8229c438ab8621bc7b5bfdda730f2d8fde2350e1f6ef2f3a26e9"
+      },
+      "current_effects": [
+        {
+          "property": "activationTargetRoute",
+          "seed_id": "bs-sem-124",
+          "subject_id": "booking.review.confirmButton",
+          "value": "/details"
+        }
+      ],
+      "current_mutation_targets": [
+        "confirm-booking"
+      ],
+      "capture_binding": {
+        "clean": {
+          "run_metadata": {
+            "root": "historical_captures",
+            "path": "work/test_bs_sem_124_confirm_button0/clean/run_metadata.json",
+            "sha256": "b89c55bee5cc014cfaef9c993e25c9f5256f88edde7b3be552585d6c55074f42"
+          },
+          "run_id": "clean",
+          "state_id": "state_0000",
+          "route": "/review",
+          "canonical_state": "BS-S004",
+          "retained_run_tree_sha256": "347918d6eb05dd1ce5d1892d8b7470cd09d6e5b26b4d5dfe914a002b9fd33655"
+        },
+        "seeded": {
+          "run_metadata": {
+            "root": "historical_captures",
+            "path": "work/test_bs_sem_124_confirm_button0/seeded/run_metadata.json",
+            "sha256": "583f8ed307874d1f199257b5cbccf25c1bff64a6dbc738d2dc1b83309f0a7c65"
+          },
+          "run_id": "seeded",
+          "state_id": "state_0000",
+          "route": "/review",
+          "canonical_state": "BS-S004",
+          "retained_run_tree_sha256": "1a311fbed338c33647080c5bce53a577c50b14f6231e2246de4da3f08c6265cb"
+        }
+      },
+      "basis": "Closed historical v2 technical review using its exact prospective PASS, frozen run trees and current mutation target.",
+      "technical_checkpoint": {
+        "path": "extension/artifact_validation/contracts/booking-batch-c-v2-review-pending/checkpoint-index.json",
+        "sha256": "af85d5ab3cf6cb9432732813737f4edb830fd343a05e9fbfb28b63394a7ca830"
+      },
+      "technical_validation_record": {
+        "path": "extension/artifact_validation/contracts/booking-batch-c-v2-review-pending/validation-results.json",
+        "sha256": "ac08206e8d6a6409846e1f8f8e0a95291e5024db9d751c12d9483c13786ed19a"
+      },
+      "production_report": {
+        "path": "extension/artifact_validation/contracts/booking-batch-c-v2-review-pending/reports/bs-sem-124.json",
+        "sha256": "673119646b49ca7b92641d8da72c7dd3dc44ebd66eda0f1a28aad302dcd8cf47"
+      },
+      "graph": {
+        "clean": {
+          "benchmark_action": "confirm-booking",
+          "source": {
+            "route": "/review",
+            "canonical_state": "BS-S004",
+            "state_id": "state_0000"
+          },
+          "destination": {
+            "route": "/confirmation",
+            "canonical_state": null,
+            "state_id": "state_0001"
+          },
+          "reference_id": "booking-bs-sem-124-clean-confirmation-historical-v2",
+          "acquisition_action": "confirm-booking",
+          "approval": {
+            "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-c/reference-context-reacquisition-v2/reference-authoritative-approval/booking-bs-sem-124-clean-confirmation-historical-v2-approval.json",
+            "sha256": "e7f983db912b1e99adcaed78e896f7f871080cbd6ccf2b995db9968c66cac1e8"
+          },
+          "comparison": "PASS"
+        },
+        "seeded": {
+          "benchmark_action": "confirm-booking",
+          "source": {
+            "route": "/review",
+            "canonical_state": "BS-S004",
+            "state_id": "state_0000"
+          },
+          "destination": {
+            "route": "/details",
+            "canonical_state": "BS-S003",
+            "state_id": "state_0001"
+          },
+          "reference_id": "booking-bs-sem-124-clean-details-historical-v2",
+          "acquisition_action": "edit-details",
+          "approval": {
+            "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-c/reference-context-reacquisition-v2/reference-authoritative-approval/booking-bs-sem-124-clean-details-historical-v2-approval.json",
+            "sha256": "c855dba89c6755c4ae4aa548def3f6a2e22f116d6def6761bd83e5c3f81ef39d"
+          },
+          "comparison": "PASS"
+        }
+      },
+      "checks": {
+        "contract_parse": "PASS",
+        "current_mutation_provenance": "PASS",
+        "artifact_isolation": "PASS",
+        "dom": "PASS",
+        "ax": "PASS",
+        "transition": "PASS",
+        "destination_references": "PASS"
+      },
+      "technical_review": "PASS"
+    },
+    "taxonomy": "button-label-mismatch",
+    "capture_binding": {
+      "clean": {
+        "run_metadata": {
+          "root": "historical_captures",
+          "path": "work/test_bs_sem_124_confirm_button0/clean/run_metadata.json",
+          "sha256": "b89c55bee5cc014cfaef9c993e25c9f5256f88edde7b3be552585d6c55074f42"
+        },
+        "run_id": "clean",
+        "state_id": "state_0000",
+        "route": "/review",
+        "canonical_state": "BS-S004",
+        "retained_run_tree_sha256": "347918d6eb05dd1ce5d1892d8b7470cd09d6e5b26b4d5dfe914a002b9fd33655"
+      },
+      "seeded": {
+        "run_metadata": {
+          "root": "historical_captures",
+          "path": "work/test_bs_sem_124_confirm_button0/seeded/run_metadata.json",
+          "sha256": "583f8ed307874d1f199257b5cbccf25c1bff64a6dbc738d2dc1b83309f0a7c65"
+        },
+        "run_id": "seeded",
+        "state_id": "state_0000",
+        "route": "/review",
+        "canonical_state": "BS-S004",
+        "retained_run_tree_sha256": "1a311fbed338c33647080c5bce53a577c50b14f6231e2246de4da3f08c6265cb"
+      }
+    },
+    "graph_binding": {
+      "required": true,
+      "status": "PASS",
+      "sides": {
+        "clean": {
+          "benchmark_action": "confirm-booking",
+          "source": {
+            "route": "/review",
+            "canonical_state": "BS-S004",
+            "state_id": "state_0000"
+          },
+          "destination": {
+            "route": "/confirmation",
+            "canonical_state": null,
+            "state_id": "state_0001"
+          },
+          "reference_id": "booking-bs-sem-124-clean-confirmation-historical-v2",
+          "acquisition_action": "confirm-booking",
+          "approval": {
+            "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-c/reference-context-reacquisition-v2/reference-authoritative-approval/booking-bs-sem-124-clean-confirmation-historical-v2-approval.json",
+            "sha256": "e7f983db912b1e99adcaed78e896f7f871080cbd6ccf2b995db9968c66cac1e8"
+          },
+          "comparison": "PASS"
+        },
+        "seeded": {
+          "benchmark_action": "confirm-booking",
+          "source": {
+            "route": "/review",
+            "canonical_state": "BS-S004",
+            "state_id": "state_0000"
+          },
+          "destination": {
+            "route": "/details",
+            "canonical_state": "BS-S003",
+            "state_id": "state_0001"
+          },
+          "reference_id": "booking-bs-sem-124-clean-details-historical-v2",
+          "acquisition_action": "edit-details",
+          "approval": {
+            "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-c/reference-context-reacquisition-v2/reference-authoritative-approval/booking-bs-sem-124-clean-details-historical-v2-approval.json",
+            "sha256": "c855dba89c6755c4ae4aa548def3f6a2e22f116d6def6761bd83e5c3f81ef39d"
+          },
+          "comparison": "PASS"
+        }
+      },
+      "reference_approval_validation": {
+        "status": "REUSED_DIGEST_BOUND_VALIDATION",
+        "records": [
+          {
+            "status": "VALID_AUTHORITATIVE_REFERENCE_APPROVAL",
+            "approval_id": "booking-bs-sem-124-clean-confirmation-historical-v2-maintainer-approval-v1",
+            "reference_id": "booking-bs-sem-124-clean-confirmation-historical-v2",
+            "case_id": "bs-sem-124",
+            "decision": "APPROVED"
+          },
+          {
+            "status": "VALID_AUTHORITATIVE_REFERENCE_APPROVAL",
+            "approval_id": "booking-bs-sem-124-clean-details-historical-v2-maintainer-approval-v1",
+            "reference_id": "booking-bs-sem-124-clean-details-historical-v2",
+            "case_id": "bs-sem-124",
+            "decision": "APPROVED"
+          }
+        ]
+      }
+    }
+  },
+  "approval_boundary": {
+    "active_policy_selected": false,
+    "activation_authorized": false,
+    "accepted_current_policy_membership": 286,
+    "accepted_dataset_membership_changed": false,
+    "dataset_release_authorized": false
+  },
+  "manifest": "contracts/booking-batch-c-v2-review-pending/bs-sem-124-manifest.json",
+  "expected_cohort": "contracts/booking-batch-c-v2-review-pending/bs-sem-124-cohort.json"
+}

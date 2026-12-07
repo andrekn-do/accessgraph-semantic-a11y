@@ -1,0 +1,1616 @@
+{
+  "schema_version": "booking-contract-approval-preparation-batch-v1",
+  "status": "READY_FOR_BATCH_CONTRACT_APPROVAL",
+  "case_ids": [
+    "bs-sem-128",
+    "bs-sem-129",
+    "bs-sem-130",
+    "bs-sem-119",
+    "bs-sem-138",
+    "bs-sem-140",
+    "bs-sem-118",
+    "bs-sem-133",
+    "bs-sem-134",
+    "bs-sem-159",
+    "bs-sem-161",
+    "bs-sem-162",
+    "bs-sem-115",
+    "bs-sem-124"
+  ],
+  "prepared_proposals": 14,
+  "semantic_acceptances": 14,
+  "technical_review_counts": {
+    "PASS": 14
+  },
+  "semantic_review_checkpoint": {
+    "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-batch-review-v1/checkpoint-index.json",
+    "sha256": "e152c69de1f13d41095300aef9446ad1d1464cc0a2e6f16263765bd5bfc42e85"
+  },
+  "recorded_at_utc": "2026-12-07T14:39:10.536Z",
+  "technical_reviewer": {
+    "identity": "Codex",
+    "role": "AI-assisted consolidated technical reviewer"
+  },
+  "technical_verification_method": "Reused exact saved production PASS results. Checked contract digests, current effect and target resolution, retained run trees or sealed artifact inventory, state bindings, and graph/report/approval identity where required. No isolation or full policy validation rerun.",
+  "proposals": [
+    {
+      "case_id": "bs-sem-128",
+      "proposal_id": "booking-14-contract-review-proposal-v1:bs-sem-128",
+      "application": "booking-scheduler",
+      "schema_version": "artifact-contract-review-proposal-v1",
+      "target_review_schema": "artifact-contract-review-v1",
+      "record_status": "pending-formal-decision",
+      "affirmative_formal_review_decision_recorded": false,
+      "active_policy_acceptance_performed": false,
+      "taxonomy": "form-label-mismatch",
+      "proposed_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+      "approval_readiness": "READY_FOR_MAINTAINER_DECISION",
+      "contract_version": "booking-14-contract-recovery-review-pending",
+      "contract": {
+        "root": "repo",
+        "path": "extension/artifact_validation/contracts/booking-14-contract-recovery-review-pending/bs-sem-128.json",
+        "sha256": "4f2becbab043a53f65870e9c55a3e8b19c8aaf801117fc9e6f8e50ad1b15ad92"
+      },
+      "technical_review": {
+        "blockers": [],
+        "contract": {
+          "root": "repo",
+          "path": "extension/artifact_validation/contracts/booking-14-contract-recovery-review-pending/bs-sem-128.json",
+          "sha256": "4f2becbab043a53f65870e9c55a3e8b19c8aaf801117fc9e6f8e50ad1b15ad92"
+        },
+        "current_effects": [
+          {
+            "property": "labelText",
+            "seed_id": "bs-sem-128",
+            "subject_id": "booking.schedule.date",
+            "value": "Appointment time"
+          }
+        ],
+        "current_mutation_targets": [
+          "schedule-date-input"
+        ],
+        "capture_binding": {
+          "clean": {
+            "run_metadata": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_128_schedule_date_0/clean/run_metadata.json",
+              "sha256": "dcaeb1512ae12eac24dda0c9d7227df07df5034de5081b360bfe3c1fcc77f7f0"
+            },
+            "run_id": "clean",
+            "state_id": "state_0000",
+            "route": "/schedule",
+            "canonical_state": "BS-S002",
+            "retained_run_tree_sha256": "51cf5762dc8a895f0db745426a49603cd1ff7eaa4c7fda241d2ff3770cc816e8"
+          },
+          "seeded": {
+            "run_metadata": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_128_schedule_date_0/seeded/run_metadata.json",
+              "sha256": "1a769eb152a08bcd2a9c1dff6791e40645e863045f0c7b09f915e0c2514a5f98"
+            },
+            "run_id": "seeded",
+            "state_id": "state_0000",
+            "route": "/schedule",
+            "canonical_state": "BS-S002",
+            "retained_run_tree_sha256": "299b6622a43e3ada13e3951a0c38168c1a36f4ec10e7eb8b9bc2e914a9491cc2"
+          }
+        },
+        "basis": "Reused the reviewed Batch A contract and exact retained technical inputs.",
+        "technical_checkpoint": {
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/checkpoint-index.json",
+          "sha256": "2ef7209c2ca6b93cf4e314ec052457f3404ecf16273c7393133b8750114b0b70"
+        },
+        "checks": {
+          "contract_parse": "PASS",
+          "current_mutation_provenance": "PASS",
+          "artifact_isolation": "PASS",
+          "dom": "PASS",
+          "ax": "PASS",
+          "transition": "NOT_APPLICABLE",
+          "destination_references": "NOT_APPLICABLE"
+        },
+        "technical_review": "PASS"
+      },
+      "semantic_acceptance": {
+        "decision_id": "booking-14-semantic-acceptance-v1:bs-sem-128",
+        "json_pointer": "/decisions/0",
+        "record": {
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-acceptance-contract-approval-preparation-v1/semantic-acceptance-decisions.json",
+          "sha256": "1a965a24961eb64b6cd13f9731a870c9f266760213f372dcd284f2d35b09c2db"
+        }
+      },
+      "source_checkpoint": {
+        "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-batch-review-v1/checkpoint-index.json",
+        "sha256": "e152c69de1f13d41095300aef9446ad1d1464cc0a2e6f16263765bd5bfc42e85"
+      },
+      "candidate_id": "cand_e71cc6bbd05c",
+      "limitations": [
+        "The evidence review was AI-assisted and non-blind; this is a maintainer decision accepting the supported case, not a human accessibility-expert replication.",
+        "The retained paired evidence supports the local case only. The clean capture is a counterfactual, not a claim of overall accessibility.",
+        "Neither technical isolation nor the original GPT-5.4 model confidence establishes benchmark-wide precision or acceptance of another case version.",
+        "One date-picker state and one browser capture; native date-picker speech and editing were not tested."
+      ],
+      "remaining_blockers": [],
+      "reference_approval_validation": {
+        "status": "NOT_APPLICABLE",
+        "records": []
+      }
+    },
+    {
+      "case_id": "bs-sem-129",
+      "proposal_id": "booking-14-contract-review-proposal-v1:bs-sem-129",
+      "application": "booking-scheduler",
+      "schema_version": "artifact-contract-review-proposal-v1",
+      "target_review_schema": "artifact-contract-review-v1",
+      "record_status": "pending-formal-decision",
+      "affirmative_formal_review_decision_recorded": false,
+      "active_policy_acceptance_performed": false,
+      "taxonomy": "form-label-mismatch",
+      "proposed_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+      "approval_readiness": "READY_FOR_MAINTAINER_DECISION",
+      "contract_version": "booking-14-contract-recovery-review-pending",
+      "contract": {
+        "root": "repo",
+        "path": "extension/artifact_validation/contracts/booking-14-contract-recovery-review-pending/bs-sem-129.json",
+        "sha256": "5df6b4ae1b7d1286954dd3cc727780eef6b86d2cf77b2a59f2ceaa763c6d5029"
+      },
+      "technical_review": {
+        "blockers": [],
+        "contract": {
+          "root": "repo",
+          "path": "extension/artifact_validation/contracts/booking-14-contract-recovery-review-pending/bs-sem-129.json",
+          "sha256": "5df6b4ae1b7d1286954dd3cc727780eef6b86d2cf77b2a59f2ceaa763c6d5029"
+        },
+        "current_effects": [
+          {
+            "property": "labelText",
+            "seed_id": "bs-sem-129",
+            "subject_id": "booking.details.phone",
+            "value": "Email"
+          }
+        ],
+        "current_mutation_targets": [
+          "details-phone"
+        ],
+        "capture_binding": {
+          "clean": {
+            "run_metadata": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_129_phone_native_l0/clean/run_metadata.json",
+              "sha256": "c880d5fbc959701898dc12efda0c03089f9d7ddc53a1be7e1be4c52c48c23e4f"
+            },
+            "run_id": "clean",
+            "state_id": "state_0000",
+            "route": "/details",
+            "canonical_state": "BS-S003",
+            "retained_run_tree_sha256": "43a60be4fcf7d0acf829d5df9b3457b4b6380de9c741e2fd64a794c0fd9439b2"
+          },
+          "seeded": {
+            "run_metadata": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_129_phone_native_l0/seeded/run_metadata.json",
+              "sha256": "c0cd8bf602c3f07a777707f83871ad33838071c5374ed5d9ac2242bbf29907a9"
+            },
+            "run_id": "seeded",
+            "state_id": "state_0000",
+            "route": "/details",
+            "canonical_state": "BS-S003",
+            "retained_run_tree_sha256": "1596fa5b09b76e0e50895482379c852328c5a6216a3a7e00251255bb659558cf"
+          }
+        },
+        "basis": "Reused the reviewed Batch A contract and exact retained technical inputs.",
+        "technical_checkpoint": {
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/checkpoint-index.json",
+          "sha256": "2ef7209c2ca6b93cf4e314ec052457f3404ecf16273c7393133b8750114b0b70"
+        },
+        "checks": {
+          "contract_parse": "PASS",
+          "current_mutation_provenance": "PASS",
+          "artifact_isolation": "PASS",
+          "dom": "PASS",
+          "ax": "PASS",
+          "transition": "NOT_APPLICABLE",
+          "destination_references": "NOT_APPLICABLE"
+        },
+        "technical_review": "PASS"
+      },
+      "semantic_acceptance": {
+        "decision_id": "booking-14-semantic-acceptance-v1:bs-sem-129",
+        "json_pointer": "/decisions/1",
+        "record": {
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-acceptance-contract-approval-preparation-v1/semantic-acceptance-decisions.json",
+          "sha256": "1a965a24961eb64b6cd13f9731a870c9f266760213f372dcd284f2d35b09c2db"
+        }
+      },
+      "source_checkpoint": {
+        "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-batch-review-v1/checkpoint-index.json",
+        "sha256": "e152c69de1f13d41095300aef9446ad1d1464cc0a2e6f16263765bd5bfc42e85"
+      },
+      "candidate_id": "cand_5eb499566e81",
+      "limitations": [
+        "The evidence review was AI-assisted and non-blind; this is a maintainer decision accepting the supported case, not a human accessibility-expert replication.",
+        "The retained paired evidence supports the local case only. The clean capture is a counterfactual, not a claim of overall accessibility.",
+        "Neither technical isolation nor the original GPT-5.4 model confidence establishes benchmark-wide precision or acceptance of another case version.",
+        "Initial captured contact form; no separate acceptance test for entering email into the telephone field."
+      ],
+      "remaining_blockers": [],
+      "reference_approval_validation": {
+        "status": "NOT_APPLICABLE",
+        "records": []
+      }
+    },
+    {
+      "case_id": "bs-sem-130",
+      "proposal_id": "booking-14-contract-review-proposal-v1:bs-sem-130",
+      "application": "booking-scheduler",
+      "schema_version": "artifact-contract-review-proposal-v1",
+      "target_review_schema": "artifact-contract-review-v1",
+      "record_status": "pending-formal-decision",
+      "affirmative_formal_review_decision_recorded": false,
+      "active_policy_acceptance_performed": false,
+      "taxonomy": "form-label-mismatch",
+      "proposed_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+      "approval_readiness": "READY_FOR_MAINTAINER_DECISION",
+      "contract_version": "booking-14-contract-recovery-review-pending",
+      "contract": {
+        "root": "repo",
+        "path": "extension/artifact_validation/contracts/booking-14-contract-recovery-review-pending/bs-sem-130.json",
+        "sha256": "25a13ed1497b377788abf7a2e308ac9c1bdd460f8c9882525d95fb2dc888d593"
+      },
+      "technical_review": {
+        "blockers": [],
+        "contract": {
+          "root": "repo",
+          "path": "extension/artifact_validation/contracts/booking-14-contract-recovery-review-pending/bs-sem-130.json",
+          "sha256": "25a13ed1497b377788abf7a2e308ac9c1bdd460f8c9882525d95fb2dc888d593"
+        },
+        "current_effects": [
+          {
+            "property": "labelText",
+            "seed_id": "bs-sem-130",
+            "subject_id": "booking.details.accessibilityNeeds",
+            "value": "Phone"
+          }
+        ],
+        "current_mutation_targets": [
+          "details-accessibility-needs"
+        ],
+        "capture_binding": {
+          "clean": {
+            "run_metadata": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_130_accessibility_0/clean/run_metadata.json",
+              "sha256": "2241fe12a1739424520b973cc875a92556f99c31fb2b60c50cc635cae907a01a"
+            },
+            "run_id": "clean",
+            "state_id": "state_0000",
+            "route": "/details",
+            "canonical_state": "BS-S003",
+            "retained_run_tree_sha256": "0c3a681945d0723804311b19bd49b160f870d129d8f9e2e32470744fd93af936"
+          },
+          "seeded": {
+            "run_metadata": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_130_accessibility_0/seeded/run_metadata.json",
+              "sha256": "7397f5e5ba80d43bd888ebff65fe66a6e61176e99c9a6647136a5f5701cd1c61"
+            },
+            "run_id": "seeded",
+            "state_id": "state_0000",
+            "route": "/details",
+            "canonical_state": "BS-S003",
+            "retained_run_tree_sha256": "12b045e6a2de2de6f72da61c359b2194b58919b04c0f09f0740da651cd181b36"
+          }
+        },
+        "basis": "Reused the reviewed Batch A contract and exact retained technical inputs.",
+        "technical_checkpoint": {
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/checkpoint-index.json",
+          "sha256": "2ef7209c2ca6b93cf4e314ec052457f3404ecf16273c7393133b8750114b0b70"
+        },
+        "checks": {
+          "contract_parse": "PASS",
+          "current_mutation_provenance": "PASS",
+          "artifact_isolation": "PASS",
+          "dom": "PASS",
+          "ax": "PASS",
+          "transition": "NOT_APPLICABLE",
+          "destination_references": "NOT_APPLICABLE"
+        },
+        "technical_review": "PASS"
+      },
+      "semantic_acceptance": {
+        "decision_id": "booking-14-semantic-acceptance-v1:bs-sem-130",
+        "json_pointer": "/decisions/2",
+        "record": {
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-acceptance-contract-approval-preparation-v1/semantic-acceptance-decisions.json",
+          "sha256": "1a965a24961eb64b6cd13f9731a870c9f266760213f372dcd284f2d35b09c2db"
+        }
+      },
+      "source_checkpoint": {
+        "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-batch-review-v1/checkpoint-index.json",
+        "sha256": "e152c69de1f13d41095300aef9446ad1d1464cc0a2e6f16263765bd5bfc42e85"
+      },
+      "candidate_id": "cand_ce0dbcb1b3a9",
+      "limitations": [
+        "The evidence review was AI-assisted and non-blind; this is a maintainer decision accepting the supported case, not a human accessibility-expert replication.",
+        "The retained paired evidence supports the local case only. The clean capture is a counterfactual, not a claim of overall accessibility.",
+        "Neither technical isolation nor the original GPT-5.4 model confidence establishes benchmark-wide precision or acceptance of another case version.",
+        "Captured empty optional field; no inference about storage, downstream handling, or omission consequences."
+      ],
+      "remaining_blockers": [],
+      "reference_approval_validation": {
+        "status": "NOT_APPLICABLE",
+        "records": []
+      }
+    },
+    {
+      "case_id": "bs-sem-119",
+      "proposal_id": "booking-14-contract-review-proposal-v1:bs-sem-119",
+      "application": "booking-scheduler",
+      "schema_version": "artifact-contract-review-proposal-v1",
+      "target_review_schema": "artifact-contract-review-v1",
+      "record_status": "pending-formal-decision",
+      "affirmative_formal_review_decision_recorded": false,
+      "active_policy_acceptance_performed": false,
+      "taxonomy": "error-message-mismatch",
+      "proposed_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+      "approval_readiness": "READY_FOR_MAINTAINER_DECISION",
+      "contract_version": "booking-14-contract-recovery-review-pending",
+      "contract": {
+        "root": "repo",
+        "path": "extension/artifact_validation/contracts/booking-14-contract-recovery-review-pending/bs-sem-119.json",
+        "sha256": "0e8afa52828e5353541cf2de83abca64824d9223813e4dd9b8bd27964e825f80"
+      },
+      "technical_review": {
+        "blockers": [],
+        "contract": {
+          "root": "repo",
+          "path": "extension/artifact_validation/contracts/booking-14-contract-recovery-review-pending/bs-sem-119.json",
+          "sha256": "0e8afa52828e5353541cf2de83abca64824d9223813e4dd9b8bd27964e825f80"
+        },
+        "current_effects": [
+          {
+            "property": "validationMessage",
+            "seed_id": "bs-sem-119",
+            "subject_id": "booking.details.phone",
+            "value": "Choose a date and available time before entering booking details."
+          }
+        ],
+        "current_mutation_targets": [
+          "details-phone"
+        ],
+        "capture_binding": {
+          "clean": {
+            "run_metadata": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_119_phone_required0/clean/run_metadata.json",
+              "sha256": "725a019d2c387d9d6e4110fbd8c92408ca200d37bd1725691372975649a62a69"
+            },
+            "run_id": "clean",
+            "state_id": "state_0000",
+            "route": "/details",
+            "canonical_state": "BS-S003",
+            "retained_run_tree_sha256": "5ae310c4507ef0cc797dbd89209925f95a3be9aca0623450d95f73c7d883fbd8"
+          },
+          "seeded": {
+            "run_metadata": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_119_phone_required0/seeded/run_metadata.json",
+              "sha256": "b68b3127637fe26f1c6e091616e70acb29088f6f989f2faa25b8994094c1b9dd"
+            },
+            "run_id": "seeded",
+            "state_id": "state_0000",
+            "route": "/details",
+            "canonical_state": "BS-S003",
+            "retained_run_tree_sha256": "43440016990aaa73880798264a6ff6ecfc750608553e177afd160709be565163"
+          }
+        },
+        "basis": "Reused the reviewed Batch A contract and exact retained technical inputs.",
+        "technical_checkpoint": {
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/checkpoint-index.json",
+          "sha256": "2ef7209c2ca6b93cf4e314ec052457f3404ecf16273c7393133b8750114b0b70"
+        },
+        "checks": {
+          "contract_parse": "PASS",
+          "current_mutation_provenance": "PASS",
+          "artifact_isolation": "PASS",
+          "dom": "PASS",
+          "ax": "PASS",
+          "transition": "NOT_APPLICABLE",
+          "destination_references": "NOT_APPLICABLE"
+        },
+        "technical_review": "PASS"
+      },
+      "semantic_acceptance": {
+        "decision_id": "booking-14-semantic-acceptance-v1:bs-sem-119",
+        "json_pointer": "/decisions/3",
+        "record": {
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-acceptance-contract-approval-preparation-v1/semantic-acceptance-decisions.json",
+          "sha256": "1a965a24961eb64b6cd13f9731a870c9f266760213f372dcd284f2d35b09c2db"
+        }
+      },
+      "source_checkpoint": {
+        "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-batch-review-v1/checkpoint-index.json",
+        "sha256": "e152c69de1f13d41095300aef9446ad1d1464cc0a2e6f16263765bd5bfc42e85"
+      },
+      "candidate_id": "cand_80db6e7a38f3",
+      "limitations": [
+        "The evidence review was AI-assisted and non-blind; this is a maintainer decision accepting the supported case, not a human accessibility-expert replication.",
+        "The retained paired evidence supports the local case only. The clean capture is a counterfactual, not a claim of overall accessibility.",
+        "Neither technical isolation nor the original GPT-5.4 model confidence establishes benchmark-wide precision or acceptance of another case version.",
+        "One retained rejected submission; no availability refresh or announcement timing was measured."
+      ],
+      "remaining_blockers": [],
+      "reference_approval_validation": {
+        "status": "NOT_APPLICABLE",
+        "records": []
+      }
+    },
+    {
+      "case_id": "bs-sem-138",
+      "proposal_id": "booking-14-contract-review-proposal-v1:bs-sem-138",
+      "application": "booking-scheduler",
+      "schema_version": "artifact-contract-review-proposal-v1",
+      "target_review_schema": "artifact-contract-review-v1",
+      "record_status": "pending-formal-decision",
+      "affirmative_formal_review_decision_recorded": false,
+      "active_policy_acceptance_performed": false,
+      "taxonomy": "error-message-mismatch",
+      "proposed_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+      "approval_readiness": "READY_FOR_MAINTAINER_DECISION",
+      "contract_version": "booking-14-contract-recovery-review-pending",
+      "contract": {
+        "root": "repo",
+        "path": "extension/artifact_validation/contracts/booking-14-contract-recovery-review-pending/bs-sem-138.json",
+        "sha256": "055efd2bdec8877461cba4ea5979e083375e4640b7e44b1f86de9490034bae90"
+      },
+      "technical_review": {
+        "blockers": [],
+        "contract": {
+          "root": "repo",
+          "path": "extension/artifact_validation/contracts/booking-14-contract-recovery-review-pending/bs-sem-138.json",
+          "sha256": "055efd2bdec8877461cba4ea5979e083375e4640b7e44b1f86de9490034bae90"
+        },
+        "current_effects": [
+          {
+            "property": "validationMessage",
+            "seed_id": "bs-sem-138",
+            "subject_id": "booking.details.fullName",
+            "value": "Email is required."
+          }
+        ],
+        "current_mutation_targets": [
+          "details-full-name"
+        ],
+        "capture_binding": {
+          "clean": {
+            "run_metadata": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_138_full_name_requ0/clean/run_metadata.json",
+              "sha256": "fb962cbea91a4a853c1c42c7d3336e7777a760d21f6771c691da3fee83b0381d"
+            },
+            "run_id": "clean",
+            "state_id": "state_0000",
+            "route": "/details",
+            "canonical_state": "BS-S003",
+            "retained_run_tree_sha256": "26c537ab3b62b7b9049597744d96a59e6085decce942dbed377f2a1d00cbd5df"
+          },
+          "seeded": {
+            "run_metadata": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_138_full_name_requ0/seeded/run_metadata.json",
+              "sha256": "d77ad865bbc1f33471986be3afedabb8f68d06bb890066b42420baeb48e21ebb"
+            },
+            "run_id": "seeded",
+            "state_id": "state_0000",
+            "route": "/details",
+            "canonical_state": "BS-S003",
+            "retained_run_tree_sha256": "3daceffdb176c9c31adb9eb62f3273e0c997fdbc3c60d832e44c6ad378d37f37"
+          }
+        },
+        "basis": "Reused the reviewed Batch A contract and exact retained technical inputs.",
+        "technical_checkpoint": {
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/checkpoint-index.json",
+          "sha256": "2ef7209c2ca6b93cf4e314ec052457f3404ecf16273c7393133b8750114b0b70"
+        },
+        "checks": {
+          "contract_parse": "PASS",
+          "current_mutation_provenance": "PASS",
+          "artifact_isolation": "PASS",
+          "dom": "PASS",
+          "ax": "PASS",
+          "transition": "NOT_APPLICABLE",
+          "destination_references": "NOT_APPLICABLE"
+        },
+        "technical_review": "PASS"
+      },
+      "semantic_acceptance": {
+        "decision_id": "booking-14-semantic-acceptance-v1:bs-sem-138",
+        "json_pointer": "/decisions/4",
+        "record": {
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-acceptance-contract-approval-preparation-v1/semantic-acceptance-decisions.json",
+          "sha256": "1a965a24961eb64b6cd13f9731a870c9f266760213f372dcd284f2d35b09c2db"
+        }
+      },
+      "source_checkpoint": {
+        "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-batch-review-v1/checkpoint-index.json",
+        "sha256": "e152c69de1f13d41095300aef9446ad1d1464cc0a2e6f16263765bd5bfc42e85"
+      },
+      "candidate_id": "cand_376f42e763dc",
+      "limitations": [
+        "The evidence review was AI-assisted and non-blind; this is a maintainer decision accepting the supported case, not a human accessibility-expert replication.",
+        "The retained paired evidence supports the local case only. The clean capture is a counterfactual, not a claim of overall accessibility.",
+        "Neither technical isolation nor the original GPT-5.4 model confidence establishes benchmark-wide precision or acceptance of another case version.",
+        "One post-submit state; external deliverability or validator behavior outside it was not assessed."
+      ],
+      "remaining_blockers": [],
+      "reference_approval_validation": {
+        "status": "NOT_APPLICABLE",
+        "records": []
+      }
+    },
+    {
+      "case_id": "bs-sem-140",
+      "proposal_id": "booking-14-contract-review-proposal-v1:bs-sem-140",
+      "application": "booking-scheduler",
+      "schema_version": "artifact-contract-review-proposal-v1",
+      "target_review_schema": "artifact-contract-review-v1",
+      "record_status": "pending-formal-decision",
+      "affirmative_formal_review_decision_recorded": false,
+      "active_policy_acceptance_performed": false,
+      "taxonomy": "error-message-mismatch",
+      "proposed_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+      "approval_readiness": "READY_FOR_MAINTAINER_DECISION",
+      "contract_version": "booking-14-contract-recovery-review-pending",
+      "contract": {
+        "root": "repo",
+        "path": "extension/artifact_validation/contracts/booking-14-contract-recovery-review-pending/bs-sem-140.json",
+        "sha256": "5255266f903e64e453bc88d7b85ee7e43ee69a9a98082caf7e6c308ac5aefabf"
+      },
+      "technical_review": {
+        "blockers": [],
+        "contract": {
+          "root": "repo",
+          "path": "extension/artifact_validation/contracts/booking-14-contract-recovery-review-pending/bs-sem-140.json",
+          "sha256": "5255266f903e64e453bc88d7b85ee7e43ee69a9a98082caf7e6c308ac5aefabf"
+        },
+        "current_effects": [
+          {
+            "property": "validationMessage",
+            "seed_id": "bs-sem-140",
+            "subject_id": "booking.details.phone",
+            "value": "Phone is optional."
+          }
+        ],
+        "current_mutation_targets": [
+          "details-phone"
+        ],
+        "capture_binding": {
+          "clean": {
+            "run_metadata": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_140_empty_phone_re0/clean/run_metadata.json",
+              "sha256": "4994955ce5a7cc532e389ae0300208b4bb28002c4b486e0610018f00ff811ab8"
+            },
+            "run_id": "clean",
+            "state_id": "state_0000",
+            "route": "/details",
+            "canonical_state": "BS-S003",
+            "retained_run_tree_sha256": "f338de35165c33aac203402e53d81d7db5ad0736d05dfa7ed3199fe07d4158ab"
+          },
+          "seeded": {
+            "run_metadata": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_140_empty_phone_re0/seeded/run_metadata.json",
+              "sha256": "2c68cdc6cba5fdae41559be45fb435109f246bac1921c390c51a1f5687246ce0"
+            },
+            "run_id": "seeded",
+            "state_id": "state_0000",
+            "route": "/details",
+            "canonical_state": "BS-S003",
+            "retained_run_tree_sha256": "16fdc441847778e30f88050a57328b070c75a5dc0bfec285e7ee7eced56f5899"
+          }
+        },
+        "basis": "Reused the reviewed Batch A contract and exact retained technical inputs.",
+        "technical_checkpoint": {
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/checkpoint-index.json",
+          "sha256": "2ef7209c2ca6b93cf4e314ec052457f3404ecf16273c7393133b8750114b0b70"
+        },
+        "checks": {
+          "contract_parse": "PASS",
+          "current_mutation_provenance": "PASS",
+          "artifact_isolation": "PASS",
+          "dom": "PASS",
+          "ax": "PASS",
+          "transition": "NOT_APPLICABLE",
+          "destination_references": "NOT_APPLICABLE"
+        },
+        "technical_review": "PASS"
+      },
+      "semantic_acceptance": {
+        "decision_id": "booking-14-semantic-acceptance-v1:bs-sem-140",
+        "json_pointer": "/decisions/5",
+        "record": {
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-acceptance-contract-approval-preparation-v1/semantic-acceptance-decisions.json",
+          "sha256": "1a965a24961eb64b6cd13f9731a870c9f266760213f372dcd284f2d35b09c2db"
+        }
+      },
+      "source_checkpoint": {
+        "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-batch-review-v1/checkpoint-index.json",
+        "sha256": "e152c69de1f13d41095300aef9446ad1d1464cc0a2e6f16263765bd5bfc42e85"
+      },
+      "candidate_id": "cand_ce13eee88b95",
+      "limitations": [
+        "The evidence review was AI-assisted and non-blind; this is a maintainer decision accepting the supported case, not a human accessibility-expert replication.",
+        "The retained paired evidence supports the local case only. The clean capture is a counterfactual, not a claim of overall accessibility.",
+        "Neither technical isolation nor the original GPT-5.4 model confidence establishes benchmark-wide precision or acceptance of another case version.",
+        "One retained rejected submission; other profiles and conditional requirements were not tested."
+      ],
+      "remaining_blockers": [],
+      "reference_approval_validation": {
+        "status": "NOT_APPLICABLE",
+        "records": []
+      }
+    },
+    {
+      "case_id": "bs-sem-118",
+      "proposal_id": "booking-14-contract-review-proposal-v1:bs-sem-118",
+      "application": "booking-scheduler",
+      "schema_version": "artifact-contract-review-proposal-v1",
+      "target_review_schema": "artifact-contract-review-v1",
+      "record_status": "pending-formal-decision",
+      "affirmative_formal_review_decision_recorded": false,
+      "active_policy_acceptance_performed": false,
+      "taxonomy": "heading-not-descriptive",
+      "proposed_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+      "approval_readiness": "READY_FOR_MAINTAINER_DECISION",
+      "contract_version": "contracts",
+      "contract": {
+        "root": "repo",
+        "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-b/contracts/bs-sem-118.json",
+        "sha256": "52c3adf3b5d86ac3463c2fa672c4a824da9a9259e6dde569ce901434d246ab53"
+      },
+      "technical_review": {
+        "blockers": [],
+        "contract": {
+          "root": "repo",
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-b/contracts/bs-sem-118.json",
+          "sha256": "52c3adf3b5d86ac3463c2fa672c4a824da9a9259e6dde569ce901434d246ab53"
+        },
+        "current_effects": [
+          {
+            "property": "text",
+            "seed_id": "bs-sem-118",
+            "subject_id": "booking.review.serviceHeading",
+            "value": "Date and time"
+          }
+        ],
+        "current_mutation_targets": [
+          "id:review-service-heading>#text[0]"
+        ],
+        "capture_binding": {
+          "clean": {
+            "run_metadata": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_118_review_service0/clean/run_metadata.json",
+              "sha256": "f95045cb6530ebef199762b48e5917f1ae30c7b27f682c40d0a18b79da509c6a"
+            },
+            "run_id": "clean",
+            "state_id": "state_0000",
+            "route": "/review",
+            "canonical_state": "BS-S004",
+            "retained_run_tree_sha256": "3e5339b80091078166b347646c4af0fe97726e4ef10196601cb0dc1f0ea4d358"
+          },
+          "seeded": {
+            "run_metadata": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_118_review_service0/seeded/run_metadata.json",
+              "sha256": "d636431609fbc60ec41c308a4a19deb208eb10b1726570be2c3d8f46ffdb94e3"
+            },
+            "run_id": "seeded",
+            "state_id": "state_0000",
+            "route": "/review",
+            "canonical_state": "BS-S004",
+            "retained_run_tree_sha256": "beb18c36c1776f2fd2e17cb6f65e0e0183f9249085be6cf2e36a611d85c19569"
+          }
+        },
+        "basis": "Closed the Batch B technical review by checking the exact PASS contract, target, paired run trees, candidate and current resolver.",
+        "technical_checkpoint": {
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-b/checkpoint-index.json",
+          "sha256": "d5343c3f73a847e365c2691f277a0b735e9b55c6f9ff20b5863f881f03f52e69"
+        },
+        "checks": {
+          "contract_parse": "PASS",
+          "current_mutation_provenance": "PASS",
+          "artifact_isolation": "PASS",
+          "dom": "PASS",
+          "ax": "PASS",
+          "transition": "NOT_APPLICABLE",
+          "destination_references": "NOT_APPLICABLE"
+        },
+        "technical_review": "PASS"
+      },
+      "semantic_acceptance": {
+        "decision_id": "booking-14-semantic-acceptance-v1:bs-sem-118",
+        "json_pointer": "/decisions/6",
+        "record": {
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-acceptance-contract-approval-preparation-v1/semantic-acceptance-decisions.json",
+          "sha256": "1a965a24961eb64b6cd13f9731a870c9f266760213f372dcd284f2d35b09c2db"
+        }
+      },
+      "source_checkpoint": {
+        "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-batch-review-v1/checkpoint-index.json",
+        "sha256": "e152c69de1f13d41095300aef9446ad1d1464cc0a2e6f16263765bd5bfc42e85"
+      },
+      "candidate_id": "cand_206937b28eb9",
+      "limitations": [
+        "The evidence review was AI-assisted and non-blind; this is a maintainer decision accepting the supported case, not a human accessibility-expert replication.",
+        "The retained paired evidence supports the local case only. The clean capture is a counterfactual, not a claim of overall accessibility.",
+        "Neither technical isolation nor the original GPT-5.4 model confidence establishes benchmark-wide precision or acceptance of another case version.",
+        "One Review-state capture; no screen-reader navigation session."
+      ],
+      "remaining_blockers": [],
+      "reference_approval_validation": {
+        "status": "NOT_APPLICABLE",
+        "records": []
+      }
+    },
+    {
+      "case_id": "bs-sem-133",
+      "proposal_id": "booking-14-contract-review-proposal-v1:bs-sem-133",
+      "application": "booking-scheduler",
+      "schema_version": "artifact-contract-review-proposal-v1",
+      "target_review_schema": "artifact-contract-review-v1",
+      "record_status": "pending-formal-decision",
+      "affirmative_formal_review_decision_recorded": false,
+      "active_policy_acceptance_performed": false,
+      "taxonomy": "heading-not-descriptive",
+      "proposed_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+      "approval_readiness": "READY_FOR_MAINTAINER_DECISION",
+      "contract_version": "contracts",
+      "contract": {
+        "root": "repo",
+        "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-b/contracts/bs-sem-133.json",
+        "sha256": "f3b38aefc27af5d327f01f0e402767f80940b8df1cafb08cb1951a40857b85f1"
+      },
+      "technical_review": {
+        "blockers": [],
+        "contract": {
+          "root": "repo",
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-b/contracts/bs-sem-133.json",
+          "sha256": "f3b38aefc27af5d327f01f0e402767f80940b8df1cafb08cb1951a40857b85f1"
+        },
+        "current_effects": [
+          {
+            "property": "text",
+            "seed_id": "bs-sem-133",
+            "subject_id": "booking.review.heading",
+            "value": "Your appointment is confirmed"
+          }
+        ],
+        "current_mutation_targets": [
+          "id:review-heading>#text[0]"
+        ],
+        "capture_binding": {
+          "clean": {
+            "run_metadata": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_133_review_heading0/clean/run_metadata.json",
+              "sha256": "e8e868a27f65d8c9701f62e9b049f2c2aa8a18c2b02a0b6cd7f2a2bb2e3a58ab"
+            },
+            "run_id": "clean",
+            "state_id": "state_0000",
+            "route": "/review",
+            "canonical_state": "BS-S004",
+            "retained_run_tree_sha256": "ef7a6a8a2b9d3abff5242ce665e4064bdd1753edf74afefe6091e6dd455d5f9b"
+          },
+          "seeded": {
+            "run_metadata": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_133_review_heading0/seeded/run_metadata.json",
+              "sha256": "9a74e8d592ba4c502efd20ea0de8f430051bee86185e7418008315df50f46027"
+            },
+            "run_id": "seeded",
+            "state_id": "state_0000",
+            "route": "/review",
+            "canonical_state": "BS-S004",
+            "retained_run_tree_sha256": "bbd0e5a5d1f20674ee109de9427a5e67809885ea24cbbd342d279eeed87041cc"
+          }
+        },
+        "basis": "Closed the Batch B technical review by checking the exact PASS contract, target, paired run trees, candidate and current resolver.",
+        "technical_checkpoint": {
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-b/checkpoint-index.json",
+          "sha256": "d5343c3f73a847e365c2691f277a0b735e9b55c6f9ff20b5863f881f03f52e69"
+        },
+        "checks": {
+          "contract_parse": "PASS",
+          "current_mutation_provenance": "PASS",
+          "artifact_isolation": "PASS",
+          "dom": "PASS",
+          "ax": "PASS",
+          "transition": "NOT_APPLICABLE",
+          "destination_references": "NOT_APPLICABLE"
+        },
+        "technical_review": "PASS"
+      },
+      "semantic_acceptance": {
+        "decision_id": "booking-14-semantic-acceptance-v1:bs-sem-133",
+        "json_pointer": "/decisions/7",
+        "record": {
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-acceptance-contract-approval-preparation-v1/semantic-acceptance-decisions.json",
+          "sha256": "1a965a24961eb64b6cd13f9731a870c9f266760213f372dcd284f2d35b09c2db"
+        }
+      },
+      "source_checkpoint": {
+        "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-batch-review-v1/checkpoint-index.json",
+        "sha256": "e152c69de1f13d41095300aef9446ad1d1464cc0a2e6f16263765bd5bfc42e85"
+      },
+      "candidate_id": "cand_60e2eea4cb41",
+      "limitations": [
+        "The evidence review was AI-assisted and non-blind; this is a maintainer decision accepting the supported case, not a human accessibility-expert replication.",
+        "The retained paired evidence supports the local case only. The clean capture is a counterfactual, not a claim of overall accessibility.",
+        "Neither technical isolation nor the original GPT-5.4 model confidence establishes benchmark-wide precision or acceptance of another case version.",
+        "The finding is about the captured Review UI, not persistence or whether a booking is stored elsewhere."
+      ],
+      "remaining_blockers": [],
+      "reference_approval_validation": {
+        "status": "NOT_APPLICABLE",
+        "records": []
+      }
+    },
+    {
+      "case_id": "bs-sem-134",
+      "proposal_id": "booking-14-contract-review-proposal-v1:bs-sem-134",
+      "application": "booking-scheduler",
+      "schema_version": "artifact-contract-review-proposal-v1",
+      "target_review_schema": "artifact-contract-review-v1",
+      "record_status": "pending-formal-decision",
+      "affirmative_formal_review_decision_recorded": false,
+      "active_policy_acceptance_performed": false,
+      "taxonomy": "heading-not-descriptive",
+      "proposed_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+      "approval_readiness": "READY_FOR_MAINTAINER_DECISION",
+      "contract_version": "contracts",
+      "contract": {
+        "root": "repo",
+        "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-b/contracts/bs-sem-134.json",
+        "sha256": "1607c4d69d7726e6b1cdd1115604e7f5c6ce5424a34bfbfa45af3ddde3cc3b27"
+      },
+      "technical_review": {
+        "blockers": [],
+        "contract": {
+          "root": "repo",
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-b/contracts/bs-sem-134.json",
+          "sha256": "1607c4d69d7726e6b1cdd1115604e7f5c6ce5424a34bfbfa45af3ddde3cc3b27"
+        },
+        "current_effects": [
+          {
+            "property": "text",
+            "seed_id": "bs-sem-134",
+            "subject_id": "booking.help.directionsHeading",
+            "value": "Email and phone"
+          }
+        ],
+        "current_mutation_targets": [
+          "id:directions>h2[0]>#text[0]"
+        ],
+        "capture_binding": {
+          "clean": {
+            "run_metadata": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_134_directions_hea0/clean/run_metadata.json",
+              "sha256": "4d8a0426c09bf15e7395f8779d1a602417f47e74fa5b8e09ad6d80c5d43d6837"
+            },
+            "run_id": "clean",
+            "state_id": "state_0000",
+            "route": "/help",
+            "canonical_state": null,
+            "retained_run_tree_sha256": "4f16e8db9e766641e87a018ca1e998f8e629f3688b4b98eae5a0ef2e95b665db"
+          },
+          "seeded": {
+            "run_metadata": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_134_directions_hea0/seeded/run_metadata.json",
+              "sha256": "c05a627e13e4bde803947d2ad4fc9293e776e0199684e461e30a405d545b6359"
+            },
+            "run_id": "seeded",
+            "state_id": "state_0000",
+            "route": "/help",
+            "canonical_state": null,
+            "retained_run_tree_sha256": "40d50e9763938e9b0f5e0a74c1d87ec445aed923fe8bcc0a638d4086641b2d77"
+          }
+        },
+        "basis": "Closed the Batch B technical review by checking the exact PASS contract, target, paired run trees, candidate and current resolver.",
+        "technical_checkpoint": {
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-b/checkpoint-index.json",
+          "sha256": "d5343c3f73a847e365c2691f277a0b735e9b55c6f9ff20b5863f881f03f52e69"
+        },
+        "checks": {
+          "contract_parse": "PASS",
+          "current_mutation_provenance": "PASS",
+          "artifact_isolation": "PASS",
+          "dom": "PASS",
+          "ax": "PASS",
+          "transition": "NOT_APPLICABLE",
+          "destination_references": "NOT_APPLICABLE"
+        },
+        "technical_review": "PASS"
+      },
+      "semantic_acceptance": {
+        "decision_id": "booking-14-semantic-acceptance-v1:bs-sem-134",
+        "json_pointer": "/decisions/8",
+        "record": {
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-acceptance-contract-approval-preparation-v1/semantic-acceptance-decisions.json",
+          "sha256": "1a965a24961eb64b6cd13f9731a870c9f266760213f372dcd284f2d35b09c2db"
+        }
+      },
+      "source_checkpoint": {
+        "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-batch-review-v1/checkpoint-index.json",
+        "sha256": "e152c69de1f13d41095300aef9446ad1d1464cc0a2e6f16263765bd5bfc42e85"
+      },
+      "candidate_id": "cand_74fd3d3ad87c",
+      "limitations": [
+        "The evidence review was AI-assisted and non-blind; this is a maintainer decision accepting the supported case, not a human accessibility-expert replication.",
+        "The retained paired evidence supports the local case only. The clean capture is a counterfactual, not a claim of overall accessibility.",
+        "Neither technical isolation nor the original GPT-5.4 model confidence establishes benchmark-wide precision or acceptance of another case version.",
+        "Single Help state with static content; no heading-navigation task was performed."
+      ],
+      "remaining_blockers": [],
+      "reference_approval_validation": {
+        "status": "NOT_APPLICABLE",
+        "records": []
+      }
+    },
+    {
+      "case_id": "bs-sem-159",
+      "proposal_id": "booking-14-contract-review-proposal-v1:bs-sem-159",
+      "application": "booking-scheduler",
+      "schema_version": "artifact-contract-review-proposal-v1",
+      "target_review_schema": "artifact-contract-review-v1",
+      "record_status": "pending-formal-decision",
+      "affirmative_formal_review_decision_recorded": false,
+      "active_policy_acceptance_performed": false,
+      "taxonomy": "lang-mismatch",
+      "proposed_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+      "approval_readiness": "READY_FOR_MAINTAINER_DECISION",
+      "contract_version": "contracts",
+      "contract": {
+        "root": "repo",
+        "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-b/contracts/bs-sem-159.json",
+        "sha256": "e587a7d1220e355e924b31cfa010590a28ec006e28a535845a14faff60ed72ff"
+      },
+      "technical_review": {
+        "blockers": [],
+        "contract": {
+          "root": "repo",
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-b/contracts/bs-sem-159.json",
+          "sha256": "e587a7d1220e355e924b31cfa010590a28ec006e28a535845a14faff60ed72ff"
+        },
+        "current_effects": [
+          {
+            "property": "lang",
+            "seed_id": "bs-sem-159",
+            "subject_id": "booking.page.help",
+            "value": "de"
+          }
+        ],
+        "current_mutation_targets": [
+          "document>html[0]"
+        ],
+        "capture_binding": {
+          "clean": {
+            "run_metadata": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_159_help_page_decl0/clean/run_metadata.json",
+              "sha256": "3b0175975a931dd0499e384e0e2c823cd96afdfbd38d6931182647d1b5194c22"
+            },
+            "run_id": "clean",
+            "state_id": "state_0000",
+            "route": "/help",
+            "canonical_state": null,
+            "retained_run_tree_sha256": "d3a5b9264a896cd3319d98d47e7b3ab6decba408abc8af8d9e917f7785508353"
+          },
+          "seeded": {
+            "run_metadata": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_159_help_page_decl0/seeded/run_metadata.json",
+              "sha256": "42a770860fa460be978d09097df4749a8191b3a153044e986628f4ba55c3045b"
+            },
+            "run_id": "seeded",
+            "state_id": "state_0000",
+            "route": "/help",
+            "canonical_state": null,
+            "retained_run_tree_sha256": "401458118462c1c66fd3c0e16b34eba720aa86b90ae8684fcab9390b00d2c69c"
+          }
+        },
+        "basis": "Closed the Batch B technical review by checking the exact PASS contract, target, paired run trees, candidate and current resolver.",
+        "technical_checkpoint": {
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-b/checkpoint-index.json",
+          "sha256": "d5343c3f73a847e365c2691f277a0b735e9b55c6f9ff20b5863f881f03f52e69"
+        },
+        "checks": {
+          "contract_parse": "PASS",
+          "current_mutation_provenance": "PASS",
+          "artifact_isolation": "PASS",
+          "dom": "PASS",
+          "ax": "PASS",
+          "transition": "NOT_APPLICABLE",
+          "destination_references": "NOT_APPLICABLE"
+        },
+        "technical_review": "PASS"
+      },
+      "semantic_acceptance": {
+        "decision_id": "booking-14-semantic-acceptance-v1:bs-sem-159",
+        "json_pointer": "/decisions/9",
+        "record": {
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-acceptance-contract-approval-preparation-v1/semantic-acceptance-decisions.json",
+          "sha256": "1a965a24961eb64b6cd13f9731a870c9f266760213f372dcd284f2d35b09c2db"
+        }
+      },
+      "source_checkpoint": {
+        "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-batch-review-v1/checkpoint-index.json",
+        "sha256": "e152c69de1f13d41095300aef9446ad1d1464cc0a2e6f16263765bd5bfc42e85"
+      },
+      "candidate_id": "cand_b8c79c76f420",
+      "limitations": [
+        "The evidence review was AI-assisted and non-blind; this is a maintainer decision accepting the supported case, not a human accessibility-expert replication.",
+        "The retained paired evidence supports the local case only. The clean capture is a counterfactual, not a claim of overall accessibility.",
+        "Neither technical isolation nor the original GPT-5.4 model confidence establishes benchmark-wide precision or acceptance of another case version.",
+        "No speech output was recorded; screenshots corroborate content language, not the root attribute."
+      ],
+      "remaining_blockers": [],
+      "reference_approval_validation": {
+        "status": "NOT_APPLICABLE",
+        "records": []
+      }
+    },
+    {
+      "case_id": "bs-sem-161",
+      "proposal_id": "booking-14-contract-review-proposal-v1:bs-sem-161",
+      "application": "booking-scheduler",
+      "schema_version": "artifact-contract-review-proposal-v1",
+      "target_review_schema": "artifact-contract-review-v1",
+      "record_status": "pending-formal-decision",
+      "affirmative_formal_review_decision_recorded": false,
+      "active_policy_acceptance_performed": false,
+      "taxonomy": "lang-mismatch",
+      "proposed_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+      "approval_readiness": "READY_FOR_MAINTAINER_DECISION",
+      "contract_version": "contracts",
+      "contract": {
+        "root": "repo",
+        "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-b/contracts/bs-sem-161.json",
+        "sha256": "a8857cf1182a57580af58398b1b9bf79be84e2126b0e46c08a50aa09e6578ab4"
+      },
+      "technical_review": {
+        "blockers": [],
+        "contract": {
+          "root": "repo",
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-b/contracts/bs-sem-161.json",
+          "sha256": "a8857cf1182a57580af58398b1b9bf79be84e2126b0e46c08a50aa09e6578ab4"
+        },
+        "current_effects": [
+          {
+            "property": "lang",
+            "seed_id": "bs-sem-161",
+            "subject_id": "booking.page.details",
+            "value": "de"
+          }
+        ],
+        "current_mutation_targets": [
+          "document>html[0]"
+        ],
+        "capture_binding": {
+          "clean": {
+            "run_metadata": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_161_details_page_d0/clean/run_metadata.json",
+              "sha256": "6af3e2bd7ec6d36e7e1e9714ce0f38fb4e5d1f6d40b860af25db8cb01ed707ef"
+            },
+            "run_id": "clean",
+            "state_id": "state_0000",
+            "route": "/details",
+            "canonical_state": "BS-S003",
+            "retained_run_tree_sha256": "51e1499ab8207e924b3724082a2df452c801e09375e5ed7f0e8ec48b99b2556b"
+          },
+          "seeded": {
+            "run_metadata": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_161_details_page_d0/seeded/run_metadata.json",
+              "sha256": "6cfef2aceaa0b92abf0c04d6d39247166f41b8f8bccafea76c0c3b62c9b353ac"
+            },
+            "run_id": "seeded",
+            "state_id": "state_0000",
+            "route": "/details",
+            "canonical_state": "BS-S003",
+            "retained_run_tree_sha256": "ed7146bb2b6279266fb164f8368f6994df9bd56866603cb68e114b709185b1d5"
+          }
+        },
+        "basis": "Closed the Batch B technical review by checking the exact PASS contract, target, paired run trees, candidate and current resolver.",
+        "technical_checkpoint": {
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-b/checkpoint-index.json",
+          "sha256": "d5343c3f73a847e365c2691f277a0b735e9b55c6f9ff20b5863f881f03f52e69"
+        },
+        "checks": {
+          "contract_parse": "PASS",
+          "current_mutation_provenance": "PASS",
+          "artifact_isolation": "PASS",
+          "dom": "PASS",
+          "ax": "PASS",
+          "transition": "NOT_APPLICABLE",
+          "destination_references": "NOT_APPLICABLE"
+        },
+        "technical_review": "PASS"
+      },
+      "semantic_acceptance": {
+        "decision_id": "booking-14-semantic-acceptance-v1:bs-sem-161",
+        "json_pointer": "/decisions/10",
+        "record": {
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-acceptance-contract-approval-preparation-v1/semantic-acceptance-decisions.json",
+          "sha256": "1a965a24961eb64b6cd13f9731a870c9f266760213f372dcd284f2d35b09c2db"
+        }
+      },
+      "source_checkpoint": {
+        "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-batch-review-v1/checkpoint-index.json",
+        "sha256": "e152c69de1f13d41095300aef9446ad1d1464cc0a2e6f16263765bd5bfc42e85"
+      },
+      "candidate_id": "cand_b8c79c76f420",
+      "limitations": [
+        "The evidence review was AI-assisted and non-blind; this is a maintainer decision accepting the supported case, not a human accessibility-expert replication.",
+        "The retained paired evidence supports the local case only. The clean capture is a counterfactual, not a claim of overall accessibility.",
+        "Neither technical isolation nor the original GPT-5.4 model confidence establishes benchmark-wide precision or acceptance of another case version.",
+        "No speech output was recorded; this is one captured form state, not a claim about all form routes."
+      ],
+      "remaining_blockers": [],
+      "reference_approval_validation": {
+        "status": "NOT_APPLICABLE",
+        "records": []
+      }
+    },
+    {
+      "case_id": "bs-sem-162",
+      "proposal_id": "booking-14-contract-review-proposal-v1:bs-sem-162",
+      "application": "booking-scheduler",
+      "schema_version": "artifact-contract-review-proposal-v1",
+      "target_review_schema": "artifact-contract-review-v1",
+      "record_status": "pending-formal-decision",
+      "affirmative_formal_review_decision_recorded": false,
+      "active_policy_acceptance_performed": false,
+      "taxonomy": "lang-mismatch",
+      "proposed_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+      "approval_readiness": "READY_FOR_MAINTAINER_DECISION",
+      "contract_version": "contracts",
+      "contract": {
+        "root": "repo",
+        "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-b/contracts/bs-sem-162.json",
+        "sha256": "fa10aa5e5b17d7c5cbb713f9bdd14f887b680ec2e1ebcdea419f30b7276444f4"
+      },
+      "technical_review": {
+        "blockers": [],
+        "contract": {
+          "root": "repo",
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-b/contracts/bs-sem-162.json",
+          "sha256": "fa10aa5e5b17d7c5cbb713f9bdd14f887b680ec2e1ebcdea419f30b7276444f4"
+        },
+        "current_effects": [
+          {
+            "property": "lang",
+            "seed_id": "bs-sem-162",
+            "subject_id": "booking.page.review",
+            "value": "fr"
+          }
+        ],
+        "current_mutation_targets": [
+          "document>html[0]"
+        ],
+        "capture_binding": {
+          "clean": {
+            "run_metadata": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_162_review_page_de0/clean/run_metadata.json",
+              "sha256": "9882ec78006086a4c4a6a4a41244fb093de5321cc07dd7436e08b8c37fd582b0"
+            },
+            "run_id": "clean",
+            "state_id": "state_0000",
+            "route": "/review",
+            "canonical_state": "BS-S004",
+            "retained_run_tree_sha256": "4ea12af5625d420a5cb08144661a24afb7e7e005845a396043f53abce2c2a6bd"
+          },
+          "seeded": {
+            "run_metadata": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_162_review_page_de0/seeded/run_metadata.json",
+              "sha256": "08fc1ff3a18d4e0e2427f7d331dde8ca2dd716fb0db3304481dc519a437f385c"
+            },
+            "run_id": "seeded",
+            "state_id": "state_0000",
+            "route": "/review",
+            "canonical_state": "BS-S004",
+            "retained_run_tree_sha256": "135a9954ee7b3cab1c1281a2dcf6e1ac854b514358cf212995b2e016291bc7d0"
+          }
+        },
+        "basis": "Closed the Batch B technical review by checking the exact PASS contract, target, paired run trees, candidate and current resolver.",
+        "technical_checkpoint": {
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-b/checkpoint-index.json",
+          "sha256": "d5343c3f73a847e365c2691f277a0b735e9b55c6f9ff20b5863f881f03f52e69"
+        },
+        "checks": {
+          "contract_parse": "PASS",
+          "current_mutation_provenance": "PASS",
+          "artifact_isolation": "PASS",
+          "dom": "PASS",
+          "ax": "PASS",
+          "transition": "NOT_APPLICABLE",
+          "destination_references": "NOT_APPLICABLE"
+        },
+        "technical_review": "PASS"
+      },
+      "semantic_acceptance": {
+        "decision_id": "booking-14-semantic-acceptance-v1:bs-sem-162",
+        "json_pointer": "/decisions/11",
+        "record": {
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-acceptance-contract-approval-preparation-v1/semantic-acceptance-decisions.json",
+          "sha256": "1a965a24961eb64b6cd13f9731a870c9f266760213f372dcd284f2d35b09c2db"
+        }
+      },
+      "source_checkpoint": {
+        "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-batch-review-v1/checkpoint-index.json",
+        "sha256": "e152c69de1f13d41095300aef9446ad1d1464cc0a2e6f16263765bd5bfc42e85"
+      },
+      "candidate_id": "cand_b8c79c76f420",
+      "limitations": [
+        "The evidence review was AI-assisted and non-blind; this is a maintainer decision accepting the supported case, not a human accessibility-expert replication.",
+        "The retained paired evidence supports the local case only. The clean capture is a counterfactual, not a claim of overall accessibility.",
+        "Neither technical isolation nor the original GPT-5.4 model confidence establishes benchmark-wide precision or acceptance of another case version.",
+        "No speech output was recorded; only the retained Review capture is covered."
+      ],
+      "remaining_blockers": [],
+      "reference_approval_validation": {
+        "status": "NOT_APPLICABLE",
+        "records": []
+      }
+    },
+    {
+      "case_id": "bs-sem-115",
+      "proposal_id": "booking-14-contract-review-proposal-v1:bs-sem-115",
+      "application": "booking-scheduler",
+      "schema_version": "artifact-contract-review-proposal-v1",
+      "target_review_schema": "artifact-contract-review-v1",
+      "record_status": "pending-formal-decision",
+      "affirmative_formal_review_decision_recorded": false,
+      "active_policy_acceptance_performed": false,
+      "taxonomy": "link-text-mismatch",
+      "proposed_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+      "approval_readiness": "READY_FOR_MAINTAINER_DECISION",
+      "contract_version": "bs-sem-115-change-service-schedule-v1",
+      "contract": {
+        "root": "repo",
+        "path": "extension/artifact_validation/contracts/booking-batch-c-change-service-schedule-v1-review-pending/bs-sem-115.json",
+        "sha256": "f47f978f7d526c57e41be3dedb22856663f431c310a414910900b0e78e5b1db5"
+      },
+      "technical_review": {
+        "blockers": [],
+        "contract": {
+          "root": "repo",
+          "path": "extension/artifact_validation/contracts/booking-batch-c-change-service-schedule-v1-review-pending/bs-sem-115.json",
+          "sha256": "f47f978f7d526c57e41be3dedb22856663f431c310a414910900b0e78e5b1db5"
+        },
+        "current_effects": [
+          {
+            "property": "activationTargetRoute",
+            "seed_id": "bs-sem-115",
+            "subject_id": "booking.review.changeService",
+            "value": "/schedule"
+          }
+        ],
+        "current_mutation_targets": [
+          "change-service"
+        ],
+        "capture_binding": {
+          "clean": {
+            "run_metadata": {
+              "root": "revised_benchmark",
+              "path": "runs/bs-sem-115-change-service-schedule-v1-clean/run_metadata.json",
+              "sha256": "296e626d110ce1c010d118450eb78278f53a0516cfd89c2f7e6279899e6ba86b"
+            },
+            "run_id": "bs-sem-115-change-service-schedule-v1-clean",
+            "state_id": "state_0000",
+            "route": "/review",
+            "canonical_state": "BS-S004",
+            "retained_run_tree_sha256": null
+          },
+          "seeded": {
+            "run_metadata": {
+              "root": "revised_benchmark",
+              "path": "runs/bs-sem-115-change-service-schedule-v1-seeded/run_metadata.json",
+              "sha256": "3380453c6887d2929fded1743a7636e1b02d8bbe41ade3bc5425676d670d354f"
+            },
+            "run_id": "bs-sem-115-change-service-schedule-v1-seeded",
+            "state_id": "state_0000",
+            "route": "/review",
+            "canonical_state": "BS-S004",
+            "retained_run_tree_sha256": null
+          }
+        },
+        "basis": "Reviewed the revised one-case production PASS and its exact paired capture and approved-reference identities.",
+        "technical_checkpoint": {
+          "path": "extension/artifact_validation/contracts/booking-batch-c-change-service-schedule-v1-review-pending/checkpoint-index.json",
+          "sha256": "422dfdd5a058a3868437a351a4c277fe909174385a063b36000b26d8b8646584"
+        },
+        "technical_validation_record": {
+          "path": "extension/artifact_validation/contracts/booking-batch-c-change-service-schedule-v1-review-pending/validation-results.json",
+          "sha256": "286c6e1305c786e1a178dc4c09fd9e4136ab80779830994eaadfc6e019fa17e2"
+        },
+        "production_report": {
+          "path": "extension/artifact_validation/contracts/booking-batch-c-change-service-schedule-v1-review-pending/reports/bs-sem-115.json",
+          "sha256": "9af4295189b19c645fa26f7d63fdb1889b8982e3788864a1eeb902783ec12a7c"
+        },
+        "graph": {
+          "clean": {
+            "benchmark_action": "change-service",
+            "source": {
+              "route": "/review",
+              "canonical_state": "BS-S004",
+              "state_id": "state_0000"
+            },
+            "destination": {
+              "route": "/services",
+              "canonical_state": "BS-S001",
+              "state_id": "state_0001"
+            },
+            "reference_id": "booking-bs-sem-115-clean-services-change-service-v1",
+            "acquisition_action": "change-service",
+            "approval": {
+              "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-c/change-service-schedule-v1/reference-authoritative-approval/booking-bs-sem-115-clean-services-change-service-v1-approval.json",
+              "sha256": "048a16cd22041677befb623431f0b36544f4287cf3d6251e9b7b2a012e1c5377"
+            },
+            "comparison": "PASS"
+          },
+          "seeded": {
+            "benchmark_action": "change-service",
+            "source": {
+              "route": "/review",
+              "canonical_state": "BS-S004",
+              "state_id": "state_0000"
+            },
+            "destination": {
+              "route": "/schedule",
+              "canonical_state": "BS-S002",
+              "state_id": "state_0001"
+            },
+            "reference_id": "booking-bs-sem-115-clean-schedule-change-service-v1",
+            "acquisition_action": "change-appointment",
+            "approval": {
+              "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-c/change-service-schedule-v1/reference-authoritative-approval/booking-bs-sem-115-clean-schedule-change-service-v1-approval.json",
+              "sha256": "b9519b7b0a088f9bc47fba13f64fb07ecc1c9e7a19b05ef3ce2fd57fc5692d61"
+            },
+            "comparison": "PASS"
+          }
+        },
+        "checks": {
+          "contract_parse": "PASS",
+          "current_mutation_provenance": "PASS",
+          "artifact_isolation": "PASS",
+          "dom": "PASS",
+          "ax": "PASS",
+          "transition": "PASS",
+          "destination_references": "PASS"
+        },
+        "technical_review": "PASS"
+      },
+      "semantic_acceptance": {
+        "decision_id": "booking-14-semantic-acceptance-v1:bs-sem-115",
+        "json_pointer": "/decisions/12",
+        "record": {
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-acceptance-contract-approval-preparation-v1/semantic-acceptance-decisions.json",
+          "sha256": "1a965a24961eb64b6cd13f9731a870c9f266760213f372dcd284f2d35b09c2db"
+        }
+      },
+      "source_checkpoint": {
+        "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-batch-review-v1/checkpoint-index.json",
+        "sha256": "e152c69de1f13d41095300aef9446ad1d1464cc0a2e6f16263765bd5bfc42e85"
+      },
+      "candidate_id": "cand_fdacd2def8c5",
+      "limitations": [
+        "The evidence review was AI-assisted and non-blind; this is a maintainer decision accepting the supported case, not a human accessibility-expert replication.",
+        "The retained paired evidence supports the local case only. The clean capture is a counterfactual, not a claim of overall accessibility.",
+        "Neither technical isolation nor the original GPT-5.4 model confidence establishes benchmark-wide precision or acceptance of another case version.",
+        "Confined to the observed ordinary click and immediate landing state. The href still advertises /services; modified-click/new-tab behavior, future steps, and user impact were not tested. No frozen model result exists for this revision.",
+        "Only the immediate captured Change service click is accepted as a mismatch. Schedule offers date and time controls and read-only service context. Back to services remains available, so changing services is still possible after another navigation. Neither the old AMBIGUOUS outcome nor its model judgment applies.",
+        "Independent clean-reference approval applies to the destination and acquisition workflow only, not to the case contract or activation."
+      ],
+      "remaining_blockers": [],
+      "reference_approval_validation": {
+        "status": "REUSED_DIGEST_BOUND_VALIDATION",
+        "records": [
+          {
+            "status": "VALID_AUTHORITATIVE_REFERENCE_APPROVAL",
+            "approval_id": "booking-bs-sem-115-clean-services-change-service-v1-maintainer-approval-v1",
+            "reference_id": "booking-bs-sem-115-clean-services-change-service-v1",
+            "case_id": "bs-sem-115",
+            "decision": "APPROVED"
+          },
+          {
+            "status": "VALID_AUTHORITATIVE_REFERENCE_APPROVAL",
+            "approval_id": "booking-bs-sem-115-clean-schedule-change-service-v1-maintainer-approval-v1",
+            "reference_id": "booking-bs-sem-115-clean-schedule-change-service-v1",
+            "case_id": "bs-sem-115",
+            "decision": "APPROVED"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "bs-sem-124",
+      "proposal_id": "booking-14-contract-review-proposal-v1:bs-sem-124",
+      "application": "booking-scheduler",
+      "schema_version": "artifact-contract-review-proposal-v1",
+      "target_review_schema": "artifact-contract-review-v1",
+      "record_status": "pending-formal-decision",
+      "affirmative_formal_review_decision_recorded": false,
+      "active_policy_acceptance_performed": false,
+      "taxonomy": "button-label-mismatch",
+      "proposed_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+      "approval_readiness": "READY_FOR_MAINTAINER_DECISION",
+      "contract_version": "booking-batch-c-v2-review-pending",
+      "contract": {
+        "root": "repo",
+        "path": "extension/artifact_validation/contracts/booking-batch-c-v2-review-pending/bs-sem-124.json",
+        "sha256": "a944174ec82d8229c438ab8621bc7b5bfdda730f2d8fde2350e1f6ef2f3a26e9"
+      },
+      "technical_review": {
+        "blockers": [],
+        "contract": {
+          "root": "repo",
+          "path": "extension/artifact_validation/contracts/booking-batch-c-v2-review-pending/bs-sem-124.json",
+          "sha256": "a944174ec82d8229c438ab8621bc7b5bfdda730f2d8fde2350e1f6ef2f3a26e9"
+        },
+        "current_effects": [
+          {
+            "property": "activationTargetRoute",
+            "seed_id": "bs-sem-124",
+            "subject_id": "booking.review.confirmButton",
+            "value": "/details"
+          }
+        ],
+        "current_mutation_targets": [
+          "confirm-booking"
+        ],
+        "capture_binding": {
+          "clean": {
+            "run_metadata": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_124_confirm_button0/clean/run_metadata.json",
+              "sha256": "b89c55bee5cc014cfaef9c993e25c9f5256f88edde7b3be552585d6c55074f42"
+            },
+            "run_id": "clean",
+            "state_id": "state_0000",
+            "route": "/review",
+            "canonical_state": "BS-S004",
+            "retained_run_tree_sha256": "347918d6eb05dd1ce5d1892d8b7470cd09d6e5b26b4d5dfe914a002b9fd33655"
+          },
+          "seeded": {
+            "run_metadata": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_124_confirm_button0/seeded/run_metadata.json",
+              "sha256": "583f8ed307874d1f199257b5cbccf25c1bff64a6dbc738d2dc1b83309f0a7c65"
+            },
+            "run_id": "seeded",
+            "state_id": "state_0000",
+            "route": "/review",
+            "canonical_state": "BS-S004",
+            "retained_run_tree_sha256": "1a311fbed338c33647080c5bce53a577c50b14f6231e2246de4da3f08c6265cb"
+          }
+        },
+        "basis": "Closed historical v2 technical review using its exact prospective PASS, frozen run trees and current mutation target.",
+        "technical_checkpoint": {
+          "path": "extension/artifact_validation/contracts/booking-batch-c-v2-review-pending/checkpoint-index.json",
+          "sha256": "af85d5ab3cf6cb9432732813737f4edb830fd343a05e9fbfb28b63394a7ca830"
+        },
+        "technical_validation_record": {
+          "path": "extension/artifact_validation/contracts/booking-batch-c-v2-review-pending/validation-results.json",
+          "sha256": "ac08206e8d6a6409846e1f8f8e0a95291e5024db9d751c12d9483c13786ed19a"
+        },
+        "production_report": {
+          "path": "extension/artifact_validation/contracts/booking-batch-c-v2-review-pending/reports/bs-sem-124.json",
+          "sha256": "673119646b49ca7b92641d8da72c7dd3dc44ebd66eda0f1a28aad302dcd8cf47"
+        },
+        "graph": {
+          "clean": {
+            "benchmark_action": "confirm-booking",
+            "source": {
+              "route": "/review",
+              "canonical_state": "BS-S004",
+              "state_id": "state_0000"
+            },
+            "destination": {
+              "route": "/confirmation",
+              "canonical_state": null,
+              "state_id": "state_0001"
+            },
+            "reference_id": "booking-bs-sem-124-clean-confirmation-historical-v2",
+            "acquisition_action": "confirm-booking",
+            "approval": {
+              "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-c/reference-context-reacquisition-v2/reference-authoritative-approval/booking-bs-sem-124-clean-confirmation-historical-v2-approval.json",
+              "sha256": "e7f983db912b1e99adcaed78e896f7f871080cbd6ccf2b995db9968c66cac1e8"
+            },
+            "comparison": "PASS"
+          },
+          "seeded": {
+            "benchmark_action": "confirm-booking",
+            "source": {
+              "route": "/review",
+              "canonical_state": "BS-S004",
+              "state_id": "state_0000"
+            },
+            "destination": {
+              "route": "/details",
+              "canonical_state": "BS-S003",
+              "state_id": "state_0001"
+            },
+            "reference_id": "booking-bs-sem-124-clean-details-historical-v2",
+            "acquisition_action": "edit-details",
+            "approval": {
+              "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-c/reference-context-reacquisition-v2/reference-authoritative-approval/booking-bs-sem-124-clean-details-historical-v2-approval.json",
+              "sha256": "c855dba89c6755c4ae4aa548def3f6a2e22f116d6def6761bd83e5c3f81ef39d"
+            },
+            "comparison": "PASS"
+          }
+        },
+        "checks": {
+          "contract_parse": "PASS",
+          "current_mutation_provenance": "PASS",
+          "artifact_isolation": "PASS",
+          "dom": "PASS",
+          "ax": "PASS",
+          "transition": "PASS",
+          "destination_references": "PASS"
+        },
+        "technical_review": "PASS"
+      },
+      "semantic_acceptance": {
+        "decision_id": "booking-14-semantic-acceptance-v1:bs-sem-124",
+        "json_pointer": "/decisions/13",
+        "record": {
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-acceptance-contract-approval-preparation-v1/semantic-acceptance-decisions.json",
+          "sha256": "1a965a24961eb64b6cd13f9731a870c9f266760213f372dcd284f2d35b09c2db"
+        }
+      },
+      "source_checkpoint": {
+        "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-batch-review-v1/checkpoint-index.json",
+        "sha256": "e152c69de1f13d41095300aef9446ad1d1464cc0a2e6f16263765bd5bfc42e85"
+      },
+      "candidate_id": "cand_d09e1c6c32d1",
+      "limitations": [
+        "The evidence review was AI-assisted and non-blind; this is a maintainer decision accepting the supported case, not a human accessibility-expert replication.",
+        "The retained paired evidence supports the local case only. The clean capture is a counterfactual, not a claim of overall accessibility.",
+        "Neither technical isolation nor the original GPT-5.4 model confidence establishes benchmark-wide precision or acceptance of another case version.",
+        "The observed click and UI state do not establish server-side booking persistence, eventual completion, keyboard behavior, or assistive-technology announcement timing.",
+        "Only the observed UI result is accepted: the seeded button returns to editable Details, not a confirmation view. Backend persistence is not adjudicated. The captured clean Confirmation has canonical JSON null by design, not missing evidence.",
+        "Independent clean-reference approval applies to the destination and acquisition workflow only, not to the case contract or activation."
+      ],
+      "remaining_blockers": [],
+      "reference_approval_validation": {
+        "status": "REUSED_DIGEST_BOUND_VALIDATION",
+        "records": [
+          {
+            "status": "VALID_AUTHORITATIVE_REFERENCE_APPROVAL",
+            "approval_id": "booking-bs-sem-124-clean-confirmation-historical-v2-maintainer-approval-v1",
+            "reference_id": "booking-bs-sem-124-clean-confirmation-historical-v2",
+            "case_id": "bs-sem-124",
+            "decision": "APPROVED"
+          },
+          {
+            "status": "VALID_AUTHORITATIVE_REFERENCE_APPROVAL",
+            "approval_id": "booking-bs-sem-124-clean-details-historical-v2-maintainer-approval-v1",
+            "reference_id": "booking-bs-sem-124-clean-details-historical-v2",
+            "case_id": "bs-sem-124",
+            "decision": "APPROVED"
+          }
+        ]
+      }
+    }
+  ],
+  "blocked": [],
+  "authoritative_contract_approvals_created": 0,
+  "active_cases_added": 0
+}

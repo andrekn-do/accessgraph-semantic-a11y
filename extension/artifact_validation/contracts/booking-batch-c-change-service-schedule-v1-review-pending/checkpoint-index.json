@@ -1,0 +1,71 @@
+{
+  "schema_version": "booking-bs-sem-115-prospective-checkpoint-v1",
+  "status": "TECHNICAL_PASS_PENDING_INDEPENDENT_REVIEW",
+  "revision": "bs-sem-115-change-service-schedule-v1",
+  "case_ids": [
+    "bs-sem-115"
+  ],
+  "repository": {
+    "branch": "feature/booking-14-contract-recovery",
+    "head": "3192922043e5359d533d8119ae7bbd0ac9393cf0",
+    "committed_tree": "0fc842b754af38a56412858a64a8f1708264bb53",
+    "local_main": "e28d8039fe0302024ce367198ff7bf9a94296273"
+  },
+  "files": [
+    {
+      "path": "extension/artifact_validation/contracts/booking-batch-c-change-service-schedule-v1-review-pending/bs-sem-115-cohort.json",
+      "sha256": "d1292257c78678889e064c092a0eb5e182b877d0d182cc1d440190b446dd6a67",
+      "bytes": 149
+    },
+    {
+      "path": "extension/artifact_validation/contracts/booking-batch-c-change-service-schedule-v1-review-pending/bs-sem-115-manifest.json",
+      "sha256": "a6caaf5c4dea86d3ebfe647e0af2212ba6e206edd65f0089c40ca6c3af7b113e",
+      "bytes": 589
+    },
+    {
+      "path": "extension/artifact_validation/contracts/booking-batch-c-change-service-schedule-v1-review-pending/bs-sem-115.json",
+      "sha256": "f47f978f7d526c57e41be3dedb22856663f431c310a414910900b0e78e5b1db5",
+      "bytes": 16480
+    },
+    {
+      "path": "extension/artifact_validation/contracts/booking-batch-c-change-service-schedule-v1-review-pending/prospective-graph-requirements.json",
+      "sha256": "07c0a2f6342c3a5f7710e0eeeea1cac6d9973fa2362919c66286e1e10a925f55",
+      "bytes": 1809
+    },
+    {
+      "path": "extension/artifact_validation/contracts/booking-batch-c-change-service-schedule-v1-review-pending/prospective-tracker.csv",
+      "sha256": "1bbfbe6bf50bf4c98e96b1f32137f88536d6798f3b67c4632e15cbd2145be9ce",
+      "bytes": 882
+    },
+    {
+      "path": "extension/artifact_validation/contracts/booking-batch-c-change-service-schedule-v1-review-pending/README.md",
+      "sha256": "0f35445470b6ec703bd3176cde2a179f5f580064bba9b4034d15708a157b99ce",
+      "bytes": 1800
+    },
+    {
+      "path": "extension/artifact_validation/contracts/booking-batch-c-change-service-schedule-v1-review-pending/reports/bs-sem-115.json",
+      "sha256": "9af4295189b19c645fa26f7d63fdb1889b8982e3788864a1eeb902783ec12a7c",
+      "bytes": 22463
+    },
+    {
+      "path": "extension/artifact_validation/contracts/booking-batch-c-change-service-schedule-v1-review-pending/validation-results.json",
+      "sha256": "286c6e1305c786e1a178dc4c09fd9e4136ab80779830994eaadfc6e019fa17e2",
+      "bytes": 5544
+    }
+  ],
+  "reference_approvals": {
+    "clean": {
+      "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-c/change-service-schedule-v1/reference-authoritative-approval/booking-bs-sem-115-clean-services-change-service-v1-approval.json",
+      "sha256": "048a16cd22041677befb623431f0b36544f4287cf3d6251e9b7b2a012e1c5377",
+      "bytes": 14010
+    },
+    "seeded": {
+      "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-c/change-service-schedule-v1/reference-authoritative-approval/booking-bs-sem-115-clean-schedule-change-service-v1-approval.json",
+      "sha256": "b9519b7b0a088f9bc47fba13f64fb07ecc1c9e7a19b05ef3ce2fd57fc5692d61",
+      "bytes": 14060
+    }
+  },
+  "active": false,
+  "semantic_assessment": "PENDING",
+  "contract_approved": false
+}

@@ -1,0 +1,3454 @@
+{
+  "schema_version": "booking-semantic-batch-review-v1",
+  "verdict": "READY_FOR_MAINTAINER_DECISION",
+  "reviewed_at_utc": "2026-12-07T14:16:04.734Z",
+  "reviewer": {
+    "identity": "Codex",
+    "role": "AI-assisted independent semantic reviewer (current session)",
+    "human_reviewer": false,
+    "maintainer": false
+  },
+  "case_count": 14,
+  "assessment_counts": {
+    "SUPPORTED": 14,
+    "AMBIGUOUS": 0,
+    "INSUFFICIENT_EVIDENCE": 0
+  },
+  "prior_draft_comparison": {
+    "confirmed": 13,
+    "challenged": 0,
+    "superseded_old_scenario": [
+      "bs-sem-115"
+    ]
+  },
+  "repository": {
+    "branch": "feature/booking-14-contract-recovery",
+    "head": "3192922043e5359d533d8119ae7bbd0ac9393cf0",
+    "tree": "0fc842b754af38a56412858a64a8f1708264bb53",
+    "local_main": "e28d8039fe0302024ce367198ff7bf9a94296273"
+  },
+  "method": {
+    "paired_evidence": "Compared source captures as A and B before interpreting the clean/seeded difference; assignment was known, not blind. Inspected full-page screenshots, parsed DOM, AX and component context. For Batch C, inspected both observed destinations and matched independent references.",
+    "excluded_as_proof": [
+      "expected benchmark verdict",
+      "mutation implementation",
+      "candidate counts",
+      "prior proposals",
+      "frozen model decisions"
+    ],
+    "confidence_scale": "Qualitative reviewer confidence in the captured local mismatch; not calibrated or a probability.",
+    "scope": "Case-level semantic support only; not a global conformance, precision, human agreement, or interaction coverage claim."
+  },
+  "evidence_roots": {
+    "repo": ".",
+    "historical_captures": "D:/Thesis/checkpoint-reviews/accessgraph-booking-50-preparation-ce5a0a10-v1",
+    "revised_benchmark": "D:/Thesis/checkpoint-reviews/accessgraph-booking-bs-sem-115-change-service-schedule-v1",
+    "offline_recovery": "D:/Thesis/checkpoint-reviews/accessgraph-booking-bs-sem-115-change-service-schedule-v1-offline-analysis",
+    "current_references": "D:/Thesis/checkpoint-reviews/booking-bs-sem-115-change-service-matching-context-v1",
+    "historical_v2_references": "D:/Thesis/accessgraph-acquisition-workspace-v2/accessgraph-booking-batch-c-matching-context-historical-v2"
+  },
+  "common_evidence": {
+    "taxonomy_guidance": {
+      "root": "repo",
+      "path": "src/analysis/confirmation/prompts/confirm_v4_1_text/type_guidance.json",
+      "sha256": "e6b39bf14c4a4cddce27ba4cbbb963117fce572e1fcdbb0c7e7dc5fbf3d8c7d0"
+    },
+    "registry": {
+      "root": "repo",
+      "path": "benchmarks/registry/benchmark-case-registry.json",
+      "sha256": "ccfa7216a12668eda3673872afd4a986d319265e34a95b8828cc55cbd41273a6"
+    },
+    "frozen_model_summary": {
+      "root": "repo",
+      "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-confirmation-results/gpt-5.4-text-fixed-v1/summary.json",
+      "sha256": "9f39f897c50622221a60fbb8243fc60d89be6c29387ea39e3910f778969da716"
+    },
+    "frozen_model_checkpoint": {
+      "root": "repo",
+      "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-confirmation-results/gpt-5.4-text-fixed-v1/checkpoint-index.json",
+      "sha256": "2f9c88a0e5e279c06cc218a5a4305b2b33b199bb783646f99c1d5816410d4c1b"
+    },
+    "accepted_dataset_manifest": {
+      "root": "repo",
+      "path": "benchmarks/dataset-manifest.json",
+      "sha256": "f2651d472ee5d319180d2cc84fb1b18034b38bc88a8f27bea8cf7bc55fc4cd7b"
+    },
+    "active_policy_plan": {
+      "root": "repo",
+      "path": "extension/artifact_validation/current-policy-validation-plan.json",
+      "sha256": "db3d8476d80fd9f93418b527b1b4d754aa0adbfbb5e3a0515bdeaaace93b83d7"
+    }
+  },
+  "reference_approval_validation": [
+    {
+      "status": "VALID_AUTHORITATIVE_REFERENCE_APPROVAL",
+      "approval_id": "booking-bs-sem-115-clean-services-change-service-v1-maintainer-approval-v1",
+      "reference_id": "booking-bs-sem-115-clean-services-change-service-v1",
+      "case_id": "bs-sem-115",
+      "decision": "APPROVED"
+    },
+    {
+      "status": "VALID_AUTHORITATIVE_REFERENCE_APPROVAL",
+      "approval_id": "booking-bs-sem-115-clean-schedule-change-service-v1-maintainer-approval-v1",
+      "reference_id": "booking-bs-sem-115-clean-schedule-change-service-v1",
+      "case_id": "bs-sem-115",
+      "decision": "APPROVED"
+    },
+    {
+      "status": "VALID_AUTHORITATIVE_REFERENCE_APPROVAL",
+      "approval_id": "booking-bs-sem-124-clean-confirmation-historical-v2-maintainer-approval-v1",
+      "reference_id": "booking-bs-sem-124-clean-confirmation-historical-v2",
+      "case_id": "bs-sem-124",
+      "decision": "APPROVED"
+    },
+    {
+      "status": "VALID_AUTHORITATIVE_REFERENCE_APPROVAL",
+      "approval_id": "booking-bs-sem-124-clean-details-historical-v2-maintainer-approval-v1",
+      "reference_id": "booking-bs-sem-124-clean-details-historical-v2",
+      "case_id": "bs-sem-124",
+      "decision": "APPROVED"
+    }
+  ],
+  "formal_approval_created": false,
+  "case_activation_performed": false,
+  "cases": [
+    {
+      "case_id": "bs-sem-128",
+      "batch": "A",
+      "application": "booking-scheduler",
+      "taxonomy": "form-label-mismatch",
+      "candidate_id": "cand_e71cc6bbd05c",
+      "candidate_file": {
+        "root": "historical_captures",
+        "path": "work/test_bs_sem_128_schedule_date_0/seeded/candidates/candidates.jsonl",
+        "sha256": "df9b011ff07b8cfe74daedf82aa8bc8b03438b597bf73bbb2d2c31cc4d3aa874",
+        "line_number": 1
+      },
+      "affected_element": {
+        "scope": "input#booking-date",
+        "element_ids": [
+          "e_ca696090"
+        ],
+        "seeded_refs": [
+          {
+            "bucket": "form_controls",
+            "element_id": "e_ca696090",
+            "selector": "input#booking-date",
+            "xpath": "/html[1]/body[1]/div[1]/div[1]/main[1]/div[2]/section[1]/div[2]/input[1]",
+            "relationship_role": "control"
+          }
+        ]
+      },
+      "paired_captures": {
+        "clean": {
+          "run_id": "clean",
+          "run": "historical_captures",
+          "state_id": "state_0000",
+          "route": "/schedule",
+          "canonical_state": "BS-S002",
+          "raw_canonical_state": "BS-S002",
+          "focused_state_name": "schedule-appointment-date-label",
+          "observed_setup_path": [
+            "select Consultation",
+            "continue to Schedule"
+          ],
+          "observations": "Appointment date labels the calendar field, with permitted calendar dates listed underneath.",
+          "run_metadata": {
+            "root": "historical_captures",
+            "path": "work/test_bs_sem_128_schedule_date_0/clean/run_metadata.json",
+            "sha256": "dcaeb1512ae12eac24dda0c9d7227df07df5034de5081b360bfe3c1fcc77f7f0"
+          },
+          "state_artifacts": {
+            "dom.html": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_128_schedule_date_0/clean/states/state_0000/dom.html",
+              "sha256": "d3dd88d03a36a585593183d338d68cac08414d0155475d7d710eb52f37445a08"
+            },
+            "aria_snapshot.json": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_128_schedule_date_0/clean/states/state_0000/aria_snapshot.json",
+              "sha256": "4d1895166304d6e87d1d1448845f6b0c4080ef675889184815f835e88be6b4e5"
+            },
+            "metadata.json": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_128_schedule_date_0/clean/states/state_0000/metadata.json",
+              "sha256": "d7eb743f3a94e1b8c20c1c41b3664e68f51e2ba85da9112d459fcb1ee7cd6874"
+            },
+            "accessibility_context.json": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_128_schedule_date_0/clean/states/state_0000/accessibility_context.json",
+              "sha256": "f2d7558fbcf0be3965a44a6cdcec21bfa2630bbff22d33f2e0c29f8b2e1118c2"
+            },
+            "screenshot.png": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_128_schedule_date_0/clean/states/state_0000/screenshot.png",
+              "sha256": "f8d69fb2a32e7e370549e66af70cf35383847586b0da3e9b1cf396c760fc08af"
+            }
+          },
+          "score_summary": {
+            "root": "historical_captures",
+            "path": "work/test_bs_sem_128_schedule_date_0/clean/evaluation/seeded_recovery/bs-sem-128-clean/seeded_recovery_summary.json",
+            "sha256": "6e3ee723be530ca730c8de0d76933bd6aa52b03b4cc3fccd089f0cf4228c521f"
+          }
+        },
+        "seeded": {
+          "run_id": "seeded",
+          "run": "historical_captures",
+          "state_id": "state_0000",
+          "route": "/schedule",
+          "canonical_state": "BS-S002",
+          "raw_canonical_state": "BS-S002",
+          "focused_state_name": "schedule-appointment-date-label",
+          "observed_setup_path": [
+            "select Consultation",
+            "continue to Schedule"
+          ],
+          "observations": "Appointment time is the visible label and AX textbox name for the same date input; min/max and date help still describe June calendar dates, and times are selected separately.",
+          "run_metadata": {
+            "root": "historical_captures",
+            "path": "work/test_bs_sem_128_schedule_date_0/seeded/run_metadata.json",
+            "sha256": "1a769eb152a08bcd2a9c1dff6791e40645e863045f0c7b09f915e0c2514a5f98"
+          },
+          "state_artifacts": {
+            "dom.html": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_128_schedule_date_0/seeded/states/state_0000/dom.html",
+              "sha256": "7c461dc7cda0709d571b43812ca162448a0275ad4832259fa58e2ebf762f4b00"
+            },
+            "aria_snapshot.json": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_128_schedule_date_0/seeded/states/state_0000/aria_snapshot.json",
+              "sha256": "079e26c16511c89dbebf40f4010cb16bb30c727a3aa59106d2c57805af188f62"
+            },
+            "metadata.json": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_128_schedule_date_0/seeded/states/state_0000/metadata.json",
+              "sha256": "6598b0157a481f63e0565f30c82b78dd64cd422718d3c1db5eca73a0cc829ca5"
+            },
+            "accessibility_context.json": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_128_schedule_date_0/seeded/states/state_0000/accessibility_context.json",
+              "sha256": "68d7979572eb990215f39ed7171ce29cddc4bd51d0a671222ce4c58b121191fd"
+            },
+            "screenshot.png": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_128_schedule_date_0/seeded/states/state_0000/screenshot.png",
+              "sha256": "8330c0cc44c0d24322846d6b4cf7ab6babc7c496b1fb71e40c04f0e9306eeccb"
+            }
+          },
+          "score_summary": {
+            "root": "historical_captures",
+            "path": "work/test_bs_sem_128_schedule_date_0/seeded/evaluation/seeded_recovery/bs-sem-128-seeded/seeded_recovery_summary.json",
+            "sha256": "99707bf4fa8595f77becdf98c1aed71245e6404e1c685bfd15632a41bd453332"
+          }
+        }
+      },
+      "criterion": {
+        "taxonomy_guidance_key": "form-label-mismatch",
+        "wcag_success_criterion": "2.4.6",
+        "wcag_understanding": "https://www.w3.org/WAI/WCAG22/Understanding/headings-and-labels.html",
+        "application_to_case": "Labels should describe field purpose; a present but misleading label is not a missing-label finding."
+      },
+      "proposed_semantic_verdict": "SUPPORTED",
+      "semantic_relationship": "The associated label should name the value this control accepts, not a later choice in the same section.",
+      "rationale": "Appointment time is the visible label and AX textbox name for the same date input; min/max and date help still describe June calendar dates, and times are selected separately. Those cues describe a date and thus conflict with the specific accessible name Appointment time. A user can infer the real purpose, but the label itself misidentifies it.",
+      "strongest_reasonable_counterargument": "Time can colloquially refer to the scheduling step as a whole; the calendar icon, date format, and helper text still give meaningful cues.",
+      "counterargument_resolution": "Those cues describe a date and thus conflict with the specific accessible name Appointment time. A user can infer the real purpose, but the label itself misidentifies it.",
+      "evidence_limitations": [
+        "One date-picker state and one browser capture; native date-picker speech and editing were not tested."
+      ],
+      "additional_evidence_required": false,
+      "review_confidence": "high",
+      "reviewed_at_utc": "2026-12-07T14:16:04.734Z",
+      "reviewer": {
+        "identity": "Codex",
+        "role": "AI-assisted independent semantic reviewer (current session)",
+        "human_reviewer": false,
+        "maintainer": false
+      },
+      "maintainer_decision_status": "PENDING",
+      "existing_automated_review": {
+        "outcome": "SUPPORTED",
+        "applies_to_this_revision": true,
+        "source": {
+          "root": "repo",
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-acceptance-proposals/proposals/bs-sem-128.json",
+          "sha256": "1eed2de84ee6b68db2ba1bfea20c58724c4b30de2489579ef4c6c6ff71a14570"
+        }
+      },
+      "frozen_model_result": {
+        "record": {
+          "root": "repo",
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-confirmation-results/gpt-5.4-text-fixed-v1/results/bs-sem-128.json",
+          "sha256": "8eeecd5a25da546bc9274b4dfb896a0c619b44f595388c26e0bab4f3d08bdeac"
+        },
+        "raw_response": {
+          "root": "repo",
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-confirmation-results/gpt-5.4-text-fixed-v1/raw/bs-sem-128.json",
+          "sha256": "817af51564ccbf118be366785291c5c333db73e2870d66e46feef265e890c2dc"
+        },
+        "request": {
+          "root": "repo",
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-assessment-preparation/requests/bs-sem-128.json",
+          "sha256": "da54bc66d315a8cc0cb2c1f44b50ca38e41acea8fa3f0b9fedaf5f0e6c1e6b92"
+        },
+        "model": "gpt-5.4-2026-03-05",
+        "candidate_id": "cand_e71cc6bbd05c",
+        "judgment": "violation",
+        "model_reported_confidence": 0.98,
+        "applies_to_this_revision": true
+      },
+      "technical_contract": {
+        "root": "repo",
+        "path": "extension/artifact_validation/contracts/booking-14-contract-recovery-review-pending/bs-sem-128.json",
+        "sha256": "4f2becbab043a53f65870e9c55a3e8b19c8aaf801117fc9e6f8e50ad1b15ad92"
+      },
+      "supporting_records": {
+        "technical_checkpoint": {
+          "root": "repo",
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/checkpoint-index.json",
+          "sha256": "2ef7209c2ca6b93cf4e314ec052457f3404ecf16273c7393133b8750114b0b70"
+        }
+      }
+    },
+    {
+      "case_id": "bs-sem-129",
+      "batch": "A",
+      "application": "booking-scheduler",
+      "taxonomy": "form-label-mismatch",
+      "candidate_id": "cand_5eb499566e81",
+      "candidate_file": {
+        "root": "historical_captures",
+        "path": "work/test_bs_sem_129_phone_native_l0/seeded/candidates/candidates.jsonl",
+        "sha256": "35f2a80c88e28ac600f9c4bba56445457077bb697ecbb3b58461f1dc76d3a4e2",
+        "line_number": 1
+      },
+      "affected_element": {
+        "scope": "input#details-phone",
+        "element_ids": [
+          "e_e94153e5"
+        ],
+        "seeded_refs": [
+          {
+            "bucket": "form_controls",
+            "element_id": "e_e94153e5",
+            "selector": "input#details-phone",
+            "xpath": "/html[1]/body[1]/div[1]/div[1]/main[1]/div[2]/section[1]/form[1]/div[1]/div[3]/input[1]",
+            "relationship_role": "control"
+          }
+        ]
+      },
+      "paired_captures": {
+        "clean": {
+          "run_id": "clean",
+          "run": "historical_captures",
+          "state_id": "state_0000",
+          "route": "/details",
+          "canonical_state": "BS-S003",
+          "raw_canonical_state": "BS-S003",
+          "focused_state_name": "details-phone-label",
+          "observed_setup_path": [
+            "select Consultation",
+            "select June 16 at 09:00",
+            "open Booking details"
+          ],
+          "observations": "Phone Required identifies a separate telephone input; a sibling Email input is also present.",
+          "run_metadata": {
+            "root": "historical_captures",
+            "path": "work/test_bs_sem_129_phone_native_l0/clean/run_metadata.json",
+            "sha256": "c880d5fbc959701898dc12efda0c03089f9d7ddc53a1be7e1be4c52c48c23e4f"
+          },
+          "state_artifacts": {
+            "dom.html": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_129_phone_native_l0/clean/states/state_0000/dom.html",
+              "sha256": "10985caf875993e2b3485fef2e85cd6c1157efb6ab418ea440ca85d4c7258c1d"
+            },
+            "aria_snapshot.json": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_129_phone_native_l0/clean/states/state_0000/aria_snapshot.json",
+              "sha256": "c53ccabf7613f9aa9e620be26ed5a770f965e9915de2929cb23b175e6a088e88"
+            },
+            "metadata.json": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_129_phone_native_l0/clean/states/state_0000/metadata.json",
+              "sha256": "2ff0114a4abc3e65f1da5f4790e4f421dc93eb36e919b94a4f688797ce52dbc8"
+            },
+            "accessibility_context.json": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_129_phone_native_l0/clean/states/state_0000/accessibility_context.json",
+              "sha256": "8d654b1004957c1a1e539618f1cd791aa50ad2c622e059d9603d6f3e31efa55f"
+            },
+            "screenshot.png": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_129_phone_native_l0/clean/states/state_0000/screenshot.png",
+              "sha256": "520a953ee4540aa802947769b3efdf8661006e79cbe16f1fc930c4466abf68e9"
+            }
+          },
+          "score_summary": {
+            "root": "historical_captures",
+            "path": "work/test_bs_sem_129_phone_native_l0/clean/evaluation/seeded_recovery/bs-sem-129-clean/seeded_recovery_summary.json",
+            "sha256": "8f33ce8f3ea1e4b7de98f4060e3ae4eb13452f593aa23bf1703e6e3c7b618bfb"
+          }
+        },
+        "seeded": {
+          "run_id": "seeded",
+          "run": "historical_captures",
+          "state_id": "state_0000",
+          "route": "/details",
+          "canonical_state": "BS-S003",
+          "raw_canonical_state": "BS-S003",
+          "focused_state_name": "details-phone-label",
+          "observed_setup_path": [
+            "select Consultation",
+            "select June 16 at 09:00",
+            "open Booking details"
+          ],
+          "observations": "Email Required names the telephone input in both screenshot and AX, leaving two Email labels. The target still has type and autocomplete tel.",
+          "run_metadata": {
+            "root": "historical_captures",
+            "path": "work/test_bs_sem_129_phone_native_l0/seeded/run_metadata.json",
+            "sha256": "c0cd8bf602c3f07a777707f83871ad33838071c5374ed5d9ac2242bbf29907a9"
+          },
+          "state_artifacts": {
+            "dom.html": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_129_phone_native_l0/seeded/states/state_0000/dom.html",
+              "sha256": "6d58c229e408d75e6b957fcca8a9383398139917b64debda0adb0dbc60546048"
+            },
+            "aria_snapshot.json": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_129_phone_native_l0/seeded/states/state_0000/aria_snapshot.json",
+              "sha256": "68c18e485051392795a7e6bff011927f74c6c953bda498d08693bda61ba36351"
+            },
+            "metadata.json": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_129_phone_native_l0/seeded/states/state_0000/metadata.json",
+              "sha256": "d74161e900d380b5e7564639626c2899baaf376184a9a5c2f16d7886f0f22f9c"
+            },
+            "accessibility_context.json": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_129_phone_native_l0/seeded/states/state_0000/accessibility_context.json",
+              "sha256": "00d379a79c02f38c936ac8aaff9c03caa0786d1cf339d752ab638082e542b991"
+            },
+            "screenshot.png": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_129_phone_native_l0/seeded/states/state_0000/screenshot.png",
+              "sha256": "1535fc990488b4046553b13973a47bf2c7952f3c25c0821b0084c42dc2ea3ae4"
+            }
+          },
+          "score_summary": {
+            "root": "historical_captures",
+            "path": "work/test_bs_sem_129_phone_native_l0/seeded/evaluation/seeded_recovery/bs-sem-129-seeded/seeded_recovery_summary.json",
+            "sha256": "34ac34db2763e3abf11b81f835c9de4b7cf7dd47d65141f6e8ccc9a5a7ba9b5a"
+          }
+        }
+      },
+      "criterion": {
+        "taxonomy_guidance_key": "form-label-mismatch",
+        "wcag_success_criterion": "2.4.6",
+        "wcag_understanding": "https://www.w3.org/WAI/WCAG22/Understanding/headings-and-labels.html",
+        "application_to_case": "Labels should describe field purpose; a present but misleading label is not a missing-label finding."
+      },
+      "proposed_semantic_verdict": "SUPPORTED",
+      "semantic_relationship": "An explicit label for a telephone field should communicate telephone content rather than duplicate the sibling email field.",
+      "rationale": "Email Required names the telephone input in both screenshot and AX, leaving two Email labels. The target still has type and autocomplete tel. The separate true email input and telephone-specific type, name, and autocomplete establish two distinct fields. No either/or cue is present.",
+      "strongest_reasonable_counterargument": "A shared contact field could accept email or phone; telephone-specific markup might be a cosmetic keyboard hint.",
+      "counterargument_resolution": "The separate true email input and telephone-specific type, name, and autocomplete establish two distinct fields. No either/or cue is present.",
+      "evidence_limitations": [
+        "Initial captured contact form; no separate acceptance test for entering email into the telephone field."
+      ],
+      "additional_evidence_required": false,
+      "review_confidence": "high",
+      "reviewed_at_utc": "2026-12-07T14:16:04.734Z",
+      "reviewer": {
+        "identity": "Codex",
+        "role": "AI-assisted independent semantic reviewer (current session)",
+        "human_reviewer": false,
+        "maintainer": false
+      },
+      "maintainer_decision_status": "PENDING",
+      "existing_automated_review": {
+        "outcome": "SUPPORTED",
+        "applies_to_this_revision": true,
+        "source": {
+          "root": "repo",
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-acceptance-proposals/proposals/bs-sem-129.json",
+          "sha256": "c6cb2b6895f9d1e5daa9a9a87fdae3e4443e2d5427492234e3ea9244f24c1301"
+        }
+      },
+      "frozen_model_result": {
+        "record": {
+          "root": "repo",
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-confirmation-results/gpt-5.4-text-fixed-v1/results/bs-sem-129.json",
+          "sha256": "67b79449ae6390eb3553a3b0aad15a1fc1a000cbb026eb15c77db55e679c8d09"
+        },
+        "raw_response": {
+          "root": "repo",
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-confirmation-results/gpt-5.4-text-fixed-v1/raw/bs-sem-129.json",
+          "sha256": "629424e9d7085664ec8be9a71d0908e785f9c4f5f2cda5b1582ea00437458c6d"
+        },
+        "request": {
+          "root": "repo",
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-assessment-preparation/requests/bs-sem-129.json",
+          "sha256": "fac6e568fefb1fe8a83a5d77e93c3c36ccdd8b48430cc3fcbcdca97ed4878188"
+        },
+        "model": "gpt-5.4-2026-03-05",
+        "candidate_id": "cand_5eb499566e81",
+        "judgment": "violation",
+        "model_reported_confidence": 0.98,
+        "applies_to_this_revision": true
+      },
+      "technical_contract": {
+        "root": "repo",
+        "path": "extension/artifact_validation/contracts/booking-14-contract-recovery-review-pending/bs-sem-129.json",
+        "sha256": "5df6b4ae1b7d1286954dd3cc727780eef6b86d2cf77b2a59f2ceaa763c6d5029"
+      },
+      "supporting_records": {
+        "technical_checkpoint": {
+          "root": "repo",
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/checkpoint-index.json",
+          "sha256": "2ef7209c2ca6b93cf4e314ec052457f3404ecf16273c7393133b8750114b0b70"
+        }
+      }
+    },
+    {
+      "case_id": "bs-sem-130",
+      "batch": "A",
+      "application": "booking-scheduler",
+      "taxonomy": "form-label-mismatch",
+      "candidate_id": "cand_ce0dbcb1b3a9",
+      "candidate_file": {
+        "root": "historical_captures",
+        "path": "work/test_bs_sem_130_accessibility_0/seeded/candidates/candidates.jsonl",
+        "sha256": "a006678bf7ec57ad3460390865d7a138705f2a64fbb6303646090a9c2a557894",
+        "line_number": 4
+      },
+      "affected_element": {
+        "scope": "textarea#details-accessibilityNeeds",
+        "element_ids": [
+          "e_c17f7580"
+        ],
+        "seeded_refs": [
+          {
+            "bucket": "form_controls",
+            "element_id": "e_c17f7580",
+            "selector": "textarea#details-accessibilityNeeds",
+            "xpath": "/html[1]/body[1]/div[1]/div[1]/main[1]/div[2]/section[1]/form[1]/div[1]/div[5]/textarea[1]",
+            "relationship_role": "control"
+          }
+        ]
+      },
+      "paired_captures": {
+        "clean": {
+          "run_id": "clean",
+          "run": "historical_captures",
+          "state_id": "state_0000",
+          "route": "/details",
+          "canonical_state": "BS-S003",
+          "raw_canonical_state": "BS-S003",
+          "focused_state_name": "details-accessibility-needs-label",
+          "observed_setup_path": [
+            "select Consultation",
+            "select June 16 at 09:00",
+            "open Booking details"
+          ],
+          "observations": "Accessibility needs Optional labels a multiline notes field. Its placeholder and associated hint invite accessibility needs, preparation notes, or special requests.",
+          "run_metadata": {
+            "root": "historical_captures",
+            "path": "work/test_bs_sem_130_accessibility_0/clean/run_metadata.json",
+            "sha256": "2241fe12a1739424520b973cc875a92556f99c31fb2b60c50cc635cae907a01a"
+          },
+          "state_artifacts": {
+            "dom.html": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_130_accessibility_0/clean/states/state_0000/dom.html",
+              "sha256": "10985caf875993e2b3485fef2e85cd6c1157efb6ab418ea440ca85d4c7258c1d"
+            },
+            "aria_snapshot.json": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_130_accessibility_0/clean/states/state_0000/aria_snapshot.json",
+              "sha256": "c53ccabf7613f9aa9e620be26ed5a770f965e9915de2929cb23b175e6a088e88"
+            },
+            "metadata.json": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_130_accessibility_0/clean/states/state_0000/metadata.json",
+              "sha256": "98cbe50ad042c104916fbcf24036fce0510ca65328849c58d6311e976177b9d3"
+            },
+            "accessibility_context.json": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_130_accessibility_0/clean/states/state_0000/accessibility_context.json",
+              "sha256": "8d654b1004957c1a1e539618f1cd791aa50ad2c622e059d9603d6f3e31efa55f"
+            },
+            "screenshot.png": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_130_accessibility_0/clean/states/state_0000/screenshot.png",
+              "sha256": "520a953ee4540aa802947769b3efdf8661006e79cbe16f1fc930c4466abf68e9"
+            }
+          },
+          "score_summary": {
+            "root": "historical_captures",
+            "path": "work/test_bs_sem_130_accessibility_0/clean/evaluation/seeded_recovery/bs-sem-130-clean/seeded_recovery_summary.json",
+            "sha256": "9e240c19464269b77b1b63911151302c9825eb982ebf413e952d525e5b3b5d18"
+          }
+        },
+        "seeded": {
+          "run_id": "seeded",
+          "run": "historical_captures",
+          "state_id": "state_0000",
+          "route": "/details",
+          "canonical_state": "BS-S003",
+          "raw_canonical_state": "BS-S003",
+          "focused_state_name": "details-accessibility-needs-label",
+          "observed_setup_path": [
+            "select Consultation",
+            "select June 16 at 09:00",
+            "open Booking details"
+          ],
+          "observations": "Phone Optional is the visible label and AX textbox name. The multiline field and its hint and placeholder still solicit notes; the separate required Phone field remains.",
+          "run_metadata": {
+            "root": "historical_captures",
+            "path": "work/test_bs_sem_130_accessibility_0/seeded/run_metadata.json",
+            "sha256": "7397f5e5ba80d43bd888ebff65fe66a6e61176e99c9a6647136a5f5701cd1c61"
+          },
+          "state_artifacts": {
+            "dom.html": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_130_accessibility_0/seeded/states/state_0000/dom.html",
+              "sha256": "9db774fe3c6c4a7bdcf588ebc05e6a4ab5df778b6c5f5c22bb093ae583af5a80"
+            },
+            "aria_snapshot.json": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_130_accessibility_0/seeded/states/state_0000/aria_snapshot.json",
+              "sha256": "de6cb039bf1845f26df1a43a21dfa1308f0c4fe7f46c24b330c321ef0821acf8"
+            },
+            "metadata.json": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_130_accessibility_0/seeded/states/state_0000/metadata.json",
+              "sha256": "daa1711f22e69736b827e88f78846ccb271777f73093f071a766ef275c1659c2"
+            },
+            "accessibility_context.json": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_130_accessibility_0/seeded/states/state_0000/accessibility_context.json",
+              "sha256": "20fcad84e3edda91d9fdd76c6f81749046f03e7ea1e3fa710d39b4f33464a4e9"
+            },
+            "screenshot.png": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_130_accessibility_0/seeded/states/state_0000/screenshot.png",
+              "sha256": "d406739f83ca953aa8adab32773f63358143bb7eaa3cac015e85dab0ecaf0855"
+            }
+          },
+          "score_summary": {
+            "root": "historical_captures",
+            "path": "work/test_bs_sem_130_accessibility_0/seeded/evaluation/seeded_recovery/bs-sem-130-seeded/seeded_recovery_summary.json",
+            "sha256": "f6ddd287780b26c5be5536bba789f35b0443d25ec0ce346a75c451f9a25dca8c"
+          }
+        }
+      },
+      "criterion": {
+        "taxonomy_guidance_key": "form-label-mismatch",
+        "wcag_success_criterion": "2.4.6",
+        "wcag_understanding": "https://www.w3.org/WAI/WCAG22/Understanding/headings-and-labels.html",
+        "application_to_case": "Labels should describe field purpose; a present but misleading label is not a missing-label finding."
+      },
+      "proposed_semantic_verdict": "SUPPORTED",
+      "semantic_relationship": "The field name should describe an accommodation/notes input, not a telephone field.",
+      "rationale": "Phone Optional is the visible label and AX textbox name. The multiline field and its hint and placeholder still solicit notes; the separate required Phone field remains. The directly associated instructions specify requests, and a distinct Phone control already exists. The hint supplies recovery context but does not make the Phone name descriptive.",
+      "strongest_reasonable_counterargument": "The correct hint and placeholder remain usable, and an optional secondary phone field is conceivable.",
+      "counterargument_resolution": "The directly associated instructions specify requests, and a distinct Phone control already exists. The hint supplies recovery context but does not make the Phone name descriptive.",
+      "evidence_limitations": [
+        "Captured empty optional field; no inference about storage, downstream handling, or omission consequences."
+      ],
+      "additional_evidence_required": false,
+      "review_confidence": "high",
+      "reviewed_at_utc": "2026-12-07T14:16:04.734Z",
+      "reviewer": {
+        "identity": "Codex",
+        "role": "AI-assisted independent semantic reviewer (current session)",
+        "human_reviewer": false,
+        "maintainer": false
+      },
+      "maintainer_decision_status": "PENDING",
+      "existing_automated_review": {
+        "outcome": "SUPPORTED",
+        "applies_to_this_revision": true,
+        "source": {
+          "root": "repo",
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-acceptance-proposals/proposals/bs-sem-130.json",
+          "sha256": "39c412ef81169fd11347e524993b1b9d144f5ade1f82b4bd2a32cbfc6ca8b205"
+        }
+      },
+      "frozen_model_result": {
+        "record": {
+          "root": "repo",
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-confirmation-results/gpt-5.4-text-fixed-v1/results/bs-sem-130.json",
+          "sha256": "b813f567cbc444dd5234ba6db8fecf4f470f63564baec20bb4f0a9670cdc592e"
+        },
+        "raw_response": {
+          "root": "repo",
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-confirmation-results/gpt-5.4-text-fixed-v1/raw/bs-sem-130.json",
+          "sha256": "e764c29e04ebfaaec61b5752d6ca35461ae42feafbe50fa6b1ff2dd30030a5b8"
+        },
+        "request": {
+          "root": "repo",
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-assessment-preparation/requests/bs-sem-130.json",
+          "sha256": "f0dffa2ecce449bba7ce09519e13bae69105e81ebae1d9d58af4e155105e413f"
+        },
+        "model": "gpt-5.4-2026-03-05",
+        "candidate_id": "cand_ce0dbcb1b3a9",
+        "judgment": "violation",
+        "model_reported_confidence": 0.98,
+        "applies_to_this_revision": true
+      },
+      "technical_contract": {
+        "root": "repo",
+        "path": "extension/artifact_validation/contracts/booking-14-contract-recovery-review-pending/bs-sem-130.json",
+        "sha256": "25a13ed1497b377788abf7a2e308ac9c1bdd460f8c9882525d95fb2dc888d593"
+      },
+      "supporting_records": {
+        "technical_checkpoint": {
+          "root": "repo",
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/checkpoint-index.json",
+          "sha256": "2ef7209c2ca6b93cf4e314ec052457f3404ecf16273c7393133b8750114b0b70"
+        }
+      }
+    },
+    {
+      "case_id": "bs-sem-119",
+      "batch": "A",
+      "application": "booking-scheduler",
+      "taxonomy": "error-message-mismatch",
+      "candidate_id": "cand_80db6e7a38f3",
+      "candidate_file": {
+        "root": "historical_captures",
+        "path": "work/test_bs_sem_119_phone_required0/seeded/candidates/candidates.jsonl",
+        "sha256": "e3e04431eba29f1acef88a9d2a90778a717ab8ab292da903d4a75e23e20da9df",
+        "line_number": 1
+      },
+      "affected_element": {
+        "scope": "input#details-phone -> p#details-phone-error",
+        "element_ids": [
+          "e_370e4b93",
+          "e_c3e18b99"
+        ],
+        "seeded_refs": [
+          {
+            "bucket": "form_controls",
+            "element_id": "e_c3e18b99",
+            "selector": "input#details-phone",
+            "xpath": "/html[1]/body[1]/div[1]/div[1]/main[1]/div[2]/section[1]/form[1]/div[1]/div[3]/input[1]",
+            "relationship_role": "control"
+          },
+          {
+            "bucket": "referenced_elements",
+            "element_id": "e_370e4b93",
+            "selector": "p#details-phone-error",
+            "xpath": "/html[1]/body[1]/div[1]/div[1]/main[1]/div[2]/section[1]/form[1]/div[1]/div[3]/p[1]",
+            "relationship_role": "description",
+            "relationship_type": "describes",
+            "method": "aria-describedby"
+          }
+        ]
+      },
+      "paired_captures": {
+        "clean": {
+          "run_id": "clean",
+          "run": "historical_captures",
+          "state_id": "state_0000",
+          "route": "/details",
+          "canonical_state": "BS-S003",
+          "raw_canonical_state": "BS-S003",
+          "focused_state_name": "details-phone-required-error",
+          "observed_setup_path": [
+            "select Consultation",
+            "select June 16 at 09:00",
+            "enter valid Full name and Email",
+            "leave Phone empty",
+            "submit Booking details"
+          ],
+          "observations": "The empty required Phone field is invalid and described by a field-level message: Phone is required.",
+          "run_metadata": {
+            "root": "historical_captures",
+            "path": "work/test_bs_sem_119_phone_required0/clean/run_metadata.json",
+            "sha256": "725a019d2c387d9d6e4110fbd8c92408ca200d37bd1725691372975649a62a69"
+          },
+          "state_artifacts": {
+            "dom.html": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_119_phone_required0/clean/states/state_0000/dom.html",
+              "sha256": "5d6e7a65f78a50da33b738fbfe4895bb9a3b4d5eee0cda5aeb02d91d251d97d1"
+            },
+            "aria_snapshot.json": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_119_phone_required0/clean/states/state_0000/aria_snapshot.json",
+              "sha256": "77cc8e124ef9ae19e4be0abeae59b45a30f70f5ff882a79e466338c27295d680"
+            },
+            "metadata.json": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_119_phone_required0/clean/states/state_0000/metadata.json",
+              "sha256": "df8e8194e13166e333d1601a04e9fbeaa0babba84c5ef7019a0ce04e8613bc73"
+            },
+            "accessibility_context.json": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_119_phone_required0/clean/states/state_0000/accessibility_context.json",
+              "sha256": "fb87057410dacf857737dd91eb80e154f696f6553ba160dc9f88bf1a7f4310dc"
+            },
+            "screenshot.png": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_119_phone_required0/clean/states/state_0000/screenshot.png",
+              "sha256": "b24137a5f53830bc4b77d3f06b99dafd9e8bb497453bcd033e2a04a6edca2e52"
+            }
+          },
+          "score_summary": {
+            "root": "historical_captures",
+            "path": "work/test_bs_sem_119_phone_required0/clean/evaluation/seeded_recovery/bs-sem-119-clean/seeded_recovery_summary.json",
+            "sha256": "ea5e5d7244bbc95747ffcc988b704a32818566146ef7f55b85424d35eca259a8"
+          }
+        },
+        "seeded": {
+          "run_id": "seeded",
+          "run": "historical_captures",
+          "state_id": "state_0000",
+          "route": "/details",
+          "canonical_state": "BS-S003",
+          "raw_canonical_state": "BS-S003",
+          "focused_state_name": "details-phone-required-error",
+          "observed_setup_path": [
+            "select Consultation",
+            "select June 16 at 09:00",
+            "enter valid Full name and Email",
+            "leave Phone empty",
+            "submit Booking details"
+          ],
+          "observations": "Phone remains empty, required and aria-invalid, but its aria-describedby target tells users to choose a date and available time. The adjacent summary already shows June 16 at 09:00.",
+          "run_metadata": {
+            "root": "historical_captures",
+            "path": "work/test_bs_sem_119_phone_required0/seeded/run_metadata.json",
+            "sha256": "b68b3127637fe26f1c6e091616e70acb29088f6f989f2faa25b8994094c1b9dd"
+          },
+          "state_artifacts": {
+            "dom.html": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_119_phone_required0/seeded/states/state_0000/dom.html",
+              "sha256": "57c00acd80698da38ad00c73fde37c2bf74afb83d95e0d243ff37a184b30f558"
+            },
+            "aria_snapshot.json": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_119_phone_required0/seeded/states/state_0000/aria_snapshot.json",
+              "sha256": "736b9c2722b502e5e1088c833196245be049d23dee1c78027c3b28e62cb65cf9"
+            },
+            "metadata.json": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_119_phone_required0/seeded/states/state_0000/metadata.json",
+              "sha256": "cf9c49956a0f6b253f9df464de687efeed329600a29f0f805ec13a166ec0b68e"
+            },
+            "accessibility_context.json": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_119_phone_required0/seeded/states/state_0000/accessibility_context.json",
+              "sha256": "245427763ec6508b64a4d7b4074fb3678bb96a31106ce1dcb5c40255eb4e2f7d"
+            },
+            "screenshot.png": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_119_phone_required0/seeded/states/state_0000/screenshot.png",
+              "sha256": "585a5402fb2fdbc2f0fef681ba9724554b58f2b0287bf6a1340a4e593a1281db"
+            }
+          },
+          "score_summary": {
+            "root": "historical_captures",
+            "path": "work/test_bs_sem_119_phone_required0/seeded/evaluation/seeded_recovery/bs-sem-119-seeded/seeded_recovery_summary.json",
+            "sha256": "ab0048a3f9dd4702155e8a29e2d39912afa6985d274a0c85e1fc801d4b8d640e"
+          }
+        }
+      },
+      "criterion": {
+        "taxonomy_guidance_key": "error-message-mismatch",
+        "wcag_success_criterion": "3.3.1",
+        "wcag_understanding": "https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html",
+        "application_to_case": "The text should identify the input in error and describe the actual problem."
+      },
+      "proposed_semantic_verdict": "SUPPORTED",
+      "semantic_relationship": "Text attached to a rejected field should describe the error on that field.",
+      "rationale": "Phone remains empty, required and aria-invalid, but its aria-describedby target tells users to choose a date and available time. The adjacent summary already shows June 16 at 09:00. The captured schedule is already selected, and the sole shown invalid input is empty Phone. The text is attached to Phone and gives no phone-specific cause or correction.",
+      "strongest_reasonable_counterargument": "Scheduling advice could be reasonable for an expired time slot or a missing prerequisite.",
+      "counterargument_resolution": "The captured schedule is already selected, and the sole shown invalid input is empty Phone. The text is attached to Phone and gives no phone-specific cause or correction.",
+      "evidence_limitations": [
+        "One retained rejected submission; no availability refresh or announcement timing was measured."
+      ],
+      "additional_evidence_required": false,
+      "review_confidence": "high",
+      "reviewed_at_utc": "2026-12-07T14:16:04.734Z",
+      "reviewer": {
+        "identity": "Codex",
+        "role": "AI-assisted independent semantic reviewer (current session)",
+        "human_reviewer": false,
+        "maintainer": false
+      },
+      "maintainer_decision_status": "PENDING",
+      "existing_automated_review": {
+        "outcome": "SUPPORTED",
+        "applies_to_this_revision": true,
+        "source": {
+          "root": "repo",
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-acceptance-proposals/proposals/bs-sem-119.json",
+          "sha256": "a9941e8acae43f70e82ef2fd68f23cc6b6fffdbf4268fb19aa4cfb723a363162"
+        }
+      },
+      "frozen_model_result": {
+        "record": {
+          "root": "repo",
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-confirmation-results/gpt-5.4-text-fixed-v1/results/bs-sem-119.json",
+          "sha256": "5f4c7e7a1909ccea2ba7d815225424dedf17e57ce2dadca1dc3161bad17e240c"
+        },
+        "raw_response": {
+          "root": "repo",
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-confirmation-results/gpt-5.4-text-fixed-v1/raw/bs-sem-119.json",
+          "sha256": "efa774598eab5d596f92b3706907f7da6806b58e4a92a4d0b3e30324917034ff"
+        },
+        "request": {
+          "root": "repo",
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-assessment-preparation/requests/bs-sem-119.json",
+          "sha256": "c0ddb0d1a435cea9af41192b71b658575f9d0e513317a43d5e50694ed6ab3cbb"
+        },
+        "model": "gpt-5.4-2026-03-05",
+        "candidate_id": "cand_80db6e7a38f3",
+        "judgment": "violation",
+        "model_reported_confidence": 0.98,
+        "applies_to_this_revision": true
+      },
+      "technical_contract": {
+        "root": "repo",
+        "path": "extension/artifact_validation/contracts/booking-14-contract-recovery-review-pending/bs-sem-119.json",
+        "sha256": "0e8afa52828e5353541cf2de83abca64824d9223813e4dd9b8bd27964e825f80"
+      },
+      "supporting_records": {
+        "technical_checkpoint": {
+          "root": "repo",
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/checkpoint-index.json",
+          "sha256": "2ef7209c2ca6b93cf4e314ec052457f3404ecf16273c7393133b8750114b0b70"
+        }
+      }
+    },
+    {
+      "case_id": "bs-sem-138",
+      "batch": "A",
+      "application": "booking-scheduler",
+      "taxonomy": "error-message-mismatch",
+      "candidate_id": "cand_376f42e763dc",
+      "candidate_file": {
+        "root": "historical_captures",
+        "path": "work/test_bs_sem_138_full_name_requ0/seeded/candidates/candidates.jsonl",
+        "sha256": "191d42efbf31b68442019c20c1ce63ccdfa67686ecd0a3b58c11759f84975637",
+        "line_number": 1
+      },
+      "affected_element": {
+        "scope": "input#details-fullName -> p#details-fullName-error",
+        "element_ids": [
+          "e_33a53223",
+          "e_ff0b48b3"
+        ],
+        "seeded_refs": [
+          {
+            "bucket": "form_controls",
+            "element_id": "e_ff0b48b3",
+            "selector": "input#details-fullName",
+            "xpath": "/html[1]/body[1]/div[1]/div[1]/main[1]/div[2]/section[1]/form[1]/div[1]/div[1]/input[1]",
+            "relationship_role": "control"
+          },
+          {
+            "bucket": "referenced_elements",
+            "element_id": "e_33a53223",
+            "selector": "p#details-fullName-error",
+            "xpath": "/html[1]/body[1]/div[1]/div[1]/main[1]/div[2]/section[1]/form[1]/div[1]/div[1]/p[1]",
+            "relationship_role": "description",
+            "relationship_type": "describes",
+            "method": "aria-describedby"
+          }
+        ]
+      },
+      "paired_captures": {
+        "clean": {
+          "run_id": "clean",
+          "run": "historical_captures",
+          "state_id": "state_0000",
+          "route": "/details",
+          "canonical_state": "BS-S003",
+          "raw_canonical_state": "BS-S003",
+          "focused_state_name": "details-full-name-required-error",
+          "observed_setup_path": [
+            "select Consultation",
+            "select June 16 at 09:00",
+            "enter valid Email and Phone",
+            "leave Full name empty",
+            "submit Booking details"
+          ],
+          "observations": "The required, empty, invalid Full name has a linked error saying Full name is required.",
+          "run_metadata": {
+            "root": "historical_captures",
+            "path": "work/test_bs_sem_138_full_name_requ0/clean/run_metadata.json",
+            "sha256": "fb962cbea91a4a853c1c42c7d3336e7777a760d21f6771c691da3fee83b0381d"
+          },
+          "state_artifacts": {
+            "dom.html": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_138_full_name_requ0/clean/states/state_0000/dom.html",
+              "sha256": "fd47254ad85c0750280c99daf375fb17333a83a4e7bb0090f8d9e19a24ca95a6"
+            },
+            "aria_snapshot.json": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_138_full_name_requ0/clean/states/state_0000/aria_snapshot.json",
+              "sha256": "bdcb69f58e7fbc88180a83091c7e6f2785fc001af1c04274605aa765b5f14526"
+            },
+            "metadata.json": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_138_full_name_requ0/clean/states/state_0000/metadata.json",
+              "sha256": "04f49ead80677f1bd2bf2d6699b457c61dc4f95035586f12de08ede2e08bf8f6"
+            },
+            "accessibility_context.json": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_138_full_name_requ0/clean/states/state_0000/accessibility_context.json",
+              "sha256": "930ff484c17c956aa0c6df63626fd3d87d3e6557b68e18b9480bf031657be680"
+            },
+            "screenshot.png": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_138_full_name_requ0/clean/states/state_0000/screenshot.png",
+              "sha256": "629b99ea269169348c78fd4bb5b3fef91e70754cda798fab231dcc67ddb812f7"
+            }
+          },
+          "score_summary": {
+            "root": "historical_captures",
+            "path": "work/test_bs_sem_138_full_name_requ0/clean/evaluation/seeded_recovery/bs-sem-138-clean/seeded_recovery_summary.json",
+            "sha256": "093ee5366d8ff13db17e5016cef45ea1f3d729f0b542ab318bf530dd80de7547"
+          }
+        },
+        "seeded": {
+          "run_id": "seeded",
+          "run": "historical_captures",
+          "state_id": "state_0000",
+          "route": "/details",
+          "canonical_state": "BS-S003",
+          "raw_canonical_state": "BS-S003",
+          "focused_state_name": "details-full-name-required-error",
+          "observed_setup_path": [
+            "select Consultation",
+            "select June 16 at 09:00",
+            "enter valid Email and Phone",
+            "leave Full name empty",
+            "submit Booking details"
+          ],
+          "observations": "The same empty Full name is marked invalid, with its linked message now saying Email is required. The distinct Email field is populated and not marked invalid.",
+          "run_metadata": {
+            "root": "historical_captures",
+            "path": "work/test_bs_sem_138_full_name_requ0/seeded/run_metadata.json",
+            "sha256": "d77ad865bbc1f33471986be3afedabb8f68d06bb890066b42420baeb48e21ebb"
+          },
+          "state_artifacts": {
+            "dom.html": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_138_full_name_requ0/seeded/states/state_0000/dom.html",
+              "sha256": "c7f147d9f33aa4fef9e514a372231daa496384a0ce2b34fc758b95b719dd5b71"
+            },
+            "aria_snapshot.json": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_138_full_name_requ0/seeded/states/state_0000/aria_snapshot.json",
+              "sha256": "7ef8d762f57e54be682d2a10f63023030142f425e73c8624e5263781ee75e00e"
+            },
+            "metadata.json": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_138_full_name_requ0/seeded/states/state_0000/metadata.json",
+              "sha256": "006799bfa8b7ad89389e555a00dc07d1dd1f99e6fa6b585dc46063e97c8b8a7d"
+            },
+            "accessibility_context.json": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_138_full_name_requ0/seeded/states/state_0000/accessibility_context.json",
+              "sha256": "062fa2e19c759a2c09556ff75a5d28e726782073c448ae4dd213e3cd608d52c0"
+            },
+            "screenshot.png": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_138_full_name_requ0/seeded/states/state_0000/screenshot.png",
+              "sha256": "fabf662b15ad48c45b4c7d0b6f2862a70288831262e282d3912aebb6c15c3183"
+            }
+          },
+          "score_summary": {
+            "root": "historical_captures",
+            "path": "work/test_bs_sem_138_full_name_requ0/seeded/evaluation/seeded_recovery/bs-sem-138-seeded/seeded_recovery_summary.json",
+            "sha256": "5bd04da99b586f1bdfe58e95faf834851325017b36ac565dba86d6771d39ef3d"
+          }
+        }
+      },
+      "criterion": {
+        "taxonomy_guidance_key": "error-message-mismatch",
+        "wcag_success_criterion": "3.3.1",
+        "wcag_understanding": "https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html",
+        "application_to_case": "The text should identify the input in error and describe the actual problem."
+      },
+      "proposed_semantic_verdict": "SUPPORTED",
+      "semantic_relationship": "The error description should identify the current problem on the associated input.",
+      "rationale": "The same empty Full name is marked invalid, with its linked message now saying Email is required. The distinct Email field is populated and not marked invalid. The message says required, not invalid format, and is directly associated only with the empty name field. The general form notice does not make the linked text accurate.",
+      "strongest_reasonable_counterargument": "An email value may be invalid even if populated, or a nearby error may summarize the form.",
+      "counterargument_resolution": "The message says required, not invalid format, and is directly associated only with the empty name field. The general form notice does not make the linked text accurate.",
+      "evidence_limitations": [
+        "One post-submit state; external deliverability or validator behavior outside it was not assessed."
+      ],
+      "additional_evidence_required": false,
+      "review_confidence": "high",
+      "reviewed_at_utc": "2026-12-07T14:16:04.734Z",
+      "reviewer": {
+        "identity": "Codex",
+        "role": "AI-assisted independent semantic reviewer (current session)",
+        "human_reviewer": false,
+        "maintainer": false
+      },
+      "maintainer_decision_status": "PENDING",
+      "existing_automated_review": {
+        "outcome": "SUPPORTED",
+        "applies_to_this_revision": true,
+        "source": {
+          "root": "repo",
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-acceptance-proposals/proposals/bs-sem-138.json",
+          "sha256": "fec623666d91917d6b22b2fd8fabddb4086f9f1635e24b7f28577af9fd4d0aae"
+        }
+      },
+      "frozen_model_result": {
+        "record": {
+          "root": "repo",
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-confirmation-results/gpt-5.4-text-fixed-v1/results/bs-sem-138.json",
+          "sha256": "25d9fd983e4373b976568dfedc69763a07dc75e2404ee53f50b0d3e492f0365a"
+        },
+        "raw_response": {
+          "root": "repo",
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-confirmation-results/gpt-5.4-text-fixed-v1/raw/bs-sem-138.json",
+          "sha256": "422f947daaa50ee0c7448aa20ccc1ebd6b2db1ff1171d9c83a2750097e795212"
+        },
+        "request": {
+          "root": "repo",
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-assessment-preparation/requests/bs-sem-138.json",
+          "sha256": "ac40848878e1438c6105dbd97b03bb67c83c0bac2642b8625c0f9b6d869362bb"
+        },
+        "model": "gpt-5.4-2026-03-05",
+        "candidate_id": "cand_376f42e763dc",
+        "judgment": "violation",
+        "model_reported_confidence": 0.99,
+        "applies_to_this_revision": true
+      },
+      "technical_contract": {
+        "root": "repo",
+        "path": "extension/artifact_validation/contracts/booking-14-contract-recovery-review-pending/bs-sem-138.json",
+        "sha256": "055efd2bdec8877461cba4ea5979e083375e4640b7e44b1f86de9490034bae90"
+      },
+      "supporting_records": {
+        "technical_checkpoint": {
+          "root": "repo",
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/checkpoint-index.json",
+          "sha256": "2ef7209c2ca6b93cf4e314ec052457f3404ecf16273c7393133b8750114b0b70"
+        }
+      }
+    },
+    {
+      "case_id": "bs-sem-140",
+      "batch": "A",
+      "application": "booking-scheduler",
+      "taxonomy": "error-message-mismatch",
+      "candidate_id": "cand_ce13eee88b95",
+      "candidate_file": {
+        "root": "historical_captures",
+        "path": "work/test_bs_sem_140_empty_phone_re0/seeded/candidates/candidates.jsonl",
+        "sha256": "782c3b666ee5db1085a454c49b5949f942f1e746e43d2cc0f8fb9dcccded0b55",
+        "line_number": 1
+      },
+      "affected_element": {
+        "scope": "input#details-phone -> p#details-phone-error",
+        "element_ids": [
+          "e_517799a2",
+          "e_c3e18b99"
+        ],
+        "seeded_refs": [
+          {
+            "bucket": "form_controls",
+            "element_id": "e_c3e18b99",
+            "selector": "input#details-phone",
+            "xpath": "/html[1]/body[1]/div[1]/div[1]/main[1]/div[2]/section[1]/form[1]/div[1]/div[3]/input[1]",
+            "relationship_role": "control"
+          },
+          {
+            "bucket": "referenced_elements",
+            "element_id": "e_517799a2",
+            "selector": "p#details-phone-error",
+            "xpath": "/html[1]/body[1]/div[1]/div[1]/main[1]/div[2]/section[1]/form[1]/div[1]/div[3]/p[1]",
+            "relationship_role": "description",
+            "relationship_type": "describes",
+            "method": "aria-describedby"
+          }
+        ]
+      },
+      "paired_captures": {
+        "clean": {
+          "run_id": "clean",
+          "run": "historical_captures",
+          "state_id": "state_0000",
+          "route": "/details",
+          "canonical_state": "BS-S003",
+          "raw_canonical_state": "BS-S003",
+          "focused_state_name": "details-phone-required-error",
+          "observed_setup_path": [
+            "select Consultation",
+            "select June 16 at 09:00",
+            "enter valid Full name and Email",
+            "leave Phone empty",
+            "submit Booking details"
+          ],
+          "observations": "Phone is required appears beside and is programmatically attached to the focused, empty, required Phone control.",
+          "run_metadata": {
+            "root": "historical_captures",
+            "path": "work/test_bs_sem_140_empty_phone_re0/clean/run_metadata.json",
+            "sha256": "4994955ce5a7cc532e389ae0300208b4bb28002c4b486e0610018f00ff811ab8"
+          },
+          "state_artifacts": {
+            "dom.html": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_140_empty_phone_re0/clean/states/state_0000/dom.html",
+              "sha256": "5d6e7a65f78a50da33b738fbfe4895bb9a3b4d5eee0cda5aeb02d91d251d97d1"
+            },
+            "aria_snapshot.json": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_140_empty_phone_re0/clean/states/state_0000/aria_snapshot.json",
+              "sha256": "77cc8e124ef9ae19e4be0abeae59b45a30f70f5ff882a79e466338c27295d680"
+            },
+            "metadata.json": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_140_empty_phone_re0/clean/states/state_0000/metadata.json",
+              "sha256": "fb48cdf27c8a1670b6e81ce0167664b9093aee8569f83835a4f293a23aba5a96"
+            },
+            "accessibility_context.json": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_140_empty_phone_re0/clean/states/state_0000/accessibility_context.json",
+              "sha256": "fb87057410dacf857737dd91eb80e154f696f6553ba160dc9f88bf1a7f4310dc"
+            },
+            "screenshot.png": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_140_empty_phone_re0/clean/states/state_0000/screenshot.png",
+              "sha256": "b24137a5f53830bc4b77d3f06b99dafd9e8bb497453bcd033e2a04a6edca2e52"
+            }
+          },
+          "score_summary": {
+            "root": "historical_captures",
+            "path": "work/test_bs_sem_140_empty_phone_re0/clean/evaluation/seeded_recovery/bs-sem-140-clean/seeded_recovery_summary.json",
+            "sha256": "45284e17b7fa27cb4565b4bd556942fb81ce4a94fc51bcb781830f73156f67e5"
+          }
+        },
+        "seeded": {
+          "run_id": "seeded",
+          "run": "historical_captures",
+          "state_id": "state_0000",
+          "route": "/details",
+          "canonical_state": "BS-S003",
+          "raw_canonical_state": "BS-S003",
+          "focused_state_name": "details-phone-required-error",
+          "observed_setup_path": [
+            "select Consultation",
+            "select June 16 at 09:00",
+            "enter valid Full name and Email",
+            "leave Phone empty",
+            "submit Booking details"
+          ],
+          "observations": "The same blank, required, invalid control is described by Phone is optional; the visible Required badge and other field evidence remain.",
+          "run_metadata": {
+            "root": "historical_captures",
+            "path": "work/test_bs_sem_140_empty_phone_re0/seeded/run_metadata.json",
+            "sha256": "2c68cdc6cba5fdae41559be45fb435109f246bac1921c390c51a1f5687246ce0"
+          },
+          "state_artifacts": {
+            "dom.html": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_140_empty_phone_re0/seeded/states/state_0000/dom.html",
+              "sha256": "191d10205ba34e3f2fd4cb760496660c8e23e3767719833f9168b8cd80efdd66"
+            },
+            "aria_snapshot.json": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_140_empty_phone_re0/seeded/states/state_0000/aria_snapshot.json",
+              "sha256": "afcfad5a3ed87a7db5a4eed4a28300c4a6704ced0de27be7727acfb54d4148be"
+            },
+            "metadata.json": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_140_empty_phone_re0/seeded/states/state_0000/metadata.json",
+              "sha256": "e1b90951977434fccf207156a00ab523aac8485411be2a2c894cb65992a83a08"
+            },
+            "accessibility_context.json": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_140_empty_phone_re0/seeded/states/state_0000/accessibility_context.json",
+              "sha256": "329db5639d1db13439343da0d391381b49995e04282ac5117fc198d4aa4bdf77"
+            },
+            "screenshot.png": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_140_empty_phone_re0/seeded/states/state_0000/screenshot.png",
+              "sha256": "3d32b3edbcdb204d83f4bb3c8fd1a921ba5f2d5baf8117579f1e4588840cfe3f"
+            }
+          },
+          "score_summary": {
+            "root": "historical_captures",
+            "path": "work/test_bs_sem_140_empty_phone_re0/seeded/evaluation/seeded_recovery/bs-sem-140-seeded/seeded_recovery_summary.json",
+            "sha256": "c0aa4efb5270c8e3a67f1234f3ddca699df9ce1388bbd1759f0d4ead2ab2a341"
+          }
+        }
+      },
+      "criterion": {
+        "taxonomy_guidance_key": "error-message-mismatch",
+        "wcag_success_criterion": "3.3.1",
+        "wcag_understanding": "https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html",
+        "application_to_case": "The text should identify the input in error and describe the actual problem."
+      },
+      "proposed_semantic_verdict": "SUPPORTED",
+      "semantic_relationship": "An error description should explain the failure consistently with the input requirement.",
+      "rationale": "The same blank, required, invalid control is described by Phone is optional; the visible Required badge and other field evidence remain. Email is already supplied and the capture still marks the blank Phone field as required and invalid. Neither the rejection nor the related field markup supports an exception here.",
+      "strongest_reasonable_counterargument": "Phone might legitimately be optional if another contact method is supplied, so the text could describe a policy exception.",
+      "counterargument_resolution": "Email is already supplied and the capture still marks the blank Phone field as required and invalid. Neither the rejection nor the related field markup supports an exception here.",
+      "evidence_limitations": [
+        "One retained rejected submission; other profiles and conditional requirements were not tested."
+      ],
+      "additional_evidence_required": false,
+      "review_confidence": "high",
+      "reviewed_at_utc": "2026-12-07T14:16:04.734Z",
+      "reviewer": {
+        "identity": "Codex",
+        "role": "AI-assisted independent semantic reviewer (current session)",
+        "human_reviewer": false,
+        "maintainer": false
+      },
+      "maintainer_decision_status": "PENDING",
+      "existing_automated_review": {
+        "outcome": "SUPPORTED",
+        "applies_to_this_revision": true,
+        "source": {
+          "root": "repo",
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-acceptance-proposals/proposals/bs-sem-140.json",
+          "sha256": "aac6c3ba3b1923d68e322f7a28dc49ac2a7bc1094d9b91c0c3877b406298935b"
+        }
+      },
+      "frozen_model_result": {
+        "record": {
+          "root": "repo",
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-confirmation-results/gpt-5.4-text-fixed-v1/results/bs-sem-140.json",
+          "sha256": "8f211b3446d26bb5e8b6fa18deb936ad0d30ecfbffa2079d2191fd0e03986942"
+        },
+        "raw_response": {
+          "root": "repo",
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-confirmation-results/gpt-5.4-text-fixed-v1/raw/bs-sem-140.json",
+          "sha256": "479f1ad711a8018b43c9e2b830aadb38690d8073d28364b8fc783d41f9444050"
+        },
+        "request": {
+          "root": "repo",
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-assessment-preparation/requests/bs-sem-140.json",
+          "sha256": "f929bef64325f055ab22590c8ce55c827405740ce5e6a0f542baff2d74fcf8db"
+        },
+        "model": "gpt-5.4-2026-03-05",
+        "candidate_id": "cand_ce13eee88b95",
+        "judgment": "violation",
+        "model_reported_confidence": 0.98,
+        "applies_to_this_revision": true
+      },
+      "technical_contract": {
+        "root": "repo",
+        "path": "extension/artifact_validation/contracts/booking-14-contract-recovery-review-pending/bs-sem-140.json",
+        "sha256": "5255266f903e64e453bc88d7b85ee7e43ee69a9a98082caf7e6c308ac5aefabf"
+      },
+      "supporting_records": {
+        "technical_checkpoint": {
+          "root": "repo",
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/checkpoint-index.json",
+          "sha256": "2ef7209c2ca6b93cf4e314ec052457f3404ecf16273c7393133b8750114b0b70"
+        }
+      }
+    },
+    {
+      "case_id": "bs-sem-118",
+      "batch": "B",
+      "application": "booking-scheduler",
+      "taxonomy": "heading-not-descriptive",
+      "candidate_id": "cand_206937b28eb9",
+      "candidate_file": {
+        "root": "historical_captures",
+        "path": "work/test_bs_sem_118_review_service0/seeded/candidates/candidates.jsonl",
+        "sha256": "e584380d0eea676f45cfd9d8024ee0d1a05036edd59fb39f2b28113c5b987886",
+        "line_number": 2
+      },
+      "affected_element": {
+        "scope": "h3#review-service-heading",
+        "element_ids": [
+          "e_617c2209"
+        ],
+        "seeded_refs": [
+          {
+            "bucket": "headings",
+            "element_id": "e_617c2209",
+            "selector": "h3#review-service-heading",
+            "xpath": "/html[1]/body[1]/div[1]/div[1]/main[1]/div[2]/section[1]/div[2]/section[1]/h3[1]"
+          }
+        ]
+      },
+      "paired_captures": {
+        "clean": {
+          "run_id": "clean",
+          "run": "historical_captures",
+          "state_id": "state_0000",
+          "route": "/review",
+          "canonical_state": "BS-S004",
+          "raw_canonical_state": "BS-S004",
+          "focused_state_name": "review",
+          "observed_setup_path": [
+            "select Consultation",
+            "select June 16 at 09:00",
+            "enter valid customer details",
+            "continue to Review"
+          ],
+          "observations": "Service heads and names a region containing Consultation, its 30-minute duration, and Change service. A distinct region is titled Date and time.",
+          "run_metadata": {
+            "root": "historical_captures",
+            "path": "work/test_bs_sem_118_review_service0/clean/run_metadata.json",
+            "sha256": "f95045cb6530ebef199762b48e5917f1ae30c7b27f682c40d0a18b79da509c6a"
+          },
+          "state_artifacts": {
+            "dom.html": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_118_review_service0/clean/states/state_0000/dom.html",
+              "sha256": "187714b4d87d45819c843f0e50404ff7434bf246032175b4e25a03262c3f05e8"
+            },
+            "aria_snapshot.json": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_118_review_service0/clean/states/state_0000/aria_snapshot.json",
+              "sha256": "75eea69fa1f5b97f9d97d8021bf2c9e192a02bed380cd5cfc5138a2fcce8359e"
+            },
+            "metadata.json": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_118_review_service0/clean/states/state_0000/metadata.json",
+              "sha256": "f69c5dc89e423e459322a4c25732c0b05bb1d9500939d8455d7c781093dbb677"
+            },
+            "accessibility_context.json": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_118_review_service0/clean/states/state_0000/accessibility_context.json",
+              "sha256": "1693e38a5763c2c82edc5ecf83a92996f511c47fd8aa63c6782effabebba44f7"
+            },
+            "screenshot.png": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_118_review_service0/clean/states/state_0000/screenshot.png",
+              "sha256": "4e739bd343a636432e30c54bd126deaa1f0a47babf0c2cd0f87bdd6fef46b128"
+            }
+          },
+          "score_summary": {
+            "root": "historical_captures",
+            "path": "work/test_bs_sem_118_review_service0/clean/evaluation/seeded_recovery/bs-sem-118-clean/seeded_recovery_summary.json",
+            "sha256": "31354db3117c9c772880644c99f9f40816bf7d9b3bbfaeb4f927943e9a207a96"
+          }
+        },
+        "seeded": {
+          "run_id": "seeded",
+          "run": "historical_captures",
+          "state_id": "state_0000",
+          "route": "/review",
+          "canonical_state": "BS-S004",
+          "raw_canonical_state": "BS-S004",
+          "focused_state_name": "review",
+          "observed_setup_path": [
+            "select Consultation",
+            "select June 16 at 09:00",
+            "enter valid customer details",
+            "continue to Review"
+          ],
+          "observations": "The service region and heading are both named Date and time in AX, while still containing the service name, duration, and service-edit link. The real Date and time section remains separate.",
+          "run_metadata": {
+            "root": "historical_captures",
+            "path": "work/test_bs_sem_118_review_service0/seeded/run_metadata.json",
+            "sha256": "d636431609fbc60ec41c308a4a19deb208eb10b1726570be2c3d8f46ffdb94e3"
+          },
+          "state_artifacts": {
+            "dom.html": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_118_review_service0/seeded/states/state_0000/dom.html",
+              "sha256": "a206cd257124c6c5cc8e0099e7aadb0129ba641e20ad0907665db05c9607916f"
+            },
+            "aria_snapshot.json": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_118_review_service0/seeded/states/state_0000/aria_snapshot.json",
+              "sha256": "be56921eecb29144d480f64b58b2dd28947f3bb2aa54d0fdc18ee4d093d15eaa"
+            },
+            "metadata.json": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_118_review_service0/seeded/states/state_0000/metadata.json",
+              "sha256": "372b1fc524a78b45985069a109d093b1841788103b7625d97e460340fb852f04"
+            },
+            "accessibility_context.json": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_118_review_service0/seeded/states/state_0000/accessibility_context.json",
+              "sha256": "b9f96a0255092c77368de03abe2fff448cc40eb54e20e47aae859eb43eef654b"
+            },
+            "screenshot.png": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_118_review_service0/seeded/states/state_0000/screenshot.png",
+              "sha256": "06a637f837d30db38e5bd1f9f6cf2d2219d2a4daf2b1187a55742896309f0d59"
+            }
+          },
+          "score_summary": {
+            "root": "historical_captures",
+            "path": "work/test_bs_sem_118_review_service0/seeded/evaluation/seeded_recovery/bs-sem-118-seeded/seeded_recovery_summary.json",
+            "sha256": "6d51b79eae5cd13530f7af3cee57a6a030e8a84f146833f21ef24f2791388929"
+          }
+        }
+      },
+      "criterion": {
+        "taxonomy_guidance_key": "heading-not-descriptive",
+        "wcag_success_criterion": "2.4.6",
+        "wcag_understanding": "https://www.w3.org/WAI/WCAG22/Understanding/headings-and-labels.html",
+        "application_to_case": "A heading should describe the topic or purpose of the content it introduces."
+      },
+      "proposed_semantic_verdict": "SUPPORTED",
+      "semantic_relationship": "A heading or region label should describe the content within its actual scope.",
+      "rationale": "The service region and heading are both named Date and time in AX, while still containing the service name, duration, and service-edit link. The real Date and time section remains separate. The panel describes what service was chosen, not when it occurs; the actual date and time are in the next panel. The seeded name misdirects navigation to the first panel.",
+      "strongest_reasonable_counterargument": "Duration is time-related, and repeated headings are not automatically misleading.",
+      "counterargument_resolution": "The panel describes what service was chosen, not when it occurs; the actual date and time are in the next panel. The seeded name misdirects navigation to the first panel.",
+      "evidence_limitations": [
+        "One Review-state capture; no screen-reader navigation session."
+      ],
+      "additional_evidence_required": false,
+      "review_confidence": "high",
+      "reviewed_at_utc": "2026-12-07T14:16:04.734Z",
+      "reviewer": {
+        "identity": "Codex",
+        "role": "AI-assisted independent semantic reviewer (current session)",
+        "human_reviewer": false,
+        "maintainer": false
+      },
+      "maintainer_decision_status": "PENDING",
+      "existing_automated_review": {
+        "outcome": "SUPPORTED",
+        "applies_to_this_revision": true,
+        "source": {
+          "root": "repo",
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-acceptance-proposals/proposals/bs-sem-118.json",
+          "sha256": "0373abcafdcddc1417d440a0179e2bebdd23ce7dd6f03e1a441e893fd3d5f558"
+        }
+      },
+      "frozen_model_result": {
+        "record": {
+          "root": "repo",
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-confirmation-results/gpt-5.4-text-fixed-v1/results/bs-sem-118.json",
+          "sha256": "57a98373b248197a31b31f0e676754627dd4171d07a8f90bce273c077aba945d"
+        },
+        "raw_response": {
+          "root": "repo",
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-confirmation-results/gpt-5.4-text-fixed-v1/raw/bs-sem-118.json",
+          "sha256": "b368fde1bbeb0bca5e454bf0db9e5428d004397dfa05d7df7e7a80f1a3caa1a6"
+        },
+        "request": {
+          "root": "repo",
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-assessment-preparation/requests/bs-sem-118.json",
+          "sha256": "a02c40eb10ba54d1dcbcbf4dbcdf808a47ac9913735ff43d31c64c15de312a72"
+        },
+        "model": "gpt-5.4-2026-03-05",
+        "candidate_id": "cand_206937b28eb9",
+        "judgment": "violation",
+        "model_reported_confidence": 0.97,
+        "applies_to_this_revision": true
+      },
+      "technical_contract": {
+        "root": "repo",
+        "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-b/contracts/bs-sem-118.json",
+        "sha256": "52c3adf3b5d86ac3463c2fa672c4a824da9a9259e6dde569ce901434d246ab53"
+      },
+      "supporting_records": {
+        "technical_checkpoint": {
+          "root": "repo",
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-b/checkpoint-index.json",
+          "sha256": "d5343c3f73a847e365c2691f277a0b735e9b55c6f9ff20b5863f881f03f52e69"
+        }
+      }
+    },
+    {
+      "case_id": "bs-sem-133",
+      "batch": "B",
+      "application": "booking-scheduler",
+      "taxonomy": "heading-not-descriptive",
+      "candidate_id": "cand_60e2eea4cb41",
+      "candidate_file": {
+        "root": "historical_captures",
+        "path": "work/test_bs_sem_133_review_heading0/seeded/candidates/candidates.jsonl",
+        "sha256": "5948e95c249e1925187784de09ced2796358253d4a10be320cc75e7b96f3cd21",
+        "line_number": 4
+      },
+      "affected_element": {
+        "scope": "h2#review-heading",
+        "element_ids": [
+          "e_da85a45c"
+        ],
+        "seeded_refs": [
+          {
+            "bucket": "headings",
+            "element_id": "e_da85a45c",
+            "selector": "h2#review-heading",
+            "xpath": "/html[1]/body[1]/div[1]/div[1]/main[1]/div[2]/section[1]/div[1]/h2[1]"
+          }
+        ]
+      },
+      "paired_captures": {
+        "clean": {
+          "run_id": "clean",
+          "run": "historical_captures",
+          "state_id": "state_0000",
+          "route": "/review",
+          "canonical_state": "BS-S004",
+          "raw_canonical_state": "BS-S004",
+          "focused_state_name": "review-unconfirmed-heading",
+          "observed_setup_path": [
+            "select Consultation",
+            "select June 16 at 09:00",
+            "enter valid customer details",
+            "activate Continue to review"
+          ],
+          "observations": "Review appointment details introduces the editable review summary. Review is current, Confirmation is unavailable, and Confirm booking is still offered.",
+          "run_metadata": {
+            "root": "historical_captures",
+            "path": "work/test_bs_sem_133_review_heading0/clean/run_metadata.json",
+            "sha256": "e8e868a27f65d8c9701f62e9b049f2c2aa8a18c2b02a0b6cd7f2a2bb2e3a58ab"
+          },
+          "state_artifacts": {
+            "dom.html": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_133_review_heading0/clean/states/state_0000/dom.html",
+              "sha256": "187714b4d87d45819c843f0e50404ff7434bf246032175b4e25a03262c3f05e8"
+            },
+            "aria_snapshot.json": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_133_review_heading0/clean/states/state_0000/aria_snapshot.json",
+              "sha256": "75eea69fa1f5b97f9d97d8021bf2c9e192a02bed380cd5cfc5138a2fcce8359e"
+            },
+            "metadata.json": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_133_review_heading0/clean/states/state_0000/metadata.json",
+              "sha256": "bb32dd811b3c5f66b6f4e0dce282fdccf790569389342b4cbb977b733923f25a"
+            },
+            "accessibility_context.json": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_133_review_heading0/clean/states/state_0000/accessibility_context.json",
+              "sha256": "1693e38a5763c2c82edc5ecf83a92996f511c47fd8aa63c6782effabebba44f7"
+            },
+            "screenshot.png": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_133_review_heading0/clean/states/state_0000/screenshot.png",
+              "sha256": "4e739bd343a636432e30c54bd126deaa1f0a47babf0c2cd0f87bdd6fef46b128"
+            }
+          },
+          "score_summary": {
+            "root": "historical_captures",
+            "path": "work/test_bs_sem_133_review_heading0/clean/evaluation/seeded_recovery/bs-sem-133-clean/seeded_recovery_summary.json",
+            "sha256": "0c505d08ca14c8ef06527497d9a5c128e88d710b837100dc7df4e45d69e912a0"
+          }
+        },
+        "seeded": {
+          "run_id": "seeded",
+          "run": "historical_captures",
+          "state_id": "state_0000",
+          "route": "/review",
+          "canonical_state": "BS-S004",
+          "raw_canonical_state": "BS-S004",
+          "focused_state_name": "review-unconfirmed-heading",
+          "observed_setup_path": [
+            "select Consultation",
+            "select June 16 at 09:00",
+            "enter valid customer details",
+            "activate Continue to review"
+          ],
+          "observations": "Your appointment is confirmed is the heading and AX region name; the page still says no appointment has been confirmed, shows Review current, and offers Confirm booking.",
+          "run_metadata": {
+            "root": "historical_captures",
+            "path": "work/test_bs_sem_133_review_heading0/seeded/run_metadata.json",
+            "sha256": "9a74e8d592ba4c502efd20ea0de8f430051bee86185e7418008315df50f46027"
+          },
+          "state_artifacts": {
+            "dom.html": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_133_review_heading0/seeded/states/state_0000/dom.html",
+              "sha256": "f0b9dd27e619659e0fc4bfe47d07a6a44bf40785fab2a5dafb9b354e4724f951"
+            },
+            "aria_snapshot.json": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_133_review_heading0/seeded/states/state_0000/aria_snapshot.json",
+              "sha256": "78584543a506b39e66f401e4b3c711f054f39c67bcdcf280eb44b9df97f28ea7"
+            },
+            "metadata.json": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_133_review_heading0/seeded/states/state_0000/metadata.json",
+              "sha256": "2f90daea4b6d5f95e4826a09ae2afc340bc89c16c5e31375ccb1bb2138396c3b"
+            },
+            "accessibility_context.json": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_133_review_heading0/seeded/states/state_0000/accessibility_context.json",
+              "sha256": "66655e9f73abd96f3c85b1d254c7f4810ede5de692ba87cc44a8fc4c51af76f5"
+            },
+            "screenshot.png": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_133_review_heading0/seeded/states/state_0000/screenshot.png",
+              "sha256": "4d86f32df179313fc400ab1af3f98fabdef2dd044d643c3f1f4ad1dca4fe5655"
+            }
+          },
+          "score_summary": {
+            "root": "historical_captures",
+            "path": "work/test_bs_sem_133_review_heading0/seeded/evaluation/seeded_recovery/bs-sem-133-seeded/seeded_recovery_summary.json",
+            "sha256": "9ec81d6b89dd77067ed6601a696ef9d5de1b3532b299810d09960a92c453135c"
+          }
+        }
+      },
+      "criterion": {
+        "taxonomy_guidance_key": "heading-not-descriptive",
+        "wcag_success_criterion": "2.4.6",
+        "wcag_understanding": "https://www.w3.org/WAI/WCAG22/Understanding/headings-and-labels.html",
+        "application_to_case": "A heading should describe the topic or purpose of the content it introduces."
+      },
+      "proposed_semantic_verdict": "SUPPORTED",
+      "semantic_relationship": "A heading should accurately describe the current stage and content within the region.",
+      "rationale": "Your appointment is confirmed is the heading and AX region name; the page still says no appointment has been confirmed, shows Review current, and offers Confirm booking. The statement is unqualified present tense and names the current region. The next-step status, explicit Review-only text, and nonfinal button contradict the claim; discoverable contradiction is still misleading.",
+      "strongest_reasonable_counterargument": "The phrase could preview the next step, or a primary heading could make the actual stage apparent.",
+      "counterargument_resolution": "The statement is unqualified present tense and names the current region. The next-step status, explicit Review-only text, and nonfinal button contradict the claim; discoverable contradiction is still misleading.",
+      "evidence_limitations": [
+        "The finding is about the captured Review UI, not persistence or whether a booking is stored elsewhere."
+      ],
+      "additional_evidence_required": false,
+      "review_confidence": "high",
+      "reviewed_at_utc": "2026-12-07T14:16:04.734Z",
+      "reviewer": {
+        "identity": "Codex",
+        "role": "AI-assisted independent semantic reviewer (current session)",
+        "human_reviewer": false,
+        "maintainer": false
+      },
+      "maintainer_decision_status": "PENDING",
+      "existing_automated_review": {
+        "outcome": "SUPPORTED",
+        "applies_to_this_revision": true,
+        "source": {
+          "root": "repo",
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-acceptance-proposals/proposals/bs-sem-133.json",
+          "sha256": "88b52e3b7619449c85e9964502ac4a8803126d61e05bf041f1aa85222f8b2b01"
+        }
+      },
+      "frozen_model_result": {
+        "record": {
+          "root": "repo",
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-confirmation-results/gpt-5.4-text-fixed-v1/results/bs-sem-133.json",
+          "sha256": "3bb4673cceacaccb2e314ad2ef59e53ccc564432685fcf690774e8ea4473e9f7"
+        },
+        "raw_response": {
+          "root": "repo",
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-confirmation-results/gpt-5.4-text-fixed-v1/raw/bs-sem-133.json",
+          "sha256": "84bd2f9f2dc6276df8fe2620778b43fc996331c88ed9724ad8bddf68dc0a99d2"
+        },
+        "request": {
+          "root": "repo",
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-assessment-preparation/requests/bs-sem-133.json",
+          "sha256": "9d3f5e501c47bf289d26e66641465121425ee7f1152928f61586a9112d1f5839"
+        },
+        "model": "gpt-5.4-2026-03-05",
+        "candidate_id": "cand_60e2eea4cb41",
+        "judgment": "violation",
+        "model_reported_confidence": 0.97,
+        "applies_to_this_revision": true
+      },
+      "technical_contract": {
+        "root": "repo",
+        "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-b/contracts/bs-sem-133.json",
+        "sha256": "f3b38aefc27af5d327f01f0e402767f80940b8df1cafb08cb1951a40857b85f1"
+      },
+      "supporting_records": {
+        "technical_checkpoint": {
+          "root": "repo",
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-b/checkpoint-index.json",
+          "sha256": "d5343c3f73a847e365c2691f277a0b735e9b55c6f9ff20b5863f881f03f52e69"
+        }
+      }
+    },
+    {
+      "case_id": "bs-sem-134",
+      "batch": "B",
+      "application": "booking-scheduler",
+      "taxonomy": "heading-not-descriptive",
+      "candidate_id": "cand_74fd3d3ad87c",
+      "candidate_file": {
+        "root": "historical_captures",
+        "path": "work/test_bs_sem_134_directions_hea0/seeded/candidates/candidates.jsonl",
+        "sha256": "0a1b33bf3a3eb73e5b3df325f34e47bbd80f13e393a3b716cf67d2ef7e80865a",
+        "line_number": 4
+      },
+      "affected_element": {
+        "scope": "section#directions > h2",
+        "element_ids": [
+          "e_e1b2c1e2"
+        ],
+        "seeded_refs": [
+          {
+            "bucket": "headings",
+            "element_id": "e_e1b2c1e2",
+            "selector": "h2:nth-of-type(1)",
+            "xpath": "/html[1]/body[1]/div[1]/div[1]/main[1]/div[2]/section[6]/h2[1]"
+          }
+        ]
+      },
+      "paired_captures": {
+        "clean": {
+          "run_id": "clean",
+          "run": "historical_captures",
+          "state_id": "state_0000",
+          "route": "/help",
+          "canonical_state": null,
+          "raw_canonical_state": "",
+          "focused_state_name": "help-directions-heading",
+          "observed_setup_path": [
+            "open Help and policies"
+          ],
+          "observations": "Directions introduces a street address, entrance, and reception/check-in instructions; preceding Contact contains the clinic email and phone.",
+          "run_metadata": {
+            "root": "historical_captures",
+            "path": "work/test_bs_sem_134_directions_hea0/clean/run_metadata.json",
+            "sha256": "4d8a0426c09bf15e7395f8779d1a602417f47e74fa5b8e09ad6d80c5d43d6837"
+          },
+          "state_artifacts": {
+            "dom.html": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_134_directions_hea0/clean/states/state_0000/dom.html",
+              "sha256": "96b595af8034567ffc4fad8307bbba078d8b4834e2e726b745367ef9c4102ecb"
+            },
+            "aria_snapshot.json": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_134_directions_hea0/clean/states/state_0000/aria_snapshot.json",
+              "sha256": "a48aefb8e303a173f655067636cf546a0b9857efd7eeb897d06407029e6a8d55"
+            },
+            "metadata.json": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_134_directions_hea0/clean/states/state_0000/metadata.json",
+              "sha256": "1f46cfaac2b445e07ee35e1ae83f88e1d613b043f21f54c57fdca800163f9f2e"
+            },
+            "accessibility_context.json": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_134_directions_hea0/clean/states/state_0000/accessibility_context.json",
+              "sha256": "b1a258b5f9b0f9296f78d3c4e850c06932b672e089bb3875fb877496e8d9923f"
+            },
+            "screenshot.png": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_134_directions_hea0/clean/states/state_0000/screenshot.png",
+              "sha256": "1bcb3745fc1d5d98dd7032a157a657763ef44e1e1bbaea640d5b1cd41d1b4eb5"
+            }
+          },
+          "score_summary": {
+            "root": "historical_captures",
+            "path": "work/test_bs_sem_134_directions_hea0/clean/evaluation/seeded_recovery/bs-sem-134-clean/seeded_recovery_summary.json",
+            "sha256": "a3f708f9e20b330811b9336c77b37714f44994f1f443008bf000d82bc74d09ae"
+          }
+        },
+        "seeded": {
+          "run_id": "seeded",
+          "run": "historical_captures",
+          "state_id": "state_0000",
+          "route": "/help",
+          "canonical_state": null,
+          "raw_canonical_state": "",
+          "focused_state_name": "help-directions-heading",
+          "observed_setup_path": [
+            "open Help and policies"
+          ],
+          "observations": "Email and phone heads the same directions content; the true contact data remain in the preceding, separate section.",
+          "run_metadata": {
+            "root": "historical_captures",
+            "path": "work/test_bs_sem_134_directions_hea0/seeded/run_metadata.json",
+            "sha256": "c05a627e13e4bde803947d2ad4fc9293e776e0199684e461e30a405d545b6359"
+          },
+          "state_artifacts": {
+            "dom.html": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_134_directions_hea0/seeded/states/state_0000/dom.html",
+              "sha256": "bbfac25b7ed85183bc3d26844772f52b011f8325c3a20903cbaf36f63dbe244f"
+            },
+            "aria_snapshot.json": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_134_directions_hea0/seeded/states/state_0000/aria_snapshot.json",
+              "sha256": "099e4182135de98febf3d9fb98c918e1d11361aa7cce0ffd96bc60c5a2cace34"
+            },
+            "metadata.json": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_134_directions_hea0/seeded/states/state_0000/metadata.json",
+              "sha256": "cd9220218ae6c0cb5be252f61dce4beb18a21e994c6033ad4e9aa4e8ce1bd62f"
+            },
+            "accessibility_context.json": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_134_directions_hea0/seeded/states/state_0000/accessibility_context.json",
+              "sha256": "1a7104a0c5be46b8b63531b08e8cb70e33e46ba71e0081d95ea38651c65f9c72"
+            },
+            "screenshot.png": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_134_directions_hea0/seeded/states/state_0000/screenshot.png",
+              "sha256": "eae5d47beac53aef0cc73d3e5dd1bc3187517acb9073f26a04bb22efdd8ba381"
+            }
+          },
+          "score_summary": {
+            "root": "historical_captures",
+            "path": "work/test_bs_sem_134_directions_hea0/seeded/evaluation/seeded_recovery/bs-sem-134-seeded/seeded_recovery_summary.json",
+            "sha256": "ff6c573ecc097b0a67f23f7f75ae1b3217c24fe52ab90e27b4ee7646f676c5ab"
+          }
+        }
+      },
+      "criterion": {
+        "taxonomy_guidance_key": "heading-not-descriptive",
+        "wcag_success_criterion": "2.4.6",
+        "wcag_understanding": "https://www.w3.org/WAI/WCAG22/Understanding/headings-and-labels.html",
+        "application_to_case": "A heading should describe the topic or purpose of the content it introduces."
+      },
+      "proposed_semantic_verdict": "SUPPORTED",
+      "semantic_relationship": "A section heading should describe the purpose of its own address and access instructions, not that of an adjacent section.",
+      "rationale": "Email and phone heads the same directions content; the true contact data remain in the preceding, separate section. Email and phone names two specific contact methods that do not occur in the directions section. The heading scope, not the general Help topic, controls the match.",
+      "strongest_reasonable_counterargument": "Directions are clinic contact information in a broad sense, and contact details are available nearby.",
+      "counterargument_resolution": "Email and phone names two specific contact methods that do not occur in the directions section. The heading scope, not the general Help topic, controls the match.",
+      "evidence_limitations": [
+        "Single Help state with static content; no heading-navigation task was performed."
+      ],
+      "additional_evidence_required": false,
+      "review_confidence": "high",
+      "reviewed_at_utc": "2026-12-07T14:16:04.734Z",
+      "reviewer": {
+        "identity": "Codex",
+        "role": "AI-assisted independent semantic reviewer (current session)",
+        "human_reviewer": false,
+        "maintainer": false
+      },
+      "maintainer_decision_status": "PENDING",
+      "existing_automated_review": {
+        "outcome": "SUPPORTED",
+        "applies_to_this_revision": true,
+        "source": {
+          "root": "repo",
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-acceptance-proposals/proposals/bs-sem-134.json",
+          "sha256": "e9ffee9b18bf984b88ad1d20bb7fed8a262d590cc6f9297b8e3a5e647e9daba2"
+        }
+      },
+      "frozen_model_result": {
+        "record": {
+          "root": "repo",
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-confirmation-results/gpt-5.4-text-fixed-v1/results/bs-sem-134.json",
+          "sha256": "af475569ec6fc44ca3ebc6c0a9e9df8f316a18e7ef484b0e6d7dfd5f00762638"
+        },
+        "raw_response": {
+          "root": "repo",
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-confirmation-results/gpt-5.4-text-fixed-v1/raw/bs-sem-134.json",
+          "sha256": "2329361096cc05d2a755e9d73d1f2f0c8e4c25ca5ad03021f3de67df9e527f7d"
+        },
+        "request": {
+          "root": "repo",
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-assessment-preparation/requests/bs-sem-134.json",
+          "sha256": "5c5602dd2836c6efa94d4d4fa81748c99f84e53db082536799a956abf6d90043"
+        },
+        "model": "gpt-5.4-2026-03-05",
+        "candidate_id": "cand_74fd3d3ad87c",
+        "judgment": "violation",
+        "model_reported_confidence": 0.96,
+        "applies_to_this_revision": true
+      },
+      "technical_contract": {
+        "root": "repo",
+        "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-b/contracts/bs-sem-134.json",
+        "sha256": "1607c4d69d7726e6b1cdd1115604e7f5c6ce5424a34bfbfa45af3ddde3cc3b27"
+      },
+      "supporting_records": {
+        "technical_checkpoint": {
+          "root": "repo",
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-b/checkpoint-index.json",
+          "sha256": "d5343c3f73a847e365c2691f277a0b735e9b55c6f9ff20b5863f881f03f52e69"
+        }
+      }
+    },
+    {
+      "case_id": "bs-sem-159",
+      "batch": "B",
+      "application": "booking-scheduler",
+      "taxonomy": "lang-mismatch",
+      "candidate_id": "cand_b8c79c76f420",
+      "candidate_file": {
+        "root": "historical_captures",
+        "path": "work/test_bs_sem_159_help_page_decl0/seeded/candidates/candidates.jsonl",
+        "sha256": "1c9cff65ea3a53422465b9a22f86cf435364f4300d353f08e970b7c50b5c54ed",
+        "line_number": 1
+      },
+      "affected_element": {
+        "scope": "document>html[0]",
+        "element_ids": [],
+        "seeded_refs": []
+      },
+      "paired_captures": {
+        "clean": {
+          "run_id": "clean",
+          "run": "historical_captures",
+          "state_id": "state_0000",
+          "route": "/help",
+          "canonical_state": null,
+          "raw_canonical_state": "",
+          "focused_state_name": "help-document-language",
+          "observed_setup_path": [
+            "open Help and policies"
+          ],
+          "observations": "Help declares en at the HTML root, consistent with the English policy and preparation prose.",
+          "run_metadata": {
+            "root": "historical_captures",
+            "path": "work/test_bs_sem_159_help_page_decl0/clean/run_metadata.json",
+            "sha256": "3b0175975a931dd0499e384e0e2c823cd96afdfbd38d6931182647d1b5194c22"
+          },
+          "state_artifacts": {
+            "dom.html": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_159_help_page_decl0/clean/states/state_0000/dom.html",
+              "sha256": "96b595af8034567ffc4fad8307bbba078d8b4834e2e726b745367ef9c4102ecb"
+            },
+            "aria_snapshot.json": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_159_help_page_decl0/clean/states/state_0000/aria_snapshot.json",
+              "sha256": "a48aefb8e303a173f655067636cf546a0b9857efd7eeb897d06407029e6a8d55"
+            },
+            "metadata.json": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_159_help_page_decl0/clean/states/state_0000/metadata.json",
+              "sha256": "43d756fa58e5614bd00025a1dcc49c704bf2c1402b438072d2b7050d7aa5ca0c"
+            },
+            "accessibility_context.json": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_159_help_page_decl0/clean/states/state_0000/accessibility_context.json",
+              "sha256": "b1a258b5f9b0f9296f78d3c4e850c06932b672e089bb3875fb877496e8d9923f"
+            },
+            "screenshot.png": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_159_help_page_decl0/clean/states/state_0000/screenshot.png",
+              "sha256": "1bcb3745fc1d5d98dd7032a157a657763ef44e1e1bbaea640d5b1cd41d1b4eb5"
+            }
+          },
+          "score_summary": {
+            "root": "historical_captures",
+            "path": "work/test_bs_sem_159_help_page_decl0/clean/evaluation/seeded_recovery/bs-sem-159-clean/seeded_recovery_summary.json",
+            "sha256": "cd0739bf33fdf87bc1ce06acae83c3892c34a22aede4a16713d5e216157f0833"
+          }
+        },
+        "seeded": {
+          "run_id": "seeded",
+          "run": "historical_captures",
+          "state_id": "state_0000",
+          "route": "/help",
+          "canonical_state": null,
+          "raw_canonical_state": "",
+          "focused_state_name": "help-document-language",
+          "observed_setup_path": [
+            "open Help and policies"
+          ],
+          "observations": "The root declares de. Cancellation, rescheduling, preparation, and arrival instructions remain English, with no matching language override in the captured main region.",
+          "run_metadata": {
+            "root": "historical_captures",
+            "path": "work/test_bs_sem_159_help_page_decl0/seeded/run_metadata.json",
+            "sha256": "42a770860fa460be978d09097df4749a8191b3a153044e986628f4ba55c3045b"
+          },
+          "state_artifacts": {
+            "dom.html": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_159_help_page_decl0/seeded/states/state_0000/dom.html",
+              "sha256": "0bab5b952f07b5302a1132f0d2f24397cc91bf98a32884dbc68e307071de1f3a"
+            },
+            "aria_snapshot.json": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_159_help_page_decl0/seeded/states/state_0000/aria_snapshot.json",
+              "sha256": "a48aefb8e303a173f655067636cf546a0b9857efd7eeb897d06407029e6a8d55"
+            },
+            "metadata.json": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_159_help_page_decl0/seeded/states/state_0000/metadata.json",
+              "sha256": "98898c088637a6d89da02876b1a481eefab2a045c062a1d7695b4b6d905662f0"
+            },
+            "accessibility_context.json": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_159_help_page_decl0/seeded/states/state_0000/accessibility_context.json",
+              "sha256": "ec47d9b8f94a2dd89eec18b228ce5034f2cb4e6bec496227bb88512e0bb3f2dd"
+            },
+            "screenshot.png": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_159_help_page_decl0/seeded/states/state_0000/screenshot.png",
+              "sha256": "1bcb3745fc1d5d98dd7032a157a657763ef44e1e1bbaea640d5b1cd41d1b4eb5"
+            }
+          },
+          "score_summary": {
+            "root": "historical_captures",
+            "path": "work/test_bs_sem_159_help_page_decl0/seeded/evaluation/seeded_recovery/bs-sem-159-seeded/seeded_recovery_summary.json",
+            "sha256": "3e7c2529ad8f3586bf231b1e9d4f265f491bf9adc6303646ed5e42addc976db1"
+          }
+        }
+      },
+      "criterion": {
+        "taxonomy_guidance_key": "lang-mismatch",
+        "wcag_success_criterion": "3.1.1",
+        "wcag_understanding": "https://www.w3.org/WAI/WCAG22/Understanding/language-of-page.html",
+        "application_to_case": "The declared default human language should identify the predominant language."
+      },
+      "proposed_semantic_verdict": "SUPPORTED",
+      "semantic_relationship": "Page language should programmatically identify the predominant language, not just a plausible regional locale.",
+      "rationale": "The root declares de. Cancellation, rescheduling, preparation, and arrival instructions remain English, with no matching language override in the captured main region. The English material is sustained instructional prose across the main Help sections, not names or exceptions. Identical pixels and AX text are expected for this metadata mismatch.",
+      "strongest_reasonable_counterargument": "A German page could have English place names, quotes, or short untranslated fragments.",
+      "counterargument_resolution": "The English material is sustained instructional prose across the main Help sections, not names or exceptions. Identical pixels and AX text are expected for this metadata mismatch.",
+      "evidence_limitations": [
+        "No speech output was recorded; screenshots corroborate content language, not the root attribute."
+      ],
+      "additional_evidence_required": false,
+      "review_confidence": "high",
+      "reviewed_at_utc": "2026-12-07T14:16:04.734Z",
+      "reviewer": {
+        "identity": "Codex",
+        "role": "AI-assisted independent semantic reviewer (current session)",
+        "human_reviewer": false,
+        "maintainer": false
+      },
+      "maintainer_decision_status": "PENDING",
+      "existing_automated_review": {
+        "outcome": "SUPPORTED",
+        "applies_to_this_revision": true,
+        "source": {
+          "root": "repo",
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-acceptance-proposals/proposals/bs-sem-159.json",
+          "sha256": "712c14bf597d1468023a5091422c3c7fdb1337b2d625a068e39a58a2352fd48e"
+        }
+      },
+      "frozen_model_result": {
+        "record": {
+          "root": "repo",
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-confirmation-results/gpt-5.4-text-fixed-v1/results/bs-sem-159.json",
+          "sha256": "213c2be7116ad6b688e01245d9c5e0ed9fb4c50defa25a74aa310a89dd36fcfb"
+        },
+        "raw_response": {
+          "root": "repo",
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-confirmation-results/gpt-5.4-text-fixed-v1/raw/bs-sem-159.json",
+          "sha256": "d850a4556f1278bae5c87e3cd5d714f7b490d6cdfba432544424c756a8a324cf"
+        },
+        "request": {
+          "root": "repo",
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-assessment-preparation/requests/bs-sem-159.json",
+          "sha256": "2abc4abd3b99ca735e896bec4b460766f0d65548c0f043eabef0f94689467b6f"
+        },
+        "model": "gpt-5.4-2026-03-05",
+        "candidate_id": "cand_b8c79c76f420",
+        "judgment": "violation",
+        "model_reported_confidence": 0.98,
+        "applies_to_this_revision": true
+      },
+      "technical_contract": {
+        "root": "repo",
+        "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-b/contracts/bs-sem-159.json",
+        "sha256": "e587a7d1220e355e924b31cfa010590a28ec006e28a535845a14faff60ed72ff"
+      },
+      "supporting_records": {
+        "technical_checkpoint": {
+          "root": "repo",
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-b/checkpoint-index.json",
+          "sha256": "d5343c3f73a847e365c2691f277a0b735e9b55c6f9ff20b5863f881f03f52e69"
+        }
+      }
+    },
+    {
+      "case_id": "bs-sem-161",
+      "batch": "B",
+      "application": "booking-scheduler",
+      "taxonomy": "lang-mismatch",
+      "candidate_id": "cand_b8c79c76f420",
+      "candidate_file": {
+        "root": "historical_captures",
+        "path": "work/test_bs_sem_161_details_page_d0/seeded/candidates/candidates.jsonl",
+        "sha256": "3137a0506c5b3653bc5c1dc5978140cc58ae0f3d2fd0cf5b2c845c52313f8c3e",
+        "line_number": 1
+      },
+      "affected_element": {
+        "scope": "document>html[0]",
+        "element_ids": [],
+        "seeded_refs": []
+      },
+      "paired_captures": {
+        "clean": {
+          "run_id": "clean",
+          "run": "historical_captures",
+          "state_id": "state_0000",
+          "route": "/details",
+          "canonical_state": "BS-S003",
+          "raw_canonical_state": "BS-S003",
+          "focused_state_name": "details-document-language",
+          "observed_setup_path": [
+            "select Consultation",
+            "select June 16 2026",
+            "select 09:00",
+            "continue to details"
+          ],
+          "observations": "The Details form declares en, consistent with its English instructions, field labels, notes help, and Continue to review button.",
+          "run_metadata": {
+            "root": "historical_captures",
+            "path": "work/test_bs_sem_161_details_page_d0/clean/run_metadata.json",
+            "sha256": "6af3e2bd7ec6d36e7e1e9714ce0f38fb4e5d1f6d40b860af25db8cb01ed707ef"
+          },
+          "state_artifacts": {
+            "dom.html": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_161_details_page_d0/clean/states/state_0000/dom.html",
+              "sha256": "10985caf875993e2b3485fef2e85cd6c1157efb6ab418ea440ca85d4c7258c1d"
+            },
+            "aria_snapshot.json": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_161_details_page_d0/clean/states/state_0000/aria_snapshot.json",
+              "sha256": "c53ccabf7613f9aa9e620be26ed5a770f965e9915de2929cb23b175e6a088e88"
+            },
+            "metadata.json": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_161_details_page_d0/clean/states/state_0000/metadata.json",
+              "sha256": "aeda6e15b72b3839a91fc130cdb18edaa48ad2fd1734542cde9d9fcd43af8809"
+            },
+            "accessibility_context.json": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_161_details_page_d0/clean/states/state_0000/accessibility_context.json",
+              "sha256": "8d654b1004957c1a1e539618f1cd791aa50ad2c622e059d9603d6f3e31efa55f"
+            },
+            "screenshot.png": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_161_details_page_d0/clean/states/state_0000/screenshot.png",
+              "sha256": "520a953ee4540aa802947769b3efdf8661006e79cbe16f1fc930c4466abf68e9"
+            }
+          },
+          "score_summary": {
+            "root": "historical_captures",
+            "path": "work/test_bs_sem_161_details_page_d0/clean/evaluation/seeded_recovery/bs-sem-161-clean/seeded_recovery_summary.json",
+            "sha256": "2cbdea0d2fa4be86beea395e147ada2e6f032d34d181974455719f2c5eb1c03b"
+          }
+        },
+        "seeded": {
+          "run_id": "seeded",
+          "run": "historical_captures",
+          "state_id": "state_0000",
+          "route": "/details",
+          "canonical_state": "BS-S003",
+          "raw_canonical_state": "BS-S003",
+          "focused_state_name": "details-document-language",
+          "observed_setup_path": [
+            "select Consultation",
+            "select June 16 2026",
+            "select 09:00",
+            "continue to details"
+          ],
+          "observations": "The same English Details form declares de, with no relevant override in the main region; it otherwise has identical AX text and screenshot.",
+          "run_metadata": {
+            "root": "historical_captures",
+            "path": "work/test_bs_sem_161_details_page_d0/seeded/run_metadata.json",
+            "sha256": "6cfef2aceaa0b92abf0c04d6d39247166f41b8f8bccafea76c0c3b62c9b353ac"
+          },
+          "state_artifacts": {
+            "dom.html": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_161_details_page_d0/seeded/states/state_0000/dom.html",
+              "sha256": "0dfb9bafd1758f808e622a75a8cdbfdd86cdc83b1f63f65050499eb0ccd8151f"
+            },
+            "aria_snapshot.json": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_161_details_page_d0/seeded/states/state_0000/aria_snapshot.json",
+              "sha256": "c53ccabf7613f9aa9e620be26ed5a770f965e9915de2929cb23b175e6a088e88"
+            },
+            "metadata.json": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_161_details_page_d0/seeded/states/state_0000/metadata.json",
+              "sha256": "1ad60d91091e1ff696a8e645ead86abdb904bad8a2256be88351d1fa7ca334c4"
+            },
+            "accessibility_context.json": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_161_details_page_d0/seeded/states/state_0000/accessibility_context.json",
+              "sha256": "6a545b4e36bb2de8de54344f4a2a451e672ffb1090f5b8aedcbe4bf7fe4f25dd"
+            },
+            "screenshot.png": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_161_details_page_d0/seeded/states/state_0000/screenshot.png",
+              "sha256": "520a953ee4540aa802947769b3efdf8661006e79cbe16f1fc930c4466abf68e9"
+            }
+          },
+          "score_summary": {
+            "root": "historical_captures",
+            "path": "work/test_bs_sem_161_details_page_d0/seeded/evaluation/seeded_recovery/bs-sem-161-seeded/seeded_recovery_summary.json",
+            "sha256": "e0a170cb799863a5709bfe05bfb27952d22794bca30d64839018b986ae88138b"
+          }
+        }
+      },
+      "criterion": {
+        "taxonomy_guidance_key": "lang-mismatch",
+        "wcag_success_criterion": "3.1.1",
+        "wcag_understanding": "https://www.w3.org/WAI/WCAG22/Understanding/language-of-page.html",
+        "application_to_case": "The declared default human language should identify the predominant language."
+      },
+      "proposed_semantic_verdict": "SUPPORTED",
+      "semantic_relationship": "The default page declaration should match the language of substantive form instructions and controls.",
+      "rationale": "The same English Details form declares de, with no relevant override in the main region; it otherwise has identical AX text and screenshot. Full instructions and field/help sentences, not just words such as Email, are English. The declaration is mismatched for this distinct Details capture.",
+      "strongest_reasonable_counterargument": "International field names may be borrowed or shared across localized interfaces.",
+      "counterargument_resolution": "Full instructions and field/help sentences, not just words such as Email, are English. The declaration is mismatched for this distinct Details capture.",
+      "evidence_limitations": [
+        "No speech output was recorded; this is one captured form state, not a claim about all form routes."
+      ],
+      "additional_evidence_required": false,
+      "review_confidence": "high",
+      "reviewed_at_utc": "2026-12-07T14:16:04.734Z",
+      "reviewer": {
+        "identity": "Codex",
+        "role": "AI-assisted independent semantic reviewer (current session)",
+        "human_reviewer": false,
+        "maintainer": false
+      },
+      "maintainer_decision_status": "PENDING",
+      "existing_automated_review": {
+        "outcome": "SUPPORTED",
+        "applies_to_this_revision": true,
+        "source": {
+          "root": "repo",
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-acceptance-proposals/proposals/bs-sem-161.json",
+          "sha256": "97bb20028186400091037f729f277c2cc00f09f3e711a337b9b7ab32ddb21b76"
+        }
+      },
+      "frozen_model_result": {
+        "record": {
+          "root": "repo",
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-confirmation-results/gpt-5.4-text-fixed-v1/results/bs-sem-161.json",
+          "sha256": "d56c376bd916137f9dc572f9ec35c7acb179011a7b6fb1269478e43ca8927cd2"
+        },
+        "raw_response": {
+          "root": "repo",
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-confirmation-results/gpt-5.4-text-fixed-v1/raw/bs-sem-161.json",
+          "sha256": "e8e27c0087ab305fc5f206087dfd8eadc24bb521ceb3a65689442a4df6ca6abe"
+        },
+        "request": {
+          "root": "repo",
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-assessment-preparation/requests/bs-sem-161.json",
+          "sha256": "0af38f72ff2a0e5bea764cecae6c4e0d8d7746cbd494d43cd494f1bf0452441f"
+        },
+        "model": "gpt-5.4-2026-03-05",
+        "candidate_id": "cand_b8c79c76f420",
+        "judgment": "violation",
+        "model_reported_confidence": 0.98,
+        "applies_to_this_revision": true
+      },
+      "technical_contract": {
+        "root": "repo",
+        "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-b/contracts/bs-sem-161.json",
+        "sha256": "a8857cf1182a57580af58398b1b9bf79be84e2126b0e46c08a50aa09e6578ab4"
+      },
+      "supporting_records": {
+        "technical_checkpoint": {
+          "root": "repo",
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-b/checkpoint-index.json",
+          "sha256": "d5343c3f73a847e365c2691f277a0b735e9b55c6f9ff20b5863f881f03f52e69"
+        }
+      }
+    },
+    {
+      "case_id": "bs-sem-162",
+      "batch": "B",
+      "application": "booking-scheduler",
+      "taxonomy": "lang-mismatch",
+      "candidate_id": "cand_b8c79c76f420",
+      "candidate_file": {
+        "root": "historical_captures",
+        "path": "work/test_bs_sem_162_review_page_de0/seeded/candidates/candidates.jsonl",
+        "sha256": "774b52e5b064f55caab2a02b24958d80d4a9139aebfbe5953bb7846e10df13f1",
+        "line_number": 1
+      },
+      "affected_element": {
+        "scope": "document>html[0]",
+        "element_ids": [],
+        "seeded_refs": []
+      },
+      "paired_captures": {
+        "clean": {
+          "run_id": "clean",
+          "run": "historical_captures",
+          "state_id": "state_0000",
+          "route": "/review",
+          "canonical_state": "BS-S004",
+          "raw_canonical_state": "BS-S004",
+          "focused_state_name": "review-document-language",
+          "observed_setup_path": [
+            "select Consultation",
+            "select June 16 2026",
+            "select 09:00",
+            "enter valid customer details",
+            "continue to review"
+          ],
+          "observations": "Review declares en, matching the English summary labels, review stage instructions, and confirmation action.",
+          "run_metadata": {
+            "root": "historical_captures",
+            "path": "work/test_bs_sem_162_review_page_de0/clean/run_metadata.json",
+            "sha256": "9882ec78006086a4c4a6a4a41244fb093de5321cc07dd7436e08b8c37fd582b0"
+          },
+          "state_artifacts": {
+            "dom.html": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_162_review_page_de0/clean/states/state_0000/dom.html",
+              "sha256": "187714b4d87d45819c843f0e50404ff7434bf246032175b4e25a03262c3f05e8"
+            },
+            "aria_snapshot.json": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_162_review_page_de0/clean/states/state_0000/aria_snapshot.json",
+              "sha256": "75eea69fa1f5b97f9d97d8021bf2c9e192a02bed380cd5cfc5138a2fcce8359e"
+            },
+            "metadata.json": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_162_review_page_de0/clean/states/state_0000/metadata.json",
+              "sha256": "6173e77169e8c319fbb909fa423f5defdb89eccf62f6e344cd7d7c401530802f"
+            },
+            "accessibility_context.json": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_162_review_page_de0/clean/states/state_0000/accessibility_context.json",
+              "sha256": "1693e38a5763c2c82edc5ecf83a92996f511c47fd8aa63c6782effabebba44f7"
+            },
+            "screenshot.png": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_162_review_page_de0/clean/states/state_0000/screenshot.png",
+              "sha256": "4e739bd343a636432e30c54bd126deaa1f0a47babf0c2cd0f87bdd6fef46b128"
+            }
+          },
+          "score_summary": {
+            "root": "historical_captures",
+            "path": "work/test_bs_sem_162_review_page_de0/clean/evaluation/seeded_recovery/bs-sem-162-clean/seeded_recovery_summary.json",
+            "sha256": "69fafeff4ab2dedab58d05cb2087bd692235c8a88a9c061d3a3e3c36485bce1c"
+          }
+        },
+        "seeded": {
+          "run_id": "seeded",
+          "run": "historical_captures",
+          "state_id": "state_0000",
+          "route": "/review",
+          "canonical_state": "BS-S004",
+          "raw_canonical_state": "BS-S004",
+          "focused_state_name": "review-document-language",
+          "observed_setup_path": [
+            "select Consultation",
+            "select June 16 2026",
+            "select 09:00",
+            "enter valid customer details",
+            "continue to review"
+          ],
+          "observations": "The root declares fr. Review-only instructions, appointment sections, and Confirm booking remain English, and no relevant language override appears.",
+          "run_metadata": {
+            "root": "historical_captures",
+            "path": "work/test_bs_sem_162_review_page_de0/seeded/run_metadata.json",
+            "sha256": "08fc1ff3a18d4e0e2427f7d331dde8ca2dd716fb0db3304481dc519a437f385c"
+          },
+          "state_artifacts": {
+            "dom.html": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_162_review_page_de0/seeded/states/state_0000/dom.html",
+              "sha256": "2a5ea8330181bd92a30505cf0e558cea4c3e0264a4220b8300b43f16422e1817"
+            },
+            "aria_snapshot.json": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_162_review_page_de0/seeded/states/state_0000/aria_snapshot.json",
+              "sha256": "75eea69fa1f5b97f9d97d8021bf2c9e192a02bed380cd5cfc5138a2fcce8359e"
+            },
+            "metadata.json": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_162_review_page_de0/seeded/states/state_0000/metadata.json",
+              "sha256": "5c89a306a79be81e45de44e6b4ef267727b7895e03c88a0f3b1a14e9f60c22d2"
+            },
+            "accessibility_context.json": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_162_review_page_de0/seeded/states/state_0000/accessibility_context.json",
+              "sha256": "b3115c73b8859d5ef15fe391ce1baf0aca3866b6b7f92c7bf28d7c353c867673"
+            },
+            "screenshot.png": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_162_review_page_de0/seeded/states/state_0000/screenshot.png",
+              "sha256": "4e739bd343a636432e30c54bd126deaa1f0a47babf0c2cd0f87bdd6fef46b128"
+            }
+          },
+          "score_summary": {
+            "root": "historical_captures",
+            "path": "work/test_bs_sem_162_review_page_de0/seeded/evaluation/seeded_recovery/bs-sem-162-seeded/seeded_recovery_summary.json",
+            "sha256": "55e9e1b823c4e68d18c9437479d5083f668b6132a4faed895db9a6dc0f1d287e"
+          }
+        }
+      },
+      "criterion": {
+        "taxonomy_guidance_key": "lang-mismatch",
+        "wcag_success_criterion": "3.1.1",
+        "wcag_understanding": "https://www.w3.org/WAI/WCAG22/Understanding/language-of-page.html",
+        "application_to_case": "The declared default human language should identify the predominant language."
+      },
+      "proposed_semantic_verdict": "SUPPORTED",
+      "semantic_relationship": "The root declaration should describe the dominant language used to explain review and confirmation.",
+      "rationale": "The root declares fr. Review-only instructions, appointment sections, and Confirm booking remain English, and no relevant language override appears. Even excluding all fixture values, the surrounding authored instructions, headings, status, and controls are English; this is not isolated foreign text.",
+      "strongest_reasonable_counterargument": "Names, addresses, dates, and clinic terminology can legitimately keep original forms on a French page.",
+      "counterargument_resolution": "Even excluding all fixture values, the surrounding authored instructions, headings, status, and controls are English; this is not isolated foreign text.",
+      "evidence_limitations": [
+        "No speech output was recorded; only the retained Review capture is covered."
+      ],
+      "additional_evidence_required": false,
+      "review_confidence": "high",
+      "reviewed_at_utc": "2026-12-07T14:16:04.734Z",
+      "reviewer": {
+        "identity": "Codex",
+        "role": "AI-assisted independent semantic reviewer (current session)",
+        "human_reviewer": false,
+        "maintainer": false
+      },
+      "maintainer_decision_status": "PENDING",
+      "existing_automated_review": {
+        "outcome": "SUPPORTED",
+        "applies_to_this_revision": true,
+        "source": {
+          "root": "repo",
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-acceptance-proposals/proposals/bs-sem-162.json",
+          "sha256": "782c4c42620d3ffe9a76dae41f727db5d10c620a16bd04ea035b693ac20093d9"
+        }
+      },
+      "frozen_model_result": {
+        "record": {
+          "root": "repo",
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-confirmation-results/gpt-5.4-text-fixed-v1/results/bs-sem-162.json",
+          "sha256": "543e1bda9ab6c551cb9ff720c236de4ad084be5c64add81ecbd34f8ec2350d5c"
+        },
+        "raw_response": {
+          "root": "repo",
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-confirmation-results/gpt-5.4-text-fixed-v1/raw/bs-sem-162.json",
+          "sha256": "0c75a3ddde5b9f37779a8680da68f9e4426017e105cb017fb599df8b5ab06ac0"
+        },
+        "request": {
+          "root": "repo",
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-assessment-preparation/requests/bs-sem-162.json",
+          "sha256": "d7ee85510824cf49e278bc1a6d33705af6198304ae423e06885cc657901fa1b5"
+        },
+        "model": "gpt-5.4-2026-03-05",
+        "candidate_id": "cand_b8c79c76f420",
+        "judgment": "violation",
+        "model_reported_confidence": 0.98,
+        "applies_to_this_revision": true
+      },
+      "technical_contract": {
+        "root": "repo",
+        "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-b/contracts/bs-sem-162.json",
+        "sha256": "fa10aa5e5b17d7c5cbb713f9bdd14f887b680ec2e1ebcdea419f30b7276444f4"
+      },
+      "supporting_records": {
+        "technical_checkpoint": {
+          "root": "repo",
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-b/checkpoint-index.json",
+          "sha256": "d5343c3f73a847e365c2691f277a0b735e9b55c6f9ff20b5863f881f03f52e69"
+        }
+      }
+    },
+    {
+      "case_id": "bs-sem-115",
+      "batch": "C",
+      "application": "booking-scheduler",
+      "taxonomy": "link-text-mismatch",
+      "candidate_id": "cand_fdacd2def8c5",
+      "candidate_file": {
+        "root": "offline_recovery",
+        "path": "runs/bs-sem-115-change-service-schedule-v1-seeded/candidates/candidates.jsonl",
+        "sha256": "c07a285b1cd5d2490b03b66b1c12d9e0b40aab311c1809712bca4125b356dc19",
+        "line_number": 9
+      },
+      "affected_element": {
+        "scope": "[data-testid=\"change-service\"]",
+        "element_ids": [
+          "e_ea53a2b2"
+        ],
+        "seeded_refs": [
+          {
+            "bucket": "links",
+            "element_id": "e_ea53a2b2",
+            "selector": "a:nth-of-type(1)",
+            "xpath": "/html[1]/body[1]/div[1]/div[1]/main[1]/div[2]/section[1]/div[2]/section[1]/a[1]"
+          }
+        ]
+      },
+      "paired_captures": {
+        "clean": {
+          "run_id": "bs-sem-115-change-service-schedule-v1-clean",
+          "run": "revised_benchmark",
+          "state_id": "state_0000",
+          "route": "/review",
+          "canonical_state": "BS-S004",
+          "raw_canonical_state": "BS-S004",
+          "focused_state_name": "review",
+          "observed_setup_path": [
+            "select Consultation",
+            "select June 16 at 09:00",
+            "enter valid customer details",
+            "continue to Review"
+          ],
+          "observations": "Review's Service panel exposes Change service with href /services. The recorded click opens Select service, where three service radios are available, with Consultation selected.",
+          "run_metadata": {
+            "root": "revised_benchmark",
+            "path": "runs/bs-sem-115-change-service-schedule-v1-clean/run_metadata.json",
+            "sha256": "296e626d110ce1c010d118450eb78278f53a0516cfd89c2f7e6279899e6ba86b"
+          },
+          "state_artifacts": {
+            "accessibility_context.json": {
+              "root": "revised_benchmark",
+              "path": "runs/bs-sem-115-change-service-schedule-v1-clean/states/state_0000/accessibility_context.json",
+              "sha256": "a0d72dd19ed073543cbea3961946b5f68dd029366adc2232386b495a645b00bc"
+            },
+            "aria_snapshot.json": {
+              "root": "revised_benchmark",
+              "path": "runs/bs-sem-115-change-service-schedule-v1-clean/states/state_0000/aria_snapshot.json",
+              "sha256": "75eea69fa1f5b97f9d97d8021bf2c9e192a02bed380cd5cfc5138a2fcce8359e"
+            },
+            "dom.html": {
+              "root": "revised_benchmark",
+              "path": "runs/bs-sem-115-change-service-schedule-v1-clean/states/state_0000/dom.html",
+              "sha256": "239a4a8cf50ca4583660f9a23486fc1126a6d22e71a63e00ffc736e42defa8ce"
+            },
+            "metadata.json": {
+              "root": "revised_benchmark",
+              "path": "runs/bs-sem-115-change-service-schedule-v1-clean/states/state_0000/metadata.json",
+              "sha256": "37040be3131f1f3920ae86f50116ebf305920dd74a28244afc0a67673f66d447"
+            },
+            "screenshot.png": {
+              "root": "revised_benchmark",
+              "path": "runs/bs-sem-115-change-service-schedule-v1-clean/states/state_0000/screenshot.png",
+              "sha256": "22eba5f871b35b9a95f7969fed010157976cf1770ad753c4d3f6847a4ec0ec55"
+            }
+          },
+          "score_summary": {
+            "root": "offline_recovery",
+            "path": "runs/bs-sem-115-change-service-schedule-v1-clean/score/seeded_recovery_summary.json",
+            "sha256": "21b2efbabf22682e200d825b5af6390700dba576d44f97f78ff1b7f95bf8789c"
+          },
+          "transition": {
+            "benchmark_action": "change-service",
+            "graph": {
+              "root": "revised_benchmark",
+              "path": "runs/bs-sem-115-change-service-schedule-v1-clean/graph.json",
+              "sha256": "d4fcd238877e114630fceac833b36e25c1492bbdec877dcfc9686a655e39729b"
+            },
+            "transitions": {
+              "root": "revised_benchmark",
+              "path": "runs/bs-sem-115-change-service-schedule-v1-clean/transitions.json",
+              "sha256": "1380777a320c91e6060cf3efa4e63acc4dd86285a0bdb071cd8a6078019f8774"
+            },
+            "destination": {
+              "route": "/services",
+              "state_id": "state_0001",
+              "canonical_state": "BS-S001",
+              "raw_canonical_state": "BS-S001",
+              "artifacts": {
+                "accessibility_context.json": {
+                  "root": "revised_benchmark",
+                  "path": "runs/bs-sem-115-change-service-schedule-v1-clean/states/state_0001/accessibility_context.json",
+                  "sha256": "060f818a3b3a543624da22d9e646cadfcc1ff5c9289d4002ad95b2d5d2115111"
+                },
+                "aria_snapshot.json": {
+                  "root": "revised_benchmark",
+                  "path": "runs/bs-sem-115-change-service-schedule-v1-clean/states/state_0001/aria_snapshot.json",
+                  "sha256": "1308202528d74389ac3159cc92933f3f44b6f6292bff24d49d8159eb5eefe4f8"
+                },
+                "dom.html": {
+                  "root": "revised_benchmark",
+                  "path": "runs/bs-sem-115-change-service-schedule-v1-clean/states/state_0001/dom.html",
+                  "sha256": "7b8a61fdb198edbe0bdb715473b92c8d9129d6578e61fa7201ae568b358f885f"
+                },
+                "metadata.json": {
+                  "root": "revised_benchmark",
+                  "path": "runs/bs-sem-115-change-service-schedule-v1-clean/states/state_0001/metadata.json",
+                  "sha256": "71c529329520864276520e5a8d97316a060f4589089bb5248d2d5d346eaf1b7f"
+                },
+                "screenshot.png": {
+                  "root": "revised_benchmark",
+                  "path": "runs/bs-sem-115-change-service-schedule-v1-clean/states/state_0001/screenshot.png",
+                  "sha256": "baad371c237c1e97502182a302913ea895482368811944e9db2740ac49833e7e"
+                }
+              }
+            },
+            "independent_reference": {
+              "reference_id": "booking-bs-sem-115-clean-services-change-service-v1",
+              "approval": {
+                "root": "repo",
+                "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-c/change-service-schedule-v1/reference-authoritative-approval/booking-bs-sem-115-clean-services-change-service-v1-approval.json",
+                "sha256": "048a16cd22041677befb623431f0b36544f4287cf3d6251e9b7b2a012e1c5377"
+              },
+              "acquisition_action": "change-service",
+              "bindings": {
+                "reference-capture": {
+                  "root": "current_references",
+                  "path": "runs/booking-bs-sem-115-clean-services-change-service-v1/reference_capture.json",
+                  "sha256": "fe7d888454d94b4594bfa19017b66a0df1ca2e6698e6368b0553855c745799f7"
+                },
+                "run-metadata": {
+                  "root": "current_references",
+                  "path": "runs/booking-bs-sem-115-clean-services-change-service-v1/run_metadata.json",
+                  "sha256": "b2c0a8aef8b33d3608c99722c9b82ff921f28509bf351f1271cde36ff9795fcf"
+                },
+                "graph": {
+                  "root": "current_references",
+                  "path": "runs/booking-bs-sem-115-clean-services-change-service-v1/graph.json",
+                  "sha256": "4ecb57a0101a0de8303d1fda0148156fb715ba85d17da90334f312a9165366be"
+                },
+                "transitions": {
+                  "root": "current_references",
+                  "path": "runs/booking-bs-sem-115-clean-services-change-service-v1/transitions.json",
+                  "sha256": "a3bcf908bd696f7b5877f27cefe0bfaaaf151e04875c813991fbf4c62d2b1c89"
+                },
+                "source-dom": {
+                  "root": "current_references",
+                  "path": "runs/booking-bs-sem-115-clean-services-change-service-v1/states/state_0000/dom.html",
+                  "sha256": "239a4a8cf50ca4583660f9a23486fc1126a6d22e71a63e00ffc736e42defa8ce"
+                },
+                "source-ax": {
+                  "root": "current_references",
+                  "path": "runs/booking-bs-sem-115-clean-services-change-service-v1/states/state_0000/aria_snapshot.json",
+                  "sha256": "75eea69fa1f5b97f9d97d8021bf2c9e192a02bed380cd5cfc5138a2fcce8359e"
+                },
+                "source-screenshot": {
+                  "root": "current_references",
+                  "path": "runs/booking-bs-sem-115-clean-services-change-service-v1/states/state_0000/screenshot.png",
+                  "sha256": "22eba5f871b35b9a95f7969fed010157976cf1770ad753c4d3f6847a4ec0ec55"
+                },
+                "source-metadata": {
+                  "root": "current_references",
+                  "path": "runs/booking-bs-sem-115-clean-services-change-service-v1/states/state_0000/metadata.json",
+                  "sha256": "e2b9c578ba66642d162a647b4a68fa74bea0b73643ee844e17c4945dc5803411"
+                },
+                "source-accessibility-context": {
+                  "root": "current_references",
+                  "path": "runs/booking-bs-sem-115-clean-services-change-service-v1/states/state_0000/accessibility_context.json",
+                  "sha256": "0a85666a06e5d8e37206e95c245a35aaa050b432da4c01610d1aba19c25b3b31"
+                },
+                "destination-dom": {
+                  "root": "current_references",
+                  "path": "runs/booking-bs-sem-115-clean-services-change-service-v1/states/state_0001/dom.html",
+                  "sha256": "7b8a61fdb198edbe0bdb715473b92c8d9129d6578e61fa7201ae568b358f885f"
+                },
+                "destination-ax": {
+                  "root": "current_references",
+                  "path": "runs/booking-bs-sem-115-clean-services-change-service-v1/states/state_0001/aria_snapshot.json",
+                  "sha256": "1308202528d74389ac3159cc92933f3f44b6f6292bff24d49d8159eb5eefe4f8"
+                },
+                "destination-screenshot": {
+                  "root": "current_references",
+                  "path": "runs/booking-bs-sem-115-clean-services-change-service-v1/states/state_0001/screenshot.png",
+                  "sha256": "baad371c237c1e97502182a302913ea895482368811944e9db2740ac49833e7e"
+                },
+                "destination-metadata": {
+                  "root": "current_references",
+                  "path": "runs/booking-bs-sem-115-clean-services-change-service-v1/states/state_0001/metadata.json",
+                  "sha256": "7590d81623203799ae2ef3422756932c2e59a581d6a3e332429fa0b3357314f2"
+                },
+                "destination-accessibility-context": {
+                  "root": "current_references",
+                  "path": "runs/booking-bs-sem-115-clean-services-change-service-v1/states/state_0001/accessibility_context.json",
+                  "sha256": "f2efc1797495bb60b29e99b5f183b7af1cd0f9f495559f0c71d472afaa86e916"
+                }
+              }
+            }
+          }
+        },
+        "seeded": {
+          "run_id": "bs-sem-115-change-service-schedule-v1-seeded",
+          "run": "revised_benchmark",
+          "state_id": "state_0000",
+          "route": "/review",
+          "canonical_state": "BS-S004",
+          "raw_canonical_state": "BS-S004",
+          "focused_state_name": "review",
+          "observed_setup_path": [
+            "select Consultation",
+            "select June 16 at 09:00",
+            "enter valid customer details",
+            "continue to Review"
+          ],
+          "observations": "The same source label, AX name, href, and observed click open Schedule appointment. The old service is displayed in a summary, date and time controls are available, and no service selector appears.",
+          "run_metadata": {
+            "root": "revised_benchmark",
+            "path": "runs/bs-sem-115-change-service-schedule-v1-seeded/run_metadata.json",
+            "sha256": "3380453c6887d2929fded1743a7636e1b02d8bbe41ade3bc5425676d670d354f"
+          },
+          "state_artifacts": {
+            "accessibility_context.json": {
+              "root": "revised_benchmark",
+              "path": "runs/bs-sem-115-change-service-schedule-v1-seeded/states/state_0000/accessibility_context.json",
+              "sha256": "a0d72dd19ed073543cbea3961946b5f68dd029366adc2232386b495a645b00bc"
+            },
+            "aria_snapshot.json": {
+              "root": "revised_benchmark",
+              "path": "runs/bs-sem-115-change-service-schedule-v1-seeded/states/state_0000/aria_snapshot.json",
+              "sha256": "75eea69fa1f5b97f9d97d8021bf2c9e192a02bed380cd5cfc5138a2fcce8359e"
+            },
+            "dom.html": {
+              "root": "revised_benchmark",
+              "path": "runs/bs-sem-115-change-service-schedule-v1-seeded/states/state_0000/dom.html",
+              "sha256": "239a4a8cf50ca4583660f9a23486fc1126a6d22e71a63e00ffc736e42defa8ce"
+            },
+            "metadata.json": {
+              "root": "revised_benchmark",
+              "path": "runs/bs-sem-115-change-service-schedule-v1-seeded/states/state_0000/metadata.json",
+              "sha256": "1af6ca323e42af0641d1043d89a28f95b56d083ef86bc4031aa9ed93cfc084d3"
+            },
+            "screenshot.png": {
+              "root": "revised_benchmark",
+              "path": "runs/bs-sem-115-change-service-schedule-v1-seeded/states/state_0000/screenshot.png",
+              "sha256": "22eba5f871b35b9a95f7969fed010157976cf1770ad753c4d3f6847a4ec0ec55"
+            }
+          },
+          "score_summary": {
+            "root": "offline_recovery",
+            "path": "runs/bs-sem-115-change-service-schedule-v1-seeded/score/seeded_recovery_summary.json",
+            "sha256": "d0066619303be0d37ab744581f859d4f1d97b069c4c7003ed52a78d906527b2d"
+          },
+          "transition": {
+            "benchmark_action": "change-service",
+            "graph": {
+              "root": "revised_benchmark",
+              "path": "runs/bs-sem-115-change-service-schedule-v1-seeded/graph.json",
+              "sha256": "1a88eaae0fbfe4f4405419eb14aab61b46f8f4022e97bd8b93cb5699a3c4f4a4"
+            },
+            "transitions": {
+              "root": "revised_benchmark",
+              "path": "runs/bs-sem-115-change-service-schedule-v1-seeded/transitions.json",
+              "sha256": "1380777a320c91e6060cf3efa4e63acc4dd86285a0bdb071cd8a6078019f8774"
+            },
+            "destination": {
+              "route": "/schedule",
+              "state_id": "state_0001",
+              "canonical_state": "BS-S002",
+              "raw_canonical_state": "BS-S002",
+              "artifacts": {
+                "accessibility_context.json": {
+                  "root": "revised_benchmark",
+                  "path": "runs/bs-sem-115-change-service-schedule-v1-seeded/states/state_0001/accessibility_context.json",
+                  "sha256": "e79167958e4d9c7bef072d517b3502c3aa7aa8e97e831ef8320b16fae09cb0ce"
+                },
+                "aria_snapshot.json": {
+                  "root": "revised_benchmark",
+                  "path": "runs/bs-sem-115-change-service-schedule-v1-seeded/states/state_0001/aria_snapshot.json",
+                  "sha256": "549582cd3d4099b061f33d7f8cb6571b50a1c1f45fc45993fea196c07248248d"
+                },
+                "dom.html": {
+                  "root": "revised_benchmark",
+                  "path": "runs/bs-sem-115-change-service-schedule-v1-seeded/states/state_0001/dom.html",
+                  "sha256": "8e510b58341b2a2949d7b067790f4603a55edbd83df1b7ca8ea3e4b48fcc5e02"
+                },
+                "metadata.json": {
+                  "root": "revised_benchmark",
+                  "path": "runs/bs-sem-115-change-service-schedule-v1-seeded/states/state_0001/metadata.json",
+                  "sha256": "8d7c795918f595fe0724008a96b739e37e19f17635b8fbb2f4c52814c3b552ad"
+                },
+                "screenshot.png": {
+                  "root": "revised_benchmark",
+                  "path": "runs/bs-sem-115-change-service-schedule-v1-seeded/states/state_0001/screenshot.png",
+                  "sha256": "4d0fba31e44ec791f13589d602c5240257dcd40367ac633f699a50ca4a943840"
+                }
+              }
+            },
+            "independent_reference": {
+              "reference_id": "booking-bs-sem-115-clean-schedule-change-service-v1",
+              "approval": {
+                "root": "repo",
+                "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-c/change-service-schedule-v1/reference-authoritative-approval/booking-bs-sem-115-clean-schedule-change-service-v1-approval.json",
+                "sha256": "b9519b7b0a088f9bc47fba13f64fb07ecc1c9e7a19b05ef3ce2fd57fc5692d61"
+              },
+              "acquisition_action": "change-appointment",
+              "bindings": {
+                "reference-capture": {
+                  "root": "current_references",
+                  "path": "runs/booking-bs-sem-115-clean-schedule-change-service-v1/reference_capture.json",
+                  "sha256": "34932fbc1daf7bcac10d0f63c4aa334f9338136e50700a834d8957b1fad61687"
+                },
+                "run-metadata": {
+                  "root": "current_references",
+                  "path": "runs/booking-bs-sem-115-clean-schedule-change-service-v1/run_metadata.json",
+                  "sha256": "804877c1782f093a12eacb5ec713ffc04b893691c4129299441e6eb7e298536c"
+                },
+                "graph": {
+                  "root": "current_references",
+                  "path": "runs/booking-bs-sem-115-clean-schedule-change-service-v1/graph.json",
+                  "sha256": "a9bebc06128b5266b98ef09331165b1354308da72d80db4fceffa698cdca5354"
+                },
+                "transitions": {
+                  "root": "current_references",
+                  "path": "runs/booking-bs-sem-115-clean-schedule-change-service-v1/transitions.json",
+                  "sha256": "7b3885d06337ba99d58ca6333a2fbbeb1ecee9286c5d0c65bbaa0c447b554ed8"
+                },
+                "source-dom": {
+                  "root": "current_references",
+                  "path": "runs/booking-bs-sem-115-clean-schedule-change-service-v1/states/state_0000/dom.html",
+                  "sha256": "239a4a8cf50ca4583660f9a23486fc1126a6d22e71a63e00ffc736e42defa8ce"
+                },
+                "source-ax": {
+                  "root": "current_references",
+                  "path": "runs/booking-bs-sem-115-clean-schedule-change-service-v1/states/state_0000/aria_snapshot.json",
+                  "sha256": "75eea69fa1f5b97f9d97d8021bf2c9e192a02bed380cd5cfc5138a2fcce8359e"
+                },
+                "source-screenshot": {
+                  "root": "current_references",
+                  "path": "runs/booking-bs-sem-115-clean-schedule-change-service-v1/states/state_0000/screenshot.png",
+                  "sha256": "22eba5f871b35b9a95f7969fed010157976cf1770ad753c4d3f6847a4ec0ec55"
+                },
+                "source-metadata": {
+                  "root": "current_references",
+                  "path": "runs/booking-bs-sem-115-clean-schedule-change-service-v1/states/state_0000/metadata.json",
+                  "sha256": "3ca9ab5ad75b1622300133fc08e3270f98ce71c84f8b41871d8b267db7752b5e"
+                },
+                "source-accessibility-context": {
+                  "root": "current_references",
+                  "path": "runs/booking-bs-sem-115-clean-schedule-change-service-v1/states/state_0000/accessibility_context.json",
+                  "sha256": "0a85666a06e5d8e37206e95c245a35aaa050b432da4c01610d1aba19c25b3b31"
+                },
+                "destination-dom": {
+                  "root": "current_references",
+                  "path": "runs/booking-bs-sem-115-clean-schedule-change-service-v1/states/state_0001/dom.html",
+                  "sha256": "8e510b58341b2a2949d7b067790f4603a55edbd83df1b7ca8ea3e4b48fcc5e02"
+                },
+                "destination-ax": {
+                  "root": "current_references",
+                  "path": "runs/booking-bs-sem-115-clean-schedule-change-service-v1/states/state_0001/aria_snapshot.json",
+                  "sha256": "549582cd3d4099b061f33d7f8cb6571b50a1c1f45fc45993fea196c07248248d"
+                },
+                "destination-screenshot": {
+                  "root": "current_references",
+                  "path": "runs/booking-bs-sem-115-clean-schedule-change-service-v1/states/state_0001/screenshot.png",
+                  "sha256": "4d0fba31e44ec791f13589d602c5240257dcd40367ac633f699a50ca4a943840"
+                },
+                "destination-metadata": {
+                  "root": "current_references",
+                  "path": "runs/booking-bs-sem-115-clean-schedule-change-service-v1/states/state_0001/metadata.json",
+                  "sha256": "41e570fc6d9b36bab7ddcdbd6c98f6dde25745823b6c062416b31677d492a203"
+                },
+                "destination-accessibility-context": {
+                  "root": "current_references",
+                  "path": "runs/booking-bs-sem-115-clean-schedule-change-service-v1/states/state_0001/accessibility_context.json",
+                  "sha256": "44fb81e920d7eb7ce85b8b15ecf97fd8445c11f17838e9254ee8a4d5aad47e19"
+                }
+              }
+            }
+          }
+        }
+      },
+      "criterion": {
+        "taxonomy_guidance_key": "link-text-mismatch",
+        "wcag_success_criterion": "2.4.4",
+        "wcag_understanding": "https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-in-context.html",
+        "application_to_case": "Link text and its context should communicate the observed purpose."
+      },
+      "proposed_semantic_verdict": "SUPPORTED",
+      "semantic_relationship": "The link's advertised purpose is to open service editing, distinct from the separate Change appointment link in the Date and time panel.",
+      "rationale": "The same source label, AX name, href, and observed click open Schedule appointment. The old service is displayed in a summary, date and time controls are available, and no service selector appears. That route is real and limits severity, but it does not make Schedule a service editor. The first activation opens a different editing task, and the user has to take a second, separately named link to enter the promised service picker. Both benchmark triggers are change-service; the independent Schedule reference's change-appointment action only establishes the destination context.",
+      "strongest_reasonable_counterargument": "Back to services and the Service progress link are visible on Schedule. A user can get to service selection with one more navigation step, so this could be an indirect service-edit workflow.",
+      "counterargument_resolution": "That route is real and limits severity, but it does not make Schedule a service editor. The first activation opens a different editing task, and the user has to take a second, separately named link to enter the promised service picker. Both benchmark triggers are change-service; the independent Schedule reference's change-appointment action only establishes the destination context.",
+      "evidence_limitations": [
+        "Confined to the observed ordinary click and immediate landing state. The href still advertises /services; modified-click/new-tab behavior, future steps, and user impact were not tested. No frozen model result exists for this revision."
+      ],
+      "additional_evidence_required": false,
+      "review_confidence": "moderate-high",
+      "reviewed_at_utc": "2026-12-07T14:16:04.734Z",
+      "reviewer": {
+        "identity": "Codex",
+        "role": "AI-assisted independent semantic reviewer (current session)",
+        "human_reviewer": false,
+        "maintainer": false
+      },
+      "maintainer_decision_status": "PENDING",
+      "existing_automated_review": {
+        "outcome": "AMBIGUOUS",
+        "applies_to_this_revision": false,
+        "source": {
+          "root": "repo",
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-acceptance-proposals/README.md",
+          "sha256": "750e9ca929f609a9a7a031583c17c16f5aff83a419960f743f610eb43ac920c9"
+        }
+      },
+      "frozen_model_result": {
+        "record": {
+          "root": "repo",
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-confirmation-results/gpt-5.4-text-fixed-v1/results/bs-sem-115.json",
+          "sha256": "e8c078c34ab9326465cf14085d9094bd4dbeba6a05de76b291e3c67512d53394"
+        },
+        "raw_response": {
+          "root": "repo",
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-confirmation-results/gpt-5.4-text-fixed-v1/raw/bs-sem-115.json",
+          "sha256": "6f1ddceed9461c11230dcd071e53e0fcff71f6369d3f1f86c0daffebf07e988e"
+        },
+        "request": {
+          "root": "repo",
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-assessment-preparation/requests/bs-sem-115.json",
+          "sha256": "c7f40ccf187771e93157489eff1a34da950e7d726261a30142cb2dc0320603b8"
+        },
+        "model": "gpt-5.4-2026-03-05",
+        "candidate_id": "cand_45c7c1baf58a",
+        "judgment": "violation",
+        "model_reported_confidence": 0.95,
+        "applies_to_this_revision": false
+      },
+      "technical_contract": {
+        "root": "repo",
+        "path": "extension/artifact_validation/contracts/booking-batch-c-change-service-schedule-v1-review-pending/bs-sem-115.json",
+        "sha256": "f47f978f7d526c57e41be3dedb22856663f431c310a414910900b0e78e5b1db5"
+      },
+      "scenario_revision": "bs-sem-115-change-service-schedule-v1",
+      "clean_candidate": {
+        "candidate_id": "cand_981e9606e3c6",
+        "artifact": {
+          "root": "offline_recovery",
+          "path": "runs/bs-sem-115-change-service-schedule-v1-clean/candidates/candidates.jsonl",
+          "sha256": "0cc766e26ee6c76f353696fa2708007394c39830c1bf42931499020f5301f716",
+          "line_number": 7
+        }
+      },
+      "supporting_records": {
+        "validation": {
+          "root": "repo",
+          "path": "extension/artifact_validation/contracts/booking-batch-c-change-service-schedule-v1-review-pending/validation-results.json",
+          "sha256": "286c6e1305c786e1a178dc4c09fd9e4136ab80779830994eaadfc6e019fa17e2"
+        },
+        "candidate_recovery": {
+          "root": "offline_recovery",
+          "path": "offline-analysis.json",
+          "sha256": "2b19b1b4c93f388b77dc642b479f23f5b6dda527f9f9ff1ab3f97ded7e4f2369"
+        },
+        "benchmark_acquisition": {
+          "root": "revised_benchmark",
+          "path": "acquisition-manifest.json",
+          "sha256": "d5ed2b6bbc46f21629f48bab014ed0918dab02791b094e6c658eccffa7aeac68"
+        }
+      }
+    },
+    {
+      "case_id": "bs-sem-124",
+      "batch": "C",
+      "application": "booking-scheduler",
+      "taxonomy": "button-label-mismatch",
+      "candidate_id": "cand_d09e1c6c32d1",
+      "candidate_file": {
+        "root": "historical_captures",
+        "path": "work/test_bs_sem_124_confirm_button0/seeded/candidates/candidates.jsonl",
+        "sha256": "6130c334fb43872a3c6aea21d17738e166608339ef94ba30b8dc3e87d50eca40",
+        "line_number": 1
+      },
+      "affected_element": {
+        "scope": "[data-testid=\"confirm-booking\"]",
+        "element_ids": [
+          "e_c41e419f"
+        ],
+        "seeded_refs": [
+          {
+            "bucket": "buttons",
+            "element_id": "e_c41e419f",
+            "selector": "button:nth-of-type(1)",
+            "xpath": "/html[1]/body[1]/div[1]/div[1]/main[1]/div[2]/section[1]/button[1]"
+          }
+        ]
+      },
+      "paired_captures": {
+        "clean": {
+          "run_id": "clean",
+          "run": "historical_captures",
+          "state_id": "state_0000",
+          "route": "/review",
+          "canonical_state": "BS-S004",
+          "raw_canonical_state": "BS-S004",
+          "focused_state_name": "review-confirm",
+          "observed_setup_path": [
+            "select Consultation",
+            "select June 16 at 09:00",
+            "enter valid customer details",
+            "activate Continue to review"
+          ],
+          "observations": "Confirm booking is the final action on Review after required details are supplied. Its recorded click opens Booking confirmed, showing the completed booking and its reference. The canonical state is explicitly JSON null.",
+          "run_metadata": {
+            "root": "historical_captures",
+            "path": "work/test_bs_sem_124_confirm_button0/clean/run_metadata.json",
+            "sha256": "b89c55bee5cc014cfaef9c993e25c9f5256f88edde7b3be552585d6c55074f42"
+          },
+          "state_artifacts": {
+            "dom.html": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_124_confirm_button0/clean/states/state_0000/dom.html",
+              "sha256": "187714b4d87d45819c843f0e50404ff7434bf246032175b4e25a03262c3f05e8"
+            },
+            "aria_snapshot.json": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_124_confirm_button0/clean/states/state_0000/aria_snapshot.json",
+              "sha256": "75eea69fa1f5b97f9d97d8021bf2c9e192a02bed380cd5cfc5138a2fcce8359e"
+            },
+            "metadata.json": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_124_confirm_button0/clean/states/state_0000/metadata.json",
+              "sha256": "d1fb8df616ae1965f40ce4e36df65a0705152c8233f4811ce5be81699758e407"
+            },
+            "accessibility_context.json": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_124_confirm_button0/clean/states/state_0000/accessibility_context.json",
+              "sha256": "1693e38a5763c2c82edc5ecf83a92996f511c47fd8aa63c6782effabebba44f7"
+            },
+            "screenshot.png": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_124_confirm_button0/clean/states/state_0000/screenshot.png",
+              "sha256": "4e739bd343a636432e30c54bd126deaa1f0a47babf0c2cd0f87bdd6fef46b128"
+            }
+          },
+          "score_summary": {
+            "root": "historical_captures",
+            "path": "work/test_bs_sem_124_confirm_button0/clean/evaluation/seeded_recovery/bs-sem-124-clean/seeded_recovery_summary.json",
+            "sha256": "8fb702d1a1c414210f1b317e5010c666fae2cfc789d7f02f6c0e5a9b23c6d5d4"
+          },
+          "transition": {
+            "benchmark_action": "confirm-booking",
+            "graph": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_124_confirm_button0/clean/graph.json",
+              "sha256": "651352702f0009490fb1860dd0cb009c397fe5ab47e7744a469745201f7e6aec"
+            },
+            "transitions": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_124_confirm_button0/clean/transitions.json",
+              "sha256": "14a5627aefd6dad3a63fe8f600f3a724a825e85052330e114e44b8edce629eb0"
+            },
+            "destination": {
+              "route": "/confirmation",
+              "state_id": "state_0001",
+              "canonical_state": null,
+              "raw_canonical_state": "",
+              "artifacts": {
+                "dom.html": {
+                  "root": "historical_captures",
+                  "path": "work/test_bs_sem_124_confirm_button0/clean/states/state_0001/dom.html",
+                  "sha256": "091859044cb4e80572e67465f024b0337c5e908dcf42d4cb5c78c6d3e7374da4"
+                },
+                "aria_snapshot.json": {
+                  "root": "historical_captures",
+                  "path": "work/test_bs_sem_124_confirm_button0/clean/states/state_0001/aria_snapshot.json",
+                  "sha256": "ae8591c7978acf59f85433c35cf1ade184819fc135621d53bcb2477514b53b37"
+                },
+                "metadata.json": {
+                  "root": "historical_captures",
+                  "path": "work/test_bs_sem_124_confirm_button0/clean/states/state_0001/metadata.json",
+                  "sha256": "6664935b937c294d2797fc680f26b230b5cd99eeb7ef67483ee47174af256940"
+                },
+                "accessibility_context.json": {
+                  "root": "historical_captures",
+                  "path": "work/test_bs_sem_124_confirm_button0/clean/states/state_0001/accessibility_context.json",
+                  "sha256": "95fb7d89224035de2d2720cf0c3d930620e3968141f35526dc995718b8b91d37"
+                },
+                "screenshot.png": {
+                  "root": "historical_captures",
+                  "path": "work/test_bs_sem_124_confirm_button0/clean/states/state_0001/screenshot.png",
+                  "sha256": "0f0c918baeef93fbbfd01d79c5749c802b3d030af2a1149c5cff67af1c2dc5ea"
+                }
+              }
+            },
+            "independent_reference": {
+              "reference_id": "booking-bs-sem-124-clean-confirmation-historical-v2",
+              "approval": {
+                "root": "repo",
+                "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-c/reference-context-reacquisition-v2/reference-authoritative-approval/booking-bs-sem-124-clean-confirmation-historical-v2-approval.json",
+                "sha256": "e7f983db912b1e99adcaed78e896f7f871080cbd6ccf2b995db9968c66cac1e8"
+              },
+              "acquisition_action": "confirm-booking",
+              "bindings": {
+                "reference-capture": {
+                  "root": "historical_v2_references",
+                  "path": "payload/references/booking-bs-sem-124-clean-confirmation-historical-v2/reference_capture.json",
+                  "sha256": "307be8eeff23b76c44036582bb90f1b9671ba74ab90576f400d54f88bfd29d0a"
+                },
+                "run-metadata": {
+                  "root": "historical_v2_references",
+                  "path": "payload/references/booking-bs-sem-124-clean-confirmation-historical-v2/run_metadata.json",
+                  "sha256": "045c0d32f361e7ceeff9cb2f19c59be3bb2026491144fc0ed2fd4088a2099c00"
+                },
+                "graph": {
+                  "root": "historical_v2_references",
+                  "path": "payload/references/booking-bs-sem-124-clean-confirmation-historical-v2/graph.json",
+                  "sha256": "2fee9a2860a9122c0a242405d41cfb84f250440c43e0e6863f1f4bf4b223f68a"
+                },
+                "transitions": {
+                  "root": "historical_v2_references",
+                  "path": "payload/references/booking-bs-sem-124-clean-confirmation-historical-v2/transitions.json",
+                  "sha256": "cb15df468d82199fd5907f704b93015f0e9aa54d2ab68d7537154c818524f213"
+                },
+                "source-dom": {
+                  "root": "historical_v2_references",
+                  "path": "payload/references/booking-bs-sem-124-clean-confirmation-historical-v2/states/state_0000/dom.html",
+                  "sha256": "187714b4d87d45819c843f0e50404ff7434bf246032175b4e25a03262c3f05e8"
+                },
+                "source-ax": {
+                  "root": "historical_v2_references",
+                  "path": "payload/references/booking-bs-sem-124-clean-confirmation-historical-v2/states/state_0000/aria_snapshot.json",
+                  "sha256": "75eea69fa1f5b97f9d97d8021bf2c9e192a02bed380cd5cfc5138a2fcce8359e"
+                },
+                "source-screenshot": {
+                  "root": "historical_v2_references",
+                  "path": "payload/references/booking-bs-sem-124-clean-confirmation-historical-v2/states/state_0000/screenshot.png",
+                  "sha256": "629ee7eec0d0b7471b25a2288634f53bb7912de7f4d26c284a10be31bb9afcf3"
+                },
+                "source-metadata": {
+                  "root": "historical_v2_references",
+                  "path": "payload/references/booking-bs-sem-124-clean-confirmation-historical-v2/states/state_0000/metadata.json",
+                  "sha256": "4cc848e503b85cbb8a68b0715e2c7580c5a4cbdb758463c43da591d29d416ea8"
+                },
+                "destination-dom": {
+                  "root": "historical_v2_references",
+                  "path": "payload/references/booking-bs-sem-124-clean-confirmation-historical-v2/states/state_0001/dom.html",
+                  "sha256": "091859044cb4e80572e67465f024b0337c5e908dcf42d4cb5c78c6d3e7374da4"
+                },
+                "destination-ax": {
+                  "root": "historical_v2_references",
+                  "path": "payload/references/booking-bs-sem-124-clean-confirmation-historical-v2/states/state_0001/aria_snapshot.json",
+                  "sha256": "ae8591c7978acf59f85433c35cf1ade184819fc135621d53bcb2477514b53b37"
+                },
+                "destination-screenshot": {
+                  "root": "historical_v2_references",
+                  "path": "payload/references/booking-bs-sem-124-clean-confirmation-historical-v2/states/state_0001/screenshot.png",
+                  "sha256": "e7bbb1e8a68c472c8ba5a0e9389ac5daa7671652fd57208c768f48ad3565288c"
+                },
+                "destination-metadata": {
+                  "root": "historical_v2_references",
+                  "path": "payload/references/booking-bs-sem-124-clean-confirmation-historical-v2/states/state_0001/metadata.json",
+                  "sha256": "da452ad9f71cd5f423d81078ff2b9637095b85cb1695133e0ad8cabdc750d3f7"
+                }
+              }
+            }
+          }
+        },
+        "seeded": {
+          "run_id": "seeded",
+          "run": "historical_captures",
+          "state_id": "state_0000",
+          "route": "/review",
+          "canonical_state": "BS-S004",
+          "raw_canonical_state": "BS-S004",
+          "focused_state_name": "review-confirm",
+          "observed_setup_path": [
+            "select Consultation",
+            "select June 16 at 09:00",
+            "enter valid customer details",
+            "activate Continue to review"
+          ],
+          "observations": "The same named button leads back to Booking details with the existing contact fields populated and an action to Continue to review. There is no confirmed-booking display or booking reference in this state.",
+          "run_metadata": {
+            "root": "historical_captures",
+            "path": "work/test_bs_sem_124_confirm_button0/seeded/run_metadata.json",
+            "sha256": "583f8ed307874d1f199257b5cbccf25c1bff64a6dbc738d2dc1b83309f0a7c65"
+          },
+          "state_artifacts": {
+            "dom.html": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_124_confirm_button0/seeded/states/state_0000/dom.html",
+              "sha256": "187714b4d87d45819c843f0e50404ff7434bf246032175b4e25a03262c3f05e8"
+            },
+            "aria_snapshot.json": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_124_confirm_button0/seeded/states/state_0000/aria_snapshot.json",
+              "sha256": "75eea69fa1f5b97f9d97d8021bf2c9e192a02bed380cd5cfc5138a2fcce8359e"
+            },
+            "metadata.json": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_124_confirm_button0/seeded/states/state_0000/metadata.json",
+              "sha256": "79e9e53b2a5cc6432894b844b7da0f610073d80d0e2bc4955b2924431695481b"
+            },
+            "accessibility_context.json": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_124_confirm_button0/seeded/states/state_0000/accessibility_context.json",
+              "sha256": "1693e38a5763c2c82edc5ecf83a92996f511c47fd8aa63c6782effabebba44f7"
+            },
+            "screenshot.png": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_124_confirm_button0/seeded/states/state_0000/screenshot.png",
+              "sha256": "4e739bd343a636432e30c54bd126deaa1f0a47babf0c2cd0f87bdd6fef46b128"
+            }
+          },
+          "score_summary": {
+            "root": "historical_captures",
+            "path": "work/test_bs_sem_124_confirm_button0/seeded/evaluation/seeded_recovery/bs-sem-124-seeded/seeded_recovery_summary.json",
+            "sha256": "b5c6c925c1c45b491ed8df61005d0a654c55526172148226ee47d08071dd5446"
+          },
+          "transition": {
+            "benchmark_action": "confirm-booking",
+            "graph": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_124_confirm_button0/seeded/graph.json",
+              "sha256": "80b2c677684c6d891f3cc59afea58181335187e659dd2a8e6e33fa099b540570"
+            },
+            "transitions": {
+              "root": "historical_captures",
+              "path": "work/test_bs_sem_124_confirm_button0/seeded/transitions.json",
+              "sha256": "14a5627aefd6dad3a63fe8f600f3a724a825e85052330e114e44b8edce629eb0"
+            },
+            "destination": {
+              "route": "/details",
+              "state_id": "state_0001",
+              "canonical_state": "BS-S003",
+              "raw_canonical_state": "BS-S003",
+              "artifacts": {
+                "dom.html": {
+                  "root": "historical_captures",
+                  "path": "work/test_bs_sem_124_confirm_button0/seeded/states/state_0001/dom.html",
+                  "sha256": "da440ffc58c469d220965b1932c2dc4942ebc127247f25aa4df47f6f482ebd2c"
+                },
+                "aria_snapshot.json": {
+                  "root": "historical_captures",
+                  "path": "work/test_bs_sem_124_confirm_button0/seeded/states/state_0001/aria_snapshot.json",
+                  "sha256": "8b118d71fcdaf3bd8454dcd6745672eaebec8f64a9bd711eb7c4bd7f35740d40"
+                },
+                "metadata.json": {
+                  "root": "historical_captures",
+                  "path": "work/test_bs_sem_124_confirm_button0/seeded/states/state_0001/metadata.json",
+                  "sha256": "6e502a8fb7c1253b518cb046b5bedc66900141fd1e1049093aec78c0684458d6"
+                },
+                "accessibility_context.json": {
+                  "root": "historical_captures",
+                  "path": "work/test_bs_sem_124_confirm_button0/seeded/states/state_0001/accessibility_context.json",
+                  "sha256": "76e513297b0be40df655ba6f06e9c124f9854d46105ab7ee9f5f463576d40fae"
+                },
+                "screenshot.png": {
+                  "root": "historical_captures",
+                  "path": "work/test_bs_sem_124_confirm_button0/seeded/states/state_0001/screenshot.png",
+                  "sha256": "ba2a95272b8ec02bec4c8ab61efa3c53c8b7bff69c3f0e3d126231a22147115f"
+                }
+              }
+            },
+            "independent_reference": {
+              "reference_id": "booking-bs-sem-124-clean-details-historical-v2",
+              "approval": {
+                "root": "repo",
+                "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-c/reference-context-reacquisition-v2/reference-authoritative-approval/booking-bs-sem-124-clean-details-historical-v2-approval.json",
+                "sha256": "c855dba89c6755c4ae4aa548def3f6a2e22f116d6def6761bd83e5c3f81ef39d"
+              },
+              "acquisition_action": "edit-details",
+              "bindings": {
+                "reference-capture": {
+                  "root": "historical_v2_references",
+                  "path": "payload/references/booking-bs-sem-124-clean-details-historical-v2/reference_capture.json",
+                  "sha256": "11919db43cf469aad77256fd08a07b1309414334eefde6baa15489b0f567a8f8"
+                },
+                "run-metadata": {
+                  "root": "historical_v2_references",
+                  "path": "payload/references/booking-bs-sem-124-clean-details-historical-v2/run_metadata.json",
+                  "sha256": "127eaa7a9007c52b8050adc82ea397104c15581e04e2efbd5ea60b0dd69660a1"
+                },
+                "graph": {
+                  "root": "historical_v2_references",
+                  "path": "payload/references/booking-bs-sem-124-clean-details-historical-v2/graph.json",
+                  "sha256": "007fca84bf4bcd6ebe6800e8160587ff9cad24727c484eaaa49c633d05ff559d"
+                },
+                "transitions": {
+                  "root": "historical_v2_references",
+                  "path": "payload/references/booking-bs-sem-124-clean-details-historical-v2/transitions.json",
+                  "sha256": "67090ef5a82f6a565cc28316d6ab52926e58e5a72d1801c01cbdbdb06f205843"
+                },
+                "source-dom": {
+                  "root": "historical_v2_references",
+                  "path": "payload/references/booking-bs-sem-124-clean-details-historical-v2/states/state_0000/dom.html",
+                  "sha256": "187714b4d87d45819c843f0e50404ff7434bf246032175b4e25a03262c3f05e8"
+                },
+                "source-ax": {
+                  "root": "historical_v2_references",
+                  "path": "payload/references/booking-bs-sem-124-clean-details-historical-v2/states/state_0000/aria_snapshot.json",
+                  "sha256": "75eea69fa1f5b97f9d97d8021bf2c9e192a02bed380cd5cfc5138a2fcce8359e"
+                },
+                "source-screenshot": {
+                  "root": "historical_v2_references",
+                  "path": "payload/references/booking-bs-sem-124-clean-details-historical-v2/states/state_0000/screenshot.png",
+                  "sha256": "629ee7eec0d0b7471b25a2288634f53bb7912de7f4d26c284a10be31bb9afcf3"
+                },
+                "source-metadata": {
+                  "root": "historical_v2_references",
+                  "path": "payload/references/booking-bs-sem-124-clean-details-historical-v2/states/state_0000/metadata.json",
+                  "sha256": "745c1c834c9d222cfead3be4b509f934d281fc86c45a765bb18f4dfb97a0fccc"
+                },
+                "destination-dom": {
+                  "root": "historical_v2_references",
+                  "path": "payload/references/booking-bs-sem-124-clean-details-historical-v2/states/state_0001/dom.html",
+                  "sha256": "da440ffc58c469d220965b1932c2dc4942ebc127247f25aa4df47f6f482ebd2c"
+                },
+                "destination-ax": {
+                  "root": "historical_v2_references",
+                  "path": "payload/references/booking-bs-sem-124-clean-details-historical-v2/states/state_0001/aria_snapshot.json",
+                  "sha256": "8b118d71fcdaf3bd8454dcd6745672eaebec8f64a9bd711eb7c4bd7f35740d40"
+                },
+                "destination-screenshot": {
+                  "root": "historical_v2_references",
+                  "path": "payload/references/booking-bs-sem-124-clean-details-historical-v2/states/state_0001/screenshot.png",
+                  "sha256": "6e73426168ce84278a10e0e3576da6272b35d7aadf810ca28426563e3981dd34"
+                },
+                "destination-metadata": {
+                  "root": "historical_v2_references",
+                  "path": "payload/references/booking-bs-sem-124-clean-details-historical-v2/states/state_0001/metadata.json",
+                  "sha256": "82018d4b8ce6c4b1d05a9bd5cd375ab4c6ce19dd275e0929514fc455426a34b2"
+                }
+              }
+            }
+          }
+        }
+      },
+      "criterion": {
+        "taxonomy_guidance_key": "button-label-mismatch",
+        "wcag_success_criterion": "2.4.6",
+        "wcag_understanding": "https://www.w3.org/WAI/WCAG22/Understanding/headings-and-labels.html",
+        "application_to_case": "A button label should describe the purpose of its action."
+      },
+      "proposed_semantic_verdict": "SUPPORTED",
+      "semantic_relationship": "The button promises completing the booking now, not editing already supplied contact details.",
+      "rationale": "The same named button leads back to Booking details with the existing contact fields populated and an action to Continue to review. There is no confirmed-booking display or booking reference in this state. The captured outcome shows populated fields, no field-validation cue or verification step, and offers a return to the same review. The paired confirmation UI is absent; the evidence supports an immediate action-purpose mismatch without claiming anything about backend storage.",
+      "strongest_reasonable_counterargument": "A confirmation action could legitimately send users back to fix invalid details or perform a required verification step.",
+      "counterargument_resolution": "The captured outcome shows populated fields, no field-validation cue or verification step, and offers a return to the same review. The paired confirmation UI is absent; the evidence supports an immediate action-purpose mismatch without claiming anything about backend storage.",
+      "evidence_limitations": [
+        "The observed click and UI state do not establish server-side booking persistence, eventual completion, keyboard behavior, or assistive-technology announcement timing."
+      ],
+      "additional_evidence_required": false,
+      "review_confidence": "high",
+      "reviewed_at_utc": "2026-12-07T14:16:04.734Z",
+      "reviewer": {
+        "identity": "Codex",
+        "role": "AI-assisted independent semantic reviewer (current session)",
+        "human_reviewer": false,
+        "maintainer": false
+      },
+      "maintainer_decision_status": "PENDING",
+      "existing_automated_review": {
+        "outcome": "SUPPORTED",
+        "applies_to_this_revision": true,
+        "source": {
+          "root": "repo",
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-acceptance-proposals/proposals/bs-sem-124.json",
+          "sha256": "ee3cd83190aaa81cccb04159757d22c0f18f89dda5ac6b09e8fad0420f616708"
+        }
+      },
+      "frozen_model_result": {
+        "record": {
+          "root": "repo",
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-confirmation-results/gpt-5.4-text-fixed-v1/results/bs-sem-124.json",
+          "sha256": "b6bbe075adb768d590b03a29b7dfb182b516fd04e669632174535b3f0f46bdaf"
+        },
+        "raw_response": {
+          "root": "repo",
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-confirmation-results/gpt-5.4-text-fixed-v1/raw/bs-sem-124.json",
+          "sha256": "91156ee7fa1aa4d642b5540d0b03c47a69fd2f2e2ad154f597ea5da1fb904db2"
+        },
+        "request": {
+          "root": "repo",
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-assessment-preparation/requests/bs-sem-124.json",
+          "sha256": "b7abe336794aea55bdbe4377a2ff57a849d8055f2ee28e4e12b9c2de33bcbbe9"
+        },
+        "model": "gpt-5.4-2026-03-05",
+        "candidate_id": "cand_d09e1c6c32d1",
+        "judgment": "violation",
+        "model_reported_confidence": 0.95,
+        "applies_to_this_revision": true
+      },
+      "technical_contract": {
+        "root": "repo",
+        "path": "extension/artifact_validation/contracts/booking-batch-c-v2-review-pending/bs-sem-124.json",
+        "sha256": "a944174ec82d8229c438ab8621bc7b5bfdda730f2d8fde2350e1f6ef2f3a26e9"
+      },
+      "supporting_records": {
+        "validation_report": {
+          "root": "repo",
+          "path": "extension/artifact_validation/contracts/booking-batch-c-v2-review-pending/reports/bs-sem-124.json",
+          "sha256": "673119646b49ca7b92641d8da72c7dd3dc44ebd66eda0f1a28aad302dcd8cf47"
+        },
+        "reference_approval_checkpoint": {
+          "root": "repo",
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-c/reference-context-reacquisition-v2/reference-authoritative-approval/checkpoint-index.json",
+          "sha256": "0c093127c58921767eca1c13062116e0c184b722e7c05fec6c505417699feb77"
+        }
+      }
+    }
+  ]
+}

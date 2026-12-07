@@ -1,0 +1,85 @@
+{
+  "run_id": "booking-14-semantic-confirmation-gpt-5.4-text-fixed-v1",
+  "case_id": "bs-sem-119",
+  "request_attempt": 4,
+  "requested_model": "gpt-5.4",
+  "provider": "openai",
+  "taxonomy": "error-message-mismatch",
+  "candidate_id": "cand_80db6e7a38f3",
+  "runs": {
+    "clean": {
+      "run_id": "clean",
+      "path": "D:/Thesis/checkpoint-reviews/accessgraph-booking-50-preparation-ce5a0a10-v1/work/test_bs_sem_119_phone_required0/clean",
+      "state_id": "state_0000",
+      "route": "/details",
+      "canonical_state": "BS-S003",
+      "score_run_id": "bs-sem-119-clean",
+      "score_summary_sha256": "ea5e5d7244bbc95747ffcc988b704a32818566146ef7f55b85424d35eca259a8"
+    },
+    "seeded": {
+      "run_id": "seeded",
+      "path": "D:/Thesis/checkpoint-reviews/accessgraph-booking-50-preparation-ce5a0a10-v1/work/test_bs_sem_119_phone_required0/seeded",
+      "state_id": "state_0000",
+      "route": "/details",
+      "canonical_state": "BS-S003",
+      "score_run_id": "bs-sem-119-seeded",
+      "score_summary_sha256": "ab0048a3f9dd4702155e8a29e2d39912afa6985d274a0c85e1fc801d4b8d640e"
+    }
+  },
+  "selected_context": "isolated_state",
+  "request_body_sha256": "df86a9e369729f329896fde6fb0b7b3d3ec4f8441cf3fdb541c2985fd9df7e78",
+  "prompt_sha256": "876e773529ca8732ee59b6992c20557977f34fcf0cb8de7a3b82dbf8558eec17",
+  "attempt_recorded_at_utc": "2026-12-07T10:33:07.561Z",
+  "provider_status": "http_response_received",
+  "parse_status": "parsed",
+  "decision": "violation",
+  "confidence": 0.98,
+  "parsed_result": {
+    "candidate_id": "cand_80db6e7a38f3",
+    "candidate_type": "error-message-mismatch",
+    "state_id": "state_0000",
+    "decision": "violation",
+    "confidence": 0.98,
+    "reason": "The saved evidence shows the phone field is marked invalid and described by an error message, but the message text does not match the field or its validation state. The control is a required telephone input with empty value and aria-invalid=\"true\", while the associated message says \"Choose a date and available time before entering booking details.\", which refers to appointment scheduling rather than the phone field. Paired clean-state evidence further shows the corresponding phone error text as \"Phone is required.\", confirming the seeded message is mismatched for this invalid control.",
+    "supporting_evidence": [
+      "Primary control is input#details-phone with type=\"tel\", required, aria-invalid=\"true\", and aria-describedby=\"details-phone-error\".",
+      "Associated described element p#details-phone-error contains: \"Choose a date and available time before entering booking details.\"",
+      "Seeded validation observation recorded actions: \"leave Phone empty\" and \"submit Booking details\".",
+      "Seeded validation observation shows control value is empty and displayed_message is the same scheduling-related text.",
+      "Paired clean-state target_dom for the same phone field shows error text: \"Phone is required.\""
+    ],
+    "parse_status": "parsed",
+    "error": null
+  },
+  "actual_model": "gpt-5.4-2026-03-05",
+  "response_id": "resp_0cad11928f286328016b168b639e3c87d292eacca29198d3aa",
+  "raw_response": {
+    "path": "raw/bs-sem-119.json",
+    "sha256": "efa774598eab5d596f92b3706907f7da6806b58e4a92a4d0b3e30324917034ff"
+  },
+  "token_usage": {
+    "prompt_tokens": 4853,
+    "completion_tokens": 277,
+    "total_tokens": 5130,
+    "input_tokens": 4853,
+    "output_tokens": 277,
+    "openai": {
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    }
+  },
+  "provider_response_status": "completed",
+  "model_output_text": "{\"candidate_id\":\"cand_80db6e7a38f3\",\"candidate_type\":\"error-message-mismatch\",\"state_id\":\"state_0000\",\"decision\":\"violation\",\"confidence\":0.98,\"reason\":\"The saved evidence shows the phone field is marked invalid and described by an error message, but the message text does not match the field or its validation state. The control is a required telephone input with empty value and aria-invalid=\\\"true\\\", while the associated message says \\\"Choose a date and available time before entering booking details.\\\", which refers to appointment scheduling rather than the phone field. Paired clean-state evidence further shows the corresponding phone error text as \\\"Phone is required.\\\", confirming the seeded message is mismatched for this invalid control.\",\"supporting_evidence\":[\"Primary control is input#details-phone with type=\\\"tel\\\", required, aria-invalid=\\\"true\\\", and aria-describedby=\\\"details-phone-error\\\".\",\"Associated described element p#details-phone-error contains: \\\"Choose a date and available time before entering booking details.\\\"\",\"Seeded validation observation recorded actions: \\\"leave Phone empty\\\" and \\\"submit Booking details\\\".\",\"Seeded validation observation shows control value is empty and displayed_message is the same scheduling-related text.\",\"Paired clean-state target_dom for the same phone field shows error text: \\\"Phone is required.\\\"\"]}",
+  "execution_status": "parsed",
+  "finished_at_utc": "2026-12-07T10:33:11.353Z",
+  "runtime_ms": 3791
+}

@@ -1,0 +1,1197 @@
+{
+  "schema_version": "booking-semantic-acceptance-batch-v1",
+  "status": "SEMANTIC_ACCEPTANCE_RECORDED",
+  "decision_count": 14,
+  "case_ids": [
+    "bs-sem-128",
+    "bs-sem-129",
+    "bs-sem-130",
+    "bs-sem-119",
+    "bs-sem-138",
+    "bs-sem-140",
+    "bs-sem-118",
+    "bs-sem-133",
+    "bs-sem-134",
+    "bs-sem-159",
+    "bs-sem-161",
+    "bs-sem-162",
+    "bs-sem-115",
+    "bs-sem-124"
+  ],
+  "semantic_review_checkpoint": {
+    "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-batch-review-v1/checkpoint-index.json",
+    "sha256": "e152c69de1f13d41095300aef9446ad1d1464cc0a2e6f16263765bd5bfc42e85"
+  },
+  "maintainer": {
+    "identity": "Andre Khoi Nguyen Do",
+    "role": "AccessGraph dataset maintainer",
+    "authority_basis": "Explicit case-specific maintainer authorization in the current task, accepting all 14 semantic cases and the documented limitations. Organizational attribution, not cryptographic authentication or an independent accessibility-expert review."
+  },
+  "recorded_at_utc": "2026-12-07T14:39:10.536Z",
+  "authorized_at_utc": null,
+  "authorization_time_note": "The task provides explicit authorization but no independently established timestamp for the authorization itself. Recording time is the actual UTC timestamp of record preparation.",
+  "decisions": [
+    {
+      "decision_id": "booking-14-semantic-acceptance-v1:bs-sem-128",
+      "case_id": "bs-sem-128",
+      "application": "booking-scheduler",
+      "taxonomy": "form-label-mismatch",
+      "contract_version": "booking-14-contract-recovery-review-pending",
+      "contract": {
+        "root": "repo",
+        "path": "extension/artifact_validation/contracts/booking-14-contract-recovery-review-pending/bs-sem-128.json",
+        "sha256": "4f2becbab043a53f65870e9c55a3e8b19c8aaf801117fc9e6f8e50ad1b15ad92"
+      },
+      "decision": "ACCEPT",
+      "decision_scope": "SEMANTIC_ACCEPTANCE_ONLY",
+      "recorded_at_utc": "2026-12-07T14:39:10.536Z",
+      "authorized_at_utc": null,
+      "maintainer": {
+        "identity": "Andre Khoi Nguyen Do",
+        "role": "AccessGraph dataset maintainer",
+        "authority_basis": "Explicit case-specific maintainer authorization in the current task, accepting all 14 semantic cases and the documented limitations. Organizational attribution, not cryptographic authentication or an independent accessibility-expert review."
+      },
+      "semantic_assessment": {
+        "matrix": {
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-batch-review-v1/semantic-review-matrix.json",
+          "sha256": "d998dbd986b7129bee45fc6b2fadb262dac7bb26816f427f0b2c919991531090"
+        },
+        "json_pointer": "/cases/0",
+        "assessment": "SUPPORTED",
+        "reviewer": {
+          "identity": "Codex",
+          "role": "AI-assisted independent semantic reviewer (current session)",
+          "human_reviewer": false,
+          "maintainer": false
+        },
+        "candidate_id": "cand_e71cc6bbd05c",
+        "affected_element": {
+          "scope": "input#booking-date",
+          "element_ids": [
+            "e_ca696090"
+          ],
+          "seeded_refs": [
+            {
+              "bucket": "form_controls",
+              "element_id": "e_ca696090",
+              "selector": "input#booking-date",
+              "xpath": "/html[1]/body[1]/div[1]/div[1]/main[1]/div[2]/section[1]/div[2]/input[1]",
+              "relationship_role": "control"
+            }
+          ]
+        },
+        "confidence": "high"
+      },
+      "frozen_model_result": {
+        "record": {
+          "root": "repo",
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-confirmation-results/gpt-5.4-text-fixed-v1/results/bs-sem-128.json",
+          "sha256": "8eeecd5a25da546bc9274b4dfb896a0c619b44f595388c26e0bab4f3d08bdeac"
+        },
+        "raw_response": {
+          "root": "repo",
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-confirmation-results/gpt-5.4-text-fixed-v1/raw/bs-sem-128.json",
+          "sha256": "817af51564ccbf118be366785291c5c333db73e2870d66e46feef265e890c2dc"
+        },
+        "request": {
+          "root": "repo",
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-assessment-preparation/requests/bs-sem-128.json",
+          "sha256": "da54bc66d315a8cc0cb2c1f44b50ca38e41acea8fa3f0b9fedaf5f0e6c1e6b92"
+        },
+        "model": "gpt-5.4-2026-03-05",
+        "candidate_id": "cand_e71cc6bbd05c",
+        "judgment": "violation",
+        "model_reported_confidence": 0.98,
+        "applies_to_this_revision": true
+      },
+      "rationale": "Appointment time is the visible label and AX textbox name for the same date input; min/max and date help still describe June calendar dates, and times are selected separately. Those cues describe a date and thus conflict with the specific accessible name Appointment time. A user can infer the real purpose, but the label itself misidentifies it.",
+      "accepted_limitations": [
+        "The evidence review was AI-assisted and non-blind; this is a maintainer decision accepting the supported case, not a human accessibility-expert replication.",
+        "The retained paired evidence supports the local case only. The clean capture is a counterfactual, not a claim of overall accessibility.",
+        "Neither technical isolation nor the original GPT-5.4 model confidence establishes benchmark-wide precision or acceptance of another case version.",
+        "One date-picker state and one browser capture; native date-picker speech and editing were not tested."
+      ],
+      "formal_contract_approval_created": false,
+      "active_policy_selected": false
+    },
+    {
+      "decision_id": "booking-14-semantic-acceptance-v1:bs-sem-129",
+      "case_id": "bs-sem-129",
+      "application": "booking-scheduler",
+      "taxonomy": "form-label-mismatch",
+      "contract_version": "booking-14-contract-recovery-review-pending",
+      "contract": {
+        "root": "repo",
+        "path": "extension/artifact_validation/contracts/booking-14-contract-recovery-review-pending/bs-sem-129.json",
+        "sha256": "5df6b4ae1b7d1286954dd3cc727780eef6b86d2cf77b2a59f2ceaa763c6d5029"
+      },
+      "decision": "ACCEPT",
+      "decision_scope": "SEMANTIC_ACCEPTANCE_ONLY",
+      "recorded_at_utc": "2026-12-07T14:39:10.536Z",
+      "authorized_at_utc": null,
+      "maintainer": {
+        "identity": "Andre Khoi Nguyen Do",
+        "role": "AccessGraph dataset maintainer",
+        "authority_basis": "Explicit case-specific maintainer authorization in the current task, accepting all 14 semantic cases and the documented limitations. Organizational attribution, not cryptographic authentication or an independent accessibility-expert review."
+      },
+      "semantic_assessment": {
+        "matrix": {
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-batch-review-v1/semantic-review-matrix.json",
+          "sha256": "d998dbd986b7129bee45fc6b2fadb262dac7bb26816f427f0b2c919991531090"
+        },
+        "json_pointer": "/cases/1",
+        "assessment": "SUPPORTED",
+        "reviewer": {
+          "identity": "Codex",
+          "role": "AI-assisted independent semantic reviewer (current session)",
+          "human_reviewer": false,
+          "maintainer": false
+        },
+        "candidate_id": "cand_5eb499566e81",
+        "affected_element": {
+          "scope": "input#details-phone",
+          "element_ids": [
+            "e_e94153e5"
+          ],
+          "seeded_refs": [
+            {
+              "bucket": "form_controls",
+              "element_id": "e_e94153e5",
+              "selector": "input#details-phone",
+              "xpath": "/html[1]/body[1]/div[1]/div[1]/main[1]/div[2]/section[1]/form[1]/div[1]/div[3]/input[1]",
+              "relationship_role": "control"
+            }
+          ]
+        },
+        "confidence": "high"
+      },
+      "frozen_model_result": {
+        "record": {
+          "root": "repo",
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-confirmation-results/gpt-5.4-text-fixed-v1/results/bs-sem-129.json",
+          "sha256": "67b79449ae6390eb3553a3b0aad15a1fc1a000cbb026eb15c77db55e679c8d09"
+        },
+        "raw_response": {
+          "root": "repo",
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-confirmation-results/gpt-5.4-text-fixed-v1/raw/bs-sem-129.json",
+          "sha256": "629424e9d7085664ec8be9a71d0908e785f9c4f5f2cda5b1582ea00437458c6d"
+        },
+        "request": {
+          "root": "repo",
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-assessment-preparation/requests/bs-sem-129.json",
+          "sha256": "fac6e568fefb1fe8a83a5d77e93c3c36ccdd8b48430cc3fcbcdca97ed4878188"
+        },
+        "model": "gpt-5.4-2026-03-05",
+        "candidate_id": "cand_5eb499566e81",
+        "judgment": "violation",
+        "model_reported_confidence": 0.98,
+        "applies_to_this_revision": true
+      },
+      "rationale": "Email Required names the telephone input in both screenshot and AX, leaving two Email labels. The target still has type and autocomplete tel. The separate true email input and telephone-specific type, name, and autocomplete establish two distinct fields. No either/or cue is present.",
+      "accepted_limitations": [
+        "The evidence review was AI-assisted and non-blind; this is a maintainer decision accepting the supported case, not a human accessibility-expert replication.",
+        "The retained paired evidence supports the local case only. The clean capture is a counterfactual, not a claim of overall accessibility.",
+        "Neither technical isolation nor the original GPT-5.4 model confidence establishes benchmark-wide precision or acceptance of another case version.",
+        "Initial captured contact form; no separate acceptance test for entering email into the telephone field."
+      ],
+      "formal_contract_approval_created": false,
+      "active_policy_selected": false
+    },
+    {
+      "decision_id": "booking-14-semantic-acceptance-v1:bs-sem-130",
+      "case_id": "bs-sem-130",
+      "application": "booking-scheduler",
+      "taxonomy": "form-label-mismatch",
+      "contract_version": "booking-14-contract-recovery-review-pending",
+      "contract": {
+        "root": "repo",
+        "path": "extension/artifact_validation/contracts/booking-14-contract-recovery-review-pending/bs-sem-130.json",
+        "sha256": "25a13ed1497b377788abf7a2e308ac9c1bdd460f8c9882525d95fb2dc888d593"
+      },
+      "decision": "ACCEPT",
+      "decision_scope": "SEMANTIC_ACCEPTANCE_ONLY",
+      "recorded_at_utc": "2026-12-07T14:39:10.536Z",
+      "authorized_at_utc": null,
+      "maintainer": {
+        "identity": "Andre Khoi Nguyen Do",
+        "role": "AccessGraph dataset maintainer",
+        "authority_basis": "Explicit case-specific maintainer authorization in the current task, accepting all 14 semantic cases and the documented limitations. Organizational attribution, not cryptographic authentication or an independent accessibility-expert review."
+      },
+      "semantic_assessment": {
+        "matrix": {
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-batch-review-v1/semantic-review-matrix.json",
+          "sha256": "d998dbd986b7129bee45fc6b2fadb262dac7bb26816f427f0b2c919991531090"
+        },
+        "json_pointer": "/cases/2",
+        "assessment": "SUPPORTED",
+        "reviewer": {
+          "identity": "Codex",
+          "role": "AI-assisted independent semantic reviewer (current session)",
+          "human_reviewer": false,
+          "maintainer": false
+        },
+        "candidate_id": "cand_ce0dbcb1b3a9",
+        "affected_element": {
+          "scope": "textarea#details-accessibilityNeeds",
+          "element_ids": [
+            "e_c17f7580"
+          ],
+          "seeded_refs": [
+            {
+              "bucket": "form_controls",
+              "element_id": "e_c17f7580",
+              "selector": "textarea#details-accessibilityNeeds",
+              "xpath": "/html[1]/body[1]/div[1]/div[1]/main[1]/div[2]/section[1]/form[1]/div[1]/div[5]/textarea[1]",
+              "relationship_role": "control"
+            }
+          ]
+        },
+        "confidence": "high"
+      },
+      "frozen_model_result": {
+        "record": {
+          "root": "repo",
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-confirmation-results/gpt-5.4-text-fixed-v1/results/bs-sem-130.json",
+          "sha256": "b813f567cbc444dd5234ba6db8fecf4f470f63564baec20bb4f0a9670cdc592e"
+        },
+        "raw_response": {
+          "root": "repo",
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-confirmation-results/gpt-5.4-text-fixed-v1/raw/bs-sem-130.json",
+          "sha256": "e764c29e04ebfaaec61b5752d6ca35461ae42feafbe50fa6b1ff2dd30030a5b8"
+        },
+        "request": {
+          "root": "repo",
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-assessment-preparation/requests/bs-sem-130.json",
+          "sha256": "f0dffa2ecce449bba7ce09519e13bae69105e81ebae1d9d58af4e155105e413f"
+        },
+        "model": "gpt-5.4-2026-03-05",
+        "candidate_id": "cand_ce0dbcb1b3a9",
+        "judgment": "violation",
+        "model_reported_confidence": 0.98,
+        "applies_to_this_revision": true
+      },
+      "rationale": "Phone Optional is the visible label and AX textbox name. The multiline field and its hint and placeholder still solicit notes; the separate required Phone field remains. The directly associated instructions specify requests, and a distinct Phone control already exists. The hint supplies recovery context but does not make the Phone name descriptive.",
+      "accepted_limitations": [
+        "The evidence review was AI-assisted and non-blind; this is a maintainer decision accepting the supported case, not a human accessibility-expert replication.",
+        "The retained paired evidence supports the local case only. The clean capture is a counterfactual, not a claim of overall accessibility.",
+        "Neither technical isolation nor the original GPT-5.4 model confidence establishes benchmark-wide precision or acceptance of another case version.",
+        "Captured empty optional field; no inference about storage, downstream handling, or omission consequences."
+      ],
+      "formal_contract_approval_created": false,
+      "active_policy_selected": false
+    },
+    {
+      "decision_id": "booking-14-semantic-acceptance-v1:bs-sem-119",
+      "case_id": "bs-sem-119",
+      "application": "booking-scheduler",
+      "taxonomy": "error-message-mismatch",
+      "contract_version": "booking-14-contract-recovery-review-pending",
+      "contract": {
+        "root": "repo",
+        "path": "extension/artifact_validation/contracts/booking-14-contract-recovery-review-pending/bs-sem-119.json",
+        "sha256": "0e8afa52828e5353541cf2de83abca64824d9223813e4dd9b8bd27964e825f80"
+      },
+      "decision": "ACCEPT",
+      "decision_scope": "SEMANTIC_ACCEPTANCE_ONLY",
+      "recorded_at_utc": "2026-12-07T14:39:10.536Z",
+      "authorized_at_utc": null,
+      "maintainer": {
+        "identity": "Andre Khoi Nguyen Do",
+        "role": "AccessGraph dataset maintainer",
+        "authority_basis": "Explicit case-specific maintainer authorization in the current task, accepting all 14 semantic cases and the documented limitations. Organizational attribution, not cryptographic authentication or an independent accessibility-expert review."
+      },
+      "semantic_assessment": {
+        "matrix": {
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-batch-review-v1/semantic-review-matrix.json",
+          "sha256": "d998dbd986b7129bee45fc6b2fadb262dac7bb26816f427f0b2c919991531090"
+        },
+        "json_pointer": "/cases/3",
+        "assessment": "SUPPORTED",
+        "reviewer": {
+          "identity": "Codex",
+          "role": "AI-assisted independent semantic reviewer (current session)",
+          "human_reviewer": false,
+          "maintainer": false
+        },
+        "candidate_id": "cand_80db6e7a38f3",
+        "affected_element": {
+          "scope": "input#details-phone -> p#details-phone-error",
+          "element_ids": [
+            "e_370e4b93",
+            "e_c3e18b99"
+          ],
+          "seeded_refs": [
+            {
+              "bucket": "form_controls",
+              "element_id": "e_c3e18b99",
+              "selector": "input#details-phone",
+              "xpath": "/html[1]/body[1]/div[1]/div[1]/main[1]/div[2]/section[1]/form[1]/div[1]/div[3]/input[1]",
+              "relationship_role": "control"
+            },
+            {
+              "bucket": "referenced_elements",
+              "element_id": "e_370e4b93",
+              "selector": "p#details-phone-error",
+              "xpath": "/html[1]/body[1]/div[1]/div[1]/main[1]/div[2]/section[1]/form[1]/div[1]/div[3]/p[1]",
+              "relationship_role": "description",
+              "relationship_type": "describes",
+              "method": "aria-describedby"
+            }
+          ]
+        },
+        "confidence": "high"
+      },
+      "frozen_model_result": {
+        "record": {
+          "root": "repo",
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-confirmation-results/gpt-5.4-text-fixed-v1/results/bs-sem-119.json",
+          "sha256": "5f4c7e7a1909ccea2ba7d815225424dedf17e57ce2dadca1dc3161bad17e240c"
+        },
+        "raw_response": {
+          "root": "repo",
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-confirmation-results/gpt-5.4-text-fixed-v1/raw/bs-sem-119.json",
+          "sha256": "efa774598eab5d596f92b3706907f7da6806b58e4a92a4d0b3e30324917034ff"
+        },
+        "request": {
+          "root": "repo",
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-assessment-preparation/requests/bs-sem-119.json",
+          "sha256": "c0ddb0d1a435cea9af41192b71b658575f9d0e513317a43d5e50694ed6ab3cbb"
+        },
+        "model": "gpt-5.4-2026-03-05",
+        "candidate_id": "cand_80db6e7a38f3",
+        "judgment": "violation",
+        "model_reported_confidence": 0.98,
+        "applies_to_this_revision": true
+      },
+      "rationale": "Phone remains empty, required and aria-invalid, but its aria-describedby target tells users to choose a date and available time. The adjacent summary already shows June 16 at 09:00. The captured schedule is already selected, and the sole shown invalid input is empty Phone. The text is attached to Phone and gives no phone-specific cause or correction.",
+      "accepted_limitations": [
+        "The evidence review was AI-assisted and non-blind; this is a maintainer decision accepting the supported case, not a human accessibility-expert replication.",
+        "The retained paired evidence supports the local case only. The clean capture is a counterfactual, not a claim of overall accessibility.",
+        "Neither technical isolation nor the original GPT-5.4 model confidence establishes benchmark-wide precision or acceptance of another case version.",
+        "One retained rejected submission; no availability refresh or announcement timing was measured."
+      ],
+      "formal_contract_approval_created": false,
+      "active_policy_selected": false
+    },
+    {
+      "decision_id": "booking-14-semantic-acceptance-v1:bs-sem-138",
+      "case_id": "bs-sem-138",
+      "application": "booking-scheduler",
+      "taxonomy": "error-message-mismatch",
+      "contract_version": "booking-14-contract-recovery-review-pending",
+      "contract": {
+        "root": "repo",
+        "path": "extension/artifact_validation/contracts/booking-14-contract-recovery-review-pending/bs-sem-138.json",
+        "sha256": "055efd2bdec8877461cba4ea5979e083375e4640b7e44b1f86de9490034bae90"
+      },
+      "decision": "ACCEPT",
+      "decision_scope": "SEMANTIC_ACCEPTANCE_ONLY",
+      "recorded_at_utc": "2026-12-07T14:39:10.536Z",
+      "authorized_at_utc": null,
+      "maintainer": {
+        "identity": "Andre Khoi Nguyen Do",
+        "role": "AccessGraph dataset maintainer",
+        "authority_basis": "Explicit case-specific maintainer authorization in the current task, accepting all 14 semantic cases and the documented limitations. Organizational attribution, not cryptographic authentication or an independent accessibility-expert review."
+      },
+      "semantic_assessment": {
+        "matrix": {
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-batch-review-v1/semantic-review-matrix.json",
+          "sha256": "d998dbd986b7129bee45fc6b2fadb262dac7bb26816f427f0b2c919991531090"
+        },
+        "json_pointer": "/cases/4",
+        "assessment": "SUPPORTED",
+        "reviewer": {
+          "identity": "Codex",
+          "role": "AI-assisted independent semantic reviewer (current session)",
+          "human_reviewer": false,
+          "maintainer": false
+        },
+        "candidate_id": "cand_376f42e763dc",
+        "affected_element": {
+          "scope": "input#details-fullName -> p#details-fullName-error",
+          "element_ids": [
+            "e_33a53223",
+            "e_ff0b48b3"
+          ],
+          "seeded_refs": [
+            {
+              "bucket": "form_controls",
+              "element_id": "e_ff0b48b3",
+              "selector": "input#details-fullName",
+              "xpath": "/html[1]/body[1]/div[1]/div[1]/main[1]/div[2]/section[1]/form[1]/div[1]/div[1]/input[1]",
+              "relationship_role": "control"
+            },
+            {
+              "bucket": "referenced_elements",
+              "element_id": "e_33a53223",
+              "selector": "p#details-fullName-error",
+              "xpath": "/html[1]/body[1]/div[1]/div[1]/main[1]/div[2]/section[1]/form[1]/div[1]/div[1]/p[1]",
+              "relationship_role": "description",
+              "relationship_type": "describes",
+              "method": "aria-describedby"
+            }
+          ]
+        },
+        "confidence": "high"
+      },
+      "frozen_model_result": {
+        "record": {
+          "root": "repo",
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-confirmation-results/gpt-5.4-text-fixed-v1/results/bs-sem-138.json",
+          "sha256": "25d9fd983e4373b976568dfedc69763a07dc75e2404ee53f50b0d3e492f0365a"
+        },
+        "raw_response": {
+          "root": "repo",
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-confirmation-results/gpt-5.4-text-fixed-v1/raw/bs-sem-138.json",
+          "sha256": "422f947daaa50ee0c7448aa20ccc1ebd6b2db1ff1171d9c83a2750097e795212"
+        },
+        "request": {
+          "root": "repo",
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-assessment-preparation/requests/bs-sem-138.json",
+          "sha256": "ac40848878e1438c6105dbd97b03bb67c83c0bac2642b8625c0f9b6d869362bb"
+        },
+        "model": "gpt-5.4-2026-03-05",
+        "candidate_id": "cand_376f42e763dc",
+        "judgment": "violation",
+        "model_reported_confidence": 0.99,
+        "applies_to_this_revision": true
+      },
+      "rationale": "The same empty Full name is marked invalid, with its linked message now saying Email is required. The distinct Email field is populated and not marked invalid. The message says required, not invalid format, and is directly associated only with the empty name field. The general form notice does not make the linked text accurate.",
+      "accepted_limitations": [
+        "The evidence review was AI-assisted and non-blind; this is a maintainer decision accepting the supported case, not a human accessibility-expert replication.",
+        "The retained paired evidence supports the local case only. The clean capture is a counterfactual, not a claim of overall accessibility.",
+        "Neither technical isolation nor the original GPT-5.4 model confidence establishes benchmark-wide precision or acceptance of another case version.",
+        "One post-submit state; external deliverability or validator behavior outside it was not assessed."
+      ],
+      "formal_contract_approval_created": false,
+      "active_policy_selected": false
+    },
+    {
+      "decision_id": "booking-14-semantic-acceptance-v1:bs-sem-140",
+      "case_id": "bs-sem-140",
+      "application": "booking-scheduler",
+      "taxonomy": "error-message-mismatch",
+      "contract_version": "booking-14-contract-recovery-review-pending",
+      "contract": {
+        "root": "repo",
+        "path": "extension/artifact_validation/contracts/booking-14-contract-recovery-review-pending/bs-sem-140.json",
+        "sha256": "5255266f903e64e453bc88d7b85ee7e43ee69a9a98082caf7e6c308ac5aefabf"
+      },
+      "decision": "ACCEPT",
+      "decision_scope": "SEMANTIC_ACCEPTANCE_ONLY",
+      "recorded_at_utc": "2026-12-07T14:39:10.536Z",
+      "authorized_at_utc": null,
+      "maintainer": {
+        "identity": "Andre Khoi Nguyen Do",
+        "role": "AccessGraph dataset maintainer",
+        "authority_basis": "Explicit case-specific maintainer authorization in the current task, accepting all 14 semantic cases and the documented limitations. Organizational attribution, not cryptographic authentication or an independent accessibility-expert review."
+      },
+      "semantic_assessment": {
+        "matrix": {
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-batch-review-v1/semantic-review-matrix.json",
+          "sha256": "d998dbd986b7129bee45fc6b2fadb262dac7bb26816f427f0b2c919991531090"
+        },
+        "json_pointer": "/cases/5",
+        "assessment": "SUPPORTED",
+        "reviewer": {
+          "identity": "Codex",
+          "role": "AI-assisted independent semantic reviewer (current session)",
+          "human_reviewer": false,
+          "maintainer": false
+        },
+        "candidate_id": "cand_ce13eee88b95",
+        "affected_element": {
+          "scope": "input#details-phone -> p#details-phone-error",
+          "element_ids": [
+            "e_517799a2",
+            "e_c3e18b99"
+          ],
+          "seeded_refs": [
+            {
+              "bucket": "form_controls",
+              "element_id": "e_c3e18b99",
+              "selector": "input#details-phone",
+              "xpath": "/html[1]/body[1]/div[1]/div[1]/main[1]/div[2]/section[1]/form[1]/div[1]/div[3]/input[1]",
+              "relationship_role": "control"
+            },
+            {
+              "bucket": "referenced_elements",
+              "element_id": "e_517799a2",
+              "selector": "p#details-phone-error",
+              "xpath": "/html[1]/body[1]/div[1]/div[1]/main[1]/div[2]/section[1]/form[1]/div[1]/div[3]/p[1]",
+              "relationship_role": "description",
+              "relationship_type": "describes",
+              "method": "aria-describedby"
+            }
+          ]
+        },
+        "confidence": "high"
+      },
+      "frozen_model_result": {
+        "record": {
+          "root": "repo",
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-confirmation-results/gpt-5.4-text-fixed-v1/results/bs-sem-140.json",
+          "sha256": "8f211b3446d26bb5e8b6fa18deb936ad0d30ecfbffa2079d2191fd0e03986942"
+        },
+        "raw_response": {
+          "root": "repo",
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-confirmation-results/gpt-5.4-text-fixed-v1/raw/bs-sem-140.json",
+          "sha256": "479f1ad711a8018b43c9e2b830aadb38690d8073d28364b8fc783d41f9444050"
+        },
+        "request": {
+          "root": "repo",
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-assessment-preparation/requests/bs-sem-140.json",
+          "sha256": "f929bef64325f055ab22590c8ce55c827405740ce5e6a0f542baff2d74fcf8db"
+        },
+        "model": "gpt-5.4-2026-03-05",
+        "candidate_id": "cand_ce13eee88b95",
+        "judgment": "violation",
+        "model_reported_confidence": 0.98,
+        "applies_to_this_revision": true
+      },
+      "rationale": "The same blank, required, invalid control is described by Phone is optional; the visible Required badge and other field evidence remain. Email is already supplied and the capture still marks the blank Phone field as required and invalid. Neither the rejection nor the related field markup supports an exception here.",
+      "accepted_limitations": [
+        "The evidence review was AI-assisted and non-blind; this is a maintainer decision accepting the supported case, not a human accessibility-expert replication.",
+        "The retained paired evidence supports the local case only. The clean capture is a counterfactual, not a claim of overall accessibility.",
+        "Neither technical isolation nor the original GPT-5.4 model confidence establishes benchmark-wide precision or acceptance of another case version.",
+        "One retained rejected submission; other profiles and conditional requirements were not tested."
+      ],
+      "formal_contract_approval_created": false,
+      "active_policy_selected": false
+    },
+    {
+      "decision_id": "booking-14-semantic-acceptance-v1:bs-sem-118",
+      "case_id": "bs-sem-118",
+      "application": "booking-scheduler",
+      "taxonomy": "heading-not-descriptive",
+      "contract_version": "contracts",
+      "contract": {
+        "root": "repo",
+        "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-b/contracts/bs-sem-118.json",
+        "sha256": "52c3adf3b5d86ac3463c2fa672c4a824da9a9259e6dde569ce901434d246ab53"
+      },
+      "decision": "ACCEPT",
+      "decision_scope": "SEMANTIC_ACCEPTANCE_ONLY",
+      "recorded_at_utc": "2026-12-07T14:39:10.536Z",
+      "authorized_at_utc": null,
+      "maintainer": {
+        "identity": "Andre Khoi Nguyen Do",
+        "role": "AccessGraph dataset maintainer",
+        "authority_basis": "Explicit case-specific maintainer authorization in the current task, accepting all 14 semantic cases and the documented limitations. Organizational attribution, not cryptographic authentication or an independent accessibility-expert review."
+      },
+      "semantic_assessment": {
+        "matrix": {
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-batch-review-v1/semantic-review-matrix.json",
+          "sha256": "d998dbd986b7129bee45fc6b2fadb262dac7bb26816f427f0b2c919991531090"
+        },
+        "json_pointer": "/cases/6",
+        "assessment": "SUPPORTED",
+        "reviewer": {
+          "identity": "Codex",
+          "role": "AI-assisted independent semantic reviewer (current session)",
+          "human_reviewer": false,
+          "maintainer": false
+        },
+        "candidate_id": "cand_206937b28eb9",
+        "affected_element": {
+          "scope": "h3#review-service-heading",
+          "element_ids": [
+            "e_617c2209"
+          ],
+          "seeded_refs": [
+            {
+              "bucket": "headings",
+              "element_id": "e_617c2209",
+              "selector": "h3#review-service-heading",
+              "xpath": "/html[1]/body[1]/div[1]/div[1]/main[1]/div[2]/section[1]/div[2]/section[1]/h3[1]"
+            }
+          ]
+        },
+        "confidence": "high"
+      },
+      "frozen_model_result": {
+        "record": {
+          "root": "repo",
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-confirmation-results/gpt-5.4-text-fixed-v1/results/bs-sem-118.json",
+          "sha256": "57a98373b248197a31b31f0e676754627dd4171d07a8f90bce273c077aba945d"
+        },
+        "raw_response": {
+          "root": "repo",
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-confirmation-results/gpt-5.4-text-fixed-v1/raw/bs-sem-118.json",
+          "sha256": "b368fde1bbeb0bca5e454bf0db9e5428d004397dfa05d7df7e7a80f1a3caa1a6"
+        },
+        "request": {
+          "root": "repo",
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-assessment-preparation/requests/bs-sem-118.json",
+          "sha256": "a02c40eb10ba54d1dcbcbf4dbcdf808a47ac9913735ff43d31c64c15de312a72"
+        },
+        "model": "gpt-5.4-2026-03-05",
+        "candidate_id": "cand_206937b28eb9",
+        "judgment": "violation",
+        "model_reported_confidence": 0.97,
+        "applies_to_this_revision": true
+      },
+      "rationale": "The service region and heading are both named Date and time in AX, while still containing the service name, duration, and service-edit link. The real Date and time section remains separate. The panel describes what service was chosen, not when it occurs; the actual date and time are in the next panel. The seeded name misdirects navigation to the first panel.",
+      "accepted_limitations": [
+        "The evidence review was AI-assisted and non-blind; this is a maintainer decision accepting the supported case, not a human accessibility-expert replication.",
+        "The retained paired evidence supports the local case only. The clean capture is a counterfactual, not a claim of overall accessibility.",
+        "Neither technical isolation nor the original GPT-5.4 model confidence establishes benchmark-wide precision or acceptance of another case version.",
+        "One Review-state capture; no screen-reader navigation session."
+      ],
+      "formal_contract_approval_created": false,
+      "active_policy_selected": false
+    },
+    {
+      "decision_id": "booking-14-semantic-acceptance-v1:bs-sem-133",
+      "case_id": "bs-sem-133",
+      "application": "booking-scheduler",
+      "taxonomy": "heading-not-descriptive",
+      "contract_version": "contracts",
+      "contract": {
+        "root": "repo",
+        "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-b/contracts/bs-sem-133.json",
+        "sha256": "f3b38aefc27af5d327f01f0e402767f80940b8df1cafb08cb1951a40857b85f1"
+      },
+      "decision": "ACCEPT",
+      "decision_scope": "SEMANTIC_ACCEPTANCE_ONLY",
+      "recorded_at_utc": "2026-12-07T14:39:10.536Z",
+      "authorized_at_utc": null,
+      "maintainer": {
+        "identity": "Andre Khoi Nguyen Do",
+        "role": "AccessGraph dataset maintainer",
+        "authority_basis": "Explicit case-specific maintainer authorization in the current task, accepting all 14 semantic cases and the documented limitations. Organizational attribution, not cryptographic authentication or an independent accessibility-expert review."
+      },
+      "semantic_assessment": {
+        "matrix": {
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-batch-review-v1/semantic-review-matrix.json",
+          "sha256": "d998dbd986b7129bee45fc6b2fadb262dac7bb26816f427f0b2c919991531090"
+        },
+        "json_pointer": "/cases/7",
+        "assessment": "SUPPORTED",
+        "reviewer": {
+          "identity": "Codex",
+          "role": "AI-assisted independent semantic reviewer (current session)",
+          "human_reviewer": false,
+          "maintainer": false
+        },
+        "candidate_id": "cand_60e2eea4cb41",
+        "affected_element": {
+          "scope": "h2#review-heading",
+          "element_ids": [
+            "e_da85a45c"
+          ],
+          "seeded_refs": [
+            {
+              "bucket": "headings",
+              "element_id": "e_da85a45c",
+              "selector": "h2#review-heading",
+              "xpath": "/html[1]/body[1]/div[1]/div[1]/main[1]/div[2]/section[1]/div[1]/h2[1]"
+            }
+          ]
+        },
+        "confidence": "high"
+      },
+      "frozen_model_result": {
+        "record": {
+          "root": "repo",
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-confirmation-results/gpt-5.4-text-fixed-v1/results/bs-sem-133.json",
+          "sha256": "3bb4673cceacaccb2e314ad2ef59e53ccc564432685fcf690774e8ea4473e9f7"
+        },
+        "raw_response": {
+          "root": "repo",
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-confirmation-results/gpt-5.4-text-fixed-v1/raw/bs-sem-133.json",
+          "sha256": "84bd2f9f2dc6276df8fe2620778b43fc996331c88ed9724ad8bddf68dc0a99d2"
+        },
+        "request": {
+          "root": "repo",
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-assessment-preparation/requests/bs-sem-133.json",
+          "sha256": "9d3f5e501c47bf289d26e66641465121425ee7f1152928f61586a9112d1f5839"
+        },
+        "model": "gpt-5.4-2026-03-05",
+        "candidate_id": "cand_60e2eea4cb41",
+        "judgment": "violation",
+        "model_reported_confidence": 0.97,
+        "applies_to_this_revision": true
+      },
+      "rationale": "Your appointment is confirmed is the heading and AX region name; the page still says no appointment has been confirmed, shows Review current, and offers Confirm booking. The statement is unqualified present tense and names the current region. The next-step status, explicit Review-only text, and nonfinal button contradict the claim; discoverable contradiction is still misleading.",
+      "accepted_limitations": [
+        "The evidence review was AI-assisted and non-blind; this is a maintainer decision accepting the supported case, not a human accessibility-expert replication.",
+        "The retained paired evidence supports the local case only. The clean capture is a counterfactual, not a claim of overall accessibility.",
+        "Neither technical isolation nor the original GPT-5.4 model confidence establishes benchmark-wide precision or acceptance of another case version.",
+        "The finding is about the captured Review UI, not persistence or whether a booking is stored elsewhere."
+      ],
+      "formal_contract_approval_created": false,
+      "active_policy_selected": false
+    },
+    {
+      "decision_id": "booking-14-semantic-acceptance-v1:bs-sem-134",
+      "case_id": "bs-sem-134",
+      "application": "booking-scheduler",
+      "taxonomy": "heading-not-descriptive",
+      "contract_version": "contracts",
+      "contract": {
+        "root": "repo",
+        "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-b/contracts/bs-sem-134.json",
+        "sha256": "1607c4d69d7726e6b1cdd1115604e7f5c6ce5424a34bfbfa45af3ddde3cc3b27"
+      },
+      "decision": "ACCEPT",
+      "decision_scope": "SEMANTIC_ACCEPTANCE_ONLY",
+      "recorded_at_utc": "2026-12-07T14:39:10.536Z",
+      "authorized_at_utc": null,
+      "maintainer": {
+        "identity": "Andre Khoi Nguyen Do",
+        "role": "AccessGraph dataset maintainer",
+        "authority_basis": "Explicit case-specific maintainer authorization in the current task, accepting all 14 semantic cases and the documented limitations. Organizational attribution, not cryptographic authentication or an independent accessibility-expert review."
+      },
+      "semantic_assessment": {
+        "matrix": {
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-batch-review-v1/semantic-review-matrix.json",
+          "sha256": "d998dbd986b7129bee45fc6b2fadb262dac7bb26816f427f0b2c919991531090"
+        },
+        "json_pointer": "/cases/8",
+        "assessment": "SUPPORTED",
+        "reviewer": {
+          "identity": "Codex",
+          "role": "AI-assisted independent semantic reviewer (current session)",
+          "human_reviewer": false,
+          "maintainer": false
+        },
+        "candidate_id": "cand_74fd3d3ad87c",
+        "affected_element": {
+          "scope": "section#directions > h2",
+          "element_ids": [
+            "e_e1b2c1e2"
+          ],
+          "seeded_refs": [
+            {
+              "bucket": "headings",
+              "element_id": "e_e1b2c1e2",
+              "selector": "h2:nth-of-type(1)",
+              "xpath": "/html[1]/body[1]/div[1]/div[1]/main[1]/div[2]/section[6]/h2[1]"
+            }
+          ]
+        },
+        "confidence": "high"
+      },
+      "frozen_model_result": {
+        "record": {
+          "root": "repo",
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-confirmation-results/gpt-5.4-text-fixed-v1/results/bs-sem-134.json",
+          "sha256": "af475569ec6fc44ca3ebc6c0a9e9df8f316a18e7ef484b0e6d7dfd5f00762638"
+        },
+        "raw_response": {
+          "root": "repo",
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-confirmation-results/gpt-5.4-text-fixed-v1/raw/bs-sem-134.json",
+          "sha256": "2329361096cc05d2a755e9d73d1f2f0c8e4c25ca5ad03021f3de67df9e527f7d"
+        },
+        "request": {
+          "root": "repo",
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-assessment-preparation/requests/bs-sem-134.json",
+          "sha256": "5c5602dd2836c6efa94d4d4fa81748c99f84e53db082536799a956abf6d90043"
+        },
+        "model": "gpt-5.4-2026-03-05",
+        "candidate_id": "cand_74fd3d3ad87c",
+        "judgment": "violation",
+        "model_reported_confidence": 0.96,
+        "applies_to_this_revision": true
+      },
+      "rationale": "Email and phone heads the same directions content; the true contact data remain in the preceding, separate section. Email and phone names two specific contact methods that do not occur in the directions section. The heading scope, not the general Help topic, controls the match.",
+      "accepted_limitations": [
+        "The evidence review was AI-assisted and non-blind; this is a maintainer decision accepting the supported case, not a human accessibility-expert replication.",
+        "The retained paired evidence supports the local case only. The clean capture is a counterfactual, not a claim of overall accessibility.",
+        "Neither technical isolation nor the original GPT-5.4 model confidence establishes benchmark-wide precision or acceptance of another case version.",
+        "Single Help state with static content; no heading-navigation task was performed."
+      ],
+      "formal_contract_approval_created": false,
+      "active_policy_selected": false
+    },
+    {
+      "decision_id": "booking-14-semantic-acceptance-v1:bs-sem-159",
+      "case_id": "bs-sem-159",
+      "application": "booking-scheduler",
+      "taxonomy": "lang-mismatch",
+      "contract_version": "contracts",
+      "contract": {
+        "root": "repo",
+        "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-b/contracts/bs-sem-159.json",
+        "sha256": "e587a7d1220e355e924b31cfa010590a28ec006e28a535845a14faff60ed72ff"
+      },
+      "decision": "ACCEPT",
+      "decision_scope": "SEMANTIC_ACCEPTANCE_ONLY",
+      "recorded_at_utc": "2026-12-07T14:39:10.536Z",
+      "authorized_at_utc": null,
+      "maintainer": {
+        "identity": "Andre Khoi Nguyen Do",
+        "role": "AccessGraph dataset maintainer",
+        "authority_basis": "Explicit case-specific maintainer authorization in the current task, accepting all 14 semantic cases and the documented limitations. Organizational attribution, not cryptographic authentication or an independent accessibility-expert review."
+      },
+      "semantic_assessment": {
+        "matrix": {
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-batch-review-v1/semantic-review-matrix.json",
+          "sha256": "d998dbd986b7129bee45fc6b2fadb262dac7bb26816f427f0b2c919991531090"
+        },
+        "json_pointer": "/cases/9",
+        "assessment": "SUPPORTED",
+        "reviewer": {
+          "identity": "Codex",
+          "role": "AI-assisted independent semantic reviewer (current session)",
+          "human_reviewer": false,
+          "maintainer": false
+        },
+        "candidate_id": "cand_b8c79c76f420",
+        "affected_element": {
+          "scope": "document>html[0]",
+          "element_ids": [],
+          "seeded_refs": []
+        },
+        "confidence": "high"
+      },
+      "frozen_model_result": {
+        "record": {
+          "root": "repo",
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-confirmation-results/gpt-5.4-text-fixed-v1/results/bs-sem-159.json",
+          "sha256": "213c2be7116ad6b688e01245d9c5e0ed9fb4c50defa25a74aa310a89dd36fcfb"
+        },
+        "raw_response": {
+          "root": "repo",
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-confirmation-results/gpt-5.4-text-fixed-v1/raw/bs-sem-159.json",
+          "sha256": "d850a4556f1278bae5c87e3cd5d714f7b490d6cdfba432544424c756a8a324cf"
+        },
+        "request": {
+          "root": "repo",
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-assessment-preparation/requests/bs-sem-159.json",
+          "sha256": "2abc4abd3b99ca735e896bec4b460766f0d65548c0f043eabef0f94689467b6f"
+        },
+        "model": "gpt-5.4-2026-03-05",
+        "candidate_id": "cand_b8c79c76f420",
+        "judgment": "violation",
+        "model_reported_confidence": 0.98,
+        "applies_to_this_revision": true
+      },
+      "rationale": "The root declares de. Cancellation, rescheduling, preparation, and arrival instructions remain English, with no matching language override in the captured main region. The English material is sustained instructional prose across the main Help sections, not names or exceptions. Identical pixels and AX text are expected for this metadata mismatch.",
+      "accepted_limitations": [
+        "The evidence review was AI-assisted and non-blind; this is a maintainer decision accepting the supported case, not a human accessibility-expert replication.",
+        "The retained paired evidence supports the local case only. The clean capture is a counterfactual, not a claim of overall accessibility.",
+        "Neither technical isolation nor the original GPT-5.4 model confidence establishes benchmark-wide precision or acceptance of another case version.",
+        "No speech output was recorded; screenshots corroborate content language, not the root attribute."
+      ],
+      "formal_contract_approval_created": false,
+      "active_policy_selected": false
+    },
+    {
+      "decision_id": "booking-14-semantic-acceptance-v1:bs-sem-161",
+      "case_id": "bs-sem-161",
+      "application": "booking-scheduler",
+      "taxonomy": "lang-mismatch",
+      "contract_version": "contracts",
+      "contract": {
+        "root": "repo",
+        "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-b/contracts/bs-sem-161.json",
+        "sha256": "a8857cf1182a57580af58398b1b9bf79be84e2126b0e46c08a50aa09e6578ab4"
+      },
+      "decision": "ACCEPT",
+      "decision_scope": "SEMANTIC_ACCEPTANCE_ONLY",
+      "recorded_at_utc": "2026-12-07T14:39:10.536Z",
+      "authorized_at_utc": null,
+      "maintainer": {
+        "identity": "Andre Khoi Nguyen Do",
+        "role": "AccessGraph dataset maintainer",
+        "authority_basis": "Explicit case-specific maintainer authorization in the current task, accepting all 14 semantic cases and the documented limitations. Organizational attribution, not cryptographic authentication or an independent accessibility-expert review."
+      },
+      "semantic_assessment": {
+        "matrix": {
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-batch-review-v1/semantic-review-matrix.json",
+          "sha256": "d998dbd986b7129bee45fc6b2fadb262dac7bb26816f427f0b2c919991531090"
+        },
+        "json_pointer": "/cases/10",
+        "assessment": "SUPPORTED",
+        "reviewer": {
+          "identity": "Codex",
+          "role": "AI-assisted independent semantic reviewer (current session)",
+          "human_reviewer": false,
+          "maintainer": false
+        },
+        "candidate_id": "cand_b8c79c76f420",
+        "affected_element": {
+          "scope": "document>html[0]",
+          "element_ids": [],
+          "seeded_refs": []
+        },
+        "confidence": "high"
+      },
+      "frozen_model_result": {
+        "record": {
+          "root": "repo",
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-confirmation-results/gpt-5.4-text-fixed-v1/results/bs-sem-161.json",
+          "sha256": "d56c376bd916137f9dc572f9ec35c7acb179011a7b6fb1269478e43ca8927cd2"
+        },
+        "raw_response": {
+          "root": "repo",
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-confirmation-results/gpt-5.4-text-fixed-v1/raw/bs-sem-161.json",
+          "sha256": "e8e27c0087ab305fc5f206087dfd8eadc24bb521ceb3a65689442a4df6ca6abe"
+        },
+        "request": {
+          "root": "repo",
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-assessment-preparation/requests/bs-sem-161.json",
+          "sha256": "0af38f72ff2a0e5bea764cecae6c4e0d8d7746cbd494d43cd494f1bf0452441f"
+        },
+        "model": "gpt-5.4-2026-03-05",
+        "candidate_id": "cand_b8c79c76f420",
+        "judgment": "violation",
+        "model_reported_confidence": 0.98,
+        "applies_to_this_revision": true
+      },
+      "rationale": "The same English Details form declares de, with no relevant override in the main region; it otherwise has identical AX text and screenshot. Full instructions and field/help sentences, not just words such as Email, are English. The declaration is mismatched for this distinct Details capture.",
+      "accepted_limitations": [
+        "The evidence review was AI-assisted and non-blind; this is a maintainer decision accepting the supported case, not a human accessibility-expert replication.",
+        "The retained paired evidence supports the local case only. The clean capture is a counterfactual, not a claim of overall accessibility.",
+        "Neither technical isolation nor the original GPT-5.4 model confidence establishes benchmark-wide precision or acceptance of another case version.",
+        "No speech output was recorded; this is one captured form state, not a claim about all form routes."
+      ],
+      "formal_contract_approval_created": false,
+      "active_policy_selected": false
+    },
+    {
+      "decision_id": "booking-14-semantic-acceptance-v1:bs-sem-162",
+      "case_id": "bs-sem-162",
+      "application": "booking-scheduler",
+      "taxonomy": "lang-mismatch",
+      "contract_version": "contracts",
+      "contract": {
+        "root": "repo",
+        "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-b/contracts/bs-sem-162.json",
+        "sha256": "fa10aa5e5b17d7c5cbb713f9bdd14f887b680ec2e1ebcdea419f30b7276444f4"
+      },
+      "decision": "ACCEPT",
+      "decision_scope": "SEMANTIC_ACCEPTANCE_ONLY",
+      "recorded_at_utc": "2026-12-07T14:39:10.536Z",
+      "authorized_at_utc": null,
+      "maintainer": {
+        "identity": "Andre Khoi Nguyen Do",
+        "role": "AccessGraph dataset maintainer",
+        "authority_basis": "Explicit case-specific maintainer authorization in the current task, accepting all 14 semantic cases and the documented limitations. Organizational attribution, not cryptographic authentication or an independent accessibility-expert review."
+      },
+      "semantic_assessment": {
+        "matrix": {
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-batch-review-v1/semantic-review-matrix.json",
+          "sha256": "d998dbd986b7129bee45fc6b2fadb262dac7bb26816f427f0b2c919991531090"
+        },
+        "json_pointer": "/cases/11",
+        "assessment": "SUPPORTED",
+        "reviewer": {
+          "identity": "Codex",
+          "role": "AI-assisted independent semantic reviewer (current session)",
+          "human_reviewer": false,
+          "maintainer": false
+        },
+        "candidate_id": "cand_b8c79c76f420",
+        "affected_element": {
+          "scope": "document>html[0]",
+          "element_ids": [],
+          "seeded_refs": []
+        },
+        "confidence": "high"
+      },
+      "frozen_model_result": {
+        "record": {
+          "root": "repo",
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-confirmation-results/gpt-5.4-text-fixed-v1/results/bs-sem-162.json",
+          "sha256": "543e1bda9ab6c551cb9ff720c236de4ad084be5c64add81ecbd34f8ec2350d5c"
+        },
+        "raw_response": {
+          "root": "repo",
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-confirmation-results/gpt-5.4-text-fixed-v1/raw/bs-sem-162.json",
+          "sha256": "0c75a3ddde5b9f37779a8680da68f9e4426017e105cb017fb599df8b5ab06ac0"
+        },
+        "request": {
+          "root": "repo",
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-assessment-preparation/requests/bs-sem-162.json",
+          "sha256": "d7ee85510824cf49e278bc1a6d33705af6198304ae423e06885cc657901fa1b5"
+        },
+        "model": "gpt-5.4-2026-03-05",
+        "candidate_id": "cand_b8c79c76f420",
+        "judgment": "violation",
+        "model_reported_confidence": 0.98,
+        "applies_to_this_revision": true
+      },
+      "rationale": "The root declares fr. Review-only instructions, appointment sections, and Confirm booking remain English, and no relevant language override appears. Even excluding all fixture values, the surrounding authored instructions, headings, status, and controls are English; this is not isolated foreign text.",
+      "accepted_limitations": [
+        "The evidence review was AI-assisted and non-blind; this is a maintainer decision accepting the supported case, not a human accessibility-expert replication.",
+        "The retained paired evidence supports the local case only. The clean capture is a counterfactual, not a claim of overall accessibility.",
+        "Neither technical isolation nor the original GPT-5.4 model confidence establishes benchmark-wide precision or acceptance of another case version.",
+        "No speech output was recorded; only the retained Review capture is covered."
+      ],
+      "formal_contract_approval_created": false,
+      "active_policy_selected": false
+    },
+    {
+      "decision_id": "booking-14-semantic-acceptance-v1:bs-sem-115",
+      "case_id": "bs-sem-115",
+      "application": "booking-scheduler",
+      "taxonomy": "link-text-mismatch",
+      "contract_version": "bs-sem-115-change-service-schedule-v1",
+      "contract": {
+        "root": "repo",
+        "path": "extension/artifact_validation/contracts/booking-batch-c-change-service-schedule-v1-review-pending/bs-sem-115.json",
+        "sha256": "f47f978f7d526c57e41be3dedb22856663f431c310a414910900b0e78e5b1db5"
+      },
+      "decision": "ACCEPT",
+      "decision_scope": "SEMANTIC_ACCEPTANCE_ONLY",
+      "recorded_at_utc": "2026-12-07T14:39:10.536Z",
+      "authorized_at_utc": null,
+      "maintainer": {
+        "identity": "Andre Khoi Nguyen Do",
+        "role": "AccessGraph dataset maintainer",
+        "authority_basis": "Explicit case-specific maintainer authorization in the current task, accepting all 14 semantic cases and the documented limitations. Organizational attribution, not cryptographic authentication or an independent accessibility-expert review."
+      },
+      "semantic_assessment": {
+        "matrix": {
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-batch-review-v1/semantic-review-matrix.json",
+          "sha256": "d998dbd986b7129bee45fc6b2fadb262dac7bb26816f427f0b2c919991531090"
+        },
+        "json_pointer": "/cases/12",
+        "assessment": "SUPPORTED",
+        "reviewer": {
+          "identity": "Codex",
+          "role": "AI-assisted independent semantic reviewer (current session)",
+          "human_reviewer": false,
+          "maintainer": false
+        },
+        "candidate_id": "cand_fdacd2def8c5",
+        "affected_element": {
+          "scope": "[data-testid=\"change-service\"]",
+          "element_ids": [
+            "e_ea53a2b2"
+          ],
+          "seeded_refs": [
+            {
+              "bucket": "links",
+              "element_id": "e_ea53a2b2",
+              "selector": "a:nth-of-type(1)",
+              "xpath": "/html[1]/body[1]/div[1]/div[1]/main[1]/div[2]/section[1]/div[2]/section[1]/a[1]"
+            }
+          ]
+        },
+        "confidence": "moderate-high"
+      },
+      "frozen_model_result": {
+        "record": {
+          "root": "repo",
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-confirmation-results/gpt-5.4-text-fixed-v1/results/bs-sem-115.json",
+          "sha256": "e8c078c34ab9326465cf14085d9094bd4dbeba6a05de76b291e3c67512d53394"
+        },
+        "raw_response": {
+          "root": "repo",
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-confirmation-results/gpt-5.4-text-fixed-v1/raw/bs-sem-115.json",
+          "sha256": "6f1ddceed9461c11230dcd071e53e0fcff71f6369d3f1f86c0daffebf07e988e"
+        },
+        "request": {
+          "root": "repo",
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-assessment-preparation/requests/bs-sem-115.json",
+          "sha256": "c7f40ccf187771e93157489eff1a34da950e7d726261a30142cb2dc0320603b8"
+        },
+        "model": "gpt-5.4-2026-03-05",
+        "candidate_id": "cand_45c7c1baf58a",
+        "judgment": "violation",
+        "model_reported_confidence": 0.95,
+        "applies_to_this_revision": false
+      },
+      "rationale": "The same source label, AX name, href, and observed click open Schedule appointment. The old service is displayed in a summary, date and time controls are available, and no service selector appears. That route is real and limits severity, but it does not make Schedule a service editor. The first activation opens a different editing task, and the user has to take a second, separately named link to enter the promised service picker. Both benchmark triggers are change-service; the independent Schedule reference's change-appointment action only establishes the destination context.",
+      "accepted_limitations": [
+        "The evidence review was AI-assisted and non-blind; this is a maintainer decision accepting the supported case, not a human accessibility-expert replication.",
+        "The retained paired evidence supports the local case only. The clean capture is a counterfactual, not a claim of overall accessibility.",
+        "Neither technical isolation nor the original GPT-5.4 model confidence establishes benchmark-wide precision or acceptance of another case version.",
+        "Confined to the observed ordinary click and immediate landing state. The href still advertises /services; modified-click/new-tab behavior, future steps, and user impact were not tested. No frozen model result exists for this revision.",
+        "Only the immediate captured Change service click is accepted as a mismatch. Schedule offers date and time controls and read-only service context. Back to services remains available, so changing services is still possible after another navigation. Neither the old AMBIGUOUS outcome nor its model judgment applies."
+      ],
+      "formal_contract_approval_created": false,
+      "active_policy_selected": false
+    },
+    {
+      "decision_id": "booking-14-semantic-acceptance-v1:bs-sem-124",
+      "case_id": "bs-sem-124",
+      "application": "booking-scheduler",
+      "taxonomy": "button-label-mismatch",
+      "contract_version": "booking-batch-c-v2-review-pending",
+      "contract": {
+        "root": "repo",
+        "path": "extension/artifact_validation/contracts/booking-batch-c-v2-review-pending/bs-sem-124.json",
+        "sha256": "a944174ec82d8229c438ab8621bc7b5bfdda730f2d8fde2350e1f6ef2f3a26e9"
+      },
+      "decision": "ACCEPT",
+      "decision_scope": "SEMANTIC_ACCEPTANCE_ONLY",
+      "recorded_at_utc": "2026-12-07T14:39:10.536Z",
+      "authorized_at_utc": null,
+      "maintainer": {
+        "identity": "Andre Khoi Nguyen Do",
+        "role": "AccessGraph dataset maintainer",
+        "authority_basis": "Explicit case-specific maintainer authorization in the current task, accepting all 14 semantic cases and the documented limitations. Organizational attribution, not cryptographic authentication or an independent accessibility-expert review."
+      },
+      "semantic_assessment": {
+        "matrix": {
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-batch-review-v1/semantic-review-matrix.json",
+          "sha256": "d998dbd986b7129bee45fc6b2fadb262dac7bb26816f427f0b2c919991531090"
+        },
+        "json_pointer": "/cases/13",
+        "assessment": "SUPPORTED",
+        "reviewer": {
+          "identity": "Codex",
+          "role": "AI-assisted independent semantic reviewer (current session)",
+          "human_reviewer": false,
+          "maintainer": false
+        },
+        "candidate_id": "cand_d09e1c6c32d1",
+        "affected_element": {
+          "scope": "[data-testid=\"confirm-booking\"]",
+          "element_ids": [
+            "e_c41e419f"
+          ],
+          "seeded_refs": [
+            {
+              "bucket": "buttons",
+              "element_id": "e_c41e419f",
+              "selector": "button:nth-of-type(1)",
+              "xpath": "/html[1]/body[1]/div[1]/div[1]/main[1]/div[2]/section[1]/button[1]"
+            }
+          ]
+        },
+        "confidence": "high"
+      },
+      "frozen_model_result": {
+        "record": {
+          "root": "repo",
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-confirmation-results/gpt-5.4-text-fixed-v1/results/bs-sem-124.json",
+          "sha256": "b6bbe075adb768d590b03a29b7dfb182b516fd04e669632174535b3f0f46bdaf"
+        },
+        "raw_response": {
+          "root": "repo",
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-confirmation-results/gpt-5.4-text-fixed-v1/raw/bs-sem-124.json",
+          "sha256": "91156ee7fa1aa4d642b5540d0b03c47a69fd2f2e2ad154f597ea5da1fb904db2"
+        },
+        "request": {
+          "root": "repo",
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-assessment-preparation/requests/bs-sem-124.json",
+          "sha256": "b7abe336794aea55bdbe4377a2ff57a849d8055f2ee28e4e12b9c2de33bcbbe9"
+        },
+        "model": "gpt-5.4-2026-03-05",
+        "candidate_id": "cand_d09e1c6c32d1",
+        "judgment": "violation",
+        "model_reported_confidence": 0.95,
+        "applies_to_this_revision": true
+      },
+      "rationale": "The same named button leads back to Booking details with the existing contact fields populated and an action to Continue to review. There is no confirmed-booking display or booking reference in this state. The captured outcome shows populated fields, no field-validation cue or verification step, and offers a return to the same review. The paired confirmation UI is absent; the evidence supports an immediate action-purpose mismatch without claiming anything about backend storage.",
+      "accepted_limitations": [
+        "The evidence review was AI-assisted and non-blind; this is a maintainer decision accepting the supported case, not a human accessibility-expert replication.",
+        "The retained paired evidence supports the local case only. The clean capture is a counterfactual, not a claim of overall accessibility.",
+        "Neither technical isolation nor the original GPT-5.4 model confidence establishes benchmark-wide precision or acceptance of another case version.",
+        "The observed click and UI state do not establish server-side booking persistence, eventual completion, keyboard behavior, or assistive-technology announcement timing.",
+        "Only the observed UI result is accepted: the seeded button returns to editable Details, not a confirmation view. Backend persistence is not adjudicated. The captured clean Confirmation has canonical JSON null by design, not missing evidence."
+      ],
+      "formal_contract_approval_created": false,
+      "active_policy_selected": false
+    }
+  ],
+  "formal_contract_approval_created": false,
+  "activation_authorized": false,
+  "dataset_release_authorized": false
+}

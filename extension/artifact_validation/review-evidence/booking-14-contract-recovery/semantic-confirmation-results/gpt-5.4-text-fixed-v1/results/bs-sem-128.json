@@ -1,0 +1,85 @@
+{
+  "run_id": "booking-14-semantic-confirmation-gpt-5.4-text-fixed-v1",
+  "case_id": "bs-sem-128",
+  "request_attempt": 1,
+  "requested_model": "gpt-5.4",
+  "provider": "openai",
+  "taxonomy": "form-label-mismatch",
+  "candidate_id": "cand_e71cc6bbd05c",
+  "runs": {
+    "clean": {
+      "run_id": "clean",
+      "path": "D:/Thesis/checkpoint-reviews/accessgraph-booking-50-preparation-ce5a0a10-v1/work/test_bs_sem_128_schedule_date_0/clean",
+      "state_id": "state_0000",
+      "route": "/schedule",
+      "canonical_state": "BS-S002",
+      "score_run_id": "bs-sem-128-clean",
+      "score_summary_sha256": "6e3ee723be530ca730c8de0d76933bd6aa52b03b4cc3fccd089f0cf4228c521f"
+    },
+    "seeded": {
+      "run_id": "seeded",
+      "path": "D:/Thesis/checkpoint-reviews/accessgraph-booking-50-preparation-ce5a0a10-v1/work/test_bs_sem_128_schedule_date_0/seeded",
+      "state_id": "state_0000",
+      "route": "/schedule",
+      "canonical_state": "BS-S002",
+      "score_run_id": "bs-sem-128-seeded",
+      "score_summary_sha256": "99707bf4fa8595f77becdf98c1aed71245e6404e1c685bfd15632a41bd453332"
+    }
+  },
+  "selected_context": "isolated_state",
+  "request_body_sha256": "30b4ef94fece05e3da4cc83ed553c1901a3cc6aebe2e104cea2fee13c522fb96",
+  "prompt_sha256": "200a5832dfc2454c9815129100e25dcdef245d163094327f02607b5fba20935b",
+  "attempt_recorded_at_utc": "2026-12-07T10:32:54.579Z",
+  "provider_status": "http_response_received",
+  "parse_status": "parsed",
+  "decision": "violation",
+  "confidence": 0.98,
+  "parsed_result": {
+    "candidate_id": "cand_e71cc6bbd05c",
+    "candidate_type": "form-label-mismatch",
+    "state_id": "state_0000",
+    "decision": "violation",
+    "confidence": 0.98,
+    "reason": "The affected control is an exposed date input, but in the reviewed seeded state its associated label and accessible name are \"Appointment time,\" which conflicts with the control's actual purpose as a date field. The paired clean-state evidence for the same state shows the same input correctly labeled \"Appointment date,\" reinforcing that the seeded label/name is mismatched to the field purpose.",
+    "supporting_evidence": [
+      "Primary evidence shows input#booking-date with type=\"date\".",
+      "Primary seeded-state label associated via for=\"booking-date\" has text \"Appointment time\".",
+      "Seeded target accessibility context gives the input accessible_name \"Appointment time\".",
+      "Paired clean-state evidence for the same input shows label text and accessible_name \"Appointment date\".",
+      "Page/context text says users should choose a fixture date and an available appointment time, indicating date and time are distinct purposes."
+    ],
+    "parse_status": "parsed",
+    "error": null
+  },
+  "actual_model": "gpt-5.4-2026-03-05",
+  "response_id": "resp_0864893bc0f3d7bc016b168b587a0087d28a3a274645291cea",
+  "raw_response": {
+    "path": "raw/bs-sem-128.json",
+    "sha256": "817af51564ccbf118be366785291c5c333db73e2870d66e46feef265e890c2dc"
+  },
+  "token_usage": {
+    "prompt_tokens": 3933,
+    "completion_tokens": 221,
+    "total_tokens": 4154,
+    "input_tokens": 3933,
+    "output_tokens": 221,
+    "openai": {
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    }
+  },
+  "provider_response_status": "completed",
+  "model_output_text": "{\"candidate_id\":\"cand_e71cc6bbd05c\",\"candidate_type\":\"form-label-mismatch\",\"state_id\":\"state_0000\",\"decision\":\"violation\",\"confidence\":0.98,\"reason\":\"The affected control is an exposed date input, but in the reviewed seeded state its associated label and accessible name are \\\"Appointment time,\\\" which conflicts with the control's actual purpose as a date field. The paired clean-state evidence for the same state shows the same input correctly labeled \\\"Appointment date,\\\" reinforcing that the seeded label/name is mismatched to the field purpose.\",\"supporting_evidence\":[\"Primary evidence shows input#booking-date with type=\\\"date\\\".\",\"Primary seeded-state label associated via for=\\\"booking-date\\\" has text \\\"Appointment time\\\".\",\"Seeded target accessibility context gives the input accessible_name \\\"Appointment time\\\".\",\"Paired clean-state evidence for the same input shows label text and accessible_name \\\"Appointment date\\\".\",\"Page/context text says users should choose a fixture date and an available appointment time, indicating date and time are distinct purposes.\"]}",
+  "execution_status": "parsed",
+  "finished_at_utc": "2026-12-07T10:33:00.342Z",
+  "runtime_ms": 5763
+}

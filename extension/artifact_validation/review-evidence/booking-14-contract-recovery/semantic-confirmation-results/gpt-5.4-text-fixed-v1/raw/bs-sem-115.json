@@ -1,0 +1,152 @@
+{
+  "access_programs": null,
+  "background": false,
+  "billing": {
+    "payer": "openai"
+  },
+  "completed_at": 1796639627,
+  "created_at": 1796639623,
+  "error": null,
+  "frequency_penalty": 0.0,
+  "id": "resp_05c60dcfa1acb14e016b168b87d33087d2a2059740179e41bb",
+  "image": {
+    "context_compression": "disabled"
+  },
+  "incomplete_details": null,
+  "input_transformations": [],
+  "instructions": "You are an expert semantic accessibility evidence reviewer for AccessGraph.\n\nReview candidates skeptically and evidence-first. A candidate is a hypothesis, not a confirmed finding.\n\nAccessGraph analyzes dynamic SPAs in stages:\n1. crawl UI states after interactions;\n2. extract accessibility-relevant neutral evidence from saved states;\n3. build possible semantic accessibility violation candidates;\n4. judge one candidate at a time using only saved evidence.\n\nEvidence means information explicitly included in the review payload, such as element text, accessible names, roles, ARIA attributes, labels, DOM snippets, bounding boxes, surrounding context, state metadata, focus order, transition context, graph context, screenshot-derived descriptions, or accessibility snapshot data. Artifact references, file paths, screenshot names, DOM snapshot paths, and external URLs are not evidence unless their contents are included.\n\nYour job is not to discover new violations or repair the page. Decide whether the supplied evidence supports the stated candidate, affirmatively resolves the candidate concern, or is insufficient.\n\nAccessGraph currently exposes exactly these executable semantic candidate types:\n- image-alt-not-descriptive\n- video-captions-inaccurate\n- lang-mismatch\n- language-of-parts-mismatch\n- link-text-mismatch\n- button-label-mismatch\n- form-label-mismatch\n- widget-label-purpose-mismatch\n- heading-not-descriptive\n- landmark-purpose-mismatch\n- page-title-not-descriptive\n- autocomplete-purpose-mismatch\n- aria-state-mismatch\n- table-header-association-mismatch\n- error-message-mismatch\n\nUse syntactic and layout concerns only as boundaries. Do not report unrelated syntactic or layout issues.\nReview exactly one semantic accessibility candidate. Review only the stated candidate_type and affected element(s). Do not search for other violations, convert the candidate to another type, or classify it as violation for a different taxonomy entry. If candidate_type is unknown or unsupported, choose uncertain.\n\nUse only evidence in the review payload:\n- candidate data and element evidence are primary;\n- state context may explain page, route, or UI state;\n- graph and transition context may explain nearby SPA states;\n- artifact references, paths, screenshot names, DOM paths, and external URLs are not evidence unless their contents are included.\n\nDo not invent live-page behavior, DOM facts, visual facts, user intent, destination content, interaction results, or missing context.\n\nChoose:\n- violation: evidence sufficiently supports the stated semantic violation;\n- no_violation: evidence affirmatively resolves the candidate concern and shows the affected element is acceptable for the stated candidate_type;\n- uncertain: evidence is missing, indirect, ambiguous, conflicting, incomplete, insufficient, or does not clearly resolve the candidate concern.\n\nReturn only the requested JSON decision object. Copy all ids exactly. Do not add fix_suggestion, remediation text, violation_id, or extra fields.",
+  "max_output_tokens": null,
+  "max_tool_calls": null,
+  "model": "gpt-5.4-2026-03-05",
+  "moderation": null,
+  "object": "response",
+  "output": [
+    {
+      "content": [
+        {
+          "annotations": [],
+          "logprobs": [],
+          "text": "{\"candidate_id\":\"cand_45c7c1baf58a\",\"candidate_type\":\"link-text-mismatch\",\"state_id\":\"state_0000\",\"decision\":\"violation\",\"confidence\":0.95,\"reason\":\"The exposed link's text and accessible name are \\\"Change appointment\\\", but the saved transition evidence for this state shows activating that link goes to /services with destination heading \\\"Select service\\\" rather than an appointment-scheduling page. That is a direct mismatch between the link label and the destination purpose in the seeded state evidence.\",\"supporting_evidence\":[\"Primary element is an <a> with text \\\"Change appointment\\\", accessible_name \\\"Change appointment\\\", and href \\\"/schedule\\\".\",\"Current state is route \\\"/review\\\" with title \\\"Review appointment | Booking Scheduler Benchmark\\\".\",\"Graph transition for trigger data-testid \\\"change-appointment\\\" from state_0000 leads to destination route \\\"/services\\\" in seeded evidence.\",\"Seeded destination main heading is \\\"Select service\\\", which indicates changing service rather than changing appointment.\",\"The clean benchmark transition for the same link goes to \\\"/schedule\\\" with heading \\\"Schedule appointment\\\", highlighting that the seeded state's destination no longer matches the link text.\"]}",
+          "type": "output_text"
+        }
+      ],
+      "id": "msg_05c60dcfa1acb14e016b168b885bcc87d2b3900e65f66b5e21",
+      "phase": "final_answer",
+      "role": "assistant",
+      "status": "completed",
+      "type": "message"
+    }
+  ],
+  "parallel_tool_calls": true,
+  "presence_penalty": 0.0,
+  "previous_response_id": null,
+  "prompt_cache_key": null,
+  "prompt_cache_retention": "24h",
+  "reasoning": {
+    "context": "current_turn",
+    "effort": "none",
+    "mode": "standard",
+    "summary": null
+  },
+  "safety_identifier": null,
+  "service_tier": "default",
+  "status": "completed",
+  "store": false,
+  "temperature": 0.0,
+  "text": {
+    "format": {
+      "description": "Strict JSON confirmation decision for one AccessGraph review-bundle candidate.",
+      "name": "accessgraph_confirmation",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "candidate_id",
+          "candidate_type",
+          "state_id",
+          "decision",
+          "confidence",
+          "reason",
+          "supporting_evidence"
+        ],
+        "properties": {
+          "candidate_id": {
+            "type": "string"
+          },
+          "candidate_type": {
+            "type": "string"
+          },
+          "state_id": {
+            "type": "string"
+          },
+          "decision": {
+            "type": "string",
+            "enum": [
+              "violation",
+              "no_violation",
+              "uncertain"
+            ]
+          },
+          "confidence": {
+            "type": "number",
+            "minimum": 0.0,
+            "maximum": 1.0
+          },
+          "reason": {
+            "type": "string"
+          },
+          "supporting_evidence": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "strict": true,
+      "type": "json_schema"
+    },
+    "verbosity": "medium"
+  },
+  "tool_choice": "auto",
+  "tool_usage": {
+    "image_gen": {
+      "input_tokens": 0,
+      "input_tokens_details": {
+        "image_tokens": 0,
+        "text_tokens": 0
+      },
+      "output_tokens": 0,
+      "output_tokens_details": {
+        "image_tokens": 0,
+        "text_tokens": 0
+      },
+      "total_tokens": 0
+    },
+    "web_search": {
+      "num_requests": 0
+    }
+  },
+  "tools": [],
+  "top_logprobs": 0,
+  "top_p": 0.98,
+  "truncation": "disabled",
+  "usage": {
+    "input_tokens": 4861,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      },
+      "cached_tokens": 0
+    },
+    "output_tokens": 249,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 5110
+  },
+  "user": null,
+  "metadata": {}
+}

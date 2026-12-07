@@ -1,0 +1,171 @@
+{
+  "schema_version": "booking-frozen-confirmation-summary-v1",
+  "run_id": "booking-14-semantic-confirmation-gpt-5.4-text-fixed-v1",
+  "started_at_utc": "2026-12-07T10:32:54.574Z",
+  "completed_at_utc": "2026-12-07T10:33:51.834Z",
+  "verdict": "PASS",
+  "api_attempt_count": 14,
+  "parsed_response_count": 14,
+  "actual_models": {
+    "gpt-5.4-2026-03-05": 14
+  },
+  "semantic_verdict_counts": {
+    "violation": 14,
+    "no_violation": 0,
+    "uncertain": 0
+  },
+  "operational_failure_counts": {},
+  "unattempted_cases": [],
+  "active_policy_preserved": {
+    "cases": 286,
+    "manifests": 174,
+    "references": 54,
+    "graph_requirements": 35,
+    "PASS": 284,
+    "FAIL": 0,
+    "INSUFFICIENT_EVIDENCE": 2,
+    "batch_c_inactive": true
+  },
+  "cases": [
+    {
+      "case_id": "bs-sem-128",
+      "taxonomy": "form-label-mismatch",
+      "candidate_id": "cand_e71cc6bbd05c",
+      "parse_status": "parsed",
+      "verdict": "violation",
+      "confidence": 0.98,
+      "execution_status": "parsed",
+      "result_path": "results/bs-sem-128.json"
+    },
+    {
+      "case_id": "bs-sem-129",
+      "taxonomy": "form-label-mismatch",
+      "candidate_id": "cand_5eb499566e81",
+      "parse_status": "parsed",
+      "verdict": "violation",
+      "confidence": 0.98,
+      "execution_status": "parsed",
+      "result_path": "results/bs-sem-129.json"
+    },
+    {
+      "case_id": "bs-sem-130",
+      "taxonomy": "form-label-mismatch",
+      "candidate_id": "cand_ce0dbcb1b3a9",
+      "parse_status": "parsed",
+      "verdict": "violation",
+      "confidence": 0.98,
+      "execution_status": "parsed",
+      "result_path": "results/bs-sem-130.json"
+    },
+    {
+      "case_id": "bs-sem-119",
+      "taxonomy": "error-message-mismatch",
+      "candidate_id": "cand_80db6e7a38f3",
+      "parse_status": "parsed",
+      "verdict": "violation",
+      "confidence": 0.98,
+      "execution_status": "parsed",
+      "result_path": "results/bs-sem-119.json"
+    },
+    {
+      "case_id": "bs-sem-138",
+      "taxonomy": "error-message-mismatch",
+      "candidate_id": "cand_376f42e763dc",
+      "parse_status": "parsed",
+      "verdict": "violation",
+      "confidence": 0.99,
+      "execution_status": "parsed",
+      "result_path": "results/bs-sem-138.json"
+    },
+    {
+      "case_id": "bs-sem-140",
+      "taxonomy": "error-message-mismatch",
+      "candidate_id": "cand_ce13eee88b95",
+      "parse_status": "parsed",
+      "verdict": "violation",
+      "confidence": 0.98,
+      "execution_status": "parsed",
+      "result_path": "results/bs-sem-140.json"
+    },
+    {
+      "case_id": "bs-sem-118",
+      "taxonomy": "heading-not-descriptive",
+      "candidate_id": "cand_206937b28eb9",
+      "parse_status": "parsed",
+      "verdict": "violation",
+      "confidence": 0.97,
+      "execution_status": "parsed",
+      "result_path": "results/bs-sem-118.json"
+    },
+    {
+      "case_id": "bs-sem-133",
+      "taxonomy": "heading-not-descriptive",
+      "candidate_id": "cand_60e2eea4cb41",
+      "parse_status": "parsed",
+      "verdict": "violation",
+      "confidence": 0.97,
+      "execution_status": "parsed",
+      "result_path": "results/bs-sem-133.json"
+    },
+    {
+      "case_id": "bs-sem-134",
+      "taxonomy": "heading-not-descriptive",
+      "candidate_id": "cand_74fd3d3ad87c",
+      "parse_status": "parsed",
+      "verdict": "violation",
+      "confidence": 0.96,
+      "execution_status": "parsed",
+      "result_path": "results/bs-sem-134.json"
+    },
+    {
+      "case_id": "bs-sem-159",
+      "taxonomy": "lang-mismatch",
+      "candidate_id": "cand_b8c79c76f420",
+      "parse_status": "parsed",
+      "verdict": "violation",
+      "confidence": 0.98,
+      "execution_status": "parsed",
+      "result_path": "results/bs-sem-159.json"
+    },
+    {
+      "case_id": "bs-sem-161",
+      "taxonomy": "lang-mismatch",
+      "candidate_id": "cand_b8c79c76f420",
+      "parse_status": "parsed",
+      "verdict": "violation",
+      "confidence": 0.98,
+      "execution_status": "parsed",
+      "result_path": "results/bs-sem-161.json"
+    },
+    {
+      "case_id": "bs-sem-162",
+      "taxonomy": "lang-mismatch",
+      "candidate_id": "cand_b8c79c76f420",
+      "parse_status": "parsed",
+      "verdict": "violation",
+      "confidence": 0.98,
+      "execution_status": "parsed",
+      "result_path": "results/bs-sem-162.json"
+    },
+    {
+      "case_id": "bs-sem-115",
+      "taxonomy": "link-text-mismatch",
+      "candidate_id": "cand_45c7c1baf58a",
+      "parse_status": "parsed",
+      "verdict": "violation",
+      "confidence": 0.95,
+      "execution_status": "parsed",
+      "result_path": "results/bs-sem-115.json"
+    },
+    {
+      "case_id": "bs-sem-124",
+      "taxonomy": "button-label-mismatch",
+      "candidate_id": "cand_d09e1c6c32d1",
+      "parse_status": "parsed",
+      "verdict": "violation",
+      "confidence": 0.95,
+      "execution_status": "parsed",
+      "result_path": "results/bs-sem-124.json"
+    }
+  ]
+}

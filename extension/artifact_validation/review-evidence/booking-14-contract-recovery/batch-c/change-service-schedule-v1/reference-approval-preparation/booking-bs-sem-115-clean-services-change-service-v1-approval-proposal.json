@@ -1,0 +1,171 @@
+{
+  "schema_version": "booking-clean-graph-reference-approval-proposal-v1",
+  "proposal_id": "booking-bs-sem-115-clean-services-change-service-v1-approval-proposal-v1",
+  "reference_id": "booking-bs-sem-115-clean-services-change-service-v1",
+  "case_id": "bs-sem-115",
+  "application": "booking-scheduler",
+  "profile": "booking-clean",
+  "contract_invariant": "clean",
+  "status": {
+    "evidence_acquisition": "ACQUIRED",
+    "technical_validation": "TECHNICALLY_CHECKED",
+    "independent_review": "PASS",
+    "approval_recommendation": "READY_FOR_APPROVAL",
+    "authoritative_decision": "PENDING_EXPLICIT_MAINTAINER_DECISION",
+    "active_configuration": "UNCONFIGURED"
+  },
+  "contract_binding": {
+    "status": "PENDING_REVISED_CONTRACT",
+    "prospective_side": "clean"
+  },
+  "source_revision": {
+    "capture_repository_commit": "3192922043e5359d533d8119ae7bbd0ac9393cf0",
+    "capture_repository_tree": "0fc842b754af38a56412858a64a8f1708264bb53",
+    "capture_application_subtree": "d32dc6ecf3465abee7353c8834b556033d0d71df",
+    "capture_application_canonical_content_sha256": "580659b6508a476fbf71d15cbefd53f0b3488cae0aeaf04006a83d9efd2068f3",
+    "capture_source_classification": "exact-working-source-bound-to-stage-a",
+    "stage_a_manifest_sha256": "d5ed2b6bbc46f21629f48bab014ed0918dab02791b094e6c658eccffa7aeac68",
+    "stage_a_source_identity_sha256": "e8c41c827cfc36d508c9a7b2b6e68a7da9376298269543c79b6d1772afeb9d9e",
+    "app_working_files_sha256": {
+      "benchmarks/local-spas/booking-scheduler/README.md": "9f54356f415253c29f649508818c86f3aff40da0842f9f3a537020bc741ad250",
+      "benchmarks/local-spas/booking-scheduler/index.html": "92941192f99672faca1883c6db0d74643c506f7e30e8bba2272ad7bc5cb30198",
+      "benchmarks/local-spas/booking-scheduler/package-lock.json": "8f06a3c291293d2162fa6a1b0a2c7474110958fb507bc0868ad9743b43333f06",
+      "benchmarks/local-spas/booking-scheduler/package.json": "539067377a6a77018ae64a5562bf3301c46596a761af6df278e5127cf205782f",
+      "benchmarks/local-spas/booking-scheduler/src/App.jsx": "19bf288a7b7977fa3a890d5a692af995ad08b94ee95e48d3936e6f58ee0bda54",
+      "benchmarks/local-spas/booking-scheduler/src/benchmark/effects.js": "e0e333bb9f958f7cd68343ee56eb309ed1b0c3cb93b92e35c55f822537cd6bc1",
+      "benchmarks/local-spas/booking-scheduler/src/benchmark/profiles.js": "e70976b5e9479873ad54a0d13263bd37dc7d11222cffcc4edee3ee13dfe6d3b8",
+      "benchmarks/local-spas/booking-scheduler/src/benchmark/seeds.js": "410ebd0779d38a4b0cb6f71b388216ef302ebc6038ec4fe5263e934e23929cd9",
+      "benchmarks/local-spas/booking-scheduler/src/benchmark/subjects.js": "9731192749a472022d076ab2abca24aa2d3213ca7268cfb13054a1a9c725e1d1",
+      "benchmarks/local-spas/booking-scheduler/src/components/AppHeader.jsx": "350c7b8c3651403ca33da37c09c595286d02f0190a29a5ea42f8370de0410804",
+      "benchmarks/local-spas/booking-scheduler/src/components/BookingSummary.jsx": "5974f2929b0d180dd5a55c62a2c2afbedc207e4d4a86ae4d6f9ff83c0c93d20a",
+      "benchmarks/local-spas/booking-scheduler/src/components/ConfirmationPage.jsx": "d52d3b1023ff35c9ee24c0188bb387040609d11b7e8e3da944eaeb6e0d2fb575",
+      "benchmarks/local-spas/booking-scheduler/src/components/DetailsPage.jsx": "1dc117c145e46ab2721fd886d244bf0ffa7f86ae51bae890fea5090e1d9a9685",
+      "benchmarks/local-spas/booking-scheduler/src/components/HelpPage.jsx": "b3d3a455a5dfc764aaf7186d1e09add18d6451efb6be2931b3dc0109a0e2be0f",
+      "benchmarks/local-spas/booking-scheduler/src/components/ProviderDetails.jsx": "2a9fd325aaeb348b6ee1e00fe1745ec5633272bcd844e622d3ac64b3ac06ed38",
+      "benchmarks/local-spas/booking-scheduler/src/components/ReviewPage.jsx": "a4b06db3b149564af56c5a3153e162a394b1e2218894e7cf1fe6fc28755a6374",
+      "benchmarks/local-spas/booking-scheduler/src/components/SchedulePage.jsx": "aa36e2a5ade9941e7d1ecf90b05309277e5f097e53854abb9c12201d42844816",
+      "benchmarks/local-spas/booking-scheduler/src/components/ServiceSelectionPage.jsx": "54cc7c0a124416b5d207f8863cfa99a334287f277520d059d1d6e753b48f2828",
+      "benchmarks/local-spas/booking-scheduler/src/components/SlotList.jsx": "b9e7846d56cd038f265432ecf3c49952d6af629e86083a2defceabf85f9affba",
+      "benchmarks/local-spas/booking-scheduler/src/components/StatusRegion.jsx": "ac2623cc801e60a5cdcacf164feb29552a3da84cd87115db0f6531de29e8daa9",
+      "benchmarks/local-spas/booking-scheduler/src/components/StepProgress.jsx": "6f9960a4159ce809008d9c774e0df0f32435d11acc30b62018f24980977dfc5d",
+      "benchmarks/local-spas/booking-scheduler/src/components/WorkflowLink.jsx": "7f70b96807caf4a152c07e3e6e81db91d5f0e435712fb2022516f2325c039b26",
+      "benchmarks/local-spas/booking-scheduler/src/data/fixtures.js": "de00655bb3f511f44dbf236c2780fb7f55da121bb82f38dd8ed53d86b1bf650e",
+      "benchmarks/local-spas/booking-scheduler/src/main.jsx": "fac51ea42e088767913037042ddb12cd46ed11023567462235c812ebee505640",
+      "benchmarks/local-spas/booking-scheduler/src/state/bookingStore.js": "da6b2339758d1a400e0d67c55f1b5188e5b97931b160b5bed841c55ee4cc81e4",
+      "benchmarks/local-spas/booking-scheduler/src/state/customerDetails.js": "14a3155061ccafa6a3e0de344ceb01d02d4d08a484d786cbc707355290c11b2c",
+      "benchmarks/local-spas/booking-scheduler/src/styles.css": "4f47e7cbcfc198a7c3ba76b874ca7f7e4ea894126477d8abea5bd23032f1a6d7",
+      "benchmarks/local-spas/booking-scheduler/src/utils/routes.js": "090aabe5406de733d9095b9bd582c8cf62fec5bc56d75e1628dd06e76b62d111",
+      "benchmarks/local-spas/booking-scheduler/vite.config.js": "eaf87f9cbdfd36291183c51bc1861395cd5fa03971c4347ed813475a36795159"
+    },
+    "effects_sha256": "e0e333bb9f958f7cd68343ee56eb309ed1b0c3cb93b92e35c55f822537cd6bc1",
+    "build_output_sha256": {
+      "index.html": "a6bff491a6fa53f5f97d5b14dbc4b1f1cc0e4f8dbf86ec883365bc0925b60e7b",
+      "assets/index-CIh5XBnm.js": "98176394c52dac391c1c59baeb9692800f2b13876dfd68c6f4a69539711ff987",
+      "assets/index-DU7cZd5k.css": "5c9059d4656dd72a796b24bd9364d5c6eb7dac12c32d0bb0229b3783329cff54"
+    },
+    "historical_case_evidence_reused": false
+  },
+  "acquisition_tooling": {
+    "driver_sha256": "faa8ff0eb61bd15ac9b646d4dab2f6083f100294dddd246ba87d81383b673ba1",
+    "source_provenance_sha256": "f9685744d01ea36041989c71e3b8e33898744a4c3563e4951431146680eeb988"
+  },
+  "external_package": {
+    "package_id": "booking-bs-sem-115-change-service-matching-context-v1",
+    "path": "D:/Thesis/checkpoint-reviews/booking-bs-sem-115-change-service-matching-context-v1",
+    "package_manifest_sha256": "9b5d49a1735301d6b80475608a752fab49e3d588dc9a08315120e89d1ec6efe3",
+    "package_tree_sha256": "7fe29d0d94890bb0eb39d1f5e56dc2ffa5f32e17cb4d3afd3f2902d8bc44aa0a",
+    "acquisition_recipes_sha256": "5e9724a470de8eefc1933af079e463560b6f9a6f7924742b9faaeb1a6c4f6bd6",
+    "source_provenance_sha256": "f9685744d01ea36041989c71e3b8e33898744a4c3563e4951431146680eeb988"
+  },
+  "acquisition": {
+    "run_id": "booking-bs-sem-115-clean-services-change-service-v1",
+    "package_relative_run": "runs/booking-bs-sem-115-clean-services-change-service-v1",
+    "separate_browser_context": true,
+    "actual_user_interaction": true,
+    "seeded_mutations_activated": false,
+    "case_artifacts_copied": false,
+    "future_contract_side": "clean"
+  },
+  "transition": {
+    "source_state": "state_0000",
+    "destination_state": "state_0001",
+    "source": {
+      "route": "/review",
+      "canonical_state": "BS-S004"
+    },
+    "trigger": {
+      "data_testid": "change-service",
+      "accessible_name": "Change service"
+    },
+    "destination": {
+      "route": "/services",
+      "canonical_state": "BS-S001"
+    }
+  },
+  "evidence": {
+    "reference_capture_sha256": "fe7d888454d94b4594bfa19017b66a0df1ca2e6698e6368b0553855c745799f7",
+    "run_metadata_sha256": "b2c0a8aef8b33d3608c99722c9b82ff921f28509bf351f1271cde36ff9795fcf",
+    "graph_sha256": "4ecb57a0101a0de8303d1fda0148156fb715ba85d17da90334f312a9165366be",
+    "transitions_sha256": "a3bcf908bd696f7b5877f27cefe0bfaaaf151e04875c813991fbf4c62d2b1c89",
+    "source": {
+      "dom_sha256": "239a4a8cf50ca4583660f9a23486fc1126a6d22e71a63e00ffc736e42defa8ce",
+      "ax_sha256": "75eea69fa1f5b97f9d97d8021bf2c9e192a02bed380cd5cfc5138a2fcce8359e",
+      "screenshot_sha256": "22eba5f871b35b9a95f7969fed010157976cf1770ad753c4d3f6847a4ec0ec55",
+      "metadata_sha256": "e2b9c578ba66642d162a647b4a68fa74bea0b73643ee844e17c4945dc5803411",
+      "accessibility_context_sha256": "0a85666a06e5d8e37206e95c245a35aaa050b432da4c01610d1aba19c25b3b31"
+    },
+    "destination": {
+      "dom_sha256": "7b8a61fdb198edbe0bdb715473b92c8d9129d6578e61fa7201ae568b358f885f",
+      "ax_sha256": "1308202528d74389ac3159cc92933f3f44b6f6292bff24d49d8159eb5eefe4f8",
+      "screenshot_sha256": "baad371c237c1e97502182a302913ea895482368811944e9db2740ac49833e7e",
+      "metadata_sha256": "7590d81623203799ae2ef3422756932c2e59a581d6a3e332429fa0b3357314f2",
+      "accessibility_context_sha256": "f2efc1797495bb60b29e99b5f183b7af1cd0f9f495559f0c71d472afaa86e916"
+    }
+  },
+  "technical_validation": {
+    "production_loader_validation": "PASS",
+    "provenance": "PASS",
+    "source_identity": "PASS",
+    "transition": "PASS",
+    "destination_invariant": "PASS",
+    "validation_summary": {
+      "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-c/change-service-schedule-v1/reference-approval-preparation/verified-byte-reference-validation.json",
+      "sha256": "fe44afe32997d1f11620f5291a30d8d05b1f0b6953a6d42e4de848bccbde05e7",
+      "result_pointer": "/results/booking-bs-sem-115-clean-services-change-service-v1"
+    },
+    "implementation_sha256": {
+      "extension/tools/graph_references.py": "a4ff0ffcf64c58e1477933d6bec8f2f8c45354fa6cd4804ddf580f111ecc8767",
+      "extension/tools/artifact_isolation.py": "14aa433cd9f1a5abbec03d51f31ab9f55a502010d081d5471e569eaf612b371d",
+      "extension/tools/validate_artifact_contracts.py": "236c2eadf5d374149d366d769d80b8770758ae157ddaf910a8ecc3ad7cdc4fd8",
+      "extension/tests/test_booking_bs_sem_115_current_reference_loader.py": "cb06699da45c0f1caaa8dc6e043d6e5f5eb3521b565cfb31eb028cdc5470a7e2"
+    },
+    "focused_loader_tests_passed": 38
+  },
+  "independent_review": {
+    "outcome": "PASS",
+    "source": "prior-independent-verified-byte-loader-review",
+    "standalone_review_artifact": null
+  },
+  "suitability": "The independent clean capture establishes the matching destination for the clean side of the revised case. The benchmark action is change-service; this reference was acquired via change-service.",
+  "documented_limitations": [
+    "Reference approval is distinct from revised contract validation, semantic acceptance, and activation.",
+    "The sealed reference package and Stage A benchmark package must remain available at their recorded sibling locations.",
+    "Source and build identity are bound to working bytes, not Git HEAD alone.",
+    "Screenshots are integrity-bound, not asserted to be pixel-identical.",
+    "The independent verified-byte review is recorded in project task context, not a standalone signed artifact."
+  ],
+  "decision_readiness": {
+    "route": "MAINTAINER_APPROVAL",
+    "reference_specific_decision_recorded": false,
+    "missing_attestation": "An explicit reference-specific maintainer outcome, decision timestamp, rationale, and accepted limitations."
+  },
+  "approval_boundary": {
+    "recommendation_is_approval": false,
+    "authoritative_approval_created": false,
+    "authoritative_approval_id": null,
+    "v1_approval_reused": false,
+    "active_reference_registry_modified": false,
+    "graph_requirement_activated": false,
+    "case_activated": false
+  }
+}

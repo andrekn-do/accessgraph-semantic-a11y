@@ -1,0 +1,130 @@
+{
+  "schema_version": "artifact-isolation-batch-results-v1",
+  "review_status": "review-pending",
+  "revision": "bs-sem-115-change-service-schedule-v1",
+  "case_count": 1,
+  "status_counts": {
+    "PASS": 1,
+    "FAIL": 0,
+    "INSUFFICIENT_EVIDENCE": 0,
+    "NOT_APPLICABLE": 0
+  },
+  "cases": {
+    "bs-sem-115": "PASS"
+  },
+  "execution": {
+    "executed_command": [
+      "python",
+      "-B",
+      "-m",
+      "extension.tools.validate_artifact_contracts",
+      "--manifest",
+      "C:/Users/ADMIN/AppData/Local/Temp/accessgraph-bs-sem-115-contract-h4vtpzji/bs-sem-115-manifest.json",
+      "--expected-cohort",
+      "C:/Users/ADMIN/AppData/Local/Temp/accessgraph-bs-sem-115-contract-h4vtpzji/bs-sem-115-cohort.json",
+      "--artifact-root",
+      "D:/Thesis/checkpoint-reviews/accessgraph-booking-bs-sem-115-change-service-schedule-v1",
+      "--graph-reference-root",
+      "D:/Thesis/checkpoint-reviews/booking-bs-sem-115-change-service-matching-context-v1",
+      "--graph-recipes",
+      "D:/Thesis/checkpoint-reviews/booking-bs-sem-115-change-service-matching-context-v1/acquisition-recipes.json",
+      "--graph-recipe-root",
+      ".",
+      "--graph-requirements",
+      "C:/Users/ADMIN/AppData/Local/Temp/accessgraph-bs-sem-115-contract-h4vtpzji/prospective-graph-requirements.json",
+      "--tracker",
+      "C:/Users/ADMIN/AppData/Local/Temp/accessgraph-bs-sem-115-contract-h4vtpzji/prospective-tracker.csv",
+      "--checkout-tracker",
+      "benchmarks/case-tracker.csv",
+      "--graph-inventory",
+      "extension/artifact_validation/remaining-case-inventory.json",
+      "--output-dir",
+      "C:/Users/ADMIN/AppData/Local/Temp/accessgraph-bs-sem-115-contract-h4vtpzji/reports"
+    ],
+    "reproduction_command": [
+      "python",
+      "-B",
+      "-m",
+      "extension.tools.validate_artifact_contracts",
+      "--manifest",
+      "extension/artifact_validation/contracts/booking-batch-c-change-service-schedule-v1-review-pending/bs-sem-115-manifest.json",
+      "--expected-cohort",
+      "extension/artifact_validation/contracts/booking-batch-c-change-service-schedule-v1-review-pending/bs-sem-115-cohort.json",
+      "--artifact-root",
+      "D:/Thesis/checkpoint-reviews/accessgraph-booking-bs-sem-115-change-service-schedule-v1",
+      "--graph-reference-root",
+      "D:/Thesis/checkpoint-reviews/booking-bs-sem-115-change-service-matching-context-v1",
+      "--graph-recipes",
+      "D:/Thesis/checkpoint-reviews/booking-bs-sem-115-change-service-matching-context-v1/acquisition-recipes.json",
+      "--graph-recipe-root",
+      ".",
+      "--graph-requirements",
+      "extension/artifact_validation/contracts/booking-batch-c-change-service-schedule-v1-review-pending/prospective-graph-requirements.json",
+      "--tracker",
+      "extension/artifact_validation/contracts/booking-batch-c-change-service-schedule-v1-review-pending/prospective-tracker.csv",
+      "--checkout-tracker",
+      "benchmarks/case-tracker.csv",
+      "--graph-inventory",
+      "extension/artifact_validation/remaining-case-inventory.json",
+      "--output-dir",
+      "extension/artifact_validation/contracts/booking-batch-c-change-service-schedule-v1-review-pending/reports"
+    ],
+    "working_directory": "D:/Thesis/accessgraph-semantic-a11y",
+    "exit_code": 0,
+    "report": {
+      "path": "extension/artifact_validation/contracts/booking-batch-c-change-service-schedule-v1-review-pending/reports/bs-sem-115.json",
+      "sha256": "9af4295189b19c645fa26f7d63fdb1889b8982e3788864a1eeb902783ec12a7c",
+      "bytes": 22463
+    },
+    "temporary_overlay": true,
+    "production_tools": {
+      "extension/tools/validate_artifact_contracts.py": "236c2eadf5d374149d366d769d80b8770758ae157ddaf910a8ecc3ad7cdc4fd8",
+      "extension/tools/artifact_isolation.py": "14aa433cd9f1a5abbec03d51f31ab9f55a502010d081d5471e569eaf612b371d",
+      "extension/tools/graph_references.py": "a4ff0ffcf64c58e1477933d6bec8f2f8c45354fa6cd4804ddf580f111ecc8767",
+      "extension/tools/graph_reference_approvals.py": "725b1158834780de4b336ff51e8e7e43ebac48429d6fe89647f5c293c68945d6"
+    }
+  },
+  "checks": {
+    "production_contract_parser": "PASS",
+    "authoritative_effect_and_registry": "PASS",
+    "benchmark_capture_identity": "PASS",
+    "independent_reference_approval_validation": [
+      {
+        "status": "VALID_AUTHORITATIVE_REFERENCE_APPROVAL",
+        "approval_id": "booking-bs-sem-115-clean-services-change-service-v1-maintainer-approval-v1",
+        "reference_id": "booking-bs-sem-115-clean-services-change-service-v1",
+        "case_id": "bs-sem-115",
+        "decision": "APPROVED"
+      },
+      {
+        "status": "VALID_AUTHORITATIVE_REFERENCE_APPROVAL",
+        "approval_id": "booking-bs-sem-115-clean-schedule-change-service-v1-maintainer-approval-v1",
+        "reference_id": "booking-bs-sem-115-clean-schedule-change-service-v1",
+        "case_id": "bs-sem-115",
+        "decision": "APPROVED"
+      }
+    ],
+    "side_swap_rejected": true,
+    "provenance": "PASS",
+    "trigger_transition": "PASS",
+    "dom_isolation": "PASS",
+    "ax_isolation": "PASS",
+    "destination_isolation": "PASS",
+    "destination_reference_comparison": "PASS",
+    "unexpected_difference_count": 0,
+    "missing_evidence_count": 0
+  },
+  "policy_unchanged": {
+    "cases": 286,
+    "manifests": 174,
+    "references": 54,
+    "graph_requirements": 35,
+    "PASS": 284,
+    "FAIL": 0,
+    "INSUFFICIENT_EVIDENCE": 2,
+    "batch_c_inactive": true
+  },
+  "semantic_assessment": "PENDING",
+  "contract_approved": false,
+  "active": false
+}

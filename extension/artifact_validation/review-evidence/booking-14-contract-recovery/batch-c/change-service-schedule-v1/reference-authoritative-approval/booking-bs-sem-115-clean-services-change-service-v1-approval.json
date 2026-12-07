@@ -1,0 +1,242 @@
+{
+  "schema_version": "graph-reference-approval-v1",
+  "approval_id": "booking-bs-sem-115-clean-services-change-service-v1-maintainer-approval-v1",
+  "reference": {
+    "reference_id": "booking-bs-sem-115-clean-services-change-service-v1",
+    "case_id": "bs-sem-115",
+    "application": "booking-scheduler",
+    "profile": "booking-clean"
+  },
+  "proposal": {
+    "proposal_id": "booking-bs-sem-115-clean-services-change-service-v1-approval-proposal-v1",
+    "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-c/change-service-schedule-v1/reference-approval-preparation/booking-bs-sem-115-clean-services-change-service-v1-approval-proposal.json",
+    "sha256": "9d80bb189e91da5a46a61d7d0234caab4e24da8aeb3fee5ce3ada0887c5dc7d2"
+  },
+  "transition": {
+    "source_state": "state_0000",
+    "destination_state": "state_0001",
+    "source": {
+      "route": "/review",
+      "canonical_state": "BS-S004"
+    },
+    "action": "change-service",
+    "destination": {
+      "route": "/services",
+      "canonical_state": "BS-S001"
+    }
+  },
+  "source_revision": {
+    "name": "verified-stage-a-working-source",
+    "value": "e8c41c827cfc36d508c9a7b2b6e68a7da9376298269543c79b6d1772afeb9d9e",
+    "proposal_pointer": "/source_revision/stage_a_source_identity_sha256"
+  },
+  "technical_validation": {
+    "outcome": "PASS",
+    "proposal_pointer": "/technical_validation/production_loader_validation",
+    "result": {
+      "name": "verified-byte-production-validation",
+      "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-c/change-service-schedule-v1/reference-approval-preparation/verified-byte-reference-validation.json",
+      "sha256": "fe44afe32997d1f11620f5291a30d8d05b1f0b6953a6d42e4de848bccbde05e7",
+      "proposal_pointer": "/technical_validation/validation_summary/sha256"
+    }
+  },
+  "evidence": {
+    "bindings": [
+      {
+        "name": "reference-capture",
+        "path": "D:/Thesis/checkpoint-reviews/booking-bs-sem-115-change-service-matching-context-v1/runs/booking-bs-sem-115-clean-services-change-service-v1/reference_capture.json",
+        "sha256": "fe7d888454d94b4594bfa19017b66a0df1ca2e6698e6368b0553855c745799f7",
+        "proposal_pointer": "/evidence/reference_capture_sha256"
+      },
+      {
+        "name": "run-metadata",
+        "path": "D:/Thesis/checkpoint-reviews/booking-bs-sem-115-change-service-matching-context-v1/runs/booking-bs-sem-115-clean-services-change-service-v1/run_metadata.json",
+        "sha256": "b2c0a8aef8b33d3608c99722c9b82ff921f28509bf351f1271cde36ff9795fcf",
+        "proposal_pointer": "/evidence/run_metadata_sha256"
+      },
+      {
+        "name": "graph",
+        "path": "D:/Thesis/checkpoint-reviews/booking-bs-sem-115-change-service-matching-context-v1/runs/booking-bs-sem-115-clean-services-change-service-v1/graph.json",
+        "sha256": "4ecb57a0101a0de8303d1fda0148156fb715ba85d17da90334f312a9165366be",
+        "proposal_pointer": "/evidence/graph_sha256"
+      },
+      {
+        "name": "transitions",
+        "path": "D:/Thesis/checkpoint-reviews/booking-bs-sem-115-change-service-matching-context-v1/runs/booking-bs-sem-115-clean-services-change-service-v1/transitions.json",
+        "sha256": "a3bcf908bd696f7b5877f27cefe0bfaaaf151e04875c813991fbf4c62d2b1c89",
+        "proposal_pointer": "/evidence/transitions_sha256"
+      },
+      {
+        "name": "source-dom",
+        "path": "D:/Thesis/checkpoint-reviews/booking-bs-sem-115-change-service-matching-context-v1/runs/booking-bs-sem-115-clean-services-change-service-v1/states/state_0000/dom.html",
+        "sha256": "239a4a8cf50ca4583660f9a23486fc1126a6d22e71a63e00ffc736e42defa8ce",
+        "proposal_pointer": "/evidence/source/dom_sha256"
+      },
+      {
+        "name": "source-ax",
+        "path": "D:/Thesis/checkpoint-reviews/booking-bs-sem-115-change-service-matching-context-v1/runs/booking-bs-sem-115-clean-services-change-service-v1/states/state_0000/aria_snapshot.json",
+        "sha256": "75eea69fa1f5b97f9d97d8021bf2c9e192a02bed380cd5cfc5138a2fcce8359e",
+        "proposal_pointer": "/evidence/source/ax_sha256"
+      },
+      {
+        "name": "source-screenshot",
+        "path": "D:/Thesis/checkpoint-reviews/booking-bs-sem-115-change-service-matching-context-v1/runs/booking-bs-sem-115-clean-services-change-service-v1/states/state_0000/screenshot.png",
+        "sha256": "22eba5f871b35b9a95f7969fed010157976cf1770ad753c4d3f6847a4ec0ec55",
+        "proposal_pointer": "/evidence/source/screenshot_sha256"
+      },
+      {
+        "name": "source-metadata",
+        "path": "D:/Thesis/checkpoint-reviews/booking-bs-sem-115-change-service-matching-context-v1/runs/booking-bs-sem-115-clean-services-change-service-v1/states/state_0000/metadata.json",
+        "sha256": "e2b9c578ba66642d162a647b4a68fa74bea0b73643ee844e17c4945dc5803411",
+        "proposal_pointer": "/evidence/source/metadata_sha256"
+      },
+      {
+        "name": "source-accessibility-context",
+        "path": "D:/Thesis/checkpoint-reviews/booking-bs-sem-115-change-service-matching-context-v1/runs/booking-bs-sem-115-clean-services-change-service-v1/states/state_0000/accessibility_context.json",
+        "sha256": "0a85666a06e5d8e37206e95c245a35aaa050b432da4c01610d1aba19c25b3b31",
+        "proposal_pointer": "/evidence/source/accessibility_context_sha256"
+      },
+      {
+        "name": "destination-dom",
+        "path": "D:/Thesis/checkpoint-reviews/booking-bs-sem-115-change-service-matching-context-v1/runs/booking-bs-sem-115-clean-services-change-service-v1/states/state_0001/dom.html",
+        "sha256": "7b8a61fdb198edbe0bdb715473b92c8d9129d6578e61fa7201ae568b358f885f",
+        "proposal_pointer": "/evidence/destination/dom_sha256"
+      },
+      {
+        "name": "destination-ax",
+        "path": "D:/Thesis/checkpoint-reviews/booking-bs-sem-115-change-service-matching-context-v1/runs/booking-bs-sem-115-clean-services-change-service-v1/states/state_0001/aria_snapshot.json",
+        "sha256": "1308202528d74389ac3159cc92933f3f44b6f6292bff24d49d8159eb5eefe4f8",
+        "proposal_pointer": "/evidence/destination/ax_sha256"
+      },
+      {
+        "name": "destination-screenshot",
+        "path": "D:/Thesis/checkpoint-reviews/booking-bs-sem-115-change-service-matching-context-v1/runs/booking-bs-sem-115-clean-services-change-service-v1/states/state_0001/screenshot.png",
+        "sha256": "baad371c237c1e97502182a302913ea895482368811944e9db2740ac49833e7e",
+        "proposal_pointer": "/evidence/destination/screenshot_sha256"
+      },
+      {
+        "name": "destination-metadata",
+        "path": "D:/Thesis/checkpoint-reviews/booking-bs-sem-115-change-service-matching-context-v1/runs/booking-bs-sem-115-clean-services-change-service-v1/states/state_0001/metadata.json",
+        "sha256": "7590d81623203799ae2ef3422756932c2e59a581d6a3e332429fa0b3357314f2",
+        "proposal_pointer": "/evidence/destination/metadata_sha256"
+      },
+      {
+        "name": "destination-accessibility-context",
+        "path": "D:/Thesis/checkpoint-reviews/booking-bs-sem-115-change-service-matching-context-v1/runs/booking-bs-sem-115-clean-services-change-service-v1/states/state_0001/accessibility_context.json",
+        "sha256": "f2efc1797495bb60b29e99b5f183b7af1cd0f9f495559f0c71d472afaa86e916",
+        "proposal_pointer": "/evidence/destination/accessibility_context_sha256"
+      }
+    ]
+  },
+  "provenance": {
+    "method": "current-source-verified-byte-reference-package",
+    "identities": [
+      {
+        "name": "working-application-content",
+        "value": "580659b6508a476fbf71d15cbefd53f0b3488cae0aeaf04006a83d9efd2068f3",
+        "proposal_pointer": "/source_revision/capture_application_canonical_content_sha256"
+      },
+      {
+        "name": "acquisition-run-id",
+        "value": "booking-bs-sem-115-clean-services-change-service-v1",
+        "proposal_pointer": "/acquisition/run_id"
+      },
+      {
+        "name": "reference-package-id",
+        "value": "booking-bs-sem-115-change-service-matching-context-v1",
+        "proposal_pointer": "/external_package/package_id"
+      },
+      {
+        "name": "future-contract-side",
+        "value": "clean",
+        "proposal_pointer": "/acquisition/future_contract_side"
+      }
+    ],
+    "bindings": [
+      {
+        "name": "reference-package-manifest",
+        "path": "D:/Thesis/checkpoint-reviews/booking-bs-sem-115-change-service-matching-context-v1/package-manifest.json",
+        "sha256": "9b5d49a1735301d6b80475608a752fab49e3d588dc9a08315120e89d1ec6efe3",
+        "proposal_pointer": "/external_package/package_manifest_sha256"
+      },
+      {
+        "name": "reference-package-tree",
+        "path": "D:/Thesis/checkpoint-reviews/booking-bs-sem-115-change-service-matching-context-v1/package-tree.txt",
+        "sha256": "7fe29d0d94890bb0eb39d1f5e56dc2ffa5f32e17cb4d3afd3f2902d8bc44aa0a",
+        "proposal_pointer": "/external_package/package_tree_sha256"
+      },
+      {
+        "name": "reference-acquisition-recipes",
+        "path": "D:/Thesis/checkpoint-reviews/booking-bs-sem-115-change-service-matching-context-v1/acquisition-recipes.json",
+        "sha256": "5e9724a470de8eefc1933af079e463560b6f9a6f7924742b9faaeb1a6c4f6bd6",
+        "proposal_pointer": "/external_package/acquisition_recipes_sha256"
+      },
+      {
+        "name": "reference-source-provenance",
+        "path": "D:/Thesis/checkpoint-reviews/booking-bs-sem-115-change-service-matching-context-v1/provenance/source-and-tooling.json",
+        "sha256": "f9685744d01ea36041989c71e3b8e33898744a4c3563e4951431146680eeb988",
+        "proposal_pointer": "/external_package/source_provenance_sha256"
+      },
+      {
+        "name": "stage-a-manifest",
+        "path": "D:/Thesis/checkpoint-reviews/accessgraph-booking-bs-sem-115-change-service-schedule-v1/acquisition-manifest.json",
+        "sha256": "d5ed2b6bbc46f21629f48bab014ed0918dab02791b094e6c658eccffa7aeac68",
+        "proposal_pointer": "/source_revision/stage_a_manifest_sha256"
+      },
+      {
+        "name": "stage-a-source-identity",
+        "path": "D:/Thesis/checkpoint-reviews/accessgraph-booking-bs-sem-115-change-service-schedule-v1/provenance/source-identity.json",
+        "sha256": "e8c41c827cfc36d508c9a7b2b6e68a7da9376298269543c79b6d1772afeb9d9e",
+        "proposal_pointer": "/source_revision/stage_a_source_identity_sha256"
+      },
+      {
+        "name": "archived-booking-effect",
+        "path": "D:/Thesis/checkpoint-reviews/accessgraph-booking-bs-sem-115-change-service-schedule-v1/provenance/effects.js",
+        "sha256": "e0e333bb9f958f7cd68343ee56eb309ed1b0c3cb93b92e35c55f822537cd6bc1",
+        "proposal_pointer": "/source_revision/effects_sha256"
+      },
+      {
+        "name": "build-index.html",
+        "path": "D:/Thesis/checkpoint-reviews/accessgraph-booking-bs-sem-115-change-service-schedule-v1/build/index.html",
+        "sha256": "a6bff491a6fa53f5f97d5b14dbc4b1f1cc0e4f8dbf86ec883365bc0925b60e7b",
+        "proposal_pointer": "/source_revision/build_output_sha256/index.html"
+      },
+      {
+        "name": "build-assets/index-CIh5XBnm.js",
+        "path": "D:/Thesis/checkpoint-reviews/accessgraph-booking-bs-sem-115-change-service-schedule-v1/build/assets/index-CIh5XBnm.js",
+        "sha256": "98176394c52dac391c1c59baeb9692800f2b13876dfd68c6f4a69539711ff987",
+        "proposal_pointer": "/source_revision/build_output_sha256/assets~1index-CIh5XBnm.js"
+      },
+      {
+        "name": "build-assets/index-DU7cZd5k.css",
+        "path": "D:/Thesis/checkpoint-reviews/accessgraph-booking-bs-sem-115-change-service-schedule-v1/build/assets/index-DU7cZd5k.css",
+        "sha256": "5c9059d4656dd72a796b24bd9364d5c6eb7dac12c32d0bb0229b3783329cff54",
+        "proposal_pointer": "/source_revision/build_output_sha256/assets~1index-DU7cZd5k.css"
+      }
+    ]
+  },
+  "independent_review": {
+    "outcome": "PASS",
+    "proposal_pointer": "/independent_review/outcome",
+    "basis": "Separate read-only verified-byte loader review recorded in the project conversation; both exact references passed and both prior findings were independently resolved."
+  },
+  "decision": {
+    "outcome": "APPROVED",
+    "reviewer": {
+      "identity": "Andre Khoi Nguyen Do",
+      "role": "AccessGraph dataset maintainer",
+      "authority_basis": "The repository-established AccessGraph dataset maintainer explicitly approved both named reference proposals in the current project conversation; attribution is organizational and repository-controlled, not cryptographic or independent human sign-off."
+    },
+    "rationale": "The independently acquired clean Review-to-Services transition uses the real change-service test ID and provides the service-selection context for the clean side. The exact identity, ownership, archived source and build digests, captured action, and destination matched; direct production validation passed. The independent verified-byte loader review closed the prior Major byte-consistency and Minor missing-state-identity findings with no new Critical, Major, or Minor findings. The proposal passed the generic schema-field and evidence-binding checks.",
+    "limitations": [
+      "Maintainer attribution is organizational, not cryptographically authenticated.",
+      "Reference approval is distinct from revised contract validation, semantic acceptance, and activation.",
+      "The sealed reference package and Stage A benchmark package must remain available at their recorded sibling locations.",
+      "Source and build identity are bound to working bytes, not Git HEAD alone.",
+      "Screenshots are integrity-bound, not asserted to be pixel-identical.",
+      "The independent verified-byte review is recorded in project task context, not a standalone signed artifact.",
+      "The historical-v1 suite recorded 23 passes and one inherited hard-coded source-digest failure; it was not rerun in the verified-byte implementation or its independent review."
+    ],
+    "decided_at": "2026-12-07T13:51:09.247Z"
+  }
+}

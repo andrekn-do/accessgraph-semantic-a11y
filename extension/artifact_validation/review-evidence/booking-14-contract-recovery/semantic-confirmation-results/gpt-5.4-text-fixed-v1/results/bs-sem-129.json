@@ -1,0 +1,84 @@
+{
+  "run_id": "booking-14-semantic-confirmation-gpt-5.4-text-fixed-v1",
+  "case_id": "bs-sem-129",
+  "request_attempt": 2,
+  "requested_model": "gpt-5.4",
+  "provider": "openai",
+  "taxonomy": "form-label-mismatch",
+  "candidate_id": "cand_5eb499566e81",
+  "runs": {
+    "clean": {
+      "run_id": "clean",
+      "path": "D:/Thesis/checkpoint-reviews/accessgraph-booking-50-preparation-ce5a0a10-v1/work/test_bs_sem_129_phone_native_l0/clean",
+      "state_id": "state_0000",
+      "route": "/details",
+      "canonical_state": "BS-S003",
+      "score_run_id": "bs-sem-129-clean",
+      "score_summary_sha256": "8f33ce8f3ea1e4b7de98f4060e3ae4eb13452f593aa23bf1703e6e3c7b618bfb"
+    },
+    "seeded": {
+      "run_id": "seeded",
+      "path": "D:/Thesis/checkpoint-reviews/accessgraph-booking-50-preparation-ce5a0a10-v1/work/test_bs_sem_129_phone_native_l0/seeded",
+      "state_id": "state_0000",
+      "route": "/details",
+      "canonical_state": "BS-S003",
+      "score_run_id": "bs-sem-129-seeded",
+      "score_summary_sha256": "34ac34db2763e3abf11b81f835c9de4b7cf7dd47d65141f6e8ccc9a5a7ba9b5a"
+    }
+  },
+  "selected_context": "isolated_state",
+  "request_body_sha256": "616f9aa5a19fbf5101491310157a54e61fa53d473b0b32c220cc2ab1e489b31b",
+  "prompt_sha256": "0bc257c6f9d621ae0fe410f8b5c064034813573f22c298b0910325550a264b76",
+  "attempt_recorded_at_utc": "2026-12-07T10:33:00.344Z",
+  "provider_status": "http_response_received",
+  "parse_status": "parsed",
+  "decision": "violation",
+  "confidence": 0.98,
+  "parsed_result": {
+    "candidate_id": "cand_5eb499566e81",
+    "candidate_type": "form-label-mismatch",
+    "state_id": "state_0000",
+    "decision": "violation",
+    "confidence": 0.98,
+    "reason": "The saved evidence shows a direct mismatch between the field's label/accessibile name and the control's purpose. The affected element is an exposed tel input with name \"phone\" and autocomplete \"tel\", but in the reviewed state its associated label text and accessible name are \"EmailRequired\", which describes email rather than phone.",
+    "supporting_evidence": [
+      "Primary evidence: input#details-phone has type=\"tel\", name=\"phone\", and autocomplete=\"tel\".",
+      "Primary evidence: associated label for=\"details-phone\" has text \"EmailRequired\".",
+      "Seeded target accessibility context: the input's accessible_name is \"EmailRequired\".",
+      "Paired clean state for the same control shows label/accessibile name \"PhoneRequired\", reinforcing that the field purpose is phone while the reviewed state's label is email-related."
+    ],
+    "parse_status": "parsed",
+    "error": null
+  },
+  "actual_model": "gpt-5.4-2026-03-05",
+  "response_id": "resp_0df5fa7a0a3b5b5b016b168b5c62e887d29631944cebebc64b",
+  "raw_response": {
+    "path": "raw/bs-sem-129.json",
+    "sha256": "629424e9d7085664ec8be9a71d0908e785f9c4f5f2cda5b1582ea00437458c6d"
+  },
+  "token_usage": {
+    "prompt_tokens": 3952,
+    "completion_tokens": 210,
+    "total_tokens": 4162,
+    "input_tokens": 3952,
+    "output_tokens": 210,
+    "openai": {
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    }
+  },
+  "provider_response_status": "completed",
+  "model_output_text": "{\"candidate_id\":\"cand_5eb499566e81\",\"candidate_type\":\"form-label-mismatch\",\"state_id\":\"state_0000\",\"decision\":\"violation\",\"confidence\":0.98,\"reason\":\"The saved evidence shows a direct mismatch between the field's label/accessibile name and the control's purpose. The affected element is an exposed tel input with name \\\"phone\\\" and autocomplete \\\"tel\\\", but in the reviewed state its associated label text and accessible name are \\\"EmailRequired\\\", which describes email rather than phone.\",\"supporting_evidence\":[\"Primary evidence: input#details-phone has type=\\\"tel\\\", name=\\\"phone\\\", and autocomplete=\\\"tel\\\".\",\"Primary evidence: associated label for=\\\"details-phone\\\" has text \\\"EmailRequired\\\".\",\"Seeded target accessibility context: the input's accessible_name is \\\"EmailRequired\\\".\",\"Paired clean state for the same control shows label/accessibile name \\\"PhoneRequired\\\", reinforcing that the field purpose is phone while the reviewed state's label is email-related.\"]}",
+  "execution_status": "parsed",
+  "finished_at_utc": "2026-12-07T10:33:04.084Z",
+  "runtime_ms": 3739
+}

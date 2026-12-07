@@ -1,0 +1,364 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "bs-sem-115",
+  "application": "booking-scheduler",
+  "profile": "booking-bs-sem-115",
+  "effects": [
+    {
+      "seed_id": "bs-sem-115",
+      "subject_id": "booking.review.changeService",
+      "property": "activationTargetRoute",
+      "value": "/schedule"
+    }
+  ],
+  "mutation_targets": [
+    "change-service"
+  ],
+  "states": [
+    {
+      "label": "review-change-service",
+      "clean_state": "state_0000",
+      "seeded_state": "state_0000",
+      "expected_route": "/review",
+      "expected_canonical_state": "BS-S004",
+      "dom_differences": [],
+      "ax_replacements": []
+    }
+  ],
+  "transition": {
+    "source_clean_state": "state_0000",
+    "source_seeded_state": "state_0000",
+    "destinations_equivalent": false,
+    "destination_comparison_label": null,
+    "clean": {
+      "destination_state": "state_0001",
+      "expected_route": "/services",
+      "expected_canonical_state": "BS-S001",
+      "trigger": {
+        "type": "click",
+        "selector": "[data-testid=\"change-service\"]",
+        "data_testid": "change-service",
+        "dom_path": "div#root>div>main>div:nth-of-type(2)>section>div:nth-of-type(2)>section:nth-of-type(1)>a",
+        "href": "/services",
+        "text": "Change service",
+        "accessible_name": "Change service",
+        "tag_name": "a"
+      },
+      "expected_url": "/services"
+    },
+    "clean_invariant": {
+      "state": "state_0001",
+      "dom_facts": [
+        {
+          "path": "testid:route-services>div[0]>h1[0]>#text[0]",
+          "field": "text",
+          "value": "Select service"
+        }
+      ],
+      "ax_fragments": [
+        "  - heading \"Select service\" [level=1]"
+      ]
+    },
+    "seeded": {
+      "destination_state": "state_0001",
+      "expected_route": "/schedule",
+      "expected_canonical_state": "BS-S002",
+      "trigger": {
+        "type": "click",
+        "selector": "[data-testid=\"change-service\"]",
+        "data_testid": "change-service",
+        "dom_path": "div#root>div>main>div:nth-of-type(2)>section>div:nth-of-type(2)>section:nth-of-type(1)>a",
+        "href": "/services",
+        "text": "Change service",
+        "accessible_name": "Change service",
+        "tag_name": "a"
+      },
+      "expected_url": "/schedule"
+    },
+    "seeded_invariant": {
+      "state": "state_0001",
+      "dom_facts": [
+        {
+          "path": "testid:route-schedule>div[0]>h1[0]>#text[0]",
+          "field": "text",
+          "value": "Schedule appointment"
+        }
+      ],
+      "ax_fragments": [
+        "  - heading \"Schedule appointment\" [level=1]"
+      ]
+    }
+  },
+  "draft_review": {
+    "status": "review-pending",
+    "revision": "bs-sem-115-change-service-schedule-v1",
+    "taxonomy": "link-text-mismatch",
+    "supersedes_for_prospective_review": {
+      "path": "extension/artifact_validation/contracts/booking-batch-c-v2-review-pending/bs-sem-115.json",
+      "sha256": "bd8ebfc66635cadd7895fbd957ed1707b1dd265666d086f122a72a2a8ab7362e",
+      "bytes": 8427
+    },
+    "technical_evidence": {
+      "benchmark_manifest": {
+        "path": "D:/Thesis/checkpoint-reviews/accessgraph-booking-bs-sem-115-change-service-schedule-v1/acquisition-manifest.json",
+        "sha256": "d5ed2b6bbc46f21629f48bab014ed0918dab02791b094e6c658eccffa7aeac68",
+        "bytes": 23339
+      },
+      "stage_a_source": {
+        "path": "D:/Thesis/checkpoint-reviews/accessgraph-booking-bs-sem-115-change-service-schedule-v1/provenance/source-identity.json",
+        "sha256": "e8c41c827cfc36d508c9a7b2b6e68a7da9376298269543c79b6d1772afeb9d9e",
+        "bytes": 8704
+      },
+      "benchmark_runs": {
+        "clean": {
+          "run_id": "bs-sem-115-change-service-schedule-v1-clean",
+          "path": "D:/Thesis/checkpoint-reviews/accessgraph-booking-bs-sem-115-change-service-schedule-v1/runs/bs-sem-115-change-service-schedule-v1-clean",
+          "profile": "booking-clean",
+          "graph_sha256": "d4fcd238877e114630fceac833b36e25c1492bbdec877dcfc9686a655e39729b",
+          "transitions_sha256": "1380777a320c91e6060cf3efa4e63acc4dd86285a0bdb071cd8a6078019f8774",
+          "source": {
+            "state_id": "state_0000",
+            "route": "/review",
+            "url": "http://127.0.0.1:55276/review",
+            "canonical_state": "BS-S004",
+            "recorder_benchmark_state_id": "BS-S004",
+            "screenshot_dimensions": [
+              1280,
+              1275
+            ],
+            "accessibility_context_truncated": false,
+            "artifacts": {
+              "accessibility_context.json": {
+                "path": "runs/bs-sem-115-change-service-schedule-v1-clean/states/state_0000/accessibility_context.json",
+                "sha256": "a0d72dd19ed073543cbea3961946b5f68dd029366adc2232386b495a645b00bc",
+                "bytes": 188191
+              },
+              "aria_snapshot.json": {
+                "path": "runs/bs-sem-115-change-service-schedule-v1-clean/states/state_0000/aria_snapshot.json",
+                "sha256": "75eea69fa1f5b97f9d97d8021bf2c9e192a02bed380cd5cfc5138a2fcce8359e",
+                "bytes": 2702
+              },
+              "dom.html": {
+                "path": "runs/bs-sem-115-change-service-schedule-v1-clean/states/state_0000/dom.html",
+                "sha256": "239a4a8cf50ca4583660f9a23486fc1126a6d22e71a63e00ffc736e42defa8ce",
+                "bytes": 5606
+              },
+              "metadata.json": {
+                "path": "runs/bs-sem-115-change-service-schedule-v1-clean/states/state_0000/metadata.json",
+                "sha256": "37040be3131f1f3920ae86f50116ebf305920dd74a28244afc0a67673f66d447",
+                "bytes": 3226
+              },
+              "screenshot.png": {
+                "path": "runs/bs-sem-115-change-service-schedule-v1-clean/states/state_0000/screenshot.png",
+                "sha256": "22eba5f871b35b9a95f7969fed010157976cf1770ad753c4d3f6847a4ec0ec55",
+                "bytes": 70884
+              }
+            }
+          },
+          "destination": {
+            "state_id": "state_0001",
+            "route": "/services",
+            "url": "http://127.0.0.1:55276/services",
+            "canonical_state": "BS-S001",
+            "recorder_benchmark_state_id": "BS-S001",
+            "screenshot_dimensions": [
+              1280,
+              1115
+            ],
+            "accessibility_context_truncated": false,
+            "artifacts": {
+              "accessibility_context.json": {
+                "path": "runs/bs-sem-115-change-service-schedule-v1-clean/states/state_0001/accessibility_context.json",
+                "sha256": "060f818a3b3a543624da22d9e646cadfcc1ff5c9289d4002ad95b2d5d2115111",
+                "bytes": 193907
+              },
+              "aria_snapshot.json": {
+                "path": "runs/bs-sem-115-change-service-schedule-v1-clean/states/state_0001/aria_snapshot.json",
+                "sha256": "1308202528d74389ac3159cc92933f3f44b6f6292bff24d49d8159eb5eefe4f8",
+                "bytes": 2460
+              },
+              "dom.html": {
+                "path": "runs/bs-sem-115-change-service-schedule-v1-clean/states/state_0001/dom.html",
+                "sha256": "7b8a61fdb198edbe0bdb715473b92c8d9129d6578e61fa7201ae568b358f885f",
+                "bytes": 5447
+              },
+              "metadata.json": {
+                "path": "runs/bs-sem-115-change-service-schedule-v1-clean/states/state_0001/metadata.json",
+                "sha256": "71c529329520864276520e5a8d97316a060f4589089bb5248d2d5d346eaf1b7f",
+                "bytes": 3570
+              },
+              "screenshot.png": {
+                "path": "runs/bs-sem-115-change-service-schedule-v1-clean/states/state_0001/screenshot.png",
+                "sha256": "baad371c237c1e97502182a302913ea895482368811944e9db2740ac49833e7e",
+                "bytes": 65739
+              }
+            }
+          }
+        },
+        "seeded": {
+          "run_id": "bs-sem-115-change-service-schedule-v1-seeded",
+          "path": "D:/Thesis/checkpoint-reviews/accessgraph-booking-bs-sem-115-change-service-schedule-v1/runs/bs-sem-115-change-service-schedule-v1-seeded",
+          "profile": "booking-bs-sem-115",
+          "graph_sha256": "1a88eaae0fbfe4f4405419eb14aab61b46f8f4022e97bd8b93cb5699a3c4f4a4",
+          "transitions_sha256": "1380777a320c91e6060cf3efa4e63acc4dd86285a0bdb071cd8a6078019f8774",
+          "source": {
+            "state_id": "state_0000",
+            "route": "/review",
+            "url": "http://127.0.0.1:55276/review",
+            "canonical_state": "BS-S004",
+            "recorder_benchmark_state_id": "BS-S004",
+            "screenshot_dimensions": [
+              1280,
+              1275
+            ],
+            "accessibility_context_truncated": false,
+            "artifacts": {
+              "accessibility_context.json": {
+                "path": "runs/bs-sem-115-change-service-schedule-v1-seeded/states/state_0000/accessibility_context.json",
+                "sha256": "a0d72dd19ed073543cbea3961946b5f68dd029366adc2232386b495a645b00bc",
+                "bytes": 188191
+              },
+              "aria_snapshot.json": {
+                "path": "runs/bs-sem-115-change-service-schedule-v1-seeded/states/state_0000/aria_snapshot.json",
+                "sha256": "75eea69fa1f5b97f9d97d8021bf2c9e192a02bed380cd5cfc5138a2fcce8359e",
+                "bytes": 2702
+              },
+              "dom.html": {
+                "path": "runs/bs-sem-115-change-service-schedule-v1-seeded/states/state_0000/dom.html",
+                "sha256": "239a4a8cf50ca4583660f9a23486fc1126a6d22e71a63e00ffc736e42defa8ce",
+                "bytes": 5606
+              },
+              "metadata.json": {
+                "path": "runs/bs-sem-115-change-service-schedule-v1-seeded/states/state_0000/metadata.json",
+                "sha256": "1af6ca323e42af0641d1043d89a28f95b56d083ef86bc4031aa9ed93cfc084d3",
+                "bytes": 3227
+              },
+              "screenshot.png": {
+                "path": "runs/bs-sem-115-change-service-schedule-v1-seeded/states/state_0000/screenshot.png",
+                "sha256": "22eba5f871b35b9a95f7969fed010157976cf1770ad753c4d3f6847a4ec0ec55",
+                "bytes": 70884
+              }
+            }
+          },
+          "destination": {
+            "state_id": "state_0001",
+            "route": "/schedule",
+            "url": "http://127.0.0.1:55276/schedule",
+            "canonical_state": "BS-S002",
+            "recorder_benchmark_state_id": "BS-S002",
+            "screenshot_dimensions": [
+              1280,
+              934
+            ],
+            "accessibility_context_truncated": false,
+            "artifacts": {
+              "accessibility_context.json": {
+                "path": "runs/bs-sem-115-change-service-schedule-v1-seeded/states/state_0001/accessibility_context.json",
+                "sha256": "e79167958e4d9c7bef072d517b3502c3aa7aa8e97e831ef8320b16fae09cb0ce",
+                "bytes": 181193
+              },
+              "aria_snapshot.json": {
+                "path": "runs/bs-sem-115-change-service-schedule-v1-seeded/states/state_0001/aria_snapshot.json",
+                "sha256": "549582cd3d4099b061f33d7f8cb6571b50a1c1f45fc45993fea196c07248248d",
+                "bytes": 2115
+              },
+              "dom.html": {
+                "path": "runs/bs-sem-115-change-service-schedule-v1-seeded/states/state_0001/dom.html",
+                "sha256": "8e510b58341b2a2949d7b067790f4603a55edbd83df1b7ca8ea3e4b48fcc5e02",
+                "bytes": 4850
+              },
+              "metadata.json": {
+                "path": "runs/bs-sem-115-change-service-schedule-v1-seeded/states/state_0001/metadata.json",
+                "sha256": "8d7c795918f595fe0724008a96b739e37e19f17635b8fbb2f4c52814c3b552ad",
+                "bytes": 3620
+              },
+              "screenshot.png": {
+                "path": "runs/bs-sem-115-change-service-schedule-v1-seeded/states/state_0001/screenshot.png",
+                "sha256": "4d0fba31e44ec791f13589d602c5240257dcd40367ac633f699a50ca4a943840",
+                "bytes": 62934
+              }
+            }
+          }
+        }
+      },
+      "reference_package_manifest": {
+        "path": "D:/Thesis/checkpoint-reviews/booking-bs-sem-115-change-service-matching-context-v1/package-manifest.json",
+        "sha256": "9b5d49a1735301d6b80475608a752fab49e3d588dc9a08315120e89d1ec6efe3",
+        "bytes": 8297
+      },
+      "reference_package_tree": {
+        "path": "D:/Thesis/checkpoint-reviews/booking-bs-sem-115-change-service-matching-context-v1/package-tree.txt",
+        "sha256": "7fe29d0d94890bb0eb39d1f5e56dc2ffa5f32e17cb4d3afd3f2902d8bc44aa0a",
+        "bytes": 4869
+      },
+      "reference_recipes": {
+        "path": "D:/Thesis/checkpoint-reviews/booking-bs-sem-115-change-service-matching-context-v1/acquisition-recipes.json",
+        "sha256": "5e9724a470de8eefc1933af079e463560b6f9a6f7924742b9faaeb1a6c4f6bd6",
+        "bytes": 6339
+      },
+      "candidate_recovery": {
+        "path": "D:/Thesis/checkpoint-reviews/accessgraph-booking-bs-sem-115-change-service-schedule-v1-offline-analysis/offline-analysis.json",
+        "sha256": "2b19b1b4c93f388b77dc642b479f23f5b6dda527f9f9ff1ab3f97ded7e4f2369",
+        "bytes": 56755
+      },
+      "offline_index": {
+        "path": "D:/Thesis/checkpoint-reviews/accessgraph-booking-bs-sem-115-change-service-schedule-v1-offline-analysis/checkpoint-index.json",
+        "sha256": "2538d4ec041ea59da32e4179ede4ee537fb6e6d665612f05a284b48bfd17fbd4",
+        "bytes": 14133
+      }
+    },
+    "destination_reference_approvals": {
+      "clean": {
+        "reference_id": "booking-bs-sem-115-clean-services-change-service-v1",
+        "approval_id": "booking-bs-sem-115-clean-services-change-service-v1-maintainer-approval-v1",
+        "approval": {
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-c/change-service-schedule-v1/reference-authoritative-approval/booking-bs-sem-115-clean-services-change-service-v1-approval.json",
+          "sha256": "048a16cd22041677befb623431f0b36544f4287cf3d6251e9b7b2a012e1c5377",
+          "bytes": 14010
+        },
+        "proposal": {
+          "proposal_id": "booking-bs-sem-115-clean-services-change-service-v1-approval-proposal-v1",
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-c/change-service-schedule-v1/reference-approval-preparation/booking-bs-sem-115-clean-services-change-service-v1-approval-proposal.json",
+          "sha256": "9d80bb189e91da5a46a61d7d0234caab4e24da8aeb3fee5ce3ada0887c5dc7d2"
+        },
+        "acquisition_action": "change-service",
+        "profile": "booking-clean",
+        "source": {
+          "route": "/review",
+          "canonical_state": "BS-S004"
+        },
+        "destination": {
+          "route": "/services",
+          "canonical_state": "BS-S001"
+        }
+      },
+      "seeded": {
+        "reference_id": "booking-bs-sem-115-clean-schedule-change-service-v1",
+        "approval_id": "booking-bs-sem-115-clean-schedule-change-service-v1-maintainer-approval-v1",
+        "approval": {
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-c/change-service-schedule-v1/reference-authoritative-approval/booking-bs-sem-115-clean-schedule-change-service-v1-approval.json",
+          "sha256": "b9519b7b0a088f9bc47fba13f64fb07ecc1c9e7a19b05ef3ce2fd57fc5692d61",
+          "bytes": 14060
+        },
+        "proposal": {
+          "proposal_id": "booking-bs-sem-115-clean-schedule-change-service-v1-approval-proposal-v1",
+          "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-c/change-service-schedule-v1/reference-approval-preparation/booking-bs-sem-115-clean-schedule-change-service-v1-approval-proposal.json",
+          "sha256": "e704e30c9f45a9585bc0426a789db9a3a792322e9a1dc4781dfad3dd9ed270a0"
+        },
+        "acquisition_action": "change-appointment",
+        "profile": "booking-clean",
+        "source": {
+          "route": "/review",
+          "canonical_state": "BS-S004"
+        },
+        "destination": {
+          "route": "/schedule",
+          "canonical_state": "BS-S002"
+        }
+      }
+    },
+    "semantic_assessment_performed": false,
+    "formal_contract_approval_created": false,
+    "active_policy_selection_created": false
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "run_id": "booking-14-semantic-confirmation-gpt-5.4-text-fixed-v1",
+  "case_id": "bs-sem-118",
+  "request_attempt": 7,
+  "requested_model": "gpt-5.4",
+  "provider": "openai",
+  "taxonomy": "heading-not-descriptive",
+  "candidate_id": "cand_206937b28eb9",
+  "runs": {
+    "clean": {
+      "run_id": "clean",
+      "path": "D:/Thesis/checkpoint-reviews/accessgraph-booking-50-preparation-ce5a0a10-v1/work/test_bs_sem_118_review_service0/clean",
+      "state_id": "state_0000",
+      "route": "/review",
+      "canonical_state": "BS-S004",
+      "score_run_id": "bs-sem-118-clean",
+      "score_summary_sha256": "31354db3117c9c772880644c99f9f40816bf7d9b3bbfaeb4f927943e9a207a96"
+    },
+    "seeded": {
+      "run_id": "seeded",
+      "path": "D:/Thesis/checkpoint-reviews/accessgraph-booking-50-preparation-ce5a0a10-v1/work/test_bs_sem_118_review_service0/seeded",
+      "state_id": "state_0000",
+      "route": "/review",
+      "canonical_state": "BS-S004",
+      "score_run_id": "bs-sem-118-seeded",
+      "score_summary_sha256": "6d51b79eae5cd13530f7af3cee57a6a030e8a84f146833f21ef24f2791388929"
+    }
+  },
+  "selected_context": "isolated_state",
+  "request_body_sha256": "d746f433f6e926a2a68ff3aa8630e1246da9f937a9a107843e93c67d28111fcb",
+  "prompt_sha256": "1676404a84790e25964893d8914277688ed7524112e1c1427ec9abb4c63a98f5",
+  "attempt_recorded_at_utc": "2026-12-07T10:33:20.298Z",
+  "provider_status": "http_response_received",
+  "parse_status": "parsed",
+  "decision": "violation",
+  "confidence": 0.97,
+  "parsed_result": {
+    "candidate_id": "cand_206937b28eb9",
+    "candidate_type": "heading-not-descriptive",
+    "state_id": "state_0000",
+    "decision": "violation",
+    "confidence": 0.97,
+    "reason": "The saved evidence shows the present h3 heading text is \"Date and time,\" but the content it introduces in this section is service information: definition terms \"Name\" and \"Duration\" with values \"Consultation\" and \"30 minutes.\" Paired clean-state evidence for the same route and xpath shows this heading as \"Service,\" confirming the seeded heading does not describe the section content.",
+    "supporting_evidence": [
+      "Primary element text at h3#review-service-heading is \"Date and time\".",
+      "Seeded nearby section under this heading contains dt items \"Name\" and \"Duration\".",
+      "Seeded section definition terms are dd \"Consultation\" and dd \"30 minutes\", which describe a service, not date/time.",
+      "Paired clean-state evidence at the same xpath shows the heading text/accessibile name as \"Service\".",
+      "Seeded AX excerpt labels the region and heading as \"Date and time\" while the section content remains service details."
+    ],
+    "parse_status": "parsed",
+    "error": null
+  },
+  "actual_model": "gpt-5.4-2026-03-05",
+  "response_id": "resp_00e328e9fed601d1016b168b70549c87d2aa531d4fff1a68f4",
+  "raw_response": {
+    "path": "raw/bs-sem-118.json",
+    "sha256": "b368fde1bbeb0bca5e454bf0db9e5428d004397dfa05d7df7e7a80f1a3caa1a6"
+  },
+  "token_usage": {
+    "prompt_tokens": 4175,
+    "completion_tokens": 240,
+    "total_tokens": 4415,
+    "input_tokens": 4175,
+    "output_tokens": 240,
+    "openai": {
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    }
+  },
+  "provider_response_status": "completed",
+  "model_output_text": "{\"candidate_id\":\"cand_206937b28eb9\",\"candidate_type\":\"heading-not-descriptive\",\"state_id\":\"state_0000\",\"decision\":\"violation\",\"confidence\":0.97,\"reason\":\"The saved evidence shows the present h3 heading text is \\\"Date and time,\\\" but the content it introduces in this section is service information: definition terms \\\"Name\\\" and \\\"Duration\\\" with values \\\"Consultation\\\" and \\\"30 minutes.\\\" Paired clean-state evidence for the same route and xpath shows this heading as \\\"Service,\\\" confirming the seeded heading does not describe the section content.\",\"supporting_evidence\":[\"Primary element text at h3#review-service-heading is \\\"Date and time\\\".\",\"Seeded nearby section under this heading contains dt items \\\"Name\\\" and \\\"Duration\\\".\",\"Seeded section definition terms are dd \\\"Consultation\\\" and dd \\\"30 minutes\\\", which describe a service, not date/time.\",\"Paired clean-state evidence at the same xpath shows the heading text/accessibile name as \\\"Service\\\".\",\"Seeded AX excerpt labels the region and heading as \\\"Date and time\\\" while the section content remains service details.\"]}",
+  "execution_status": "parsed",
+  "finished_at_utc": "2026-12-07T10:33:24.093Z",
+  "runtime_ms": 3793
+}

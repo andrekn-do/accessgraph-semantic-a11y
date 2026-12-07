@@ -1,0 +1,59 @@
+{
+  "schema_version": "booking-semantic-acceptance-and-contract-preparation-checkpoint-v1",
+  "status": "READY_FOR_BATCH_CONTRACT_APPROVAL",
+  "repository": {
+    "branch": "feature/booking-14-contract-recovery",
+    "head": "3192922043e5359d533d8119ae7bbd0ac9393cf0",
+    "tree": "0fc842b754af38a56412858a64a8f1708264bb53",
+    "local_main": "e28d8039fe0302024ce367198ff7bf9a94296273"
+  },
+  "case_ids": [
+    "bs-sem-128",
+    "bs-sem-129",
+    "bs-sem-130",
+    "bs-sem-119",
+    "bs-sem-138",
+    "bs-sem-140",
+    "bs-sem-118",
+    "bs-sem-133",
+    "bs-sem-134",
+    "bs-sem-159",
+    "bs-sem-161",
+    "bs-sem-162",
+    "bs-sem-115",
+    "bs-sem-124"
+  ],
+  "recorded_at_utc": "2026-12-07T14:39:10.536Z",
+  "acceptance_count": 14,
+  "proposal_count": 14,
+  "technical_review_blockers": [],
+  "source_review": {
+    "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-batch-review-v1/checkpoint-index.json",
+    "sha256": "e152c69de1f13d41095300aef9446ad1d1464cc0a2e6f16263765bd5bfc42e85"
+  },
+  "files": [
+    {
+      "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-acceptance-contract-approval-preparation-v1/README.md",
+      "sha256": "865476dcb2e7dea088cbd46bf4423bf4e4fa3e5a6d904732a1c3ffa7a2af32a4",
+      "bytes": 1520
+    },
+    {
+      "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-acceptance-contract-approval-preparation-v1/semantic-acceptance-decisions.json",
+      "sha256": "1a965a24961eb64b6cd13f9731a870c9f266760213f372dcd284f2d35b09c2db",
+      "bytes": 65304
+    },
+    {
+      "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-acceptance-contract-approval-preparation-v1/contract-approval-proposals.json",
+      "sha256": "656de950fe830a5eccf0997f835ba525d4a1284ddfae42d3ff1cb126ea7877af",
+      "bytes": 77775
+    },
+    {
+      "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-acceptance-contract-approval-preparation-v1/baseline-release-readiness.json",
+      "sha256": "85071cebdee7d14e3d22c2336fd5fe147975baa2296f3397cd9d2b6e413ab3ad",
+      "bytes": 196027
+    }
+  ],
+  "policy_modified": false,
+  "active_cases_added": 0,
+  "authoritative_contract_approvals_created": 0
+}

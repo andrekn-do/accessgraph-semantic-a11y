@@ -1,0 +1,161 @@
+{
+  "schema_version": "booking-semantic-acceptance-proposal-v1",
+  "status": "DRAFT_PROPOSAL_NOT_AN_APPROVAL",
+  "case_id": "bs-sem-161",
+  "application": "booking-scheduler",
+  "taxonomy": "lang-mismatch",
+  "technical_status": "PASS",
+  "proposed_disposition": "READY_FOR_MAINTAINER_REVIEW",
+  "source_checkpoint": {
+    "commit": "3192922043e5359d533d8119ae7bbd0ac9393cf0",
+    "tree": "0fc842b754af38a56412858a64a8f1708264bb53",
+    "results_summary": {
+      "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-confirmation-results/gpt-5.4-text-fixed-v1/summary.json",
+      "sha256": "9f39f897c50622221a60fbb8243fc60d89be6c29387ea39e3910f778969da716"
+    },
+    "results_checkpoint_index": {
+      "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-confirmation-results/gpt-5.4-text-fixed-v1/checkpoint-index.json",
+      "sha256": "2f9c88a0e5e279c06cc218a5a4305b2b33b199bb783646f99c1d5816410d4c1b"
+    }
+  },
+  "scenario": {
+    "state_id": "state_0000",
+    "route": "/details",
+    "canonical_state": "BS-S003"
+  },
+  "target": {
+    "candidate_id": "cand_b8c79c76f420",
+    "semantic_element_ids": [],
+    "seeded_element_refs": [],
+    "scope": "document>html[0]",
+    "clean_matched_candidates": 0,
+    "seeded_matched_candidates": 1
+  },
+  "observations": {
+    "clean": "On /details, html lang=en agrees with the English booking and customer-details form.",
+    "seeded": "The document root declares de; the booking instructions, field labels, and accessibility-needs hint remain English."
+  },
+  "automated_evidence_review": {
+    "assessment": "SUPPORTED",
+    "basis": "Prior evidence-grounded automated semantic review of this frozen cohort; not a human decision.",
+    "taxonomy_criterion_applied": "Compare the root declaration with the language of the actual page content.",
+    "semantic_rationale": "The form labels and complete instructional sentences are English without relying on fixture names or values.",
+    "strongest_alternative_interpretation": "Fixture customer values can be language-neutral or come from a different locale.",
+    "model_rationale_alignment": "SUPPORTED"
+  },
+  "saved_model_result": {
+    "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-confirmation-results/gpt-5.4-text-fixed-v1/results/bs-sem-161.json",
+    "sha256": "d56c376bd916137f9dc572f9ec35c7acb179011a7b6fb1269478e43ca8927cd2",
+    "actual_model": "gpt-5.4-2026-03-05",
+    "run_id": "booking-14-semantic-confirmation-gpt-5.4-text-fixed-v1",
+    "parse_status": "parsed",
+    "verdict": "violation",
+    "confidence_model_reported_uninterpreted": 0.98
+  },
+  "evidence": {
+    "clean_run": {
+      "run_id": "clean",
+      "path": "D:/Thesis/checkpoint-reviews/accessgraph-booking-50-preparation-ce5a0a10-v1/work/test_bs_sem_161_details_page_d0/clean",
+      "state_id": "state_0000",
+      "route": "/details",
+      "canonical_state": "BS-S003",
+      "score_run_id": "bs-sem-161-clean",
+      "score_summary_sha256": "2cbdea0d2fa4be86beea395e147ada2e6f032d34d181974455719f2c5eb1c03b",
+      "state_artifacts": {
+        "dom.html": {
+          "path": "D:/Thesis/checkpoint-reviews/accessgraph-booking-50-preparation-ce5a0a10-v1/work/test_bs_sem_161_details_page_d0/clean/states/state_0000/dom.html",
+          "sha256": "10985caf875993e2b3485fef2e85cd6c1157efb6ab418ea440ca85d4c7258c1d"
+        },
+        "aria_snapshot.json": {
+          "path": "D:/Thesis/checkpoint-reviews/accessgraph-booking-50-preparation-ce5a0a10-v1/work/test_bs_sem_161_details_page_d0/clean/states/state_0000/aria_snapshot.json",
+          "sha256": "c53ccabf7613f9aa9e620be26ed5a770f965e9915de2929cb23b175e6a088e88"
+        },
+        "metadata.json": {
+          "path": "D:/Thesis/checkpoint-reviews/accessgraph-booking-50-preparation-ce5a0a10-v1/work/test_bs_sem_161_details_page_d0/clean/states/state_0000/metadata.json",
+          "sha256": "aeda6e15b72b3839a91fc130cdb18edaa48ad2fd1734542cde9d9fcd43af8809"
+        },
+        "accessibility_context.json": {
+          "path": "D:/Thesis/checkpoint-reviews/accessgraph-booking-50-preparation-ce5a0a10-v1/work/test_bs_sem_161_details_page_d0/clean/states/state_0000/accessibility_context.json",
+          "sha256": "8d654b1004957c1a1e539618f1cd791aa50ad2c622e059d9603d6f3e31efa55f"
+        },
+        "screenshot.png": {
+          "path": "D:/Thesis/checkpoint-reviews/accessgraph-booking-50-preparation-ce5a0a10-v1/work/test_bs_sem_161_details_page_d0/clean/states/state_0000/screenshot.png",
+          "sha256": "520a953ee4540aa802947769b3efdf8661006e79cbe16f1fc930c4466abf68e9"
+        }
+      },
+      "score_summary": {
+        "path": "D:/Thesis/checkpoint-reviews/accessgraph-booking-50-preparation-ce5a0a10-v1/work/test_bs_sem_161_details_page_d0/clean/evaluation/seeded_recovery/bs-sem-161-clean/seeded_recovery_summary.json",
+        "sha256": "2cbdea0d2fa4be86beea395e147ada2e6f032d34d181974455719f2c5eb1c03b"
+      }
+    },
+    "seeded_run": {
+      "run_id": "seeded",
+      "path": "D:/Thesis/checkpoint-reviews/accessgraph-booking-50-preparation-ce5a0a10-v1/work/test_bs_sem_161_details_page_d0/seeded",
+      "state_id": "state_0000",
+      "route": "/details",
+      "canonical_state": "BS-S003",
+      "score_run_id": "bs-sem-161-seeded",
+      "score_summary_sha256": "e0a170cb799863a5709bfe05bfb27952d22794bca30d64839018b986ae88138b",
+      "state_artifacts": {
+        "dom.html": {
+          "path": "D:/Thesis/checkpoint-reviews/accessgraph-booking-50-preparation-ce5a0a10-v1/work/test_bs_sem_161_details_page_d0/seeded/states/state_0000/dom.html",
+          "sha256": "0dfb9bafd1758f808e622a75a8cdbfdd86cdc83b1f63f65050499eb0ccd8151f"
+        },
+        "aria_snapshot.json": {
+          "path": "D:/Thesis/checkpoint-reviews/accessgraph-booking-50-preparation-ce5a0a10-v1/work/test_bs_sem_161_details_page_d0/seeded/states/state_0000/aria_snapshot.json",
+          "sha256": "c53ccabf7613f9aa9e620be26ed5a770f965e9915de2929cb23b175e6a088e88"
+        },
+        "metadata.json": {
+          "path": "D:/Thesis/checkpoint-reviews/accessgraph-booking-50-preparation-ce5a0a10-v1/work/test_bs_sem_161_details_page_d0/seeded/states/state_0000/metadata.json",
+          "sha256": "1ad60d91091e1ff696a8e645ead86abdb904bad8a2256be88351d1fa7ca334c4"
+        },
+        "accessibility_context.json": {
+          "path": "D:/Thesis/checkpoint-reviews/accessgraph-booking-50-preparation-ce5a0a10-v1/work/test_bs_sem_161_details_page_d0/seeded/states/state_0000/accessibility_context.json",
+          "sha256": "6a545b4e36bb2de8de54344f4a2a451e672ffb1090f5b8aedcbe4bf7fe4f25dd"
+        },
+        "screenshot.png": {
+          "path": "D:/Thesis/checkpoint-reviews/accessgraph-booking-50-preparation-ce5a0a10-v1/work/test_bs_sem_161_details_page_d0/seeded/states/state_0000/screenshot.png",
+          "sha256": "520a953ee4540aa802947769b3efdf8661006e79cbe16f1fc930c4466abf68e9"
+        }
+      },
+      "score_summary": {
+        "path": "D:/Thesis/checkpoint-reviews/accessgraph-booking-50-preparation-ce5a0a10-v1/work/test_bs_sem_161_details_page_d0/seeded/evaluation/seeded_recovery/bs-sem-161-seeded/seeded_recovery_summary.json",
+        "sha256": "e0a170cb799863a5709bfe05bfb27952d22794bca30d64839018b986ae88138b"
+      }
+    },
+    "seeded_candidate": {
+      "line_number": 1,
+      "path": "D:/Thesis/checkpoint-reviews/accessgraph-booking-50-preparation-ce5a0a10-v1/work/test_bs_sem_161_details_page_d0/seeded/candidates/candidates.jsonl",
+      "sha256": "3137a0506c5b3653bc5c1dc5978140cc58ae0f3d2fd0cf5b2c845c52313f8c3e"
+    },
+    "frozen_request": {
+      "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/semantic-assessment-preparation/requests/bs-sem-161.json",
+      "sha256": "0af38f72ff2a0e5bea764cecae6c4e0d8d7746cbd494d43cd494f1bf0452441f",
+      "prompt_sha256": "e215e6ac169748fc000786cb9688ad224667bdb083ceb0013e67677f3cade837",
+      "request_body_sha256": "c4b0c2d2bcd067dc292cb447f9dc28ac72b374f51952f471222da0a29fcd61df"
+    },
+    "technical_contract": {
+      "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-b/contracts/bs-sem-161.json",
+      "sha256": "a8857cf1182a57580af58398b1b9bf79be84e2126b0e46c08a50aa09e6578ab4"
+    },
+    "technical_checkpoint": {
+      "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-b/checkpoint-index.json",
+      "sha256": "d5343c3f73a847e365c2691f277a0b735e9b55c6f9ff20b5863f881f03f52e69"
+    },
+    "taxonomy_guidance": {
+      "path": "src/analysis/confirmation/prompts/confirm_v4_1_text/type_guidance.json",
+      "sha256": "e6b39bf14c4a4cddce27ba4cbbb963117fce572e1fcdbb0c7e7dc5fbf3d8c7d0"
+    }
+  },
+  "limitations": [
+    "Paired, non-blind confirmation of a controlled candidate with known seeded mutation; no blind or independent human assessment.",
+    "Only the retained workflow, state, and target are assessed. Clean denotes the local counterfactual, not global accessibility.",
+    "Technical recovery and model-reported confidence do not establish semantic validity or a maintainer decision."
+  ],
+  "lifecycle": {
+    "formal_semantic_approval_created": false,
+    "authoritative_contract_approval_created": false,
+    "reference_configured": false,
+    "active_policy_selected": false
+  }
+}

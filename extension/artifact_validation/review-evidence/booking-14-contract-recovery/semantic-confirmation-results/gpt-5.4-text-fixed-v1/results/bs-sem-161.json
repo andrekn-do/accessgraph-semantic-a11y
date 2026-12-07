@@ -1,0 +1,85 @@
+{
+  "run_id": "booking-14-semantic-confirmation-gpt-5.4-text-fixed-v1",
+  "case_id": "bs-sem-161",
+  "request_attempt": 11,
+  "requested_model": "gpt-5.4",
+  "provider": "openai",
+  "taxonomy": "lang-mismatch",
+  "candidate_id": "cand_b8c79c76f420",
+  "runs": {
+    "clean": {
+      "run_id": "clean",
+      "path": "D:/Thesis/checkpoint-reviews/accessgraph-booking-50-preparation-ce5a0a10-v1/work/test_bs_sem_161_details_page_d0/clean",
+      "state_id": "state_0000",
+      "route": "/details",
+      "canonical_state": "BS-S003",
+      "score_run_id": "bs-sem-161-clean",
+      "score_summary_sha256": "2cbdea0d2fa4be86beea395e147ada2e6f032d34d181974455719f2c5eb1c03b"
+    },
+    "seeded": {
+      "run_id": "seeded",
+      "path": "D:/Thesis/checkpoint-reviews/accessgraph-booking-50-preparation-ce5a0a10-v1/work/test_bs_sem_161_details_page_d0/seeded",
+      "state_id": "state_0000",
+      "route": "/details",
+      "canonical_state": "BS-S003",
+      "score_run_id": "bs-sem-161-seeded",
+      "score_summary_sha256": "e0a170cb799863a5709bfe05bfb27952d22794bca30d64839018b986ae88138b"
+    }
+  },
+  "selected_context": "isolated_state",
+  "request_body_sha256": "c4b0c2d2bcd067dc292cb447f9dc28ac72b374f51952f471222da0a29fcd61df",
+  "prompt_sha256": "e215e6ac169748fc000786cb9688ad224667bdb083ceb0013e67677f3cade837",
+  "attempt_recorded_at_utc": "2026-12-07T10:33:36.138Z",
+  "provider_status": "http_response_received",
+  "parse_status": "parsed",
+  "decision": "violation",
+  "confidence": 0.98,
+  "parsed_result": {
+    "candidate_id": "cand_b8c79c76f420",
+    "candidate_type": "lang-mismatch",
+    "state_id": "state_0000",
+    "decision": "violation",
+    "confidence": 0.98,
+    "reason": "The saved page-level language declaration is German (`html lang=\"de\"`), but the visible page content and page metadata shown in this state are consistently English. The paired clean state for the same route/state shows `html lang=\"en\"`, reinforcing that the dominant page language here is English and the seeded `de` declaration mismatches the page content.",
+    "supporting_evidence": [
+      "Primary evidence shows root element `html` with attribute `lang: \"de\"`.",
+      "Seeded state's visible main sample is English: \"Booking details\", \"Enter required customer details for the selected appointment.\", \"Booking progress\", \"Customer details\", \"Booking summary\".",
+      "State context title is English: \"Booking details | Booking Scheduler Benchmark\".",
+      "Paired clean state for the same `state_id` and route `/details` has `html lang: \"en\"` and `page_accessibility_context.page_lang: \"en\"`.",
+      "Seeded page accessibility context reports `html_lang: \"de\"` / `page_lang: \"de\"` while the AX excerpt content is English."
+    ],
+    "parse_status": "parsed",
+    "error": null
+  },
+  "actual_model": "gpt-5.4-2026-03-05",
+  "response_id": "resp_075ee2eb68807179016b168b8027bc87d2b4b52a90a6439e80",
+  "raw_response": {
+    "path": "raw/bs-sem-161.json",
+    "sha256": "e8e27c0087ab305fc5f206087dfd8eadc24bb521ceb3a65689442a4df6ca6abe"
+  },
+  "token_usage": {
+    "prompt_tokens": 3602,
+    "completion_tokens": 269,
+    "total_tokens": 3871,
+    "input_tokens": 3602,
+    "output_tokens": 269,
+    "openai": {
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 1792
+      },
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    }
+  },
+  "provider_response_status": "completed",
+  "model_output_text": "{\"candidate_id\":\"cand_b8c79c76f420\",\"candidate_type\":\"lang-mismatch\",\"state_id\":\"state_0000\",\"decision\":\"violation\",\"confidence\":0.98,\"reason\":\"The saved page-level language declaration is German (`html lang=\\\"de\\\"`), but the visible page content and page metadata shown in this state are consistently English. The paired clean state for the same route/state shows `html lang=\\\"en\\\"`, reinforcing that the dominant page language here is English and the seeded `de` declaration mismatches the page content.\",\"supporting_evidence\":[\"Primary evidence shows root element `html` with attribute `lang: \\\"de\\\"`.\",\"Seeded state's visible main sample is English: \\\"Booking details\\\", \\\"Enter required customer details for the selected appointment.\\\", \\\"Booking progress\\\", \\\"Customer details\\\", \\\"Booking summary\\\".\",\"State context title is English: \\\"Booking details | Booking Scheduler Benchmark\\\".\",\"Paired clean state for the same `state_id` and route `/details` has `html lang: \\\"en\\\"` and `page_accessibility_context.page_lang: \\\"en\\\"`.\",\"Seeded page accessibility context reports `html_lang: \\\"de\\\"` / `page_lang: \\\"de\\\"` while the AX excerpt content is English.\"]}",
+  "execution_status": "parsed",
+  "finished_at_utc": "2026-12-07T10:33:40.240Z",
+  "runtime_ms": 4101
+}

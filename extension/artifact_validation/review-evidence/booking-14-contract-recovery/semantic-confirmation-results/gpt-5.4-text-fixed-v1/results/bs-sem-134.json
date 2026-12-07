@@ -1,0 +1,86 @@
+{
+  "run_id": "booking-14-semantic-confirmation-gpt-5.4-text-fixed-v1",
+  "case_id": "bs-sem-134",
+  "request_attempt": 9,
+  "requested_model": "gpt-5.4",
+  "provider": "openai",
+  "taxonomy": "heading-not-descriptive",
+  "candidate_id": "cand_74fd3d3ad87c",
+  "runs": {
+    "clean": {
+      "run_id": "clean",
+      "path": "D:/Thesis/checkpoint-reviews/accessgraph-booking-50-preparation-ce5a0a10-v1/work/test_bs_sem_134_directions_hea0/clean",
+      "state_id": "state_0000",
+      "route": "/help",
+      "canonical_state": null,
+      "score_run_id": "bs-sem-134-clean",
+      "score_summary_sha256": "a3f708f9e20b330811b9336c77b37714f44994f1f443008bf000d82bc74d09ae"
+    },
+    "seeded": {
+      "run_id": "seeded",
+      "path": "D:/Thesis/checkpoint-reviews/accessgraph-booking-50-preparation-ce5a0a10-v1/work/test_bs_sem_134_directions_hea0/seeded",
+      "state_id": "state_0000",
+      "route": "/help",
+      "canonical_state": null,
+      "score_run_id": "bs-sem-134-seeded",
+      "score_summary_sha256": "ff6c573ecc097b0a67f23f7f75ae1b3217c24fe52ab90e27b4ee7646f676c5ab"
+    }
+  },
+  "selected_context": "isolated_state",
+  "request_body_sha256": "2a96bf90ae2cf98f1fd94ea48e98fbec6144f800d95d61fbfaa2f373f5064531",
+  "prompt_sha256": "65d33c63dc83edc728f84813596039f56503e914fcf48eea2bee74cc19471ea5",
+  "attempt_recorded_at_utc": "2026-12-07T10:33:27.777Z",
+  "provider_status": "http_response_received",
+  "parse_status": "parsed",
+  "decision": "violation",
+  "confidence": 0.96,
+  "parsed_result": {
+    "candidate_id": "cand_74fd3d3ad87c",
+    "candidate_type": "heading-not-descriptive",
+    "state_id": "state_0000",
+    "decision": "violation",
+    "confidence": 0.96,
+    "reason": "The saved evidence shows a direct mismatch between the heading text and the section content/state it introduces. In the reviewed state, the present h2 is \"Email and phone,\" but the same section's nearby content is clinic address and arrival instructions, and paired clean-state evidence for the same xpath shows the heading as \"Directions.\" This indicates the heading does not descriptively match the section purpose in this state.",
+    "supporting_evidence": [
+      "Primary element evidence: h2 text is \"Email and phone\".",
+      "Seeded nearby_section under this heading contains address text \"Harbor Point Clinic24 Cedar Lane, Northbridge\" and arrival instructions \"Use the Cedar Lane entrance and check in at reception on the ground floor.\"",
+      "Seeded target_dom at the same xpath shows h2 text \"Email and phone\".",
+      "Paired clean-state target_dom at the same xpath shows h2 text \"Directions\".",
+      "Clean-state target_accessibility_context for the same section has accessible name \"Directions\" [level 2].",
+      "State route/title are /help and \"Help & policies | Booking Scheduler Benchmark,\" consistent with a help section containing directions rather than email/phone contact details at this location."
+    ],
+    "parse_status": "parsed",
+    "error": null
+  },
+  "actual_model": "gpt-5.4-2026-03-05",
+  "response_id": "resp_0fa039e3894df1ab016b168b77c99887d28c3d37cd187e541e",
+  "raw_response": {
+    "path": "raw/bs-sem-134.json",
+    "sha256": "2329361096cc05d2a755e9d73d1f2f0c8e4c25ca5ad03021f3de67df9e527f7d"
+  },
+  "token_usage": {
+    "prompt_tokens": 3984,
+    "completion_tokens": 288,
+    "total_tokens": 4272,
+    "input_tokens": 3984,
+    "output_tokens": 288,
+    "openai": {
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    }
+  },
+  "provider_response_status": "completed",
+  "model_output_text": "{\"candidate_id\":\"cand_74fd3d3ad87c\",\"candidate_type\":\"heading-not-descriptive\",\"state_id\":\"state_0000\",\"decision\":\"violation\",\"confidence\":0.96,\"reason\":\"The saved evidence shows a direct mismatch between the heading text and the section content/state it introduces. In the reviewed state, the present h2 is \\\"Email and phone,\\\" but the same section's nearby content is clinic address and arrival instructions, and paired clean-state evidence for the same xpath shows the heading as \\\"Directions.\\\" This indicates the heading does not descriptively match the section purpose in this state.\",\"supporting_evidence\":[\"Primary element evidence: h2 text is \\\"Email and phone\\\".\",\"Seeded nearby_section under this heading contains address text \\\"Harbor Point Clinic24 Cedar Lane, Northbridge\\\" and arrival instructions \\\"Use the Cedar Lane entrance and check in at reception on the ground floor.\\\"\",\"Seeded target_dom at the same xpath shows h2 text \\\"Email and phone\\\".\",\"Paired clean-state target_dom at the same xpath shows h2 text \\\"Directions\\\".\",\"Clean-state target_accessibility_context for the same section has accessible name \\\"Directions\\\" [level 2].\",\"State route/title are /help and \\\"Help & policies | Booking Scheduler Benchmark,\\\" consistent with a help section containing directions rather than email/phone contact details at this location.\"]}",
+  "execution_status": "parsed",
+  "finished_at_utc": "2026-12-07T10:33:31.943Z",
+  "runtime_ms": 4165
+}
