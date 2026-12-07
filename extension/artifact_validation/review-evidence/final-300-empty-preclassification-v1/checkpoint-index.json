@@ -1,0 +1,35 @@
+{
+  "schema_version": "final-300-empty-preclassification-compatibility-v1",
+  "verdict": "PARTIAL_SUCCESS",
+  "files": [
+    {
+      "path": "empty-preclassification-gate.patch",
+      "sha256": "9dfe010c961280fb372ed08f484e1b465855520c7cf448fb439125be4d9c5001"
+    },
+    {
+      "path": "README.md",
+      "sha256": "90dee4c4759b4b06d54822ad26e04be4cb13dead503a9f7f1bb442a67f99084c"
+    }
+  ],
+  "base_reviewed_booking_tree": "6fed7bc7e4d4574165df94d5ae728bf467e70294",
+  "apply_after_reviewed_booking_scope": true,
+  "base_cli_raw_sha256": "2d4d19328d460d17e7304d05d02e4798c759f74a1dc4d0e4724e683075c29863",
+  "evaluated_cli_raw_sha256": "867d781689e06fed324c9eaa1fbf3c2a9ab397b4d3aee978fd6ef70635a97f5d",
+  "focused_test_raw_sha256": "1463df5e8ca0aa629924c4b93b165788fb000e87b8e6d443bd7dd748d4b37028",
+  "focused_tests_passed": 5,
+  "release_blocked": true,
+  "durable_evaluation": {
+    "path": "D:/Thesis/checkpoint-reviews/ag300-eval-v1",
+    "index_sha256": "4f199ff76b00443ff94da01853d75c671bf99b1874a0ef272361132ecc5670ea",
+    "executed_case_count": 300,
+    "status_counts": {
+      "PASS": 225,
+      "FAIL": 5,
+      "INSUFFICIENT_EVIDENCE": 70,
+      "NOT_APPLICABLE": 0
+    }
+  },
+  "live_policy_changed": false,
+  "original_preflight_changed": false,
+  "full_evaluation_retried": false
+}

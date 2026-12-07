@@ -202,7 +202,7 @@ def load_preclassified_insufficient_evidence(
 ) -> dict[str, dict[str, str]]:
   """Verify policy-blocked cases against preserved source-controlled results."""
   values = plan.get("preclassified_insufficient_evidence")
-  if not isinstance(values, list) or not values:
+  if not isinstance(values, list):
     raise ManifestIntegrityError(
       "current-policy plan must declare preclassified_insufficient_evidence")
   active_ids = {item["case_id"] for item in manifest["cases"]}
