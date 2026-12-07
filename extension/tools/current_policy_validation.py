@@ -10,7 +10,13 @@ from pathlib import Path
 from typing import Any
 
 from extension.tools.artifact_isolation import Status
-from extension.tools.graph_references import load_graph_reference_recipes
+from extension.tools.graph_references import (
+  GraphReferenceError,
+  _booking_reference_package,
+  _booking_package_run_relative,
+  _read_pinned_booking_file,
+  load_graph_reference_recipes,
+)
 from extension.tools.transformed_references import (
   TransformedReferenceError,
   build_transformed_reference,
@@ -237,8 +243,45 @@ def load_preclassified_insufficient_evidence(
   return result
 
 
+def _copy_booking_archive(
+  source: Path, target: Path, manifest_file: str, manifest_sha256: str,
+  inventory_key: str, extra_pins: dict[str, str],
+) -> None:
+  if source.name != target.name:
+    raise ManifestIntegrityError("sealed Booking package name must be preserved")
+  try:
+    manifest_bytes = _read_pinned_booking_file(source, manifest_file, manifest_sha256)
+    entries = json.loads(manifest_bytes)[inventory_key]
+    pins = dict(extra_pins)
+    pins[manifest_file] = manifest_sha256
+    for entry in entries:
+      relative = _safe_relative(entry["path"], "Booking archive file").as_posix()
+      if relative in pins:
+        raise ManifestIntegrityError(f"duplicate Booking archive path: {relative}")
+      pins[relative] = entry["sha256"]
+    physical_paths = {path.relative_to(source).as_posix()
+                      for path in source.rglob("*") if path.is_file() or path.is_symlink()}
+    if physical_paths != set(pins):
+      raise ManifestIntegrityError(f"sealed Booking archive inventory differs: {source.name}")
+    artifacts = {
+      relative: (manifest_bytes if relative == manifest_file else
+                 _read_pinned_booking_file(source, relative, digest))
+      for relative, digest in pins.items()
+    }
+  except (GraphReferenceError, OSError, ValueError, KeyError, TypeError) as exc:
+    raise ManifestIntegrityError(f"invalid sealed Booking archive {source.name}: {exc}") from exc
+  # Carry only exact manifest-listed bytes and the seal into the fresh bundle.
+  target.mkdir(exist_ok=False)
+  for relative, content in artifacts.items():
+    destination = target / relative
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    with destination.open("xb") as stream:
+      stream.write(content)
+
+
 def prepare_reference_bundle(
   plan: dict[str, Any], manifest: dict[str, Any], output_root: Path,
+  *, booking_archive_root: Path | None = None,
 ) -> tuple[Path, Path]:
   """Copy digest-pinned clean references and merge their reviewed recipes."""
   source_values = plan.get("reference_sources")
@@ -248,21 +291,49 @@ def prepare_reference_bundle(
   configured: dict[str, tuple[Path, str, dict[str, Any]]] = {}
   merged_recipes: list[dict[str, Any]] = []
   recipe_case_sides: set[tuple[str, str]] = set()
+  booking_packages: dict[str, tuple[Path, dict[str, Any]]] = {}
+  booking_recipe_roots: dict[str, str] = {}
+  packaged_ids: set[str] = set()
 
   for source_index, source in enumerate(source_values):
     if not isinstance(source, dict):
       raise ManifestIntegrityError(f"reference_sources[{source_index}] must be an object")
-    artifact_root = _resolve_within(
-      REPOSITORY_ROOT, source.get("artifact_root"),
-      f"reference_sources[{source_index}].artifact_root")
-    recipe_path = _resolve_within(
-      REPOSITORY_ROOT, source.get("recipe_file"),
-      f"reference_sources[{source_index}].recipe_file")
     pins = source.get("references")
     if not isinstance(pins, dict) or not pins:
       raise ManifestIntegrityError(
         f"reference_sources[{source_index}].references must be a nonempty object")
-    recipes = load_graph_reference_recipes(recipe_path)
+    package_id = source.get("booking_package")
+    if "booking_package" in source:
+      descriptor = _booking_reference_package(next(iter(pins)))
+      if (descriptor is None or package_id != descriptor["package_id"]
+          or any(_booking_reference_package(ref) is not descriptor for ref in pins)
+          or set(source) != {"booking_package", "recipe_root", "references"}):
+        raise ManifestIntegrityError("Booking reference source must identify one sealed package")
+      if booking_archive_root is None or package_id in booking_packages:
+        raise ManifestIntegrityError("Booking archive root is missing or package is repeated")
+      artifact_root = _resolve_within(booking_archive_root, package_id, "Booking archive package")
+      recipe_file = ("acquisition-recipes.json" if descriptor.get("format") == "current-source-v1"
+                     else "payload/acquisition-recipes.json")
+      recipe_path = artifact_root / recipe_file
+      recipe_root = (
+        REPOSITORY_ROOT.resolve() if source["recipe_root"] == "." else
+        _resolve_within(REPOSITORY_ROOT, source["recipe_root"], "Booking recipe root"))
+      try:
+        _read_pinned_booking_file(artifact_root, recipe_file, descriptor["required_files"][recipe_file])
+      except (GraphReferenceError, OSError) as exc:
+        raise ManifestIntegrityError(f"invalid sealed Booking recipes: {exc}") from exc
+      recipes = load_graph_reference_recipes(recipe_path, resolution_root=recipe_root)
+      booking_packages[package_id] = (artifact_root, descriptor)
+      booking_recipe_roots[package_id] = source["recipe_root"]
+      packaged_ids.update(pins)
+    else:
+      artifact_root = _resolve_within(
+        REPOSITORY_ROOT, source.get("artifact_root"),
+        f"reference_sources[{source_index}].artifact_root")
+      recipe_path = _resolve_within(
+        REPOSITORY_ROOT, source.get("recipe_file"),
+        f"reference_sources[{source_index}].recipe_file")
+      recipes = load_graph_reference_recipes(recipe_path)
     initialized = [
       recipes[reference_id]
       for reference_id in pins
@@ -349,17 +420,21 @@ def prepare_reference_bundle(
         raise ManifestIntegrityError(f"duplicate reference source: {reference_id}")
       if not isinstance(expected_digest, str) or len(expected_digest) != 64:
         raise ManifestIntegrityError(f"invalid tree digest for {reference_id}")
-      source_run = artifact_root / reference_id
+      recipe = recipes.get(reference_id)
+      if recipe is None:
+        raise ManifestIntegrityError(
+          f"reference {reference_id} is absent from {recipe_path}")
+      if package_id is None:
+        source_run = artifact_root / reference_id
+      else:
+        relative = _booking_package_run_relative(descriptor, recipe["output_subdir"])
+        source_run = _resolve_within(artifact_root, relative.as_posix(), "Booking reference run")
       if not source_run.is_dir():
         raise ManifestIntegrityError(f"reference source is missing: {source_run}")
       observed_digest = tree_sha256(source_run)
       if observed_digest != expected_digest:
         raise ManifestIntegrityError(
           f"reference source digest changed for {reference_id}: {observed_digest}")
-      recipe = recipes.get(reference_id)
-      if recipe is None:
-        raise ManifestIntegrityError(
-          f"reference {reference_id} is absent from {recipe_path}")
       case_side = (recipe["case_id"], recipe["contract_invariant"])
       if case_side in recipe_case_sides:
         raise ManifestIntegrityError(
@@ -377,12 +452,31 @@ def prepare_reference_bundle(
 
   reference_root = output_root / "references"
   reference_root.mkdir(parents=True, exist_ok=False)
-  for reference_id in sorted(configured):
+  for package_id, (source, descriptor) in sorted(booking_packages.items()):
+    _copy_booking_archive(
+      source, reference_root / package_id, "package-manifest.json", descriptor["manifest_sha256"],
+      "files", {"package-tree.txt": descriptor["package_tree_sha256"]})
+    if descriptor.get("format") == "current-source-v1":
+      stage_a = descriptor["benchmark_package_id"]
+      _copy_booking_archive(
+        _resolve_within(source.parent, stage_a, "Booking Stage A sibling"),
+        reference_root / stage_a, "acquisition-manifest.json",
+        descriptor["source"]["stage_a_acquisition_manifest_sha256"], "artifact_inventory", {})
+  for reference_id in sorted(configured.keys() - packaged_ids):
     shutil.copytree(configured[reference_id][0], reference_root / reference_id)
+  for reference_id in sorted(packaged_ids):
+    _, expected_digest, raw_recipe = configured[reference_id]
+    package = _booking_reference_package(reference_id)
+    assert package is not None
+    copied_run = reference_root / package["package_id"] / _booking_package_run_relative(
+      package, raw_recipe["output_subdir"])
+    if tree_sha256(copied_run) != expected_digest:
+      raise ManifestIntegrityError(f"materialized Booking reference digest differs: {reference_id}")
   recipe_path = output_root / "graph-reference-recipes.json"
   recipe_path.write_text(json.dumps({
     "schema_version": "clean-graph-reference-recipes-v1",
     "description": "Generated exact recipe set for the complete current-policy cohort.",
+    **({"booking_recipe_roots": booking_recipe_roots} if booking_recipe_roots else {}),
     "recipes": sorted(merged_recipes, key=lambda item: item["reference_id"]),
   }, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
   return reference_root, recipe_path
@@ -440,6 +534,7 @@ def prepare_transformed_reference_bundle(
 
 def run_current_policy_validation(
   plan_path: Path, output_root: Path, artifact_root: Path,
+  *, booking_archive_root: Path | None = None,
 ) -> dict[str, Any]:
   """Generate and run the complete offline current-policy validation."""
   if output_root.exists():
@@ -473,7 +568,7 @@ def run_current_policy_validation(
     json.dumps(executable_manifest, indent=2, ensure_ascii=False) + "\n",
     encoding="utf-8")
   reference_root, recipe_path = prepare_reference_bundle(
-    plan, executable_manifest, output_root)
+    plan, executable_manifest, output_root, booking_archive_root=booking_archive_root)
   transformed_bundle = prepare_transformed_reference_bundle(
     plan, manifest, output_root)
   transformed_options: dict[str, Path] = {}
@@ -557,12 +652,16 @@ def main() -> None:
   parser.add_argument("--artifact-root", type=Path,
                       default=REPOSITORY_ROOT / ".validation-artifacts")
   parser.add_argument("--output-root", required=True, type=Path)
+  parser.add_argument("--booking-archive-root", type=Path,
+                      help="Directory holding the exact sealed Booking packages as siblings.")
   args = parser.parse_args()
   try:
     expected_case_ids = _selected_case_ids(args.plan)
+    booking_options = ({"booking_archive_root": args.booking_archive_root}
+                       if args.booking_archive_root is not None else {})
     summary = run_current_policy_validation(
-      args.plan, args.output_root, args.artifact_root)
-  except (ManifestIntegrityError, FileNotFoundError) as exc:
+      args.plan, args.output_root, args.artifact_root, **booking_options)
+  except (GraphReferenceError, ManifestIntegrityError, FileNotFoundError) as exc:
     parser.error(str(exc))
   print(json.dumps({
     "case_count": summary["case_count"],

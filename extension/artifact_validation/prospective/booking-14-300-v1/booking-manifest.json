@@ -1,0 +1,98 @@
+{
+  "schema_version": "artifact-isolation-manifest-v1",
+  "description": "Prospective Booking recovery cohort; not selected by the current policy.",
+  "cases": [
+    {
+      "case_id": "bs-sem-128",
+      "contract": "contracts/booking-14-contract-recovery-review-pending/bs-sem-128.json",
+      "clean_run": "versioned-observed-runs/booking-14-recovery-v1/bs-sem-128/clean",
+      "seeded_run": "versioned-observed-runs/booking-14-recovery-v1/bs-sem-128/seeded"
+    },
+    {
+      "case_id": "bs-sem-129",
+      "contract": "contracts/booking-14-contract-recovery-review-pending/bs-sem-129.json",
+      "clean_run": "versioned-observed-runs/booking-14-recovery-v1/bs-sem-129/clean",
+      "seeded_run": "versioned-observed-runs/booking-14-recovery-v1/bs-sem-129/seeded"
+    },
+    {
+      "case_id": "bs-sem-130",
+      "contract": "contracts/booking-14-contract-recovery-review-pending/bs-sem-130.json",
+      "clean_run": "versioned-observed-runs/booking-14-recovery-v1/bs-sem-130/clean",
+      "seeded_run": "versioned-observed-runs/booking-14-recovery-v1/bs-sem-130/seeded"
+    },
+    {
+      "case_id": "bs-sem-119",
+      "contract": "contracts/booking-14-contract-recovery-review-pending/bs-sem-119.json",
+      "clean_run": "versioned-observed-runs/booking-14-recovery-v1/bs-sem-119/clean",
+      "seeded_run": "versioned-observed-runs/booking-14-recovery-v1/bs-sem-119/seeded"
+    },
+    {
+      "case_id": "bs-sem-138",
+      "contract": "contracts/booking-14-contract-recovery-review-pending/bs-sem-138.json",
+      "clean_run": "versioned-observed-runs/booking-14-recovery-v1/bs-sem-138/clean",
+      "seeded_run": "versioned-observed-runs/booking-14-recovery-v1/bs-sem-138/seeded"
+    },
+    {
+      "case_id": "bs-sem-140",
+      "contract": "contracts/booking-14-contract-recovery-review-pending/bs-sem-140.json",
+      "clean_run": "versioned-observed-runs/booking-14-recovery-v1/bs-sem-140/clean",
+      "seeded_run": "versioned-observed-runs/booking-14-recovery-v1/bs-sem-140/seeded"
+    },
+    {
+      "case_id": "bs-sem-118",
+      "contract": "review-evidence/booking-14-contract-recovery/batch-b/contracts/bs-sem-118.json",
+      "clean_run": "versioned-observed-runs/booking-14-recovery-v1/bs-sem-118/clean",
+      "seeded_run": "versioned-observed-runs/booking-14-recovery-v1/bs-sem-118/seeded"
+    },
+    {
+      "case_id": "bs-sem-133",
+      "contract": "review-evidence/booking-14-contract-recovery/batch-b/contracts/bs-sem-133.json",
+      "clean_run": "versioned-observed-runs/booking-14-recovery-v1/bs-sem-133/clean",
+      "seeded_run": "versioned-observed-runs/booking-14-recovery-v1/bs-sem-133/seeded"
+    },
+    {
+      "case_id": "bs-sem-134",
+      "contract": "review-evidence/booking-14-contract-recovery/batch-b/contracts/bs-sem-134.json",
+      "clean_run": "versioned-observed-runs/booking-14-recovery-v1/bs-sem-134/clean",
+      "seeded_run": "versioned-observed-runs/booking-14-recovery-v1/bs-sem-134/seeded"
+    },
+    {
+      "case_id": "bs-sem-159",
+      "contract": "review-evidence/booking-14-contract-recovery/batch-b/contracts/bs-sem-159.json",
+      "clean_run": "versioned-observed-runs/booking-14-recovery-v1/bs-sem-159/clean",
+      "seeded_run": "versioned-observed-runs/booking-14-recovery-v1/bs-sem-159/seeded"
+    },
+    {
+      "case_id": "bs-sem-161",
+      "contract": "review-evidence/booking-14-contract-recovery/batch-b/contracts/bs-sem-161.json",
+      "clean_run": "versioned-observed-runs/booking-14-recovery-v1/bs-sem-161/clean",
+      "seeded_run": "versioned-observed-runs/booking-14-recovery-v1/bs-sem-161/seeded"
+    },
+    {
+      "case_id": "bs-sem-162",
+      "contract": "review-evidence/booking-14-contract-recovery/batch-b/contracts/bs-sem-162.json",
+      "clean_run": "versioned-observed-runs/booking-14-recovery-v1/bs-sem-162/clean",
+      "seeded_run": "versioned-observed-runs/booking-14-recovery-v1/bs-sem-162/seeded"
+    },
+    {
+      "case_id": "bs-sem-115",
+      "contract": "contracts/booking-batch-c-change-service-schedule-v1-review-pending/bs-sem-115.json",
+      "clean_run": "versioned-observed-runs/booking-14-recovery-v1/bs-sem-115/clean",
+      "seeded_run": "versioned-observed-runs/booking-14-recovery-v1/bs-sem-115/seeded",
+      "destination_references": {
+        "clean": "booking-bs-sem-115-clean-services-change-service-v1",
+        "seeded": "booking-bs-sem-115-clean-schedule-change-service-v1"
+      }
+    },
+    {
+      "case_id": "bs-sem-124",
+      "contract": "contracts/booking-batch-c-v2-review-pending/bs-sem-124.json",
+      "clean_run": "versioned-observed-runs/booking-14-recovery-v1/bs-sem-124/clean",
+      "seeded_run": "versioned-observed-runs/booking-14-recovery-v1/bs-sem-124/seeded",
+      "destination_references": {
+        "clean": "booking-bs-sem-124-clean-confirmation-historical-v2",
+        "seeded": "booking-bs-sem-124-clean-details-historical-v2"
+      }
+    }
+  ]
+}

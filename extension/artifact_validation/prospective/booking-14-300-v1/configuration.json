@@ -1,0 +1,122 @@
+{
+  "schema_version": "booking-14-prospective-configuration-v1",
+  "approval_commit": "aadacd563ba40b34c2ad2e7f342edba60811414f",
+  "baseline": {
+    "plan": {
+      "path": "extension/artifact_validation/current-policy-validation-plan.json",
+      "sha256": "db3d8476d80fd9f93418b527b1b4d754aa0adbfbb5e3a0515bdeaaace93b83d7"
+    },
+    "tracker": {
+      "path": "extension/benchmarks/case-tracker-extension.csv",
+      "sha256": "9682180f5a3f5b9b48f739c8ed689b0e5016d77918b185bd893e743615c33625"
+    },
+    "graph_requirements": {
+      "path": "extension/artifact_validation/graph-validation-requirements.json",
+      "sha256": "68c27a97fa1a60f5ef68f0895f420287e0765395c19c659deca5ac3e3e1c64c9"
+    }
+  },
+  "case_approvals": {
+    "bs-sem-128": {
+      "path": "extension/artifact_validation/booking-bs-sem-128-review.json",
+      "sha256": "483d785b5118c5be9e76eb2b77a5a4d3bf9a7bf0076eee5a116a50e78a5596fa"
+    },
+    "bs-sem-129": {
+      "path": "extension/artifact_validation/booking-bs-sem-129-review.json",
+      "sha256": "ea1fd6fc93167b628e8f9b5f96aa721e1a0014efde34df00c284872db08468cb"
+    },
+    "bs-sem-130": {
+      "path": "extension/artifact_validation/booking-bs-sem-130-review.json",
+      "sha256": "afd57e745394b39728234a8a3be1e117abe97b5a1866e0e163dc36180bd8f38c"
+    },
+    "bs-sem-119": {
+      "path": "extension/artifact_validation/booking-bs-sem-119-review.json",
+      "sha256": "ae31d95b72c62a97afdf87c3e06261963ea7be2aa0d39482fba07e23881cbfe4"
+    },
+    "bs-sem-138": {
+      "path": "extension/artifact_validation/booking-bs-sem-138-review.json",
+      "sha256": "26cd8e8a4d6c0784ccfc14de0a04e63e65a34a70b0ae7a3065d64913d089a609"
+    },
+    "bs-sem-140": {
+      "path": "extension/artifact_validation/booking-bs-sem-140-review.json",
+      "sha256": "bc72f292c79c538f6397771e3a4fb4889d76601aea5080270d9e1bf02dc08ba5"
+    },
+    "bs-sem-118": {
+      "path": "extension/artifact_validation/booking-bs-sem-118-review.json",
+      "sha256": "21134a47b7ca4fa6b0e88438974a1deaf50724aecc6b4210a5e7c3231cf56800"
+    },
+    "bs-sem-133": {
+      "path": "extension/artifact_validation/booking-bs-sem-133-review.json",
+      "sha256": "bc9822bc9af0a417d54f637877a5464e2098952e2d5199ab24788dab6ebb90d1"
+    },
+    "bs-sem-134": {
+      "path": "extension/artifact_validation/booking-bs-sem-134-review.json",
+      "sha256": "60bce46c7a036b1bce02d8282da6d0cdad827cb315f67dc6973bcc992f04d231"
+    },
+    "bs-sem-159": {
+      "path": "extension/artifact_validation/booking-bs-sem-159-review.json",
+      "sha256": "60402b5696547365a62ab091fb765f3dea671c4a07c6508a59b13b5756d8088e"
+    },
+    "bs-sem-161": {
+      "path": "extension/artifact_validation/booking-bs-sem-161-review.json",
+      "sha256": "e048c68ac9612108f6e717fbd584b5e7d4cc57029c22956f1e2d777bdc6f8e10"
+    },
+    "bs-sem-162": {
+      "path": "extension/artifact_validation/booking-bs-sem-162-review.json",
+      "sha256": "bd68018ea8521efc33b95e902b1cea23846dd11535a7576c2da6884ebf6bd88f"
+    },
+    "bs-sem-115": {
+      "path": "extension/artifact_validation/booking-bs-sem-115-review.json",
+      "sha256": "35b5543648ecc81ea2c55be8d4ffcaa795505ba956f8a636b4906661bb506353"
+    },
+    "bs-sem-124": {
+      "path": "extension/artifact_validation/booking-bs-sem-124-review.json",
+      "sha256": "83411150d8e5c0be2103d6e3372ef6283715feb53d6d32c601342b7d7096b0a0"
+    }
+  },
+  "graph_requirement_sources": {
+    "bs-sem-115": {
+      "path": "extension/artifact_validation/contracts/booking-batch-c-change-service-schedule-v1-review-pending/prospective-graph-requirements.json",
+      "sha256": "07c0a2f6342c3a5f7710e0eeeea1cac6d9973fa2362919c66286e1e10a925f55"
+    },
+    "bs-sem-124": {
+      "path": "extension/artifact_validation/contracts/booking-batch-c-v2-review-pending/prospective-graph-requirements.json",
+      "sha256": "62ed2ea561880eaceafc0b1b293f4de1bcd10d0c1281dcae637d82af1b14909e"
+    }
+  },
+  "reference_sources": [
+    {
+      "booking_package": "booking-bs-sem-115-change-service-matching-context-v1",
+      "recipe_root": ".",
+      "references": {
+        "booking-bs-sem-115-clean-services-change-service-v1": "367665f7a043ea25a2d7acf3f8ad4763b2d2df305c1039a5ea323fa5344955c2",
+        "booking-bs-sem-115-clean-schedule-change-service-v1": "86e0cb8124cc9780712b9f03316b0070ed4d48107a63152deb8931a86f7ebf5a"
+      }
+    },
+    {
+      "booking_package": "accessgraph-booking-batch-c-matching-context-historical-v2",
+      "recipe_root": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-c/reference-binding-recovery",
+      "references": {
+        "booking-bs-sem-124-clean-confirmation-historical-v2": "5e2db05c194dab8637be174047fd82a21c4ee86098ab8c52443f35c02e04a828",
+        "booking-bs-sem-124-clean-details-historical-v2": "da159828f8527fc97950def1e2f41af638a11f0c39b6bd52ede5e88092608535"
+      }
+    }
+  ],
+  "reference_approvals": {
+    "booking-bs-sem-115-clean-services-change-service-v1": {
+      "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-c/change-service-schedule-v1/reference-authoritative-approval/booking-bs-sem-115-clean-services-change-service-v1-approval.json",
+      "sha256": "048a16cd22041677befb623431f0b36544f4287cf3d6251e9b7b2a012e1c5377"
+    },
+    "booking-bs-sem-115-clean-schedule-change-service-v1": {
+      "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-c/change-service-schedule-v1/reference-authoritative-approval/booking-bs-sem-115-clean-schedule-change-service-v1-approval.json",
+      "sha256": "b9519b7b0a088f9bc47fba13f64fb07ecc1c9e7a19b05ef3ce2fd57fc5692d61"
+    },
+    "booking-bs-sem-124-clean-confirmation-historical-v2": {
+      "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-c/reference-context-reacquisition-v2/reference-authoritative-approval/booking-bs-sem-124-clean-confirmation-historical-v2-approval.json",
+      "sha256": "e7f983db912b1e99adcaed78e896f7f871080cbd6ccf2b995db9968c66cac1e8"
+    },
+    "booking-bs-sem-124-clean-details-historical-v2": {
+      "path": "extension/artifact_validation/review-evidence/booking-14-contract-recovery/batch-c/reference-context-reacquisition-v2/reference-authoritative-approval/booking-bs-sem-124-clean-details-historical-v2-approval.json",
+      "sha256": "c855dba89c6755c4ae4aa548def3f6a2e22f116d6def6761bd83e5c3f81ef39d"
+    }
+  }
+}

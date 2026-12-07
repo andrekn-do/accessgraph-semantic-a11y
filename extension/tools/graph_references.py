@@ -522,15 +522,19 @@ def load_graph_reference_recipes(
     data = _read_json(recipe_path)
   except (FileNotFoundError, json.JSONDecodeError, UnicodeDecodeError) as exc:
     raise GraphReferenceError(f"invalid graph-reference recipe file {path}: {exc}") from exc
-  recipe_root = (
+  default_recipe_root = (
     resolution_root.resolve(strict=True) if resolution_root is not None
     else recipe_path.parent)
+  booking_recipe_roots = data.get("booking_recipe_roots", {}) if isinstance(data, dict) else {}
+  if not isinstance(booking_recipe_roots, dict):
+    raise GraphReferenceError("booking_recipe_roots must be an object")
   items = data.get("recipes") if isinstance(data, dict) else None
   if not isinstance(items, list) or not items:
     raise GraphReferenceError("graph-reference recipe file must contain a nonempty recipes array")
   recipes: dict[str, dict[str, Any]] = {}
   case_sides: set[tuple[str, str]] = set()
   output_subdirs: set[Path] = set()
+  used_booking_roots: set[str] = set()
   for index, item in enumerate(items):
     label = f"recipe {index}"
     if not isinstance(item, dict):
@@ -563,6 +567,19 @@ def load_graph_reference_recipes(
     if not isinstance(item.get("requires_contract_declaration", True), bool):
       raise GraphReferenceError(
         f"{label}.requires_contract_declaration must be boolean")
+    recipe_root = default_recipe_root
+    package = _booking_reference_package(reference_id) if booking_recipe_roots else None
+    if package is not None and package["package_id"] in booking_recipe_roots:
+      package_id = package["package_id"]
+      relative_root = booking_recipe_roots[package_id]
+      if not isinstance(relative_root, str) or not relative_root.strip():
+        raise GraphReferenceError(f"{label} Booking recipe root must be a relative path")
+      if relative_root != ".":
+        _safe_relative_path(relative_root, f"{label} Booking recipe root")
+      recipe_root = (REPOSITORY_ROOT / relative_root).resolve()
+      if not recipe_root.is_relative_to(REPOSITORY_ROOT.resolve()) or not recipe_root.is_dir():
+        raise GraphReferenceError(f"{label} Booking recipe root is not a repository directory")
+      used_booking_roots.add(package_id)
     contract_value = _required_string(item, "contract", label)
     contract_path = (recipe_root / contract_value).resolve()
     if not contract_path.is_file():
@@ -624,13 +641,29 @@ def load_graph_reference_recipes(
     if offline_response is not None:
       recipe["_offline_https_response"] = offline_response
     recipes[reference_id] = recipe
+  if used_booking_roots != set(booking_recipe_roots):
+    raise GraphReferenceError("booking_recipe_roots must identify selected sealed Booking packages")
   return recipes
 
 
-def _reference_run_path(root: Path, recipe: dict[str, Any]) -> Path:
+def _booking_package_run_relative(package: dict[str, Any], output_subdir: str) -> Path:
+  relative = _safe_relative_path(output_subdir, "output_subdir")
+  if package.get("format") == "historical-v2":
+    return Path("payload", "references") / relative
+  return relative
+
+
+def _reference_run_path(root: Path, recipe: dict[str, Any], *, booking_bundle: bool = False) -> Path:
   root = root.resolve()
   relative = _safe_relative_path(recipe["output_subdir"], "output_subdir")
-  run = (root / relative).resolve()
+  run_path = root / relative
+  package = _booking_reference_package(recipe["reference_id"]) if booking_bundle else None
+  if package is not None and (root / package["package_id"]).is_dir():
+    if run_path.exists():
+      raise GraphReferenceError("ambiguous Booking reference locations")
+    run_path = root / package["package_id"] / _booking_package_run_relative(
+      package, recipe["output_subdir"])
+  run = run_path.resolve()
   try:
     run.relative_to(root)
   except ValueError as exc:
@@ -1651,7 +1684,7 @@ def validate_graph_reference(recipes: dict[str, dict[str, Any]], reference_id: s
     raise GraphReferenceError(
       f"contract {contract.case_id} has no approved {side_name} destination invariant")
   destination = recipe["destination"]
-  run = _reference_run_path(reference_root, recipe)
+  run = _reference_run_path(reference_root, recipe, booking_bundle=True)
   verified: dict[Path, bytes] | None = {} if reference_id in current_ids else None
   provenance = _validate_reference_provenance(run, recipe, verified_artifacts_out=verified)
   checkout_acquisition: dict[str, Any] = {}
